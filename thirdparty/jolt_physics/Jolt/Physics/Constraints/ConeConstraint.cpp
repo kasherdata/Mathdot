@@ -144,7 +144,7 @@ void ConeConstraint::WarmStartVelocityConstraint(float inWarmStartImpulseRatio)
 
 bool ConeConstraint::SolveVelocityConstraint(float inDeltaTime)
 {
-	bool pos = mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2);
+	bool pos = mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2, GetKeepEnergy() ? inDeltaTime : 0.0f);
 
 	bool rot = false;
 	if (mAngleConstraintPart.IsActive())

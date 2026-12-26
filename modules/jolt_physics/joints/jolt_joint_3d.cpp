@@ -93,6 +93,10 @@ void JoltJoint3D::_update_joint() {
 	_update_enabled();
 	_update_iterations();
 	_update_priority();
+
+	if (jolt_ref != nullptr) {
+		jolt_ref->SetKeepEnergy(JoltProjectSettings::joint_swings_keep_energy);
+	}
 }
 
 void JoltJoint3D::_enabled_changed() {

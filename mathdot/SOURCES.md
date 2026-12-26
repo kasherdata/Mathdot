@@ -72,3 +72,11 @@ Only Godot's own 2D physics has this option. In 3D, Jolt Physics is already exac
 - E. Hairer, C. Lubich, G. Wanner. *Geometric numerical integration illustrated by the Störmer–Verlet method.* Acta Numerica 12, 399–450, 2003. [doi:10.1017/S0962492902000144](https://doi.org/10.1017/S0962492902000144). Why the symplectic Euler method, which this fork uses for soft springs, doesn't lose energy over time.
 
 The gradual change back to Jolt's method for stiff springs is this fork's own choice, and doesn't come from a paper. Only generic 6DOF joints in Jolt Physics have this option. The older Godot Physics doesn't have springs in its joints.
+
+## 14. Hanging objects that keep swinging
+
+- J.-P. Ryckaert, G. Ciccotti, H. J. C. Berendsen. *Numerical integration of the cartesian equations of motion of a system with constraints: molecular dynamics of n-alkanes.* Journal of Computational Physics 23(3), 327–341, 1977. [doi:10.1016/0021-9991(77)90098-5](https://doi.org/10.1016/0021-9991%2877%2990098-5). The SHAKE method that this fork uses: joints are kept together at the end of a step, with forces along the directions at its start.
+- H. C. Andersen. *Rattle: A "velocity" version of the shake algorithm for molecular dynamics calculations.* Journal of Computational Physics 52(1), 24–34, 1983. [doi:10.1016/0021-9991(83)90014-1](https://doi.org/10.1016/0021-9991%2883%2990014-1). The version that also corrects the velocity. This fork doesn't need that extra step.
+- B. Leimkuhler, R. D. Skeel. *Symplectic Numerical Integrators in Constrained Hamiltonian Systems.* Journal of Computational Physics 112(1), 117–125, 1994. [doi:10.1006/jcph.1994.1085](https://doi.org/10.1006/jcph.1994.1085). Why both methods move objects the same way, and why the energy doesn't drift.
+
+The limits are this fork's own choice and don't come from a paper. The correction fades out for bodies that turn by more than half a radian per step, and for joints that are pulled apart, because it could add energy there. Only Jolt Physics has this option. The older Godot Physics is unchanged.

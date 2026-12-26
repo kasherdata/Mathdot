@@ -174,6 +174,11 @@ public:
 	///@name Solver interface
 	///@{
 	virtual bool				IsActive() const							{ return mEnabled; }
+
+	/// If true, the parts of the constraint that hold two points together take into account that these points move along a curve during a step.
+	/// A pendulum then keeps swinging, instead of losing a bit of energy every step. Not stored in ConstraintSettings.
+	void						SetKeepEnergy(bool inKeepEnergy)			{ mKeepEnergy = inKeepEnergy; }
+	bool						GetKeepEnergy() const						{ return mKeepEnergy; }
 	virtual void				SetupVelocityConstraint(float inDeltaTime) = 0;
 	virtual void				WarmStartVelocityConstraint(float inWarmStartImpulseRatio) = 0;
 	virtual bool				SolveVelocityConstraint(float inDeltaTime) = 0;
@@ -235,6 +240,9 @@ private:
 
 	/// If this constraint is currently enabled
 	bool						mEnabled = true;
+
+	/// See SetKeepEnergy
+	bool						mKeepEnergy = false;
 
 	/// User data value (can be used by application)
 	uint64						mUserData;

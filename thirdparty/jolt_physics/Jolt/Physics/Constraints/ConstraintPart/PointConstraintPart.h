@@ -69,6 +69,23 @@ class PointConstraintPart
 		return false;
 	}
 
+	/// The velocity that a point at inR gains on average during a time step because it moves along a curve around the center of mass.
+	/// With this, v + w x r + sCurveVelocity(...) is exactly the distance that the point moves divided by the time step.
+	static JPH_INLINE Vec3		sCurveVelocity(Vec3Arg inAngularVelocity, Vec3Arg inR, float inDeltaTime)
+	{
+		// Above half a radian per step, the iterations that use this can stop converging, so fade it out between 1/2 and 1 radian
+		const float angle_sq = Square(inDeltaTime) * inAngularVelocity.LengthSq();
+		if (angle_sq >= 1.0f)
+			return Vec3::sZero();
+		const float fade = min((1.0f - angle_sq) / 0.75f, 1.0f);
+
+		// Taylor series of sin(angle) / angle - 1 and (1 - cos(angle)) / angle^2, accurate to float precision for angles up to 1
+		const float a = angle_sq * (-1.0f / 6.0f + angle_sq * (1.0f / 120.0f + angle_sq * (-1.0f / 5040.0f + angle_sq * (1.0f / 362880.0f))));
+		const float b = 0.5f + angle_sq * (-1.0f / 24.0f + angle_sq * (1.0f / 720.0f + angle_sq * (-1.0f / 40320.0f + angle_sq * (1.0f / 3628800.0f))));
+		const Vec3 w_x_r = inAngularVelocity.Cross(inR);
+		return fade * (a * w_x_r + (b * inDeltaTime) * inAngularVelocity.Cross(w_x_r));
+	}
+
 public:
 	/// Calculate properties used during the functions below
 	/// @param inBody1 The first body that this constraint is attached to
@@ -82,6 +99,12 @@ public:
 		// Positions where the point constraint acts on (middle point between center of masses) in world space
 		mR1 = inRotation1.Multiply3x3(inR1);
 		mR2 = inRotation2.Multiply3x3(inR2);
+
+		// sCurveVelocity relies on the points being together. The solver can't achieve that for a heavy body on a chain of light ones, and
+		// the energy would then grow. So fade it out when the points are apart by 1.5% to 3% of their distance to the centers of mass.
+		const float separation = (Vec3(inBody2.GetCenterOfMassPosition() - inBody1.GetCenterOfMassPosition()) + mR2 - mR1).Length();
+		const float allowed_separation = 0.015f * (mR1.Length() + mR2.Length());
+		mCurveFraction = separation <= allowed_separation ? 1.0f : max(2.0f - separation / allowed_separation, 0.0f);
 
 		// Calculate effective mass: K^-1 = (J M^-1 J^T)^-1
 		// Using: I^-1 = R * Ibody^-1 * R^T
@@ -151,12 +174,19 @@ public:
 	/// Iteratively update the velocity constraint. Makes sure d/dt C(...) = 0, where C is the constraint equation.
 	/// @param ioBody1 The first body that this constraint is attached to
 	/// @param ioBody2 The second body that this constraint is attached to
-	inline bool					SolveVelocityConstraint(Body &ioBody1, Body &ioBody2)
+	/// @param inCurveDeltaTime If this is the time step instead of zero, the points are kept together at the end of the step instead of
+	/// having the same velocity at the start of it. The impulse still acts along the directions at the start, which makes this the SHAKE
+	/// method. It keeps the energy of a swinging object, apart from small oscillations.
+	/// See: Leimkuhler, Skeel - Symplectic numerical integrators in constrained Hamiltonian systems - Journal of Computational Physics 1994.
+	inline bool					SolveVelocityConstraint(Body &ioBody1, Body &ioBody2, float inCurveDeltaTime = 0.0f)
 	{
 		// Calculate lagrange multiplier:
 		//
 		// lambda = -K^-1 (J v + b)
-		Vec3 lambda = mEffectiveMass * (ioBody1.GetLinearVelocity() - mR1.Cross(ioBody1.GetAngularVelocity()) - ioBody2.GetLinearVelocity() + mR2.Cross(ioBody2.GetAngularVelocity()));
+		Vec3 velocity_difference = ioBody1.GetLinearVelocity() - mR1.Cross(ioBody1.GetAngularVelocity()) - ioBody2.GetLinearVelocity() + mR2.Cross(ioBody2.GetAngularVelocity());
+		if (inCurveDeltaTime > 0.0f)
+			velocity_difference += mCurveFraction * (sCurveVelocity(ioBody1.GetAngularVelocity(), mR1, inCurveDeltaTime) - sCurveVelocity(ioBody2.GetAngularVelocity(), mR2, inCurveDeltaTime));
+		Vec3 lambda = mEffectiveMass * velocity_difference;
 		mTotalLambda += lambda; // Store accumulated lambda
 		return ApplyVelocityStep(ioBody1, ioBody2, lambda);
 	}
@@ -230,6 +260,7 @@ public:
 private:
 	Vec3						mR1;
 	Vec3						mR2;
+	float						mCurveFraction = 0.0f;
 	Mat44						mInvI1_R1X;
 	Mat44						mInvI2_R2X;
 	Mat44						mEffectiveMass;

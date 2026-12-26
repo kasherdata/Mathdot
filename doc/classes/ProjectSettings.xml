@@ -2763,6 +2763,11 @@
 			This works for springs that swing up to about 5 times per second at 60 physics ticks per second. Above that, the extra damping gradually comes back to keep the simulation stable, and it is complete at about 10 times per second. Increase [member physics/common/physics_ticks_per_second] to raise these limits.
 			[b]Note:[/b] Bodies also lose energy through [member RigidBody3D.linear_damp] and [member RigidBody3D.angular_damp].
 		</member>
+		<member name="physics/jolt_physics_3d/joints/swings_keep_energy" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], objects that hang from a joint keep swinging, unless something else slows them down. If [code]false[/code], they lose energy at every step, more so when they swing fast.
+			This applies to [PinJoint3D], [HingeJoint3D], [ConeTwistJoint3D], and to a [Generic6DOFJoint3D] that can't move in any direction. The effect gradually disappears for bodies that turn by more than half a radian per physics tick, which is about 5 rotations per second at 60 physics ticks per second.
+			[b]Note:[/b] Bodies also lose energy through [member RigidBody3D.linear_damp] and [member RigidBody3D.angular_damp]. Set both to [code]0.0[/code], with their modes set to [constant RigidBody3D.DAMP_MODE_REPLACE], for an object that never stops.
+		</member>
 		<member name="physics/jolt_physics_3d/joints/world_node" type="int" setter="" getter="" default="0">
 			Which of the two nodes bound by a joint should represent the world when one of the two is omitted, as either [member Joint3D.node_a] or [member Joint3D.node_b]. This can be thought of as having the omitted node be a [StaticBody3D] at the joint's position. Joint limits are more easily expressed when [member Joint3D.node_a] represents the world.
 			[b]Note:[/b] In Godot Physics, only [member Joint3D.node_b] can represent the world.

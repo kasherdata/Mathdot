@@ -110,7 +110,7 @@ void PointConstraint::WarmStartVelocityConstraint(float inWarmStartImpulseRatio)
 
 bool PointConstraint::SolveVelocityConstraint(float inDeltaTime)
 {
-	return mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2);
+	return mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2, GetKeepEnergy() ? inDeltaTime : 0.0f);
 }
 
 bool PointConstraint::SolvePositionConstraint(float inDeltaTime, float inBaumgarte)

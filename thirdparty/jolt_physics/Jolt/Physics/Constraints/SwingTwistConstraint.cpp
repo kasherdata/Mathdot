@@ -423,7 +423,7 @@ bool SwingTwistConstraint::SolveVelocityConstraint(float inDeltaTime)
 	impulse |= mSwingTwistConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2);
 
 	// Solve position constraint
-	impulse |= mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2);
+	impulse |= mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2, GetKeepEnergy() ? inDeltaTime : 0.0f);
 
 	return impulse;
 }

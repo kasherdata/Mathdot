@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with thirteen bug fixes and optimizations, most of them based on published math.**
+**Godot 4.8 with fourteen bug fixes and optimizations, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -29,6 +29,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Blending animations | The pose depends on which clip comes first, by up to 27° when two 80° turns are mixed | [Papers](mathdot/SOURCES.md#11-blending-animations) |
 | Weight and balance of 2D shapes (optional) | 2D polygons and capsules turn as if they were rectangles, and polygons balance around the wrong point | [Paper](mathdot/SOURCES.md#12-weight-and-balance-of-2d-shapes) |
 | Springs that keep swinging (optional) | In Jolt Physics, springs of a generic 6DOF joint lose their swing even with zero damping | [Papers](mathdot/SOURCES.md#13-springs-that-keep-swinging) |
+| Hanging objects that keep swinging (optional) | In Jolt Physics, a 1 m pendulum loses 73% of its energy in a minute without any friction. Here it loses less than 1% | [Papers](mathdot/SOURCES.md#14-hanging-objects-that-keep-swinging) |
 | Mipmaps (optional) | Detailed color textures darken with distance | [Standard](mathdot/SOURCES.md#10-mipmaps-that-average-light) |
 
 Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped.
@@ -40,13 +41,14 @@ Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead 
 - **Mipmaps are off by default.** Turn on `Mipmaps > Linear Light` in the import settings of a color texture. Leave it off for normal maps, roughness and masks.
 - **Exact 2D weight and balance is off by default**, because it changes how a game feels. Turn on `Physics > 2D > Exact Mass Properties` in the project settings (with advanced settings shown).
 - **Springs that keep swinging are off by default**, because they change how a game feels. Turn on `Physics > Jolt Physics 3D > Joints > Springs Keep Energy`. It works for springs that swing up to about 5 times per second at 60 physics ticks. Stiffer ones gradually get the extra damping back, because they need it to stay stable.
+- **Hanging objects that keep swinging are off by default** for the same reason. Turn on `Physics > Jolt Physics 3D > Joints > Swings Keep Energy`, and set the damping of the objects to 0. Long chains and fast whips still lose some energy, and a chain with a much heavier weight at its end behaves mostly as before.
 - **Seamless noise textures look different**, because their contrast is now even.
 - **Only the Windows editor has been built and tested.** There are no downloads and no tested export templates yet.
 
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- Of the 33 tests added here, 25 fail without the fixes, at least one for every fix. All 33 pass here.
+- Of the 35 tests added here, 26 fail without the fixes, at least one for every fix. All 35 pass here.
 - The mipmap option was checked on a graphics card in all three renderers.
 
 ## Building

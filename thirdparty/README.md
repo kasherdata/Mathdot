@@ -537,6 +537,7 @@ Patches:
 
 - `0001-backport-upstream-commit-63f2f57.patch` ([GH-121974](https://github.com/godotengine/godot/pull/121974))
 - `0002-springs-keep-energy.patch` (Mathdot, see `mathdot/SOURCES.md`)
+- `0003-swings-keep-energy.patch` (Mathdot, see `mathdot/SOURCES.md`)
 
 
 ## libbacktrace

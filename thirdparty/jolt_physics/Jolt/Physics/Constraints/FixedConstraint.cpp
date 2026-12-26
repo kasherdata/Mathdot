@@ -149,7 +149,7 @@ bool FixedConstraint::SolveVelocityConstraint(float inDeltaTime)
 	bool rot = mRotationConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2);
 
 	// Solve position constraint
-	bool pos = mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2);
+	bool pos = mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2, GetKeepEnergy() ? inDeltaTime : 0.0f);
 
 	return rot || pos;
 }

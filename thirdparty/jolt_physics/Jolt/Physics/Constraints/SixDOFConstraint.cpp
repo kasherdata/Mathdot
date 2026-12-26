@@ -694,7 +694,7 @@ bool SixDOFConstraint::SolveVelocityConstraint(float inDeltaTime)
 
 	// Solve position constraint
 	if (IsTranslationFullyConstrained())
-		impulse |= mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2);
+		impulse |= mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2, GetKeepEnergy() ? inDeltaTime : 0.0f);
 	else if (IsTranslationConstrained())
 		for (int i = 0; i < 3; ++i)
 			if (mTranslationConstraintPart[i].IsActive())

@@ -300,7 +300,7 @@ bool HingeConstraint::SolveVelocityConstraint(float inDeltaTime)
 	}
 
 	// Solve point constraint
-	bool pos = mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2);
+	bool pos = mPointConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2, GetKeepEnergy() ? inDeltaTime : 0.0f);
 
 	// Solve rotation constraint
 	bool rot = mRotationConstraintPart.SolveVelocityConstraint(*mBody1, *mBody2);
