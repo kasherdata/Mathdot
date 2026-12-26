@@ -35,6 +35,7 @@ TEST_FORCE_LINK(test_fork_audio_filters)
 #include "core/config/project_settings.h"
 #include "core/math/random_pcg.h"
 #include "servers/audio/audio_server.h"
+#include "servers/audio/effects/audio_effect_distortion.h"
 #include "servers/audio/effects/audio_effect_eq.h"
 #include "servers/audio/effects/audio_effect_filter.h"
 
@@ -175,6 +176,51 @@ TEST_CASE("[Fork][Audio] An equalizer doesn't click when it starts to change the
 		largest_jump = MAX(largest_jump, Math::abs((double)out[i].left - out[i - 1].left));
 	}
 	CHECK(largest_jump < 0.021);
+}
+
+// Distorts a tone that repeats a whole number of times, and returns how loud everything is that isn't one of its overtones.
+static double get_false_tones_db(AudioEffectDistortion::Mode p_mode, bool p_smooth) {
+	const String name = "audio/effects/smooth_distortion";
+	const Variant previous = ProjectSettings::get_singleton()->get_setting(name);
+	ProjectSettings::get_singleton()->set_setting(name, p_smooth);
+	Ref<AudioEffectDistortion> effect;
+	effect.instantiate();
+	effect->set_mode(p_mode);
+	effect->set_drive(0.8);
+	const int length = 2048;
+	const int periods = 113;
+	AudioFrame in[length];
+	AudioFrame out[length];
+	for (int i = 0; i < length; i++) {
+		in[i] = AudioFrame(1, 1) * (0.7f * (float)std::sin(Math::TAU * i * periods / length));
+	}
+	Ref<AudioEffectInstance> instance = effect->instantiate();
+	instance->process(in, out, length);
+	instance->process(in, out, length);
+	ProjectSettings::get_singleton()->set_setting(name, previous);
+	double right = 0.0;
+	double wrong = 0.0;
+	for (int k = 1; k < length / 2; k++) {
+		double x = 0.0;
+		double y = 0.0;
+		for (int i = 0; i < length; i++) {
+			x += out[i].left * std::cos(Math::TAU * k * i / length);
+			y += out[i].left * std::sin(Math::TAU * k * i / length);
+		}
+		(k % periods == 0 ? right : wrong) += x * x + y * y;
+	}
+	return 10.0 * std::log10(wrong / right);
+}
+
+TEST_CASE("[Fork][Audio] Smooth distortion has fewer false tones") {
+	for (AudioEffectDistortion::Mode mode : { AudioEffectDistortion::MODE_CLIP, AudioEffectDistortion::MODE_ATAN, AudioEffectDistortion::MODE_OVERDRIVE, AudioEffectDistortion::MODE_WAVESHAPE }) {
+		const double usual = get_false_tones_db(mode, false);
+		const double smooth = get_false_tones_db(mode, true);
+		CAPTURE((int)mode);
+		CAPTURE(usual);
+		CHECK(smooth < usual - 5.0);
+	}
+	CHECK(get_false_tones_db(AudioEffectDistortion::MODE_LOFI, true) == get_false_tones_db(AudioEffectDistortion::MODE_LOFI, false));
 }
 
 } // namespace TestForkAudioFilters

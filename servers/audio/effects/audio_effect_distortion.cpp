@@ -30,9 +30,74 @@
 
 #include "audio_effect_distortion.h"
 
+#include "core/config/project_settings.h"
 #include "core/math/math_funcs.h"
 #include "core/object/class_db.h"
 #include "servers/audio/audio_server.h"
+
+// The average of the distorted sound between two samples, as if it moved from one to the other in a straight line.
+// Distorting only the samples themselves leaves tones that are too high to be played, which come back as false ones.
+static double distort_between(AudioEffectDistortion::Mode p_mode, double p_from, double p_to, double p_drive, double p_atan_mult, double p_atan_div) {
+	const double change = p_to - p_from;
+	const bool is_close = Math::abs(change) < 1e-5;
+	const double middle = (p_from + p_to) * 0.5;
+
+	switch (p_mode) {
+		case AudioEffectDistortion::MODE_CLIP: {
+			const double power = 1.0001 - p_drive;
+			if (is_close) {
+				return CLAMP(Math::pow(Math::abs(middle), power) * SIGN(middle), -1.0, 1.0);
+			}
+			const auto area = [power](double p_x) {
+				const double x = Math::abs(p_x);
+				return x < 1.0 ? Math::pow(x, power + 1.0) / (power + 1.0) : 1.0 / (power + 1.0) + x - 1.0;
+			};
+			return (area(p_to) - area(p_from)) / change;
+		}
+		case AudioEffectDistortion::MODE_ATAN: {
+			if (is_close) {
+				return Math::atan(middle * p_atan_mult) * p_atan_div;
+			}
+			const auto area = [p_atan_mult](double p_x) {
+				const double x = p_x * p_atan_mult;
+				return p_x * Math::atan(x) - std::log1p(x * x) / (2.0 * p_atan_mult);
+			};
+			return (area(p_to) - area(p_from)) / change * p_atan_div;
+		}
+		case AudioEffectDistortion::MODE_OVERDRIVE: {
+			// There is no formula for this area. The curve is smooth except at 0, so three points on each side of it are enough.
+			const auto area = [](double p_from_x, double p_to_x) {
+				const auto curve = [](double p_x) {
+					const double x = p_x * 0.686306;
+					const double z = 1.0 + Math::exp(Math::sqrt(Math::abs(x)) * -0.75);
+					return (Math::exp(x) - Math::exp(-x * z)) / (Math::exp(x) + Math::exp(-x));
+				};
+				const double center = (p_from_x + p_to_x) * 0.5;
+				const double half = (p_to_x - p_from_x) * 0.5;
+				const double offset = half * 0.7745966692414834;
+				return (curve(center - offset) * 5.0 + curve(center) * 8.0 + curve(center + offset) * 5.0) * half / 9.0;
+			};
+			if (is_close) {
+				return area(middle - 1e-3, middle + 1e-3) / 2e-3;
+			}
+			return (p_from * p_to < 0.0 ? area(p_from, 0.0) + area(0.0, p_to) : area(p_from, p_to)) / change;
+		}
+		case AudioEffectDistortion::MODE_WAVESHAPE: {
+			const double k = 2.0 * p_drive / (1.00001 - p_drive);
+			if (is_close || k < 1e-3) {
+				return (1.0 + k) * middle / (1.0 + k * Math::abs(middle));
+			}
+			const auto area = [k](double p_x) {
+				const double x = Math::abs(p_x) * k;
+				return (x - std::log1p(x)) * (1.0 + k) / (k * k);
+			};
+			return (area(p_to) - area(p_from)) / change;
+		}
+		default: {
+			return p_to;
+		}
+	}
+}
 
 void AudioEffectDistortionInstance::process(const AudioFrame *p_src_frames, AudioFrame *p_dst_frames, int p_frame_count) {
 	const float *src = (const float *)p_src_frames;
@@ -51,12 +116,21 @@ void AudioEffectDistortionInstance::process(const AudioFrame *p_src_frames, Audi
 
 	float lofi_mult = std::pow(2.0, 2.0 + (1.0 - drive_f) * 14); //goes from 16 to 2 bits
 
+	const bool smooth = GLOBAL_GET_CACHED(bool, "audio/effects/smooth_distortion") && base->mode != AudioEffectDistortion::MODE_LOFI;
+
 	for (int i = 0; i < p_frame_count * 2; i++) {
 		float out = undenormalize(src[i] * lpf_ic + lpf_c * h[i & 1]);
 		h[i & 1] = out;
 		float a = out;
 		float ha = src[i] - out; //high freqs
 		a *= pregain_f;
+
+		if (smooth) {
+			dst[i] = distort_between(base->mode, previous[i & 1], a, drive_f, atan_mult, atan_div) * postgain_f + ha;
+			previous[i & 1] = a;
+			continue;
+		}
+		previous[i & 1] = a;
 
 		switch (base->mode) {
 			case AudioEffectDistortion::MODE_CLIP: {

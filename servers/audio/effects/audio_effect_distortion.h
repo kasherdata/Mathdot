@@ -39,6 +39,7 @@ class AudioEffectDistortionInstance : public AudioEffectInstance {
 	friend class AudioEffectDistortion;
 	Ref<AudioEffectDistortion> base;
 	float h[2];
+	double previous[2] = {};
 
 public:
 	virtual void process(const AudioFrame *p_src_frames, AudioFrame *p_dst_frames, int p_frame_count) override;
