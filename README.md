@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with forty-five bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
+**Godot 4.8 with forty-seven bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -48,6 +48,8 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Clear voices at another pitch (optional) | The pitch effect made voices hollow. In a test, they were 10% to 65% off from the right sound, and are now 1% to 5% off | [Paper](mathdot/SOURCES.md#43-clear-voices-at-another-pitch) |
 | Searches that give up say so | `RegEx` reports "not found" for text that is there, when a pattern takes too long | [Plain bug fix](mathdot/SOURCES.md#44-searches-that-give-up-say-so) |
 | Less work for flat areas (optional) | Skies and plain walls are shaded in as much detail as everything else. In a test scene, less than half of the shading work gives nearly the same picture | [Paper](mathdot/SOURCES.md#45-less-work-for-flat-areas) |
+| Name patterns | `match()` and `find_child()` can freeze for seconds when a pattern has several `*` | [Known method](mathdot/SOURCES.md#46-name-patterns-that-cant-freeze-a-game) |
+| Similar texts | `similarity()` can be above 1, and changes when the texts are swapped | [Plain bug fix](mathdot/SOURCES.md#47-similarity-between-0-and-1) |
 | Spring bones (optional) | Hair and tails on spring bones move differently at 30 and at 120 FPS | [Worked out here](mathdot/SOURCES.md#17-spring-bones) |
 | Weight and balance of 2D shapes (optional) | 2D polygons and capsules turn as if they were rectangles, and polygons balance around the wrong point | [Paper](mathdot/SOURCES.md#12-weight-and-balance-of-2d-shapes) |
 | Springs that keep swinging (optional) | In Jolt Physics, springs of a generic 6DOF joint lose their swing even with zero damping | [Papers](mathdot/SOURCES.md#13-springs-that-keep-swinging) |
@@ -78,7 +80,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotGait` | Walks for creatures with any number of legs, that recover from stumbles and lost legs |
 | `MathdotSpin` | Thrown objects that tumble and flip over as in reality |
 | `MathdotMotion` | Aiming at moving targets, the shortest drive with a turning circle, balls that curve, keeping balance, and staying out of pits |
-| `MathdotRandom` | Fair mazes, caves that always connect, shuffles of huge lists, evenly spread points, true loot odds, opponents that can't be out-guessed, fair sharing of loot, bird calls or thunder in natural bursts, cards of which any two match once, sliding puzzles that can always be solved, and frost |
+| `MathdotRandom` | Fair mazes, caves that always connect, shuffles of huge lists, evenly spread points, true loot odds, opponents that can't be out-guessed, fair sharing of loot, bird calls or thunder in natural bursts, cards of which any two match once, sliding puzzles that can always be solved, frost, and rare events among a million things |
 | `MathdotLootTable` | Draws from huge loot tables with exact odds, in the same time as from short ones |
 | `MathdotSchedule` | Regular updates for hundreds of enemies that never bunch up in one frame |
 | `MathdotSequence` | Random orders of rooms, waves or cards that always obey your rules |
@@ -94,6 +96,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotStateDiff` | Finds which of thousands of objects differ between two computers, with about 18 bytes for each difference |
 | `MathdotRepair` | Extra packets that can stand in for any others that get lost |
 | `MathdotExact` | `sin`, `cos`, `exp` and others that give the same bits on every computer, and sums whose order doesn't matter |
+| `MathdotText` | Finds the right name in spite of typos |
 | `MathdotStatistics` | Waiting lines, balance tests that stop early, few test runs that cover every pair of settings, how long to keep unused things loaded, and fair votes on the next map |
 | `MathdotSkill` | How good a player is, after a few games |
 | `MathdotSound` | The sound of struck bars and planks, from their size and material |
@@ -128,6 +131,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 - **Clear voices at another pitch are off by default**, so that existing games sound the same. Turn on `keep_phases` in the pitch shift effect.
 - **Less work for flat areas is off by default**, because it changes a few pixels slightly. Set `Rendering > VRS > Mode` to `Adaptive`. It only works in Forward+ with a graphics card that supports variable rate shading, and it helps most with heavy materials and high resolutions.
 - **Text searches that take too long now print an error**, and `sub()` returns the original text instead of nothing.
+- **`similarity()` gives lower numbers for texts in which the same two letters repeat.** If a game compares the result with a fixed limit, check that limit.
 - **Smooth surfaces that are made again look slightly different**, because `SurfaceTool.generate_normals()` weights triangles in another way.
 - **Even lines are a wrapping mode of their own**, `Word (Even)`, for labels, buttons and other finished text.
 - **Collision shapes can be made of other pieces**, because outlines are cut in fewer places. They cover the same area.
@@ -137,8 +141,8 @@ These tools are part of the engine. Any script can use them, and each has a page
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- The built-in tools have 70 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
-- Of the 84 tests added for the fixes, 58 fail without the fixes. All 84 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs, lightmaps, crossing glass and the shading of flat areas run on the graphics card, where they were compared with exact or more precise calculations instead.
+- The built-in tools have 72 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
+- Of the 87 tests added for the fixes, 60 fail without the fixes. All 87 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs, lightmaps, crossing glass and the shading of flat areas run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
 ## Building

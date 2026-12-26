@@ -286,7 +286,7 @@ The test shifts an artificial voice, and compares the loudness of all frequencie
 | 1.5 | 28% off | 1.4% off |
 | 2 | 10% off | 3.0% off |
 
-In a rough timing, one second of stereo sound took 23 to 43 ms, and 24 to 26 ms with the usual method. Real voices were not tested. Like the usual method, it also moves the resonances of a voice, so a voice that is much higher still sounds like a smaller person.
+In a rough timing, one second of stereo sound took 23 to 66 ms, and 24 to 41 ms with the usual method, on a computer with other work. Real voices were not tested. Like the usual method, it also moves the resonances of a voice, so a voice that is much higher still sounds like a smaller person.
 
 - Z. Průša, N. Holighaus. *Phase Vocoder Done Right.* 2022. [arXiv:2202.07382](https://arxiv.org/abs/2202.07382)
 
@@ -320,6 +320,20 @@ How much time this saves depends on the materials. In a rough timing on a comput
 
 - L. Yang, D. Zhdan, E. Kilgariff, E. B. Lum, Y. Zhang, M. Johnson, H. Rydgård. *Visually Lossless Content and Motion Adaptive Shading in Games.* Proceedings of the ACM on Computer Graphics and Interactive Techniques 2(1), 2019. [doi:10.1145/3320287](https://doi.org/10.1145/3320287)
 
+### 46. Name patterns that can't freeze a game
+
+Changed: `core/string/ustring.cpp`.
+
+`String.match()` and `matchn()` tried every length for every `*`, one inside of the other. With several stars, that took seconds, and long texts could run out of memory for the calls. `Node.find_child()` uses the same function. Now only the last star takes one more character when something doesn't fit, because another choice for an earlier star can't help. This is a well-known method. An open pull request of Godot, 101392 by Ivorforce, also uses a loop. The code here was written independently of it.
+
+The results are the same, which the tests check with 300,000 random patterns.
+
+### 47. Similarity between 0 and 1
+
+Changed: `core/string/ustring.cpp`.
+
+A plain bug fix. `String.similarity()` compares the pairs of neighboring characters in two texts, and counted the same pair of the second text more than once. So `"aaaa".similarity("aa")` was 1.5, and swapping the texts could change the result. Now each pair counts once, as in the Sørensen–Dice coefficient that the documentation names. Texts in which no pair repeats get the same number as before.
+
 ## Built-in tools
 
 ### Motion
@@ -345,6 +359,7 @@ How much time this saves depends on the materials. In a rough timing on a comput
 - `MathdotRandom`, best rolls: L. Devroye. *Non-Uniform Random Variate Generation.* Springer, 1986. [doi:10.1007/978-1-4613-8643-8](https://doi.org/10.1007/978-1-4613-8643-8)
 - `MathdotRandom`, contests: O. Tammelin. *Solving Large Imperfect Information Games Using CFR+.* 2014. [arXiv:1407.5042](https://arxiv.org/abs/1407.5042). The learning rule, for a single choice.
 - `MathdotRandom`, loot odds: plain school math.
+- `MathdotRandom`, rare events: textbook math, the geometric distribution.
 - `MathdotRandom`, sliding puzzles: R. M. Wilson. *Graph puzzles, homotopy, and the alternating group.* Journal of Combinatorial Theory, Series B 16(1), 86–96, 1974. [doi:10.1016/0095-8956(74)90098-7](https://doi.org/10.1016/0095-8956%2874%2990098-7)
 - `MathdotRandom`, frost: T. A. Witten, L. M. Sander. *Diffusion-Limited Aggregation, a Kinetic Critical Phenomenon.* Physical Review Letters 47(19), 1400–1403, 1981. [doi:10.1103/PhysRevLett.47.1400](https://doi.org/10.1103/PhysRevLett.47.1400). The jumps that keep the odds exact are described in Y. L. Loh. *Bias-free simulation of diffusion-limited aggregation on a square lattice.* 2014. [arXiv:1407.2586](https://arxiv.org/abs/1407.2586). Mathdot doesn't use a lattice.
 - `MathdotRandom`, bursts of events: A. G. Hawkes. *Spectra of some self-exciting and mutually exciting point processes.* Biometrika 58(1), 83–90, 1971. [doi:10.1093/biomet/58.1.83](https://doi.org/10.1093/biomet/58.1.83)
@@ -397,6 +412,7 @@ How much time this saves depends on the materials. In a rough timing on a comput
 - `MathdotStatistics`, balance tests: A. Wald. *Sequential Tests of Statistical Hypotheses.* Annals of Mathematical Statistics 16(2), 117–186, 1945. [doi:10.1214/aoms/1177731118](https://doi.org/10.1214/aoms/1177731118)
 - `MathdotStatistics`, pairs of settings: D. M. Cohen, S. R. Dalal, M. L. Fredman, G. C. Patton. *The AETG system: an approach to testing based on combinatorial design.* IEEE Transactions on Software Engineering 23(7), 437–444, 1997. [doi:10.1109/32.605761](https://doi.org/10.1109/32.605761)
 - `MathdotStatistics`, when to unload: A. R. Karlin, M. S. Manasse, L. A. McGeoch, S. Owicki. *Competitive randomized algorithms for nonuniform problems.* Algorithmica 11(6), 542–571, 1994. [doi:10.1007/BF01189993](https://doi.org/10.1007/BF01189993)
+- `MathdotText`: G. Myers. *A fast bit-vector algorithm for approximate string matching based on dynamic programming.* Journal of the ACM 46(3), 395–415, 1999. [doi:10.1145/316542.316550](https://doi.org/10.1145/316542.316550)
 - `MathdotStatistics`, votes: M. Schulze. *A new monotonic, clone-independent, reversal symmetric, and condorcet-consistent single-winner election method.* Social Choice and Welfare 36(2), 267–303, 2010. [doi:10.1007/s00355-010-0475-4](https://doi.org/10.1007/s00355-010-0475-4). A test uses a well-known example of this method with 45 voters.
 - `MathdotStatistics`, waiting lines: textbook math, from A. K. Erlang's work on telephone exchanges in 1917.
 - `MathdotSkill`: Bayes' rule on a list of possible levels. How to count an opponent whose level isn't sure is from M. E. Glickman. *Parameter Estimation in Large Dynamic Paired Comparison Experiments.* Journal of the Royal Statistical Society Series C 48(3), 377–394, 1999. [doi:10.1111/1467-9876.00159](https://doi.org/10.1111/1467-9876.00159)

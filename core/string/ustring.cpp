@@ -3522,17 +3522,37 @@ float String::similarity(const String &p_string) const {
 }
 
 static bool _wildcard_match(const char32_t *p_pattern, const char32_t *p_string, bool p_case_sensitive) {
-	switch (*p_pattern) {
-		case '\0':
-			return !*p_string;
-		case '*':
-			return _wildcard_match(p_pattern + 1, p_string, p_case_sensitive) || (*p_string && _wildcard_match(p_pattern, p_string + 1, p_case_sensitive));
-		case '?':
-			return *p_string && (*p_string != '.') && _wildcard_match(p_pattern + 1, p_string + 1, p_case_sensitive);
-		default:
-
-			return (p_case_sensitive ? (*p_string == *p_pattern) : (_find_upper(*p_string) == _find_upper(*p_pattern))) && _wildcard_match(p_pattern + 1, p_string + 1, p_case_sensitive);
+	const char32_t *star = nullptr; // What follows the last star.
+	const char32_t *star_string = nullptr; // Where the text goes on after what this star stands for.
+	while (*p_string) {
+		if (*p_pattern == '*') {
+			p_pattern++;
+			star = p_pattern;
+			star_string = p_string;
+			continue;
+		}
+		bool matches;
+		if (*p_pattern == '?') {
+			matches = *p_string != '.';
+		} else {
+			matches = *p_pattern && (p_case_sensitive ? (*p_string == *p_pattern) : (_find_upper(*p_string) == _find_upper(*p_pattern)));
+		}
+		if (matches) {
+			p_pattern++;
+			p_string++;
+		} else if (star) {
+			// Only the last star has to take one more character. If that doesn't help, another choice for an earlier one doesn't either.
+			star_string++;
+			p_string = star_string;
+			p_pattern = star;
+		} else {
+			return false;
+		}
 	}
+	while (*p_pattern == '*') {
+		p_pattern++;
+	}
+	return !*p_pattern;
 }
 
 bool String::match(const String &p_wildcard) const {
