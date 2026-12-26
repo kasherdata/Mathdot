@@ -30,6 +30,8 @@
 
 #include "triangulate.h"
 
+#include "core/math/rect2.h"
+
 real_t Triangulate::get_area(const Vector<Vector2> &p_contour) {
 	int n = p_contour.size();
 	const Vector2 *c = &p_contour[0];
@@ -72,7 +74,7 @@ bool Triangulate::is_inside_triangle(real_t p_ax, real_t p_ay, real_t p_bx, real
 	}
 }
 
-bool Triangulate::snip(const Vector<Vector2> &p_contour, int p_u, int p_v, int p_w, int p_n, const Vector<int> &p_values, bool p_relaxed) {
+bool Triangulate::snip(const Vector<Vector2> &p_contour, int p_u, int p_v, int p_w, int p_n, const Vector<int> &p_values, bool p_relaxed, real_t p_min_area) {
 	int p;
 	real_t Ax, Ay, Bx, By, Cx, Cy, Px, Py;
 	const Vector2 *contour = &p_contour[0];
@@ -91,7 +93,7 @@ bool Triangulate::snip(const Vector<Vector2> &p_contour, int p_u, int p_v, int p
 	// forming a last triangle with these aligned vertices, preventing the triangulation
 	// from completing.
 	// To avoid that we allow zero-area triangles if all else failed.
-	float threshold = p_relaxed ? -CMP_EPSILON : CMP_EPSILON;
+	real_t threshold = p_relaxed ? -p_min_area : p_min_area;
 
 	if (threshold > (((Bx - Ax) * (Cy - Ay)) - ((By - Ay) * (Cx - Ax)))) {
 		return false;
@@ -134,6 +136,13 @@ bool Triangulate::triangulate(const Vector<Vector2> &p_contour, Vector<int> &r_r
 		}
 	}
 
+	// Small polygons need a smaller limit, or triangles that matter count as flat.
+	Rect2 bounds(p_contour[0], Vector2());
+	for (int v = 1; v < n; v++) {
+		bounds.expand_to(p_contour[v]);
+	}
+	const real_t min_area = MIN((real_t)CMP_EPSILON, bounds.size.length_squared() * (real_t)1e-6);
+
 	bool relaxed = false;
 
 	int nv = n;
@@ -174,7 +183,7 @@ bool Triangulate::triangulate(const Vector<Vector2> &p_contour, Vector<int> &r_r
 			w = 0; /* next     */
 		}
 
-		if (snip(p_contour, u, v, w, nv, V, relaxed)) {
+		if (snip(p_contour, u, v, w, nv, V, relaxed, min_area)) {
 			int a, b, c, s, t;
 
 			/* true names of the vertices */
