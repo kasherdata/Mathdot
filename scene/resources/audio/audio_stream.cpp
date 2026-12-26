@@ -158,7 +158,164 @@ AudioStreamPlayback::~AudioStreamPlayback() {
 
 //////////////////////////////
 
+struct AudioStreamPlaybackResampled::CleanFilter {
+	static constexpr int STEPS = 256; // Between two zeros of the sinc function.
+	static constexpr double CUTOFF = 0.92; // Of the highest frequency that can be played.
+	float sinc[CLEAN_HISTORY / 2 * STEPS + 2];
+	float window[1024 + 2];
+	float both[CLEAN_POINTS / 2 * STEPS + 2]; // The product of the two, by the distance at the usual speed.
+	float phases[CLEAN_PHASES + 1][CLEAN_POINTS];
+
+	static float look_up(const float *p_table, float p_position) {
+		const int index = (int)p_position;
+		return p_table[index] + (p_table[index + 1] - p_table[index]) * (p_position - index);
+	}
+
+	// Four sums at once, so that the processor doesn't have to wait for each addition.
+	static AudioFrame weigh(const AudioFrame *p_frames, const float *p_weights, int p_count) {
+		float left[4] = {};
+		float right[4] = {};
+		int i = 0;
+		for (; i + 4 <= p_count; i += 4) {
+			for (int j = 0; j < 4; j++) {
+				left[j] += p_frames[i + j].left * p_weights[i + j];
+				right[j] += p_frames[i + j].right * p_weights[i + j];
+			}
+		}
+		for (; i < p_count; i++) {
+			left[0] += p_frames[i].left * p_weights[i];
+			right[0] += p_frames[i].right * p_weights[i];
+		}
+		return AudioFrame(left[0] + left[1] + left[2] + left[3], right[0] + right[1] + right[2] + right[3]);
+	}
+
+	static double bessel(double p_x) {
+		double sum = 1.0;
+		double term = 1.0;
+		for (int i = 1; i < 30; i++) {
+			term *= (p_x * 0.5 / i) * (p_x * 0.5 / i);
+			sum += term;
+		}
+		return sum;
+	}
+
+	CleanFilter() {
+		for (int i = 0; i < CLEAN_HISTORY / 2 * STEPS + 2; i++) {
+			const double x = Math::PI * i / STEPS;
+			sinc[i] = i == 0 ? 1.0 : Math::sin(x) / x;
+		}
+		for (int i = 0; i < 1024 + 2; i++) {
+			const double x = MIN(i / 1024.0, 1.0);
+			window[i] = i > 1024 ? 0.0 : bessel(7.0 * Math::sqrt(1.0 - x * x)) / bessel(7.0);
+		}
+		for (int i = 0; i < CLEAN_POINTS / 2 * STEPS + 2; i++) {
+			const double x = Math::PI * CUTOFF * i / STEPS;
+			const double edge = MIN(i / (double)(CLEAN_POINTS / 2 * STEPS), 1.0);
+			both[i] = i > CLEAN_POINTS / 2 * STEPS ? 0.0 : (i == 0 ? 1.0 : Math::sin(x) / x) * bessel(7.0 * Math::sqrt(1.0 - edge * edge)) / bessel(7.0);
+		}
+		for (int phase = 0; phase <= CLEAN_PHASES; phase++) {
+			double weights[CLEAN_POINTS];
+			double sum = 0.0;
+			for (int i = 0; i < CLEAN_POINTS; i++) {
+				const double distance = Math::abs(i - (CLEAN_POINTS / 2 - 1) - phase / (double)CLEAN_PHASES);
+				const double x = Math::PI * CUTOFF * distance;
+				const double edge = MIN(distance / (CLEAN_POINTS / 2), 1.0);
+				weights[i] = (x < 1e-9 ? 1.0 : Math::sin(x) / x) * bessel(7.0 * Math::sqrt(1.0 - edge * edge));
+				sum += weights[i];
+			}
+			for (int i = 0; i < CLEAN_POINTS; i++) {
+				phases[phase][i] = weights[i] / sum;
+			}
+		}
+	}
+};
+
+const AudioStreamPlaybackResampled::CleanFilter &AudioStreamPlaybackResampled::_get_clean_filter() {
+	static const CleanFilter filter;
+	return filter;
+}
+
+void AudioStreamPlaybackResampled::_fill_clean_buffer() {
+	const int mixed_frames = _mix_internal(clean_buffer.ptr() + CLEAN_HISTORY, INTERNAL_BUFFER_LEN);
+	if (clean_buffer_end != INT64_MAX) {
+		clean_buffer_end -= INTERNAL_BUFFER_LEN;
+	} else if (mixed_frames != INTERNAL_BUFFER_LEN) {
+		clean_buffer_end = CLEAN_HISTORY + mixed_frames; // The first frame of silence.
+	}
+}
+
+int AudioStreamPlaybackResampled::_mix_clean(AudioFrame *p_buffer, uint64_t p_increment, int p_frames) {
+	const CleanFilter &filter = _get_clean_filter();
+	const float speed = p_increment / float(FP_LEN);
+	const float width = MIN(CLEAN_POINTS / 2 * speed, CLEAN_HISTORY / 2 - 1.0f);
+	const float sinc_step = CleanFilter::CUTOFF / MAX(speed, 1.0f) * CleanFilter::STEPS;
+	const float window_step = 1024.0f / MAX(width, 1.0f);
+	const bool is_whole = CLEAN_POINTS / 2 * speed <= CLEAN_HISTORY / 2 - 1.0f; // Not cut off by the length of the history.
+	const float both_step = CleanFilter::STEPS / MAX(speed, 1.0f);
+	float weights[CLEAN_HISTORY];
+
+	int mixed_frames_total = -1;
+	for (int i = 0; i < p_frames; i++) {
+		const int64_t index = CLEAN_HISTORY / 2 + int64_t(mix_offset >> FP_BITS);
+		const float fraction = (mix_offset & FP_MASK) / float(FP_LEN);
+		const AudioFrame *frames = clean_buffer.ptr() + index;
+		if (index >= clean_buffer_end && mixed_frames_total == -1) {
+			mixed_frames_total = i;
+		}
+
+		AudioFrame sum(0, 0);
+		if (p_increment == FP_LEN && (mix_offset & FP_MASK) == 0) {
+			sum = frames[0]; // Nothing to resample.
+		} else if (p_increment <= FP_LEN) {
+			const float position = fraction * CLEAN_PHASES;
+			const int phase = (int)position;
+			const float blend = position - phase;
+			const float *a = filter.phases[phase];
+			const float *b = filter.phases[phase + 1];
+			for (int point = 0; point < CLEAN_POINTS; point++) {
+				weights[point] = a[point] + (b[point] - a[point]) * blend;
+			}
+			sum = CleanFilter::weigh(frames - (CLEAN_POINTS / 2 - 1), weights, CLEAN_POINTS);
+		} else {
+			// The faster the sound is played, the more points it takes to remove what is too high.
+			float total = 0.0f;
+			const int first = -(int)(width - fraction);
+			const int count = (int)(width + fraction) - first + 1;
+			for (int point = 0; point < count; point++) {
+				const float distance = Math::abs(first + point - fraction);
+				weights[point] = is_whole ? CleanFilter::look_up(filter.both, distance * both_step) : CleanFilter::look_up(filter.sinc, distance * sinc_step) * CleanFilter::look_up(filter.window, distance * window_step);
+				total += weights[point];
+			}
+			sum = CleanFilter::weigh(frames + first, weights, count) * (1.0f / total);
+		}
+		p_buffer[i] = sum;
+
+		mix_offset += p_increment;
+		while ((mix_offset >> FP_BITS) >= INTERNAL_BUFFER_LEN) {
+			for (int frame = 0; frame < CLEAN_HISTORY; frame++) {
+				clean_buffer[frame] = clean_buffer[frame + INTERNAL_BUFFER_LEN];
+			}
+			_fill_clean_buffer();
+			mix_offset -= (INTERNAL_BUFFER_LEN << FP_BITS);
+		}
+	}
+	return mixed_frames_total == -1 ? p_frames : mixed_frames_total;
+}
+
 void AudioStreamPlaybackResampled::begin_resample() {
+	if (GLOBAL_GET_CACHED(bool, "audio/general/clean_resampling")) {
+		clean_buffer.resize(CLEAN_HISTORY + INTERNAL_BUFFER_LEN);
+		for (AudioFrame &frame : clean_buffer) {
+			frame = AudioFrame(0, 0);
+		}
+		clean_buffer_end = INT64_MAX;
+		_get_clean_filter();
+		_fill_clean_buffer();
+		mix_offset = uint64_t(CLEAN_HISTORY / 2) << FP_BITS; // Start with the first frame.
+		return;
+	}
+	clean_buffer.clear();
+
 	//clear cubic interpolation history
 	internal_buffer[0] = AudioFrame(0.0, 0.0);
 	internal_buffer[1] = AudioFrame(0.0, 0.0);
@@ -192,6 +349,10 @@ int AudioStreamPlaybackResampled::mix(AudioFrame *p_buffer, float p_rate_scale, 
 	float playback_speed_scale = AudioServer::get_singleton()->get_playback_speed_scale();
 
 	uint64_t mix_increment = uint64_t(((get_stream_sampling_rate() * p_rate_scale * playback_speed_scale) / double(target_rate)) * double(FP_LEN));
+
+	if (!clean_buffer.is_empty()) {
+		return _mix_clean(p_buffer, mix_increment, p_frames);
+	}
 
 	int mixed_frames_total = -1;
 

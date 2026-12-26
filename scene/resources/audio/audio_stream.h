@@ -137,6 +137,21 @@ class AudioStreamPlaybackResampled : public AudioStreamPlayback {
 	unsigned int internal_buffer_end = -1;
 	uint64_t mix_offset = 0;
 
+	// Resampling with a wide filter that removes what is too high to be played at the new speed.
+	enum {
+		CLEAN_POINTS = 32, // As long as the sound isn't sped up.
+		CLEAN_HISTORY = 128, // Enough for four times the speed.
+		CLEAN_PHASES = 256,
+	};
+	struct CleanFilter;
+	static const CleanFilter &_get_clean_filter();
+
+	LocalVector<AudioFrame> clean_buffer; // Empty unless this is turned on.
+	int64_t clean_buffer_end = INT64_MAX;
+
+	void _fill_clean_buffer();
+	int _mix_clean(AudioFrame *p_buffer, uint64_t p_increment, int p_frames);
+
 protected:
 	void begin_resample();
 	// Returns the number of frames that were mixed.
