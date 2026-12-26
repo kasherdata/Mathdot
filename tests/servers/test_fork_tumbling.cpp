@@ -125,7 +125,7 @@ static Quaternion throw_box(PhysicsServer3D *p_server, double p_seconds, bool p_
 	return rotation;
 }
 
-TEST_CASE("[SceneTree][Fork][PhysicsServer3D] A thrown box tumbles and flips over") {
+TEST_CASE("[Fork][PhysicsServer3D] A thrown box tumbles and flips over") {
 	const String setting = "physics/3d/realistic_tumbling";
 	const Variant previous = ProjectSettings::get_singleton()->get_setting(setting);
 	double inertia[3];

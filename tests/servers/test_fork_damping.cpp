@@ -97,7 +97,7 @@ TEST_CASE("[SceneTree][Fork][PhysicsServer2D] Damping doesn't depend on the tick
 
 #if !defined(PHYSICS_3D_DISABLED) && defined(MODULE_JOLT_PHYSICS_ENABLED)
 
-TEST_CASE("[SceneTree][Fork][JoltPhysics] Damping doesn't depend on the tick rate") {
+TEST_CASE("[Fork][JoltPhysics] Damping doesn't depend on the tick rate") {
 	ForkJoltWorld::Server server;
 	for (int ticks : { 20, 60, 240 }) {
 		ForkJoltWorld::World world(server, "physics/3d/exact_damping", true);
