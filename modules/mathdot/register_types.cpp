@@ -31,10 +31,14 @@
 
 #include "register_types.h"
 
+#include "mathdot_exact.h"
 #include "mathdot_graphs.h"
+#include "mathdot_media.h"
 #include "mathdot_motion.h"
+#include "mathdot_network.h"
 #include "mathdot_random.h"
 #include "mathdot_shapes.h"
+#include "mathdot_statistics.h"
 #include "mathdot_terrain.h"
 
 #include "core/object/class_db.h"
@@ -59,6 +63,13 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(MathdotSurface);
 	GDREGISTER_ABSTRACT_CLASS(MathdotTerrain);
 	GDREGISTER_CLASS(MathdotWind);
+	GDREGISTER_ABSTRACT_CLASS(MathdotExact);
+	GDREGISTER_CLASS(MathdotStateCoder);
+	GDREGISTER_ABSTRACT_CLASS(MathdotRepair);
+	GDREGISTER_ABSTRACT_CLASS(MathdotStatistics);
+	GDREGISTER_CLASS(MathdotSkill);
+	GDREGISTER_ABSTRACT_CLASS(MathdotSound);
+	GDREGISTER_ABSTRACT_CLASS(MathdotTexture);
 }
 
 void uninitialize_mathdot_module(ModuleInitializationLevel p_level) {

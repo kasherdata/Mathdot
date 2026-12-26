@@ -10,7 +10,7 @@ Mathdot is a modified copy of Godot Engine 4.8-stable, commit `6b1d9928d`. The c
 
 - Godot Engine is Copyright (c) 2014-present Godot Engine contributors and Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur, under the MIT license in [LICENSE.txt](../LICENSE.txt).
 - The changes in Mathdot are offered under that same license. They were written by an AI, and how copyright applies to such code is unsettled. No claim is made here beyond those terms.
-- [COPYRIGHT.txt](../COPYRIGHT.txt) lists the third-party code and assets in Godot with their licenses. Mathdot adds no third-party library.
+- [COPYRIGHT.txt](../COPYRIGHT.txt) lists the third-party code and assets in Godot with their licenses. Mathdot adds no third-party library. The formulas in `modules/mathdot/mathdot_exact.cpp` are from fdlibm by Sun Microsystems, and its notice is listed there too.
 
 If you share a build or a game made with one, include the text of `LICENSE.txt`. Godot's documentation on [complying with licenses](https://docs.godotengine.org/en/4.8/about/complying_with_licenses.html) explains the third-party notices.
 

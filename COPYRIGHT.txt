@@ -123,6 +123,12 @@ Copyright: 2020, Manuel Prandini
  2007-2014, Juan Linietsky, Ariel Manzur
 License: Expat
 
+Files: modules/mathdot/mathdot_exact.cpp
+Comment: fdlibm, parts of it
+Copyright: 1993, Sun Microsystems, Inc.
+ 2014-present, Godot Engine contributors
+License: Expat and SunPro
+
 Files: platform/android/java/editor/src/main/java/com/android/*
 Comment: The Android Open Source Project
 Copyright: 2016-2020, The Android Open Source Project
@@ -2275,6 +2281,12 @@ License: OFL-1.1
  INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
  DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
  FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE.
+
+License: SunPro
+ Developed at SunPro, a Sun Microsystems, Inc. business.
+ Permission to use, copy, modify, and distribute this
+ software is freely granted, provided that this notice
+ is preserved.
 
 License: Unicode
  UNICODE LICENSE V3

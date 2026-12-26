@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotTexture" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
+	<brief_description>
+		Covers large floors and walls with one texture, without visible repeats.
+	</brief_description>
+	<description>
+		Mixing random pieces of a texture hides that it repeats, but usually makes it gray and blurry. This method changes the texture first, so that its contrast stays the same. It is good for grass, rock, sand and rust, but not for bricks and other regular patterns.
+		[codeblock]
+		var parts = MathdotTexture.prepare(image)
+		material.set_shader_parameter("even_texture", ImageTexture.create_from_image(parts.texture))
+		material.set_shader_parameter("even_table", ImageTexture.create_from_image(parts.table))
+		[/codeblock]
+	</description>
+	<tutorials>
+		<link title="Heitz and Neyret: High-Performance By-Example Noise using a Histogram-Preserving Blending Operator">https://doi.org/10.1145/3233304</link>
+	</tutorials>
+	<methods>
+		<method name="get_shader_code" qualifiers="static">
+			<return type="String" />
+			<description>
+				Returns the function for the shader, with an example at its top. Save it as a [code].gdshaderinc[/code] file, and include it in your shader. It reads the texture three times.
+			</description>
+		</method>
+		<method name="prepare" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="image" type="Image" />
+			<param index="1" name="color" type="bool" default="true" />
+			<description>
+				Prepares an image that can be repeated. Returns a dictionary with a [code]texture[/code] and a small [code]table[/code] that leads back to the original colors. If the image doesn't hold colors, but numbers such as roughness, pass [code]false[/code] for [param color].
+			</description>
+		</method>
+	</methods>
+</class>

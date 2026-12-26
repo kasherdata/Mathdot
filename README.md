@@ -60,6 +60,13 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotWind` | Wind that goes around buildings |
 | `MathdotShapes` | Hanging cables, a check for ropes that slip through each other, dice that land on a chosen number, tiles that never repeat, square tiles around a ring, and fewer tiles to draw |
 | `MathdotSurface` | Walking distances and directions over any mesh, such as a planet or a cave ceiling |
+| `MathdotStateCoder` | Sends where things are in about 2 bytes per character instead of 36 |
+| `MathdotRepair` | Extra packets that can stand in for any others that get lost |
+| `MathdotExact` | `sin`, `cos`, `exp` and others that give the same bits on every computer, and sums whose order doesn't matter |
+| `MathdotStatistics` | Waiting lines, balance tests that stop early, and few test runs that cover every pair of settings |
+| `MathdotSkill` | How good a player is, after a few games |
+| `MathdotSound` | The sound of struck bars and planks, from their size and material |
+| `MathdotTexture` | Large floors from one texture, without visible repeats and without getting gray |
 
 [SOURCES.md](mathdot/SOURCES.md#built-in-tools) lists where the math comes from.
 
@@ -81,7 +88,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- The built-in tools have 41 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
+- The built-in tools have 51 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
 - Of the 45 tests added here, 31 fail without the fixes, at least one for every fix. All 45 pass here.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
