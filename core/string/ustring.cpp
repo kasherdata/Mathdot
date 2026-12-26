@@ -44,6 +44,7 @@ STATIC_ASSERT_INCOMPLETE_TYPE(class, Object);
 #include "core/string/string_name.h"
 #include "core/string/translation_server.h"
 #include "core/string/ucaps.h"
+#include "core/templates/local_vector.h"
 #include "core/variant/variant.h"
 #include "core/version_generated.gen.h"
 
@@ -3506,15 +3507,28 @@ float String::similarity(const String &p_string) const {
 
 	const int sum = src_size + tgt_size;
 	int inter = 0;
-	for (int i = 0; i < src_size; i++) {
-		const char32_t i0 = get(i);
-		const char32_t i1 = get(i + 1);
-
-		for (int j = 0; j < tgt_size; j++) {
-			if (i0 == p_string.get(j) && i1 == p_string.get(j + 1)) {
-				inter++;
-				break;
-			}
+	// Each pair of characters counts only once. Sorting both lists makes it easy to find the ones that they share.
+	auto get_pairs = [](const String &p_text, int p_size) {
+		LocalVector<uint64_t> pairs;
+		pairs.resize(p_size);
+		const char32_t *text = p_text.get_data();
+		for (int i = 0; i < p_size; i++) {
+			pairs[i] = ((uint64_t)text[i] << 32) | text[i + 1];
+		}
+		pairs.sort();
+		return pairs;
+	};
+	const LocalVector<uint64_t> src_pairs = get_pairs(*this, src_size);
+	const LocalVector<uint64_t> tgt_pairs = get_pairs(p_string, tgt_size);
+	for (int i = 0, j = 0; i < src_size && j < tgt_size;) {
+		if (src_pairs[i] == tgt_pairs[j]) {
+			inter++;
+			i++;
+			j++;
+		} else if (src_pairs[i] < tgt_pairs[j]) {
+			i++;
+		} else {
+			j++;
 		}
 	}
 
