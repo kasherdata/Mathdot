@@ -32,6 +32,7 @@
 #include "register_types.h"
 
 #include "mathdot_motion.h"
+#include "mathdot_random.h"
 
 #include "core/object/class_db.h"
 
@@ -46,6 +47,9 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(MathdotGait);
 	GDREGISTER_CLASS(MathdotSpin);
 	GDREGISTER_ABSTRACT_CLASS(MathdotMotion);
+	GDREGISTER_ABSTRACT_CLASS(MathdotRandom);
+	GDREGISTER_CLASS(MathdotSequence);
+	GDREGISTER_CLASS(MathdotTiles);
 }
 
 void uninitialize_mathdot_module(ModuleInitializationLevel p_level) {

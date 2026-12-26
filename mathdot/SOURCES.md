@@ -118,3 +118,15 @@ Bones that are only turned, moved or resized evenly look the same as before.
 - `MathdotMotion`, drives: L. E. Dubins. *On Curves of Minimal Length with a Constraint on Average Curvature, and with Prescribed Initial and Terminal Positions and Tangents.* American Journal of Mathematics 79(3), 497–516, 1957. [doi:10.2307/2372560](https://doi.org/10.2307/2372560)
 - `MathdotMotion`, balance: R. E. Kalman. *Contributions to the theory of optimal control.* Boletín de la Sociedad Matemática Mexicana 5, 102–119, 1960. The best reaction comes from repeating the Riccati equation until it stops changing.
 - `MathdotMotion`, aiming: a polynomial of degree four, solved by finding its extremes first. Plain school math.
+
+### Chance
+
+- `MathdotRandom`, mazes and spanning trees: D. B. Wilson. *Generating random spanning trees more quickly than the cover time.* STOC 1996, 296–303. [doi:10.1145/237814.237880](https://doi.org/10.1145/237814.237880)
+- `MathdotRandom`, caves: M. E. J. Newman, R. M. Ziff. *Efficient Monte Carlo algorithm and high-precision results for percolation.* 2000. [arXiv:cond-mat/0005264](https://arxiv.org/abs/cond-mat/0005264). Opening one cell at a time and keeping track of what is joined.
+- `MathdotRandom`, shuffles: J. Black, P. Rogaway. *Ciphers with Arbitrary Finite Domains.* CT-RSA 2002, 114–130. [doi:10.1007/3-540-45760-7_9](https://doi.org/10.1007/3-540-45760-7_9). Scrambling again until the number is in range. The cipher itself is this fork's own simple one, and isn't meant to be secure.
+- `MathdotRandom`, even points: M. Roberts. *The Unreasonable Effectiveness of Quasirandom Sequences.* 2018. [extremelearning.com.au](https://extremelearning.com.au/unreasonable-effectiveness-of-quasirandom-sequences/)
+- `MathdotRandom`, best rolls: L. Devroye. *Non-Uniform Random Variate Generation.* Springer, 1986. [doi:10.1007/978-1-4613-8643-8](https://doi.org/10.1007/978-1-4613-8643-8)
+- `MathdotRandom`, contests: O. Tammelin. *Solving Large Imperfect Information Games Using CFR+.* 2014. [arXiv:1407.5042](https://arxiv.org/abs/1407.5042). The learning rule, for a single choice.
+- `MathdotRandom`, loot odds: plain school math.
+- `MathdotSequence`: A. Denise and others. *Uniform Random Sampling of Traces in Very Large Models.* 2006. [arXiv:cs/0606086](https://arxiv.org/abs/cs/0606086)
+- `MathdotTiles`: I. Karth, A. M. Smith. *WaveFunctionCollapse is constraint solving in the wild.* FDG 2017. [doi:10.1145/3102071.3110566](https://doi.org/10.1145/3102071.3110566). Taking back wrong choices is a standard method for such problems.
