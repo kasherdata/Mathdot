@@ -154,3 +154,7 @@ Medians of five runs on one Windows computer. The drawing test had everything in
 - Drawing was only tested with one graphics card. Order-independent transparency and adaptive shading only work in Forward+.
 - Clear voices at another pitch were tested with made-up voices, not with recordings.
 - Each entry in `SOURCES.md` lists its own limits.
+
+## Round 16 review
+
+The prior numbered brief bodies 1–129 are unchanged. This separate review considers 130–132. 132 implements a closed indexed mesh grooming tool; native build and API verification are pending until documented in [the review](checks/groom-directions/README.md). 130 needs recorded frame-dependency traces, and 131 needs real varied-sun multi-color level bake evidence; neither is silently integrated into the profiler or renderer. No other review branch is merged here.

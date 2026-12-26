@@ -428,3 +428,7 @@ A plain bug fix. `String.similarity()` compares the pairs of neighboring charact
 - `MathdotSkill`: Bayes' rule on a list of possible levels. How to count an opponent whose level isn't sure is from M. E. Glickman. *Parameter Estimation in Large Dynamic Paired Comparison Experiments.* Journal of the Royal Statistical Society Series C 48(3), 377–394, 1999. [doi:10.1111/1467-9876.00159](https://doi.org/10.1111/1467-9876.00159)
 - `MathdotSound`: textbook math, the beam equation of Euler and Bernoulli.
 - `MathdotTexture`: E. Heitz, F. Neyret. *High-Performance By-Example Noise using a Histogram-Preserving Blending Operator.* Proceedings of the ACM on Computer Graphics and Interactive Techniques 1(2), 2018. [doi:10.1145/3233304](https://doi.org/10.1145/3233304)
+
+### MathdotGroom direction fields (brief 132, review)
+
+Felix Knöppel, Keenan Crane, Ulrich Pinkall and Peter Schröder. *Globally Optimal Direction Fields.* ACM Transactions on Graphics 32(4), 2013, [doi:10.1145/2461912.2462005](https://doi.org/10.1145/2461912.2462005), [authors' project and paper](https://www.cs.cmu.edu/~kmcrane/Projects/GloballyOptimalDirectionFields/). This independent implementation uses the angle-scaled vertex connection, positive-clamped cotangent weights, hard stroke constraints and a matrix-free PCG solve. The normalized output is not asserted to minimize nonlinear unit-vector energy. See [grooming regression](checks/groom-directions/README.md).

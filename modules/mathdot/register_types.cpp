@@ -33,6 +33,7 @@
 
 #include "mathdot_exact.h"
 #include "mathdot_graphs.h"
+#include "mathdot_groom.h"
 #include "mathdot_media.h"
 #include "mathdot_motion.h"
 #include "mathdot_network.h"
@@ -62,6 +63,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(MathdotTiles);
 	GDREGISTER_ABSTRACT_CLASS(MathdotShapes);
 	GDREGISTER_CLASS(MathdotSurface);
+	GDREGISTER_ABSTRACT_CLASS(MathdotGroom);
 	GDREGISTER_ABSTRACT_CLASS(MathdotTerrain);
 	GDREGISTER_CLASS(MathdotWind);
 	GDREGISTER_CLASS(MathdotWater);

@@ -92,6 +92,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotWater` | Floods, broken dams and waves on a map of heights, and lakes that stay still |
 | `MathdotShapes` | Hanging cables, a check for ropes that slip through each other, dice that land on a chosen number, tiles that never repeat, square tiles around a ring, fewer tiles to draw, and smaller texture sheets |
 | `MathdotSurface` | Walking distances and directions over any mesh, such as a planet or a cave ceiling |
+| `MathdotGroom` | Extends sparse grooming strokes over a clean closed mesh as tangent directions (review candidate) |
 | `MathdotStateCoder` | Sends where things are in about 2 bytes per character instead of 36 |
 | `MathdotStateDiff` | Finds which of thousands of objects differ between two computers, with about 18 bytes for each difference |
 | `MathdotRepair` | Extra packets that can stand in for any others that get lost |
