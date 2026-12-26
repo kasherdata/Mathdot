@@ -195,6 +195,28 @@ The limit on the height of the tree, and the quick way for boxes that move, are 
 - D. E. Knuth. *The Art of Computer Programming, Volume 3: Sorting and Searching*, second edition, section 5.2.5. Addison-Wesley, 1998. Sorting whole numbers digit by digit, without comparing them.
 - U. Assarsson, T. Möller. *Optimized View Frustum Culling Algorithms for Bounding Boxes.* Journal of Graphics Tools 5(1), 9–22, 2000. [doi:10.1080/10867651.2000.10487517](https://doi.org/10.1080/10867651.2000.10487517). Background for testing only the nearest corner of a box, which Godot already does. Here, four planes are tested at once on Intel and AMD processors.
 
+### 36. Cleaner pitched sounds
+
+Changed: `scene/resources/audio/audio_stream.cpp`. Setting: `audio/general/clean_resampling`, off by default.
+
+A sound that is played faster has frequencies that are too high to be played. The usual cubic interpolation doesn't remove them, so they come back as false tones, which are as loud as the real ones at double speed. The setting uses a windowed sinc filter that gets wider the faster a sound is played. In the tests, the false tones are 80 dB quieter than the sound, or more. In rough timings, each sound takes 90 to 410 ns per frame instead of 7 to 25 ns, which is about 0.4 to 2% of one processor core for each sound that is resampled.
+
+- J. Smith and P. Gossett, "A flexible sampling-rate conversion method", ICASSP 1984. [doi:10.1109/ICASSP.1984.1172555](https://doi.org/10.1109/ICASSP.1984.1172555)
+
+### 37. Limbs that keep their thickness where they twist
+
+Changed: `skeleton.glsl` for all three renderers, `scene/3d/skeleton_3d.cpp`. Property: `Skeleton3D.keep_volume`, off by default.
+
+A point between two bones is moved by the average of their matrices, but the average of two rotations is not a rotation, so twisted limbs get thinner. Halfway between two bones, a cylinder keeps 92% of its width at 45°, 71% at 90°, 38% at 135° and nothing at 180°. With the option it keeps 100% at each of these, measured in pictures from all three renderers, with four and with eight bones per point. Bones are split into a rigid motion, which is blended as a dual quaternion, and scale, which is blended as before. As the paper says, limbs bulge a little on the outside of strong bends.
+
+- L. Kavan, S. Collins, J. Žára and C. O'Sullivan, "Geometric skinning with approximate dual quaternion blending", ACM Transactions on Graphics 27(4), 2008. [doi:10.1145/1409625.1409627](https://doi.org/10.1145/1409625.1409627)
+
+### 38. Meshes with eight bones per point
+
+Changed: `scene/resources/surface_tool.cpp`. A plain bug fix, with no paper behind it.
+
+`SurfaceTool.set_skin_weight_count()` has to be called before `begin()`, but `begin()` set the count back to four, so meshes with eight bones per point couldn't be made with it.
+
 ## Built-in tools
 
 ### Motion
