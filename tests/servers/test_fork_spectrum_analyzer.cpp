@@ -117,4 +117,20 @@ TEST_CASE("[Fork][Audio] The analyzer is silent before and after a sound, and do
 	CHECK(analyzer->get_magnitude_for_frequency_range(0.0, 20000.0) == Vector2());
 }
 
+TEST_CASE("[Fork][Audio] The analyzer keeps the left and the right channel apart") {
+	const Ref<AudioEffectSpectrumAnalyzerInstance> analyzer = make_analyzer();
+	const float mix_rate = AudioServer::get_singleton()->get_mix_rate();
+	LocalVector<AudioFrame> frames = make_silence(FFT_SIZE * 8);
+	for (uint32_t i = 0; i < frames.size(); i++) {
+		frames[i] = AudioFrame(std::sin(i * Math::TAU * 1000.0 / mix_rate), 0.5 * std::sin(i * Math::TAU * 5000.0 / mix_rate + 1.0));
+	}
+	play(analyzer, frames);
+	const Vector2 low = analyzer->get_magnitude_for_frequency_range(900, 1100);
+	const Vector2 high = analyzer->get_magnitude_for_frequency_range(4900, 5100);
+	CHECK(low.x > 0.4);
+	CHECK(low.y < 0.0001);
+	CHECK(high.x < 0.0001);
+	CHECK(high.y == doctest::Approx(low.x * 0.5).epsilon(0.1));
+}
+
 } // namespace TestForkSpectrumAnalyzer

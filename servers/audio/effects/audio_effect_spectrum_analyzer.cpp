@@ -128,24 +128,25 @@ void AudioEffectSpectrumAnalyzerInstance::process(const AudioFrame *p_src_frames
 			for (int i = 0; i < fft_size * 2; i++) { //left and right buffers
 				float window = -0.5 * Math::cos(window_step * (double)i) + 0.5;
 				fftw[i * 2] = window * recent_frames[i].left;
-				fftw[i * 2 + 1] = 0;
-				fftw[(i + fft_size * 2) * 2] = window * recent_frames[i].right;
-				fftw[(i + fft_size * 2) * 2 + 1] = 0;
+				fftw[i * 2 + 1] = window * recent_frames[i].right;
 			}
 			for (int i = 0; i < fft_size; i++) {
 				recent_frames[i] = recent_frames[i + fft_size];
 			}
 
+			// Both channels fit into a single transform, one as the real and one as the imaginary part.
 			smbFft(fftw, fft_size * 2, -1);
-			smbFft(fftw + fft_size * 4, fft_size * 2, -1);
 			int next = (fft_pos + 1) % fft_count;
 
 			AudioFrame *hw = (AudioFrame *)fft_history[next].ptr(); //do not use write, avoid cow
 
 			for (int i = 0; i < fft_size; i++) {
 				//abs(vec)/fft_size normalizes each frequency
-				hw[i].left = Vector2(fftw[i * 2], fftw[i * 2 + 1]).length() / float(fft_size);
-				hw[i].right = Vector2(fftw[fft_size * 4 + i * 2], fftw[fft_size * 4 + i * 2 + 1]).length() / float(fft_size);
+				const int mirrored = (fft_size * 2 - i) % (fft_size * 2);
+				const Vector2 a(fftw[i * 2], fftw[i * 2 + 1]);
+				const Vector2 b(fftw[mirrored * 2], -fftw[mirrored * 2 + 1]);
+				hw[i].left = (a + b).length() * 0.5f / float(fft_size);
+				hw[i].right = (a - b).length() * 0.5f / float(fft_size);
 			}
 
 			fft_pos = next; //swap
@@ -206,7 +207,7 @@ Ref<AudioEffectInstance> AudioEffectSpectrumAnalyzer::instantiate() {
 	ins->fft_count = (buffer_length / (float(ins->fft_size) / ins->mix_rate)) + 1;
 	ins->fft_pos = 0;
 	ins->fft_history.resize(ins->fft_count);
-	ins->temporal_fft.resize(ins->fft_size * 8); //x2 stereo, x2 amount of samples for freqs, x2 for input
+	ins->temporal_fft.resize(ins->fft_size * 4); //x2 amount of samples for freqs, x2 for real and imaginary
 	ins->recent_frames.resize(ins->fft_size * 2);
 	for (AudioFrame &frame : ins->recent_frames) {
 		frame = AudioFrame(0, 0);
