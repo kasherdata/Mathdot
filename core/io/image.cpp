@@ -2272,7 +2272,60 @@ void Image::_scale_mipmap_alpha_bias(uint8_t *p_dst, uint32_t p_width, uint32_t 
 	}
 }
 
-Error Image::generate_mipmaps(bool p_renormalize, bool p_preserve_alpha_test_coverage, float p_alpha_test_threshold) {
+// Averages the light of an 8-bit sRGB image, instead of its encoded values, into the next mipmap.
+// Reads p_src for the first mipmap and r_linear, the unrounded previous mipmap, for the others.
+// Colors are weighted by alpha, so that the color of transparent pixels doesn't bleed.
+static void _generate_linear_light_mipmap(const uint8_t *p_src, LocalVector<float, size_t> &r_linear, uint8_t *p_dst, uint32_t p_width, uint32_t p_height, int p_channels, bool p_has_alpha) {
+	const uint32_t dst_w = MAX(p_width >> 1, 1u);
+	const uint32_t dst_h = MAX(p_height >> 1, 1u);
+	const size_t right_step = p_width == 1 ? 0 : p_channels;
+	const size_t down_step = p_height == 1 ? 0 : (size_t)p_width * p_channels;
+	const int color_channels = p_has_alpha ? p_channels - 1 : p_channels;
+
+	float to_linear[256];
+	for (int i = 0; i < 256; i++) {
+		to_linear[i] = Color(i / 255.0f, 0, 0).srgb_to_linear().r;
+	}
+
+	LocalVector<float, size_t> result;
+	result.resize((size_t)dst_w * dst_h * p_channels);
+	const float *linear = r_linear.ptr();
+
+	for (uint32_t y = 0; y < dst_h; y++) {
+		for (uint32_t x = 0; x < dst_w; x++) {
+			const size_t corner = y * 2 * down_step + x * 2 * right_step;
+			const size_t offsets[4] = { corner, corner + right_step, corner + down_step, corner + right_step + down_step };
+			const size_t dst_offset = ((size_t)y * dst_w + x) * p_channels;
+
+			float weights[4] = { 0.25f, 0.25f, 0.25f, 0.25f };
+			if (p_has_alpha) {
+				float alpha[4];
+				float alpha_sum = 0.0f;
+				for (int i = 0; i < 4; i++) {
+					alpha[i] = p_src ? p_src[offsets[i] + color_channels] / 255.0f : linear[offsets[i] + color_channels];
+					alpha_sum += alpha[i];
+				}
+				for (int i = 0; i < 4 && alpha_sum > 0.0f; i++) {
+					weights[i] = alpha[i] / alpha_sum;
+				}
+				result[dst_offset + color_channels] = alpha_sum * 0.25f;
+				p_dst[dst_offset + color_channels] = (uint8_t)CLAMP(alpha_sum * 0.25f * 255.0f + 0.5f, 0.0f, 255.0f);
+			}
+			for (int c = 0; c < color_channels; c++) {
+				float light = 0.0f;
+				for (int i = 0; i < 4; i++) {
+					light += weights[i] * (p_src ? to_linear[p_src[offsets[i] + c]] : linear[offsets[i] + c]);
+				}
+				result[dst_offset + c] = light;
+				p_dst[dst_offset + c] = (uint8_t)CLAMP(Color(light, 0, 0).linear_to_srgb().r * 255.0f + 0.5f, 0.0f, 255.0f);
+			}
+		}
+	}
+
+	r_linear = std::move(result);
+}
+
+Error Image::generate_mipmaps(bool p_renormalize, bool p_preserve_alpha_test_coverage, float p_alpha_test_threshold, bool p_linear_light) {
 	ERR_FAIL_COND_V_MSG(is_compressed(), ERR_UNAVAILABLE, "Cannot generate mipmaps from compressed image formats.");
 	ERR_FAIL_COND_V_MSG(width == 0 || height == 0, ERR_UNCONFIGURED, "Cannot generate mipmaps with width or height equal to 0.");
 
@@ -2291,12 +2344,20 @@ Error Image::generate_mipmaps(bool p_renormalize, bool p_preserve_alpha_test_cov
 		desired_atc = _alpha_test_coverage(wp, width, height, p_alpha_test_threshold, 1.0);
 	}
 
+	// Floating-point formats store light already.
+	const bool linear_light = p_linear_light && !p_renormalize && (format == FORMAT_L8 || format == FORMAT_LA8 || format == FORMAT_RGB8 || format == FORMAT_RGBA8);
+	LocalVector<float, size_t> linear;
+
 	for (int i = 1; i <= gen_mipmap_count; i++) {
 		int64_t ofs;
 		int w, h;
 		_get_mipmap_offset_and_size(i, ofs, w, h);
 
-		_generate_mipmap_from_format(format, wp + prev_ofs, wp + ofs, prev_w, prev_h, p_renormalize);
+		if (linear_light) {
+			_generate_linear_light_mipmap(i == 1 ? wp : nullptr, linear, wp + ofs, prev_w, prev_h, get_format_pixel_size(format), format == FORMAT_LA8 || format == FORMAT_RGBA8);
+		} else {
+			_generate_mipmap_from_format(format, wp + prev_ofs, wp + ofs, prev_w, prev_h, p_renormalize);
+		}
 
 		if (p_preserve_alpha_test_coverage) {
 			_scale_alpha_to_coverage(wp + ofs, w, h, desired_atc, p_alpha_test_threshold);
@@ -3998,7 +4059,7 @@ void Image::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("crop", "width", "height"), &Image::crop);
 	ClassDB::bind_method(D_METHOD("flip_x"), &Image::flip_x);
 	ClassDB::bind_method(D_METHOD("flip_y"), &Image::flip_y);
-	ClassDB::bind_method(D_METHOD("generate_mipmaps", "renormalize", "preserve_alpha_test_coverage", "alpha_test_threshold"), &Image::generate_mipmaps, DEFVAL(false), DEFVAL(false), DEFVAL(0.5f));
+	ClassDB::bind_method(D_METHOD("generate_mipmaps", "renormalize", "preserve_alpha_test_coverage", "alpha_test_threshold", "linear_light"), &Image::generate_mipmaps, DEFVAL(false), DEFVAL(false), DEFVAL(0.5f), DEFVAL(false));
 	ClassDB::bind_method(D_METHOD("clear_mipmaps"), &Image::clear_mipmaps);
 
 #ifndef DISABLE_DEPRECATED

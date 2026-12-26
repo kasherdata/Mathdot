@@ -286,6 +286,7 @@ protected:
 	Vector<uint8_t> _save_exr_to_buffer_bind_compat_117800(bool p_grayscale = false) const;
 	Error _save_exr_bind_compat_117800(const String &p_path, bool p_grayscale = false) const;
 	Error _generate_mipmaps_bind_compat_104289(bool p_renormalize);
+	Error _generate_mipmaps_bind_compat_linear_light(bool p_renormalize, bool p_preserve_alpha_test_coverage, float p_alpha_test_threshold);
 
 	static void _bind_compatibility_methods();
 #endif
@@ -374,7 +375,7 @@ public:
 	void flip_y();
 
 	// Generate a mipmap chain of an image (creates an image 1/4 the size, with averaging of 4->1).
-	Error generate_mipmaps(bool p_renormalize = false, bool p_preserve_alpha_test_coverage = false, float p_alpha_test_threshold = 0.5);
+	Error generate_mipmaps(bool p_renormalize = false, bool p_preserve_alpha_test_coverage = false, float p_alpha_test_threshold = 0.5, bool p_linear_light = false);
 
 	Error generate_mipmap_roughness(RoughnessChannel p_roughness_channel, const Ref<Image> &p_normal_map);
 

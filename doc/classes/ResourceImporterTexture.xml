@@ -84,6 +84,9 @@
 		<member name="mipmaps/limit" type="int" setter="" getter="" default="-1">
 			Unimplemented. This currently has no effect when changed.
 		</member>
+		<member name="mipmaps/linear_light" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], mipmaps average the light of the texture's colors instead of their stored sRGB values. This keeps detailed color textures from getting darker in the distance. Only enable this for color textures, not for roughness, masks or other data. It has no effect on normal maps.
+		</member>
 		<member name="mipmaps/preserve_alpha_test_coverage" type="bool" setter="" getter="" default="false">
 			If [code]true[/code], automatically adjusts alpha values to maintain consistent coverage when alpha testing is used. This is especially useful for hair, foliage, or other alpha-tested materials, as it prevents fading or popping artifacts across mipmap levels (LODs). This option is intended for color textures and clamps the alpha channel in the 0.0 - 1.0 range.
 		</member>
