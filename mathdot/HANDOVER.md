@@ -17,7 +17,7 @@ mathdot\test.ps1 -Filter '*Mathdot*'
 mathdot\test.ps1
 ```
 
-The last line runs everything, in parallel parts. On 26 December, all 1,606 tests passed: 1,447 of Godot's own, 87 for the fixes and 72 for the tools. Only documentation has changed since. A first build takes 20 to 30 minutes.
+The last line runs everything, in parallel parts. Before integration, on 26 December, all 1,606 tests on the base branch passed: 1,447 of Godot's own, 87 for the fixes and 72 for the tools. This is the base-branch result, not an integration result. A first build takes 20 to 30 minutes.
 
 On Linux (tried on Ubuntu with GCC, about 29 minutes on 4 cores):
 
@@ -88,7 +88,7 @@ This list was put together from the titles of the briefs and the documentation, 
 - 96: base fixes the silent failure only. This review adds the optional `MathdotRegex` finite-state existence search; it does not replace RegEx, capture groups or reproduce all PCRE syntax. See [the regression and scope](checks/regex-linear/README.md).
 - Smaller ideas: a reverb network, a more even `randi_range` (would break saved seeds), the CoACD library (code of others), and another random order for lightmap rays.
 
-## Independently reviewed work (not merged into this branch)
+## Independent reviews incorporated in this integration branch
 
 - **119, true edge colors for metals:** `review/metal-fresnel` (07ca62f) implements opt-in F82 across the three renderer paths. Native build and offline shader linking and standalone EGL helper readbacks passed; actual graphical engine/device parity and performance are still release gates.
 - **113, sparse clue search:** `review/sparse-clue-search` (18bd4107) implements MathdotScentTracker with native and scripting regressions.
@@ -161,4 +161,13 @@ Medians of five runs on one Windows computer. The drawing test had everything in
 
 ## Integration review
 
-Combined the review heads for matchup-hodge, linear-regex, sparse-clue-search, metal-fresnel, groom-directions and workload-benchmarks. Only README, HANDOVER, SOURCES and module class registration overlapped; all other source and tests are preserved byte-for-byte. Build and game validation pending. Briefs 130 and 131 require actual workload and lighting evidence; not integrated.
+Combined the review heads for matchup-hodge, linear-regex, sparse-clue-search, metal-fresnel, groom-directions and workload-benchmarks. Only README, HANDOVER, SOURCES and module class registration overlapped; all other source and tests are preserved byte-for-byte. The combined source tree at commit `997639b7` built on Linux x86_64 in 17m20s:
+```
+python3 -m SCons platform=linuxbsd target=editor tests=yes optimize=none debug_symbols=no accesskit=no x11=no wayland=no vulkan=yes opengl3=yes -j4
+bin/godot.linuxbsd.editor.x86_64 --headless --test --test-case-exclude='*UDSServer*'
+```
+All 1,618 selected test cases and 1,627,472 assertions passed, zero failures (six Unix-domain socket cases unavailable on this host, three default skips). All five public scripting entry-point checks passed (matchups, regex, scent tracker, material API and grooming); standalone EGL helper checked 10,240 floating-point pixels with maximum absolute reference discrepancy below 3e-7. Vulkan and OpenGL3 code compiled; the headless engine used a dummy renderer, not a graphical device. The F82 native graphical fixture and device/performance parity remain release gates. No hardware or graphical quality claim.
+
+Briefs 130 and 131 were exercised on a private game workload, not synthetic-only proposals, and remain deferred rather than integrated. Brief 130's actual serial main-thread phase trace predicted its held-out idle period within 0.09%, but the separate controlled +1ms trial failed to isolate the injected delay (35.17% period prediction error); scene/host variation, no real device and no GPU dependency trace make a scheduling change unjustified. Brief 131's 64-sample CPU path-traced indirect-light experiment on captured runtime static geometry achieved 32.85% held-out relative RGB RMSE with rank-8 SVD and shrinkage versus 34.61% for SH9. This is an approximate material, single-region offline bake; error remains substantial and the engine lightmapper did not participate. Neither result supports a renderer or scheduler feature yet. Raw private workload evidence is intentionally not in this public repository.
+
+Godot 4.9-dev1 at `1d0a6fe9` was compared with 4.8-stable. No equivalent Mathdot classes, finite-state regex fix, or F82 material option were found. Upstream visibility/culling and D3D12 format fixes are useful candidates for a future measured port, but 66 changed paths overlap this integrated fork and no application-specific benefit has been demonstrated. Stay on 4.8 until measured benefit justifies a separate port and new native/graphical tests.

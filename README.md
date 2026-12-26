@@ -17,7 +17,7 @@ This combined integration review adds optional F82 edge reflectance on per-pixel
 
 ## Combined review features
 
-Includes matchup decomposition (93), finite-state regex (96), sparse clue search (113), opt-in F82 reflectance (119), closed-mesh grooming (132), and benchmark-only findings for 110/112. Native and game entry-point validation pending on this combined tree. The separate review branches document individual evidence.
+Includes matchup decomposition (93), finite-state regex (96), sparse clue search (113), opt-in F82 reflectance (119), closed-mesh grooming (132), and benchmark-only findings for 110/112. Combined native Linux editor/test build passed all 1,618 selected cases and 1,627,472 assertions (six Unix-domain socket cases unavailable here and three default skips). The five public scripting checks and the standalone EGL reflectance reference passed; full graphical engine/device validation is outstanding. The separate review branches document individual evidence.
 
 ## What is different
 
@@ -152,7 +152,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- The built-in tools have 72 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
+- The built-in tools have 81 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
 - Of the 87 tests added for the fixes, 60 fail without the fixes. All 87 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs, lightmaps, crossing glass and the shading of flat areas run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
