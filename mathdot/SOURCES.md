@@ -195,6 +195,16 @@ The limit on the height of the tree, and the quick way for boxes that move, are 
 - D. E. Knuth. *The Art of Computer Programming, Volume 3: Sorting and Searching*, second edition, section 5.2.5. Addison-Wesley, 1998. Sorting whole numbers digit by digit, without comparing them.
 - U. Assarsson, T. Möller. *Optimized View Frustum Culling Algorithms for Bounding Boxes.* Journal of Graphics Tools 5(1), 9–22, 2000. [doi:10.1080/10867651.2000.10487517](https://doi.org/10.1080/10867651.2000.10487517). Background for testing only the nearest corner of a box, which Godot already does. Here, four planes are tested at once on Intel and AMD processors.
 
+Medians of five runs on a quiet computer, with everything in view:
+
+| Surfaces | Sorting | Finding what is in view | Processor time for drawing a frame |
+| --- | --- | --- | --- |
+| 2,000 | 0.013 ms instead of 0.081 ms | 0.047 ms instead of 0.050 ms | 0.32 ms instead of 0.39 ms |
+| 5,000 | 0.030 ms instead of 0.209 ms | 0.058 ms, the same | 0.45 ms instead of 0.63 ms |
+| 20,000 | 0.14 ms instead of 0.97 ms | 0.116 ms instead of 0.129 ms | 1.45 ms instead of 2.37 ms |
+
+Nearly all of the gain is from sorting. Testing four planes at once saves little.
+
 ### 36. Cleaner pitched sounds
 
 Changed: `scene/resources/audio/audio_stream.cpp`. Setting: `audio/general/clean_resampling`, off by default.
@@ -316,7 +326,7 @@ In a test scene with a sky, a plain wall, textured ground and 60 objects, compar
 | Moving, with MSAA | 44% | 0.001% |
 | Moving, with TAA | 42% | 0.48%, but two runs with full shading also differ by 0.50% |
 
-How much time this saves depends on the materials. In a rough timing on a computer with other work, a frame with very heavy materials took 9.2 ms instead of 13.1 ms, and one with simple ones 0.74 ms instead of 0.88 ms. It was tested with Vulkan on one graphics card. Without the option, the pictures are the same as in official Godot, pixel for pixel.
+How much time this saves depends on the materials. On a quiet computer, a frame with very heavy materials took 5.2 ms instead of 7.5 ms, about 30% less. In a rough timing on a computer with other work, a frame with simple ones took 0.74 ms instead of 0.88 ms. It was tested with Vulkan on one graphics card. Without the option, the pictures are the same as in official Godot, pixel for pixel.
 
 - L. Yang, D. Zhdan, E. Kilgariff, E. B. Lum, Y. Zhang, M. Johnson, H. Rydgård. *Visually Lossless Content and Motion Adaptive Shading in Games.* Proceedings of the ACM on Computer Graphics and Interactive Techniques 2(1), 2019. [doi:10.1145/3320287](https://doi.org/10.1145/3320287)
 

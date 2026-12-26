@@ -50,7 +50,7 @@
 			<return type="Dictionary" />
 			<param index="0" name="sizes" type="PackedVector2Array" />
 			<description>
-				Finds places for rectangles in a texture that is as small as possible, with sides that are powers of 2. Returns a dictionary with [code]points[/code], the corner of each rectangle, and [code]size[/code]. This often needs a smaller texture than [method Geometry2D.make_atlas], but takes longer. The rectangles aren't turned. Their sizes must be whole numbers.
+				Finds places for rectangles in a texture that is as small as possible, with sides that are powers of 2. Returns a dictionary with [code]points[/code], the corner of each rectangle, and [code]size[/code]. [method Geometry2D.make_atlas] doesn't round the height up to a power of 2. If your texture doesn't need that either, compare both sizes: Godot's can be the smaller one then. With both sides rounded up, this one was never larger in tests, and often half the size. The rectangles aren't turned. Their sizes must be whole numbers.
 			</description>
 		</method>
 		<method name="place_spectres" qualifiers="static">

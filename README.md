@@ -65,7 +65,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Reaching far targets (optional) | Arms and legs that are almost stretched out need dozens of `FABRIK3D` iterations | [Paper](mathdot/SOURCES.md#32-reaching-far-targets) |
 | Mipmaps (optional) | Detailed color textures darken with distance | [Standard](mathdot/SOURCES.md#10-mipmaps-that-average-light) |
 
-Some of them are also faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped. In rough timings, turbulence takes a bit over a third of the graphics time, and finding what a line hits takes 12 to 35% less time. Sorting 20,000 visible surfaces takes about 0.2 ms instead of 1.1 ms, with identical pictures.
+Some of them are also faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped. In rough timings, turbulence takes a bit over a third of the graphics time, and finding what a line hits takes 12 to 35% less time. On a quiet computer, sorting 20,000 visible surfaces takes 0.14 ms instead of 0.96 ms, and 2,000 surfaces 0.013 ms instead of 0.081 ms, with identical pictures.
 
 ## What is new
 
