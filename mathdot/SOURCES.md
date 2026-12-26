@@ -229,6 +229,16 @@ On uneven ground, the search looks at the map from above. That isn't always the 
 
 - M. Cui, D. D. Harabor and A. Grastien, "Compromise-free Pathfinding on a Navigation Mesh", IJCAI 2017. [doi:10.24963/ijcai.2017/70](https://doi.org/10.24963/ijcai.2017/70)
 
+### 40. Lightmaps that got darker with more rays
+
+Changed: `modules/lightmapper_rd/lm_compute.glsl`.
+
+The baker adds up the light in up to hundreds of passes, 4 rays at a time, and stores the sum with 16 bits after each pass. Graphics cards may round down every time they store a number, so a little light was lost in every pass. In a test room with 2,048 rays per point, which is what the `Ultra` quality uses, the floor came out 7.5% darker than in a bake with few passes. With 512 rays (`High`), it was 1.5%. This was measured on an AMD card. Cards that round to the nearest number lose less.
+
+Now each sum is rounded up or down at random, with chances that make it right on average. The brightness of the floor is then the same within 0.2% for all of these bakes.
+
+- M. Croci, M. Fasi, N. J. Higham, T. Mary, M. Mikaitis. *Stochastic rounding: implementation, error analysis and applications.* Royal Society Open Science 9(3), 2022. [doi:10.1098/rsos.211631](https://doi.org/10.1098/rsos.211631)
+
 ## Built-in tools
 
 ### Motion

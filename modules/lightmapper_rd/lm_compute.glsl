@@ -366,6 +366,18 @@ float randomize(inout uint value) {
 	return float(value / 4294967296.0);
 }
 
+#ifdef MODE_BOUNCE_LIGHT
+// Rounds to values that a 16-bit float can store, up or down at random, so that the result is right on average.
+// The light is summed in 16-bit textures over up to hundreds of passes. Many GPUs always round down when storing,
+// which adds up to darker lightmaps the more rays there are.
+vec3 round_to_half(vec3 value, inout uint noise) {
+	vec3 size = max(abs(value), vec3(6.103515625e-5)); // The smallest normal number, 2^-14.
+	vec3 unit = exp2(floor(log2(size)) - 10.0);
+	vec3 random = vec3(randomize(noise), randomize(noise), randomize(noise));
+	return clamp(floor(value / unit + random) * unit, vec3(-65504.0), vec3(65504.0));
+}
+#endif
+
 const float PI = 3.14159265f;
 
 // http://www.realtimerendering.com/raytracinggems/unofficial_RayTracingGems_v1.4.pdf (chapter 15)
@@ -1031,12 +1043,12 @@ void main() {
 #ifdef USE_SH_LIGHTMAPS
 	for (int i = 0; i < 4; i++) {
 		vec4 accum = imageLoad(accum_light, ivec3(atlas_pos, params.atlas_slice * 4 + i));
-		accum.rgb += sh_accum[i].rgb / float(params.ray_count);
+		accum.rgb = round_to_half(accum.rgb + sh_accum[i].rgb / float(params.ray_count), noise);
 		imageStore(accum_light, ivec3(atlas_pos, params.atlas_slice * 4 + i), accum);
 	}
 #else
 	vec4 accum = imageLoad(accum_light, ivec3(atlas_pos, params.atlas_slice));
-	accum.rgb += light_accum / float(params.ray_count);
+	accum.rgb = round_to_half(accum.rgb + light_accum / float(params.ray_count), noise);
 	imageStore(accum_light, ivec3(atlas_pos, params.atlas_slice), accum);
 #endif
 
