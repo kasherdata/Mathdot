@@ -58,19 +58,78 @@ DynamicBVH::Node *DynamicBVH::_create_node_with_volume(Node *p_parent, const Vol
 	return node;
 }
 
-void DynamicBVH::_insert_leaf(Node *p_root, Node *p_leaf) {
+// Finds the place that adds the least surface area to the tree.
+// How often a ray or a region hits a box grows with the surface of the box.
+DynamicBVH::Node *DynamicBVH::_find_sibling(Node *p_root, const Node *p_leaf, bool p_quick) {
+	const Volume &volume = p_leaf->volume;
+	Node *node = p_root;
+	while (!node->is_leaf()) {
+		real_t costs[2] = {};
+		if (!p_quick) {
+			const real_t merged_area = node->volume.merge(volume).get_half_area();
+			const real_t growth = merged_area - node->volume.get_half_area();
+			for (int i = 0; i < 2; i++) {
+				const Node *child = node->children[i];
+				costs[i] = child->volume.merge(volume).get_half_area() + growth;
+				if (!child->is_leaf()) {
+					costs[i] -= child->volume.get_half_area(); // The least that it can cost further down.
+				}
+			}
+			if (merged_area < MIN(costs[0], costs[1])) {
+				break;
+			}
+		}
+
+		if (costs[0] == costs[1]) {
+			node = node->children[volume.select_by_proximity(node->children[0]->volume, node->children[1]->volume, tiebreaker)];
+		} else {
+			node = node->children[costs[0] < costs[1] ? 0 : 1];
+		}
+	}
+	return node;
+}
+
+// Swaps a child with one of the other child's children, if that makes the other child smaller.
+void DynamicBVH::_rotate(Node *p_node) {
+	real_t best_gain = 0.0;
+	int best_side = -1;
+	int best_child = -1;
+	for (int side = 0; side < 2; side++) {
+		const Node *lower = p_node->children[1 - side];
+		if (lower->is_leaf()) {
+			continue;
+		}
+		const real_t area = lower->volume.get_half_area();
+		for (int child = 0; child < 2; child++) {
+			const real_t gain = area - p_node->children[side]->volume.merge(lower->children[1 - child]->volume).get_half_area();
+			if (gain > best_gain) {
+				best_gain = gain;
+				best_side = side;
+				best_child = child;
+			}
+		}
+	}
+	if (best_side < 0) {
+		return;
+	}
+	Node *upper = p_node->children[best_side];
+	Node *lower = p_node->children[1 - best_side];
+	Node *swapped = lower->children[best_child];
+	p_node->children[best_side] = swapped;
+	swapped->parent = p_node;
+	lower->children[best_child] = upper;
+	upper->parent = lower;
+	lower->refit();
+}
+
+void DynamicBVH::_insert_leaf(Node *p_root, Node *p_leaf, bool p_quick) {
 	if (!bvh_root) {
 		bvh_root = p_leaf;
 		p_leaf->parent = nullptr;
 	} else {
-		if (!p_root->is_leaf()) {
-			do {
-				p_root = p_root->children[p_leaf->volume.select_by_proximity(
-						p_root->children[0]->volume,
-						p_root->children[1]->volume,
-						tiebreaker)];
-			} while (!p_root->is_leaf());
-		}
+		// Many boxes inside each other would turn the tree into a long list. Choosing by their centers spreads them out.
+		const bool quick = p_quick || bvh_root->height > MAX_HEIGHT;
+		p_root = _find_sibling(p_root, p_leaf, quick);
 		Node *prev = p_root->parent;
 		Node *node = _create_node_with_volume(prev, p_leaf->volume.merge(p_root->volume), nullptr);
 		if (prev) {
@@ -79,19 +138,23 @@ void DynamicBVH::_insert_leaf(Node *p_root, Node *p_leaf) {
 			p_root->parent = node;
 			node->children[1] = p_leaf;
 			p_leaf->parent = node;
+			node->refit();
 			do {
-				if (!prev->volume.contains(node->volume)) {
-					prev->volume = prev->children[0]->volume.merge(prev->children[1]->volume);
-				} else {
+				if (!quick) {
+					_rotate(prev);
+				} else if (prev->height > node->height && prev->volume.contains(node->volume)) {
 					break;
 				}
+				prev->refit();
 				node = prev;
-			} while (nullptr != (prev = node->parent));
+				prev = prev->parent;
+			} while (prev);
 		} else {
 			node->children[0] = p_root;
 			p_root->parent = node;
 			node->children[1] = p_leaf;
 			p_leaf->parent = node;
+			node->refit();
 			bvh_root = node;
 		}
 	}
@@ -111,8 +174,9 @@ DynamicBVH::Node *DynamicBVH::_remove_leaf(Node *r_leaf) {
 			_delete_node(parent);
 			while (prev) {
 				const Volume pb = prev->volume;
-				prev->volume = prev->children[0]->volume.merge(prev->children[1]->volume);
-				if (pb.is_not_equal_to(prev->volume)) {
+				const int previous_height = prev->height;
+				prev->refit();
+				if (prev->height != previous_height || pb.is_not_equal_to(prev->volume)) {
 					prev = prev->parent;
 				} else {
 					break;
@@ -200,6 +264,7 @@ void DynamicBVH::_bottom_up(Node **r_leaves, int p_count) {
 		p->children[1] = n[1];
 		n[0]->parent = p;
 		n[1]->parent = p;
+		p->refit();
 		r_leaves[minidx[0]] = p;
 		r_leaves[minidx[1]] = r_leaves[p_count - 1];
 		--p_count;
@@ -246,6 +311,7 @@ DynamicBVH::Node *DynamicBVH::_top_down(Node **r_leaves, int p_count, int p_bu_t
 			node->children[1] = _top_down(&r_leaves[partition], p_count - partition, p_bu_threshold);
 			node->children[0]->parent = node;
 			node->children[1]->parent = node;
+			node->refit();
 			return (node);
 		} else {
 			_bottom_up(r_leaves, p_count);
@@ -279,6 +345,7 @@ DynamicBVH::Node *DynamicBVH::_node_sort(Node *r_node, Node *&r_root) {
 		r_node->children[i] = p;
 		r_node->children[j] = s;
 		SWAP(p->volume, r_node->volume);
+		SWAP(p->height, r_node->height);
 		return (p);
 	}
 	return (r_node);
@@ -383,7 +450,8 @@ bool DynamicBVH::update(const ID &p_id, const AABB &p_box) {
 		}
 	}
 	leaf->volume = volume;
-	_insert_leaf(base, leaf);
+	// Boxes that move are inserted again and again, so it has to be quick. Optimizing the tree finds better places for them.
+	_insert_leaf(base, leaf, true);
 	return true;
 }
 
@@ -424,6 +492,25 @@ void DynamicBVH::get_elements(List<ID> *r_elements) {
 int DynamicBVH::get_leaf_count() const {
 	return total_leaves;
 }
+double DynamicBVH::get_average_ray_cost() const {
+	if (!bvh_root || bvh_root->volume.get_half_area() <= 0.0) {
+		return 0.0;
+	}
+	double area = 0.0;
+	LocalVector<const Node *> stack;
+	stack.push_back(bvh_root);
+	while (!stack.is_empty()) {
+		const Node *node = stack[stack.size() - 1];
+		stack.resize(stack.size() - 1);
+		if (node->is_internal()) {
+			area += node->volume.get_half_area();
+			stack.push_back(node->children[0]);
+			stack.push_back(node->children[1]);
+		}
+	}
+	return area / bvh_root->volume.get_half_area();
+}
+
 int DynamicBVH::get_max_depth() const {
 	if (bvh_root) {
 		int depth = 1;

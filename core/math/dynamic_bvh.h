@@ -106,6 +106,11 @@ private:
 					edges.x + edges.y + edges.z);
 		}
 
+		_FORCE_INLINE_ real_t get_half_area() const {
+			const Vector3 edges = get_length();
+			return edges.x * edges.y + edges.y * edges.z + edges.z * edges.x;
+		}
+
 		_FORCE_INLINE_ bool is_not_equal_to(const Volume &p_b) const {
 			return ((min.x != p_b.min.x) ||
 					(min.y != p_b.min.y) ||
@@ -190,6 +195,12 @@ private:
 			Node *children[2];
 			void *data;
 		};
+		int height = 0; // Of the part of the tree below this node.
+
+		_FORCE_INLINE_ void refit() {
+			volume = children[0]->volume.merge(children[1]->volume);
+			height = MAX(children[0]->height, children[1]->height) + 1;
+		}
 
 		_FORCE_INLINE_ bool is_leaf() const { return children[1] == nullptr; }
 		_FORCE_INLINE_ bool is_internal() const { return (!is_leaf()); }
@@ -236,14 +247,17 @@ private:
 	uint32_t tiebreaker = 134775813U;
 
 	enum {
-		ALLOCA_STACK_SIZE = 128
+		ALLOCA_STACK_SIZE = 128,
+		MAX_HEIGHT = 64,
 	};
 
 	_FORCE_INLINE_ void _delete_node(Node *p_node);
 	void _recurse_delete_node(Node *p_node);
 	_FORCE_INLINE_ Node *_create_node(Node *p_parent, void *p_data);
 	_FORCE_INLINE_ DynamicBVH::Node *_create_node_with_volume(Node *p_parent, const Volume &p_volume, void *p_data);
-	_FORCE_INLINE_ void _insert_leaf(Node *p_root, Node *p_leaf);
+	_FORCE_INLINE_ Node *_find_sibling(Node *p_root, const Node *p_leaf, bool p_quick);
+	_FORCE_INLINE_ void _rotate(Node *p_node);
+	_FORCE_INLINE_ void _insert_leaf(Node *p_root, Node *p_leaf, bool p_quick = false);
 	_FORCE_INLINE_ Node *_remove_leaf(Node *r_leaf);
 	void _fetch_leaves(Node *p_root, LocalVector<Node *> &r_leaves, int p_depth = -1);
 	static int _split(Node **r_leaves, int p_count, const Vector3 &p_org, const Vector3 &p_axis);
@@ -304,6 +318,7 @@ public:
 
 	int get_leaf_count() const;
 	int get_max_depth() const;
+	double get_average_ray_cost() const; // How many inner boxes a random ray through the tree hits.
 
 	/* Discouraged, but works as a reference on how it must be used */
 	struct DefaultQueryResult {
