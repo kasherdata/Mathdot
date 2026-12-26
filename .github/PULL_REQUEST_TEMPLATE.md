@@ -1,18 +1,22 @@
 <!--
-Please target the `master` branch. We will take care of backporting relevant fixes to older versions.
-
-Before submitting, please read our checklist for contributors:
-https://contributing.godotengine.org/en/latest/development/engine/introduction.html#checklist-for-new-contributors
-
-Use of AI must be disclosed and should include a description of how it was used.
+This is Mathdot, an unofficial fork, and not the Godot project.
+Anyone can propose a change. The owner of this repository decides what goes in, and may use the idea without merging the code.
 -->
 
-## What problem(s) does this PR solve?
+## What was wrong, and what does this change?
 
-- Closes #
 
-## Additional information
+## Source of the math
 
-<!--
-Provide additional information and explanation of your PR, including areas that you are uncertain of or require special attention from reviewers. For examples, please read our pull request guidelines: https://contributing.godotengine.org/en/latest/development/contribution_rules.html#explain-your-contributions
--->
+<!-- A link to the paper, book or page, or "none" for a plain bug fix. Name the author and license of any code that isn't yours. -->
+
+
+## Test
+
+<!-- Which test fails without this change and passes with it? -->
+
+
+## Would existing games look or feel different?
+
+<!-- If so, please make it a setting that is off by default. -->
+
