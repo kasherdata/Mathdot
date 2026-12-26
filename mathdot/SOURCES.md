@@ -239,6 +239,18 @@ Now each sum is rounded up or down at random, with chances that make it right on
 
 - M. Croci, M. Fasi, N. J. Higham, T. Mary, M. Mikaitis. *Stochastic rounding: implementation, error analysis and applications.* Royal Society Open Science 9(3), 2022. [doi:10.1098/rsos.211631](https://doi.org/10.1098/rsos.211631)
 
+### 41. Baked light on bumpy surfaces
+
+Changed: `modules/lightmapper_rd`, `scene/3d/lightmap_gi.cpp`, `lightmap_moments_inc.glsl` and the scene shaders of all three renderers. Option: `Accurate Directional` on `LightmapGI`, for directional lightmaps.
+
+A directional lightmap stores how much light arrives and roughly from where, so that normal maps can show it. Godot reads this back with a straight-line formula, which is wrong even for flat surfaces. The option stores the plain averages of the light and its direction instead. To light a bump, it takes the smoothest spread of light that has those averages, which has a direct formula. For the flat surface itself the averages already give the exact answer, so bumps are corrected to agree with it.
+
+In a test with two suns on strong bumps, the typical difference from real light is 4.8% instead of 15.4%. In a room with flat walls, the light is 0.5% darker than in an ordinary lightmap instead of 7%. The results are the same in all three renderers.
+
+The bake remembers how it was stored. Bakes without the option look exactly the same as in official Godot, pixel for pixel in the tests. A bake with the option looks too bright in official Godot, which doesn't know about it.
+
+- J. Sun. *Maximum Entropy Encoding of Energy-Weighted Spherical Moments.* 2026. [arXiv:2608.20429](https://arxiv.org/abs/2608.20429). The formula for the light on a bump. Storing it in lightmaps, the mix of rays for baking and the correction for flat surfaces were worked out here.
+
 ## Built-in tools
 
 ### Motion

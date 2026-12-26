@@ -554,6 +554,7 @@ public:
 	FUNC2(lightmap_set_shadowmask_textures, RID, RID)
 	FUNC1R(RSE::ShadowmaskMode, lightmap_get_shadowmask_mode, RID)
 	FUNC2(lightmap_set_shadowmask_mode, RID, RSE::ShadowmaskMode)
+	FUNC2(lightmap_set_accurate_directional, RID, bool)
 	FUNC1R(float, lightmap_get_specular_intensity, RID)
 	FUNC2(lightmap_set_specular_intensity, RID, float)
 

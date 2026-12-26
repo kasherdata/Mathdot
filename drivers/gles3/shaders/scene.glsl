@@ -43,6 +43,7 @@ SECOND_REFLECTION_PROBE = false
 LIGHTMAP_BICUBIC_FILTER = false
 RENDER_MOTION_VECTORS = false
 USE_LIGHTMAP_SPECULAR = false
+USE_ACCURATE_SH_LIGHTMAP = false
 
 
 #[vertex]
@@ -1519,6 +1520,9 @@ uniform highp vec2 lightmap_texture_size;
 
 #ifdef USE_SH_LIGHTMAP
 uniform mediump mat3 lightmap_normal_xform;
+#ifdef USE_ACCURATE_SH_LIGHTMAP
+#include "lightmap_moments_inc.glsl"
+#endif // USE_ACCURATE_SH_LIGHTMAP
 #endif // USE_SH_LIGHTMAP
 #endif // USE_LIGHTMAP
 
@@ -2693,10 +2697,19 @@ void main() {
 
 		vec3 n = normalize(lightmap_normal_xform * indirect_normal);
 
+#ifdef USE_ACCURATE_SH_LIGHTMAP
+#ifdef NORMAL_USED
+		vec3 surface_normal = normalize(lightmap_normal_xform * normal_interp);
+#else
+		vec3 surface_normal = n;
+#endif
+		vec3 sh_light = lightmap_moment_light(lm_light_l0, lm_light_l1p1, lm_light_l1n1, lm_light_l1_0, n, surface_normal);
+#else
 		vec3 sh_light = lm_light_l0;
 		sh_light += lm_light_l0 * lm_light_l1n1 * n.y * 4.0;
 		sh_light += lm_light_l0 * lm_light_l1_0 * n.z * 4.0;
 		sh_light += lm_light_l0 * lm_light_l1p1 * n.x * 4.0;
+#endif // USE_ACCURATE_SH_LIGHTMAP
 		sh_light *= lightmap_exposure_normalization;
 
 		ambient_light += sh_light;
@@ -2719,10 +2732,14 @@ void main() {
 
 			if (NdotL > 1e-4) {
 				vec3 specular_lightmap_normal = normalize(lightmap_normal_xform * normal);
+#ifdef USE_ACCURATE_SH_LIGHTMAP
+				vec3 specular_irradiance = lightmap_moment_light(lm_light_l0, lm_light_l1p1, lm_light_l1n1, lm_light_l1_0, specular_lightmap_normal, surface_normal);
+#else
 				vec3 specular_irradiance = lm_light_l0;
 				specular_irradiance += lm_light_l0 * lm_light_l1n1 * specular_lightmap_normal.y * 4.0;
 				specular_irradiance += lm_light_l0 * lm_light_l1_0 * specular_lightmap_normal.z * 4.0;
 				specular_irradiance += lm_light_l0 * lm_light_l1p1 * specular_lightmap_normal.x * 4.0;
+#endif // USE_ACCURATE_SH_LIGHTMAP
 				specular_irradiance *= lightmap_exposure_normalization;
 				vec3 specular_light_color = max(specular_irradiance, vec3(0.0)) / max(NdotL, 0.1);
 

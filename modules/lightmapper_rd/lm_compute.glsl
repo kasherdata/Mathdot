@@ -946,8 +946,15 @@ void main() {
 				continue;
 			}
 
+#ifdef USE_SH_MOMENTS
+			// Moments of the incoming light: L0 = 1/(4*PI) * integral(L), L1 = 1/(4*PI) * integral(L * dir).
+			// The light is multiplied by dot(normal, light_dir) already, which is undone here.
+			float c_l0 = 0.25 / attenuation;
+			float c_l1 = 0.25;
+#else
 			float c_l0 = 1 / (1 + 4 * attenuation);
 			float c_l1 = 1 - c_l0;
+#endif
 			float c[4] = float[](
 					c_l0, //l0
 					c_l1 / attenuation * light_dir.y, //l1n1
@@ -1015,10 +1022,32 @@ void main() {
 	float texel_size_world_space = distance(position, neighbor_position);
 	uint noise = random_seed(ivec3(params.ray_from, atlas_pos));
 	for (uint i = params.ray_from; i < params.ray_to; i++) {
+#ifdef USE_SH_MOMENTS
+		// The moments count every direction equally, so every second ray is spread evenly over the hemisphere.
+		// With only the other half, rays along the surface would be rare but have an unlimited weight.
+		vec3 ray_dir;
+		if ((i & 1) == 0) {
+			ray_dir = generate_ray_dir_from_normal(normal, noise);
+		} else {
+			ray_dir = generate_sphere_uniform_direction(noise);
+			ray_dir *= dot(ray_dir, normal) < 0.0 ? -1.0 : 1.0;
+		}
+#else
 		vec3 ray_dir = generate_ray_dir_from_normal(normal, noise);
+#endif
 		vec3 light = trace_indirect_light(position, ray_dir, noise, texel_size_world_space);
 
 #ifdef USE_SH_LIGHTMAPS
+#ifdef USE_SH_MOMENTS
+		// The same moments as for direct light. The weight is 1 / (4 * PI * probability density).
+		float w = 1.0 / (1.0 + 2.0 * max(dot(ray_dir, normal), 0.0));
+		float c[4] = float[](
+				w, //l0
+				w * ray_dir.y, //l1n1
+				w * ray_dir.z, //l1n0
+				w * ray_dir.x //l1p1
+		);
+#else
 		// These coefficients include the factored out SH evaluation, diffuse convolution, and final application, as well as the BRDF 1/PI and the spherical monte carlo factor.
 		// LO: 1/(2*sqrtPI) * 1/(2*sqrtPI) * PI * PI * 1/PI = 0.25
 		// L1: sqrt(3/(4*pi)) * sqrt(3/(4*pi)) * (PI*2/3) * (2 * PI) * 1/PI = 1.0
@@ -1030,6 +1059,7 @@ void main() {
 				ray_dir.z, //l1n0
 				ray_dir.x //l1p1
 		);
+#endif // USE_SH_MOMENTS
 
 		for (uint j = 0; j < 4; j++) {
 			sh_accum[j].rgb += light * c[j];
@@ -1351,7 +1381,11 @@ void main() {
 
 	for (int i = 1; i < 4; i++) {
 		vec4 c = texelFetch(sampler2DArray(source_light, linear_sampler), ivec3(atlas_pos, params.atlas_slice * 4 + i), 0);
+#ifdef USE_SH_MOMENTS
+		c.rgb /= (base_coeff.rgb * 2.0 + vec3(1e-6f)); // The length of L1 / L0 is at most 1.
+#else
 		c.rgb /= (base_coeff.rgb * 8.0 + vec3(1e-6f));
+#endif
 		c.rgb = clamp(c.rgb + vec3(0.5), vec3(0.0), vec3(1.0));
 
 		imageStore(dest_light, ivec3(atlas_pos, params.atlas_slice * 4 + i), c);

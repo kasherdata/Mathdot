@@ -1639,6 +1639,9 @@ LightmapperRD::BakeError LightmapperRD::bake(BakeQuality p_quality, bool p_use_d
 
 	if (p_bake_sh) {
 		defines += "\n#define USE_SH_LIGHTMAPS\n";
+		if (bake_moments) {
+			defines += "\n#define USE_SH_MOMENTS\n";
+		}
 	}
 
 	if (p_texture_for_bounces) {

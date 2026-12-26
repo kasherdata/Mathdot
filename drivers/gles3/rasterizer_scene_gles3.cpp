@@ -3678,6 +3678,9 @@ void RasterizerSceneGLES3::_render_list_template(RenderListParameters *p_params,
 
 							if (lm->uses_spherical_harmonics) {
 								spec_constants |= SceneShaderGLES3::USE_SH_LIGHTMAP;
+								if (lm->accurate_directional) {
+									spec_constants |= SceneShaderGLES3::USE_ACCURATE_SH_LIGHTMAP;
+								}
 								if (lm->specular_intensity > 0.0f) {
 									spec_constants |= SceneShaderGLES3::USE_LIGHTMAP_SPECULAR;
 								}

@@ -236,6 +236,10 @@ directional_lights;
 #define LIGHTMAP_SHADOWMASK_MODE_OVERLAY 2
 #define LIGHTMAP_SHADOWMASK_MODE_ONLY 3
 
+// The flags of a lightmap start with its shadowmask mode.
+#define LIGHTMAP_SHADOWMASK_MODE_MASK 0xFF
+#define LIGHTMAP_FLAG_ACCURATE_DIRECTIONAL (1 << 8)
+
 struct Lightmap {
 	mat3x4 normal_xform_and_specular_intensity; // "normal_xform" is the 3x3 matrix. "specular_intensity" is the 4th row of the 1st column.
 	vec2 light_texture_size;

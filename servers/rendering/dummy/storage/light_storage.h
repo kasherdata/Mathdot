@@ -207,6 +207,7 @@ public:
 	virtual void lightmap_set_shadowmask_textures(RID p_lightmap, RID p_shadow) override {}
 	virtual RSE::ShadowmaskMode lightmap_get_shadowmask_mode(RID p_lightmap) override { return RSE::SHADOWMASK_MODE_NONE; }
 	virtual void lightmap_set_shadowmask_mode(RID p_lightmap, RSE::ShadowmaskMode p_mode) override {}
+	virtual void lightmap_set_accurate_directional(RID p_lightmap, bool p_enable) override {}
 	virtual float lightmap_get_specular_intensity(RID p_lightmap) override { return 0.0f; }
 	virtual void lightmap_set_specular_intensity(RID p_lightmap, float p_intensity) override {}
 

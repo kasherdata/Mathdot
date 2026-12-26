@@ -943,6 +943,7 @@ layout(location = 10) in flat uint instance_index_interp;
 
 #ifdef USE_LIGHTMAP
 #include "../bicubic_filter_inc.glsl"
+#include "../lightmap_moments_inc.glsl"
 #endif //USE_LIGHTMAP
 
 #ifdef USE_MULTIVIEW
@@ -1866,10 +1867,20 @@ void fragment_shader(in SceneData scene_data) {
 			vec3 n = normalize(normal_xform * indirect_normal);
 			float en = lightmaps.data[ofs].exposure_normalization;
 
+			bool accurate = bool(lightmaps.data[ofs].flags & LIGHTMAP_FLAG_ACCURATE_DIRECTIONAL);
+#ifdef NORMAL_USED
+			vec3 surface_normal = normalize(normal_xform * normal_interp);
+#else
+			vec3 surface_normal = n;
+#endif
+
 			vec3 sh_light = lm_light_l0;
 			sh_light += lm_light_l0 * lm_light_l1n1 * n.y * 4.0;
 			sh_light += lm_light_l0 * lm_light_l1_0 * n.z * 4.0;
 			sh_light += lm_light_l0 * lm_light_l1p1 * n.x * 4.0;
+			if (accurate) {
+				sh_light = lightmap_moment_light(lm_light_l0, lm_light_l1p1, lm_light_l1n1, lm_light_l1_0, n, surface_normal);
+			}
 			sh_light *= lightmaps.data[ofs].exposure_normalization;
 			ambient_light += sh_light;
 
@@ -1895,6 +1906,9 @@ void fragment_shader(in SceneData scene_data) {
 						specular_irradiance += lm_light_l0 * lm_light_l1n1 * specular_lightmap_normal.y * 4.0;
 						specular_irradiance += lm_light_l0 * lm_light_l1_0 * specular_lightmap_normal.z * 4.0;
 						specular_irradiance += lm_light_l0 * lm_light_l1p1 * specular_lightmap_normal.x * 4.0;
+						if (accurate) {
+							specular_irradiance = lightmap_moment_light(lm_light_l0, lm_light_l1p1, lm_light_l1n1, lm_light_l1_0, specular_lightmap_normal, surface_normal);
+						}
 						specular_irradiance *= lightmaps.data[ofs].exposure_normalization;
 						vec3 specular_light_color = max(specular_irradiance, vec3(0.0)) / max(NdotL, 0.1);
 
@@ -2384,7 +2398,7 @@ void fragment_shader(in SceneData scene_data) {
 
 		if (bool(instances.data[instance_index].flags & INSTANCE_FLAGS_USE_LIGHTMAP)) {
 			const uint ofs = instances.data[instance_index].gi_offset & 0xFFFF;
-			shadowmask_mode = lightmaps.data[ofs].flags;
+			shadowmask_mode = lightmaps.data[ofs].flags & LIGHTMAP_SHADOWMASK_MODE_MASK;
 
 			if (shadowmask_mode != LIGHTMAP_SHADOWMASK_MODE_NONE) {
 				const uint slice = instances.data[instance_index].gi_offset >> 16;

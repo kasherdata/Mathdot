@@ -66,6 +66,7 @@ private:
 	bool interior = false;
 
 	bool _uses_packed_directional = false;
+	bool _uses_accurate_directional = false;
 
 	RID lightmap;
 	AABB bounds;
@@ -114,6 +115,9 @@ public:
 
 	void _set_uses_packed_directional(bool p_enable);
 	bool _is_using_packed_directional() const;
+
+	void _set_uses_accurate_directional(bool p_enable);
+	bool _is_using_accurate_directional() const;
 
 	void update_shadowmask_mode(ShadowmaskMode p_mode);
 	ShadowmaskMode get_shadowmask_mode() const;
@@ -207,6 +211,7 @@ private:
 	Color environment_custom_color = Color(1, 1, 1);
 	float environment_custom_energy = 1.0;
 	bool directional = false;
+	bool accurate_directional = false;
 	bool use_texture_for_bounces = true;
 	LightmapGIData::ShadowmaskMode shadowmask_mode = LightmapGIData::SHADOWMASK_MODE_NONE;
 	GenerateProbes gen_probes = GENERATE_PROBES_SUBDIV_8;
@@ -304,6 +309,9 @@ public:
 
 	void set_directional(bool p_enable);
 	bool is_directional() const;
+
+	void set_accurate_directional(bool p_enable);
+	bool is_accurate_directional() const;
 
 	void set_shadowmask_mode(LightmapGIData::ShadowmaskMode p_mode);
 	LightmapGIData::ShadowmaskMode get_shadowmask_mode() const;

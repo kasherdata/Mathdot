@@ -35,6 +35,9 @@
 		<member name="denoiser_strength" type="float" setter="set_denoiser_strength" getter="get_denoiser_strength" default="0.1">
 			The strength of denoising step applied to the generated lightmaps. Only effective if [member use_denoiser] is [code]true[/code] and [member ProjectSettings.rendering/lightmapping/denoising/denoiser] is set to JNLM.
 		</member>
+		<member name="accurate_directional" type="bool" setter="set_accurate_directional" getter="is_accurate_directional" default="false">
+			If [code]true[/code], baked light is stored in a way that keeps the brightness of flat surfaces, and that is closer to the real light on normal-mapped ones. Without this, directional lightmaps are often a bit too dark. Changing this has no effect until lightmaps are baked again, and lightmaps that are baked already keep their look. Only effective if [member directional] is [code]true[/code].
+		</member>
 		<member name="directional" type="bool" setter="set_directional" getter="is_directional" default="false">
 			If [code]true[/code], bakes lightmaps to contain directional information as spherical harmonics. This results in more realistic lighting appearance, especially with normal mapped materials and for lights that have their direct light baked ([member Light3D.light_bake_mode] set to [constant Light3D.BAKE_STATIC] and with [member Light3D.editor_only] set to [code]false[/code]). The directional information is also used to provide rough reflections for static and dynamic objects. This has a small run-time performance cost as the shader has to perform more work to interpret the direction information from the lightmap. Directional lightmaps also take longer to bake and result in larger file sizes.
 			[b]Note:[/b] The property's name has no relationship with [DirectionalLight3D]. [member directional] works with all light types.

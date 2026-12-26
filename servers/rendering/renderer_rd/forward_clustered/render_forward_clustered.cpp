@@ -1258,6 +1258,9 @@ void RenderForwardClustered::_setup_lightmaps(const RenderDataRD *p_render_data,
 		// Exposure.
 		scene_state.lightmaps[i].exposure_normalization = 1.0;
 		scene_state.lightmaps[i].flags = light_storage->lightmap_get_shadowmask_mode(lightmap);
+		if (light_storage->lightmap_is_accurate_directional(lightmap)) {
+			scene_state.lightmaps[i].flags |= 1 << 8; // LIGHTMAP_FLAG_ACCURATE_DIRECTIONAL.
+		}
 		if (p_render_data->camera_attributes.is_valid()) {
 			float baked_exposure = light_storage->lightmap_get_baked_exposure_normalization(lightmap);
 			float enf = RSG::camera_attributes->camera_attributes_get_exposure_normalization_factor(p_render_data->camera_attributes);
