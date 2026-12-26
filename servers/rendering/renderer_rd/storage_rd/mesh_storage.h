@@ -295,7 +295,7 @@ private:
 			uint32_t blend_shape_count;
 			uint32_t normalized_blend_shapes;
 			uint32_t normal_tangent_stride;
-			uint32_t pad1;
+			uint32_t keep_volume;
 			float skeleton_transform_x[2];
 			float skeleton_transform_y[2];
 
@@ -334,6 +334,7 @@ private:
 		bool dirty = false;
 		Skeleton *dirty_list = nullptr;
 		Transform2D base_transform_2d;
+		bool keep_volume = false;
 
 		RID uniform_set_3d;
 		RID uniform_set_mi;
@@ -787,6 +788,7 @@ public:
 
 	virtual void skeleton_allocate_data(RID p_skeleton, int p_bones, bool p_2d_skeleton = false) override;
 	virtual void skeleton_set_base_transform_2d(RID p_skeleton, const Transform2D &p_base_transform) override;
+	virtual void skeleton_set_keep_volume(RID p_skeleton, bool p_enabled) override;
 	virtual int skeleton_get_bone_count(RID p_skeleton) const override;
 	virtual void skeleton_bone_set_transform(RID p_skeleton, int p_bone, const Transform3D &p_transform) override;
 	virtual Transform3D skeleton_bone_get_transform(RID p_skeleton, int p_bone) const override;

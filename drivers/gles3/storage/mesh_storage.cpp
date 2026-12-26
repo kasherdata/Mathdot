@@ -1481,6 +1481,7 @@ void MeshStorage::update_mesh_instances() {
 
 				specialization |= can_use_skeleton ? (uint64_t)SkeletonShaderGLES3::USE_SKELETON : 0;
 				specialization |= (can_use_skeleton && use_8_weights) ? (uint64_t)SkeletonShaderGLES3::USE_EIGHT_WEIGHTS : 0;
+				specialization |= (can_use_skeleton && sk->keep_volume) ? (uint64_t)SkeletonShaderGLES3::KEEP_VOLUME : 0;
 				specialization |= SkeletonShaderGLES3::FINAL_PASS;
 				success = skeleton_shader.shader.version_bind_shader(skeleton_shader.shader_version, variant, specialization);
 				if (!success) {
@@ -1525,6 +1526,7 @@ void MeshStorage::update_mesh_instances() {
 				specialization |= SkeletonShaderGLES3::USE_SKELETON;
 				specialization |= SkeletonShaderGLES3::FINAL_PASS;
 				specialization |= use_8_weights ? (uint64_t)SkeletonShaderGLES3::USE_EIGHT_WEIGHTS : 0;
+				specialization |= sk->keep_volume ? (uint64_t)SkeletonShaderGLES3::KEEP_VOLUME : 0;
 				if (!array_is_2d) {
 					if ((mi->surfaces[i].format_cache & (1ULL << RSE::ARRAY_NORMAL))) {
 						specialization |= SkeletonShaderGLES3::USE_NORMAL;
@@ -2426,6 +2428,18 @@ void MeshStorage::skeleton_set_base_transform_2d(RID p_skeleton, const Transform
 	ERR_FAIL_COND(!skeleton->use_2d);
 
 	skeleton->base_transform_2d = p_base_transform;
+}
+
+void MeshStorage::skeleton_set_keep_volume(RID p_skeleton, bool p_enabled) {
+	Skeleton *skeleton = skeleton_owner.get_or_null(p_skeleton);
+
+	ERR_FAIL_NULL(skeleton);
+
+	if (skeleton->keep_volume != p_enabled) {
+		skeleton->keep_volume = p_enabled;
+		skeleton->version++;
+		_skeleton_make_dirty(skeleton);
+	}
 }
 
 int MeshStorage::skeleton_get_bone_count(RID p_skeleton) const {

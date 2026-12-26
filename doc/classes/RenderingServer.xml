@@ -3794,6 +3794,14 @@
 				Sets the base [Transform2D] to use for the specified skeleton.
 			</description>
 		</method>
+		<method name="skeleton_set_keep_volume">
+			<return type="void" />
+			<param index="0" name="skeleton" type="RID" />
+			<param index="1" name="enabled" type="bool" />
+			<description>
+				If [param enabled] is [code]true[/code], 3D meshes keep their thickness where this skeleton twists them. See [member Skeleton3D.keep_volume].
+			</description>
+		</method>
 		<method name="sky_bake_panorama">
 			<return type="Image" />
 			<param index="0" name="sky" type="RID" />

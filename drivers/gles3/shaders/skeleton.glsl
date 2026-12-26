@@ -13,6 +13,7 @@ USE_NORMAL = false
 USE_TANGENT = false
 FINAL_PASS = false
 USE_EIGHT_WEIGHTS = false
+KEEP_VOLUME = false
 
 #[vertex]
 
@@ -146,6 +147,65 @@ vec4 vec2_to_vec4(uvec2 p_vec) {
 	return vec4(unpackSnorm2x16(p_vec.x), unpackSnorm2x16(p_vec.y));
 }
 
+#if !defined(MODE_2D) && defined(USE_SKELETON) && defined(KEEP_VOLUME)
+// Blends the rotations of the bones instead of their matrices, so that a limb keeps its thickness where it twists.
+// Each bone is split into a rotation with a translation, blended as dual quaternions, and what is left: scale and shear.
+highp vec4 blend_real = vec4(0.0);
+highp vec4 blend_dual = vec4(0.0);
+highp mat3 blend_scale = mat3(0.0);
+
+void blend_bone(highp vec4 row_x, highp vec4 row_y, highp vec4 row_z, highp float weight) {
+	if (weight <= 0.0) {
+		return;
+	}
+	highp mat3 bone = transpose(mat3(row_x.xyz, row_y.xyz, row_z.xyz));
+	highp float length_x = length(bone[0]);
+	highp vec3 x = length_x > 1e-12 ? bone[0] / length_x : vec3(1.0, 0.0, 0.0);
+	highp vec3 y = bone[1] - x * dot(x, bone[1]);
+	highp float length_y = length(y);
+	y = length_y > 1e-12 ? y / length_y : normalize(abs(x.x) < 0.9 ? cross(x, vec3(1.0, 0.0, 0.0)) : cross(x, vec3(0.0, 1.0, 0.0)));
+	highp vec3 z = cross(x, y);
+
+	highp vec4 q;
+	highp float trace = x.x + y.y + z.z;
+	if (trace > 0.0) {
+		q = vec4(y.z - z.y, z.x - x.z, x.y - y.x, 1.0 + trace);
+	} else if (x.x > y.y && x.x > z.z) {
+		q = vec4(1.0 + x.x - y.y - z.z, x.y + y.x, z.x + x.z, y.z - z.y);
+	} else if (y.y > z.z) {
+		q = vec4(x.y + y.x, 1.0 + y.y - x.x - z.z, y.z + z.y, z.x - x.z);
+	} else {
+		q = vec4(z.x + x.z, y.z + z.y, 1.0 + z.z - x.x - y.y, x.y - y.x);
+	}
+	q = normalize(q);
+	if (dot(q, blend_real) < 0.0) {
+		q = -q; // The same rotation, but the shorter way.
+	}
+
+	highp vec3 t = vec3(row_x.w, row_y.w, row_z.w);
+	blend_real += q * weight;
+	blend_dual += 0.5 * vec4(t * q.w + cross(t, q.xyz), -dot(t, q.xyz)) * weight;
+	blend_scale += transpose(mat3(x, y, z)) * bone * weight;
+}
+
+// The blended bone, with its rows in the columns, like the bones themselves.
+highp mat4 get_blended_bone() {
+	highp float len = length(blend_real);
+	if (len < 1e-8) {
+		return mat4(vec4(0.0), vec4(0.0), vec4(0.0), vec4(0.0, 0.0, 0.0, 1.0));
+	}
+	highp vec4 q = blend_real / len;
+	highp vec4 d = blend_dual / len;
+	highp vec3 t = 2.0 * (q.w * d.xyz - d.w * q.xyz + cross(q.xyz, d.xyz));
+	highp mat3 rotation = mat3(
+			1.0 - 2.0 * (q.y * q.y + q.z * q.z), 2.0 * (q.x * q.y + q.w * q.z), 2.0 * (q.x * q.z - q.w * q.y),
+			2.0 * (q.x * q.y - q.w * q.z), 1.0 - 2.0 * (q.x * q.x + q.z * q.z), 2.0 * (q.y * q.z + q.w * q.x),
+			2.0 * (q.x * q.z + q.w * q.y), 2.0 * (q.y * q.z - q.w * q.x), 1.0 - 2.0 * (q.x * q.x + q.y * q.y));
+	highp mat3 rows = transpose(rotation * blend_scale);
+	return mat4(vec4(rows[0], t.x), vec4(rows[1], t.y), vec4(rows[2], t.z), vec4(0.0, 0.0, 0.0, 1.0));
+}
+#endif
+
 #if !defined(MODE_2D) && defined(USE_SKELETON) && defined(USE_NORMAL)
 // Bones that are stretched unevenly tilt a surface, so its normal needs the cofactor matrix instead of the matrix itself.
 // The rows of the skinning matrix are in the columns of m.
@@ -260,6 +320,12 @@ void main() {
 	m += GET_BONE_MATRIX(bones.y, bones_a.y, bones_b.y, in_weight_attrib.y);
 	m += GET_BONE_MATRIX(bones.z, bones_a.z, bones_b.z, in_weight_attrib.z);
 	m += GET_BONE_MATRIX(bones.w, bones_a.w, bones_b.w, in_weight_attrib.w);
+#ifdef KEEP_VOLUME
+	blend_bone(TEX(bones.x), TEX(bones_a.x), TEX(bones_b.x), in_weight_attrib.x);
+	blend_bone(TEX(bones.y), TEX(bones_a.y), TEX(bones_b.y), in_weight_attrib.y);
+	blend_bone(TEX(bones.z), TEX(bones_a.z), TEX(bones_b.z), in_weight_attrib.z);
+	blend_bone(TEX(bones.w), TEX(bones_a.w), TEX(bones_b.w), in_weight_attrib.w);
+#endif
 
 #ifdef USE_EIGHT_WEIGHTS
 	bones = in_bone_attrib2 * uvec4(3);
@@ -270,6 +336,16 @@ void main() {
 	m += GET_BONE_MATRIX(bones.y, bones_a.y, bones_b.y, in_weight_attrib2.y);
 	m += GET_BONE_MATRIX(bones.z, bones_a.z, bones_b.z, in_weight_attrib2.z);
 	m += GET_BONE_MATRIX(bones.w, bones_a.w, bones_b.w, in_weight_attrib2.w);
+#ifdef KEEP_VOLUME
+	blend_bone(TEX(bones.x), TEX(bones_a.x), TEX(bones_b.x), in_weight_attrib2.x);
+	blend_bone(TEX(bones.y), TEX(bones_a.y), TEX(bones_b.y), in_weight_attrib2.y);
+	blend_bone(TEX(bones.z), TEX(bones_a.z), TEX(bones_b.z), in_weight_attrib2.z);
+	blend_bone(TEX(bones.w), TEX(bones_a.w), TEX(bones_b.w), in_weight_attrib2.w);
+#endif
+#endif
+
+#ifdef KEEP_VOLUME
+	m = get_blended_bone();
 #endif
 
 	// Reverse order because its transposed.

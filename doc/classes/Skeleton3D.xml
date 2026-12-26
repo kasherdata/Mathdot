@@ -392,6 +392,10 @@
 			If you follow the recommended workflow and explicitly have [PhysicalBoneSimulator3D] as a child of [Skeleton3D], you can control whether it is affected by raycasting without running [method physical_bones_start_simulation], by its [member SkeletonModifier3D.active].
 			However, for old (deprecated) configurations, [Skeleton3D] has an internal virtual [PhysicalBoneSimulator3D] for compatibility. This property controls the internal virtual [PhysicalBoneSimulator3D]'s [member SkeletonModifier3D.active].
 		</member>
+		<member name="keep_volume" type="bool" setter="set_keep_volume" getter="is_keeping_volume" default="false">
+			If [code]true[/code], limbs keep their thickness where they twist, such as at wrists and shoulders. By default, they get thinner there, by 29% halfway between two bones that are twisted by 90 degrees. Limbs may bulge a little at strong bends instead, and meshes whose weights were painted to hide the thinning may look better without this.
+			[b]Note:[/b] This takes a bit more time on the graphics card. [method MeshInstance3D.bake_mesh_from_current_skeleton_pose] ignores it.
+		</member>
 		<member name="modifier_callback_mode_process" type="int" setter="set_modifier_callback_mode_process" getter="get_modifier_callback_mode_process" enum="Skeleton3D.ModifierCallbackModeProcess" default="1">
 			Sets the processing timing for the Modifier.
 		</member>

@@ -635,6 +635,17 @@ void Skeleton3D::set_motion_scale(float p_motion_scale) {
 	motion_scale = p_motion_scale;
 }
 
+void Skeleton3D::set_keep_volume(bool p_enabled) {
+	keep_volume = p_enabled;
+	for (SkinReference *E : skin_bindings) {
+		RenderingServer::get_singleton()->skeleton_set_keep_volume(E->skeleton, keep_volume);
+	}
+}
+
+bool Skeleton3D::is_keeping_volume() const {
+	return keep_volume;
+}
+
 float Skeleton3D::get_motion_scale() const {
 	ERR_FAIL_COND_V(motion_scale <= 0, 1);
 	return motion_scale;
@@ -1101,6 +1112,7 @@ Ref<SkinReference> Skeleton3D::register_skin(const Ref<Skin> &p_skin) {
 	skin_ref->skeleton_node = this;
 	skin_ref->bind_count = 0;
 	skin_ref->skeleton = RenderingServer::get_singleton()->skeleton_create();
+	RenderingServer::get_singleton()->skeleton_set_keep_volume(skin_ref->skeleton, keep_volume);
 	skin_ref->skeleton_node = this;
 	skin_ref->skin = p_skin;
 
@@ -1358,6 +1370,9 @@ void Skeleton3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_motion_scale", "motion_scale"), &Skeleton3D::set_motion_scale);
 	ClassDB::bind_method(D_METHOD("get_motion_scale"), &Skeleton3D::get_motion_scale);
 
+	ClassDB::bind_method(D_METHOD("set_keep_volume", "enabled"), &Skeleton3D::set_keep_volume);
+	ClassDB::bind_method(D_METHOD("is_keeping_volume"), &Skeleton3D::is_keeping_volume);
+
 	ClassDB::bind_method(D_METHOD("set_show_rest_only", "enabled"), &Skeleton3D::set_show_rest_only);
 	ClassDB::bind_method(D_METHOD("is_show_rest_only"), &Skeleton3D::is_show_rest_only);
 
@@ -1367,6 +1382,7 @@ void Skeleton3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("advance", "delta"), &Skeleton3D::advance);
 
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "motion_scale", PROPERTY_HINT_RANGE, "0.001,10,0.001,or_greater"), "set_motion_scale", "get_motion_scale");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "keep_volume"), "set_keep_volume", "is_keeping_volume");
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "show_rest_only"), "set_show_rest_only", "is_show_rest_only");
 
 	ADD_GROUP("Modifier", "modifier_");

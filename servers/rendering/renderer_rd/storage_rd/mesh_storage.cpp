@@ -1275,7 +1275,7 @@ void MeshStorage::update_mesh_instances() {
 
 			push_constant.blend_shape_count = mi->mesh->blend_shape_count;
 			push_constant.normalized_blend_shapes = mi->mesh->blend_shape_mode == RSE::BLEND_SHAPE_MODE_NORMALIZED;
-			push_constant.pad1 = 0;
+			push_constant.keep_volume = sk != nullptr && sk->keep_volume;
 
 			RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(SkeletonShader::PushConstant));
 
@@ -2533,6 +2533,18 @@ void MeshStorage::skeleton_set_base_transform_2d(RID p_skeleton, const Transform
 	ERR_FAIL_COND(!skeleton->use_2d);
 
 	skeleton->base_transform_2d = p_base_transform;
+}
+
+void MeshStorage::skeleton_set_keep_volume(RID p_skeleton, bool p_enabled) {
+	Skeleton *skeleton = skeleton_owner.get_or_null(p_skeleton);
+
+	ERR_FAIL_NULL(skeleton);
+
+	if (skeleton->keep_volume != p_enabled) {
+		skeleton->keep_volume = p_enabled;
+		skeleton->version++;
+		_skeleton_make_dirty(skeleton);
+	}
 }
 
 void MeshStorage::_update_dirty_skeletons() {

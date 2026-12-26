@@ -186,6 +186,7 @@ private:
 
 	bool show_rest_only = false;
 	float motion_scale = 1.0;
+	bool keep_volume = false;
 
 	uint64_t version = 1;
 
@@ -270,6 +271,8 @@ public:
 
 	void set_motion_scale(float p_motion_scale);
 	float get_motion_scale() const;
+	void set_keep_volume(bool p_enabled);
+	bool is_keeping_volume() const;
 
 	// bone metadata
 	Variant get_bone_meta(int p_bone, const StringName &p_key) const;

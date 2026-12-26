@@ -50,7 +50,7 @@ layout(push_constant, std430) uniform Params {
 	uint blend_shape_count;
 	bool normalized_blend_shapes;
 	uint normal_tangent_stride;
-	uint pad1;
+	bool keep_volume;
 
 	vec2 skeleton_transform_x;
 	vec2 skeleton_transform_y;
@@ -129,6 +129,63 @@ vec3 skin_normal(vec3 normal, mat3 m) {
 	result *= dot(m[0], a) < 0.0 ? -1.0 : 1.0;
 	float len = length(result);
 	return len > 1e-15 ? result / len : normalize(normal * m);
+}
+
+// Blends the rotations of the bones instead of their matrices, so that a limb keeps its thickness where it twists.
+// Each bone is split into a rotation with a translation, blended as dual quaternions, and what is left: scale and shear.
+vec4 blend_real = vec4(0.0);
+vec4 blend_dual = vec4(0.0);
+mat3 blend_scale = mat3(0.0);
+
+void blend_bone(vec4 row_x, vec4 row_y, vec4 row_z, float weight) {
+	if (weight <= 0.0) {
+		return;
+	}
+	mat3 bone = transpose(mat3(row_x.xyz, row_y.xyz, row_z.xyz));
+	float length_x = length(bone[0]);
+	vec3 x = length_x > 1e-12 ? bone[0] / length_x : vec3(1.0, 0.0, 0.0);
+	vec3 y = bone[1] - x * dot(x, bone[1]);
+	float length_y = length(y);
+	y = length_y > 1e-12 ? y / length_y : normalize(abs(x.x) < 0.9 ? cross(x, vec3(1.0, 0.0, 0.0)) : cross(x, vec3(0.0, 1.0, 0.0)));
+	vec3 z = cross(x, y);
+
+	vec4 q;
+	float trace = x.x + y.y + z.z;
+	if (trace > 0.0) {
+		q = vec4(y.z - z.y, z.x - x.z, x.y - y.x, 1.0 + trace);
+	} else if (x.x > y.y && x.x > z.z) {
+		q = vec4(1.0 + x.x - y.y - z.z, x.y + y.x, z.x + x.z, y.z - z.y);
+	} else if (y.y > z.z) {
+		q = vec4(x.y + y.x, 1.0 + y.y - x.x - z.z, y.z + z.y, z.x - x.z);
+	} else {
+		q = vec4(z.x + x.z, y.z + z.y, 1.0 + z.z - x.x - y.y, x.y - y.x);
+	}
+	q = normalize(q);
+	if (dot(q, blend_real) < 0.0) {
+		q = -q; // The same rotation, but the shorter way.
+	}
+
+	vec3 t = vec3(row_x.w, row_y.w, row_z.w);
+	blend_real += q * weight;
+	blend_dual += 0.5 * vec4(t * q.w + cross(t, q.xyz), -dot(t, q.xyz)) * weight;
+	blend_scale += transpose(mat3(x, y, z)) * bone * weight;
+}
+
+// The blended bone, with its rows in the columns, like the bones themselves.
+mat4 get_blended_bone() {
+	float len = length(blend_real);
+	if (len < 1e-8) {
+		return mat4(vec4(0.0), vec4(0.0), vec4(0.0), vec4(0.0, 0.0, 0.0, 1.0));
+	}
+	vec4 q = blend_real / len;
+	vec4 d = blend_dual / len;
+	vec3 t = 2.0 * (q.w * d.xyz - d.w * q.xyz + cross(q.xyz, d.xyz));
+	mat3 rotation = mat3(
+			1.0 - 2.0 * (q.y * q.y + q.z * q.z), 2.0 * (q.x * q.y + q.w * q.z), 2.0 * (q.x * q.z - q.w * q.y),
+			2.0 * (q.x * q.y - q.w * q.z), 1.0 - 2.0 * (q.x * q.x + q.z * q.z), 2.0 * (q.y * q.z + q.w * q.x),
+			2.0 * (q.x * q.z + q.w * q.y), 2.0 * (q.y * q.z - q.w * q.x), 1.0 - 2.0 * (q.x * q.x + q.y * q.y));
+	mat3 rows = transpose(rotation * blend_scale);
+	return mat4(vec4(rows[0], t.x), vec4(rows[1], t.y), vec4(rows[2], t.z), vec4(0.0, 0.0, 0.0, 1.0));
 }
 
 void main() {
@@ -274,6 +331,12 @@ void main() {
 		m += mat4(bone_transforms.data[bones_01.y], bone_transforms.data[bones_01.y + 1], bone_transforms.data[bones_01.y + 2], vec4(0.0, 0.0, 0.0, 1.0)) * weights_01.y;
 		m += mat4(bone_transforms.data[bones_23.x], bone_transforms.data[bones_23.x + 1], bone_transforms.data[bones_23.x + 2], vec4(0.0, 0.0, 0.0, 1.0)) * weights_23.x;
 		m += mat4(bone_transforms.data[bones_23.y], bone_transforms.data[bones_23.y + 1], bone_transforms.data[bones_23.y + 2], vec4(0.0, 0.0, 0.0, 1.0)) * weights_23.y;
+		if (params.keep_volume) {
+			blend_bone(bone_transforms.data[bones_01.x], bone_transforms.data[bones_01.x + 1], bone_transforms.data[bones_01.x + 2], weights_01.x);
+			blend_bone(bone_transforms.data[bones_01.y], bone_transforms.data[bones_01.y + 1], bone_transforms.data[bones_01.y + 2], weights_01.y);
+			blend_bone(bone_transforms.data[bones_23.x], bone_transforms.data[bones_23.x + 1], bone_transforms.data[bones_23.x + 2], weights_23.x);
+			blend_bone(bone_transforms.data[bones_23.y], bone_transforms.data[bones_23.y + 1], bone_transforms.data[bones_23.y + 2], weights_23.y);
+		}
 
 		if (params.skin_weight_offset == 4) {
 			//using 8 bones/weights
@@ -294,6 +357,16 @@ void main() {
 			m += mat4(bone_transforms.data[bones_01.y], bone_transforms.data[bones_01.y + 1], bone_transforms.data[bones_01.y + 2], vec4(0.0, 0.0, 0.0, 1.0)) * weights_01.y;
 			m += mat4(bone_transforms.data[bones_23.x], bone_transforms.data[bones_23.x + 1], bone_transforms.data[bones_23.x + 2], vec4(0.0, 0.0, 0.0, 1.0)) * weights_23.x;
 			m += mat4(bone_transforms.data[bones_23.y], bone_transforms.data[bones_23.y + 1], bone_transforms.data[bones_23.y + 2], vec4(0.0, 0.0, 0.0, 1.0)) * weights_23.y;
+			if (params.keep_volume) {
+				blend_bone(bone_transforms.data[bones_01.x], bone_transforms.data[bones_01.x + 1], bone_transforms.data[bones_01.x + 2], weights_01.x);
+				blend_bone(bone_transforms.data[bones_01.y], bone_transforms.data[bones_01.y + 1], bone_transforms.data[bones_01.y + 2], weights_01.y);
+				blend_bone(bone_transforms.data[bones_23.x], bone_transforms.data[bones_23.x + 1], bone_transforms.data[bones_23.x + 2], weights_23.x);
+				blend_bone(bone_transforms.data[bones_23.y], bone_transforms.data[bones_23.y + 1], bone_transforms.data[bones_23.y + 2], weights_23.y);
+			}
+		}
+
+		if (params.keep_volume) {
+			m = get_blended_bone();
 		}
 
 		//reverse order because its transposed
