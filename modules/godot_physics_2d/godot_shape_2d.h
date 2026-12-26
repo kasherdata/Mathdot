@@ -46,6 +46,18 @@ public:
 	virtual ~GodotShapeOwner2D() {}
 };
 
+// How the material of a shape is spread out, in the coordinates of the shape.
+struct GodotMassDistribution2D {
+	double area = 0.0; // Zero for shapes without a volume, which weigh nothing.
+	Vector2 center;
+	// Variance and covariance of the position around the center.
+	double xx = 0.0;
+	double yy = 0.0;
+	double xy = 0.0;
+
+	GodotMassDistribution2D transformed(const Transform2D &p_transform) const;
+};
+
 class GodotShape2D {
 	RID self;
 	Rect2 aabb;
@@ -83,6 +95,7 @@ public:
 
 	virtual bool intersect_segment(const Vector2 &p_begin, const Vector2 &p_end, Vector2 &r_point, Vector2 &r_normal) const = 0;
 	virtual real_t get_moment_of_inertia(real_t p_mass, const Size2 &p_scale) const = 0;
+	virtual GodotMassDistribution2D get_mass_distribution() const { return GodotMassDistribution2D(); }
 	virtual void set_data(const Variant &p_data) = 0;
 	virtual Variant get_data() const = 0;
 
@@ -279,6 +292,7 @@ public:
 	virtual bool contains_point(const Vector2 &p_point) const override;
 	virtual bool intersect_segment(const Vector2 &p_begin, const Vector2 &p_end, Vector2 &r_point, Vector2 &r_normal) const override;
 	virtual real_t get_moment_of_inertia(real_t p_mass, const Size2 &p_scale) const override;
+	virtual GodotMassDistribution2D get_mass_distribution() const override;
 
 	virtual void set_data(const Variant &p_data) override;
 	virtual Variant get_data() const override;
@@ -312,6 +326,7 @@ public:
 	virtual bool contains_point(const Vector2 &p_point) const override;
 	virtual bool intersect_segment(const Vector2 &p_begin, const Vector2 &p_end, Vector2 &r_point, Vector2 &r_normal) const override;
 	virtual real_t get_moment_of_inertia(real_t p_mass, const Size2 &p_scale) const override;
+	virtual GodotMassDistribution2D get_mass_distribution() const override;
 
 	virtual void set_data(const Variant &p_data) override;
 	virtual Variant get_data() const override;
@@ -386,6 +401,7 @@ public:
 	virtual bool contains_point(const Vector2 &p_point) const override;
 	virtual bool intersect_segment(const Vector2 &p_begin, const Vector2 &p_end, Vector2 &r_point, Vector2 &r_normal) const override;
 	virtual real_t get_moment_of_inertia(real_t p_mass, const Size2 &p_scale) const override;
+	virtual GodotMassDistribution2D get_mass_distribution() const override;
 
 	virtual void set_data(const Variant &p_data) override;
 	virtual Variant get_data() const override;
@@ -439,6 +455,7 @@ public:
 	virtual bool contains_point(const Vector2 &p_point) const override;
 	virtual bool intersect_segment(const Vector2 &p_begin, const Vector2 &p_end, Vector2 &r_point, Vector2 &r_normal) const override;
 	virtual real_t get_moment_of_inertia(real_t p_mass, const Size2 &p_scale) const override;
+	virtual GodotMassDistribution2D get_mass_distribution() const override;
 
 	virtual void set_data(const Variant &p_data) override;
 	virtual Variant get_data() const override;

@@ -59,3 +59,9 @@ The fix for HDR images is a plain bug fix. The wider kernel for shrinking follow
 - H. Karcher. *Riemannian center of mass and mollifier smoothing.* Communications on Pure and Applied Mathematics 30(5), 509–541, 1977. [doi:10.1002/cpa.3160300502](https://doi.org/10.1002/cpa.3160300502). The definition of that average.
 
 Only 3D rotation tracks use it. Rotations stored in ordinary property tracks, and the rotation of root motion, are still blended one after another.
+
+## 12. Weight and balance of 2D shapes
+
+- B. Mirtich. *Fast and Accurate Computation of Polyhedral Mass Properties.* Journal of Graphics Tools 1(2), 31–50, 1996. [doi:10.1080/10867651.1996.10487458](https://doi.org/10.1080/10867651.1996.10487458). Finding the mass, center and inertia of a shape from its boundary, in 3D. This fork uses the same idea in 2D (Green's theorem).
+
+Only Godot's own 2D physics has this option. In 3D, Jolt Physics is already exact, and the older Godot Physics is unchanged.

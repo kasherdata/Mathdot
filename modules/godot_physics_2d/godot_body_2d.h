@@ -104,6 +104,7 @@ class GodotBody2D : public GodotCollisionObject2D {
 	bool can_sleep = true;
 	bool first_time_kinematic = false;
 	void _mass_properties_changed();
+	bool _update_exact_mass_properties();
 	virtual void _shapes_changed() override;
 	Transform2D new_transform;
 

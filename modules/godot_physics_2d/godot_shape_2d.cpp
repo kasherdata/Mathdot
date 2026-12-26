@@ -113,6 +113,18 @@ bool GodotWorldBoundaryShape2D::intersect_segment(const Vector2 &p_begin, const 
 	return true;
 }
 
+GodotMassDistribution2D GodotMassDistribution2D::transformed(const Transform2D &p_transform) const {
+	const Vector2 &a = p_transform.columns[0];
+	const Vector2 &b = p_transform.columns[1];
+	GodotMassDistribution2D dist;
+	dist.area = area * Math::abs(p_transform.determinant());
+	dist.center = p_transform.xform(center);
+	dist.xx = a.x * a.x * xx + 2.0 * a.x * b.x * xy + b.x * b.x * yy;
+	dist.yy = a.y * a.y * xx + 2.0 * a.y * b.y * xy + b.y * b.y * yy;
+	dist.xy = a.x * a.y * xx + (a.x * b.y + b.x * a.y) * xy + b.x * b.y * yy;
+	return dist;
+}
+
 real_t GodotWorldBoundaryShape2D::get_moment_of_inertia(real_t p_mass, const Size2 &p_scale) const {
 	return 0;
 }
@@ -289,6 +301,13 @@ real_t GodotCircleShape2D::get_moment_of_inertia(real_t p_mass, const Size2 &p_s
 	return p_mass * (a * a + b * b) / 4;
 }
 
+GodotMassDistribution2D GodotCircleShape2D::get_mass_distribution() const {
+	GodotMassDistribution2D dist;
+	dist.area = Math::PI * radius * radius;
+	dist.xx = dist.yy = (double)radius * radius / 4.0;
+	return dist;
+}
+
 void GodotCircleShape2D::set_data(const Variant &p_data) {
 	ERR_FAIL_COND(!p_data.is_num());
 	radius = p_data;
@@ -348,6 +367,14 @@ bool GodotRectangleShape2D::intersect_segment(const Vector2 &p_begin, const Vect
 real_t GodotRectangleShape2D::get_moment_of_inertia(real_t p_mass, const Size2 &p_scale) const {
 	Vector2 he2 = half_extents * 2 * p_scale;
 	return p_mass * he2.dot(he2) / 12.0;
+}
+
+GodotMassDistribution2D GodotRectangleShape2D::get_mass_distribution() const {
+	GodotMassDistribution2D dist;
+	dist.area = 4.0 * half_extents.x * half_extents.y;
+	dist.xx = (double)half_extents.x * half_extents.x / 3.0;
+	dist.yy = (double)half_extents.y * half_extents.y / 3.0;
+	return dist;
 }
 
 void GodotRectangleShape2D::set_data(const Variant &p_data) {
@@ -464,6 +491,23 @@ real_t GodotCapsuleShape2D::get_moment_of_inertia(real_t p_mass, const Size2 &p_
 	return p_mass * he2.dot(he2) / 12.0;
 }
 
+GodotMassDistribution2D GodotCapsuleShape2D::get_mass_distribution() const {
+	// A rectangle with half a disc on both ends.
+	const double r = radius;
+	const double half_length = MAX(0.0, height * 0.5 - r);
+	const double rect_area = 4.0 * r * half_length;
+	const double disc_area = Math::PI * r * r;
+	GodotMassDistribution2D dist;
+	dist.area = rect_area + disc_area;
+	if (dist.area > 0.0) {
+		// The center of half a disc is 4r / 3pi away from its flat side.
+		const double disc_yy = half_length * half_length + half_length * 8.0 * r / (3.0 * Math::PI) + r * r / 4.0;
+		dist.xx = (rect_area * r * r / 3.0 + disc_area * r * r / 4.0) / dist.area;
+		dist.yy = (rect_area * half_length * half_length / 3.0 + disc_area * disc_yy) / dist.area;
+	}
+	return dist;
+}
+
 void GodotCapsuleShape2D::set_data(const Variant &p_data) {
 	ERR_FAIL_COND(p_data.get_type() != Variant::ARRAY && p_data.get_type() != Variant::VECTOR2);
 
@@ -567,6 +611,42 @@ real_t GodotConvexPolygonShape2D::get_moment_of_inertia(real_t p_mass, const Siz
 	}
 
 	return p_mass * aabb_new.size.dot(aabb_new.size) / 12.0;
+}
+
+GodotMassDistribution2D GodotConvexPolygonShape2D::get_mass_distribution() const {
+	// Green's theorem turns the integrals over the area into sums along the edges.
+	// Relative to the first point, because that keeps more digits far from the origin.
+	GodotMassDistribution2D dist;
+	double doubled_area = 0.0;
+	double x = 0.0;
+	double y = 0.0;
+	double xx = 0.0;
+	double yy = 0.0;
+	double xy = 0.0;
+	for (int i = 1; i < point_count - 1; i++) {
+		const double ax = (double)points[i].pos.x - points[0].pos.x;
+		const double ay = (double)points[i].pos.y - points[0].pos.y;
+		const double bx = (double)points[i + 1].pos.x - points[0].pos.x;
+		const double by = (double)points[i + 1].pos.y - points[0].pos.y;
+		const double cross = ax * by - ay * bx;
+		doubled_area += cross;
+		x += cross * (ax + bx);
+		y += cross * (ay + by);
+		xx += cross * (ax * ax + ax * bx + bx * bx);
+		yy += cross * (ay * ay + ay * by + by * by);
+		xy += cross * (2.0 * ax * ay + ax * by + bx * ay + 2.0 * bx * by);
+	}
+	if (doubled_area == 0.0) {
+		return dist;
+	}
+	x /= 3.0 * doubled_area;
+	y /= 3.0 * doubled_area;
+	dist.area = Math::abs(doubled_area) * 0.5;
+	dist.center = points[0].pos + Vector2(x, y);
+	dist.xx = xx / (6.0 * doubled_area) - x * x;
+	dist.yy = yy / (6.0 * doubled_area) - y * y;
+	dist.xy = xy / (12.0 * doubled_area) - x * y;
+	return dist;
 }
 
 void GodotConvexPolygonShape2D::set_data(const Variant &p_data) {

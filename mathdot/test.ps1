@@ -16,6 +16,7 @@ $parts = @(
 	@('--test-case=*[Fork]*')
 )
 New-Item -ItemType Directory -Force $work | Out-Null
+$saved = $env:LOCALAPPDATA, $env:TEMP, $env:TMP
 $jobs = for ($i = 0; $i -lt $parts.Count; $i++) {
 	$log = Join-Path $work "$i.log"
 	# Every run empties Godot's test folder, so parts need a cache folder each.
@@ -26,6 +27,7 @@ $jobs = for ($i = 0; $i -lt $parts.Count; $i++) {
 	$null = $p.Handle # Keeps the exit code readable.
 	@{ Process = $p; Log = $log }
 }
+$env:LOCALAPPDATA, $env:TEMP, $env:TMP = $saved
 $failed = 0
 foreach ($job in $jobs) {
 	$job.Process.WaitForExit()

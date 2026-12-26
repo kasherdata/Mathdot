@@ -35,10 +35,42 @@
 #include "godot_constraint_2d.h"
 #include "godot_space_2d.h"
 
+#include "core/config/project_settings.h"
+
 void GodotBody2D::_mass_properties_changed() {
 	if (get_space() && !mass_properties_update_list.in_list()) {
 		get_space()->body_add_to_mass_properties_update_list(&mass_properties_update_list);
 	}
+}
+
+// Uses the real area of the shapes, instead of the area of their bounding rectangles. Returns false if they have none.
+bool GodotBody2D::_update_exact_mass_properties() {
+	LocalVector<GodotMassDistribution2D> parts;
+	double total_area = 0.0;
+	for (int i = 0; i < get_shape_count(); i++) {
+		if (!is_shape_disabled(i)) {
+			parts.push_back(get_shape(i)->get_mass_distribution().transformed(get_shape_transform(i)));
+			total_area += parts[parts.size() - 1].area;
+		}
+	}
+	if (total_area <= 0.0) {
+		return false;
+	}
+
+	if (calculate_center_of_mass) {
+		center_of_mass_local = Vector2();
+		for (const GodotMassDistribution2D &part : parts) {
+			center_of_mass_local += part.center * (part.area / total_area);
+		}
+	}
+	if (calculate_inertia) {
+		double sum = 0.0;
+		for (const GodotMassDistribution2D &part : parts) {
+			sum += part.area * (part.xx + part.yy + part.center.distance_squared_to(center_of_mass_local));
+		}
+		inertia = mass * sum / total_area;
+	}
+	return true;
 }
 
 void GodotBody2D::update_mass_properties() {
@@ -46,6 +78,8 @@ void GodotBody2D::update_mass_properties() {
 
 	switch (mode) {
 		case PS2DE::BODY_MODE_RIGID: {
+			const bool is_exact = GLOBAL_GET_CACHED(bool, "physics/2d/exact_mass_properties") && _update_exact_mass_properties();
+
 			real_t total_area = 0;
 			for (int i = 0; i < get_shape_count(); i++) {
 				if (is_shape_disabled(i)) {
@@ -54,7 +88,7 @@ void GodotBody2D::update_mass_properties() {
 				total_area += get_shape_aabb(i).get_area();
 			}
 
-			if (calculate_center_of_mass) {
+			if (calculate_center_of_mass && !is_exact) {
 				// We have to recompute the center of mass.
 				center_of_mass_local = Vector2();
 
@@ -76,7 +110,7 @@ void GodotBody2D::update_mass_properties() {
 				}
 			}
 
-			if (calculate_inertia) {
+			if (calculate_inertia && !is_exact) {
 				inertia = 0;
 
 				for (int i = 0; i < get_shape_count(); i++) {

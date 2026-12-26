@@ -2579,6 +2579,11 @@
 			During each physics tick, Godot will multiply the linear velocity of RigidBodies by [code]1.0 - combined_damp / physics_ticks_per_second[/code], where [code]combined_damp[/code] is the sum of the linear damp of the body and this value, or the area's value the body is in, assuming the body defaults to combine damp values. See [enum RigidBody2D.DampMode].
 			[b]Warning:[/b] Godot's damping calculations are simulation tick rate dependent. Changing [member physics/common/physics_ticks_per_second] may significantly change the outcomes and feel of your simulation. This is true for the entire range of damping values greater than 0. To get back to a similar feel, you also need to change your damp values. This needed change is not proportional and differs from case to case.
 		</member>
+		<member name="physics/2d/exact_mass_properties" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], the center of mass and the inertia of a [RigidBody2D] are calculated from the exact area of its shapes. If [code]false[/code], every shape counts as its bounding rectangle, with its center of mass at the origin of the shape. The difference is largest for polygons.
+			[b]Note:[/b] Existing games will feel different with this setting enabled. Bodies turn more easily, and bodies with polygons can balance around another point.
+			[b]Note:[/b] Shapes without an area, such as [SegmentShape2D], weigh nothing if the body has other shapes. This setting is only used by GodotPhysics2D.
+		</member>
 		<member name="physics/2d/physics_engine" type="String" setter="" getter="" default="&quot;DEFAULT&quot;" keywords="godotphysics">
 			Sets which physics engine to use for 2D physics.
 			[b]DEFAULT[/b] is currently equivalent to [b]GodotPhysics2D[/b], but may change in future releases. Select an explicit implementation if you want to ensure that your project stays on the same engine.
