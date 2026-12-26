@@ -34,6 +34,8 @@
 #include "../spaces/jolt_space_3d.h"
 #include "jolt_body_3d.h"
 
+#include "servers/physics_damping.h"
+
 JoltPhysicsDirectBodyState3D::JoltPhysicsDirectBodyState3D(JoltBody3D *p_body) :
 		body(p_body) {
 }
@@ -247,8 +249,9 @@ void JoltPhysicsDirectBodyState3D::integrate_forces() {
 	Vector3 linear_velocity = get_linear_velocity();
 	Vector3 angular_velocity = get_angular_velocity();
 
-	linear_velocity *= MAX(1.0f - (float)get_total_linear_damp() * step, 0.0f);
-	angular_velocity *= MAX(1.0f - (float)get_total_angular_damp() * step, 0.0f);
+	const bool exact_damping = physics_is_damping_exact_3d();
+	linear_velocity *= physics_get_damping_factor(get_total_linear_damp(), step, exact_damping);
+	angular_velocity *= physics_get_damping_factor(get_total_angular_damp(), step, exact_damping);
 
 	linear_velocity += get_total_gravity() * step;
 

@@ -31,6 +31,7 @@
 #include "physics_direct_body_state_2d.h"
 
 #include "core/object/class_db.h"
+#include "servers/physics_damping.h"
 
 void PhysicsDirectBodyState2D::integrate_forces() {
 	real_t step = get_step();
@@ -39,21 +40,9 @@ void PhysicsDirectBodyState2D::integrate_forces() {
 
 	real_t av = get_angular_velocity();
 
-	real_t damp = 1.0 - step * get_total_linear_damp();
-
-	if (damp < 0) { // reached zero in the given time
-		damp = 0;
-	}
-
-	lv *= damp;
-
-	damp = 1.0 - step * get_total_angular_damp();
-
-	if (damp < 0) { // reached zero in the given time
-		damp = 0;
-	}
-
-	av *= damp;
+	const bool exact_damping = physics_is_damping_exact_2d();
+	lv *= physics_get_damping_factor(get_total_linear_damp(), step, exact_damping);
+	av *= physics_get_damping_factor(get_total_angular_damp(), step, exact_damping);
 
 	set_linear_velocity(lv);
 	set_angular_velocity(av);

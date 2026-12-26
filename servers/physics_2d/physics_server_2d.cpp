@@ -356,6 +356,7 @@ PhysicsServer2D::PhysicsServer2D() {
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "physics/2d/default_linear_damp", PROPERTY_HINT_RANGE, "-1,100,0.001,or_greater"), 0.1);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "physics/2d/default_angular_damp", PROPERTY_HINT_RANGE, "-1,100,0.001,or_greater"), 1.0);
 
+	GLOBAL_DEF("physics/2d/exact_damping", false);
 	GLOBAL_DEF("physics/2d/exact_mass_properties", false);
 
 	// PhysicsServer2D

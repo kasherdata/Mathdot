@@ -106,11 +106,11 @@ struct World {
 	double get_y(RID p_body) const { return get_transform(p_body).origin.y; }
 	double get_angle(RID p_body) const { return get_transform(p_body).basis.get_euler().y; }
 
-	void step() {
+	void step(double p_step = STEP) {
 		server->sync();
 		server->flush_queries();
 		server->end_sync();
-		server->step(STEP);
+		server->step(p_step);
 		// Without the pauses of a game, Jolt's unfinished tasks pile up until its job system runs out of room.
 		if (++step_count % 8 == 0) {
 			OS::get_singleton()->delay_usec(500);

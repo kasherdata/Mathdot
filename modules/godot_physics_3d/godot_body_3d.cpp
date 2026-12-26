@@ -35,6 +35,8 @@
 #include "godot_constraint_3d.h"
 #include "godot_space_3d.h"
 
+#include "servers/physics_damping.h"
+
 void GodotBody3D::_mass_properties_changed() {
 	if (get_space() && !mass_properties_update_list.in_list()) {
 		get_space()->body_add_to_mass_properties_update_list(&mass_properties_update_list);
@@ -633,17 +635,9 @@ void GodotBody3D::integrate_forces(real_t p_step) {
 			Vector3 force = gravity * mass + applied_force + constant_force;
 			Vector3 torque = applied_torque + constant_torque;
 
-			real_t damp = 1.0 - p_step * total_linear_damp;
-
-			if (damp < 0) { // reached zero in the given time
-				damp = 0;
-			}
-
-			real_t angular_damp_new = 1.0 - p_step * total_angular_damp;
-
-			if (angular_damp_new < 0) { // reached zero in the given time
-				angular_damp_new = 0;
-			}
+			const bool exact_damping = physics_is_damping_exact_3d();
+			const real_t damp = physics_get_damping_factor(total_linear_damp, p_step, exact_damping);
+			const real_t angular_damp_new = physics_get_damping_factor(total_angular_damp, p_step, exact_damping);
 
 			linear_velocity *= damp;
 			angular_velocity *= angular_damp_new;

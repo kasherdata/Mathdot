@@ -43,6 +43,7 @@
 #include "jolt_soft_body_3d.h"
 
 #include "servers/physics_3d/physics_server_3d_constants.h"
+#include "servers/physics_damping.h"
 
 JPH::BroadPhaseLayer JoltBody3D::_get_broad_phase_layer() const {
 	switch (mode) {
@@ -155,12 +156,13 @@ void JoltBody3D::_integrate_forces(float p_step) {
 	// forces whereas Jolt does it after integrating forces. The way Godot Physics does it seems to yield more
 	// consistent results across different update frequencies when using high (>1) damping values, so we apply the
 	// damping ourselves instead, before any force integration happens.
+	const bool exact_damping = physics_is_damping_exact_3d();
 	JPH::Vec3 linear_velocity = motion_properties.GetLinearVelocity();
-	linear_velocity *= MAX(1.0f - total_linear_damp * p_step, 0.0f);
+	linear_velocity *= (float)physics_get_damping_factor(total_linear_damp, p_step, exact_damping);
 	motion_properties.SetLinearVelocity(linear_velocity);
 
 	JPH::Vec3 angular_velocity = motion_properties.GetAngularVelocity();
-	angular_velocity *= MAX(1.0f - total_angular_damp * p_step, 0.0f);
+	angular_velocity *= (float)physics_get_damping_factor(total_angular_damp, p_step, exact_damping);
 	motion_properties.SetAngularVelocity(angular_velocity);
 
 	jolt_body->AddForce(to_jolt(total_gravity / motion_properties.GetInverseMass() + constant_force));
