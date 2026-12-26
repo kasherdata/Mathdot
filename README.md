@@ -97,6 +97,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotRepair` | Extra packets that can stand in for any others that get lost |
 | `MathdotExact` | `sin`, `cos`, `exp` and others that give the same bits on every computer, and sums whose order doesn't matter |
 | `MathdotText` | Finds the right name in spite of typos |
+| `MathdotRegex` | Tests whether a regular text pattern matches without exponential backtracking; optional, existence only |
 | `MathdotStatistics` | Waiting lines, balance tests that stop early, few test runs that cover every pair of settings, how long to keep unused things loaded, and fair votes on the next map |
 | `MathdotSkill` | How good a player is, after a few games |
 | `MathdotSound` | The sound of struck bars and planks, from their size and material |

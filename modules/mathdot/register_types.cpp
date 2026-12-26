@@ -38,6 +38,7 @@
 #include "mathdot_network.h"
 #include "mathdot_planning.h"
 #include "mathdot_random.h"
+#include "mathdot_regex.h"
 #include "mathdot_shapes.h"
 #include "mathdot_statistics.h"
 #include "mathdot_terrain.h"
@@ -66,6 +67,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(MathdotWind);
 	GDREGISTER_CLASS(MathdotWater);
 	GDREGISTER_CLASS(MathdotText);
+	GDREGISTER_CLASS(MathdotRegex);
 	GDREGISTER_ABSTRACT_CLASS(MathdotExact);
 	GDREGISTER_CLASS(MathdotStateCoder);
 	GDREGISTER_ABSTRACT_CLASS(MathdotRepair);

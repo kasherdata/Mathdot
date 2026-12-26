@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotRegex" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Tests whether text matches a regular pattern without backtracking.
+	</brief_description>
+	<description>
+		An optional bounded-pattern finite-state search for chat filters, names, or other text that may be very long. Compile a pattern, check the returned error code, then compare [method search] with [constant MATCH_FOUND]. Each compiled state is visited at most once per character; nested repetitions never cause exponential backtracking. Work still grows with both pattern size and text length, so enforce reasonable input limits.
+		Supports literal Unicode characters, ASCII shorthand classes \d, \w, \s and their negations, bracket classes/ranges, ordinary and noncapturing groups, alternation, *, +, ?, dot (except line feed), ^, $, \A, \Z, \z, \b and \B (ASCII word boundary), escaped ASCII punctuation and selected control/hex escapes. Ordinary groups do not capture. $ and \Z also match before a final line feed. No flags, backreferences, captures, lookaround, counted/lazy/possessive repetition, Unicode property escapes or POSIX classes. Unsupported syntax is an error. There is a 2048-character pattern limit and 128-level group limit. The standard [RegEx] class is unchanged and should still be used when its richer matching and captures are needed.
+	</description>
+	<methods>
+		<method name="clear">
+			<return type="void" />
+			<description>Discard the compiled pattern and error message.</description>
+		</method>
+		<method name="compile">
+			<return type="int" enum="Error" />
+			<param index="0" name="pattern" type="String" />
+			<description>Compile the supported regular expression. Returns [constant OK] on success, otherwise an error. A failed compilation discards the previous expression. Read [method get_error_message] for details.</description>
+		</method>
+		<method name="get_error_message" qualifiers="const">
+			<return type="String" />
+			<description>Returns the last compilation error, or an empty string.</description>
+		</method>
+		<method name="get_pattern" qualifiers="const">
+			<return type="String" />
+			<description>Returns the last pattern passed to [method compile].</description>
+		</method>
+		<method name="get_state_count" qualifiers="const">
+			<return type="int" />
+			<description>Returns the compiled state count, useful for estimating matching work, or zero when invalid.</description>
+		</method>
+		<method name="is_valid" qualifiers="const">
+			<return type="bool" />
+			<description>Returns whether a pattern was compiled successfully.</description>
+		</method>
+		<method name="search" qualifiers="const">
+			<return type="int" enum="MathdotRegex.MatchResult" />
+			<param index="0" name="subject" type="String" />
+			<param index="1" name="full_match" type="bool" default="false" />
+			<description>Tests for a matching substring, or the entire text if [param full_match] is true. Compare the result explicitly; invalid is not the same as no match. Does not return a location or captured groups.</description>
+		</method>
+	</methods>
+	<constants>
+		<constant name="MATCH_INVALID" value="-1" enum="MatchResult">No valid pattern has been compiled.</constant>
+		<constant name="MATCH_NONE" value="0" enum="MatchResult">No match exists.</constant>
+		<constant name="MATCH_FOUND" value="1" enum="MatchResult">At least one match exists.</constant>
+	</constants>
+</class>

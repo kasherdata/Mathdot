@@ -306,7 +306,7 @@ Changed: `core/string/regex.cpp`.
 
 A plain bug fix. `RegEx` stops when a pattern needs too much work, and then `search()` and `search_all()` reported the same as for text that isn't there. With the pattern `(a+)+c|z`, the "z" after 22 letters "a" wasn't found, and nothing said why. Now there is an error message. `sub()` had one, but it returned an empty text. It now returns the original text.
 
-Such patterns still aren't found. Writing them without a repeat inside of a repeat, here `a+c|z`, avoids the problem.
+Such patterns still aren't found through the existing RegEx API. Writing them without a repeat inside of a repeat, here `a+c|z`, avoids the problem. The separate MathdotRegex review class below supports a finite-state existence test without modifying that API.
 
 ### 45. Less work for flat areas
 
@@ -428,3 +428,9 @@ A plain bug fix. `String.similarity()` compares the pairs of neighboring charact
 - `MathdotSkill`: Bayes' rule on a list of possible levels. How to count an opponent whose level isn't sure is from M. E. Glickman. *Parameter Estimation in Large Dynamic Paired Comparison Experiments.* Journal of the Royal Statistical Society Series C 48(3), 377–394, 1999. [doi:10.1111/1467-9876.00159](https://doi.org/10.1111/1467-9876.00159)
 - `MathdotSound`: textbook math, the beam equation of Euler and Bernoulli.
 - `MathdotTexture`: E. Heitz, F. Neyret. *High-Performance By-Example Noise using a Histogram-Preserving Blending Operator.* Proceedings of the ACM on Computer Graphics and Interactive Techniques 1(2), 2018. [doi:10.1145/3233304](https://doi.org/10.1145/3233304)
+
+### MathdotRegex: finite-state regular text search (brief 96)
+
+- Ken Thompson. *Regular Expression Search Algorithm.* Communications of the ACM 11(6), 419–422, 1968. [doi:10.1145/363347.363387](https://doi.org/10.1145/363347.363387). [Original paper](https://www.jmeiners.com/efficient-programming-with-components/papers/regular-expressions.pdf).
+- Russ Cox. *Regular Expression Matching Can Be Simple And Fast*, January 2007. [Article](https://swtch.com/~rsc/regexp/regexp1.html). The state-set interpretation explains why tracking reachable states, rather than paths, eliminates exponential backtracking. This implementation was written independently as an explicit state graph with bounded recursive parsing and a two-buffer state-set evaluator; no third-party source copied.
+- [Native, official-engine and script regressions](checks/regex-linear/README.md). This is an opt-in existence/full-text predicate, not a PCRE replacement, capture or substring-location engine.
