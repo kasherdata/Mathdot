@@ -30,10 +30,17 @@
 
 #include "audio_effect_eq.h"
 
+#include "core/config/project_settings.h"
 #include "core/object/class_db.h"
 #include "servers/audio/audio_server.h"
 
 void AudioEffectEQInstance::process(const AudioFrame *p_src_frames, AudioFrame *p_dst_frames, int p_frame_count) {
+	if (GLOBAL_GET_CACHED(bool, "audio/effects/exact_equalizers")) {
+		chain.set_gains(base->gain.ptr());
+		chain.process(p_src_frames, p_dst_frames, p_frame_count);
+		return;
+	}
+
 	int band_count = bands[0].size();
 	EQ::BandProcess *proc_l = bands[0].ptrw();
 	EQ::BandProcess *proc_r = bands[1].ptrw();
@@ -66,6 +73,11 @@ Ref<AudioEffectInstance> AudioEffectEQ::instantiate() {
 	ins.instantiate();
 	ins->base = Ref<AudioEffectEQ>(this);
 	ins->gains.resize(eq.get_band_count());
+	Vector<float> frequencies;
+	for (int i = 0; i < eq.get_band_count(); i++) {
+		frequencies.push_back(eq.get_band_frequency(i));
+	}
+	ins->chain.set_bands(frequencies, AudioServer::get_singleton()->get_mix_rate());
 	for (int i = 0; i < 2; i++) {
 		ins->bands[i].resize(eq.get_band_count());
 		for (int j = 0; j < ins->bands[i].size(); j++) {

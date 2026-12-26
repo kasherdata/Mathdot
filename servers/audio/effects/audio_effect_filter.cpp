@@ -30,6 +30,7 @@
 
 #include "audio_effect_filter.h"
 
+#include "core/config/project_settings.h"
 #include "core/object/class_db.h"
 #include "servers/audio/audio_server.h"
 
@@ -77,9 +78,19 @@ void AudioEffectFilterInstance::process(const AudioFrame *p_src_frames, AudioFra
 	filter.set_stages(stages);
 	filter.set_sampling_rate(AudioServer::get_singleton()->get_mix_rate());
 
-	for (int i = 0; i < 2; i++) {
-		for (int j = 0; j < 4; j++) {
-			filter_process[i][j].update_coeffs();
+	if (GLOBAL_GET_CACHED(bool, "audio/effects/exact_filters") && filter.has_exact_coefficients()) {
+		AudioFilterSW::Coeffs coeffs[4];
+		stages = filter.prepare_exact_coefficients(coeffs, stages);
+		for (int i = 0; i < 2; i++) {
+			for (int j = 0; j < stages; j++) {
+				filter_process[i][j].set_coeffs(coeffs[j]);
+			}
+		}
+	} else {
+		for (int i = 0; i < 2; i++) {
+			for (int j = 0; j < 4; j++) {
+				filter_process[i][j].update_coeffs();
+			}
 		}
 	}
 

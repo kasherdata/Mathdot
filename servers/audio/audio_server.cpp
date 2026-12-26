@@ -1353,6 +1353,8 @@ void AudioServer::init() {
 	set_edited(false); //avoid editors from thinking this was edited
 #endif
 
+	GLOBAL_DEF("audio/effects/exact_filters", false);
+	GLOBAL_DEF("audio/effects/exact_equalizers", false);
 	GLOBAL_DEF_RST(PropertyInfo(Variant::INT, "audio/video/video_delay_compensation_ms", PROPERTY_HINT_RANGE, "-1000,1000,1,suffix:ms"), 0);
 }
 

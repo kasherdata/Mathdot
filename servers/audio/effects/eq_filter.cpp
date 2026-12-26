@@ -193,6 +193,179 @@ EQ::BandProcess EQ::get_band_processor(int p_band) const {
 	return band_proc;
 }
 
+// The gain in dB of a peak filter, at a frequency where the square of the sine of half the angle is p_height.
+double EQChain::_get_gain(const Band &p_filter, double p_gain, double p_height) const {
+	const double amplitude = Math::pow(10.0, p_gain / 40.0);
+	const double middle = p_height * (1.0 - p_height);
+	const double center = p_filter.height - p_height; // Half the difference of the cosines.
+	const double above = POW2(center) + middle * POW2(p_filter.alpha * amplitude);
+	const double below = POW2(center) + middle * POW2(p_filter.alpha / amplitude);
+	return 10.0 * Math::log(MAX(above, 1e-300) / MAX(below, 1e-300)) / Math::log(10.0);
+}
+
+void EQChain::set_bands(const Vector<float> &p_frequencies, float p_mix_rate) {
+	const int count = p_frequencies.size();
+	bands.clear();
+	bands.resize(count);
+	for (int i = 0; i < count; i++) {
+		const double below = i > 0 ? Math::log2((double)p_frequencies[i] / p_frequencies[i - 1]) : 0.0;
+		const double above = i < count - 1 ? Math::log2((double)p_frequencies[i + 1] / p_frequencies[i]) : 0.0;
+		const double octaves = below > 0.0 && above > 0.0 ? (below + above) * 0.5 : below + above;
+		const double angle = Math::TAU * MIN((double)p_frequencies[i] / p_mix_rate, 0.47);
+		Band &band = bands[i];
+		band.cosine = Math::cos(angle);
+		band.height = 0.5 - 0.5 * band.cosine;
+		band.alpha = Math::sin(angle) * Math::sinh(Math::LN2 * 0.5 * (octaves > 0.0 ? octaves : 1.0));
+	}
+
+	// Each filter also changes the bands around it. That is nearly in proportion to its own gain in dB, so it can be undone.
+	LocalVector<double> matrix;
+	matrix.resize(count * count);
+	inverse.resize(count * count);
+	for (int i = 0; i < count; i++) {
+		for (int j = 0; j < count; j++) {
+			matrix[i * count + j] = _get_gain(bands[j], 6.0, bands[i].height) / 6.0;
+			inverse[i * count + j] = i == j ? 1.0 : 0.0;
+		}
+	}
+	for (int column = 0; column < count; column++) {
+		int pivot = column;
+		for (int i = column + 1; i < count; i++) {
+			if (Math::abs(matrix[i * count + column]) > Math::abs(matrix[pivot * count + column])) {
+				pivot = i;
+			}
+		}
+		const double divisor = matrix[pivot * count + column];
+		ERR_FAIL_COND(divisor == 0.0);
+		for (int j = 0; j < count; j++) {
+			SWAP(matrix[pivot * count + j], matrix[column * count + j]);
+			SWAP(inverse[pivot * count + j], inverse[column * count + j]);
+			matrix[column * count + j] /= divisor;
+			inverse[column * count + j] /= divisor;
+		}
+		for (int i = 0; i < count; i++) {
+			const double factor = matrix[i * count + column];
+			if (i != column && factor != 0.0) {
+				for (int j = 0; j < count; j++) {
+					matrix[i * count + j] -= factor * matrix[column * count + j];
+					inverse[i * count + j] -= factor * inverse[column * count + j];
+				}
+			}
+		}
+	}
+	_solve();
+}
+
+void EQChain::_solve() {
+	const int count = bands.size();
+	double lowest = 0.0;
+	double highest = 0.0;
+	LocalVector<double> gains;
+	LocalVector<double> errors;
+	for (const Band &band : bands) {
+		lowest = MIN(lowest, (double)band.gain);
+		highest = MAX(highest, (double)band.gain);
+		gains.push_back(0.0);
+		errors.push_back(band.gain);
+	}
+	if (lowest == 0.0 && highest == 0.0) {
+		for (Band &band : bands) {
+			band.inner_gain = 0.0;
+		}
+		return;
+	}
+
+	// Neighbors with very different gains can't be matched exactly, so keep the best try.
+	double best = 1e300;
+	double step = 1.0;
+	for (int pass = 0; pass < 12; pass++) {
+		for (int i = 0; i < count; i++) {
+			double change = 0.0;
+			for (int j = 0; j < count; j++) {
+				change += inverse[i * count + j] * errors[j];
+			}
+			gains[i] = CLAMP(gains[i] + change * step, lowest - 30.0, highest + 30.0);
+		}
+		double worst = 0.0;
+		for (int i = 0; i < count; i++) {
+			errors[i] = bands[i].gain;
+			for (int j = 0; j < count; j++) {
+				errors[i] -= _get_gain(bands[j], gains[j], bands[i].height);
+			}
+			worst = MAX(worst, Math::abs(errors[i]));
+		}
+		if (worst < best) {
+			best = worst;
+			for (int i = 0; i < count; i++) {
+				bands[i].inner_gain = gains[i];
+			}
+		} else {
+			step *= 0.5;
+		}
+		if (worst < 0.01) {
+			break;
+		}
+	}
+
+	for (Band &band : bands) {
+		const double amplitude = Math::pow(10.0, band.inner_gain / 40.0);
+		const double a0 = 1.0 + band.alpha / amplitude;
+		band.b0 = (1.0 + band.alpha * amplitude) / a0;
+		band.b1 = -2.0 * band.cosine / a0;
+		band.b2 = (1.0 - band.alpha * amplitude) / a0;
+		band.a1 = band.b1;
+		band.a2 = (1.0 - band.alpha / amplitude) / a0;
+	}
+}
+
+void EQChain::set_gains(const float *p_gains) {
+	bool changed = false;
+	for (uint32_t i = 0; i < bands.size(); i++) {
+		changed = changed || bands[i].gain != p_gains[i];
+		bands[i].gain = p_gains[i];
+	}
+	if (changed) {
+		_solve();
+	}
+}
+
+void EQChain::process(const AudioFrame *p_src_frames, AudioFrame *p_dst_frames, int p_frame_count) {
+	for (int i = 0; i < p_frame_count; i++) {
+		p_dst_frames[i] = p_src_frames[i];
+	}
+	for (Band &band : bands) {
+		for (int channel = 0; channel < 2; channel++) {
+			double *in = band.in[channel];
+			double *out = band.out[channel];
+			if (band.inner_gain == 0.0) {
+				// Nothing to change, but remember what was played in case that a gain changes.
+				for (int i = MAX(0, p_frame_count - 2); i < p_frame_count; i++) {
+					in[1] = in[0];
+					in[0] = p_dst_frames[i][channel];
+				}
+				out[0] = in[0];
+				out[1] = in[1];
+				continue;
+			}
+			for (int i = 0; i < p_frame_count; i++) {
+				const double sample = p_dst_frames[i][channel];
+				const double result = band.b0 * sample + band.b1 * in[0] + band.b2 * in[1] - band.a1 * out[0] - band.a2 * out[1];
+				in[1] = in[0];
+				in[0] = sample;
+				out[1] = out[0];
+				out[0] = result;
+				p_dst_frames[i][channel] = result;
+			}
+			// Numbers this small only slow the processor down.
+			for (int i = 0; i < 2; i++) {
+				if (Math::abs(out[i]) < 1e-30) {
+					out[i] = 0.0;
+				}
+			}
+		}
+	}
+}
+
 EQ::EQ() {
 	mix_rate = 44100;
 }

@@ -67,6 +67,7 @@ public:
 		void set_filter(AudioFilterSW *p_filter, bool p_clear_history = true);
 		void process(float *p_samples, int p_amount, int p_stride = 1, bool p_interpolate = false);
 		void update_coeffs(int p_interp_buffer_len = 0);
+		void set_coeffs(const Coeffs &p_coeffs) { coeffs = p_coeffs; }
 		_ALWAYS_INLINE_ void process_one(float &p_sample);
 		_ALWAYS_INLINE_ void process_one_interp(float &p_sample);
 
@@ -92,6 +93,11 @@ public:
 	void set_stages(int p_stages); //adjust for multiple stages
 
 	void prepare_coefficients(Coeffs *p_coeffs);
+
+	// Low-pass and high-pass filters that lose 3 dB at the cutoff at any steepness, and a band-limit filter that works.
+	bool has_exact_coefficients() const { return mode == LOWPASS || mode == HIGHPASS || mode == BANDLIMIT; }
+	// The poles are 1 for 6 dB per octave, 2 for 12 dB and so on. Returns the number of filters to use in a row, at most 4.
+	int prepare_exact_coefficients(Coeffs *r_coeffs, int p_poles) const;
 
 	AudioFilterSW() {}
 };

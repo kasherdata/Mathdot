@@ -30,7 +30,9 @@
 
 #pragma once
 
+#include "core/templates/local_vector.h"
 #include "core/templates/vector.h"
+#include "servers/audio/audio_frame.h"
 
 class EQ {
 public:
@@ -80,6 +82,32 @@ public:
 
 	EQ();
 	~EQ();
+};
+
+// An equalizer with one peak filter after another. It leaves the sound alone when all gains are 0 dB.
+class EQChain {
+	struct Band {
+		double cosine = 0.0;
+		double alpha = 0.0;
+		double height = 0.0; // The square of the sine of half the angle of its center.
+
+		float gain = 0.0; // As set, in dB.
+		double inner_gain = 0.0; // Of the filter itself, in dB.
+		double b0 = 1.0, b1 = 0.0, b2 = 0.0, a1 = 0.0, a2 = 0.0;
+		double in[2][2] = {};
+		double out[2][2] = {};
+	};
+
+	LocalVector<Band> bands;
+	LocalVector<double> inverse;
+
+	double _get_gain(const Band &p_filter, double p_gain, double p_height) const;
+	void _solve();
+
+public:
+	void set_bands(const Vector<float> &p_frequencies, float p_mix_rate);
+	void set_gains(const float *p_gains);
+	void process(const AudioFrame *p_src_frames, AudioFrame *p_dst_frames, int p_frame_count);
 };
 
 /* Inline Function */

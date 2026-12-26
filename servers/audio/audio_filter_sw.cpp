@@ -184,6 +184,54 @@ void AudioFilterSW::prepare_coefficients(Coeffs *p_coeffs) {
 	p_coeffs->a2 /= 0.0 - a0;
 }
 
+int AudioFilterSW::prepare_exact_coefficients(Coeffs *r_coeffs, int p_poles) const {
+	const double omega = Math::TAU * CLAMP((double)cutoff, 1.0, sampling_rate * 0.4999) / sampling_rate;
+	const double sin_v = Math::sin(omega);
+	const double cos_v = Math::cos(omega);
+
+	if (mode == BANDLIMIT) {
+		// A notch filter that is twice as wide.
+		const double alpha = sin_v / MAX((double)resonance, 0.001);
+		for (int i = 0; i < p_poles; i++) {
+			r_coeffs[i].b0 = 1.0 / (1.0 + alpha);
+			r_coeffs[i].b1 = -2.0 * cos_v / (1.0 + alpha);
+			r_coeffs[i].b2 = r_coeffs[i].b0;
+			r_coeffs[i].a1 = -r_coeffs[i].b1;
+			r_coeffs[i].a2 = (alpha - 1.0) / (1.0 + alpha);
+		}
+		return p_poles;
+	}
+
+	ERR_FAIL_COND_V(mode != LOWPASS && mode != HIGHPASS, 0);
+	int count = 0;
+	if (p_poles % 2 == 1) {
+		const double slope = Math::tan(omega * 0.5);
+		Coeffs &coeffs = r_coeffs[count++];
+		coeffs.b0 = (mode == LOWPASS ? slope : 1.0) / (1.0 + slope);
+		coeffs.b1 = mode == LOWPASS ? coeffs.b0 : -coeffs.b0;
+		coeffs.b2 = 0.0;
+		coeffs.a1 = (1.0 - slope) / (1.0 + slope);
+		coeffs.a2 = 0.0;
+	}
+	for (int i = p_poles / 2 - 1; i >= 0; i--) {
+		// In a Butterworth filter, the peaks of some filters make up for what the others lose.
+		double q = 0.5 / Math::sin(Math::PI * (2 * i + 1) / (2 * p_poles));
+		if (i == 0) {
+			// Only the sharpest one resonates. The default of 0.5 leaves it as it is.
+			q *= Math::pow(16.0, resonance - 0.5);
+		}
+		const double alpha = sin_v / (2.0 * q);
+		const double a0 = 1.0 + alpha;
+		Coeffs &coeffs = r_coeffs[count++];
+		coeffs.b0 = (mode == LOWPASS ? 1.0 - cos_v : 1.0 + cos_v) * 0.5 / a0;
+		coeffs.b1 = coeffs.b0 * (mode == LOWPASS ? 2.0 : -2.0);
+		coeffs.b2 = coeffs.b0;
+		coeffs.a1 = 2.0 * cos_v / a0;
+		coeffs.a2 = (alpha - 1.0) / a0;
+	}
+	return count;
+}
+
 void AudioFilterSW::set_stages(int p_stages) {
 	stages = p_stages;
 }
