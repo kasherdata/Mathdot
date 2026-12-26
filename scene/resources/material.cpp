@@ -567,6 +567,7 @@ void BaseMaterial3D::init_shaders() {
 	shader_names->specular = "specular";
 	shader_names->roughness = "roughness";
 	shader_names->metallic = "metallic";
+	shader_names->metallic_f82_color = "metallic_f82_color";
 	shader_names->emission = "emission";
 	shader_names->emission_energy = "emission_energy";
 	shader_names->normal_scale = "normal_scale";
@@ -948,6 +949,11 @@ uniform vec4 albedo : source_color;
 uniform sampler2D texture_albedo : source_color, %s;
 )",
 			texfilter_str);
+
+	const bool use_metal_f82 = flags[FLAG_METAL_F82] && shading_mode == SHADING_MODE_PER_PIXEL && specular_mode == SPECULAR_SCHLICK_GGX && diffuse_mode != DIFFUSE_TOON && !features[FEATURE_CLEARCOAT];
+	if (use_metal_f82) {
+		code += "uniform vec4 metallic_f82_color : source_color;\n";
+	}
 
 	if (grow_enabled) {
 		code += "uniform float grow : hint_range(-16.0, 16.0, 0.001);\n";
@@ -1726,6 +1732,10 @@ void fragment() {)";
 )";
 	}
 
+	if (use_metal_f82) {
+		code += "\tMETAL_F82 = metallic_f82_color.rgb;\n";
+	}
+
 	if (features[FEATURE_NORMAL_MAPPING]) {
 		code += R"(
 	// Normal Map: Enabled
@@ -2203,6 +2213,16 @@ float BaseMaterial3D::get_metallic() const {
 	return metallic;
 }
 
+void BaseMaterial3D::set_metallic_f82_color(const Color &p_color) {
+	ERR_FAIL_COND_MSG(!Math::is_finite(p_color.r) || !Math::is_finite(p_color.g) || !Math::is_finite(p_color.b), "Metal edge reflectance color must be finite.");
+	metallic_f82_color = Color(CLAMP(p_color.r, 0.0f, 1.0f), CLAMP(p_color.g, 0.0f, 1.0f), CLAMP(p_color.b, 0.0f, 1.0f), 1.0f);
+	_material_set_param(shader_names->metallic_f82_color, metallic_f82_color);
+}
+
+Color BaseMaterial3D::get_metallic_f82_color() const {
+	return metallic_f82_color;
+}
+
 void BaseMaterial3D::set_emission(const Color &p_emission) {
 	emission = p_emission;
 	_material_set_param(shader_names->emission, p_emission);
@@ -2522,6 +2542,7 @@ void BaseMaterial3D::set_flag(Flags p_flag, bool p_enabled) {
 			p_flag == FLAG_UV2_USE_TRIPLANAR ||
 			p_flag == FLAG_USE_Z_CLIP_SCALE ||
 			p_flag == FLAG_USE_FOV_OVERRIDE ||
+			p_flag == FLAG_METAL_F82 ||
 			p_flag == FLAG_DISABLE_DEPTH_TEST) {
 		notify_property_list_changed();
 	}
@@ -2712,12 +2733,16 @@ void BaseMaterial3D::_validate_property(PropertyInfo &p_property) const {
 		p_property.usage = PROPERTY_USAGE_NONE;
 	}
 
+	const bool f82_property = p_property.name == "metallic_f82_enabled" || p_property.name == "metallic_f82_color";
+	if (p_property.name == "metallic_f82_color" && !flags[FLAG_METAL_F82] && Engine::get_singleton()->is_editor_hint()) {
+		p_property.usage = PROPERTY_USAGE_NO_EDITOR;
+	}
 	if (orm) {
 		if (p_property.name == "shading_mode") {
 			// Vertex not supported in ORM mode, since no individual roughness.
 			p_property.hint_string = "Unshaded,Per-Pixel";
 		}
-		if (p_property.name.begins_with("roughness") || p_property.name.begins_with("metallic") || p_property.name.begins_with("ao_texture")) {
+		if (p_property.name.begins_with("roughness") || (p_property.name.begins_with("metallic") && !f82_property) || p_property.name.begins_with("ao_texture")) {
 			p_property.usage = PROPERTY_USAGE_NONE;
 		}
 
@@ -2737,7 +2762,7 @@ void BaseMaterial3D::_validate_property(PropertyInfo &p_property) const {
 				p_property.usage = PROPERTY_USAGE_NONE;
 			}
 
-			if (p_property.name.begins_with("metallic")) {
+			if (p_property.name.begins_with("metallic") && !f82_property) {
 				p_property.usage = PROPERTY_USAGE_NONE;
 			}
 			if (p_property.name.begins_with("rim")) {
@@ -3399,6 +3424,8 @@ void BaseMaterial3D::_bind_methods() {
 
 	ClassDB::bind_method(D_METHOD("set_metallic", "metallic"), &BaseMaterial3D::set_metallic);
 	ClassDB::bind_method(D_METHOD("get_metallic"), &BaseMaterial3D::get_metallic);
+	ClassDB::bind_method(D_METHOD("set_metallic_f82_color", "color"), &BaseMaterial3D::set_metallic_f82_color);
+	ClassDB::bind_method(D_METHOD("get_metallic_f82_color"), &BaseMaterial3D::get_metallic_f82_color);
 
 	ClassDB::bind_method(D_METHOD("set_roughness", "roughness"), &BaseMaterial3D::set_roughness);
 	ClassDB::bind_method(D_METHOD("get_roughness"), &BaseMaterial3D::get_roughness);
@@ -3646,6 +3673,8 @@ void BaseMaterial3D::_bind_methods() {
 	ADD_GROUP("Metallic", "metallic_");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "metallic", PROPERTY_HINT_RANGE, "0,1,0.01"), "set_metallic", "get_metallic");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "metallic_specular", PROPERTY_HINT_RANGE, "0,1,0.01"), "set_specular", "get_specular");
+	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "metallic_f82_enabled"), "set_flag", "get_flag", FLAG_METAL_F82);
+	ADD_PROPERTY(PropertyInfo(Variant::COLOR, "metallic_f82_color", PROPERTY_HINT_COLOR_NO_ALPHA), "set_metallic_f82_color", "get_metallic_f82_color");
 	ADD_PROPERTYI(PropertyInfo(Variant::OBJECT, "metallic_texture", PROPERTY_HINT_RESOURCE_TYPE, Texture2D::get_class_static()), "set_texture", "get_texture", TEXTURE_METALLIC);
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "metallic_texture_channel", PROPERTY_HINT_ENUM, "Red,Green,Blue,Alpha,Gray"), "set_metallic_texture_channel", "get_metallic_texture_channel");
 
@@ -3914,6 +3943,7 @@ void BaseMaterial3D::_bind_methods() {
 	BIND_ENUM_CONSTANT(FLAG_DISABLE_SPECULAR_OCCLUSION);
 	BIND_ENUM_CONSTANT(FLAG_USE_Z_CLIP_SCALE);
 	BIND_ENUM_CONSTANT(FLAG_USE_FOV_OVERRIDE);
+	BIND_ENUM_CONSTANT(FLAG_METAL_F82);
 	BIND_ENUM_CONSTANT(FLAG_MAX);
 
 	BIND_ENUM_CONSTANT(DIFFUSE_BURLEY);
@@ -3970,6 +4000,7 @@ BaseMaterial3D::BaseMaterial3D(bool p_orm) :
 	set_specular(0.5);
 	set_roughness(1.0);
 	set_metallic(0.0);
+	set_metallic_f82_color(Color(0.75, 0.75, 0.75, 1.0));
 	set_emission(Color(0, 0, 0));
 	set_emission_energy_multiplier(1.0);
 	set_normal_scale(1);

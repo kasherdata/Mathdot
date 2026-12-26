@@ -54,6 +54,75 @@ static int64_t get_steps(double p_a, double p_b) {
 	return (a < 0) != (b < 0) ? (p_a == p_b ? 0 : INT64_MAX) : Math::abs(a - b);
 }
 
+TEST_CASE("[Mathdot][Statistics] Matchup strengths and cyclic counters separate") {
+	const auto split = [](const PackedInt64Array &p_wins, int p_count) {
+		return MathdotStatistics::split_matchups(p_wins, p_count);
+	};
+	const double l3 = Math::log(3.0);
+	// A beats B, B beats C, C beats A with odds 3:1.
+	const Dictionary cycle = split({ 0, 4, 1, 1, 0, 4, 4, 1, 0 }, 3);
+	const PackedFloat64Array cycle_strength = cycle["strengths"];
+	const PackedFloat64Array cycle_counters = cycle["counters"];
+	CHECK(double(cycle["cycle_share"]) == doctest::Approx(1.0));
+	for (int i = 0; i < 3; i++) {
+		CHECK(cycle_strength[i] == doctest::Approx(0.0));
+		CHECK(cycle_counters[i * 3 + (i + 1) % 3] == doctest::Approx(l3));
+		CHECK(cycle_counters[i * 3 + (i + 2) % 3] == doctest::Approx(-l3));
+	}
+	// Pure strength differences 2*log(3), log(3), log(3).
+	const Dictionary ranked = split({ 0, 4, 13, 1, 0, 4, 1, 1, 0 }, 3);
+	const PackedFloat64Array ranked_strength = ranked["strengths"];
+	const PackedFloat64Array ranked_counters = ranked["counters"];
+	CHECK(ranked_strength[0] == doctest::Approx(l3));
+	CHECK(ranked_strength[1] == doctest::Approx(0.0));
+	CHECK(ranked_strength[2] == doctest::Approx(-l3));
+	CHECK(double(ranked["cycle_share"]) < 1e-28);
+	for (double residual : ranked_counters) {
+		CHECK(Math::abs(residual) < 1e-12);
+	}
+	// Add the above cycle to the pure strengths: A/B and B/C odds 9:1,
+	// A/C odds 3:1. Orthogonal cyclic squared norm is exactly one third.
+	const Dictionary mixed = split({ 0, 13, 4, 1, 0, 13, 1, 1, 0 }, 3);
+	const PackedFloat64Array mixed_strength = mixed["strengths"];
+	const PackedFloat64Array mixed_counters = mixed["counters"];
+	CHECK(double(mixed["cycle_share"]) == doctest::Approx(1.0 / 3.0));
+	for (int i = 0; i < 3; ++i) {
+		CHECK(mixed_strength[i] == doctest::Approx(ranked_strength[i]));
+		double row_sum = 0.0;
+		for (int j = 0; j < 3; ++j) {
+			const double residual = mixed_counters[i * 3 + j];
+			row_sum += residual;
+			CHECK(residual == doctest::Approx(cycle_counters[i * 3 + j]));
+			CHECK(residual == -mixed_counters[j * 3 + i]);
+		}
+		CHECK(Math::abs(row_sum) < 1e-12);
+	}
+}
+
+TEST_CASE("[Mathdot][Statistics] Matchup split handles missing data and extreme counts") {
+	const Dictionary even = MathdotStatistics::split_matchups({ 0, 8, 8, 0 }, 2);
+	const PackedFloat64Array even_strength = even["strengths"];
+	CHECK(double(even["cycle_share"]) == 0.0);
+	CHECK(even_strength[0] == 0.0);
+	const Dictionary extreme = MathdotStatistics::split_matchups({ 0, INT64_MAX, 0, 0 }, 2);
+	const PackedFloat64Array extreme_strength = extreme["strengths"];
+	CHECK(Math::is_finite(extreme_strength[0]));
+	CHECK(extreme_strength[0] > 0.0);
+	CHECK(extreme_strength[0] == -extreme_strength[1]);
+	CHECK(double(extreme["cycle_share"]) == 0.0);
+	const Dictionary near = MathdotStatistics::split_matchups({ 0, INT64_MAX, INT64_MAX - 1, 0 }, 2);
+	const PackedFloat64Array near_strength = near["strengths"];
+	CHECK(near_strength[0] > 0.0);
+	ERR_PRINT_OFF;
+	CHECK(MathdotStatistics::split_matchups({ 0, 0, 0, 0 }, 2).is_empty());
+	CHECK(MathdotStatistics::split_matchups({ 0, -1, 1, 0 }, 2).is_empty());
+	CHECK(MathdotStatistics::split_matchups({ 1, 1, 1, 0 }, 2).is_empty());
+	CHECK(MathdotStatistics::split_matchups({ 0, 1, 0 }, 2).is_empty());
+	CHECK(MathdotStatistics::split_matchups({}, 1).is_empty());
+	CHECK(MathdotStatistics::split_matchups({}, INT_MAX).is_empty());
+	ERR_PRINT_ON;
+}
+
 TEST_CASE("[Mathdot][Exact] Functions are right, and give the same bits everywhere") {
 	RandomPCG random(1);
 	uint64_t hash = 14695981039346656037ULL;

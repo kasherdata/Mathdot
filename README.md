@@ -11,6 +11,14 @@ Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/g
 
 That leaves the tests and the sources as the reasons to trust any of it. Each fix comes with a test that fails on official Godot 4.8 and passes here, and [SOURCES.md](mathdot/SOURCES.md) lists the papers. No human expert has reviewed the code.
 
+## Metal reflectance review (brief 119)
+
+This combined integration review adds optional F82 edge reflectance on per-pixel GGX metal materials, with direct, environment and LTC area-light integration. Existing materials are off by default. See the [measurement, implementation, and test status](mathdot/checks/metal-fresnel/README.md); end-to-end GPU rendering and device parity are still required before release.
+
+## Combined review features
+
+Includes matchup decomposition (93), finite-state regex (96), sparse clue search (113), opt-in F82 reflectance (119), closed-mesh grooming (132), and benchmark-only findings for 110/112. Native and game entry-point validation pending on this combined tree. The separate review branches document individual evidence.
+
 ## What is different
 
 Each fix is one commit, so it can be read, taken or dropped separately.
@@ -96,8 +104,11 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotStateDiff` | Finds which of thousands of objects differ between two computers, with about 18 bytes for each difference |
 | `MathdotRepair` | Extra packets that can stand in for any others that get lost |
 | `MathdotExact` | `sin`, `cos`, `exp` and others that give the same bits on every computer, and sums whose order doesn't matter |
+| `MathdotScentTracker` | Searches for a stationary hidden game object from sparse clues, balancing likely locations against unexplored ones |
+| `MathdotRegex` | Tests whether a regular text pattern matches without exponential backtracking; optional, existence only |
+| `MathdotGroom` | Extends sparse grooming strokes over a clean closed mesh as tangent directions (review candidate) |
 | `MathdotText` | Finds the right name in spite of typos |
-| `MathdotStatistics` | Waiting lines, balance tests that stop early, few test runs that cover every pair of settings, how long to keep unused things loaded, and fair votes on the next map |
+| `MathdotStatistics` | Waiting lines, balance tests that stop early, few test runs that cover every pair of settings, how long to keep unused things loaded, fair votes on the next map, and separating character strength from counters |
 | `MathdotSkill` | How good a player is, after a few games |
 | `MathdotSound` | The sound of struck bars and planks, from their size and material |
 | `MathdotTexture` | Large floors from one texture, without visible repeats and without getting gray |

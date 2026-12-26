@@ -33,6 +33,7 @@
 
 #include "core/object/ref_counted.h"
 #include "core/templates/local_vector.h"
+#include "core/variant/dictionary.h"
 #include "core/variant/typed_array.h"
 
 // Waiting lines, balance tests that stop early, and few tests for many settings.
@@ -43,6 +44,7 @@ protected:
 	static void _bind_methods();
 
 public:
+	static Dictionary split_matchups(const PackedInt64Array &p_wins, int p_characters);
 	static double get_queue_wait(double p_arrivals, double p_service_time, int p_servers);
 	static double get_queue_length(double p_arrivals, double p_service_time, int p_servers);
 	static double unload_wait(double p_break_even, double p_roll);

@@ -31,8 +31,28 @@
 
 #include "mathdot_statistics.h"
 
+#include "mathdot_matchups.h"
+
 #include "core/math/random_pcg.h"
 #include "core/object/class_db.h"
+
+Dictionary MathdotStatistics::split_matchups(const PackedInt64Array &p_wins, int p_characters) {
+	ERR_FAIL_COND_V_MSG(p_characters < 2 || p_characters > 2048, Dictionary(), "There must be between 2 and 2048 characters.");
+	const int count = p_characters * p_characters;
+	ERR_FAIL_COND_V_MSG(p_wins.size() != count, Dictionary(), "The win matrix must contain one entry for every ordered pair.");
+	ERR_FAIL_COND_V_MSG(!MathdotMatchups::is_valid(p_wins.ptr(), p_characters), Dictionary(), "Win counts must be non-negative, the diagonal must be zero, and every pair must have at least one decisive match.");
+	PackedFloat64Array strengths;
+	PackedFloat64Array counters;
+	ERR_FAIL_COND_V(strengths.resize(p_characters) != OK || counters.resize(count) != OK, Dictionary());
+	strengths.fill(0.0);
+	counters.fill(0.0);
+	const double share = MathdotMatchups::split(p_wins.ptr(), p_characters, strengths.ptrw(), counters.ptrw());
+	Dictionary result;
+	result["strengths"] = strengths;
+	result["counters"] = counters;
+	result["cycle_share"] = share;
+	return result;
+}
 
 double MathdotStatistics::get_queue_wait(double p_arrivals, double p_service_time, int p_servers) {
 	ERR_FAIL_COND_V(!(p_arrivals >= 0.0) || !(p_service_time > 0.0) || p_servers < 1, 0.0);
@@ -262,6 +282,7 @@ PackedInt32Array MathdotStatistics::rank_votes(const TypedArray<PackedInt32Array
 }
 
 void MathdotStatistics::_bind_methods() {
+	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("split_matchups", "wins", "characters"), &MathdotStatistics::split_matchups);
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("rank_votes", "ballots", "options", "seed"), &MathdotStatistics::rank_votes, DEFVAL(0));
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("get_queue_wait", "arrivals", "service_time", "servers"), &MathdotStatistics::get_queue_wait);
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("get_queue_length", "arrivals", "service_time", "servers"), &MathdotStatistics::get_queue_length);

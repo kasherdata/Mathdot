@@ -2,7 +2,7 @@
 
 For whoever continues Mathdot, person or AI, and has seen none of the work so far. State on 26 December 2026.
 
-Mathdot is official Godot 4.8 with 47 numbered changes and 28 extra classes. The work is on branch `mathdot-4.8`, on top of the tag `4.8-stable`. The [README](../README.md) says what each change does, and [SOURCES.md](SOURCES.md) gives the math, the measurements and the limits of each.
+Mathdot is official Godot 4.8 with 47 numbered changes and 28 extra classes on base branch `mathdot-4.8`, on top of the tag `4.8-stable`. This integration review combines the independently validated MathdotRegex, MathdotScentTracker and MathdotGroom classes, matchup decomposition, F82 material work and performance evidence. It adds three optional classes to the 28 base ones. The [README](../README.md) says what each change does, and [SOURCES.md](SOURCES.md) gives the math, the measurements and the limits of each.
 
 The ideas came from a list of numbered math briefs, which is not in this repository. The person who runs the project has it. "Brief 73" below means number 73 in that list. The entries in `SOURCES.md` have their own numbers.
 
@@ -29,6 +29,8 @@ bin/godot.linuxbsd.editor.x86_64 --headless --test
 
 There, 1,611 of 1,612 tests passed at commit `7980b09d`. The other one, `[IP] resolve_hostname`, needs IPv6, which that computer didn't have. Keep the program in `bin`, or the tests can't find their data.
 
+The separate brief 96 review ran the Linux editor/test build with default modules and graphics/display drivers disabled. Three new MathdotRegex cases passed (62,025 assertions), as did ten public script regression groups and all 1,609 selected native cases (1,625,712 assertions). Six UDS cases unavailable on this computer and three default skips were excluded. The official and preceding Mathdot RegEx searches both missed the pathological matches; MathdotRegex correctly finds them. See [the regex review](checks/regex-linear/README.md) for timings, syntax subset and exact commands.
+
 - Run tests from the repository's root, or tests with scenes crash. `test.ps1` does this.
 - Two runs at the same time empty each other's folder and can end with "success" without testing anything. `test.ps1` prevents this between its own parts.
 - Without a graphics card, Godot has no real skeletons, meshes or shaders. Those are checked by the small projects in `mathdot/checks/`.
@@ -40,7 +42,7 @@ There, 1,611 of 1,612 tests passed at commit `7980b09d`. The other one, `[IP] re
 | --- | --- |
 | Godot's own files | The fixes and options, one commit each. `git log 4.8-stable..` lists them |
 | `tests/**/test_fork_*.cpp` | A test for each fix that can be tested without a graphics card |
-| `modules/mathdot/` | The 28 classes, with their help pages in `doc_classes/` and tests in `tests/` |
+| `modules/mathdot/` | The 28 base classes and three review classes, with their help pages in `doc_classes/` and tests in `tests/` |
 | `mathdot/` | Sources, credits (`NOTICE.md`), scripts, checks and the logo |
 
 Options are project settings or properties of a node or effect. "Before you use it" in the README says where each one is.
@@ -68,7 +70,7 @@ Entries 38 (eight bones), 40 (lightmaps that got darker) and 43 (clear voices) w
 
 Briefs that became classes:
 
-- **Movement:** 8 and 98 `MathdotSpin`, 25 `MathdotSpring`, 43 `MathdotMove`, 44, 45, 51 and 101 `MathdotMotion`, 46 `MathdotTracker`, 61 `MathdotGait`, 66 `MathdotSway`
+- **Movement:** 8 `MathdotSpin`, 25 `MathdotSpring`, 43 `MathdotMove`, 44, 45, 51, 98 and 101 `MathdotMotion`, 46 `MathdotTracker`, 61 `MathdotGait`, 66 `MathdotSway`
 - **Chance:** 34, 37, 40, 41, 54, 67, 80, 95, 104, 105 and 111 `MathdotRandom`, 81 `MathdotSequence`, 82 `MathdotTiles`, 92 `MathdotSchedule`
 - **Networks and crowds:** 4, 28, 31, 47, 53, 55, 56, 79, 86, 87, 102 and 103 `MathdotGraphs`, 83 `MathdotCrowdFlow`
 - **Land and shapes:** 50, 57, 70 and 71 `MathdotTerrain`, 60 `MathdotWind`, 97 `MathdotWater`, 32, 36, 38, 39, 64 and 84 `MathdotShapes`, 33 `MathdotSurface`, 29 `MathdotTexture`
@@ -81,15 +83,17 @@ This list was put together from the titles of the briefs and the documentation, 
 - 35 needs its own physics.
 - 48, 49, 88, 89 and 99 are methods for developers, not features. 107 is a rule for a game.
 - 52 was wrong about Godot.
-- 110 and 112 gain too little.
-- 93 (splitting match-up tables) has not been built.
-- 96: only the silent failure was fixed. A search that never has to go back would be a new search engine.
+- 110 and 112 remain deferred on the strength of [actual workload stress tests](checks/workload-performance/README.md); no candidate scheduling or avoidance algorithm is introduced.
+- 93 (splitting match-up tables) was implemented on `review/matchup-hodge` (e427acdf); incorporated in this integration review.
+- 96: base fixes the silent failure only. This review adds the optional `MathdotRegex` finite-state existence search; it does not replace RegEx, capture groups or reproduce all PCRE syntax. See [the regression and scope](checks/regex-linear/README.md).
 - Smaller ideas: a reverb network, a more even `randi_range` (would break saved seeds), the CoACD library (code of others), and another random order for lightmap rays.
 
-## Not started
+## Independently reviewed work (not merged into this branch)
 
-- **119, true edge colors for metals.** This is the one that fits the engine. Official Godot fades the edge of every metal to white. One extra stored color for each material would fix iron, chrome and titanium. It should be an option. The direct light, the reflections and the three renderers all have their own copy of that formula. No open pull request for it was found at Godot. No code exists yet.
-- **113 to 118 and 120 to 129** have not been judged one by one. The materials among them (120 to 129) are said to work in official Godot as ordinary shaders, so they need no engine change.
+- **119, true edge colors for metals:** `review/metal-fresnel` (07ca62f) implements opt-in F82 across the three renderer paths. Native build and offline shader linking and standalone EGL helper readbacks passed; actual graphical engine/device parity and performance are still release gates.
+- **113, sparse clue search:** `review/sparse-clue-search` (18bd4107) implements MathdotScentTracker with native and scripting regressions.
+- **114–118, 120–129:** material-specific shader implementations exist in the research; no missing general renderer primitive established. Keep them as application-level examples pending stronger evidence.
+- **94–112:** actual API coverage and remaining decisions are listed in [the regex review](checks/regex-linear/README.md), including correction of the brief 98 mapping.
 
 ## Comparison with Godot 4.9
 
@@ -154,3 +158,7 @@ Medians of five runs on one Windows computer. The drawing test had everything in
 - Drawing was only tested with one graphics card. Order-independent transparency and adaptive shading only work in Forward+.
 - Clear voices at another pitch were tested with made-up voices, not with recordings.
 - Each entry in `SOURCES.md` lists its own limits.
+
+## Integration review
+
+Combined the review heads for matchup-hodge, linear-regex, sparse-clue-search, metal-fresnel, groom-directions and workload-benchmarks. Only README, HANDOVER, SOURCES and module class registration overlapped; all other source and tests are preserved byte-for-byte. Build and game validation pending. Briefs 130 and 131 require actual workload and lighting evidence; not integrated.
