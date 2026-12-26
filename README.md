@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with forty-three bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
+**Godot 4.8 with forty-four bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -46,6 +46,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Baked light on bumpy surfaces (optional) | Directional lightmaps are off by 15% on average on strong bumps in a test, and too dark on flat walls | [Paper](mathdot/SOURCES.md#41-baked-light-on-bumpy-surfaces) |
 | Crossing glass and smoke (optional) | Where transparent objects cross, one covers the other everywhere. In a test with crossing panes, 57% of the pixels were wrong | [Paper](mathdot/SOURCES.md#42-crossing-glass-and-smoke) |
 | Clear voices at another pitch (optional) | The pitch effect made voices hollow. In a test, they were 10% to 65% off from the right sound, and are now 1% to 5% off | [Paper](mathdot/SOURCES.md#43-clear-voices-at-another-pitch) |
+| Searches that give up say so | `RegEx` reports "not found" for text that is there, when a pattern takes too long | [Plain bug fix](mathdot/SOURCES.md#44-searches-that-give-up-say-so) |
 | Spring bones (optional) | Hair and tails on spring bones move differently at 30 and at 120 FPS | [Worked out here](mathdot/SOURCES.md#17-spring-bones) |
 | Weight and balance of 2D shapes (optional) | 2D polygons and capsules turn as if they were rectangles, and polygons balance around the wrong point | [Paper](mathdot/SOURCES.md#12-weight-and-balance-of-2d-shapes) |
 | Springs that keep swinging (optional) | In Jolt Physics, springs of a generic 6DOF joint lose their swing even with zero damping | [Papers](mathdot/SOURCES.md#13-springs-that-keep-swinging) |
@@ -75,23 +76,24 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotTracker` | Steadies a shaky signal, such as a VR hand, without trailing behind it |
 | `MathdotGait` | Walks for creatures with any number of legs, that recover from stumbles and lost legs |
 | `MathdotSpin` | Thrown objects that tumble and flip over as in reality |
-| `MathdotMotion` | Aiming at moving targets, the shortest drive with a turning circle, and keeping balance |
-| `MathdotRandom` | Fair mazes, caves that always connect, shuffles of huge lists, evenly spread points, true loot odds, opponents that can't be out-guessed, fair sharing of loot, bird calls or thunder in natural bursts, and cards of which any two match once |
+| `MathdotMotion` | Aiming at moving targets, the shortest drive with a turning circle, balls that curve, keeping balance, and staying out of pits |
+| `MathdotRandom` | Fair mazes, caves that always connect, shuffles of huge lists, evenly spread points, true loot odds, opponents that can't be out-guessed, fair sharing of loot, bird calls or thunder in natural bursts, cards of which any two match once, sliding puzzles that can always be solved, and frost |
 | `MathdotLootTable` | Draws from huge loot tables with exact odds, in the same time as from short ones |
 | `MathdotSchedule` | Regular updates for hundreds of enemies that never bunch up in one frame |
 | `MathdotSequence` | Random orders of rooms, waves or cards that always obey your rules |
 | `MathdotTiles` | Tile maps whose sides fit, that never get stuck halfway |
-| `MathdotGraphs` | Circuits, choke points, traffic that avoids jams, the smallest barricade, routes from different sides, formations without collisions, and where to put cameras |
+| `MathdotGraphs` | Circuits, choke points, traffic that avoids jams, the smallest barricade, routes from different sides, formations without collisions, where to put cameras, rooms where a player can dodge forever, and wobbly frames |
 | `MathdotCrowdFlow` | Crowds of thousands that jam at doors and flow around walls |
 | `MathdotTerrain` | Mountains with real rivers, the important peaks and passes, small files for heights that keep cliffs sharp, and spots and stripes for skins |
 | `MathdotWind` | Wind that goes around buildings |
+| `MathdotWater` | Floods, broken dams and waves on a map of heights, and lakes that stay still |
 | `MathdotShapes` | Hanging cables, a check for ropes that slip through each other, dice that land on a chosen number, tiles that never repeat, square tiles around a ring, fewer tiles to draw, and smaller texture sheets |
 | `MathdotSurface` | Walking distances and directions over any mesh, such as a planet or a cave ceiling |
 | `MathdotStateCoder` | Sends where things are in about 2 bytes per character instead of 36 |
 | `MathdotStateDiff` | Finds which of thousands of objects differ between two computers, with about 18 bytes for each difference |
 | `MathdotRepair` | Extra packets that can stand in for any others that get lost |
 | `MathdotExact` | `sin`, `cos`, `exp` and others that give the same bits on every computer, and sums whose order doesn't matter |
-| `MathdotStatistics` | Waiting lines, balance tests that stop early, and few test runs that cover every pair of settings |
+| `MathdotStatistics` | Waiting lines, balance tests that stop early, few test runs that cover every pair of settings, how long to keep unused things loaded, and fair votes on the next map |
 | `MathdotSkill` | How good a player is, after a few games |
 | `MathdotSound` | The sound of struck bars and planks, from their size and material |
 | `MathdotTexture` | Large floors from one texture, without visible repeats and without getting gray |
@@ -123,6 +125,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 - **Accurate directional lightmaps are off by default**, because scenes look different with them. Turn on `Accurate Directional` on a `LightmapGI` node and bake again. Such bakes look wrong in official Godot.
 - **Transparent objects that can cross are off by default**, because they are drawn twice and need more video memory. Turn on `Rendering > Transparency > Order Independent`. It only works in Forward+, and it is an estimate, so a few pixels can be off where many layers overlap.
 - **Clear voices at another pitch are off by default**, so that existing games sound the same. Turn on `keep_phases` in the pitch shift effect.
+- **Text searches that take too long now print an error**, and `sub()` returns the original text instead of nothing.
 - **Smooth surfaces that are made again look slightly different**, because `SurfaceTool.generate_normals()` weights triangles in another way.
 - **Even lines are a wrapping mode of their own**, `Word (Even)`, for labels, buttons and other finished text.
 - **Collision shapes can be made of other pieces**, because outlines are cut in fewer places. They cover the same area.
@@ -132,8 +135,8 @@ These tools are part of the engine. Any script can use them, and each has a page
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- The built-in tools have 60 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
-- Of the 82 tests added for the fixes, 57 fail without the fixes. All 82 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs, lightmaps and crossing glass run on the graphics card, where they were compared with exact or more precise calculations instead.
+- The built-in tools have 70 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
+- Of the 84 tests added for the fixes, 58 fail without the fixes. All 84 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs, lightmaps and crossing glass run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
 ## Building

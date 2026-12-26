@@ -290,6 +290,14 @@ In a rough timing, one second of stereo sound took 23 to 43 ms, and 24 to 26 ms 
 
 - Z. Průša, N. Holighaus. *Phase Vocoder Done Right.* 2022. [arXiv:2202.07382](https://arxiv.org/abs/2202.07382)
 
+### 44. Searches that give up say so
+
+Changed: `core/string/regex.cpp`.
+
+A plain bug fix. `RegEx` stops when a pattern needs too much work, and then `search()` and `search_all()` reported the same as for text that isn't there. With the pattern `(a+)+c|z`, the "z" after 22 letters "a" wasn't found, and nothing said why. Now there is an error message. `sub()` had one, but it returned an empty text. It now returns the original text.
+
+Such patterns still aren't found. Writing them without a repeat inside of a repeat, here `a+c|z`, avoids the problem.
+
 ## Built-in tools
 
 ### Motion
@@ -303,6 +311,8 @@ In a rough timing, one second of stereo sound took 23 to 43 ms, and 24 to 26 ms 
 - `MathdotMotion`, drives: L. E. Dubins. *On Curves of Minimal Length with a Constraint on Average Curvature, and with Prescribed Initial and Terminal Positions and Tangents.* American Journal of Mathematics 79(3), 497–516, 1957. [doi:10.2307/2372560](https://doi.org/10.2307/2372560)
 - `MathdotMotion`, balance: R. E. Kalman. *Contributions to the theory of optimal control.* Boletín de la Sociedad Matemática Mexicana 5, 102–119, 1960. The best reaction comes from repeating the Riccati equation until it stops changing.
 - `MathdotMotion`, aiming: a polynomial of degree four, solved by finding its extremes first. Plain school math.
+- `MathdotMotion`, staying safe: A. D. Ames, X. Xu, J. W. Grizzle, P. Tabuada. *Control Barrier Function Based Quadratic Programs for Safety Critical Systems.* IEEE Transactions on Automatic Control 62(8), 3861–3876, 2017. [doi:10.1109/TAC.2016.2638961](https://doi.org/10.1109/TAC.2016.2638961). The closest safe push is found with J. P. Boyle, R. L. Dykstra. *A Method for Finding Projections onto the Intersection of Convex Sets in Hilbert Spaces.* 1986. [doi:10.1007/978-1-4613-9940-7_3](https://doi.org/10.1007/978-1-4613-9940-7_3)
+- `MathdotMotion`, curves: textbook math, the exact solution for a push that turns with the motion.
 
 ### Chance
 
@@ -313,6 +323,8 @@ In a rough timing, one second of stereo sound took 23 to 43 ms, and 24 to 26 ms 
 - `MathdotRandom`, best rolls: L. Devroye. *Non-Uniform Random Variate Generation.* Springer, 1986. [doi:10.1007/978-1-4613-8643-8](https://doi.org/10.1007/978-1-4613-8643-8)
 - `MathdotRandom`, contests: O. Tammelin. *Solving Large Imperfect Information Games Using CFR+.* 2014. [arXiv:1407.5042](https://arxiv.org/abs/1407.5042). The learning rule, for a single choice.
 - `MathdotRandom`, loot odds: plain school math.
+- `MathdotRandom`, sliding puzzles: R. M. Wilson. *Graph puzzles, homotopy, and the alternating group.* Journal of Combinatorial Theory, Series B 16(1), 86–96, 1974. [doi:10.1016/0095-8956(74)90098-7](https://doi.org/10.1016/0095-8956%2874%2990098-7)
+- `MathdotRandom`, frost: T. A. Witten, L. M. Sander. *Diffusion-Limited Aggregation, a Kinetic Critical Phenomenon.* Physical Review Letters 47(19), 1400–1403, 1981. [doi:10.1103/PhysRevLett.47.1400](https://doi.org/10.1103/PhysRevLett.47.1400). The jumps that keep the odds exact are described in Y. L. Loh. *Bias-free simulation of diffusion-limited aggregation on a square lattice.* 2014. [arXiv:1407.2586](https://arxiv.org/abs/1407.2586). Mathdot doesn't use a lattice.
 - `MathdotRandom`, bursts of events: A. G. Hawkes. *Spectra of some self-exciting and mutually exciting point processes.* Biometrika 58(1), 83–90, 1971. [doi:10.1093/biomet/58.1.83](https://doi.org/10.1093/biomet/58.1.83)
 - `MathdotRandom`, sharing items: I. Caragiannis, D. Kurokawa, H. Moulin, A. D. Procaccia, N. Shah, J. Wang. *The Unreasonable Fairness of Maximum Nash Welfare.* ACM Transactions on Economics and Computation 7(3), 2019. [doi:10.1145/3355902](https://doi.org/10.1145/3355902). Mathdot looks for a good product by moving and swapping items, which may miss the best one. If the result isn't fair up to one item, the players take turns instead.
 - `MathdotRandom`, matching cards: textbook math. The cards are the lines of a finite projective plane.
@@ -339,6 +351,7 @@ In a rough timing, one second of stereo sound took 23 to 43 ms, and 24 to 26 ms 
 - `MathdotTerrain`, peaks: H. Edelsbrunner, D. Letscher, A. Zomorodian. *Topological Persistence and Simplification.* Discrete & Computational Geometry 28, 511–533, 2002. [doi:10.1007/s00454-002-2885-2](https://doi.org/10.1007/s00454-002-2885-2). Climbers call the same thing prominence.
 - `MathdotTerrain`, compressed heights: A. R. Calderbank, I. Daubechies, W. Sweldens, B.-L. Yeo. *Wavelet Transforms That Map Integers to Integers.* Applied and Computational Harmonic Analysis 5(3), 332–369, 1998. [doi:10.1006/acha.1997.0238](https://doi.org/10.1006/acha.1997.0238)
 - `MathdotTerrain`, skins: J. Swift, P. C. Hohenberg. *Hydrodynamic fluctuations at the convective instability.* Physical Review A 15, 319–328, 1977. [doi:10.1103/PhysRevA.15.319](https://doi.org/10.1103/PhysRevA.15.319). An equation for heated liquids that gives the same spots and stripes as Alan Turing's idea of 1952 about animal skins, and that can't blow up.
+- `MathdotWater`: E. Audusse, F. Bouchut, M.-O. Bristeau, R. Klein, B. Perthame. *A Fast and Stable Well-Balanced Scheme with Hydrostatic Reconstruction for Shallow Water Flows.* SIAM Journal on Scientific Computing 25(6), 2004. [doi:10.1137/S1064827503431090](https://doi.org/10.1137/S1064827503431090). A test compares a breaking dam with the exact solution.
 - `MathdotWind`: A. J. Chorin. *Numerical Solution of the Navier-Stokes Equations.* Mathematics of Computation 22, 745–762, 1968. [doi:10.1090/S0025-5718-1968-0242392-2](https://doi.org/10.1090/S0025-5718-1968-0242392-2). Only the step that takes out what would pile up.
 
 ### Shapes and surfaces
@@ -348,6 +361,8 @@ In a rough timing, one second of stereo sound took 23 to 43 ms, and 24 to 26 ms 
 - `MathdotShapes`, packing: a common method known as MaxRects, which keeps a list of the largest free areas.
 - `MathdotShapes`, everything else: textbook math. The hanging cable is the catenary, solved by Leibniz, Huygens and Johann Bernoulli in 1691. Dice and tiles use groups of symmetries, and the ring is the complex logarithm.
 - `MathdotSurface`: K. Crane, C. Weischedel, M. Wardetzky. *Geodesics in heat: A new approach to computing distance based on heat flow.* ACM Transactions on Graphics 32(5), 2013. [doi:10.1145/2516971.2516977](https://doi.org/10.1145/2516971.2516977)
+- `MathdotGraphs`, where a runner can dodge: R. Nowakowski, P. Winkler. *Vertex-to-vertex pursuit in a graph.* Discrete Mathematics 43(2–3), 235–239, 1983. [doi:10.1016/0012-365X(83)90160-7](https://doi.org/10.1016/0012-365X%2883%2990160-7)
+- `MathdotGraphs`, stiff frames: D. J. Jacobs, B. Hendrickson. *An Algorithm for Two-Dimensional Rigidity Percolation: The Pebble Game.* Journal of Computational Physics 137(2), 346–365, 1997. [doi:10.1006/jcph.1997.5809](https://doi.org/10.1006/jcph.1997.5809)
 - `MathdotGraphs`, rooms with an exact number of doors: F. Viger, M. Latapy. *Fast generation of random connected graphs with prescribed degrees.* 2005. [arXiv:cs/0502085](https://arxiv.org/abs/cs/0502085). Mathdot uses the simple version, which checks after every swap that the map is still in one piece.
 - `MathdotGraphs`, one route over every tile: C. Umans, W. Lenhart. *Hamiltonian cycles in solid grid graphs.* Proceedings of the 38th Annual Symposium on Foundations of Computer Science, 496–505, 1997. [doi:10.1109/SFCS.1997.646138](https://doi.org/10.1109/SFCS.1997.646138). Mathdot starts the same way, with loops that it then joins, but it joins them by trial. Unlike the paper's method, this can miss a route.
 
@@ -359,6 +374,8 @@ In a rough timing, one second of stereo sound took 23 to 43 ms, and 24 to 26 ms 
 - `MathdotExact`: the formulas for `sin`, `cos`, `atan2`, `exp` and `log` are from fdlibm by Sun Microsystems, 1993. Its notice is in the file and in [COPYRIGHT.txt](../COPYRIGHT.txt). Compared with 60-digit numbers on 6,000 inputs, they were off by at most 0.8 units in the last digit, and `atan2` by 1.2. So far this was only run on Windows with an x86-64 processor. The test compares 70,000 results bit for bit, so it will show any computer that differs.
 - `MathdotStatistics`, balance tests: A. Wald. *Sequential Tests of Statistical Hypotheses.* Annals of Mathematical Statistics 16(2), 117–186, 1945. [doi:10.1214/aoms/1177731118](https://doi.org/10.1214/aoms/1177731118)
 - `MathdotStatistics`, pairs of settings: D. M. Cohen, S. R. Dalal, M. L. Fredman, G. C. Patton. *The AETG system: an approach to testing based on combinatorial design.* IEEE Transactions on Software Engineering 23(7), 437–444, 1997. [doi:10.1109/32.605761](https://doi.org/10.1109/32.605761)
+- `MathdotStatistics`, when to unload: A. R. Karlin, M. S. Manasse, L. A. McGeoch, S. Owicki. *Competitive randomized algorithms for nonuniform problems.* Algorithmica 11(6), 542–571, 1994. [doi:10.1007/BF01189993](https://doi.org/10.1007/BF01189993)
+- `MathdotStatistics`, votes: M. Schulze. *A new monotonic, clone-independent, reversal symmetric, and condorcet-consistent single-winner election method.* Social Choice and Welfare 36(2), 267–303, 2010. [doi:10.1007/s00355-010-0475-4](https://doi.org/10.1007/s00355-010-0475-4). A test uses a well-known example of this method with 45 voters.
 - `MathdotStatistics`, waiting lines: textbook math, from A. K. Erlang's work on telephone exchanges in 1917.
 - `MathdotSkill`: Bayes' rule on a list of possible levels. How to count an opponent whose level isn't sure is from M. E. Glickman. *Parameter Estimation in Large Dynamic Paired Comparison Experiments.* Journal of the Royal Statistical Society Series C 48(3), 377–394, 1999. [doi:10.1111/1467-9876.00159](https://doi.org/10.1111/1467-9876.00159)
 - `MathdotSound`: textbook math, the beam equation of Euler and Bernoulli.

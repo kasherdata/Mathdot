@@ -211,6 +211,12 @@ Error RegEx::compile(const String &p_pattern, bool p_show_error) {
 	return OK;
 }
 
+static String get_error_text(int p_error) {
+	PCRE2_UCHAR32 buf[256];
+	pcre2_get_error_message_32(p_error, buf, 256);
+	return String((const char32_t *)buf);
+}
+
 Ref<RegExMatch> RegEx::search(const String &p_subject, int p_offset, int p_end) const {
 	ERR_FAIL_COND_V(!is_valid(), nullptr);
 	ERR_FAIL_COND_V_MSG(p_offset < 0, nullptr, "RegEx search offset must be >= 0");
@@ -235,6 +241,10 @@ Ref<RegExMatch> RegEx::search(const String &p_subject, int p_offset, int p_end) 
 		pcre2_match_data_free_32(match);
 		pcre2_match_context_free_32(mctx);
 
+		// Without this, giving up on a pattern that takes too long would look like there is no match. search_all() looks one place past the end, which is fine.
+		if (res != PCRE2_ERROR_NOMATCH && res != PCRE2_ERROR_BADOFFSET) {
+			ERR_PRINT("RegEx search failed, so there may be a match that wasn't found. PCRE2 Error: " + get_error_text(res));
+		}
 		return nullptr;
 	}
 
@@ -349,17 +359,17 @@ String RegEx::sub(const String &p_subject, const String &p_replacement, bool p_a
 	}
 
 	String output;
-	const int res = _sub(p_subject, p_replacement, p_offset, p_end, flags, output);
+	int res = _sub(p_subject, p_replacement, p_offset, p_end, flags, output);
 
 	if (res < 0) {
-		PCRE2_UCHAR32 buf[256];
-		pcre2_get_error_message_32(res, buf, 256);
-		String message = "PCRE2 Error: " + String((const char32_t *)buf);
-		ERR_PRINT(message);
+		ERR_PRINT("PCRE2 Error: " + get_error_text(res));
 
 		if (res == PCRE2_ERROR_NOSUBSTRING) {
 			flags |= PCRE2_SUBSTITUTE_UNKNOWN_UNSET;
-			_sub(p_subject, p_replacement, p_offset, p_end, flags, output);
+			res = _sub(p_subject, p_replacement, p_offset, p_end, flags, output);
+		}
+		if (res < 0) {
+			return p_subject; // Rather than losing the text.
 		}
 	}
 
