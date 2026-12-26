@@ -3154,6 +3154,9 @@
 			The number of rays to throw per frame when computing signed distance field global illumination. Higher values lead to a less noisy result, at the cost of performance. See also [member rendering/global_illumination/sdfgi/frames_to_converge] and [member rendering/global_illumination/sdfgi/frames_to_update_lights].
 			[b]Note:[/b] This property is only read when the project starts. To control SDFGI quality at runtime, call [method RenderingServer.environment_set_sdfgi_ray_count] instead.
 		</member>
+		<member name="rendering/global_illumination/voxel_gi/even_cones" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], [VoxelGI] gathers soft light in directions that were chosen to add up to the right amount. Surfaces that face away from a bright wall get darker, and those that face it get brighter, which is closer to reality. This doesn't cost any performance. It only has an effect if [member rendering/global_illumination/voxel_gi/quality] is set to [b]High[/b], or on the second bounce of light.
+		</member>
 		<member name="rendering/global_illumination/voxel_gi/quality" type="int" setter="" getter="" default="0">
 			The VoxelGI quality to use. High quality leads to more precise lighting and better reflections, but is slower to render. This setting does not affect the baked data and doesn't require baking the [VoxelGI] again to apply.
 			[b]Note:[/b] This property is only read when the project starts. To control VoxelGI quality at runtime, call [method RenderingServer.voxel_gi_set_quality] instead.

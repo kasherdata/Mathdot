@@ -477,6 +477,18 @@ void main() {
 
 #define MAX_CONE_DIRS 6
 
+#ifdef VOXEL_GI_EVEN_CONES
+		// Chosen so that soft light from any direction adds up to the right amount.
+		vec3 cone_dirs[MAX_CONE_DIRS] = vec3[](
+				vec3(0.0, 0.0, 1.0),
+				vec3(0.790347, 0.0, 0.612660),
+				vec3(0.244231, 0.751665, 0.612660),
+				vec3(-0.639404, 0.464554, 0.612660),
+				vec3(-0.639404, -0.464554, 0.612660),
+				vec3(0.244231, -0.751665, 0.612660));
+
+		float cone_weights[MAX_CONE_DIRS] = float[](0.262873, 0.147425, 0.147425, 0.147425, 0.147425, 0.147425);
+#else
 		vec3 cone_dirs[MAX_CONE_DIRS] = vec3[](
 				vec3(0.0, 0.0, 1.0),
 				vec3(0.866025, 0.0, 0.5),
@@ -486,6 +498,7 @@ void main() {
 				vec3(0.267617, -0.823639, 0.5));
 
 		float cone_weights[MAX_CONE_DIRS] = float[](0.25, 0.15, 0.15, 0.15, 0.15, 0.15);
+#endif
 		float tan_half_angle = 0.577;
 
 		for (int i = 0; i < MAX_CONE_DIRS; i++) {

@@ -3586,6 +3586,9 @@ void GI::init(SkyRD *p_sky) {
 		voxel_gi_quality = RSE::VoxelGIQuality(CLAMP(int(GLOBAL_GET("rendering/global_illumination/voxel_gi/quality")), 0, 1));
 
 		String defines = "\n#define MAX_LIGHTS " + itos(voxel_gi_max_lights) + "\n";
+		if (GLOBAL_GET("rendering/global_illumination/voxel_gi/even_cones")) {
+			defines += "\n#define VOXEL_GI_EVEN_CONES\n";
+		}
 
 		Vector<String> versions;
 		versions.push_back("\n#define MODE_COMPUTE_LIGHT\n");
@@ -3714,6 +3717,9 @@ void GI::init(SkyRD *p_sky) {
 	{
 		//calculate tables
 		String defines = "\n#define SDFGI_OCT_SIZE " + itos(SDFGI::LIGHTPROBE_OCT_SIZE) + "\n";
+		if (GLOBAL_GET("rendering/global_illumination/voxel_gi/even_cones")) {
+			defines += "\n#define VOXEL_GI_EVEN_CONES\n";
+		}
 
 		Vector<ShaderRD::VariantDefine> variants;
 		for (uint32_t vrs = 0; vrs < 2; vrs++) {
