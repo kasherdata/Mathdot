@@ -428,3 +428,9 @@ A plain bug fix. `String.similarity()` compares the pairs of neighboring charact
 - `MathdotSkill`: Bayes' rule on a list of possible levels. How to count an opponent whose level isn't sure is from M. E. Glickman. *Parameter Estimation in Large Dynamic Paired Comparison Experiments.* Journal of the Royal Statistical Society Series C 48(3), 377–394, 1999. [doi:10.1111/1467-9876.00159](https://doi.org/10.1111/1467-9876.00159)
 - `MathdotSound`: textbook math, the beam equation of Euler and Bernoulli.
 - `MathdotTexture`: E. Heitz, F. Neyret. *High-Performance By-Example Noise using a Histogram-Preserving Blending Operator.* Proceedings of the ACM on Computer Graphics and Interactive Techniques 1(2), 2018. [doi:10.1145/3233304](https://doi.org/10.1145/3233304)
+
+### Opt-in metal F82 reflectance (review branch, brief 119)
+
+- István Lazányi and László Szirmay-Kalos. *Fresnel Term Approximations for Metals.* WSCG, 2005. [Paper](https://naos-be.zcu.cz/server/api/core/bitstreams/c2d8b0a7-9947-4458-98e3-d3f8df920153/content#page=1). The correction basis; Naty Hoffman, *Fresnel Equations Considered Harmful*, 2019, [doi:10.2312/mam.20191305](https://doi.org/10.2312/mam.20191305), supplies the F82 parameterization.
+- Stephen Hill, *LTC Fresnel Approximation*, Advances in Real-Time Rendering 2016, [notes](https://www.advances.realtimerendering.com/s2016/s2016_ltc_fresnel.pdf). The additional area-light amplitude moment is independently integrated; original Eric Heitz LTC lobe matrix and A/B amplitudes are preserved.
+- Environment moments use the existing engine's GGX split-sum visibility weighting with independent numerical integration. Measured optical constants and colorimetry references, table generation, numerical regression, shader compilation, and software EGL readback are documented in [the F82 check](checks/metal-fresnel/README.md). Physical GPU image parity and performance remain release gates.

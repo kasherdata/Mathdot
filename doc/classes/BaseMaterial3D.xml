@@ -281,6 +281,12 @@
 		<member name="metallic" type="float" setter="set_metallic" getter="get_metallic" default="0.0">
 			A high value makes the material appear more like a metal. Non-metals use their albedo as the diffuse color and add diffuse to the specular reflection. With non-metals, the reflection appears on top of the albedo color. Metals use their albedo as a multiplier to the specular reflection and set the diffuse color to black resulting in a tinted reflection. Materials work better when fully metal or fully non-metal, values between [code]0[/code] and [code]1[/code] should only be used for blending between metal and non-metal sections. To alter the amount of reflection use [member roughness].
 		</member>
+		<member name="metallic_f82_color" type="Color" setter="set_metallic_f82_color" getter="get_metallic_f82_color" default="Color(0.75, 0.75, 0.75, 1)">
+			The reflection color of the bare metal at about 82 degrees from the surface normal (cosine 1/7). This is a standard sRGB-encoded material color, converted to linear reflectance for lighting. Values outside [code]0[/code] to [code]1[/code] are clamped; alpha is ignored. Used with [member metallic_f82_enabled]. The near-grazing correction is conservatively bounded so its reflectance stays in the physical range at all angles. Extreme requested colors may be adjusted by this bound.
+		</member>
+		<member name="metallic_f82_enabled" type="bool" setter="set_flag" getter="get_flag" default="false">
+			Opt into Mathdot's F82 correction for metallic Fresnel reflections, improving the grazing-angle color of metals while retaining the existing [member albedo_color] at normal incidence. Only the metallic part is corrected. Currently supported for per-pixel GGX materials in Forward+, Mobile and Compatibility. It is ignored by unshaded, vertex-lit, toon, disabled-specular and clearcoated materials. Area lights retain the engine's approximate LTC lobe; environment reflections retain its approximate prefiltered lighting and multiscattering. Existing materials are unchanged when this option is off.
+		</member>
 		<member name="metallic_specular" type="float" setter="set_specular" getter="get_specular" default="0.5">
 			Adjusts the strength of specular reflections. Specular reflections are composed of scene reflections and the specular lobe which is the bright spot that is reflected from light sources. When set to [code]0.0[/code], no specular reflections will be visible. This differs from the [constant SPECULAR_DISABLED] [enum SpecularMode] as [constant SPECULAR_DISABLED] only applies to the specular lobe from the light source.
 			[b]Note:[/b] Unlike [member metallic], this is not energy-conserving, so it should be left at [code]0.5[/code] in most cases. See also [member roughness].
@@ -785,7 +791,10 @@
 		<constant name="FLAG_USE_FOV_OVERRIDE" value="24" enum="Flags">
 			Enables using [member fov_override].
 		</constant>
-		<constant name="FLAG_MAX" value="25" enum="Flags">
+		<constant name="FLAG_METAL_F82" value="25" enum="Flags">
+			Enables the optional near-grazing metallic edge reflectance correction.
+		</constant>
+		<constant name="FLAG_MAX" value="26" enum="Flags">
 			Represents the size of the [enum Flags] enum.
 		</constant>
 		<constant name="DIFFUSE_BURLEY" value="0" enum="DiffuseMode">

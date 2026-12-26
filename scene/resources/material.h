@@ -279,6 +279,7 @@ public:
 		FLAG_DISABLE_SPECULAR_OCCLUSION,
 		FLAG_USE_Z_CLIP_SCALE,
 		FLAG_USE_FOV_OVERRIDE,
+		FLAG_METAL_F82,
 		FLAG_MAX
 	};
 
@@ -466,6 +467,7 @@ private:
 		StringName albedo;
 		StringName specular;
 		StringName metallic;
+		StringName metallic_f82_color;
 		StringName roughness;
 		StringName emission;
 		StringName emission_energy;
@@ -537,6 +539,7 @@ private:
 	HashMap<StringName, Variant> pending_params;
 
 	Color albedo;
+	Color metallic_f82_color = Color(0.75, 0.75, 0.75, 1.0);
 	float specular = 0.0f;
 	float metallic = 0.0f;
 	float roughness = 0.0f;
@@ -651,6 +654,9 @@ public:
 
 	void set_metallic(float p_metallic);
 	float get_metallic() const;
+
+	void set_metallic_f82_color(const Color &p_color);
+	Color get_metallic_f82_color() const;
 
 	void set_roughness(float p_roughness);
 	float get_roughness() const;

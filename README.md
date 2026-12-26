@@ -11,6 +11,10 @@ Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/g
 
 That leaves the tests and the sources as the reasons to trust any of it. Each fix comes with a test that fails on official Godot 4.8 and passes here, and [SOURCES.md](mathdot/SOURCES.md) lists the papers. No human expert has reviewed the code.
 
+## Metal reflectance review (brief 119)
+
+This review branch adds optional F82 edge reflectance on per-pixel GGX metal materials, with direct, environment and LTC area-light integration. Existing materials are off by default. See the [measurement, implementation, and test status](mathdot/checks/metal-fresnel/README.md); end-to-end GPU rendering and device parity are still required before release.
+
 ## What is different
 
 Each fix is one commit, so it can be read, taken or dropped separately.
