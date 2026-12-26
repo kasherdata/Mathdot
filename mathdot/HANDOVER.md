@@ -29,6 +29,16 @@ bin/godot.linuxbsd.editor.x86_64 --headless --test
 
 There, 1,611 of 1,612 tests passed at commit `7980b09d`. The other one, `[IP] resolve_hostname`, needs IPv6, which that computer didn't have. Keep the program in `bin`, or the tests can't find their data.
 
+The brief 93 review build also ran on Linux with GCC and SCons, with the editor and tests enabled but with no window system or graphics drivers:
+
+```
+scons platform=linuxbsd target=editor tests=yes optimize=none debug_symbols=no accesskit=no x11=no wayland=no vulkan=no opengl3=no -j6
+bin/godot.linuxbsd.editor.x86_64 --headless --test --test-case-exclude='*UDSServer*'
+bin/godot.linuxbsd.editor.x86_64 --headless --path mathdot/checks/matchups --script check.gd
+```
+
+On 26 December, build time was 12 minutes 59 seconds. 1,608 cases and 1,563,718 assertions passed; six Unix-domain socket cases were filtered out because the execution environment denies creating AF_UNIX sockets, and three cases have existing skip decorators. The unfiltered run aborted in the original UDS accept-connection case after 359 passed; the environment error was reproduced by opening a UNIX socket outside Godot. All 74 Mathdot tool cases (870,845 assertions) and the new script API check passed, including 61 assertions in two new matchup cases. Official Godot 4.8 failed the script API check as expected because the method is absent. If choosing custom XDG paths, create the cache root first: the runner may otherwise exit successfully without running any tests. Confirm the doctest summary, not just the return code.
+
 - Run tests from the repository's root, or tests with scenes crash. `test.ps1` does this.
 - Two runs at the same time empty each other's folder and can end with "success" without testing anything. `test.ps1` prevents this between its own parts.
 - Without a graphics card, Godot has no real skeletons, meshes or shaders. Those are checked by the small projects in `mathdot/checks/`.
@@ -82,7 +92,7 @@ This list was put together from the titles of the briefs and the documentation, 
 - 48, 49, 88, 89 and 99 are methods for developers, not features. 107 is a rule for a game.
 - 52 was wrong about Godot.
 - 110 and 112 gain too little.
-- 93 (splitting match-up tables) is implemented in a review branch as `MathdotStatistics.split_matchups()`; two new test cases require an engine test run before merging.
+- 93 (splitting match-up tables) is implemented in the review branch as `MathdotStatistics.split_matchups()`; both new cases, the script API check and all 74 built-in tool tests passed in a headless Linux build. It is ready for review; Windows/graphics parity has not been rerun.
 - 96: only the silent failure was fixed. A search that never has to go back would be a new search engine.
 - Smaller ideas: a reverb network, a more even `randi_range` (would break saved seeds), the CoACD library (code of others), and another random order for lightmap rays.
 
