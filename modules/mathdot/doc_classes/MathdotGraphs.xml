@@ -43,6 +43,16 @@
 				With [param weights], some cells are more important than others.
 			</description>
 		</method>
+		<method name="connect_rooms" qualifiers="static">
+			<return type="PackedInt32Array" />
+			<param index="0" name="doors" type="PackedInt32Array" />
+			<param index="1" name="seed" type="int" default="0" />
+			<param index="2" name="one_piece" type="bool" default="true" />
+			<description>
+				Makes a random map in which each room has exactly the number of corridors that [param doors] says. Returns two rooms for each corridor. No two rooms are joined twice, and no room is joined to itself. All possible maps are about equally likely, and the same [param seed] gives the same map.
+				With [param one_piece], you can get from every room to every other. Returns an empty array if there is no such map. This says which rooms are joined, not where they are.
+			</description>
+		</method>
 		<method name="different_routes" qualifiers="static">
 			<return type="PackedVector2Array[]" />
 			<param index="0" name="size" type="Vector2i" />
@@ -53,6 +63,16 @@
 			<description>
 				Returns up to [param count] routes that go around the obstacles in truly different ways, with the shortest first. Use it for a group that should arrive from several sides. [param walls] has one number for each cell, and everything but 0 is a wall. Each route is a list of cells.
 				It moves in 8 directions and doesn't cut corners. Obstacles that touch the border of the map don't count, because nobody can go around them.
+			</description>
+		</method>
+		<method name="find_tour" qualifiers="static">
+			<return type="Vector2i[]" />
+			<param index="0" name="size" type="Vector2i" />
+			<param index="1" name="walls" type="PackedByteArray" default="PackedByteArray()" />
+			<param index="2" name="seed" type="int" default="0" />
+			<description>
+				Finds a closed route that steps on every free tile exactly once, moving up, down, left and right. Use it for puzzles, patrols, conveyor belts or lawn mowers. [param walls] has one number for each tile, row by row, and everything but 0 is a wall. If it is empty, there are no walls.
+				Returns an empty array if no route was found. For most shapes, there is none. There always is one if the shape is made of blocks of 2 by 2 tiles that touch along whole sides. On large and complicated shapes, it can miss a route.
 			</description>
 		</method>
 		<method name="link_importance" qualifiers="static">

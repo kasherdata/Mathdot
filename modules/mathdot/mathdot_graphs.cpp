@@ -31,133 +31,13 @@
 
 #include "mathdot_graphs.h"
 
+#include "mathdot_sparse.h"
+
+#include "core/math/random_pcg.h"
 #include "core/object/class_db.h"
 #include "core/templates/hash_map.h"
-#include "core/templates/local_vector.h"
-#include "core/templates/sort_array.h"
 
 static constexpr int64_t MAX_CELLS = 1 << 24;
-
-// Hands out the smallest key first. Equal keys come in the order of their values, so that results can be repeated.
-struct SmallestFirst {
-	struct Entry {
-		double key;
-		int value;
-		bool operator<(const Entry &p_other) const { return key != p_other.key ? key > p_other.key : value > p_other.value; }
-	};
-	LocalVector<Entry> heap;
-	SortArray<Entry> sorter;
-
-	void push(double p_key, int p_value) {
-		heap.push_back({ p_key, p_value });
-		sorter.push_heap(0, heap.size() - 1, 0, heap[heap.size() - 1], heap.ptr());
-	}
-	Entry pop() {
-		const Entry top = heap[0];
-		sorter.pop_heap(0, heap.size(), heap.ptr());
-		heap.resize(heap.size() - 1);
-		return top;
-	}
-	bool is_empty() const { return heap.is_empty(); }
-};
-
-// Solves A x = b for a symmetric matrix that is mostly zeros, such as that of a network.
-// It eliminates the unknown with the fewest neighbors first, which adds the fewest new numbers.
-struct SparseSolver {
-	struct Part {
-		int row;
-		double value;
-	};
-	LocalVector<double> diagonal;
-	LocalVector<HashMap<int, double>> rows;
-	LocalVector<int> order;
-	LocalVector<LocalVector<Part>> factors;
-
-	void setup(int p_count) {
-		diagonal.resize(p_count);
-		rows.resize(p_count);
-		factors.resize(p_count);
-		for (double &value : diagonal) {
-			value = 0.0;
-		}
-	}
-	void connect(int p_a, int p_b, double p_strength) {
-		diagonal[p_a] += p_strength;
-		diagonal[p_b] += p_strength;
-		rows[p_a][p_b] -= p_strength;
-		rows[p_b][p_a] -= p_strength;
-	}
-	void factor() {
-		SmallestFirst next;
-		LocalVector<bool> done;
-		done.resize(rows.size());
-		for (uint32_t i = 0; i < rows.size(); i++) {
-			done[i] = false;
-			next.push(rows[i].size(), i);
-		}
-		while (!next.is_empty()) {
-			const SmallestFirst::Entry entry = next.pop();
-			const int at = entry.value;
-			if (done[at] || entry.key != rows[at].size()) {
-				continue;
-			}
-			done[at] = true;
-			order.push_back(at);
-			LocalVector<Part> &factor = factors[at];
-			for (const KeyValue<int, double> &E : rows[at]) {
-				factor.push_back({ E.key, E.value / diagonal[at] });
-				rows[E.key].erase(at);
-			}
-			for (uint32_t i = 0; i < factor.size(); i++) {
-				const double scaled = factor[i].value * diagonal[at];
-				diagonal[factor[i].row] -= scaled * factor[i].value;
-				for (uint32_t j = i + 1; j < factor.size(); j++) {
-					const double change = scaled * factor[j].value;
-					rows[factor[i].row][factor[j].row] -= change;
-					rows[factor[j].row][factor[i].row] -= change;
-				}
-			}
-			for (const Part &part : factor) {
-				next.push(rows[part.row].size(), part.row);
-			}
-			rows[at].clear();
-		}
-	}
-	void solve(LocalVector<double> &r_values) const {
-		for (const int at : order) {
-			for (const Part &part : factors[at]) {
-				r_values[part.row] -= part.value * r_values[at];
-			}
-		}
-		for (int i = (int)order.size() - 1; i >= 0; i--) {
-			const int at = order[i];
-			double value = r_values[at] / diagonal[at];
-			for (const Part &part : factors[at]) {
-				value -= part.value * r_values[part.row];
-			}
-			r_values[at] = value;
-		}
-	}
-};
-
-struct Groups {
-	LocalVector<int> parent;
-
-	Groups(int p_count) {
-		parent.resize(p_count);
-		for (int i = 0; i < p_count; i++) {
-			parent[i] = i;
-		}
-	}
-	int find(int p_item) {
-		while (parent[p_item] != p_item) {
-			parent[p_item] = parent[parent[p_item]];
-			p_item = parent[p_item];
-		}
-		return p_item;
-	}
-	void join(int p_a, int p_b) { parent[find(p_a)] = find(p_b); }
-};
 
 static bool check_links(int p_point_count, const PackedInt32Array &p_links, const PackedFloat64Array &p_values, bool p_optional) {
 	ERR_FAIL_COND_V(p_point_count < 0, false);
@@ -182,7 +62,7 @@ PackedFloat64Array MathdotGraphs::solve_circuit(int p_point_count, const PackedI
 	for (double &value : known) {
 		value = Math::NaN;
 	}
-	Groups groups(p_point_count);
+	MathdotGroups groups(p_point_count);
 	for (int i = 0; i < p_wires.size(); i += 2) {
 		groups.join(p_wires[i], p_wires[i + 1]);
 	}
@@ -196,7 +76,7 @@ PackedFloat64Array MathdotGraphs::solve_circuit(int p_point_count, const PackedI
 		known[(int)E.key] = E.value;
 		powered[groups.find(E.key)] = true;
 	}
-	SparseSolver solver;
+	MathdotSparseSolver solver;
 	solver.setup(p_point_count);
 	LocalVector<double> values;
 	values.resize(p_point_count);
@@ -249,11 +129,11 @@ PackedFloat64Array MathdotGraphs::link_importance(int p_point_count, const Packe
 		return importance;
 	}
 	// One point of every separate part is held at 0.
-	Groups groups(p_point_count);
+	MathdotGroups groups(p_point_count);
 	for (int i = 0; i < p_links.size(); i += 2) {
 		groups.join(p_links[i], p_links[i + 1]);
 	}
-	SparseSolver solver;
+	MathdotSparseSolver solver;
 	solver.setup(p_point_count);
 	for (int i = 0; i < p_point_count; i++) {
 		solver.diagonal[i] = groups.find(i) == i ? 1.0 : 0.0;
@@ -350,14 +230,14 @@ PackedFloat64Array MathdotGraphs::balanced_traffic(int p_point_count, const Pack
 			load[i] = p_travelers[i];
 			way[i] = -1;
 		}
-		SmallestFirst next;
+		MathdotSmallestFirst next;
 		for (const int exit : p_exits) {
 			distance[exit] = 0.0;
 			next.push(0.0, exit);
 		}
 		order.clear();
 		while (!next.is_empty()) {
-			const SmallestFirst::Entry entry = next.pop();
+			const MathdotSmallestFirst::Entry entry = next.pop();
 			if (entry.key > distance[entry.value]) {
 				continue;
 			}
@@ -665,7 +545,7 @@ TypedArray<PackedVector2Array> MathdotGraphs::different_routes(const Vector2i &p
 	};
 	LocalVector<State> states;
 	HashMap<Vector2i, int> known;
-	SmallestFirst next;
+	MathdotSmallestFirst next;
 	auto guess = [&](int p_cell) {
 		const int dx = Math::abs(p_cell % p_size.x - p_to.x);
 		const int dy = Math::abs(p_cell / p_size.x - p_to.y);
@@ -804,12 +684,12 @@ PackedInt32Array MathdotGraphs::choose_spots(const TypedArray<PackedInt32Array> 
 		return sum;
 	};
 	// A gain can only shrink. If a spot stays first after its gain was counted again, it is the best.
-	SmallestFirst next;
+	MathdotSmallestFirst next;
 	for (uint32_t i = 0; i < seen.size(); i++) {
 		next.push(-gain(i), i);
 	}
 	while (chosen.size() < p_count && !next.is_empty()) {
-		const SmallestFirst::Entry entry = next.pop();
+		const MathdotSmallestFirst::Entry entry = next.pop();
 		const double now = gain(entry.value);
 		if (now <= 0.0) {
 			continue;
@@ -824,6 +704,343 @@ PackedInt32Array MathdotGraphs::choose_spots(const TypedArray<PackedInt32Array> 
 		}
 	}
 	return chosen;
+}
+
+// Whether you can get from one room to another.
+static bool can_reach(const LocalVector<LocalVector<int>> &p_next, int p_from, int p_to, LocalVector<int> &r_seen, int p_mark, LocalVector<int> &r_open) {
+	r_open.clear();
+	r_open.push_back(p_from);
+	r_seen[p_from] = p_mark;
+	for (uint32_t i = 0; i < r_open.size(); i++) {
+		for (const int other : p_next[r_open[i]]) {
+			if (other == p_to) {
+				return true;
+			}
+			if (r_seen[other] != p_mark) {
+				r_seen[other] = p_mark;
+				r_open.push_back(other);
+			}
+		}
+	}
+	return p_from == p_to;
+}
+
+PackedInt32Array MathdotGraphs::connect_rooms(const PackedInt32Array &p_doors, uint64_t p_seed, bool p_one_piece) {
+	const int count = p_doors.size();
+	PackedInt32Array result;
+	int64_t sum = 0;
+	for (const int doors : p_doors) {
+		ERR_FAIL_COND_V_MSG(doors < 0 || doors >= count, result, "A room can have between 0 doors and one for each other room.");
+		ERR_FAIL_COND_V_MSG(p_one_piece && doors == 0 && count > 1, result, "A room without doors can't be reached.");
+		sum += doors;
+	}
+	ERR_FAIL_COND_V_MSG(sum % 2 != 0, result, "The number of doors must be even, because every corridor has two ends.");
+	ERR_FAIL_COND_V_MSG(p_one_piece && sum < 2 * ((int64_t)count - 1), result, "There aren't enough doors to connect all rooms.");
+	ERR_FAIL_COND_V(sum > 1 << 24, result);
+	// Join the room with the most open doors to those with the next most. If this doesn't work, nothing does.
+	LocalVector<LocalVector<int>> next;
+	next.resize(count);
+	LocalVector<Vector2i> corridors;
+	{
+		MathdotSmallestFirst most;
+		for (int i = 0; i < count; i++) {
+			if (p_doors[i] > 0) {
+				most.push(-p_doors[i], i);
+			}
+		}
+		LocalVector<MathdotSmallestFirst::Entry> used;
+		while (!most.is_empty()) {
+			const MathdotSmallestFirst::Entry room = most.pop();
+			used.clear();
+			for (int i = 0; i < (int)-room.key; i++) {
+				ERR_FAIL_COND_V_MSG(most.is_empty(), result, "There is no map with these doors.");
+				used.push_back(most.pop());
+			}
+			for (const MathdotSmallestFirst::Entry &other : used) {
+				corridors.push_back(Vector2i(room.value, other.value));
+				next[room.value].push_back(other.value);
+				next[other.value].push_back(room.value);
+				if (other.key < -1.0) {
+					most.push(other.key + 1.0, other.value);
+				}
+			}
+		}
+	}
+	auto swap_ends = [&](int p_first, int p_second) {
+		// A-B and C-D turn into A-D and C-B.
+		const Vector2i ab = corridors[p_first];
+		const Vector2i cd = corridors[p_second];
+		next[ab.x][next[ab.x].find(ab.y)] = cd.y;
+		next[ab.y][next[ab.y].find(ab.x)] = cd.x;
+		next[cd.x][next[cd.x].find(cd.y)] = ab.y;
+		next[cd.y][next[cd.y].find(cd.x)] = ab.x;
+		corridors[p_first].y = cd.y;
+		corridors[p_second].y = ab.y;
+	};
+	if (p_one_piece && count > 1) {
+		// A corridor that closes a circle isn't needed to hold its part together, so use it to join another part.
+		while (true) {
+			MathdotGroups groups(count);
+			LocalVector<int> spare;
+			for (uint32_t i = 0; i < corridors.size(); i++) {
+				if (groups.find(corridors[i].x) == groups.find(corridors[i].y)) {
+					spare.push_back(i);
+				} else {
+					groups.join(corridors[i].x, corridors[i].y);
+				}
+			}
+			bool changed = false;
+			uint32_t used = 0;
+			for (uint32_t i = 0; i < corridors.size() && used < spare.size(); i++) {
+				if (groups.find(corridors[i].x) != groups.find(corridors[spare[used]].x)) {
+					groups.join(corridors[i].x, corridors[spare[used]].x);
+					swap_ends(spare[used], i);
+					changed = true;
+					break; // Which corridors are spare may be different now.
+				}
+			}
+			if (!changed) {
+				break;
+			}
+		}
+	}
+	// Swapping the ends of random corridors makes every possible map equally likely in the long run.
+	RandomPCG random(p_seed);
+	LocalVector<int> seen;
+	LocalVector<int> open;
+	seen.resize(count);
+	for (int &value : seen) {
+		value = 0;
+	}
+	const int swaps = corridors.size() < 2 ? 0 : MAX(200, (int)corridors.size() * 20);
+	for (int i = 0; i < swaps; i++) {
+		const int first = random.rand(corridors.size());
+		const int second = random.rand(corridors.size());
+		if (random.rand() & 1) {
+			SWAP(corridors[first].x, corridors[first].y);
+		}
+		const int a = corridors[first].x;
+		const int b = corridors[first].y;
+		const int c = corridors[second].x;
+		const int d = corridors[second].y;
+		if (a == c || a == d || b == c || b == d || next[a].has(d) || next[c].has(b)) {
+			continue; // This counts as a turn, or some maps would come up more often.
+		}
+		swap_ends(first, second);
+		if (p_one_piece && !can_reach(next, a, c, seen, i + 1, open)) {
+			swap_ends(first, second);
+		}
+	}
+	for (const Vector2i &corridor : corridors) {
+		result.push_back(corridor.x);
+		result.push_back(corridor.y);
+	}
+	return result;
+}
+
+// Gives every cell two links to neighbors, and then joins the loops that come out of that.
+struct TourFinder {
+	Vector2i size;
+	int stride = 0;
+	LocalVector<uint8_t> links; // One bit for each direction: right, down, left, up.
+	LocalVector<uint8_t> open;
+	LocalVector<int> loop;
+	LocalVector<int> cells;
+	int loops = 0;
+
+	int offset(int p_direction) const { return p_direction == 0 ? 1 : (p_direction == 1 ? stride : (p_direction == 2 ? -1 : -stride)); }
+
+	void toggle(int p_cell, int p_direction) {
+		links[p_cell] ^= 1 << p_direction;
+		links[p_cell + offset(p_direction)] ^= 1 << (p_direction ^ 2);
+	}
+
+	// Looks for a way to give p_cell another link, by taking links away and adding them in turns.
+	bool link_more(int p_cell, int p_side, LocalVector<int> &r_from, LocalVector<int> &r_queue) {
+		for (int &value : r_from) {
+			value = -1;
+		}
+		r_queue.clear();
+		r_queue.push_back(p_cell);
+		r_from[p_cell] = 4;
+		for (uint32_t i = 0; i < r_queue.size(); i++) {
+			const int cell = r_queue[i];
+			const bool adding = is_black(cell) == (p_side == 1);
+			for (int direction = 0; direction < 4; direction++) {
+				const int other = cell + offset(direction);
+				const bool linked = links[cell] & (1 << direction);
+				if (!open[other] || linked == adding || r_from[other] >= 0) {
+					continue;
+				}
+				r_from[other] = direction ^ 2;
+				if (adding && count_links(other) < 2) {
+					for (int at = other; at != p_cell;) {
+						const int back = r_from[at];
+						toggle(at, back);
+						at += offset(back);
+					}
+					return true;
+				}
+				r_queue.push_back(other);
+			}
+		}
+		return false;
+	}
+
+	bool is_black(int p_cell) const { return (p_cell % stride + p_cell / stride) & 1; }
+	int count_links(int p_cell) const {
+		const int value = links[p_cell];
+		return (value & 1) + ((value >> 1) & 1) + ((value >> 2) & 1) + (value >> 3);
+	}
+
+	void name_loops() {
+		loops = 0;
+		for (const int cell : cells) {
+			loop[cell] = -1;
+		}
+		for (const int cell : cells) {
+			if (loop[cell] >= 0) {
+				continue;
+			}
+			int at = cell;
+			int came = -1;
+			do {
+				loop[at] = loops;
+				int direction = 0;
+				while (!(links[at] & (1 << direction)) || direction == came) {
+					direction++;
+				}
+				at += offset(direction);
+				came = direction ^ 2;
+			} while (at != cell);
+			loops++;
+		}
+	}
+
+	// Whether two sides of the square with p_cell at its top left are linked, and the other two aren't.
+	bool can_flip(int p_cell) const {
+		const int right = p_cell + 1;
+		const int down = p_cell + stride;
+		if (!open[p_cell] || !open[right] || !open[down] || !open[down + 1]) {
+			return false;
+		}
+		const bool top = links[p_cell] & 1;
+		const bool left = links[p_cell] & 2;
+		return top != left && top == bool(links[down] & 1) && left == bool(links[right] & 2);
+	}
+	void flip(int p_cell) {
+		toggle(p_cell, 0);
+		toggle(p_cell, 1);
+		toggle(p_cell + 1, 1);
+		toggle(p_cell + stride, 0);
+	}
+	// The two linked sides of the square.
+	void get_sides(int p_cell, int &r_a, int &r_b) const {
+		r_a = p_cell;
+		r_b = links[p_cell] & 1 ? p_cell + stride : p_cell + 1;
+	}
+
+	void join_loops() {
+		name_loops();
+		MathdotGroups groups(loops);
+		for (const int cell : cells) {
+			if (can_flip(cell)) {
+				int a;
+				int b;
+				get_sides(cell, a, b);
+				if (groups.find(loop[a]) != groups.find(loop[b])) {
+					groups.join(loop[a], loop[b]);
+					flip(cell);
+				}
+			}
+		}
+		name_loops();
+	}
+};
+
+TypedArray<Vector2i> MathdotGraphs::find_tour(const Vector2i &p_size, const PackedByteArray &p_walls, uint64_t p_seed) {
+	TypedArray<Vector2i> route;
+	ERR_FAIL_COND_V(p_size.x < 1 || p_size.y < 1 || (int64_t)p_size.x * p_size.y > MAX_CELLS, route);
+	ERR_FAIL_COND_V_MSG(!p_walls.is_empty() && p_walls.size() != p_size.x * p_size.y, route, "There must be a number for each cell.");
+	TourFinder finder;
+	finder.size = p_size;
+	finder.stride = p_size.x + 2;
+	const int count = finder.stride * (p_size.y + 2);
+	finder.links.resize_initialized(count);
+	finder.open.resize_initialized(count);
+	finder.loop.resize(count);
+	int black = 0;
+	for (int i = 0; i < p_size.x * p_size.y; i++) {
+		if (p_walls.is_empty() || !p_walls[i]) {
+			const int cell = (i / p_size.x + 1) * finder.stride + i % p_size.x + 1;
+			finder.open[cell] = 1;
+			finder.cells.push_back(cell);
+			black += finder.is_black(cell);
+		}
+	}
+	if (finder.cells.is_empty() || black * 2 != (int)finder.cells.size()) {
+		return route; // Every step goes from black to white or back, so there must be as many of each.
+	}
+	// Start with what is easy, and repair the rest.
+	for (const int cell : finder.cells) {
+		for (int direction = 0; direction < 2; direction++) {
+			const int other = cell + finder.offset(direction);
+			if (finder.open[other] && finder.count_links(cell) < 2 && finder.count_links(other) < 2) {
+				finder.toggle(cell, direction);
+			}
+		}
+	}
+	LocalVector<int> from;
+	LocalVector<int> queue;
+	from.resize(count);
+	for (const int cell : finder.cells) {
+		while (finder.is_black(cell) && finder.count_links(cell) < 2) {
+			if (!finder.link_more(cell, 1, from, queue)) {
+				return route;
+			}
+		}
+	}
+	finder.join_loops();
+	// If loops are left, change some squares at random and try again from there.
+	RandomPCG random(p_seed);
+	const int tries = (int)MIN((int64_t)20000, (int64_t)100000000 / (int64_t)finder.cells.size() / 4);
+	LocalVector<uint8_t> best(finder.links);
+	int best_loops = finder.loops;
+	for (int i = 0; i < tries && best_loops > 1; i++) {
+		const int changes = 1 + random.rand(4);
+		for (int j = 0; j < changes; j++) {
+			for (int k = 0; k < 100; k++) {
+				const int cell = finder.cells[random.rand(finder.cells.size())];
+				if (finder.can_flip(cell)) {
+					finder.flip(cell);
+					break;
+				}
+			}
+		}
+		finder.join_loops();
+		if (finder.loops <= best_loops) {
+			best_loops = finder.loops;
+			best = finder.links;
+		} else {
+			finder.links = best;
+		}
+	}
+	if (best_loops > 1) {
+		return route;
+	}
+	const int first = finder.cells[0];
+	int at = first;
+	int came = -1;
+	do {
+		route.push_back(Vector2i(at % finder.stride - 1, at / finder.stride - 1));
+		int direction = 0;
+		while (!(finder.links[at] & (1 << direction)) || direction == came) {
+			direction++;
+		}
+		at += finder.offset(direction);
+		came = direction ^ 2;
+	} while (at != first);
+	return route;
 }
 
 Dictionary MathdotGraphs::topple(const Vector2i &p_size, const PackedInt32Array &p_amounts) {
@@ -886,6 +1103,8 @@ void MathdotGraphs::_bind_methods() {
 	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("different_routes", "size", "walls", "from", "to", "count"), &MathdotGraphs::different_routes);
 	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("assign_places", "units", "places"), &MathdotGraphs::assign_places);
 	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("choose_spots", "seen", "count", "weights"), &MathdotGraphs::choose_spots, DEFVAL(PackedFloat64Array()));
+	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("connect_rooms", "doors", "seed", "one_piece"), &MathdotGraphs::connect_rooms, DEFVAL(0), DEFVAL(true));
+	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("find_tour", "size", "walls", "seed"), &MathdotGraphs::find_tour, DEFVAL(PackedByteArray()), DEFVAL(0));
 	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("topple", "size", "amounts"), &MathdotGraphs::topple);
 }
 
@@ -952,7 +1171,7 @@ void MathdotCrowdFlow::_update_distance() {
 		is_exit[i] = false;
 	}
 	// Solves |grad d| = 1, so that distances are right in every direction (the fast marching method).
-	SmallestFirst next;
+	MathdotSmallestFirst next;
 	LocalVector<bool> done;
 	done.resize(count);
 	for (bool &value : done) {
@@ -969,7 +1188,7 @@ void MathdotCrowdFlow::_update_distance() {
 		return p_x < 0 || p_y < 0 || p_x >= size.x || p_y >= size.y || !done[p_y * size.x + p_x] ? Math::INF : distance[p_y * size.x + p_x];
 	};
 	while (!next.is_empty()) {
-		const SmallestFirst::Entry entry = next.pop();
+		const MathdotSmallestFirst::Entry entry = next.pop();
 		if (done[entry.value]) {
 			continue;
 		}

@@ -52,6 +52,8 @@ public:
 
 	static PackedInt32Array assign_places(const PackedVector3Array &p_units, const PackedVector3Array &p_places);
 	static PackedInt32Array choose_spots(const TypedArray<PackedInt32Array> &p_seen, int p_count, const PackedFloat64Array &p_weights);
+	static PackedInt32Array connect_rooms(const PackedInt32Array &p_doors, uint64_t p_seed, bool p_one_piece);
+	static TypedArray<Vector2i> find_tour(const Vector2i &p_size, const PackedByteArray &p_walls, uint64_t p_seed);
 	static Dictionary topple(const Vector2i &p_size, const PackedInt32Array &p_amounts);
 };
 
