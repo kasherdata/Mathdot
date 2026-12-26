@@ -80,3 +80,9 @@ The gradual change back to Jolt's method for stiff springs is this fork's own ch
 - B. Leimkuhler, R. D. Skeel. *Symplectic Numerical Integrators in Constrained Hamiltonian Systems.* Journal of Computational Physics 112(1), 117–125, 1994. [doi:10.1006/jcph.1994.1085](https://doi.org/10.1006/jcph.1994.1085). Why both methods move objects the same way, and why the energy doesn't drift.
 
 The limits are this fork's own choice and don't come from a paper. The correction fades out for bodies that turn by more than half a radian per step, and for joints that are pulled apart, because it could add energy there. Only Jolt Physics has this option. The older Godot Physics is unchanged.
+
+## 15. Particles that spread evenly
+
+- L. Devroye. *Non-Uniform Random Variate Generation.* Springer, 1986. [doi:10.1007/978-1-4613-8643-8](https://doi.org/10.1007/978-1-4613-8643-8). How to turn evenly spread random numbers into evenly spread points in other shapes, such as a ball or the surface of a sphere.
+
+That gives the cube root for a ball, the square root for a circle, and an even choice of the cosine for a cone. How `flatness` squeezes the cone is this fork's own choice, made so that it never gets wider than the spread angle. The rings and "sphere surface" in 2D are unchanged.

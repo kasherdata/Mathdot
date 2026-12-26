@@ -3316,6 +3316,10 @@
 			[b]Note:[/b] Enabling occlusion culling has a cost on the CPU. Only enable occlusion culling if you actually plan to use it. Large open scenes with few or no objects blocking the view will generally not benefit much from occlusion culling. Large open scenes generally benefit more from mesh LOD and visibility ranges ([member GeometryInstance3D.visibility_range_begin] and [member GeometryInstance3D.visibility_range_end]) compared to occlusion culling.
 			[b]Note:[/b] Due to memory constraints, occlusion culling is not supported by default in Web export templates. It can be enabled by compiling custom Web export templates with [code]module_raycast_enabled=yes[/code].
 		</member>
+		<member name="rendering/particles/even_distribution" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], particles are spread evenly. Particles emitted from a sphere fill it without a clump in the middle, and the spread of their direction is a round cone that isn't wider than the spread angle. If [code]false[/code], half of the particles start in the inner half of the sphere's radius, and a spread of 45 degrees reaches up to 60 degrees at its corners.
+			This affects [ParticleProcessMaterial], [CPUParticles3D] and [CPUParticles2D].
+		</member>
 		<member name="rendering/reflections/reflection_atlas/reflection_count" type="int" setter="" getter="" default="64">
 			Number of cubemaps to store in the reflection atlas. The number of [ReflectionProbe]s in a scene will be limited by this amount. A higher number requires more VRAM.
 		</member>

@@ -30,6 +30,7 @@
 
 #include "particle_process_material.h"
 
+#include "core/config/project_settings.h"
 #include "core/config/engine.h"
 #include "core/object/class_db.h"
 #include "core/version.h"
@@ -705,6 +706,15 @@ void ParticleProcessMaterial::_update_shader() {
 		code += "		float s = rand_from_seed(alt_seed) * 2.0 - 1.0;\n";
 		code += "		float t = rand_from_seed(alt_seed) * 2.0 * pi;\n";
 		code += "		float p = rand_from_seed(alt_seed);\n";
+		if (GLOBAL_GET_CACHED(bool, "rendering/particles/even_distribution")) {
+			// The volume grows with the cube of the radius. In 2D, fill a circle, whose area grows with the square of the radius.
+			if (particle_flags[PARTICLE_FLAG_DISABLE_Z]) {
+				code += "		s = 0.0;\n";
+				code += "		p = sqrt(p);\n";
+			} else {
+				code += "		p = pow(p, 1.0 / 3.0);\n";
+			}
+		}
 		code += "		float radius = emission_sphere_radius * sqrt(1.0 - s * s);\n";
 		code += "		pos = mix(vec3(0.0, 0.0, 0.0), vec3(radius * cos(t), radius * sin(t), emission_sphere_radius * s), p);\n";
 	}
@@ -849,6 +859,16 @@ void ParticleProcessMaterial::_update_shader() {
 		code += "	vec3 direction_yz = vec3(0.0, sin(angle2_rad), cos(angle2_rad));\n";
 		code += "	direction_yz.z = direction_yz.z / max(0.0001, sqrt(abs(direction_yz.z))); // Better uniform distribution.\n";
 		code += "	vec3 spread_direction = vec3(direction_xz.x * direction_yz.z, direction_yz.y, direction_xz.z * direction_yz.z);\n";
+		if (GLOBAL_GET_CACHED(bool, "rendering/particles/even_distribution")) {
+			code += "	// The area of a sphere grows evenly with the height, so pick the cosine of the angle to the direction instead of the angle.\n";
+			code += "	float cone_angle = acos(clamp(mix(1.0, cos(min(spread_rad, pi)), rand_from_seed(alt_seed)), -1.0, 1.0));\n";
+			code += "	float around = 2.0 * pi * rand_from_seed(alt_seed);\n";
+			code += "	// Flatten the cone without making it wider.\n";
+			code += "	vec2 offset = vec2(cos(around), sin(around) * (1.0 - flatness)) * cone_angle;\n";
+			code += "	cone_angle = length(offset);\n";
+			code += "	offset /= max(cone_angle, 0.000001);\n";
+			code += "	spread_direction = vec3(offset * sin(cone_angle), cos(cone_angle));\n";
+		}
 		code += "	vec3 direction_nrm = length(direction) > 0.0 ? normalize(direction) : vec3(0.0, 0.0, 1.0);\n";
 		code += "	// Rotate spread to direction.\n";
 		code += "	vec3 binormal = cross(vec3(0.0, 1.0, 0.0), direction_nrm);\n";

@@ -31,6 +31,7 @@
 #include "cpu_particles_2d.h"
 #include "cpu_particles_2d.compat.inc"
 
+#include "core/config/project_settings.h"
 #include "core/config/engine.h"
 #include "core/math/random_number_generator.h"
 #include "core/math/transform_interpolator.h"
@@ -803,6 +804,7 @@ void CPUParticles2D::_update_internal() {
 }
 
 void CPUParticles2D::_particles_process(double p_delta) {
+	const bool even_distribution = GLOBAL_GET_CACHED(bool, "rendering/particles/even_distribution");
 	p_delta *= speed_scale;
 
 	int pcount = particles.size();
@@ -954,7 +956,12 @@ void CPUParticles2D::_particles_process(double p_delta) {
 				} break;
 				case EMISSION_SHAPE_SPHERE: {
 					real_t t = Math::TAU * rng->randf();
-					real_t radius = emission_sphere_radius * rng->randf();
+					real_t x = rng->randf();
+					if (even_distribution) {
+						// The area grows with the square of the radius.
+						x = Math::sqrt(x);
+					}
+					real_t radius = emission_sphere_radius * x;
 					p.transform[2] = Vector2(Math::cos(t), Math::sin(t)) * radius;
 				} break;
 				case EMISSION_SHAPE_SPHERE_SURFACE: {

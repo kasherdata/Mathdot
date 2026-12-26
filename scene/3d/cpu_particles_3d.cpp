@@ -31,6 +31,7 @@
 #include "cpu_particles_3d.h"
 #include "cpu_particles_3d.compat.inc"
 
+#include "core/config/project_settings.h"
 #include "core/config/engine.h"
 #include "core/math/random_number_generator.h"
 #include "core/object/callable_mp.h"
@@ -757,6 +758,7 @@ void CPUParticles3D::_update_internal() {
 }
 
 void CPUParticles3D::_particles_process(double p_delta) {
+	const bool even_distribution = GLOBAL_GET_CACHED(bool, "rendering/particles/even_distribution");
 	p_delta *= speed_scale;
 
 	int pcount = particles.size();
@@ -892,6 +894,16 @@ void CPUParticles3D::_particles_process(double p_delta) {
 				Vector3 direction_xz = Vector3(Math::sin(angle1_rad), 0, Math::cos(angle1_rad));
 				Vector3 direction_yz = Vector3(0, Math::sin(angle2_rad), Math::cos(angle2_rad));
 				Vector3 spread_direction = Vector3(direction_xz.x * direction_yz.z, direction_yz.y, direction_xz.z * direction_yz.z);
+				if (even_distribution) {
+					// The area of a sphere grows evenly with the height, so pick the cosine of the angle to the direction instead of the angle.
+					real_t cone_angle = Math::acos(Math::lerp((real_t)1.0, Math::cos(Math::deg_to_rad(MIN(spread, (real_t)180.0))), rng->randf()));
+					real_t around = Math::TAU * rng->randf();
+					// Flatten the cone without making it wider.
+					Vector2 offset = Vector2(Math::cos(around), Math::sin(around) * ((real_t)1.0 - flatness)) * cone_angle;
+					cone_angle = offset.length();
+					offset.normalize();
+					spread_direction = Vector3(offset.x * Math::sin(cone_angle), offset.y * Math::sin(cone_angle), Math::cos(cone_angle));
+				}
 				Vector3 direction_nrm = direction;
 				if (direction_nrm.length_squared() > 0) {
 					direction_nrm.normalize();
@@ -928,6 +940,15 @@ void CPUParticles3D::_particles_process(double p_delta) {
 					real_t s = 2.0 * rng->randf() - 1.0;
 					real_t t = Math::TAU * rng->randf();
 					real_t x = rng->randf();
+					if (even_distribution) {
+						// The volume grows with the cube of the radius. In 2D, fill a circle, whose area grows with the square of the radius.
+						if (particle_flags[PARTICLE_FLAG_DISABLE_Z]) {
+							s = 0.0;
+							x = Math::sqrt(x);
+						} else {
+							x = Math::pow(x, (real_t)(1.0 / 3.0));
+						}
+					}
 					real_t radius = emission_sphere_radius * Math::sqrt(1.0 - s * s);
 					p.transform.origin = Vector3(0, 0, 0).lerp(Vector3(radius * Math::cos(t), radius * Math::sin(t), emission_sphere_radius * s), x);
 				} break;
