@@ -1,76 +1,61 @@
-# Godot Engine
+# Mathdot
 
-<p align="center">
-  <a href="https://godotengine.org">
-    <img src="misc/logo/logo_outlined.svg" width="400" alt="Godot Engine logo">
-  </a>
-</p>
+**Godot 4.8 with ten bug fixes and optimizations, most of them based on published math papers.**
 
-## 2D and 3D cross-platform game engine
+Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
-**[Godot Engine](https://godotengine.org) is a feature-packed, cross-platform
-game engine to create 2D and 3D games from a unified interface.** It provides a
-comprehensive set of [common tools](https://godotengine.org/features), so that
-users can focus on making games without having to reinvent the wheel. Games can
-be exported with one click to a number of platforms, including the major desktop
-platforms (Linux, macOS, Windows), mobile platforms (Android, iOS), as well as
-Web-based platforms and [consoles](https://godotengine.org/consoles).
+## Why this is a fork
 
-## Free, open source and community-driven
+- **The code here was written by an AI** (Claude, made by Anthropic). Godot [does not accept AI-written code](https://godotengine.org/article/contribution-policy-2026/), so these fixes can't be offered to Godot, and please don't submit them there either.
+- **The person behind this repository is a vibecoder** who took math up to Calculus 2. Most of the math here is utterly arcane to him. He can't explain it line by line, so he won't pretend to in a code review.
 
-Godot is completely free and open source under the very permissive [MIT license](https://godotengine.org/license).
-No strings attached, no royalties, nothing. The users' games are theirs, down
-to the last line of engine code. Godot's development is fully independent and
-community-driven, empowering users to help shape their engine to match their
-expectations. It is supported by the [Godot Foundation](https://godot.foundation/)
-not-for-profit.
+That leaves the tests and the sources as the reasons to trust any of it. Each fix comes with a test that fails on official Godot 4.8 and passes here, and [SOURCES.md](mathdot/SOURCES.md) lists the papers. No human expert has reviewed the code.
 
-Before being open sourced in [February 2014](https://github.com/godotengine/godot/commit/0b806ee0fc9097fa7bda7ac0109191c9c5e0a1ac),
-Godot had been developed by [Juan Linietsky](https://github.com/reduz) and
-[Ariel Manzur](https://github.com/punto-) for several years as an in-house
-engine, used to publish several work-for-hire titles.
+## What is different
 
-![Screenshot of a 3D scene in the Godot Engine editor](https://raw.githubusercontent.com/godotengine/godot-design/master/screenshots/editor_tps_demo_1920x1080.jpg)
+Each fix is one commit, so it can be read, taken or dropped separately.
 
-## Getting the engine
+| Fix | What goes wrong in official 4.8 | Based on |
+| --- | --- | --- |
+| Position keys | Importing an animation cuts corners that are taken at constant speed | Code from an open Godot pull request |
+| Rotation keys | Importing an animation can turn a rotation the wrong way, up to 180° off | [Papers](mathdot/SOURCES.md#2-rotation-keys) |
+| Small angles | Rotations up to 0.02° read as 0 | [Lecture notes](mathdot/SOURCES.md#3-small-angles) and an open Godot pull request |
+| Segments | The closest points between segments of a few centimetres are wrong. Small capsules in Godot Physics rely on them | Plain bug fix |
+| Rays and triangles | Rays pass through triangles of about 3 mm | [Paper](mathdot/SOURCES.md#5-rays-and-triangles) and an open Godot pull request |
+| Small polygons | Polygons of about 1 cm are split into overlapping triangles | Plain bug fix |
+| Delaunay triangulation | Triangles overlap when points nearly share a circle | [Papers](mathdot/SOURCES.md#7-delaunay-triangulation) |
+| Seamless noise | Contrast drops to about 73% in the blended band | [Paper](mathdot/SOURCES.md#8-seamless-noise) |
+| Cubic image resizing | HDR images aren't interpolated, and shrinking leaves false patterns | [Paper](mathdot/SOURCES.md#9-cubic-image-resizing) |
+| Mipmaps (optional) | Detailed color textures darken with distance | [Standard](mathdot/SOURCES.md#10-mipmaps-that-average-light) |
 
-### Binary downloads
+Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped.
 
-Official binaries for the Godot editor and the export templates can be found
-[on the Godot website](https://godotengine.org/download).
+## Before you use it
 
-### Compiling from source
+- **Animations change when they are imported again.** The angular error in the import settings is now a real limit, in radians. The default of 0.01 is about 0.6°.
+- **Mipmaps are off by default.** Turn on `Mipmaps > Linear Light` in the import settings of a color texture. Leave it off for normal maps, roughness and masks.
+- **Seamless noise textures look different**, because their contrast is now even.
+- **Only the Windows editor has been built and tested.** There are no downloads and no tested export templates yet.
 
-[See the official docs](https://docs.godotengine.org/en/latest/engine_details/development/compiling)
-for compilation instructions for every supported platform.
+## How it was checked
 
-## Community and contributing
+- All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
+- Of the 21 tests added here, 17 fail on official 4.8, at least one for every fix. All 21 pass here.
+- The mipmap option was checked on a graphics card in all three renderers.
 
-Godot is not only an engine but an ever-growing community of users and engine
-developers. The main community channels are listed [on the homepage](https://godotengine.org/community).
+## Building
 
-The best way to get in touch with the core engine developers is to join the
-[Godot Contributors Chat](https://chat.godotengine.org).
+Building works [the same way as for Godot](https://docs.godotengine.org/en/4.8/engine_details/development/compiling/index.html). On Windows, with Python, SCons and Visual Studio installed:
 
-To get started contributing to the project, see the [contributing guide](CONTRIBUTING.md).
-This document also includes guidelines for reporting bugs.
+```powershell
+mathdot\build.ps1
+mathdot\test.ps1
+```
 
-## Documentation and demos
+`mathdot\test.ps1 -Filter '*[Fork]*'` runs only the tests added here.
 
-The official documentation is hosted on [Read the Docs](https://docs.godotengine.org).
-It is maintained by the Godot community in its own [GitHub repository](https://github.com/godotengine/godot-docs).
+## License
 
-The [class reference](https://docs.godotengine.org/en/latest/classes/)
-is also accessible from the Godot editor.
+Mathdot uses Godot's [MIT license](LICENSE.txt), and the changes are offered under the same terms. Godot's [copyright list](COPYRIGHT.txt), [authors](AUTHORS.md) and third-party notices are kept. [NOTICE.md](mathdot/NOTICE.md) covers credit for borrowed code, the Godot name and logo, and what to include when you share a build.
 
-We also maintain official demos in their own [GitHub repository](https://github.com/godotengine/godot-demo-projects)
-as well as the [Asset Store](https://store.godotengine.org/).
-
-There are also a number of other
-[learning resources](https://docs.godotengine.org/en/latest/community/tutorials.html)
-provided by the community, such as text and video tutorials, demos, etc.
-Consult the [community channels](https://godotengine.org/community)
-for more information.
-
-[![Code Triagers Badge](https://www.codetriage.com/godotengine/godot/badges/users.svg)](https://www.codetriage.com/godotengine/godot)
-[![Translate on Weblate](https://hosted.weblate.org/widgets/godot-engine/-/godot/svg-badge.svg)](https://hosted.weblate.org/engage/godot-engine/?utm_source=widget)
+If you find a bug while using Mathdot, check it in official Godot before you report it to them.

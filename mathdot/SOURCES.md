@@ -1,0 +1,54 @@
+# Sources
+
+The papers and other sources behind each fix. They describe the methods. The code was written for this fork, by an AI, unless an entry says that it comes from someone else. No code was copied from a paper or its accompanying software.
+
+## 1. Position keys
+
+No paper. The code is from Godot pull request [124368](https://github.com/godotengine/godot/pull/124368) by Silc Lizard (Tokage) Renew.
+
+## 2. Rotation keys
+
+- R. Duvignau, V. Gulisano, M. Papatriantafilou, V. Savic. *Piecewise Linear Approximation in Data Streaming: Algorithmic Implementations and Experimental Analysis.* 2018. [arXiv:1808.08877](https://arxiv.org/abs/1808.08877). Dropping points while every dropped point stays within a maximum error.
+- K. Shoemake. *Animating rotation with quaternion curves.* ACM SIGGRAPH Computer Graphics 19(3), 245–254, 1985. [doi:10.1145/325165.325242](https://doi.org/10.1145/325165.325242). Slerp, the interpolation the error is measured against.
+
+The method here is a simple greedy one. It guarantees the error limit, but not the fewest possible keys.
+
+## 3. Small angles
+
+- W. Kahan. *Computing Cross-Products and Rotations in 2- and 3-Dimensional Euclidean Spaces* (lecture notes, University of California, Berkeley). [PDF](https://people.eecs.berkeley.edu/~wkahan/MathH110/Cross.pdf). Why an arctangent measures small angles accurately and an arccosine doesn't.
+- Godot pull request [126541](https://github.com/godotengine/godot/pull/126541) by zhfr7 makes the same changes to `Quaternion::get_axis()`, `get_angle()` and `log()`. This fork adds `angle_to()` and both `get_axis_angle()` functions.
+
+## 4. Segments
+
+No paper. A plain bug fix: the test for parallel lines compared a length to the fourth power with a fixed number, and now compares it with the lengths of the segments.
+
+## 5. Rays and triangles
+
+- T. Möller, B. Trumbore. *Fast, Minimum Storage Ray-Triangle Intersection.* Journal of Graphics Tools 2(1), 21–28, 1997. [doi:10.1080/10867651.1997.10487468](https://doi.org/10.1080/10867651.1997.10487468). The method Godot already uses.
+- The corrected test for parallel lines is from Godot pull request [125081](https://github.com/godotengine/godot/pull/125081) by Stina Åström, who applied it to segments. This fork applies it to rays too.
+
+## 6. Small polygons
+
+No paper. A plain bug fix: the limit below which a triangle counts as flat was a fixed area, and now shrinks with the polygon.
+
+## 7. Delaunay triangulation
+
+- A. Bowyer. *Computing Dirichlet tessellations.* The Computer Journal 24(2), 162–166, 1981. [doi:10.1093/comjnl/24.2.162](https://doi.org/10.1093/comjnl/24.2.162)
+- D. F. Watson. *Computing the n-dimensional Delaunay tessellation with application to Voronoi polytopes.* The Computer Journal 24(2), 167–172, 1981. [doi:10.1093/comjnl/24.2.167](https://doi.org/10.1093/comjnl/24.2.167). With Bowyer's paper, the way points are added one at a time.
+- J. R. Shewchuk. *Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates.* Discrete & Computational Geometry 18, 305–363, 1997. [doi:10.1007/PL00009321](https://doi.org/10.1007/PL00009321). Exact answers to "which side is this point on?" and "is it inside this circle?".
+- T. Bartels, V. Fisikopoulos, M. Weiser. *Fast Floating-Point Filters for Robust Predicates.* 2022. [arXiv:2208.00497](https://arxiv.org/abs/2208.00497). Doing the exact arithmetic only when it is needed.
+- C. Marot, J. Pellerin, J.-F. Remacle. *One machine, one minute, three billion tetrahedra.* 2018. [arXiv:1805.08831](https://arxiv.org/abs/1805.08831). Adding points in the order of a Hilbert curve, for speed.
+
+## 8. Seamless noise
+
+- E. Heitz, F. Neyret. *High-Performance By-Example Noise using a Histogram-Preserving Blending Operator.* Proceedings of the ACM on Computer Graphics and Interactive Techniques 1(2), 2018. [doi:10.1145/3233304](https://doi.org/10.1145/3233304). Blending without losing variance, which is what contrast is here. This fork uses only that step, not the full histogram method.
+
+## 9. Cubic image resizing
+
+- R. G. Keys. *Cubic convolution interpolation for digital image processing.* IEEE Transactions on Acoustics, Speech, and Signal Processing 29(6), 1153–1160, 1981. [doi:10.1109/TASSP.1981.1163711](https://doi.org/10.1109/TASSP.1981.1163711)
+
+The fix for HDR images is a plain bug fix. The wider kernel for shrinking follows what Godot already does for its Lanczos filter.
+
+## 10. Mipmaps that average light
+
+- M. Stokes, M. Anderson, S. Chandrasekar, R. Motta. *A Standard Default Color Space for the Internet – sRGB.* 1996. [w3.org/Graphics/Color/sRGB](https://www.w3.org/Graphics/Color/sRGB). How stored color values relate to light.
