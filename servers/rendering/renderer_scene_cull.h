@@ -47,6 +47,11 @@
 #include "servers/rendering/rendering_server_types.h"
 #include "servers/rendering/storage/utilities.h"
 
+#if !defined(REAL_T_IS_DOUBLE) && (defined(__SSE2__) || defined(_M_X64))
+#define CULL_FOUR_PLANES
+#include <emmintrin.h>
+#endif
+
 class RenderingLightCuller;
 
 class RendererSceneCull : public RenderingMethod {
@@ -169,6 +174,39 @@ public:
 		const PlaneSign *plane_signs_ptr;
 		uint32_t plane_count;
 
+#ifdef CULL_FOUR_PLANES
+		// The same planes in groups of four, which are tested together.
+		struct PlaneGroup {
+			__m128 normal[3];
+			__m128 d;
+			__m128 use_max[3]; // Which side of a box is behind the plane first.
+		};
+		PlaneGroup plane_groups[2];
+		uint32_t plane_group_count = 0; // 0 if there are too many planes.
+#endif
+
+		void _group_planes() {
+#ifdef CULL_FOUR_PLANES
+			plane_group_count = plane_count <= 8 ? (plane_count + 3) / 4 : 0;
+			for (uint32_t group = 0; group < plane_group_count; group++) {
+				alignas(16) float values[7][4];
+				for (uint32_t i = 0; i < 4; i++) {
+					const uint32_t index = MIN(group * 4 + i, plane_count - 1);
+					for (int axis = 0; axis < 3; axis++) {
+						values[axis][i] = planes_ptr[index].normal[axis];
+						values[axis + 4][i] = plane_signs_ptr[index].signs[axis] >= 3 ? 1.0f : 0.0f;
+					}
+					values[3][i] = planes_ptr[index].d;
+				}
+				for (int axis = 0; axis < 3; axis++) {
+					plane_groups[group].normal[axis] = _mm_load_ps(values[axis]);
+					plane_groups[group].use_max[axis] = _mm_cmpgt_ps(_mm_load_ps(values[axis + 4]), _mm_setzero_ps());
+				}
+				plane_groups[group].d = _mm_load_ps(values[3]);
+			}
+#endif
+		}
+
 		_ALWAYS_INLINE_ Frustum() {}
 		_ALWAYS_INLINE_ Frustum(const Frustum &p_frustum) {
 			planes = p_frustum.planes;
@@ -177,6 +215,7 @@ public:
 			planes_ptr = planes.ptr();
 			plane_signs_ptr = plane_signs.ptr();
 			plane_count = p_frustum.plane_count;
+			_group_planes();
 		}
 		_ALWAYS_INLINE_ void operator=(const Frustum &p_frustum) {
 			planes = p_frustum.planes;
@@ -185,6 +224,7 @@ public:
 			planes_ptr = planes.ptr();
 			plane_signs_ptr = plane_signs.ptr();
 			plane_count = p_frustum.plane_count;
+			_group_planes();
 		}
 		_ALWAYS_INLINE_ Frustum(const Vector<Plane> &p_planes) {
 			planes = p_planes;
@@ -196,6 +236,7 @@ public:
 			}
 
 			plane_signs_ptr = plane_signs.ptr();
+			_group_planes();
 		}
 	};
 
@@ -218,6 +259,24 @@ public:
 		_ALWAYS_INLINE_ bool in_frustum(const Frustum &p_frustum) const {
 			// This is not a full SAT check and the possibility of false positives exist,
 			// but the tradeoff vs performance is still very good.
+
+#ifdef CULL_FOUR_PLANES
+			if (p_frustum.plane_group_count > 0) {
+				for (uint32_t i = 0; i < p_frustum.plane_group_count; i++) {
+					const Frustum::PlaneGroup &group = p_frustum.plane_groups[i];
+					__m128 products[3];
+					for (int axis = 0; axis < 3; axis++) {
+						const __m128 nearest = _mm_or_ps(_mm_and_ps(group.use_max[axis], _mm_set1_ps(bounds[axis + 3])), _mm_andnot_ps(group.use_max[axis], _mm_set1_ps(bounds[axis])));
+						products[axis] = _mm_mul_ps(group.normal[axis], nearest);
+					}
+					const __m128 distance = _mm_sub_ps(_mm_add_ps(_mm_add_ps(products[0], products[1]), products[2]), group.d);
+					if (_mm_movemask_ps(_mm_cmpge_ps(distance, _mm_setzero_ps()))) {
+						return false;
+					}
+				}
+				return true;
+			}
+#endif
 
 			for (uint32_t i = 0; i < p_frustum.plane_count; i++) {
 				Vector3 min(

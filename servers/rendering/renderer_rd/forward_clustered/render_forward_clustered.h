@@ -30,6 +30,7 @@
 
 #pragma once
 
+#include "core/templates/digit_sort.h"
 #include "core/templates/paged_allocator.h"
 #include "servers/rendering/multi_uma_buffer.h"
 #include "servers/rendering/renderer_rd/cluster_builder_rd.h"
@@ -708,20 +709,26 @@ private:
 			element_info.clear();
 		}
 
-		//should eventually be replaced by radix
-
 		struct SortByKey {
 			_FORCE_INLINE_ bool operator()(const GeometryInstanceSurfaceDataCache *A, const GeometryInstanceSurfaceDataCache *B) const {
 				return (A->sort.sort_key2 == B->sort.sort_key2) ? (A->sort.sort_key1 < B->sort.sort_key1) : (A->sort.sort_key2 < B->sort.sort_key2);
 			}
 		};
 
+		DigitSort<GeometryInstanceSurfaceDataCache> digit_sort;
+
 		void sort_by_key() {
-			SortArray<GeometryInstanceSurfaceDataCache *, SortByKey> sorter;
-			sorter.sort(elements.ptr(), elements.size());
+			sort_by_key_range(0, elements.size());
 		}
 
 		void sort_by_key_range(uint32_t p_from, uint32_t p_size) {
+			if (p_size >= DigitSort<GeometryInstanceSurfaceDataCache>::WORTH_IT) {
+				digit_sort.sort(elements.ptr() + p_from, p_size, [](const GeometryInstanceSurfaceDataCache *p_element, uint64_t &r_low, uint64_t &r_high) {
+					r_low = p_element->sort.sort_key1;
+					r_high = p_element->sort.sort_key2;
+				});
+				return;
+			}
 			SortArray<GeometryInstanceSurfaceDataCache *, SortByKey> sorter;
 			sorter.sort(elements.ptr() + p_from, p_size);
 		}
