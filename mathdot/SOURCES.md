@@ -145,6 +145,51 @@ Neighbors that are very far apart, such as −60 dB next to +24 dB, can't be mat
 
 This fork only uses the basic idea: the squares of the empty spaces get the lowest sum, with the number of lines as before.
 
+## 26. Smooth surfaces
+
+- N. Max. *Weights for Computing Vertex Normals from Facet Normals.* Journal of Graphics Tools 4(2), 1–6, 1999. [doi:10.1080/10867651.1999.10487501](https://doi.org/10.1080/10867651.1999.10487501). The weights that are exact for a sphere.
+
+## 27. Twist along curves
+
+- W. Wang, B. Jüttler, D. Zheng, Y. Liu. *Computation of rotation minimizing frames.* ACM Transactions on Graphics 27(1), 1–18, 2008. [doi:10.1145/1330511.1330513](https://doi.org/10.1145/1330511.1330513). The method with two reflections.
+
+## 28. Tumbling objects
+
+- R. I. McLachlan. *Explicit Lie-Poisson integration and the Euler equations.* Physical Review Letters 71(19), 3043–3046, 1993. [doi:10.1103/PhysRevLett.71.3043](https://doi.org/10.1103/PhysRevLett.71.3043). Splitting a tumble into turns that are each exact. Used for Godot Physics.
+
+Jolt Physics already has its own option for this. The setting turns it on.
+
+## 29. Cleaner distortion
+
+- S. Bilbao, F. Esqueda, J. D. Parker, V. Välimäki. *Antiderivative Antialiasing for Memoryless Nonlinearities.* IEEE Signal Processing Letters 24(7), 1049–1053, 2017. [doi:10.1109/LSP.2017.2675541](https://doi.org/10.1109/LSP.2017.2675541). Averaging the distorted sound between two samples.
+
+The overdrive mode has no formula for that average, so three points on each side of 0 estimate it.
+
+## 30. Faster sound analyzer
+
+- H. V. Sorensen, D. L. Jones, M. T. Heideman, C. S. Burrus. *Real-valued fast Fourier transform algorithms.* IEEE Transactions on Acoustics, Speech, and Signal Processing 35(6), 849–863, 1987. [doi:10.1109/TASSP.1987.1165220](https://doi.org/10.1109/TASSP.1987.1165220). Background for transforming two real signals as one complex signal, which is a textbook method.
+
+## 31. Even cones for VoxelGI
+
+- R. S. Womersley. *Efficient Spherical Designs with Good Geometric Properties.* 2017. [arXiv:1709.01624](https://arxiv.org/abs/1709.01624). Background on choosing a few directions that give exact averages.
+
+The directions and weights were worked out for this fork: cones 60° wide, exact for light that changes slowly with the direction.
+
+## 32. Reaching far targets
+
+- Y. Peng, B. Deng, J. Zhang, F. Geng, W. Qin, L. Liu. *Anderson Acceleration for Geometry Optimization and Physics Simulation.* ACM Transactions on Graphics 37(4), 2018. [doi:10.1145/3197517.3201290](https://doi.org/10.1145/3197517.3201290), [arXiv:1805.05715](https://arxiv.org/abs/1805.05715). Predicting where repeated steps lead, and falling back to the usual step if the prediction is worse.
+
+## 33. Particle turbulence
+
+- R. Bridson, J. Houriham, M. Nordenstam. *Curl-noise for procedural fluid flow.* ACM Transactions on Graphics 26(3), 2007. [doi:10.1145/1276377.1276435](https://doi.org/10.1145/1276377.1276435). The kind of motion that Godot's turbulence uses. The slopes of the noise are now calculated by ordinary calculus instead of from small steps.
+
+## 34. Visibility checks
+
+- J. Goldsmith, J. Salmon. *Automatic Creation of Object Hierarchies for Ray Tracing.* IEEE Computer Graphics and Applications 7(5), 14–20, 1987. [doi:10.1109/MCG.1987.276983](https://doi.org/10.1109/MCG.1987.276983). Placing boxes in a tree by their surface area.
+- J. D. MacDonald, K. S. Booth. *Heuristics for ray tracing using space subdivision.* The Visual Computer 6(3), 153–166, 1990. [doi:10.1007/BF01911006](https://doi.org/10.1007/BF01911006). Why the surface area is a good measure.
+
+The limit on the height of the tree, and the quick way for boxes that move, are this fork's own.
+
 ## Built-in tools
 
 ### Motion

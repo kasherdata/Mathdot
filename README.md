@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with twenty-five bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
+**Godot 4.8 with thirty-four bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -32,6 +32,11 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Paths over roads | Paths miss cheap roads: with roads at half the cost, half of the paths on a grid aren't the cheapest | [Paper](mathdot/SOURCES.md#19-cheap-roads) |
 | Spin of small bodies | In Godot Physics, a 3 cm body made of several shapes spins 40% too slowly and around the wrong axis | [Paper](mathdot/SOURCES.md#20-spin-of-small-bodies) |
 | Collision shapes | Outlines are cut into about 13% more convex pieces than needed | [Paper](mathdot/SOURCES.md#21-fewer-collision-shapes) |
+| Smooth surfaces | Smooth normals made by `SurfaceTool` depend on how a surface is split into triangles, by up to 12° on an uneven sphere | [Paper](mathdot/SOURCES.md#26-smooth-surfaces) |
+| Twist along curves | The up vectors of a 3D curve depend on its bake interval | [Paper](mathdot/SOURCES.md#27-twist-along-curves) |
+| Faster sound analyzer | Not a fault, but the spectrum analyzer calculates twice as much as it has to | [Paper](mathdot/SOURCES.md#30-faster-sound-analyzer) |
+| Particle turbulence | Turbulence pushes particles in directions that are about 2° off, and up to 8° at times | [Paper](mathdot/SOURCES.md#33-particle-turbulence) |
+| Visibility checks | Not a fault, but the tree that finds visible objects and lights has boxes that overlap more than they have to | [Papers](mathdot/SOURCES.md#34-visibility-checks) |
 | Spring bones (optional) | Hair and tails on spring bones move differently at 30 and at 120 FPS | [Worked out here](mathdot/SOURCES.md#17-spring-bones) |
 | Weight and balance of 2D shapes (optional) | 2D polygons and capsules turn as if they were rectangles, and polygons balance around the wrong point | [Paper](mathdot/SOURCES.md#12-weight-and-balance-of-2d-shapes) |
 | Springs that keep swinging (optional) | In Jolt Physics, springs of a generic 6DOF joint lose their swing even with zero damping | [Papers](mathdot/SOURCES.md#13-springs-that-keep-swinging) |
@@ -41,9 +46,13 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Sound filters (optional) | Low-pass and high-pass filters are twice as steep as they say, and muffle more the steeper they are. Band-limit filters do almost nothing | [Paper](mathdot/SOURCES.md#23-sound-filters) |
 | Equalizers (optional) | Equalizers change the sound by up to 5.9 dB with all sliders at 0 | [Paper](mathdot/SOURCES.md#24-equalizers) |
 | Even lines of text (optional) | Not a fault, but the last line of a text is often a single word | [Paper](mathdot/SOURCES.md#25-even-lines-of-text) |
+| Tumbling objects (optional) | Long and flat objects spin steadily around any axis, where real ones tumble and flip over | [Paper](mathdot/SOURCES.md#28-tumbling-objects) |
+| Cleaner distortion (optional) | Distorted high notes get false tones that don't belong to them | [Paper](mathdot/SOURCES.md#29-cleaner-distortion) |
+| Even cones for VoxelGI (optional) | Light from one side is spread too evenly over a surface | [Worked out here](mathdot/SOURCES.md#31-even-cones-for-voxelgi) |
+| Reaching far targets (optional) | Arms and legs that are almost stretched out need dozens of `FABRIK3D` iterations | [Paper](mathdot/SOURCES.md#32-reaching-far-targets) |
 | Mipmaps (optional) | Detailed color textures darken with distance | [Standard](mathdot/SOURCES.md#10-mipmaps-that-average-light) |
 
-Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped.
+Some of them are also faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped. In rough timings, turbulence takes a bit over a third of the graphics time, and finding what a line hits takes 12 to 35% less time.
 
 ## What is new
 
@@ -81,7 +90,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 
 - **Animations change when they are imported again.** The angular error in the import settings is now a real limit, in radians. The default of 0.01 is about 0.6°.
 - **Blended animations look slightly different.** Two mixed clips now meet exactly halfway. Adding and subtracting animations works as before.
-- **The spectrum analyzer updates twice as often** and does twice the work for it. Steady sounds read the same as before, but short ones now always show up.
+- **The spectrum analyzer updates twice as often**, for about the same work as before. Steady sounds read the same as before, but short ones now always show up.
 - **Mipmaps are off by default.** Turn on `Mipmaps > Linear Light` in the import settings of a color texture. Leave it off for normal maps, roughness and masks.
 - **Exact 2D weight and balance is off by default**, because it changes how a game feels. Turn on `Physics > 2D > Exact Mass Properties` in the project settings (with advanced settings shown).
 - **Springs that keep swinging are off by default**, because they change how a game feels. Turn on `Physics > Jolt Physics 3D > Joints > Springs Keep Energy`. It works for springs that swing up to about 5 times per second at 60 physics ticks. Stiffer ones gradually get the extra damping back, because they need it to stay stable.
@@ -91,6 +100,11 @@ These tools are part of the engine. Any script can use them, and each has a page
 - **Seamless noise textures look different**, because their contrast is now even.
 - **Drag that ignores the tick rate is off by default**, because objects with a lot of drag slide a little further with it. Turn on `Physics > 2D > Exact Damping` or `Physics > 3D > Exact Damping`.
 - **Exact sound filters and equalizers are off by default**, because existing sounds would get brighter or a little quieter. Turn on `Audio > Effects > Exact Filters` and `Exact Equalizers`.
+- **Tumbling is off by default**, because it changes how thrown objects move. Turn on `Physics > 3D > Realistic Tumbling`.
+- **Cleaner distortion is off by default**, because the highest frequencies become slightly weaker. Turn on `Audio > Effects > Smooth Distortion`.
+- **Even cones for VoxelGI are off by default**, because they change the look of a scene. Turn on `Rendering > Global Illumination > Voxel GI > Even Cones` and restart the editor. They work with the `High` quality setting, and for the second bounce of light. In a test with one bright wall in eight directions, the light on a ball was off by 26% on average instead of 39%.
+- **Reaching far targets sooner is off by default.** Turn on `Accelerated` on a `FABRIK3D` node. It works best with 6 or more iterations and a high angular delta limit, and only for limbs without limited joints.
+- **Smooth surfaces that are made again look slightly different**, because `SurfaceTool.generate_normals()` weights triangles in another way.
 - **Even lines are a wrapping mode of their own**, `Word (Even)`, for labels, buttons and other finished text.
 - **Collision shapes can be made of other pieces**, because outlines are cut in fewer places. They cover the same area.
 - **The editor is called Mathdot and has its own logo.** New projects start with that logo as their icon. The program file is still called `godot`, and it shares its settings folder with an installed Godot 4.8.
@@ -100,7 +114,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
 - The built-in tools have 51 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
-- Of the 59 tests added for the fixes, 43 fail without the fixes, at least one for every fix. All 59 pass here.
+- Of the 70 tests added for the fixes, 50 fail without the fixes. All 70 pass here. The faster analyzer gives the same results as before, so no test can fail without it. VoxelGI and particle turbulence run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
 ## Building
