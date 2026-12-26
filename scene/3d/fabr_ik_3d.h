@@ -35,6 +35,16 @@
 class FABRIK3D : public IterateIK3D {
 	GDCLASS(FABRIK3D, IterateIK3D);
 
+	bool accelerated = false;
+
+	void _reach_forward(Skeleton3D *p_skeleton, IterateIK3DSetting *p_setting);
+	void _accelerate(Skeleton3D *p_skeleton, IterateIK3DSetting *p_setting, const Vector3 &p_destination, const LocalVector<Vector3> &p_previous);
+
 protected:
+	static void _bind_methods();
 	virtual void _solve_iteration(double p_delta, Skeleton3D *p_skeleton, IterateIK3DSetting *p_setting, const Vector3 &p_destination) override;
+
+public:
+	void set_accelerated(bool p_accelerated);
+	bool is_accelerated() const;
 };

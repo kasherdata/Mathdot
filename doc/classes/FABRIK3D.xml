@@ -11,4 +11,10 @@
 	<tutorials>
 		<link title="Inverse Kinematics Returns to Godot 4.6 - IKModifier3D">https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/#ikmodifier3d-and-7-child-classes</link>
 	</tutorials>
+	<members>
+		<member name="accelerated" type="bool" setter="set_accelerated" getter="is_accelerated" default="false">
+			If [code]true[/code], the solver predicts where its latest iterations lead, and uses the prediction whenever it gets closer to the target. Limbs that are almost stretched out reach their targets in far fewer iterations this way. Limbs that have a [JointLimitation3D] or a rotation axis on any of their joints are solved as usual.
+			[b]Note:[/b] This helps most if [member IterateIK3D.max_iterations] is at least 6 and [member IterateIK3D.angular_delta_limit] is high.
+		</member>
+	</members>
 </class>

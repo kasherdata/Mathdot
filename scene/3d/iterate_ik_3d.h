@@ -156,6 +156,10 @@ public:
 
 		bool simulated = false;
 
+		// The latest steps of the solver, which FABRIK3D uses to predict where they lead.
+		LocalVector<Vector3> step_history;
+		LocalVector<Vector3> change_history;
+
 		// Make rotation as bone pose from chain coordinates.
 		// p_extra is delta angle limitation.
 		void cache_current_joint_rotations(Skeleton3D *p_skeleton, double p_angular_delta_limit = Math::PI) {

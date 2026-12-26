@@ -586,6 +586,8 @@ void IterateIK3D::_process_ik(Skeleton3D *p_skeleton, double p_delta) {
 void IterateIK3D::_process_joints(double p_delta, Skeleton3D *p_skeleton, IterateIK3DSetting *p_setting, const Vector3 &p_destination) {
 	double distance_to_target_sq = INFINITY;
 	int iteration_count = 0;
+	p_setting->step_history.clear();
+	p_setting->change_history.clear();
 
 	// To prevent oscillation, if it has been processed at least once and target was reached, abort iterating.
 	if (p_setting->simulated) {
