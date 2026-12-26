@@ -34,6 +34,7 @@ namespace NavigationEnums2D {
 
 enum PathfindingAlgorithm {
 	PATHFINDING_ALGORITHM_ASTAR = 0,
+	PATHFINDING_ALGORITHM_SHORTEST_ROUTE,
 };
 
 enum PathPostProcessing {

@@ -34,6 +34,7 @@
 
 #include "core/templates/a_hash_map.h"
 #include "servers/nav_heap.h"
+#include "servers/nav_shortest_route.h"
 #include "servers/navigation_3d/navigation_constants_3d.h"
 #include "servers/navigation_3d/navigation_path_query_parameters_3d.h"
 #include "servers/navigation_3d/navigation_path_query_result_3d.h"
@@ -46,12 +47,41 @@ struct NavMapIteration3D;
 
 class NavMeshQueries3D {
 public:
+	struct NavMeshPathQueryTask3D;
+
+	// The map as a query sees it, for the search for the shortest route.
+	struct ShortestRouteMesh {
+		using Polygon = Nav3D::Polygon;
+		using Connection = Nav3D::Connection;
+		using Vec2 = NavShortestRoute<ShortestRouteMesh>::Vec2;
+
+		const NavMeshPathQueryTask3D *query_task = nullptr;
+		const NavMapIteration3D *map_iteration = nullptr;
+		Vector3 origin;
+		// The two directions of the ground, as seen from above.
+		Vector3 axis_x;
+		Vector3 axis_y;
+
+		Vec2 to_local(const Vector3 &p_position) const {
+			const Vector3 offset = p_position - origin;
+			return { (double)offset.dot(axis_x), (double)offset.dot(axis_y) };
+		}
+		Vec2 get_start(const Connection &p_connection) const { return to_local(p_connection.pathway_start); }
+		Vec2 get_end(const Connection &p_connection) const { return to_local(p_connection.pathway_end); }
+		const Polygon *get_polygon(const Connection &p_connection) const { return p_connection.polygon; }
+		uint32_t get_vertex_count(const Polygon *p_polygon) const { return p_polygon->vertices.size(); }
+		Vec2 get_vertex(const Polygon *p_polygon, uint32_t p_index) const { return to_local(p_polygon->vertices[p_index]); }
+		template <typename F>
+		void for_each_connection(const Polygon *p_polygon, F p_function) const;
+	};
+
 	struct PathQuerySlot {
 		LocalVector<Nav3D::NavigationPoly> path_corridor;
 		Heap<Nav3D::NavigationPoly *, Nav3D::NavPolyTravelCostGreaterThan, Nav3D::NavPolyHeapIndexer> traversable_polys;
 		bool in_use = false;
 		uint32_t slot_index = 0;
 		AHashMap<const Nav3D::Polygon *, uint32_t> poly_to_id;
+		NavShortestRoute<ShortestRouteMesh> shortest_route;
 	};
 
 	struct NavMeshPathQueryTask3D {
@@ -144,6 +174,8 @@ public:
 	static void query_task_map_iteration_get_path(NavMeshPathQueryTask3D &p_query_task, const NavMapIteration3D &p_map_iteration);
 	static void _query_task_push_back_point_with_metadata(NavMeshPathQueryTask3D &p_query_task, const Vector3 &p_point, const Nav3D::Polygon *p_point_polygon);
 	static void _query_task_find_start_end_positions(NavMeshPathQueryTask3D &p_query_task, const NavMapIteration3D &p_map_iteration);
+	static bool _query_task_build_shortest_corridor(NavMeshPathQueryTask3D &p_query_task, const NavMapIteration3D &p_map_iteration);
+	static bool _query_task_use_shortest_corridor(NavMeshPathQueryTask3D &p_query_task);
 	static void _query_task_build_path_corridor(NavMeshPathQueryTask3D &p_query_task, const NavMapIteration3D &p_map_iteration);
 	static void _query_task_post_process_corridorfunnel(NavMeshPathQueryTask3D &p_query_task);
 	static void _query_task_post_process_edgecentered(NavMeshPathQueryTask3D &p_query_task);

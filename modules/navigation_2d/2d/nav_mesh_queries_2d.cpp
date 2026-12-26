@@ -31,6 +31,7 @@
 #include "nav_mesh_queries_2d.h"
 
 #include "../nav_base_2d.h"
+#include "../nav_link_2d.h"
 #include "../nav_map_2d.h"
 #include "../triangle2.h"
 #include "nav_region_iteration_2d.h"
@@ -186,6 +187,9 @@ void NavMeshQueries2D::map_query_path(NavMap2D *p_map, const Ref<NavigationPathQ
 		case NavigationPathQueryParameters2D::PathfindingAlgorithm::PATHFINDING_ALGORITHM_ASTAR: {
 			query_task.pathfinding_algorithm = PathfindingAlgorithm::PATHFINDING_ALGORITHM_ASTAR;
 		} break;
+		case NavigationPathQueryParameters2D::PathfindingAlgorithm::PATHFINDING_ALGORITHM_SHORTEST_ROUTE: {
+			query_task.pathfinding_algorithm = PathfindingAlgorithm::PATHFINDING_ALGORITHM_SHORTEST_ROUTE;
+		} break;
 		default: {
 			WARN_PRINT("No match for used PathfindingAlgorithm - fallback to default");
 			query_task.pathfinding_algorithm = PathfindingAlgorithm::PATHFINDING_ALGORITHM_ASTAR;
@@ -315,6 +319,86 @@ void NavMeshQueries2D::_query_task_search_polygon_connections(NavMeshPathQueryTa
 			traversable_polys.push(&neighbor_poly);
 		}
 	}
+}
+
+template <typename F>
+void NavMeshQueries2D::ShortestRouteMesh::for_each_connection(const Polygon *p_polygon, F p_function) const {
+	const LocalVector<LocalVector<Connection>> &internal_connections = p_polygon->owner->get_internal_connections();
+	if (internal_connections.size() > 0) {
+		for (const Connection &connection : internal_connections[p_polygon->id]) {
+			p_function(connection);
+		}
+	}
+	if (const LocalVector<LocalVector<Connection>> *external_connections = map_iteration->navbases_polygons_external_connections.getptr(p_polygon->owner)) {
+		for (const Connection &connection : (*external_connections)[p_polygon->id]) {
+			if (_query_task_is_connection_owner_usable(*query_task, connection.polygon->owner)) {
+				p_function(connection);
+			}
+		}
+	}
+}
+
+// Builds the corridor that contains the shortest route of all.
+// Returns false if it can't, for example because the target can't be reached. Then the usual search has to be used.
+bool NavMeshQueries2D::_query_task_build_shortest_corridor(NavMeshPathQueryTask2D &p_query_task, const NavMapIteration2D &p_map_iteration) {
+	if (p_query_task.path_search_max_distance > 0.0) {
+		return false;
+	}
+
+	// The shortest route only is the cheapest one if traveling costs the same everywhere, and there are no links to jump over.
+	const real_t travel_cost = p_query_task.begin_polygon->owner->get_travel_cost();
+	for (const Ref<NavRegionIteration2D> &region : p_map_iteration.region_iterations) {
+		if (_query_task_is_connection_owner_usable(p_query_task, region.ptr()) && (region->get_travel_cost() != travel_cost || region->get_enter_cost() != 0.0)) {
+			return false;
+		}
+	}
+	for (const Ref<NavLinkIteration2D> &link : p_map_iteration.link_iterations) {
+		if (_query_task_is_connection_owner_usable(p_query_task, link.ptr())) {
+			return false;
+		}
+	}
+
+	ShortestRouteMesh mesh;
+	mesh.query_task = &p_query_task;
+	mesh.map_iteration = &p_map_iteration;
+	mesh.origin = p_query_task.begin_position;
+
+	// Several pieces of edges can lead into the same polygon.
+	const uint32_t max_nodes = MAX(p_query_task.path_search_max_polygons, 0) * 4;
+	PathQuerySlot &slot = *p_query_task.path_query_slot;
+	if (!slot.shortest_route.search(mesh, p_query_task.begin_polygon, mesh.to_local(p_query_task.begin_position), p_query_task.end_polygon, mesh.to_local(p_query_task.end_position), max_nodes)) {
+		return false;
+	}
+
+	for (NavigationPoly &polygon : slot.path_corridor) {
+		polygon.reset();
+	}
+	uint32_t previous_id = slot.poly_to_id[p_query_task.begin_polygon];
+	NavigationPoly &begin = slot.path_corridor[previous_id];
+	begin.poly = p_query_task.begin_polygon;
+	begin.entry = p_query_task.begin_position;
+	begin.back_navigation_edge_pathway_start = p_query_task.begin_position;
+	begin.back_navigation_edge_pathway_end = p_query_task.begin_position;
+	begin.traveled_distance = 0.0;
+
+	for (const NavShortestRoute<ShortestRouteMesh>::Step &step : slot.shortest_route.steps) {
+		const uint32_t id = slot.poly_to_id[step.polygon];
+		const NavigationPoly &previous = slot.path_corridor[previous_id];
+		NavigationPoly &polygon = slot.path_corridor[id];
+		if (polygon.poly) {
+			return false; // Shortest routes never come back, but polygons that overlap can break that rule.
+		}
+		polygon.poly = step.polygon;
+		polygon.back_navigation_poly_id = previous_id;
+		polygon.back_navigation_edge = step.connection->edge;
+		polygon.back_navigation_edge_pathway_start = step.connection->pathway_start;
+		polygon.back_navigation_edge_pathway_end = step.connection->pathway_end;
+		polygon.entry = Geometry2D::get_closest_point_to_segment(previous.entry, step.connection->pathway_start, step.connection->pathway_end);
+		polygon.traveled_distance = previous.traveled_distance + previous.entry.distance_to(polygon.entry) * travel_cost;
+		previous_id = id;
+	}
+	p_query_task.least_cost_id = previous_id;
+	return true;
 }
 
 void NavMeshQueries2D::_query_task_build_path_corridor(NavMeshPathQueryTask2D &p_query_task, const NavMapIteration2D &p_map_iteration) {
@@ -531,7 +615,9 @@ void NavMeshQueries2D::query_task_map_iteration_get_path(NavMeshPathQueryTask2D 
 		return;
 	}
 
-	_query_task_build_path_corridor(p_query_task, p_map_iteration);
+	if (p_query_task.pathfinding_algorithm != PathfindingAlgorithm::PATHFINDING_ALGORITHM_SHORTEST_ROUTE || !_query_task_build_shortest_corridor(p_query_task, p_map_iteration)) {
+		_query_task_build_path_corridor(p_query_task, p_map_iteration);
+	}
 
 	if (p_query_task.status == NavMeshPathQueryTask2D::TaskStatus::QUERY_FINISHED || p_query_task.status == NavMeshPathQueryTask2D::TaskStatus::QUERY_FAILED) {
 		_query_task_process_path_result_limits(p_query_task);

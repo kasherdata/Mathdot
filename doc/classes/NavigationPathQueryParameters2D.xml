@@ -64,6 +64,10 @@
 		<constant name="PATHFINDING_ALGORITHM_ASTAR" value="0" enum="PathfindingAlgorithm">
 			The path query uses the default A* pathfinding algorithm.
 		</constant>
+		<constant name="PATHFINDING_ALGORITHM_SHORTEST_ROUTE" value="1" enum="PathfindingAlgorithm">
+			The path query finds the shortest route of all. The default algorithm measures distances from polygon to polygon, so it sometimes goes around an obstacle on the wrong side.
+			This only works if all regions that can be used have the same travel cost and no enter cost, if there are no links that can be used, and if [member path_search_max_distance] is [code]0[/code]. Otherwise, and if the target can't be reached, the default algorithm is used.
+		</constant>
 		<constant name="PATH_POSTPROCESSING_CORRIDORFUNNEL" value="0" enum="PathPostProcessing">
 			Applies a funnel algorithm to the raw path corridor found by the pathfinding algorithm. This will result in the shortest path possible inside the path corridor. This postprocessing very much depends on the navigation mesh polygon layout and the created corridor. Especially tile- or gridbased layouts can face artificial corners with diagonal movement due to a jagged path corridor imposed by the cell shapes.
 		</constant>

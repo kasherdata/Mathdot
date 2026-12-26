@@ -43,6 +43,7 @@ protected:
 public:
 	enum PathfindingAlgorithm {
 		PATHFINDING_ALGORITHM_ASTAR = NavigationEnums3D::PATHFINDING_ALGORITHM_ASTAR,
+		PATHFINDING_ALGORITHM_SHORTEST_ROUTE = NavigationEnums3D::PATHFINDING_ALGORITHM_SHORTEST_ROUTE,
 	};
 
 	enum PathPostProcessing {

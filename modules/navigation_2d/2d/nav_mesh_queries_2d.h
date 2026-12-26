@@ -34,6 +34,7 @@
 
 #include "core/templates/a_hash_map.h"
 #include "servers/nav_heap.h"
+#include "servers/nav_shortest_route.h"
 #include "servers/navigation_2d/navigation_constants_2d.h"
 #include "servers/navigation_2d/navigation_path_query_parameters_2d.h"
 #include "servers/navigation_2d/navigation_path_query_result_2d.h"
@@ -46,12 +47,35 @@ struct NavMapIteration2D;
 
 class NavMeshQueries2D {
 public:
+	struct NavMeshPathQueryTask2D;
+
+	// The map as a query sees it, for the search for the shortest route.
+	struct ShortestRouteMesh {
+		using Polygon = Nav2D::Polygon;
+		using Connection = Nav2D::Connection;
+		using Vec2 = NavShortestRoute<ShortestRouteMesh>::Vec2;
+
+		const NavMeshPathQueryTask2D *query_task = nullptr;
+		const NavMapIteration2D *map_iteration = nullptr;
+		Vector2 origin;
+
+		Vec2 to_local(const Vector2 &p_position) const { return { (double)p_position.x - origin.x, (double)p_position.y - origin.y }; }
+		Vec2 get_start(const Connection &p_connection) const { return to_local(p_connection.pathway_start); }
+		Vec2 get_end(const Connection &p_connection) const { return to_local(p_connection.pathway_end); }
+		const Polygon *get_polygon(const Connection &p_connection) const { return p_connection.polygon; }
+		uint32_t get_vertex_count(const Polygon *p_polygon) const { return p_polygon->vertices.size(); }
+		Vec2 get_vertex(const Polygon *p_polygon, uint32_t p_index) const { return to_local(p_polygon->vertices[p_index]); }
+		template <typename F>
+		void for_each_connection(const Polygon *p_polygon, F p_function) const;
+	};
+
 	struct PathQuerySlot {
 		LocalVector<Nav2D::NavigationPoly> path_corridor;
 		Heap<Nav2D::NavigationPoly *, Nav2D::NavPolyTravelCostGreaterThan, Nav2D::NavPolyHeapIndexer> traversable_polys;
 		bool in_use = false;
 		uint32_t slot_index = 0;
 		AHashMap<const Nav2D::Polygon *, uint32_t> poly_to_id;
+		NavShortestRoute<ShortestRouteMesh> shortest_route;
 	};
 
 	struct NavMeshPathQueryTask2D {
@@ -139,6 +163,7 @@ public:
 	static void query_task_map_iteration_get_path(NavMeshPathQueryTask2D &p_query_task, const NavMapIteration2D &p_map_iteration);
 	static void _query_task_push_back_point_with_metadata(NavMeshPathQueryTask2D &p_query_task, const Vector2 &p_point, const Nav2D::Polygon *p_point_polygon);
 	static void _query_task_find_start_end_positions(NavMeshPathQueryTask2D &p_query_task, const NavMapIteration2D &p_map_iteration);
+	static bool _query_task_build_shortest_corridor(NavMeshPathQueryTask2D &p_query_task, const NavMapIteration2D &p_map_iteration);
 	static void _query_task_build_path_corridor(NavMeshPathQueryTask2D &p_query_task, const NavMapIteration2D &p_map_iteration);
 	static void _query_task_post_process_corridorfunnel(NavMeshPathQueryTask2D &p_query_task);
 	static void _query_task_post_process_edgecentered(NavMeshPathQueryTask2D &p_query_task);
