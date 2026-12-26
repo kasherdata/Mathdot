@@ -913,89 +913,99 @@ static double _bicubic_interp_kernel(double p_x) {
 	return bc;
 }
 
+// The source pixels, and their weights, that make up each destination pixel along one axis.
+struct CubicAxis {
+	int taps = 0;
+	LocalVector<int> positions;
+	LocalVector<float> weights;
+
+	CubicAxis(int p_src_size, int p_dst_size) {
+		const double scale = (double)p_src_size / p_dst_size;
+		// When shrinking, a wider kernel filters out the detail that the destination can't hold.
+		const double kernel_scale = MAX(scale, 1.0);
+		const double radius = 2.0 * kernel_scale;
+		taps = (int)Math::ceil(2.0 * radius);
+		positions.resize(taps * p_dst_size);
+		weights.resize(taps * p_dst_size);
+
+		LocalVector<double> kernel;
+		kernel.resize(taps);
+		for (int i = 0; i < p_dst_size; i++) {
+			const double center = (i + 0.5) * scale - 0.5;
+			const int first = (int)Math::floor(center - radius) + 1;
+			double sum = 0.0;
+			for (int j = 0; j < taps; j++) {
+				kernel[j] = _bicubic_interp_kernel((first + j - center) / kernel_scale);
+				sum += kernel[j];
+			}
+			for (int j = 0; j < taps; j++) {
+				positions[i * taps + j] = CLAMP(first + j, 0, p_src_size - 1);
+				weights[i * taps + j] = kernel[j] / sum;
+			}
+		}
+	}
+};
+
 template <int CC, typename T, ImageScaleType TYPE>
 static void _scale_cubic(const uint8_t *__restrict p_src, uint8_t *__restrict p_dst, uint32_t p_src_width, uint32_t p_src_height, uint32_t p_dst_width, uint32_t p_dst_height) {
-	// get source image size
-	int width = p_src_width;
-	int height = p_src_height;
-	double xfac = (double)width / p_dst_width;
-	double yfac = (double)height / p_dst_height;
-	// coordinates of source points and coefficients
-	double ox, oy, dx, dy;
-	int ox1, oy1, ox2, oy2;
-	// destination pixel values
-	// width and height decreased by 1
-	int ymax = height - 1;
-	int xmax = width - 1;
-	// temporary pointer
+	const CubicAxis axis_x(p_src_width, p_dst_width);
+	const CubicAxis axis_y(p_src_height, p_dst_height);
+	const size_t row_size = (size_t)p_dst_width * CC;
 
-	for (uint32_t y = 0; y < p_dst_height; y++) {
-		// Y coordinates
-		oy = (double)(y + 0.5) * yfac - 0.5;
-		oy1 = (int)oy;
-		dy = oy - (double)oy1;
-
+	// First pass (horizontal), stored in a buffer.
+	LocalVector<float, size_t> buffer;
+	buffer.resize(row_size * p_src_height);
+	for (uint32_t y = 0; y < p_src_height; y++) {
+		const T *__restrict src_row = (const T *)p_src + (size_t)y * p_src_width * CC;
+		float *__restrict buffer_row = buffer.ptr() + y * row_size;
 		for (uint32_t x = 0; x < p_dst_width; x++) {
-			// X coordinates
-			ox = (double)(x + 0.5) * xfac - 0.5;
-			ox1 = (int)ox;
-			dx = ox - (double)ox1;
-
-			// initial pixel value
-
-			T *__restrict dst = ((T *)p_dst) + (y * p_dst_width + x) * CC;
-
-			double color[CC] = {};
-
-			for (int n = -1; n < 3; n++) {
-				// get Y coefficient
-				[[maybe_unused]] double k1 = _bicubic_interp_kernel(dy - (double)n);
-
-				oy2 = oy1 + n;
-				if (oy2 < 0) {
-					oy2 = 0;
-				}
-				if (oy2 > ymax) {
-					oy2 = ymax;
-				}
-
-				for (int m = -1; m < 3; m++) {
-					// get X coefficient
-					[[maybe_unused]] double k2 = k1 * _bicubic_interp_kernel((double)m - dx);
-
-					ox2 = ox1 + m;
-					if (ox2 < 0) {
-						ox2 = 0;
-					}
-					if (ox2 > xmax) {
-						ox2 = xmax;
-					}
-
-					// get pixel of original image
-					const T *__restrict p = ((T *)p_src) + (oy2 * p_src_width + ox2) * CC;
-
-					for (int i = 0; i < CC; i++) {
-						if constexpr (sizeof(T) == 2 && TYPE == IMAGE_SCALING_FLOAT) { //half float
-							color[i] = Math::half_to_float(p[i]);
-						} else {
-							color[i] += p[i] * k2;
-						}
+			const int *positions = &axis_x.positions[x * axis_x.taps];
+			const float *weights = &axis_x.weights[x * axis_x.taps];
+			float color[CC] = {};
+			for (int i = 0; i < axis_x.taps; i++) {
+				const T *__restrict p = src_row + (size_t)positions[i] * CC;
+				for (int c = 0; c < CC; c++) {
+					if constexpr (sizeof(T) == 2 && TYPE == IMAGE_SCALING_FLOAT) { //half float
+						color[c] += Math::half_to_float(p[c]) * weights[i];
+					} else {
+						color[c] += p[c] * weights[i];
 					}
 				}
 			}
+			for (int c = 0; c < CC; c++) {
+				buffer_row[x * CC + c] = color[c];
+			}
+		}
+	}
 
-			for (int i = 0; i < CC; i++) {
-				if constexpr (sizeof(T) == 1) { //byte
-					dst[i] = CLAMP(Math::fast_ftoi(color[i]), 0, 255);
-				} else if constexpr (sizeof(T) == 2) {
-					if constexpr (TYPE == IMAGE_SCALING_FLOAT) {
-						dst[i] = Math::make_half_float(color[i]); //half float
-					} else {
-						dst[i] = CLAMP(Math::fast_ftoi(color[i]), 0, 65535); // uint16
-					}
+	// Second pass (vertical), one row at a time.
+	LocalVector<float, size_t> row;
+	row.resize(row_size);
+	for (uint32_t y = 0; y < p_dst_height; y++) {
+		float *__restrict sum = row.ptr();
+		for (size_t x = 0; x < row_size; x++) {
+			sum[x] = 0.0f;
+		}
+		for (int i = 0; i < axis_y.taps; i++) {
+			const float *__restrict buffer_row = buffer.ptr() + (size_t)axis_y.positions[y * axis_y.taps + i] * row_size;
+			const float weight = axis_y.weights[y * axis_y.taps + i];
+			for (size_t x = 0; x < row_size; x++) {
+				sum[x] += buffer_row[x] * weight;
+			}
+		}
+
+		T *__restrict dst = (T *)p_dst + y * row_size;
+		for (size_t x = 0; x < row_size; x++) {
+			if constexpr (sizeof(T) == 1) { //byte
+				dst[x] = CLAMP(Math::fast_ftoi(sum[x]), 0, 255);
+			} else if constexpr (sizeof(T) == 2) {
+				if constexpr (TYPE == IMAGE_SCALING_FLOAT) {
+					dst[x] = Math::make_half_float(sum[x]); //half float
 				} else {
-					dst[i] = color[i];
+					dst[x] = CLAMP(Math::fast_ftoi(sum[x]), 0, 65535); // uint16
 				}
+			} else {
+				dst[x] = sum[x];
 			}
 		}
 	}
