@@ -71,6 +71,7 @@ public:
 	static PackedInt32Array matching_cards(int p_symbols_per_card);
 	static PackedInt32Array share_items(const PackedFloat64Array &p_wishes, int p_players);
 
+	static PackedInt32Array rare_events(int64_t p_count, double p_chance, uint64_t p_seed);
 	static PackedInt32Array mix_slides(const Vector2i &p_size, const PackedByteArray &p_walls, uint64_t p_seed);
 	static PackedVector2Array grow_frost(int p_count, uint64_t p_seed);
 

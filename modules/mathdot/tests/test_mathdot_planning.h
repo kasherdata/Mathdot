@@ -882,4 +882,85 @@ TEST_CASE("[Mathdot][Statistics] Votes pick what wins every duel") {
 	CHECK(MathdotStatistics::rank_votes(TypedArray<PackedInt32Array>(), 5, 1).size() == 5);
 }
 
+TEST_CASE("[Mathdot][Text] Typos are counted like in the usual way") {
+	CHECK(MathdotText::count_typos("kitten", "sitting") == 3);
+	CHECK(MathdotText::count_typos("", "abc") == 3);
+	CHECK(MathdotText::count_typos("", "") == 0);
+	CHECK(MathdotText::count_typos(U"Žižek", U"Zižka") == 3);
+	RandomPCG random(9);
+	int wrong = 0;
+	for (int run = 0; run < 3000; run++) {
+		String words[2];
+		// Around the length of 64, the method changes.
+		const int longest = run % 3 == 0 ? 80 : 12;
+		for (String &word : words) {
+			const int length = random.rand(longest);
+			for (int i = 0; i < length; i++) {
+				word += U"abcž"[random.rand(4)];
+			}
+		}
+		const int width = words[1].length() + 1;
+		LocalVector<int> table;
+		table.resize((words[0].length() + 1) * width);
+		for (int i = 0; i <= words[0].length(); i++) {
+			for (int j = 0; j < width; j++) {
+				int typos = MAX(i, j);
+				if (i > 0 && j > 0) {
+					typos = MIN(MIN(table[(i - 1) * width + j], table[i * width + j - 1]) + 1, table[(i - 1) * width + j - 1] + (words[0][i - 1] != words[1][j - 1]));
+				}
+				table[i * width + j] = typos;
+			}
+		}
+		const int expected = table[words[0].length() * width + width - 1];
+		wrong += MathdotText::count_typos(words[0], words[1]) != expected;
+		wrong += MathdotText::count_typos(words[1], words[0]) != expected;
+		wrong += MathdotText::find_closest(words[0], { words[1], words[0] }, 1) != PackedInt32Array({ expected == 0 ? 0 : 1 });
+	}
+	CHECK(wrong == 0);
+
+	PackedStringArray names;
+	for (int i = 0; i < 100000; i++) {
+		String name;
+		for (int j = 0; j < 12; j++) {
+			name += char32_t('a' + random.rand(26));
+		}
+		names.push_back(name);
+	}
+	String typed = names[777];
+	typed[3] = '#';
+	typed = typed.substr(1);
+	const uint64_t start = OS::get_singleton()->get_ticks_usec();
+	const PackedInt32Array closest = MathdotText::find_closest(typed, names, 5);
+	MESSAGE("Searching 100,000 names took ", (OS::get_singleton()->get_ticks_usec() - start) / 1000.0, " ms.");
+	REQUIRE(closest.size() == 5);
+	CHECK(closest[0] == 777);
+}
+
+TEST_CASE("[Mathdot][Random] Rare events have the right odds") {
+	for (const double chance : { 0.0001, 0.01, 0.7 }) {
+		double sum = 0.0;
+		double low_half = 0.0;
+		int neighbors = 0;
+		const int runs = 200;
+		for (int seed = 0; seed < runs; seed++) {
+			const PackedInt32Array events = MathdotRandom::rare_events(100000, chance, seed);
+			sum += events.size();
+			for (int i = 0; i < events.size(); i++) {
+				low_half += events[i] < 50000;
+				neighbors += i > 0 && events[i] == events[i - 1] + 1;
+				if (i > 0 && events[i] <= events[i - 1]) {
+					FAIL("The events must be in order.");
+				}
+			}
+		}
+		const double expected = 100000.0 * chance * runs;
+		CHECK(Math::abs(sum - expected) < 5.0 * Math::sqrt(expected * (1.0 - chance)));
+		CHECK(Math::abs(low_half - expected / 2.0) < 5.0 * Math::sqrt(expected / 2.0));
+		// Whether one happens says nothing about the next one.
+		CHECK(Math::abs(neighbors - expected * chance) < 10.0 * Math::sqrt(expected * chance) + 3.0);
+	}
+	CHECK(MathdotRandom::rare_events(5, 1.0, 1) == PackedInt32Array({ 0, 1, 2, 3, 4 }));
+	CHECK(MathdotRandom::rare_events(5, 0.0, 1).is_empty());
+}
+
 } // namespace TestMathdotPlanning

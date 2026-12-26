@@ -831,7 +831,29 @@ PackedVector2Array MathdotRandom::grow_frost(int p_count, uint64_t p_seed) {
 	return specks;
 }
 
+PackedInt32Array MathdotRandom::rare_events(int64_t p_count, double p_chance, uint64_t p_seed) {
+	PackedInt32Array result;
+	ERR_FAIL_COND_V(p_count < 0 || p_count > INT32_MAX, result);
+	ERR_FAIL_COND_V_MSG(!(p_chance >= 0.0 && p_chance <= 1.0), result, "The chance must be from 0 to 1.");
+	if (p_chance == 0.0) {
+		return result;
+	}
+	RandomPCG random(p_seed);
+	// How many in a row are skipped has a simple distribution.
+	const double scale = p_chance < 1.0 ? 1.0 / Math::log1p(-p_chance) : 0.0;
+	for (int64_t i = 0; i < p_count; i++) {
+		const double skipped = Math::floor(Math::log(above_zero(random)) * scale);
+		if (skipped >= p_count - i) {
+			break;
+		}
+		i += (int64_t)skipped;
+		result.push_back(i);
+	}
+	return result;
+}
+
 void MathdotRandom::_bind_methods() {
+	ClassDB::bind_static_method("MathdotRandom", D_METHOD("rare_events", "count", "chance", "seed"), &MathdotRandom::rare_events);
 	ClassDB::bind_static_method("MathdotRandom", D_METHOD("mix_slides", "size", "walls", "seed"), &MathdotRandom::mix_slides);
 	ClassDB::bind_static_method("MathdotRandom", D_METHOD("grow_frost", "count", "seed"), &MathdotRandom::grow_frost);
 	ClassDB::bind_static_method("MathdotRandom", D_METHOD("spanning_tree", "point_count", "links", "weights", "seed"), &MathdotRandom::spanning_tree, DEFVAL(0));

@@ -65,6 +65,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_ABSTRACT_CLASS(MathdotTerrain);
 	GDREGISTER_CLASS(MathdotWind);
 	GDREGISTER_CLASS(MathdotWater);
+	GDREGISTER_CLASS(MathdotText);
 	GDREGISTER_ABSTRACT_CLASS(MathdotExact);
 	GDREGISTER_CLASS(MathdotStateCoder);
 	GDREGISTER_ABSTRACT_CLASS(MathdotRepair);

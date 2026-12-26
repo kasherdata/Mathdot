@@ -407,3 +407,112 @@ void MathdotLootTable::_bind_methods() {
 
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "seed"), "set_seed", "get_seed");
 }
+
+// MathdotText
+
+// Counts the typing mistakes between a word and any number of texts. The usual table has a number for each pair of
+// characters, and neighbors in it differ by 1 at most. So a whole column fits into the bits of two numbers.
+struct TypoCounter {
+	static constexpr int BITS = 64;
+
+	const char32_t *word = nullptr;
+	int length = 0;
+	uint64_t common[128] = {}; // Where each character is in the word.
+	HashMap<char32_t, uint64_t> others;
+	LocalVector<int> row;
+
+	TypoCounter(const String &p_word) {
+		word = p_word.get_data();
+		length = p_word.length();
+		if (length > BITS) {
+			return;
+		}
+		for (int i = 0; i < length; i++) {
+			if (word[i] < 128) {
+				common[word[i]] |= uint64_t(1) << i;
+			} else {
+				others[word[i]] |= uint64_t(1) << i;
+			}
+		}
+	}
+
+	int count(const String &p_text) {
+		const char32_t *text = p_text.get_data();
+		const int text_length = p_text.length();
+		if (length == 0 || text_length == 0) {
+			return length + text_length;
+		}
+		if (length > BITS) {
+			// The usual way, one row at a time.
+			row.resize(text_length + 1);
+			for (int i = 0; i <= text_length; i++) {
+				row[i] = i;
+			}
+			for (int i = 0; i < length; i++) {
+				int diagonal = row[0];
+				row[0] = i + 1;
+				for (int j = 0; j < text_length; j++) {
+					const int typos = MIN(MIN(row[j], row[j + 1]) + 1, diagonal + (word[i] != text[j]));
+					diagonal = row[j + 1];
+					row[j + 1] = typos;
+				}
+			}
+			return row[text_length];
+		}
+		uint64_t up = ~uint64_t(0); // Where the numbers grow by 1 on the way down the column.
+		uint64_t down = 0; // Where they shrink.
+		const uint64_t last = uint64_t(1) << (length - 1);
+		int typos = length;
+		for (int i = 0; i < text_length; i++) {
+			uint64_t same = 0;
+			if (text[i] < 128) {
+				same = common[text[i]];
+			} else if (const uint64_t *found = others.getptr(text[i])) {
+				same = *found;
+			}
+			const uint64_t vertical = same | down;
+			const uint64_t horizontal = (((same & up) + up) ^ up) | same;
+			uint64_t right_up = down | ~(horizontal | up);
+			uint64_t right_down = up & horizontal;
+			typos += (right_up & last) != 0;
+			typos -= (right_down & last) != 0;
+			right_up = (right_up << 1) | 1;
+			right_down <<= 1;
+			up = right_down | ~(vertical | right_up);
+			down = right_up & vertical;
+		}
+		return typos;
+	}
+};
+
+int MathdotText::count_typos(const String &p_a, const String &p_b) {
+	const bool swap = p_a.length() > p_b.length();
+	return TypoCounter(swap ? p_b : p_a).count(swap ? p_a : p_b);
+}
+
+PackedInt32Array MathdotText::find_closest(const String &p_word, const PackedStringArray &p_words, int p_count) {
+	PackedInt32Array result;
+	ERR_FAIL_COND_V(p_count < 0, result);
+	LocalVector<uint64_t> order; // Typos, then the place in the list.
+	order.reserve(p_words.size());
+	TypoCounter counter(p_word);
+	for (int i = 0; i < p_words.size(); i++) {
+		order.push_back(((uint64_t)counter.count(p_words[i]) << 32) | i);
+	}
+	const int count = MIN(p_count, (int)order.size());
+	SortArray<uint64_t> sorter;
+	if (count < (int)order.size()) {
+		sorter.partial_sort(0, order.size(), count, order.ptr());
+	} else {
+		order.sort();
+	}
+	for (int i = 0; i < count; i++) {
+		result.push_back(order[i] & 0xffffffff);
+	}
+	return result;
+}
+
+void MathdotText::_bind_methods() {
+	ClassDB::bind_static_method("MathdotText", D_METHOD("count_typos", "a", "b"), &MathdotText::count_typos);
+	ClassDB::bind_static_method("MathdotText", D_METHOD("find_closest", "word", "words", "count"), &MathdotText::find_closest, DEFVAL(1));
+}

@@ -99,3 +99,15 @@ public:
 	int draw();
 	PackedInt32Array draw_many(int p_count);
 };
+
+// Finds words in spite of typing mistakes.
+class MathdotText : public RefCounted {
+	GDCLASS(MathdotText, RefCounted);
+
+protected:
+	static void _bind_methods();
+
+public:
+	static int count_typos(const String &p_a, const String &p_b);
+	static PackedInt32Array find_closest(const String &p_word, const PackedStringArray &p_words, int p_count);
+};
