@@ -217,6 +217,18 @@ Changed: `scene/resources/surface_tool.cpp`. A plain bug fix, with no paper behi
 
 `SurfaceTool.set_skin_weight_count()` has to be called before `begin()`, but `begin()` set the count back to four, so meshes with eight bones per point couldn't be made with it.
 
+### 39. The shortest route
+
+Changed: `servers/nav_shortest_route.h`, `nav_mesh_queries_2d.cpp` and `nav_mesh_queries_3d.cpp`. Option: the pathfinding algorithm `Shortest Route` of navigation agents and path queries. The default is still A*.
+
+The usual search goes from polygon to polygon and keeps a single entry point for each, so it sometimes passes an obstacle on the wrong side. The option searches over pieces of the edges between polygons instead, together with the last bend of the route, which finds the shortest route of all. Godot's own code then turns the polygons on the way into a path, as before.
+
+In the tests, 960 routes on 24 random flat maps match a program that tries every way from corner to corner. The usual routes are 2% longer on average, and 27% in the worst case. In rough timings, a route takes about as long as before on small maps, and a third less time on maps with up to 3,200 polygons.
+
+On uneven ground, the search looks at the map from above. That isn't always the shortest route, so it is compared with the usual one, and the shorter one is taken. The usual search is also used if regions have different costs, if there are links, if the search distance is limited, or if the target can't be reached.
+
+- M. Cui, D. D. Harabor and A. Grastien, "Compromise-free Pathfinding on a Navigation Mesh", IJCAI 2017. [doi:10.24963/ijcai.2017/70](https://doi.org/10.24963/ijcai.2017/70)
+
 ## Built-in tools
 
 ### Motion

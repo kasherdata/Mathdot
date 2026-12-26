@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with thirty-eight bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
+**Godot 4.8 with thirty-nine bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -41,6 +41,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Sounds at another pitch | Speeding a sound up adds false tones, which can be as loud as the sound itself | [Paper](mathdot/SOURCES.md#36-cleaner-pitched-sounds) |
 | Twisted limbs | Wrists and shoulders get thinner where they twist, by 29% halfway through a 90° twist | [Paper](mathdot/SOURCES.md#37-limbs-that-keep-their-thickness-where-they-twist) |
 | Eight bones per point | `SurfaceTool` could never make such meshes | [Bug fix](mathdot/SOURCES.md#38-meshes-with-eight-bones-per-point) |
+| Navigation routes | Agents sometimes pass an obstacle on the wrong side. Routes were 2% too long on average in the tests, and up to 27% | [Paper](mathdot/SOURCES.md#39-the-shortest-route) |
 | Spring bones (optional) | Hair and tails on spring bones move differently at 30 and at 120 FPS | [Worked out here](mathdot/SOURCES.md#17-spring-bones) |
 | Weight and balance of 2D shapes (optional) | 2D polygons and capsules turn as if they were rectangles, and polygons balance around the wrong point | [Paper](mathdot/SOURCES.md#12-weight-and-balance-of-2d-shapes) |
 | Springs that keep swinging (optional) | In Jolt Physics, springs of a generic 6DOF joint lose their swing even with zero damping | [Papers](mathdot/SOURCES.md#13-springs-that-keep-swinging) |
@@ -110,6 +111,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 - **Reaching far targets sooner is off by default.** Turn on `Accelerated` on a `FABRIK3D` node. It works best with 6 or more iterations and a high angular delta limit, and only for limbs without limited joints.
 - **Clean resampling is off by default**, because it takes several times more processing power for each sound with a changed pitch. Turn on `Audio > General > Clean Resampling`.
 - **Limbs that keep their thickness are off by default**, because existing characters were painted to look right without it, and limbs bulge a little at strong bends. Turn on `Keep Volume` on a `Skeleton3D` node.
+- **The shortest route is an option**, because agents would walk differently in existing games. Set `Pathfinding Algorithm` to `Shortest Route` on a navigation agent. It is exact on flat ground where every region costs the same and there are no links.
 - **Smooth surfaces that are made again look slightly different**, because `SurfaceTool.generate_normals()` weights triangles in another way.
 - **Even lines are a wrapping mode of their own**, `Word (Even)`, for labels, buttons and other finished text.
 - **Collision shapes can be made of other pieces**, because outlines are cut in fewer places. They cover the same area.
@@ -120,7 +122,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
 - The built-in tools have 51 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
-- Of the 75 tests added for the fixes, 53 fail without the fixes. All 75 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence and twisted limbs run on the graphics card, where they were compared with exact or more precise calculations instead.
+- Of the 78 tests added for the fixes, 55 fail without the fixes. All 78 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence and twisted limbs run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
 ## Building
