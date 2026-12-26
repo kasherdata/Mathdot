@@ -29,6 +29,18 @@ bin/godot.linuxbsd.editor.x86_64 --headless --test
 
 There, 1,611 of 1,612 tests passed at commit `7980b09d`. The other one, `[IP] resolve_hostname`, needs IPv6, which that computer didn't have. Keep the program in `bin`, or the tests can't find their data.
 
+The brief 113 review branch ran with default modules, editor and tests enabled, but no display or graphics drivers:
+
+```
+scons platform=linuxbsd target=editor tests=yes optimize=none debug_symbols=no accesskit=no x11=no wayland=no vulkan=no opengl3=no -j6
+bin/godot.linuxbsd.editor.x86_64 --headless --test --test-case='*Mathdot*'
+bin/godot.linuxbsd.editor.x86_64 --headless --test --test-case-exclude='*UDSServer*'
+bin/godot.linuxbsd.editor.x86_64 --headless --path mathdot/checks/scent-tracker --script check.gd
+```
+
+26 December: clean build in 14 minutes 47 seconds, all three new cases (73 assertions) and all 75 tool cases (870,857 assertions) passed. Native GDScript check passed; official Godot 4.8 correctly failed because the class does not exist there. The broad filtered run passed 1,609 cases / 1,563,773 assertions. Six UDS cases were excluded because this execution environment rejects AF_UNIX socket creation with EPERM, directly verified outside Godot; three upstream cases have existing skip decorators. This is the same environment limitation identified in the earlier matchup review run. Check the actual doctest summaries; if a custom XDG cache root is chosen, create it before running the test commands to avoid an empty successful exit. No graphics drivers were enabled, and no Windows or hardware rendering verification is claimed.
+
+
 - Run tests from the repository's root, or tests with scenes crash. `test.ps1` does this.
 - Two runs at the same time empty each other's folder and can end with "success" without testing anything. `test.ps1` prevents this between its own parts.
 - Without a graphics card, Godot has no real skeletons, meshes or shaders. Those are checked by the small projects in `mathdot/checks/`.
@@ -89,7 +101,7 @@ This list was put together from the titles of the briefs and the documentation, 
 ## Not started
 
 - **119, true edge colors for metals.** This is the one that fits the engine. Official Godot fades the edge of every metal to white. One extra stored color for each material would fix iron, chrome and titanium. It should be an option. The direct light, the reflections and the three renderers all have their own copy of that formula. No open pull request for it was found at Godot. No code exists yet.
-- **113, sparse clue search:** implemented in a review branch as the new class `MathdotScentTracker`; the standalone math and toy-level tests pass; native integration is pending.
+- **113, sparse clue search:** implemented in a review branch as the new class `MathdotScentTracker`; the standalone math and toy-level tests, actual script API, all three new engine cases and all 75 Mathdot tool cases passed in a CPU-only Linux editor. Windows/graphics parity has not been rerun.
 - **114 (cracks), 115 (rock roughness and wear), 116 (sand ripples), 117 (damp rock), 118 (filtering procedural relief):** the research already has ordinary shaders. These are material-local algorithms; 118 needs the material's footprint/slopes and is not an automatic renderer fix. Leave them as shader examples until a common engine primitive needs them.
 - **120 (thin film), 121 (convex gems), 122 (skin), 123 (creases), 124 (wood), 125 (weave):** all have ordinary shader implementations in the research. Thin-film lookup, convex surface ray tracing, skin-specific optics, and pore/weave/wood geometry need the artist's material parameters; adding engine copies is not justified. Some require real GPU performance and independent physical verification.
 - **126 (rust), 127 (ice), 128 (wax), 129 (pearl):** the research contains shader examples for each. Each is driven by material-specific inputs or a fitted lookup rather than a missing general renderer primitive. Keep application-level implementations until stronger evidence supports a shared engine change.

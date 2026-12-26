@@ -142,7 +142,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- The base built-in tools have 72 tests. This review branch adds three tests for the clue-search tool and a script-level API check; native engine verification is pending.
+- The built-in tools have 75 tests on the clue-search review branch, including three new cases for sparse-clue search. All 75 passed on 26 December in a CPU-only Linux editor (870,857 assertions), as did the actual GDScript API check. The broad filtered suite passed 1,609 cases with six blocked Unix-domain socket cases excluded and three existing skips. This build has no graphics drivers; it does not replace the Windows graphics checks.
 - Of the 87 tests added for the fixes, 60 fail without the fixes. All 87 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs, lightmaps, crossing glass and the shading of flat areas run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
