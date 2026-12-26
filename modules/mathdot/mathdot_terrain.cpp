@@ -601,6 +601,208 @@ void MathdotTerrain::_bind_methods() {
 	ClassDB::bind_static_method("MathdotTerrain", D_METHOD("skin_pattern", "size", "spacing", "stripes", "seed"), &MathdotTerrain::skin_pattern, DEFVAL(0.0), DEFVAL(0));
 }
 
+// MathdotWater
+
+// Below this depth, a cell counts as dry.
+static constexpr double DRY = 1e-6;
+
+void MathdotWater::setup(const Vector2i &p_size, double p_cell_size, const PackedFloat32Array &p_ground) {
+	ERR_FAIL_COND(p_size.x < 1 || p_size.y < 1 || (int64_t)p_size.x * p_size.y > MAX_CELLS / 4);
+	ERR_FAIL_COND_MSG(!(p_cell_size > 0.0), "The size of the cells must be above 0.");
+	const int count = p_size.x * p_size.y;
+	ERR_FAIL_COND_MSG(p_ground.size() != count, "There must be a height for each cell.");
+	for (const float height : p_ground) {
+		ERR_FAIL_COND_MSG(!Math::is_finite(height), "The heights must be finite numbers.");
+	}
+	size = p_size;
+	cell_size = p_cell_size;
+	ground.resize(count);
+	cells.clear();
+	cells.resize(count);
+	changes.resize(count);
+	for (int i = 0; i < count; i++) {
+		ground[i] = p_ground[i];
+	}
+}
+
+void MathdotWater::fill(double p_height) {
+	for (uint32_t i = 0; i < cells.size(); i++) {
+		cells[i] = Cell();
+		cells[i].depth = MAX(p_height - ground[i], 0.0);
+	}
+}
+
+void MathdotWater::add_water(const Vector2i &p_cell, double p_depth) {
+	ERR_FAIL_COND_MSG(!Rect2i(Vector2i(), size).has_point(p_cell), "The cell is outside of the map.");
+	ERR_FAIL_COND(!Math::is_finite(p_depth));
+	Cell &cell = cells[p_cell.y * size.x + p_cell.x];
+	const double depth = MAX(cell.depth + p_depth, 0.0);
+	if (depth < cell.depth) {
+		// What is taken out takes its motion along.
+		cell.flow[0] *= depth / cell.depth;
+		cell.flow[1] *= depth / cell.depth;
+	}
+	cell.depth = depth;
+}
+
+// The flow through the side between two neighbors, or through the edge of the map if one of them is -1.
+void MathdotWater::_flow_between(int p_a, int p_b, int p_axis) {
+	Cell wall;
+	const int inside = p_a >= 0 ? p_a : p_b;
+	const Cell &a = p_a >= 0 ? cells[p_a] : wall;
+	const Cell &b = p_b >= 0 ? cells[p_b] : wall;
+	if (p_a < 0 || p_b < 0) {
+		// A mirror image, so that nothing gets through.
+		wall = cells[inside];
+		wall.flow[p_axis] = -wall.flow[p_axis];
+	}
+	if (a.depth <= DRY && b.depth <= DRY) {
+		return;
+	}
+	const double ground_a = ground[p_a >= 0 ? p_a : inside];
+	const double ground_b = ground[p_b >= 0 ? p_b : inside];
+	// The depth at the side is found from the surface and not from the depth, so that a flat surface has no slope.
+	const double edge = MAX(ground_a, ground_b);
+	const double depth_a = MAX(a.depth + ground_a - edge, 0.0);
+	const double depth_b = MAX(b.depth + ground_b - edge, 0.0);
+	const double speed_a = a.depth > DRY ? a.flow[p_axis] / a.depth : 0.0;
+	const double speed_b = b.depth > DRY ? b.flow[p_axis] / b.depth : 0.0;
+	const double side_a = a.depth > DRY ? a.flow[1 - p_axis] / a.depth : 0.0;
+	const double side_b = b.depth > DRY ? b.flow[1 - p_axis] / b.depth : 0.0;
+	const double fastest = MAX(Math::abs(speed_a) + Math::sqrt(gravity * depth_a), Math::abs(speed_b) + Math::sqrt(gravity * depth_b));
+	const double water = 0.5 * (depth_a * speed_a + depth_b * speed_b - fastest * (depth_b - depth_a));
+	const double push = 0.5 * (depth_a * speed_a * speed_a + depth_b * speed_b * speed_b + 0.5 * gravity * (depth_a * depth_a + depth_b * depth_b) - fastest * (depth_b * speed_b - depth_a * speed_a));
+	const double sideways = 0.5 * (depth_a * speed_a * side_a + depth_b * speed_b * side_b - fastest * (depth_b * side_b - depth_a * side_a));
+	if (p_a >= 0) {
+		changes[p_a].depth -= water;
+		changes[p_a].flow[p_axis] -= push + 0.5 * gravity * (a.depth * a.depth - depth_a * depth_a);
+		changes[p_a].flow[1 - p_axis] -= sideways;
+	}
+	if (p_b >= 0) {
+		changes[p_b].depth += water;
+		changes[p_b].flow[p_axis] += push + 0.5 * gravity * (b.depth * b.depth - depth_b * depth_b);
+		changes[p_b].flow[1 - p_axis] += sideways;
+	}
+}
+
+double MathdotWater::_get_fastest() const {
+	double fastest = 0.0;
+	for (const Cell &cell : cells) {
+		if (cell.depth > DRY) {
+			fastest = MAX(fastest, MAX(Math::abs(cell.flow[0]), Math::abs(cell.flow[1])) / cell.depth + Math::sqrt(gravity * cell.depth));
+		}
+	}
+	return fastest;
+}
+
+void MathdotWater::advance(double p_delta) {
+	static constexpr int MAX_STEPS = 1000;
+	ERR_FAIL_COND_MSG(cells.is_empty(), "Call setup first.");
+	ERR_FAIL_COND(!(p_delta >= 0.0) || !Math::is_finite(p_delta));
+	double left = p_delta;
+	for (int step = 0; step < MAX_STEPS && left > 0.0; step++) {
+		// With steps this short, a cell can't lose more water than it has.
+		const double longest = 0.25 * cell_size / MAX(_get_fastest(), 1e-9);
+		const double delta = longest >= left ? left : MIN(longest, left);
+		left -= delta;
+		for (Cell &change : changes) {
+			change = Cell();
+		}
+		for (int y = 0; y < size.y; y++) {
+			for (int x = 0; x <= size.x; x++) {
+				const int i = y * size.x + x;
+				_flow_between(x > 0 ? i - 1 : -1, x < size.x ? i : -1, 0);
+			}
+		}
+		for (int y = 0; y <= size.y; y++) {
+			for (int x = 0; x < size.x; x++) {
+				const int i = y * size.x + x;
+				_flow_between(y > 0 ? i - size.x : -1, y < size.y ? i : -1, 1);
+			}
+		}
+		const double scale = delta / cell_size;
+		const double slowing = 1.0 / (1.0 + friction * delta);
+		for (uint32_t i = 0; i < cells.size(); i++) {
+			Cell &cell = cells[i];
+			cell.depth = MAX(cell.depth + changes[i].depth * scale, 0.0);
+			for (int j = 0; j < 2; j++) {
+				cell.flow[j] = cell.depth > DRY ? (cell.flow[j] + changes[i].flow[j] * scale) * slowing : 0.0;
+			}
+		}
+	}
+	if (left > 0.0) {
+		WARN_PRINT_ONCE("The water is too fast or the cells are too small for this time step, so the water falls behind.");
+	}
+}
+
+double MathdotWater::get_volume() const {
+	double sum = 0.0;
+	for (const Cell &cell : cells) {
+		sum += cell.depth;
+	}
+	return sum * cell_size * cell_size;
+}
+
+PackedFloat32Array MathdotWater::get_depths() const {
+	PackedFloat32Array depths;
+	depths.resize(cells.size());
+	float *w = depths.ptrw();
+	for (uint32_t i = 0; i < cells.size(); i++) {
+		w[i] = cells[i].depth;
+	}
+	return depths;
+}
+
+void MathdotWater::set_depths(const PackedFloat32Array &p_depths) {
+	ERR_FAIL_COND_MSG(p_depths.size() != (int64_t)cells.size(), "There must be a depth for each cell.");
+	for (const float depth : p_depths) {
+		ERR_FAIL_COND_MSG(!(depth >= 0.0f) || !Math::is_finite(depth), "Depths can't be negative.");
+	}
+	for (uint32_t i = 0; i < cells.size(); i++) {
+		cells[i] = Cell();
+		cells[i].depth = p_depths[i];
+	}
+}
+
+PackedVector2Array MathdotWater::get_velocities() const {
+	PackedVector2Array velocities;
+	velocities.resize(cells.size());
+	Vector2 *w = velocities.ptrw();
+	for (uint32_t i = 0; i < cells.size(); i++) {
+		const Cell &cell = cells[i];
+		w[i] = cell.depth > DRY ? Vector2(cell.flow[0] / cell.depth, cell.flow[1] / cell.depth) : Vector2();
+	}
+	return velocities;
+}
+
+void MathdotWater::set_gravity(double p_gravity) {
+	ERR_FAIL_COND_MSG(!(p_gravity > 0.0), "Gravity must be above 0.");
+	gravity = p_gravity;
+}
+
+void MathdotWater::set_friction(double p_friction) {
+	ERR_FAIL_COND_MSG(!(p_friction >= 0.0), "Friction can't be negative.");
+	friction = p_friction;
+}
+
+void MathdotWater::_bind_methods() {
+	ClassDB::bind_method(D_METHOD("setup", "size", "cell_size", "ground"), &MathdotWater::setup);
+	ClassDB::bind_method(D_METHOD("fill", "height"), &MathdotWater::fill);
+	ClassDB::bind_method(D_METHOD("add_water", "cell", "depth"), &MathdotWater::add_water);
+	ClassDB::bind_method(D_METHOD("advance", "delta"), &MathdotWater::advance);
+	ClassDB::bind_method(D_METHOD("get_volume"), &MathdotWater::get_volume);
+	ClassDB::bind_method(D_METHOD("get_depths"), &MathdotWater::get_depths);
+	ClassDB::bind_method(D_METHOD("set_depths", "depths"), &MathdotWater::set_depths);
+	ClassDB::bind_method(D_METHOD("get_velocities"), &MathdotWater::get_velocities);
+	ClassDB::bind_method(D_METHOD("set_gravity", "gravity"), &MathdotWater::set_gravity);
+	ClassDB::bind_method(D_METHOD("get_gravity"), &MathdotWater::get_gravity);
+	ClassDB::bind_method(D_METHOD("set_friction", "friction"), &MathdotWater::set_friction);
+	ClassDB::bind_method(D_METHOD("get_friction"), &MathdotWater::get_friction);
+
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "gravity"), "set_gravity", "get_gravity");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "friction"), "set_friction", "get_friction");
+}
+
 // MathdotWind
 
 void MathdotWind::setup(const Vector2i &p_size, double p_cell_size, const PackedByteArray &p_walls) {

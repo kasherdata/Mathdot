@@ -638,7 +638,202 @@ PackedFloat64Array MathdotRandom::contest_mix(const PackedFloat64Array &p_payoff
 	return mix;
 }
 
+PackedInt32Array MathdotRandom::mix_slides(const Vector2i &p_size, const PackedByteArray &p_walls, uint64_t p_seed) {
+	PackedInt32Array result;
+	ERR_FAIL_COND_V(p_size.x < 1 || p_size.y < 1 || (int64_t)p_size.x * p_size.y > 4096, result);
+	const int count = p_size.x * p_size.y;
+	ERR_FAIL_COND_V_MSG(!p_walls.is_empty() && p_walls.size() != count, result, "There must be a number for each cell, or none at all.");
+	LocalVector<int> cells;
+	for (int i = 0; i < count; i++) {
+		if (p_walls.is_empty() || !p_walls[i]) {
+			cells.push_back(i);
+		}
+	}
+	auto is_open = [&](int p_x, int p_y) {
+		return p_x >= 0 && p_y >= 0 && p_x < p_size.x && p_y < p_size.y && (p_walls.is_empty() || !p_walls[p_y * p_size.x + p_x]);
+	};
+	static constexpr int SIDES[4][2] = { { 1, 0 }, { 0, 1 }, { -1, 0 }, { 0, -1 } };
+	// Every place has to be reachable without going through any one other cell, and the board can't be a mere ring.
+	bool good = cells.size() > 4;
+	bool ring = true;
+	LocalVector<int> seen;
+	seen.resize(count);
+	for (int &mark : seen) {
+		mark = -1;
+	}
+	LocalVector<int> open;
+	for (uint32_t i = 0; i < cells.size() && good; i++) {
+		int neighbors = 0;
+		for (const auto &side : SIDES) {
+			neighbors += is_open(cells[i] % p_size.x + side[0], cells[i] / p_size.x + side[1]);
+		}
+		ring = ring && neighbors == 2;
+		seen[cells[i]] = i;
+		open.clear();
+		open.push_back(cells[i == 0 ? 1 : 0]);
+		seen[open[0]] = i;
+		uint32_t reached = 1;
+		while (!open.is_empty()) {
+			const int cell = open[open.size() - 1];
+			open.remove_at(open.size() - 1);
+			for (const auto &side : SIDES) {
+				const int x = cell % p_size.x + side[0];
+				const int y = cell / p_size.x + side[1];
+				if (is_open(x, y) && seen[y * p_size.x + x] != (int)i) {
+					seen[y * p_size.x + x] = i;
+					reached++;
+					open.push_back(y * p_size.x + x);
+				}
+			}
+		}
+		good = reached == cells.size() - 1;
+	}
+	ERR_FAIL_COND_V_MSG(!good || ring, result, "The board must stay in one piece without any one of its cells, and it can't be a mere ring.");
+
+	RandomPCG random(p_seed);
+	LocalVector<int> order;
+	for (uint32_t i = 0; i < cells.size(); i++) {
+		order.push_back(i);
+	}
+	bool odd = false;
+	for (int i = (int)cells.size() - 1; i > 0; i--) {
+		const int other = below(random, i + 1);
+		if (other != i) {
+			SWAP(order[i], order[other]);
+			odd = !odd;
+		}
+	}
+	// Each move swaps the gap with a piece, and takes it to a cell of the other color of a chessboard.
+	const int gap = cells.size() - 1;
+	const int gap_place = order.find(gap);
+	auto color = [&](int p_place) { return (cells[p_place] % p_size.x + cells[p_place] / p_size.x) % 2; };
+	if (odd != (color(gap_place) != color(gap))) {
+		SWAP(order[gap_place == 0 ? 1 : 0], order[gap_place <= 1 ? 2 : 1]);
+	}
+	for (int i = 0; i < count; i++) {
+		result.push_back(i);
+	}
+	for (uint32_t i = 0; i < cells.size(); i++) {
+		result.set(cells[i], cells[order[i]]);
+	}
+	return result;
+}
+
+// Specks wander until they touch the shape, and then stick to it. All have a diameter of 1.
+PackedVector2Array MathdotRandom::grow_frost(int p_count, uint64_t p_seed) {
+	static constexpr double CELL = 2.0;
+	static constexpr double CLOSE = 0.001;
+	PackedVector2Array specks;
+	ERR_FAIL_COND_V(p_count < 1 || p_count > 1000000, specks);
+	RandomPCG random(p_seed);
+	struct Point {
+		double x;
+		double y;
+	};
+	LocalVector<Point> points;
+	LocalVector<int> next;
+	LocalVector<int> first; // The last speck in each cell of the finest level.
+	LocalVector<LocalVector<uint8_t>> levels; // Whether there is anything in a cell. Each level has cells of twice the size.
+	int side = 0;
+	auto add = [&](int p_index) {
+		const int x = Math::floor(points[p_index].x / CELL) + side / 2;
+		const int y = Math::floor(points[p_index].y / CELL) + side / 2;
+		next[p_index] = first[y * side + x];
+		first[y * side + x] = p_index;
+		for (uint32_t i = 0; i < levels.size(); i++) {
+			levels[i][(y >> i) * (side >> i) + (x >> i)] = 1;
+		}
+	};
+	auto grow = [&](int p_side) {
+		side = p_side;
+		first.resize(side * side);
+		for (int &index : first) {
+			index = -1;
+		}
+		levels.clear();
+		for (int i = side; i >= 2; i /= 2) {
+			LocalVector<uint8_t> level;
+			level.resize_initialized(i * i);
+			levels.push_back(std::move(level));
+		}
+		for (uint32_t i = 0; i < points.size(); i++) {
+			add(i);
+		}
+	};
+	points.push_back({ 0.0, 0.0 });
+	next.push_back(-1);
+	grow(32);
+	double radius = 0.0;
+	while ((int)points.size() < p_count) {
+		const double start = radius + 2.0;
+		if (start + 4.0 > side * 0.5 * CELL) {
+			grow(side * 2);
+		}
+		double angle = random.randd() * Math::TAU;
+		double x = Math::cos(angle) * start;
+		double y = Math::sin(angle) * start;
+		while (true) {
+			const double distance = Math::sqrt(x * x + y * y);
+			if (distance > start * 1.000001) {
+				// Where it comes back to the circle is known. Unlike in space, it always comes back.
+				angle = Math::atan2(y, x) + 2.0 * Math::atan((distance - start) / (distance + start) * Math::tan(Math::PI * (random.randd() - 0.5)));
+				x = Math::cos(angle) * start;
+				y = Math::sin(angle) * start;
+			}
+			const int cell_x = Math::floor(x / CELL) + side / 2;
+			const int cell_y = Math::floor(y / CELL) + side / 2;
+			double free = 0.0;
+			for (uint32_t i = 0; i < levels.size(); i++) {
+				const int size = side >> i;
+				bool empty = true;
+				for (int j = MAX((cell_y >> i) - 1, 0); j <= MIN((cell_y >> i) + 1, size - 1); j++) {
+					for (int k = MAX((cell_x >> i) - 1, 0); k <= MIN((cell_x >> i) + 1, size - 1); k++) {
+						empty = empty && !levels[i][j * size + k];
+					}
+				}
+				if (!empty) {
+					break;
+				}
+				free = CELL * (1 << i) - 1.0;
+			}
+			if (free == 0.0) {
+				double nearest = CELL;
+				int touched = -1;
+				for (int j = MAX(cell_y - 1, 0); j <= MIN(cell_y + 1, side - 1); j++) {
+					for (int k = MAX(cell_x - 1, 0); k <= MIN(cell_x + 1, side - 1); k++) {
+						for (int i = first[j * side + k]; i >= 0; i = next[i]) {
+							const double away = Math::sqrt((points[i].x - x) * (points[i].x - x) + (points[i].y - y) * (points[i].y - y));
+							if (away < nearest) {
+								nearest = away;
+								touched = i;
+							}
+						}
+					}
+				}
+				free = nearest - 1.0;
+				if (touched >= 0 && free < CLOSE) {
+					break;
+				}
+			}
+			// Nothing is closer than this, so the first point at this distance that it comes to is a random one.
+			angle = random.randd() * Math::TAU;
+			x += Math::cos(angle) * free;
+			y += Math::sin(angle) * free;
+		}
+		points.push_back({ x, y });
+		next.push_back(-1);
+		add(points.size() - 1);
+		radius = MAX(radius, Math::sqrt(x * x + y * y));
+	}
+	for (const Point &point : points) {
+		specks.push_back(Vector2(point.x, point.y));
+	}
+	return specks;
+}
+
 void MathdotRandom::_bind_methods() {
+	ClassDB::bind_static_method("MathdotRandom", D_METHOD("mix_slides", "size", "walls", "seed"), &MathdotRandom::mix_slides);
+	ClassDB::bind_static_method("MathdotRandom", D_METHOD("grow_frost", "count", "seed"), &MathdotRandom::grow_frost);
 	ClassDB::bind_static_method("MathdotRandom", D_METHOD("spanning_tree", "point_count", "links", "weights", "seed"), &MathdotRandom::spanning_tree, DEFVAL(0));
 	ClassDB::bind_static_method("MathdotRandom", D_METHOD("maze", "size", "seed"), &MathdotRandom::maze, DEFVAL(0));
 	ClassDB::bind_static_method("MathdotRandom", D_METHOD("cave", "size", "entrance", "exit", "seed"), &MathdotRandom::cave, DEFVAL(0));

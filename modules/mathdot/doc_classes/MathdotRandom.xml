@@ -74,6 +74,15 @@
 				Like [method even_point_2d], for a cube.
 			</description>
 		</method>
+		<method name="grow_frost" qualifiers="static">
+			<return type="PackedVector2Array" />
+			<param index="0" name="count" type="int" />
+			<param index="1" name="seed" type="int" />
+			<description>
+				Grows a branching shape like frost, coral or lightning, and returns the places of its specks in the order in which they stuck. Each speck has a diameter of [code]1[/code], and the first one is at [code](0, 0)[/code]. Show more and more of them to let frost creep over a window.
+				It is random growth: specks wander until they touch the shape. Large shapes take a while, so make them once and keep them.
+			</description>
+		</method>
 		<method name="matching_cards" qualifiers="static">
 			<return type="PackedInt32Array" />
 			<param index="0" name="symbols_per_card" type="int" />
@@ -90,6 +99,17 @@
 			<description>
 				Returns a random maze without loops, in which every cell can be reached. Every possible maze is equally likely.
 				There is one number for each cell, row by row. It is the sum of the sides that are open, such as [code]MAZE_RIGHT | MAZE_UP[/code].
+			</description>
+		</method>
+		<method name="mix_slides" qualifiers="static">
+			<return type="PackedInt32Array" />
+			<param index="0" name="size" type="Vector2i" />
+			<param index="1" name="walls" type="PackedByteArray" />
+			<param index="2" name="seed" type="int" />
+			<description>
+				Mixes a sliding puzzle so that it can always be solved. Mixing at random fails half of the time. All mixes that can be solved are equally likely.
+				Returns which piece is in each cell, row by row. The number of a piece is the cell where it belongs. The last cell without a wall is where the gap belongs, so that number is the gap. [param walls] isn't [code]0[/code] where the board has a hole, and can be empty.
+				The board must stay in one piece without any one of its cells, and can't be a mere ring.
 			</description>
 		</method>
 		<method name="pity_chance" qualifiers="static">

@@ -30,10 +30,13 @@
 
 #pragma once
 
+#include "../mathdot_motion.h"
 #include "../mathdot_network.h"
 #include "../mathdot_planning.h"
 #include "../mathdot_random.h"
 #include "../mathdot_shapes.h"
+#include "../mathdot_statistics.h"
+#include "../mathdot_terrain.h"
 
 #include "core/math/geometry_2d.h"
 #include "core/os/os.h"
@@ -389,6 +392,494 @@ TEST_CASE("[Mathdot][Shapes] Packed rectangles don't overlap, and need no more r
 	ERR_PRINT_OFF;
 	CHECK(MathdotShapes::pack_rects({ Vector2(0, 5) }).is_empty());
 	ERR_PRINT_ON;
+}
+
+TEST_CASE("[Mathdot][Motion] Curves are exact at any frame rate") {
+	const Vector3 start(12, 6, 3);
+	const Vector3 gravity(0, -9.8, 0);
+	for (const Vector3 &turning : { Vector3(0, 0, 0), Vector3(0.001, 0, 0.002), Vector3(1, 12, -2) }) {
+		// Many tiny steps of a simple method, as a reference.
+		{
+			double x[3] = {};
+			double v[3] = { start.x, start.y, start.z };
+			const double w[3] = { turning.x, turning.y, turning.z };
+			const int steps = 400000;
+			const double h = 2.0 / steps;
+			for (int i = 0; i < steps; i++) {
+				// The midpoint method.
+				double middle[3];
+				for (int j = 0; j < 3; j++) {
+					const int k = (j + 1) % 3;
+					const int l = (j + 2) % 3;
+					middle[j] = v[j] + h * 0.5 * (w[k] * v[l] - w[l] * v[k] + gravity[j]);
+				}
+				for (int j = 0; j < 3; j++) {
+					const int k = (j + 1) % 3;
+					const int l = (j + 2) % 3;
+					v[j] += h * (w[k] * middle[l] - w[l] * middle[k] + gravity[j]);
+					x[j] += h * middle[j];
+				}
+			}
+			for (const int rate : { 1, 30, 144 }) {
+				Vector3 place;
+				Vector3 velocity = start;
+				for (int i = 0; i < rate * 2; i++) {
+					const PackedVector3Array moved = MathdotMotion::curve(velocity, gravity, turning, 1.0 / rate);
+					place += moved[0];
+					velocity = moved[1];
+				}
+				CHECK(place.distance_to(Vector3(x[0], x[1], x[2])) < 0.001);
+				CHECK(velocity.distance_to(Vector3(v[0], v[1], v[2])) < 0.001);
+			}
+		}
+	}
+	Vector3 velocity = start;
+	for (int i = 0; i < 36000; i++) {
+		velocity = MathdotMotion::curve(velocity, Vector3(), Vector3(0, 12, 0), 1.0 / 60.0)[1];
+	}
+	CHECK(velocity.length() == doctest::Approx(start.length()).epsilon(0.001));
+}
+
+TEST_CASE("[Mathdot][Motion] Nobody falls into a pit") {
+	RandomPCG random(8);
+	int fell = 0;
+	int fell_without = 0;
+	double deepest = 0.0;
+	int changed = 0;
+	int ticks = 0;
+	for (int run = 0; run < 200; run++) {
+		// Twelve round pits, with room between them.
+		LocalVector<Vector3> pits;
+		while (pits.size() < 12) {
+			const Vector3 pit(random.randd() * 40.0 - 20.0, 0, random.randd() * 40.0 - 20.0);
+			bool free = pit.length() > 5.0;
+			for (const Vector3 &other : pits) {
+				free = free && pit.distance_to(other) > 6.0;
+			}
+			if (free) {
+				pits.push_back(pit);
+			}
+		}
+		for (const bool safe : { false, true }) {
+			Vector3 place;
+			Vector3 velocity;
+			Vector3 wanted;
+			bool dead = false;
+			const double delta = run % 2 ? 1.0 / 60.0 : 1.0 / 20.0;
+			for (int i = 0; i * delta < 30.0 && !dead; i++) {
+				if (random.rand() % 20 == 0) {
+					wanted = Vector3(random.randd() - 0.5, 0, random.randd() - 0.5).normalized() * 20.0 - velocity - place * 0.2;
+					wanted = wanted.limit_length(20.0);
+				}
+				Vector3 push = wanted;
+				if (safe) {
+					PackedVector3Array directions;
+					PackedFloat64Array gaps;
+					for (const Vector3 &pit : pits) {
+						directions.push_back(place.direction_to(pit));
+						gaps.push_back(place.distance_to(pit) - 1.5);
+					}
+					push = MathdotMotion::stay_safe(wanted, velocity, directions, gaps, 16.0, 20.0, delta);
+					CHECK(push.length() < 20.001);
+					ticks++;
+					changed += push.distance_to(wanted) > 0.01;
+				}
+				velocity += push * delta;
+				place += velocity * delta;
+				for (const Vector3 &pit : pits) {
+					// Stopping at the very edge is fine, except for rounding.
+					dead = dead || place.distance_to(pit) < 1.4999;
+					if (safe) {
+						deepest = MAX(deepest, 1.5 - place.distance_to(pit));
+					}
+				}
+			}
+			(safe ? fell : fell_without) += dead;
+		}
+	}
+	MESSAGE("Fell in: ", fell_without, " of 200 without help, and ", fell, " with it. The push was changed in ", 100.0 * changed / ticks, "% of all ticks. The furthest over the edge was ", deepest * 1000.0, " mm.");
+	CHECK(fell == 0);
+	CHECK(fell_without > 100);
+	CHECK(MathdotMotion::stay_safe(Vector3(1, 2, 3), Vector3(), PackedVector3Array(), PackedFloat64Array(), 1.0, 10.0, 0.1) == Vector3(1, 2, 3));
+}
+
+TEST_CASE("[Mathdot][Statistics] Waiting before unloading never costs more than twice the best choice") {
+	CHECK(MathdotStatistics::unload_wait(30.0, 1.0) == doctest::Approx(30.0));
+	CHECK(MathdotStatistics::unload_wait(30.0, 0.0) == 0.0);
+	for (const double needed : { 1.0, 10.0, 29.0, 31.0, 100.0, 1000.0 }) {
+		const double best = MIN(needed, 30.0);
+		double sum = 0.0;
+		for (int i = 0; i < 10000; i++) {
+			const double wait = MathdotStatistics::unload_wait(30.0, (i + 0.5) / 10000.0);
+			sum += needed <= wait ? needed : wait + 30.0;
+		}
+		CHECK(sum / 10000.0 <= best * 1.583);
+	}
+}
+
+TEST_CASE("[Mathdot][Water] A lake with islands stays still, and no water gets lost") {
+	const Vector2i size(64, 64);
+	PackedFloat32Array ground;
+	for (int y = 0; y < size.y; y++) {
+		for (int x = 0; x < size.x; x++) {
+			ground.push_back(2.0 * Math::sin(x * 0.3) * Math::cos(y * 0.23) + 0.02 * x);
+		}
+	}
+	Ref<MathdotWater> water;
+	water.instantiate();
+	water->setup(size, 1.0, ground);
+	water->fill(1.0);
+	const double volume = water->get_volume();
+	const PackedFloat32Array before = water->get_depths();
+	int islands = 0;
+	for (const float depth : before) {
+		islands += depth == 0.0f;
+	}
+	CHECK(islands > 100);
+	const uint64_t start = OS::get_singleton()->get_ticks_usec();
+	for (int i = 0; i < 6000; i++) {
+		water->advance(0.1);
+	}
+	MESSAGE("Ten minutes of a lake took ", (OS::get_singleton()->get_ticks_usec() - start) / 1000.0, " ms.");
+	float fastest = 0.0f;
+	for (const Vector2 &velocity : water->get_velocities()) {
+		fastest = MAX(fastest, velocity.length());
+	}
+	CHECK(fastest < 1e-6);
+	CHECK(water->get_volume() == doctest::Approx(volume).epsilon(1e-12));
+
+	// A dam breaks over dry hills.
+	PackedFloat32Array depths;
+	for (int i = 0; i < size.x * size.y; i++) {
+		depths.push_back(i % size.x < 16 ? 4.0f : 0.0f);
+	}
+	water->set_depths(depths);
+	const double dam = water->get_volume();
+	bool valid = true;
+	for (int i = 0; i < 600; i++) {
+		water->advance(1.0 / 20.0);
+		for (const float depth : water->get_depths()) {
+			valid = valid && depth >= 0.0f && depth < 8.0f;
+		}
+	}
+	CHECK(valid);
+	CHECK(water->get_volume() == doctest::Approx(dam).epsilon(1e-9));
+	CHECK(water->get_depths()[size.x * 32 + 62] > 0.0f);
+	fastest = 0.0f;
+	for (const Vector2 &velocity : water->get_velocities()) {
+		fastest = MAX(fastest, velocity.length());
+	}
+	CHECK(fastest > 0.01f);
+	CHECK(fastest < 30.0f);
+}
+
+TEST_CASE("[Mathdot][Water] A dam break on flat ground has the right shape") {
+	// The exact solution for a long channel is known (Stoker, 1957).
+	PackedFloat32Array ground;
+	ground.resize_initialized(400 * 1);
+	Ref<MathdotWater> water;
+	water.instantiate();
+	water->setup(Vector2i(400, 1), 0.25, ground);
+	PackedFloat32Array depths;
+	for (int i = 0; i < 400; i++) {
+		depths.push_back(i < 200 ? 2.0f : 1.0f);
+	}
+	water->set_depths(depths);
+	water->set_gravity(10.0);
+	water->advance(5.0);
+	// Between the two waves, the depth is where both relations between depth and speed meet.
+	double low = 1.0;
+	double high = 2.0;
+	for (int i = 0; i < 60; i++) {
+		const double middle = (low + high) * 0.5;
+		const double falling = 2.0 * (Math::sqrt(20.0) - Math::sqrt(10.0 * middle));
+		const double rising = (middle - 1.0) * Math::sqrt(5.0 * (middle + 1.0) / middle);
+		(falling > rising ? low : high) = middle;
+	}
+	CHECK(water->get_depths()[200] == doctest::Approx(low).epsilon(0.01));
+	CHECK(water->get_velocities()[200].x == doctest::Approx(2.0 * (Math::sqrt(20.0) - Math::sqrt(10.0 * low))).epsilon(0.02));
+}
+
+TEST_CASE("[Mathdot][Graphs] Dodge spots agree with a full search of the chase") {
+	RandomPCG random(4);
+	int safe = 0;
+	for (int run = 0; run < 300; run++) {
+		const int count = 4 + random.rand(9);
+		PackedInt32Array links;
+		LocalVector<bool> linked;
+		linked.resize_initialized(count * count);
+		for (int i = 0; i < count; i++) {
+			linked[i * count + i] = true;
+			for (int j = 0; j < i; j++) {
+				// Always in one piece.
+				if (j == i - 1 || random.randd() < 0.3) {
+					links.push_back(i);
+					links.push_back(j);
+					linked[i * count + j] = true;
+					linked[j * count + i] = true;
+				}
+			}
+		}
+		// Whether the chaser wins with the runner to move, worked out backwards.
+		LocalVector<bool> won;
+		won.resize_initialized(count * count);
+		for (int i = 0; i < count; i++) {
+			won[i * count + i] = true;
+		}
+		bool changed = true;
+		while (changed) {
+			changed = false;
+			for (int chaser = 0; chaser < count; chaser++) {
+				for (int runner = 0; runner < count; runner++) {
+					if (won[chaser * count + runner]) {
+						continue;
+					}
+					bool caught = true;
+					for (int to = 0; to < count && caught; to++) {
+						if (!linked[runner * count + to]) {
+							continue;
+						}
+						bool answer = false;
+						for (int step = 0; step < count && !answer; step++) {
+							answer = linked[chaser * count + step] && won[step * count + to];
+						}
+						caught = answer;
+					}
+					if (caught) {
+						won[chaser * count + runner] = true;
+						changed = true;
+					}
+				}
+			}
+		}
+		bool always = false;
+		for (int chaser = 0; chaser < count; chaser++) {
+			bool all = true;
+			for (int runner = 0; runner < count; runner++) {
+				all = all && won[chaser * count + runner];
+			}
+			always = always || all;
+		}
+		CHECK(MathdotGraphs::find_dodge_spots(count, links).is_empty() == always);
+		safe += !always;
+	}
+	CHECK(safe > 30);
+	CHECK(safe < 270);
+}
+
+TEST_CASE("[Mathdot][Graphs] Frames are as stiff as an exact calculation says") {
+	RandomPCG random(5);
+	for (int run = 0; run < 500; run++) {
+		const int count = 2 + random.rand(9);
+		const int beam_count = random.rand(count * 3);
+		PackedInt32Array beams;
+		LocalVector<double> places;
+		for (int i = 0; i < count; i++) {
+			places.push_back(random.randd() * 10.0);
+			places.push_back(random.randd() * 10.0);
+		}
+		LocalVector<LocalVector<double>> rows;
+		for (int i = 0; i < beam_count; i++) {
+			const int a = random.rand(count);
+			const int b = (a + 1 + random.rand(count - 1)) % count;
+			beams.push_back(a);
+			beams.push_back(b);
+			LocalVector<double> row;
+			row.resize_initialized(count * 2);
+			for (int k = 0; k < 2; k++) {
+				row[a * 2 + k] = places[a * 2 + k] - places[b * 2 + k];
+				row[b * 2 + k] = -row[a * 2 + k];
+			}
+			rows.push_back(std::move(row));
+		}
+		// Which beams don't add anything to the ones before them, by elimination.
+		PackedInt32Array spares;
+		LocalVector<LocalVector<double>> kept;
+		LocalVector<int> pivots;
+		for (int i = 0; i < beam_count; i++) {
+			LocalVector<double> row(rows[i]);
+			for (uint32_t j = 0; j < kept.size(); j++) {
+				const double factor = row[pivots[j]] / kept[j][pivots[j]];
+				for (int k = 0; k < count * 2; k++) {
+					row[k] -= factor * kept[j][k];
+				}
+				row[pivots[j]] = 0.0;
+			}
+			int largest = 0;
+			for (int k = 0; k < count * 2; k++) {
+				if (Math::abs(row[k]) > Math::abs(row[largest])) {
+					largest = k;
+				}
+			}
+			if (Math::abs(row[largest]) < 1e-7) {
+				spares.push_back(i);
+			} else {
+				kept.push_back(std::move(row));
+				pivots.push_back(largest);
+			}
+		}
+		const Dictionary result = MathdotGraphs::test_frame(count, beams);
+		CHECK((int)result["wobbles"] == count * 2 - 3 - (int)kept.size());
+		CHECK((PackedInt32Array)result["spares"] == spares);
+	}
+}
+
+TEST_CASE("[Mathdot][Random] Sliding puzzles can always be solved") {
+	// Every position that can be reached, for a full board, and for one with a missing corner.
+	for (const PackedByteArray &walls : { PackedByteArray(), PackedByteArray({ 0, 0, 1, 0, 0, 0, 0, 0, 0 }) }) {
+		const Vector2i size(3, 3);
+		const int count = size.x * size.y;
+		auto pack = [&](const PackedInt32Array &p_board) {
+			uint64_t key = 0;
+			for (const int piece : p_board) {
+				key = key * 16 + piece;
+			}
+			return key;
+		};
+		PackedInt32Array board;
+		int home = 0;
+		for (int i = 0; i < count; i++) {
+			board.push_back(i);
+			if (walls.is_empty() || !walls[i]) {
+				home = i;
+			}
+		}
+		HashSet<uint64_t> reached;
+		LocalVector<PackedInt32Array> open;
+		open.push_back(board);
+		reached.insert(pack(board));
+		for (uint32_t i = 0; i < open.size(); i++) {
+			const PackedInt32Array now = open[i];
+			const int gap = now.find(home);
+			for (const Vector2i &side : { Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1) }) {
+				const Vector2i to = Vector2i(gap % size.x, gap / size.x) + side;
+				if (!Rect2i(Vector2i(), size).has_point(to) || (!walls.is_empty() && walls[to.y * size.x + to.x])) {
+					continue;
+				}
+				PackedInt32Array after = now;
+				after.set(gap, now[to.y * size.x + to.x]);
+				after.set(to.y * size.x + to.x, home);
+				if (!reached.has(pack(after))) {
+					reached.insert(pack(after));
+					open.push_back(after);
+				}
+			}
+		}
+		// Half of all orders.
+		CHECK(reached.size() == (walls.is_empty() ? 181440 : 20160));
+		HashSet<uint64_t> found;
+		bool solvable = true;
+		for (int seed = 0; seed < 5000; seed++) {
+			const uint64_t key = pack(MathdotRandom::mix_slides(size, walls, seed));
+			solvable = solvable && reached.has(key);
+			found.insert(key);
+		}
+		CHECK(solvable);
+		// About 4,932 and 4,429 for an even choice.
+		CHECK(found.size() > (walls.is_empty() ? 4800 : 4300));
+	}
+	ERR_PRINT_OFF;
+	CHECK(MathdotRandom::mix_slides(Vector2i(2, 2), PackedByteArray(), 1).is_empty());
+	CHECK(MathdotRandom::mix_slides(Vector2i(9, 1), PackedByteArray(), 1).is_empty());
+	CHECK(MathdotRandom::mix_slides(Vector2i(3, 3), PackedByteArray({ 0, 0, 0, 0, 1, 0, 0, 0, 0 }), 1).is_empty());
+	ERR_PRINT_ON;
+}
+
+TEST_CASE("[Mathdot][Random] Frost grows with the known density") {
+	const uint64_t start = OS::get_singleton()->get_ticks_usec();
+	double slope = 0.0;
+	for (int seed = 0; seed < 4; seed++) {
+		const PackedVector2Array specks = MathdotRandom::grow_frost(30000, seed);
+		REQUIRE(specks.size() == 30000);
+		// The typical distance from the middle grows with a fixed power of the number of specks.
+		double sizes[2] = {};
+		double sum = 0.0;
+		Vector2 middle;
+		for (int i = 0; i < specks.size(); i++) {
+			middle += specks[i];
+			sum += specks[i].length_squared();
+			if (i + 1 == 1000 || i + 1 == 30000) {
+				sizes[i + 1 == 30000] = Math::sqrt(sum / (i + 1) - (middle / (i + 1)).length_squared());
+			}
+		}
+		slope += Math::log(sizes[1] / sizes[0]) / Math::log(30.0) / 4.0;
+		if (seed == 0) {
+			bool touching = true;
+			bool overlapping = false;
+			for (int i = 1; i < 3000; i++) {
+				real_t nearest = 100.0;
+				for (int j = 0; j < i; j++) {
+					nearest = MIN(nearest, specks[i].distance_to(specks[j]));
+				}
+				touching = touching && nearest < 1.002;
+				overlapping = overlapping || nearest < 0.999;
+			}
+			CHECK(touching);
+			CHECK_FALSE(overlapping);
+		}
+	}
+	MESSAGE("30,000 specks took ", (OS::get_singleton()->get_ticks_usec() - start) / 4000.0, " ms, and the power is ", slope, ".");
+	CHECK(slope == doctest::Approx(0.585).epsilon(0.04));
+	CHECK(MathdotRandom::grow_frost(100, 3) == MathdotRandom::grow_frost(100, 3));
+}
+
+TEST_CASE("[Mathdot][Statistics] Votes pick what wins every duel") {
+	// A well-known example of Schulze's method, with a circle of duels.
+	TypedArray<PackedInt32Array> ballots;
+	const struct {
+		int count;
+		const char *order;
+	} groups[] = { { 5, "ACBED" }, { 5, "ADECB" }, { 8, "BEDAC" }, { 3, "CABED" }, { 7, "CAEBD" }, { 2, "CBADE" }, { 7, "DCEBA" }, { 8, "EBADC" } };
+	for (const auto &group : groups) {
+		for (int i = 0; i < group.count; i++) {
+			PackedInt32Array ballot;
+			for (int j = 0; j < 5; j++) {
+				ballot.push_back(group.order[j] - 'A');
+			}
+			ballots.push_back(ballot);
+		}
+	}
+	CHECK(MathdotStatistics::rank_votes(ballots, 5, 1) == PackedInt32Array({ 4, 0, 2, 1, 3 }));
+
+	RandomPCG random(6);
+	int winners = 0;
+	for (int run = 0; run < 1000; run++) {
+		ballots.clear();
+		int duels[4][4] = {};
+		for (int i = 0; i < 9; i++) {
+			PackedInt32Array ballot = { 0, 1, 2, 3 };
+			for (int j = 3; j > 0; j--) {
+				const int other = random.rand(j + 1);
+				const int piece = ballot[j];
+				ballot.set(j, ballot[other]);
+				ballot.set(other, piece);
+			}
+			ballot.resize(1 + random.rand(4));
+			for (int j = 0; j < 4; j++) {
+				for (int k = 0; k < 4; k++) {
+					const int place = ballot.find(j);
+					const int other = ballot.find(k);
+					duels[j][k] += place >= 0 && (other < 0 || place < other);
+				}
+			}
+			ballots.push_back(ballot);
+		}
+		const PackedInt32Array ranking = MathdotStatistics::rank_votes(ballots, 4, run);
+		REQUIRE(ranking.size() == 4);
+		for (int i = 0; i < 4; i++) {
+			bool wins = true;
+			for (int j = 0; j < 4; j++) {
+				wins = wins && (i == j || duels[i][j] > duels[j][i]);
+			}
+			if (wins) {
+				winners++;
+				CHECK(ranking[0] == i);
+			}
+		}
+	}
+	CHECK(winners > 300);
+	// Without votes, the seed decides.
+	CHECK(MathdotStatistics::rank_votes(TypedArray<PackedInt32Array>(), 5, 1).size() == 5);
 }
 
 } // namespace TestMathdotPlanning

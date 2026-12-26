@@ -55,5 +55,31 @@
 				[/codeblock]
 			</description>
 		</method>
+		<method name="rank_votes" qualifiers="static">
+			<return type="PackedInt32Array" />
+			<param index="0" name="ballots" type="PackedInt32Array[]" />
+			<param index="1" name="options" type="int" />
+			<param index="2" name="seed" type="int" default="0" />
+			<description>
+				Returns all options from the best to the worst, when each player lists some of them in the order they like. If one option wins against each other one, it always comes first. With one vote for each player, three similar maps can split their votes, so that a map that most players dislike wins.
+				Options are numbers from [code]0[/code] to [code]options - 1[/code]. Those that a player leaves out count as worse than the ones on their list. [param seed] decides ties.
+				[codeblock]
+				var ranking = MathdotStatistics.rank_votes([[2, 0], [1, 2, 0], [2]], 3, randi())
+				load_map(ranking[0])
+				[/codeblock]
+			</description>
+		</method>
+		<method name="unload_wait" qualifiers="static">
+			<return type="float" />
+			<param index="0" name="break_even" type="float" />
+			<param index="1" name="roll" type="float" default="1.0" />
+			<description>
+				Returns how long to keep something that isn't in use, such as a room or a sound, before you unload it. [param break_even] is for how long keeping it costs as much as loading it again.
+				With a [param roll] of [code]1[/code], this is [param break_even] itself, and you never pay more than twice what you would have paid if you knew the future. With a new random number from [code]0[/code] to [code]1[/code] each time, it is at most 1.58 times as much on average. No other rule can promise less without knowing the players.
+				[codeblock]
+				unload_at = now + MathdotStatistics.unload_wait(30.0, randf())
+				[/codeblock]
+			</description>
+		</method>
 	</methods>
 </class>

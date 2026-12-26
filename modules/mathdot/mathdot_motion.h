@@ -220,5 +220,8 @@ public:
 	static double drive_length(const Vector2 &p_from, double p_from_angle, const Vector2 &p_to, double p_to_angle, double p_radius);
 	static PackedVector2Array drive_path(const Vector2 &p_from, double p_from_angle, const Vector2 &p_to, double p_to_angle, double p_radius, double p_spacing);
 
+	static PackedVector3Array curve(const Vector3 &p_velocity, const Vector3 &p_acceleration, const Vector3 &p_turning, double p_delta);
+	static Vector3 stay_safe(const Vector3 &p_push, const Vector3 &p_velocity, const PackedVector3Array &p_directions, const PackedFloat64Array &p_gaps, double p_braking, double p_max_push, double p_delta);
+
 	static PackedFloat64Array balance_gains(const PackedFloat64Array &p_change, const PackedFloat64Array &p_control, const PackedFloat64Array &p_state_cost, const PackedFloat64Array &p_control_cost, double p_delta);
 };

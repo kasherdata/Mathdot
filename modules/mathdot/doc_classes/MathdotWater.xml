@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotWater" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Water that flows over a map of heights, and stays still in a lake.
+	</brief_description>
+	<description>
+		Moves water over the ground: floods, broken dams, rivers and waves in a basin. No water gets lost, and a calm lake stays calm forever, even with islands in it.
+		[codeblock]
+		var water = MathdotWater.new()
+		water.setup(Vector2i(64, 64), 1.0, heights)
+		water.fill(2.0)
+		func _physics_process(delta):
+			water.add_water(spring, 0.5 * delta)
+			water.advance(delta)
+			update_mesh(water.get_depths())
+		[/codeblock]
+		[b]Note:[/b] There is one height of water for each cell, so waves can't break and there are no waterfalls. Small waves fade out over time. Nothing flows over the edge of the map.
+	</description>
+	<tutorials>
+		<link title="Audusse and others: A Fast and Stable Well-Balanced Scheme with Hydrostatic Reconstruction for Shallow Water Flows">https://doi.org/10.1137/S1064827503431090</link>
+	</tutorials>
+	<methods>
+		<method name="add_water">
+			<return type="void" />
+			<param index="0" name="cell" type="Vector2i" />
+			<param index="1" name="depth" type="float" />
+			<description>
+				Makes the water in a cell deeper by [param depth], or shallower if it is negative.
+			</description>
+		</method>
+		<method name="advance">
+			<return type="void" />
+			<param index="0" name="delta" type="float" />
+			<description>
+				Moves the water by [param delta] seconds. If the water is fast or deep, this takes several steps on its own, so that nothing blows up.
+			</description>
+		</method>
+		<method name="fill">
+			<return type="void" />
+			<param index="0" name="height" type="float" />
+			<description>
+				Replaces all water with calm water up to [param height]. Ground above it is dry.
+			</description>
+		</method>
+		<method name="get_depths" qualifiers="const">
+			<return type="PackedFloat32Array" />
+			<description>
+				Returns the depth of the water in each cell, row by row. To get the height of the surface, add the height of the ground.
+			</description>
+		</method>
+		<method name="get_velocities" qualifiers="const">
+			<return type="PackedVector2Array" />
+			<description>
+				Returns how fast the water flows in each cell, row by row. Use it to carry boats and leaves along.
+			</description>
+		</method>
+		<method name="get_volume" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns how much water there is.
+			</description>
+		</method>
+		<method name="set_depths">
+			<return type="void" />
+			<param index="0" name="depths" type="PackedFloat32Array" />
+			<description>
+				Replaces all water. It starts out without moving.
+			</description>
+		</method>
+		<method name="setup">
+			<return type="void" />
+			<param index="0" name="size" type="Vector2i" />
+			<param index="1" name="cell_size" type="float" />
+			<param index="2" name="ground" type="PackedFloat32Array" />
+			<description>
+				Sets the size of the map in cells, the size of a cell, and the height of the ground in each cell, row by row. The map starts out dry.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="friction" type="float" setter="set_friction" getter="get_friction" default="0.0">
+			How much the ground slows the water down. At [code]1.0[/code], the water loses about 63% of its speed each second.
+		</member>
+		<member name="gravity" type="float" setter="set_gravity" getter="get_gravity" default="9.8">
+			How strongly the water is pulled down. Waves move faster with more of it.
+		</member>
+	</members>
+</class>

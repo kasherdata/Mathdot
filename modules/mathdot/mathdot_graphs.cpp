@@ -1095,7 +1095,144 @@ Dictionary MathdotGraphs::topple(const Vector2i &p_size, const PackedInt32Array 
 	return result;
 }
 
+// If a chaser on one point can go everywhere that a runner on another one can go, the runner's point is of no use to them.
+// What is left after taking out all such points is where a runner is safe.
+PackedInt32Array MathdotGraphs::find_dodge_spots(int p_point_count, const PackedInt32Array &p_links) {
+	PackedInt32Array spots;
+	ERR_FAIL_COND_V(!check_links(p_point_count, p_links, PackedFloat64Array(), true), spots);
+	LocalVector<HashSet<int>> next;
+	next.resize(p_point_count);
+	for (int i = 0; i + 1 < p_links.size(); i += 2) {
+		if (p_links[i] != p_links[i + 1]) {
+			next[p_links[i]].insert(p_links[i + 1]);
+			next[p_links[i + 1]].insert(p_links[i]);
+		}
+	}
+	LocalVector<int> open;
+	LocalVector<bool> waiting;
+	LocalVector<bool> gone;
+	for (int i = 0; i < p_point_count; i++) {
+		open.push_back(i);
+		waiting.push_back(true);
+		gone.push_back(false);
+	}
+	while (!open.is_empty()) {
+		const int point = open[open.size() - 1];
+		open.remove_at(open.size() - 1);
+		waiting[point] = false;
+		if (gone[point]) {
+			continue;
+		}
+		for (const int chaser : next[point]) {
+			bool covered = true;
+			for (const int other : next[point]) {
+				if (other != chaser && !next[chaser].has(other)) {
+					covered = false;
+					break;
+				}
+			}
+			if (covered) {
+				gone[point] = true;
+				break;
+			}
+		}
+		if (gone[point]) {
+			// Only its neighbors can have become useless because of this.
+			for (const int other : next[point]) {
+				next[other].erase(point);
+				if (!waiting[other]) {
+					waiting[other] = true;
+					open.push_back(other);
+				}
+			}
+		}
+	}
+	for (int i = 0; i < p_point_count; i++) {
+		if (!gone[i] && !next[i].is_empty()) {
+			spots.push_back(i);
+		}
+	}
+	return spots;
+}
+
+// The pebble game. Every corner can move in two ways, which are its pebbles. A beam that isn't a spare takes one of them,
+// and three have to be left for moving and turning the whole frame.
+Dictionary MathdotGraphs::test_frame(int p_corner_count, const PackedInt32Array &p_beams) {
+	Dictionary result;
+	ERR_FAIL_COND_V(!check_links(p_corner_count, p_beams, PackedFloat64Array(), true), result);
+	// The beams that a corner has paid for lead to these other corners.
+	LocalVector<int> paid;
+	LocalVector<int> seen;
+	LocalVector<int> from;
+	paid.resize(p_corner_count * 2);
+	seen.resize(p_corner_count);
+	from.resize(p_corner_count);
+	for (int i = 0; i < p_corner_count; i++) {
+		paid[i * 2] = -1;
+		paid[i * 2 + 1] = -1;
+		seen[i] = -1;
+	}
+	auto has_pebble = [&](int p_corner) { return paid[p_corner * 2] < 0 || paid[p_corner * 2 + 1] < 0; };
+	int mark = 0;
+	LocalVector<int> open;
+	// Looks for a corner with a pebble, and moves it here by letting the other end of each beam on the way pay.
+	auto fetch = [&](int p_corner, int p_keep) {
+		mark++;
+		open.clear();
+		open.push_back(p_corner);
+		seen[p_corner] = mark;
+		while (!open.is_empty()) {
+			const int corner = open[open.size() - 1];
+			open.remove_at(open.size() - 1);
+			if (corner != p_corner && corner != p_keep && has_pebble(corner)) {
+				int payer = corner;
+				while (payer != p_corner) {
+					const int before = from[payer];
+					paid[paid[payer * 2] < 0 ? payer * 2 : payer * 2 + 1] = before;
+					paid[paid[before * 2] == payer ? before * 2 : before * 2 + 1] = -1;
+					payer = before;
+				}
+				return true;
+			}
+			for (int i = 0; i < 2; i++) {
+				const int other = paid[corner * 2 + i];
+				if (other >= 0 && seen[other] != mark) {
+					seen[other] = mark;
+					from[other] = corner;
+					open.push_back(other);
+				}
+			}
+		}
+		return false;
+	};
+	auto is_free = [&](int p_corner) { return paid[p_corner * 2] < 0 && paid[p_corner * 2 + 1] < 0; };
+	PackedInt32Array spares;
+	int useful = 0;
+	for (int i = 0; i + 1 < p_beams.size(); i += 2) {
+		const int a = p_beams[i];
+		const int b = p_beams[i + 1];
+		bool found = a != b;
+		while (found && !is_free(a)) {
+			found = fetch(a, b);
+		}
+		while (found && !is_free(b)) {
+			found = fetch(b, a);
+		}
+		if (found) {
+			paid[a * 2] = b;
+			useful++;
+		} else {
+			spares.push_back(i / 2);
+		}
+	}
+	result["wobbles"] = p_corner_count < 2 ? 0 : p_corner_count * 2 - 3 - useful;
+	result["spares"] = spares;
+	return result;
+}
+
 void MathdotGraphs::_bind_methods() {
+	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("find_dodge_spots", "point_count", "links"), &MathdotGraphs::find_dodge_spots);
+	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("test_frame", "corner_count", "beams"), &MathdotGraphs::test_frame);
 	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("solve_circuit", "point_count", "wires", "ohms", "supplies", "loads"), &MathdotGraphs::solve_circuit, DEFVAL(Dictionary()));
 	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("link_importance", "point_count", "links", "weights"), &MathdotGraphs::link_importance, DEFVAL(PackedFloat64Array()));
 	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("balanced_traffic", "point_count", "roads", "times", "capacities", "travelers", "exits", "rounds"), &MathdotGraphs::balanced_traffic, DEFVAL(100));

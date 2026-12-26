@@ -918,7 +918,80 @@ PackedFloat64Array MathdotMotion::balance_gains(const PackedFloat64Array &p_chan
 	return gains;
 }
 
+// The exact solution of v' = turning x v + acceleration.
+PackedVector3Array MathdotMotion::curve(const Vector3 &p_velocity, const Vector3 &p_acceleration, const Vector3 &p_turning, double p_delta) {
+	const double turning = Math::sqrt((double)p_turning.x * p_turning.x + (double)p_turning.y * p_turning.y + (double)p_turning.z * p_turning.z);
+	const double angle = turning * p_delta;
+	const double square = angle * angle;
+	// sin(a) / a, (1 - cos(a)) / a^2, (a - sin(a)) / a^3 and (a^2 / 2 - 1 + cos(a)) / a^4.
+	double s1, s2, s3, s4;
+	if (Math::abs(angle) < 0.3) {
+		// The first terms of their series, because the formulas lose digits here.
+		s1 = 1.0 - square / 6.0 * (1.0 - square / 20.0 * (1.0 - square / 42.0 * (1.0 - square / 72.0)));
+		s2 = 0.5 * (1.0 - square / 12.0 * (1.0 - square / 30.0 * (1.0 - square / 56.0 * (1.0 - square / 90.0))));
+		s3 = 1.0 / 6.0 * (1.0 - square / 20.0 * (1.0 - square / 42.0 * (1.0 - square / 72.0 * (1.0 - square / 110.0))));
+		s4 = 1.0 / 24.0 * (1.0 - square / 30.0 * (1.0 - square / 56.0 * (1.0 - square / 90.0 * (1.0 - square / 132.0))));
+	} else {
+		s1 = Math::sin(angle) / angle;
+		s2 = (1.0 - Math::cos(angle)) / square;
+		s3 = (angle - Math::sin(angle)) / (square * angle);
+		s4 = (square * 0.5 - 1.0 + Math::cos(angle)) / (square * square);
+	}
+	const Vector3 turn = p_turning * p_delta;
+	const Vector3 velocity_once = turn.cross(p_velocity);
+	const Vector3 velocity_twice = turn.cross(velocity_once);
+	const Vector3 push_once = turn.cross(p_acceleration);
+	const Vector3 push_twice = turn.cross(push_once);
+	PackedVector3Array result;
+	result.push_back((p_velocity + velocity_once * s2 + velocity_twice * s3) * p_delta + (p_acceleration * 0.5 + push_once * s3 + push_twice * s4) * (p_delta * p_delta));
+	result.push_back(p_velocity + velocity_once * s1 + velocity_twice * s2 + (p_acceleration + push_once * s2 + push_twice * s3) * p_delta);
+	return result;
+}
+
+// Finds the allowed push that is closest to the wanted one with Dykstra's method.
+Vector3 MathdotMotion::stay_safe(const Vector3 &p_push, const Vector3 &p_velocity, const PackedVector3Array &p_directions, const PackedFloat64Array &p_gaps, double p_braking, double p_max_push, double p_delta) {
+	static constexpr int ROUNDS = 40;
+	ERR_FAIL_COND_V_MSG(p_directions.size() != p_gaps.size(), p_push, "There must be a gap for each direction.");
+	ERR_FAIL_COND_V_MSG(!(p_braking > 0.0) || !(p_delta > 0.0) || !(p_max_push > 0.0), p_push, "The braking, the largest push and the time step must be above 0.");
+	const int count = p_directions.size();
+	LocalVector<double> limits;
+	LocalVector<Vector3> directions;
+	LocalVector<double> taken;
+	for (int i = 0; i < count; i++) {
+		// The highest speed from which it can still stop in time, after one more step.
+		const double step = p_braking * p_delta;
+		const double fastest = Math::sqrt(step * step + 2.0 * p_braking * MAX(p_gaps[i], 0.0)) - step;
+		directions.push_back(p_directions[i].normalized());
+		limits.push_back((fastest - directions[i].dot(p_velocity)) / p_delta);
+		taken.push_back(0.0);
+	}
+	Vector3 push = p_push;
+	Vector3 taken_by_grip;
+	for (int round = 0; round < ROUNDS; round++) {
+		double change = 0.0;
+		for (int i = 0; i < count; i++) {
+			// Give back what this limit took in the last round, and then take only what is still needed.
+			const double toward = directions[i].dot(push) + taken[i];
+			const double now = MAX(toward - limits[i], 0.0);
+			push += directions[i] * (taken[i] - now);
+			change = MAX(change, Math::abs(taken[i] - now));
+			taken[i] = now;
+		}
+		const Vector3 wanted = push + taken_by_grip;
+		const Vector3 limited = wanted.limit_length(p_max_push);
+		change = MAX(change, (double)limited.distance_to(push));
+		taken_by_grip = wanted - limited;
+		push = limited;
+		if (change < 1e-6 * p_max_push) {
+			break;
+		}
+	}
+	return push;
+}
+
 void MathdotMotion::_bind_methods() {
+	ClassDB::bind_static_method("MathdotMotion", D_METHOD("curve", "velocity", "acceleration", "turning", "delta"), &MathdotMotion::curve);
+	ClassDB::bind_static_method("MathdotMotion", D_METHOD("stay_safe", "push", "velocity", "directions", "gaps", "braking", "max_push", "delta"), &MathdotMotion::stay_safe);
 	ClassDB::bind_static_method("MathdotMotion", D_METHOD("intercept_time", "offset", "relative_velocity", "speed", "gravity"), &MathdotMotion::intercept_time, DEFVAL(Vector3()));
 	ClassDB::bind_static_method("MathdotMotion", D_METHOD("intercept_direction", "offset", "relative_velocity", "speed", "gravity"), &MathdotMotion::intercept_direction, DEFVAL(Vector3()));
 	ClassDB::bind_static_method("MathdotMotion", D_METHOD("drive_length", "from", "from_angle", "to", "to_angle", "radius"), &MathdotMotion::drive_length);

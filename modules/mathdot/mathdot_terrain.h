@@ -55,6 +55,44 @@ public:
 	static PackedFloat32Array skin_pattern(const Vector2i &p_size, double p_spacing, double p_stripes, uint64_t p_seed);
 };
 
+// Water on a map of heights. It flows down, makes waves, and stays still in a lake.
+class MathdotWater : public RefCounted {
+	GDCLASS(MathdotWater, RefCounted);
+
+	struct Cell {
+		double depth = 0.0;
+		double flow[2] = {}; // Depth times speed.
+	};
+
+	Vector2i size;
+	double cell_size = 1.0;
+	double gravity = 9.8;
+	double friction = 0.0;
+	LocalVector<double> ground;
+	LocalVector<Cell> cells;
+	LocalVector<Cell> changes;
+
+	void _flow_between(int p_a, int p_b, int p_axis);
+	double _get_fastest() const;
+
+protected:
+	static void _bind_methods();
+
+public:
+	void setup(const Vector2i &p_size, double p_cell_size, const PackedFloat32Array &p_ground);
+	void fill(double p_height);
+	void add_water(const Vector2i &p_cell, double p_depth);
+	void advance(double p_delta);
+	double get_volume() const;
+	PackedFloat32Array get_depths() const;
+	void set_depths(const PackedFloat32Array &p_depths);
+	PackedVector2Array get_velocities() const;
+	void set_gravity(double p_gravity);
+	double get_gravity() const { return gravity; }
+	void set_friction(double p_friction);
+	double get_friction() const { return friction; }
+};
+
 // Wind that goes around buildings.
 class MathdotWind : public RefCounted {
 	GDCLASS(MathdotWind, RefCounted);

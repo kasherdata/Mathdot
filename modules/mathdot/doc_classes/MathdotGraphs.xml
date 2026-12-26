@@ -65,6 +65,16 @@
 				It moves in 8 directions and doesn't cut corners. Obstacles that touch the border of the map don't count, because nobody can go around them.
 			</description>
 		</method>
+		<method name="find_dodge_spots" qualifiers="static">
+			<return type="PackedInt32Array" />
+			<param index="0" name="point_count" type="int" />
+			<param index="1" name="links" type="PackedInt32Array" />
+			<description>
+				Returns the points between which a runner can dodge a single chaser forever, for example around a pillar. If it is empty, one chaser can always win. Use it to check rooms, or to place a second enemy.
+				Every two numbers in [param links] are a pair of points that are next to each other. It is assumed that both take turns, move one step at a time or stay, and know where the other one is.
+				[b]Note:[/b] There can be more such points than the returned ones. Parts of the map without a way between them are judged on their own.
+			</description>
+		</method>
 		<method name="find_tour" qualifiers="static">
 			<return type="Vector2i[]" />
 			<param index="0" name="size" type="Vector2i" />
@@ -109,6 +119,16 @@
 				var volts = MathdotGraphs.solve_circuit(3, [0, 1, 1, 2], [0.5, 0.5], { 0: 12.0 }, { 2: 11.0 })
 				print(volts) # 12, 11.5 and 11 volts.
 				[/codeblock]
+			</description>
+		</method>
+		<method name="test_frame" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="corner_count" type="int" />
+			<param index="1" name="beams" type="PackedInt32Array" />
+			<description>
+				Checks if a flat frame of beams with loose joints is stiff. Every two numbers in [param beams] are the corners that a beam connects.
+				[code]wobbles[/code] is in how many ways the frame can still bend, or [code]0[/code] if it is stiff. [code]spares[/code] has the beams that don't make it any stiffer than the ones before them. Any one of these can break without harm.
+				[b]Note:[/b] It only counts and doesn't know where the corners are, so very regular frames can have a wobble that it misses. It says nothing about how much weight a frame can carry, and doesn't work for frames in 3D.
 			</description>
 		</method>
 		<method name="topple" qualifiers="static">

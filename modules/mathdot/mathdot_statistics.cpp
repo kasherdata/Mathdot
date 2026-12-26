@@ -55,6 +55,12 @@ double MathdotStatistics::get_queue_length(double p_arrivals, double p_service_t
 	return p_arrivals > 0.0 ? wait * p_arrivals : 0.0;
 }
 
+double MathdotStatistics::unload_wait(double p_break_even, double p_roll) {
+	ERR_FAIL_COND_V_MSG(!(p_break_even >= 0.0), 0.0, "The time can't be negative.");
+	ERR_FAIL_COND_V_MSG(!(p_roll >= 0.0 && p_roll <= 1.0), p_break_even, "The roll must be from 0 to 1.");
+	return p_break_even * Math::log1p(p_roll * (Math::E - 1.0));
+}
+
 int MathdotStatistics::judge_early(int64_t p_wins, int64_t p_losses, double p_fine_rate, double p_bad_rate, double p_error) {
 	ERR_FAIL_COND_V(p_wins < 0 || p_losses < 0, 0);
 	ERR_FAIL_COND_V_MSG(!(p_fine_rate > 0.0 && p_fine_rate < 1.0 && p_bad_rate > 0.0 && p_bad_rate < 1.0) || p_fine_rate == p_bad_rate, 0, "The two rates must be different, and between 0 and 1.");
@@ -188,9 +194,78 @@ TypedArray<PackedInt32Array> MathdotStatistics::cover_pairs(const PackedInt32Arr
 	return runs;
 }
 
+PackedInt32Array MathdotStatistics::rank_votes(const TypedArray<PackedInt32Array> &p_ballots, int p_options, uint64_t p_seed) {
+	PackedInt32Array result;
+	ERR_FAIL_COND_V(p_options < 1 || p_options > 500, result);
+	const int count = p_options;
+	LocalVector<int> duels; // How many prefer one option to another one.
+	duels.resize_initialized(count * count);
+	LocalVector<int> ranks;
+	ranks.resize(count);
+	for (int i = 0; i < p_ballots.size(); i++) {
+		const PackedInt32Array ballot = p_ballots[i];
+		for (int &rank : ranks) {
+			rank = INT_MAX; // Options that aren't on the ballot share the last place.
+		}
+		for (int j = 0; j < ballot.size(); j++) {
+			ERR_FAIL_INDEX_V(ballot[j], count, result);
+			ranks[ballot[j]] = MIN(ranks[ballot[j]], j);
+		}
+		for (int j = 0; j < count; j++) {
+			for (int k = 0; k < count; k++) {
+				duels[j * count + k] += ranks[j] < ranks[k];
+			}
+		}
+	}
+	// The strongest chain of won duels from one option to another one. A chain is as strong as its weakest duel.
+	LocalVector<int> chains;
+	chains.resize(count * count);
+	for (int i = 0; i < count; i++) {
+		for (int j = 0; j < count; j++) {
+			chains[i * count + j] = duels[i * count + j] > duels[j * count + i] ? duels[i * count + j] : 0;
+		}
+	}
+	for (int k = 0; k < count; k++) {
+		for (int i = 0; i < count; i++) {
+			for (int j = 0; j < count; j++) {
+				chains[i * count + j] = MAX(chains[i * count + j], MIN(chains[i * count + k], chains[k * count + j]));
+			}
+		}
+	}
+	struct Option {
+		int beaten = 0;
+		uint32_t roll = 0;
+		int index = 0;
+		bool operator<(const Option &p_other) const {
+			if (beaten != p_other.beaten) {
+				return beaten > p_other.beaten;
+			}
+			return roll != p_other.roll ? roll < p_other.roll : index < p_other.index;
+		}
+	};
+	RandomPCG random(p_seed);
+	LocalVector<Option> options;
+	for (int i = 0; i < count; i++) {
+		Option option;
+		option.roll = random.rand();
+		option.index = i;
+		for (int j = 0; j < count; j++) {
+			option.beaten += i != j && chains[i * count + j] > chains[j * count + i];
+		}
+		options.push_back(option);
+	}
+	options.sort();
+	for (const Option &option : options) {
+		result.push_back(option.index);
+	}
+	return result;
+}
+
 void MathdotStatistics::_bind_methods() {
+	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("rank_votes", "ballots", "options", "seed"), &MathdotStatistics::rank_votes, DEFVAL(0));
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("get_queue_wait", "arrivals", "service_time", "servers"), &MathdotStatistics::get_queue_wait);
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("get_queue_length", "arrivals", "service_time", "servers"), &MathdotStatistics::get_queue_length);
+	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("unload_wait", "break_even", "roll"), &MathdotStatistics::unload_wait, DEFVAL(1.0));
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("judge_early", "wins", "losses", "fine_rate", "bad_rate", "error"), &MathdotStatistics::judge_early, DEFVAL(0.05));
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("cover_pairs", "choices", "impossible", "seed"), &MathdotStatistics::cover_pairs, DEFVAL(PackedInt32Array()), DEFVAL(0));
 }

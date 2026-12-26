@@ -45,7 +45,9 @@ protected:
 public:
 	static double get_queue_wait(double p_arrivals, double p_service_time, int p_servers);
 	static double get_queue_length(double p_arrivals, double p_service_time, int p_servers);
+	static double unload_wait(double p_break_even, double p_roll);
 	static int judge_early(int64_t p_wins, int64_t p_losses, double p_fine_rate, double p_bad_rate, double p_error);
+	static PackedInt32Array rank_votes(const TypedArray<PackedInt32Array> &p_ballots, int p_options, uint64_t p_seed);
 	static TypedArray<PackedInt32Array> cover_pairs(const PackedInt32Array &p_choices, const PackedInt32Array &p_impossible, uint64_t p_seed);
 };
 
