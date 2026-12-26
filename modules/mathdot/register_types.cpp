@@ -31,6 +31,7 @@
 
 #include "register_types.h"
 
+#include "mathdot_graphs.h"
 #include "mathdot_motion.h"
 #include "mathdot_random.h"
 
@@ -40,6 +41,8 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
 		return;
 	}
+	GDREGISTER_ABSTRACT_CLASS(MathdotGraphs);
+	GDREGISTER_CLASS(MathdotCrowdFlow);
 	GDREGISTER_CLASS(MathdotSpring);
 	GDREGISTER_CLASS(MathdotMove);
 	GDREGISTER_CLASS(MathdotSway);

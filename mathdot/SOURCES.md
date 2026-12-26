@@ -130,3 +130,14 @@ Bones that are only turned, moved or resized evenly look the same as before.
 - `MathdotRandom`, loot odds: plain school math.
 - `MathdotSequence`: A. Denise and others. *Uniform Random Sampling of Traces in Very Large Models.* 2006. [arXiv:cs/0606086](https://arxiv.org/abs/cs/0606086)
 - `MathdotTiles`: I. Karth, A. M. Smith. *WaveFunctionCollapse is constraint solving in the wild.* FDG 2017. [doi:10.1145/3102071.3110566](https://doi.org/10.1145/3102071.3110566). Taking back wrong choices is a standard method for such problems.
+
+### Networks and crowds
+
+- `MathdotGraphs`, blockades: L. R. Ford, D. R. Fulkerson. *Maximal Flow Through a Network.* Canadian Journal of Mathematics 8, 399–404, 1956. [doi:10.4153/CJM-1956-045-5](https://doi.org/10.4153/CJM-1956-045-5). The smallest cut equals the largest flow.
+- `MathdotGraphs`, circuits and importance of links: M. Bollhöfer, O. Schenk and others. *State-of-The-Art Sparse Direct Solvers.* 2019. [arXiv:1907.05309](https://arxiv.org/abs/1907.05309). That the resistance between two points tells how many trees use a link is due to G. Kirchhoff, 1847.
+- `MathdotGraphs`, traffic: M. Frank, P. Wolfe. *An algorithm for quadratic programming.* Naval Research Logistics Quarterly 3, 95–110, 1956. [doi:10.1002/nav.3800030109](https://doi.org/10.1002/nav.3800030109). The balance itself is known as Wardrop's equilibrium.
+- `MathdotGraphs`, different routes: S. Bhattacharya, V. Kumar, M. Likhachev. *Search-Based Path Planning with Homotopy Class Constraints.* AAAI 2010. This fork labels routes by the rays that they cross, and not by their complex integral.
+- `MathdotGraphs`, formations: M. Turpin, N. Michael, V. Kumar. *CAPT: Concurrent assignment and planning of trajectories for multiple robots.* The International Journal of Robotics Research 33(1), 2014. Swapping until no pair improves is enough for the promise, and simpler than finding the best pairing.
+- `MathdotGraphs`, spots: G. L. Nemhauser, L. A. Wolsey, M. L. Fisher. *An analysis of approximations for maximizing submodular set functions—I.* Mathematical Programming 14, 265–294, 1978. [doi:10.1007/BF01588971](https://doi.org/10.1007/BF01588971)
+- `MathdotGraphs`, chain reactions: R. Meester, F. Redig, D. Znamenski. *The Abelian sandpile; a mathematical introduction.* 2003. [arXiv:cond-mat/0301481](https://arxiv.org/abs/cond-mat/0301481)
+- `MathdotCrowdFlow`: W. Jin. *Kinematic Wave Models of Network Vehicular Traffic.* 2003. [arXiv:math/0309060](https://arxiv.org/abs/math/0309060). Splitting the crowd between several neighbors in 2D is this fork's own choice. The distances to the exits come from J. A. Sethian. *A fast marching level set method for monotonically advancing fronts.* PNAS 93(4), 1591–1595, 1996. [doi:10.1073/pnas.93.4.1591](https://doi.org/10.1073/pnas.93.4.1591)
