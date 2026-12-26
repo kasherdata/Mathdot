@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with thirty-four bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
+**Godot 4.8 with thirty-five bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -37,6 +37,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Faster sound analyzer | Not a fault, but the spectrum analyzer calculates twice as much as it has to | [Paper](mathdot/SOURCES.md#30-faster-sound-analyzer) |
 | Particle turbulence | Turbulence pushes particles in directions that are about 2° off, and up to 8° at times | [Paper](mathdot/SOURCES.md#33-particle-turbulence) |
 | Visibility checks | Not a fault, but the tree that finds visible objects and lights has boxes that overlap more than they have to | [Papers](mathdot/SOURCES.md#34-visibility-checks) |
+| Sorting what gets drawn | Not a fault, but sorting thousands of surfaces for every frame takes several times longer than it has to | [Book and paper](mathdot/SOURCES.md#35-sorting-what-gets-drawn) |
 | Spring bones (optional) | Hair and tails on spring bones move differently at 30 and at 120 FPS | [Worked out here](mathdot/SOURCES.md#17-spring-bones) |
 | Weight and balance of 2D shapes (optional) | 2D polygons and capsules turn as if they were rectangles, and polygons balance around the wrong point | [Paper](mathdot/SOURCES.md#12-weight-and-balance-of-2d-shapes) |
 | Springs that keep swinging (optional) | In Jolt Physics, springs of a generic 6DOF joint lose their swing even with zero damping | [Papers](mathdot/SOURCES.md#13-springs-that-keep-swinging) |
@@ -52,7 +53,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Reaching far targets (optional) | Arms and legs that are almost stretched out need dozens of `FABRIK3D` iterations | [Paper](mathdot/SOURCES.md#32-reaching-far-targets) |
 | Mipmaps (optional) | Detailed color textures darken with distance | [Standard](mathdot/SOURCES.md#10-mipmaps-that-average-light) |
 
-Some of them are also faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped. In rough timings, turbulence takes a bit over a third of the graphics time, and finding what a line hits takes 12 to 35% less time.
+Some of them are also faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped. In rough timings, turbulence takes a bit over a third of the graphics time, and finding what a line hits takes 12 to 35% less time. Sorting 20,000 visible surfaces takes about 0.2 ms instead of 1.1 ms, with identical pictures.
 
 ## What is new
 
@@ -114,7 +115,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
 - The built-in tools have 51 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
-- Of the 70 tests added for the fixes, 50 fail without the fixes. All 70 pass here. The faster analyzer gives the same results as before, so no test can fail without it. VoxelGI and particle turbulence run on the graphics card, where they were compared with exact or more precise calculations instead.
+- Of the 72 tests added for the fixes, 50 fail without the fixes. All 72 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI and particle turbulence run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
 ## Building

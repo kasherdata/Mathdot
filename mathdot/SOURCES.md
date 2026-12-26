@@ -190,6 +190,11 @@ The directions and weights were worked out for this fork: cones 60° wide, exact
 
 The limit on the height of the tree, and the quick way for boxes that move, are this fork's own.
 
+## 35. Sorting what gets drawn
+
+- D. E. Knuth. *The Art of Computer Programming, Volume 3: Sorting and Searching*, second edition, section 5.2.5. Addison-Wesley, 1998. Sorting whole numbers digit by digit, without comparing them.
+- U. Assarsson, T. Möller. *Optimized View Frustum Culling Algorithms for Bounding Boxes.* Journal of Graphics Tools 5(1), 9–22, 2000. [doi:10.1080/10867651.2000.10487517](https://doi.org/10.1080/10867651.2000.10487517). Background for testing only the nearest corner of a box, which Godot already does. Here, four planes are tested at once on Intel and AMD processors.
+
 ## Built-in tools
 
 ### Motion
