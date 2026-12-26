@@ -136,7 +136,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 - **Even lines are a wrapping mode of their own**, `Word (Even)`, for labels, buttons and other finished text.
 - **Collision shapes can be made of other pieces**, because outlines are cut in fewer places. They cover the same area.
 - **The editor is called Mathdot and has its own logo.** New projects start with that logo as their icon. The program file is still called `godot`, and it shares its settings folder with an installed Godot 4.8.
-- **Only the Windows editor has been built and tested.** There are no downloads and no tested export templates yet.
+- **Only the editor has been built and tested**, on Windows and, without graphics and sound, on Linux. There are no downloads and no tested export templates yet.
 
 ## How it was checked
 

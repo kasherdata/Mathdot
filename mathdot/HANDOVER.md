@@ -19,6 +19,16 @@ mathdot\test.ps1
 
 The last line runs everything, in parallel parts. On 26 December, all 1,606 tests passed: 1,447 of Godot's own, 87 for the fixes and 72 for the tools. Only documentation has changed since. A first build takes 20 to 30 minutes.
 
+On Linux (tried on Ubuntu with GCC, about 29 minutes on 4 cores):
+
+```
+python3 -m venv venv && venv/bin/pip install scons zstandard
+venv/bin/scons platform=linuxbsd target=editor tests=yes linker=lld -j4
+bin/godot.linuxbsd.editor.x86_64 --headless --test
+```
+
+There, 1,611 of 1,612 tests passed at commit `7980b09d`. The other one, `[IP] resolve_hostname`, needs IPv6, which that computer didn't have. Keep the program in `bin`, or the tests can't find their data.
+
 - Run tests from the repository's root, or tests with scenes crash. `test.ps1` does this.
 - Two runs at the same time empty each other's folder and can end with "success" without testing anything. `test.ps1` prevents this between its own parts.
 - Without a graphics card, Godot has no real skeletons, meshes or shaders. Those are checked by the small projects in `mathdot/checks/`.
@@ -116,6 +126,12 @@ git rebase --onto 4.9-stable 4.8-stable
 
 Skip the commits that Godot has made unnecessary, then build and run every test.
 
+## Tried with a real game
+
+A private game with 2,955 tests of its own ran on Linux without a graphics card. The same 9 tests fail in official 4.8 and in Mathdot, with 15 of the optional project settings off and on. One more fails by chance in all of them.
+
+On the game's 5,699 animations, the worst rotation error from optimizing falls from 72° to 0.57°, with about half as many keys. Most clips have slightly larger errors than before, but within that limit.
+
 ## Speeds on a quiet computer
 
 Medians of five runs on one Windows computer. The drawing test had everything in view, and the pictures were identical.
@@ -134,7 +150,7 @@ Medians of five runs on one Windows computer. The drawing test had everything in
 ## Known limits
 
 - An AI wrote the code, and no human expert has reviewed it.
-- Only the Windows editor has been built and tested here. There are no export templates or downloads.
+- Only the editor has been built and tested, on Windows and Linux. On Linux, nothing that is drawn or heard was tested, and no options that are set on a node. There are no export templates or downloads.
 - Drawing was only tested with one graphics card. Order-independent transparency and adaptive shading only work in Forward+.
 - Clear voices at another pitch were tested with made-up voices, not with recordings.
 - Each entry in `SOURCES.md` lists its own limits.
