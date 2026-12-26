@@ -732,6 +732,9 @@ AnimationNode::NodeTimeInfo AnimationNodeOneShot::_process(ProcessState &p_proce
 	}
 	pi.seeked = os_seek;
 	pi.weight = Math::is_zero_approx(blend) ? CMP_EPSILON : blend;
+	if (mix == MIX_MODE_ADD) {
+		pi.additive_order = p_playback_info.get_input_order(AnimationMixer::ADDITIVE_AFTER);
+	}
 
 	NodeTimeInfo os_nti = blend_input(p_process_state, p_instance, 1, pi, FILTER_PASS, true, p_test_only); // Blend values must be more than CMP_EPSILON to process discrete keys in edge.
 
@@ -864,6 +867,7 @@ AnimationNode::NodeTimeInfo AnimationNodeAdd2::_process(ProcessState &p_process_
 	pi.weight = 1.0;
 	NodeTimeInfo nti = blend_input(p_process_state, p_instance, 0, pi, FILTER_IGNORE, sync, p_test_only);
 	pi.weight = amount;
+	pi.additive_order = p_playback_info.get_input_order(AnimationMixer::ADDITIVE_AFTER);
 	blend_input(p_process_state, p_instance, 1, pi, FILTER_PASS, sync, p_test_only);
 
 	return nti;
@@ -903,10 +907,13 @@ AnimationNode::NodeTimeInfo AnimationNodeAdd3::_process(ProcessState &p_process_
 
 	AnimationMixer::PlaybackInfo pi = p_playback_info;
 	pi.weight = MAX(0, -amount);
+	pi.additive_order = p_playback_info.get_input_order(AnimationMixer::ADDITIVE_BEFORE);
 	blend_input(p_process_state, p_instance, 0, pi, FILTER_PASS, sync, p_test_only);
 	pi.weight = 1.0;
+	pi.additive_order = p_playback_info.additive_order;
 	NodeTimeInfo nti = blend_input(p_process_state, p_instance, 1, pi, FILTER_IGNORE, sync, p_test_only);
 	pi.weight = MAX(0, amount);
+	pi.additive_order = p_playback_info.get_input_order(AnimationMixer::ADDITIVE_AFTER);
 	blend_input(p_process_state, p_instance, 2, pi, FILTER_PASS, sync, p_test_only);
 
 	return nti;
@@ -1029,8 +1036,10 @@ AnimationNode::NodeTimeInfo AnimationNodeSub2::_process(ProcessState &p_process_
 	AnimationMixer::PlaybackInfo pi = p_playback_info;
 	// Out = Sub.Transform3D^(-1) * In.Transform3D
 	pi.weight = -amount;
+	pi.additive_order = p_playback_info.get_input_order(AnimationMixer::ADDITIVE_BEFORE);
 	blend_input(p_process_state, p_instance, 1, pi, FILTER_PASS, sync, p_test_only);
 	pi.weight = 1.0;
+	pi.additive_order = p_playback_info.additive_order;
 
 	return blend_input(p_process_state, p_instance, 0, pi, FILTER_IGNORE, sync, p_test_only);
 }

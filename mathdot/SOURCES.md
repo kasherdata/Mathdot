@@ -52,3 +52,10 @@ The fix for HDR images is a plain bug fix. The wider kernel for shrinking follow
 ## 10. Mipmaps that average light
 
 - M. Stokes, M. Anderson, S. Chandrasekar, R. Motta. *A Standard Default Color Space for the Internet – sRGB.* 1996. [w3.org/Graphics/Color/sRGB](https://www.w3.org/Graphics/Color/sRGB). How stored color values relate to light.
+
+## 11. Blending animations
+
+- S. R. Buss, J. P. Fillmore. *Spherical averages and applications to spherical splines and interpolation.* ACM Transactions on Graphics 20(2), 95–126, 2001. [doi:10.1145/502122.502124](https://doi.org/10.1145/502122.502124). The weighted average of several rotations, found in a few steps.
+- H. Karcher. *Riemannian center of mass and mollifier smoothing.* Communications on Pure and Applied Mathematics 30(5), 509–541, 1977. [doi:10.1002/cpa.3160300502](https://doi.org/10.1002/cpa.3160300502). The definition of that average.
+
+Only 3D rotation tracks use it. Rotations stored in ordinary property tracks, and the rotation of root motion, are still blended one after another.

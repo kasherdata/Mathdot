@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with ten bug fixes and optimizations, most of them based on published math papers.**
+**Godot 4.8 with eleven bug fixes and optimizations, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -26,6 +26,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Delaunay triangulation | Triangles overlap when points nearly share a circle | [Papers](mathdot/SOURCES.md#7-delaunay-triangulation) |
 | Seamless noise | Contrast drops to about 73% in the blended band | [Paper](mathdot/SOURCES.md#8-seamless-noise) |
 | Cubic image resizing | HDR images aren't interpolated, and shrinking leaves false patterns | [Paper](mathdot/SOURCES.md#9-cubic-image-resizing) |
+| Blending animations | The pose depends on which clip comes first, by up to 27° when two 80° turns are mixed | [Papers](mathdot/SOURCES.md#11-blending-animations) |
 | Mipmaps (optional) | Detailed color textures darken with distance | [Standard](mathdot/SOURCES.md#10-mipmaps-that-average-light) |
 
 Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped.
@@ -33,6 +34,7 @@ Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead 
 ## Before you use it
 
 - **Animations change when they are imported again.** The angular error in the import settings is now a real limit, in radians. The default of 0.01 is about 0.6°.
+- **Blended animations look slightly different.** Two mixed clips now meet exactly halfway. Adding and subtracting animations works as before.
 - **Mipmaps are off by default.** Turn on `Mipmaps > Linear Light` in the import settings of a color texture. Leave it off for normal maps, roughness and masks.
 - **Seamless noise textures look different**, because their contrast is now even.
 - **Only the Windows editor has been built and tested.** There are no downloads and no tested export templates yet.
@@ -40,7 +42,7 @@ Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead 
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- Of the 21 tests added here, 17 fail on official 4.8, at least one for every fix. All 21 pass here.
+- Of the 26 tests added here, 20 fail without the fixes, at least one for every fix. All 26 pass here.
 - The mipmap option was checked on a graphics card in all three renderers.
 
 ## Building

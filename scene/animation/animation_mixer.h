@@ -81,6 +81,13 @@ public:
 		uint64_t last_update = 0;
 	};
 
+	// Rotations don't commute, so an added animation needs to know on which side of the blended pose it goes.
+	enum AdditiveOrder {
+		ADDITIVE_NONE, // Part of the blended pose.
+		ADDITIVE_BEFORE, // Multiplied from the left.
+		ADDITIVE_AFTER, // Multiplied from the right.
+	};
+
 	struct PlaybackInfo {
 		double time = 0.0;
 		double delta = 0.0;
@@ -91,6 +98,10 @@ public:
 		Animation::LoopedFlag looped_flag = Animation::LOOPED_FLAG_NONE;
 		real_t weight = 0.0;
 		Vector<real_t> track_weights;
+		AdditiveOrder additive_order = ADDITIVE_NONE;
+
+		// Everything inside of an added animation stays on the side of the outermost one.
+		AdditiveOrder get_input_order(AdditiveOrder p_order) const { return additive_order == ADDITIVE_NONE ? p_order : additive_order; }
 	};
 
 	struct AnimationInstance {
@@ -163,6 +174,26 @@ protected:
 		virtual ~TrackCache() {}
 	};
 
+	// Collects rotations relative to the rest, to blend them all at once. The result doesn't depend on the order of the blended ones.
+	struct RotationBlend {
+	private:
+		struct Input {
+			Quaternion rotation;
+			real_t weight = 0.0;
+		};
+		LocalVector<Input> inputs;
+		real_t total_weight = 0.0;
+		Quaternion before;
+		Quaternion after;
+
+		Quaternion _get_average() const;
+
+	public:
+		void clear();
+		void add(const Quaternion &p_rotation, real_t p_weight, AdditiveOrder p_order);
+		Quaternion get_blended() const { return before * _get_average() * after; }
+	};
+
 	struct TrackCacheTransform : public TrackCache {
 #ifndef _3D_DISABLED
 		ObjectID skeleton_id;
@@ -177,6 +208,7 @@ protected:
 		Vector3 loc;
 		Quaternion rot;
 		Vector3 scale;
+		RotationBlend rot_blend; // Only used while blending, so it is not copied.
 
 		TrackCacheTransform(const TrackCacheTransform &p_other) :
 				TrackCache(p_other),

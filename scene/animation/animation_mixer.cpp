@@ -1068,6 +1068,96 @@ Variant AnimationMixer::post_process_key_value(const Ref<Animation> &p_anim, int
 	return _post_process_key_value(p_anim, p_track, p_value, p_object_id, p_object_sub_idx);
 }
 
+void AnimationMixer::RotationBlend::clear() {
+	inputs.clear();
+	total_weight = 0.0;
+	before = Quaternion();
+	after = Quaternion();
+}
+
+void AnimationMixer::RotationBlend::add(const Quaternion &p_rotation, real_t p_weight, AdditiveOrder p_order) {
+	// Every rotation turns less than 180 degrees from the rest, so that blending never crosses the inverted rest axis.
+	const Quaternion rotation = p_rotation.w < 0 ? -p_rotation : p_rotation;
+	real_t before_weight = 0.0;
+	real_t after_weight = 0.0;
+	if (p_order == ADDITIVE_BEFORE) {
+		before_weight = p_weight;
+	} else if (p_order == ADDITIVE_AFTER) {
+		after_weight = p_weight;
+	} else if (p_weight < 0) {
+		// Subtracted without saying on which side. Goes to the left of what follows and to the right of what came earlier.
+		after_weight = p_weight * total_weight;
+		before_weight = p_weight - after_weight;
+	} else {
+		// An average has weights up to 1 in total. What exceeds that is added.
+		const real_t weight = MIN(p_weight, 1 - total_weight);
+		if (weight > 0) {
+			inputs.push_back({ rotation, weight });
+			total_weight += weight;
+		}
+		after_weight = p_weight - MAX(weight, 0);
+	}
+	if (!Math::is_zero_approx(before_weight)) {
+		before = before * Quaternion().slerp(rotation, before_weight);
+	}
+	if (!Math::is_zero_approx(after_weight)) {
+		after = after * Quaternion().slerp(rotation, after_weight);
+	}
+}
+
+// The rotation with the smallest sum of weighted squared distances to all inputs (the Karcher mean). Missing weight counts for the rest.
+Quaternion AnimationMixer::RotationBlend::_get_average() const {
+	const real_t rest_weight = 1 - total_weight;
+	const bool use_rest = !Math::is_zero_approx(rest_weight);
+	if (inputs.is_empty()) {
+		return Quaternion();
+	}
+	if (inputs.size() == 1) {
+		return use_rest ? Quaternion().slerp(inputs[0].rotation, inputs[0].weight) : inputs[0].rotation;
+	}
+
+	Quaternion average = Quaternion(0, 0, 0, use_rest ? rest_weight : 0);
+	for (const Input &input : inputs) {
+		average += input.rotation * input.weight;
+	}
+	if (average.length_squared() < (real_t)CMP_EPSILON2) {
+		return inputs[0].rotation; // Half turns in opposite directions, which have no average.
+	}
+	average.normalize();
+
+	// The normalized sum is close already. Every step moves it by the average of the remaining differences.
+	// With two inputs, one step gives the same result as slerp.
+	constexpr int MAX_STEPS = 4;
+	for (int i = 0; i < MAX_STEPS; i++) {
+		const Quaternion inverse = average.inverse();
+		Vector3 step;
+		auto add_difference = [&](const Quaternion &p_rotation, real_t p_weight) {
+			const Quaternion difference = inverse * p_rotation;
+			const Vector3 axis = Vector3(difference.x, difference.y, difference.z);
+			const real_t length = axis.length();
+			if (length > 0) {
+				step += axis * (p_weight * Math::atan2(length, difference.w) / length);
+			}
+		};
+		if (use_rest) {
+			add_difference(Quaternion(), rest_weight);
+		}
+		for (const Input &input : inputs) {
+			add_difference(input.rotation, input.weight);
+		}
+		const real_t half_angle = step.length();
+		if (half_angle < (real_t)CMP_EPSILON) {
+			break;
+		}
+		step *= Math::sin(half_angle) / half_angle;
+		average = (average * Quaternion(step.x, step.y, step.z, Math::cos(half_angle))).normalized();
+		if (half_angle < (real_t)0.001 || (inputs.size() == 2 && !use_rest)) {
+			break;
+		}
+	}
+	return average;
+}
+
 void AnimationMixer::_blend_init() {
 	// Check all tracks, see if they need modification.
 	root_motion_position = Vector3(0, 0, 0);
@@ -1099,6 +1189,7 @@ void AnimationMixer::_blend_init() {
 				}
 				t->loc = t->init_loc;
 				t->rot = t->init_rot;
+				t->rot_blend.clear();
 				t->scale = t->init_scale;
 			} break;
 			case Animation::TYPE_BLEND_SHAPE: {
@@ -1516,7 +1607,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 							continue;
 						}
 						rot = post_process_key_value(a, i, rot, t->object_id, t->bone_idx);
-						t->rot = Animation::interpolate_via_rest(t->rot, rot, blend, t->init_rot);
+						t->rot_blend.add(t->init_rot.inverse() * rot, blend, ai.playback_info.additive_order);
 					}
 #endif // _3D_DISABLED
 				} break;
@@ -1908,6 +1999,17 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 		}
 	}
 	is_GDVIRTUAL_CALL_post_process_key_value = true;
+
+#ifndef _3D_DISABLED
+	for (const KeyValue<Animation::TrackCacheID, TrackCache *> &K : track_cache) {
+		if (K.value->type == Animation::TYPE_POSITION_3D) {
+			TrackCacheTransform *t = static_cast<TrackCacheTransform *>(K.value);
+			if (t->rot_used) {
+				t->rot = (t->init_rot * t->rot_blend.get_blended()).normalized();
+			}
+		}
+	}
+#endif // _3D_DISABLED
 }
 
 void AnimationMixer::_blend_apply() {
