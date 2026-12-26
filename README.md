@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with eighteen bug fixes and optimizations, most of them based on published math.**
+**Godot 4.8 with eighteen bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -38,6 +38,22 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 
 Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped.
 
+## What is new
+
+These tools are part of the engine. Any script can use them, and each has a page in the editor's help. They don't change anything in existing projects.
+
+| Class | What it is for |
+| --- | --- |
+| `MathdotSpring` | Smooth following for cameras and menus that is the same at any frame rate and can't blow up |
+| `MathdotMove` | Lifts, cranes and cameras that speed up, brake and stop exactly at their end, as fast as their limits allow |
+| `MathdotSway` | Natural random sway, such as breathing or a handheld camera, of the same size at any frame rate |
+| `MathdotTracker` | Steadies a shaky signal, such as a VR hand, without trailing behind it |
+| `MathdotGait` | Walks for creatures with any number of legs, that recover from stumbles and lost legs |
+| `MathdotSpin` | Thrown objects that tumble and flip over as in reality |
+| `MathdotMotion` | Aiming at moving targets, the shortest drive with a turning circle, and keeping balance |
+
+[SOURCES.md](mathdot/SOURCES.md#built-in-tools) lists where the math comes from.
+
 ## Before you use it
 
 - **Animations change when they are imported again.** The angular error in the import settings is now a real limit, in radians. The default of 0.01 is about 0.6°.
@@ -56,6 +72,7 @@ Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead 
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
+- The built-in tools have 9 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
 - Of the 45 tests added here, 31 fail without the fixes, at least one for every fix. All 45 pass here.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 

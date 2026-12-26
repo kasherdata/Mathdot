@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotMotion" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
+	<brief_description>
+		Formulas for aiming at moving targets, driving with a turning circle, and keeping balance.
+	</brief_description>
+	<description>
+		All methods are static, so you don't need an object: [code]MathdotMotion.intercept_time(...)[/code].
+	</description>
+	<tutorials>
+		<link title="Dubins: On Curves of Minimal Length">https://doi.org/10.2307/2372560</link>
+	</tutorials>
+	<methods>
+		<method name="balance_gains" qualifiers="static">
+			<return type="PackedFloat64Array" />
+			<param index="0" name="change" type="PackedFloat64Array" />
+			<param index="1" name="control" type="PackedFloat64Array" />
+			<param index="2" name="state_cost" type="PackedFloat64Array" />
+			<param index="3" name="control_cost" type="PackedFloat64Array" />
+			<param index="4" name="delta" type="float" />
+			<description>
+				Returns how strongly to react to each part of a state in order to keep it at 0, for robots, unicycles, drones, or a broom on a hand. This is a linear-quadratic regulator.
+				The state is a list of numbers, such as a position, a speed, an angle and a turning speed. [param change] says how each number changes in a second because of the others, row by row, and [param control] says how each control changes them. [param state_cost] says how bad it is for each number to be off, and [param control_cost] how costly each control is. [param delta] is the time between two steps.
+				There is one row for each control. The best control is [code]-(gains[0] * state[0] + gains[1] * state[1] + ...)[/code]. Work out the gains once, not in every frame. Returns an empty array if the controls can't keep it at 0.
+			</description>
+		</method>
+		<method name="drive_length" qualifiers="static">
+			<return type="float" />
+			<param index="0" name="from" type="Vector2" />
+			<param index="1" name="from_angle" type="float" />
+			<param index="2" name="to" type="Vector2" />
+			<param index="3" name="to_angle" type="float" />
+			<param index="4" name="radius" type="float" />
+			<description>
+				Returns the length of the shortest drive that starts and ends with the given headings, for something that can't turn in a circle smaller than [param radius] and doesn't reverse. The angles are in radians, as for [method Vector2.angle].
+			</description>
+		</method>
+		<method name="drive_path" qualifiers="static">
+			<return type="PackedVector2Array" />
+			<param index="0" name="from" type="Vector2" />
+			<param index="1" name="from_angle" type="float" />
+			<param index="2" name="to" type="Vector2" />
+			<param index="3" name="to_angle" type="float" />
+			<param index="4" name="radius" type="float" />
+			<param index="5" name="spacing" type="float" />
+			<description>
+				Returns the points of the drive that [method drive_length] measures, no more than [param spacing] apart. It doesn't avoid obstacles.
+			</description>
+		</method>
+		<method name="intercept_direction" qualifiers="static">
+			<return type="Vector3" />
+			<param index="0" name="offset" type="Vector3" />
+			<param index="1" name="relative_velocity" type="Vector3" />
+			<param index="2" name="speed" type="float" />
+			<param index="3" name="gravity" type="Vector3" default="Vector3(0, 0, 0)" />
+			<description>
+				Returns the direction in which to shoot, or a zero vector if the target can't be hit. The parameters are the same as for [method intercept_time].
+			</description>
+		</method>
+		<method name="intercept_time" qualifiers="static">
+			<return type="float" />
+			<param index="0" name="offset" type="Vector3" />
+			<param index="1" name="relative_velocity" type="Vector3" />
+			<param index="2" name="speed" type="float" />
+			<param index="3" name="gravity" type="Vector3" default="Vector3(0, 0, 0)" />
+			<description>
+				Returns after how many seconds a shot hits a moving target at the earliest, or [code]-1.0[/code] if it can't.
+				[param offset] is the position of the target as seen from the shooter. [param relative_velocity] is the velocity of the target minus that of the shooter. [param speed] is the speed of the shot. With [param gravity], the shot falls and the target doesn't.
+			</description>
+		</method>
+	</methods>
+</class>

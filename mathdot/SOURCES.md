@@ -104,3 +104,17 @@ Bones keep their length, and the direction of the pull changes while they swing.
 - E. Lengyel. *Foundations of Game Engine Development, Volume 1: Mathematics.* Terathon Software, 2016. Why the direction a surface faces has to be turned by the cofactor matrix, and not by the matrix that moves its points.
 
 Bones that are only turned, moved or resized evenly look the same as before.
+
+## Built-in tools
+
+### Motion
+
+- `MathdotSpring`: the exact solution of a damped spring, found in any textbook on mechanics. J. L. Cieśliński. *On the exact discretization of the classical harmonic oscillator equation.* 2009. [arXiv:0911.3672](https://arxiv.org/abs/0911.3672).
+- `MathdotMove`: T. Kröger, F. M. Wahl. *Online Trajectory Generation: Basic Concepts for Instantaneous Reactions to Unforeseen Events.* IEEE Transactions on Robotics 26(1), 94–111, 2010. [doi:10.1109/TRO.2009.2035744](https://doi.org/10.1109/TRO.2009.2035744). Only the simplest kind, with limited speed and acceleration.
+- `MathdotSway`: D. T. Gillespie. *Exact numerical simulation of the Ornstein-Uhlenbeck process and its integral.* Physical Review E 54(2), 2084–2091, 1996. [doi:10.1103/PhysRevE.54.2084](https://doi.org/10.1103/PhysRevE.54.2084)
+- `MathdotTracker`: R. E. Kalman. *A New Approach to Linear Filtering and Prediction Problems.* Journal of Basic Engineering 82(1), 35–45, 1960. [doi:10.1115/1.3662552](https://doi.org/10.1115/1.3662552)
+- `MathdotGait`: Y. Kuramoto. *Chemical Oscillations, Waves, and Turbulence.* Springer, 1984. [doi:10.1007/978-3-642-69689-3](https://doi.org/10.1007/978-3-642-69689-3). Clocks that pull on each other.
+- `MathdotSpin`: R. I. McLachlan. *Explicit Lie-Poisson integration and the Euler equations.* Physical Review Letters 71(19), 3043–3046, 1993. [doi:10.1103/PhysRevLett.71.3043](https://doi.org/10.1103/PhysRevLett.71.3043). Splitting a tumble into turns that are each exact.
+- `MathdotMotion`, drives: L. E. Dubins. *On Curves of Minimal Length with a Constraint on Average Curvature, and with Prescribed Initial and Terminal Positions and Tangents.* American Journal of Mathematics 79(3), 497–516, 1957. [doi:10.2307/2372560](https://doi.org/10.2307/2372560)
+- `MathdotMotion`, balance: R. E. Kalman. *Contributions to the theory of optimal control.* Boletín de la Sociedad Matemática Mexicana 5, 102–119, 1960. The best reaction comes from repeating the Riccati equation until it stops changing.
+- `MathdotMotion`, aiming: a polynomial of degree four, solved by finding its extremes first. Plain school math.
