@@ -31,6 +31,14 @@ The test evaluated all incidence angles in 0.05 degree increments:
 
 Iron meets the proposed error limit of 1.0. These measurements reproduce the numerical result independently. The exact reference still has colorimetry approximation and sampling uncertainty; do not interpret 0.9310 as a guaranteed accuracy of the final renderer.
 
+## Software fragment-shader check
+
+Run `python3 mathdot/checks/metal-fresnel/check_egl.py` on Linux with NumPy plus EGL and GLES libraries supporting a surfaceless context and RGBA32F framebuffer. It compiles separate baseline and corrected GLSL ES 3.00 fragment variants and reads back all 7,204 float pixels per variant (four measured metals × 1,801 angles). It independently compares the pixels against the CPU curve and measured spectral reference.
+
+On Mesa llvmpipe (LLVM 19.1.7, OpenGL ES 3.2, Mesa 25.0.7), the maximum shader-vs-CPU linear RGB error was 8.47e-7. Iron remained at 9.0386 vs 0.9310 Delta E76 (baseline/corrected); the other three metals reproduced the table above. Thus the actual shader arithmetic passes the numerical iron requirement, not just a Python approximation.
+
+This executes the bare Fresnel term, not Godot's integrated rendering path or physical GPU. It does not test environment, area lights, material serialization, default-off old scenes, or GPU performance. Those remain release gates.
+
 ## Where to change Godot
 
 1. **Material and shader API**: Add a new opt-in flag and actual near-grazing color on BaseMaterial3D. Preserve all existing flag numbers/serialization, include the flag in the material key, bind setters, document inspector visibility and color-space conversion. Set a new spatial fragment output and a usage define in all three shader compilers. Without that define, existing shader source/compiled branch must remain unchanged. An ordinary material or old resource must never turn it on implicitly.
