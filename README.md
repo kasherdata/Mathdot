@@ -75,16 +75,19 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotGait` | Walks for creatures with any number of legs, that recover from stumbles and lost legs |
 | `MathdotSpin` | Thrown objects that tumble and flip over as in reality |
 | `MathdotMotion` | Aiming at moving targets, the shortest drive with a turning circle, and keeping balance |
-| `MathdotRandom` | Fair mazes, caves that always connect, shuffles of huge lists, evenly spread points, true loot odds, and opponents that can't be out-guessed |
+| `MathdotRandom` | Fair mazes, caves that always connect, shuffles of huge lists, evenly spread points, true loot odds, opponents that can't be out-guessed, fair sharing of loot, bird calls or thunder in natural bursts, and cards of which any two match once |
+| `MathdotLootTable` | Draws from huge loot tables with exact odds, in the same time as from short ones |
+| `MathdotSchedule` | Regular updates for hundreds of enemies that never bunch up in one frame |
 | `MathdotSequence` | Random orders of rooms, waves or cards that always obey your rules |
 | `MathdotTiles` | Tile maps whose sides fit, that never get stuck halfway |
 | `MathdotGraphs` | Circuits, choke points, traffic that avoids jams, the smallest barricade, routes from different sides, formations without collisions, and where to put cameras |
 | `MathdotCrowdFlow` | Crowds of thousands that jam at doors and flow around walls |
 | `MathdotTerrain` | Mountains with real rivers, the important peaks and passes, small files for heights that keep cliffs sharp, and spots and stripes for skins |
 | `MathdotWind` | Wind that goes around buildings |
-| `MathdotShapes` | Hanging cables, a check for ropes that slip through each other, dice that land on a chosen number, tiles that never repeat, square tiles around a ring, and fewer tiles to draw |
+| `MathdotShapes` | Hanging cables, a check for ropes that slip through each other, dice that land on a chosen number, tiles that never repeat, square tiles around a ring, fewer tiles to draw, and smaller texture sheets |
 | `MathdotSurface` | Walking distances and directions over any mesh, such as a planet or a cave ceiling |
 | `MathdotStateCoder` | Sends where things are in about 2 bytes per character instead of 36 |
+| `MathdotStateDiff` | Finds which of thousands of objects differ between two computers, with about 18 bytes for each difference |
 | `MathdotRepair` | Extra packets that can stand in for any others that get lost |
 | `MathdotExact` | `sin`, `cos`, `exp` and others that give the same bits on every computer, and sums whose order doesn't matter |
 | `MathdotStatistics` | Waiting lines, balance tests that stop early, and few test runs that cover every pair of settings |
@@ -127,7 +130,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- The built-in tools have 51 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
+- The built-in tools have 60 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
 - Of the 79 tests added for the fixes, 56 fail without the fixes. All 79 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs, lightmaps and crossing glass run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 

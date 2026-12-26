@@ -56,6 +56,8 @@ public:
 	static Vector2 ring_to_tiles(const Vector2 &p_position, double p_inner_radius, int p_around, int p_spiral);
 	static Vector2 tiles_to_ring(const Vector2 &p_tiles, double p_inner_radius, int p_around, int p_spiral);
 
+	static Dictionary pack_rects(const PackedVector2Array &p_sizes);
+
 	static PackedVector2Array get_spectre_outline();
 	static TypedArray<Transform2D> place_spectres(const Rect2 &p_area, double p_edge);
 };

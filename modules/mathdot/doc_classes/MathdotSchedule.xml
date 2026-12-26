@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotSchedule" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Spreads jobs that must each run every few frames, so that no frame gets too many.
+	</brief_description>
+	<description>
+		Use this if many objects need regular updates of which some are more urgent, such as enemies that think every 4 frames nearby and every 60 frames far away. If each of them counts its own frames, many can end up in the same frame. Here, every job still runs in time, but the work is spread almost evenly.
+		[codeblock]
+		var schedule = MathdotSchedule.new()
+		schedule.set_gaps([4, 4, 10, 30, 60]) # Enemy 0 at least every 4 frames, and so on.
+
+		func _physics_process(_delta):
+		    for i in schedule.get_jobs(Engine.get_physics_frames()):
+		        enemies[i].think()
+		[/codeblock]
+		The jobs are split into lanes, and each lane runs at most one job per frame. If the jobs of a lane need at most 5/6 of its frames, there is always an order that works. This was conjectured in 1993 and proved by A. Kawamura.
+		[b]Note:[/b] This counts jobs, not time. A single slow job can still make a frame late.
+	</description>
+	<tutorials>
+		<link title="Kawamura: Proof of the Density Threshold Conjecture for Pinwheel Scheduling">https://arxiv.org/abs/2606.27104</link>
+	</tutorials>
+	<methods>
+		<method name="get_job_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of jobs.
+			</description>
+		</method>
+		<method name="get_jobs" qualifiers="const">
+			<return type="PackedInt32Array" />
+			<param index="0" name="frame" type="int" />
+			<description>
+				Returns the numbers of the jobs to run in [param frame], counted from [code]0[/code]. The frames can be asked for in any order, and the same frame always gives the same jobs, so that every computer in a network game agrees.
+			</description>
+		</method>
+		<method name="get_lane_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of lanes. No frame gets more jobs than this.
+			</description>
+		</method>
+		<method name="set_gaps">
+			<return type="void" />
+			<param index="0" name="gaps" type="PackedInt64Array" />
+			<description>
+				Sets how often each job has to run. Job [code]i[/code] runs at least once in any [code]gaps[i][/code] frames in a row, and often a little earlier. A gap can be from [code]1[/code] to [code]16777216[/code] frames.
+				This makes a new plan, which takes about 30 ms for 5,000 jobs. Don't call it every frame. A job can wait for longer than its gap once, when an old plan is replaced.
+			</description>
+		</method>
+	</methods>
+</class>

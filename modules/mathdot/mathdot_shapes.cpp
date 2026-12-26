@@ -481,7 +481,132 @@ TypedArray<Transform2D> MathdotShapes::place_spectres(const Rect2 &p_area, doubl
 	return tiles;
 }
 
+// Puts each rectangle where it leaves the least room on its tighter side. Keeps all the largest free areas, which may overlap.
+static bool pack_into(const Vector2i &p_sheet, const PackedVector2Array &p_sizes, const LocalVector<int> &p_order, PackedVector2Array &r_points) {
+	LocalVector<Rect2i> open;
+	LocalVector<Rect2i> pieces;
+	open.push_back(Rect2i(Vector2i(), p_sheet));
+	Vector2 *w = r_points.ptrw();
+	for (const int index : p_order) {
+		const Vector2i size = p_sizes[index];
+		Vector2i best(INT32_MAX, INT32_MAX);
+		Rect2i place;
+		for (const Rect2i &area : open) {
+			const Vector2i rest = area.size - size;
+			if (rest.x < 0 || rest.y < 0) {
+				continue;
+			}
+			const Vector2i score(MIN(rest.x, rest.y), MAX(rest.x, rest.y));
+			if (score < best) {
+				best = score;
+				place = Rect2i(area.position, size);
+			}
+		}
+		if (best.x == INT32_MAX) {
+			return false;
+		}
+		w[index] = place.position;
+		const Vector2i end = place.get_end();
+		pieces.clear();
+		for (uint32_t i = 0; i < open.size();) {
+			const Rect2i area = open[i];
+			if (!area.intersects(place)) {
+				i++;
+				continue;
+			}
+			const Vector2i area_end = area.get_end();
+			if (place.position.x > area.position.x) {
+				pieces.push_back(Rect2i(area.position, Vector2i(place.position.x - area.position.x, area.size.y)));
+			}
+			if (end.x < area_end.x) {
+				pieces.push_back(Rect2i(end.x, area.position.y, area_end.x - end.x, area.size.y));
+			}
+			if (place.position.y > area.position.y) {
+				pieces.push_back(Rect2i(area.position, Vector2i(area.size.x, place.position.y - area.position.y)));
+			}
+			if (end.y < area_end.y) {
+				pieces.push_back(Rect2i(area.position.x, end.y, area.size.x, area_end.y - end.y));
+			}
+			open.remove_at_unordered(i);
+		}
+		// Only keep pieces that aren't inside another free area. The older ones can't be inside a piece.
+		const uint32_t old_count = open.size();
+		for (uint32_t i = 0; i < pieces.size(); i++) {
+			bool inside = false;
+			for (uint32_t j = 0; j < old_count && !inside; j++) {
+				inside = open[j].encloses(pieces[i]);
+			}
+			for (uint32_t j = 0; j < pieces.size() && !inside; j++) {
+				inside = j != i && pieces[j].encloses(pieces[i]) && (pieces[i] != pieces[j] || j < i);
+			}
+			if (!inside) {
+				open.push_back(pieces[i]);
+			}
+		}
+	}
+	return true;
+}
+
+Dictionary MathdotShapes::pack_rects(const PackedVector2Array &p_sizes) {
+	static constexpr int MAX_SIDE = 16384;
+	Dictionary result;
+	Vector2i largest(1, 1);
+	int64_t area = 0;
+	for (const Vector2 &size : p_sizes) {
+		ERR_FAIL_COND_V_MSG(!(size.x >= 1 && size.y >= 1 && size.x <= MAX_SIDE && size.y <= MAX_SIDE) || size != size.floor(), result, vformat("The sizes must be whole numbers from 1 to %d.", MAX_SIDE));
+		largest = largest.max(Vector2i(size));
+		area += (int64_t)size.x * (int64_t)size.y;
+	}
+	LocalVector<int> orders[3];
+	for (int i = 0; i < 3; i++) {
+		LocalVector<Vector3i> keys;
+		for (int j = 0; j < p_sizes.size(); j++) {
+			const Vector2i size = p_sizes[j];
+			const int shorter = MIN(size.x, size.y);
+			const int longer = MAX(size.x, size.y);
+			keys.push_back(i == 0 ? Vector3i(-longer, -shorter, j) : (i == 1 ? Vector3i(-size.x * size.y, -longer, j) : Vector3i(-shorter, -longer, j)));
+		}
+		keys.sort();
+		for (const Vector3i &key : keys) {
+			orders[i].push_back(key.z);
+		}
+	}
+	// Try all sheets whose sides are powers of 2: the smallest first, and the squarest of those with the same area.
+	struct Sheet {
+		Vector2i size;
+		bool operator<(const Sheet &p_other) const {
+			const int64_t a = (int64_t)size.x * size.y;
+			const int64_t b = (int64_t)p_other.size.x * p_other.size.y;
+			const int side_a = MAX(size.x, size.y);
+			const int side_b = MAX(p_other.size.x, p_other.size.y);
+			return a != b ? a < b : (side_a != side_b ? side_a < side_b : size.x > p_other.size.x);
+		}
+	};
+	LocalVector<Sheet> sheets;
+	for (int x = 1; x <= MAX_SIDE; x *= 2) {
+		for (int y = 1; y <= MAX_SIDE; y *= 2) {
+			if (x >= largest.x && y >= largest.y && (int64_t)x * y >= area) {
+				sheets.push_back({ Vector2i(x, y) });
+			}
+		}
+	}
+	sheets.sort();
+	PackedVector2Array points;
+	points.resize(p_sizes.size());
+	for (const Sheet &sheet : sheets) {
+		for (const LocalVector<int> &order : orders) {
+			if (pack_into(sheet.size, p_sizes, order, points)) {
+				result["points"] = points;
+				result["size"] = sheet.size;
+				return result;
+			}
+		}
+	}
+	ERR_FAIL_V_MSG(result, vformat("The rectangles don't fit into %d by %d pixels.", MAX_SIDE, MAX_SIDE));
+}
+
 void MathdotShapes::_bind_methods() {
+	ClassDB::bind_static_method("MathdotShapes", D_METHOD("pack_rects", "sizes"), &MathdotShapes::pack_rects);
 	ClassDB::bind_static_method("MathdotShapes", D_METHOD("hanging_cable", "from", "to", "length", "point_count", "down"), &MathdotShapes::hanging_cable, DEFVAL(Vector3(0, -1, 0)));
 	ClassDB::bind_static_method("MathdotShapes", D_METHOD("count_links", "loop_a", "loop_b"), &MathdotShapes::count_links);
 	ClassDB::bind_static_method("MathdotShapes", D_METHOD("find_die_face", "faces", "basis", "up"), &MathdotShapes::find_die_face, DEFVAL(Vector3(0, 1, 0)));

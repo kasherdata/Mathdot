@@ -393,6 +393,180 @@ PackedFloat64Array MathdotRandom::best_rolls(int64_t p_count, int p_keep, uint64
 	return rolls;
 }
 
+PackedFloat64Array MathdotRandom::burst_times(double p_rate, double p_echo, double p_echo_time, double p_duration, uint64_t p_seed) {
+	static constexpr double MAX_EVENTS = 1 << 24;
+	PackedFloat64Array times;
+	ERR_FAIL_COND_V_MSG(!(p_rate > 0.0) || !(p_echo_time > 0.0) || !(p_duration >= 0.0), times, "The rate and the echo time must be above 0, and the duration can't be negative.");
+	ERR_FAIL_COND_V_MSG(!(p_echo >= 0.0 && p_echo <= 0.99), times, "The echo must be from 0 to 0.99, or the events would never stop.");
+	// Start early, so that the first moments also have echoes of events before them.
+	const double early = 20.0 * p_echo_time / (1.0 - p_echo);
+	ERR_FAIL_COND_V_MSG(!(p_rate * (p_duration + early) < MAX_EVENTS), times, "This would be too many events.");
+	RandomPCG random(p_seed);
+	LocalVector<double> open;
+	double time = -early;
+	while (true) {
+		time -= std::log(above_zero(random)) / (p_rate * (1.0 - p_echo));
+		if (time >= p_duration) {
+			break;
+		}
+		// This event, its echoes, their echoes, and so on.
+		open.push_back(time);
+		while (!open.is_empty()) {
+			const double event = open[open.size() - 1];
+			open.resize(open.size() - 1);
+			if (event >= 0.0) {
+				times.push_back(event);
+			}
+			// The number of echoes has a Poisson distribution: count how many random waits fit into p_echo.
+			double waited = -std::log(above_zero(random));
+			while (waited < p_echo) {
+				const double echo = event - std::log(above_zero(random)) * p_echo_time;
+				if (echo < p_duration) {
+					open.push_back(echo);
+				}
+				waited -= std::log(above_zero(random));
+			}
+		}
+	}
+	times.sort();
+	return times;
+}
+
+PackedInt32Array MathdotRandom::matching_cards(int p_symbols_per_card) {
+	PackedInt32Array cards;
+	const int prime = p_symbols_per_card - 1;
+	bool valid = prime >= 2 && prime <= 101;
+	for (int i = 2; i * i <= prime; i++) {
+		valid = valid && prime % i != 0;
+	}
+	ERR_FAIL_COND_V_MSG(!valid, cards, "The number of symbols per card must be one more than a prime number up to 101, such as 3, 4, 6, 8, 12 or 14.");
+	// The cards are the lines of a finite plane, and the symbols are its points. Any two lines meet in exactly one point.
+	// Points (x, y) have the number x * prime + y. The others are where lines with the same slope meet.
+	const int far_away = prime * prime;
+	for (int slope = 0; slope < prime; slope++) {
+		for (int start = 0; start < prime; start++) {
+			for (int x = 0; x < prime; x++) {
+				cards.push_back(x * prime + (slope * x + start) % prime);
+			}
+			cards.push_back(far_away + slope);
+		}
+	}
+	for (int x = 0; x < prime; x++) {
+		for (int y = 0; y < prime; y++) {
+			cards.push_back(x * prime + y);
+		}
+		cards.push_back(far_away + prime);
+	}
+	for (int i = 0; i <= prime; i++) {
+		cards.push_back(far_away + i);
+	}
+	return cards;
+}
+
+PackedInt32Array MathdotRandom::share_items(const PackedFloat64Array &p_wishes, int p_players) {
+	PackedInt32Array owners;
+	ERR_FAIL_COND_V(p_players < 1, owners);
+	ERR_FAIL_COND_V_MSG(p_wishes.size() % p_players != 0, owners, "There must be one wish for each player and item.");
+	const int items = p_wishes.size() / p_players;
+	ERR_FAIL_COND_V_MSG(items > 4096, owners, "There can be at most 4096 items.");
+	LocalVector<double> wishes; // Each player's add up to 1.
+	for (int i = 0; i < p_players; i++) {
+		double sum = 0.0;
+		for (int j = 0; j < items; j++) {
+			const double wish = p_wishes[i * items + j];
+			ERR_FAIL_COND_V_MSG(!(wish >= 0.0) || !Math::is_finite(wish), owners, "Wishes can't be negative.");
+			sum += wish;
+		}
+		for (int j = 0; j < items; j++) {
+			wishes.push_back(sum > 0.0 ? p_wishes[i * items + j] / sum : 0.0);
+		}
+	}
+
+	// Take turns.
+	owners.resize(items);
+	owners.fill(-1);
+	int *w = owners.ptrw();
+	for (int i = 0; i < items; i++) {
+		const int player = i % p_players;
+		int best = -1;
+		for (int j = 0; j < items; j++) {
+			if (w[j] < 0 && (best < 0 || wishes[player * items + j] > wishes[player * items + best])) {
+				best = j;
+			}
+		}
+		w[best] = player;
+	}
+	const PackedInt32Array turns = owners;
+
+	// Move or swap items while the product of what the piles are worth to their owners goes up.
+	LocalVector<double> worth;
+	worth.resize(p_players);
+	for (double &value : worth) {
+		value = 0.0;
+	}
+	for (int j = 0; j < items; j++) {
+		worth[w[j]] += wishes[w[j] * items + j];
+	}
+	auto improves = [&](int p_a, double p_change_a, int p_b, double p_change_b) {
+		const double before = worth[p_a] * worth[p_b];
+		const double after = (worth[p_a] + p_change_a) * (worth[p_b] + p_change_b);
+		return after > before * (1.0 + 1e-9) + 1e-15;
+	};
+	bool changed = true;
+	for (int round = 0; round < 1000 && changed; round++) {
+		changed = false;
+		for (int j = 0; j < items; j++) {
+			for (int i = 0; i < p_players; i++) {
+				const int owner = w[j];
+				const double loss = -wishes[owner * items + j];
+				const double gain = wishes[i * items + j];
+				if (i != owner && improves(owner, loss, i, gain)) {
+					worth[owner] += loss;
+					worth[i] += gain;
+					w[j] = i;
+					changed = true;
+				}
+			}
+			for (int k = j + 1; k < items; k++) {
+				const int a = w[j];
+				const int b = w[k];
+				if (a == b) {
+					continue;
+				}
+				const double change_a = wishes[a * items + k] - wishes[a * items + j];
+				const double change_b = wishes[b * items + j] - wishes[b * items + k];
+				if (improves(a, change_a, b, change_b)) {
+					worth[a] += change_a;
+					worth[b] += change_b;
+					w[j] = b;
+					w[k] = a;
+					changed = true;
+				}
+			}
+		}
+	}
+
+	// Nobody may prefer another pile once its best item is taken away. Taking turns always keeps this promise.
+	LocalVector<double> sums;
+	LocalVector<double> best;
+	for (int i = 0; i < p_players; i++) {
+		sums.clear();
+		best.clear();
+		sums.resize_initialized(p_players);
+		best.resize_initialized(p_players);
+		for (int j = 0; j < items; j++) {
+			sums[w[j]] += wishes[i * items + j];
+			best[w[j]] = MAX(best[w[j]], wishes[i * items + j]);
+		}
+		for (int j = 0; j < p_players; j++) {
+			if (j != i && sums[j] - best[j] > sums[i] + 1e-9) {
+				return turns;
+			}
+		}
+	}
+	return owners;
+}
+
 PackedFloat64Array MathdotRandom::contest_mix(const PackedFloat64Array &p_payoffs, int p_moves, int p_rounds) {
 	PackedFloat64Array mix;
 	ERR_FAIL_COND_V(p_moves < 1 || p_rounds < 1, mix);
@@ -476,6 +650,9 @@ void MathdotRandom::_bind_methods() {
 	ClassDB::bind_static_method("MathdotRandom", D_METHOD("pity_chance", "rate", "guarantee"), &MathdotRandom::pity_chance);
 	ClassDB::bind_static_method("MathdotRandom", D_METHOD("rising_step", "rate"), &MathdotRandom::rising_step);
 	ClassDB::bind_static_method("MathdotRandom", D_METHOD("best_rolls", "count", "keep", "seed"), &MathdotRandom::best_rolls, DEFVAL(0));
+	ClassDB::bind_static_method("MathdotRandom", D_METHOD("burst_times", "rate", "echo", "echo_time", "duration", "seed"), &MathdotRandom::burst_times, DEFVAL(0));
+	ClassDB::bind_static_method("MathdotRandom", D_METHOD("matching_cards", "symbols_per_card"), &MathdotRandom::matching_cards);
+	ClassDB::bind_static_method("MathdotRandom", D_METHOD("share_items", "wishes", "players"), &MathdotRandom::share_items);
 	ClassDB::bind_static_method("MathdotRandom", D_METHOD("contest_mix", "payoffs", "moves", "rounds"), &MathdotRandom::contest_mix, DEFVAL(1000));
 
 	BIND_ENUM_CONSTANT(MAZE_RIGHT);

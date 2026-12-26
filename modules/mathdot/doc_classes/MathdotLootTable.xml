@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotLootTable" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Draws from a list with exact odds, as fast for 10,000 items as for ten.
+	</brief_description>
+	<description>
+		[method RandomNumberGenerator.rand_weighted] goes through the whole list for every draw. This prepares the list once instead. It is meant for long lists that are drawn from many times. For short lists, or if the weights keep changing, use [method RandomNumberGenerator.rand_weighted].
+		[codeblock]
+		var loot = MathdotLootTable.new()
+		loot.set_weights([70, 25, 5]) # Common, rare and epic.
+		loot.seed = randi()
+		print(loot.draw())
+		[/codeblock]
+		The weights are whole numbers, and the odds are exactly right: nothing is rounded.
+	</description>
+	<tutorials>
+		<link title="Saad and others: The Fast Loaded Dice Roller">https://arxiv.org/abs/2003.03830</link>
+	</tutorials>
+	<methods>
+		<method name="draw">
+			<return type="int" />
+			<description>
+				Returns the number of a random item.
+			</description>
+		</method>
+		<method name="draw_many">
+			<return type="PackedInt32Array" />
+			<param index="0" name="count" type="int" />
+			<description>
+				Returns the numbers of [param count] random items. This gives the same items as calling [method draw] as often, but is faster.
+			</description>
+		</method>
+		<method name="get_item_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the number of items.
+			</description>
+		</method>
+		<method name="set_weights">
+			<return type="void" />
+			<param index="0" name="weights" type="PackedInt64Array" />
+			<description>
+				Sets how likely each item is, compared with the others. An item with weight [code]0[/code] never comes. The weights can add up to at most [code]4611686018427387904[/code].
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="seed" type="int" setter="set_seed" getter="get_seed" default="-6398989897141750821">
+			The same seed gives the same draws. Setting it starts from the beginning.
+		</member>
+	</members>
+</class>

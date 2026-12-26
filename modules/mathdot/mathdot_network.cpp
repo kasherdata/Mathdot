@@ -32,6 +32,8 @@
 #include "mathdot_network.h"
 
 #include "core/object/class_db.h"
+#include "core/templates/hash_set.h"
+#include "core/templates/sort_array.h"
 
 // An arithmetic coder for yes-or-no questions. Each answer costs as many bits as it is surprising.
 struct BitCoder {
@@ -559,4 +561,176 @@ TypedArray<PackedByteArray> MathdotRepair::restore(const Array &p_packets, const
 void MathdotRepair::_bind_methods() {
 	ClassDB::bind_static_method("MathdotRepair", D_METHOD("make_repairs", "packets", "count"), &MathdotRepair::make_repairs);
 	ClassDB::bind_static_method("MathdotRepair", D_METHOD("restore", "packets", "repairs"), &MathdotRepair::restore);
+}
+
+// MathdotStateDiff
+
+static uint64_t mix(uint64_t p_value) {
+	// SplitMix64.
+	p_value += 0x9e3779b97f4a7c15ull;
+	p_value = (p_value ^ (p_value >> 30)) * 0xbf58476d1ce4e5b9ull;
+	p_value = (p_value ^ (p_value >> 27)) * 0x94d049bb133111ebull;
+	return p_value ^ (p_value >> 31);
+}
+
+static constexpr int64_t MAX_DIFF_CELLS = 1 << 22;
+
+// An item is part of cell i with a chance of 2 / (i + 2), and always part of the first one.
+// So the chance that it skips all cells after i up to j is (i + 1)(i + 2) / ((j + 1)(j + 2)), which can be solved for j.
+void MathdotStateDiff::Walker::advance() {
+	random = mix(random);
+	const double chance = (double)((random >> 11) + 1) / (double)(1ull << 53);
+	const double i = cell;
+	const double next = Math::ceil(Math::sqrt(0.25 + (i + 1.0) * (i + 2.0) / chance) - 1.5);
+	cell = MAX(cell + 1, (int64_t)MIN(next, 1e15));
+}
+
+MathdotStateDiff::Walker MathdotStateDiff::_start(uint64_t p_item) const {
+	Walker walker;
+	walker.item = p_item;
+	walker.random = mix(mix(p_item ^ (uint64_t)key) + (uint64_t)key);
+	walker.check = walker.random >> 32;
+	return walker;
+}
+
+void MathdotStateDiff::_collect(LocalVector<Walker> &r_walkers, int64_t p_cell, Cell &r_cell) {
+	SortArray<Walker> sorter;
+	while (!r_walkers.is_empty() && r_walkers[0].cell == p_cell) {
+		Walker walker = r_walkers[0];
+		r_cell.add(walker.item, walker.check, walker.count);
+		walker.advance();
+		sorter.adjust_heap(0, 0, r_walkers.size(), walker, r_walkers.ptr());
+	}
+}
+
+bool MathdotStateDiff::_is_single(const Cell &p_cell) const {
+	return (p_cell.count == 1 || p_cell.count == -1) && _start(p_cell.items).check == p_cell.checks;
+}
+
+void MathdotStateDiff::_make_cells(int64_t p_count) {
+	while ((int64_t)own_cells.size() < p_count) {
+		Cell cell;
+		_collect(own, own_cells.size(), cell);
+		own_cells.push_back(cell);
+	}
+}
+
+int64_t MathdotStateDiff::make_item(int64_t p_id, const PackedByteArray &p_state) {
+	ERR_FAIL_COND_V_MSG(p_id < 0 || p_id > UINT32_MAX, 0, "The id must be from 0 to 4294967295.");
+	uint64_t hash = p_state.size();
+	for (const uint8_t byte : p_state) {
+		hash = (hash ^ byte) * 0x100000001b3ull;
+	}
+	return (int64_t)(((uint64_t)p_id << 32) | (mix(hash) >> 32));
+}
+
+void MathdotStateDiff::set_items(const PackedInt64Array &p_items, int64_t p_key) {
+	key = p_key;
+	own.clear();
+	own_cells.clear();
+	found.clear();
+	differences.clear();
+	missing.clear();
+	extra.clear();
+	HashSet<int64_t> known;
+	for (const int64_t item : p_items) {
+		if (known.has(item)) {
+			own.clear();
+			ERR_FAIL_MSG("Every item can only be in the list once.");
+		}
+		known.insert(item);
+		own.push_back(_start(item)); // All start at the first cell, so this is a heap already.
+	}
+}
+
+PackedByteArray MathdotStateDiff::get_cells(int64_t p_from, int64_t p_count) {
+	PackedByteArray bytes;
+	ERR_FAIL_COND_V(p_from < 0 || p_count < 0 || p_from > MAX_DIFF_CELLS || p_count > MAX_DIFF_CELLS - p_from, bytes);
+	_make_cells(p_from + p_count);
+	for (int64_t i = p_from; i < p_from + p_count; i++) {
+		const Cell &cell = own_cells[i];
+		for (int j = 0; j < 8; j++) {
+			bytes.push_back(cell.items >> (8 * j));
+		}
+		for (int j = 0; j < 4; j++) {
+			bytes.push_back(cell.checks >> (8 * j));
+		}
+		uint64_t count = cell.count;
+		for (; count >= 128; count >>= 7) {
+			bytes.push_back((count & 127) | 128);
+		}
+		bytes.push_back(count);
+	}
+	return bytes;
+}
+
+bool MathdotStateDiff::is_done() const {
+	// Every item is part of the first cell, so once that is empty, nothing is left.
+	return !differences.is_empty() && differences[0].count == 0 && differences[0].items == 0 && differences[0].checks == 0;
+}
+
+bool MathdotStateDiff::read_cells(const PackedByteArray &p_cells) {
+	const uint8_t *r = p_cells.ptr();
+	const int64_t size = p_cells.size();
+	LocalVector<int64_t> open;
+	SortArray<Walker> sorter;
+	for (int64_t at = 0; at < size && !is_done();) {
+		Cell cell;
+		ERR_FAIL_COND_V_MSG(at + 13 > size || differences.size() >= MAX_DIFF_CELLS, false, "These are not valid cells.");
+		for (int j = 0; j < 8; j++) {
+			cell.items |= (uint64_t)r[at++] << (8 * j);
+		}
+		for (int j = 0; j < 4; j++) {
+			cell.checks |= (uint32_t)r[at++] << (8 * j);
+		}
+		for (int shift = 0;; shift += 7) {
+			ERR_FAIL_COND_V_MSG(at >= size || shift > 35, false, "These are not valid cells.");
+			const uint8_t byte = r[at++];
+			cell.count |= (int64_t)(byte & 127) << shift;
+			if (byte < 128) {
+				break;
+			}
+		}
+		const int64_t index = differences.size();
+		_make_cells(index + 1);
+		cell.add(own_cells[index].items, own_cells[index].checks, -own_cells[index].count);
+		_collect(found, index, cell);
+		differences.push_back(cell);
+
+		// A cell with a single item left tells which one it is. Taking that out of its other cells can leave more of them with a single one.
+		open.push_back(index);
+		while (!open.is_empty()) {
+			const Cell single = differences[open[open.size() - 1]];
+			open.resize(open.size() - 1);
+			if (!_is_single(single)) {
+				continue;
+			}
+			ERR_FAIL_COND_V_MSG(missing.size() + extra.size() > (int64_t)differences.size(), false, "These cells don't make sense. Both sides need the same key.");
+			(single.count > 0 ? missing : extra).push_back(single.items);
+			Walker walker = _start(single.items);
+			walker.count = -single.count;
+			while (walker.cell < (int64_t)differences.size()) {
+				differences[walker.cell].add(walker.item, walker.check, walker.count);
+				if (_is_single(differences[walker.cell])) {
+					open.push_back(walker.cell);
+				}
+				walker.advance();
+			}
+			found.push_back(walker);
+			sorter.push_heap(0, found.size() - 1, 0, walker, found.ptr());
+		}
+	}
+	return is_done();
+}
+
+void MathdotStateDiff::_bind_methods() {
+	ClassDB::bind_static_method("MathdotStateDiff", D_METHOD("make_item", "id", "state"), &MathdotStateDiff::make_item);
+	ClassDB::bind_static_method("MathdotStateDiff", D_METHOD("get_item_id", "item"), &MathdotStateDiff::get_item_id);
+	ClassDB::bind_method(D_METHOD("set_items", "items", "key"), &MathdotStateDiff::set_items, DEFVAL(0));
+	ClassDB::bind_method(D_METHOD("get_cells", "from", "count"), &MathdotStateDiff::get_cells);
+	ClassDB::bind_method(D_METHOD("read_cells", "cells"), &MathdotStateDiff::read_cells);
+	ClassDB::bind_method(D_METHOD("get_read_count"), &MathdotStateDiff::get_read_count);
+	ClassDB::bind_method(D_METHOD("is_done"), &MathdotStateDiff::is_done);
+	ClassDB::bind_method(D_METHOD("get_missing"), &MathdotStateDiff::get_missing);
+	ClassDB::bind_method(D_METHOD("get_extra"), &MathdotStateDiff::get_extra);
 }

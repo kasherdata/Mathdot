@@ -36,6 +36,7 @@
 #include "mathdot_media.h"
 #include "mathdot_motion.h"
 #include "mathdot_network.h"
+#include "mathdot_planning.h"
 #include "mathdot_random.h"
 #include "mathdot_shapes.h"
 #include "mathdot_statistics.h"
@@ -70,6 +71,9 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(MathdotSkill);
 	GDREGISTER_ABSTRACT_CLASS(MathdotSound);
 	GDREGISTER_ABSTRACT_CLASS(MathdotTexture);
+	GDREGISTER_CLASS(MathdotSchedule);
+	GDREGISTER_CLASS(MathdotLootTable);
+	GDREGISTER_CLASS(MathdotStateDiff);
 }
 
 void uninitialize_mathdot_module(ModuleInitializationLevel p_level) {

@@ -46,6 +46,13 @@
 				If the length is too short to reach, the cable is a straight line. The cable doesn't rest on objects.
 			</description>
 		</method>
+		<method name="pack_rects" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="sizes" type="PackedVector2Array" />
+			<description>
+				Finds places for rectangles in a texture that is as small as possible, with sides that are powers of 2. Returns a dictionary with [code]points[/code], the corner of each rectangle, and [code]size[/code]. This often needs a smaller texture than [method Geometry2D.make_atlas], but takes longer. The rectangles aren't turned. Their sizes must be whole numbers.
+			</description>
+		</method>
 		<method name="place_spectres" qualifiers="static">
 			<return type="Transform2D[]" />
 			<param index="0" name="area" type="Rect2" />

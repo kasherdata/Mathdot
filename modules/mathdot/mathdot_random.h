@@ -67,6 +67,10 @@ public:
 	static double rising_step(double p_rate);
 	static PackedFloat64Array best_rolls(int64_t p_count, int p_keep, uint64_t p_seed);
 
+	static PackedFloat64Array burst_times(double p_rate, double p_echo, double p_echo_time, double p_duration, uint64_t p_seed);
+	static PackedInt32Array matching_cards(int p_symbols_per_card);
+	static PackedInt32Array share_items(const PackedFloat64Array &p_wishes, int p_players);
+
 	static PackedFloat64Array contest_mix(const PackedFloat64Array &p_payoffs, int p_moves, int p_rounds);
 };
 

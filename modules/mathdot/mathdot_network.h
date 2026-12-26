@@ -71,6 +71,63 @@ public:
 	PackedFloat64Array get_state(int64_t p_tick) const;
 };
 
+// Finds out what differs between two long lists on two computers, by only sending about as much as there are differences.
+class MathdotStateDiff : public RefCounted {
+	GDCLASS(MathdotStateDiff, RefCounted);
+
+	// The sum of many items, in which equal items of both sides cancel out.
+	struct Cell {
+		uint64_t items = 0;
+		uint32_t checks = 0;
+		int64_t count = 0;
+
+		void add(uint64_t p_item, uint32_t p_check, int64_t p_count) {
+			items ^= p_item;
+			checks ^= p_check;
+			count += p_count;
+		}
+	};
+	// An item, and the next cell that it is part of.
+	struct Walker {
+		uint64_t item = 0;
+		uint64_t random = 0;
+		uint32_t check = 0;
+		int64_t count = 1;
+		int64_t cell = 0;
+
+		void advance();
+		bool operator<(const Walker &p_other) const { return cell > p_other.cell; } // The nearest cell comes first in a heap.
+	};
+
+	int64_t key = 0;
+	LocalVector<Walker> own;
+	LocalVector<Cell> own_cells;
+	LocalVector<Walker> found;
+	LocalVector<Cell> differences;
+	PackedInt64Array missing;
+	PackedInt64Array extra;
+
+	Walker _start(uint64_t p_item) const;
+	static void _collect(LocalVector<Walker> &r_walkers, int64_t p_cell, Cell &r_cell);
+	bool _is_single(const Cell &p_cell) const;
+	void _make_cells(int64_t p_count);
+
+protected:
+	static void _bind_methods();
+
+public:
+	static int64_t make_item(int64_t p_id, const PackedByteArray &p_state);
+	static int64_t get_item_id(int64_t p_item) { return (uint64_t)p_item >> 32; }
+
+	void set_items(const PackedInt64Array &p_items, int64_t p_key);
+	PackedByteArray get_cells(int64_t p_from, int64_t p_count);
+	bool read_cells(const PackedByteArray &p_cells);
+	int64_t get_read_count() const { return differences.size(); }
+	bool is_done() const;
+	PackedInt64Array get_missing() const { return missing; }
+	PackedInt64Array get_extra() const { return extra; }
+};
+
 // Extra packets that can stand in for any others that get lost.
 class MathdotRepair : public RefCounted {
 	GDCLASS(MathdotRepair, RefCounted);

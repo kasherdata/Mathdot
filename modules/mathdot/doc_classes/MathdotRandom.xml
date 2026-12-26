@@ -20,6 +20,18 @@
 				[b]Note:[/b] All rolls must have the same odds. With more than about a billion rolls, the best ones are too close to 1 to tell them apart.
 			</description>
 		</method>
+		<method name="burst_times" qualifiers="static">
+			<return type="PackedFloat64Array" />
+			<param index="0" name="rate" type="float" />
+			<param index="1" name="echo" type="float" />
+			<param index="2" name="echo_time" type="float" />
+			<param index="3" name="duration" type="float" />
+			<param index="4" name="seed" type="int" default="0" />
+			<description>
+				Returns random moments from [code]0[/code] to [param duration], in order, for events that come in bursts, such as bird calls, thunder or distant gunfire. On average there are [param rate] events per second.
+				[param echo] says how many further events each event causes on average, from [code]0.0[/code] (no bursts) to [code]0.99[/code], and [param echo_time] after how many seconds on average. With an echo of [code]0.8[/code], there are busy clusters with long silences between them.
+			</description>
+		</method>
 		<method name="cave" qualifiers="static">
 			<return type="PackedByteArray" />
 			<param index="0" name="size" type="Vector2i" />
@@ -62,6 +74,15 @@
 				Like [method even_point_2d], for a cube.
 			</description>
 		</method>
+		<method name="matching_cards" qualifiers="static">
+			<return type="PackedInt32Array" />
+			<param index="0" name="symbols_per_card" type="int" />
+			<description>
+				Returns cards of which any two share exactly one symbol, for a matching game, or for teams that meet each other exactly once. The symbols are numbers, and the cards come one after another. With 8 symbols per card, there are 57 cards and 57 symbols.
+				[param symbols_per_card] must be one more than a prime number, such as 3, 4, 6, 8, 12 or 14.
+				[b]Note:[/b] The symbols of a card are in a regular order. Shuffle them before showing them.
+			</description>
+		</method>
 		<method name="maze" qualifiers="static">
 			<return type="PackedByteArray" />
 			<param index="0" name="size" type="Vector2i" />
@@ -92,6 +113,20 @@
 			<param index="0" name="rate" type="float" />
 			<description>
 				Returns how much the chance should rise after each miss for this average [param rate]. The chance of the first roll is one step, that of the second two steps, and so on. After a success, start again. This feels fairer than ordinary dice, because long streaks are rare.
+			</description>
+		</method>
+		<method name="share_items" qualifiers="static">
+			<return type="PackedInt32Array" />
+			<param index="0" name="wishes" type="PackedFloat64Array" />
+			<param index="1" name="players" type="int" />
+			<description>
+				Shares out items fairly and returns the player who gets each of them. [param wishes] says how much each player wants each item, player by player. Only the proportions matter, so nobody gets more by asking for more of everything.
+				Nobody will prefer another player's pile once its best item is taken away. In most cases, nobody prefers another pile at all.
+				[codeblock]
+				# Two players and three items. The first player mostly wants the sword.
+				print(MathdotRandom.share_items([8, 1, 1, 4, 3, 3], 2)) # [0, 1, 1]
+				[/codeblock]
+				[b]Note:[/b] Players can get more by lying about their wishes.
 			</description>
 		</method>
 		<method name="shuffle_at" qualifiers="static">
