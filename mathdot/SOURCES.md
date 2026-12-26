@@ -65,3 +65,10 @@ Only 3D rotation tracks use it. Rotations stored in ordinary property tracks, an
 - B. Mirtich. *Fast and Accurate Computation of Polyhedral Mass Properties.* Journal of Graphics Tools 1(2), 31–50, 1996. [doi:10.1080/10867651.1996.10487458](https://doi.org/10.1080/10867651.1996.10487458). Finding the mass, center and inertia of a shape from its boundary, in 3D. This fork uses the same idea in 2D (Green's theorem).
 
 Only Godot's own 2D physics has this option. In 3D, Jolt Physics is already exact, and the older Godot Physics is unchanged.
+
+## 13. Springs that keep swinging
+
+- E. Catto. *Soft Constraints.* Game Developers Conference, 2011. [Slides](https://box2d.org/files/ErinCatto_SoftConstraints_GDC2011.pdf). How Jolt Physics turns a spring into a soft constraint. That method is always stable, but it adds damping of its own.
+- E. Hairer, C. Lubich, G. Wanner. *Geometric numerical integration illustrated by the Störmer–Verlet method.* Acta Numerica 12, 399–450, 2003. [doi:10.1017/S0962492902000144](https://doi.org/10.1017/S0962492902000144). Why the symplectic Euler method, which this fork uses for soft springs, doesn't lose energy over time.
+
+The gradual change back to Jolt's method for stiff springs is this fork's own choice, and doesn't come from a paper. Only generic 6DOF joints in Jolt Physics have this option. The older Godot Physics doesn't have springs in its joints.

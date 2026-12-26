@@ -82,6 +82,10 @@ public:
 	/// Note that if you set this to 0, you will not get an infinite oscillation. Because we integrate physics using an explicit Euler scheme, there is always energy loss.
 	/// This is done to keep the simulation from exploding, because with a damping of 0 and even the slightest rounding error, the oscillation could become bigger and bigger until the simulation explodes.
 	float						mDamping = 0.0f;
+
+	/// If true, soft springs don't get the extra damping that comes with implicit integration, so a spring without damping keeps swinging.
+	/// Springs that are too stiff for the time step gradually get it back, because they need it to be stable.
+	bool						mKeepEnergy = false;
 };
 
 JPH_NAMESPACE_END

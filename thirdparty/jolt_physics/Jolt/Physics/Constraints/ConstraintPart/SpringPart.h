@@ -125,10 +125,51 @@ public:
 		CalculateSpringPropertiesWithStiffnessAndDamping(inDeltaTime, inInvEffectiveMass, inBias, inC, inStiffness / inInvEffectiveMass, inDamping / inInvEffectiveMass, outEffectiveMass);
 	}
 
+	/// Same as CalculateSpringPropertiesWithStiffnessAndDamping, but without the damping that implicit integration adds to soft springs.
+	///
+	/// In the implicit scheme, softness = 1 / (dt * (c + dt * k)), which has the same effect as a damping of c + dt * k. Leaving out
+	/// dt * k takes the spring force at the start of the time step instead, which is the symplectic Euler scheme. Its energy oscillates
+	/// slightly, but doesn't drift. The bias term keeps its form, so the spring comes to rest at the same position.
+	///
+	/// See: Hairer, Lubich, Wanner - Geometric numerical integration illustrated by the Stormer-Verlet method - Acta Numerica 2003.
+	JPH_INLINE void				CalculateSpringPropertiesKeepingEnergy(float inDeltaTime, float inInvEffectiveMass, float inBias, float inC, float inStiffness, float inDamping, float &outEffectiveMass)
+	{
+		// The scheme is stable for a single spring as long as (omega * dt)^2 < 4, but the limit is lower when several springs act on one body.
+		// So go back to the implicit scheme between omega * dt = 1/2 and omega * dt = 1.
+		const float omega_dt_sq = Square(inDeltaTime) * inStiffness * inInvEffectiveMass;
+		const float fraction = Clamp((omega_dt_sq - 0.25f) / 0.75f, 0.0f, 1.0f);
+
+		// Without any damping the softness would be infinite. This minimum takes a millionth of the velocity per time step.
+		const float inv_softness = max(inDeltaTime * (inDamping + fraction * inDeltaTime * inStiffness), 1.0e-6f / inInvEffectiveMass);
+
+		mSoftness = 1.0f / inv_softness;
+		mBias = inBias + inDeltaTime * inStiffness * mSoftness * inC;
+		outEffectiveMass = 1.0f / (inInvEffectiveMass + mSoftness);
+	}
+
 	/// Calculate spring properties based on SpringSettings object.
 	/// Assumes the spring has either stiffness or damping.
 	JPH_INLINE void				CalculateSpringPropertiesWithSettings(float inDeltaTime, float inInvEffectiveMass, float inBias, float inC, const SpringSettings &inSpringSettings, float &outEffectiveMass)
 	{
+		if (inSpringSettings.mKeepEnergy && inSpringSettings.HasStiffness())
+		{
+			float k = inSpringSettings.mStiffness;
+			float c = inSpringSettings.mDamping;
+			if (inSpringSettings.mMode == ESpringMode::FrequencyAndDamping)
+			{
+				const float omega = 2.0f * JPH_PI * inSpringSettings.mFrequency;
+				k = Square(omega) / inInvEffectiveMass;
+				c = 2.0f * inSpringSettings.mDamping * omega / inInvEffectiveMass;
+			}
+			else if (inSpringSettings.mMode == ESpringMode::MassNormalizedStiffnessAndDamping)
+			{
+				k /= inInvEffectiveMass;
+				c /= inInvEffectiveMass;
+			}
+			CalculateSpringPropertiesKeepingEnergy(inDeltaTime, inInvEffectiveMass, inBias, inC, k, c, outEffectiveMass);
+			return;
+		}
+
 		switch (inSpringSettings.mMode)
 		{
 		case ESpringMode::FrequencyAndDamping:

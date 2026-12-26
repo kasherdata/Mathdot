@@ -30,6 +30,7 @@
 
 #include "jolt_generic_6dof_joint_3d.h"
 
+#include "../jolt_project_settings.h"
 #include "../misc/jolt_type_conversions.h"
 #include "../objects/jolt_body_3d.h"
 #include "../spaces/jolt_space_3d.h"
@@ -97,6 +98,7 @@ void JoltGeneric6DOFJoint3D::_update_limit_spring_parameters(int p_axis) {
 	JPH::SpringSettings settings = constraint->GetLimitsSpringSettings((JoltAxis)p_axis);
 
 	settings.mMode = JPH::ESpringMode::FrequencyAndDamping;
+	settings.mKeepEnergy = JoltProjectSettings::joint_springs_keep_energy;
 
 	if (limit_spring_enabled[p_axis]) {
 		settings.mFrequency = (float)limit_spring_frequency[p_axis];
@@ -184,6 +186,7 @@ void JoltGeneric6DOFJoint3D::_update_spring_parameters(int p_axis) {
 	}
 
 	motor_settings.mSpringSettings.mDamping = (float)spring_damping[p_axis];
+	motor_settings.mSpringSettings.mKeepEnergy = JoltProjectSettings::joint_springs_keep_energy;
 }
 
 void JoltGeneric6DOFJoint3D::_update_spring_equilibrium(int p_axis) {

@@ -67,6 +67,7 @@ public:
 	inline static float collision_margin_fraction;
 	inline static float active_edge_threshold_cos;
 
+	inline static bool joint_springs_keep_energy;
 	inline static JoltJointWorldNode joint_world_node;
 
 	inline static int temp_memory_mib;
