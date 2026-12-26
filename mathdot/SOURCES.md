@@ -271,6 +271,25 @@ Materials that add, multiply or subtract light, read the screen, write or ignore
 
 - C. Münstermann, S. Krumpen, R. Klein, C. Peters. *Moment-Based Order-Independent Transparency.* Proceedings of the ACM on Computer Graphics and Interactive Techniques 1(1), 2018. [doi:10.1145/3203206](https://doi.org/10.1145/3203206)
 
+### 43. Clear voices at another pitch
+
+Changed: `audio_effect_pitch_shift.cpp`, and the new `phase_vocoder.cpp`. Option: `keep_phases` of `AudioEffectPitchShift`, off by default.
+
+The effect cuts sound into short pieces and moves each frequency on its own. The frequencies of a voice then drift out of step, which sounds hollow. The option starts with the loudest frequencies and lets the quieter ones next to them follow. Each piece is stretched this way and then played faster by as much. The paper also looks one piece ahead. That didn't help in the tests here, so it was left out, and the delay is the same as before.
+
+The test shifts an artificial voice, and compares the loudness of all frequencies over time with the same voice made at the right pitch:
+
+| Pitch | Usual | With the option |
+| --- | --- | --- |
+| 0.8 | 65% off | 4.6% off |
+| 1.25 | 38% off | 1.2% off |
+| 1.5 | 28% off | 1.4% off |
+| 2 | 10% off | 3.0% off |
+
+In a rough timing, one second of stereo sound took 23 to 43 ms, and 24 to 26 ms with the usual method. Real voices were not tested. Like the usual method, it also moves the resonances of a voice, so a voice that is much higher still sounds like a smaller person.
+
+- Z. Průša, N. Holighaus. *Phase Vocoder Done Right.* 2022. [arXiv:2202.07382](https://arxiv.org/abs/2202.07382)
+
 ## Built-in tools
 
 ### Motion

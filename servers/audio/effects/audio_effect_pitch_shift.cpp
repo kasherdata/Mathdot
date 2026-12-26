@@ -300,6 +300,16 @@ void AudioEffectPitchShiftInstance::process(const AudioFrame *p_src_frames, Audi
 		return;
 	}
 
+	if (base->keep_phases) {
+		if (!vocoder_ready) {
+			vocoder.setup(fft_size);
+			vocoder_ready = true;
+		}
+		vocoder.process(base->pitch_scale, base->oversampling, p_src_frames, p_dst_frames, p_frame_count);
+		return;
+	}
+	vocoder_ready = false;
+
 	float sample_rate = AudioServer::get_singleton()->get_mix_rate();
 
 	float *in_l = (float *)p_src_frames;
@@ -349,7 +359,18 @@ AudioEffectPitchShift::FFTSize AudioEffectPitchShift::get_fft_size() const {
 	return fft_size;
 }
 
+void AudioEffectPitchShift::set_keep_phases(bool p_enable) {
+	keep_phases = p_enable;
+}
+
+bool AudioEffectPitchShift::is_keeping_phases() const {
+	return keep_phases;
+}
+
 void AudioEffectPitchShift::_bind_methods() {
+	ClassDB::bind_method(D_METHOD("set_keep_phases", "enable"), &AudioEffectPitchShift::set_keep_phases);
+	ClassDB::bind_method(D_METHOD("is_keeping_phases"), &AudioEffectPitchShift::is_keeping_phases);
+
 	ClassDB::bind_method(D_METHOD("set_pitch_scale", "rate"), &AudioEffectPitchShift::set_pitch_scale);
 	ClassDB::bind_method(D_METHOD("get_pitch_scale"), &AudioEffectPitchShift::get_pitch_scale);
 
@@ -362,6 +383,7 @@ void AudioEffectPitchShift::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "pitch_scale", PROPERTY_HINT_RANGE, "0.01,16,0.01"), "set_pitch_scale", "get_pitch_scale");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "oversampling", PROPERTY_HINT_RANGE, "4,32,1"), "set_oversampling", "get_oversampling");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "fft_size", PROPERTY_HINT_ENUM, "256,512,1024,2048,4096"), "set_fft_size", "get_fft_size");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "keep_phases"), "set_keep_phases", "is_keeping_phases");
 
 	BIND_ENUM_CONSTANT(FFT_SIZE_256);
 	BIND_ENUM_CONSTANT(FFT_SIZE_512);

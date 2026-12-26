@@ -31,6 +31,7 @@
 #pragma once
 
 #include "servers/audio/audio_effect.h"
+#include "servers/audio/effects/phase_vocoder.h"
 
 class SMBPitchShift {
 	enum {
@@ -65,6 +66,8 @@ class AudioEffectPitchShiftInstance : public AudioEffectInstance {
 	int fft_size = 0;
 	SMBPitchShift shift_l;
 	SMBPitchShift shift_r;
+	PhaseVocoder vocoder;
+	bool vocoder_ready = false;
 
 public:
 	virtual void process(const AudioFrame *p_src_frames, AudioFrame *p_dst_frames, int p_frame_count) override;
@@ -87,6 +90,7 @@ public:
 
 	float pitch_scale = 1.0;
 	int oversampling = 4;
+	bool keep_phases = false;
 	FFTSize fft_size = FFT_SIZE_2048;
 	float wet = 0.0;
 	float dry = 0.0;
@@ -103,6 +107,9 @@ public:
 
 	void set_oversampling(int p_oversampling);
 	int get_oversampling() const;
+
+	void set_keep_phases(bool p_enable);
+	bool is_keeping_phases() const;
 
 	void set_fft_size(FFTSize);
 	FFTSize get_fft_size() const;

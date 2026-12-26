@@ -15,6 +15,9 @@
 		<member name="fft_size" type="int" setter="set_fft_size" getter="get_fft_size" enum="AudioEffectPitchShift.FFTSize" default="3">
 			The size of the [url=https://en.wikipedia.org/wiki/Fast_Fourier_transform]Fast Fourier transform[/url] buffer. Higher values smooth out the effect over time, but have greater latency. The effects of this higher latency are especially noticeable on audio signals that have sudden amplitude changes.
 		</member>
+		<member name="keep_phases" type="bool" setter="set_keep_phases" getter="is_keeping_phases" default="false">
+			If [code]true[/code], frequencies next to each other stay in step, so that voices don't sound hollow or smeared. This takes about as much time as without it if the pitch is only changed a little, and about twice as much for [member pitch_scale] [code]2.0[/code].
+		</member>
 		<member name="oversampling" type="int" setter="set_oversampling" getter="get_oversampling" default="4">
 			The oversampling factor to use. Higher values result in better quality, but are more demanding on the CPU and may cause audio cracking if the CPU can't keep up.
 		</member>
