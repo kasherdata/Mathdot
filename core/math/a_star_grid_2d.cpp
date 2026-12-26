@@ -129,6 +129,8 @@ void AStarGrid2D::update() {
 
 	points.clear();
 	solid_mask.clear();
+	lowest_weight = 1;
+	lowest_weight_dirty = false;
 
 	const int32_t end_x = region.get_end().x;
 	const int32_t end_y = region.get_end().y;
@@ -232,7 +234,22 @@ void AStarGrid2D::set_point_weight_scale(const Vector2i &p_id, real_t p_weight_s
 	ERR_FAIL_COND_MSG(dirty, "Grid is not initialized. Call the update method.");
 	ERR_FAIL_COND_MSG(!is_in_boundsv(p_id), vformat("Can't set point's weight scale. Point %s out of bounds %s.", p_id, region));
 	ERR_FAIL_COND_MSG(p_weight_scale < 0.0, vformat("Can't set point's weight scale less than 0.0: %f.", p_weight_scale));
-	_get_point_unchecked(p_id)->weight_scale = p_weight_scale;
+	Point *point = _get_point_unchecked(p_id);
+	_weight_changed(point->weight_scale, p_weight_scale);
+	point->weight_scale = p_weight_scale;
+}
+
+real_t AStarGrid2D::_get_lowest_weight() {
+	if (lowest_weight_dirty) {
+		lowest_weight = 1;
+		for (const LocalVector<Point> &line : points) {
+			for (const Point &point : line) {
+				lowest_weight = MIN(lowest_weight, point.weight_scale);
+			}
+		}
+		lowest_weight_dirty = false;
+	}
+	return lowest_weight;
 }
 
 real_t AStarGrid2D::get_point_weight_scale(const Vector2i &p_id) const {
@@ -265,7 +282,9 @@ void AStarGrid2D::fill_weight_scale_region(const Rect2i &p_region, real_t p_weig
 
 	for (int32_t y = safe_region.position.y; y < end_y; y++) {
 		for (int32_t x = safe_region.position.x; x < end_x; x++) {
-			_get_point_unchecked(x, y)->weight_scale = p_weight_scale;
+			Point *point = _get_point_unchecked(x, y);
+			_weight_changed(point->weight_scale, p_weight_scale);
+			point->weight_scale = p_weight_scale;
 		}
 	}
 }
@@ -512,8 +531,11 @@ bool AStarGrid2D::_solve(Point *p_begin_point, Point *p_end_point, bool p_allow_
 	SortArray<Point *, SortPoints> sorter;
 	LocalVector<Point *> nbors;
 
+	// The default estimate is the distance, which is too high if there are points with a weight below 1.
+	const real_t estimate_scale = jumping_enabled || GDVIRTUAL_IS_OVERRIDDEN(_estimate_cost) ? 1 : _get_lowest_weight();
+
 	p_begin_point->g_score = 0;
-	p_begin_point->f_score = _estimate_cost(p_begin_point->id, p_end_point->id);
+	p_begin_point->f_score = _estimate_cost(p_begin_point->id, p_end_point->id) * estimate_scale;
 	p_begin_point->abs_g_score = 0;
 	p_begin_point->abs_f_score = _estimate_cost(p_begin_point->id, p_end_point->id);
 	open_list.push_back(p_begin_point);
@@ -568,10 +590,11 @@ bool AStarGrid2D::_solve(Point *p_begin_point, Point *p_end_point, bool p_allow_
 
 			e->prev_point = p;
 			e->g_score = tentative_g_score;
-			e->f_score = e->g_score + _estimate_cost(e->id, p_end_point->id);
+			const real_t estimate = _estimate_cost(e->id, p_end_point->id);
+			e->f_score = e->g_score + estimate * estimate_scale;
 
 			e->abs_g_score = tentative_g_score;
-			e->abs_f_score = e->f_score - e->g_score;
+			e->abs_f_score = estimate_scale == 1 ? e->f_score - e->g_score : estimate;
 
 			if (new_point) { // The position of the new points is already known.
 				sorter.push_heap(0, open_list.size() - 1, 0, e, open_list.ptr());
@@ -602,6 +625,8 @@ real_t AStarGrid2D::_compute_cost(const Vector2i &p_from_id, const Vector2i &p_t
 
 void AStarGrid2D::clear() {
 	points.clear();
+	lowest_weight = 1;
+	lowest_weight_dirty = false;
 	region = Rect2i();
 }
 

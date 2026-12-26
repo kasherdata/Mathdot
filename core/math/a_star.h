@@ -113,6 +113,19 @@ class AStar3D : public RefCounted {
 	Point *last_closest_point = nullptr;
 	bool neighbor_filter_enabled = false;
 
+	// No cost can be lower than the distance times the lowest weight, so estimates must not be higher than that.
+	real_t lowest_weight = 1;
+	bool lowest_weight_dirty = false;
+
+	_FORCE_INLINE_ void _weight_changed(real_t p_from, real_t p_to) {
+		if (p_to < lowest_weight) {
+			lowest_weight = p_to;
+		} else if (p_from <= lowest_weight && p_from < 1 && p_to > p_from) {
+			lowest_weight_dirty = true;
+		}
+	}
+	real_t _get_lowest_weight();
+
 	bool _solve(Point *p_begin_point, Point *p_end_point, bool p_allow_partial_path);
 
 protected:

@@ -116,6 +116,19 @@ private:
 	uint64_t pass = 1;
 
 private: // Internal routines.
+	// No cost can be lower than the distance times the lowest weight, so estimates must not be higher than that.
+	real_t lowest_weight = 1;
+	bool lowest_weight_dirty = false;
+
+	_FORCE_INLINE_ void _weight_changed(real_t p_from, real_t p_to) {
+		if (p_to < lowest_weight) {
+			lowest_weight = p_to;
+		} else if (p_from <= lowest_weight && p_from < 1 && p_to > p_from) {
+			lowest_weight_dirty = true;
+		}
+	}
+	real_t _get_lowest_weight();
+
 	_FORCE_INLINE_ size_t _to_mask_index(int32_t p_x, int32_t p_y) const {
 		return ((p_y - region.position.y + 1) * (region.size.x + 2)) + p_x - region.position.x + 1;
 	}

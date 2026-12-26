@@ -62,9 +62,11 @@ void AStar3D::add_point(int64_t p_id, const Vector3 &p_pos, real_t p_weight_scal
 		pt->closed_pass = 0;
 		pt->enabled = true;
 		points.insert_new(p_id, pt);
+		_weight_changed(1, p_weight_scale);
 	} else {
 		Point *found_pt = *point_entry;
 		found_pt->pos = p_pos;
+		_weight_changed(found_pt->weight_scale, p_weight_scale);
 		found_pt->weight_scale = p_weight_scale;
 	}
 }
@@ -95,7 +97,19 @@ void AStar3D::set_point_weight_scale(int64_t p_id, real_t p_weight_scale) {
 	ERR_FAIL_COND_MSG(!point_entry, vformat("Can't set point's weight scale. Point with id: %d doesn't exist.", p_id));
 	ERR_FAIL_COND_MSG(p_weight_scale < 0.0, vformat("Can't set point's weight scale less than 0.0: %f.", p_weight_scale));
 
+	_weight_changed((*point_entry)->weight_scale, p_weight_scale);
 	(*point_entry)->weight_scale = p_weight_scale;
+}
+
+real_t AStar3D::_get_lowest_weight() {
+	if (lowest_weight_dirty) {
+		lowest_weight = 1;
+		for (const KeyValue<int64_t, Point *> &kv : points) {
+			lowest_weight = MIN(lowest_weight, kv.value->weight_scale);
+		}
+		lowest_weight_dirty = false;
+	}
+	return lowest_weight;
 }
 
 void AStar3D::remove_point(int64_t p_id) {
@@ -119,6 +133,7 @@ void AStar3D::remove_point(int64_t p_id) {
 		kv.value->unlinked_neighbours.erase(p->id);
 	}
 
+	_weight_changed(p->weight_scale, 1);
 	memdelete(p);
 	points.erase(p_id);
 	last_free_id = p_id;
@@ -244,6 +259,8 @@ void AStar3D::clear() {
 	}
 	segments.clear();
 	points.clear();
+	lowest_weight = 1;
+	lowest_weight_dirty = false;
 }
 
 int64_t AStar3D::get_point_count() const {
@@ -326,8 +343,11 @@ bool AStar3D::_solve(Point *p_begin_point, Point *p_end_point, bool p_allow_part
 	LocalVector<Point *> open_list;
 	SortArray<Point *, SortPoints> sorter;
 
+	// The default estimate is the distance, which is too high if there are points with a weight below 1.
+	const real_t estimate_scale = GDVIRTUAL_IS_OVERRIDDEN(_estimate_cost) ? 1 : _get_lowest_weight();
+
 	p_begin_point->g_score = 0;
-	p_begin_point->f_score = _estimate_cost(p_begin_point->id, p_end_point->id);
+	p_begin_point->f_score = _estimate_cost(p_begin_point->id, p_end_point->id) * estimate_scale;
 	p_begin_point->abs_g_score = 0;
 	p_begin_point->abs_f_score = _estimate_cost(p_begin_point->id, p_end_point->id);
 	open_list.push_back(p_begin_point);
@@ -377,9 +397,10 @@ bool AStar3D::_solve(Point *p_begin_point, Point *p_end_point, bool p_allow_part
 
 			e->prev_point = p;
 			e->g_score = tentative_g_score;
-			e->f_score = e->g_score + _estimate_cost(e->id, p_end_point->id);
+			const real_t estimate = _estimate_cost(e->id, p_end_point->id);
+			e->f_score = e->g_score + estimate * estimate_scale;
 			e->abs_g_score = tentative_g_score;
-			e->abs_f_score = e->f_score - e->g_score;
+			e->abs_f_score = estimate_scale == 1 ? e->f_score - e->g_score : estimate;
 
 			if (new_point) { // The position of the new points is already known.
 				sorter.push_heap(0, open_list.size() - 1, 0, e, open_list.ptr());
@@ -835,8 +856,11 @@ bool AStar2D::_solve(AStar3D::Point *p_begin_point, AStar3D::Point *p_end_point,
 	LocalVector<AStar3D::Point *> open_list;
 	SortArray<AStar3D::Point *, AStar3D::SortPoints> sorter;
 
+	// The default estimate is the distance, which is too high if there are points with a weight below 1.
+	const real_t estimate_scale = GDVIRTUAL_IS_OVERRIDDEN(_estimate_cost) ? 1 : astar._get_lowest_weight();
+
 	p_begin_point->g_score = 0;
-	p_begin_point->f_score = _estimate_cost(p_begin_point->id, p_end_point->id);
+	p_begin_point->f_score = _estimate_cost(p_begin_point->id, p_end_point->id) * estimate_scale;
 	p_begin_point->abs_g_score = 0;
 	p_begin_point->abs_f_score = _estimate_cost(p_begin_point->id, p_end_point->id);
 	open_list.push_back(p_begin_point);
@@ -886,9 +910,10 @@ bool AStar2D::_solve(AStar3D::Point *p_begin_point, AStar3D::Point *p_end_point,
 
 			e->prev_point = p;
 			e->g_score = tentative_g_score;
-			e->f_score = e->g_score + _estimate_cost(e->id, p_end_point->id);
+			const real_t estimate = _estimate_cost(e->id, p_end_point->id);
+			e->f_score = e->g_score + estimate * estimate_scale;
 			e->abs_g_score = tentative_g_score;
-			e->abs_f_score = e->f_score - e->g_score;
+			e->abs_f_score = estimate_scale == 1 ? e->f_score - e->g_score : estimate;
 
 			if (new_point) { // The position of the new points is already known.
 				sorter.push_heap(0, open_list.size() - 1, 0, e, open_list.ptr());
