@@ -251,6 +251,26 @@ The bake remembers how it was stored. Bakes without the option look exactly the 
 
 - J. Sun. *Maximum Entropy Encoding of Energy-Weighted Spherical Moments.* 2026. [arXiv:2608.20429](https://arxiv.org/abs/2608.20429). The formula for the light on a bump. Storing it in lightmaps, the mix of rays for baking and the correction for flat surfaces were worked out here.
 
+### 42. Crossing glass and smoke
+
+Changed: the Forward+ renderer, `moment_transparency_inc.glsl` and `moment_transparency_merge.glsl`. Option: `Rendering > Transparency > Order Independent`, for Forward+ only.
+
+Godot sorts whole transparent objects by distance, so where two of them cross, one covers the other everywhere. With the option, they are drawn twice. The first time adds up, for each pixel, how much light they absorb and the first four powers of their depth, which can be done in any order. From these sums, the second pass estimates how much of each surface can be seen through the ones in front of it.
+
+The paper counts a surface partly against itself, because its share can't be told apart from the others in the sums. That made leaves in dense smoke look washed out. But each surface knows its own opacity, so here it counts by half and exactly that half is taken out again. In a calculation with four random scenes of leaves in smoke, about 6% of the pixels were wrong with this, instead of about 22%.
+
+Three scenes were compared with exact sorting for each pixel. A pixel is wrong if a color is off by more than 5%:
+
+| Scene | Usual sorting | With the option |
+| --- | --- | --- |
+| Three crossing panes | 56.6% | 1.4% |
+| Large and small glass | 14.0% | 1.9% |
+| Leaves in smoke | 3.1% | 2.4% |
+
+Materials that add, multiply or subtract light, read the screen, write or ignore depth, or use a stencil or a render priority are drawn as before. Without the option, a test scene is the same as in official Godot, pixel for pixel. It was tested with Vulkan on one graphics card, but not with Direct3D 12 or Metal.
+
+- C. Münstermann, S. Krumpen, R. Klein, C. Peters. *Moment-Based Order-Independent Transparency.* Proceedings of the ACM on Computer Graphics and Interactive Techniques 1(1), 2018. [doi:10.1145/3203206](https://doi.org/10.1145/3203206)
+
 ## Built-in tools
 
 ### Motion

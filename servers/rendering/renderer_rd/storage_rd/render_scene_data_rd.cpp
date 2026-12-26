@@ -118,6 +118,8 @@ void RenderSceneDataRD::update_ubo(RID p_uniform_buffer, RSE::ViewportDebugDraw 
 	ubo.z_far = z_far;
 	ubo.z_near = z_near;
 
+	ubo.transparency_depth_range = transparency_depth_range;
+
 	ubo.flags = 0;
 
 	ubo.flags |= p_pancake_shadows ? SCENE_DATA_FLAGS_USE_PANCAKE_SHADOWS : 0;

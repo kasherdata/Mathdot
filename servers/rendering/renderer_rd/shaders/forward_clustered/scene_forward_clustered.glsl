@@ -1168,6 +1168,20 @@ vec3 encode24(vec3 v) {
 }
 #endif // MODE_RENDER_NORMAL_ROUGHNESS
 
+#ifndef MODE_RENDER_DEPTH
+#include "../moment_transparency_inc.glsl"
+#endif
+
+#if !defined(MODE_RENDER_DEPTH) && defined(MODE_SEPARATE_SPECULAR)
+void write_moments(float alpha, uint depth_range) {
+	float z = moment_transparency_depth(-vertex_interp.z, depth_range);
+	float z2 = z * z;
+	float absorbance = moment_transparency_absorbance(alpha);
+	diffuse_buffer = absorbance * vec4(z, z2, z2 * z, z2 * z2);
+	specular_buffer = vec4(absorbance);
+}
+#endif
+
 void fragment_shader(in SceneData scene_data) {
 	uint instance_index = instance_index_interp;
 
@@ -1437,6 +1451,14 @@ void fragment_shader(in SceneData scene_data) {
 #endif // MODE_RENDER_DEPTH
 
 #endif // !USE_SHADOW_TO_OPACITY
+
+#if defined(MODE_SEPARATE_SPECULAR) && !defined(USE_SHADOW_TO_OPACITY) && !defined(LIGHT_CODE_USED)
+	if (sc_moment_pass() == MOMENT_PASS_ABSORBANCE) {
+		// Only the opacity matters, so there is no need for any lighting.
+		write_moments(alpha, scene_data.transparency_depth_range);
+		return;
+	}
+#endif
 
 #if defined(NORMAL_MAP_USED)
 	normal_map.xy = normal_map.xy * 2.0 - 1.0;
@@ -3206,7 +3228,21 @@ void fragment_shader(in SceneData scene_data) {
 	frag_color.rgb *= premul_alpha;
 #endif //PREMUL_ALPHA_USED
 
+	if (sc_moment_pass() == MOMENT_PASS_COLOR) {
+		vec4 moments = texelFetch(sampler2D(transparency_moments_buffer, SAMPLER_NEAREST_CLAMP), ivec2(gl_FragCoord.xy), 0);
+		float absorbance = texelFetch(sampler2D(transparency_absorbance_buffer, SAMPLER_NEAREST_CLAMP), ivec2(gl_FragCoord.xy), 0).r;
+		float moment_z = moment_transparency_depth(-vertex_interp.z, scene_data.transparency_depth_range);
+		float weight = clamp(alpha, 0.0, 1.0) * moment_transparency_transmittance(moments, absorbance, moment_z, moment_transparency_absorbance(alpha));
+		frag_color = vec4(frag_color.rgb * weight, weight);
+	}
+
 #endif //MODE_SEPARATE_SPECULAR
+
+#ifdef MODE_SEPARATE_SPECULAR
+	if (sc_moment_pass() == MOMENT_PASS_ABSORBANCE) {
+		write_moments(alpha, scene_data.transparency_depth_range);
+	}
+#endif
 
 #endif //MODE_RENDER_DEPTH
 #ifdef MOTION_VECTORS

@@ -94,7 +94,8 @@ public:
 		PIPELINE_COLOR_PASS_FLAG_LIGHTMAP = 1 << 2,
 		PIPELINE_COLOR_PASS_FLAG_MULTIVIEW = 1 << 3,
 		PIPELINE_COLOR_PASS_FLAG_MOTION_VECTORS = 1 << 4,
-		PIPELINE_COLOR_PASS_FLAG_OPTIONS = 5,
+		PIPELINE_COLOR_PASS_FLAG_MOMENTS = 1 << 5, // Order-independent transparency. SEPARATE_SPECULAR selects the first of its two passes.
+		PIPELINE_COLOR_PASS_FLAG_OPTIONS = 6,
 		PIPELINE_COLOR_PASS_FLAG_COMBINATIONS = 1 << PIPELINE_COLOR_PASS_FLAG_OPTIONS,
 	};
 
@@ -130,6 +131,7 @@ public:
 				uint32_t cluster_has_area_light : 1;
 				uint32_t use_lightmap_specular : 1;
 				uint32_t material_feedback : 1;
+				uint32_t moment_pass : 2;
 			};
 		};
 
@@ -289,6 +291,11 @@ public:
 			bool no_depth_draw = depth_draw == DEPTH_DRAW_DISABLED;
 			bool no_depth_test = depth_test != DEPTH_TEST_ENABLED;
 			return has_alpha || has_read_screen_alpha || no_depth_draw || no_depth_test;
+		}
+
+		// Whether surfaces with this shader can be blended in any order, because all they do is cover what is behind them.
+		_FORCE_INLINE_ bool supports_order_independent_transparency() const {
+			return blend_mode == BLEND_MODE_MIX && depth_draw != DEPTH_DRAW_ALWAYS && depth_test == DEPTH_TEST_ENABLED && !uses_screen_texture && !stencil_enabled && !wireframe;
 		}
 
 		_FORCE_INLINE_ bool uses_depth_in_alpha_pass() const {

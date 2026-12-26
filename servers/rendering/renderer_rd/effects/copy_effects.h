@@ -43,6 +43,7 @@
 #include "servers/rendering/renderer_rd/shaders/effects/octmap_filter_raster.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/octmap_roughness.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/octmap_roughness_raster.glsl.gen.h"
+#include "servers/rendering/renderer_rd/shaders/effects/moment_transparency_merge.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/specular_merge.glsl.gen.h"
 
 namespace RendererRD {
@@ -355,6 +356,14 @@ private:
 
 	} specular_merge;
 
+	// Merge order-independent transparency
+
+	struct MomentTransparencyMerge {
+		MomentTransparencyMergeShaderRD shader;
+		RID shader_version;
+		PipelineCacheRD pipeline;
+	} moment_transparency_merge;
+
 	static CopyEffects *singleton;
 
 public:
@@ -395,6 +404,7 @@ public:
 	void octmap_roughness(RID p_source_rd_texture, RID p_dest_texture, uint32_t p_sample_count, float p_roughness, uint32_t p_source_size, uint32_t p_dest_size, float p_border_size);
 	void octmap_roughness_raster(RID p_source_rd_texture, RID p_dest_framebuffer, uint32_t p_sample_count, float p_roughness, uint32_t p_source_size, uint32_t p_dest_size, float p_border_size);
 
+	void merge_moment_transparency(RID p_dest_framebuffer, RID p_absorbance, RID p_color, const Rect2 &p_region);
 	void merge_specular(RID p_dest_framebuffer, RID p_specular, RID p_base, RID p_reflection, uint32_t p_view_count);
 };
 

@@ -443,6 +443,16 @@ void SceneShaderForwardClustered::ShaderData::_create_pipeline(PipelineKey p_pip
 
 			blend_state = blend_state_color_blend;
 
+			if (p_pipeline_key.color_pass_flags & PIPELINE_COLOR_PASS_FLAG_MOMENTS) {
+				RD::PipelineColorBlendState::Attachment sum;
+				sum.enable_blend = true;
+				sum.src_color_blend_factor = RD::BLEND_FACTOR_ONE;
+				sum.dst_color_blend_factor = RD::BLEND_FACTOR_ONE;
+				sum.src_alpha_blend_factor = RD::BLEND_FACTOR_ONE;
+				sum.dst_alpha_blend_factor = RD::BLEND_FACTOR_ONE;
+				blend_state.attachments = { sum, sum, RD::PipelineColorBlendState::Attachment() };
+			}
+
 			if (depth_draw == DEPTH_DRAW_OPAQUE) {
 				depth_stencil_state.enable_depth_write = false; //alpha does not draw depth
 			}

@@ -66,6 +66,49 @@ void RenderForwardClustered::RenderBufferDataForwardClustered::ensure_specular()
 	}
 }
 
+void RenderForwardClustered::RenderBufferDataForwardClustered::ensure_transparency_moments() {
+	ERR_FAIL_NULL(render_buffers);
+
+	if (render_buffers->has_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_MOMENTS)) {
+		return;
+	}
+
+	const bool msaa = render_buffers->get_msaa_3d() != RSE::VIEWPORT_MSAA_DISABLED;
+	const uint32_t usage = RenderSceneBuffersRD::get_color_usage_bits(msaa, false, false);
+	const uint32_t usage_msaa = RenderSceneBuffersRD::get_color_usage_bits(false, true, false);
+
+	render_buffers->create_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_MOMENTS, RD::DATA_FORMAT_R32G32B32A32_SFLOAT, usage);
+	render_buffers->create_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_ABSORBANCE, RD::DATA_FORMAT_R32_SFLOAT, usage);
+	render_buffers->create_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_COLOR, RD::DATA_FORMAT_R16G16B16A16_SFLOAT, usage);
+	if (msaa) {
+		const RD::TextureSamples samples = render_buffers->get_texture_samples();
+		render_buffers->create_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_MOMENTS_MSAA, RD::DATA_FORMAT_R32G32B32A32_SFLOAT, usage_msaa, samples);
+		render_buffers->create_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_ABSORBANCE_MSAA, RD::DATA_FORMAT_R32_SFLOAT, usage_msaa, samples);
+		render_buffers->create_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_COLOR_MSAA, RD::DATA_FORMAT_R16G16B16A16_SFLOAT, usage_msaa, samples);
+	}
+}
+
+RID RenderForwardClustered::RenderBufferDataForwardClustered::get_transparency_moments_fb(bool p_color) {
+	ERR_FAIL_NULL_V(render_buffers, RID());
+	const bool msaa = render_buffers->get_msaa_3d() != RSE::VIEWPORT_MSAA_DISABLED;
+	RID depth = msaa ? render_buffers->get_texture(RB_SCOPE_BUFFERS, RB_TEX_DEPTH_MSAA) : render_buffers->get_depth_texture();
+
+	if (p_color) {
+		RID color = render_buffers->get_texture(RB_SCOPE_FORWARD_CLUSTERED, msaa ? RB_TEX_TRANSPARENCY_COLOR_MSAA : RB_TEX_TRANSPARENCY_COLOR);
+		return FramebufferCacheRD::get_singleton()->get_cache(color, depth);
+	} else {
+		RID moments = render_buffers->get_texture(RB_SCOPE_FORWARD_CLUSTERED, msaa ? RB_TEX_TRANSPARENCY_MOMENTS_MSAA : RB_TEX_TRANSPARENCY_MOMENTS);
+		RID absorbance = render_buffers->get_texture(RB_SCOPE_FORWARD_CLUSTERED, msaa ? RB_TEX_TRANSPARENCY_ABSORBANCE_MSAA : RB_TEX_TRANSPARENCY_ABSORBANCE);
+		return FramebufferCacheRD::get_singleton()->get_cache(moments, absorbance, depth);
+	}
+}
+
+RID RenderForwardClustered::RenderBufferDataForwardClustered::get_transparency_merge_fb() {
+	ERR_FAIL_NULL_V(render_buffers, RID());
+	const bool msaa = render_buffers->get_msaa_3d() != RSE::VIEWPORT_MSAA_DISABLED;
+	return FramebufferCacheRD::get_singleton()->get_cache(msaa ? render_buffers->get_texture(RB_SCOPE_BUFFERS, RB_TEX_COLOR_MSAA) : render_buffers->get_internal_texture());
+}
+
 void RenderForwardClustered::RenderBufferDataForwardClustered::ensure_normal_roughness_texture() {
 	ERR_FAIL_NULL(render_buffers);
 
@@ -466,6 +509,11 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 					pipeline_key.color_pass_flags |= SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_MULTIVIEW;
 				}
 
+				if constexpr ((p_color_pass_flags & COLOR_PASS_FLAG_MOMENTS) != 0) {
+					pipeline_key.color_pass_flags |= SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_MOMENTS;
+					pipeline_specialization.moment_pass = (p_color_pass_flags & COLOR_PASS_FLAG_SEPARATE_SPECULAR) != 0 ? 1 : 2;
+				}
+
 				pipeline_key.version = SceneShaderForwardClustered::PIPELINE_VERSION_COLOR_PASS;
 			} break;
 			case PASS_MODE_SHADOW:
@@ -656,6 +704,8 @@ void RenderForwardClustered::_render_list(RenderingDevice::DrawListID p_draw_lis
 				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_MOTION_VECTORS);
 				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_SEPARATE_SPECULAR | COLOR_PASS_FLAG_MULTIVIEW | COLOR_PASS_FLAG_MOTION_VECTORS);
 				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_MULTIVIEW | COLOR_PASS_FLAG_MOTION_VECTORS);
+				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_MOMENTS | COLOR_PASS_FLAG_SEPARATE_SPECULAR);
+				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_MOMENTS);
 				default: {
 					ERR_FAIL_MSG("Invalid color pass flag combination " + itos(p_params->color_pass_flags));
 				}
@@ -696,6 +746,69 @@ void RenderForwardClustered::_render_list_with_draw_list(RenderListParameters *p
 	RD::DrawListID draw_list = RD::get_singleton()->draw_list_begin(p_framebuffer, p_draw_flags, p_clear_color_values, p_clear_depth_value, p_clear_stencil_value, p_region);
 	_render_list(draw_list, fb_format, p_params, 0, p_params->element_count);
 	RD::get_singleton()->draw_list_end();
+}
+
+void RenderForwardClustered::_setup_moment_transparency(RenderDataRD *p_render_data) {
+	moment_transparency.from = 0;
+	moment_transparency.count = 0;
+	p_render_data->scene_data->transparency_depth_range = 0;
+
+	Ref<RenderSceneBuffersRD> rb = p_render_data->render_buffers;
+	if (!GLOBAL_GET_CACHED(bool, "rendering/transparency/order_independent") || rb.is_null() || !rb->has_custom_data(RB_SCOPE_FORWARD_CLUSTERED) || p_render_data->reflection_probe.is_valid() || p_render_data->scene_data->view_count > 1 || get_debug_draw_mode() != RSE::VIEWPORT_DEBUG_DRAW_DISABLED) {
+		return;
+	}
+
+	// The sums need more precision than 16 bits, and not every device can add up 32-bit colors while drawing.
+	static const bool supported = RD::get_singleton()->texture_is_format_supported_for_usage(RD::DATA_FORMAT_R32G32B32A32_SFLOAT, RD::TEXTURE_USAGE_COLOR_ATTACHMENT_BIT | RD::TEXTURE_USAGE_SAMPLING_BIT);
+	if (!supported) {
+		WARN_PRINT_ONCE("Order-independent transparency is not supported by this device.");
+		return;
+	}
+
+	LocalVector<GeometryInstanceSurfaceDataCache *> &elements = render_list[RENDER_LIST_ALPHA].elements;
+	const uint32_t default_priority = -RSE::MATERIAL_RENDER_PRIORITY_MIN;
+	const Plane camera_plane(-p_render_data->scene_data->cam_transform.basis.get_column(Vector3::AXIS_Z).normalized(), p_render_data->scene_data->cam_transform.origin);
+	real_t nearest = 1e20;
+	real_t farthest = 0.0;
+
+	// Move the surfaces that can be blended in any order together, in front of the others with the same priority.
+	moment_transparency.rest.clear();
+	uint32_t count = 0;
+	for (GeometryInstanceSurfaceDataCache *surf : elements) {
+		if (surf->sort.priority < default_priority) {
+			moment_transparency.from++;
+			elements[count++] = surf;
+		} else if (surf->sort.priority == default_priority && surf->shader->supports_order_independent_transparency()) {
+			moment_transparency.count++;
+			elements[count++] = surf;
+			real_t depth_min;
+			real_t depth_max;
+			const AABB &aabb = surf->owner->transformed_aabb;
+			const Vector3 half_size = aabb.size * 0.5;
+			const real_t center = camera_plane.distance_to(aabb.position + half_size);
+			const real_t radius = camera_plane.normal.abs().dot(half_size);
+			depth_min = center - radius;
+			depth_max = center + radius;
+			nearest = MIN(nearest, depth_min);
+			farthest = MAX(farthest, depth_max);
+		} else {
+			moment_transparency.rest.push_back(surf);
+		}
+	}
+	for (GeometryInstanceSurfaceDataCache *surf : moment_transparency.rest) {
+		elements[count++] = surf;
+	}
+
+	if (moment_transparency.count == 0) {
+		return;
+	}
+
+	// The estimate gets better the less empty space there is around the surfaces.
+	const float range_near = Math::log2(CLAMP(float(nearest) * 0.99f, MAX(p_render_data->scene_data->z_near, 1e-4f), 1e8f));
+	const float range_far = Math::log2(CLAMP(float(farthest) * 1.01f, MAX(p_render_data->scene_data->z_near, 1e-4f), MAX(p_render_data->scene_data->z_far, 1e-3f)));
+	p_render_data->scene_data->transparency_depth_range = Math::make_half_float(range_near) | (uint32_t(Math::make_half_float(MAX(range_far, range_near + 0.01f))) << 16);
+
+	scene_shader.enable_advanced_shader_group();
 }
 
 uint32_t RenderForwardClustered::_setup_environment(const RenderDataRD *p_render_data, bool p_no_fog, const Size2i &p_screen_size, const Size2 &p_viewport_size, const Color &p_default_bg_color, bool p_opaque_render_buffers, bool p_apply_alpha_multiplier, bool p_pancake_shadows) {
@@ -2002,6 +2115,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 	render_list[RENDER_LIST_OPAQUE].sort_by_key();
 	render_list[RENDER_LIST_MOTION].sort_by_key();
 	render_list[RENDER_LIST_ALPHA].sort_by_reverse_depth_and_priority();
+	_setup_moment_transparency(p_render_data);
 
 	int *render_info = p_render_data->render_info ? p_render_data->render_info->info[RSE::VIEWPORT_RENDER_INFO_TYPE_VISIBLE] : (int *)nullptr;
 	_fill_instance_data(RENDER_LIST_OPAQUE, render_info);
@@ -2517,8 +2631,44 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 		transparent_color_pass_flags &= ~uint32_t(COLOR_PASS_FLAG_MOTION_VECTORS);
 
 		RID alpha_framebuffer = rb_data.is_valid() ? rb_data->get_color_pass_fb(transparent_color_pass_flags) : color_only_framebuffer;
-		RenderListParameters render_list_params(render_list[RENDER_LIST_ALPHA].elements.ptr(), render_list[RENDER_LIST_ALPHA].element_info.ptr(), render_list[RENDER_LIST_ALPHA].elements.size(), reverse_cull, PASS_MODE_COLOR, transparent_color_pass_flags, rb_data.is_null(), p_render_data->directional_light_soft_shadows, rp_uniform_set, get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_WIREFRAME, Vector2(), p_render_data->scene_data->lod_distance_multiplier, p_render_data->scene_data->screen_mesh_lod_threshold, p_render_data->scene_data->view_count, 0, base_specialization, !is_reflection_probe);
-		_render_list_with_draw_list(&render_list_params, alpha_framebuffer, RD::DRAW_DEFAULT_ALL, Vector<Color>(), 0.0f, 0u, p_render_data->render_region);
+		RenderList &alpha_list = render_list[RENDER_LIST_ALPHA];
+		auto render_part = [&](uint32_t p_from, uint32_t p_count, uint32_t p_flags, RID p_uniform_set, RID p_framebuffer, BitField<RD::DrawFlags> p_draw_flags, const Vector<Color> &p_clear_colors) {
+			RenderListParameters render_list_params(alpha_list.elements.ptr() + p_from, alpha_list.element_info.ptr() + p_from, p_count, reverse_cull, PASS_MODE_COLOR, p_flags, rb_data.is_null(), p_render_data->directional_light_soft_shadows, p_uniform_set, get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_WIREFRAME, Vector2(), p_render_data->scene_data->lod_distance_multiplier, p_render_data->scene_data->screen_mesh_lod_threshold, p_render_data->scene_data->view_count, p_from, base_specialization, !is_reflection_probe);
+			_render_list_with_draw_list(&render_list_params, p_framebuffer, p_draw_flags, p_clear_colors, 0.0f, 0u, p_render_data->render_region);
+		};
+
+		uint32_t from = 0;
+		if (moment_transparency.count > 0) {
+			// Surfaces with a lower priority are drawn before.
+			if (moment_transparency.from > 0) {
+				render_part(0, moment_transparency.from, transparent_color_pass_flags, rp_uniform_set, alpha_framebuffer, RD::DRAW_DEFAULT_ALL, Vector<Color>());
+			}
+			from = moment_transparency.from + moment_transparency.count;
+
+			RD::get_singleton()->draw_command_begin_label("Order-Independent Transparency");
+			const bool msaa_moments = rb->get_msaa_3d() != RSE::VIEWPORT_MSAA_DISABLED;
+			const uint32_t moment_flags = COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_MOMENTS;
+			rb_data->ensure_transparency_moments();
+			auto resolve = [&](const StringName &p_msaa, const StringName &p_resolved) {
+				if (msaa_moments) {
+					RD::get_singleton()->texture_resolve_multisample(rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, p_msaa), rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, p_resolved));
+				}
+			};
+
+			render_part(moment_transparency.from, moment_transparency.count, moment_flags | COLOR_PASS_FLAG_SEPARATE_SPECULAR, rp_uniform_set, rb_data->get_transparency_moments_fb(false), RD::DRAW_CLEAR_COLOR_ALL, { Color(0, 0, 0, 0), Color(0, 0, 0, 0) });
+			resolve(RB_TEX_TRANSPARENCY_MOMENTS_MSAA, RB_TEX_TRANSPARENCY_MOMENTS);
+			resolve(RB_TEX_TRANSPARENCY_ABSORBANCE_MSAA, RB_TEX_TRANSPARENCY_ABSORBANCE);
+
+			RID moments_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_ALPHA, p_render_data, is_multiview, radiance_texture, samplers, transparent_pass_uniform_buffer_index, true, true);
+			render_part(moment_transparency.from, moment_transparency.count, moment_flags, moments_uniform_set, rb_data->get_transparency_moments_fb(true), RD::DRAW_CLEAR_COLOR_ALL, { Color(0, 0, 0, 0) });
+			resolve(RB_TEX_TRANSPARENCY_COLOR_MSAA, RB_TEX_TRANSPARENCY_COLOR);
+
+			copy_effects->merge_moment_transparency(rb_data->get_transparency_merge_fb(), rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_ABSORBANCE), rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_COLOR), p_render_data->render_region);
+			RD::get_singleton()->draw_command_end_label();
+		}
+
+		// This also runs without any surfaces, as it did before.
+		render_part(from, alpha_list.elements.size() - from, transparent_color_pass_flags, rp_uniform_set, alpha_framebuffer, RD::DRAW_DEFAULT_ALL, Vector<Color>());
 	}
 
 	RD::get_singleton()->draw_command_end_label();
@@ -3482,7 +3632,7 @@ void RenderForwardClustered::_update_render_base_uniform_set() {
 	}
 }
 
-RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas) {
+RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas, bool p_use_transparency_moments) {
 	RendererRD::TextureStorage *texture_storage = RendererRD::TextureStorage::get_singleton();
 	RendererRD::LightStorage *light_storage = RendererRD::LightStorage::get_singleton();
 
@@ -3878,6 +4028,20 @@ RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_rend
 
 		RID texture = sscs.is_valid() ? sscs : texture_storage->texture_rd_get_default(RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_2D_ARRAY_BLACK);
 		u.append_id(texture);
+		uniforms.push_back(u);
+	}
+	{
+		RD::Uniform u;
+		u.binding = 39;
+		u.uniform_type = RD::UNIFORM_TYPE_TEXTURE;
+		u.append_id(p_use_transparency_moments ? rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_MOMENTS) : texture_storage->texture_rd_get_default(RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_BLACK));
+		uniforms.push_back(u);
+	}
+	{
+		RD::Uniform u;
+		u.binding = 40;
+		u.uniform_type = RD::UNIFORM_TYPE_TEXTURE;
+		u.append_id(p_use_transparency_moments ? rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_ABSORBANCE) : texture_storage->texture_rd_get_default(RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_BLACK));
 		uniforms.push_back(u);
 	}
 #ifdef MODULE_TEXTURE_STREAMING_ENABLED

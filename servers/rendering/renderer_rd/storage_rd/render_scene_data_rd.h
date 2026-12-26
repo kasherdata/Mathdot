@@ -75,6 +75,7 @@ public:
 	bool material_uv2_mode = false;
 	float emissive_exposure_normalization = 0.0;
 	bool shadow_pass = false;
+	uint32_t transparency_depth_range = 0; // Two half floats: the logarithms of the nearest and farthest depth.
 
 	Size2 shadow_atlas_pixel_size;
 	Size2 directional_shadow_pixel_size;
@@ -162,7 +163,7 @@ private:
 		float ambient_light_color_energy[4];
 
 		float reflection_color[3];
-		uint32_t pad;
+		uint32_t transparency_depth_range;
 
 		float ambient_color_sky_mix;
 		float fog_density;

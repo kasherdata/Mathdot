@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with forty-one bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
+**Godot 4.8 with forty-two bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -44,6 +44,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Navigation routes | Agents sometimes pass an obstacle on the wrong side. Routes were 2% too long on average in the tests, and up to 27% | [Paper](mathdot/SOURCES.md#39-the-shortest-route) |
 | Lightmaps | Baked light gets darker with more rays, by 7.5% at the highest quality in a test room | [Paper](mathdot/SOURCES.md#40-lightmaps-that-got-darker-with-more-rays) |
 | Baked light on bumpy surfaces (optional) | Directional lightmaps are off by 15% on average on strong bumps in a test, and too dark on flat walls | [Paper](mathdot/SOURCES.md#41-baked-light-on-bumpy-surfaces) |
+| Crossing glass and smoke (optional) | Where transparent objects cross, one covers the other everywhere. In a test with crossing panes, 57% of the pixels were wrong | [Paper](mathdot/SOURCES.md#42-crossing-glass-and-smoke) |
 | Spring bones (optional) | Hair and tails on spring bones move differently at 30 and at 120 FPS | [Worked out here](mathdot/SOURCES.md#17-spring-bones) |
 | Weight and balance of 2D shapes (optional) | 2D polygons and capsules turn as if they were rectangles, and polygons balance around the wrong point | [Paper](mathdot/SOURCES.md#12-weight-and-balance-of-2d-shapes) |
 | Springs that keep swinging (optional) | In Jolt Physics, springs of a generic 6DOF joint lose their swing even with zero damping | [Papers](mathdot/SOURCES.md#13-springs-that-keep-swinging) |
@@ -116,6 +117,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 - **The shortest route is an option**, because agents would walk differently in existing games. Set `Pathfinding Algorithm` to `Shortest Route` on a navigation agent. It is exact on flat ground where every region costs the same and there are no links.
 - **Lightmaps that are baked again are slightly brighter**, most of all at the `Ultra` quality, because no light gets lost while it is added up.
 - **Accurate directional lightmaps are off by default**, because scenes look different with them. Turn on `Accurate Directional` on a `LightmapGI` node and bake again. Such bakes look wrong in official Godot.
+- **Transparent objects that can cross are off by default**, because they are drawn twice and need more video memory. Turn on `Rendering > Transparency > Order Independent`. It only works in Forward+, and it is an estimate, so a few pixels can be off where many layers overlap.
 - **Smooth surfaces that are made again look slightly different**, because `SurfaceTool.generate_normals()` weights triangles in another way.
 - **Even lines are a wrapping mode of their own**, `Word (Even)`, for labels, buttons and other finished text.
 - **Collision shapes can be made of other pieces**, because outlines are cut in fewer places. They cover the same area.
@@ -126,7 +128,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
 - The built-in tools have 51 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
-- Of the 79 tests added for the fixes, 56 fail without the fixes. All 79 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs and lightmaps run on the graphics card, where they were compared with exact or more precise calculations instead.
+- Of the 79 tests added for the fixes, 56 fail without the fixes. All 79 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs, lightmaps and crossing glass run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
 ## Building

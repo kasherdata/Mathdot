@@ -62,7 +62,7 @@ struct SceneData {
 	vec4 ambient_light_color_energy;
 
 	vec3 reflection_color;
-	uint pad;
+	uint transparency_depth_range;
 
 	float ambient_color_sky_mix;
 	float fog_density;

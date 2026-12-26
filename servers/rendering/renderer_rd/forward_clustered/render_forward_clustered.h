@@ -49,6 +49,12 @@
 
 #define RB_SCOPE_FORWARD_CLUSTERED SNAME("forward_clustered")
 
+#define RB_TEX_TRANSPARENCY_MOMENTS SNAME("transparency_moments")
+#define RB_TEX_TRANSPARENCY_MOMENTS_MSAA SNAME("transparency_moments_msaa")
+#define RB_TEX_TRANSPARENCY_ABSORBANCE SNAME("transparency_absorbance")
+#define RB_TEX_TRANSPARENCY_ABSORBANCE_MSAA SNAME("transparency_absorbance_msaa")
+#define RB_TEX_TRANSPARENCY_COLOR SNAME("transparency_color")
+#define RB_TEX_TRANSPARENCY_COLOR_MSAA SNAME("transparency_color_msaa")
 #define RB_TEX_SPECULAR SNAME("specular")
 #define RB_TEX_SPECULAR_MSAA SNAME("specular_msaa")
 #define RB_TEX_NORMAL_ROUGHNESS SNAME("normal_roughness")
@@ -131,6 +137,10 @@ public:
 		RID get_specular(uint32_t p_layer) { return render_buffers->get_texture_slice(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_SPECULAR, p_layer, 0); }
 		RID get_specular_msaa(uint32_t p_layer) { return render_buffers->get_texture_slice(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_SPECULAR_MSAA, p_layer, 0); }
 
+		void ensure_transparency_moments();
+		RID get_transparency_moments_fb(bool p_color);
+		RID get_transparency_merge_fb();
+
 		void ensure_normal_roughness_texture();
 		bool has_normal_roughness() const { return render_buffers->has_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_NORMAL_ROUGHNESS); }
 		RID get_normal_roughness() const { return render_buffers->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_NORMAL_ROUGHNESS); }
@@ -178,7 +188,7 @@ private:
 
 	void _update_render_base_uniform_set();
 	RID _setup_sdfgi_render_pass_uniform_set(RID p_albedo_texture, RID p_emission_texture, RID p_emission_aniso_texture, RID p_geom_facing_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index);
-	RID _setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas = false);
+	RID _setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas = false, bool p_use_transparency_moments = false);
 
 	struct BestFitNormal {
 		BestFitNormalShaderRD shader;
@@ -216,6 +226,7 @@ private:
 		COLOR_PASS_FLAG_SEPARATE_SPECULAR = 1 << 1,
 		COLOR_PASS_FLAG_MULTIVIEW = 1 << 2,
 		COLOR_PASS_FLAG_MOTION_VECTORS = 1 << 3,
+		COLOR_PASS_FLAG_MOMENTS = 1 << 4,
 	};
 
 	struct GeometryInstanceSurfaceDataCache;
@@ -763,6 +774,15 @@ private:
 	};
 
 	RenderList render_list[RENDER_LIST_MAX];
+
+	// Order-independent transparency: the part of the transparent render list that can be blended in any order.
+	struct MomentTransparency {
+		LocalVector<GeometryInstanceSurfaceDataCache *> rest;
+		uint32_t from = 0;
+		uint32_t count = 0;
+	} moment_transparency;
+
+	void _setup_moment_transparency(RenderDataRD *p_render_data);
 
 	virtual void _update_shader_quality_settings() override;
 

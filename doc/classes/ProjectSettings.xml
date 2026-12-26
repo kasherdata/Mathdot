@@ -3640,6 +3640,11 @@
 		<member name="rendering/textures/webp_compression/lossless_compression_factor" type="float" setter="" getter="" default="25">
 			The default compression factor for lossless WebP. Decompression speed is mostly unaffected by the compression factor. Supported values are 0 to 100.
 		</member>
+		<member name="rendering/transparency/order_independent" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], transparent surfaces that cross or surround each other are blended in the right order for each pixel. Without this, whole objects are sorted by their distance from the camera, so that one of them always covers the other. Order-independent transparency draws transparent surfaces twice and needs more video memory. The result is an estimate, which can be a little off if many layers overlap.
+			Surfaces are drawn as usual, after all others, if their material isn't blended with the [b]Mix[/b] mode, reads the screen texture, always writes or doesn't test depth, uses a stencil, or if its render priority isn't [code]0[/code].
+			[b]Note:[/b] This setting is only supported in the Forward+ rendering method, and doesn't apply to reflection probes or stereo rendering.
+		</member>
 		<member name="rendering/viewport/hdr_2d" type="bool" setter="" getter="" default="false">
 			If [code]true[/code], enables [member Viewport.use_hdr_2d] on the root Viewport. 2D rendering will use a high dynamic range (HDR) [code]RGBA16[/code] format framebuffer. Additionally, 2D rendering will be performed on linear values and will be converted using the appropriate transfer function immediately before blitting to the screen.
 			Practically speaking, this means that the end result of the Viewport will not be clamped to the [code]0-1[/code] range and can be used in 3D rendering without color encoding adjustments. This allows 2D rendering to take advantage of effects requiring high dynamic range (e.g. 2D glow) as well as substantially improves the appearance of effects requiring highly detailed gradients.
