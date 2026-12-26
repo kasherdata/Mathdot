@@ -2,7 +2,7 @@
 
 For whoever continues Mathdot, person or AI, and has seen none of the work so far. State on 26 December 2026.
 
-Mathdot is official Godot 4.8 with 47 numbered changes and 28 extra classes. The work is on branch `mathdot-4.8`, on top of the tag `4.8-stable`. The [README](../README.md) says what each change does, and [SOURCES.md](SOURCES.md) gives the math, the measurements and the limits of each.
+Mathdot is official Godot 4.8 with 47 numbered changes and 28 extra classes on the base (the clue-search review branch adds one optional class). The work is on branch `mathdot-4.8`, on top of the tag `4.8-stable`. The [README](../README.md) says what each change does, and [SOURCES.md](SOURCES.md) gives the math, the measurements and the limits of each.
 
 The ideas came from a list of numbered math briefs, which is not in this repository. The person who runs the project has it. "Brief 73" below means number 73 in that list. The entries in `SOURCES.md` have their own numbers.
 
@@ -89,7 +89,10 @@ This list was put together from the titles of the briefs and the documentation, 
 ## Not started
 
 - **119, true edge colors for metals.** This is the one that fits the engine. Official Godot fades the edge of every metal to white. One extra stored color for each material would fix iron, chrome and titanium. It should be an option. The direct light, the reflections and the three renderers all have their own copy of that formula. No open pull request for it was found at Godot. No code exists yet.
-- **113 to 118 and 120 to 129** have not been judged one by one. The materials among them (120 to 129) are said to work in official Godot as ordinary shaders, so they need no engine change.
+- **113, sparse clue search:** implemented in a review branch as the new class `MathdotScentTracker`; the standalone math and toy-level tests pass; native integration is pending.
+- **114 (cracks), 115 (rock roughness and wear), 116 (sand ripples), 117 (damp rock), 118 (filtering procedural relief):** the research already has ordinary shaders. These are material-local algorithms; 118 needs the material's footprint/slopes and is not an automatic renderer fix. Leave them as shader examples until a common engine primitive needs them.
+- **120 (thin film), 121 (convex gems), 122 (skin), 123 (creases), 124 (wood), 125 (weave):** all have ordinary shader implementations in the research. Thin-film lookup, convex surface ray tracing, skin-specific optics, and pore/weave/wood geometry need the artist's material parameters; adding engine copies is not justified. Some require real GPU performance and independent physical verification.
+- **126 (rust), 127 (ice), 128 (wax), 129 (pearl):** the research contains shader examples for each. Each is driven by material-specific inputs or a fitted lookup rather than a missing general renderer primitive. Keep application-level implementations until stronger evidence supports a shared engine change.
 
 ## Comparison with Godot 4.9
 

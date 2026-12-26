@@ -77,6 +77,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotMove` | Lifts, cranes and cameras that speed up, brake and stop exactly at their end, as fast as their limits allow |
 | `MathdotSway` | Natural random sway, such as breathing or a handheld camera, of the same size at any frame rate |
 | `MathdotTracker` | Steadies a shaky signal, such as a VR hand, without trailing behind it |
+| `MathdotScentTracker` | Searches for a stationary hidden game object from sparse clues, balancing likely locations against unexplored ones |
 | `MathdotGait` | Walks for creatures with any number of legs, that recover from stumbles and lost legs |
 | `MathdotSpin` | Thrown objects that tumble and flip over as in reality |
 | `MathdotMotion` | Aiming at moving targets, the shortest drive with a turning circle, balls that curve, keeping balance, and staying out of pits |
@@ -141,7 +142,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- The built-in tools have 72 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
+- The base built-in tools have 72 tests. This review branch adds three tests for the clue-search tool and a script-level API check; native engine verification is pending.
 - Of the 87 tests added for the fixes, 60 fail without the fixes. All 87 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs, lightmaps, crossing glass and the shading of flat areas run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 

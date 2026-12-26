@@ -39,6 +39,7 @@
 #include "mathdot_planning.h"
 #include "mathdot_random.h"
 #include "mathdot_shapes.h"
+#include "mathdot_scent_tracker.h"
 #include "mathdot_statistics.h"
 #include "mathdot_terrain.h"
 
@@ -54,6 +55,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(MathdotMove);
 	GDREGISTER_CLASS(MathdotSway);
 	GDREGISTER_CLASS(MathdotTracker);
+	GDREGISTER_CLASS(MathdotScentTracker);
 	GDREGISTER_CLASS(MathdotGait);
 	GDREGISTER_CLASS(MathdotSpin);
 	GDREGISTER_ABSTRACT_CLASS(MathdotMotion);
