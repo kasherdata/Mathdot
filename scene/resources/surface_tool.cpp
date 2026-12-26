@@ -214,7 +214,10 @@ bool SurfaceTool::TriangleHasher::compare(const int *p_lhs, const int *p_rhs) {
 }
 
 void SurfaceTool::begin(Mesh::PrimitiveType p_primitive) {
+	// The number of weights can only be set before this, so it has to stay.
+	const SkinWeightCount previous_skin_weights = skin_weights;
 	clear();
+	skin_weights = previous_skin_weights;
 
 	primitive = p_primitive;
 	begun = true;

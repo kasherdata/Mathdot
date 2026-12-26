@@ -117,4 +117,23 @@ TEST_CASE("[Fork][SurfaceTool] The normals of a cube point to its corners, howev
 	}
 }
 
+TEST_CASE("[Fork][SurfaceTool] Surfaces with eight bones per vertex can be made") {
+	Ref<SurfaceTool> tool;
+	tool.instantiate();
+	tool->set_skin_weight_count(SurfaceTool::SKIN_8_WEIGHTS);
+	tool->begin(Mesh::PRIMITIVE_TRIANGLES);
+	CHECK(tool->get_skin_weight_count() == SurfaceTool::SKIN_8_WEIGHTS);
+	for (int i = 0; i < 3; i++) {
+		tool->set_bones(Vector<int>({ 0, 1, 2, 3, 4, 5, 6, 7 }));
+		tool->set_weights(Vector<float>({ 0.3, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1 }));
+		tool->add_vertex(Vector3(i == 1, i == 2, 0));
+	}
+	const Array arrays = tool->commit_to_arrays();
+	CHECK(PackedInt32Array(arrays[Mesh::ARRAY_BONES]).size() == 24);
+	CHECK(PackedFloat32Array(arrays[Mesh::ARRAY_WEIGHTS]).size() == 24);
+
+	tool->clear();
+	CHECK(tool->get_skin_weight_count() == SurfaceTool::SKIN_4_WEIGHTS);
+}
+
 } // namespace TestForkSmoothNormals
