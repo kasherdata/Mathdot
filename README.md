@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with eighteen bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
+**Godot 4.8 with twenty-five bug fixes and optimizations, and new built-in tools for games, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -29,11 +29,18 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Blending animations | The pose depends on which clip comes first, by up to 27° when two 80° turns are mixed | [Papers](mathdot/SOURCES.md#11-blending-animations) |
 | Light on stretched bones | The light on a character is up to 57° off where a bone is stretched or squashed in one direction | [Textbook formula](mathdot/SOURCES.md#18-light-on-stretched-bones) |
 | Sound analyzer | Short sounds, such as drum hits, can go almost unseen by the spectrum analyzer | [Paper](mathdot/SOURCES.md#16-sound-analyzer) |
+| Paths over roads | Paths miss cheap roads: with roads at half the cost, half of the paths on a grid aren't the cheapest | [Paper](mathdot/SOURCES.md#19-cheap-roads) |
+| Spin of small bodies | In Godot Physics, a 3 cm body made of several shapes spins 40% too slowly and around the wrong axis | [Paper](mathdot/SOURCES.md#20-spin-of-small-bodies) |
+| Collision shapes | Outlines are cut into about 13% more convex pieces than needed | [Paper](mathdot/SOURCES.md#21-fewer-collision-shapes) |
 | Spring bones (optional) | Hair and tails on spring bones move differently at 30 and at 120 FPS | [Worked out here](mathdot/SOURCES.md#17-spring-bones) |
 | Weight and balance of 2D shapes (optional) | 2D polygons and capsules turn as if they were rectangles, and polygons balance around the wrong point | [Paper](mathdot/SOURCES.md#12-weight-and-balance-of-2d-shapes) |
 | Springs that keep swinging (optional) | In Jolt Physics, springs of a generic 6DOF joint lose their swing even with zero damping | [Papers](mathdot/SOURCES.md#13-springs-that-keep-swinging) |
 | Hanging objects that keep swinging (optional) | In Jolt Physics, a 1 m pendulum loses 73% of its energy in a minute without any friction. Here it loses less than 1% | [Papers](mathdot/SOURCES.md#14-hanging-objects-that-keep-swinging) |
 | Particles that spread evenly (optional) | Half of the particles from a sphere start in the inner half of its radius, where 12.5% belong, and a 45° spread reaches up to 60° | [Book](mathdot/SOURCES.md#15-particles-that-spread-evenly) |
+| Drag (optional) | Bodies slow down more at a low physics tick rate than at a high one | [Worked out here](mathdot/SOURCES.md#22-drag-at-any-tick-rate) |
+| Sound filters (optional) | Low-pass and high-pass filters are twice as steep as they say, and muffle more the steeper they are. Band-limit filters do almost nothing | [Paper](mathdot/SOURCES.md#23-sound-filters) |
+| Equalizers (optional) | Equalizers change the sound by up to 5.9 dB with all sliders at 0 | [Paper](mathdot/SOURCES.md#24-equalizers) |
+| Even lines of text (optional) | Not a fault, but the last line of a text is often a single word | [Paper](mathdot/SOURCES.md#25-even-lines-of-text) |
 | Mipmaps (optional) | Detailed color textures darken with distance | [Standard](mathdot/SOURCES.md#10-mipmaps-that-average-light) |
 
 Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped.
@@ -82,6 +89,10 @@ These tools are part of the engine. Any script can use them, and each has a page
 - **Particles that spread evenly are off by default**, because existing effects would look emptier in the middle and narrower. Turn on `Rendering > Particles > Even Distribution` and restart the editor.
 - **Spring bones that ignore the frame rate are off by default**, because they change how hair moves in existing games. Turn on `Animation > Spring Bones > Frame Rate Independent`. It looks the same as before at 60 FPS. At 30, 120 and 240 FPS, the difference from 60 FPS shrinks to about a fifth, but not to 0.
 - **Seamless noise textures look different**, because their contrast is now even.
+- **Drag that ignores the tick rate is off by default**, because objects with a lot of drag slide a little further with it. Turn on `Physics > 2D > Exact Damping` or `Physics > 3D > Exact Damping`.
+- **Exact sound filters and equalizers are off by default**, because existing sounds would get brighter or a little quieter. Turn on `Audio > Effects > Exact Filters` and `Exact Equalizers`.
+- **Even lines are a wrapping mode of their own**, `Word (Even)`, for labels, buttons and other finished text.
+- **Collision shapes can be made of other pieces**, because outlines are cut in fewer places. They cover the same area.
 - **The editor is called Mathdot and has its own logo.** New projects start with that logo as their icon. The program file is still called `godot`, and it shares its settings folder with an installed Godot 4.8.
 - **Only the Windows editor has been built and tested.** There are no downloads and no tested export templates yet.
 
@@ -89,7 +100,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
 - The built-in tools have 51 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
-- Of the 45 tests added here, 31 fail without the fixes, at least one for every fix. All 45 pass here.
+- Of the 59 tests added for the fixes, 43 fail without the fixes, at least one for every fix. All 59 pass here.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
 ## Building

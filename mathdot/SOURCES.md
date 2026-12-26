@@ -105,6 +105,46 @@ Bones keep their length, and the direction of the pull changes while they swing.
 
 Bones that are only turned, moved or resized evenly look the same as before.
 
+## 19. Cheap roads
+
+- P. E. Hart, N. J. Nilsson, B. Raphael. *A Formal Basis for the Heuristic Determination of Minimum Cost Paths.* IEEE Transactions on Systems Science and Cybernetics 4(2), 100–107, 1968. [doi:10.1109/TSSC.1968.300136](https://doi.org/10.1109/TSSC.1968.300136). A* only finds the cheapest path if its guess of the remaining cost is never too high.
+
+Godot guesses the plain distance, which is too high once a point has a weight below 1. This fork multiplies the guess by the lowest weight. Paths with an own `_estimate_cost()`, and grids with jumping enabled, work as before.
+
+## 20. Spin of small bodies
+
+- J. Demmel, K. Veselić. *Jacobi's Method is More Accurate than QR.* SIAM Journal on Matrix Analysis and Applications 13(4), 1204–1245, 1992. [doi:10.1137/0613074](https://doi.org/10.1137/0613074). About the method Godot uses to find the axes a body spins around, and about judging what is left over by the size of the matrix itself.
+
+Godot stopped at a fixed small number. The numbers of a small, light body all start below that, so its axes were never worked out.
+
+## 21. Fewer collision shapes
+
+- M. Keil, J. Snoeyink. *On the Time Bound for Convex Decomposition of Simple Polygons.* International Journal of Computational Geometry & Applications 12(3), 181–192, 2002. [doi:10.1142/S0218195902000803](https://doi.org/10.1142/S0218195902000803). The fewest convex pieces, cutting only from corner to corner.
+
+The method is part of the PolyPartition library by Ivan Fratric, which Godot already includes but doesn't use here. Godot's copy crashed, because some steps through its lists were lost when it was adapted, and it could return pieces with a dent. Both are fixed here ([patch](../thirdparty/misc/patches/polypartition-0003-fix-convex-partition-opt.patch)). Outlines with holes or with more than 200 corners still use the quick method.
+
+## 22. Drag at any tick rate
+
+Plain math, without a paper of its own: something that loses speed in proportion to its speed slows down by `exp(-damp * time)`. The speed is now exact. The distance is not, because a body still moves at its new speed for the whole tick. With a damp of 5 at 60 ticks per second, that leaves about half of the old error.
+
+## 23. Sound filters
+
+- S. Butterworth. *On the Theory of Filter Amplifiers.* Experimental Wireless and the Wireless Engineer 7, 536–541, 1930. How to combine several filters so that they lose 3 dB at the cutoff, however many there are.
+
+That `resonance` only changes the sharpest filter, by up to 4 times, and that the band-limit filter is a notch filter of twice the width, are this fork's own choices.
+
+## 24. Equalizers
+
+- V. Välimäki, J. D. Reiss. *All About Audio Equalization: Solutions and Frontiers.* Applied Sciences 6(5), 129, 2016. [doi:10.3390/app6050129](https://doi.org/10.3390/app6050129). Equalizers with one peak filter after another, and how to make up for what each does to the bands around it.
+
+Neighbors that are very far apart, such as −60 dB next to +24 dB, can't be matched exactly. The closest of 12 tries is used then.
+
+## 25. Even lines of text
+
+- D. E. Knuth, M. F. Plass. *Breaking Paragraphs into Lines.* Software: Practice and Experience 11(11), 1119–1184, 1981. [doi:10.1002/spe.4380111102](https://doi.org/10.1002/spe.4380111102). Choosing all line breaks of a paragraph together, by the empty space they leave.
+
+This fork only uses the basic idea: the squares of the empty spaces get the lowest sum, with the number of lines as before.
+
 ## Built-in tools
 
 ### Motion
