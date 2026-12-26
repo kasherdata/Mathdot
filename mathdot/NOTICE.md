@@ -28,6 +28,8 @@ Those authors are not involved in Mathdot.
 
 ## Godot name and logo
 
-GODOT and GODOT ENGINE are trademarks of the Godot Foundation. They are used here only to say what Mathdot is based on. The Godot logo is by Andrea Calabró, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+GODOT and GODOT ENGINE are trademarks of the Godot Foundation. They are used here only to say what Mathdot is based on. The Foundation's [trademark policy](https://godot.foundation/policies-and-procedures/trademark-policy) doesn't allow another engine to use the logo as its own, so the editor shows the name Mathdot and a logo of its own. `mathdot/logo/make_logo.gd` draws it, and it is offered under the same MIT license as the rest. The word next to it is set in Inter Bold, which comes with Godot.
 
-The source still contains Godot's name and logo, so an editor built from it shows them. The Foundation's [trademark policy](https://godot.foundation/policies-and-procedures/trademark-policy) doesn't allow another engine to use the logo as its own. Replace both before you offer builds to others.
+Godot's logo by Andrea Calabró, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), is still in the source for the systems that Mathdot isn't built for: macOS, Linux, Android, iOS and the web, and in `misc/logo`. Replace it before you offer builds for those.
+
+Some names stay as they are on purpose. The program file is still called `godot`, and projects, saved games and export templates stay in the same folders, so that existing projects keep working. The details of the Windows program file still name Godot Engine as the maker, because most of it is their work.

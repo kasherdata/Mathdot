@@ -50,6 +50,7 @@ Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead 
 - **Particles that spread evenly are off by default**, because existing effects would look emptier in the middle and narrower. Turn on `Rendering > Particles > Even Distribution` and restart the editor.
 - **Spring bones that ignore the frame rate are off by default**, because they change how hair moves in existing games. Turn on `Animation > Spring Bones > Frame Rate Independent`. It looks the same as before at 60 FPS. At 30, 120 and 240 FPS, the difference from 60 FPS shrinks to about a fifth, but not to 0.
 - **Seamless noise textures look different**, because their contrast is now even.
+- **The editor is called Mathdot and has its own logo.** New projects start with that logo as their icon. The program file is still called `godot`, and it shares its settings folder with an installed Godot 4.8.
 - **Only the Windows editor has been built and tested.** There are no downloads and no tested export templates yet.
 
 ## How it was checked
