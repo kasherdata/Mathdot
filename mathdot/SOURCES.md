@@ -86,3 +86,9 @@ The limits are this fork's own choice and don't come from a paper. The correctio
 - L. Devroye. *Non-Uniform Random Variate Generation.* Springer, 1986. [doi:10.1007/978-1-4613-8643-8](https://doi.org/10.1007/978-1-4613-8643-8). How to turn evenly spread random numbers into evenly spread points in other shapes, such as a ball or the surface of a sphere.
 
 That gives the cube root for a ball, the square root for a circle, and an even choice of the cosine for a cone. How `flatness` squeezes the cone is this fork's own choice, made so that it never gets wider than the spread angle. The rings and "sphere surface" in 2D are unchanged.
+
+## 16. Sound analyzer
+
+- F. J. Harris. *On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform.* Proceedings of the IEEE 66(1), 51–83, 1978. [doi:10.1109/PROC.1978.10837](https://doi.org/10.1109/PROC.1978.10837). Why the pieces of sound that are analyzed should overlap when their ends are faded out.
+
+The pieces overlap by half, so the same short sound can still read up to twice as strong at one moment as at another. With the smallest sizes (256 and 512), several pieces pass between two frames of a game, and only the last one can be read.

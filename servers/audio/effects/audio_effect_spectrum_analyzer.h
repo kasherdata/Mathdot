@@ -30,6 +30,7 @@
 
 #pragma once
 
+#include "core/templates/local_vector.h"
 #include "servers/audio/audio_effect.h"
 
 class AudioEffectSpectrumAnalyzer;
@@ -48,8 +49,9 @@ private:
 	Ref<AudioEffectSpectrumAnalyzer> base;
 
 	Vector<Vector<AudioFrame>> fft_history;
+	LocalVector<AudioFrame> recent_frames; // The last fft_size * 2 frames. The second half is filled up before every FFT.
 	Vector<float> temporal_fft;
-	int temporal_fft_pos;
+	int recent_frames_pos;
 	int fft_size;
 	int fft_count;
 	int fft_pos;

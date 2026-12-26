@@ -110,25 +110,32 @@ void AudioEffectSpectrumAnalyzerInstance::process(const AudioFrame *p_src_frames
 
 	//capture spectrum
 	while (p_frame_count) {
-		int to_fill = fft_size * 2 - temporal_fft_pos;
+		int to_fill = fft_size * 2 - recent_frames_pos;
 		to_fill = MIN(to_fill, p_frame_count);
-		const double to_fill_step = Math::TAU / (double)(fft_size * 2);
 
-		float *fftw = temporal_fft.ptrw();
-		for (int i = 0; i < to_fill; i++) { //left and right buffers
-			float window = -0.5 * Math::cos(to_fill_step * (double)temporal_fft_pos) + 0.5;
-			fftw[temporal_fft_pos * 2] = window * p_src_frames->left;
-			fftw[temporal_fft_pos * 2 + 1] = 0;
-			fftw[(temporal_fft_pos + fft_size * 2) * 2] = window * p_src_frames->right;
-			fftw[(temporal_fft_pos + fft_size * 2) * 2 + 1] = 0;
-			++p_src_frames;
-			++temporal_fft_pos;
+		for (int i = 0; i < to_fill; i++) {
+			recent_frames[recent_frames_pos++] = *p_src_frames++;
 		}
 
 		p_frame_count -= to_fill;
 
-		if (temporal_fft_pos == fft_size * 2) {
+		if (recent_frames_pos == fft_size * 2) {
 			//time to do a FFT
+			// Each one includes the second half of the frames of the previous one. The window fades out both ends, so a short sound
+			// there would be missed otherwise.
+			const double window_step = Math::TAU / (double)(fft_size * 2);
+			float *fftw = temporal_fft.ptrw();
+			for (int i = 0; i < fft_size * 2; i++) { //left and right buffers
+				float window = -0.5 * Math::cos(window_step * (double)i) + 0.5;
+				fftw[i * 2] = window * recent_frames[i].left;
+				fftw[i * 2 + 1] = 0;
+				fftw[(i + fft_size * 2) * 2] = window * recent_frames[i].right;
+				fftw[(i + fft_size * 2) * 2 + 1] = 0;
+			}
+			for (int i = 0; i < fft_size; i++) {
+				recent_frames[i] = recent_frames[i + fft_size];
+			}
+
 			smbFft(fftw, fft_size * 2, -1);
 			smbFft(fftw + fft_size * 4, fft_size * 2, -1);
 			int next = (fft_pos + 1) % fft_count;
@@ -142,7 +149,7 @@ void AudioEffectSpectrumAnalyzerInstance::process(const AudioFrame *p_src_frames
 			}
 
 			fft_pos = next; //swap
-			temporal_fft_pos = 0;
+			recent_frames_pos = fft_size;
 		}
 	}
 }
@@ -200,7 +207,11 @@ Ref<AudioEffectInstance> AudioEffectSpectrumAnalyzer::instantiate() {
 	ins->fft_pos = 0;
 	ins->fft_history.resize(ins->fft_count);
 	ins->temporal_fft.resize(ins->fft_size * 8); //x2 stereo, x2 amount of samples for freqs, x2 for input
-	ins->temporal_fft_pos = 0;
+	ins->recent_frames.resize(ins->fft_size * 2);
+	for (AudioFrame &frame : ins->recent_frames) {
+		frame = AudioFrame(0, 0);
+	}
+	ins->recent_frames_pos = ins->fft_size;
 	for (int i = 0; i < ins->fft_count; i++) {
 		ins->fft_history.write[i].resize(ins->fft_size); //only magnitude matters
 		for (int j = 0; j < ins->fft_size; j++) {
