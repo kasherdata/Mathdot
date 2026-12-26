@@ -699,6 +699,19 @@ Ref<ArrayMesh> MeshInstance3D::bake_mesh_from_current_blend_shape_mix(Ref<ArrayM
 	return bake_mesh;
 }
 
+// Bones that are stretched unevenly tilt a surface, so its normal needs the cofactor matrix instead of the matrix itself.
+static Vector3 skin_normal(const Vector3 &p_normal, const Basis &p_basis) {
+	const Vector3 &x = p_basis.rows[0];
+	const Vector3 &y = p_basis.rows[1];
+	const Vector3 &z = p_basis.rows[2];
+	Vector3 result = Vector3(y.cross(z).dot(p_normal), z.cross(x).dot(p_normal), x.cross(y).dot(p_normal));
+	if (p_basis.determinant() < 0.0) {
+		result = -result; // Mirrored bones turn the cofactor matrix around.
+	}
+	const real_t length = result.length();
+	return length > 1e-15 ? result / length : p_basis.xform(p_normal).normalized();
+}
+
 Ref<ArrayMesh> MeshInstance3D::bake_mesh_from_current_skeleton_pose(Ref<ArrayMesh> p_existing) {
 	Ref<ArrayMesh> source_mesh = get_mesh();
 	ERR_FAIL_COND_V_MSG(source_mesh.is_null(), Ref<ArrayMesh>(), "The source mesh must be a valid ArrayMesh.");
@@ -789,8 +802,8 @@ Ref<ArrayMesh> MeshInstance3D::bake_mesh_from_current_skeleton_pose(Ref<ArrayMes
 
 		for (unsigned int vertex_index = 0; vertex_index < vertex_count; vertex_index++) {
 			Vector3 lerped_vertex;
-			Vector3 lerped_normal;
-			Vector3 lerped_tangent;
+			// The weighted average of the bones' matrices, as in the shader. What the weights don't cover stays in place.
+			Basis lerped_basis;
 
 			const Vector3 &source_vertex = source_vertices_ptr[vertex_index];
 
@@ -821,30 +834,21 @@ Ref<ArrayMesh> MeshInstance3D::bake_mesh_from_current_skeleton_pose(Ref<ArrayMes
 				}
 				int vertex_bone_index = source_bones_ptr[vertex_index * bones_per_vertex + weight_index];
 				const Transform3D &bone_transform = bone_transforms[vertex_bone_index];
-				const Basis bone_basis = bone_transform.basis.orthonormalized();
 
 				ERR_FAIL_INDEX_V(vertex_bone_index, static_cast<int>(bone_transforms.size()), Ref<ArrayMesh>());
 
 				lerped_vertex += source_vertex.lerp(bone_transform.xform(source_vertex), bone_weight) - source_vertex;
-				;
-
-				if (use_normal_array) {
-					lerped_normal += source_normal.lerp(bone_basis.xform(source_normal), bone_weight) - source_normal;
-				}
-
-				if (use_tangent_array) {
-					lerped_tangent += source_tangent_vec3.lerp(bone_basis.xform(source_tangent_vec3), bone_weight) - source_tangent_vec3;
-				}
+				lerped_basis += (bone_transform.basis - Basis()) * bone_weight;
 			}
 
 			lerped_vertices_ptrw[vertex_index] += lerped_vertex;
 
 			if (use_normal_array) {
-				lerped_normals_ptrw[vertex_index] = (source_normal + lerped_normal).normalized();
+				lerped_normals_ptrw[vertex_index] = skin_normal(source_normal, lerped_basis);
 			}
 
 			if (use_tangent_array) {
-				lerped_tangent = (source_tangent_vec3 + lerped_tangent).normalized();
+				const Vector3 lerped_tangent = lerped_basis.xform(source_tangent_vec3).normalized();
 				lerped_tangents_ptrw[tangent_index] = lerped_tangent.x;
 				lerped_tangents_ptrw[tangent_index + 1] = lerped_tangent.y;
 				lerped_tangents_ptrw[tangent_index + 2] = lerped_tangent.z;

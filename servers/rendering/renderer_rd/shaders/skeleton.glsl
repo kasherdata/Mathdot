@@ -120,6 +120,17 @@ uint encode_tang_to_uint_oct(vec4 base) {
 	return vec2_to_uint(oct);
 }
 
+// Bones that are stretched unevenly tilt a surface, so its normal needs the cofactor matrix instead of the matrix itself.
+// The rows of the skinning matrix are in the columns of m.
+vec3 skin_normal(vec3 normal, mat3 m) {
+	vec3 a = cross(m[1], m[2]);
+	vec3 result = vec3(dot(a, normal), dot(cross(m[2], m[0]), normal), dot(cross(m[0], m[1]), normal));
+	// Mirrored bones turn the cofactor matrix around.
+	result *= dot(m[0], a) < 0.0 ? -1.0 : 1.0;
+	float len = length(result);
+	return len > 1e-15 ? result / len : normalize(normal * m);
+}
+
 void main() {
 	uint index = gl_GlobalInvocationID.x;
 	if (index >= params.vertex_count) {
@@ -287,7 +298,7 @@ void main() {
 
 		//reverse order because its transposed
 		vertex = (vec4(vertex, 1.0) * m).xyz;
-		normal = normalize((vec4(normal, 0.0) * m).xyz);
+		normal = skin_normal(normal, mat3(m));
 		tangent.xyz = normalize((vec4(tangent.xyz, 0.0) * m).xyz);
 	}
 

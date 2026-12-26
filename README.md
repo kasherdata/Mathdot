@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with seventeen bug fixes and optimizations, most of them based on published math.**
+**Godot 4.8 with eighteen bug fixes and optimizations, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -27,6 +27,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Seamless noise | Contrast drops to about 73% in the blended band | [Paper](mathdot/SOURCES.md#8-seamless-noise) |
 | Cubic image resizing | HDR images aren't interpolated, and shrinking leaves false patterns | [Paper](mathdot/SOURCES.md#9-cubic-image-resizing) |
 | Blending animations | The pose depends on which clip comes first, by up to 27° when two 80° turns are mixed | [Papers](mathdot/SOURCES.md#11-blending-animations) |
+| Light on stretched bones | The light on a character is up to 57° off where a bone is stretched or squashed in one direction | [Textbook formula](mathdot/SOURCES.md#18-light-on-stretched-bones) |
 | Sound analyzer | Short sounds, such as drum hits, can go almost unseen by the spectrum analyzer | [Paper](mathdot/SOURCES.md#16-sound-analyzer) |
 | Spring bones (optional) | Hair and tails on spring bones move differently at 30 and at 120 FPS | [Worked out here](mathdot/SOURCES.md#17-spring-bones) |
 | Weight and balance of 2D shapes (optional) | 2D polygons and capsules turn as if they were rectangles, and polygons balance around the wrong point | [Paper](mathdot/SOURCES.md#12-weight-and-balance-of-2d-shapes) |
@@ -55,7 +56,7 @@ Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead 
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
 - Of the 45 tests added here, 31 fail without the fixes, at least one for every fix. All 45 pass here.
-- The mipmap and particle options were checked on a graphics card in all three renderers.
+- The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
 ## Building
 

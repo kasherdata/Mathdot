@@ -98,3 +98,9 @@ The pieces overlap by half, so the same short sound can still read up to twice a
 Plain math, without a paper of its own: slowing down by a fixed part in every step is a geometric series, and the sum of that series says what many small steps do together. This fork takes one step that equals as many steps at 60 FPS as fit into the frame, also for parts of a step. The problem was reported to Godot by others ([103229](https://github.com/godotengine/godot/issues/103229)).
 
 Bones keep their length, and the direction of the pull changes while they swing. Both are still worked out once per frame, so a small difference between frame rates remains.
+
+## 18. Light on stretched bones
+
+- E. Lengyel. *Foundations of Game Engine Development, Volume 1: Mathematics.* Terathon Software, 2016. Why the direction a surface faces has to be turned by the cofactor matrix, and not by the matrix that moves its points.
+
+Bones that are only turned, moved or resized evenly look the same as before.

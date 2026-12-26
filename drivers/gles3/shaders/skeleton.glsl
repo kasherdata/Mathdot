@@ -146,6 +146,19 @@ vec4 vec2_to_vec4(uvec2 p_vec) {
 	return vec4(unpackSnorm2x16(p_vec.x), unpackSnorm2x16(p_vec.y));
 }
 
+#if !defined(MODE_2D) && defined(USE_SKELETON) && defined(USE_NORMAL)
+// Bones that are stretched unevenly tilt a surface, so its normal needs the cofactor matrix instead of the matrix itself.
+// The rows of the skinning matrix are in the columns of m.
+highp vec3 skin_normal(highp vec3 normal, highp mat3 m) {
+	highp vec3 a = cross(m[1], m[2]);
+	highp vec3 result = vec3(dot(a, normal), dot(cross(m[2], m[0]), normal), dot(cross(m[0], m[1]), normal));
+	// Mirrored bones turn the cofactor matrix around.
+	result *= dot(m[0], a) < 0.0 ? -1.0 : 1.0;
+	highp float len = length(result);
+	return len > 1e-15 ? result / len : normalize(normal * m);
+}
+#endif
+
 void main() {
 #ifdef MODE_2D
 	out_vertex = in_vertex;
@@ -263,7 +276,7 @@ void main() {
 	out_vertex = (vec4(out_vertex, 1.0) * m).xyz;
 #ifdef USE_NORMAL
 	vec3 vertex_normal = oct_to_vec3(out_normal);
-	out_normal = vec3_to_oct(normalize((vec4(vertex_normal, 0.0) * m).xyz));
+	out_normal = vec3_to_oct(skin_normal(vertex_normal, mat3(m)));
 #endif // USE_NORMAL
 #ifdef USE_TANGENT
 	vec4 vertex_tangent = oct_to_tang(out_tangent);
