@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "servers/rendering/storage"))
 from make_ltc_lut import make_metal_f82_atlas
 
-W, H = 1024, 8
+W, H = 1024, 10
 
 
 @contextmanager
@@ -84,10 +84,18 @@ void main() {
     } else if (row == 6) {
         vec4 coeff = texture(atlas_tex, mathdot_ltc2_uv(uv));
         value = mathdot_f82_area(base * coeff.y + (f90-base) * coeff.z, f90, coeff.yzw, parameters);
-    } else {
+    } else if (row == 7) {
         vec3 extreme_f0 = vec3(0.0, 0.001, 0.999);
         vec3 extreme_edge = vec3(1.0, 0.0, 0.0);
         value = mathdot_f82_direct(extreme_f0 + (f90-extreme_f0)*m5, f90, c, m5, mathdot_f82_parameters(extreme_f0, extreme_edge, 1.0));
+    } else if (row == 8) {
+        vec3 mixed_f0 = mix(vec3(0.04), base, 0.25);
+        vec3 mixed_legacy = mixed_f0 + (0.3-mixed_f0)*m5;
+        value = mathdot_f82_direct(mixed_legacy, 0.3, c, m5, mathdot_f82_parameters(base, edge, 0.25));
+    } else {
+        vec3 abc = texture(atlas_tex, mathdot_f82_env_uv(c, float((i * 97) % 1024) / 1023.0)).rgb;
+        vec3 mixed_f0 = mix(vec3(0.04), base, 0.25);
+        value = mathdot_f82_environment(legacy, mixed_f0, 0.3, abc, mathdot_f82_parameters(base, edge, 0.25));
     }
     frag = vec4(value, 1.0);
 }"""
@@ -162,7 +170,14 @@ def main():
         print(f"Readback row {row}: max absolute error {error:.9g}")
     assert np.array_equal(result[3], result[4])
     assert np.all((result[7]>=0)&(result[7]<=1))
-    print("Zero-metal and sentinel outputs identical; extreme reflectances bounded; 8192 RGBA32F pixels checked.")
+    mixed_f0 = 0.75*0.04 + 0.25*base
+    partial_direct = mixed_f0 + (0.3-mixed_f0)*m**5 + 0.7*0.25*m**5 - 0.25*a*c*m**6
+    partial_env = 0.75*legacy + 0.25*(mixed_f0*abc[:,1:2]+(0.3-mixed_f0)*abc[:,0:1]) + 0.7*0.25*abc[:,0:1] - 0.25*a*abc[:,2:3]
+    for row, value in ((8, partial_direct), (9, partial_env)):
+        error = np.max(np.abs(result[row]-value))
+        assert error < 2e-5, (row,error)
+        print(f"Readback row {row} partial metalness: max absolute error {error:.9g}")
+    print("Zero-metal and sentinel outputs identical; extreme reflectances bounded; 10240 RGBA32F pixels checked.")
 
 
 if __name__ == "__main__":

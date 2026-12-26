@@ -63,11 +63,29 @@ The numerical test also integrates the exact same weighting used by Forward+'s c
 
 `python3 mathdot/checks/metal-fresnel/make_f82_lut.py --old-ltc servers/rendering/storage/ltc/ltc_lut2.dds --output /tmp/metal_f82_moments.bin.zlib` regenerates the compressed moments (NumPy). The independent 65,536-sample integration validation over 802 roughness/view combinations measured max environment iron coefficient Delta E76 0.5716 and 95th percentile 0.0828. Absolute max A/B/C errors were 0.010981/0.010961/0.000191. The area A/B reference agrees with the old fitted moments with mean errors 0.000051/0.001705; this is only a consistency check, not a measured finite-area-lobe error. Inspect the script options before replacing the committed table.
 
-`python3 mathdot/checks/metal-fresnel/check_integration_egl.py` executes the actual shared engine GLSL and packed atlas against an independent CPU comparison. Mesa llvmpipe read back 8,192 RGBA32F pixels: old/new LTC RGB sampling matched exactly in the 1,024 sampled UVs, the original 49,152 RGB bytes were identical, and direct/environment/area RGB errors were below 3e-7. Zero-metal and negative-sentinel outputs were identical. This does not run the Godot renderer.
+`python3 mathdot/checks/metal-fresnel/check_integration_egl.py` executes the actual shared engine GLSL and packed atlas against an independent CPU comparison. Mesa llvmpipe read back 10,240 RGBA32F pixels: old/new LTC RGB sampling matched exactly in the 1,024 sampled UVs, the original 49,152 RGB bytes were identical, and direct/environment/area RGB errors were below 3e-7. Zero-metal and negative-sentinel outputs were identical; the fractional-metalness, non-unit legacy F90 checks also agreed with the CPU formula. This does not run the Godot renderer.
 
-`python3 mathdot/checks/metal-fresnel/check_renderer_glsl.py /path/to/glslangValidator` uses the engine's own shader include builders; SCons must be on the Python path. glslang 15.2 linked 29 representative actual scene vertex/fragment variants: default on and off, fallback modes, depth/material, lightmap, motion vectors, mobile explicit FP16, Forward+ separate specular and Compatibility additive/environment-only configurations. RD variants compile Vulkan SPIR-V; GLES variants link GLSL ES 3.00. This is offline compilation, not GPU driver rendering or exhaustive specialization coverage.
+`python3 mathdot/checks/metal-fresnel/check_renderer_glsl.py /path/to/glslangValidator` uses the engine's own shader include builders; SCons must be on the Python path. glslang 15.2 linked 38 representative actual scene vertex/fragment variants: default on and off, clearcoat/vertex/toon/unshaded/specular-disabled fallback modes, depth/material, lightmap, motion vectors, mobile explicit FP16, Forward+ separate specular and Compatibility additive/environment-only configurations. RD variants compile Vulkan SPIR-V; GLES variants link GLSL ES 3.00. This is offline compilation, not GPU driver rendering or exhaustive specialization coverage.
 
-Run the native API/resource/ShaderCompiler tests with a Mathdot editor build: `godot --headless --test --test-case="*MetalF82*"`.
+Run the native API/resource/ShaderCompiler tests with a Mathdot editor build: `godot --headless --test --test-case="*MetalF82*"`. The GDScript-facing API regression is `godot --headless --path mathdot/checks/metal-fresnel/render_probe --script api_probe.gd`. Official Godot 4.8 stable 6b1d9928d correctly failed that regression with exit 2 (missing opt-in API); that API red test is separate from the measured Schlick accuracy defect above.
+
+### Native build and regression outcome
+
+A complete Linux editor/test build of the renderer integration succeeded in 21m06s with SCons `platform=linuxbsd target=editor tests=yes optimize=none debug_symbols=no accesskit=no x11=no wayland=no vulkan=yes opengl3=yes -j5`. Both renderer backends were compiled; tests use the dummy renderer because this environment has no working graphical display. Focused F82 C++ cases were 3/3 (36 assertions), and the GDScript API regression was 10/10. The complete fork/Mathdot set was 162/162 (1,032,184 assertions); remaining selected engine tests were 1,447/1,447 (531,722 assertions). Combined: 1,609 passes and 1,563,906 assertions, excluding six Unix-domain-socket tests unavailable in the environment and three tests skipped by the suite.
+
+An initial non-fork run with noncanonical XDG paths (containing `..`) caused three cache/log/scene test failures. The same seven failed assertions reproduced on the preceding build; both builds passed all three cases after canonicalizing the paths, and the new full non-fork rerun then passed. No unrelated engine changes were needed. Set XDG cache/data/config to existing absolute canonical directories when running these tests. These results verify compilation and native API behavior, not physical-device rendering.
+
+### Real-engine visual fixture (requires a graphical build and display)
+
+The self-contained project in `render_probe/` draws an iron sphere at roughness 0.15 and 0.65 under each of directional, omni, spot, area, and environment light. It captures off, off-with-a-changed-edge-color, and on, saving PNGs and reporting max RGB difference and number of changed pixels. It rejects dummy/headless rendering rather than mistaking an empty screenshot for success. Example, from repository root:
+
+```sh
+godot --path mathdot/checks/metal-fresnel/render_probe --script probe.gd --rendering-method forward_plus
+godot --path mathdot/checks/metal-fresnel/render_probe --script probe.gd --rendering-method mobile
+godot --path mathdot/checks/metal-fresnel/render_probe --script probe.gd --rendering-method gl_compatibility
+```
+
+Set `MATHDOT_F82_OUTPUT` to an output directory if desired. The default-off tolerance is one SDR quantization step, and an enabled effect must be visible in each scene. This is a smoke fixture, not the measured-reflectance accuracy test; a comparison against an official Godot 4.8 build and HDR linear image truth, reflection probe/SSR and textured area cases are still required. This script passed GDScript parsing and explicitly rejected the dummy renderer; the actual graphical run has not been performed.
 
 ## Release gates
 

@@ -17,7 +17,6 @@ COMMON = """#define MAX_ROUGHNESS_LOD 7.0
 #define MAX_DIRECTIONAL_LIGHT_DATA_STRUCTS 8
 #define FRAGMENT_CODE_USED
 #define NORMAL_USED
-#define SPECULAR_SCHLICK_GGX
 #define samplerExternalOES sampler2D
 """
 RD_DEFINES = """#define RENDER_DRIVER_VULKAN
@@ -82,6 +81,9 @@ def main():
             configurations = {"off": (False, ""), "on": (True, ""),
                               "clearcoat_fallback": (True, "#define LIGHT_CLEARCOAT_USED\n"),
                               "vertex_fallback": (True, "#define USE_VERTEX_LIGHTING\n"),
+                              "toon_fallback": (True, "#define SPECULAR_TOON\n#define DIFFUSE_TOON\n"),
+                              "disabled_fallback": (True, "#define SPECULAR_DISABLED\n"),
+                              "unshaded_fallback": (True, "#define MODE_UNSHADED\n"),
                               "depth": (True, "#define MODE_RENDER_DEPTH\n")}
             if gles:
                 configurations["environment_only"] = True, "#define DISABLE_LIGHT_AREA\n"
