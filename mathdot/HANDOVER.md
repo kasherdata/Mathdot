@@ -29,6 +29,8 @@ bin/godot.linuxbsd.editor.x86_64 --headless --test
 
 There, 1,611 of 1,612 tests passed at commit `7980b09d`. The other one, `[IP] resolve_hostname`, needs IPv6, which that computer didn't have. Keep the program in `bin`, or the tests can't find their data.
 
+The separate brief 96 review ran the Linux editor/test build with default modules and graphics/display drivers disabled. Three new MathdotRegex cases passed (62,025 assertions), as did ten public script regression groups and all 1,609 selected native cases (1,625,712 assertions). Six UDS cases unavailable on this computer and three default skips were excluded. The official and preceding Mathdot RegEx searches both missed the pathological matches; MathdotRegex correctly finds them. See [the regex review](checks/regex-linear/README.md) for timings, syntax subset and exact commands.
+
 - Run tests from the repository's root, or tests with scenes crash. `test.ps1` does this.
 - Two runs at the same time empty each other's folder and can end with "success" without testing anything. `test.ps1` prevents this between its own parts.
 - Without a graphics card, Godot has no real skeletons, meshes or shaders. Those are checked by the small projects in `mathdot/checks/`.

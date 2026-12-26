@@ -1,6 +1,6 @@
 # Optional finite-state text search (brief 96)
 
-Godot uses a backtracking regular-expression engine, and can exhaust its matching budget before finding a real match. The existing Mathdot bug fix reports that error but does not recover the match. On official Godot 4.8 stable 6b1d9928d, `official.gd` reproduced both false negatives: `(a+)+c|z` with 40 letters then z (170,088 µs), and `^(\w+,?)+;|!` with 25 letters then ! (217,366 µs). Exit 1 indicates the missed match. Exact time varies.
+Godot uses a backtracking regular-expression engine, and can exhaust its matching budget before finding a real match. The existing Mathdot bug fix reports that error but does not recover the match. On official Godot 4.8 stable 6b1d9928d, `official.gd` reproduced both false negatives: `(a+)+c|z` with 40 letters then z (170,088 µs), and `^(\w+,?)+;|!` with 25 letters then ! (217,366 µs). Exit 1 indicates the missed match. Exact time varies: a second official run took 199,944 and 242,506 µs and again missed both. The preceding Mathdot base reproduced both false negatives and did log PCRE2 match-limit errors, confirming that the existing diagnostics fix does not recover matches.
 
 This review adds a separate class rather than changing any existing RegEx behavior or promising full PCRE compatibility. It compiles the pattern into a state graph. Each character advances all reachable states; each state is visited at most once per position (including zero-width assertions and epsilon cycles). Even if there are exponentially many paths through the graph, there are only as many reachable states as the graph contains. With P compiled states plus character-class ranges, a subject of length N costs O(P·N) time and O(P) additional memory. There is no arbitrary matching-work limit that could turn a positive into a false negative. This is not constant-time: very large patterns and inputs are still expensive, so impose reasonable input limits and handle errors explicitly.
 
@@ -17,7 +17,7 @@ if rx.search("aaaaaz") == MathdotRegex.MATCH_FOUND:
 
 `search(subject, true)` tests the whole subject. The result is an enum, not a Boolean: MATCH_INVALID = -1 means no valid pattern, MATCH_NONE = 0 means a valid pattern did not match, MATCH_FOUND = 1 means a match exists. Always compare explicitly. A failed compile clears the old automaton.
 
-Supports literal Unicode code points, ordinary and noncapturing groups (not captures), alternation, *, +, ?, ASCII \d, \w, \s and their negations, bracket classes and ordered ranges, dot except LF, ^, $, \A, \Z, \z, \b, \B (ASCII words), escaped punctuation and selected control/hex escapes (\n, \r, \t, \a, \f, \b inside a class, \xNN or \x{NNNN}). \$ and \Z can match before the final LF. No inline flags, backreferences, captures, lookaround, counted repeats, lazy/possessive repeats, POSIX classes, Unicode property escapes, or APIs for match spans, substitutions, and capture position. Unsupported syntax is rejected, not silently reinterpreted. The limit is 2048 pattern characters and 128 nested groups.
+Supports literal Unicode code points, ordinary and noncapturing groups (not captures), alternation, *, +, ?, ASCII \d, \w, \s and their negations, bracket classes and ordered ranges, dot except LF, ^, $, \A, \Z, \z, \b, \B (ASCII words), escaped punctuation and selected control/hex escapes (\n, \r, \t, \a, \f, \b inside a class, \xNN or \x{NNNN}). $ and \Z can match before the final LF. No inline flags, backreferences, captures, lookaround, counted repeats, lazy/possessive repeats, POSIX classes, Unicode property escapes, or APIs for match spans, substitutions, and capture position. Unsupported syntax is rejected, not silently reinterpreted. The limit is 2048 pattern characters and 128 nested groups.
 
 The underlying method is from Thompson's 1968 paper ([DOI](https://doi.org/10.1145/363347.363387), [original paper](https://www.jmeiners.com/efficient-programming-with-components/papers/regular-expressions.pdf)); see also Russ Cox's [2007 explanation](https://swtch.com/~rsc/regexp/regexp1.html). This graph parser/evaluator is an independent implementation.
 
@@ -32,6 +32,15 @@ godot --headless --test --test-case='*Mathdot*Regex*'
 ```
 
 The native regression tests compare existence and full match on 30,000 random pattern/subject pairs against standard RegEx, exercise syntax/error paths and positive and negative nested-loop patterns up to one million characters. The script test exercises the API that game code calls and returns exit 2 if the class is absent (verified official Godot 4.8).
+
+### Verified native results
+
+Linux editor/test build succeeded with `platform=linuxbsd target=editor tests=yes optimize=none debug_symbols=no accesskit=no x11=no wayland=no vulkan=no opengl3=no`. The module compiled after adding its enum type-info include. An unrelated generated editor translation exceeded memory in the parallel build; building that object single-threaded and continuing at three jobs succeeded. Graphics and Windows are not part of this verification.
+
+- Focused C++ tests: 3/3 cases, 62,025/62,025 assertions, including 30,000 random pattern/subject pairs checked twice (substring and full match), explicit invalid syntax and million-character cases.
+- New Godot GDScript regression: 10/10 public API groups. The two official misses now return MATCH_FOUND at 114 µs and 11 µs respectively on this machine. 100,000-character positive/negative examples took 18.2/22.9 ms from script, and the nested-empty-loop negative took 51.8 ms.
+- For the same C++ positive plus negative pair, 10,000/100,000/1,000,000 characters took 2.86/27.98/292.29 ms respectively in the unoptimized build. This is consistent with linear scaling as text grows at fixed pattern size. These are measured timings, not a wall-clock guarantee or a PCRE speed comparison for ordinary patterns.
+- Full filtered native suite: 1,609/1,609 cases, 1,625,712 assertions and no failures. Six Unix-domain socket cases were excluded due to the environment's unavailable socket creation and three built-in cases were skipped. Run from the repo root, with canonical existing XDG dirs, e.g. `godot --headless --test --test-case-exclude='*UDSServer*'`.
 
 ## Remaining briefing assessment (94–112)
 

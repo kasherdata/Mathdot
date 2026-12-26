@@ -32,6 +32,7 @@
 
 #include "core/object/ref_counted.h"
 #include "core/templates/vector.h"
+#include "core/variant/type_info.h"
 
 /// A regular-language existence test, without backtracking or capture state.
 class MathdotRegex : public RefCounted {
