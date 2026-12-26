@@ -9404,6 +9404,7 @@ void TextEdit::_update_wrap_at_column(bool p_force) {
 		if (get_line_wrapping_mode() == LineWrappingMode::LINE_WRAPPING_BOUNDARY) {
 			BitField<TextServer::LineBreakFlag> autowrap_flags = TextServer::BREAK_MANDATORY;
 			switch (autowrap_mode) {
+				case TextServer::AUTOWRAP_WORD_EVEN: // Lines would jump about while typing.
 				case TextServer::AUTOWRAP_WORD_SMART:
 					autowrap_flags = TextServer::BREAK_WORD_BOUND | TextServer::BREAK_ADAPTIVE | TextServer::BREAK_MANDATORY;
 					break;

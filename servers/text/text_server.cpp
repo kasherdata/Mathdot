@@ -587,6 +587,7 @@ void TextServer::_bind_methods() {
 	BIND_ENUM_CONSTANT(AUTOWRAP_ARBITRARY);
 	BIND_ENUM_CONSTANT(AUTOWRAP_WORD);
 	BIND_ENUM_CONSTANT(AUTOWRAP_WORD_SMART);
+	BIND_ENUM_CONSTANT(AUTOWRAP_WORD_EVEN);
 
 	/* LineBreakFlag */
 	BIND_BITFIELD_FLAG(BREAK_NONE);
@@ -600,6 +601,7 @@ void TextServer::_bind_methods() {
 	BIND_BITFIELD_FLAG(BREAK_TRIM_INDENT);
 	BIND_BITFIELD_FLAG(BREAK_TRIM_START_EDGE_SPACES);
 	BIND_BITFIELD_FLAG(BREAK_TRIM_END_EDGE_SPACES);
+	BIND_BITFIELD_FLAG(BREAK_EVEN_LINES);
 
 	/* VisibleCharactersBehavior */
 	BIND_ENUM_CONSTANT(VC_CHARS_BEFORE_SHAPING);
@@ -1217,7 +1219,123 @@ PackedInt32Array TextServer::shaped_text_get_line_breaks(const RID &p_shaped, do
 		lines.push_back(0);
 	}
 
+	if (p_break_flags.has_flag(BREAK_EVEN_LINES) && p_break_flags.has_flag(BREAK_WORD_BOUND) && !p_break_flags.has_flag(BREAK_TRIM_INDENT) && p_width > 0.0 && lines.size() > 2) {
+		return _get_even_line_breaks(p_shaped, lines, p_width, p_break_flags);
+	}
 	return lines;
+}
+
+// Moves the breaks between lines that are filled as far as possible, so that the squares of their empty spaces have the lowest sum.
+// The number of lines stays the same.
+PackedInt32Array TextServer::_get_even_line_breaks(const RID &p_shaped, const PackedInt32Array &p_lines, double p_width, BitField<TextServer::LineBreakFlag> p_break_flags) const {
+	struct Word {
+		int start = 0; // The first character of the word.
+		int end = 0; // Behind its last visible character.
+		int next = 0; // Behind the spaces that follow.
+		double visible_width = 0.0;
+		double width = 0.0;
+
+		// The best way to continue if a line starts here.
+		int lines = 0;
+		double penalty = 0.0;
+		int next_line = 0;
+	};
+
+	const int glyph_count = shaped_text_get_glyph_count(p_shaped);
+	const Glyph *glyphs = const_cast<TextServer *>(this)->shaped_text_sort_logical(p_shaped);
+	PackedInt32Array result;
+	LocalVector<Word> words;
+	int glyph = 0;
+
+	for (int first = 0; first < p_lines.size();) {
+		// Collect the words up to a mandatory break or the end of the text.
+		while (glyph < glyph_count && glyphs[glyph].start < p_lines[first]) {
+			glyph++;
+		}
+		words.clear();
+		bool can_change = true;
+		bool in_word = false;
+		bool ended = false;
+		while (glyph < glyph_count && !ended) {
+			const Glyph &cluster = glyphs[glyph];
+			double advance = 0.0;
+			while (glyph < glyph_count && glyphs[glyph].start == cluster.start && glyphs[glyph].end == cluster.end) {
+				advance += glyphs[glyph].advance * glyphs[glyph].repeat;
+				glyph++;
+			}
+			if (!in_word) {
+				Word word;
+				word.start = cluster.start;
+				word.end = cluster.start;
+				words.push_back(word);
+				in_word = true;
+			}
+			Word &word = words[words.size() - 1];
+			const bool is_hard = (cluster.flags & GRAPHEME_IS_BREAK_HARD) == GRAPHEME_IS_BREAK_HARD;
+			const bool is_soft = (cluster.flags & GRAPHEME_IS_BREAK_SOFT) == GRAPHEME_IS_BREAK_SOFT;
+			const bool is_hyphen = (cluster.flags & GRAPHEME_IS_SOFT_HYPHEN) == GRAPHEME_IS_SOFT_HYPHEN;
+			word.width += advance;
+			word.next = cluster.end;
+			if (!is_hard && (cluster.flags & GRAPHEME_IS_SPACE) != GRAPHEME_IS_SPACE) {
+				word.end = cluster.end;
+				word.visible_width = word.width;
+			}
+			ended = is_hard && p_break_flags.has_flag(BREAK_MANDATORY);
+			if (ended || (is_soft && !is_hyphen)) {
+				in_word = false;
+			}
+		}
+		const int paragraph_end = words.is_empty() ? p_lines[first + 1] : words[words.size() - 1].next;
+		int last = first;
+		while (last + 2 < p_lines.size() && p_lines[last + 2] < paragraph_end) {
+			last += 2;
+		}
+
+		const int line_count = (last - first) / 2 + 1;
+		const int word_count = words.size();
+		can_change = line_count > 1 && word_count >= line_count;
+		for (int i = word_count - 1; i >= 0 && can_change; i--) {
+			Word &word = words[i];
+			word.lines = INT32_MAX;
+			double width = 0.0;
+			for (int j = i; j < word_count; j++) {
+				const double empty = p_width - width - words[j].visible_width;
+				width += words[j].width;
+				// The usual breaks also need room for the space behind a word, except for the last one.
+				if (j < word_count - 1 ? width > p_width : empty < 0.0) {
+					break;
+				}
+				const int lines = j < word_count - 1 ? words[j + 1].lines + 1 : 1;
+				const double penalty = empty * empty + (j < word_count - 1 ? words[j + 1].penalty : 0.0);
+				if (lines < word.lines || (lines == word.lines && penalty < word.penalty)) {
+					word.lines = lines;
+					word.penalty = penalty;
+					word.next_line = j + 1;
+				}
+			}
+			can_change = word.lines != INT32_MAX; // There can be a word that is wider than a line.
+		}
+
+		if (can_change && words[0].lines <= line_count) {
+			for (int i = 0; i < word_count; i = words[i].next_line) {
+				const int next_line = words[i].next_line;
+				result.push_back(i == 0 ? p_lines[first] : words[i].start);
+				if (next_line == word_count) {
+					result.push_back(p_lines[last + 1]);
+				} else {
+					const Word &last_word = words[next_line - 1];
+					result.push_back(p_break_flags.has_flag(BREAK_TRIM_END_EDGE_SPACES) ? last_word.end : last_word.next);
+				}
+			}
+		} else {
+			for (int i = first; i < last + 2; i++) {
+				result.push_back(p_lines[i]);
+			}
+		}
+		first = last + 2;
+	}
+
+	return result;
 }
 
 PackedInt32Array TextServer::shaped_text_get_word_breaks(const RID &p_shaped, BitField<TextServer::GraphemeFlag> p_grapheme_flags, BitField<TextServer::GraphemeFlag> p_skip_grapheme_flags) const {

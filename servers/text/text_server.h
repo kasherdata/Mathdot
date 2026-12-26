@@ -99,7 +99,8 @@ public:
 		AUTOWRAP_OFF,
 		AUTOWRAP_ARBITRARY,
 		AUTOWRAP_WORD,
-		AUTOWRAP_WORD_SMART
+		AUTOWRAP_WORD_SMART,
+		AUTOWRAP_WORD_EVEN,
 	};
 
 	enum LineBreakFlag {
@@ -116,6 +117,7 @@ public:
 		BREAK_TRIM_INDENT = 1 << 5,
 		BREAK_TRIM_START_EDGE_SPACES = 1 << 6,
 		BREAK_TRIM_END_EDGE_SPACES = 1 << 7,
+		BREAK_EVEN_LINES = 1 << 8,
 
 		BREAK_TRIM_MASK = BREAK_TRIM_INDENT | BREAK_TRIM_START_EDGE_SPACES | BREAK_TRIM_END_EDGE_SPACES,
 	};
@@ -545,6 +547,7 @@ public:
 
 	virtual Vector2i shaped_text_get_range(const RID &p_shaped) const = 0;
 
+	PackedInt32Array _get_even_line_breaks(const RID &p_shaped, const PackedInt32Array &p_lines, double p_width, BitField<TextServer::LineBreakFlag> p_break_flags) const;
 	virtual PackedInt32Array shaped_text_get_line_breaks_adv(const RID &p_shaped, const PackedFloat32Array &p_width, int64_t p_start = 0, bool p_once = true, BitField<TextServer::LineBreakFlag> p_break_flags = BREAK_MANDATORY | BREAK_WORD_BOUND) const;
 	virtual PackedInt32Array shaped_text_get_line_breaks(const RID &p_shaped, double p_width, int64_t p_start = 0, BitField<TextServer::LineBreakFlag> p_break_flags = BREAK_MANDATORY | BREAK_WORD_BOUND) const;
 	virtual PackedInt32Array shaped_text_get_word_breaks(const RID &p_shaped, BitField<TextServer::GraphemeFlag> p_grapheme_flags = GRAPHEME_IS_SPACE | GRAPHEME_IS_PUNCTUATION, BitField<TextServer::GraphemeFlag> p_skip_grapheme_flags = GRAPHEME_IS_VIRTUAL) const;

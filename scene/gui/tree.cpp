@@ -454,7 +454,7 @@ Control::TextDirection TreeItem::get_text_direction(int p_column) const {
 
 void TreeItem::set_autowrap_mode(int p_column, TextServer::AutowrapMode p_mode) {
 	ERR_FAIL_INDEX(p_column, cells.size());
-	ERR_FAIL_COND(p_mode < TextServer::AUTOWRAP_OFF || p_mode > TextServer::AUTOWRAP_WORD_SMART);
+	ERR_FAIL_COND(p_mode < TextServer::AUTOWRAP_OFF || p_mode > TextServer::AUTOWRAP_WORD_EVEN);
 
 	if (cells[p_column].autowrap_mode == p_mode) {
 		return;
@@ -2300,6 +2300,11 @@ void Tree::update_item_cell(TreeItem *p_item, int p_col) const {
 			break;
 		case TextServer::AUTOWRAP_WORD:
 			break_flags.set_flag(TextServer::BREAK_WORD_BOUND);
+			break;
+		case TextServer::AUTOWRAP_WORD_EVEN:
+			break_flags.set_flag(TextServer::BREAK_WORD_BOUND);
+			break_flags.set_flag(TextServer::BREAK_ADAPTIVE);
+			break_flags.set_flag(TextServer::BREAK_EVEN_LINES);
 			break;
 		case TextServer::AUTOWRAP_WORD_SMART:
 			break_flags.set_flag(TextServer::BREAK_WORD_BOUND);
