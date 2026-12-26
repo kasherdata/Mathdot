@@ -147,6 +147,8 @@ These tools are part of the engine. Any script can use them, and each has a page
 
 ## Building
 
+[HANDOVER.md](mathdot/HANDOVER.md) is for anyone who continues the work: rules, what is done, what is left, and how Mathdot compares with Godot 4.9.
+
 Building works [the same way as for Godot](https://docs.godotengine.org/en/4.8/engine_details/development/compiling/index.html). On Windows, with Python, SCons and Visual Studio installed:
 
 ```powershell
