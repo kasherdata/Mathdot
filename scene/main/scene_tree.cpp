@@ -2165,6 +2165,7 @@ SceneTree::SceneTree() {
 	root->set_use_occlusion_culling(use_occlusion_culling);
 
 	GLOBAL_DEF_RST("rendering/particles/even_distribution", false);
+	GLOBAL_DEF("animation/spring_bones/frame_rate_independent", false);
 
 	float mesh_lod_threshold = GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mesh_lod/lod_change/threshold_pixels", PROPERTY_HINT_RANGE, "0,1024,0.1"), 1.0);
 	root->set_mesh_lod_threshold(mesh_lod_threshold);

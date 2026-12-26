@@ -1,6 +1,6 @@
 # Mathdot
 
-**Godot 4.8 with sixteen bug fixes and optimizations, most of them based on published math.**
+**Godot 4.8 with seventeen bug fixes and optimizations, most of them based on published math.**
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
@@ -28,6 +28,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Cubic image resizing | HDR images aren't interpolated, and shrinking leaves false patterns | [Paper](mathdot/SOURCES.md#9-cubic-image-resizing) |
 | Blending animations | The pose depends on which clip comes first, by up to 27° when two 80° turns are mixed | [Papers](mathdot/SOURCES.md#11-blending-animations) |
 | Sound analyzer | Short sounds, such as drum hits, can go almost unseen by the spectrum analyzer | [Paper](mathdot/SOURCES.md#16-sound-analyzer) |
+| Spring bones (optional) | Hair and tails on spring bones move differently at 30 and at 120 FPS | [Worked out here](mathdot/SOURCES.md#17-spring-bones) |
 | Weight and balance of 2D shapes (optional) | 2D polygons and capsules turn as if they were rectangles, and polygons balance around the wrong point | [Paper](mathdot/SOURCES.md#12-weight-and-balance-of-2d-shapes) |
 | Springs that keep swinging (optional) | In Jolt Physics, springs of a generic 6DOF joint lose their swing even with zero damping | [Papers](mathdot/SOURCES.md#13-springs-that-keep-swinging) |
 | Hanging objects that keep swinging (optional) | In Jolt Physics, a 1 m pendulum loses 73% of its energy in a minute without any friction. Here it loses less than 1% | [Papers](mathdot/SOURCES.md#14-hanging-objects-that-keep-swinging) |
@@ -46,13 +47,14 @@ Two of them are also much faster. Triangulating 8,000 points takes 4 ms instead 
 - **Springs that keep swinging are off by default**, because they change how a game feels. Turn on `Physics > Jolt Physics 3D > Joints > Springs Keep Energy`. It works for springs that swing up to about 5 times per second at 60 physics ticks. Stiffer ones gradually get the extra damping back, because they need it to stay stable.
 - **Hanging objects that keep swinging are off by default** for the same reason. Turn on `Physics > Jolt Physics 3D > Joints > Swings Keep Energy`, and set the damping of the objects to 0. Long chains and fast whips still lose some energy, and a chain with a much heavier weight at its end behaves mostly as before.
 - **Particles that spread evenly are off by default**, because existing effects would look emptier in the middle and narrower. Turn on `Rendering > Particles > Even Distribution` and restart the editor.
+- **Spring bones that ignore the frame rate are off by default**, because they change how hair moves in existing games. Turn on `Animation > Spring Bones > Frame Rate Independent`. It looks the same as before at 60 FPS. At 30, 120 and 240 FPS, the difference from 60 FPS shrinks to about a fifth, but not to 0.
 - **Seamless noise textures look different**, because their contrast is now even.
 - **Only the Windows editor has been built and tested.** There are no downloads and no tested export templates yet.
 
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- Of the 42 tests added here, 30 fail without the fixes, at least one for every fix. All 42 pass here.
+- Of the 45 tests added here, 31 fail without the fixes, at least one for every fix. All 45 pass here.
 - The mipmap and particle options were checked on a graphics card in all three renderers.
 
 ## Building

@@ -32,6 +32,7 @@
 #include "spring_bone_simulator_3d.compat.inc"
 
 #include "core/config/engine.h"
+#include "core/config/project_settings.h"
 #include "core/object/callable_mp.h"
 #include "core/object/class_db.h"
 #include "scene/3d/spring_bone_collision_3d.h"
@@ -1818,6 +1819,9 @@ void SpringBoneSimulator3D::_init_joints(Skeleton3D *p_skeleton, SpringBone3DSet
 }
 
 void SpringBoneSimulator3D::_process_joints(double p_delta, Skeleton3D *p_skeleton, LocalVector<SpringBone3DJointSetting *> &p_joints, const LocalVector<ObjectID> &p_collisions, const Transform3D &p_center_transform, const Transform3D &p_inverted_center_transform, const Quaternion &p_inverted_center_rotation) {
+	const bool frame_rate_independent = GLOBAL_GET_CACHED(bool, "animation/spring_bones/frame_rate_independent");
+	const double steps = p_delta * 60.0; // How many steps at 60 FPS fit in this frame.
+
 	for (uint32_t i = 0; i < p_joints.size(); i++) {
 		SpringBone3DVerletInfo *verlet = p_joints[i]->verlet;
 		if (!verlet) {
@@ -1833,6 +1837,32 @@ void SpringBoneSimulator3D::_process_joints(double p_delta, Skeleton3D *p_skelet
 		Vector3 next_tail = verlet->current_tail +
 				(verlet->current_tail - verlet->prev_tail) * (1.0 - p_joints[i]->drag) +
 				p_center_transform.basis.get_rotation_quaternion().xform(current_rot.xform(verlet->forward_vector * (p_joints[i]->stiffness * p_delta)) + external);
+
+		// The joint settings mean what they do at 60 FPS. The motion of a run of steps without obstacles is a geometric series,
+		// which also has a value for a fraction of a step. With exactly one step, this is the same as above.
+		Vector3 free_tail;
+		double correction_to_velocity = 1.0;
+		if (frame_rate_independent) {
+			const double drag = CLAMP((double)p_joints[i]->drag, 0.0, 1.0);
+			const Vector3 push = p_center_transform.basis.get_rotation_quaternion().xform(current_rot.xform(verlet->forward_vector * p_joints[i]->stiffness) + p_inverted_center_rotation.xform(external_force + p_joints[i]->gravity_direction * p_joints[i]->gravity)) / 60.0;
+			// What is left of the velocity, and how far the velocity and the push carry the tail.
+			double kept = 1.0;
+			double velocity_gain = steps;
+			double velocity_distance = steps;
+			double push_distance = steps * (steps + 1.0) * 0.5;
+			if (drag > 0.0001) {
+				kept = Math::pow(1.0 - drag, steps);
+				velocity_gain = (1.0 - kept) / drag;
+				velocity_distance = (1.0 - drag) * velocity_gain;
+				push_distance = (steps - velocity_distance) / drag;
+			}
+			free_tail = verlet->current_tail + verlet->velocity * velocity_distance + push * push_distance;
+			verlet->velocity = verlet->velocity * kept + push * velocity_gain;
+			// The bone length, the locked axis and the colliders act like one more push.
+			correction_to_velocity = push_distance > 0.0 ? velocity_gain / push_distance : 0.0;
+			next_tail = free_tail;
+		}
+
 		// Snap to plane if axis locked.
 		if (p_joints[i]->rotation_axis != ROTATION_AXIS_ALL) {
 			next_tail = current_world_pose.origin + current_world_pose.basis.get_rotation_quaternion().xform(snap_vector_to_plane(p_joints[i]->get_rotation_axis_vector(), current_world_pose.basis.get_rotation_quaternion().xform_inv(next_tail - current_world_pose.origin)));
@@ -1860,6 +1890,9 @@ void SpringBoneSimulator3D::_process_joints(double p_delta, Skeleton3D *p_skelet
 		}
 
 		// Store current tails for next process.
+		if (frame_rate_independent) {
+			verlet->velocity += (next_tail - free_tail) * correction_to_velocity;
+		}
 		verlet->prev_tail = verlet->current_tail;
 		verlet->current_tail = next_tail;
 

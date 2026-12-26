@@ -92,3 +92,9 @@ That gives the cube root for a ball, the square root for a circle, and an even c
 - F. J. Harris. *On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform.* Proceedings of the IEEE 66(1), 51–83, 1978. [doi:10.1109/PROC.1978.10837](https://doi.org/10.1109/PROC.1978.10837). Why the pieces of sound that are analyzed should overlap when their ends are faded out.
 
 The pieces overlap by half, so the same short sound can still read up to twice as strong at one moment as at another. With the smallest sizes (256 and 512), several pieces pass between two frames of a game, and only the last one can be read.
+
+## 17. Spring bones
+
+Plain math, without a paper of its own: slowing down by a fixed part in every step is a geometric series, and the sum of that series says what many small steps do together. This fork takes one step that equals as many steps at 60 FPS as fit into the frame, also for parts of a step. The problem was reported to Godot by others ([103229](https://github.com/godotengine/godot/issues/103229)).
+
+Bones keep their length, and the direction of the pull changes while they swing. Both are still worked out once per frame, so a small difference between frame rates remains.

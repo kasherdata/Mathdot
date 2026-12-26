@@ -65,6 +65,7 @@ public:
 	struct SpringBone3DVerletInfo {
 		Vector3 prev_tail;
 		Vector3 current_tail;
+		Vector3 velocity; // Only used with the project setting "animation/spring_bones/frame_rate_independent". The distance per step at 60 FPS.
 		Quaternion current_rot;
 		Vector3 forward_vector;
 		float length = 0.0;

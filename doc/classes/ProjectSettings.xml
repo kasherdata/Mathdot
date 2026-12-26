@@ -291,6 +291,10 @@
 			If [code]true[/code], [member MeshInstance3D.skeleton] will point to the parent node ([code]..[/code]) by default, which was the behavior before Godot 4.6. It's recommended to keep this setting disabled unless the old behavior is needed for compatibility.
 			[b]Note:[/b] If you disable this option in an existing project, it's strongly recommended to use the [code]Project &gt; Tools &gt; Upgrade Project Files...[/code] option to ensure existing scenes do not break.
 		</member>
+		<member name="animation/spring_bones/frame_rate_independent" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], [SpringBoneSimulator3D] moves hair, tails and cloth in nearly the same way at any frame rate, as it does at 60 FPS. If [code]false[/code], they are slowed down once per frame, so they are stiffer at high frame rates and looser at low ones.
+			At exactly 60 updates per second, this setting makes no difference.
+		</member>
 		<member name="animation/warnings/check_angle_interpolation_type_conflicting" type="bool" setter="" getter="" default="true">
 			If [code]true[/code], [AnimationMixer] prints the warning of interpolation being forced to choose the shortest rotation path due to multiple angle interpolation types being mixed in the [AnimationMixer] cache.
 		</member>
