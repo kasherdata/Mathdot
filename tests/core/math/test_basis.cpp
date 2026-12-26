@@ -231,7 +231,7 @@ TEST_CASE("[Basis] Set axis angle") {
 	CHECK(axis == Vector3(0, 0, 1));
 
 	// Regression test: checks that the method returns a small angle (not 0).
-	Basis tiny(1, 0, 0, 0, 0.9999995, -0.001, 0, 001, 0.9999995); // The min angle possible with float is 0.001rad.
+	Basis tiny(1, 0, 0, 0, 0.9999995, -0.001, 0, 0.001, 0.9999995); // The min angle possible with float is 0.001rad.
 	tiny.get_axis_angle(axis, angle);
 	CHECK(angle == doctest::Approx(0.001).epsilon(0.0001));
 

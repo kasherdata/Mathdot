@@ -34,9 +34,9 @@
 #include "core/string/ustring.h"
 
 real_t Quaternion::angle_to(const Quaternion &p_to) const {
-	real_t d = dot(p_to);
-	// acos does clamping.
-	return Math::acos(d * d * 2 - 1);
+	// The arctangent keeps its precision for small angles, the arccosine doesn't.
+	const Quaternion diff = Quaternion(-x, -y, -z, w) * p_to;
+	return 2 * Math::atan2(Vector3(diff.x, diff.y, diff.z).length(), Math::abs(diff.w));
 }
 
 Vector3 Quaternion::get_euler(EulerOrder p_order) const {
@@ -87,12 +87,6 @@ Quaternion Quaternion::inverse() const {
 }
 
 Quaternion Quaternion::log() const {
-	if (Math::abs(w) > 1 - CMP_EPSILON) {
-		// The axis is not defined near the identity and get_axis() returns the unnormalized xyz.
-		// For a normalized quaternion, xyz = axis * sin(angle / 2) and sin(x) is nearly x for the tiny angle
-		// by the Maclaurin expansion, xyz is nearly axis * angle / 2, so the log is nearly 2 * xyz.
-		return Quaternion(x * 2, y * 2, z * 2, 0);
-	}
 	Quaternion src = *this;
 	Vector3 src_v = src.get_axis() * src.get_angle();
 	return Quaternion(src_v.x, src_v.y, src_v.z, 0);
@@ -278,15 +272,11 @@ Quaternion::operator String() const {
 }
 
 Vector3 Quaternion::get_axis() const {
-	if (Math::abs(w) > 1 - CMP_EPSILON) {
-		return Vector3(x, y, z);
-	}
-	real_t r = ((real_t)1) / Math::sqrt(1 - w * w);
-	return Vector3(x * r, y * r, z * r);
+	return Vector3(x, y, z).normalized();
 }
 
 real_t Quaternion::get_angle() const {
-	return 2 * Math::acos(w);
+	return 2 * Math::atan2(Vector3(x, y, z).length(), w);
 }
 
 Quaternion::Quaternion(const Vector3 &p_axis, real_t p_angle) {
