@@ -97,7 +97,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotRepair` | Extra packets that can stand in for any others that get lost |
 | `MathdotExact` | `sin`, `cos`, `exp` and others that give the same bits on every computer, and sums whose order doesn't matter |
 | `MathdotText` | Finds the right name in spite of typos |
-| `MathdotStatistics` | Waiting lines, balance tests that stop early, few test runs that cover every pair of settings, how long to keep unused things loaded, and fair votes on the next map |
+| `MathdotStatistics` | Waiting lines, balance tests that stop early, few test runs that cover every pair of settings, how long to keep unused things loaded, fair votes on the next map, and separating character strength from counters |
 | `MathdotSkill` | How good a player is, after a few games |
 | `MathdotSound` | The sound of struck bars and planks, from their size and material |
 | `MathdotTexture` | Large floors from one texture, without visible repeats and without getting gray |
@@ -141,7 +141,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- The built-in tools have 72 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
+- The original 72 built-in tool tests passed on 26 December. Two new tests cover separating character strength and counters; this review branch has 74 tool tests, pending a full engine run.
 - Of the 87 tests added for the fixes, 60 fail without the fixes. All 87 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs, lightmaps, crossing glass and the shading of flat areas run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 

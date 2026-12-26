@@ -72,7 +72,7 @@ Briefs that became classes:
 - **Chance:** 34, 37, 40, 41, 54, 67, 80, 95, 104, 105 and 111 `MathdotRandom`, 81 `MathdotSequence`, 82 `MathdotTiles`, 92 `MathdotSchedule`
 - **Networks and crowds:** 4, 28, 31, 47, 53, 55, 56, 79, 86, 87, 102 and 103 `MathdotGraphs`, 83 `MathdotCrowdFlow`
 - **Land and shapes:** 50, 57, 70 and 71 `MathdotTerrain`, 60 `MathdotWind`, 97 `MathdotWater`, 32, 36, 38, 39, 64 and 84 `MathdotShapes`, 33 `MathdotSurface`, 29 `MathdotTexture`
-- **Data:** 11 and 72 `MathdotExact`, 30 `MathdotStateCoder`, 42 `MathdotRepair`, 94 `MathdotStateDiff`, 109 `MathdotText`, 58, 68, 69, 100 and 106 `MathdotStatistics`, 59 `MathdotSkill`, 65 `MathdotSound`
+- **Data:** 11 and 72 `MathdotExact`, 30 `MathdotStateCoder`, 42 `MathdotRepair`, 94 `MathdotStateDiff`, 109 `MathdotText`, 58, 68, 69, 93, 100 and 106 `MathdotStatistics`, 59 `MathdotSkill`, 65 `MathdotSound`
 
 This list was put together from the titles of the briefs and the documentation, not from a record kept during the work. Check the entry before you rely on a number.
 
@@ -82,7 +82,7 @@ This list was put together from the titles of the briefs and the documentation, 
 - 48, 49, 88, 89 and 99 are methods for developers, not features. 107 is a rule for a game.
 - 52 was wrong about Godot.
 - 110 and 112 gain too little.
-- 93 (splitting match-up tables) has not been built.
+- 93 (splitting match-up tables) is implemented in a review branch as `MathdotStatistics.split_matchups()`; two new test cases require an engine test run before merging.
 - 96: only the silent failure was fixed. A search that never has to go back would be a new search engine.
 - Smaller ideas: a reverb network, a more even `randi_range` (would break saved seeds), the CoACD library (code of others), and another random order for lightmap rays.
 

@@ -8,6 +8,7 @@
 	</description>
 	<tutorials>
 		<link title="Wald: Sequential Tests of Statistical Hypotheses">https://doi.org/10.1214/aoms/1177731118</link>
+		<link title="Strang, Abbott and Thomas: The Network HHD">https://doi.org/10.48550/arXiv.2011.01825</link>
 	</tutorials>
 	<methods>
 		<method name="cover_pairs" qualifiers="static">
@@ -66,6 +67,21 @@
 				[codeblock]
 				var ranking = MathdotStatistics.rank_votes([[2, 0], [1, 2, 0], [2]], 3, randi())
 				load_map(ranking[0])
+				[/codeblock]
+			</description>
+		</method>
+		<method name="split_matchups" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="wins" type="PackedInt64Array" />
+			<param index="1" name="characters" type="int" />
+			<description>
+				Separates how strong each character is from who counters whom. For [param characters] characters, pass a table of that many rows and columns as one array, with the number of wins by character [code]i[/code] against character [code]j[/code] at [code]i * characters + j[/code]. Enter zero on the diagonal. Each distinct pair needs at least one decisive match, counts must be non-negative, and draws should be left out. Every pair has the same weight.
+				Returns [code]strengths[/code], a [PackedFloat64Array] of ratings with average zero; [code]counters[/code], a [PackedFloat64Array] in the same order as the input, with positive values for an advantage beyond the two characters' strengths; and [code]cycle_share[/code], from zero (pure strength differences) to one (pure rock-paper-scissors). Strength and counter values are on the natural log odds scale. The share is the fraction of squared log odds left after removing strength differences, not a fraction of matches won.
+				The log odds for each pair is [code]log((wins[i,j] + 0.5) / (wins[j,i] + 0.5))[/code]. The half-win on each side keeps the answer finite even when one character wins every match. When all pairs are even, the share is zero. An invalid table or a character count outside 2 to 2048 returns an empty dictionary.
+				Use many matches with similar player skill for every pairing. With small samples, random noise can look like a counter.
+				[codeblock]
+				var matchups = MathdotStatistics.split_matchups([0, 80, 20, 20, 0, 80, 80, 20, 0], 3)
+				print(matchups.cycle_share) # 1.0: a pure cycle.
 				[/codeblock]
 			</description>
 		</method>
