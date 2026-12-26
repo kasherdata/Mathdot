@@ -81,7 +81,7 @@ This list was put together from the titles of the briefs and the documentation, 
 - 35 needs its own physics.
 - 48, 49, 88, 89 and 99 are methods for developers, not features. 107 is a rule for a game.
 - 52 was wrong about Godot.
-- 110 and 112 gain too little.
+- 110 and 112: [workload stress tests](checks/workload-performance/README.md) on actual Godot and standalone optimized candidates show real benefits in large diffuse-crowd or idle-timer workloads, but cached RVO neighbor lists regress dense crowds and change equal-distance velocities, and an absolute-deadline wheel changes tick-aligned timer expiry behavior. Both remain deferred; no engine changes.
 - 93 (splitting match-up tables) has not been built.
 - 96: only the silent failure was fixed. A search that never has to go back would be a new search engine.
 - Smaller ideas: a reverb network, a more even `randi_range` (would break saved seeds), the CoACD library (code of others), and another random order for lightmap rays.
