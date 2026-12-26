@@ -33,6 +33,8 @@
 #include "core/io/image.h"
 #include "core/variant/typed_array.h"
 
+#include <initializer_list>
+
 class Noise : public Resource {
 	GDCLASS(Noise, Resource);
 
@@ -67,17 +69,6 @@ class Noise : public Resource {
 					return img[(x + offset_x) % width + ((y + offset_y) % height) * width];
 			}
 		}
-	};
-
-	union l2c {
-		uint32_t l;
-		uint8_t c[4];
-		struct {
-			uint8_t r;
-			uint8_t g;
-			uint8_t b;
-			uint8_t a;
-		};
 	};
 
 	template <typename T>
@@ -118,6 +109,22 @@ class Noise : public Resource {
 		Vector<Ref<Image>> images;
 		images.resize(p_src.size());
 
+		// Mean of every channel, which blending has to preserve.
+		double sums[4] = {};
+		uint64_t sample_count = 0;
+		for (const Ref<Image> &src : p_src) {
+			const Vector<uint8_t> src_data = src->get_data();
+			const uint8_t *src_ptr = src_data.ptr();
+			for (int64_t i = 0; i < src_data.size(); i++) {
+				sums[i % pixel_size] += src_ptr[i];
+			}
+			sample_count += src_data.size() / pixel_size;
+		}
+		float mean[4] = {};
+		for (int i = 0; i < pixel_size; i++) {
+			mean[i] = sums[i] / sample_count;
+		}
+
 		// First blend across x and y for all slices.
 		for (int d = 0; d < images.size(); d++) {
 			Vector<uint8_t> dest;
@@ -154,28 +161,28 @@ class Noise : public Resource {
 
 			// Blend the vertical skirt over the middle seam.
 			for (int x = half_width; x < skirt_edge_x; x++) {
-				int alpha = 255 * (1 - Math::smoothstep(0.1f, 0.9f, float(x - half_width) / float(skirt_width)));
+				const float alpha = 1.0f - Math::smoothstep(0.1f, 0.9f, float(x - half_width) / float(skirt_width));
 				for (int y = 0; y < p_height; y++) {
 					// Skip the center square
 					if (y == half_height) {
 						y = skirt_edge_y - 1;
 					} else {
 						// Starts reading at s2, ALT_Y skips s3, and continues with s1.
-						wr(x, y) = _alpha_blend<T>(rd_dest(x, y), rd_src(x, y, img_buff<T>::ALT_Y), alpha);
+						wr(x, y) = _blend_patches<T>({ rd_dest(x, y), rd_src(x, y, img_buff<T>::ALT_Y) }, { 1.0f - alpha, alpha }, mean);
 					}
 				}
 			}
 
 			// Blend the horizontal skirt over the middle seam.
 			for (int y = half_height; y < skirt_edge_y; y++) {
-				int alpha = 255 * (1 - Math::smoothstep(0.1f, 0.9f, float(y - half_height) / float(skirt_height)));
+				const float alpha = 1.0f - Math::smoothstep(0.1f, 0.9f, float(y - half_height) / float(skirt_height));
 				for (int x = 0; x < p_width; x++) {
 					// Skip the center square
 					if (x == half_width) {
 						x = skirt_edge_x - 1;
 					} else {
 						// Starts reading at s4, skips s3, continues with s5.
-						wr(x, y) = _alpha_blend<T>(rd_dest(x, y), rd_src(x, y, img_buff<T>::ALT_X), alpha);
+						wr(x, y) = _blend_patches<T>({ rd_dest(x, y), rd_src(x, y, img_buff<T>::ALT_X) }, { 1.0f - alpha, alpha }, mean);
 					}
 				}
 			}
@@ -183,15 +190,13 @@ class Noise : public Resource {
 			// Fill in the center square. Wr starts at the top left of Q4, which is the equivalent of the top left of s3, unless a modulo is used.
 			for (int y = half_height; y < skirt_edge_y; y++) {
 				for (int x = half_width; x < skirt_edge_x; x++) {
-					int xpos = 255 * (1 - Math::smoothstep(0.1f, 0.9f, float(x - half_width) / float(skirt_width)));
-					int ypos = 255 * (1 - Math::smoothstep(0.1f, 0.9f, float(y - half_height) / float(skirt_height)));
+					const float xpos = 1.0f - Math::smoothstep(0.1f, 0.9f, float(x - half_width) / float(skirt_width));
+					const float ypos = 1.0f - Math::smoothstep(0.1f, 0.9f, float(y - half_height) / float(skirt_height));
 
-					// Blend s3(Q1) onto s5(Q2) for the top half.
-					T top_blend = _alpha_blend<T>(rd_src(x, y, img_buff<T>::ALT_X), rd_src(x, y, img_buff<T>::DEFAULT), xpos);
-					// Blend s1(Q3) onto Q4 for the bottom half.
-					T bottom_blend = _alpha_blend<T>(rd_src(x, y, img_buff<T>::ALT_XY), rd_src(x, y, img_buff<T>::ALT_Y), xpos);
-					// Blend the top half onto the bottom half.
-					wr(x, y) = _alpha_blend<T>(bottom_blend, top_blend, ypos);
+					// Blend all four quadrants: s3(Q1) and s5(Q2) for the top half, s1(Q3) and Q4 for the bottom half.
+					wr(x, y) = _blend_patches<T>(
+							{ rd_src(x, y, img_buff<T>::DEFAULT), rd_src(x, y, img_buff<T>::ALT_X), rd_src(x, y, img_buff<T>::ALT_Y), rd_src(x, y, img_buff<T>::ALT_XY) },
+							{ xpos * ypos, (1.0f - xpos) * ypos, xpos * (1.0f - ypos), (1.0f - xpos) * (1.0f - ypos) }, mean);
 				}
 			}
 			Ref<Image> image = memnew(Image(p_width, p_height, false, format, dest));
@@ -217,7 +222,7 @@ class Noise : public Resource {
 
 			// Scale seamless generation to third dimension.
 			for (int z = half_depth; z < skirt_edge_z; z++) {
-				int alpha = 255 * (1 - Math::smoothstep(0.1f, 0.9f, float(z - half_depth) / float(skirt_depth)));
+				const float alpha = 1.0f - Math::smoothstep(0.1f, 0.9f, float(z - half_depth) / float(skirt_depth));
 
 				Vector<uint8_t> img = images[z % p_depth]->get_data();
 				Vector<uint8_t> skirt = images[(z - half_depth) + p_depth]->get_data();
@@ -225,18 +230,11 @@ class Noise : public Resource {
 				Vector<uint8_t> dest;
 				dest.resize(images[0]->get_width() * images[0]->get_height() * Image::get_format_pixel_size(images[0]->get_format()));
 
-				for (int i = 0; i < img.size(); i++) {
-					uint8_t fg, bg, out;
-
-					fg = skirt[i];
-					bg = img[i];
-
-					uint16_t a = alpha + 1;
-					uint16_t inv_a = 256 - alpha;
-
-					out = (uint8_t)((a * fg + inv_a * bg) >> 8);
-
-					dest.write[i] = out;
+				T *dest_ptr = (T *)dest.ptrw();
+				const T *img_ptr = (const T *)img.ptr();
+				const T *skirt_ptr = (const T *)skirt.ptr();
+				for (int64_t i = 0; i < img.size() / pixel_size; i++) {
+					dest_ptr[i] = _blend_patches<T>({ img_ptr[i], skirt_ptr[i] }, { 1.0f - alpha, alpha }, mean);
 				}
 
 				Ref<Image> new_image = memnew(Image(images[0]->get_width(), images[0]->get_height(), false, images[0]->get_format(), dest));
@@ -247,31 +245,26 @@ class Noise : public Resource {
 		return images;
 	}
 
+	// Averaging unrelated patches of noise lowers their contrast by the length of the weights, so divide by that.
+	// The weights must add up to 1.
 	template <typename T>
-	T _alpha_blend(T p_bg, T p_fg, int p_alpha) const {
-		l2c fg, bg, out;
-
-		fg.l = p_fg;
-		bg.l = p_bg;
-
-		uint16_t alpha;
-		uint16_t inv_alpha;
-
-		// If no alpha argument specified, use the alpha channel in the color
-		if (p_alpha == -1) {
-			alpha = fg.c[3] + 1;
-			inv_alpha = 256 - fg.c[3];
-		} else {
-			alpha = p_alpha + 1;
-			inv_alpha = 256 - p_alpha;
+	static T _blend_patches(std::initializer_list<T> p_patches, std::initializer_list<float> p_weights, const float *p_mean) {
+		float weights_squared = 0.0f;
+		for (const float weight : p_weights) {
+			weights_squared += weight * weight;
 		}
+		const float gain = 1.0f / Math::sqrt(weights_squared);
 
-		out.c[0] = (uint8_t)((alpha * fg.c[0] + inv_alpha * bg.c[0]) >> 8);
-		out.c[1] = (uint8_t)((alpha * fg.c[1] + inv_alpha * bg.c[1]) >> 8);
-		out.c[2] = (uint8_t)((alpha * fg.c[2] + inv_alpha * bg.c[2]) >> 8);
-		out.c[3] = 0xFF;
-
-		return out.l;
+		T result;
+		for (size_t i = 0; i < sizeof(T); i++) {
+			float value = 0.0f;
+			const float *weight = p_weights.begin();
+			for (const T &patch : p_patches) {
+				value += *weight++ * (reinterpret_cast<const uint8_t *>(&patch)[i] - p_mean[i]);
+			}
+			reinterpret_cast<uint8_t *>(&result)[i] = (uint8_t)CLAMP(p_mean[i] + value * gain + 0.5f, 0.0f, 255.0f);
+		}
+		return result;
 	}
 
 protected:

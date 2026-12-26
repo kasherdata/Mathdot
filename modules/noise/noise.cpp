@@ -73,15 +73,6 @@ TypedArray<Image> Noise::get_seamless_image_3d(int p_width, int p_height, int p_
 	return ret;
 }
 
-// Template specialization for faster grayscale blending.
-template <>
-uint8_t Noise::_alpha_blend<uint8_t>(uint8_t p_bg, uint8_t p_fg, int p_alpha) const {
-	uint16_t alpha = p_alpha + 1;
-	uint16_t inv_alpha = 256 - p_alpha;
-
-	return (uint8_t)((alpha * p_fg + inv_alpha * p_bg) >> 8);
-}
-
 Vector<Ref<Image>> Noise::_get_image(int p_width, int p_height, int p_depth, bool p_invert, bool p_in_3d_space, bool p_normalize) const {
 	ERR_FAIL_COND_V(p_width <= 0 || p_height <= 0 || p_depth <= 0, Vector<Ref<Image>>());
 
