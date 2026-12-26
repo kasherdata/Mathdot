@@ -75,6 +75,19 @@ void Geometry2D::merge_many_polygons(const Vector<Vector<Vector2>> &p_polygons, 
 	}
 }
 
+static double _get_total_area(const List<TPPLPoly> &p_polygons) {
+	double total = 0.0;
+	for (const TPPLPoly &polygon : p_polygons) {
+		const Vector2 origin = polygon.GetPoint(0);
+		double area = 0.0;
+		for (int64_t i = 2; i < polygon.GetNumPoints(); i++) {
+			area += (Vector2(polygon.GetPoint(i - 1)) - origin).cross(Vector2(polygon.GetPoint(i)) - origin);
+		}
+		total += Math::abs(area) * 0.5;
+	}
+	return total;
+}
+
 Vector<Vector<Vector2>> Geometry2D::decompose_many_polygons_in_convex(const Vector<Vector<Point2>> &p_polygons, const Vector<Vector<Point2>> &p_holes) {
 	Vector<Vector<Vector2>> decomp;
 	List<TPPLPoly> in_poly, out_poly;
@@ -102,6 +115,19 @@ Vector<Vector<Vector2>> Geometry2D::decompose_many_polygons_in_convex(const Vect
 	if (tpart.ConvexPartition_HM(&in_poly, &out_poly) == 0) { // Failed.
 		ERR_PRINT("Convex decomposing failed!");
 		return decomp;
+	}
+
+	// For a single outline, the fewest possible pieces can be found as well. That takes longer for each corner.
+	constexpr int MAX_POINTS_FOR_FEWEST = 200;
+	if (out_poly.size() > 2 && in_poly.size() == 1 && in_poly.front()->get().GetNumPoints() <= MAX_POINTS_FOR_FEWEST) {
+		List<TPPLPoly> fewest;
+		if (tpart.ConvexPartition_OPT(&in_poly.front()->get(), &fewest) != 0 && fewest.size() < out_poly.size()) {
+			// Outlines that touch or cross themselves have no right answer, so keep the usual one for them.
+			const double area = _get_total_area(out_poly);
+			if (Math::abs(_get_total_area(fewest) - area) <= area * 0.0001) {
+				out_poly = fewest;
+			}
+		}
 	}
 
 	decomp.resize(out_poly.size());

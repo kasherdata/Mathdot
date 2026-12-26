@@ -888,6 +888,7 @@ Collection of single-file libraries used in Godot components.
   * Patches:
     - `polypartition-0001-godot-types.patch` (2185c018f)
     - `polypartition-0002-shadow-warning.patch` ([GH-66808](https://github.com/godotengine/godot/pull/66808))
+    - `polypartition-0003-fix-convex-partition-opt.patch` (Mathdot)
 - `qoa.{c,h}`
   * Upstream: https://github.com/phoboslab/qoa
   * Version: git (1bf9bc04673df55dc554021b768006836f69d53a, 2026)

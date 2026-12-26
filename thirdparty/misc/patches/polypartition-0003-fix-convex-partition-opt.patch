@@ -1,0 +1,69 @@
+diff --git a/thirdparty/misc/polypartition.cpp b/thirdparty/misc/polypartition.cpp
+index a725125..598b694 100644
+--- a/thirdparty/misc/polypartition.cpp
++++ b/thirdparty/misc/polypartition.cpp
+@@ -901,17 +901,15 @@ void TPPLPartition::TypeA(long i, long j, long k, PartitionVertex *vertices, DPS
+   }
+   if (j - i > 1) {
+     pairs = &(dpstates[i][j].pairs);
+-    iter = pairs->back();
+-    lastiter = pairs->back();
+-    while (iter != pairs->front()) {
+-      iter--;
++    lastiter = NULL;
++    for (iter = pairs->back(); iter; iter = iter->prev()) {
+       if (!IsReflex(vertices[iter->get().index2].p, vertices[j].p, vertices[k].p)) {
+         lastiter = iter;
+       } else {
+         break;
+       }
+     }
+-    if (lastiter == pairs->back()) {
++    if (!lastiter) {
+       w++;
+     } else {
+       if (IsReflex(vertices[k].p, vertices[i].p, vertices[lastiter->get().index1].p)) {
+@@ -1122,7 +1120,6 @@ int TPPLPartition::ConvexPartition_OPT(TPPLPoly *poly, TPPLPolyList *parts) {
+     }
+     if (!vertices[diagonal.index1].isConvex) {
+       iter = pairs->back();
+-      iter--;
+       j = iter->get().index2;
+       newdiagonal.index1 = j;
+       newdiagonal.index2 = diagonal.index2;
+@@ -1136,7 +1133,6 @@ int TPPLPartition::ConvexPartition_OPT(TPPLPoly *poly, TPPLPolyList *parts) {
+               break;
+             }
+             iter2 = pairs2->back();
+-            iter2--;
+             if (iter->get().index1 != iter2->get().index1) {
+               pairs2->pop_back();
+             } else {
+@@ -1175,6 +1171,10 @@ int TPPLPartition::ConvexPartition_OPT(TPPLPoly *poly, TPPLPolyList *parts) {
+           if (ret == 0) {
+             break;
+           }
++          // If the other end isn't convex, the last pair is used below, so only leave the right one.
++          while (pairs2->size() > 1) {
++            pairs2->pop_back();
++          }
+         }
+         newdiagonal.index1 = j;
+         newdiagonal.index2 = diagonal.index2;
+@@ -1220,7 +1220,6 @@ int TPPLPartition::ConvexPartition_OPT(TPPLPoly *poly, TPPLPolyList *parts) {
+       pairs = &(dpstates[diagonal.index1][diagonal.index2].pairs);
+       if (!vertices[diagonal.index1].isConvex) {
+         iter = pairs->back();
+-        iter--;
+         j = iter->get().index2;
+         if (iter->get().index1 != iter->get().index2) {
+           ijreal = false;
+@@ -1256,7 +1255,7 @@ int TPPLPartition::ConvexPartition_OPT(TPPLPoly *poly, TPPLPolyList *parts) {
+     indices.sort();
+     newpoly.Init((long)indices.size());
+     k = 0;
+-    for (iiter = indices.front(); iiter != indices.back(); iiter = iiter->next()) {
++    for (iiter = indices.front(); iiter; iiter = iiter->next()) {
+       newpoly[k] = vertices[iiter->get()].p;
+       k++;
+     }
