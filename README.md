@@ -56,6 +56,8 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotTiles` | Tile maps whose sides fit, that never get stuck halfway |
 | `MathdotGraphs` | Circuits, choke points, traffic that avoids jams, the smallest barricade, routes from different sides, formations without collisions, and where to put cameras |
 | `MathdotCrowdFlow` | Crowds of thousands that jam at doors and flow around walls |
+| `MathdotTerrain` | Mountains with real rivers, the important peaks and passes, small files for heights that keep cliffs sharp, and spots and stripes for skins |
+| `MathdotWind` | Wind that goes around buildings |
 
 [SOURCES.md](mathdot/SOURCES.md#built-in-tools) lists where the math comes from.
 
@@ -77,7 +79,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 ## How it was checked
 
 - All 1,447 of Godot's own tests that run by default pass, the same as on official 4.8. One of those tests had a typo in its tolerance (`001` instead of `0.001`), which the small angles fix also corrects.
-- The built-in tools have 27 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
+- The built-in tools have 32 tests of their own, which compare them with exact answers or with a slow but simple method. All pass.
 - Of the 45 tests added here, 31 fail without the fixes, at least one for every fix. All 45 pass here.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 

@@ -34,6 +34,7 @@
 #include "mathdot_graphs.h"
 #include "mathdot_motion.h"
 #include "mathdot_random.h"
+#include "mathdot_terrain.h"
 
 #include "core/object/class_db.h"
 
@@ -53,6 +54,8 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_ABSTRACT_CLASS(MathdotRandom);
 	GDREGISTER_CLASS(MathdotSequence);
 	GDREGISTER_CLASS(MathdotTiles);
+	GDREGISTER_ABSTRACT_CLASS(MathdotTerrain);
+	GDREGISTER_CLASS(MathdotWind);
 }
 
 void uninitialize_mathdot_module(ModuleInitializationLevel p_level) {
