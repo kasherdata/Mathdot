@@ -4355,41 +4355,51 @@ bool Animation::_vector3_track_optimize_key(const TKey<Vector3> t0, const TKey<V
 	return false;
 }
 
-bool Animation::_quaternion_track_optimize_key(const TKey<Quaternion> t0, const TKey<Quaternion> t1, const TKey<Quaternion> t2, real_t p_allowed_velocity_err, real_t p_allowed_angular_error, real_t p_allowed_precision_error, bool p_is_nearest) {
-	// Remove overlapping keys.
-	if (Math::is_equal_approx(t0.time, t1.time) || Math::is_equal_approx(t1.time, t2.time)) {
-		return true;
+static double _get_rotation_between(const Quaternion &p_a, const Quaternion &p_b) {
+	const Quaternion diff = Quaternion(-p_a.x, -p_a.y, -p_a.z, p_a.w) * p_b;
+	return 2.0 * Math::atan2((double)Vector3(diff.x, diff.y, diff.z).length(), (double)Math::abs(diff.w));
+}
+
+// Returns the indices of the keys to keep, so that playing only those stays within p_allowed_angular_error (in radians) of every removed key.
+LocalVector<int> Animation::_quaternion_track_get_needed_keys(const LocalVector<TKey<Quaternion>> &p_keys, real_t p_allowed_angular_error, real_t p_allowed_precision_error, bool p_is_nearest) const {
+	// Longer gaps are split, which keeps the cost linear in the number of keys.
+	constexpr int MAX_GAP = 256;
+	// Two keys half a turn apart don't say which way to turn, so stay well below that.
+	constexpr double MAX_TURN = Math::PI * 170.0 / 180.0;
+
+	const int count = p_keys.size();
+	LocalVector<int> needed;
+	if (count == 0) {
+		return needed;
 	}
-	if ((t0.value - t1.value).length() < p_allowed_precision_error && (t1.value - t2.value).length() < p_allowed_precision_error) {
-		return true;
-	}
-	if (p_is_nearest) {
-		return false;
-	}
-	// Check axis.
-	Quaternion q0 = t0.value * t1.value * t0.value.inverse();
-	Quaternion q1 = t1.value * t2.value * t1.value.inverse();
-	if (q0.get_axis().dot(q1.get_axis()) >= 1.0 - p_allowed_angular_error * 2.0) {
-		double a0 = Math::acos(t0.value.dot(t1.value));
-		double a1 = Math::acos(t1.value.dot(t2.value));
-		if (a0 + a1 >= Math::PI / 2) {
-			return false; // Rotation is more than 180 deg, keep key.
+	needed.push_back(0);
+	int from = 0;
+	while (from < count - 1) {
+		int to = from + 1;
+		if (p_is_nearest) {
+			// Nothing is interpolated here, so only repeated values can go.
+			while (to < count - 1 && _get_rotation_between(p_keys[from].value, p_keys[to].value) < p_allowed_precision_error) {
+				to++;
+			}
+		} else {
+			while (to < count - 1 && to - from < MAX_GAP) {
+				const TKey<Quaternion> &a = p_keys[from];
+				const TKey<Quaternion> &b = p_keys[to + 1];
+				bool valid = _get_rotation_between(a.value, b.value) < MAX_TURN;
+				for (int i = from + 1; i <= to && valid; i++) {
+					const double weight = b.time > a.time ? (p_keys[i].time - a.time) / (b.time - a.time) : 0.0;
+					valid = _get_rotation_between(a.value.slerp(b.value, weight), p_keys[i].value) <= p_allowed_angular_error;
+				}
+				if (!valid) {
+					break;
+				}
+				to++;
+			}
 		}
-		// Calc velocities.
-		double v0 = a0 / (t1.time - t0.time);
-		double v1 = a1 / (t2.time - t1.time);
-		// Avoid zero div but check equality.
-		if (std::abs(v0 - v1) < p_allowed_precision_error) {
-			return true;
-		} else if (std::abs(v0) < p_allowed_precision_error || std::abs(v1) < p_allowed_precision_error) {
-			return false;
-		}
-		double ratio = v0 < v1 ? v0 / v1 : v1 / v0;
-		if (ratio >= 1.0 - p_allowed_velocity_err) {
-			return true;
-		}
+		needed.push_back(to);
+		from = to;
 	}
-	return false;
+	return needed;
 }
 
 void Animation::_position_track_optimize(int p_idx, real_t p_allowed_velocity_err, real_t p_allowed_angular_err, real_t p_allowed_precision_error) {
@@ -4432,18 +4442,11 @@ void Animation::_rotation_track_optimize(int p_idx, real_t p_allowed_velocity_er
 		return;
 	}
 	RotationTrack *rt = static_cast<RotationTrack *>(tracks[p_idx]);
-	int i = 0;
-	while (i < (int)rt->rotations.size() - 2) {
-		TKey<Quaternion> t0 = rt->rotations[i];
-		TKey<Quaternion> t1 = rt->rotations[i + 1];
-		TKey<Quaternion> t2 = rt->rotations[i + 2];
-		bool erase = _quaternion_track_optimize_key(t0, t1, t2, p_allowed_velocity_err, p_allowed_angular_err, p_allowed_precision_error, is_nearest);
-		if (erase) {
-			rt->rotations.remove_at(i + 1);
-		} else {
-			i++;
-		}
+	const LocalVector<int> needed = _quaternion_track_get_needed_keys(rt->rotations, p_allowed_angular_err, p_allowed_precision_error, is_nearest);
+	for (uint32_t i = 0; i < needed.size(); i++) {
+		rt->rotations[i] = rt->rotations[needed[i]];
 	}
+	rt->rotations.resize(needed.size());
 
 	if (rt->rotations.size() == 2) {
 		if ((rt->rotations[0].value - rt->rotations[1].value).length() < p_allowed_precision_error) {
@@ -4530,8 +4533,23 @@ void Animation::_value_track_optimize(int p_idx, real_t p_allowed_velocity_err, 
 
 	// Special case for angle interpolation.
 	bool is_using_angle = vt->interpolation == Animation::INTERPOLATION_LINEAR_ANGLE || vt->interpolation == Animation::INTERPOLATION_CUBIC_ANGLE || vt->interpolation == Animation::INTERPOLATION_MAKIMA_ANGLE;
+	if (type == Variant::QUATERNION) {
+		LocalVector<TKey<Quaternion>> keys;
+		for (uint32_t j = 0; j < vt->values.size(); j++) {
+			TKey<Quaternion> key;
+			key.time = vt->values[j].time;
+			key.value = vt->values[j].value;
+			keys.push_back(key);
+		}
+		const LocalVector<int> needed = _quaternion_track_get_needed_keys(keys, p_allowed_angular_err, p_allowed_precision_error, is_nearest);
+		for (uint32_t j = 0; j < needed.size(); j++) {
+			vt->values[j] = vt->values[needed[j]];
+		}
+		vt->values.resize(needed.size());
+	}
+
 	int i = 0;
-	while (i < (int)vt->values.size() - 2) {
+	while (type != Variant::QUATERNION && i < (int)vt->values.size() - 2) {
 		bool erase = false;
 		switch (type) {
 			case Variant::FLOAT: {
@@ -4578,18 +4596,6 @@ void Animation::_value_track_optimize(int p_idx, real_t p_allowed_velocity_err, 
 				t1.value = vt->values[i + 1].value;
 				t2.value = vt->values[i + 2].value;
 				erase = _vector3_track_optimize_key(t0, t1, t2, p_allowed_velocity_err, p_allowed_angular_err, p_allowed_precision_error, is_nearest);
-			} break;
-			case Variant::QUATERNION: {
-				TKey<Quaternion> t0;
-				TKey<Quaternion> t1;
-				TKey<Quaternion> t2;
-				t0.time = vt->values[i].time;
-				t1.time = vt->values[i + 1].time;
-				t2.time = vt->values[i + 2].time;
-				t0.value = vt->values[i].value;
-				t1.value = vt->values[i + 1].value;
-				t2.value = vt->values[i + 2].value;
-				erase = _quaternion_track_optimize_key(t0, t1, t2, p_allowed_velocity_err, p_allowed_angular_err, p_allowed_precision_error, is_nearest);
 			} break;
 			default: {
 			} break;
