@@ -1179,11 +1179,17 @@ void SurfaceTool::generate_normals(bool p_flip) {
 		for (int i = 0; i < 3; i++) {
 			// Add face normal to smooth vertex influence if vertex is member of a smoothing group
 			if (v[i].smooth_group != UINT32_MAX) {
+				// The sine of the corner's angle, divided by the lengths of both edges. This way it doesn't matter how faces are
+				// split into triangles, and the normals of a sphere are exact.
+				const Vector3 edge_a = v[(i + 1) % 3].vertex - v[i].vertex;
+				const Vector3 edge_b = v[(i + 2) % 3].vertex - v[i].vertex;
+				const double lengths = (double)edge_a.length_squared() * edge_b.length_squared();
+				const Vector3 weighted = lengths > 0.0 ? normal * (real_t)(edge_a.cross(edge_b).length() / lengths) : Vector3();
 				Vector3 *lv = smooth_hash.getptr(v[i]);
 				if (!lv) {
-					smooth_hash.insert_new(v[i], normal);
+					smooth_hash.insert_new(v[i], weighted);
 				} else {
-					(*lv) += normal;
+					(*lv) += weighted;
 				}
 			} else {
 				v[i].normal = normal;
