@@ -1729,11 +1729,27 @@ void Curve3D::_bake() const {
 		// Calculate the Parallel Transport Frame.
 		for (int idx = 1; idx < point_count; idx++) {
 			Vector3 forward = forward_ptr[idx];
+			const Vector3 forward_prev = -frame_prev.get_column(2);
 
-			Basis rotate;
-			rotate.rotate_to_align(-frame_prev.get_column(2), forward);
-			frame = rotate * frame_prev;
-			frame.orthonormalize(); // Guard against float error accumulation.
+			// Two reflections follow the curve between the points as well, and not only its directions at them.
+			// The first one swaps the points, the second one then turns the reflected direction to the new one.
+			const Vector3 step = points_ptr[idx] - points_ptr[idx - 1];
+			const real_t step_squared = step.length_squared();
+			const Vector3 forward_reflected = step_squared > 0.0 ? forward_prev - step * (2.0 * step.dot(forward_prev) / step_squared) : Vector3();
+			const Vector3 turn = forward - forward_reflected;
+			const real_t turn_squared = turn.length_squared();
+			if (step_squared > 0.0 && turn_squared > 0.01) {
+				Vector3 up = frame_prev.get_column(1);
+				up -= step * (2.0 * step.dot(up) / step_squared);
+				up -= turn * (2.0 * turn.dot(up) / turn_squared);
+				const Vector3 right = forward.cross(up).normalized();
+				frame.set_columns(right, right.cross(forward), -forward);
+			} else {
+				Basis rotate;
+				rotate.rotate_to_align(forward_prev, forward);
+				frame = rotate * frame_prev;
+				frame.orthonormalize(); // Guard against float error accumulation.
+			}
 
 			up_write[idx] = frame.get_column(1);
 			frame_prev = frame;
