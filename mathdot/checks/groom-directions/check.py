@@ -45,7 +45,7 @@ def model(v,f,ids,guide):
     for a,b,c in f:
         cross=np.cross(v[b]-v[a],v[c]-v[a]);area=np.linalg.norm(cross)
         for i,j,k in ((a,b,c),(b,c,a),(c,a,b)):
-            normal[i]+=cross; first.setdefault(i,j)
+            normal[i]+=cross; first[i]=min(first.get(i,j),j)
             u,w=v[j]-v[i],v[k]-v[i]
             fan[i,j]=(k,np.arctan2(np.linalg.norm(np.cross(u,w)),u@w))
             e=tuple(sorted((i,j)));weight[e]=weight.get(e,0)+.5*((v[i]-v[k])@(v[j]-v[k]))/area
@@ -109,8 +109,35 @@ def main():
             err=np.max(abs(np.sum(d*normal,axis=1)));unit_error=np.max(abs(np.linalg.norm(d,axis=1)-1))
             ours=energy(q)
             print(name,len(v),"baseline",round(base,5),"engine",round(ours,5),"direct-solve max angle",round(mismatch,5),"normal/unit errors",err,unit_error,out,flush=True)
+            stroke_target=unit(guide-normal[ids]*np.sum(guide*normal[ids],axis=1)[:,None])
+            stroke_error=np.max(np.linalg.norm(d[ids]-stroke_target,axis=1))
+            assert stroke_error<2e-4
             assert mismatch < .2 and err<2e-4 and unit_error<2e-4
             assert out["zero_vertices"]==0 and out["ambiguous_faces"]==0
             assert out["index_sum"]==out["euler_characteristic"]==(0 if name=="torus" else 2)
             assert ours<=base*1.001, (name,ours,base)
+        # Vertex reference axis is selected deterministically by neighbor index.
+        reordered=f[rng.permutation(len(f))]
+        data["triangles"]=reordered.ravel().tolist()
+        (p/"input.json").write_text(json.dumps(data))
+        run=subprocess.run([binary,"--headless","--path",str(ROOT),"--script","check.gd","--",str(p/"input.json"),str(p/"result.json")],env=env,text=True,capture_output=True)
+        assert run.returncode==0,(run.stdout,run.stderr)
+        other=np.array(json.loads((p/"result.json").read_text())["directions"])
+        print("Face order maximum vector difference",np.max(np.linalg.norm(other-d,axis=1)))
+        assert np.max(np.linalg.norm(other-d,axis=1))<2e-4
+        invalid=[
+            ("boundary",{**data,"triangles":data["triangles"][:-3]}),
+            ("duplicate stroke",{**data,"strokes":[int(ids[0]),int(ids[0])],"directions":[guide[0].tolist(),guide[1].tolist()]}),
+            ("bad index",{**data,"triangles":[len(v)]+data["triangles"][1:]}),
+            ("degenerate face",{**data,"triangles":[data["triangles"][0],data["triangles"][0]]+data["triangles"][2:]}),
+            ("duplicate face",{**data,"triangles":data["triangles"]+data["triangles"][:3]}),
+            ("disconnected",{**data,"vertices":data["vertices"]+(v+10).tolist(),"triangles":data["triangles"]+(reordered.ravel()+len(v)).tolist()}),
+            ("zero direction",{**data,"directions":[[0,0,0]]+data["directions"][1:]}),
+        ]
+        for label,bad in invalid:
+            (p/"input.json").write_text(json.dumps(bad))
+            run=subprocess.run([binary,"--headless","--path",str(ROOT),"--script","check.gd","--",str(p/"input.json"),str(p/"result.json")],env=env,text=True,capture_output=True)
+            result=json.loads((p/"result.json").read_text())
+            assert run.returncode==1 and result["ok"]==False,(label,run.returncode,result)
+            print("Rejected",label,result["error"])
 if __name__=="__main__":main()

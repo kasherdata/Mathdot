@@ -117,7 +117,7 @@ Dictionary MathdotGroom::solve(const PackedVector3Array &p_vertices, const Packe
 			// Each directed edge gets half the cotangent at its opposite vertex.
 			h.weight = 0.5 * double((p_vertices[a] - p_vertices[c]).dot(p_vertices[b] - p_vertices[c])) / area;
 			halves.insert(k, h);
-			if (first[a] < 0) {
+			if (first[a] < 0 || b < first[a]) {
 				first[a] = b;
 			}
 			degree[a]++;
@@ -159,7 +159,7 @@ Dictionary MathdotGroom::solve(const PackedVector3Array &p_vertices, const Packe
 		b = first[a];
 		for (int j = 0; j < degree[a]; j++) {
 			Half &h = halves[key(a, b)];
-			h.angle *= Math_TAU / sum;
+			h.angle *= Math::TAU / sum;
 			b = h.next;
 		}
 	}
@@ -193,7 +193,7 @@ Dictionary MathdotGroom::solve(const PackedVector3Array &p_vertices, const Packe
 			weight = 1e-8;
 			clamped++;
 		}
-		Complex rotation = std::polar(1.0, reverse.angle + Math_PI - entry.value.angle);
+		Complex rotation = std::polar(1.0, reverse.angle + Math::PI - entry.value.angle);
 		edges.push_back({ a, b, weight, rotation });
 		diagonal[a] += weight;
 		diagonal[b] += weight;
@@ -304,16 +304,16 @@ Dictionary MathdotGroom::solve(const PackedVector3Array &p_vertices, const Packe
 		bool bad = false;
 		for (int j = 0; j < 3; j++) {
 			int a = p_triangles[i + j], b = p_triangles[i + (j + 1) % 3];
-			Complex rotation = std::polar(1.0, halves[key(b, a)].angle + Math_PI - halves[key(a, b)].angle);
+			Complex rotation = std::polar(1.0, halves[key(b, a)].angle + Math::PI - halves[key(a, b)].angle);
 			double delta = std::arg(x[b] * std::conj(rotation * x[a]));
-			bad |= std::abs(x[a]) < 1e-10 || std::abs(x[b]) < 1e-10 || Math::abs(Math::abs(delta) - Math_PI) < 1e-8;
+			bad |= std::abs(x[a]) < 1e-10 || std::abs(x[b]) < 1e-10 || Math::abs(Math::abs(delta) - Math::PI) < 1e-8;
 			turn_sum += delta;
 			holonomy *= rotation;
 		}
 		if (bad) {
 			ambiguous++;
 		} else {
-			index_sum += int(std::round((turn_sum + std::arg(holonomy)) / Math_TAU));
+			index_sum += int(std::round((turn_sum + std::arg(holonomy)) / Math::TAU));
 		}
 	}
 	Dictionary output;

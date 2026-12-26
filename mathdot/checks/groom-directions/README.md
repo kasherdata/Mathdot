@@ -13,7 +13,20 @@ godot --headless --test --test-case='*Mathdot*Groom*'
 python3 mathdot/checks/groom-directions/check.py bin/godot.linuxbsd.editor.x86_64
 ```
 
-The Python harness independently assembles and directly solves the sparse complex system using SciPy, compares actual GDScript class results to that reference and to nearby-stroke blending, and checks tangency, unit norm and topology on spheres, an animal-like surrogate and torus. Official Godot 4.8 correctly lacks the opt-in API (exit 2). Preliminary direct SciPy comparisons, before actual engine tests, show lower transported normalized energy in the six synthetic examples; native engine results are pending. Physical render/real production groom review is not claimed.
+The Python harness independently assembles and directly solves the sparse complex system using SciPy, compares actual GDScript class results to that reference and to nearby-stroke blending, and checks tangency, unit norm and topology on spheres, an animal-like surrogate and torus. Official Godot 4.8 correctly lacks the opt-in API (exit 2). The actual engine and direct solve matched on all six examples, with maximum angular difference 0.00004 degrees and tangent/unit errors below 2.3e-7. Stroke projections match the input constraints. Every tested closed sphere-like mesh had index 2, and the torus index 0; no zero vertices or ambiguous faces.
+
+| Scene | Vertices | Blend energy | Groom energy |
+| --- | ---: | ---: | ---: |
+| Sphere | 162 | 31.38 | 30.18 |
+| Sphere | 642 | 42.18 | 39.79 |
+| Sphere | 2562 | 54.08 | 48.46 |
+| Animal surrogate, 6 strokes | 2562 | 164.92 | 109.09 |
+| Animal surrogate, 20 strokes | 2562 | 172.14 | 122.53 |
+| Torus | 1152 | 123.70 | 60.37 |
+
+The offline unoptimized engine solve took 166–209 ms on the two 2,562-vertex animal examples. The animal had 279 clamped cotangent edges and torus 636. Selecting the smallest indexed neighbor as the local reference avoids dependence on triangle ordering; shuffling the torus triangles changed vector values by at most 1.31e-6. Seven invalid input cases (boundary, duplicate stroke, bad index, degenerate face, duplicate face, disconnected mesh, zero guide) returned errors through the script API. Vertex renumbering invariance is not claimed; angle-scaled and extrinsically projected reference frames are approximate.
+
+Native build passed with SCons `platform=linuxbsd target=editor tests=yes optimize=none debug_symbols=no accesskit=no x11=no wayland=no vulkan=no opengl3=no -j4`, then an incremental rebuild. Focused native test 1/1, 1,291 assertions. Broad native suite 1,607/1,607 selected cases, 1,564,955 assertions; excluded six UDS cases unavailable in this environment and three built-in skips. Physical render/real production groom review is not claimed.
 
 ## Other round 16 work
 
