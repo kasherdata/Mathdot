@@ -156,11 +156,29 @@ Basis Basis::diagonalize() {
 #endif
 	const int ite_max = 1024;
 
-	real_t off_matrix_norm_2 = rows[0][1] * rows[0][1] + rows[0][2] * rows[0][2] + rows[1][2] * rows[1][2];
+	// Work on numbers around 1, so that small objects get the same axes as large ones.
+	real_t largest = 0;
+	for (int i = 0; i < 3; i++) {
+		for (int j = i; j < 3; j++) {
+			largest = MAX(largest, Math::abs(rows[i][j]));
+		}
+	}
+	if (largest == 0 || !Math::is_finite(largest)) {
+		return Basis();
+	}
+	for (Vector3 &row : rows) {
+		row /= largest;
+	}
 
 	int ite = 0;
 	Basis acc_rot;
-	while (off_matrix_norm_2 > (real_t)CMP_EPSILON2 && ite++ < ite_max) {
+	while (ite++ < ite_max) {
+		const real_t off_matrix_norm_2 = rows[0][1] * rows[0][1] + rows[0][2] * rows[0][2] + rows[1][2] * rows[1][2];
+		const real_t matrix_norm_2 = rows[0][0] * rows[0][0] + rows[1][1] * rows[1][1] + rows[2][2] * rows[2][2];
+		if (off_matrix_norm_2 <= (real_t)1e-13 * matrix_norm_2) {
+			break;
+		}
+
 		real_t el01_2 = rows[0][1] * rows[0][1];
 		real_t el02_2 = rows[0][2] * rows[0][2];
 		real_t el12_2 = rows[1][2] * rows[1][2];
@@ -185,24 +203,27 @@ Basis Basis::diagonalize() {
 		}
 
 		// Compute the rotation angle
-		real_t angle;
-		if (Math::is_equal_approx(rows[j][j], rows[i][i])) {
-			angle = Math::PI / 4;
-		} else {
-			angle = 0.5f * Math::atan(2 * rows[i][j] / (rows[j][j] - rows[i][i]));
+		real_t difference = rows[j][j] - rows[i][i];
+		real_t twice = 2 * rows[i][j];
+		if (difference < 0) {
+			// The smaller of the two possible turns.
+			difference = -difference;
+			twice = -twice;
 		}
+		const real_t angle = (real_t)0.5 * Math::atan2(twice, difference);
 
 		// Compute the rotation matrix
 		Basis rot;
 		rot.rows[i][i] = rot.rows[j][j] = Math::cos(angle);
 		rot.rows[i][j] = -(rot.rows[j][i] = Math::sin(angle));
 
-		// Update the off matrix norm
-		off_matrix_norm_2 -= rows[i][j] * rows[i][j];
-
 		// Apply the rotation
 		*this = rot * *this * rot.transposed();
 		acc_rot = rot * acc_rot;
+	}
+
+	for (Vector3 &row : rows) {
+		row *= largest;
 	}
 
 	return acc_rot;
