@@ -74,6 +74,7 @@ private:
 	RendererRD::VRS *vrs = nullptr;
 	uint64_t auto_exposure_version = 1;
 	RSE::ViewportVRSMode vrs_mode = RSE::VIEWPORT_VRS_DISABLED;
+	uint32_t vrs_frame = 0; // Counts from when the buffers were made.
 
 	// Our render target represents our final destination that we display on screen.
 	RID render_target;
@@ -198,6 +199,7 @@ public:
 	RD::DataFormat get_base_data_format() const { return force_hdr ? RD::DATA_FORMAT_R16G16B16A16_SFLOAT : preferred_data_format; }
 	float get_luminance_multiplier() const;
 	void set_vrs(RendererRD::VRS *p_vrs) { vrs = p_vrs; }
+	uint32_t next_vrs_frame() { return vrs_frame++; }
 	RSE::ViewportVRSMode get_vrs_mode() { return vrs_mode; }
 
 	void cleanup();

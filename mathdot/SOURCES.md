@@ -298,6 +298,28 @@ A plain bug fix. `RegEx` stops when a pattern needs too much work, and then `sea
 
 Such patterns still aren't found. Writing them without a repeat inside of a repeat, here `a+c|z`, avoids the problem.
 
+### 45. Less work for flat areas
+
+Changed: `vrs.cpp`, the new `vrs_adaptive.glsl`, `renderer_scene_render_rd.cpp`, `viewport.cpp` and others. Option: the `Adaptive` mode of `rendering/vrs/mode`, off by default.
+
+Graphics cards can shade blocks of 2×2 or 4×4 pixels at once, and still draw exact edges. Godot supports this, but only with a map that someone painted by hand. The new mode makes that map in each frame. It measures the contrast in every small tile of the last frame, moved along with the camera. A tile is shaded in blocks if the expected error is below a limit, 2% of the brightness by default. The neighbors of a tile count too, because their details may move into it.
+
+A tile that was shaded in blocks hides its own details. So its contrast only falls slowly, and each tile is shaded in full once every eight frames.
+
+In a test scene with a sky, a plain wall, textured ground and 60 objects, compared with full shading:
+
+| Camera | Shading work left | Pixels off by more than 3% |
+| --- | --- | --- |
+| Still | 44% | under 0.001% |
+| Moving | 45% | 0.002% |
+| Moving five times as fast | 48% | 0.001% |
+| Moving, with MSAA | 44% | 0.001% |
+| Moving, with TAA | 42% | 0.48%, but two runs with full shading also differ by 0.50% |
+
+How much time this saves depends on the materials. In a rough timing on a computer with other work, a frame with very heavy materials took 9.2 ms instead of 13.1 ms, and one with simple ones 0.74 ms instead of 0.88 ms. It was tested with Vulkan on one graphics card. Without the option, the pictures are the same as in official Godot, pixel for pixel.
+
+- L. Yang, D. Zhdan, E. Kilgariff, E. B. Lum, Y. Zhang, M. Johnson, H. Rydgård. *Visually Lossless Content and Motion Adaptive Shading in Games.* Proceedings of the ACM on Computer Graphics and Interactive Techniques 2(1), 2019. [doi:10.1145/3320287](https://doi.org/10.1145/3320287)
+
 ## Built-in tools
 
 ### Motion

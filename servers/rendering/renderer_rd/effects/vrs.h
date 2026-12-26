@@ -32,6 +32,10 @@
 
 #include "servers/rendering/renderer_rd/pipeline_cache_rd.h"
 #include "servers/rendering/renderer_rd/shaders/effects/vrs.glsl.gen.h"
+#include "servers/rendering/renderer_rd/shaders/effects/vrs_adaptive.glsl.gen.h"
+
+class RenderSceneBuffersRD;
+class RenderSceneDataRD;
 
 namespace RendererRD {
 
@@ -59,6 +63,29 @@ private:
 		PipelineCacheRD pipelines[VRS_MAX];
 	} vrs_shader;
 
+	// Shades flat areas less often. The first step measures the contrast of the last frame, and the second one picks the rates.
+	enum AdaptiveMode {
+		ADAPTIVE_MEASURE,
+		ADAPTIVE_CHOOSE,
+		ADAPTIVE_CHOOSE_RG,
+		ADAPTIVE_MAX,
+	};
+
+	struct AdaptivePushConstant {
+		float reprojection[16]; // From this frame to the last one.
+		int32_t size[2];
+		int32_t tile_size[2];
+		uint32_t frame;
+		float threshold;
+		float pad[2];
+	};
+
+	struct AdaptiveShader {
+		VrsAdaptiveShaderRD shader;
+		RID shader_version;
+		PipelineCacheRD pipelines[ADAPTIVE_MAX];
+	} adaptive_shader;
+
 public:
 	VRS();
 	~VRS();
@@ -66,6 +93,7 @@ public:
 	void copy_vrs(RID p_source_rd_texture, RID p_dest_framebuffer, bool p_multiview = false);
 
 	Size2i get_vrs_texture_size(const Size2i p_base_size) const;
+	void update_adaptive(const Ref<RenderSceneBuffersRD> &p_render_buffers, RID p_vrs_fb, const RenderSceneDataRD *p_scene_data);
 	void update_vrs_texture(RID p_vrs_fb, RID p_render_target);
 };
 

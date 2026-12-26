@@ -838,7 +838,11 @@
 		<constant name="VRS_XR" value="2" enum="VRSMode">
 			Variable Rate Shading's texture is supplied by the primary [XRInterface].
 		</constant>
-		<constant name="VRS_MAX" value="3" enum="VRSMode">
+		<constant name="VRS_ADAPTIVE" value="3" enum="VRSMode">
+			Variable Rate Shading's texture is made in each frame from the contrast of the last one. Flat areas such as skies and plain walls are shaded once for every 2×2 or 4×4 pixels, and areas with details are shaded in full. See also [member ProjectSettings.rendering/vrs/adaptive_threshold].
+			[b]Note:[/b] Only supported in the Forward+ rendering method, and not in stereo. Otherwise, everything is shaded in full.
+		</constant>
+		<constant name="VRS_MAX" value="4" enum="VRSMode">
 			Represents the size of the [enum VRSMode] enum.
 		</constant>
 		<constant name="VRS_UPDATE_DISABLED" value="0" enum="VRSUpdateMode">

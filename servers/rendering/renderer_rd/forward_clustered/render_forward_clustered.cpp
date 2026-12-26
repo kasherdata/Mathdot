@@ -1968,7 +1968,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 	p_render_data->cluster_size = current_cluster_builder->get_cluster_size();
 	p_render_data->cluster_max_elements = current_cluster_builder->get_max_cluster_elements();
 
-	_update_vrs(rb);
+	_update_vrs(rb, p_render_data->scene_data);
 
 	RENDER_TIMESTAMP("Setup 3D Scene");
 
