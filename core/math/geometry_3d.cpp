@@ -33,100 +33,46 @@
 #include "core/templates/hash_map.h"
 
 void Geometry3D::get_closest_points_between_segments(const Vector3 &p_p0, const Vector3 &p_p1, const Vector3 &p_q0, const Vector3 &p_q1, Vector3 &r_ps, Vector3 &r_qt) {
-	// Based on David Eberly's Computation of Distance Between Line Segments algorithm.
+	// Double precision, because nearly parallel segments lose most of their digits below.
+	const double px = (double)p_p1.x - p_p0.x, py = (double)p_p1.y - p_p0.y, pz = (double)p_p1.z - p_p0.z;
+	const double qx = (double)p_q1.x - p_q0.x, qy = (double)p_q1.y - p_q0.y, qz = (double)p_q1.z - p_q0.z;
+	const double rx = (double)p_p0.x - p_q0.x, ry = (double)p_p0.y - p_q0.y, rz = (double)p_p0.z - p_q0.z;
 
-	Vector3 p = p_p1 - p_p0;
-	Vector3 q = p_q1 - p_q0;
-	Vector3 r = p_p0 - p_q0;
+	const double a = px * px + py * py + pz * pz;
+	const double b = px * qx + py * qy + pz * qz;
+	const double c = qx * qx + qy * qy + qz * qz;
+	const double d = px * rx + py * ry + pz * rz;
+	const double e = qx * rx + qy * ry + qz * rz;
 
-	real_t a = p.dot(p);
-	real_t b = p.dot(q);
-	real_t c = q.dot(q);
-	real_t d = p.dot(r);
-	real_t e = q.dot(r);
+	double s = 0.0;
+	double t = 0.0;
 
-	real_t s = 0.0f;
-	real_t t = 0.0f;
-
-	real_t det = a * c - b * b;
-	if (det > CMP_EPSILON) {
-		// Non-parallel segments
-		real_t bte = b * e;
-		real_t ctd = c * d;
-
-		if (bte <= ctd) {
-			// s <= 0.0f
-			if (e <= 0.0f) {
-				// t <= 0.0f
-				s = (-d >= a ? 1 : (-d > 0.0f ? -d / a : 0.0f));
-				t = 0.0f;
-			} else if (e < c) {
-				// 0.0f < t < 1
-				s = 0.0f;
-				t = e / c;
-			} else {
-				// t >= 1
-				s = (b - d >= a ? 1 : (b - d > 0.0f ? (b - d) / a : 0.0f));
-				t = 1;
-			}
-		} else {
-			// s > 0.0f
-			s = bte - ctd;
-			if (s >= det) {
-				// s >= 1
-				if (b + e <= 0.0f) {
-					// t <= 0.0f
-					s = (-d <= 0.0f ? 0.0f : (-d < a ? -d / a : 1));
-					t = 0.0f;
-				} else if (b + e < c) {
-					// 0.0f < t < 1
-					s = 1;
-					t = (b + e) / c;
-				} else {
-					// t >= 1
-					s = (b - d <= 0.0f ? 0.0f : (b - d < a ? (b - d) / a : 1));
-					t = 1;
-				}
-			} else {
-				// 0.0f < s < 1
-				real_t ate = a * e;
-				real_t btd = b * d;
-
-				if (ate <= btd) {
-					// t <= 0.0f
-					s = (-d <= 0.0f ? 0.0f : (-d >= a ? 1 : -d / a));
-					t = 0.0f;
-				} else {
-					// t > 0.0f
-					t = ate - btd;
-					if (t >= det) {
-						// t >= 1
-						s = (b - d <= 0.0f ? 0.0f : (b - d >= a ? 1 : (b - d) / a));
-						t = 1;
-					} else {
-						// 0.0f < t < 1
-						s /= det;
-						t /= det;
-					}
-				}
-			}
-		}
+	if (a <= 0.0 && c <= 0.0) {
+		// Both segments are points.
+	} else if (a <= 0.0) {
+		t = CLAMP(e / c, 0.0, 1.0);
+	} else if (c <= 0.0) {
+		s = CLAMP(-d / a, 0.0, 1.0);
 	} else {
-		// Parallel segments
-		if (e <= 0.0f) {
-			s = (-d <= 0.0f ? 0.0f : (-d >= a ? 1 : -d / a));
-			t = 0.0f;
-		} else if (e >= c) {
-			s = (b - d <= 0.0f ? 0.0f : (b - d >= a ? 1 : (b - d) / a));
-			t = 1;
-		} else {
-			s = 0.0f;
-			t = e / c;
+		// Squared length of the cross product: a * c * sin(angle)^2.
+		const double nx = py * qz - pz * qy, ny = pz * qx - px * qz, nz = px * qy - py * qx;
+		const double det = nx * nx + ny * ny + nz * nz;
+		// Compare against the lengths involved, so that the result doesn't depend on the scale.
+		if (det > 1e-10 * a * c) {
+			s = CLAMP((b * e - c * d) / det, 0.0, 1.0);
+		}
+		t = (b * s + e) / c;
+		if (t < 0.0) {
+			t = 0.0;
+			s = CLAMP(-d / a, 0.0, 1.0);
+		} else if (t > 1.0) {
+			t = 1.0;
+			s = CLAMP((b - d) / a, 0.0, 1.0);
 		}
 	}
 
-	r_ps = (1 - s) * p_p0 + s * p_p1;
-	r_qt = (1 - t) * p_q0 + t * p_q1;
+	r_ps = (1 - (real_t)s) * p_p0 + (real_t)s * p_p1;
+	r_qt = (1 - (real_t)t) * p_q0 + (real_t)t * p_q1;
 }
 
 real_t Geometry3D::get_closest_distance_between_segments(const Vector3 &p_p0, const Vector3 &p_p1, const Vector3 &p_q0, const Vector3 &p_q1) {
