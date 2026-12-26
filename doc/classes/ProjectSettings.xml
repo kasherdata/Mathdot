@@ -2702,6 +2702,10 @@
 			- [code]Legacy[/code]: The previous reference method used for scene tree traversal, which is slower.
 			- [code]Debug[/code]: Swaps between [code]DEFAULT[/code] and [code]Legacy[/code] methods on alternating frames, and provides logging information (which in turn makes it slower). Intended for debugging only; you should use the [code]DEFAULT[/code] method in most cases.
 		</member>
+		<member name="physics/3d/realistic_tumbling" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], long and flat [RigidBody3D]s tumble and flip over while they spin, as they do in reality. If [code]false[/code], every body keeps spinning around the same axis until something touches it.
+			[b]Note:[/b] This setting is used by both Jolt Physics and GodotPhysics3D. Bodies with a locked axis of rotation are not affected in GodotPhysics3D. In Jolt Physics, it applies to bodies that enter the scene after it changes.
+		</member>
 		<member name="physics/3d/run_on_separate_thread" type="bool" setter="" getter="" default="false">
 			If [code]true[/code], the 3D physics server runs on a separate thread, making better use of multi-core CPUs. If [code]false[/code], the 3D physics server runs on the main thread. Running the physics server on a separate thread can increase performance, but restricts API access to only physics process.
 			[b]Note:[/b] When [member physics/3d/physics_engine] is set to [code]Jolt Physics[/code], enabling this setting will prevent the 3D physics server from being able to provide any context when reporting errors and warnings, and will instead always refer to nodes as [code]&lt;unknown&gt;[/code].

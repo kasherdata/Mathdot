@@ -108,6 +108,7 @@ void JoltBody3D::_add_to_space() {
 	jolt_settings->mAllowSleeping = is_sleep_actually_allowed();
 	jolt_settings->mLinearDamping = 0.0f;
 	jolt_settings->mAngularDamping = 0.0f;
+	jolt_settings->mApplyGyroscopicForce = GLOBAL_GET_CACHED(bool, "physics/3d/realistic_tumbling");
 	jolt_settings->mMaxLinearVelocity = JoltProjectSettings::max_linear_velocity;
 	jolt_settings->mMaxAngularVelocity = JoltProjectSettings::max_angular_velocity;
 

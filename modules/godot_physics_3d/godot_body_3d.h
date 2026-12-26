@@ -109,6 +109,7 @@ class GodotBody3D : public GodotCollisionObject3D {
 	bool first_time_kinematic = false;
 
 	void _mass_properties_changed();
+	bool _tumble(real_t p_step, Basis &r_rotation);
 	virtual void _shapes_changed() override;
 	Transform3D new_transform;
 

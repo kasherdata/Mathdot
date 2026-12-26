@@ -665,6 +665,44 @@ void GodotBody3D::integrate_forces(real_t p_step) {
 	contact_count = 0;
 }
 
+// Free rotation, in which the angular momentum stays the same and not the angular velocity.
+// It is split into spins around the body's own axes, each of which has an exact answer.
+bool GodotBody3D::_tumble(real_t p_step, Basis &r_rotation) {
+	if (mode != PS3DE::BODY_MODE_RIGID || !GLOBAL_GET_CACHED(bool, "physics/3d/realistic_tumbling")) {
+		return false;
+	}
+	if (_inv_inertia.x <= 0.0 || _inv_inertia.y <= 0.0 || _inv_inertia.z <= 0.0) {
+		return false;
+	}
+	if (Math::is_equal_approx(_inv_inertia.x, _inv_inertia.y) && Math::is_equal_approx(_inv_inertia.y, _inv_inertia.z)) {
+		return false; // Like a ball, which keeps its angular velocity.
+	}
+	for (int i = 0; i < 3; i++) {
+		if (is_axis_locked((PS3DE::BodyAxis)(1 << (i + 3)))) {
+			return false;
+		}
+	}
+
+	const Basis axes = principal_inertia_axes.orthonormalized();
+	const Vector3 moments = _inv_inertia.inverse();
+	const Vector3 momentum = axes.xform(axes.xform_inv(angular_velocity) * moments);
+	Vector3 local_momentum = axes.xform_inv(angular_velocity + biased_angular_velocity) * moments;
+	Basis turned = axes;
+	static constexpr int order[5] = { 0, 1, 2, 1, 0 };
+	for (int i = 0; i < 5; i++) {
+		const int axis = order[i];
+		Vector3 direction;
+		direction[axis] = 1.0;
+		const Basis spin(direction, local_momentum[axis] * _inv_inertia[axis] * p_step * (i == 2 ? 1.0 : 0.5));
+		turned = turned * spin;
+		local_momentum = spin.xform_inv(local_momentum);
+	}
+	turned.orthonormalize();
+	r_rotation = turned * axes.transposed();
+	angular_velocity = turned.xform(turned.xform_inv(momentum) * _inv_inertia);
+	return true;
+}
+
 void GodotBody3D::integrate_velocities(real_t p_step) {
 	if (mode == PS3DE::BODY_MODE_STATIC) {
 		return;
@@ -707,7 +745,13 @@ void GodotBody3D::integrate_velocities(real_t p_step) {
 	real_t ang_vel = total_angular_velocity.length();
 	Transform3D transform_new = get_transform();
 
-	if (!Math::is_zero_approx(ang_vel)) {
+	Basis tumble;
+	if (!Math::is_zero_approx(ang_vel) && _tumble(p_step, tumble)) {
+		transform_new.origin += transform_new.basis.xform(center_of_mass_local);
+		transform_new.basis = tumble * transform_new.basis;
+		transform_new.orthonormalize();
+		transform_new.origin -= transform_new.basis.xform(center_of_mass_local);
+	} else if (!Math::is_zero_approx(ang_vel)) {
 		Vector3 ang_vel_axis = total_angular_velocity / ang_vel;
 		Basis rot(ang_vel_axis, ang_vel * p_step);
 		Basis identity3(1, 0, 0, 0, 1, 0, 0, 0, 1);
