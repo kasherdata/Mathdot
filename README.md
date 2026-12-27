@@ -71,6 +71,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Cleaner distortion (optional) | Distorted high notes get false tones that don't belong to them | [Paper](mathdot/SOURCES.md#29-cleaner-distortion) |
 | Even cones for VoxelGI (optional) | Light from one side is spread too evenly over a surface | [Worked out here](mathdot/SOURCES.md#31-even-cones-for-voxelgi) |
 | Reaching far targets (optional) | Arms and legs that are almost stretched out need dozens of `FABRIK3D` iterations | [Paper](mathdot/SOURCES.md#32-reaching-far-targets) |
+| Corrected SDFGI (optional) | Directional light probes have biased sampling and normalization | [Brief 138](mathdot/research/picture-quality/briefs-135-to-141.md#138-live-bounced-light-equal-areas-and-true-directions) |
 | Sharper TAA in motion (optional) | Repeated history interpolation blurs moving detail | [Brief 136](mathdot/research/picture-quality/briefs-135-to-141.md#136-anti-aliasing-that-stays-sharp-in-motion-repeated-interpolation) |
 | Mipmaps (optional) | Detailed color textures darken with distance | [Standard](mathdot/SOURCES.md#10-mipmaps-that-average-light) |
 

@@ -79,7 +79,7 @@ layout(push_constant, std430) uniform Params {
 
 	vec2 sky_irradiance_border_size;
 	bool store_ambient_texture;
-	uint pad;
+	uint mathdot_correct_sdfgi;
 }
 params;
 
@@ -89,8 +89,15 @@ const float GOLDEN_ANGLE = PI * (3.0 - sqrt(5.0));
 vec3 vogel_hemisphere(uint p_index, uint p_count, float p_offset) {
 	float r = sqrt(float(p_index) + 0.5f) / sqrt(float(p_count));
 	float theta = float(p_index) * GOLDEN_ANGLE + p_offset;
-	float y = cos(r * PI * 0.5);
-	float l = sin(r * PI * 0.5);
+	float y, l;
+	if (params.mathdot_correct_sdfgi != 0u) {
+		// Uniform steps in sphere height correspond to equal areas.
+		y = 1.0 - r * r;
+		l = sqrt(max(0.0, 1.0 - y * y));
+	} else {
+		y = cos(r * PI * 0.5);
+		l = sin(r * PI * 0.5);
+	}
 	return vec3(l * cos(theta), l * sin(theta), y * (float(p_index & 1) * 2.0 - 1.0));
 }
 
@@ -188,6 +195,7 @@ void main() {
 
 	for (uint i = 0; i < params.ray_count; i++) {
 		vec3 ray_dir = vogel_hemisphere(ray_offset + i * ray_mult, ray_total, offset);
+		vec3 world_dir = ray_dir; // Retain the unsqueezed direction for the corrected probe.
 		ray_dir.y *= params.y_mult;
 		ray_dir = normalize(ray_dir);
 
@@ -251,11 +259,19 @@ void main() {
 			//avoid reading different texture from different threads
 			for (uint j = params.cascade; j < params.max_cascades; j++) {
 				if (j == hit_cascade) {
-					const float EPSILON = 0.001;
-					vec3 hit_normal = normalize(vec3(
+					float EPSILON = params.mathdot_correct_sdfgi != 0u ? 0.5 / params.grid_size.x : 0.001;
+					vec3 hit_normal = vec3(
 							texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw + vec3(EPSILON, 0.0, 0.0)).r - texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw - vec3(EPSILON, 0.0, 0.0)).r,
 							texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw + vec3(0.0, EPSILON, 0.0)).r - texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw - vec3(0.0, EPSILON, 0.0)).r,
-							texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw + vec3(0.0, 0.0, EPSILON)).r - texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw - vec3(0.0, 0.0, EPSILON)).r));
+							texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw + vec3(0.0, 0.0, EPSILON)).r - texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw - vec3(0.0, 0.0, EPSILON)).r);
+					if (params.mathdot_correct_sdfgi != 0u) {
+						// Unsigned distance gradients can vanish or reverse in thin geometry.
+						float slope = dot(hit_normal, hit_normal);
+						hit_normal = slope > 1e-10 ? hit_normal * inversesqrt(slope) : -ray_dir;
+						hit_normal *= dot(hit_normal, ray_dir) > 0.0 ? -1.0 : 1.0;
+					} else {
+						hit_normal = normalize(hit_normal);
+					}
 
 					vec3 hit_light = texture(sampler3D(light_cascades[hit_cascade], linear_sampler), uvw).rgb;
 					vec4 aniso0 = texture(sampler3D(aniso0_cascades[hit_cascade], linear_sampler), uvw);
@@ -272,8 +288,9 @@ void main() {
 			// Reconstruct sky orientation as quaternion and rotate ray_dir before sampling.
 			float sky_sign = bool(params.sky_flags & SKY_FLAGS_ORIENTATION_SIGN) ? 1.0 : -1.0;
 			vec4 sky_quat = vec4(params.sky_color_or_orientation, sky_sign * sqrt(1.0 - dot(params.sky_color_or_orientation, params.sky_color_or_orientation)));
-			vec3 sky_dir = cross(sky_quat.xyz, ray_dir);
-			sky_dir = ray_dir + ((sky_dir * sky_quat.w) + cross(sky_quat.xyz, sky_dir)) * 2.0;
+			vec3 sample_dir = params.mathdot_correct_sdfgi != 0u ? world_dir : ray_dir;
+			vec3 sky_dir = cross(sky_quat.xyz, sample_dir);
+			sky_dir = sample_dir + ((sky_dir * sky_quat.w) + cross(sky_quat.xyz, sky_dir)) * 2.0;
 #ifdef USE_RADIANCE_OCTMAP_ARRAY
 			light.rgb = textureLod(sampler2DArray(sky_irradiance, linear_sampler_mipmaps), vec3(vec3_to_oct_with_border(sky_dir, params.sky_irradiance_border_size), 0.0), 2.0).rgb; // Use second mipmap because we don't usually throw a lot of rays, so this compensates.
 #else
@@ -290,6 +307,9 @@ void main() {
 			light = vec4(0, 0, 0, 0);
 		}
 
+		if (params.mathdot_correct_sdfgi != 0u) {
+			ray_dir = world_dir;
+		}
 		vec3 ray_dir2 = ray_dir * ray_dir;
 
 #define SH_ACCUM(m_idx, m_value) \
@@ -325,7 +345,7 @@ void main() {
 		ivec3 prev_pos = ivec3(pos.x, pos.y * SH_SIZE + i, int(params.history_index));
 		ivec2 average_pos = prev_pos.xy;
 
-		vec4 value = vec4(sh_accum[probe_index].c[i * 3 + 0], sh_accum[probe_index].c[i * 3 + 1], sh_accum[probe_index].c[i * 3 + 2], 1.0) * 4.0 / float(params.ray_count);
+		vec4 value = vec4(sh_accum[probe_index].c[i * 3 + 0], sh_accum[probe_index].c[i * 3 + 1], sh_accum[probe_index].c[i * 3 + 2], 1.0) * (params.mathdot_correct_sdfgi != 0u ? PI : 4.0) / float(params.ray_count);
 
 		ivec4 ivalue = clamp(ivec4(value * float(1 << HISTORY_BITS)), -32768, 32767); //clamp to 16 bits, so higher values don't break average
 
@@ -341,7 +361,11 @@ void main() {
 		if (params.store_ambient_texture && i == 0) {
 			ivec3 ambient_pos = ivec3(pos, int(params.cascade));
 			vec4 ambient_light = (vec4(average) / float(params.history_size)) / float(1 << HISTORY_BITS);
-			ambient_light *= 0.88622; // SHL0
+			if (params.mathdot_correct_sdfgi != 0u) {
+				ambient_light *= 0.88622 * 4.0 / PI; // Preserve constant-signal fog normalization.
+			} else {
+				ambient_light *= 0.88622; // SHL0
+			}
 			imageStore(lightprobe_ambient_texture, ambient_pos, ambient_light);
 		}
 	}
@@ -358,7 +382,8 @@ void main() {
 	ivec2 local_pos = pos % OCT_SIZE;
 
 	//compute the octahedral normal for this texel
-	vec3 normal = octahedron_encode(vec2(local_pos) / float(OCT_SIZE));
+	vec2 sample_pos = params.mathdot_correct_sdfgi != 0u ? vec2(local_pos) + 0.5 : vec2(local_pos);
+	vec3 normal = octahedron_encode(sample_pos / float(OCT_SIZE));
 
 	// read the spherical harmonic
 
