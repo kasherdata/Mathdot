@@ -88,3 +88,22 @@ if __name__=='__main__':
             print(len(v),'tau',tau,'Poisson abs error',maxerr,'1000-step independent abs error',err,'energy drift,spin drift,enstrophy,setup ms,total step ms',metrics,flush=True)
         p,*_=run(v,f,2*v[:,2],dt,0,0)
         print('analytic sphere z streamfunction relative L2',np.linalg.norm(p-v[:,2])/np.linalg.norm(v[:,2]),flush=True)
+    # Curved, non-spherical body and localized, overlapping vortices.
+    v,f=ico(3); v0=v.copy()
+    v*=1+.18*(v[:,0]*v[:,1])[:,None]+.12*(v[:,2]**3)[:,None]
+    v*=np.array([1.,1.4,.9])
+    rng=np.random.default_rng(134)
+    w=sum(rng.choice([-1,1])*8*np.exp(-np.sum((v0-v0[rng.integers(len(v0))])**2,axis=1)/(2*.12**2)) for _ in range(14))
+    p,w0,m,velocity,*_=run(v,f,w,.001,0,0)
+    ed=v[f[:,1]]-v[f[:,0]]; ec=v[f[:,2]]-v[f[:,0]]
+    altitude=(np.linalg.norm(np.cross(ed,ec),axis=1)/np.maximum.reduce([np.linalg.norm(ed,axis=1),np.linalg.norm(ec,axis=1),np.linalg.norm(ed-ec,axis=1)])).min()
+    dt=.08*altitude/np.linalg.norm(velocity,axis=1).max()
+    for tau in (0,dt/2):
+        p,w0,m,velocity,w1,p1,metrics=run(v,f,w,dt,1000,tau)
+        wref,mref,solve,vel,rate=independent(v,f,w)
+        ref=rk(wref,rate,dt,tau,1000)
+        err=np.max(abs(w1-ref))
+        assert err<1e-8 and metrics[0]<.001 and metrics[1]<1e-10
+        if tau==0: assert abs(metrics[2]-1)<.001
+        else: assert metrics[2]<.99
+        print('irregular 642 vertex body','dt',dt,'tau',tau,'max spin diff',err,'metrics',metrics,flush=True)
