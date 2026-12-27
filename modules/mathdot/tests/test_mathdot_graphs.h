@@ -526,4 +526,87 @@ TEST_CASE("[Mathdot][CrowdFlow] A crowd jams at a door, and nobody gets lost") {
 	CHECK(crowd->get_people() == doctest::Approx(people));
 }
 
+TEST_CASE("[Mathdot][Graphs] Exact distinct nearest labels handle direction, duplicates and ties") {
+	const Dictionary result = MathdotGraphs::nearest_labels(5, { 0, 1, 1, 2, 3, 2, 1, 3 }, { 0, 5, 0, 5 }, { 0, 0, 1, 3 }, { 7, 4, 7, 7 }, 3, {});
+	const PackedInt32Array labels = result["labels"];
+	const PackedInt64Array distances = result["distances"];
+	CHECK(labels == PackedInt32Array({ 4, 7, -1, 4, 7, -1, 7, 4, -1, 7, 4, -1, -1, -1, -1 }));
+	CHECK(distances == PackedInt64Array({ 0, 0, -1, 0, 0, -1, 0, 5, -1, 0, 5, -1, -1, -1, -1 }));
+	const Dictionary empty = MathdotGraphs::nearest_labels(2, {}, {}, {}, {}, 1, {});
+	const PackedInt32Array empty_labels = empty["labels"];
+	const PackedInt64Array empty_distances = empty["distances"];
+	CHECK(empty_labels == PackedInt32Array({ -1, -1 }));
+	CHECK(empty_distances == PackedInt64Array({ -1, -1 }));
+}
+
+TEST_CASE("[Mathdot][Graphs] Nearest label results agree with independent exhaustive relaxation") {
+	RandomPCG random(883);
+	constexpr int64_t inf = INT64_MAX / 2;
+	for (int attempt = 0; attempt < 160; ++attempt) {
+		const int n = 2 + random.rand(13), k = 1 + random.rand(7), label_count = 9;
+		PackedInt32Array links, seeds, labels;
+		PackedInt64Array costs, initial;
+		for (int a = 0; a < n; ++a) {
+			for (int b = 0; b < n; ++b) {
+				if (random.rand(5) == 0) {
+					links.append_array({ a, b });
+					costs.push_back(random.rand(9));
+				}
+			}
+		}
+		for (int j = 0; j < 15; ++j) {
+			seeds.push_back(random.rand(n));
+			labels.push_back(random.rand(label_count));
+			initial.push_back(random.rand(5));
+		}
+		const Dictionary result = MathdotGraphs::nearest_labels(n, links, costs, seeds, labels, k, initial);
+		const PackedInt32Array found_labels = result["labels"];
+		const PackedInt64Array found_distances = result["distances"];
+		REQUIRE(found_labels.size() == n * k);
+		REQUIRE(found_distances.size() == n * k);
+		LocalVector<int64_t> all;
+		all.resize(n * label_count);
+		for (int64_t &d : all) {
+			d = inf;
+		}
+		for (int i = 0; i < seeds.size(); ++i) {
+			const int slot = labels[i] * n + seeds[i];
+			all[slot] = MIN(all[slot], initial[i]);
+		}
+		// Bellman-Ford, no heap or pruning, for every label independently.
+		for (int label = 0; label < label_count; ++label) {
+			for (int step = 0; step < n; ++step) {
+				for (int i = 0; i < costs.size(); ++i) {
+					const int a = label * n + links[2 * i], b = label * n + links[2 * i + 1];
+					if (all[a] != inf) {
+						all[b] = MIN(all[b], all[a] + costs[i]);
+					}
+				}
+			}
+		}
+		for (int point = 0; point < n; ++point) {
+			int previous_label = -1;
+			int64_t previous_distance = -1;
+			for (int rank = 0; rank < k; ++rank) {
+				int best_label = -1;
+				int64_t best_distance = inf;
+				for (int label = 0; label < label_count; ++label) {
+					const int64_t d = all[label * n + point];
+					if (d == inf || d < previous_distance || (d == previous_distance && label <= previous_label)) {
+						continue;
+					}
+					if (d < best_distance) {
+						best_distance = d;
+						best_label = label;
+					}
+				}
+				CHECK(found_labels[point * k + rank] == best_label);
+				CHECK(found_distances[point * k + rank] == (best_label == -1 ? -1 : best_distance));
+				previous_distance = best_distance;
+				previous_label = best_label;
+			}
+		}
+	}
+}
+
 } // namespace TestMathdotGraphs

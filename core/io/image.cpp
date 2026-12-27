@@ -30,6 +30,7 @@
 
 #include "image.h"
 #include "image.compat.inc"
+#include "image_roughness_integral.h"
 
 #include "core/config/project_settings.h"
 #include "core/error/error_macros.h"
@@ -2387,7 +2388,9 @@ Error Image::generate_mipmap_roughness(RoughnessChannel p_roughness_channel, con
 	normal_w = nm->get_width();
 	normal_h = nm->get_height();
 
-	normal_sat_vec.resize(normal_w * normal_h * 3);
+	const uint64_t sat_elements = uint64_t(normal_w) * uint64_t(normal_h) * 3;
+	ERR_FAIL_COND_V(sat_elements > UINT32_MAX, ERR_OUT_OF_MEMORY);
+	normal_sat_vec.resize(uint32_t(sat_elements));
 	double *normal_sat = normal_sat_vec.ptr();
 
 	// Create summed area table.
@@ -2404,14 +2407,14 @@ Error Image::generate_mipmap_roughness(RoughnessChannel p_roughness_channel, con
 			line_sum[1] += normal[1];
 			line_sum[2] += normal[2];
 
-			uint32_t ofs = (y * normal_w + x) * 3;
+			size_t ofs = (size_t(y) * normal_w + x) * 3;
 
 			normal_sat[ofs + 0] = line_sum[0];
 			normal_sat[ofs + 1] = line_sum[1];
 			normal_sat[ofs + 2] = line_sum[2];
 
 			if (y > 0) {
-				uint32_t prev_ofs = ((y - 1) * normal_w + x) * 3;
+				size_t prev_ofs = (size_t(y - 1) * normal_w + x) * 3;
 				normal_sat[ofs + 0] += normal_sat[prev_ofs + 0];
 				normal_sat[ofs + 1] += normal_sat[prev_ofs + 1];
 				normal_sat[ofs + 2] += normal_sat[prev_ofs + 2];
@@ -2431,51 +2434,27 @@ Error Image::generate_mipmap_roughness(RoughnessChannel p_roughness_channel, con
 		_get_mipmap_offset_and_size(i, ofs, w, h);
 		uint8_t *ptr = &base_ptr[ofs];
 
-		for (int x = 0; x < w; x++) {
-			for (int y = 0; y < h; y++) {
-				int from_x = x * normal_w / w;
-				int from_y = y * normal_h / h;
-				int to_x = (x + 1) * normal_w / w;
-				int to_y = (y + 1) * normal_h / h;
-				to_x = MIN(to_x - 1, normal_w);
-				to_y = MIN(to_y - 1, normal_h);
-
-				int size_x = (to_x - from_x) + 1;
-				int size_y = (to_y - from_y) + 1;
-
-				//summed area table version (much faster)
-
-				double avg[3] = { 0, 0, 0 };
-
-				if (from_x > 0 && from_y > 0) {
-					uint32_t tofs = ((from_y - 1) * normal_w + (from_x - 1)) * 3;
-					avg[0] += normal_sat[tofs + 0];
-					avg[1] += normal_sat[tofs + 1];
-					avg[2] += normal_sat[tofs + 2];
+		const bool aligned = normal_w % w == 0 && normal_h % h == 0;
+		const int step_x = aligned ? normal_w / w : 0;
+		const int step_y = aligned ? normal_h / h : 0;
+		for (int y = 0; y < h; y++) {
+			const ImageRoughnessIntegral::Footprint fy = aligned ? ImageRoughnessIntegral::Footprint() : ImageRoughnessIntegral::split_footprint(y, normal_h, h);
+			for (int x = 0; x < w; x++) {
+				double avg[3];
+				double div;
+				if (aligned) {
+					// Common power-of-two case: one rectangle and four prefixes.
+					ImageRoughnessIntegral::sum_rectangle(normal_sat, normal_w, x * step_x, y * step_y, (x + 1) * step_x, (y + 1) * step_y, avg);
+					div = double(step_x) * step_y;
+				} else {
+					// The exact UV cell may overlap fractional source texels,
+					// including footprints smaller than a single source texel.
+					const ImageRoughnessIntegral::Footprint fx = ImageRoughnessIntegral::split_footprint(x, normal_w, w);
+					ImageRoughnessIntegral::sum_footprint(normal_sat, normal_w, fx, fy, avg);
+					// The integer overlap numerators sum to normal_w and
+					// normal_h on their respective axes, independent of the mip.
+					div = double(normal_w) * normal_h;
 				}
-
-				if (from_y > 0 && to_x > 0) {
-					uint32_t tofs = ((from_y - 1) * normal_w + to_x) * 3;
-					avg[0] -= normal_sat[tofs + 0];
-					avg[1] -= normal_sat[tofs + 1];
-					avg[2] -= normal_sat[tofs + 2];
-				}
-
-				if (from_x > 0 && to_y > 0) {
-					uint32_t tofs = (to_y * normal_w + (from_x - 1)) * 3;
-					avg[0] -= normal_sat[tofs + 0];
-					avg[1] -= normal_sat[tofs + 1];
-					avg[2] -= normal_sat[tofs + 2];
-				}
-
-				if (to_y > 0 && to_x > 0) {
-					uint32_t tofs = (to_y * normal_w + to_x) * 3;
-					avg[0] += normal_sat[tofs + 0];
-					avg[1] += normal_sat[tofs + 1];
-					avg[2] += normal_sat[tofs + 2];
-				}
-
-				double div = double(size_x * size_y);
 				Vector3 vec(avg[0] / div, avg[1] / div, avg[2] / div);
 
 				float r = vec.length();

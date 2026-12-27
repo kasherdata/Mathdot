@@ -33,6 +33,48 @@
 				Returns the function for the shader, with an example at its top. Save it as a [code].gdshaderinc[/code] file, and include it in your shader. It reads the texture three times.
 			</description>
 		</method>
+		<method name="parabolic_erode" qualifiers="static">
+			<return type="PackedInt64Array" />
+			<param index="0" name="values" type="PackedInt64Array" />
+			<param index="1" name="width" type="int" />
+			<param index="2" name="height" type="int" />
+			<param index="3" name="curvature_x" type="int" />
+			<param index="4" name="curvature_y" type="int" />
+			<param index="5" name="wrap_x" type="bool" default="false" />
+			<param index="6" name="wrap_y" type="bool" default="false" />
+			<description>
+				Returns the minimum, over every pixel [code]q[/code], of [code]value(q) + curvature_x * dx^2 + curvature_y * dy^2[/code] at each pixel center. [code]dx[/code] and [code]dy[/code] are the unsigned pixel-center distances; the wrap flags select the shortest periodic distance separately per axis. The result is exact in integer units.
+				Values are row-major signed integers from -1000000000000 to 1000000000000; each curvature is a positive integer from 1 to 1000000000. To use fractional values, choose a common fixed-point scale for both values and curvatures. Invalid dimensions (axes 1 to 8192; at most 4194304 pixels; exact value count) or out-of-range data return an empty array. This is an optional CPU image operation; no renderer or import setting is changed.
+			</description>
+		</method>
+		<method name="parabolic_dilate" qualifiers="static">
+			<return type="PackedInt64Array" />
+			<param index="0" name="values" type="PackedInt64Array" />
+			<param index="1" name="width" type="int" />
+			<param index="2" name="height" type="int" />
+			<param index="3" name="curvature_x" type="int" />
+			<param index="4" name="curvature_y" type="int" />
+			<param index="5" name="wrap_x" type="bool" default="false" />
+			<param index="6" name="wrap_y" type="bool" default="false" />
+			<description>
+				Returns the maximum, over every pixel [code]q[/code], of [code]value(q) - curvature_x * dx^2 - curvature_y * dy^2[/code] at each pixel center. Uses the same parameters and bounds as [method parabolic_erode].
+				Unlike a flat-radius filter, this uses an unbounded parabolic shape, with influence that decreases as the squared distance grows.
+			</description>
+		</method>
+		<method name="parabolic_open" qualifiers="static">
+			<return type="PackedInt64Array" />
+			<param index="0" name="values" type="PackedInt64Array" />
+			<param index="1" name="width" type="int" />
+			<param index="2" name="height" type="int" />
+			<param index="3" name="curvature_x" type="int" />
+			<param index="4" name="curvature_y" type="int" />
+			<param index="5" name="wrap_x" type="bool" default="false" />
+			<param index="6" name="wrap_y" type="bool" default="false" />
+			<description>
+				Applies [method parabolic_erode] followed by [method parabolic_dilate] with the same parameters. It removes narrow bright features and keeps larger or flatter features. Subtract the result from the original array for a nonnegative detail mask. This is a scale-sensitive background estimator, not recovery of the true surface color from a photo. The output never exceeds the input, and applying this method twice gives the same result. Uses the same bounds as [method parabolic_erode].
+				Unlike a flat-radius filter, this uses an unbounded parabolic shape, with influence that decreases as the squared distance grows.
+			</description>
+		</method>
 		<method name="prepare" qualifiers="static">
 			<return type="Dictionary" />
 			<param index="0" name="image" type="Image" />
