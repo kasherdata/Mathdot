@@ -66,3 +66,22 @@ nonfinite results, local energy drift above 1e-5 relative, or enstrophy
 increase above 1e-5 relative. Callers should reduce the timestep when false
 is returned. Both guards are numerical checks, not a general stability proof.
 No guarantee of bit-for-bit cross-platform output.
+
+## Native ClassDB validation on Linux
+
+A test-only combined checkout at exact stable base 22a7f8389b625ae0a6a844e0c510ef3db15f8c37 compiled both new modules from the byte-identical review-branch sources and registered both classes. This does not merge either branch into the other or stable.
+
+Build command (SCons 4.11.1):
+```
+python3 -m SCons platform=linuxbsd target=template_debug optimize=none debug_symbols=no accesskit=no x11=no wayland=no vulkan=no opengl3=no modules_enabled_by_default=no module_gdscript_enabled=yes module_mathdot_enabled=yes module_text_server_fb_enabled=yes module_freetype_enabled=yes module_msdfgen_enabled=yes module_svg_enabled=yes module_godot_physics_3d_enabled=yes disable_path_overrides=no scu_build=yes scu_limit=4 -j6
+```
+
+The runtime SHA-256 was `784603f00a1b948c0990d404993b96e980fa625aa41b29f5e6fcd811cfe8f327`. For a clean test project, use config version 5, set `physics/2d/physics_engine="Dummy"` in the project physics section, and populate `.godot/global_script_class_cache.cfg` with `list=[]`. Run each GDScript via the built binary with `--headless --path <test-project> --script <fixture>`. The build is headless and reduced: no hardware rendering, 2D physics, full editor or ARPG playthrough validation. Existing integrated native API smoke probes for matchups, linear regex (10 regression groups), and scent tracker each exited zero.
+
+Native surface-flow probe returned exit 0: asymmetric tetra, 1,000 steps, max relative energy drift 0.0 at script precision, spin genuinely evolved, face velocities tangent, oversized step rejected transactionally. Independently generated 642-vertex irregular body fixture returned exit 0: 1,000 steps, max absolute spin error 3.5e-13 against independent FEM+SciPy LU, max relative energy drift 1.505e-11, mass-weighted spin residual 0.0 at script precision, enstrophy ratio 0.93031339740582, elapsed 3879.858 ms in unoptimized debug native runtime. Geometry rounded to float32 before the independent reference to match Godot Vector3.
+
+Reproduce the larger fixture:
+```
+python3 mathdot/checks/surface-flow/generate_native_fixture.py /tmp/surface-reference.json
+<mathdot-binary> --headless --path mathdot/checks --script surface-flow/probe_reference.gd -- /tmp/surface-reference.json
+```
