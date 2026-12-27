@@ -3156,6 +3156,9 @@
 			[b]Note:[/b] This only affects [Light3D] nodes whose [member Light3D.light_bake_mode] is [constant Light3D.BAKE_DYNAMIC] (which is the default). Consider making non-moving lights use the [constant Light3D.BAKE_STATIC] bake mode to improve performance.
 			[b]Note:[/b] This property is only read when the project starts. To control SDFGI light update speed at runtime, call [method RenderingServer.environment_set_sdfgi_frames_to_update_light] instead.
 		</member>
+		<member name="rendering/global_illumination/sdfgi/mathdot_correct_directions" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], SDFGI uses equal-area probe ray sampling, corrected light normalization and world directions, and samples probe texel centers. Scenes tuned for the former lighting may need their light energy adjusted. Requires a restart.
+		</member>
 		<member name="rendering/global_illumination/sdfgi/mathdot_linear_bg_color" type="bool" setter="" getter="" default="false">
 			If enabled, converts SDFGI [constant Environment.BG_COLOR] values to linear light, matching ordinary ambient color handling. Does not change sky radiance or probe normalization. Requires restart.
 		</member>

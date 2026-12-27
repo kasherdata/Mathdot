@@ -429,7 +429,7 @@ private:
 
 			float sky_irradiance_border_size[2];
 			uint32_t store_ambient_texture;
-			uint32_t pad;
+			uint32_t mathdot_correct_sdfgi;
 		};
 
 		SdfgiIntegrateShaderRD integrate;
@@ -706,6 +706,7 @@ public:
 	};
 
 	bool mathdot_sdfgi_linear_bg_color = false;
+	bool mathdot_correct_sdfgi = false;
 	RSE::EnvironmentSDFGIRayCount sdfgi_ray_count = RSE::ENV_SDFGI_RAY_COUNT_16;
 	RSE::EnvironmentSDFGIFramesToConverge sdfgi_frames_to_converge = RSE::ENV_SDFGI_CONVERGE_IN_30_FRAMES;
 	RSE::EnvironmentSDFGIFramesToUpdateLight sdfgi_frames_to_update_light = RSE::ENV_SDFGI_UPDATE_LIGHT_IN_4_FRAMES;
@@ -739,7 +740,7 @@ public:
 		float y_mult;
 
 		float occlusion_clamp[3];
-		uint32_t pad3;
+		uint32_t mathdot_correct_sdfgi;
 
 		float occlusion_renormalize[3];
 		uint32_t pad4;

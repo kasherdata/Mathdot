@@ -137,13 +137,13 @@ void sdfgi_process(uint cascade, vec3 cascade_pos, vec3 cam_pos, vec3 cam_normal
 	tex_pos.x += probe_base_pos.z * sdfgi.probe_axis_size;
 	tex_pos.xy = tex_pos.xy * (SDFGI_OCT_SIZE + 2) + ivec2(1);
 
-	vec3 diffuse_posf = (vec3(tex_pos) + vec3(octahedron_encode(cam_normal) * float(SDFGI_OCT_SIZE), 0.0)) * sdfgi.lightprobe_tex_pixel_size;
+	vec3 diffuse_posf = (vec3(tex_pos) + vec3(octahedron_encode(sdfgi.mathdot_correct_sdfgi != 0u ? cam_normal / vec3(1.0, sdfgi.y_mult, 1.0) : cam_normal) * float(SDFGI_OCT_SIZE), 0.0)) * sdfgi.lightprobe_tex_pixel_size;
 
 	vec3 specular_posf;
 
 	if (use_specular) {
 		specular_accum = vec3(0.0);
-		specular_posf = (vec3(tex_pos) + vec3(octahedron_encode(cam_specular_normal) * float(SDFGI_OCT_SIZE), 0.0)) * sdfgi.lightprobe_tex_pixel_size;
+		specular_posf = (vec3(tex_pos) + vec3(octahedron_encode(sdfgi.mathdot_correct_sdfgi != 0u ? cam_specular_normal / vec3(1.0, sdfgi.y_mult, 1.0) : cam_specular_normal) * float(SDFGI_OCT_SIZE), 0.0)) * sdfgi.lightprobe_tex_pixel_size;
 	}
 
 	vec4 light_accum = vec4(0.0);
