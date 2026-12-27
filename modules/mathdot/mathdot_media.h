@@ -59,4 +59,5 @@ public:
 
 	static Dictionary prepare(const Ref<Image> &p_image, bool p_color);
 	static String get_shader_code();
+	static PackedInt64Array distance_squared(const PackedByteArray &p_mask, int64_t p_width, int64_t p_height, bool p_wrap_x = false, bool p_wrap_y = false);
 };
