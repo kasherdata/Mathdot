@@ -58,5 +58,23 @@ func _initialize() -> void:
 		if state != goal:
 			fail("deadline goal missed")
 			return
+	var small: RefCounted = ClassDB.instantiate("MathdotDeadlineWalk")
+	if not small.call("configure", PackedInt32Array([0,2,3]), PackedInt32Array([0,1,1]), PackedFloat64Array([0.5,0.5,1.0]), PackedInt32Array([1]),2):
+		fail("small graph configure failed")
+		return
+	var p: PackedFloat64Array = small.call("get_transition_probabilities",0,0)
+	var base: float = small.call("get_log_arrival_probability",0,0)
+	if p.size()!=2 or absf(p[0]-1.0/3.0)>1e-12 or absf(p[1]-2.0/3.0)>1e-12 or absf(exp(base)-0.75)>1e-12:
+		fail("conditional transition or reported base probability was wrong")
+		return
+	if not small.call("can_arrive",0,0) or small.call("can_arrive",2,0) or small.call("sample_next",0,0,0.0)!=0 or small.call("sample_next",0,0,0.9)!=1 or small.call("sample_next",0,0,1.0)!=-1:
+		fail("reachability, sample boundary, or invalid-input contract failed")
+		return
+	if not small.call("configure",PackedInt32Array([0,1]),PackedInt32Array([0]),PackedFloat64Array([1e-200]),PackedInt32Array([0]),400):
+		fail("rare walk configure failed")
+		return
+	if not small.call("can_arrive",0,0) or absf(float(small.call("get_log_arrival_probability",0,0))-400.0*log(1e-200))>1e-7 or small.call("sample_next",0,0,0.9)!=0:
+		fail("rare event underflow")
+		return
 	print("2000 seeded walks + exact repeat reached goal, 300150 legal transitions, setup_usec=", setup_usec, ", elapsed_usec=", Time.get_ticks_usec()-t0, ", log_probability=", walker.call("get_log_arrival_probability", 0, start))
 	quit(0)
