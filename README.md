@@ -156,6 +156,10 @@ These tools are part of the engine. Any script can use them, and each has a page
 - Of the 87 tests added for the fixes, 60 fail without the fixes. All 87 pass here. The faster analyzer and the faster sorting give the same results as before, so no test can fail without them. VoxelGI, particle turbulence, twisted limbs, lightmaps, crossing glass and the shading of flat areas run on the graphics card, where they were compared with exact or more precise calculations instead.
 - The mipmap and particle options, and the light on stretched bones, were checked on a graphics card in all three renderers.
 
+## Spatial pages (experimental application helper)
+
+[Spatial pages for static opaque MultiMeshes](mathdot/tools/spatial-pages/README.md) is an explicitly called GDScript helper for deterministic, bounded spatial grouping with conservative transformed bounds. It does not change the renderer or engine defaults. [Checks and measurements](mathdot/checks/spatial-pages/README.md) report 1,225,850 assertions per headless engine and the geometry submission/batch-count tradeoff; physical GPU timing and visual parity remain gates.
+
 ## Building
 
 [HANDOVER.md](mathdot/HANDOVER.md) is for anyone who continues the work: rules, what is done, what is left, and how Mathdot compares with Godot 4.9.
