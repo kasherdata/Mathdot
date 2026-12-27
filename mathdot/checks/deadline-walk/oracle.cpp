@@ -1,0 +1,52 @@
+#include "../../../modules/mathdot/mathdot_deadline_walk_math.h"
+#include <cassert>
+#include <chrono>
+#include <cstdio>
+#include <random>
+
+using namespace MathdotDeadlineWalkMath;
+
+double enumerate(const std::vector<int32_t> &off, const std::vector<int32_t> &dest, const std::vector<double> &p, const std::vector<int32_t> &goals, int s, int remain) {
+	if (!remain) return std::find(goals.begin(), goals.end(), s) != goals.end();
+	double sum = 0;
+	for (int e = off[s]; e < off[s+1]; ++e) sum += p[e] * enumerate(off,dest,p,goals,dest[e],remain-1);
+	return sum;
+}
+
+int main() {
+	std::mt19937 rng(93);
+	std::vector<double> logp,h;
+	int checks = 0;
+	double worst = 0;
+	for (int trial = 0; trial < 1000; ++trial) {
+		int n = 2 + rng()%5, steps = rng()%7;
+		std::vector<int32_t> off{0}, dest, goals{int(rng()%n)};
+		if (trial%2) goals.push_back(rng()%n);
+		std::vector<double> p;
+		for (int s=0;s<n;++s) {
+			int count=rng()%5;
+			double sum=0;
+			for(int e=0;e<count;++e){dest.push_back(rng()%n);p.push_back(rng()%100);sum+=p.back();}
+			for(int e=off.back();e<int(dest.size());++e)p[e]/=sum+1;
+			off.push_back(dest.size());
+		}
+		assert(build(off.data(),n,dest.data(),p.data(),dest.size(),goals.data(),goals.size(),steps,logp,h));
+		for(int t=0;t<=steps;++t) for(int s=0;s<n;++s) {
+			double brute=enumerate(off,dest,p,goals,s,steps-t), got=std::exp(h[t*n+s]);
+			worst=std::max(worst,std::abs(got-brute)); assert(std::abs(got-brute)<1e-12); checks++;
+			assert((brute>0)==std::isfinite(h[t*n+s]));
+			if(t==steps || brute==0)continue;
+			std::vector<double>w(off[s+1]-off[s]);
+			double den=conditional_weights(dest.data(),logp.data(),h.data()+(t+1)*n,off[s],off[s+1],w.data());
+			for(int e=off[s];e<off[s+1];++e){
+				double expected=p[e]*enumerate(off,dest,p,goals,dest[e],steps-t-1)/brute;
+				double err=std::abs(w[e-off[s]]/den-expected); worst=std::max(worst,err); assert(err<1e-12); checks++;
+			}
+		}
+	}
+	int32_t off[]={0,1}, dest[]={0}, goals[]={0};double p[]={1e-200};
+	assert(build(off,1,dest,p,1,goals,1,400,logp,h));
+	assert(std::isfinite(h[0]) && std::abs(h[0]-400*std::log(p[0]))<1e-7);
+	double w=0;assert(conditional_weights(dest,logp.data(),h.data()+1,0,1,&w)==1 && w==1);
+	printf("1000 random graphs, %d exact-path/conditional checks, worst absolute error %.3g; 400 rare transitions log probability %.9g\n",checks,worst,h[0]);
+}
