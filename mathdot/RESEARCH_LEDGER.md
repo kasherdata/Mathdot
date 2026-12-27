@@ -161,14 +161,14 @@ For every substantive result, add date, exact source/branch/commit, paper DOI or
 
 ## 2026-12-27 — Independent rendering mathematics and architecture research
 
-Research-only. Independently derived candidates draw on public mathematical literature and the existing Godot/Mathdot renderer. No third-party implementation code is included; these are not same-scene hardware benchmarks.
+Research-only. These independently derived candidates draw on public mathematical literature and the existing Godot/Mathdot renderer, with explicit model, engine and hardware validation gates. The research is not a same-scene hardware benchmark; no third-party implementation code is included.
 
-| Area | Existing context and research direction |
+| Area | Existing Mathdot context and research direction |
 | --- | --- |
-| Lighting and reflections | Existing Hi-Z SSR, confidence blending, cascaded SDFGI and probe histories. Prioritize reflected-object motion in history and bounded adaptive ray allocation. Optional hardware tracing is a larger design. |
-| Geometry and shadows | Prototype static opaque spatial MultiMesh paging; GPU compaction only if measured costs justify. Existing shadow caching should be measured first. |
-| Temporal and postprocess | Existing temporal reconstruction and signed CoC cover basics. Test GPU-timed resolution control and selective variance-guided denoising. |
-| Materials and participating media | Existing anisotropic GGX, Fresnel F82 and opt-in moment transparency cover related needs. Investigate independently derived coat, fiber and adaptive transmittance models. |
+| Lighting and reflections | Existing Hi-Z SSR, confidence blending, cascaded SDFGI and probe histories. Prioritize reflected-object motion in SSR history, and bounded variance/age allocation for existing SDFGI. Optional hardware ray tracing is a large separate design. |
+| Geometry and shadows | Prototype opt-in static opaque spatial MultiMesh paging; GPU compaction only if costs justify. Existing shadow version caching should be measured first; directional clipmaps and tiled light shadow caching are larger experiments. |
+| Temporal and postprocess | Existing TAA/FSR2 and signed CoC cover important basics. Try GPU-timestamp-based resolution control and selective noisy-effect denoising; confidence-based TAA weighting HOLD below. |
+| Materials, fiber and participating media | Existing anisotropic GGX, Fresnel F82 and opt-in moment OIT cover related needs. Independent two-layer energy/LUT, hair-card fiber shader, adaptive transmittance shadow candidate. Full stochastic lighting HOLD pending a real overlapping-light workload. |
 
 **Specific new results and falsification:**
 - **Spatial MultiMesh paging — RESEARCH.** Deterministic 12,000 sphere proxy, 60 orbit frames, 16 scenarios/settings: 11.52M membership comparisons, zero false misses or duplicates against exhaustive conservative sphere-plane oracle, zero differences after exact per-instance filter. Assume 1 surface and all page draws in view. Dispersed size32→64: 200→65 page draws, 3,358→4,336 submitted proxies, oracle 2,378. Clustered size16→32: 105→51 draws, 4,665→5,288 submitted, oracle 3,987. Flat batch 1 draw/12,000 submitted. Dynamic 10% movers and loose cells cut rebins but change overdraw and dirty-page rebuild cost; no universal best page size. Need measured cull/draw/geometry/update cost, camera-separated independent shadow lists, conservative displacement margin, stable public logical IDs, fail-open on unknown bounds and render parity. Only static opaque opt-in initially. [Godot MultiMesh](https://docs.godotengine.org/en/stable/classes/class_multimesh.html), [hierarchical Z-buffer visibility](https://www.cs.princeton.edu/courses/archive/spr01/cs598b/papers/greene93.pdf), [quadric error metrics](https://www.cs.cmu.edu/~garland/quadrics/).
