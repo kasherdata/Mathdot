@@ -20,4 +20,9 @@ python3 mathdot/checks/periodic-edt/scipy_compare.py /tmp/periodic-transform
 <mathdot> --headless --test --test-case='*PeriodicEDT*'
 <mathdot> --headless --path mathdot/checks --script periodic-edt/native_probe.gd
 ```
-The native API probe and native engine regression cases are supplied; native runtime results will be recorded after a successful build. No core renderer/GPU performance or output quality is claimed.
+## Native validation
+Exact source commit `5cde9da029039845a747a37debb7865468308885`, tree `66c6add0d4f2fdf88040de57783a7a2f086c8fae`, compiled as reduced Linux `template_debug` with tests, GDScript and Mathdot (no Vulkan/OpenGL). The build used SCons 4.11.1, `platform=linuxbsd target=template_debug tests=yes optimize=none debug_symbols=no accesskit=no x11=no wayland=no vulkan=no opengl3=no modules_enabled_by_default=no module_gdscript_enabled=yes module_mathdot_enabled=yes module_text_server_fb_enabled=yes module_freetype_enabled=yes module_msdfgen_enabled=yes module_svg_enabled=yes module_godot_physics_3d_enabled=yes module_godot_physics_2d_enabled=yes disable_path_overrides=no scu_build=yes scu_limit=4 -j4`, elapsed 4m50s. Binary SHA256 `4933dd33b1e3b3b0c96e8fab25c201e2dda6b16f7532a07257e211249d13ff0d`.
+
+`--test-case='*Mathdot*Texture*'` passed all three targeted native cases: two new EDT cases and the unchanged texture color/contrast regression (18,456 assertions, zero failures). Actual public GDScript API passed 2,112 exhaustive/random cases, 33,088 compared values, 16,384 exact full-axis checks, correct invalid input handling and 2048² maximum-size exact periodic corner case in 204.057 ms in the unoptimized build. The latter timing is an illustrative single sparse-mask debug measurement, not directly comparable with the earlier dense-mask optimized benchmark. Three invalid-input error diagnostics in the probe are intentional; exit 0. Official Godot 4.8 correctly fails the native API probe with missing method, exit 1, after parsing it.
+
+No full renderer-enabled editor build, broad engine suite, application playthrough or GPU/device performance or image quality claim is made. The review is not merged into stable.
