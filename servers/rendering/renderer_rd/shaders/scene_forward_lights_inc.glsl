@@ -842,7 +842,17 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 				disk_rotation = mat2(vec2(cr, -sr), vec2(sr, cr));
 			}
 
+#ifdef MATHDOT_CORRECT_SPOT_SOFTNESS
+			// Cull's spot projection uses near = min(0.025, range).
+			// A degenerate near == far projection is not a valid PCSS case.
+			float range_over_near = max(40.0 / spot_lights.data[idx].inv_radius, 1.0);
+			bool correct_spot_softness = range_over_near > 1.0;
+			float uv_size = correct_spot_softness
+					? spot_lights.data[idx].soft_shadow_size / max(z_norm, 1.0 / range_over_near) * spot_lights.data[idx].soft_shadow_scale
+					: spot_lights.data[idx].soft_shadow_size * z_norm * spot_lights.data[idx].soft_shadow_scale;
+#else
 			float uv_size = spot_lights.data[idx].soft_shadow_size * z_norm * spot_lights.data[idx].soft_shadow_scale;
+#endif
 			vec2 clamp_max = spot_lights.data[idx].atlas_rect.xy + spot_lights.data[idx].atlas_rect.zw;
 
 			SPEC_CONSTANT_LOOP_ANNOTATION
@@ -859,7 +869,15 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 			if (blocker_count > 0.0) {
 				//blockers found, do soft shadow
 				blocker_average /= blocker_count;
+#ifdef MATHDOT_CORRECT_SPOT_SOFTNESS
+				// Reversed perspective depth d = near * (range - z) / (z * (range - near)).
+				// Recover (receiver - blocker) / blocker without mixing distance and depth.
+				float penumbra = correct_spot_softness
+						? max(blocker_average * z_norm * (range_over_near - 1.0) - (1.0 - z_norm), 0.0)
+						: (-z_norm + blocker_average) / (1.0 - blocker_average);
+#else
 				float penumbra = (-z_norm + blocker_average) / (1.0 - blocker_average);
+#endif
 				uv_size *= penumbra;
 
 				shadow = half(0.0);

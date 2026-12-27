@@ -3703,6 +3703,7 @@ void RenderingServer::init() {
 	GLOBAL_DEF_RST("rendering/mathdot/rd_affine_tangent_frame", false);
 	GLOBAL_DEF_RST("rendering/mathdot/rd_static_bone_bounds", false);
 
+	GLOBAL_DEF_RST(PropertyInfo(Variant::BOOL, "rendering/lights_and_shadows/positional_shadow/correct_spot_softness"), false);
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality", PROPERTY_HINT_ENUM, "Hard (Fastest),Soft Very Low (Faster),Soft Low (Fast),Soft Medium (Average),Soft High (Slow),Soft Ultra (Slowest)"), 2);
 	GLOBAL_DEF("rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality.mobile", 0);
 	GLOBAL_DEF("rendering/lights_and_shadows/positional_shadow/atlas_16_bits", true);

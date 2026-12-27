@@ -3287,6 +3287,9 @@
 		<member name="rendering/lights_and_shadows/positional_shadow/atlas_size.mobile" type="int" setter="" getter="" default="2048">
 			Lower-end override for [member rendering/lights_and_shadows/positional_shadow/atlas_size] on mobile devices, due to performance concerns or driver support.
 		</member>
+		<member name="rendering/lights_and_shadows/positional_shadow/correct_spot_softness" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], spot lights with a nonzero size use perspective-correct soft shadows. Shadow softness depends on the distance between the blocker and the receiving surface rather than the light's range. This can change the appearance of existing sized spot lights. Lights without a size, omni lights, area lights and directional lights are unaffected. Supported in Forward+ and Mobile when soft shadow filtering is enabled. Restart the project after changing this setting.
+		</member>
 		<member name="rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality" type="int" setter="" getter="" default="2">
 			Quality setting for shadows cast by [OmniLight3D]s and [SpotLight3D]s. Higher quality settings use more samples when reading from shadow maps and are thus slower. Low quality settings may result in shadows looking grainy.
 			[b]Note:[/b] The [b]Soft Very Low[/b] option will automatically multiply all [i]constant[/i] shadow blur by [code]0.75[/code] to reduce the amount of noticeable noise. This automatic blur change only affects the constant blur factor defined in [member Light3D.shadow_blur], not the variable blur performed by [DirectionalLight3D]'s [member Light3D.light_angular_distance].
