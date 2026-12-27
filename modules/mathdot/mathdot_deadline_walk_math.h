@@ -112,4 +112,34 @@ inline double conditional_weights(const int32_t *targets, const double *logs, co
 	}
 	return sum;
 }
+inline int sample(const int32_t *targets, const double *logs, const double *next, int begin, int end, double uniform) {
+	if (!std::isfinite(uniform) || uniform < 0 || uniform >= 1) {
+		return -1;
+	}
+	double max_log = impossible;
+	for (int k = begin; k < end; ++k) {
+		max_log = std::max(max_log, logs[k] + next[targets[k]]);
+	}
+	if (!std::isfinite(max_log)) {
+		return -1;
+	}
+	double sum = 0;
+	for (int k = begin; k < end; ++k) {
+		sum += std::exp(logs[k] + next[targets[k]] - max_log);
+	}
+	double r = uniform * sum;
+	int last = -1;
+	for (int k = begin; k < end; ++k) {
+		const double w = std::exp(logs[k] + next[targets[k]] - max_log);
+		if (w <= 0) {
+			continue;
+		}
+		last = targets[k];
+		if (r < w) {
+			return last;
+		}
+		r -= w;
+	}
+	return last;
+}
 } // namespace MathdotDeadlineWalkMath
