@@ -573,6 +573,81 @@ TEST_CASE("[Mathdot][Audio] Bars ring at the right notes") {
 	CHECK(measure(middle, 576.0 * 2.756, 0) < 0.01 * measure(middle, 576.0, 0));
 }
 
+TEST_CASE("[Mathdot][Texture] Exact squared mask distance with independent periodic axes") {
+	const auto check_mask = [](const PackedByteArray &p_mask, int p_w, int p_h) {
+		for (int mode = 0; mode < 4; ++mode) {
+			const bool wrap_x = (mode & 1) != 0;
+			const bool wrap_y = (mode & 2) != 0;
+			const PackedInt64Array result = MathdotTexture::distance_squared(p_mask, p_w, p_h, wrap_x, wrap_y);
+			REQUIRE(result.size() == p_w * p_h);
+			for (int y = 0; y < p_h; ++y) {
+				for (int x = 0; x < p_w; ++x) {
+					int64_t expected = -1;
+					for (int py = 0; py < p_h; ++py) {
+						for (int px = 0; px < p_w; ++px) {
+							if (!p_mask[py * p_w + px]) {
+								continue;
+							}
+							int dx = ABS(x - px);
+							int dy = ABS(y - py);
+							if (wrap_x) {
+								dx = MIN(dx, p_w - dx);
+							}
+							if (wrap_y) {
+								dy = MIN(dy, p_h - dy);
+							}
+							const int64_t d = int64_t(dx) * dx + int64_t(dy) * dy;
+							if (expected < 0 || d < expected) {
+								expected = d;
+							}
+						}
+					}
+					CHECK(result[y * p_w + x] == expected);
+				}
+			}
+		}
+	};
+	for (int bits = 0; bits < 512; ++bits) {
+		PackedByteArray mask;
+		mask.resize(9);
+		uint8_t *m = mask.ptrw();
+		for (int i = 0; i < 9; ++i) {
+			m[i] = (bits >> i) & 1;
+		}
+		check_mask(mask, 3, 3);
+	}
+	const int dims[][2] = { { 1, 17 }, { 21, 1 }, { 13, 19 }, { 32, 47 } };
+	const int densities[] = { 0, 3, 50, 100 };
+	for (const auto &dim : dims) {
+		const int w = dim[0];
+		const int h = dim[1];
+		uint32_t random = 319121 + w + 131 * h;
+		for (int density : densities) {
+			PackedByteArray mask;
+			mask.resize(w * h);
+			uint8_t *m = mask.ptrw();
+			for (int i = 0; i < w * h; ++i) {
+				random ^= random << 13;
+				random ^= random >> 17;
+				random ^= random << 5;
+				m[i] = random % 100 < uint32_t(density) ? 255 : 0;
+			}
+			check_mask(mask, w, h);
+		}
+	}
+	PackedByteArray seam = { 1, 0, 0, 0, 0, 0, 0, 0 };
+	CHECK(MathdotTexture::distance_squared(seam, 8, 1)[7] == 49);
+	CHECK(MathdotTexture::distance_squared(seam, 8, 1, true, false)[7] == 1);
+	ERR_PRINT_OFF;
+	CHECK(MathdotTexture::distance_squared(seam, 0, 1).is_empty());
+	CHECK(MathdotTexture::distance_squared(seam, -1, 1).is_empty());
+	CHECK(MathdotTexture::distance_squared(seam, INT64_MAX, INT64_MAX).is_empty());
+	CHECK(MathdotTexture::distance_squared(seam, 4294967304LL, 1).is_empty());
+	CHECK(MathdotTexture::distance_squared(seam, 8192, 8192).is_empty());
+	CHECK(MathdotTexture::distance_squared(seam, 7, 1).is_empty());
+	ERR_PRINT_ON;
+}
+
 TEST_CASE("[Mathdot][Texture] Mixed textures keep their colors and contrast") {
 	// Stones with bright cracks.
 	const int size = 128;

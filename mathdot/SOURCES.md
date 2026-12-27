@@ -452,3 +452,7 @@ Felix Knöppel, Keenan Crane, Ulrich Pinkall and Peter Schröder. *Globally Opti
 ### Deferred performance ideas (briefs 110 and 112)
 
 [Independent actual-engine and native candidate workload checks](checks/workload-performance/README.md) compare the remaining neighbor-list and timer-wheel proposals without changing engine code. Sources: L. Verlet, Physical Review 159, 98–103 (1967), [doi:10.1103/PhysRev.159.98](https://doi.org/10.1103/PhysRev.159.98); G. Varghese and T. Lauck, *Hashed and Hierarchical Timing Wheels: Data Structures for the Efficient Implementation of a Timer Facility*, SOSP 1987, [paper](https://www.cs.columbia.edu/~nahum/w6998/papers/sosp87-timing-wheels.pdf). Both have useful specialized performance characteristics but the tested candidates fail behavioral equivalence, and one regresses dense crowds. Deferred pending actual game workload and a correctness-preserving design.
+
+### Exact periodic mask distance (independent public research candidate)
+
+- P. F. Felzenszwalb, D. P. Huttenlocher. *Distance Transforms of Sampled Functions.* Theory of Computing 8(19), 415–428, 2012. [doi:10.4086/toc.2012.v008a019](https://doi.org/10.4086/toc.2012.v008a019). The lower envelope of parabolas gives an exact squared Euclidean grid distance in linear time. Mathdot uses integer breakpoints and, on a wrapped axis, three copies of a line with queries in the middle copy. This is an optional tool, not a change to texture import. It measures distance between pixel centers, not the continuous boundary.

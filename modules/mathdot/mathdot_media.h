@@ -47,7 +47,7 @@ public:
 	static Ref<AudioStreamWAV> make_bar_sound(double p_note, double p_ring_time, double p_strike, int p_mix_rate);
 };
 
-// Large floors and walls from one texture, without visible repeats and without getting gray.
+// Texture preparation and exact distance fields for masks.
 class MathdotTexture : public RefCounted {
 	GDCLASS(MathdotTexture, RefCounted);
 
@@ -59,4 +59,5 @@ public:
 
 	static Dictionary prepare(const Ref<Image> &p_image, bool p_color);
 	static String get_shader_code();
+	static PackedInt64Array distance_squared(const PackedByteArray &p_mask, int64_t p_width, int64_t p_height, bool p_wrap_x = false, bool p_wrap_y = false);
 };

@@ -31,9 +31,12 @@
 
 #include "mathdot_media.h"
 
+#include "mathdot_periodic_edt.h"
+
 #include "core/math/basis.h"
 #include "core/object/class_db.h"
 #include "core/templates/local_vector.h"
+#include "core/templates/vector.h"
 
 double MathdotSound::get_bar_note(double p_length, double p_thickness, double p_stiffness, double p_density) {
 	ERR_FAIL_COND_V(!(p_length > 0.0) || !(p_thickness > 0.0) || !(p_stiffness > 0.0) || !(p_density > 0.0), 0.0);
@@ -274,7 +277,27 @@ vec3 mathdot_no_repeat(sampler2D shape, sampler2D table, vec2 uv) {
 )";
 }
 
+PackedInt64Array MathdotTexture::distance_squared(const PackedByteArray &p_mask, int64_t p_width, int64_t p_height, bool p_wrap_x, bool p_wrap_y) {
+	ERR_FAIL_COND_V_MSG(!MathdotEDT::valid_dimensions(p_mask.size(), p_width, p_height), PackedInt64Array(), "Mask size must equal width * height; dimensions must be 1 to 8192 with at most 4194304 pixels.");
+	const int width = int(p_width);
+	const int height = int(p_height);
+	const int max_side = MAX(width, height);
+	PackedInt64Array result;
+	Vector<int64_t> in_line;
+	Vector<int64_t> out_line;
+	Vector<int32_t> sites;
+	Vector<int64_t> starts;
+	ERR_FAIL_COND_V(result.resize(width * height) != OK, PackedInt64Array());
+	ERR_FAIL_COND_V(in_line.resize(max_side) != OK, PackedInt64Array());
+	ERR_FAIL_COND_V(out_line.resize(max_side) != OK, PackedInt64Array());
+	ERR_FAIL_COND_V(sites.resize(3 * max_side) != OK, PackedInt64Array());
+	ERR_FAIL_COND_V(starts.resize(3 * max_side) != OK, PackedInt64Array());
+	MathdotEDT::distance_squared(p_mask.ptr(), width, height, p_wrap_x, p_wrap_y, result.ptrw(), in_line.ptrw(), out_line.ptrw(), sites.ptrw(), starts.ptrw());
+	return result;
+}
+
 void MathdotTexture::_bind_methods() {
+	ClassDB::bind_static_method("MathdotTexture", D_METHOD("distance_squared", "mask", "width", "height", "wrap_x", "wrap_y"), &MathdotTexture::distance_squared, DEFVAL(false), DEFVAL(false));
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("prepare", "image", "color"), &MathdotTexture::prepare, DEFVAL(true));
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("get_shader_code"), &MathdotTexture::get_shader_code);
 }

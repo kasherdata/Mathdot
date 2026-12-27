@@ -15,6 +15,17 @@
 		<link title="Heitz and Neyret: High-Performance By-Example Noise using a Histogram-Preserving Blending Operator">https://doi.org/10.1145/3233304</link>
 	</tutorials>
 	<methods>
+		<method name="distance_squared" qualifiers="static">
+			<return type="PackedInt64Array" />
+			<param index="0" name="mask" type="PackedByteArray" />
+			<param index="1" name="width" type="int" />
+			<param index="2" name="height" type="int" />
+			<param index="3" name="wrap_x" type="bool" default="false" />
+			<param index="4" name="wrap_y" type="bool" default="false" />
+			<description>
+				Returns the exact squared distance, in pixel units, from each pixel center to the closest nonzero byte, in row-major order. Returns [code]-1[/code] at every pixel if the mask has no nonzero bytes. Enable wrapping on either axis for a seamless tile; each axis then measures the shorter distance through either side. Width and height must be between 1 and 8192, their product must be at most 4194304, and the mask must contain exactly width times height bytes. Invalid inputs log an error and return an empty array. This is a pixel-center distance, not the continuous distance to an image edge.
+			</description>
+		</method>
 		<method name="get_shader_code" qualifiers="static">
 			<return type="String" />
 			<description>

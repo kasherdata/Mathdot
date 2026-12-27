@@ -111,7 +111,7 @@ These tools are part of the engine. Any script can use them, and each has a page
 | `MathdotStatistics` | Waiting lines, balance tests that stop early, few test runs that cover every pair of settings, how long to keep unused things loaded, fair votes on the next map, and separating character strength from counters |
 | `MathdotSkill` | How good a player is, after a few games |
 | `MathdotSound` | The sound of struck bars and planks, from their size and material |
-| `MathdotTexture` | Large floors from one texture, without visible repeats and without getting gray |
+| `MathdotTexture` | Large floors from one texture without visible repeats, and exact squared distances to pixel masks with optional wrapping for seamless tiles |
 
 [SOURCES.md](mathdot/SOURCES.md#built-in-tools) lists where the math comes from.
 
