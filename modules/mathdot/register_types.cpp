@@ -34,6 +34,7 @@
 #include "mathdot_exact.h"
 #include "mathdot_graphs.h"
 #include "mathdot_scent_tracker.h"
+#include "mathdot_surface_flow.h"
 #include "mathdot_regex.h"
 #include "mathdot_groom.h"
 #include "mathdot_media.h"
@@ -66,6 +67,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_ABSTRACT_CLASS(MathdotShapes);
 	GDREGISTER_CLASS(MathdotSurface);
 	GDREGISTER_CLASS(MathdotScentTracker);
+	GDREGISTER_CLASS(MathdotSurfaceFlow);
 	GDREGISTER_CLASS(MathdotRegex);
 	GDREGISTER_ABSTRACT_CLASS(MathdotGroom);
 	GDREGISTER_ABSTRACT_CLASS(MathdotTerrain);
