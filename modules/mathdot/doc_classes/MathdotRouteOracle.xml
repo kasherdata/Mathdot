@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotRouteOracle" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Exact directed graph routes with optional landmark-based acceleration for small changes to edge costs or extra edges.
+	</brief_description>
+	<description>
+		An optional discrete graph route query tool. It does not replace any built-in navigation system or move agents. Costs are integer units from 0 to 1,000,000,000. At most 65,536 nodes, 1,000,000 total directed edges and 8 supplied landmarks are supported. A snapshot with more than 16 cheaper or extra edges, or no landmarks, uses exact Dijkstra search instead of the accelerated search. Do not mutate the object while querying it in another thread. No partial paths are returned.
+	</description>
+	<methods>
+		<method name="configure">
+			<return type="bool" />
+			<param index="0" name="node_count" type="int" />
+			<param index="1" name="from" type="PackedInt32Array" />
+			<param index="2" name="to" type="PackedInt32Array" />
+			<param index="3" name="costs" type="PackedInt64Array" />
+			<param index="4" name="landmarks" type="PackedInt32Array" />
+			<description>
+				Sets the baseline graph and optionally computes potentials at the supplied landmark node IDs. Corresponding entries in [param from], [param to] and [param costs] define each directed edge. Node IDs are zero indexed; base edge IDs are the original indices. Returns [code]false[/code] without replacing an existing graph if arguments are invalid.
+			</description>
+		</method>
+		<method name="find_path" qualifiers="const">
+			<return type="Dictionary" />
+			<param index="0" name="from" type="int" />
+			<param index="1" name="to" type="int" />
+			<description>
+				Finds an exact shortest route in the current snapshot. For valid endpoints returns keys [code]valid[/code], [code]reachable[/code], [code]cost[/code] (integer, -1 if unreachable), [code]nodes[/code] and [code]edge_ids[/code] ([PackedInt32Array]), [code]settled[/code] (search count), and [code]accelerated[/code] (whether the landmark heuristic was used). Invalid endpoints return only [code]valid = false[/code]. Equal-cost routes may differ from other implementations. Edge IDs disambiguate parallel edges.
+			</description>
+		</method>
+		<method name="set_snapshot">
+			<return type="bool" />
+			<param index="0" name="base_costs" type="PackedInt64Array" />
+			<param index="1" name="extra_from" type="PackedInt32Array" default="PackedInt32Array()" />
+			<param index="2" name="extra_to" type="PackedInt32Array" default="PackedInt32Array()" />
+			<param index="3" name="extra_costs" type="PackedInt64Array" default="PackedInt64Array()" />
+			<description>
+				Replaces the current snapshot, keeping the original baseline for acceleration. Each base cost corresponds to its original edge; -1 disables that edge. Extra edges have consecutive IDs after the base edges and nonnegative costs. Returns [code]false[/code] without changing the snapshot if arguments are invalid. Supply all base costs every time, rather than a partial change list.
+			</description>
+		</method>
+	</methods>
+</class>
