@@ -160,6 +160,10 @@ These tools are part of the engine. Any script can use them, and each has a page
 
 [Spatial pages for static opaque MultiMeshes](mathdot/tools/spatial-pages/README.md) is an explicitly called GDScript helper for deterministic, bounded spatial grouping with conservative transformed bounds. It does not change the renderer or engine defaults. [Checks and measurements](mathdot/checks/spatial-pages/README.md) report 1,225,850 assertions per headless engine and the geometry submission/batch-count tradeoff; physical GPU timing and visual parity remain gates.
 
+## Convex power cells (experimental offline application tool)
+
+[Prescribed-volume convex power-cell fragments](mathdot/tools/convex-power-cells/README.md) is a standalone Python tool with deterministic numerical geometry checks and explicit refusal of invalid, degenerate or low-compactness fragments. It exports independent closed convex meshes and has headless mesh/shape creation fixtures. It is not a renderer or engine modification and is not intended for dynamic fracture. No seam welding, physical motion or visual claim.
+
 ## Building
 
 [HANDOVER.md](mathdot/HANDOVER.md) is for anyone who continues the work: rules, what is done, what is left, and how Mathdot compares with Godot 4.9.
