@@ -101,3 +101,29 @@ g++ -O3 -std=c++20 mathdot/checks/bosun-lifting/lamp_masks.cpp -o /tmp/mathdot-l
 /tmp/mathdot-lamp-witness
 ```
 
+### 3D coupled decorative tree sway — promising visual-only, RESEARCH
+
+Follow-up to the current main ledger's prior planar 40-segment experiment. [Habel et al., 2009](https://www.cg.tuwien.ac.at/research/publications/2009/Habel_09_PGT/Habel_09_PGT-draft.pdf) and [Diener et al., 2009](https://yakari.polytechnique.fr/Django-pub/documents/diener2009rp-1pp.pdf) motivate modal vibration and spatial wind projections; this is an independently built synthetic angle-space model, not a port. [Runnable Python witness](checks/bosun-lifting/sway3d.py). Forty noncoplanar tapered segments, two transverse angular DOFs each, fixed root, ancestor-coupled mass matrix, positive diagonal stiffness calibrated first frequency 0.45 Hz, Rayleigh damping, direction-dependent projected wind. Generalized eigenvectors solve K p = omega² M p with mass normalization; advance each damped scalar mode using exact ZOH at a 60 Hz midpoint-sampled input. A full physical-coordinate matrix-exponential integration at 720 and 1440 Hz is the reference for this same linear model, not a real tree solver. Hierarchical rotation reconstruction is shared and preserves every segment length.
+
+Seed 20261227, two independent 8s held-out wind sequences (rotating gust and crosswind pulse); cheapest comparator is static direction-aware angular response times a gain and global delay fitted ONLY on one separate training waveform, not a best possible procedural or physical baseline. Relative RMS normalized to reference endpoint displacement from rest:
+
+| Representation | rotating gust | crosswind pulse |
+|---|---:|---:|
+| 4 modes | 2.180% | 3.920% |
+| 8 modes | 1.410% | 2.760% |
+| 12 modes | 0.983% | 1.574% |
+| 20 modes | 0.391% | 0.535% |
+| 40 modes | 0.034% | 0.042% |
+| Full 80 at 60 Hz | 0.006% | 0.008% |
+| Cheap trained static+lag script | 69.962% | 65.86% |
+
+Reference 720/1440 Hz convergence below 0.0005% at reported precision. All measured reconstructed segment lengths preserved within 2.38e-15 relative error; 12-mode worst tip p95 0.93 cm, peak generalized angles ~10.94°/12.41° (small-angle validity caveat). Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, single-thread BLAS. Measured 12/20 mode runtime ~0.015–0.0174 ms/frame including shared FK; cheap script ~0.0114–0.0139ms and high-resolution reference ~0.14–0.15ms including FK; exclude offline precompute and note allocation/batching timing sensitivity. Full-reference and modal models share the mathematical dynamics, with independently evaluated physical-coordinate temporal reference and rest/Jacobian/orthogonality controls; this is not validation against measured real-tree movement.
+
+Run in an isolated output directory (writes results.json and a rendered eight-second synchronized isometric GIF):
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python /path/to/mathdot/checks/bosun-lifting/sway3d.py
+```
+Requires Python, NumPy, SciPy and Pillow. Output is synthetic joint motion, no native engine or device render. Recommend 12–20 modes as an initial near/mid visual LOD trial on genuine asset skeletons and compare with an existing practical shader. Need measured authoring/calibration, dense forest GPU budget, larger deformation and repeated/foliage-specific motion, continuity at LOD changes and actual visual A/B. Cheap scripted wind remains appropriate at distance; no gameplay/network effect.
+
+**Main ledger coordination:** the public default branch subsequently added an experimental offline [convex power-cell application tool](https://github.com/kasherdata/Mathdot/tree/723e2cacf23fbb95ea5c62434577ce5c65e9820b/mathdot/tools/convex-power-cells) with target-volume and compactness refusal checks. Do not duplicate it. Independent quality/refusal controls can be added as evidence after reviewing the tool's existing coverage. No native engine promotion.
+
