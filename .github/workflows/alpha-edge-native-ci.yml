@@ -1,0 +1,169 @@
+name: Mathdot alpha-edge native review
+on:
+  push:
+    branches: [review/alpha-edge-native-ci]
+permissions:
+  contents: read
+concurrency:
+  group: mathdot-alpha-edge-native-review
+  cancel-in-progress: true
+jobs:
+  native-review:
+    if: github.repository == 'kasherdata/Mathdot' && github.ref == 'refs/heads/review/alpha-edge-native-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Checkout isolated CI branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Pin exact engine source review
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin a1ca5326e1b0a0acdee4604257aa900d1dbea238
+          git checkout --detach a1ca5326e1b0a0acdee4604257aa900d1dbea238
+          test "$(git rev-parse HEAD)" = a1ca5326e1b0a0acdee4604257aa900d1dbea238
+          test "$(git rev-parse 'HEAD^{tree}')" = f5f7c4ff8ea6362608b74b3c7d59c751b840a417
+          test -z "$(git status --porcelain --untracked-files=all)"
+          git show -s --format='%H %T'
+      - name: Install standard free runner toolchain dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config python3-venv libgl1-mesa-dev libglu1-mesa-dev libasound2-dev libpulse-dev libudev-dev libfontconfig1-dev libdbus-1-dev libxkbcommon-dev
+          python3 -m venv "$RUNNER_TEMP/scons-env"
+          "$RUNNER_TEMP/scons-env/bin/python" -m pip install --disable-pip-version-check scons==4.11.1
+          g++ --version
+          "$RUNNER_TEMP/scons-env/bin/scons" --version
+      - name: Independent exact bounded alpha oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror mathdot/checks/alpha-edge-bounded/oracle.cpp -o "$RUNNER_TEMP/alpha-oracle"
+          "$RUNNER_TEMP/alpha-oracle"
+      - name: Build exact render-enabled Linux editor and native tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/scons-env/bin/scons" platform=linuxbsd target=editor arch=x86_64 tests=yes optimize=none debug_symbols=no scu_build=yes scu_limit=4 vulkan=yes opengl3=yes x11=no wayland=no module_text_server_fb_enabled=no -j4
+          bin/godot.linuxbsd.editor.x86_64 --version
+          sha256sum bin/godot.linuxbsd.editor.x86_64
+      - name: Native focused alpha and prior image tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin/godot.linuxbsd.editor.x86_64 --headless --test --test-case='*Alpha edge acceleration*,*Alpha edge square*,*Exact NPOT*,*Footprint endpoints*,*Normal mip footprints*,*Flat normal maps*'
+      - name: Actual native public Image API and importer byte parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          QA="$RUNNER_TEMP/mathdot-alpha-ci"
+          mkdir -p "$QA"
+          export QA
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, struct, zlib
+          q=pathlib.Path(os.environ['QA'])
+          p=q/'import'
+          p.mkdir()
+          (p/'project.godot').write_text('config_version=5\n[application]\nconfig/name="Alpha native CI"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
+          def png(path,w,h,rgba):
+              def chunk(kind,data):
+                  return struct.pack('>I',len(data))+kind+data+struct.pack('>I',zlib.crc32(kind+data)&0xffffffff)
+              raw=b''.join(b'\0'+bytes(rgba[y*w*4:(y+1)*w*4]) for y in range(h))
+              path.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>2I5B',w,h,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(raw,1))+chunk(b'IEND',b''))
+          def rgba(w,h,kind):
+              a=bytearray(w*h*4)
+              for y in range(h):
+                  for x in range(w):
+                      i=(y*w+x)*4
+                      a[i:i+3]=bytes(((9*x+3*y)%256,(7*y+2*x)%256,(5*x+11*y)%256))
+                      if kind=='opaque':donor=True
+                      elif kind=='transparent':donor=False
+                      elif kind=='single':donor=(x==w//2 and y==h//2)
+                      elif kind=='hole':donor=not (x==w//2 and y==h//2)
+                      elif kind=='atlas':donor=((x//max(1,w//8)+y//max(1,h//8))%2)==0
+                      else:donor=((x*131+y*197+x*y*17)%101)>=50
+                      a[i+3]=20+(x+y)%236 if donor else (x+y)%20
+              return a
+          def legacy(w,h,src):
+              dst=bytearray(src)
+              for y in range(h):
+                  for x in range(w):
+                      i=(y*w+x)*4
+                      if src[i+3]>=20:continue
+                      best=1<<30; donor=-1
+                      for sy in range(max(0,y-4),min(h,y+5)):
+                          for sx in range(max(0,x-4),min(w,x+5)):
+                              d=(x-sx)**2+(y-sy)**2;j=(sy*w+sx)*4
+                              if d<best and src[j+3]>=20:best=d;donor=j
+                      if donor>=0:dst[i:i+3]=src[donor:donor+3]
+              return dst
+          def importer(name,w,h,pixels,fix,mip):
+              png(p/(name+'.png'),w,h,pixels)
+              resource='res://'+name+'.png'
+              dest='res://.godot/imported/'+name+'.png-'+hashlib.md5(resource.encode()).hexdigest()+'.ctex'
+              settings={'compress/mode':3,'compress/normal_map':0,'mipmaps/generate':mip,'mipmaps/limit':-1,'mipmaps/linear_light':False,'mipmaps/exact_npot':False,'mipmaps/preserve_alpha_test_coverage':False,'roughness/mode':1,'roughness/src_normal':'','process/fix_alpha_border':fix,'process/premult_alpha':False,'detect_3d/compress_to':0}
+              lit=json.dumps
+              (p/(name+'.png.import')).write_text('[remap]\nimporter="texture"\ntype="CompressedTexture2D"\npath='+lit(dest)+'\nmetadata={"vram_texture": false}\n[deps]\nsource_file='+lit(resource)+'\ndest_files=['+lit(dest)+']\n[params]\n'+'\n'.join(k+'='+lit(v) for k,v in settings.items())+'\n')
+          cases=[]
+          for w,h,kind in [(8,8,'single'),(32,32,'transparent'),(97,83,'hole'),(97,83,'opaque'),(97,83,'transparent'),(128,96,'random'),(256,128,'atlas'),(3,4096,'random'),(1,17,'single'),(256,256,'single')]:
+              name=f'{w}x{h}_{kind}';cases.append(name)
+              src=rgba(w,h,kind);expected=legacy(w,h,src)
+              png(q/(name+'.png'),w,h,src);png(q/(name+'_reference.png'),w,h,expected)
+              for mip in (False,True):
+                  importer(name+'_actual_'+str(int(mip)),w,h,src,True,mip)
+                  importer(name+'_expected_'+str(int(mip)),w,h,expected,False,mip)
+          (q/'cases.json').write_text(json.dumps(cases))
+          PY
+          cat > "$QA/probe.gd" <<'GDSCRIPT'
+          extends SceneTree
+          func _initialize() -> void:
+              var args := OS.get_cmdline_user_args()
+              if args.size()!=1:
+                  quit(1)
+                  return
+              var base: String=args[0]
+              var cases: Array=JSON.parse_string(FileAccess.get_file_as_string(base.path_join("cases.json")))
+              for name in cases:
+                  var original:=Image.load_from_file(base.path_join(str(name)+".png"))
+                  var expected:=Image.load_from_file(base.path_join(str(name)+"_reference.png"))
+                  if original==null or expected==null or original.get_format()!=Image.FORMAT_RGBA8 or expected.get_format()!=Image.FORMAT_RGBA8:
+                      printerr("Invalid RGBA8 fixture ",name)
+                      quit(2)
+                      return
+                  original.fix_alpha_edges()
+                  if original.get_data()!=expected.get_data():
+                      printerr("Image API mismatch ",name)
+                      quit(3)
+                      return
+              print("Actual Image.fix_alpha_edges public API exact byte parity: ",cases.size()," fixtures")
+              quit(0)
+          GDSCRIPT
+          bin/godot.linuxbsd.editor.x86_64 --headless --path mathdot/checks --script "$QA/probe.gd" -- "$QA"
+          bin/godot.linuxbsd.editor.x86_64 --headless --editor --import --path "$QA/import"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,struct
+          q=pathlib.Path(os.environ['QA'])
+          def read(name):
+              f=next((q/'import'/'.godot/imported').glob(name+'.png-*.ctex'))
+              b=f.read_bytes();d,w,h,m,fmt=struct.unpack_from('<IHHII',b,36)
+              assert d==0,(name,d)
+              return (w,h,m,fmt,hashlib.sha256(b[52:]).hexdigest())
+          count=0
+          for name in json.loads((q/'cases.json').read_text()):
+              for m in (0,1):
+                  a=read(name+'_actual_'+str(m));b=read(name+'_expected_'+str(m))
+                  assert a==b,(name,m,a,b)
+                  count+=1
+          print("Actual editor importer exact uncompressed payload/format/shape parity:",count,"mip and non-mip cases against independently preprocessed reference")
+          PY
+      - name: Full selected native regression suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin/godot.linuxbsd.editor.x86_64 --headless --test --test-case-exclude='*UDSServer*' > "$RUNNER_TEMP/native-suite.log" 2>&1 || { tail -100 "$RUNNER_TEMP/native-suite.log"; exit 1; }
+          tail -10 "$RUNNER_TEMP/native-suite.log"
+          grep '\[doctest\] Status: SUCCESS!' "$RUNNER_TEMP/native-suite.log"

@@ -1,5 +1,11 @@
 name: 🔗 GHA
-on: [push, pull_request, merge_group, workflow_dispatch]
+# CI-only branch: do not invoke inherited all-platform matrix for this targeted review.
+on:
+  push:
+    branches-ignore: [review/alpha-edge-native-ci]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}|${{ github.ref_name }}
