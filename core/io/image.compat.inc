@@ -59,6 +59,11 @@ Error Image::_generate_mipmaps_bind_compat_linear_light(bool p_renormalize, bool
 	return generate_mipmaps(p_renormalize, p_preserve_alpha_test_coverage, p_alpha_test_threshold, false);
 }
 
+Error Image::_generate_mipmaps_bind_compat_exact_npot(bool p_renormalize, bool p_preserve_alpha_test_coverage, float p_alpha_test_threshold, bool p_linear_light) {
+	return generate_mipmaps(p_renormalize, p_preserve_alpha_test_coverage, p_alpha_test_threshold, p_linear_light, false);
+}
+
+
 Vector<uint8_t> Image::_save_exr_to_buffer_bind_compat_117800(bool p_grayscale) const {
 	return save_exr_to_buffer(p_grayscale);
 }
@@ -72,6 +77,7 @@ void Image::_bind_compatibility_methods() {
 	ClassDB::bind_compatibility_method(D_METHOD("compress_from_channels", "mode", "channels", "astc_format"), &Image::_compress_from_channels_bind_compat_115003, DEFVAL(ASTC_FORMAT_4x4));
 	ClassDB::bind_compatibility_method(D_METHOD("generate_mipmaps", "renormalize"), &Image::_generate_mipmaps_bind_compat_104289, DEFVAL(false));
 	ClassDB::bind_compatibility_method(D_METHOD("generate_mipmaps", "renormalize", "preserve_alpha_test_coverage", "alpha_test_threshold"), &Image::_generate_mipmaps_bind_compat_linear_light, DEFVAL(false), DEFVAL(false), DEFVAL(0.5f));
+	ClassDB::bind_compatibility_method(D_METHOD("generate_mipmaps", "renormalize", "preserve_alpha_test_coverage", "alpha_test_threshold", "linear_light"), &Image::_generate_mipmaps_bind_compat_exact_npot, DEFVAL(false), DEFVAL(false), DEFVAL(0.5f), DEFVAL(false));
 	ClassDB::bind_compatibility_method(D_METHOD("save_exr", "path", "grayscale"), &Image::_save_exr_bind_compat_117800, DEFVAL(false));
 	ClassDB::bind_compatibility_method(D_METHOD("save_exr_to_buffer", "grayscale"), &Image::_save_exr_to_buffer_bind_compat_117800, DEFVAL(false));
 }

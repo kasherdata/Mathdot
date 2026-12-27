@@ -81,6 +81,9 @@
 			The downside of mipmaps is that they increase memory usage by roughly 33%.
 			It's recommended to enable mipmaps in 3D. However, in 2D, this should only be enabled if your project visibly benefits from having mipmaps enabled. If the camera never zooms out significantly, there won't be a benefit to enabling mipmaps but memory usage will increase.
 		</member>
+		<member name="mipmaps/exact_npot" type="bool" setter="" getter="" default="false">
+			If [code]true[/code] with [member mipmaps/linear_light], odd-sized color mipmaps use the full texture area instead of dropping the final row or column. Preserves mean alpha and premultiplied linear light before 8-bit quantization. Incompatible with alpha test coverage preservation. No effect on normal maps or roughness maps associated with a normal texture. Only enable for color textures.
+		</member>
 		<member name="mipmaps/limit" type="int" setter="" getter="" default="-1">
 			Unimplemented. This currently has no effect when changed.
 		</member>

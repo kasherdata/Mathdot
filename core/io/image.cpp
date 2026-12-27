@@ -2275,7 +2275,7 @@ void Image::_scale_mipmap_alpha_bias(uint8_t *p_dst, uint32_t p_width, uint32_t 
 // Averages the light of an 8-bit sRGB image, instead of its encoded values, into the next mipmap.
 // Reads p_src for the first mipmap and r_linear, the unrounded previous mipmap, for the others.
 // Colors are weighted by alpha, so that the color of transparent pixels doesn't bleed.
-static void _generate_linear_light_mipmap(const uint8_t *p_src, LocalVector<float, size_t> &r_linear, uint8_t *p_dst, uint32_t p_width, uint32_t p_height, int p_channels, bool p_has_alpha) {
+static void _generate_linear_light_mipmap(const uint8_t *p_src, LocalVector<float, size_t> &r_linear, uint8_t *p_dst, uint32_t p_width, uint32_t p_height, int p_channels, bool p_has_alpha, bool p_exact_npot) {
 	const uint32_t dst_w = MAX(p_width >> 1, 1u);
 	const uint32_t dst_h = MAX(p_height >> 1, 1u);
 	const size_t right_step = p_width == 1 ? 0 : p_channels;
@@ -2290,6 +2290,56 @@ static void _generate_linear_light_mipmap(const uint8_t *p_src, LocalVector<floa
 	LocalVector<float, size_t> result;
 	result.resize((size_t)dst_w * dst_h * p_channels);
 	const float *linear = r_linear.ptr();
+
+	// Adjacent mip levels cover the same UV domain even when an axis
+	// has an odd number of texels. The legacy 2x2 path skips its last
+	// texel. Keep that path byte-for-byte when this option is disabled,
+	// or when every source axis has whole-cell footprints.
+	if (p_exact_npot && ((p_width > 1 && p_width % 2 != 0) || (p_height > 1 && p_height % 2 != 0))) {
+		const double inv_area = 1.0 / (double(p_width) * p_height);
+		for (uint32_t y = 0; y < dst_h; y++) {
+			const uint64_t top = uint64_t(y) * p_height;
+			const uint64_t bottom = uint64_t(y + 1) * p_height;
+			for (uint32_t x = 0; x < dst_w; x++) {
+				const uint64_t left = uint64_t(x) * p_width;
+				const uint64_t right = uint64_t(x + 1) * p_width;
+				double premult[3] = {};
+				double straight[3] = {};
+				double alpha_sum = 0.0;
+				for (uint32_t sy = top / dst_h; sy <= (bottom - 1) / dst_h; sy++) {
+					const double wy = MIN(bottom, uint64_t(sy + 1) * dst_h) - MAX(top, uint64_t(sy) * dst_h);
+					for (uint32_t sx = left / dst_w; sx <= (right - 1) / dst_w; sx++) {
+						const double wx = MIN(right, uint64_t(sx + 1) * dst_w) - MAX(left, uint64_t(sx) * dst_w);
+						const double weight = wx * wy;
+						const size_t src = (size_t(sy) * p_width + sx) * p_channels;
+						const double alpha = p_has_alpha ? (p_src ? p_src[src + color_channels] / 255.0 : linear[src + color_channels]) : 1.0;
+						alpha_sum += weight * alpha;
+						for (int c = 0; c < color_channels; c++) {
+							const double light = p_src ? to_linear[p_src[src + c]] : linear[src + c];
+							premult[c] += weight * alpha * light;
+							straight[c] += weight * light;
+						}
+					}
+				}
+				const size_t dst = (size_t(y) * dst_w + x) * p_channels;
+				if (p_has_alpha) {
+					const float alpha = alpha_sum * inv_area;
+					result[dst + color_channels] = alpha;
+					p_dst[dst + color_channels] = (uint8_t)CLAMP(alpha * 255.0f + 0.5f, 0.0f, 255.0f);
+				}
+				for (int c = 0; c < color_channels; c++) {
+					// As in legacy linear light, keep weighted hidden color
+					// for entirely transparent footprints, without dividing
+					// by zero. Their premultiplied energy is zero.
+					const float light = alpha_sum > 0.0 ? premult[c] / alpha_sum : straight[c] * inv_area;
+					result[dst + c] = light;
+					p_dst[dst + c] = (uint8_t)CLAMP(Color(light, 0, 0).linear_to_srgb().r * 255.0f + 0.5f, 0.0f, 255.0f);
+				}
+			}
+		}
+		r_linear = std::move(result);
+		return;
+	}
 
 	for (uint32_t y = 0; y < dst_h; y++) {
 		for (uint32_t x = 0; x < dst_w; x++) {
@@ -2325,7 +2375,7 @@ static void _generate_linear_light_mipmap(const uint8_t *p_src, LocalVector<floa
 	r_linear = std::move(result);
 }
 
-Error Image::generate_mipmaps(bool p_renormalize, bool p_preserve_alpha_test_coverage, float p_alpha_test_threshold, bool p_linear_light) {
+Error Image::generate_mipmaps(bool p_renormalize, bool p_preserve_alpha_test_coverage, float p_alpha_test_threshold, bool p_linear_light, bool p_exact_npot) {
 	ERR_FAIL_COND_V_MSG(is_compressed(), ERR_UNAVAILABLE, "Cannot generate mipmaps from compressed image formats.");
 	ERR_FAIL_COND_V_MSG(width == 0 || height == 0, ERR_UNCONFIGURED, "Cannot generate mipmaps with width or height equal to 0.");
 
@@ -2354,7 +2404,7 @@ Error Image::generate_mipmaps(bool p_renormalize, bool p_preserve_alpha_test_cov
 		_get_mipmap_offset_and_size(i, ofs, w, h);
 
 		if (linear_light) {
-			_generate_linear_light_mipmap(i == 1 ? wp : nullptr, linear, wp + ofs, prev_w, prev_h, get_format_pixel_size(format), format == FORMAT_LA8 || format == FORMAT_RGBA8);
+			_generate_linear_light_mipmap(i == 1 ? wp : nullptr, linear, wp + ofs, prev_w, prev_h, get_format_pixel_size(format), format == FORMAT_LA8 || format == FORMAT_RGBA8, p_exact_npot && !p_preserve_alpha_test_coverage);
 		} else {
 			_generate_mipmap_from_format(format, wp + prev_ofs, wp + ofs, prev_w, prev_h, p_renormalize);
 		}
@@ -4059,7 +4109,7 @@ void Image::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("crop", "width", "height"), &Image::crop);
 	ClassDB::bind_method(D_METHOD("flip_x"), &Image::flip_x);
 	ClassDB::bind_method(D_METHOD("flip_y"), &Image::flip_y);
-	ClassDB::bind_method(D_METHOD("generate_mipmaps", "renormalize", "preserve_alpha_test_coverage", "alpha_test_threshold", "linear_light"), &Image::generate_mipmaps, DEFVAL(false), DEFVAL(false), DEFVAL(0.5f), DEFVAL(false));
+	ClassDB::bind_method(D_METHOD("generate_mipmaps", "renormalize", "preserve_alpha_test_coverage", "alpha_test_threshold", "linear_light", "exact_npot"), &Image::generate_mipmaps, DEFVAL(false), DEFVAL(false), DEFVAL(0.5f), DEFVAL(false), DEFVAL(false));
 	ClassDB::bind_method(D_METHOD("clear_mipmaps"), &Image::clear_mipmaps);
 
 #ifndef DISABLE_DEPRECATED
