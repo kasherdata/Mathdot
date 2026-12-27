@@ -3672,6 +3672,9 @@ RenderForwardMobile::RenderForwardMobile() {
 #endif
 	}
 
+	if (bool(GLOBAL_GET("rendering/lights_and_shadows/positional_shadow/correct_spot_softness"))) {
+		defines += "\n#define MATHDOT_CORRECT_SPOT_SOFTNESS\n";
+	}
 	scene_shader.init(defines);
 
 	_update_shader_quality_settings();
