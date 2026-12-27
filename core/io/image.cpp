@@ -31,6 +31,7 @@
 #include "image.h"
 #include "image.compat.inc"
 #include "image_roughness_integral.h"
+#include "image_alpha_edge_math.h"
 
 #include "core/config/project_settings.h"
 #include "core/error/error_macros.h"
@@ -4596,61 +4597,20 @@ void Image::fix_alpha_edges() {
 		return; //not needed
 	}
 
-	Vector<uint8_t> dcopy = data;
-	const uint8_t *srcptr = dcopy.ptr();
-
-	uint8_t *data_ptr = data.ptrw();
-
-	const int max_radius = 4;
-	const int alpha_threshold = 20;
-	const int max_dist = 0x7FFFFFFF;
-
-	for (int i = 0; i < height; i++) {
-		for (int j = 0; j < width; j++) {
-			const uint8_t *rptr = &srcptr[(i * width + j) * 4];
-			uint8_t *wptr = &data_ptr[(i * width + j) * 4];
-
-			if (rptr[3] >= alpha_threshold) {
-				continue;
-			}
-
-			int closest_dist = max_dist;
-			uint8_t closest_color[3] = { 0 };
-
-			int from_x = MAX(0, j - max_radius);
-			int to_x = MIN(width - 1, j + max_radius);
-			int from_y = MAX(0, i - max_radius);
-			int to_y = MIN(height - 1, i + max_radius);
-
-			for (int k = from_y; k <= to_y; k++) {
-				for (int l = from_x; l <= to_x; l++) {
-					int dy = i - k;
-					int dx = j - l;
-					int dist = dy * dy + dx * dx;
-					if (dist >= closest_dist) {
-						continue;
-					}
-
-					const uint8_t *rp2 = &srcptr[(k * width + l) << 2];
-
-					if (rp2[3] < alpha_threshold) {
-						continue;
-					}
-
-					closest_dist = dist;
-					closest_color[0] = rp2[0];
-					closest_color[1] = rp2[1];
-					closest_color[2] = rp2[2];
-				}
-			}
-
-			if (closest_dist != max_dist) {
-				wptr[0] = closest_color[0];
-				wptr[1] = closest_color[1];
-				wptr[2] = closest_color[2];
-			}
-		}
+	using namespace ImageAlphaEdgeMath;
+	const Search search = choose_search(data.ptr(), width, height);
+	if (search == Search::NO_HOLES) {
+		return;
 	}
+	if (search == Search::ROW_CACHE) {
+		Vector<int8_t> ring;
+		if (ring.resize(cache_size(width, height)) == OK) {
+			row_cache(data.ptrw(), width, height, ring.ptrw());
+			return;
+		}
+		// Allocation failure falls back to the allocation-free exact search.
+	}
+	direct(data.ptrw(), width, height);
 }
 
 String Image::get_format_name(Format p_format) {
