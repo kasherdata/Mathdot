@@ -140,5 +140,20 @@
 				Returns a dictionary with the [code]amounts[/code] at the end, and with how often each cell [code]spills[/code].
 			</description>
 		</method>
+		<method name="nearest_labels" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="point_count" type="int" />
+			<param index="1" name="links" type="PackedInt32Array" />
+			<param index="2" name="costs" type="PackedInt64Array" />
+			<param index="3" name="seed_points" type="PackedInt32Array" />
+			<param index="4" name="seed_labels" type="PackedInt32Array" />
+			<param index="5" name="count" type="int" />
+			<param index="6" name="seed_costs" type="PackedInt64Array" default="PackedInt64Array()" />
+			<description>
+				Finds the nearest distinct labels at every point of a directed weighted graph. Each consecutive pair in [param links] is a directed edge, with one nonnegative integer in [param costs]. To make an undirected link, add both directions. Each seed has a nonnegative label, a point and an optional initial cost (zero if [param seed_costs] is empty). A label can have many seeds, including repeated seeds.
+				Returns a dictionary with [code]labels[/code] ([PackedInt32Array]) and [code]distances[/code] ([PackedInt64Array]), both of length [param point_count] times [param count]. At index [code]point * count + rank[/code], the labels are ordered by increasing shortest distance then increasing label. Unreachable slots contain -1 in both arrays. Distances are exact integers in the supplied cost units. Invalid inputs return an empty dictionary. Supports at most 1,048,576 points, 4,194,304 directed links, 1,048,576 seeds, 32 ranks and 4,194,304 result slots; each cost must be at most 1,099,511,627,776.
+				Useful for finding several reachable locations or assigning a few influences from many sources over a voxel graph. It computes graph distances, not mesh voxelization or automatic skin weights.
+			</description>
+		</method>
 	</methods>
 </class>

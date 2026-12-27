@@ -43,6 +43,7 @@ protected:
 	static void _bind_methods();
 
 public:
+	static Dictionary nearest_labels(int p_point_count, const PackedInt32Array &p_links, const PackedInt64Array &p_costs, const PackedInt32Array &p_seed_points, const PackedInt32Array &p_seed_labels, int p_count, const PackedInt64Array &p_seed_costs);
 	static PackedFloat64Array solve_circuit(int p_point_count, const PackedInt32Array &p_wires, const PackedFloat64Array &p_ohms, const Dictionary &p_supplies, const Dictionary &p_loads);
 	static PackedFloat64Array link_importance(int p_point_count, const PackedInt32Array &p_links, const PackedFloat64Array &p_weights);
 	static PackedFloat64Array balanced_traffic(int p_point_count, const PackedInt32Array &p_roads, const PackedFloat64Array &p_times, const PackedFloat64Array &p_capacities, const PackedFloat64Array &p_travelers, const PackedInt32Array &p_exits, int p_rounds);

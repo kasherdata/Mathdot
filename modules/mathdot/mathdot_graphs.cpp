@@ -32,6 +32,7 @@
 #include "mathdot_graphs.h"
 
 #include "mathdot_sparse.h"
+#include "mathdot_nearest_labels.h"
 
 #include "core/math/random_pcg.h"
 #include "core/object/class_db.h"
@@ -1230,7 +1231,28 @@ Dictionary MathdotGraphs::test_frame(int p_corner_count, const PackedInt32Array 
 	return result;
 }
 
+Dictionary MathdotGraphs::nearest_labels(int p_point_count, const PackedInt32Array &p_links, const PackedInt64Array &p_costs, const PackedInt32Array &p_seed_points, const PackedInt32Array &p_seed_labels, int p_count, const PackedInt64Array &p_seed_costs) {
+	using namespace MathdotNearestLabels;
+	ERR_FAIL_COND_V_MSG(p_links.size() % 2 != 0 || p_links.size() / 2 != p_costs.size(), Dictionary(), "Every directed link needs two points and one cost.");
+	ERR_FAIL_COND_V_MSG(p_seed_points.size() != p_seed_labels.size() || (!p_seed_costs.is_empty() && p_seed_costs.size() != p_seed_points.size()), Dictionary(), "Every seed needs a point, a label and optionally a cost.");
+	ERR_FAIL_COND_V_MSG(!valid_shape(p_point_count, p_costs.size(), p_seed_points.size(), p_count), Dictionary(), "Graph or result size exceeds the allowed limits.");
+	const int arcs = p_costs.size();
+	const int seeds = p_seed_points.size();
+	const int64_t *seed_costs = p_seed_costs.is_empty() ? nullptr : p_seed_costs.ptr();
+	ERR_FAIL_COND_V_MSG(!valid_inputs(p_point_count, p_links.ptr(), p_costs.ptr(), arcs, p_seed_points.ptr(), p_seed_labels.ptr(), seed_costs, seeds), Dictionary(), "Invalid point, label or nonnegative integer cost.");
+	PackedInt32Array labels;
+	PackedInt64Array distances;
+	ERR_FAIL_COND_V(labels.resize(p_point_count * p_count) != OK, Dictionary());
+	ERR_FAIL_COND_V(distances.resize(p_point_count * p_count) != OK, Dictionary());
+	run(p_point_count, p_links.ptr(), p_costs.ptr(), arcs, p_seed_points.ptr(), p_seed_labels.ptr(), seed_costs, seeds, p_count, labels.ptrw(), distances.ptrw());
+	Dictionary result;
+	result["labels"] = labels;
+	result["distances"] = distances;
+	return result;
+}
+
 void MathdotGraphs::_bind_methods() {
+	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("nearest_labels", "point_count", "links", "costs", "seed_points", "seed_labels", "count", "seed_costs"), &MathdotGraphs::nearest_labels, DEFVAL(PackedInt64Array()));
 	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("find_dodge_spots", "point_count", "links"), &MathdotGraphs::find_dodge_spots);
 	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("test_frame", "corner_count", "beams"), &MathdotGraphs::test_frame);
 	ClassDB::bind_static_method("MathdotGraphs", D_METHOD("solve_circuit", "point_count", "wires", "ohms", "supplies", "loads"), &MathdotGraphs::solve_circuit, DEFVAL(Dictionary()));
