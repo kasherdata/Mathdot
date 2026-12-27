@@ -174,7 +174,11 @@ void get_closest_pixel_velocity_3x3(in uvec2 group_pos, uvec2 group_top_left, ou
 							  HISTORY SAMPLING
 ------------------------------------------------------------------------------*/
 
+#ifdef MATHDOT_SHARPER_TAA
+vec3 sample_catmull_rom_9(sampler2D stex, vec2 uv, vec2 resolution, bool sharp_motion) {
+#else
 vec3 sample_catmull_rom_9(sampler2D stex, vec2 uv, vec2 resolution) {
+#endif
 	// Source: https://gist.github.com/TheRealMJP/c83b8c0f46b63f3a88a5986f4fa982b1
 	// License: https://gist.github.com/TheRealMJP/bc503b0b87b643d3505d41eab8b332ae
 
@@ -195,6 +199,16 @@ vec3 sample_catmull_rom_9(sampler2D stex, vec2 uv, vec2 resolution) {
 	vec2 w1 = 1.0f + f * f * (-2.5f + 1.5f * f);
 	vec2 w2 = f * (0.5f + f * (2.0f - 1.5f * f));
 	vec2 w3 = f * f * (-0.5f + 0.5f * f);
+#ifdef MATHDOT_SHARPER_TAA
+	if (sharp_motion) {
+		// Slightly sharper repeated reconstruction under motion.
+		const float C = 0.6f;
+		w0 = -C * f * (1.0f - f) * (1.0f - f);
+		w1 = 1.0f + f * f * ((C - 3.0f) + (2.0f - C) * f);
+		w2 = f * (C + f * ((3.0f - 2.0f * C) + (C - 2.0f) * f));
+		w3 = -C * f * f * (1.0f - f);
+	}
+#endif
 
 	// Work out weighting factors and sampling offsets that will let us use bilinear filtering to
 	// simultaneously evaluate the middle 2 samples from the 4x4 grid.
@@ -314,6 +328,10 @@ float get_factor_disocclusion(vec2 uv_reprojected, vec2 velocity) {
 vec3 temporal_antialiasing(uvec2 pos_group_top_left, uvec2 pos_group, uvec2 pos_screen, vec2 uv, sampler2D tex_history) {
 	// Get the velocity of the current pixel
 	vec2 velocity = imageLoad(velocity_buffer, ivec2(pos_screen)).xy;
+#ifdef MATHDOT_SHARPER_TAA
+	// Keep the old reconstruction for exact zero velocity, even if UV arithmetic rounds off-centre.
+	bool sharp_motion = any(notEqual(velocity, vec2(0.0f)));
+#endif
 
 	// Get reprojected uv
 	vec2 uv_reprojected = uv + velocity;
@@ -322,7 +340,11 @@ vec3 temporal_antialiasing(uvec2 pos_group_top_left, uvec2 pos_group, uvec2 pos_
 	vec3 color_input = load_color(pos_group);
 
 	// Get history color (catmull-rom reduces a lot of the blurring that you get under motion)
+#ifdef MATHDOT_SHARPER_TAA
+	vec3 color_history = sample_catmull_rom_9(tex_history, uv_reprojected, params.resolution, sharp_motion).rgb;
+#else
 	vec3 color_history = sample_catmull_rom_9(tex_history, uv_reprojected, params.resolution).rgb;
+#endif
 
 	// Clip history to the neighbourhood of the current sample (fixes a lot of the ghosting).
 	vec2 velocity_closest = vec2(0.0); // This is best done by using the velocity with the closest depth.
@@ -331,6 +353,14 @@ vec3 temporal_antialiasing(uvec2 pos_group_top_left, uvec2 pos_group, uvec2 pos_
 
 	// Compute blend factor
 	float blend_factor = RPC_16; // We want to be able to accumulate as many jitter samples as we generated, that is, 16.
+#ifdef MATHDOT_SHARPER_TAA
+	if (sharp_motion) {
+		// Between-pixel history reads repeatedly blur, so trust them a little less.
+		vec2 between = fract(uv_reprojected * params.resolution - 0.5f);
+		between = 4.0f * between * (1.0f - between);
+		blend_factor = mix(blend_factor, 1.0f / 6.0f, max(between.x, between.y));
+	}
+#endif
 	{
 		// If re-projected UV is out of screen, converge to current color immediately.
 		float factor_screen = any(lessThan(uv_reprojected, vec2(0.0))) || any(greaterThan(uv_reprojected, vec2(1.0))) ? 1.0 : 0.0;
