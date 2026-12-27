@@ -22,7 +22,7 @@ func _initialize() -> void:
 		if not walls.has(cell):
 			destinations.append(cell)
 			for delta in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]:
-				var v := Vector2i(cell % size, cell / size) + delta
+				var v: Vector2i = Vector2i(cell % size, cell / size) + delta
 				if v.x >= 0 and v.x < size and v.y >= 0 and v.y < size and not walls.has(v.y*size+v.x):
 					destinations.append(v.y*size+v.x)
 		for d in destinations:
