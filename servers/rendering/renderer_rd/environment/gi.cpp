@@ -1314,6 +1314,7 @@ void GI::SDFGI::update_probes(RID p_env, SkyRD::Sky *p_sky) {
 	RD::get_singleton()->draw_command_begin_label("SDFGI Update Probes");
 
 	SDFGIShader::IntegratePushConstant push_constant;
+	push_constant.mathdot_correct_sdfgi = gi->mathdot_correct_sdfgi;
 	push_constant.grid_size[1] = cascade_size;
 	push_constant.grid_size[2] = cascade_size;
 	push_constant.grid_size[0] = cascade_size;
@@ -1420,6 +1421,7 @@ void GI::SDFGI::store_probes() {
 	RD::get_singleton()->draw_command_begin_label("SDFGI Store Probes");
 
 	SDFGIShader::IntegratePushConstant push_constant;
+	push_constant.mathdot_correct_sdfgi = gi->mathdot_correct_sdfgi;
 	push_constant.grid_size[1] = cascade_size;
 	push_constant.grid_size[2] = cascade_size;
 	push_constant.grid_size[0] = cascade_size;
@@ -1854,6 +1856,7 @@ void GI::SDFGI::pre_process_gi(const Transform3D &p_transform, RenderDataRD *p_r
 	//sdfgi_data.energy = energy;
 
 	sdfgi_data.y_mult = y_mult;
+	sdfgi_data.mathdot_correct_sdfgi = gi->mathdot_correct_sdfgi;
 
 	float cascade_voxel_size = (csize / sdfgi_data.cascade_probe_size[0]);
 	float occlusion_clamp = (cascade_voxel_size - 0.5) / cascade_voxel_size;
@@ -2149,6 +2152,7 @@ void GI::SDFGI::render_region(Ref<RenderSceneBuffersRD> p_render_buffers, int p_
 				//scroll probes and their history also
 
 				SDFGIShader::IntegratePushConstant ipush_constant;
+				ipush_constant.mathdot_correct_sdfgi = gi->mathdot_correct_sdfgi;
 				ipush_constant.grid_size[1] = cascade_size;
 				ipush_constant.grid_size[2] = cascade_size;
 				ipush_constant.grid_size[0] = cascade_size;
@@ -3517,6 +3521,7 @@ void GI::VoxelGIInstance::debug(RD::DrawListID p_draw_list, RID p_framebuffer, c
 GI::GI() {
 	singleton = this;
 	mathdot_sdfgi_linear_bg_color = GLOBAL_GET("rendering/global_illumination/sdfgi/mathdot_linear_bg_color");
+	mathdot_correct_sdfgi = GLOBAL_GET("rendering/global_illumination/sdfgi/mathdot_correct_directions");
 
 	sdfgi_ray_count = RSE::EnvironmentSDFGIRayCount(CLAMP(int32_t(GLOBAL_GET("rendering/global_illumination/sdfgi/probe_ray_count")), 0, int32_t(RSE::ENV_SDFGI_RAY_COUNT_MAX - 1)));
 	sdfgi_frames_to_converge = RSE::EnvironmentSDFGIFramesToConverge(CLAMP(int32_t(GLOBAL_GET("rendering/global_illumination/sdfgi/frames_to_converge")), 0, int32_t(RSE::ENV_SDFGI_CONVERGE_MAX - 1)));
