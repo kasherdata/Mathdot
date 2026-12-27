@@ -85,28 +85,7 @@ int MathdotDeadlineWalk::sample_next(int p_step, int p_state, double p_uniform) 
 	}
 	const int begin = offsets[p_state], end = offsets[p_state + 1];
 	const double *next = h.data() + int64_t(p_step + 1) * n;
-	double max_log = impossible;
-	for (int k = begin; k < end; ++k) {
-		max_log = std::max(max_log, logs[k] + next[targets[k]]);
-	}
-	double sum = 0;
-	for (int k = begin; k < end; ++k) {
-		sum += std::exp(logs[k] + next[targets[k]] - max_log);
-	}
-	double r = p_uniform * sum;
-	int last = -1;
-	for (int k = begin; k < end; ++k) {
-		const double w = std::exp(logs[k] + next[targets[k]] - max_log);
-		if (w <= 0) {
-			continue;
-		}
-		last = targets[k];
-		if (r < w) {
-			return last;
-		}
-		r -= w;
-	}
-	return last;
+	return sample(targets.ptr(), logs.data(), next, begin, end, p_uniform);
 }
 
 void MathdotDeadlineWalk::_bind_methods() {
