@@ -29,3 +29,10 @@ than underflowing to zero.
 
 The second fixture exercises the actual ClassDB script entry, legal movement
 and 2,000 seeded arrivals on a wall-constrained map, plus identical seed replay.
+
+The same compiled C++ sampler used by the binding was separately exercised on
+that 20-by-20 blocked grid: 2,000 completed walks plus exact replay, 300,150
+legal transitions, 2.608 ms setup and 0.102 microseconds per sampling step
+on the cloud CPU in the optimized standalone test. This is not a measurement
+of GDScript binding overhead or full engine runtime. The script fixture was
+parse-checked under official 4.8; it correctly reports the class absent there.
