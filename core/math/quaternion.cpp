@@ -164,6 +164,77 @@ Quaternion Quaternion::slerp(const Quaternion &p_to, real_t p_weight) const {
 			scale0 * w + scale1 * to1.w);
 }
 
+// Stable near-collinear path for normalized quaternions, preserving the chosen sign.
+// Error-free product residuals and compensated sums avoid losing the small
+// relative axis when the inputs are nearly opposite. Use double even for float builds.
+static double _slerpni_component(double a, double b, double c, double d, double e, double f, double g, double h) {
+	const double lhs[4] = { a, c, e, g };
+	const double rhs[4] = { b, d, f, h };
+	double expansion[8] = {};
+	int size = 0;
+	for (int i = 0; i < 4; i++) {
+		const double product = lhs[i] * rhs[i];
+		const double parts[2] = { std::fma(lhs[i], rhs[i], -product), product };
+		for (double part : parts) {
+			// Grow a nonoverlapping expansion with TwoSum (at most eight terms).
+			int count = 0;
+			for (int j = 0; j < size; j++) {
+				const double term = expansion[j];
+				const double next = part + term;
+				const double recovered = next - part;
+				const double error = (part - (next - recovered)) + (term - recovered);
+				if (error != 0.0) {
+					expansion[count++] = error;
+				}
+				part = next;
+			}
+			if (part != 0.0 || count == 0) {
+				expansion[count++] = part;
+			}
+			size = count;
+		}
+	}
+	double sum = 0.0;
+	for (int i = 0; i < size; i++) {
+		sum += expansion[i];
+	}
+	return sum;
+}
+
+static Quaternion _slerpni_near(const Quaternion &a, const Quaternion &b, real_t weight) {
+	if (a == b || a == -b) {
+		// There is no unique great circle for exactly opposite inputs.
+		return a;
+	}
+	const double vx = _slerpni_component(a.w, b.x, -a.x, b.w, -a.y, b.z, a.z, b.y);
+	const double vy = _slerpni_component(a.w, b.y, -a.y, b.w, -a.z, b.x, a.x, b.z);
+	const double vz = _slerpni_component(a.w, b.z, -a.z, b.w, -a.x, b.y, a.y, b.x);
+	const double rw = _slerpni_component(a.w, b.w, a.x, b.x, a.y, b.y, a.z, b.z);
+	const double scale = MAX(Math::abs(vx), MAX(Math::abs(vy), Math::abs(vz)));
+	if (!(scale > 0.0) || !Math::is_finite(scale) || !Math::is_finite(rw)) {
+		return a;
+	}
+	const double ux = vx / scale;
+	const double uy = vy / scale;
+	const double uz = vz / scale;
+	const double length = Math::sqrt(ux * ux + uy * uy + uz * uz);
+	const double phase = (double)weight * Math::atan2(scale * length, rw);
+	if (!Math::is_finite(phase)) {
+		return a;
+	}
+	const double s = Math::sin(phase) / length;
+	const double x = ux * s;
+	const double y = uy * s;
+	const double z = uz * s;
+	const double w = Math::cos(phase);
+	// Compose in double precision before rounding to the engine's real_t.
+	return Quaternion(
+			a.w * x + a.x * w + a.y * z - a.z * y,
+			a.w * y - a.x * z + a.y * w + a.z * x,
+			a.w * z + a.x * y - a.y * x + a.z * w,
+			a.w * w - a.x * x - a.y * y - a.z * z).normalized();
+}
+
 Quaternion Quaternion::slerpni(const Quaternion &p_to, real_t p_weight) const {
 #ifdef MATH_CHECKS
 	ERR_FAIL_COND_V_MSG(!is_normalized(), Quaternion(), "The start quaternion " + operator String() + " must be normalized.");
@@ -171,10 +242,19 @@ Quaternion Quaternion::slerpni(const Quaternion &p_to, real_t p_weight) const {
 #endif
 	const Quaternion &from = *this;
 
+	// Preserve the caller's quaternion sign at exact endpoints.
+	if ((p_weight == 0.0f || p_weight == 1.0f) && from.is_normalized() && p_to.is_normalized()) {
+		return p_weight == 0.0f ? from : p_to;
+	}
+
 	real_t dot = from.dot(p_to);
 
 	if (Math::abs(dot) > 0.9999f) {
-		return from;
+		// Keep the legacy fallback outside the documented normalized domain.
+		if (!from.is_normalized() || !p_to.is_normalized() || !Math::is_finite(p_weight)) {
+			return from;
+		}
+		return _slerpni_near(from, p_to, p_weight);
 	}
 
 	real_t theta = Math::acos(dot),
