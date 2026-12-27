@@ -183,7 +183,7 @@
 			<param index="0" name="to" type="Quaternion" />
 			<param index="1" name="weight" type="float" />
 			<description>
-				Performs a spherical-linear interpolation with the [param to] quaternion, given a [param weight] and returns the result. Unlike [method slerp], this method does not check if the rotation path is smaller than 90 degrees. Both this quaternion and [param to] must be normalized.
+				Performs a spherical-linear interpolation with the [param to] quaternion, given a [param weight] and returns the result. Unlike [method slerp], this method does not check if the rotation path is smaller than 90 degrees. Both this quaternion and [param to] must be normalized. Exactly opposite quaternions do not determine a unique interpolation axis; in that case this method returns the start quaternion except at weight [code]1[/code], which returns [param to].
 			</description>
 		</method>
 		<method name="spherical_cubic_interpolate" qualifiers="const">
