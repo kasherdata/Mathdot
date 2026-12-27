@@ -59,3 +59,45 @@ Both have exactly eight foreground pixels and one foreground component; the left
 ## Evidence boundaries
 
 This sibling ledger does not duplicate the main ledger or list unverified private application results. Numerics, CPU models and source observations are clearly not GPU/native validation. Add independent work here only where a tested hypothesis, provenance and reproducible evidence exist; use existing PR review/build workflow for implementation.
+
+## 2026-12-27 — Cross-check against the current Mathdot ledger
+
+Read the public ledger at [3de81eab](https://github.com/kasherdata/Mathdot/blob/3de81eab8cef190bd686e675fa83cb02875ecfc8/mathdot/RESEARCH_LEDGER.md). The independent periodic EDT contribution in draft PR #1 remains useful as a correctness witness, but is now **HOLD / REFERENCE ONLY** for implementation: the stable Mathdot tree already exposes the same periodic mask distance API. Do not merge a second racing implementation. Preserve the original measured cases above. The stable opt-in exact NPOT coverage change and bounded alpha-edge donor review are separate from this global transform.
+
+The following two standalone independent witnesses complement the main ledger's expanded lifting experiments; they are not implementations of Mathdot or Godot APIs, and are not physical-GPU measurements. All fixtures are synthetic; the source is independently authored. The main ledger's stronger BVH and shape/motion gates remain in effect.
+
+### Static eligibility of decorative block stacks — HOLD general LP; prefer exact shortcut where eligible
+
+Primary references: [Whiting, Ochsendorf and Durand, 2009](https://people.csail.mit.edu/ewhiting/resources/pubs/WhitingOchsendorfDurand-09.pdf), §3 (linear per-block force and moment balance, conservative friction pyramids), and [Kao et al., 2022](https://doi.org/10.1016/j.cad.2022.103216) (force-only feasibility does not establish compatibility or motion stability). This is a benign game-prop mathematical experiment, not real structural engineering or safety evaluation.
+
+[Standalone Python witness](checks/bosun-lifting/static_equilibrium.py), Python 3.12.16 / NumPy 2.3.5 / SciPy 1.17.0, single-thread BLAS. On a gravity-only horizontal, axis-aligned single-support chain, each interface must contain the exact integer center of mass of every block above it. Accumulate mass and mass-weighted coordinates and compare against contact rectangle bounds without division. The independent sparse 6D LP uses four contact corners, four inscribed cone rays per corner and equal/opposite force and moment effects on neighbors. Separate graph connectivity provides the cheap but incomplete baseline. Three seeds 20261227, 31, 97, 80 randomized cases per seed (varying widths, masses, contact and offsets); 15 analytic controls including support-removal and boundary cases.
+
+LP agrees with the independent exact analytic classification in all 255 cases, no mismatches/unknowns in that correctness corpus (145 feasible, 95 infeasible random, 15 controls); maximum random balance residual 9.77e-14. Connectivity falsely accepted 66 of 95 infeasible random stacks. Negative control: one benign horizontal load (0.32,0.32) at friction coefficient 0.5 has tangential norm .45255, but a four-ray inscribed polygon rejects it and an eight-ray LP accepts it. A conservative cone failure is failure of this approximation, not proof of physical impossibility.
+
+| Preassembled separate ten-block toy stacks | Connectivity median ms | Exact COM median ms | Sparse LP total ms |
+|---|---:|---:|---:|
+| 50 blocks | 0.0136 | 0.0135 | 9.302 |
+| 500 blocks | 0.1760 | 0.1494 | 115.969 |
+| 5,000 blocks | 1.7613 | 1.5896 | 1,205.483 (time limit; UNKNOWN) |
+
+20 warm cheap traversals and 3/3/1 bounded LP trials; LP includes assembly and solve. No contact detection or actual engine dynamics. The main ledger's separate slab/stack trials agree in direction. Keep graph connectivity as cheap rejection, use exact COM only for proven eligible stacks; candidate LP diagnostic offline for more complex contact, never use a successful force-only LP as a general sleep proof. Unknown/borderline route to normal dynamics. A real gameplay comparison, deterministic wake invalidation after support/contact/mass changes, and independent kinematic/contact compatibility remain required.
+
+Reproduce (timings vary):
+```sh
+OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 mathdot/checks/bosun-lifting/static_equilibrium.py
+```
+
+### Finite area-light masks — HOLD global adoption
+
+[Mora et al., 2012](https://doi.org/10.1111/j.1467-8659.2011.02089.x), [author paper](https://www.unilim.fr/pages_perso/frederic.mora/pdf/lazyvisibility.pdf), motivates Plücker edge-side expressions. Our independently authored finite-sample pilot is not its analytic noiseless BSP algorithm. [Standalone C++ witness](checks/bosun-lifting/lamp_masks.cpp). For fixed receiver P, light point Q=O+uU+vV, triangle edge direction b=B-A and moment n=A×B, the side expression is Q·(n+b×P)-P·n, linear in (u,v). Evaluate three consistent edge signs and finite segment-plane depth, then OR 64-bit blocker masks; use an independent double Möller–Trumbore finite ray/triangle reference with the same spots, tolerances and early-outs. Preprocess geometry in both timed paths. This is discrete fixed-sample comparison, not actual equal continuous-light error.
+
+Seed 0x5a17b29d, 24 receivers, four synthetic scene classes (box, fence, leaf, overlapping rectangles), triangle counts 10/100/1k/10k, 32/64 regular rectangular lamp samples, three alternating timing repeats. All 110,592 compared visibility bits matched the independent reference; ten explicit overlap, grazing, behind-plane, depth endpoint, winding and degenerate controls added 640 bits (111,232 total) with zero differences. The plane-through-receiver witness is not exhaustive near-parallel proof. Both implementations scalar C++ double, g++ 14.2.0 `-O3 -std=c++20`, one CPU; no BVH/SIMD/GPU. Median-ratio aggregates (sum over eight configurations per type): box 1.512×, fence 0.865×, leaf 1.177×, overlap 1.206×; overall 1.204×. 19/32 cells >5% wins, 6 losses, 7 ties. At 10k triangles/64 samples, just 24 receivers: box 61.25→40.32ms, fence 30.14→34.28ms, leaf 25.40→21.06ms, overlap 45.99→33.20ms. This is clearly not a frame-scale solution by itself. No dense image, motion or GPU proof.
+
+The current main ledger's equal-time accelerated-ray baseline exposes a bigger loss at high triangle count than this unaccelerated scalar baseline. Treat this as a separate finite-sample correctness cross-check, not conflicting evidence or an implementation recommendation. **KEEP BASELINE** globally. A shape-specific or vectorized follow-up needs actual representative triangle shortlist/culling cost, comparable BVH/shader baseline, equal time and memory budget, dense image oracle, temporal stability and physical GPU performance.
+
+Reproduce (timings vary):
+```sh
+g++ -O3 -std=c++20 mathdot/checks/bosun-lifting/lamp_masks.cpp -o /tmp/mathdot-lamp-witness
+/tmp/mathdot-lamp-witness
+```
+
