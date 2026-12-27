@@ -48,5 +48,17 @@ int main() {
 	assert(build(off,1,dest,p,1,goals,1,400,logp,h));
 	assert(std::isfinite(h[0]) && std::abs(h[0]-400*std::log(p[0]))<1e-7);
 	double w=0;assert(conditional_weights(dest,logp.data(),h.data()+1,0,1,&w)==1 && w==1);
-	printf("1000 random graphs, %d exact-path/conditional checks, worst absolute error %.3g; 400 rare transitions log probability %.9g\n",checks,worst,h[0]);
+	const double rare_log = h[0];
+	// Malformed CSR, illegal probabilities and unreachable states must be rejected or represented.
+	int32_t bad_offset[]={1,1};
+	assert(!build(bad_offset,1,dest,p,1,goals,1,5,logp,h));
+	int32_t bad_target[]={1};
+	assert(!build(off,1,bad_target,p,1,goals,1,5,logp,h));
+	double invalid[]={std::numeric_limits<double>::quiet_NaN()};
+	assert(!build(off,1,dest,invalid,1,goals,1,5,logp,h));
+	double zero[]={0};
+	assert(build(off,1,dest,zero,1,goals,1,5,logp,h));
+	assert(h[0]==impossible && h[5]==0);
+	assert(!build(off,1,dest,p,1,goals,1,16000000,logp,h));
+	printf("1000 random graphs, %d exact-path/conditional checks, worst absolute error %.3g; 400 rare transitions log probability %.9g\n",checks,worst,rare_log);
 }
