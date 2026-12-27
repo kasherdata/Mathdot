@@ -31,6 +31,8 @@
 
 #include "mathdot_media.h"
 
+#include "mathdot_periodic_edt.h"
+
 #include "core/math/basis.h"
 #include "core/object/class_db.h"
 #include "core/templates/local_vector.h"
@@ -274,7 +276,16 @@ vec3 mathdot_no_repeat(sampler2D shape, sampler2D table, vec2 uv) {
 )";
 }
 
+PackedInt64Array MathdotTexture::distance_squared(const PackedByteArray &p_mask, int64_t p_width, int64_t p_height, bool p_wrap_x, bool p_wrap_y) {
+	ERR_FAIL_COND_V_MSG(!MathdotPeriodicEDT::valid_dimensions(p_width, p_height, p_mask.size()), PackedInt64Array(), "Mask dimensions must be 1 to 8192 with at most 4194304 pixels, and exactly match the byte count.");
+	PackedInt64Array result;
+	ERR_FAIL_COND_V(result.resize(p_width * p_height) != OK, PackedInt64Array());
+	MathdotPeriodicEDT::transform(p_mask.ptr(), p_width, p_height, p_wrap_x, p_wrap_y, result.ptrw());
+	return result;
+}
+
 void MathdotTexture::_bind_methods() {
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("prepare", "image", "color"), &MathdotTexture::prepare, DEFVAL(true));
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("get_shader_code"), &MathdotTexture::get_shader_code);
+	ClassDB::bind_static_method("MathdotTexture", D_METHOD("distance_squared", "mask", "width", "height", "wrap_x", "wrap_y"), &MathdotTexture::distance_squared, DEFVAL(false), DEFVAL(false));
 }
