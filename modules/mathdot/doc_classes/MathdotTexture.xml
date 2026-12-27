@@ -15,6 +15,18 @@
 		<link title="Heitz and Neyret: High-Performance By-Example Noise using a Histogram-Preserving Blending Operator">https://doi.org/10.1145/3233304</link>
 	</tutorials>
 	<methods>
+		<method name="distance_squared" qualifiers="static">
+			<return type="PackedInt64Array" />
+			<param index="0" name="mask" type="PackedByteArray" />
+			<param index="1" name="width" type="int" />
+			<param index="2" name="height" type="int" />
+			<param index="3" name="wrap_x" type="bool" default="false" />
+			<param index="4" name="wrap_y" type="bool" default="false" />
+			<description>
+				Returns exact squared Euclidean distances in pixel units from every pixel center to its nearest nonzero byte in a row-major [param mask]. The two wrap flags independently use the shortest periodic distance across the corresponding seam. Return entries are [code]-1[/code] if no pixel is marked. An invalid width, height or byte count returns an empty array. Width and height must each be between 1 and 8192, with at most 4194304 total pixels.
+				This is an unsigned sampled-pixel distance field, not the signed distance to a continuous outline. The game or tool chooses any rescaling, threshold, texture format and upload. Existing texture preparation, import and rendering behavior are unchanged.
+			</description>
+		</method>
 		<method name="get_shader_code" qualifiers="static">
 			<return type="String" />
 			<description>
