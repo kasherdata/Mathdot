@@ -30,6 +30,8 @@
 
 #include "taa.h"
 
+#include "core/config/project_settings.h"
+
 #include "servers/rendering/renderer_rd/effects/copy_effects.h"
 #include "servers/rendering/renderer_rd/storage_rd/material_storage.h"
 #include "servers/rendering/renderer_rd/uniform_set_cache_rd.h"
@@ -38,7 +40,7 @@ using namespace RendererRD;
 
 TAA::TAA() {
 	Vector<String> taa_modes;
-	taa_modes.push_back("\n#define MODE_TAA_RESOLVE");
+	taa_modes.push_back(GLOBAL_GET("rendering/anti_aliasing/quality/mathdot_sharper_taa") ? "\n#define MODE_TAA_RESOLVE\n#define MATHDOT_SHARPER_TAA" : "\n#define MODE_TAA_RESOLVE");
 	taa_shader.initialize(taa_modes);
 	shader_version = taa_shader.version_create();
 	pipeline = RD::get_singleton()->compute_pipeline_create(taa_shader.version_get_shader(shader_version, 0));

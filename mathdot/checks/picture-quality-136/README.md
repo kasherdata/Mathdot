@@ -1,0 +1,8 @@
+# Brief 136: sharper TAA
+Enable `rendering/anti_aliasing/quality/mathdot_sharper_taa` and restart a RenderingDevice renderer. Default false. FSR 2 is unchanged. The disabled shader uses the original weights and blend; exact-zero motion also selects them when the new setting is on.
+
+Run `python3 mathdot/checks/picture-quality-136/check.py` (NumPy). It checks coefficient identities and runs the supplied temporal model with independent procedural wires, edges and sine texture, sRGB PSNR, 48 frames, last eight frames and 8x8 reference samples. The still model is pixel-equal in all three inputs; all 15 moving inputs improve, 13/15 meet the 1.5 dB target; worst 1.246 dB, one sine case has reduced temporal steadiness. `--strict` reports the two synthetic target misses as an assertion. The thin-wire cases improved in accuracy and temporal steadiness in this model. This is not an engine render, and the target remains a graphical acceptance check.
+
+The supplied research reports 1.7–2.7 dB improvement for the moving scene, equal still score, and 1.398→1.402 ms TAA pass on RX 9060 XT at 4K. More fine shadow grain can be visible during motion; separate real-device verification of the integrated setting, thin wires, still pixel parity and timing is needed.
+
+Full compute shader source compiled with system shaderc: default and enabled 28,032/29,748 bytes; the default SPIR-V was byte-identical to the pinned unmodified Mathdot shader. Re-run `python3 mathdot/checks/picture-quality-136/shader_check.py --baseline 8e56ac5947e3a384fcbab8f59ba3c37e29b0d7f2`. This establishes exact offline shader parity, not live screenshot parity.
