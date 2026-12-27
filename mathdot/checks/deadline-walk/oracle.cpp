@@ -60,5 +60,38 @@ int main() {
 	assert(build(off,1,dest,zero,1,goals,1,5,logp,h));
 	assert(h[0]==impossible && h[5]==0);
 	assert(!build(off,1,dest,p,1,goals,1,16000000,logp,h));
+	// Wall-constrained fixture identical in geometry to the ClassDB script.
+	const int size=20,n=size*size,steps=150,goal=398;
+	std::vector<int32_t> go{goal}, o{0}, d;
+	std::vector<double> probs;
+	auto wall=[&](int i){return i%size==10 && i/size>=1 && i/size<19 && i/size!=6 && i/size!=15;};
+	for(int i=0;i<n;++i) {
+		if(!wall(i)){
+			d.push_back(i);
+			for(int j : {i-1,i+1,i-size,i+size}) if(j>=0 && j<n && !wall(j) && (std::abs(j/size-i/size)+std::abs(j%size-i%size)==1)) d.push_back(j);
+		}
+		for(int k=o.back();k<int(d.size());++k)probs.push_back(1.0/(d.size()-o.back()));
+		o.push_back(d.size());
+	}
+	auto t0=std::chrono::steady_clock::now();
+	assert(build(o.data(),n,d.data(),probs.data(),d.size(),go.data(),go.size(),steps,logp,h));
+	auto setup=std::chrono::steady_clock::now();
+	std::vector<int> replay;
+	for(int run=0;run<2001;++run){
+		std::mt19937 r(run==2000?42:42+run);
+		int state=0;
+		for(int t=0;t<steps;++t){
+			double uniform=double(r())/4294967296.0;
+			int j=sample(d.data(),logp.data(),h.data()+(t+1)*n,o[state],o[state+1],uniform);
+			assert(j>=0 && !wall(j) && std::find(d.begin()+o[state],d.begin()+o[state+1],j)!=d.begin()+o[state+1]);
+			if(run==0)replay.push_back(j);
+			if(run==2000)assert(j==replay[t]);
+			state=j;
+		}
+		assert(state==goal);
+	}
+	auto t1=std::chrono::steady_clock::now();
+	printf("2000 walks + repeat: 300150 valid transitions, setup %.3f ms, sampling %.3f us per step\n",
+		std::chrono::duration<double,std::milli>(setup-t0).count(),std::chrono::duration<double,std::micro>(t1-setup).count()/300150);
 	printf("1000 random graphs, %d exact-path/conditional checks, worst absolute error %.3g; 400 rare transitions log probability %.9g\n",checks,worst,rare_log);
 }
