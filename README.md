@@ -164,6 +164,10 @@ These tools are part of the engine. Any script can use them, and each has a page
 
 [Prescribed-volume convex power-cell fragments](mathdot/tools/convex-power-cells/README.md) is a standalone Python tool with deterministic numerical geometry checks and explicit refusal of invalid, degenerate or low-compactness fragments. It exports independent closed convex meshes and has headless mesh/shape creation fixtures. It is not a renderer or engine modification and is not intended for dynamic fracture. No seam welding, physical motion or visual claim.
 
+## Tangent spheres (experimental offline application tool)
+
+[Four-sphere external tangency solver](mathdot/tools/tangent-spheres/README.md) is a double-precision offline Python helper, with explicit fallback precision, residual checks and degeneracy status. It can return up to two valid positive-radius solutions or abstain. Optional obstacle filtering is not a global packing solver. No engine or graphics dependency.
+
 ## Building
 
 [HANDOVER.md](mathdot/HANDOVER.md) is for anyone who continues the work: rules, what is done, what is left, and how Mathdot compares with Godot 4.9.
