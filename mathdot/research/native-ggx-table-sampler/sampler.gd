@@ -219,7 +219,11 @@ func native_sample(input: Dictionary, shader: RID, pipe: RID, sampler: RID, fmt:
 		problem="input buffer allocation"
 		return {}
 	owned.append(ib)
-	var ob: RID=rd.storage_buffer_create(COUNT*8)
+	var sentinel=PackedByteArray()
+	sentinel.resize(COUNT*8)
+	for off in range(0,sentinel.size(),4):
+		sentinel.encode_u32(off,0x7fc00000)
+	var ob: RID=rd.storage_buffer_create(COUNT*8,sentinel)
 	if not ob.is_valid():
 		problem="output buffer allocation"
 		return {}
@@ -231,12 +235,16 @@ func native_sample(input: Dictionary, shader: RID, pipe: RID, sampler: RID, fmt:
 	owned.append(us)
 	var previous=PackedByteArray()
 	var times: Array=[]
+	var groups: int=ceili(float(COUNT)/64.0)
+	if groups*64<COUNT or (groups-1)*64>=COUNT:
+		problem="dispatch coverage mismatch"
+		return {}
 	for repeat in 3:
 		var start: int=Time.get_ticks_usec()
 		var cl: int=rd.compute_list_begin()
 		rd.compute_list_bind_compute_pipeline(cl,pipe)
 		rd.compute_list_bind_uniform_set(cl,us,0)
-		rd.compute_list_dispatch(cl,ceili(float(COUNT)/float(N)),1,1)
+		rd.compute_list_dispatch(cl,groups,1,1)
 		rd.compute_list_end()
 		rd.submit()
 		rd.sync()
@@ -256,15 +264,31 @@ func native_sample(input: Dictionary, shader: RID, pipe: RID, sampler: RID, fmt:
 	var worst: int=0
 	var over_limit: int=0
 	var center_mismatch: int=0
+	var center_max_error: float=0.0
+	var center_diagnostics: Array=[]
+	var center_worst: Dictionary={}
+	var center_rows: Array=[]
+	center_rows.resize(N)
+	center_rows.fill(0)
 	var actual: Array=[]
 	for i in COUNT:
 		var value: Array=[previous.decode_float(i*8),previous.decode_float(i*8+4)]
 		if not pair(value):
-			problem="GPU nonfinite"
+			problem="GPU nonfinite or unwritten sentinel index "+str(i)
 			return {}
 		var e: float=pair_error(value,input.expected32[i])
 		if i>=HELD:
-			center_mismatch+=int(e!=0.0)
+			if e!=0.0:
+				center_mismatch+=1
+				var k: int=i-HELD
+				var row: int=floori(float(k)/float(N))
+				center_rows[row]+=1
+				var d: Dictionary={"query":i,"x":k%N,"y":row,"actual":value,"expected":input.expected32[i],"error":e,"uv":[input.uv.decode_float(i*8),input.uv.decode_float(i*8+4)],"half_bits":[input.raw.decode_u16(k*4),input.raw.decode_u16(k*4+2)]}
+				if center_diagnostics.size()<12:
+					center_diagnostics.append(d)
+				if e>center_max_error:
+					center_max_error=e
+					center_worst=d
 			continue
 		if e>max_filter:
 			max_filter=e
@@ -274,7 +298,7 @@ func native_sample(input: Dictionary, shader: RID, pipe: RID, sampler: RID, fmt:
 		max_truth=maxf(max_truth,pair_error(value,input.truth[i]))
 		max_cpu_truth=maxf(max_cpu_truth,pair_error(input.expected64[i],input.truth[i]))
 		actual.append(value)
-	return {"model":input.model,"size":N,"input_sha256":input.input_sha256,"texture_sha256":input.texture_sha256,"texture_readback_exact":true,"sample_output_sha256":digest(previous),"repeat_exact":true,"heldout_count":HELD,"center_count":N*N,"center_mismatch":center_mismatch,"max_filter_vs_f32_coordinate":max_filter,"filter_max_channel_rmse":sqrt(rmse/HELD),"max_gpu_vs_model_truth":max_truth,"max_software_vs_model_truth":max_cpu_truth,"expected_crosscheck_max":input.expected_error_max,"uv_conversion_error_max":input.uv_conversion_max,"negative_controls":input.negative_controls,"worst_query":worst,"worst_actual":actual[worst],"worst_expected":input.expected32[worst],"filter_over_limit":over_limit,"timings":times,"actual":actual}
+	return {"model":input.model,"size":N,"input_sha256":input.input_sha256,"texture_sha256":input.texture_sha256,"texture_readback_exact":true,"sample_output_sha256":digest(previous),"repeat_exact":true,"heldout_count":HELD,"center_count":N*N,"center_mismatch":center_mismatch,"center_max_error":center_max_error,"center_first_mismatches":center_diagnostics,"center_worst":center_worst,"center_row_mismatch_counts":center_rows,"dispatch_groups":groups,"dispatch_invocations":groups*64,"max_filter_vs_f32_coordinate":max_filter,"filter_max_channel_rmse":sqrt(rmse/HELD),"max_gpu_vs_model_truth":max_truth,"max_software_vs_model_truth":max_cpu_truth,"expected_crosscheck_max":input.expected_error_max,"uv_conversion_error_max":input.uv_conversion_max,"negative_controls":input.negative_controls,"worst_query":worst,"worst_actual":actual[worst],"worst_expected":input.expected32[worst],"filter_over_limit":over_limit,"timings":times,"actual":actual}
 
 func run():
 	if DisplayServer.get_name().to_lower()=="headless" or RenderingServer.get_current_rendering_driver_name()!="vulkan" or RenderingServer.get_current_rendering_method()!="forward_plus":
@@ -331,24 +355,24 @@ func run():
 		fail("sampler allocation")
 		return
 	owned.append(sampler)
-	var source=RDShaderSource.new()
-	source.source_compute=FileAccess.get_file_as_string("res://sample.comp")
-	var spirv: RDShaderSPIRV=rd.shader_compile_spirv_from_source(source,false)
-	if spirv==null or not spirv.get_stage_compile_error(RenderingDevice.SHADER_STAGE_COMPUTE).is_empty():
-		fail("compute shader compilation")
-		return
-	var shader: RID=rd.shader_create_from_spirv(spirv)
-	if not shader.is_valid():
-		fail("shader allocation")
-		return
-	owned.append(shader)
-	var pipe: RID=rd.compute_pipeline_create(shader)
-	if not pipe.is_valid():
-		fail("pipeline allocation")
-		return
-	owned.append(pipe)
 	var results: Array=[]
 	for p in inputs:
+		var source=RDShaderSource.new()
+		source.source_compute=FileAccess.get_file_as_string("res://sample_corr64.comp" if p.model=="corr" else "res://sample_schlick128.comp")
+		var spirv: RDShaderSPIRV=rd.shader_compile_spirv_from_source(source,false)
+		if spirv==null or not spirv.get_stage_compile_error(RenderingDevice.SHADER_STAGE_COMPUTE).is_empty():
+			fail("compute shader compilation")
+			return
+		var shader: RID=rd.shader_create_from_spirv(spirv)
+		if not shader.is_valid():
+			fail("shader allocation")
+			return
+		owned.append(shader)
+		var pipe: RID=rd.compute_pipeline_create(shader)
+		if not pipe.is_valid():
+			fail("pipeline allocation")
+			return
+		owned.append(pipe)
 		var result: Dictionary=native_sample(p,shader,pipe,sampler,fmt)
 		if result.is_empty():
 			fail(problem)
