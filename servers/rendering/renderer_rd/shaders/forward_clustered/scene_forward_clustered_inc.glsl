@@ -520,9 +520,17 @@ vec4 normal_roughness_compatibility(vec4 p_normal_roughness) {
 }
 
 // https://google.github.io/filament/Filament.html#toc5.3.4.7
-// Note: We have an inverted Y-axis in the DFG; therefore, the roughness value must be inverted.
+// The runtime DFG has an inverted Y-axis; the optional warped atlas uses ascending roughness.
 vec2 prefiltered_dfg(float lod, float NoV) {
+#ifdef MATHDOT_WARPED_DFG
+	// The offline 128x128 atlas includes both endpoints, with roughness ascending.
+	// Four-root viewing coordinate and square-root roughness resolve the grazing transition.
+	float x = sqrt(sqrt(clamp((NoV - 0.0001) / 0.9999, 0.0, 1.0)));
+	float y = sqrt(clamp(lod, 0.0, 1.0));
+	return textureLod(sampler2D(dfg, SAMPLER_LINEAR_CLAMP), (vec2(x, y) * 127.0 + 0.5) / 128.0, 0.0).rg;
+#else
 	return textureLod(sampler2D(dfg, SAMPLER_LINEAR_CLAMP), vec2(NoV, 1.0 - lod), 0.0).rg;
+#endif
 }
 
 // Compute multiscatter compensation
