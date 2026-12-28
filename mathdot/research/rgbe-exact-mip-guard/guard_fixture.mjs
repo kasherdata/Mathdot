@@ -1,0 +1,34 @@
+
+const f=Math.fround,MAX=65408,U=2**-24,abs=x=>x<0n?-x:x;
+function rne(x){let i=Math.floor(x),d=x-i;return i+(d>.5||(d===.5&&(i%2))?1:0);}
+function pack(m,e){return ((e*2**27+m[2]*2**18+m[1]*2**9+m[0])>>>0);}
+function parts(p){return {e:p>>>27,m:[p&511,(p>>>9)&511,(p>>>18)&511]};}
+function units(p){let {e,m}=parts(p);return m.map(v=>BigInt(v)<<BigInt(e));}
+function decode(p){return units(p).map(v=>Number(v)*U);}
+function encodeLegacy(a){let v=a.map(x=>Math.max(0,Math.min(MAX,f(x)))),mx=Math.max(2**-16,...v),e=Math.min(31,Math.max(0,Math.floor(Math.log2(mx))+16)),scale=2**(e-24);if(e<31&&rne(mx/scale)>=512){e++;scale*=2;}return pack(v.map(x=>Math.min(511,rne(x/scale))),e);}
+function legacyMean(p){let a=p.map(decode);return encodeLegacy([0,1,2].map(k=>f(f(f(f(a[0][k]+a[1][k])+a[2][k])+a[3][k])*.25)));}
+function nearestInt(s,d){let q=s/d,r=s%d;return q+((2n*r>d||(2n*r===d&&(q&1n)))?1n:0n);}
+function quantAt(s,count,e){let d=count<<BigInt(e);return pack(s.map(x=>Number([511n,nearestInt(x,d)].reduce((a,b)=>a<b?a:b))),e);}
+function err(p,s,count){return units(p).map((v,k)=>v*count-s[k]);}
+// Exact global Pareto relative to legacy (choose least squared error among all candidates with all channels nonworse).
+function chooseGlobal(s,count,legacy){let ref=err(legacy,s,count),best=legacy,score=ref.reduce((a,v)=>a+v*v,0n),rawBest=legacy,rawScore=score;for(let e=0;e<=31;e++){let p=quantAt(s,count,e),v=err(p,s,count),q=v.reduce((a,x)=>a+x*x,0n);if(q<rawScore){rawBest=p;rawScore=q;}if(v.every((x,k)=>abs(x)<=abs(ref[k]))&&q<score){best=p;score=q;}}return {best,rawBest};}
+function hierarchy(src,n){let levels=[{n,legacy:src,candidate:src.slice(),raw:src.slice(),sums:src.map(units),count:1n}],N=n;while(N>1){let old=levels.at(-1),m=N/2,count=old.count*4n,l={n:m,legacy:[],candidate:[],raw:[],sums:[],count};for(let y=0;y<m;y++)for(let x=0;x<m;x++){let i=2*y*N+2*x,ids=[i,i+1,i+N,i+N+1],s=[0,1,2].map(k=>ids.reduce((a,j)=>a+old.sums[j][k],0n)),p=legacyMean(ids.map(j=>old.legacy[j])),q=chooseGlobal(s,count,p);l.sums.push(s);l.legacy.push(p);l.candidate.push(q.best);l.raw.push(q.rawBest);}levels.push(l);N=m;}return levels;}
+function errorAt(l,i,key){return err(l[key][i],l.sums[i],l.count).map(x=>Number(x)/Number(l.count)*U);}
+function evaluate(levels){let z={texels:0,better:0,equal:0,worse:0,rawComponentWorse:0,baselineSq:0,candidateSq:0,rawSq:0,baselineMax:0,candidateMax:0};for(let l of levels.slice(1))for(let i=0;i<l.legacy.length;i++){let a=err(l.legacy[i],l.sums[i],l.count),b=err(l.candidate[i],l.sums[i],l.count),r=err(l.raw[i],l.sums[i],l.count),scale=1/(1+Math.max(...l.sums[i].map(v=>Number(v)/Number(l.count)*U)))*U/Number(l.count);z.texels++;let cmp=b.map((v,k)=>abs(v)<abs(a[k])?-1:abs(v)>abs(a[k])?1:0);z.worse+=cmp.includes(1)?1:0;z.better+=!cmp.includes(1)&&cmp.includes(-1)?1:0;z.equal+=cmp.every(v=>v===0)?1:0;z.rawComponentWorse+=r.some((v,k)=>abs(v)>abs(a[k]))?1:0;for(let k=0;k<3;k++){let x=Number(a[k])*scale,y=Number(b[k])*scale,t=Number(r[k])*scale;z.baselineSq+=x*x;z.candidateSq+=y*y;z.rawSq+=t*t;z.baselineMax=Math.max(z.baselineMax,Math.abs(x));z.candidateMax=Math.max(z.candidateMax,Math.abs(y));}}return z;}
+function bilinearNodes(l,u,v,wrap){let x=u*l.n-.5,y=v*l.n-.5,ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,A=i=>wrap?((i%l.n)+l.n)%l.n:Math.max(0,Math.min(l.n-1,i));return [[A(ix)+A(iy)*l.n,(1-fx)*(1-fy)],[A(ix+1)+A(iy)*l.n,fx*(1-fy)],[A(ix)+A(iy+1)*l.n,(1-fx)*fy],[A(ix+1)+A(iy+1)*l.n,fx*fy]];}
+function sampleError(levels,u,v,lod,key,wrap){let lo=Math.floor(lod),hi=Math.min(levels.length-1,lo+1),t=lod-lo,out=[0,0,0];for(let [lev,w]of [[lo,1-t],[hi,t]])for(let [i,p] of bilinearNodes(levels[lev],u,v,wrap)){let e=errorAt(levels[lev],i,key);for(let k=0;k<3;k++)out[k]+=w*p*e[k];}return out;}
+function safeFootprint(levels,foot,key){for(let k=0;k<3;k++){let E=foot.map(([l,i])=>{let L=levels[l],a=err(L.legacy[i],L.sums[i],L.count)[k],b=err(L[key][i],L.sums[i],L.count)[k];return[a,b];});if(E.every(([a])=>a>=0n)||E.every(([a])=>a<=0n)){if(E.some(([a,b])=>abs(b)>abs(a)))return false;continue;}
+ // Mixed baseline sign: all new errors must be a common scale of old errors.
+ let p=E.find(([a])=>a!==0n);if(abs(p[1])>abs(p[0])||E.some(([a,b])=>b*p[0]!==a*p[1]))return false;}return true;}
+function footprints(levels,wrap){let out=[],seen=new Set();for(let l=0;l<levels.length-1;l++){let a=levels[l],b=levels[l+1],knots=[0,1];for(let N of [a.n,b.n])for(let i=0;i<N;i++)knots.push((i+.5)/N);knots.sort((x,y)=>x-y);let mids=[];for(let i=0;i<knots.length-1;i++)if(knots[i+1]>knots[i])mids.push((knots[i]+knots[i+1])*.5);for(let u of mids)for(let v of mids){let f=[];for(let [L,k]of [[a,l],[b,l+1]])for(let [i] of bilinearNodes(L,u,v,wrap))f.push([k,i]);let key=[...new Set(f.map(x=>x.join(':')))].sort().join(',');if(!seen.has(key)){seen.add(key);out.push(key.split(',').map(x=>x.split(':').map(Number)));}}}return out;}
+function certify(levels){for(let l of levels)l.guarded=l.candidate.slice();let fs=[...footprints(levels,false),...footprints(levels,true)],steps=0,rollback=0;for(;;){let changed=false;for(let fp of fs)if(!safeFootprint(levels,fp,'guarded'))for(let [l,i]of fp){let L=levels[l];if(L.guarded[i]!==L.legacy[i]){L.guarded[i]=L.legacy[i];changed=true;rollback++;}}steps++;if(!changed)break;}return {footprints:fs.length,steps,rollback,violations:fs.filter(fp=>!safeFootprint(levels,fp,'guarded')).length};}
+
+console.log(JSON.stringify((()=>{
+function guard(src,n,mode){return mode==='authored-packed-linear-rgb9e5'&&Number.isInteger(n)&&n>=1&&n<=4096&&(n&(n-1))===0&&Array.isArray(src)&&src.length===n*n&&src.every(p=>Number.isInteger(p)&&p>=0&&p<=0xffffffff);}
+let checks=[guard([0,0xffffffff,42,1],2,'authored-packed-linear-rgb9e5'),!guard([0,-1,42,1],2,'authored-packed-linear-rgb9e5'),!guard([0,NaN,42,1],2,'authored-packed-linear-rgb9e5'),!guard([0,Infinity,42,1],2,'authored-packed-linear-rgb9e5'),!guard([0,0x100000000,42,1],2,'authored-packed-linear-rgb9e5'),!guard([0,0.5,42,1],2,'authored-packed-linear-rgb9e5'),!guard([0,0,0,0],2,'raw-float-hdr'),!guard(Array(9).fill(0),3,'authored-packed-linear-rgb9e5'),!guard([0],2,'authored-packed-linear-rgb9e5')];
+let seed=7421;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed;}
+let sumsChecked=0,sumViolations=0;for(let n of [2,4,8,16,32,64]){let src=Array.from({length:n*n},rand),L=hierarchy(src,n);for(let l=1;l<L.length;l++){let m=L[l].n,k=n/m;for(let y=0;y<m;y++)for(let x=0;x<m;x++){let S=[0n,0n,0n];for(let j=0;j<k;j++)for(let i=0;i<k;i++){let u=units(src[(y*k+j)*n+x*k+i]);for(let c=0;c<3;c++)S[c]+=u[c];}sumsChecked++;if(S.some((v,i)=>v!==L[l].sums[y*m+x][i]))sumViolations++;}}}
+let worst=(511n<<31n)*(4096n*4096n),max64=(1n<<64n)-1n;
+let witness={baselineErrors:[-1,1],candidateErrors:[-1,0],weights:[.5,.5],original:0,candidate:-.5};
+return {checks,sumsChecked,sumViolations,largestIntegerSum:String(worst),uint64Max:String(max64),headroom:String(max64-worst),witness};
+})(),null,2));
