@@ -84,6 +84,8 @@ protected:
 public:
 	History &get_or_create_history(int p_idx);
 	UndoRedo *get_history_undo_redo(int p_idx) const;
+	// Native external-editor transaction guard; deliberately not bound to scripts.
+	bool has_pending_action_for_external_edit() const { return is_committing || pending_action.history_id != INVALID_HISTORY || pending_action.timestamp != 0; }
 	int get_history_id_for_object(Object *p_object) const;
 	History &get_history_for_object(Object *p_object);
 	void force_fixed_history();
