@@ -35,6 +35,13 @@
 class JacobianIK3D : public IterateIK3D {
 	GDCLASS(JacobianIK3D, IterateIK3D);
 
+	bool normalize_small_chains = false;
+
 protected:
+	static void _bind_methods();
 	virtual void _solve_iteration(double p_delta, Skeleton3D *p_skeleton, IterateIK3DSetting *p_setting, const Vector3 &p_destination) override;
+
+public:
+	void set_normalize_small_chains(bool p_enabled);
+	bool is_normalizing_small_chains() const;
 };
