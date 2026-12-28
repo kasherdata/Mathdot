@@ -30,6 +30,8 @@
 
 #include "render_forward_clustered.h"
 
+#include "mathdot_warped_dfg_data.h"
+
 #include "core/config/project_settings.h"
 #include "servers/rendering/renderer_rd/environment/fog.h"
 #include "servers/rendering/renderer_rd/framebuffer_cache_rd.h"
@@ -5403,10 +5405,42 @@ void RenderForwardClustered::_update_shader_quality_settings() {
 RenderForwardClustered::RenderForwardClustered() {
 	singleton = this;
 
+	/* Optional warped DFG upload before scene shader selection. */
+	{
+		const uint16_t endian_probe = 1;
+		if (bool(GLOBAL_GET("rendering/reflections/sky_reflections/mathdot_warped_dfg")) && *reinterpret_cast<const uint8_t *>(&endian_probe) == 1) {
+			RD::TextureFormat format;
+			format.format = RD::DATA_FORMAT_R16G16_SFLOAT;
+			format.width = 128;
+			format.height = 128;
+			format.texture_type = RD::TEXTURE_TYPE_2D;
+			format.usage_bits = RD::TEXTURE_USAGE_SAMPLING_BIT | RD::TEXTURE_USAGE_CAN_UPDATE_BIT;
+			RID candidate = RD::get_singleton()->texture_create(format, RD::TextureView());
+			if (candidate.is_valid() && RD::get_singleton()->texture_is_valid(candidate)) {
+				Vector<uint8_t> bytes;
+				if (bytes.resize(sizeof(MATHDOT_WARPED_DFG)) == OK) {
+					memcpy(bytes.ptrw(), MATHDOT_WARPED_DFG, sizeof(MATHDOT_WARPED_DFG));
+					if (RD::get_singleton()->texture_update(candidate, 0, bytes) == OK && RD::get_singleton()->texture_is_valid(candidate)) {
+						dfg_lut.texture = candidate;
+					}
+				}
+				if (!dfg_lut.texture.is_valid() && RD::get_singleton()->texture_is_valid(candidate)) {
+					RD::get_singleton()->free_rid(candidate);
+				}
+			}
+			if (!dfg_lut.texture.is_valid()) {
+				WARN_PRINT("Mathdot: warped DFG upload failed; using runtime DFG generation.");
+			}
+		}
+	}
+
 	/* SCENE SHADER */
 
 	{
 		String defines;
+		if (dfg_lut.texture.is_valid()) {
+			defines += "\n#define MATHDOT_WARPED_DFG\n";
+		}
 		defines += "\n#define MAX_ROUGHNESS_LOD " + itos(get_roughness_layers() - 1) + ".0\n";
 		if (is_using_radiance_octmap_array()) {
 			defines += "\n#define USE_RADIANCE_OCTMAP_ARRAY \n";
@@ -5513,8 +5547,8 @@ RenderForwardClustered::RenderForwardClustered() {
 		RD::get_singleton()->compute_list_end();
 	}
 
-	/* DFG LUT */
-	{
+	/* DFG LUT runtime fallback. */
+	if (!dfg_lut.texture.is_valid()) {
 		Vector<String> modes;
 		modes.push_back(bool(GLOBAL_GET("rendering/reflections/sky_reflections/mathdot_safe_dfg_radial")) ? "\n#define MATHDOT_SAFE_DFG_RADIAL\n" : "\n");
 		dfg_lut.shader.initialize(modes);
@@ -5597,9 +5631,15 @@ RenderForwardClustered::~RenderForwardClustered() {
 	RD::get_singleton()->free_rid(best_fit_normal.texture);
 	best_fit_normal.shader.version_free(best_fit_normal.shader_version);
 
-	RD::get_singleton()->free_rid(dfg_lut.pipeline);
-	RD::get_singleton()->free_rid(dfg_lut.texture);
-	dfg_lut.shader.version_free(dfg_lut.shader_version);
+	if (dfg_lut.pipeline.is_valid()) {
+		RD::get_singleton()->free_rid(dfg_lut.pipeline);
+	}
+	if (dfg_lut.texture.is_valid()) {
+		RD::get_singleton()->free_rid(dfg_lut.texture);
+	}
+	if (dfg_lut.shader_version.is_valid()) {
+		dfg_lut.shader.version_free(dfg_lut.shader_version);
+	}
 
 	if (ltc.lut1_texture.is_valid()) {
 		RS::get_singleton()->free_rid(ltc.lut1_texture);
