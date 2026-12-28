@@ -36,6 +36,7 @@
 #include "mathdot_editor_run_snapshot.h"
 #include "mathdot_editor_position.h"
 #include "mathdot_editor_scene_edit.h"
+#include "mathdot_editor_material_edit.h"
 #endif
 
 #include "mathdot_exact.h"
@@ -64,6 +65,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 		GDREGISTER_CLASS(MathdotEditorRunSnapshot);
 		GDREGISTER_CLASS(MathdotEditorPosition);
 		GDREGISTER_CLASS(MathdotEditorSceneEdit);
+		GDREGISTER_CLASS(MathdotEditorMaterialEdit);
 		return;
 	}
 #endif
