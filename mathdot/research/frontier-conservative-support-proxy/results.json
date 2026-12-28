@@ -1,0 +1,649 @@
+{
+  "scope": "3D single-plane support culling, not exact convex intersection/frustum or GPU timing",
+  "families": {
+    "axis_plate": {
+      "normal": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 6355,
+          "falseCull": 0,
+          "falseKeep": 408,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 6332,
+          "falseCull": 0,
+          "falseKeep": 431,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 2766,
+          "falseCull": 0,
+          "falseKeep": 3997,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 6357,
+          "falseCull": 0,
+          "falseKeep": 406,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 6374,
+          "falseCull": 0,
+          "falseKeep": 389,
+          "tests": 17645
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 6377,
+          "falseCull": 0,
+          "falseKeep": 386,
+          "tests": 23271
+        }
+      },
+      "boundary": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 3523,
+          "falseCull": 0,
+          "falseKeep": 2583,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 3288,
+          "falseCull": 0,
+          "falseKeep": 2818,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 288,
+          "falseCull": 0,
+          "falseKeep": 5818,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 3535,
+          "falseCull": 0,
+          "falseKeep": 2571,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 3640,
+          "falseCull": 0,
+          "falseKeep": 2466,
+          "tests": 20477
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 3654,
+          "falseCull": 0,
+          "falseKeep": 2452,
+          "tests": 28837
+        }
+      },
+      "truth": {
+        "normal": 6763,
+        "boundary": 6106
+      },
+      "selectedProxy": [
+        53,
+        7,
+        0
+      ]
+    },
+    "rotated_plate": {
+      "normal": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 4059,
+          "falseCull": 0,
+          "falseKeep": 2560,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 6158,
+          "falseCull": 0,
+          "falseKeep": 461,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 2805,
+          "falseCull": 0,
+          "falseKeep": 3814,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 6158,
+          "falseCull": 0,
+          "falseKeep": 461,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 6185,
+          "falseCull": 0,
+          "falseKeep": 434,
+          "tests": 19941
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 6188,
+          "falseCull": 0,
+          "falseKeep": 431,
+          "tests": 25756
+        }
+      },
+      "boundary": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 836,
+          "falseCull": 0,
+          "falseKeep": 5234,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 3341,
+          "falseCull": 0,
+          "falseKeep": 2729,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 353,
+          "falseCull": 0,
+          "falseKeep": 5717,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 3341,
+          "falseCull": 0,
+          "falseKeep": 2729,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 3526,
+          "falseCull": 0,
+          "falseKeep": 2544,
+          "tests": 23164
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 3541,
+          "falseCull": 0,
+          "falseKeep": 2529,
+          "tests": 31638
+        }
+      },
+      "truth": {
+        "normal": 6619,
+        "boundary": 6070
+      },
+      "selectedProxy": [
+        0,
+        60,
+        0
+      ]
+    },
+    "needle": {
+      "normal": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 5414,
+          "falseCull": 0,
+          "falseKeep": 2176,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 7450,
+          "falseCull": 0,
+          "falseKeep": 140,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 2742,
+          "falseCull": 0,
+          "falseKeep": 4848,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 7450,
+          "falseCull": 0,
+          "falseKeep": 140,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 7469,
+          "falseCull": 0,
+          "falseKeep": 121,
+          "tests": 18586
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 7469,
+          "falseCull": 0,
+          "falseKeep": 121,
+          "tests": 23117
+        }
+      },
+      "boundary": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 2063,
+          "falseCull": 0,
+          "falseKeep": 3920,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 5243,
+          "falseCull": 0,
+          "falseKeep": 740,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 253,
+          "falseCull": 0,
+          "falseKeep": 5730,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 5243,
+          "falseCull": 0,
+          "falseKeep": 740,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 5354,
+          "falseCull": 0,
+          "falseKeep": 629,
+          "tests": 21937
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 5354,
+          "falseCull": 0,
+          "falseKeep": 629,
+          "tests": 28583
+        }
+      },
+      "truth": {
+        "normal": 7590,
+        "boundary": 5983
+      },
+      "selectedProxy": [
+        0,
+        60,
+        0
+      ]
+    },
+    "wedge": {
+      "normal": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 4341,
+          "falseCull": 0,
+          "falseKeep": 2593,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 5820,
+          "falseCull": 0,
+          "falseKeep": 1114,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 2812,
+          "falseCull": 0,
+          "falseKeep": 4122,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 5820,
+          "falseCull": 0,
+          "falseKeep": 1114,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 6033,
+          "falseCull": 0,
+          "falseKeep": 901,
+          "tests": 19659
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 6035,
+          "falseCull": 0,
+          "falseKeep": 899,
+          "tests": 25626
+        }
+      },
+      "boundary": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 1012,
+          "falseCull": 0,
+          "falseKeep": 5050,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 1843,
+          "falseCull": 0,
+          "falseKeep": 4219,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 244,
+          "falseCull": 0,
+          "falseKeep": 5818,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 1843,
+          "falseCull": 0,
+          "falseKeep": 4219,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 2418,
+          "falseCull": 0,
+          "falseKeep": 3644,
+          "tests": 22988
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 2436,
+          "falseCull": 0,
+          "falseKeep": 3626,
+          "tests": 32570
+        }
+      },
+      "truth": {
+        "normal": 6934,
+        "boundary": 6062
+      },
+      "selectedProxy": [
+        0,
+        60,
+        0
+      ]
+    },
+    "round": {
+      "normal": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 456,
+          "falseCull": 0,
+          "falseKeep": 3409,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 493,
+          "falseCull": 0,
+          "falseKeep": 3372,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 2793,
+          "falseCull": 0,
+          "falseKeep": 1072,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 2793,
+          "falseCull": 0,
+          "falseKeep": 1072,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 813,
+          "falseCull": 0,
+          "falseKeep": 3052,
+          "tests": 23544
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 2814,
+          "falseCull": 0,
+          "falseKeep": 1051,
+          "tests": 34731
+        }
+      },
+      "boundary": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 43,
+          "falseCull": 0,
+          "falseKeep": 5993,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 50,
+          "falseCull": 0,
+          "falseKeep": 5986,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 1218,
+          "falseCull": 0,
+          "falseKeep": 4818,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 1218,
+          "falseCull": 0,
+          "falseKeep": 4818,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 93,
+          "falseCull": 0,
+          "falseKeep": 5943,
+          "tests": 23957
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 1272,
+          "falseCull": 0,
+          "falseKeep": 4764,
+          "tests": 35864
+        }
+      },
+      "truth": {
+        "normal": 3865,
+        "boundary": 6036
+      },
+      "selectedProxy": [
+        0,
+        0,
+        60
+      ]
+    },
+    "cross": {
+      "normal": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 1272,
+          "falseCull": 0,
+          "falseKeep": 3539,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 731,
+          "falseCull": 0,
+          "falseKeep": 4080,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 2790,
+          "falseCull": 0,
+          "falseKeep": 2021,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 2797,
+          "falseCull": 0,
+          "falseKeep": 2014,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 1696,
+          "falseCull": 0,
+          "falseKeep": 3115,
+          "tests": 22728
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 2960,
+          "falseCull": 0,
+          "falseKeep": 1851,
+          "tests": 33032
+        }
+      },
+      "boundary": {
+        "aabb": {
+          "calls": 12000,
+          "culled": 149,
+          "falseCull": 0,
+          "falseKeep": 5841,
+          "tests": 12000
+        },
+        "obb": {
+          "calls": 12000,
+          "culled": 94,
+          "falseCull": 0,
+          "falseKeep": 5896,
+          "tests": 12000
+        },
+        "sphere": {
+          "calls": 12000,
+          "culled": 527,
+          "falseCull": 0,
+          "falseKeep": 5463,
+          "tests": 12000
+        },
+        "selected": {
+          "calls": 12000,
+          "culled": 529,
+          "falseCull": 0,
+          "falseKeep": 5461,
+          "tests": 12000
+        },
+        "aabb_obb": {
+          "calls": 12000,
+          "culled": 242,
+          "falseCull": 0,
+          "falseKeep": 5748,
+          "tests": 23851
+        },
+        "all3": {
+          "calls": 12000,
+          "culled": 700,
+          "falseCull": 0,
+          "falseKeep": 5290,
+          "tests": 35609
+        }
+      },
+      "truth": {
+        "normal": 4811,
+        "boundary": 5990
+      },
+      "selectedProxy": [
+        2,
+        0,
+        58
+      ]
+    }
+  },
+  "queries": 144000,
+  "orthogonality_max": 3.885780586188048e-16,
+  "maximum_oracle_above_proxy": 8.881784197001252e-16,
+  "guardViol": 0,
+  "checksum": {
+    "aabb": 29523,
+    "obb": 40843,
+    "sphere": 19591,
+    "selected": 47084,
+    "aabb_obb": 43843,
+    "all3": 48800
+  },
+  "timings": {
+    "aabb": {
+      "median_ms": 19,
+      "min_ms": 17,
+      "max_ms": 27,
+      "queries_per_sample": 576000
+    },
+    "obb": {
+      "median_ms": 23,
+      "min_ms": 21,
+      "max_ms": 25,
+      "queries_per_sample": 576000
+    },
+    "sphere": {
+      "median_ms": 11,
+      "min_ms": 9,
+      "max_ms": 16,
+      "queries_per_sample": 576000
+    },
+    "selected": {
+      "median_ms": 35,
+      "min_ms": 32,
+      "max_ms": 48,
+      "queries_per_sample": 576000
+    },
+    "aabb_obb": {
+      "median_ms": 38,
+      "min_ms": 34,
+      "max_ms": 45,
+      "queries_per_sample": 576000
+    },
+    "all3": {
+      "median_ms": 35,
+      "min_ms": 34,
+      "max_ms": 79,
+      "queries_per_sample": 576000
+    }
+  }
+}

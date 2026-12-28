@@ -1,0 +1,98 @@
+[
+  {
+    "f": "constant",
+    "selection": 1,
+    "actual": 1,
+    "route": "routed",
+    "peak": 0,
+    "times": {
+      "routed": 2,
+      "selected": 3,
+      "bank": 5
+    }
+  },
+  {
+    "f": "axis_compatible",
+    "selection": 1,
+    "actual": 1,
+    "route": "routed",
+    "peak": 0,
+    "times": {
+      "routed": 2,
+      "selected": 1,
+      "bank": 5
+    }
+  },
+  {
+    "f": "slow",
+    "selection": 0.94921875,
+    "actual": 0.9419487847222222,
+    "route": "routed",
+    "peak": 0.0019545862617063037,
+    "times": {
+      "routed": 4,
+      "selected": 3,
+      "bank": 4
+    }
+  },
+  {
+    "f": "blocks",
+    "selection": 0.8125,
+    "actual": 0.8771701388888888,
+    "route": "routed",
+    "peak": 0.0020093100101163386,
+    "times": {
+      "routed": 2,
+      "selected": 4,
+      "bank": 4
+    }
+  },
+  {
+    "f": "noise",
+    "selection": 0.0078125,
+    "actual": 0.01171875,
+    "route": "bank",
+    "peak": 0,
+    "times": {
+      "routed": 3,
+      "selected": 2,
+      "bank": 2
+    }
+  },
+  {
+    "f": "mix25",
+    "selection": 0.71484375,
+    "actual": 0.7068142361111112,
+    "route": "bank",
+    "peak": 0,
+    "times": {
+      "routed": 3,
+      "selected": 3,
+      "bank": 3
+    }
+  },
+  {
+    "f": "mix50",
+    "selection": 0.45703125,
+    "actual": 0.4736328125,
+    "route": "bank",
+    "peak": 0,
+    "times": {
+      "routed": 3,
+      "selected": 3,
+      "bank": 4
+    }
+  },
+  {
+    "f": "mix75",
+    "selection": 0.203125,
+    "actual": 0.23220486111111116,
+    "route": "bank",
+    "peak": 0,
+    "times": {
+      "routed": 3,
+      "selected": 4,
+      "bank": 3
+    }
+  }
+]
