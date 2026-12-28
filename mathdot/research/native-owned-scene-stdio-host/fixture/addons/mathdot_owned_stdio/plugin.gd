@@ -10,7 +10,7 @@ const MAX_BYTES := 65536
 var host = null
 var session_id := ""
 var sequence := 0
-var ready := false
+var fixture_ready := false
 var deadline_ms := 0
 var directory: DirAccess
 
@@ -19,7 +19,7 @@ func _enter_tree() -> void:
 	call_deferred("_start")
 
 func _fail(label: String) -> void:
-	ready = false
+	fixture_ready = false
 	set_process(false)
 	push_error("OWNED_STDIO_FIXTURE " + label)
 	get_tree().quit(1)
@@ -76,19 +76,19 @@ func _start() -> void:
 	if not _fixed_write("ready.tmp", "ready.json", {"session": session_id, "ready": true}):
 		_fail("ready receipt unavailable")
 		return
-	ready = true
+	fixture_ready = true
 	deadline_ms = Time.get_ticks_msec() + 600000
 	set_process(true)
 
 func _process(_delta: float) -> void:
-	if not ready:
+	if not fixture_ready:
 		return
 	if Time.get_ticks_msec() >= deadline_ms:
 		_fail("fixture lifetime exceeded")
 		return
 	# Fixed launcher lifecycle sentinel; never exposed as an MCP operation.
 	if FileAccess.file_exists(STOP):
-		ready = false
+		fixture_ready = false
 		set_process(false)
 		get_tree().quit(0)
 		return
