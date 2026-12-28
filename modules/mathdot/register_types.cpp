@@ -44,6 +44,7 @@
 #include "mathdot_coverage_mask.h"
 #include "mathdot_triangle_distance.h"
 #include "mathdot_cubic_arc_length.h"
+#include "mathdot_segment_distance.h"
 #include "mathdot_motion.h"
 #include "mathdot_network.h"
 #include "mathdot_planning.h"
@@ -93,6 +94,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_ABSTRACT_CLASS(MathdotCoverageMask);
 	GDREGISTER_CLASS(MathdotTriangleDistance);
 	GDREGISTER_CLASS(MathdotCubicArcLength);
+	GDREGISTER_CLASS(MathdotSegmentDistance);
 	GDREGISTER_CLASS(MathdotSchedule);
 	GDREGISTER_CLASS(MathdotLootTable);
 	GDREGISTER_CLASS(MathdotStateDiff);
