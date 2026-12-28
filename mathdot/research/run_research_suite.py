@@ -17,7 +17,9 @@ MATH = ("frontier-layered-optics", "frontier-integral-textures", "frontier-sg-ca
         "frontier-ridge-normal-moments", "frontier-ridge-moment-packing",
         "frontier-weighted-disk", "frontier-crossed-ridge-modes",
         "frontier-skinny-barycentric", "frontier-alpha-cutout-cdf",
-        "frontier-positive-emitter-profile")
+        "frontier-positive-emitter-profile",
+        "frontier-inverse-quad-probe", "frontier-filtered-value-noise",
+        "frontier-multistencil-navigation")
 
 def check_math(name, data):
     if name == "frontier-layered-optics":
@@ -70,6 +72,13 @@ def check_math(name, data):
     if name == "frontier-positive-emitter-profile":
         r=data["results"]
         return data["n"]*len(r)==1024 and sum(x["l1"]["bound"]<=.025 for x in r)==3 and all(x["stats"][1].get("l1viol",0)==0 for x in r) and sum(x["stats"][4]["sq"] for x in r)<sum(x["stats"][2]["sq"] for x in r)
+    if name == "frontier-inverse-quad-probe":
+        x=data["holdout"]
+        return sum(y["n"] for y in x)==61440 and x[0]["route"]==120 and x[0]["stats"][4]["rms"]<1e-6 and x[6]["route"]==120 and x[6]["stats"][4]["rms"]>.5
+    if name == "frontier-filtered-value-noise":
+        return sum(x["n"] for x in data["groups"])==864 and all(x["scores"][2]["rmse"]<1e-12 and x["scores"][3]["rmse"]<x["scores"][1]["rmse"] for x in data["groups"]) and all(x["nonfinite"]==0 for x in data["tiny"])
+    if name == "frontier-multistencil-navigation":
+        return len(data["rows"])==8 and all(x["rows"]["f8"]["field"]["unreachable"]==0 for x in data["rows"]) and data["rows"][4]["rows"]["f8"]["field"]["rms"]<data["rows"][4]["rows"]["d16"]["field"]["rms"]
     return False
 
 def resolve_program(name):
@@ -171,7 +180,8 @@ def main():
             ("native-animation-fixture","NATIVE_ANIMATION_EDIT_CHECKS=20 FAILED=0",True,[]),
             ("native-terrain-edit-fixture","NATIVE_TERRAIN_CHECKS=26 FAILED=0",True,[]),
             ("native-animation-preview","NATIVE_ANIMATION_PREVIEW_CHECKS=54 FAILED=0",False,["--script","preview.gd"]),
-            ("native-animation-regression","NATIVE_ANIMATION_REGRESSION_CHECKS=18 FAILED=0",False,["--script","regression.gd"])
+            ("native-animation-regression","NATIVE_ANIMATION_REGRESSION_CHECKS=18 FAILED=0",False,["--script","regression.gd"]),
+            ("registered-role-edit","NATIVE_REGISTERED_ROLE_CHECKS=54 FAILED=0",True,[])
         ]:
             project=base/name
             shutil.copytree(ROOT/name/"fixture",project,ignore=shutil.ignore_patterns(".godot","*.uid"))
@@ -181,6 +191,8 @@ def main():
         release=ROOT/"native-release-pack-fixture"
         save("release-pack",run([sys.executable,str(release/"run.py"),engine],release,os.environ,
                                 output/"release-pack.log",lambda o,e:"NATIVE_RELEASE_PACK_CHECKS=23 PASS" in o,a.timeout*3))
+        manifest=ROOT/"native-project-manifest"
+        save("project-manifest",run([sys.executable,str(manifest/"run.py"),engine],manifest,os.environ,output/"project-manifest.log",lambda o,e:"NATIVE_MANIFEST_INVENTORY_CHECKS=20 PASS" in o,a.timeout*3))
         if a.headless_editor:
             save("headless-editor",run([sys.executable,str(ROOT/"headless-editor-tests/run.py"),"--engine",engine],
                                       ROOT,os.environ,output/"headless-editor.log",
