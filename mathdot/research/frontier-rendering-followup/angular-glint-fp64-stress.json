@@ -1,0 +1,57 @@
+{
+  "point": {
+    "fit_fail": 0,
+    "fit_ok": 2000,
+    "nonfinite": 0,
+    "bad_bounds": 0,
+    "worst_error": 0.0010055022351506127,
+    "comparisons": 96000,
+    "most_negative": 0,
+    "max_over": 0,
+    "rmse": 0.00014841356048342014
+  },
+  "narrow": {
+    "fit_fail": 0,
+    "fit_ok": 2000,
+    "nonfinite": 0,
+    "bad_bounds": 0,
+    "worst_error": 0.6847403233098863,
+    "comparisons": 96000,
+    "most_negative": 0,
+    "max_over": 0,
+    "rmse": 0.036195001285655296
+  },
+  "two": {
+    "fit_fail": 0,
+    "fit_ok": 2000,
+    "nonfinite": 0,
+    "bad_bounds": 0,
+    "worst_error": 0.4575468553540153,
+    "comparisons": 96000,
+    "most_negative": 0,
+    "max_over": 0,
+    "rmse": 0.007885260555445273
+  },
+  "four": {
+    "fit_fail": 0,
+    "fit_ok": 2000,
+    "nonfinite": 0,
+    "bad_bounds": 0,
+    "worst_error": 0.4006017348124412,
+    "comparisons": 96000,
+    "most_negative": 0,
+    "max_over": 0,
+    "rmse": 0.022016855543481265
+  },
+  "mixed": {
+    "fit_fail": 0,
+    "fit_ok": 2000,
+    "nonfinite": 0,
+    "bad_bounds": 0,
+    "worst_error": 0.619671549643448,
+    "comparisons": 96000,
+    "most_negative": 0,
+    "max_over": 0,
+    "rmse": 0.07186764711112338
+  }
+}
