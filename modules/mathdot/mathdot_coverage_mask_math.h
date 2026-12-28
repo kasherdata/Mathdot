@@ -78,4 +78,45 @@ static_assert(coverage_half_rne(2051, 12) == 0x3802);
 static_assert(coverage_half_rne(4095, 12) == 0x3c00);
 static_assert(coverage_half_rne(1U << 24, 24) == 0x3c00);
 
+// Preconditions: 0 <= shift <= 24, 0 <= sum <= 255 * 2^shift.
+// Exact average of authored linear UNORM8 scalar values, rounded directly
+// to nearest-even binary16. Both the sum and denominator fit uint32_t.
+// The normal scaled numerator is < 2048 * denominator < 2^43, and
+// the subnormal scaled numerator is < 1024 * denominator < 2^42.
+constexpr uint64_t fractional_round_even(uint64_t p_numerator, uint64_t p_denominator) {
+	const uint64_t quotient = p_numerator / p_denominator;
+	const uint64_t remainder = p_numerator % p_denominator;
+	return quotient + uint64_t(remainder > p_denominator - remainder || (remainder == p_denominator - remainder && (quotient & 1U)));
+}
+
+constexpr uint16_t fractional_coverage_half_rne(uint32_t p_sum, uint32_t p_shift) {
+	const uint64_t denominator = uint64_t(255) << p_shift;
+	if (p_sum == 0) {
+		return 0;
+	}
+	uint64_t scaled = p_sum;
+	int exponent = 0;
+	while (scaled < denominator && exponent > -14) {
+		scaled <<= 1;
+		--exponent;
+	}
+	if (scaled < denominator) {
+		return uint16_t(fractional_round_even(uint64_t(p_sum) << 24, denominator));
+	}
+	uint64_t significand = fractional_round_even(scaled << 10, denominator);
+	if (significand == 2048) {
+		significand = 1024;
+		++exponent;
+	}
+	return uint16_t((exponent + 15) * 1024 + significand - 1024);
+}
+
+static_assert((uint64_t(255) << 24) == 0xff000000ULL);
+static_assert(fractional_coverage_half_rne(0, 24) == 0);
+static_assert(fractional_coverage_half_rne(1, 24) == 0);
+static_assert(fractional_coverage_half_rne(255, 24) == 1);
+static_assert(fractional_coverage_half_rne(255U * 2049U, 12) == 0x3800);
+static_assert(fractional_coverage_half_rne(255U * 2051U, 12) == 0x3802);
+static_assert(fractional_coverage_half_rne(0xff000000U, 24) == 0x3c00);
+
 } // namespace MathdotCoverageMaskMath

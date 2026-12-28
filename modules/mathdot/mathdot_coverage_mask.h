@@ -42,5 +42,6 @@ protected:
 
 public:
 	static Ref<Image> prepare(const PackedByteArray &p_binary_mask, int64_t p_width, int64_t p_height);
+	static Ref<Image> prepare_linear(const PackedByteArray &p_scalar_mask, int64_t p_width, int64_t p_height);
 	static String get_shader_code();
 };
