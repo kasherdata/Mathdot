@@ -163,6 +163,22 @@ def solve(doc, *, min_compactness=.03,max_relative_error=.02,max_iterations=24):
             "weights_normalized":w.tolist(),"normalization_origin":origin.tolist(),"normalization_scale":scale,
             "min_compactness":min_compactness,"float32_validation":"checked within normalized tolerances; exact geometric nonoverlap is double precision halfspace model only"}
 
+def validate_cli_numeric_json(doc):
+    """JSON CLI accepts literal finite numbers; programmatic solve stays unchanged."""
+    require(isinstance(doc,dict),"document must be an object")
+    def numeric(x):
+        if type(x) not in (int,float):return False
+        try:return math.isfinite(x)
+        except OverflowError:return False
+    for name in ("vertices","sites"):
+        rows=doc.get(name)
+        require(isinstance(rows,list) and all(isinstance(row,list) and len(row)==3 and all(numeric(x) for x in row) for row in rows),
+                f"{name}: expected finite JSON number triples (not strings or booleans)")
+    fractions=doc.get("fractions")
+    require(isinstance(fractions,list) and all(numeric(x) for x in fractions),
+            "fractions: expected finite JSON numbers (not strings or booleans)")
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("input",type=Path);ap.add_argument("output",type=Path)
@@ -173,6 +189,7 @@ def main():
         require(not ns.output.exists(),"output already exists")
         require(ns.input.stat().st_size<=1_000_000,"input exceeds 1 MB")
         doc=json.loads(ns.input.read_text())
+        validate_cli_numeric_json(doc)
         out=solve(doc,min_compactness=scalar(ns.min_compactness,"compactness"),max_relative_error=scalar(ns.max_relative_error,"relative error"))
         # Publish only complete validated output, never overwrite existing artifact.
         tmp=None

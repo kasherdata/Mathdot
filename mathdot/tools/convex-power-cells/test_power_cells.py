@@ -65,4 +65,18 @@ with tempfile.TemporaryDirectory() as t:
  old=(p/'out.json').read_bytes()
  assert subprocess.run(cmd+[str(p/'good.json'),str(p/'out.json')],capture_output=True).returncode==2 and (p/'out.json').read_bytes()==old
  results.append(dict(test='cli-no-partial-or-overwrite',status='pass'))
+ # CLI JSON types must not be silently coerced. Programmatic solver input behavior is unchanged.
+ controls=[]
+ for field, row, col, value in (
+    ('vertices',0,0,False),('sites',0,0,'0.25'),('fractions',0,None,'0.25'),
+    ('vertices',0,0,'0'),('sites',0,0,True),('fractions',0,None,True),
+    ('sites',0,0,float('inf')),('vertices',0,0,10**400)):
+   d=copy.deepcopy(doc)
+   if col is None:d[field][row]=value
+   else:d[field][row][col]=value
+   inp=p/'schema_bad.json'; dst=p/'schema_bad_output.json';inp.write_text(json.dumps(d))
+   run=subprocess.run(cmd+[str(inp),str(dst)],capture_output=True)
+   assert run.returncode==2 and not dst.exists(),(field,value,run.stderr)
+   controls.append(field)
+ results.append(dict(test='cli-strict-json-number-types',cases=len(controls),status='pass'))
 print(json.dumps(results,indent=2))
