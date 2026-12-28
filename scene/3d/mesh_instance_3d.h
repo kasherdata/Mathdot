@@ -80,6 +80,9 @@ public:
 
 	void set_mesh(const Ref<Mesh> &p_mesh);
 	Ref<Mesh> get_mesh() const;
+	// Native-only borrowed read access. Caller must hold this instance alive and
+	// use the pointer synchronously on the main thread; no Ref copy or callbacks.
+	const Mesh *get_mesh_ptr() const { return mesh.ptr(); }
 
 	void set_skin(const Ref<Skin> &p_skin);
 	Ref<Skin> get_skin() const;
