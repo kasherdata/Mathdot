@@ -1,0 +1,38 @@
+{
+  "checker": {
+    "n": 1024,
+    "max_error": 0.0004702659207396209,
+    "equal_rne_half": 980,
+    "worse_001": 0,
+    "range_min": 0,
+    "range_max": 1,
+    "mean_error": 0.00001630554937374329
+  },
+  "stripe": {
+    "n": 1024,
+    "max_error": 0.00047961295285881,
+    "equal_rne_half": 751,
+    "worse_001": 0,
+    "range_min": 0,
+    "range_max": 1,
+    "mean_error": 0.00006703749130598162
+  },
+  "speckle": {
+    "n": 1024,
+    "max_error": 0.00048251168678803413,
+    "equal_rne_half": 686,
+    "worse_001": 0,
+    "range_min": 0,
+    "range_max": 1,
+    "mean_error": 0.00004087195718461656
+  },
+  "border": {
+    "n": 1024,
+    "max_error": 0.0004865265764236737,
+    "equal_rne_half": 885,
+    "worse_001": 0,
+    "range_min": 0,
+    "range_max": 1,
+    "mean_error": 0.00002495272654622777
+  }
+}
