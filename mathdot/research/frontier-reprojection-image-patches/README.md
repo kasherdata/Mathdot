@@ -4,4 +4,29 @@ Original benign frame-history reliability experiment extending frontier-multipat
 
 Run `node benchmark.js > results.json`. Six image families, each 180 training and 360 independent heldout patches (1080 /2160), continuous synthetic 2D images at t=0,1,2 with known translational motion and analytically generated image samples. 7×7 patch and eight bounded iterations, finite difference image gradients. Families: rich multi-direction texture, one-dimensional oriented stripes (aperture), ambiguous highly periodic texture, occluding foreground in third frame, brightness changes and low contrast with temporal high-frequency pseudo-noise. Ground truth labels direct displacement within .35 units and target center visible. Visibility is center-only, not a full occlusion mask; genuine good centers can sit in patches straddling a discontinuity. Estimate direct 0→2, reverse 2→0 at predicted point, and path 0→1→2 with second estimate from the transported center. Rank measure is smaller eigenvalue divided by trace of final 2×2 gradient Gram matrix, plus absolute min eigenvalue candidate. All measured errors refer to synthetic direct correspondence, not output image quality. Reject/fallback only, not motion correction.
 
-Training grid selects settings maximizing rejection of wrong matches with ≥95% baseline accepted-good training retention. Independent heldout 637 good/1523 bad. Tuned photometric+forward/back only accepts 511 good and 917 bad. Rank-only extension accepts 487 good, 553 bad; cycle-only 496 good,456 bad; both 499 good,119 bad: ~87.0% fewer wrong than tuned basic, ~2.35% fewer correct accepted. But full-rank repetitive textures remain ambiguous (81 wrong accepted), rank gate rejects every valid sample from pure stripe family, and all 15 valid low-contrast noisy correspondences are rejected by the extra cycle check. Risk depends strongly on actual failure distributions and costs, and no guarantee of truth from agreement. Combined method accepts more occluded/brightness family false matches than tuned basic due to higher selected photometric threshold. Initial clean/noise-free low-contrast test preserved separately in initial.js / initial-results.json (final residual originally evaluated at last preupdate iterate, revised benchmark recomputes at final estimate and adds noise with disjoint seeds). No actual video, optical-flow model, flow field interpolation, native game or GPU timing. More useful next test: actual synthetic rendered frames with known motion, compare native reprojection confidence and fallback image quality at matched work. The additional path requires separate flow estimation; this toy does not justify runtime adoption.
+## What 95% retention means
+
+The reference accepted 253 correct training matches. We require the filter to retain at least 241 **of those same matches**. An equal or higher count can hide lost matches if the new filter also admits different correct ones. The minimum follows from integer arithmetic, `20 * retainedGood >= 19 * baselineGood`. The requirement applies on training data only.
+
+We still minimize false accepts on the original grid, breaking ties in favor of more accepted good matches and then the first grid entry. The training split is generated and tuned before scoring the unchanged held-out split. Both use the original seeds. These are 2,160 previously reported held-out patches, including 637 good and 1,523 wrong matches.
+
+| Method | Train good | Train retained | Train wrong | Held-out good | Held-out retained | Held-out wrong |
+|---|---:|---:|---:|---:|---:|---:|
+| Basic | 253 | 253 | 487 | 520 | 520 | 989 |
+| Tuned basic | 250 | 250 | 451 | 511 | 511 | 917 |
+| Rank | 241 | 241 | 262 | 487 | 487 | 553 |
+| Cycle | 241 | 241 | 225 | 496 | 496 | 456 |
+| Both | 241 | 241 | 215 | 487 | 487 | 447 |
+| Both, count constraint only | 243 | 235 | 55 | 508 | 481 | 127 |
+
+The combined filter accepts 470 fewer wrong matches (51.25%) and 24 fewer good matches (4.70%) than the tuned basic filter. It preserves 487 of 520 formerly accepted good matches on held-out data (93.65%). In the stripe family it rejects all 13 valid matches. It accepts 82 wrong periodic matches and 345 wrong low-contrast noisy matches. It keeps all 15 good low-contrast matches. The per-family results matter for any choice of fallback.
+
+### Why the earlier result differed
+
+The previous floor rounded the minimum down to 240. The former combined setting accepted 240 good training matches, of which 232 overlapped the baseline. It accepted 499 good and 119 wrong held-out matches. That result did not meet the stated training constraint.
+
+For comparison, `bothCount` requires at least 241 good training matches in total and allows substitutions. It loses 18 baseline matches and gains 8 others in training, so it fails the identity requirement. On held-out data it accepts 39 brightness-related false matches versus 20 for tuned basic. Both accept zero occlusion-related false matches. For tuned basic, rank and cycle the two criteria selected the same parameters.
+
+Run `node verify.js` to check the saved study, quota boundaries, a substitution counterexample and sample membership. The historical `initial.js` and `initial-results.json` remain unchanged. They used the earlier residual and noise model and the earlier floor rule. Treat them as exploratory.
+
+These are synthetic correspondence counts. They leave rendered image quality, motion estimation cost and hardware behavior open. A useful follow-up is to measure fallback quality and cost on rendered frames with known motion.
