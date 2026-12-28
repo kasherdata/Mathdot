@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shared"]
+albedo_color = Color(0.25,0.5,0.75,1)
+metallic = 0.25
+roughness = 0.5
+[sub_resource type="BoxMesh" id="BoxMesh_fixture"]
+[node name="MathdotMaterialFixture" type="Node3D"]
+[node name="Target" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_fixture")
+material_override = SubResource("StandardMaterial3D_shared")
+[node name="Control" type="MeshInstance3D" parent="."]
+position = Vector3(2,0,0)
+mesh = SubResource("BoxMesh_fixture")
+material_override = SubResource("StandardMaterial3D_shared")
+[node name="Lamp" type="OmniLight3D" parent="."]
+position = Vector3(0,3,0)
+light_energy = 1.0

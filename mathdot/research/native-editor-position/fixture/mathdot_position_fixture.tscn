@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[node name="MathdotPositionFixture" type="Node"]
+
+[node name="A" type="Node2D" parent="."]
+position = Vector2(1, 2)
+
+[node name="B" type="Node3D" parent="."]
+position = Vector3(3, 4, 5)

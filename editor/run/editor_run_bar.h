@@ -135,6 +135,9 @@ public:
 	ProcessID has_child_process(ProcessID p_pid) const;
 	void stop_child_process(ProcessID p_pid);
 	ProcessID get_current_process() const;
+	int get_tracked_child_count() const { return editor_run.get_child_process_count(); }
+	const List<ProcessID> &get_tracked_child_pids() const { return editor_run.pids; }
+	uint64_t get_tracked_launch_serial(ProcessID p_pid) const { return editor_run.get_observed_launch_serial(p_pid); }
 
 	void set_movie_maker_enabled(bool p_enabled);
 	bool is_movie_maker_enabled() const;

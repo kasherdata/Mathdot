@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1_script"]
+[ext_resource type="Curve" path="res://proof.tres" id="2_curve"]
+
+[node name="ValidationFixture" type="Node"]
+script = ExtResource("1_script")
+curve = ExtResource("2_curve")

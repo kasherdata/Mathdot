@@ -1,0 +1,57 @@
+"use strict";
+const cp=require("node:child_process"),path=require("node:path"),rl=require("node:readline"),assert=require("node:assert/strict");
+const child=cp.spawn(process.execPath,[path.join(__dirname,"host.cjs"),process.argv[2]],{stdio:["pipe","pipe","pipe"]});
+let id=0,count=0,stderr="";const pending=new Map();const lines=rl.createInterface({input:child.stdout});
+child.stderr.on("data",x=>stderr+=x);
+lines.on("line",l=>{const q=JSON.parse(l);const p=pending.get(q.id);if(p){pending.delete(q.id);p(q);}});
+const ended=new Promise(resolve=>child.on("close",resolve));
+const notify=(method,params)=>child.stdin.write(JSON.stringify({jsonrpc:"2.0",method,params})+"\n");
+const request=(method,params)=>new Promise(resolve=>{const i=++id;pending.set(i,resolve);child.stdin.write(JSON.stringify({jsonrpc:"2.0",id:i,method,params})+"\n");});
+const call=(name,args)=>request("tools/call",{name,arguments:args});
+const data=r=>JSON.parse(r.result.content[0].text);
+function check(b,l){assert.ok(b,l);count++;}
+const timeout=setTimeout(()=>{child.kill();process.exitCode=1;console.error("timeout");},90000);
+(async()=>{
+ try{
+  const init=await request("initialize",{protocolVersion:"2025-11-25",capabilities:{},clientInfo:{name:"fixture-test",version:"1"}});
+  check(init.result.protocolVersion==="2025-11-25","MCP initialization");
+  notify("notifications/initialized",{});
+  const t=await request("tools/list",{});
+  check(t.result.tools.length===3,"exact tool allowlist");
+  const [aR,bR]=await Promise.all([call("read_fixture_material",{}),call("read_fixture_material",{})]);
+  const a=data(aR),b=data(bR);
+  check(a.ok&&b.ok&&a.token===b.token,"two cached snapshots same native revision");
+  check(a.alias&&a.control_original&&a.roughness===.5&&a.metallic===.25&&a.energy===1,"native initial alias and fields");
+  check(a.fixture_bytes_unchanged,"initial fixture bytes unchanged");
+  const bad=await call("apply_fixture_material",{token:a.token,color:[1,0,0,1],roughness:1,metallic:1,energy:17});
+  check(bad.error.code===-32602,"host range refusal");
+  const generic=await call("apply_fixture_material",{token:a.token,color:[1,0,0,1],roughness:1,metallic:1,energy:1,path:"other.tscn"});
+  check(generic.error.code===-32602,"arbitrary path refused");
+  const bogus=await call("run_script",{});
+  check(bogus.error.code===-32601,"unlisted tool refused");
+  const first={token:a.token,color:[.75,.25,.5,1],roughness:.125,metallic:.75,energy:2};
+  const second={token:b.token,color:[.5,.25,.75,1],roughness:.25,metallic:.5,energy:3};
+  const [r1,r2]=await Promise.all([call("apply_fixture_material",first),call("apply_fixture_material",second)]);
+  const x=data(r1),y=data(r2);
+  check(x.ok&&x.committed&&!x.saved,"actual native material commit");
+  check(!x.snapshot.alias&&x.snapshot.control_original&&x.snapshot.target_unsaved,"native copy on write");
+  check(JSON.stringify(x.snapshot.color)===JSON.stringify(first.color)&&x.snapshot.roughness===first.roughness&&x.snapshot.metallic===first.metallic&&x.snapshot.energy===first.energy,"exact four field change");
+  check(JSON.stringify(x.snapshot.control_color)===JSON.stringify(a.control_color)&&x.snapshot.control_roughness===a.control_roughness&&x.snapshot.control_metallic===a.control_metallic,"control unchanged");
+  check(x.snapshot.history_count===a.history_count+1&&x.snapshot.history_version===a.history_version+1,"single native undo action");
+  check(!y.ok&&!y.committed&&r2.result.isError,"stale native proposal refused");
+  check(y.snapshot.token===x.snapshot.token&&y.snapshot.history_count===x.snapshot.history_count&&y.snapshot.energy===first.energy,"stale proposal no state change");
+  const staleUndo=await call("undo_fixture_material",{token:a.token});
+  check(!data(staleUndo).ok,"stale undo refusal");
+  const repeat=await call("apply_fixture_material",{...second,token:x.snapshot.token});
+  check(!data(repeat).ok&&data(repeat).reason==="one_transaction_limit","single transaction quota");
+  const undo=await call("undo_fixture_material",{token:x.snapshot.token});
+  const u=data(undo);
+  check(u.ok&&u.snapshot.alias&&u.snapshot.control_original&&u.snapshot.energy===a.energy,"stock undo restores alias and energy");
+  check(JSON.stringify(u.snapshot.color)===JSON.stringify(a.color)&&u.snapshot.roughness===a.roughness&&u.snapshot.metallic===a.metallic,"stock undo restores material fields");
+  check(u.snapshot.fixture_bytes_unchanged,"unsaved scene bytes unchanged");
+  child.stdin.end();
+  const rc=await ended;
+  check(rc===0&&stderr.includes("MATERIAL_MCP_NATIVE_CLOSE_OK"),"clean native shutdown and source/copy bytes unchanged");
+  console.log("MATERIAL_MCP_NATIVE_CHECKS="+count+" PASS");
+ }catch(e){console.error(e,stderr);child.stdin.end();child.kill();process.exitCode=1;}finally{clearTimeout(timeout);}
+})();

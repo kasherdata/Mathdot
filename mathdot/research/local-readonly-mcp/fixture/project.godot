@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="Mathdot Local MCP Transport Fixture"
+[editor_plugins]
+enabled=PackedStringArray("res://addons/mathdot_readonly_mcp/plugin.cfg", "res://addons/mathdot_mcp_fixture/plugin.cfg")
+[mathdot]
+agent_bridge/publish_read_only_snapshot=true
+[rendering]
+renderer/rendering_method="gl_compatibility"
