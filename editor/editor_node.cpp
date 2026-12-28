@@ -2329,7 +2329,8 @@ void EditorNode::_find_node_types(Node *p_node, int &count_2d, int &count_3d) {
 void EditorNode::_save_scene_with_preview(String p_file, int p_idx) {
 	save_scene_progress = memnew(EditorProgress("save", TTR("Saving Scene"), 4));
 
-	if (editor_data.get_edited_scene_root() != nullptr) {
+	// The command-line editor has no rendered viewport to read back.
+	if (!cmdline_mode && editor_data.get_edited_scene_root() != nullptr) {
 		save_scene_progress->step(TTR("Analyzing"), 0);
 
 		int c2d = 0;

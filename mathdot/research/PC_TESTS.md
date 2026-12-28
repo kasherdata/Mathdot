@@ -29,3 +29,7 @@ Agent playtesting candidate [review/native-agent-playtest](https://github.com/ka
 Concurrency: [native model import/read/play fixture](https://github.com/kasherdata/Mathdot/tree/review/native-import-concurrency) requires its matching review engine. The [standalone resource scheduling model](agent-scheduler-model/README.md) comes with a normal Mathdot 4.8 pull and runs using Node.js; it is model-only.
 
 Persistent game interaction: [live fixture sessions](https://github.com/kasherdata/Mathdot/tree/review/native-live-playtest) add native per-action play/observe/capture/stop, 10 native checks and 21 two-client MCP checks; dummy capture refuses images. [Editor job queue](https://github.com/kasherdata/Mathdot/tree/review/native-editor-job-queue) adds 26 native and 15 MCP checks of actual import-gated typed writes. Both require matching review engine; not production general-purpose MCP. Real GPU/Windows/client integrations remain pending.
+
+## Stable headless editor regressions
+
+Run `python mathdot/research/headless-editor-tests/run.py --engine /path/to/Mathdot` against the built engine. It launches two disposable headless editor fixtures in fresh profiles: preview callback/resource release and explicit scene save without dummy texture readback. Linux clean-build gate: 515/515 callbacks, no retained resources, 4/4 native save checks; selected native 89/89 and existing standalone PC labs 8/8. No actual GPU or graphical editor validation.

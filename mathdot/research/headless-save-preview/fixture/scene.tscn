@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[node name="HeadlessSaveFixture" type="Node"]
+
+[node name="Marker" type="Node3D" parent="."]
+position = Vector3(1, 2, 3)
