@@ -3378,6 +3378,9 @@
 		<member name="rendering/reflections/sky_reflections/roughness_layers" type="int" setter="" getter="" default="8">
 			Limits the number of layers to use in radiance maps when using importance sampling. A lower number will be slightly faster and take up less VRAM.
 		</member>
+		<member name="rendering/reflections/sky_reflections/mathdot_prebaked_dfg" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], Forward+ uploads a precomputed, correctly centered DFG table using the same Schlick-Smith model and higher-accuracy quadrature. This replaces startup DFG integration if upload succeeds, and falls back to runtime integration (including the radial guard option) otherwise. Requires a restart. Existing materials may look different.
+		</member>
 		<member name="rendering/reflections/sky_reflections/mathdot_safe_dfg_radial" type="bool" setter="" getter="" default="false">
 			If [code]true[/code], Forward+ prevents a negative rounded square-root argument while integrating the DFG reflectance lookup table. This preserves the existing roughness coordinates and avoids losing valid samples on very smooth surfaces. Requires a restart.
 		</member>

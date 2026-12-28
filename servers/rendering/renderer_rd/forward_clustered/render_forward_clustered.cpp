@@ -30,6 +30,8 @@
 
 #include "render_forward_clustered.h"
 
+#include "mathdot_prebaked_dfg_data.h"
+
 #include "core/config/project_settings.h"
 #include "servers/rendering/renderer_rd/environment/fog.h"
 #include "servers/rendering/renderer_rd/framebuffer_cache_rd.h"
@@ -5515,6 +5517,33 @@ RenderForwardClustered::RenderForwardClustered() {
 
 	/* DFG LUT */
 	{
+		const uint16_t endian_probe = 1;
+		if (bool(GLOBAL_GET("rendering/reflections/sky_reflections/mathdot_prebaked_dfg")) && *reinterpret_cast<const uint8_t *>(&endian_probe) == 1) {
+			RD::TextureFormat format;
+			format.format = RD::DATA_FORMAT_R16G16_SFLOAT;
+			format.width = 128;
+			format.height = 128;
+			format.texture_type = RD::TEXTURE_TYPE_2D;
+			format.usage_bits = RD::TEXTURE_USAGE_SAMPLING_BIT | RD::TEXTURE_USAGE_CAN_UPDATE_BIT;
+			RID candidate = RD::get_singleton()->texture_create(format, RD::TextureView());
+			if (candidate.is_valid()) {
+				Vector<uint8_t> bytes;
+				if (bytes.resize(sizeof(MATHDOT_PREBAKED_DFG)) == OK) {
+					memcpy(bytes.ptrw(), MATHDOT_PREBAKED_DFG, sizeof(MATHDOT_PREBAKED_DFG));
+					if (RD::get_singleton()->texture_update(candidate, 0, bytes) == OK) {
+						dfg_lut.texture = candidate;
+					}
+				}
+				if (!dfg_lut.texture.is_valid()) {
+					RD::get_singleton()->free_rid(candidate);
+				}
+			}
+			if (!dfg_lut.texture.is_valid()) {
+				WARN_PRINT("Mathdot: prebaked DFG upload failed; using runtime DFG generation.");
+			}
+		}
+	}
+	if (!dfg_lut.texture.is_valid()) {
 		Vector<String> modes;
 		modes.push_back(bool(GLOBAL_GET("rendering/reflections/sky_reflections/mathdot_safe_dfg_radial")) ? "\n#define MATHDOT_SAFE_DFG_RADIAL\n" : "\n");
 		dfg_lut.shader.initialize(modes);
@@ -5597,9 +5626,15 @@ RenderForwardClustered::~RenderForwardClustered() {
 	RD::get_singleton()->free_rid(best_fit_normal.texture);
 	best_fit_normal.shader.version_free(best_fit_normal.shader_version);
 
-	RD::get_singleton()->free_rid(dfg_lut.pipeline);
-	RD::get_singleton()->free_rid(dfg_lut.texture);
-	dfg_lut.shader.version_free(dfg_lut.shader_version);
+	if (dfg_lut.pipeline.is_valid()) {
+		RD::get_singleton()->free_rid(dfg_lut.pipeline);
+	}
+	if (dfg_lut.texture.is_valid()) {
+		RD::get_singleton()->free_rid(dfg_lut.texture);
+	}
+	if (dfg_lut.shader_version.is_valid()) {
+		dfg_lut.shader.version_free(dfg_lut.shader_version);
+	}
 
 	if (ltc.lut1_texture.is_valid()) {
 		RS::get_singleton()->free_rid(ltc.lut1_texture);
