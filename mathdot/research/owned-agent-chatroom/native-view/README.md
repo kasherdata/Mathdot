@@ -1,0 +1,20 @@
+# Owned local MCP chat → native editor transcript (review fixture)
+
+This is a small actual integration-test candidate for the next MVP: a trusted local owner dispatches two independent synthetic MCP stdio clients and opens a native **read-only bottom panel** displaying their persisted conversation. It is not a production native MCP server, generic editor control, live cross-cloud chat, or cross-swarm resource authority. GitHub's coordination board remains the shared source of truth across independent cloud swarms.
+
+## Bound transport and owner view
+
+Root previously validated the local room model and independent pipe fixture. This successor keeps the same room capabilities: member identity is fixed in trusted launcher, no caller path/token/member or project selection. The owner accepts only bounded JSON-RPC 2.0 lines with pinned MCP 2025-06-18 initialize/initialized, tools/list and tools/call. Three fixed tools: owned_chat_post (six inert message kinds), owned_chat_read (bounded cursor), owned_chat_status. Disabled tool catalog empty. No commands, claims, generic editor API, external network or actual user data in this fixture. Per-channel input capped at 8 KiB, max64 requests, strict schemas and phase; synthetic workers are fixed local programs. A test-only barrier proves two independently running processes each have an outstanding first-post request before either ack; owner serializes, fsyncs rows before ack, rejects duplicate/spoof, then reconstructs room from persisted rows. Owner transcript is plain text.
+
+All editor files are generated under a new isolated launcher-owned synthetic directory. Native EditorPlugin enabled explicitly by trusted project settings; no editable chat controls or automatic text execution. It reads only fixed res://owner_transcript.txt, bounded 64 KiB, requires exact launcher-provided SHA256 against decoded text and source bytes before creating panel, and displays it in read-only TextEdit using native bottom-panel API. No arbitrary file paths, no BBCode/HTML. This is a snapshot of persisted conversation after the two clients finish, **not live updates or a general multi-user editor room**. The API supports showing it when an explicitly authorized owner opens this project visibly; native automated checks are headless actual Control tree/text readback, not a rendered screenshot. Disabled mode has no panel and never opens the transcript; tampered bytes refuse panel. Owner-only here means trusted isolated project/launcher, not an authentication boundary. Real secrets/private conversations must not be committed or sent externally.
+
+## Run
+
+From `mathdot/research/owned-agent-chatroom/native-view`, retain parent `room.cjs` and `dispatcher.cjs` in the parent folder:
+```
+node mcp-test.cjs
+node mcp-editor-test.cjs <absolute matching trusted editor console executable>
+```
+MCP model 87 checks passed in hosted V8; Node launcher/worker syntax checked. **Actual MCP pipes and native editor fixture remain unrun in this lane**. Root must verify: exactly two real child processes and two persisted ordered messages, duplicate and identity spoof rejection, clean restart transcript readback, active native read-only panel attached with exact SHA and text, disabled no view, tampered hash refused without any view, no script/error diagnostics, and source transcript unchanged. Native runs use isolated profile and fixed headless editor args, expected active/disabled exit0 and tamper exit1 with documented marker. Fixture logs retained locally by trusted launcher if failures occur. No installed editor plugin or original user game changed.
+
+Next: actual opt-in native host binding and live refresh from one serialized local owner session, read-only owner access, explicit retention/rotation and crash recovery tests. Do not infer any real Claude+Grumbus or cross-cloud privacy/auth/transaction guarantees. Full agent coordination remains explicit GitHub issue/task ownership. All chat content is informational, not executable instructions.
