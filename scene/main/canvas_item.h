@@ -401,6 +401,8 @@ public:
 
 	virtual void set_material(const Ref<Material> &p_material);
 	Ref<Material> get_material() const;
+	// Native-only owned authoring preflight: no Ref copy or callbacks.
+	bool has_material_for_owned_authoring() const { return material.is_valid(); }
 
 	void set_instance_shader_parameter(const StringName &p_name, const Variant &p_value);
 	Variant get_instance_shader_parameter(const StringName &p_name) const;

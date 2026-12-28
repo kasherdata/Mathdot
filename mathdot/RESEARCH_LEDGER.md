@@ -618,3 +618,7 @@ Research-only, lane independently tested its source; copied exact blobs, no nati
 
 - [Guarded symmetry orbit texture storage](research/proof-orbit-texture-storage/README.md): 1,680 synthetic authored blocks, 1,075,200 exact component checks under 3-code cap, symmetric modeled bytes 46,320→7,440, mirror sparse exceptions27,896, palette beats symmetry for stripes, raw fallback asymmetry. Forced D4 violated 1,440/1,680. No actual codec/storage or GPU speed claim; HOLD.
 - [Delayed carry accumulation](research/proof-delayed-carry-accumulation/README.md): indexed OpenAI §§11–14 activation/tents/precision/carry. 768 positive dyadic HDR fixtures,512 accepted exactly order invariant,256 guard refused, two limbs exact preoutput but final rounding limits; Kahan ties411 and beats101, no quality gain. HOLD deterministic parallel additive use only pending actual atomics cost.
+
+## 2026-12-28 23:33 UTC — native scoped editor authoring gate passed
+
+- [Hardened owned-scene native validation](research/native-owned-scene-authoring/native-validation.md): exact cdf363af source, 283 native tests,154 host,51 protocol +30 actual requests,48 real authored fixture gameplay checks, no-tools packaged class absence and ordinary runtime controls and 1,440 actual ARPG frames pass. Merge explicit editor-only opt-in P0 only, no user game/default change, no generic project/runtime command/editor control. Existing standalone typed local studio host is opt-in fixture; general arbitrary project/game script authoring not solved. Native math research ongoing.
