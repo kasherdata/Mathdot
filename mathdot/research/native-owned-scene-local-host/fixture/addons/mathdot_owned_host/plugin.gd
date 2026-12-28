@@ -37,6 +37,34 @@ func good(result: Dictionary, phase: String, revision: int) -> bool:
 func denied(d: Dictionary, reason: String) -> bool:
 	return not d.get("ok", false) and d.get("reason", "") == reason and not d.has("token")
 
+# JSON numbers do not carry Godot's Variant INT/FLOAT distinction. Require
+# exact field set/order and exact numeric values; no numeric tolerance.
+func _same_entries(expected: Array, actual: Variant) -> bool:
+	if typeof(actual) != TYPE_ARRAY or actual.size() != expected.size():
+		return false
+	for i in expected.size():
+		var a: Dictionary = expected[i]
+		var b = actual[i]
+		if typeof(b) != TYPE_DICTIONARY or a.size() != b.size():
+			return false
+		for k in a:
+			if not b.has(k):
+				return false
+			if k in ["position", "size", "color"]:
+				if typeof(b[k]) != TYPE_ARRAY or a[k].size() != b[k].size():
+					return false
+				for j in a[k].size():
+					var value: Variant = b[k][j]
+					if typeof(value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value)) or float(value) != float(a[k][j]):
+						return false
+			elif k == "parent":
+				var value: Variant = b[k]
+				if typeof(value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(value)) or float(value) != float(a[k]):
+					return false
+			elif typeof(b[k]) != TYPE_STRING or b[k] != a[k]:
+				return false
+	return true
+
 func _test() -> void:
 	var mode: String = ProjectSettings.get_setting("mathdot/owned_authoring/test_mode")
 	owner_id = ProjectSettings.get_setting("mathdot/owned_authoring/host_owner_id")
@@ -162,7 +190,7 @@ func _test() -> void:
 	if not expect(good(applied, "applied", 2) and applied.get("native_revision") == 2, "one native compound accepted"):
 		finish(mode)
 		return
-	expect(applied.get("entries") == entries, "exact JSON-safe full typed descriptor readback")
+	expect(_same_entries(entries, applied.get("entries")), "exact JSON-safe full typed descriptor readback")
 	expect(root.get_child_count() == 1 and hist.get_history_count() == count + 1 and hist.get_version() == version + 1, "exactly one editor undo action")
 	var label := root.get_node_or_null("Prototype/Menu/Title") as Label
 	expect(label != null and label.text == "Coin Corridor" and label.owner == root, "native node readback")
@@ -171,7 +199,7 @@ func _test() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var live: Dictionary = host.dispatch(request("capture", 2))
-	expect(good(live, "applied", 2) and live.get("entries") == entries and live.get("live_verified"), "post-layout native capture")
+	expect(good(live, "applied", 2) and _same_entries(entries, live.get("entries")) and live.get("live_verified"), "post-layout native capture")
 	if mode == "undo":
 		var undone: Dictionary = host.dispatch(request("undo", 2))
 		expect(good(undone, "undone", 3) and root.get_child_count() == 0, "native undo blank")
