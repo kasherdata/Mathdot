@@ -34,6 +34,7 @@
 #include "extensions/gltf_spec_gloss.h"
 #include "gltf_state.h"
 #include "gltf_template_convert.h"
+#include "mathdot_skin_weight_quantization.h"
 #include "skin_tool.h"
 
 #include "core/config/engine.h"
@@ -76,6 +77,122 @@
 
 #include <cstdio>
 #include <cstdlib>
+
+// Explicit opt-in only. A whole surface either passes both source validation
+// and final array repair, or keeps the ordinary importer result unchanged.
+static bool _mathdot_skin_source_format(const Ref<GLTFState> &p_state, const Dictionary &p_attributes, int p_count, uint32_t &r_denominator) {
+	if (p_count != 4 && p_count != 8) {
+		return false;
+	}
+	const Array keys = p_attributes.keys();
+	for (int i = 0; i < keys.size(); ++i) {
+		const String key = keys[i];
+		if ((key.begins_with("WEIGHTS_") || key.begins_with("JOINTS_")) &&
+				key != "WEIGHTS_0" && key != "JOINTS_0" &&
+				(p_count != 8 || (key != "WEIGHTS_1" && key != "JOINTS_1"))) {
+			return false; // Unsupported group or malformed pairing.
+		}
+	}
+	const Vector<Ref<GLTFAccessor>> &accessors = p_state->get_accessors();
+	int type = -1;
+	int64_t accessor_count = -1;
+	for (int group = 0; group < p_count / 4; ++group) {
+		const String weight_key = group == 0 ? "WEIGHTS_0" : "WEIGHTS_1";
+		const String joint_key = group == 0 ? "JOINTS_0" : "JOINTS_1";
+		if (!p_attributes.has(weight_key) || !p_attributes.has(joint_key)) {
+			return false;
+		}
+		const int64_t wi = p_attributes[weight_key];
+		const int64_t ji = p_attributes[joint_key];
+		if (wi < 0 || ji < 0 || wi >= accessors.size() || ji >= accessors.size()) {
+			return false;
+		}
+		const Ref<GLTFAccessor> weight = accessors[wi];
+		const Ref<GLTFAccessor> joint = accessors[ji];
+		if (weight.is_null() || joint.is_null() || weight->get_accessor_type() != GLTFAccessor::TYPE_VEC4 ||
+				joint->get_accessor_type() != GLTFAccessor::TYPE_VEC4 || joint->get_normalized() ||
+				(joint->get_component_type() != GLTFAccessor::COMPONENT_TYPE_UNSIGNED_BYTE && joint->get_component_type() != GLTFAccessor::COMPONENT_TYPE_UNSIGNED_SHORT) ||
+				weight->get_count() != joint->get_count() || (group > 0 && weight->get_count() != accessor_count)) {
+			return false;
+		}
+		accessor_count = weight->get_count();
+		const int component = weight->get_component_type();
+		if (group > 0 && component != type) {
+			return false;
+		}
+		type = component;
+		if (component == GLTFAccessor::COMPONENT_TYPE_SINGLE_FLOAT) {
+			if (weight->get_normalized()) {
+				return false;
+			}
+			r_denominator = 0;
+		} else if (component == GLTFAccessor::COMPONENT_TYPE_UNSIGNED_BYTE || component == GLTFAccessor::COMPONENT_TYPE_UNSIGNED_SHORT) {
+			if (!weight->get_normalized()) {
+				return false;
+			}
+			r_denominator = component == GLTFAccessor::COMPONENT_TYPE_UNSIGNED_BYTE ? 255 : 65535;
+		} else {
+			return false;
+		}
+	}
+	return true;
+}
+
+static bool _mathdot_skin_validate_source(const Ref<GLTFState> &p_state, const Dictionary &p_attributes, const Vector<float> &p_original, const Vector<float> &p_normalized, const Vector<int> &p_joints, int p_count) {
+	using namespace MathdotGLTFSkinQuantization;
+	uint32_t denominator = 0;
+	if (!_mathdot_skin_source_format(p_state, p_attributes, p_count, denominator) ||
+			p_original.is_empty() || p_original.size() != p_normalized.size() || p_original.size() != p_joints.size() || p_original.size() % p_count != 0) {
+		return false;
+	}
+	const float *original = p_original.ptr();
+	const float *normalized = p_normalized.ptr();
+	const int *joints = p_joints.ptr();
+	for (int64_t i = 0; i < p_original.size(); i += p_count) {
+		uint16_t raw_codes[8], codes[8];
+		// Validate the represented source (before the ordinary importer
+		// normalization) as well as its normalized result; malformed data
+		// must never silently become eligible merely by renormalizing it.
+		if (!exact_grid_codes(original + i, joints + i, p_count, raw_codes) ||
+				!exact_grid_codes(normalized + i, joints + i, p_count, codes)) {
+			return false;
+		}
+		if (denominator) {
+			uint16_t source_codes[8];
+			if (!original_integer_codes(original + i, p_count, denominator, source_codes)) {
+				return false;
+			}
+			for (int j = 0; j < p_count; ++j) {
+				if (codes[j] != source_codes[j]) {
+					return false; // Do not alter a verified integer source.
+				}
+			}
+		}
+	}
+	return true;
+}
+
+static bool _mathdot_skin_repair_final_arrays(Array &r_arrays, int p_count) {
+	using namespace MathdotGLTFSkinQuantization;
+	Vector<float> weights = r_arrays[Mesh::ARRAY_WEIGHTS];
+	const Vector<int> joints = r_arrays[Mesh::ARRAY_BONES];
+	const PackedVector3Array vertices = r_arrays[Mesh::ARRAY_VERTEX];
+	if (weights.is_empty() || weights.size() != joints.size() || weights.size() != vertices.size() * int64_t(p_count)) {
+		return false;
+	}
+	const float *src = weights.ptr();
+	const int *bone = joints.ptr();
+	Vector<float> repaired = weights;
+	float *dst = repaired.ptrw();
+	for (int64_t i = 0; i < weights.size(); i += p_count) {
+		uint16_t codes[8];
+		if (!exact_grid_codes(src + i, bone + i, p_count, codes) || !encode_for_direct_pack(codes, p_count, dst + i)) {
+			return false; // Transactional: no partial surface edit.
+		}
+	}
+	r_arrays[Mesh::ARRAY_WEIGHTS] = repaired;
+	return true;
+}
 
 static void _attach_extras_to_meta(const Dictionary &p_extras, Ref<Resource> p_node) {
 	if (!p_extras.is_empty()) {
@@ -1664,9 +1781,15 @@ Error GLTFDocument::_parse_meshes(Ref<GLTFState> p_state) {
 			// glTF stores weights as a VEC4 array or multiple VEC4 arrays, but Godot's
 			// ArrayMesh uses a flat array of either 4 or 8 floats per vertex.
 			// Therefore, decode up to two glTF VEC4 arrays as float arrays.
+			bool mathdot_skin_eligible = false;
+			int mathdot_skin_count = 0;
 			if (a.has("WEIGHTS_0") && !a.has("WEIGHTS_1")) {
 				Vector<float> weights = _decode_accessor_as_float32s(p_state, a["WEIGHTS_0"], indices_vec4_mapping);
 				ERR_FAIL_COND_V(weights.size() != 4 * vertex_num, ERR_INVALID_DATA);
+				Vector<float> mathdot_source_weights;
+				if (_mathdot_exact_skin_weight_packing) {
+					mathdot_source_weights = weights;
+				}
 				{ // glTF does not seem to normalize the weights for some reason.
 					int wc = weights.size();
 					float *w = weights.ptrw();
@@ -1684,6 +1807,11 @@ Error GLTFDocument::_parse_meshes(Ref<GLTFState> p_state) {
 							w[k + 3] /= total;
 						}
 					}
+				}
+				if (_mathdot_exact_skin_weight_packing) {
+					mathdot_skin_count = 4;
+					const Vector<int> joints = array[Mesh::ARRAY_BONES];
+					mathdot_skin_eligible = _mathdot_skin_validate_source(p_state, a, mathdot_source_weights, weights, joints, mathdot_skin_count);
 				}
 				array[Mesh::ARRAY_WEIGHTS] = weights;
 			} else if (a.has("WEIGHTS_0") && a.has("WEIGHTS_1")) {
@@ -1703,6 +1831,10 @@ Error GLTFDocument::_parse_meshes(Ref<GLTFState> p_state) {
 					weights.write[vertex_i * weight_8_count + 5] = weights_1[vertex_i * JOINT_GROUP_SIZE + 1];
 					weights.write[vertex_i * weight_8_count + 6] = weights_1[vertex_i * JOINT_GROUP_SIZE + 2];
 					weights.write[vertex_i * weight_8_count + 7] = weights_1[vertex_i * JOINT_GROUP_SIZE + 3];
+				}
+				Vector<float> mathdot_source_weights;
+				if (_mathdot_exact_skin_weight_packing) {
+					mathdot_source_weights = weights;
 				}
 				{ // glTF does not seem to normalize the weights for some reason.
 					int wc = weights.size();
@@ -1729,6 +1861,11 @@ Error GLTFDocument::_parse_meshes(Ref<GLTFState> p_state) {
 							w[k + 7] /= total;
 						}
 					}
+				}
+				if (_mathdot_exact_skin_weight_packing) {
+					mathdot_skin_count = 8;
+					const Vector<int> joints = array[Mesh::ARRAY_BONES];
+					mathdot_skin_eligible = _mathdot_skin_validate_source(p_state, a, mathdot_source_weights, weights, joints, mathdot_skin_count);
 				}
 				array[Mesh::ARRAY_WEIGHTS] = weights;
 				flags |= Mesh::ARRAY_FLAG_USE_8_BONE_WEIGHTS;
@@ -1952,6 +2089,11 @@ Error GLTFDocument::_parse_meshes(Ref<GLTFState> p_state) {
 					}
 
 					morphs.push_back(array_copy);
+				}
+			}
+			if (_mathdot_exact_skin_weight_packing && (a.has("WEIGHTS_0") || a.has("WEIGHTS_1"))) {
+				if (!mathdot_skin_eligible || !_mathdot_skin_repair_final_arrays(array, mathdot_skin_count)) {
+					WARN_PRINT(vformat("glTF import: Exact skin weight packing declined mesh %d surface %d; ordinary weights retained.", i, j));
 				}
 			}
 			import_mesh->add_surface(primitive, array, morphs,
@@ -6916,6 +7058,8 @@ void GLTFDocument::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_root_node_mode"), &GLTFDocument::get_root_node_mode);
 	ClassDB::bind_method(D_METHOD("set_texture_map_mode", "texture_map_mode"), &GLTFDocument::set_texture_map_mode);
 	ClassDB::bind_method(D_METHOD("get_texture_map_mode"), &GLTFDocument::get_texture_map_mode);
+	ClassDB::bind_method(D_METHOD("set_mathdot_exact_skin_weight_packing", "enabled"), &GLTFDocument::set_mathdot_exact_skin_weight_packing);
+	ClassDB::bind_method(D_METHOD("get_mathdot_exact_skin_weight_packing"), &GLTFDocument::get_mathdot_exact_skin_weight_packing);
 	ClassDB::bind_method(D_METHOD("set_visibility_mode", "visibility_mode"), &GLTFDocument::set_visibility_mode);
 	ClassDB::bind_method(D_METHOD("get_visibility_mode"), &GLTFDocument::get_visibility_mode);
 	ClassDB::bind_method(D_METHOD("append_from_file", "path", "state", "flags", "base_path"),
@@ -6938,6 +7082,7 @@ void GLTFDocument::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "root_node_mode"), "set_root_node_mode", "get_root_node_mode");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "texture_map_mode"), "set_texture_map_mode", "get_texture_map_mode");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "visibility_mode"), "set_visibility_mode", "get_visibility_mode");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "mathdot_exact_skin_weight_packing"), "set_mathdot_exact_skin_weight_packing", "get_mathdot_exact_skin_weight_packing");
 
 	ClassDB::bind_static_method("GLTFDocument", D_METHOD("import_object_model_property", "state", "json_pointer"), &GLTFDocument::import_object_model_property);
 	ClassDB::bind_static_method("GLTFDocument", D_METHOD("export_object_model_property", "state", "node_path", "godot_node", "gltf_node_index"), &GLTFDocument::export_object_model_property);

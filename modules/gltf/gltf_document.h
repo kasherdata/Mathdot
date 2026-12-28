@@ -82,6 +82,7 @@ private:
 	RootNodeMode _root_node_mode = RootNodeMode::ROOT_NODE_MODE_SINGLE_ROOT;
 	TextureMapMode _texture_map_mode = TextureMapMode::TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL;
 	VisibilityMode _visibility_mode = VisibilityMode::VISIBILITY_MODE_INCLUDE_REQUIRED;
+	bool _mathdot_exact_skin_weight_packing = false;
 
 protected:
 	static void _bind_methods();
@@ -118,6 +119,8 @@ public:
 	TextureMapMode get_texture_map_mode() const { return _texture_map_mode; }
 	void set_visibility_mode(VisibilityMode p_visibility_mode);
 	VisibilityMode get_visibility_mode() const;
+	void set_mathdot_exact_skin_weight_packing(bool p_enabled) { _mathdot_exact_skin_weight_packing = p_enabled; }
+	bool get_mathdot_exact_skin_weight_packing() const { return _mathdot_exact_skin_weight_packing; }
 	static String _gen_unique_name_static(HashSet<String> &r_unique_names, const String &p_name);
 
 private:
