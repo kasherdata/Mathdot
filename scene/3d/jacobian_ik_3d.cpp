@@ -30,6 +30,10 @@
 
 #include "jacobian_ik_3d.h"
 
+#include "core/object/class_db.h"
+
+#include <limits>
+
 void JacobianIK3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_normalize_small_chains", "enabled"), &JacobianIK3D::set_normalize_small_chains);
 	ClassDB::bind_method(D_METHOD("is_normalizing_small_chains"), &JacobianIK3D::is_normalizing_small_chains);
@@ -53,12 +57,19 @@ void JacobianIK3D::_solve_iteration(double p_delta, Skeleton3D *p_skeleton, Iter
 	real_t normalization_scale = 1.0;
 	if (normalize_small_chains && chain_size >= 2 && chain_size == joint_size && !p_setting->extend_end_bone && p_destination.is_finite()) {
 		double total_length = 0.0;
+		double max_coordinate = 0.0;
+		for (int axis = 0; axis < 3; axis++) {
+			max_coordinate = MAX(max_coordinate, (double)Math::abs(p_destination[axis]));
+		}
 		bool supported = true;
 		for (int i = 0; i < joint_size; i++) {
 			if (!p_setting->joint_settings[i] || p_setting->joint_settings[i]->rotation_axis != ROTATION_AXIS_ALL || p_setting->joint_settings[i]->limitation.is_valid() ||
 					!p_setting->chain[i].is_finite() || !p_skeleton->get_bone_global_pose(p_setting->joints[i].bone).basis.is_rotation()) {
 				supported = false;
 				break;
+			}
+			for (int axis = 0; axis < 3; axis++) {
+				max_coordinate = MAX(max_coordinate, (double)Math::abs(p_setting->chain[i][axis]));
 			}
 			if (i == chain_size - 1) {
 				continue;
@@ -75,8 +86,12 @@ void JacobianIK3D::_solve_iteration(double p_delta, Skeleton3D *p_skeleton, Iter
 			}
 			total_length += solver_info->length;
 		}
+		// Leave headroom for representable coordinate deltas at the normalized epsilon.
+		// This is a conservative eligibility heuristic, not a proof at epsilon ties.
+		const double coordinate_roundoff_budget = 8.0 * std::numeric_limits<real_t>::epsilon() * (max_coordinate + 2.0 * total_length);
 		// Very distant or numerically unsupported targets retain the original behavior.
 		if (supported && Math::is_finite(total_length) && total_length > 0.0 && total_length < 1.0 &&
+				coordinate_roundoff_budget <= CMP_EPSILON * total_length &&
 				p_destination.distance_to(p_setting->chain[0]) <= 10000.0 * total_length) {
 			normalization_scale = total_length;
 		}
@@ -110,7 +125,7 @@ void JacobianIK3D::_solve_iteration(double p_delta, Skeleton3D *p_skeleton, Iter
 
 		for (int j = TAIL; j < chain_size; j++) {
 			Vector3 to_tail = p_setting->chain[j] - current_head;
-			p_setting->update_chain_coordinate_fw(p_skeleton, j, current_head + to_rot.xform(to_tail));
+			p_setting->update_chain_coordinate_fw(p_skeleton, j, current_head + to_rot.xform(to_tail), normalization_scale);
 
 			int k = j - 1;
 			IKModifier3DSolverInfo *limited_joint_solver_info = p_setting->solver_info_list[k];

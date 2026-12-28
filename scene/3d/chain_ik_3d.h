@@ -99,10 +99,11 @@ public:
 			cache_current_vector(p_skeleton, p_index);
 		}
 
-		void update_chain_coordinate_fw(Skeleton3D *p_skeleton, int p_index, const Vector3 &p_position) {
+		void update_chain_coordinate_fw(Skeleton3D *p_skeleton, int p_index, const Vector3 &p_position, real_t p_distance_scale = 1.0) {
 			// Don't update if the position is same as the current position.
 			// But distance_squared_to() is unsuitable because converting position to rotation requires a certain level of precision.
-			if (Math::is_zero_approx(chain[p_index].distance_to(p_position))) {
+			const real_t distance = chain[p_index].distance_to(p_position);
+			if (p_distance_scale == 1.0 ? Math::is_zero_approx(distance) : Math::is_zero_approx(distance / p_distance_scale)) {
 				return;
 			}
 
