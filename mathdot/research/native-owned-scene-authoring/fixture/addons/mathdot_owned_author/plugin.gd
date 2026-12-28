@@ -4,6 +4,7 @@ extends EditorPlugin
 const SCENE := "res://mathdot_owned_scene.tscn"
 var checks := 0
 var failures: Array[String] = []
+var injected_disk_sha := ""
 
 func _enter_tree() -> void:
 	call_deferred("_test")
@@ -18,6 +19,27 @@ func expect(ok: bool, label: String) -> bool:
 func finish(mode: String) -> void:
 	print("MATHDOT_OWNED_SCENE_RESULT=" + JSON.stringify({"mode": mode, "checks": checks, "failures": failures}))
 	get_tree().quit(0 if failures.is_empty() else 1)
+
+func _append_owned_scene() -> void:
+	var file := FileAccess.open(SCENE, FileAccess.READ_WRITE)
+	if file == null:
+		push_error("fixture could not open disposable scene for tamper")
+		return
+	file.seek_end()
+	file.store_8(10)
+	file.flush()
+	file.close()
+	injected_disk_sha = FileAccess.get_sha256(SCENE)
+
+func _post_add(child: Node, mode: String) -> void:
+	if child.name != &"Prototype":
+		return
+	if mode == "postcommit_disk":
+		_append_owned_scene()
+	elif mode == "postcommit_storage":
+		var spatial := child.get_node_or_null("World3D") as Node3D
+		if spatial != null:
+			spatial.rotation = Vector3(0, 0.25, 0)
 
 func _test() -> void:
 	var mode: String = ProjectSettings.get_setting("mathdot/owned_authoring/test_mode")
@@ -70,6 +92,14 @@ func _test() -> void:
 		expect(not svc.save(token).get("ok", false) and FileAccess.get_sha256(SCENE) == disk_before, "tamper cannot save")
 		finish(mode)
 		return
+	if mode == "disk_tamper":
+		_append_owned_scene()
+		var rejected: Dictionary = svc.capture()
+		expect(not injected_disk_sha.is_empty() and injected_disk_sha != disk_before, "fixture changed only disposable disk")
+		expect(not rejected.get("ok", false) and rejected.get("sealed", false), "external disk change seals capture")
+		expect(not svc.save(token).get("ok", false) and FileAccess.get_sha256(SCENE) == injected_disk_sha, "disk tamper refuses overwrite")
+		finish(mode)
+		return
 	var mgr := EditorInterface.get_editor_undo_redo()
 	var hist := mgr.get_history_undo_redo(mgr.get_object_history_id(scene_root))
 	if not expect(hist != null, "native scene history"):
@@ -77,6 +107,17 @@ func _test() -> void:
 		return
 	var count_before: int = hist.get_history_count()
 	var version_before: int = hist.get_version()
+	if mode == "history_tamper":
+		mgr.create_action("Trusted fixture external action", UndoRedo.MERGE_DISABLE, scene_root)
+		mgr.add_do_property(scene_root, &"process_mode", Node.PROCESS_MODE_DISABLED)
+		mgr.add_undo_property(scene_root, &"process_mode", Node.PROCESS_MODE_INHERIT)
+		mgr.commit_action()
+		var rejected: Dictionary = svc.capture()
+		expect(hist.get_version() == version_before + 1, "external action changed history")
+		expect(not rejected.get("ok", false) and rejected.get("sealed", false), "external history change seals capture")
+		expect(not svc.save(token).get("ok", false) and FileAccess.get_sha256(SCENE) == disk_before, "history tamper refuses save")
+		finish(mode)
+		return
 	var entries: Array = [
 		{"kind":"group", "name":"Prototype", "parent":-1},
 		{"kind":"node2d", "name":"World2D", "parent":0, "position":Vector2(10,20)},
@@ -104,7 +145,22 @@ func _test() -> void:
 	expect(not svc.apply(token, invalid).get("ok", false), "unknown type refused")
 	expect(scene_root.get_child_count() == 0 and hist.get_history_count() == count_before and hist.get_version() == version_before and FileAccess.get_sha256(SCENE) == disk_before, "refusals leave blank bytes/history unchanged")
 	expect(svc.capture().get("token", "") == token, "refusals preserve valid token")
+	if mode in ["postcommit_disk", "postcommit_storage"]:
+		scene_root.child_entered_tree.connect(_post_add.bind(mode), CONNECT_ONE_SHOT)
 	var applied: Dictionary = svc.apply(token, entries)
+	if mode == "postcommit_disk":
+		expect(not applied.get("ok", false) and applied.get("sealed", false) and applied.get("commit_attempted", false), "postcommit external disk seals")
+		expect(not applied.get("rolled_back", true), "external disk change prevents rollback")
+		expect(not injected_disk_sha.is_empty() and injected_disk_sha != disk_before and FileAccess.get_sha256(SCENE) == injected_disk_sha, "preserve external disk write")
+		expect(not svc.undo(token).get("ok", false) and not svc.save(token).get("ok", false), "postcommit disk sealed")
+		finish(mode)
+		return
+	if mode == "postcommit_storage":
+		expect(not applied.get("ok", false) and applied.get("sealed", false) and applied.get("commit_attempted", false), "postcommit untracked mutation refused")
+		expect(applied.get("rolled_back", false) and scene_root.get_child_count() == 0 and hist.get_version() == version_before, "own exact action rolled back to blank")
+		expect(FileAccess.get_sha256(SCENE) == disk_before, "rollback leaves disk unchanged")
+		finish(mode)
+		return
 	if not expect(applied.get("ok", false), "compound committed: " + str(applied)):
 		finish(mode)
 		return
@@ -127,10 +183,34 @@ func _test() -> void:
 	expect(live.get("ok", false) and live.get("token", "") == next_token, "post-layout native readback")
 	expect(not svc.apply(token, entries).get("ok", false), "stale proposal refused")
 	expect(FileAccess.get_sha256(SCENE) == disk_before, "apply did not save")
+	if mode in ["tamper_rotation", "tamper_visibility", "tamper_layout", "tamper_root", "tamper_resource"]:
+		var stable_version: int = hist.get_version()
+		var stable_count: int = hist.get_history_count()
+		match mode:
+			"tamper_rotation": spatial.rotation = Vector3(0,0.25,0)
+			"tamper_visibility": text_node.visible = false
+			"tamper_layout": btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			"tamper_root": scene_root.process_mode = Node.PROCESS_MODE_DISABLED
+			"tamper_resource": wall.material = CanvasItemMaterial.new()
+		expect(hist.get_version() == stable_version and hist.get_history_count() == stable_count, "direct native setter did not make undo action")
+		var found: Dictionary = svc.capture()
+		expect(not found.get("ok", false) and found.get("sealed", false), "non-descriptor storage or resource change seals")
+		expect(not svc.undo(next_token).get("ok", false) and not svc.save(next_token).get("ok", false) and not svc.discard(next_token).get("ok", false), "sealed session refuses undo/save/discard")
+		var still_changed := false
+		match mode:
+			"tamper_rotation": still_changed = is_equal_approx(spatial.rotation.y, 0.25)
+			"tamper_visibility": still_changed = not text_node.visible
+			"tamper_layout": still_changed = btn.mouse_filter == Control.MOUSE_FILTER_IGNORE
+			"tamper_root": still_changed = scene_root.process_mode == Node.PROCESS_MODE_DISABLED
+			"tamper_resource": still_changed = wall.material != null
+		expect(still_changed and scene_root.get_child_count() == 1 and FileAccess.get_sha256(SCENE) == disk_before, "foreign mutation preserved, no disk write")
+		finish(mode)
+		return
 	if mode == "undo":
 		var undone: Dictionary = svc.undo(next_token)
 		if expect(undone.get("ok", false), "own native undo: " + str(undone)):
 			expect(undone.phase == "undone" and undone.revision == 3 and scene_root.get_child_count() == 0, "undo restores blank root")
+			expect(hist.get_version() == version_before and hist.get_history_count() == count_before + 1, "undo restores original version; normal redo retained")
 			expect(FileAccess.get_sha256(SCENE) == disk_before, "undo disk untouched")
 			expect(not svc.undo(next_token).get("ok", false), "stale undo refused")
 			var discarded: Dictionary = svc.discard(undone.token)
