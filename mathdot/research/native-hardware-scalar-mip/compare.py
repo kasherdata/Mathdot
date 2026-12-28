@@ -19,6 +19,28 @@ def chain(a,w,h,combine):
         a=[combine([a[(y*sy+dy)*w+x*sx+dx] for dy in range(sy) for dx in range(sx)]) for y in range(nh) for x in range(nw)]
         w,h=nw,nh
 def exact_half(x):return struct.unpack('<e',struct.pack('<e',x))[0]
+def f32(x):return struct.unpack('<f',struct.pack('<f',x))[0]
+def native_positive_half_floor(x):
+    # Source behavior: Math::make_half_float discards low mantissa bits;
+    # positive values below the normal half range flush to zero.
+    assert math.isfinite(x) and 0<=x<=1
+    if x<2**-14:return 0.
+    m,e=math.frexp(x)
+    return math.ldexp(math.floor(m*2048),e-11)
+def native_rh_chain(a,w,h):
+    cur=[native_positive_half_floor(f32(v/255)) for v in a]
+    out=[]
+    while True:
+        out.append((w,h,cur))
+        if w==h==1:return out
+        nw=max(1,w//2);nh=max(1,h//2)
+        next_values=[]
+        for y in range(nh):
+            for x in range(nw):
+                vals=[cur[min(y*2+dy,h-1)*w+min(x*2+dx,w-1)] for dy in (0,1) for dx in (0,1)]
+                total=f32(f32(f32(vals[0]+vals[1])+vals[2])+vals[3])
+                next_values.append(native_positive_half_floor(f32(total*.25)))
+        w,h,cur=nw,nh,next_values
 def srgb(z):return z/12.92 if z<=0.04045 else ((z+.055)/1.055)**2.4
 def sample(c,u,v,l):
     l=max(0,min(l,len(c)-1));i=int(l);f=l-i
@@ -78,7 +100,14 @@ elif mode=='analyze':
             den=255*(w//lw)*(h//lh)
             codes.extend(exact_code(v,den) for v in vals)
         assert (d/f'ex{k}.bin').read_bytes()==struct.pack('<'+'H'*len(codes),*codes)
-        assert flatten(rh)[:w*h]==[exact_half(x/255) for x in a]
+        # Native Image.convert R8→RH and recursive RH mip use truncation, not nearest-even.
+        expected_rh=flatten(native_rh_chain(a,w,h))
+        actual_rh=flatten(rh)
+        wrong_rh=[(i,u,v) for i,(u,v) in enumerate(zip(actual_rh,expected_rh)) if u!=v]
+        assert len(actual_rh)==len(expected_rh) and not wrong_rh, (k,len(wrong_rh),wrong_rh[:16])
+        base_rne=[exact_half(x/255) for x in a]
+        base_trunc_vs_rne=sum(u!=v for u,v in zip(actual_rh[:w*h],base_rne))
+        base_native_vs_ideal=stats([u-x/255 for u,x in zip(actual_rh[:w*h],a)])
         s=convert(c8,lambda b:srgb(b/255));r=convert(c8,lambda b:b/255)
         # Decode same uploaded native RGBA8 code values as linear and sRGB before filtering.
         rg=(d/f'rgba{k}.bin').read_bytes();assert len(rg)==len(flatten(c8))*4 and list(rg[0::4])==flatten(c8)
@@ -107,6 +136,6 @@ elif mode=='analyze':
             assert max(map(abs,center[i]))<=.003, (k,i,stats(center[i]))
         # Positive control: mid-coverage sRGB should be much darker than linear.
         assert max(map(abs,quality[4]))>.1
-        rows.append({'shape':[w,h],'queries':len(qs),'format_bytes':{'R8':len(flatten(c8)),'RH':len(flatten(rh))*2,'exact_RH':len(flatten(ex))*2},'gpu_vs_own_chain':[stats(e) for e in drift],'centers_vs_own_chain':[stats(e) for e in center],'gpu_vs_ideal_linear_coverage':[stats(e) for e in quality]})
+        rows.append({'shape':[w,h],'queries':len(qs),'native_rh_base_truncated_vs_rne':base_trunc_vs_rne,'native_rh_base_error_vs_ideal':base_native_vs_ideal,'format_bytes':{'R8':len(flatten(c8)),'RH':len(flatten(rh))*2,'exact_RH':len(flatten(ex))*2},'gpu_vs_own_chain':[stats(e) for e in drift],'centers_vs_own_chain':[stats(e) for e in center],'gpu_vs_ideal_linear_coverage':[stats(e) for e in quality]})
     print(json.dumps({'channel_order':['R8','recursive_RH','exact_RH','RGBA8_linear','RGBA8_sRGB','R8_repeat'],'results':rows},indent=2))
 else:raise ValueError(mode)
