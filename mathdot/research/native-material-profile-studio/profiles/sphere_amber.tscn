@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_amber"]
+albedo_color = Color(0.875,0.375,0.125,1)
+metallic = 0.625
+roughness = 0.25
+[sub_resource type="SphereMesh" id="SphereMesh_fixture"]
+radius = 0.75
+height = 1.5
+[node name="MathdotMaterialFixture" type="Node3D"]
+[node name="Target" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_fixture")
+material_override = SubResource("StandardMaterial3D_amber")
+[node name="Control" type="MeshInstance3D" parent="."]
+position = Vector3(-3,0,0)
+mesh = SubResource("SphereMesh_fixture")
+material_override = SubResource("StandardMaterial3D_amber")
+[node name="Lamp" type="OmniLight3D" parent="."]
+position = Vector3(1,4,2)
+light_energy = 3.5
