@@ -1,0 +1,611 @@
+{
+  "result": {
+    "ordinary": {
+      "gram": {
+        "n": 6000,
+        "wrongClass": 92,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 4534,
+        "normMax": 7.108895957933346e-16,
+        "normSq": 4.826663139367986e-29,
+        "weightMax": 5.689893001203927e-16,
+        "routed": 0,
+        "normalRms": 1.0317696220642249e-16
+      },
+      "plain": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 4626,
+        "normMax": 3.1401849173675503e-16,
+        "normSq": 6.687233325048262e-30,
+        "weightMax": 2.220446049250313e-16,
+        "routed": 0,
+        "normalRms": 3.8020727630891244e-17
+      },
+      "compensated": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 4626,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 6000,
+        "normalRms": 0
+      },
+      "hybrid": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 4626,
+        "normMax": 3.1401849173675503e-16,
+        "normSq": 3.9262201567747206e-30,
+        "weightMax": 2.220446049250313e-16,
+        "routed": 3352,
+        "normalRms": 2.9132953117834015e-17
+      },
+      "guard": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 3352,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 1568,
+        "normMax": 3.1401849173675503e-16,
+        "normSq": 3.9262201567747206e-30,
+        "weightMax": 2.220446049250313e-16,
+        "routed": 3352,
+        "normalRms": 5.0039653643071626e-17
+      }
+    },
+    "skinny": {
+      "gram": {
+        "n": 6000,
+        "wrongClass": 3577,
+        "unknown": 0,
+        "wrongInside": 201,
+        "wrongDegenerate": 3328,
+        "normN": 1802,
+        "normMax": 1.1440818757847513,
+        "normSq": 27.580445622338946,
+        "weightMax": 1,
+        "routed": 0,
+        "normalRms": 0.123715252573759
+      },
+      "plain": {
+        "n": 6000,
+        "wrongClass": 631,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 631,
+        "normN": 3550,
+        "normMax": 0.0016308528453873393,
+        "normSq": 0.000016471478236898134,
+        "weightMax": 0.4708518981933594,
+        "routed": 0,
+        "normalRms": 0.00006811646661768612
+      },
+      "compensated": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 3910,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 6000,
+        "normalRms": 0
+      },
+      "hybrid": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 3910,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 5079,
+        "normalRms": 0
+      },
+      "guard": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 5079,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 398,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 5079,
+        "normalRms": 0
+      }
+    },
+    "needle": {
+      "gram": {
+        "n": 6000,
+        "wrongClass": 5794,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 5794,
+        "normN": 124,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 0,
+        "normalRms": 0
+      },
+      "plain": {
+        "n": 6000,
+        "wrongClass": 3472,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 3472,
+        "normN": 1447,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 0,
+        "normalRms": 0
+      },
+      "compensated": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 3320,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 6000,
+        "normalRms": 0
+      },
+      "hybrid": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 3320,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 6000,
+        "normalRms": 0
+      },
+      "guard": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 6000,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 6000,
+        "normalRms": 0
+      }
+    },
+    "collinear": {
+      "gram": {
+        "n": 2000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 0,
+        "normalRms": 0
+      },
+      "plain": {
+        "n": 2000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 0,
+        "normalRms": 0
+      },
+      "compensated": {
+        "n": 2000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 2000,
+        "normalRms": 0
+      },
+      "hybrid": {
+        "n": 2000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 2000,
+        "normalRms": 0
+      },
+      "guard": {
+        "n": 2000,
+        "wrongClass": 0,
+        "unknown": 2000,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 2000,
+        "normalRms": 0
+      }
+    }
+  },
+  "holdout": {
+    "ordinary": {
+      "gram": {
+        "n": 6000,
+        "wrongClass": 105,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 4519,
+        "normMax": 8.049116928532385e-16,
+        "normSq": 4.6728048733922667e-29,
+        "weightMax": 5.551115123125783e-16,
+        "routed": 0,
+        "normalRms": 1.0168751923213753e-16
+      },
+      "plain": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 4624,
+        "normMax": 3.152427400121712e-16,
+        "normSq": 7.694043337654444e-30,
+        "weightMax": 2.220446049250313e-16,
+        "routed": 0,
+        "normalRms": 4.0791380314598965e-17
+      },
+      "compensated": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 4624,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 6000,
+        "normalRms": 0
+      },
+      "hybrid": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 4624,
+        "normMax": 3.152427400121712e-16,
+        "normSq": 4.975997741622357e-30,
+        "weightMax": 2.220446049250313e-16,
+        "routed": 3379,
+        "normalRms": 3.2804330187805676e-17
+      },
+      "guard": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 3379,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 1559,
+        "normMax": 3.152427400121712e-16,
+        "normSq": 4.975997741622357e-30,
+        "weightMax": 2.220446049250313e-16,
+        "routed": 3379,
+        "normalRms": 5.649591277355354e-17
+      }
+    },
+    "skinny": {
+      "gram": {
+        "n": 6000,
+        "wrongClass": 3523,
+        "unknown": 0,
+        "wrongInside": 196,
+        "wrongDegenerate": 3264,
+        "normN": 1797,
+        "normMax": 1.1416854244497956,
+        "normSq": 33.902278645564095,
+        "weightMax": 1,
+        "routed": 0,
+        "normalRms": 0.13735371364457363
+      },
+      "plain": {
+        "n": 6000,
+        "wrongClass": 624,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 624,
+        "normN": 3579,
+        "normMax": 0.0017023262647048545,
+        "normSq": 0.000013346568643470917,
+        "weightMax": 0.4538116455078125,
+        "routed": 0,
+        "normalRms": 0.00006106663129109466
+      },
+      "compensated": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 3924,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 6000,
+        "normalRms": 0
+      },
+      "hybrid": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 3924,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 5049,
+        "normalRms": 0
+      },
+      "guard": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 5049,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 377,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 5049,
+        "normalRms": 0
+      }
+    },
+    "needle": {
+      "gram": {
+        "n": 6000,
+        "wrongClass": 5824,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 5824,
+        "normN": 94,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 0,
+        "normalRms": 0
+      },
+      "plain": {
+        "n": 6000,
+        "wrongClass": 3502,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 3502,
+        "normN": 1391,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 0,
+        "normalRms": 0
+      },
+      "compensated": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 3332,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 6000,
+        "normalRms": 0
+      },
+      "hybrid": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 3332,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 6000,
+        "normalRms": 0
+      },
+      "guard": {
+        "n": 6000,
+        "wrongClass": 0,
+        "unknown": 6000,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 6000,
+        "normalRms": 0
+      }
+    },
+    "collinear": {
+      "gram": {
+        "n": 2000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 0,
+        "normalRms": 0
+      },
+      "plain": {
+        "n": 2000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 0,
+        "normalRms": 0
+      },
+      "compensated": {
+        "n": 2000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 2000,
+        "normalRms": 0
+      },
+      "hybrid": {
+        "n": 2000,
+        "wrongClass": 0,
+        "unknown": 0,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 2000,
+        "normalRms": 0
+      },
+      "guard": {
+        "n": 2000,
+        "wrongClass": 0,
+        "unknown": 2000,
+        "wrongInside": 0,
+        "wrongDegenerate": 0,
+        "normN": 0,
+        "normMax": 0,
+        "normSq": 0,
+        "weightMax": 0,
+        "routed": 2000,
+        "normalRms": 0
+      }
+    }
+  },
+  "timings": {
+    "gram": [
+      72.588662,
+      54.04640299999983,
+      52.55232100000012,
+      76.6169030000001,
+      73.91703199999938,
+      91.42244500000015
+    ],
+    "plain": [
+      158.128465,
+      165.20170000000007,
+      106.87245499999972,
+      189.8494370000003,
+      136.17164200000025,
+      195.26309599999968
+    ],
+    "compensated": [
+      126.889273,
+      133.89922199999978,
+      178.97750300000007,
+      183.17303300000003,
+      149.99724799999967,
+      199.58279699999912
+    ],
+    "hybrid": [
+      141.62937199999988,
+      132.65522600000008,
+      191.7876199999996,
+      212.27838900000006,
+      240.9584679999998,
+      276.79472500000065
+    ],
+    "oracle": [
+      201.27578400000016,
+      211.75377700000013,
+      343.0252610000002,
+      302.50686799999994,
+      346.2501749999992,
+      557.859641
+    ]
+  },
+  "sink": 1555560,
+  "precision": {
+    "ordinary": {
+      "n": 6000,
+      "inputChanged": 398,
+      "inputCollapsed": 0,
+      "roundedAlgorithmWrong": 0
+    },
+    "skinny": {
+      "n": 6000,
+      "inputChanged": 2598,
+      "inputCollapsed": 2210,
+      "roundedAlgorithmWrong": 0
+    },
+    "needle": {
+      "n": 6000,
+      "inputChanged": 3772,
+      "inputCollapsed": 3716,
+      "roundedAlgorithmWrong": 0
+    },
+    "collinear": {
+      "n": 2000,
+      "inputChanged": 1358,
+      "inputCollapsed": 0,
+      "roundedAlgorithmWrong": 0
+    }
+  }
+}

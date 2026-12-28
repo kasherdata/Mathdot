@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parent
 MATH = ("frontier-layered-optics", "frontier-integral-textures", "frontier-sg-cap",
         "frontier-volume-lod", "frontier-shutter-coverage", "frontier-swept-skinning",
         "frontier-disk-visibility", "frontier-sphere-box-sweep",
-        "frontier-ridge-normal-moments", "frontier-ridge-moment-packing")
+        "frontier-ridge-normal-moments", "frontier-ridge-moment-packing",
+        "frontier-weighted-disk", "frontier-crossed-ridge-modes",
+        "frontier-skinny-barycentric", "frontier-alpha-cutout-cdf",
+        "frontier-positive-emitter-profile")
 
 def check_math(name, data):
     if name == "frontier-layered-optics":
@@ -53,6 +56,20 @@ def check_math(name, data):
     if name == "frontier-ridge-moment-packing":
         x=data["constant"]; y=x["results"]
         return sum(data[k]["n"] for k in ["constant","binary","varyingAmplitude"])==28800 and x["maxGrouping"]<1e-12 and y["occ8"]["rmse"]<y["raw8"]["rmse"] and abs(y["occ8"]["rmse"]-y["scaled_raw8"]["rmse"])<1e-12
+    if name == "frontier-weighted-disk":
+        return len(data["results"])==10 and data["centerMax"]<1e-12 and all(x["stats"][3]["worst"]<1e-5 for x in data["results"])
+    if name == "frontier-crossed-ridge-modes":
+        f=data["families"]
+        return sum(x["n"] for x in f)==36000 and all(x["violations"]==0 for x in f) and all(x["st"]["complete3"]["rmse"]<1e-12 for x in f if x["type"]!="misclassified") and data["ambiguity"]["positive"]>data["ambiguity"]["negative"]
+    if name == "frontier-skinny-barycentric":
+        f=[v["hybrid"] for k in ("result","holdout") for v in data[k].values()]
+        return sum(x["n"] for x in f)==40000 and all(x["wrongClass"]==0 for x in f)
+    if name == "frontier-alpha-cutout-cdf":
+        f=data["variable"]
+        return sum(x["n"] for x in data["fixed"]+f)==10240 and sum(x["st"]["specialist2"]["sq"] for x in f)<sum(x["st"]["gaussian2"]["sq"] for x in f) and sum(x["st"]["fixed_coverage"]["sq"] for x in data["fixed"])<sum(x["st"]["a2c_mean"]["sq"] for x in data["fixed"])
+    if name == "frontier-positive-emitter-profile":
+        r=data["results"]
+        return data["n"]*len(r)==1024 and sum(x["l1"]["bound"]<=.025 for x in r)==3 and all(x["stats"][1].get("l1viol",0)==0 for x in r) and sum(x["stats"][4]["sq"] for x in r)<sum(x["stats"][2]["sq"] for x in r)
     return False
 
 def resolve_program(name):
@@ -116,6 +133,12 @@ def main():
             source = ROOT/name/"benchmark.js"
             save(name, run([node, str(source)], source.parent, os.environ, output/(name+".json"),
                            lambda o,e,n=name: not e.strip() and check_math(n,json.loads(o)), a.timeout))
+        precision=ROOT/"frontier-sphere-box-sweep/precision.js"
+        def validate_sweep_precision(o,e):
+            d=json.loads(o)
+            rows=[v for k in ("initial","holdout") for row in d[k].values() for t in ("world","local") for v in row[t].values()]
+            return sum(x["n"] for x in rows)==160000 and all(x["decidedWrong"]==x["inputErrorBoundFailures"]==0 for x in rows)
+        save("sphere-box-precision",run([node,str(precision)],precision.parent,os.environ,output/"sphere-box-precision.json",validate_sweep_precision,a.timeout))
         # Existing standalone GPU-lab startup checks are intentionally headless parse/logic tests.
         save("pc-labs",run([sys.executable,str(ROOT/"run_pc_tests.py"),"--engine",engine,
                             "--output",str(output/"pc-labs-results"),"--timeout",str(a.timeout)],
@@ -147,13 +170,17 @@ def main():
         for name, marker, editor, extra in [
             ("native-animation-fixture","NATIVE_ANIMATION_EDIT_CHECKS=20 FAILED=0",True,[]),
             ("native-terrain-edit-fixture","NATIVE_TERRAIN_CHECKS=26 FAILED=0",True,[]),
-            ("native-animation-preview","NATIVE_ANIMATION_PREVIEW_CHECKS=54 FAILED=0",False,["--script","preview.gd"])
+            ("native-animation-preview","NATIVE_ANIMATION_PREVIEW_CHECKS=54 FAILED=0",False,["--script","preview.gd"]),
+            ("native-animation-regression","NATIVE_ANIMATION_REGRESSION_CHECKS=18 FAILED=0",False,["--script","regression.gd"])
         ]:
             project=base/name
             shutil.copytree(ROOT/name/"fixture",project,ignore=shutil.ignore_patterns(".godot","*.uid"))
             env=isolated_env(base/(name+"-profile"))
             argv=[engine,"--headless"]+(["--editor"] if editor else [])+["--path",str(project)]+extra
             save(name,run(argv,project,env,output/(name+".log"),lambda o,e,m=marker:m in o and no_engine_errors(o,e),a.timeout))
+        release=ROOT/"native-release-pack-fixture"
+        save("release-pack",run([sys.executable,str(release/"run.py"),engine],release,os.environ,
+                                output/"release-pack.log",lambda o,e:"NATIVE_RELEASE_PACK_CHECKS=23 PASS" in o,a.timeout*3))
         if a.headless_editor:
             save("headless-editor",run([sys.executable,str(ROOT/"headless-editor-tests/run.py"),"--engine",engine],
                                       ROOT,os.environ,output/"headless-editor.log",

@@ -1,0 +1,47 @@
+{
+  "checks": 23,
+  "source_sha256": {
+    "project.godot": "7b86e5e0ba17d3d3b4ee2e2a6ebaabd16d6adbd901856a69dcd2f08d1e843e3c",
+    "main.tscn": "92951a86e6153dce05d18e381482cdba082fe6121e8108a8db061bcdfa368ed3",
+    "main.gd": "2f33f01c19a88651cfda66dca68044f45bc0239c571ae66f965ba7bd49d52c5b",
+    "main.gd.uid": "2bc915b3a4c4688cc29a2facc691b51f47a44562eedd1efeffba25ae8a970fce",
+    "proof.tres": "8aaac7c75e433c98e2132981fce5edd0dcb16ddcb6bdd011b92def50e65f9014",
+    "export_presets.cfg": "b1c935c7e6f7a95c3f0a36569f08fdd53011263a80375625a02a152bbc6de96e"
+  },
+  "packs": [
+    {
+      "bytes": 3716,
+      "sha256": "d3afb01b467e2be0944c14cc39020231df7ff1c2084c6ee5041c14ea297ca5c1"
+    },
+    {
+      "bytes": 3716,
+      "sha256": "32bdf1264eb2d7887a7b520610477573214594c0173745920177056bff88de5c"
+    }
+  ],
+  "pack_byte_reproducible": false,
+  "events": [
+    "copy 0 source exact",
+    "copy 0 native import",
+    "copy 0 native export-pack",
+    "copy 0 pack header and bounded size",
+    "copy 0 source exact after export",
+    "copy 0 pack-only directory",
+    "copy 0 pack runtime exit clean",
+    "copy 0 native packed resource proof",
+    "copy 0 source exact after pack run",
+    "copy 1 source exact",
+    "copy 1 native import",
+    "copy 1 native export-pack",
+    "copy 1 pack header and bounded size",
+    "copy 1 source exact after export",
+    "copy 1 pack-only directory",
+    "copy 1 pack runtime exit clean",
+    "copy 1 native packed resource proof",
+    "copy 1 source exact after pack run",
+    "invalid profile native refusal, no pack",
+    "invalid profile leaves source exact",
+    "missing profile native refusal, no pack",
+    "missing profile leaves remaining source exact",
+    "all final fixed source bytes exact"
+  ]
+}
