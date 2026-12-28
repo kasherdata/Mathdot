@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -19,7 +20,8 @@ MATH = ("frontier-layered-optics", "frontier-integral-textures", "frontier-sg-ca
         "frontier-skinny-barycentric", "frontier-alpha-cutout-cdf",
         "frontier-positive-emitter-profile",
         "frontier-inverse-quad-probe", "frontier-filtered-value-noise",
-        "frontier-multistencil-navigation")
+        "frontier-multistencil-navigation", "frontier-chain-constraint",
+        "frontier-hdr-exposure-consensus")
 
 def check_math(name, data):
     if name == "frontier-layered-optics":
@@ -79,6 +81,60 @@ def check_math(name, data):
         return sum(x["n"] for x in data["groups"])==864 and all(x["scores"][2]["rmse"]<1e-12 and x["scores"][3]["rmse"]<x["scores"][1]["rmse"] for x in data["groups"]) and all(x["nonfinite"]==0 for x in data["tiny"])
     if name == "frontier-multistencil-navigation":
         return len(data["rows"])==8 and all(x["rows"]["f8"]["field"]["unreachable"]==0 for x in data["rows"]) and data["rows"][4]["rows"]["f8"]["field"]["rms"]<data["rows"][4]["rows"]["d16"]["field"]["rms"]
+    if name == "frontier-chain-constraint":
+        expected = {f"{family}-{size}" for family in
+                    ("straight", "bent", "folded", "pinned", "collapsed", "infeasible")
+                    for size in (16, 64, 128)}
+        if data["dense"]["n"] != 120 or not 0 <= data["dense"]["max"] < 1e-10:
+            return False
+        for split in ("result", "holdout"):
+            rows = data[split]
+            if set(rows) != expected:
+                return False
+            for label, methods in rows.items():
+                if set(methods) != {"gs", "block", "guarded"}:
+                    return False
+                for v in methods.values():
+                    if (v["n"] != 40 or v["nonfinite"] or v["lowerBoundViolations"]
+                            or v["fixedMax"] != 0 or not 0 <= v["comMax"] < 1e-10
+                            or not 0 <= v["rms"] or not math.isfinite(v["rms"])
+                            or not 0 <= v["cost"] <= 1000):
+                        return False
+                g, b = methods["guarded"], methods["gs"]
+                if g["rms"] > b["rms"] + 1e-12:
+                    return False
+                if label.startswith("straight-") and not 0 <= g["straightMax"] < 1e-10:
+                    return False
+                if label.startswith("infeasible-") and (g["refused"] != 40
+                        or abs(g["rms"]-b["rms"]) > 1e-12):
+                    return False
+        return True
+    if name == "frontier-hdr-exposure-consensus":
+        for split,n in (("training",1920),("holdout",3840)):
+            rows=data[split]
+            if [x["family"] for x in rows] != list(range(7)):
+                return False
+            for row in rows:
+                if row["violations"] != 0 or not 0 <= row["groupRoutes"] <= n:
+                    return False
+                for stats in row["methods"].values():
+                    if (stats["n"] != n or stats["pixN"] != n*8
+                            or not all(0 <= stats[k] and math.isfinite(stats[k])
+                                       for k in ("expSq","renderSq","temporal"))):
+                        return False
+        held=data["holdout"]
+        choice=data["choice"]
+        if choice["stableTile"]!=1 or choice["stableMedian"]!=1 or choice["stableAvg"]!=1:
+            return False
+        stable=[held[i]["methods"] for i in (0,1,2,6)]
+        if not all(x["tile1"]["exposureRMSE"] < 1e-10 for x in stable[:3]):
+            return False
+        if not all(sum(x["tile1"][k] for x in stable) < sum(x[method][k] for x in stable)
+                   for method in ("avg1","median1") for k in ("expSq","renderSq","temporal")):
+            return False
+        return (held[4]["methods"]["tile1"]["exposureRMSE"] > .1
+                and held[4]["methods"]["avg1"]["exposureRMSE"] < 1e-10
+                and held[4]["methods"]["median1"]["exposureRMSE"] < 1e-10)
     return False
 
 def resolve_program(name):
@@ -188,6 +244,33 @@ def main():
             env=isolated_env(base/(name+"-profile"))
             argv=[engine,"--headless"]+(["--editor"] if editor else [])+["--path",str(project)]+extra
             save(name,run(argv,project,env,output/(name+".log"),lambda o,e,m=marker:m in o and no_engine_errors(o,e),a.timeout))
+        inventory = base/"native-animation-inventory"
+        shutil.copytree(ROOT/"native-animation-inventory"/"fixture",inventory,
+                        ignore=shutil.ignore_patterns(".godot","*.uid"))
+        def validate_inventory(o,e):
+            prefix="ANIMATION_INVENTORY_EVIDENCE="
+            rows=[json.loads(line[len(prefix):]) for line in o.splitlines()
+                  if line.startswith(prefix)]
+            expected=json.loads((ROOT/"native-animation-inventory"/"results-review.json").read_text(encoding="utf-8"))
+            return (len(rows)==1 and rows[0]==expected
+                    and o.splitlines().count("NATIVE_ANIMATION_INVENTORY_CHECKS=27 FAILED=0")==1
+                    and no_engine_errors(o,e))
+        save("native-animation-inventory",run([engine,"--headless","--path",str(inventory),"--script","inventory.gd"],
+              inventory,isolated_env(base/"native-animation-inventory-profile"),output/"native-animation-inventory.log",
+              validate_inventory,a.timeout))
+        validation=ROOT/"native-project-validation-fixture"
+        def validate_project(o,e):
+            marker="NATIVE_PROJECT_VALIDATION_CHECKS=25 PASS"
+            # The child runner has checked broken-fixture native parse errors as expected
+            # internally; its own stdout is a report followed by one PASS line.
+            lines=o.strip().splitlines()
+            if not lines or lines[-1]!=marker or lines.count(marker)!=1 or e.strip():
+                return False
+            report=json.loads("\n".join(lines[:-1]))
+            expected=json.loads((validation/"matched-results.json").read_text(encoding="utf-8"))
+            return report==expected
+        save("native-project-validation-fixture",run([sys.executable,str(validation/"run.py"),engine],
+              validation,os.environ,output/"native-project-validation-fixture.log",validate_project,a.timeout*3))
         release=ROOT/"native-release-pack-fixture"
         save("release-pack",run([sys.executable,str(release/"run.py"),engine],release,os.environ,
                                 output/"release-pack.log",lambda o,e:"NATIVE_RELEASE_PACK_CHECKS=23 PASS" in o,a.timeout*3))
