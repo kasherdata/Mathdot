@@ -48,11 +48,24 @@
 using namespace RendererRD;
 
 // Review-only first slice: native identity surface transforms on x86-64.
-// Bound coordinate magnitudes exclude subnormal products/sums/cancellation
-// in the identity AABB operation, including when FTZ/DAZ is enabled.
+// Reject DAZ/FTZ as well as non-nearest rounding at both creation and use;
+// otherwise subnormal input comparisons can change when the FP mode changes.
+static constexpr bool _mathdot_static_bone_bounds_mxcsr_ok(uint32_t p_mxcsr) {
+	return (p_mxcsr & 0xe040U) == 0; // FTZ 0x8000, rounding 0x6000, DAZ 0x0040.
+}
+// Pure bit-pattern controls do not modify the renderer's actual FP mode.
+static_assert(_mathdot_static_bone_bounds_mxcsr_ok(0x1f80U));
+static_assert(_mathdot_static_bone_bounds_mxcsr_ok(0x001fU)); // Exception flags do not alter this gate.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x1fc0U)); // DAZ.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x9f80U)); // FTZ.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x9fc0U)); // Both.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x3f80U)); // Rounding down.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x5f80U)); // Rounding up.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x7f80U)); // Toward zero.
+
 static bool _mathdot_static_bone_bounds_rounding_ok() {
 #if (defined(__x86_64__) || defined(_M_X64)) && !defined(__FAST_MATH__) && !defined(_M_FP_FAST)
-	return std::fegetround() == FE_TONEAREST && (_mm_getcsr() & 0x6000U) == 0;
+	return std::fegetround() == FE_TONEAREST && _mathdot_static_bone_bounds_mxcsr_ok(_mm_getcsr());
 #else
 	return false;
 #endif
