@@ -34,6 +34,7 @@
 #include "core/os/process_id.h"
 #include "core/string/ustring.h"
 #include "core/templates/list.h"
+#include "core/templates/hash_map.h"
 #include "core/variant/callable.h"
 
 #include <climits> // INT_MAX
@@ -62,6 +63,8 @@ public:
 private:
 	Status status;
 	String running_scene;
+	HashMap<ProcessID, uint64_t> observed_launch_serials;
+	uint64_t next_observed_launch_serial = 0;
 
 public:
 	inline static EditorRunInstanceStarting instance_starting_callback = nullptr;
@@ -77,6 +80,10 @@ public:
 	void stop_child_process(ProcessID p_pid);
 	bool has_child_process(ProcessID p_pid) const;
 	int get_child_process_count() const { return pids.size(); }
+	uint64_t get_observed_launch_serial(ProcessID p_pid) const {
+		const uint64_t *serial = observed_launch_serials.getptr(p_pid);
+		return serial ? *serial : 0;
+	}
 	ProcessID get_current_process() const;
 
 	static bool request_screenshot(const Callable &p_callback);

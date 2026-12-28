@@ -262,6 +262,10 @@ void EditorDebuggerNode::set_current_debugger(int p_debugger) {
 	tabs->set_current_tab(p_debugger);
 }
 
+int EditorDebuggerNode::get_debugger_count() const {
+	return tabs->get_tab_count();
+}
+
 ScriptEditorDebugger *EditorDebuggerNode::get_debugger(int p_id) const {
 	return Object::cast_to<ScriptEditorDebugger>(tabs->get_tab_control(p_id));
 }

@@ -31,6 +31,11 @@
 
 #include "register_types.h"
 
+#ifdef TOOLS_ENABLED
+#include "mathdot_editor_snapshot.h"
+#include "mathdot_editor_run_snapshot.h"
+#endif
+
 #include "mathdot_exact.h"
 #include "mathdot_graphs.h"
 #include "mathdot_scent_tracker.h"
@@ -51,6 +56,13 @@
 #include "core/object/class_db.h"
 
 void initialize_mathdot_module(ModuleInitializationLevel p_level) {
+#ifdef TOOLS_ENABLED
+	if (p_level == MODULE_INITIALIZATION_LEVEL_EDITOR) {
+		GDREGISTER_CLASS(MathdotEditorSnapshot);
+		GDREGISTER_CLASS(MathdotEditorRunSnapshot);
+		return;
+	}
+#endif
 	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
 		return;
 	}

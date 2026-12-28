@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="Mathdot Native Agent Prototype"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/mathdot_readonly_probe/plugin.cfg")

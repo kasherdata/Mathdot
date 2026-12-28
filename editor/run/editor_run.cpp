@@ -30,6 +30,8 @@
 
 #include "editor_run.h"
 
+#include <limits>
+
 #include "core/config/project_settings.h"
 #include "core/io/config_file.h"
 #include "core/os/os.h"
@@ -192,6 +194,8 @@ Error EditorRun::run(const String &p_scene, const String &p_write_movie, const V
 		ERR_FAIL_COND_V(err, err);
 		if (pid != 0) {
 			pids.push_back(pid);
+			const uint64_t serial = next_observed_launch_serial < std::numeric_limits<uint64_t>::max() ? ++next_observed_launch_serial : 0;
+			observed_launch_serials.insert(pid, serial);
 		}
 	}
 
@@ -225,6 +229,7 @@ void EditorRun::stop_child_process(ProcessID p_pid) {
 	if (has_child_process(p_pid)) {
 		OS::get_singleton()->kill(p_pid);
 		pids.erase(p_pid);
+		observed_launch_serials.erase(p_pid);
 	}
 }
 
@@ -234,6 +239,7 @@ void EditorRun::stop() {
 			OS::get_singleton()->kill(E);
 		}
 		pids.clear();
+		observed_launch_serials.clear();
 	}
 
 	status = STATUS_STOP;
