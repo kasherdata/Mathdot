@@ -1,7 +1,7 @@
 "use strict";
 // Integration test against the exact fixed owned native fixture; no arbitrary
 // project creation, path or command tools. This is not a mock of the editor.
-const cp=require("node:child_process"),path=require("node:path"),rl=require("node:readline"),assert=require("node:assert/strict");
+const cp=require("node:child_process"),path=require("node:path"),rl=require("node:readline"),assert=require("node:assert/strict"),{isDeepStrictEqual}=require("node:util");
 const child=cp.spawn(process.execPath,[path.join(__dirname,"host.cjs"),process.argv[2]],{stdio:["pipe","pipe","pipe"]});
 let id=0,count=0,stderr="";const pending=new Map(),lines=rl.createInterface({input:child.stdout});
 child.stderr.on("data",x=>stderr+=x);
@@ -10,7 +10,7 @@ const ended=new Promise(resolve=>child.on("close",resolve));
 const notify=(method,params)=>child.stdin.write(JSON.stringify({jsonrpc:"2.0",method,params})+"\n");
 const request=(method,params)=>new Promise(resolve=>{const i=++id;pending.set(i,resolve);child.stdin.write(JSON.stringify({jsonrpc:"2.0",id:i,method,params})+"\n");});
 const call=(name,args)=>request("tools/call",{name,arguments:args});
-const data=r=>JSON.parse(r.result.content[0].text),eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+const data=r=>JSON.parse(r.result.content[0].text),eq=(x,y)=>isDeepStrictEqual(x,y);
 const statuses=r=>r.diagnostics.map(x=>x.status);
 function check(b,l){assert.ok(b,l);count++;}
 const timeout=setTimeout(()=>{child.kill();process.exitCode=1;console.error("timeout");},90000);
