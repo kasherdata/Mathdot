@@ -1,8 +1,8 @@
 extends SceneTree
 
-const N: int = 64
+var N: int = 64
 const HELD: int = 310
-const COUNT: int = HELD + N*N
+var COUNT: int = HELD + 64*64
 const LIMIT: float = 0.001
 var rd: RenderingDevice
 var owned: Array[RID] = []
@@ -89,7 +89,9 @@ func sample(data: PackedByteArray,u: float,v: float) -> Array:
 
 func parse_input(model: String) -> Dictionary:
 	# Explicit fixed owned test filenames only; no arbitrary file or shader paths.
-	var f=FileAccess.open("res://"+model+"64-warp-half.json",FileAccess.READ)
+	N=64 if model=="corr" else 128
+	COUNT=HELD+N*N
+	var f=FileAccess.open("res://"+model+str(N)+"-warp-half.json",FileAccess.READ)
 	if f==null or f.get_length()<10000 or f.get_length()>2097152:
 		problem="missing/bad bounded report "+model
 		return {}
@@ -149,8 +151,8 @@ func parse_input(model: String) -> Dictionary:
 		if absf(v-expected_points[i][0])>1e-14 or absf(r-expected_points[i][1])>1e-14 or v<0.0001 or v>1.0 or r<0.0 or r>1.0:
 			problem="fixed heldout sequence mismatch "+model
 			return {}
-		var u: float=(63.0*pow(clampf((v-0.0001)/0.9999,0.0,1.0),0.25)+0.5)/64.0
-		var w: float=(63.0*sqrt(r)+0.5)/64.0
+		var u: float=(float(N-1)*pow(clampf((v-0.0001)/0.9999,0.0,1.0),0.25)+0.5)/float(N)
+		var w: float=(float(N-1)*sqrt(r)+0.5)/float(N)
 		if absf(u-q.uv[0])>1e-11 or absf(w-q.uv[1])>1e-11:
 			problem="normalized UV mismatch "+model
 			return {}
@@ -182,7 +184,7 @@ func parse_input(model: String) -> Dictionary:
 	if minf(reversed_max,minf(swapped_max,naive_mapping_max))<0.01:
 		problem="negative mapping/channel controls too weak "+model
 		return {}
-	return {"model":model,"raw":data,"uv":uv,"expected64":expected64,"expected32":expected32,"truth":truth,"input_sha256":digest(all),"texture_sha256":digest(data),"expected_error_max":expected_error_max,"uv_conversion_max":uv_error_max,"negative_controls":{"reverse_y":reversed_max,"swap_channels":swapped_max,"naive_native_coords":naive_mapping_max}}
+	return {"model":model,"size":N,"raw":data,"uv":uv,"expected64":expected64,"expected32":expected32,"truth":truth,"input_sha256":digest(all),"texture_sha256":digest(data),"expected_error_max":expected_error_max,"uv_conversion_max":uv_error_max,"negative_controls":{"reverse_y":reversed_max,"swap_channels":swapped_max,"naive_native_coords":naive_mapping_max}}
 
 func uniform(kind: int,binding: int,ids: Array) -> RDUniform:
 	var u=RDUniform.new()
@@ -193,6 +195,10 @@ func uniform(kind: int,binding: int,ids: Array) -> RDUniform:
 	return u
 
 func native_sample(input: Dictionary, shader: RID, pipe: RID, sampler: RID, fmt: RDTextureFormat) -> Dictionary:
+	N=input["size"]
+	COUNT=HELD+N*N
+	fmt.width=N
+	fmt.height=N
 	var layers: Array[PackedByteArray]=[input.raw]
 	var tex: RID=rd.texture_create(fmt,RDTextureView.new(),layers)
 	if not tex.is_valid():
@@ -225,7 +231,7 @@ func native_sample(input: Dictionary, shader: RID, pipe: RID, sampler: RID, fmt:
 		var cl: int=rd.compute_list_begin()
 		rd.compute_list_bind_compute_pipeline(cl,pipe)
 		rd.compute_list_bind_uniform_set(cl,us,0)
-		rd.compute_list_dispatch(cl,ceili(float(COUNT)/64.0),1,1)
+		rd.compute_list_dispatch(cl,ceili(float(COUNT)/float(N)),1,1)
 		rd.compute_list_end()
 		rd.submit()
 		rd.sync()
@@ -263,7 +269,7 @@ func native_sample(input: Dictionary, shader: RID, pipe: RID, sampler: RID, fmt:
 		max_truth=maxf(max_truth,pair_error(value,input.truth[i]))
 		max_cpu_truth=maxf(max_cpu_truth,pair_error(input.expected64[i],input.truth[i]))
 		actual.append(value)
-	return {"model":input.model,"input_sha256":input.input_sha256,"texture_sha256":input.texture_sha256,"texture_readback_exact":true,"sample_output_sha256":digest(previous),"repeat_exact":true,"heldout_count":HELD,"center_count":N*N,"center_mismatch":center_mismatch,"max_filter_vs_f32_coordinate":max_filter,"filter_max_channel_rmse":sqrt(rmse/HELD),"max_gpu_vs_model_truth":max_truth,"max_software_vs_model_truth":max_cpu_truth,"expected_crosscheck_max":input.expected_error_max,"uv_conversion_error_max":input.uv_conversion_max,"negative_controls":input.negative_controls,"worst_query":worst,"worst_actual":actual[worst],"worst_expected":input.expected32[worst],"filter_over_limit":over_limit,"timings":times,"actual":actual}
+	return {"model":input.model,"size":N,"input_sha256":input.input_sha256,"texture_sha256":input.texture_sha256,"texture_readback_exact":true,"sample_output_sha256":digest(previous),"repeat_exact":true,"heldout_count":HELD,"center_count":N*N,"center_mismatch":center_mismatch,"max_filter_vs_f32_coordinate":max_filter,"filter_max_channel_rmse":sqrt(rmse/HELD),"max_gpu_vs_model_truth":max_truth,"max_software_vs_model_truth":max_cpu_truth,"expected_crosscheck_max":input.expected_error_max,"uv_conversion_error_max":input.uv_conversion_max,"negative_controls":input.negative_controls,"worst_query":worst,"worst_actual":actual[worst],"worst_expected":input.expected32[worst],"filter_over_limit":over_limit,"timings":times,"actual":actual}
 
 func run():
 	if DisplayServer.get_name().to_lower()=="headless" or RenderingServer.get_current_rendering_driver_name()!="vulkan" or RenderingServer.get_current_rendering_method()!="forward_plus":
@@ -350,7 +356,7 @@ func run():
 	var ok: bool=gpu_diff>0.1
 	for record in results:
 		ok=ok and record.center_mismatch==0 and record.filter_over_limit==0
-	var report={"ok":ok,"device":device,"format":"R16G16_SFLOAT","size":N,"filter_limit":LIMIT,"cross_model_truth_difference":truth_diff,"cross_model_gpu_packed_difference":gpu_diff,"results":results}
+	var report={"ok":ok,"device":device,"format":"R16G16_SFLOAT","sizes":{"corr":64,"schlick":128},"filter_limit":LIMIT,"cross_model_truth_difference":truth_diff,"cross_model_gpu_packed_difference":gpu_diff,"results":results}
 	var output=FileAccess.open("res://sampler-report.json",FileAccess.WRITE)
 	if output==null:
 		fail("report open error")
