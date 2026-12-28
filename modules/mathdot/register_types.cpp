@@ -34,6 +34,7 @@
 #ifdef TOOLS_ENABLED
 #include "mathdot_editor_snapshot.h"
 #include "mathdot_editor_run_snapshot.h"
+#include "mathdot_editor_position.h"
 #endif
 
 #include "mathdot_exact.h"
@@ -60,6 +61,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	if (p_level == MODULE_INITIALIZATION_LEVEL_EDITOR) {
 		GDREGISTER_CLASS(MathdotEditorSnapshot);
 		GDREGISTER_CLASS(MathdotEditorRunSnapshot);
+		GDREGISTER_CLASS(MathdotEditorPosition);
 		return;
 	}
 #endif
