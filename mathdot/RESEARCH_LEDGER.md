@@ -641,3 +641,9 @@ Research-only, lane independently tested its source; copied exact blobs, no nati
 
 - [Shared coordination protocol](SWARM_COORDINATION.md) and [work board](SWARM_BOARD.md) created for separate Claude/Grumbus lanes and one integration queue.
 - [Local project-owned chatroom prototype](research/owned-agent-chatroom/native-validation.md):541 in-process model and10 actual durable restart checks PASS; bounded inert transcript, explicit advisory resource CAS; no native MCP/real multi-process or cross-cloud claims. Local dispatcher next. GitHub board remains cross-swarm shared source of truth.
+
+## 2026-12-28 23:50 UTC — sampler, matched native lighting and agent collaboration
+
+- [Actual Radeon RG16F two-model sampler](research/native-ggx-table-sampler/native-validation.md): full CPU corr64/native Schlick128 and 620 heldout/20,480 exact texel centers, all actual GPU gates pass after diagnosed JSON UV and shader dispatch fixture bugs (failed report preserved). Separate native/height-correlated models differ up to .385, no drop-in, no default or speed claim.
+- [Matched direct-only native material preflight](research/native-direct-binary-material-preflight/native-validation.md):48 actual HDR captures and 20k analytical checks pass, equal-bright native RMSE .0254 with ambient compile-disabled; scoped common-lobe hook still pending, not default.
+- [Actual local multi-client collaboration fixture](research/owned-agent-chatroom/dispatcher-native-validation.md):147 model and17 actual process tests pass, six process executions with single writer, durable ordered log, resource CAS claims and readback. Native MCP/view and cross-cloud service not yet implemented. Shared GitHub work board remains source of truth.
