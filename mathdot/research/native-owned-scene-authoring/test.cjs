@@ -36,13 +36,15 @@ function create(mode){
  assert.equal(sha(read(path.join(project,"project.godot"))),sha(Buffer.from(cfg)));
  for(const f of files){assert.equal(sha(read(path.join(source,f))),original[f]);assert.equal(sha(read(path.join(add,f))),original[f]);}
  const after=sha(read(path.join(project,"mathdot_owned_scene.tscn")));
- assert.equal(after!==initialSha,mode==="save",mode+" only save changes owned fixed scene");
+ const diskTamper=mode==="disk_tamper"||mode==="postcommit_disk";
+ assert.equal(after!==initialSha,mode==="save"||diskTamper,mode+" only save or explicit trusted disk-tamper fixture changes owned fixed scene");
+ if(diskTamper)assert.equal(after,sha(Buffer.concat([blank,Buffer.from("\n")])),mode+" exact externally injected newline preserved");
  runs.push({mode,checks:result.checks,exit:run.status,changed_scene:after!==initialSha,source_unchanged:true});
  // Artifacts retained within the explicitly owned temporary workspace for audit.
  console.log(JSON.stringify(runs.at(-1)));
  return {owned,project,isolated};
 }
-for(const mode of ["save","undo","tamper","disabled"]) {
+for(const mode of ["save","undo","tamper","tamper_rotation","tamper_visibility","tamper_layout","tamper_root","tamper_resource","disk_tamper","history_tamper","postcommit_disk","postcommit_storage","disabled"]) {
  const env=create(mode);
  if(mode==="disabled"){
   const runtime=path.join(env.project,"runtime_refusal.gd");
