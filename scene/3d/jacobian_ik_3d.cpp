@@ -30,14 +30,62 @@
 
 #include "jacobian_ik_3d.h"
 
+void JacobianIK3D::_bind_methods() {
+	ClassDB::bind_method(D_METHOD("set_normalize_small_chains", "enabled"), &JacobianIK3D::set_normalize_small_chains);
+	ClassDB::bind_method(D_METHOD("is_normalizing_small_chains"), &JacobianIK3D::is_normalizing_small_chains);
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "normalize_small_chains"), "set_normalize_small_chains", "is_normalizing_small_chains");
+}
+
+void JacobianIK3D::set_normalize_small_chains(bool p_enabled) {
+	normalize_small_chains = p_enabled;
+}
+
+bool JacobianIK3D::is_normalizing_small_chains() const {
+	return normalize_small_chains;
+}
+
 void JacobianIK3D::_solve_iteration(double p_delta, Skeleton3D *p_skeleton, IterateIK3DSetting *p_setting, const Vector3 &p_destination) {
 	int joint_size = (int)p_setting->joints.size();
 	int chain_size = (int)p_setting->chain.size();
 
+	// Keep the original path for ordinary/larger chains and unsupported settings.
+	// An opt-in sub-unit rigid chain uses the same epsilon policy as a unit chain.
+	real_t normalization_scale = 1.0;
+	if (normalize_small_chains && chain_size >= 2 && chain_size == joint_size && !p_setting->extend_end_bone && p_destination.is_finite()) {
+		double total_length = 0.0;
+		bool supported = true;
+		for (int i = 0; i < joint_size; i++) {
+			if (!p_setting->joint_settings[i] || p_setting->joint_settings[i]->rotation_axis != ROTATION_AXIS_ALL || p_setting->joint_settings[i]->limitation.is_valid() ||
+					!p_setting->chain[i].is_finite() || !p_skeleton->get_bone_global_pose(p_setting->joints[i].bone).basis.is_rotation()) {
+				supported = false;
+				break;
+			}
+			if (i == chain_size - 1) {
+				continue;
+			}
+			IKModifier3DSolverInfo *solver_info = p_setting->solver_info_list[i];
+			if (!solver_info || !Math::is_finite(solver_info->length) || solver_info->length < 2.0 * CMP_EPSILON) {
+				supported = false;
+				break;
+			}
+			const real_t measured_length = p_setting->chain[i].distance_to(p_setting->chain[i + 1]);
+			if (!Math::is_finite(measured_length) || Math::abs(measured_length - solver_info->length) > 0.0001 * solver_info->length) {
+				supported = false;
+				break;
+			}
+			total_length += solver_info->length;
+		}
+		// Very distant or numerically unsupported targets retain the original behavior.
+		if (supported && Math::is_finite(total_length) && total_length > 0.0 && total_length < 1.0 &&
+				p_destination.distance_to(p_setting->chain[0]) <= 10000.0 * total_length) {
+			normalization_scale = total_length;
+		}
+	}
+
 	// Forwards.
 	for (int i = 0; i < joint_size; i++) {
 		IKModifier3DSolverInfo *solver_info = p_setting->solver_info_list[i];
-		if (!solver_info || Math::is_zero_approx(solver_info->length)) {
+		if (!solver_info || (normalization_scale == 1.0 ? Math::is_zero_approx(solver_info->length) : Math::is_zero_approx(solver_info->length / normalization_scale))) {
 			continue;
 		}
 
@@ -48,6 +96,10 @@ void JacobianIK3D::_solve_iteration(double p_delta, Skeleton3D *p_skeleton, Iter
 		Vector3 current_effector = p_setting->chain[chain_size - 1];
 		Vector3 head_to_effector = current_effector - current_head;
 		Vector3 effector_to_destination = p_destination - current_effector;
+		if (normalization_scale != 1.0) {
+			head_to_effector /= normalization_scale;
+			effector_to_destination /= normalization_scale;
+		}
 		Vector3 axis = head_to_effector.cross(effector_to_destination);
 
 		if (Math::is_zero_approx(axis.length_squared())) {
