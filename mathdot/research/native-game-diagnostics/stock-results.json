@@ -1,0 +1,371 @@
+{
+  "cases": 8,
+  "baseline_median_us": [
+    363,
+    373,
+    361
+  ],
+  "slow_median_us": [
+    3805,
+    3747,
+    3620
+  ],
+  "paired_ratios": [
+    10.482093663911845,
+    10.045576407506703,
+    10.02770083102493
+  ],
+  "median_paired_ratio": 10.045576407506703,
+  "scoped_elapsed_comparisons": [
+    {
+      "status": "regression",
+      "ratio": 10.482093663911845,
+      "threshold": 1.25,
+      "baseline_us": 363,
+      "candidate_us": 3805
+    },
+    {
+      "status": "regression",
+      "ratio": 10.045576407506703,
+      "threshold": 1.25,
+      "baseline_us": 373,
+      "candidate_us": 3747
+    },
+    {
+      "status": "regression",
+      "ratio": 10.02770083102493,
+      "threshold": 1.25,
+      "baseline_us": 361,
+      "candidate_us": 3620
+    }
+  ],
+  "comparison_selftests": 5,
+  "samples": [
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1522,
+      "engine_physics_frame_ms": null,
+      "engine_process_frame_ms": null,
+      "engine_static_allocated_bytes": {
+        "max": 45772156,
+        "median": 45770908,
+        "min": 45769876,
+        "p95": 45772156,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 46884897,
+        "median": 46884897,
+        "min": 46884897,
+        "p95": 46884897,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "baseline",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1097289984,
+      "workload_elapsed_us": {
+        "max": 1156,
+        "median": 363,
+        "min": 306,
+        "p95": 613,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 12000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1522,
+      "engine_physics_frame_ms": null,
+      "engine_process_frame_ms": null,
+      "engine_static_allocated_bytes": {
+        "max": 45772124,
+        "median": 45770876,
+        "min": 45769844,
+        "p95": 45772124,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 46884881,
+        "median": 46884881,
+        "min": 46884881,
+        "p95": 46884881,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "slow",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1597870080,
+      "workload_elapsed_us": {
+        "max": 8632,
+        "median": 3805,
+        "min": 3154,
+        "p95": 5485,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 120000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1522,
+      "engine_physics_frame_ms": null,
+      "engine_process_frame_ms": null,
+      "engine_static_allocated_bytes": {
+        "max": 45772124,
+        "median": 45770876,
+        "min": 45769844,
+        "p95": 45772124,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 46884881,
+        "median": 46884881,
+        "min": 46884881,
+        "p95": 46884881,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "slow",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1597870080,
+      "workload_elapsed_us": {
+        "max": 8121,
+        "median": 3747,
+        "min": 3201,
+        "p95": 4750,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 120000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1522,
+      "engine_physics_frame_ms": null,
+      "engine_process_frame_ms": null,
+      "engine_static_allocated_bytes": {
+        "max": 45772156,
+        "median": 45770908,
+        "min": 45769876,
+        "p95": 45772156,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 46884897,
+        "median": 46884897,
+        "min": 46884897,
+        "p95": 46884897,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "baseline",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1097289984,
+      "workload_elapsed_us": {
+        "max": 853,
+        "median": 373,
+        "min": 298,
+        "p95": 676,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 12000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1522,
+      "engine_physics_frame_ms": null,
+      "engine_process_frame_ms": null,
+      "engine_static_allocated_bytes": {
+        "max": 45772156,
+        "median": 45770908,
+        "min": 45769876,
+        "p95": 45772156,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 46884897,
+        "median": 46884897,
+        "min": 46884897,
+        "p95": 46884897,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "baseline",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1097289984,
+      "workload_elapsed_us": {
+        "max": 2237,
+        "median": 361,
+        "min": 298,
+        "p95": 765,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 12000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1522,
+      "engine_physics_frame_ms": null,
+      "engine_process_frame_ms": null,
+      "engine_static_allocated_bytes": {
+        "max": 45772124,
+        "median": 45770876,
+        "min": 45769844,
+        "p95": 45772124,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 46884881,
+        "median": 46884881,
+        "min": 46884881,
+        "p95": 46884881,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "slow",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1597870080,
+      "workload_elapsed_us": {
+        "max": 4965,
+        "median": 3620,
+        "min": 3244,
+        "p95": 4497,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 120000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 1,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1522,
+      "engine_physics_frame_ms": null,
+      "engine_process_frame_ms": null,
+      "engine_static_allocated_bytes": {
+        "max": 45772132,
+        "median": 45770884,
+        "min": 45769852,
+        "p95": 45772132,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 46884885,
+        "median": 46884885,
+        "min": 46884885,
+        "p95": 46884885,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "fault",
+      "variant": "fault",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1097289984,
+      "workload_elapsed_us": {
+        "max": 728,
+        "median": 325,
+        "min": 298,
+        "p95": 485,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 12000
+    },
+    {
+      "schema": 1,
+      "status": "invalid_variant"
+    }
+  ]
+}

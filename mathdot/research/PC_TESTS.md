@@ -33,3 +33,12 @@ Persistent game interaction: [live fixture sessions](https://github.com/kasherda
 ## Stable headless editor regressions
 
 Run `python mathdot/research/headless-editor-tests/run.py --engine /path/to/Mathdot` against the built engine. It launches two disposable headless editor fixtures in fresh profiles: preview callback/resource release and explicit scene save without dummy texture readback. Linux clean-build gate: 515/515 callbacks, no retained resources, 4/4 native save checks; selected native 89/89 and existing standalone PC labs 8/8. No actual GPU or graphical editor validation.
+
+## Additional CPU mathematics and native game fixtures
+
+- `node mathdot/research/frontier-layered-optics/benchmark.js` — synthetic positive two-flux layered optical surrogate and authored routing, 28,000 frames.
+- `node mathdot/research/frontier-integral-textures/benchmark.js` — compressed separable integral textures, storage-equivalent CPU comparison with held-out offline selection.
+- `node mathdot/research/frontier-sg-cap/benchmark.js` — normalized spherical Gaussian cap integral, 23,584 cases and float32-input limitation.
+- `godot --headless --path mathdot/research/agent-rig-validation --script validate.gd` — eight fixed rig-readiness fixtures. Fresh profile recommended.
+- `python mathdot/research/native-game-diagnostics/run_tests.py --godot /path/to/Mathdot` — eight fixed launch cases, five comparisons. No real GPU in cloud.
+- [Native structural scene edit](https://github.com/kasherdata/Mathdot/tree/review/native-structural-scene-edit) requires matching experimental review engine; 31 native checks twice. This experimental class is not in default.

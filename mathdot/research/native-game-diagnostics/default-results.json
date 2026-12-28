@@ -1,0 +1,407 @@
+{
+  "cases": 8,
+  "baseline_median_us": [
+    1993,
+    2141,
+    2124
+  ],
+  "slow_median_us": [
+    16420,
+    20655,
+    14116
+  ],
+  "paired_ratios": [
+    8.23883592574009,
+    9.647361046240075,
+    6.645951035781544
+  ],
+  "median_paired_ratio": 8.23883592574009,
+  "scoped_elapsed_comparisons": [
+    {
+      "status": "regression",
+      "ratio": 8.23883592574009,
+      "threshold": 1.25,
+      "baseline_us": 1993,
+      "candidate_us": 16420
+    },
+    {
+      "status": "regression",
+      "ratio": 9.647361046240075,
+      "threshold": 1.25,
+      "baseline_us": 2141,
+      "candidate_us": 20655
+    },
+    {
+      "status": "regression",
+      "ratio": 6.645951035781544,
+      "threshold": 1.25,
+      "baseline_us": 2124,
+      "candidate_us": 14116
+    }
+  ],
+  "comparison_selftests": 5,
+  "samples": [
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1556,
+      "engine_physics_frame_ms": null,
+      "engine_process_frame_ms": null,
+      "engine_static_allocated_bytes": {
+        "max": 46313395,
+        "median": 46312147,
+        "min": 46311115,
+        "p95": 46313395,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 47426200,
+        "median": 47426200,
+        "min": 47426200,
+        "p95": 47426200,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "baseline",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1097289984,
+      "workload_elapsed_us": {
+        "max": 3324,
+        "median": 1993,
+        "min": 1228,
+        "p95": 2178,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 12000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1556,
+      "engine_physics_frame_ms": {
+        "max": 1.856,
+        "median": 1.856,
+        "min": 0.402,
+        "p95": 1.856,
+        "samples": 61
+      },
+      "engine_process_frame_ms": {
+        "max": 22.568,
+        "median": 22.568,
+        "min": 22.317,
+        "p95": 22.568,
+        "samples": 61
+      },
+      "engine_static_allocated_bytes": {
+        "max": 46314419,
+        "median": 46312611,
+        "min": 46311083,
+        "p95": 46314419,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 47426184,
+        "median": 47426184,
+        "min": 47426184,
+        "p95": 47426184,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "slow",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1597870080,
+      "workload_elapsed_us": {
+        "max": 22246,
+        "median": 16420,
+        "min": 12630,
+        "p95": 21265,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 120000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1556,
+      "engine_physics_frame_ms": {
+        "max": 2.648,
+        "median": 2.648,
+        "min": 0.095,
+        "p95": 2.648,
+        "samples": 56
+      },
+      "engine_process_frame_ms": {
+        "max": 26.648,
+        "median": 24.416,
+        "min": 24.416,
+        "p95": 26.648,
+        "samples": 56
+      },
+      "engine_static_allocated_bytes": {
+        "max": 46314419,
+        "median": 46312467,
+        "min": 46311083,
+        "p95": 46314419,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 47426184,
+        "median": 47426184,
+        "min": 47426184,
+        "p95": 47426184,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "slow",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1597870080,
+      "workload_elapsed_us": {
+        "max": 26565,
+        "median": 20655,
+        "min": 12382,
+        "p95": 23707,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 120000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1556,
+      "engine_physics_frame_ms": null,
+      "engine_process_frame_ms": null,
+      "engine_static_allocated_bytes": {
+        "max": 46313395,
+        "median": 46312147,
+        "min": 46311115,
+        "p95": 46313395,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 47426200,
+        "median": 47426200,
+        "min": 47426200,
+        "p95": 47426200,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "baseline",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1097289984,
+      "workload_elapsed_us": {
+        "max": 6466,
+        "median": 2141,
+        "min": 1754,
+        "p95": 2262,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 12000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1556,
+      "engine_physics_frame_ms": null,
+      "engine_process_frame_ms": null,
+      "engine_static_allocated_bytes": {
+        "max": 46313395,
+        "median": 46312147,
+        "min": 46311115,
+        "p95": 46313395,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 47426200,
+        "median": 47426200,
+        "min": 47426200,
+        "p95": 47426200,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "baseline",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1097289984,
+      "workload_elapsed_us": {
+        "max": 2196,
+        "median": 2124,
+        "min": 1252,
+        "p95": 2170,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 12000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 0,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1556,
+      "engine_physics_frame_ms": {
+        "max": 1.635,
+        "median": 1.635,
+        "min": 1.635,
+        "p95": 1.635,
+        "samples": 53
+      },
+      "engine_process_frame_ms": {
+        "max": 24.392,
+        "median": 24.392,
+        "min": 24.392,
+        "p95": 24.392,
+        "samples": 53
+      },
+      "engine_static_allocated_bytes": {
+        "max": 46314419,
+        "median": 46312467,
+        "min": 46311083,
+        "p95": 46314419,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 47426184,
+        "median": 47426184,
+        "min": 47426184,
+        "p95": 47426184,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "ok",
+      "variant": "slow",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1597870080,
+      "workload_elapsed_us": {
+        "max": 25122,
+        "median": 14116,
+        "min": 12549,
+        "p95": 22199,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 120000
+    },
+    {
+      "diagnostic_log_counts": {
+        "fixture_expected_fault": 1,
+        "fixture_expected_warning": 1
+      },
+      "engine_node_count": 2,
+      "engine_object_count": 1556,
+      "engine_physics_frame_ms": null,
+      "engine_process_frame_ms": null,
+      "engine_static_allocated_bytes": {
+        "max": 46313371,
+        "median": 46312123,
+        "min": 46311091,
+        "p95": 46313371,
+        "samples": 80
+      },
+      "engine_static_peak_allocated_bytes": {
+        "max": 47426188,
+        "median": 47426188,
+        "min": 47426188,
+        "p95": 47426188,
+        "samples": 80
+      },
+      "gpu_frame_ms": null,
+      "gpu_memory_bytes": null,
+      "gpu_status": "unavailable_headless",
+      "mode": "headless",
+      "sample_engine_physics_frames": 80,
+      "sample_engine_process_frames": 80,
+      "sample_frames_drawn": 0,
+      "sample_physics_callbacks": 80,
+      "sample_process_callbacks": 80,
+      "schema": 1,
+      "status": "fault",
+      "variant": "fault",
+      "warmup_process_callbacks": 12,
+      "workload_checksum": 1097289984,
+      "workload_elapsed_us": {
+        "max": 1514,
+        "median": 1281,
+        "min": 1229,
+        "p95": 1461,
+        "samples": 80
+      },
+      "workload_iterations_per_frame": 12000
+    },
+    {
+      "schema": 1,
+      "status": "invalid_variant"
+    }
+  ]
+}
