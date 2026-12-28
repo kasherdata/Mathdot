@@ -1,5 +1,5 @@
 "use strict";
-const {dispatcher}=require("./dispatcher.cjs");
+const {dispatcher}=require("../dispatcher.cjs");
 const exact=(x,k)=>x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));
 const token=x=>typeof x==="string"&&/^[a-zA-Z0-9_-]{1,40}$/.test(x);
 const schema=(properties,required)=>({type:"object",properties,required,additionalProperties:false});
