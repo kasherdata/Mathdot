@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotAnimationBinding" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Explicit local structural binding report for an existing animation and mixer root.
+	</brief_description>
+	<description>
+		An experimental read-only, synchronous main-thread helper. It does not play animations, load resources, instantiate scenes, discover projects, inspect arbitrary properties, invoke script methods, modify nodes or assets, or expose an external interface. Supply the actual mixer root and root-motion track. A bound result means compatible native structural target only, not proof of visible motion, cache readiness, pose quality or deformation correctness.
+		Script-backed and extension objects are intentionally unsupported. A script-backed or extension animation or mixer root refuses the query; encountering one on a relative path or when inspecting native mesh metadata yields an unknown status. Use only a stable scene with caller-held object lifetimes during the call. No report or object pointer is cached.
+	</description>
+	<methods>
+		<method name="inspect" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="animation" type="Animation" />
+			<param index="1" name="mixer_root" type="Node" />
+			<param index="2" name="root_motion_track" type="NodePath" default="NodePath(&quot;&quot;)" />
+			<description>
+				Returns [code]{schema_version = 1, ok = true, records = ...}[/code] in original track-index order or [code]{schema_version = 1, ok = false, reason = ...}[/code] without partial records. Each record has index, integer type, path, path_omitted, status and detail. Status is bound, broken, binding_unknown or skipped. Supported tracks are 3D position, rotation, scale and blend shape. Missing ordinary native node, bone or shape, or wrong native type is broken. Root motion, unsupported paths, other track types, compressed tracks (not scanned), empty tracks, script/extension-backed hierarchy and non-[ArrayMesh] shape metadata are unknown. Disabled tracks are skipped. A null root marks supported tracks unknown. Noncanonical paths are omitted and never followed: absolute, parent, unique-name, multi-subname, literal separator components and empty paths. Ordinary relative paths, lone dot and supplied-root subname paths are permitted.
+				The report refuses oversized inputs: at most 8192 tracks, 32 path names, 16 subnames before semantic filtering, 128 characters per component, conservative path length 1024 and 2 MiB conservative serialized report budget. Shape metadata inspection is limited to 4096 names per mesh and 65536 total per call; excess is unknown. No automatic changes to importer or animation behavior.
+			</description>
+		</method>
+	</methods>
+</class>
