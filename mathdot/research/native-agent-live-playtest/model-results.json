@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "name": "two independent profiles; schedule interleaved to six ticks",
+      "pass": true
+    },
+    {
+      "name": "duplicate save profile rejected",
+      "pass": true
+    },
+    {
+      "name": "crash rollback; checkpoint4 plus deterministic replay",
+      "pass": true
+    },
+    {
+      "name": "safe replay rejects changed revision before mutation",
+      "pass": true
+    },
+    {
+      "name": "tampered checkpoint state, trace, profile, seed, plan refused",
+      "pass": true
+    },
+    {
+      "name": "edit-then-restart separate profile B, replay reproducible",
+      "pass": true
+    },
+    {
+      "name": "schema rejects unknown action, gaps, extra keys, length",
+      "pass": true
+    },
+    {
+      "name": "schedule order invariant across 100 seeds",
+      "pass": true
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "modelOnly": true,
+  "replayA": {
+    "tick": 12,
+    "x": 0,
+    "hp": 12,
+    "max_hp": 12,
+    "potions": 0,
+    "enemy_hp": 0,
+    "rng": 1128531975,
+    "killed": true,
+    "kill_tick": 7,
+    "damage_taken": 4
+  },
+  "replayB": {
+    "tick": 12,
+    "x": 0,
+    "hp": 12,
+    "max_hp": 12,
+    "potions": 1,
+    "enemy_hp": 0,
+    "rng": 1142072648,
+    "killed": true,
+    "kill_tick": 4,
+    "damage_taken": 3
+  }
+}
