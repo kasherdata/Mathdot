@@ -1,0 +1,27 @@
+# Independent skeptical review of native cubic arc-length enclosure
+
+Reviewed exact candidate 0dfee721ba6f6c23a0671f80e450902d623d4ae9. No demonstrated unsound enclosure was found under the declared supported IEEE binary64 conditions. This successor adds conservative arithmetic-mode checks and synthetic oracle evidence, not a production approval. Original review branch and shared point-triangle interval implementation are unchanged.
+
+## Mathematical review
+
+- The base lower chord and upper control-polygon lengths enclose the cubic curve's length by triangle inequality and derivative Bernstein convexity. Interval operations contain represented finite input coordinates under ordinary IEEE rounded arithmetic with gradual underflow: endpoint arithmetic expanded to adjacent values; overflow refuses instead of producing finite false bounds.
+- Translate-first and optional quarter-scale-before-translation each enclose their exact operation. Power-of-two normalization has e in [-1022,1025] after pre-scale restoration; subnormal intermediate rounding is bounded by adjacent values. The choice affects width, not correctness. Final rescale expands endpoints again and refuses infinite upper results; clamping lower to zero is physically valid. Prior quantization cannot be recovered, and local_coordinates remains an explicit caller attestation, not a detected guarantee.
+- sqrt_endpoint normalizes exact positive x via frexp into a∈[0.5,2), even exponent. The outward square comparison up(round(y²))≤a proves lower root, down(round(y²))≥a proves upper. Result exponent range is normal even for minimum positive subnormal x; reversible ldexp guards rescaling. A platform sqrt seed outside 16 adjustment steps refuses, not falsely certifies.
+- Projected bound: for actual unit chord u and cubic derivative v, a=v·u, w=v−au; if all quadratic Bernstein a controls are positive then a>=m>0 and ||v||−a=||w||²/(||v||+a). Integral of a is exact chord length, and integrated ||w||² comes from correct Bernstein product matrix (1/5,1/10,1/30,2/15 entries). Denominator lies between 2m and M+A. Interval computations include exact quantities; invalid projection reverts to base bracket. No false use of projection if chord direction indeterminate. Subdivision preserves cubic de Casteljau controls and combines brackets outward. 
+- Exact-line shortcut uses comparisons for axis-aligned monotone controls, or signed int64 products of coordinate differences <=2^26, products <=2^52; no overflow. Monotone collinearity means exact length equals chord.
+- Acceptance compares conservative radius of actual represented midpoint against a lower enclosure of abs_tol+rel_tol*lower_length (nonnegative rel). Local cap may still be okay if final global bound is narrow. Tolerance arithmetic overflow makes status unsupported, a safe refusal.
+
+## Independent V8 numerical audit
+
+Run node skeptical_checks.cjs; exact body tested in V8. BigInt independently decodes binary64 mantissa/exponent to exact dyadics.
+
+1. sqrt algorithm mirror: every positive exponent bin with mantissa edge controls + 100,000 pseudorandom binary64 bit patterns, 120,427 positive finite values total. Exact BigInt square comparison verifies both returned endpoints. Zero false bounds/refusals; max adjustment 1 iteration, width at most 2 ulps (includes min positive subnormal).
+2. normalization mirror: 50,000 random finite binary64 12-coordinate sets plus 100 combinations of signed zeros, min-subnormal, min-normal, ±1, ±max finite. 601,200 exact coordinate-difference containment comparisons, 26 quarter-scale fallback sets, exponent range −1022…1025, zero false bounds/refusals.
+
+These tests validate the exact mathematical subroutines in a V8 mirror, not the actual native C++ toolchain or a broad full-curve oracle. Native C++ tests' stored approximate reference/slack comparisons are useful regressions but alone cannot prove enclosure near a tight endpoint. Require independent high-precision full-curve integral/analytic checks in native builds, actual compiler flags, and extreme dynamic range/refusal cases before merging.
+
+## Arithmetic guard hardening
+
+Existing shared supported_arithmetic() probes subnormal output against RHS expressions which may themselves be subject to nonstandard effective flushing on some compiler/platforms. No current-platform false accept has been demonstrated. Add arc-specific extra raw uint64 bit pattern checks (memcpy, no aliasing) for minsub addition, min-normal halving and nextafter(±0), plus exact half-ULP ties at 1.0 and 1+ulp to detect effective nearest-even versus directed arithmetic. A differing floating/integer endian layout safely refuses. This checks effective operations rather than assuming a single rounding-status API observes all hardware registers. The original IEEE, fast-math and fegetround guards still run. Does not change caller rounding/FTZ/DAZ modes.
+
+Added conditional x86 SSE2 arithmetic native fixture for FTZ-only and explicit MXCSR upward rounding. Restores initial MXCSR before assertions and checks mode bits. DAZ is only cleared, not set on potentially unsupported old hardware; standalone DAZ-only testing requires confirmed CPU support. The test guard limits it to compilers targeting SSE2 FP arithmetic, not merely existence of SSE intrinsics. Native compile and execution remain pending. Bit probes reduce portability uncertainty but do not constitute a proof of every possible C++ library/compiler FP implementation. No main, game asset or user PC work.

@@ -34,6 +34,7 @@
 #include "mathdot_triangle_distance_math.h"
 
 #include <cstdint>
+#include <cstring>
 
 // Offline-only reference. Reuse the existing checked IEEE interval primitives;
 // no change to Curve3D, its cache, or rendering/physics.
@@ -48,6 +49,34 @@ struct ArcResult {
 	int nodes = 0, max_depth = 0, projections = 0, valid_projections = 0;
 	bool cap = false, line = false, point = false;
 };
+
+// Additional arc-specific capability check: compare raw binary64 bit patterns,
+// not a subnormal arithmetic expression that could be flushed on both sides
+// of a comparison. No changes to the caller's floating-point mode.
+inline uint64_t arithmetic_bits(double x) {
+	uint64_t bits = 0;
+	if constexpr (sizeof(double) == sizeof(uint64_t)) {
+		std::memcpy(&bits, &x, sizeof(bits));
+	}
+	return bits;
+}
+inline bool arc_supported_arithmetic() {
+	if (!supported_arithmetic() || sizeof(double) != sizeof(uint64_t)) return false;
+	volatile double tiny = std::numeric_limits<double>::denorm_min();
+	volatile double normal = std::numeric_limits<double>::min();
+	volatile double half = 0.5;
+	// Two independent half-ULP ties also check effective nearest-even addition,
+	// including machines where a separate FP control register could differ.
+	volatile double one = 0x1.0p0;
+	volatile double odd = 0x1.0000000000001p0;
+	volatile double half_ulp = 0x1.0p-53;
+	return arithmetic_bits(rounded_add(tiny, tiny)) == UINT64_C(0x0000000000000002) &&
+			arithmetic_bits(rounded_mul(normal, half)) == UINT64_C(0x0008000000000000) &&
+			arithmetic_bits(up(0.0)) == UINT64_C(0x0000000000000001) &&
+			arithmetic_bits(down(0.0)) == UINT64_C(0x8000000000000001) &&
+			arithmetic_bits(rounded_add(one, half_ulp)) == UINT64_C(0x3ff0000000000000) &&
+			arithmetic_bits(rounded_add(odd, half_ulp)) == UINT64_C(0x3ff0000000000002);
+}
 
 // Verify sqrt with outward square comparisons in a normal, bounded binade.
 // frexp/ldexp are exact for these normal power-of-two normalizations.
@@ -218,7 +247,7 @@ inline ArcResult query(const Points &p, bool local, double abs, double rel, int 
 			max_depth < 0 || max_depth > 24 || max_nodes < 1 || max_nodes > 1000000) return r;
 	for (double x : p) if (!std::isfinite(x)) return r;
 	r.status = ArcStatus::UNSUPPORTED_ARITHMETIC;
-	if (!supported_arithmetic()) return r;
+	if (!arc_supported_arithmetic()) return r;
 	bool point = true;
 	for (int i = 3; i < 12; ++i) if (p[i] != p[i%3]) point = false;
 	if (point) { r.point = true; r.status = ArcStatus::OK; return r; }

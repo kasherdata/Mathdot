@@ -36,6 +36,11 @@
 #include "mathdot_cubic_arc_length_fixtures.h"
 #include "tests/test_macros.h"
 
+#if defined(__SSE2_MATH__) || defined(_M_X64) || (defined(_M_IX86_FP) && _M_IX86_FP >= 2)
+#include <xmmintrin.h>
+#define MATHDOT_ARC_TEST_MXCSR
+#endif
+
 namespace TestMathdotCubicArcLength {
 using namespace mathdot_cubic_arc_length;
 static constexpr Points loop = {0,0,0,1,1,0,-1,1,0,0,0,0};
@@ -50,7 +55,7 @@ static void verify(const ArcResult &r, double ref, double slack) {
 	CHECK(r.midpoint <= r.length.hi);
 }
 TEST_CASE("[Mathdot][CubicArcLength] Analytic and coincident endpoints") {
-	REQUIRE(supported_arithmetic());
+	REQUIRE(arc_supported_arithmetic());
 	ArcResult a = query(loop,true,1e-5,0.0,20,20001);
 	verify(a,2.036693895484153,1e-12);
 	CHECK(a.radius <= 1e-5);
@@ -71,7 +76,7 @@ TEST_CASE("[Mathdot][CubicArcLength] Analytic and coincident endpoints") {
 	CHECK(a.radius == 0.0);
 }
 TEST_CASE("[Mathdot][CubicArcLength] Fresh reference and bounded work") {
-	REQUIRE(supported_arithmetic());
+	REQUIRE(arc_supported_arithmetic());
 	int64_t ordinary_nodes = 0, projected_nodes = 0;
 	for (const Fixture &f : fixtures) {
 		const ArcResult a = query(f.p,true,f.tolerance,0.0,20,20001,false);
@@ -92,7 +97,7 @@ TEST_CASE("[Mathdot][CubicArcLength] Fresh reference and bounded work") {
 	CHECK(projected_nodes < ordinary_nodes);
 }
 TEST_CASE("[Mathdot][CubicArcLength] Extreme scale and explicit refusal") {
-	REQUIRE(supported_arithmetic());
+	REQUIRE(arc_supported_arithmetic());
 	for (int k : {-1000,-700,-300,-100,0,100,300,700,1000}) {
 		Points p = loop;
 		for (double &x : p) x = std::ldexp(x,k);
@@ -134,6 +139,38 @@ TEST_CASE("[Mathdot][CubicArcLength] Refuses unsupported rounding mode without c
 		CHECK(bad.status == ArcStatus::UNSUPPORTED_ARITHMETIC);
 	}
 }
+#ifdef MATHDOT_ARC_TEST_MXCSR
+TEST_CASE("[Mathdot][CubicArcLength] Rejects effective FTZ and MXCSR upward modes") {
+	REQUIRE(arc_supported_arithmetic());
+	const unsigned int initial = _mm_getcsr();
+	constexpr unsigned int daz = 1u << 6;
+	constexpr unsigned int ftz = 1u << 15;
+	constexpr unsigned int rounding = 3u << 13;
+	constexpr unsigned int mode_mask = daz | ftz | rounding;
+	// SSE supports FTZ. DAZ itself can be optional on older x86 CPUs, so
+	// only clear DAZ here; do not set an unverified reserved MXCSR bit.
+	const unsigned int ftz_only = (initial & ~daz) | ftz;
+	_mm_setcsr(ftz_only);
+	const ArcResult bad_ftz = query(loop, true, 1e-5, 0.0, 20, 20001);
+	const unsigned int after_ftz = _mm_getcsr();
+	_mm_setcsr(initial);
+	CHECK(bad_ftz.status == ArcStatus::UNSUPPORTED_ARITHMETIC);
+	CHECK((after_ftz & mode_mask) == (ftz_only & mode_mask));
+
+	// Explicitly change effective SSE rounding, even on platforms where
+	// fegetround() may report only another floating-point control register.
+	const unsigned int upward = (initial & ~rounding) | (2u << 13);
+	_mm_setcsr(upward);
+	const ArcResult bad_upward = query(loop, true, 1e-5, 0.0, 20, 20001);
+	const unsigned int after_upward = _mm_getcsr();
+	_mm_setcsr(initial);
+	const unsigned int restored = _mm_getcsr();
+	CHECK(bad_upward.status == ArcStatus::UNSUPPORTED_ARITHMETIC);
+	CHECK((after_upward & mode_mask) == (upward & mode_mask));
+	CHECK(restored == initial);
+}
+#undef MATHDOT_ARC_TEST_MXCSR
+#endif
 TEST_CASE("[Mathdot][CubicArcLength] Script-facing contract") {
 	Ref<MathdotCubicArcLength> x;
 	x.instantiate();
