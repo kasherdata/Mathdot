@@ -1,0 +1,1120 @@
+[
+  {
+    "label": "exact diagonal correction",
+    "result": {
+      "status": "ok",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            2,
+            8,
+            0,
+            8,
+            6
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "source": [
+            0,
+            0
+          ],
+          "triangles": 2,
+          "baseline": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "selected": [
+            {
+              "max": 0,
+              "rms": 0,
+              "maxSquared": [
+                "0",
+                "1"
+              ],
+              "rmsSquared": [
+                "0",
+                "1"
+              ]
+            }
+          ],
+          "baselineTransition": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "selectedTransition": [
+            {
+              "max": 0,
+              "rms": 0,
+              "maxSquared": [
+                "0",
+                "1"
+              ],
+              "rmsSquared": [
+                "0",
+                "1"
+              ]
+            }
+          ],
+          "qualified": 1,
+          "reasons": []
+        }
+      ],
+      "replacedLevels": 1,
+      "rejectedSourceCount": 0,
+      "diagnostics": {
+        "edgesTested": 2,
+        "edgesAccepted": 2,
+        "pairTests": 62
+      }
+    }
+  },
+  {
+    "label": "reverse regression",
+    "result": {
+      "status": "ok",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            2,
+            8,
+            0,
+            8,
+            6
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "source": "baseline",
+          "triangles": 2,
+          "baseline": [
+            {
+              "max": 0,
+              "rms": 0,
+              "maxSquared": [
+                "0",
+                "1"
+              ],
+              "rmsSquared": [
+                "0",
+                "1"
+              ]
+            }
+          ],
+          "selected": [
+            {
+              "max": 0,
+              "rms": 0,
+              "maxSquared": [
+                "0",
+                "1"
+              ],
+              "rmsSquared": [
+                "0",
+                "1"
+              ]
+            }
+          ],
+          "baselineTransition": [
+            {
+              "max": 0,
+              "rms": 0,
+              "maxSquared": [
+                "0",
+                "1"
+              ],
+              "rmsSquared": [
+                "0",
+                "1"
+              ]
+            }
+          ],
+          "selectedTransition": [
+            {
+              "max": 0,
+              "rms": 0,
+              "maxSquared": [
+                "0",
+                "1"
+              ],
+              "rmsSquared": [
+                "0",
+                "1"
+              ]
+            }
+          ],
+          "qualified": 0,
+          "reasons": [
+            [
+              0,
+              0,
+              "no exact Pareto improvement"
+            ]
+          ]
+        }
+      ],
+      "replacedLevels": 0,
+      "rejectedSourceCount": 0,
+      "diagnostics": {
+        "edgesTested": 1,
+        "edgesAccepted": 1,
+        "pairTests": 62
+      }
+    }
+  },
+  {
+    "label": "same area duplicate hole",
+    "result": {
+      "status": "ok",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            2,
+            6,
+            2,
+            8,
+            6
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "source": "baseline",
+          "triangles": 2,
+          "baseline": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "selected": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "baselineTransition": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "selectedTransition": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "qualified": 0,
+          "reasons": [
+            [
+              0,
+              0,
+              "overlapping triangles"
+            ]
+          ]
+        }
+      ],
+      "replacedLevels": 0,
+      "rejectedSourceCount": 0,
+      "diagnostics": {
+        "edgesTested": 1,
+        "edgesAccepted": 1,
+        "pairTests": 46
+      }
+    }
+  },
+  {
+    "label": "mismatched budget",
+    "result": {
+      "status": "ok",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            2,
+            6,
+            2,
+            8,
+            6
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "source": "baseline",
+          "triangles": 2,
+          "baseline": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "selected": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "baselineTransition": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "selectedTransition": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "qualified": 0,
+          "reasons": []
+        }
+      ],
+      "replacedLevels": 0,
+      "rejectedSourceCount": 0,
+      "diagnostics": {
+        "edgesTested": 1,
+        "edgesAccepted": 1,
+        "pairTests": 45
+      }
+    }
+  },
+  {
+    "label": "different authored UVs",
+    "result": {
+      "status": "ok",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            2,
+            6,
+            2,
+            8,
+            6
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "source": "baseline",
+          "triangles": 2,
+          "baseline": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "selected": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "baselineTransition": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "selectedTransition": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            }
+          ],
+          "qualified": 0,
+          "reasons": []
+        }
+      ],
+      "replacedLevels": 0,
+      "rejectedSourceCount": 1,
+      "diagnostics": {
+        "edgesTested": 1,
+        "edgesAccepted": 1,
+        "pairTests": 45
+      }
+    }
+  },
+  {
+    "label": "scope refused",
+    "result": {
+      "status": "refuse",
+      "reason": "explicit authored scope required",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            2,
+            6,
+            2,
+            8,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "warped geometry refused",
+    "result": {
+      "status": "refuse",
+      "reason": "not axis-aligned planar",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            2,
+            6,
+            2,
+            8,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "second active channel blocks improvement",
+    "result": {
+      "status": "ok",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            2,
+            6,
+            2,
+            8,
+            6
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "source": "baseline",
+          "triangles": 2,
+          "baseline": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            },
+            {
+              "max": 64,
+              "rms": 18.475208614068023,
+              "maxSquared": [
+                "4096",
+                "1"
+              ],
+              "rmsSquared": [
+                "1024",
+                "3"
+              ]
+            }
+          ],
+          "selected": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            },
+            {
+              "max": 64,
+              "rms": 18.475208614068023,
+              "maxSquared": [
+                "4096",
+                "1"
+              ],
+              "rmsSquared": [
+                "1024",
+                "3"
+              ]
+            }
+          ],
+          "baselineTransition": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            },
+            {
+              "max": 64,
+              "rms": 18.475208614068023,
+              "maxSquared": [
+                "4096",
+                "1"
+              ],
+              "rmsSquared": [
+                "1024",
+                "3"
+              ]
+            }
+          ],
+          "selectedTransition": [
+            {
+              "max": 128,
+              "rms": 52.255781179374466,
+              "maxSquared": [
+                "16384",
+                "1"
+              ],
+              "rmsSquared": [
+                "8192",
+                "3"
+              ]
+            },
+            {
+              "max": 64,
+              "rms": 18.475208614068023,
+              "maxSquared": [
+                "4096",
+                "1"
+              ],
+              "rmsSquared": [
+                "1024",
+                "3"
+              ]
+            }
+          ],
+          "qualified": 0,
+          "reasons": [
+            [
+              0,
+              0,
+              "no exact Pareto improvement"
+            ]
+          ]
+        }
+      ],
+      "replacedLevels": 0,
+      "rejectedSourceCount": 0,
+      "diagnostics": {
+        "edgesTested": 1,
+        "edgesAccepted": 1,
+        "pairTests": 62
+      }
+    }
+  },
+  {
+    "label": "duplicate position refused",
+    "result": {
+      "status": "refuse",
+      "reason": "seams/duplicate projected positions refused",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            2,
+            6,
+            2,
+            8,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "nonmonotone baseline refused",
+    "result": {
+      "status": "refuse",
+      "reason": "baseline distance/count order invalid",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            2,
+            6,
+            2,
+            8,
+            6
+          ]
+        },
+        {
+          "size": 0.05,
+          "indices": [
+            0,
+            2,
+            8,
+            0,
+            8,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "greedy counterexample: DAG keeps earlier baseline and later improvement",
+    "result": {
+      "status": "ok",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            1,
+            8,
+            1,
+            2,
+            8,
+            8,
+            7,
+            0,
+            7,
+            6,
+            0
+          ]
+        },
+        {
+          "size": 0.2,
+          "indices": [
+            0,
+            2,
+            8,
+            0,
+            8,
+            6
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "source": "baseline",
+          "triangles": 4,
+          "baseline": [
+            {
+              "max": 193.65949499056327,
+              "rms": 77.7174369109018,
+              "maxSquared": [
+                "37504",
+                "1"
+              ],
+              "rmsSquared": [
+                "6040",
+                "1"
+              ]
+            }
+          ],
+          "selected": [
+            {
+              "max": 193.65949499056327,
+              "rms": 77.7174369109018,
+              "maxSquared": [
+                "37504",
+                "1"
+              ],
+              "rmsSquared": [
+                "6040",
+                "1"
+              ]
+            }
+          ],
+          "baselineTransition": [
+            {
+              "max": 193.65949499056327,
+              "rms": 77.7174369109018,
+              "maxSquared": [
+                "37504",
+                "1"
+              ],
+              "rmsSquared": [
+                "6040",
+                "1"
+              ]
+            }
+          ],
+          "selectedTransition": [
+            {
+              "max": 193.65949499056327,
+              "rms": 77.7174369109018,
+              "maxSquared": [
+                "37504",
+                "1"
+              ],
+              "rmsSquared": [
+                "6040",
+                "1"
+              ]
+            }
+          ],
+          "qualified": 1,
+          "reasons": []
+        },
+        {
+          "source": [
+            0,
+            1
+          ],
+          "triangles": 2,
+          "baseline": [
+            {
+              "max": 257.6198750096739,
+              "rms": 121.51268795205435,
+              "maxSquared": [
+                "66368",
+                "1"
+              ],
+              "rmsSquared": [
+                "44296",
+                "3"
+              ]
+            }
+          ],
+          "selected": [
+            {
+              "max": 193.65949499056327,
+              "rms": 83.23460818673925,
+              "maxSquared": [
+                "37504",
+                "1"
+              ],
+              "rmsSquared": [
+                "6928",
+                "1"
+              ]
+            }
+          ],
+          "baselineTransition": [
+            {
+              "max": 122.11470017978998,
+              "rms": 51.346318703919216,
+              "maxSquared": [
+                "14912",
+                "1"
+              ],
+              "rmsSquared": [
+                "23728",
+                "9"
+              ]
+            }
+          ],
+          "selectedTransition": [
+            {
+              "max": 108.81176406988355,
+              "rms": 32.2490309931942,
+              "maxSquared": [
+                "11840",
+                "1"
+              ],
+              "rmsSquared": [
+                "1040",
+                "1"
+              ]
+            }
+          ],
+          "qualified": 1,
+          "reasons": []
+        }
+      ],
+      "replacedLevels": 1,
+      "rejectedSourceCount": 0,
+      "diagnostics": {
+        "edgesTested": 6,
+        "edgesAccepted": 4,
+        "pairTests": 178
+      }
+    }
+  },
+  {
+    "label": "resource cap returns exact untouched baseline",
+    "result": {
+      "status": "refuse",
+      "reason": "work/time limit; whole baseline preserved",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            1,
+            8,
+            1,
+            2,
+            8,
+            8,
+            7,
+            0,
+            7,
+            6,
+            0
+          ]
+        },
+        {
+          "size": 0.2,
+          "indices": [
+            0,
+            2,
+            6,
+            2,
+            8,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "label": "candidate duplicates preserve deterministic first tie",
+    "result": {
+      "status": "ok",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            1,
+            8,
+            1,
+            2,
+            8,
+            8,
+            7,
+            0,
+            7,
+            6,
+            0
+          ]
+        },
+        {
+          "size": 0.2,
+          "indices": [
+            0,
+            2,
+            8,
+            0,
+            8,
+            6
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "source": "baseline",
+          "triangles": 4,
+          "baseline": [
+            {
+              "max": 193.65949499056327,
+              "rms": 77.7174369109018,
+              "maxSquared": [
+                "37504",
+                "1"
+              ],
+              "rmsSquared": [
+                "6040",
+                "1"
+              ]
+            }
+          ],
+          "selected": [
+            {
+              "max": 193.65949499056327,
+              "rms": 77.7174369109018,
+              "maxSquared": [
+                "37504",
+                "1"
+              ],
+              "rmsSquared": [
+                "6040",
+                "1"
+              ]
+            }
+          ],
+          "baselineTransition": [
+            {
+              "max": 193.65949499056327,
+              "rms": 77.7174369109018,
+              "maxSquared": [
+                "37504",
+                "1"
+              ],
+              "rmsSquared": [
+                "6040",
+                "1"
+              ]
+            }
+          ],
+          "selectedTransition": [
+            {
+              "max": 193.65949499056327,
+              "rms": 77.7174369109018,
+              "maxSquared": [
+                "37504",
+                "1"
+              ],
+              "rmsSquared": [
+                "6040",
+                "1"
+              ]
+            }
+          ],
+          "qualified": 1,
+          "reasons": []
+        },
+        {
+          "source": [
+            0,
+            1
+          ],
+          "triangles": 2,
+          "baseline": [
+            {
+              "max": 257.6198750096739,
+              "rms": 121.51268795205435,
+              "maxSquared": [
+                "66368",
+                "1"
+              ],
+              "rmsSquared": [
+                "44296",
+                "3"
+              ]
+            }
+          ],
+          "selected": [
+            {
+              "max": 193.65949499056327,
+              "rms": 83.23460818673925,
+              "maxSquared": [
+                "37504",
+                "1"
+              ],
+              "rmsSquared": [
+                "6928",
+                "1"
+              ]
+            }
+          ],
+          "baselineTransition": [
+            {
+              "max": 122.11470017978998,
+              "rms": 51.346318703919216,
+              "maxSquared": [
+                "14912",
+                "1"
+              ],
+              "rmsSquared": [
+                "23728",
+                "9"
+              ]
+            }
+          ],
+          "selectedTransition": [
+            {
+              "max": 108.81176406988355,
+              "rms": 32.2490309931942,
+              "maxSquared": [
+                "11840",
+                "1"
+              ],
+              "rmsSquared": [
+                "1040",
+                "1"
+              ]
+            }
+          ],
+          "qualified": 1,
+          "reasons": []
+        }
+      ],
+      "replacedLevels": 1,
+      "rejectedSourceCount": 0,
+      "diagnostics": {
+        "edgesTested": 6,
+        "edgesAccepted": 4,
+        "pairTests": 178
+      }
+    }
+  },
+  {
+    "label": "old greedy actually refuses planted input",
+    "result": {
+      "status": "refuse",
+      "reason": "mixed sequence worsens transition; leave entire baseline unchanged",
+      "lods": [
+        {
+          "size": 0.1,
+          "indices": [
+            0,
+            1,
+            8,
+            1,
+            2,
+            8,
+            8,
+            7,
+            0,
+            7,
+            6,
+            0
+          ]
+        },
+        {
+          "size": 0.2,
+          "indices": [
+            0,
+            2,
+            6,
+            2,
+            8,
+            6
+          ]
+        }
+      ]
+    }
+  }
+]
