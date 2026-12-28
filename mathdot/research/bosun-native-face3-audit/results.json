@@ -1,0 +1,659 @@
+{
+  "real_bits": 32,
+  "records": 1368,
+  "exact_permutation_base_cases": 228,
+  "max_finite_permutation_distance_spread": 0.6415355206859434,
+  "groups": {
+    "normal": {
+      "n": 36,
+      "precision_lost": 12,
+      "oracle_degenerate": 0,
+      "nonfinite_point": 0,
+      "nonfinite_native_distance": 0,
+      "geometric_feature_difference": 0,
+      "feature_uncertain": 0,
+      "below_true_minimum": 0,
+      "max_scalar_absolute": 2.4980018054066022e-15,
+      "max_scalar_scaled": 1.7663540160192468e-15,
+      "max_scalar_relative": 6.245004420458688e-15,
+      "max_point_scaled": 3.161013638317052e-8,
+      "max_native_real_distance_scaled": 8.557135552079234e-9,
+      "scalar_scaled_over_1e5": 0,
+      "point_scaled_over_1e5": 0,
+      "zero_distance_nonzero": 0
+    },
+    "all_coincident": {
+      "n": 6,
+      "precision_lost": 0,
+      "oracle_degenerate": 6,
+      "nonfinite_point": 6,
+      "nonfinite_native_distance": 6,
+      "geometric_feature_difference": 0,
+      "feature_uncertain": 0,
+      "below_true_minimum": 0,
+      "max_scalar_absolute": 0,
+      "max_scalar_scaled": 0,
+      "max_scalar_relative": 0,
+      "max_point_scaled": 0,
+      "max_native_real_distance_scaled": 0,
+      "scalar_scaled_over_1e5": 0,
+      "point_scaled_over_1e5": 0,
+      "zero_distance_nonzero": 0
+    },
+    "repeated_vertex": {
+      "n": 6,
+      "precision_lost": 6,
+      "oracle_degenerate": 6,
+      "nonfinite_point": 0,
+      "nonfinite_native_distance": 0,
+      "geometric_feature_difference": 0,
+      "feature_uncertain": 6,
+      "below_true_minimum": 0,
+      "max_scalar_absolute": 0.4167056182396812,
+      "max_scalar_scaled": 0.4167056182396812,
+      "max_scalar_relative": 1.863564150210737,
+      "max_point_scaled": 0.5999999940395355,
+      "max_native_real_distance_scaled": 0.4167056321608179,
+      "scalar_scaled_over_1e5": 2,
+      "point_scaled_over_1e5": 2,
+      "zero_distance_nonzero": 0
+    },
+    "collinear": {
+      "n": 6,
+      "precision_lost": 6,
+      "oracle_degenerate": 6,
+      "nonfinite_point": 0,
+      "nonfinite_native_distance": 0,
+      "geometric_feature_difference": 0,
+      "feature_uncertain": 6,
+      "below_true_minimum": 0,
+      "max_scalar_absolute": 3.142337604904999,
+      "max_scalar_scaled": 0.41991252539751156,
+      "max_scalar_relative": 47.999997871262565,
+      "max_point_scaled": 0.4285714269748756,
+      "max_native_real_distance_scaled": 0.4199124983967519,
+      "scalar_scaled_over_1e5": 2,
+      "point_scaled_over_1e5": 2,
+      "zero_distance_nonzero": 0
+    },
+    "collinear_reversed": {
+      "n": 6,
+      "precision_lost": 6,
+      "oracle_degenerate": 6,
+      "nonfinite_point": 0,
+      "nonfinite_native_distance": 0,
+      "geometric_feature_difference": 0,
+      "feature_uncertain": 6,
+      "below_true_minimum": 0,
+      "max_scalar_absolute": 0.03960780660605723,
+      "max_scalar_scaled": 0.013202602202019076,
+      "max_scalar_relative": 0.019803903303028614,
+      "max_point_scaled": 0.13333333532015482,
+      "max_native_real_distance_scaled": 0.013202587763468424,
+      "scalar_scaled_over_1e5": 2,
+      "point_scaled_over_1e5": 2,
+      "zero_distance_nonzero": 0
+    },
+    "thin_axis": {
+      "n": 312,
+      "precision_lost": 78,
+      "oracle_degenerate": 0,
+      "nonfinite_point": 78,
+      "nonfinite_native_distance": 78,
+      "geometric_feature_difference": 52,
+      "feature_uncertain": 2,
+      "below_true_minimum": 0,
+      "max_scalar_absolute": 0.0035341290722287295,
+      "max_scalar_scaled": 0.003534102109272279,
+      "max_scalar_relative": 9.047370290089225,
+      "max_point_scaled": 0.003905236736501998,
+      "max_native_real_distance_scaled": 0.0035341020137972597,
+      "scalar_scaled_over_1e5": 4,
+      "point_scaled_over_1e5": 4,
+      "zero_distance_nonzero": 17
+    },
+    "thin_diagonal": {
+      "n": 96,
+      "precision_lost": 48,
+      "oracle_degenerate": 48,
+      "nonfinite_point": 22,
+      "nonfinite_native_distance": 22,
+      "geometric_feature_difference": 8,
+      "feature_uncertain": 48,
+      "below_true_minimum": 16,
+      "max_scalar_absolute": 2965819.44720466,
+      "max_scalar_scaled": 0.49999971220337913,
+      "max_scalar_relative": 13263553.629724314,
+      "max_point_scaled": 0.49999988079072466,
+      "max_native_real_distance_scaled": 0.4999997211040068,
+      "scalar_scaled_over_1e5": 6,
+      "point_scaled_over_1e5": 6,
+      "zero_distance_nonzero": 0
+    },
+    "scaled_normal": {
+      "n": 72,
+      "precision_lost": 0,
+      "oracle_degenerate": 0,
+      "nonfinite_point": 42,
+      "nonfinite_native_distance": 42,
+      "geometric_feature_difference": 12,
+      "feature_uncertain": 0,
+      "below_true_minimum": 0,
+      "max_scalar_absolute": 69936416518101250,
+      "max_scalar_scaled": 0.042893218813452406,
+      "max_scalar_relative": 0.06066017177982119,
+      "max_point_scaled": 0.25,
+      "max_native_real_distance_scaled": 0.04289318490432494,
+      "scalar_scaled_over_1e5": 12,
+      "point_scaled_over_1e5": 12,
+      "zero_distance_nonzero": 0
+    },
+    "scaled_thin": {
+      "n": 72,
+      "precision_lost": 6,
+      "oracle_degenerate": 6,
+      "nonfinite_point": 52,
+      "nonfinite_native_distance": 52,
+      "geometric_feature_difference": 12,
+      "feature_uncertain": 0,
+      "below_true_minimum": 0,
+      "max_scalar_absolute": 33554432,
+      "max_scalar_scaled": 2.9103830453345572e-11,
+      "max_scalar_relative": 2.9103830456733704e-11,
+      "max_point_scaled": 0.000007629394530361822,
+      "max_native_real_distance_scaled": 0,
+      "scalar_scaled_over_1e5": 0,
+      "point_scaled_over_1e5": 0,
+      "zero_distance_nonzero": 0
+    },
+    "float32_precision_loss": {
+      "n": 30,
+      "precision_lost": 30,
+      "oracle_degenerate": 24,
+      "nonfinite_point": 20,
+      "nonfinite_native_distance": 20,
+      "geometric_feature_difference": 0,
+      "feature_uncertain": 4,
+      "below_true_minimum": 0,
+      "max_scalar_absolute": 0,
+      "max_scalar_scaled": 0,
+      "max_scalar_relative": 0,
+      "max_point_scaled": 0,
+      "max_native_real_distance_scaled": 0,
+      "scalar_scaled_over_1e5": 0,
+      "point_scaled_over_1e5": 0,
+      "zero_distance_nonzero": 0
+    },
+    "native_overflow_edges": {
+      "n": 6,
+      "precision_lost": 0,
+      "oracle_degenerate": 0,
+      "nonfinite_point": 6,
+      "nonfinite_native_distance": 6,
+      "geometric_feature_difference": 0,
+      "feature_uncertain": 0,
+      "below_true_minimum": 0,
+      "max_scalar_absolute": 0,
+      "max_scalar_scaled": 0,
+      "max_scalar_relative": 0,
+      "max_point_scaled": 0,
+      "max_native_real_distance_scaled": 0,
+      "scalar_scaled_over_1e5": 0,
+      "point_scaled_over_1e5": 0,
+      "zero_distance_nonzero": 0
+    },
+    "random_normal": {
+      "n": 720,
+      "precision_lost": 18,
+      "oracle_degenerate": 0,
+      "nonfinite_point": 209,
+      "nonfinite_native_distance": 210,
+      "geometric_feature_difference": 53,
+      "feature_uncertain": 382,
+      "below_true_minimum": 120,
+      "max_scalar_absolute": 2586063999111538700,
+      "max_scalar_scaled": 0.6415355206859433,
+      "max_scalar_relative": 25.717644567044204,
+      "max_point_scaled": 1,
+      "max_native_real_distance_scaled": 0.6337364877291957,
+      "scalar_scaled_over_1e5": 198,
+      "point_scaled_over_1e5": 201,
+      "zero_distance_nonzero": 0
+    }
+  },
+  "witnesses": [
+    {
+      "index": 36,
+      "base": 6,
+      "family": "all_coincident",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 5.385164807134504,
+      "oracle_point": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 37,
+      "base": 6,
+      "family": "all_coincident",
+      "perm": [
+        0,
+        2,
+        1
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 5.385164807134504,
+      "oracle_point": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 38,
+      "base": 6,
+      "family": "all_coincident",
+      "perm": [
+        1,
+        0,
+        2
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 5.385164807134504,
+      "oracle_point": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 39,
+      "base": 6,
+      "family": "all_coincident",
+      "perm": [
+        1,
+        2,
+        0
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 5.385164807134504,
+      "oracle_point": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 40,
+      "base": 6,
+      "family": "all_coincident",
+      "perm": [
+        2,
+        0,
+        1
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 5.385164807134504,
+      "oracle_point": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 41,
+      "base": 6,
+      "family": "all_coincident",
+      "perm": [
+        2,
+        1,
+        0
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 5.385164807134504,
+      "oracle_point": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 42,
+      "base": 7,
+      "family": "repeated_vertex",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "precision_lost": true,
+      "kind": "point_error",
+      "oracle_distance": 0.22360680108197992,
+      "oracle_point": [
+        0.4000000059604645,
+        0,
+        0
+      ],
+      "native_point": [
+        1,
+        0,
+        0
+      ],
+      "scalar_scaled": 0.4167056182396812,
+      "point_scaled": 0.5999999940395355,
+      "oracle_feature": "degenerate",
+      "returned_geometric_feature": "degenerate"
+    },
+    {
+      "index": 43,
+      "base": 7,
+      "family": "repeated_vertex",
+      "perm": [
+        0,
+        2,
+        1
+      ],
+      "precision_lost": true,
+      "kind": "point_error",
+      "oracle_distance": 0.22360680108197992,
+      "oracle_point": [
+        0.4000000059604645,
+        0,
+        0
+      ],
+      "native_point": [
+        1,
+        0,
+        0
+      ],
+      "scalar_scaled": 0.4167056182396812,
+      "point_scaled": 0.5999999940395355,
+      "oracle_feature": "degenerate",
+      "returned_geometric_feature": "degenerate"
+    },
+    {
+      "index": 48,
+      "base": 8,
+      "family": "collinear",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "precision_lost": true,
+      "kind": "point_error",
+      "oracle_distance": 0.06546536967215796,
+      "oracle_point": [
+        0.14285714605024882,
+        0.28571429210049765,
+        0.4285714381507465
+      ],
+      "native_point": [
+        1,
+        2,
+        3
+      ],
+      "scalar_scaled": 0.41991252539751156,
+      "point_scaled": 0.4285714269748756,
+      "oracle_feature": "degenerate",
+      "returned_geometric_feature": "degenerate"
+    },
+    {
+      "index": 49,
+      "base": 8,
+      "family": "collinear",
+      "perm": [
+        0,
+        2,
+        1
+      ],
+      "precision_lost": true,
+      "kind": "point_error",
+      "oracle_distance": 0.06546536967215796,
+      "oracle_point": [
+        0.14285714605024882,
+        0.28571429210049765,
+        0.4285714381507465
+      ],
+      "native_point": [
+        1,
+        2,
+        3
+      ],
+      "scalar_scaled": 0.41991252539751156,
+      "point_scaled": 0.4285714269748756,
+      "oracle_feature": "degenerate",
+      "returned_geometric_feature": "degenerate"
+    },
+    {
+      "index": 58,
+      "base": 9,
+      "family": "collinear_reversed",
+      "perm": [
+        2,
+        0,
+        1
+      ],
+      "precision_lost": true,
+      "kind": "point_error",
+      "oracle_distance": 2,
+      "oracle_point": [
+        0.4000000059604645,
+        0,
+        0
+      ],
+      "native_point": [
+        0,
+        0,
+        0
+      ],
+      "scalar_scaled": 0.013202602202019076,
+      "point_scaled": 0.13333333532015482,
+      "oracle_feature": "degenerate",
+      "returned_geometric_feature": "degenerate"
+    },
+    {
+      "index": 59,
+      "base": 9,
+      "family": "collinear_reversed",
+      "perm": [
+        2,
+        1,
+        0
+      ],
+      "precision_lost": true,
+      "kind": "point_error",
+      "oracle_distance": 2,
+      "oracle_point": [
+        0.4000000059604645,
+        0,
+        0
+      ],
+      "native_point": [
+        0,
+        0,
+        0
+      ],
+      "scalar_scaled": 0.013202602202019076,
+      "point_scaled": 0.13333333532015482,
+      "oracle_feature": "degenerate",
+      "returned_geometric_feature": "degenerate"
+    },
+    {
+      "index": 78,
+      "base": 13,
+      "family": "thin_axis",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "precision_lost": true,
+      "kind": "point_error",
+      "oracle_distance": 0.0003906250058207661,
+      "oracle_point": [
+        0.9999989867210388,
+        0.001953125,
+        0
+      ],
+      "native_point": [
+        0.99609375,
+        0.0019683837890625,
+        0
+      ],
+      "scalar_scaled": 0.003534102109272279,
+      "point_scaled": 0.003905236736501998,
+      "oracle_feature": "face",
+      "returned_geometric_feature": "face"
+    },
+    {
+      "index": 79,
+      "base": 13,
+      "family": "thin_axis",
+      "perm": [
+        0,
+        2,
+        1
+      ],
+      "precision_lost": true,
+      "kind": "point_error",
+      "oracle_distance": 0.0003906250058207661,
+      "oracle_point": [
+        0.9999989867210388,
+        0.001953125,
+        0
+      ],
+      "native_point": [
+        0.99609375,
+        0.0019683837890625,
+        0
+      ],
+      "scalar_scaled": 0.003534102109272279,
+      "point_scaled": 0.003905236736501998,
+      "oracle_feature": "face",
+      "returned_geometric_feature": "face"
+    },
+    {
+      "index": 132,
+      "base": 22,
+      "family": "thin_axis",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 1,
+      "oracle_point": [
+        0.75,
+        0.00006103515625,
+        0
+      ]
+    },
+    {
+      "index": 133,
+      "base": 22,
+      "family": "thin_axis",
+      "perm": [
+        0,
+        2,
+        1
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 1,
+      "oracle_point": [
+        0.75,
+        0.00006103515625,
+        0
+      ]
+    },
+    {
+      "index": 138,
+      "base": 23,
+      "family": "thin_axis",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 0,
+      "oracle_point": [
+        0.75,
+        0.00006103515625,
+        0
+      ]
+    },
+    {
+      "index": 139,
+      "base": 23,
+      "family": "thin_axis",
+      "perm": [
+        0,
+        2,
+        1
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 0,
+      "oracle_point": [
+        0.75,
+        0.00006103515625,
+        0
+      ]
+    },
+    {
+      "index": 144,
+      "base": 24,
+      "family": "thin_axis",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 0.0002516543960948279,
+      "oracle_point": [
+        0.75,
+        0,
+        0
+      ]
+    },
+    {
+      "index": 145,
+      "base": 24,
+      "family": "thin_axis",
+      "perm": [
+        0,
+        2,
+        1
+      ],
+      "precision_lost": false,
+      "kind": "nonfinite",
+      "oracle_distance": 0.0002516543960948279,
+      "oracle_point": [
+        0.75,
+        0,
+        0
+      ]
+    }
+  ],
+  "note": "Feature comparison refers only to the exact geometry of the returned binary32 point when feasible; native branch is not exposed."
+}
