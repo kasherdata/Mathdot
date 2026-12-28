@@ -1,0 +1,3496 @@
+{
+  "readCaps": [
+    32,
+    96
+  ],
+  "writeCaps": [
+    2,
+    8,
+    32
+  ],
+  "writeWeights": [
+    0.25,
+    1,
+    4
+  ],
+  "discovery": {
+    "blur": {
+      "row": {
+        "32/2": {
+          "readMiss": 3008,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/8": {
+          "readMiss": 3008,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/32": {
+          "readMiss": 3008,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/2": {
+          "readMiss": 1024,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/8": {
+          "readMiss": 1024,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/32": {
+          "readMiss": 1024,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        }
+      },
+      "output": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "source": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "win16": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "win64": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "win256": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "reuse": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      }
+    },
+    "warped": {
+      "row": {
+        "32/2": {
+          "readMiss": 3635.5833333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/8": {
+          "readMiss": 3635.5833333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/32": {
+          "readMiss": 3635.5833333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/2": {
+          "readMiss": 3165.8333333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/8": {
+          "readMiss": 3165.8333333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/32": {
+          "readMiss": 3165.8333333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        }
+      },
+      "output": {
+        "32/2": {
+          "readMiss": 2151.6666666666665,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 2151.6666666666665,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 2151.6666666666665,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1333.5833333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1333.5833333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1333.5833333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "source": {
+        "32/2": {
+          "readMiss": 1426.9166666666667,
+          "writeFlush": 789.6666666666666,
+          "partial": 769.75,
+          "switches": 842.0833333333334
+        },
+        "32/8": {
+          "readMiss": 1426.9166666666667,
+          "writeFlush": 495.4166666666667,
+          "partial": 407.4166666666667,
+          "switches": 842.0833333333334
+        },
+        "32/32": {
+          "readMiss": 1426.9166666666667,
+          "writeFlush": 271.4166666666667,
+          "partial": 30.833333333333332,
+          "switches": 842.0833333333334
+        },
+        "96/2": {
+          "readMiss": 1092.4166666666667,
+          "writeFlush": 789.6666666666666,
+          "partial": 769.75,
+          "switches": 842.0833333333334
+        },
+        "96/8": {
+          "readMiss": 1092.4166666666667,
+          "writeFlush": 495.4166666666667,
+          "partial": 407.4166666666667,
+          "switches": 842.0833333333334
+        },
+        "96/32": {
+          "readMiss": 1092.4166666666667,
+          "writeFlush": 271.4166666666667,
+          "partial": 30.833333333333332,
+          "switches": 842.0833333333334
+        }
+      },
+      "win16": {
+        "32/2": {
+          "readMiss": 2083.5833333333335,
+          "writeFlush": 492.3333333333333,
+          "partial": 399.1666666666667,
+          "switches": 681.75
+        },
+        "32/8": {
+          "readMiss": 2083.5833333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 681.75
+        },
+        "32/32": {
+          "readMiss": 2083.5833333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 681.75
+        },
+        "96/2": {
+          "readMiss": 1354.8333333333333,
+          "writeFlush": 492.3333333333333,
+          "partial": 399.1666666666667,
+          "switches": 681.75
+        },
+        "96/8": {
+          "readMiss": 1354.8333333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 681.75
+        },
+        "96/32": {
+          "readMiss": 1354.8333333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 681.75
+        }
+      },
+      "win64": {
+        "32/2": {
+          "readMiss": 1889.5,
+          "writeFlush": 675.5,
+          "partial": 638.6666666666666,
+          "switches": 779.9166666666666
+        },
+        "32/8": {
+          "readMiss": 1889.5,
+          "writeFlush": 275.75,
+          "partial": 38.083333333333336,
+          "switches": 779.9166666666666
+        },
+        "32/32": {
+          "readMiss": 1889.5,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 779.9166666666666
+        },
+        "96/2": {
+          "readMiss": 1339.9166666666667,
+          "writeFlush": 675.5,
+          "partial": 638.6666666666666,
+          "switches": 779.9166666666666
+        },
+        "96/8": {
+          "readMiss": 1339.9166666666667,
+          "writeFlush": 275.75,
+          "partial": 38.083333333333336,
+          "switches": 779.9166666666666
+        },
+        "96/32": {
+          "readMiss": 1339.9166666666667,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 779.9166666666666
+        }
+      },
+      "win256": {
+        "32/2": {
+          "readMiss": 1559.75,
+          "writeFlush": 752.0833333333334,
+          "partial": 727.5,
+          "switches": 820.8333333333334
+        },
+        "32/8": {
+          "readMiss": 1559.75,
+          "writeFlush": 427.1666666666667,
+          "partial": 298.8333333333333,
+          "switches": 820.8333333333334
+        },
+        "32/32": {
+          "readMiss": 1559.75,
+          "writeFlush": 257.25,
+          "partial": 2.5,
+          "switches": 820.8333333333334
+        },
+        "96/2": {
+          "readMiss": 1236,
+          "writeFlush": 752.0833333333334,
+          "partial": 727.5,
+          "switches": 820.8333333333334
+        },
+        "96/8": {
+          "readMiss": 1236,
+          "writeFlush": 427.1666666666667,
+          "partial": 298.8333333333333,
+          "switches": 820.8333333333334
+        },
+        "96/32": {
+          "readMiss": 1236,
+          "writeFlush": 257.25,
+          "partial": 2.5,
+          "switches": 820.8333333333334
+        }
+      },
+      "reuse": {
+        "32/2": {
+          "readMiss": 1623.3333333333333,
+          "writeFlush": 785.1666666666666,
+          "partial": 764,
+          "switches": 838.5
+        },
+        "32/8": {
+          "readMiss": 1623.3333333333333,
+          "writeFlush": 494.6666666666667,
+          "partial": 405.4166666666667,
+          "switches": 838.5
+        },
+        "32/32": {
+          "readMiss": 1623.3333333333333,
+          "writeFlush": 270.3333333333333,
+          "partial": 28.666666666666668,
+          "switches": 838.5
+        },
+        "96/2": {
+          "readMiss": 1153.5,
+          "writeFlush": 785.1666666666666,
+          "partial": 764,
+          "switches": 838.5
+        },
+        "96/8": {
+          "readMiss": 1153.5,
+          "writeFlush": 494.6666666666667,
+          "partial": 405.4166666666667,
+          "switches": 838.5
+        },
+        "96/32": {
+          "readMiss": 1153.5,
+          "writeFlush": 270.3333333333333,
+          "partial": 28.666666666666668,
+          "switches": 838.5
+        }
+      }
+    },
+    "shared": {
+      "row": {
+        "32/2": {
+          "readMiss": 7841.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 7841.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 7841.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 7777,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 7777,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 7777,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "output": {
+        "32/2": {
+          "readMiss": 6021.166666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "32/8": {
+          "readMiss": 6021.166666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "32/32": {
+          "readMiss": 6021.166666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/2": {
+          "readMiss": 4858.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/8": {
+          "readMiss": 4858.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/32": {
+          "readMiss": 4858.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        }
+      },
+      "source": {
+        "32/2": {
+          "readMiss": 4042.5,
+          "writeFlush": 1139,
+          "partial": 1095,
+          "switches": 1912
+        },
+        "32/8": {
+          "readMiss": 4042.5,
+          "writeFlush": 571.1666666666666,
+          "partial": 118.33333333333333,
+          "switches": 1912
+        },
+        "32/32": {
+          "readMiss": 4042.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1912
+        },
+        "96/2": {
+          "readMiss": 3465,
+          "writeFlush": 1139,
+          "partial": 1095,
+          "switches": 1912
+        },
+        "96/8": {
+          "readMiss": 3465,
+          "writeFlush": 571.1666666666666,
+          "partial": 118.33333333333333,
+          "switches": 1912
+        },
+        "96/32": {
+          "readMiss": 3465,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1912
+        }
+      },
+      "win16": {
+        "32/2": {
+          "readMiss": 6007.333333333333,
+          "writeFlush": 622.8333333333334,
+          "partial": 198.33333333333334,
+          "switches": 1091.5
+        },
+        "32/8": {
+          "readMiss": 6007.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1091.5
+        },
+        "32/32": {
+          "readMiss": 6007.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1091.5
+        },
+        "96/2": {
+          "readMiss": 4845.666666666667,
+          "writeFlush": 622.8333333333334,
+          "partial": 198.33333333333334,
+          "switches": 1091.5
+        },
+        "96/8": {
+          "readMiss": 4845.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1091.5
+        },
+        "96/32": {
+          "readMiss": 4845.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1091.5
+        }
+      },
+      "win64": {
+        "32/2": {
+          "readMiss": 6020.833333333333,
+          "writeFlush": 673.5,
+          "partial": 289.3333333333333,
+          "switches": 1125.6666666666667
+        },
+        "32/8": {
+          "readMiss": 6020.833333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1125.6666666666667
+        },
+        "32/32": {
+          "readMiss": 6020.833333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1125.6666666666667
+        },
+        "96/2": {
+          "readMiss": 4805,
+          "writeFlush": 673.5,
+          "partial": 289.3333333333333,
+          "switches": 1125.6666666666667
+        },
+        "96/8": {
+          "readMiss": 4805,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1125.6666666666667
+        },
+        "96/32": {
+          "readMiss": 4805,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1125.6666666666667
+        }
+      },
+      "win256": {
+        "32/2": {
+          "readMiss": 5906.5,
+          "writeFlush": 709.6666666666666,
+          "partial": 352.8333333333333,
+          "switches": 1141
+        },
+        "32/8": {
+          "readMiss": 5906.5,
+          "writeFlush": 533.3333333333334,
+          "partial": 42.666666666666664,
+          "switches": 1141
+        },
+        "32/32": {
+          "readMiss": 5906.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1141
+        },
+        "96/2": {
+          "readMiss": 4848.666666666667,
+          "writeFlush": 709.6666666666666,
+          "partial": 352.8333333333333,
+          "switches": 1141
+        },
+        "96/8": {
+          "readMiss": 4848.666666666667,
+          "writeFlush": 533.3333333333334,
+          "partial": 42.666666666666664,
+          "switches": 1141
+        },
+        "96/32": {
+          "readMiss": 4848.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1141
+        }
+      },
+      "reuse": {
+        "32/2": {
+          "readMiss": 4587,
+          "writeFlush": 1139.1666666666667,
+          "partial": 1091.6666666666667,
+          "switches": 1903.6666666666667
+        },
+        "32/8": {
+          "readMiss": 4587,
+          "writeFlush": 570.3333333333334,
+          "partial": 116.66666666666667,
+          "switches": 1903.6666666666667
+        },
+        "32/32": {
+          "readMiss": 4587,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1903.6666666666667
+        },
+        "96/2": {
+          "readMiss": 3655.5,
+          "writeFlush": 1139.1666666666667,
+          "partial": 1091.6666666666667,
+          "switches": 1903.6666666666667
+        },
+        "96/8": {
+          "readMiss": 3655.5,
+          "writeFlush": 570.3333333333334,
+          "partial": 116.66666666666667,
+          "switches": 1903.6666666666667
+        },
+        "96/32": {
+          "readMiss": 3655.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1903.6666666666667
+        }
+      }
+    },
+    "disjoint": {
+      "row": {
+        "32/2": {
+          "readMiss": 7457.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 7457.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 7457.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 7311.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 7311.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 7311.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "output": {
+        "32/2": {
+          "readMiss": 5612.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "32/8": {
+          "readMiss": 5612.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "32/32": {
+          "readMiss": 5612.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/2": {
+          "readMiss": 4562.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/8": {
+          "readMiss": 4562.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/32": {
+          "readMiss": 4562.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        }
+      },
+      "source": {
+        "32/2": {
+          "readMiss": 5576,
+          "writeFlush": 1034.5,
+          "partial": 876,
+          "switches": 1264.1666666666667
+        },
+        "32/8": {
+          "readMiss": 5576,
+          "writeFlush": 629.3333333333334,
+          "partial": 234.66666666666666,
+          "switches": 1264.1666666666667
+        },
+        "32/32": {
+          "readMiss": 5576,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1264.1666666666667
+        },
+        "96/2": {
+          "readMiss": 4554.333333333333,
+          "writeFlush": 1034.5,
+          "partial": 876,
+          "switches": 1264.1666666666667
+        },
+        "96/8": {
+          "readMiss": 4554.333333333333,
+          "writeFlush": 629.3333333333334,
+          "partial": 234.66666666666666,
+          "switches": 1264.1666666666667
+        },
+        "96/32": {
+          "readMiss": 4554.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1264.1666666666667
+        }
+      },
+      "win16": {
+        "32/2": {
+          "readMiss": 5548.5,
+          "writeFlush": 858.1666666666666,
+          "partial": 618.3333333333334,
+          "switches": 1128.8333333333333
+        },
+        "32/8": {
+          "readMiss": 5548.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1128.8333333333333
+        },
+        "32/32": {
+          "readMiss": 5548.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1128.8333333333333
+        },
+        "96/2": {
+          "readMiss": 4549.333333333333,
+          "writeFlush": 858.1666666666666,
+          "partial": 618.3333333333334,
+          "switches": 1128.8333333333333
+        },
+        "96/8": {
+          "readMiss": 4549.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1128.8333333333333
+        },
+        "96/32": {
+          "readMiss": 4549.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1128.8333333333333
+        }
+      },
+      "win64": {
+        "32/2": {
+          "readMiss": 5677,
+          "writeFlush": 934.3333333333334,
+          "partial": 727.5,
+          "switches": 1203
+        },
+        "32/8": {
+          "readMiss": 5677,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1203
+        },
+        "32/32": {
+          "readMiss": 5677,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1203
+        },
+        "96/2": {
+          "readMiss": 4507,
+          "writeFlush": 934.3333333333334,
+          "partial": 727.5,
+          "switches": 1203
+        },
+        "96/8": {
+          "readMiss": 4507,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1203
+        },
+        "96/32": {
+          "readMiss": 4507,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1203
+        }
+      },
+      "win256": {
+        "32/2": {
+          "readMiss": 5594.333333333333,
+          "writeFlush": 1001.8333333333334,
+          "partial": 832.6666666666666,
+          "switches": 1243.3333333333333
+        },
+        "32/8": {
+          "readMiss": 5594.333333333333,
+          "writeFlush": 593.1666666666666,
+          "partial": 162.33333333333334,
+          "switches": 1243.3333333333333
+        },
+        "32/32": {
+          "readMiss": 5594.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1243.3333333333333
+        },
+        "96/2": {
+          "readMiss": 4650,
+          "writeFlush": 1001.8333333333334,
+          "partial": 832.6666666666666,
+          "switches": 1243.3333333333333
+        },
+        "96/8": {
+          "readMiss": 4650,
+          "writeFlush": 593.1666666666666,
+          "partial": 162.33333333333334,
+          "switches": 1243.3333333333333
+        },
+        "96/32": {
+          "readMiss": 4650,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1243.3333333333333
+        }
+      },
+      "reuse": {
+        "32/2": {
+          "readMiss": 5581.333333333333,
+          "writeFlush": 959.6666666666666,
+          "partial": 737.8333333333334,
+          "switches": 1238
+        },
+        "32/8": {
+          "readMiss": 5581.333333333333,
+          "writeFlush": 602.3333333333334,
+          "partial": 180.66666666666666,
+          "switches": 1238
+        },
+        "32/32": {
+          "readMiss": 5581.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1238
+        },
+        "96/2": {
+          "readMiss": 4546.666666666667,
+          "writeFlush": 959.6666666666666,
+          "partial": 737.8333333333334,
+          "switches": 1238
+        },
+        "96/8": {
+          "readMiss": 4546.666666666667,
+          "writeFlush": 602.3333333333334,
+          "partial": 180.66666666666666,
+          "switches": 1238
+        },
+        "96/32": {
+          "readMiss": 4546.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1238
+        }
+      }
+    },
+    "scrambled": {
+      "row": {
+        "32/2": {
+          "readMiss": 8576.75,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/8": {
+          "readMiss": 8576.75,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/32": {
+          "readMiss": 8576.75,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/2": {
+          "readMiss": 8025.083333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/8": {
+          "readMiss": 8025.083333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/32": {
+          "readMiss": 8025.083333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        }
+      },
+      "output": {
+        "32/2": {
+          "readMiss": 8559.25,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 8559.25,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 8559.25,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 8006.166666666667,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 8006.166666666667,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 8006.166666666667,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "source": {
+        "32/2": {
+          "readMiss": 1629.5,
+          "writeFlush": 1017.4166666666666,
+          "partial": 1017.4166666666666,
+          "switches": 1020.4166666666666
+        },
+        "32/8": {
+          "readMiss": 1629.5,
+          "writeFlush": 999.5833333333334,
+          "partial": 999.5833333333334,
+          "switches": 1020.4166666666666
+        },
+        "32/32": {
+          "readMiss": 1629.5,
+          "writeFlush": 929.5833333333334,
+          "partial": 929.5,
+          "switches": 1020.4166666666666
+        },
+        "96/2": {
+          "readMiss": 1259.1666666666667,
+          "writeFlush": 1017.4166666666666,
+          "partial": 1017.4166666666666,
+          "switches": 1020.4166666666666
+        },
+        "96/8": {
+          "readMiss": 1259.1666666666667,
+          "writeFlush": 999.5833333333334,
+          "partial": 999.5833333333334,
+          "switches": 1020.4166666666666
+        },
+        "96/32": {
+          "readMiss": 1259.1666666666667,
+          "writeFlush": 929.5833333333334,
+          "partial": 929.5,
+          "switches": 1020.4166666666666
+        }
+      },
+      "win16": {
+        "32/2": {
+          "readMiss": 8293.583333333334,
+          "writeFlush": 638.4166666666666,
+          "partial": 620.1666666666666,
+          "switches": 837.6666666666666
+        },
+        "32/8": {
+          "readMiss": 8293.583333333334,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 837.6666666666666
+        },
+        "32/32": {
+          "readMiss": 8293.583333333334,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 837.6666666666666
+        },
+        "96/2": {
+          "readMiss": 8228.333333333334,
+          "writeFlush": 638.4166666666666,
+          "partial": 620.1666666666666,
+          "switches": 837.6666666666666
+        },
+        "96/8": {
+          "readMiss": 8228.333333333334,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 837.6666666666666
+        },
+        "96/32": {
+          "readMiss": 8228.333333333334,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 837.6666666666666
+        }
+      },
+      "win64": {
+        "32/2": {
+          "readMiss": 7030.333333333333,
+          "writeFlush": 931.75,
+          "partial": 931.75,
+          "switches": 977
+        },
+        "32/8": {
+          "readMiss": 7030.333333333333,
+          "writeFlush": 634.0833333333334,
+          "partial": 616.5833333333334,
+          "switches": 977
+        },
+        "32/32": {
+          "readMiss": 7030.333333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 977
+        },
+        "96/2": {
+          "readMiss": 6898.25,
+          "writeFlush": 931.75,
+          "partial": 931.75,
+          "switches": 977
+        },
+        "96/8": {
+          "readMiss": 6898.25,
+          "writeFlush": 634.0833333333334,
+          "partial": 616.5833333333334,
+          "switches": 977
+        },
+        "96/32": {
+          "readMiss": 6898.25,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 977
+        }
+      },
+      "win256": {
+        "32/2": {
+          "readMiss": 4275.166666666667,
+          "writeFlush": 1001.25,
+          "partial": 1001.25,
+          "switches": 1011.4166666666666
+        },
+        "32/8": {
+          "readMiss": 4275.166666666667,
+          "writeFlush": 929.75,
+          "partial": 929.75,
+          "switches": 1011.4166666666666
+        },
+        "32/32": {
+          "readMiss": 4275.166666666667,
+          "writeFlush": 633.3333333333334,
+          "partial": 614.8333333333334,
+          "switches": 1011.4166666666666
+        },
+        "96/2": {
+          "readMiss": 3868.4166666666665,
+          "writeFlush": 1001.25,
+          "partial": 1001.25,
+          "switches": 1011.4166666666666
+        },
+        "96/8": {
+          "readMiss": 3868.4166666666665,
+          "writeFlush": 929.75,
+          "partial": 929.75,
+          "switches": 1011.4166666666666
+        },
+        "96/32": {
+          "readMiss": 3868.4166666666665,
+          "writeFlush": 633.3333333333334,
+          "partial": 614.8333333333334,
+          "switches": 1011.4166666666666
+        }
+      },
+      "reuse": {
+        "32/2": {
+          "readMiss": 7421.833333333333,
+          "writeFlush": 1018.0833333333334,
+          "partial": 1018.0833333333334,
+          "switches": 1020.5833333333334
+        },
+        "32/8": {
+          "readMiss": 7421.833333333333,
+          "writeFlush": 1000.0833333333334,
+          "partial": 1000.0833333333334,
+          "switches": 1020.5833333333334
+        },
+        "32/32": {
+          "readMiss": 7421.833333333333,
+          "writeFlush": 929.1666666666666,
+          "partial": 929,
+          "switches": 1020.5833333333334
+        },
+        "96/2": {
+          "readMiss": 6898.25,
+          "writeFlush": 1018.0833333333334,
+          "partial": 1018.0833333333334,
+          "switches": 1020.5833333333334
+        },
+        "96/8": {
+          "readMiss": 6898.25,
+          "writeFlush": 1000.0833333333334,
+          "partial": 1000.0833333333334,
+          "switches": 1020.5833333333334
+        },
+        "96/32": {
+          "readMiss": 6898.25,
+          "writeFlush": 929.1666666666666,
+          "partial": 929,
+          "switches": 1020.5833333333334
+        }
+      }
+    }
+  },
+  "heldout": {
+    "blur": {
+      "row": {
+        "32/2": {
+          "readMiss": 3008,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/8": {
+          "readMiss": 3008,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/32": {
+          "readMiss": 3008,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/2": {
+          "readMiss": 1024,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/8": {
+          "readMiss": 1024,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/32": {
+          "readMiss": 1024,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        }
+      },
+      "output": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "source": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "win16": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "win64": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "win256": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "reuse": {
+        "32/2": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 1746,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1276,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      }
+    },
+    "warped": {
+      "row": {
+        "32/2": {
+          "readMiss": 3671.625,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/8": {
+          "readMiss": 3671.625,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/32": {
+          "readMiss": 3671.625,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/2": {
+          "readMiss": 3259.4583333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/8": {
+          "readMiss": 3259.4583333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/32": {
+          "readMiss": 3259.4583333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        }
+      },
+      "output": {
+        "32/2": {
+          "readMiss": 2177.7083333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 2177.7083333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 2177.7083333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 1350.625,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 1350.625,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 1350.625,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "source": {
+        "32/2": {
+          "readMiss": 1445.0833333333333,
+          "writeFlush": 804.25,
+          "partial": 788.0833333333334,
+          "switches": 860.5
+        },
+        "32/8": {
+          "readMiss": 1445.0833333333333,
+          "writeFlush": 494.875,
+          "partial": 409.4166666666667,
+          "switches": 860.5
+        },
+        "32/32": {
+          "readMiss": 1445.0833333333333,
+          "writeFlush": 260.375,
+          "partial": 8.75,
+          "switches": 860.5
+        },
+        "96/2": {
+          "readMiss": 1102.6666666666667,
+          "writeFlush": 804.25,
+          "partial": 788.0833333333334,
+          "switches": 860.5
+        },
+        "96/8": {
+          "readMiss": 1102.6666666666667,
+          "writeFlush": 494.875,
+          "partial": 409.4166666666667,
+          "switches": 860.5
+        },
+        "96/32": {
+          "readMiss": 1102.6666666666667,
+          "writeFlush": 260.375,
+          "partial": 8.75,
+          "switches": 860.5
+        }
+      },
+      "win16": {
+        "32/2": {
+          "readMiss": 2127.7083333333335,
+          "writeFlush": 515.4166666666666,
+          "partial": 433.875,
+          "switches": 709.3333333333334
+        },
+        "32/8": {
+          "readMiss": 2127.7083333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 709.3333333333334
+        },
+        "32/32": {
+          "readMiss": 2127.7083333333335,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 709.3333333333334
+        },
+        "96/2": {
+          "readMiss": 1358.875,
+          "writeFlush": 515.4166666666666,
+          "partial": 433.875,
+          "switches": 709.3333333333334
+        },
+        "96/8": {
+          "readMiss": 1358.875,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 709.3333333333334
+        },
+        "96/32": {
+          "readMiss": 1358.875,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 709.3333333333334
+        }
+      },
+      "win64": {
+        "32/2": {
+          "readMiss": 1910.75,
+          "writeFlush": 687.4166666666666,
+          "partial": 655.8333333333334,
+          "switches": 797.5
+        },
+        "32/8": {
+          "readMiss": 1910.75,
+          "writeFlush": 271.0833333333333,
+          "partial": 30,
+          "switches": 797.5
+        },
+        "32/32": {
+          "readMiss": 1910.75,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 797.5
+        },
+        "96/2": {
+          "readMiss": 1343.1666666666667,
+          "writeFlush": 687.4166666666666,
+          "partial": 655.8333333333334,
+          "switches": 797.5
+        },
+        "96/8": {
+          "readMiss": 1343.1666666666667,
+          "writeFlush": 271.0833333333333,
+          "partial": 30,
+          "switches": 797.5
+        },
+        "96/32": {
+          "readMiss": 1343.1666666666667,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 797.5
+        }
+      },
+      "win256": {
+        "32/2": {
+          "readMiss": 1611.6666666666667,
+          "writeFlush": 764.75,
+          "partial": 743.6666666666666,
+          "switches": 839.0416666666666
+        },
+        "32/8": {
+          "readMiss": 1611.6666666666667,
+          "writeFlush": 420.75,
+          "partial": 295.9166666666667,
+          "switches": 839.0416666666666
+        },
+        "32/32": {
+          "readMiss": 1611.6666666666667,
+          "writeFlush": 256.25,
+          "partial": 0.5,
+          "switches": 839.0416666666666
+        },
+        "96/2": {
+          "readMiss": 1260.1666666666667,
+          "writeFlush": 764.75,
+          "partial": 743.6666666666666,
+          "switches": 839.0416666666666
+        },
+        "96/8": {
+          "readMiss": 1260.1666666666667,
+          "writeFlush": 420.75,
+          "partial": 295.9166666666667,
+          "switches": 839.0416666666666
+        },
+        "96/32": {
+          "readMiss": 1260.1666666666667,
+          "writeFlush": 256.25,
+          "partial": 0.5,
+          "switches": 839.0416666666666
+        }
+      },
+      "reuse": {
+        "32/2": {
+          "readMiss": 1635.1666666666667,
+          "writeFlush": 808.2083333333334,
+          "partial": 794.0833333333334,
+          "switches": 864.75
+        },
+        "32/8": {
+          "readMiss": 1635.1666666666667,
+          "writeFlush": 493.9166666666667,
+          "partial": 409.7083333333333,
+          "switches": 864.75
+        },
+        "32/32": {
+          "readMiss": 1635.1666666666667,
+          "writeFlush": 260,
+          "partial": 8,
+          "switches": 864.75
+        },
+        "96/2": {
+          "readMiss": 1164.5,
+          "writeFlush": 808.2083333333334,
+          "partial": 794.0833333333334,
+          "switches": 864.75
+        },
+        "96/8": {
+          "readMiss": 1164.5,
+          "writeFlush": 493.9166666666667,
+          "partial": 409.7083333333333,
+          "switches": 864.75
+        },
+        "96/32": {
+          "readMiss": 1164.5,
+          "writeFlush": 260,
+          "partial": 8,
+          "switches": 864.75
+        }
+      }
+    },
+    "shared": {
+      "row": {
+        "32/2": {
+          "readMiss": 7841.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 7841.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 7841.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 7777,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 7777,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 7777,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "output": {
+        "32/2": {
+          "readMiss": 6021.166666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "32/8": {
+          "readMiss": 6021.166666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "32/32": {
+          "readMiss": 6021.166666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/2": {
+          "readMiss": 4858.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/8": {
+          "readMiss": 4858.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/32": {
+          "readMiss": 4858.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        }
+      },
+      "source": {
+        "32/2": {
+          "readMiss": 4042.5,
+          "writeFlush": 1139,
+          "partial": 1095,
+          "switches": 1912
+        },
+        "32/8": {
+          "readMiss": 4042.5,
+          "writeFlush": 571.1666666666666,
+          "partial": 118.33333333333333,
+          "switches": 1912
+        },
+        "32/32": {
+          "readMiss": 4042.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1912
+        },
+        "96/2": {
+          "readMiss": 3465,
+          "writeFlush": 1139,
+          "partial": 1095,
+          "switches": 1912
+        },
+        "96/8": {
+          "readMiss": 3465,
+          "writeFlush": 571.1666666666666,
+          "partial": 118.33333333333333,
+          "switches": 1912
+        },
+        "96/32": {
+          "readMiss": 3465,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1912
+        }
+      },
+      "win16": {
+        "32/2": {
+          "readMiss": 6007.333333333333,
+          "writeFlush": 622.8333333333334,
+          "partial": 198.33333333333334,
+          "switches": 1091.5
+        },
+        "32/8": {
+          "readMiss": 6007.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1091.5
+        },
+        "32/32": {
+          "readMiss": 6007.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1091.5
+        },
+        "96/2": {
+          "readMiss": 4845.666666666667,
+          "writeFlush": 622.8333333333334,
+          "partial": 198.33333333333334,
+          "switches": 1091.5
+        },
+        "96/8": {
+          "readMiss": 4845.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1091.5
+        },
+        "96/32": {
+          "readMiss": 4845.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1091.5
+        }
+      },
+      "win64": {
+        "32/2": {
+          "readMiss": 6020.833333333333,
+          "writeFlush": 673.5,
+          "partial": 289.3333333333333,
+          "switches": 1125.6666666666667
+        },
+        "32/8": {
+          "readMiss": 6020.833333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1125.6666666666667
+        },
+        "32/32": {
+          "readMiss": 6020.833333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1125.6666666666667
+        },
+        "96/2": {
+          "readMiss": 4805,
+          "writeFlush": 673.5,
+          "partial": 289.3333333333333,
+          "switches": 1125.6666666666667
+        },
+        "96/8": {
+          "readMiss": 4805,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1125.6666666666667
+        },
+        "96/32": {
+          "readMiss": 4805,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1125.6666666666667
+        }
+      },
+      "win256": {
+        "32/2": {
+          "readMiss": 5906.5,
+          "writeFlush": 709.6666666666666,
+          "partial": 352.8333333333333,
+          "switches": 1141
+        },
+        "32/8": {
+          "readMiss": 5906.5,
+          "writeFlush": 533.3333333333334,
+          "partial": 42.666666666666664,
+          "switches": 1141
+        },
+        "32/32": {
+          "readMiss": 5906.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1141
+        },
+        "96/2": {
+          "readMiss": 4848.666666666667,
+          "writeFlush": 709.6666666666666,
+          "partial": 352.8333333333333,
+          "switches": 1141
+        },
+        "96/8": {
+          "readMiss": 4848.666666666667,
+          "writeFlush": 533.3333333333334,
+          "partial": 42.666666666666664,
+          "switches": 1141
+        },
+        "96/32": {
+          "readMiss": 4848.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1141
+        }
+      },
+      "reuse": {
+        "32/2": {
+          "readMiss": 4587,
+          "writeFlush": 1139.1666666666667,
+          "partial": 1091.6666666666667,
+          "switches": 1903.6666666666667
+        },
+        "32/8": {
+          "readMiss": 4587,
+          "writeFlush": 570.3333333333334,
+          "partial": 116.66666666666667,
+          "switches": 1903.6666666666667
+        },
+        "32/32": {
+          "readMiss": 4587,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1903.6666666666667
+        },
+        "96/2": {
+          "readMiss": 3655.5,
+          "writeFlush": 1139.1666666666667,
+          "partial": 1091.6666666666667,
+          "switches": 1903.6666666666667
+        },
+        "96/8": {
+          "readMiss": 3655.5,
+          "writeFlush": 570.3333333333334,
+          "partial": 116.66666666666667,
+          "switches": 1903.6666666666667
+        },
+        "96/32": {
+          "readMiss": 3655.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1903.6666666666667
+        }
+      }
+    },
+    "disjoint": {
+      "row": {
+        "32/2": {
+          "readMiss": 7457.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 7457.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 7457.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 7311.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 7311.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 7311.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "output": {
+        "32/2": {
+          "readMiss": 5612.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "32/8": {
+          "readMiss": 5612.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "32/32": {
+          "readMiss": 5612.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/2": {
+          "readMiss": 4562.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/8": {
+          "readMiss": 4562.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        },
+        "96/32": {
+          "readMiss": 4562.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1024
+        }
+      },
+      "source": {
+        "32/2": {
+          "readMiss": 5576,
+          "writeFlush": 1034.5,
+          "partial": 876,
+          "switches": 1264.1666666666667
+        },
+        "32/8": {
+          "readMiss": 5576,
+          "writeFlush": 629.3333333333334,
+          "partial": 234.66666666666666,
+          "switches": 1264.1666666666667
+        },
+        "32/32": {
+          "readMiss": 5576,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1264.1666666666667
+        },
+        "96/2": {
+          "readMiss": 4554.333333333333,
+          "writeFlush": 1034.5,
+          "partial": 876,
+          "switches": 1264.1666666666667
+        },
+        "96/8": {
+          "readMiss": 4554.333333333333,
+          "writeFlush": 629.3333333333334,
+          "partial": 234.66666666666666,
+          "switches": 1264.1666666666667
+        },
+        "96/32": {
+          "readMiss": 4554.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1264.1666666666667
+        }
+      },
+      "win16": {
+        "32/2": {
+          "readMiss": 5548.5,
+          "writeFlush": 858.1666666666666,
+          "partial": 618.3333333333334,
+          "switches": 1128.8333333333333
+        },
+        "32/8": {
+          "readMiss": 5548.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1128.8333333333333
+        },
+        "32/32": {
+          "readMiss": 5548.5,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1128.8333333333333
+        },
+        "96/2": {
+          "readMiss": 4549.333333333333,
+          "writeFlush": 858.1666666666666,
+          "partial": 618.3333333333334,
+          "switches": 1128.8333333333333
+        },
+        "96/8": {
+          "readMiss": 4549.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1128.8333333333333
+        },
+        "96/32": {
+          "readMiss": 4549.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1128.8333333333333
+        }
+      },
+      "win64": {
+        "32/2": {
+          "readMiss": 5677,
+          "writeFlush": 934.3333333333334,
+          "partial": 727.5,
+          "switches": 1203
+        },
+        "32/8": {
+          "readMiss": 5677,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1203
+        },
+        "32/32": {
+          "readMiss": 5677,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1203
+        },
+        "96/2": {
+          "readMiss": 4507,
+          "writeFlush": 934.3333333333334,
+          "partial": 727.5,
+          "switches": 1203
+        },
+        "96/8": {
+          "readMiss": 4507,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1203
+        },
+        "96/32": {
+          "readMiss": 4507,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1203
+        }
+      },
+      "win256": {
+        "32/2": {
+          "readMiss": 5594.333333333333,
+          "writeFlush": 1001.8333333333334,
+          "partial": 832.6666666666666,
+          "switches": 1243.3333333333333
+        },
+        "32/8": {
+          "readMiss": 5594.333333333333,
+          "writeFlush": 593.1666666666666,
+          "partial": 162.33333333333334,
+          "switches": 1243.3333333333333
+        },
+        "32/32": {
+          "readMiss": 5594.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1243.3333333333333
+        },
+        "96/2": {
+          "readMiss": 4650,
+          "writeFlush": 1001.8333333333334,
+          "partial": 832.6666666666666,
+          "switches": 1243.3333333333333
+        },
+        "96/8": {
+          "readMiss": 4650,
+          "writeFlush": 593.1666666666666,
+          "partial": 162.33333333333334,
+          "switches": 1243.3333333333333
+        },
+        "96/32": {
+          "readMiss": 4650,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1243.3333333333333
+        }
+      },
+      "reuse": {
+        "32/2": {
+          "readMiss": 5581.333333333333,
+          "writeFlush": 959.6666666666666,
+          "partial": 737.8333333333334,
+          "switches": 1238
+        },
+        "32/8": {
+          "readMiss": 5581.333333333333,
+          "writeFlush": 602.3333333333334,
+          "partial": 180.66666666666666,
+          "switches": 1238
+        },
+        "32/32": {
+          "readMiss": 5581.333333333333,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1238
+        },
+        "96/2": {
+          "readMiss": 4546.666666666667,
+          "writeFlush": 959.6666666666666,
+          "partial": 737.8333333333334,
+          "switches": 1238
+        },
+        "96/8": {
+          "readMiss": 4546.666666666667,
+          "writeFlush": 602.3333333333334,
+          "partial": 180.66666666666666,
+          "switches": 1238
+        },
+        "96/32": {
+          "readMiss": 4546.666666666667,
+          "writeFlush": 512,
+          "partial": 0,
+          "switches": 1238
+        }
+      }
+    },
+    "scrambled": {
+      "row": {
+        "32/2": {
+          "readMiss": 8604.583333333334,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/8": {
+          "readMiss": 8604.583333333334,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "32/32": {
+          "readMiss": 8604.583333333334,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/2": {
+          "readMiss": 8044.333333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/8": {
+          "readMiss": 8044.333333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        },
+        "96/32": {
+          "readMiss": 8044.333333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 256
+        }
+      },
+      "output": {
+        "32/2": {
+          "readMiss": 8603.125,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/8": {
+          "readMiss": 8603.125,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "32/32": {
+          "readMiss": 8603.125,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/2": {
+          "readMiss": 8046.916666666667,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/8": {
+          "readMiss": 8046.916666666667,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        },
+        "96/32": {
+          "readMiss": 8046.916666666667,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 512
+        }
+      },
+      "source": {
+        "32/2": {
+          "readMiss": 1621.25,
+          "writeFlush": 1017.5833333333334,
+          "partial": 1017.5833333333334,
+          "switches": 1020.2083333333334
+        },
+        "32/8": {
+          "readMiss": 1621.25,
+          "writeFlush": 1000.5833333333334,
+          "partial": 1000.5833333333334,
+          "switches": 1020.2083333333334
+        },
+        "32/32": {
+          "readMiss": 1621.25,
+          "writeFlush": 929.2083333333334,
+          "partial": 928.875,
+          "switches": 1020.2083333333334
+        },
+        "96/2": {
+          "readMiss": 1258.9166666666667,
+          "writeFlush": 1017.5833333333334,
+          "partial": 1017.5833333333334,
+          "switches": 1020.2083333333334
+        },
+        "96/8": {
+          "readMiss": 1258.9166666666667,
+          "writeFlush": 1000.5833333333334,
+          "partial": 1000.5833333333334,
+          "switches": 1020.2083333333334
+        },
+        "96/32": {
+          "readMiss": 1258.9166666666667,
+          "writeFlush": 929.2083333333334,
+          "partial": 928.875,
+          "switches": 1020.2083333333334
+        }
+      },
+      "win16": {
+        "32/2": {
+          "readMiss": 8331.166666666666,
+          "writeFlush": 639.2083333333334,
+          "partial": 618.8333333333334,
+          "switches": 831.8333333333334
+        },
+        "32/8": {
+          "readMiss": 8331.166666666666,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 831.8333333333334
+        },
+        "32/32": {
+          "readMiss": 8331.166666666666,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 831.8333333333334
+        },
+        "96/2": {
+          "readMiss": 8267.083333333334,
+          "writeFlush": 639.2083333333334,
+          "partial": 618.8333333333334,
+          "switches": 831.8333333333334
+        },
+        "96/8": {
+          "readMiss": 8267.083333333334,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 831.8333333333334
+        },
+        "96/32": {
+          "readMiss": 8267.083333333334,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 831.8333333333334
+        }
+      },
+      "win64": {
+        "32/2": {
+          "readMiss": 7031.916666666667,
+          "writeFlush": 931,
+          "partial": 930.8333333333334,
+          "switches": 976.375
+        },
+        "32/8": {
+          "readMiss": 7031.916666666667,
+          "writeFlush": 630.0833333333334,
+          "partial": 608.7083333333334,
+          "switches": 976.375
+        },
+        "32/32": {
+          "readMiss": 7031.916666666667,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 976.375
+        },
+        "96/2": {
+          "readMiss": 6894.708333333333,
+          "writeFlush": 931,
+          "partial": 930.8333333333334,
+          "switches": 976.375
+        },
+        "96/8": {
+          "readMiss": 6894.708333333333,
+          "writeFlush": 630.0833333333334,
+          "partial": 608.7083333333334,
+          "switches": 976.375
+        },
+        "96/32": {
+          "readMiss": 6894.708333333333,
+          "writeFlush": 256,
+          "partial": 0,
+          "switches": 976.375
+        }
+      },
+      "win256": {
+        "32/2": {
+          "readMiss": 4292.875,
+          "writeFlush": 1000.5833333333334,
+          "partial": 1000.5833333333334,
+          "switches": 1011.8333333333334
+        },
+        "32/8": {
+          "readMiss": 4292.875,
+          "writeFlush": 929.7916666666666,
+          "partial": 929.5833333333334,
+          "switches": 1011.8333333333334
+        },
+        "32/32": {
+          "readMiss": 4292.875,
+          "writeFlush": 629.7916666666666,
+          "partial": 608.3333333333334,
+          "switches": 1011.8333333333334
+        },
+        "96/2": {
+          "readMiss": 3872.9583333333335,
+          "writeFlush": 1000.5833333333334,
+          "partial": 1000.5833333333334,
+          "switches": 1011.8333333333334
+        },
+        "96/8": {
+          "readMiss": 3872.9583333333335,
+          "writeFlush": 929.7916666666666,
+          "partial": 929.5833333333334,
+          "switches": 1011.8333333333334
+        },
+        "96/32": {
+          "readMiss": 3872.9583333333335,
+          "writeFlush": 629.7916666666666,
+          "partial": 608.3333333333334,
+          "switches": 1011.8333333333334
+        }
+      },
+      "reuse": {
+        "32/2": {
+          "readMiss": 7453.875,
+          "writeFlush": 1017.4583333333334,
+          "partial": 1017.4583333333334,
+          "switches": 1020.2083333333334
+        },
+        "32/8": {
+          "readMiss": 7453.875,
+          "writeFlush": 1000.5833333333334,
+          "partial": 1000.5833333333334,
+          "switches": 1020.2083333333334
+        },
+        "32/32": {
+          "readMiss": 7453.875,
+          "writeFlush": 927.0416666666666,
+          "partial": 926.6666666666666,
+          "switches": 1020.2083333333334
+        },
+        "96/2": {
+          "readMiss": 6931.833333333333,
+          "writeFlush": 1017.4583333333334,
+          "partial": 1017.4583333333334,
+          "switches": 1020.2083333333334
+        },
+        "96/8": {
+          "readMiss": 6931.833333333333,
+          "writeFlush": 1000.5833333333334,
+          "partial": 1000.5833333333334,
+          "switches": 1020.2083333333334
+        },
+        "96/32": {
+          "readMiss": 6931.833333333333,
+          "writeFlush": 927.0416666666666,
+          "partial": 926.6666666666666,
+          "switches": 1020.2083333333334
+        }
+      }
+    }
+  },
+  "policy": {
+    "32/2/0.25": {
+      "blur": "output",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "output",
+      "scrambled": "source"
+    },
+    "32/2/1": {
+      "blur": "output",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "output",
+      "scrambled": "source"
+    },
+    "32/2/4": {
+      "blur": "output",
+      "warped": "output",
+      "shared": "output",
+      "disjoint": "output",
+      "scrambled": "source"
+    },
+    "32/8/0.25": {
+      "blur": "output",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "win16",
+      "scrambled": "source"
+    },
+    "32/8/1": {
+      "blur": "output",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "win16",
+      "scrambled": "source"
+    },
+    "32/8/4": {
+      "blur": "output",
+      "warped": "win64",
+      "shared": "source",
+      "disjoint": "win16",
+      "scrambled": "source"
+    },
+    "32/32/0.25": {
+      "blur": "output",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "win16",
+      "scrambled": "source"
+    },
+    "32/32/1": {
+      "blur": "output",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "win16",
+      "scrambled": "source"
+    },
+    "32/32/4": {
+      "blur": "output",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "win16",
+      "scrambled": "source"
+    },
+    "96/2/0.25": {
+      "blur": "row",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "output",
+      "scrambled": "source"
+    },
+    "96/2/1": {
+      "blur": "row",
+      "warped": "output",
+      "shared": "source",
+      "disjoint": "output",
+      "scrambled": "source"
+    },
+    "96/2/4": {
+      "blur": "row",
+      "warped": "output",
+      "shared": "output",
+      "disjoint": "output",
+      "scrambled": "source"
+    },
+    "96/8/0.25": {
+      "blur": "row",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "win64",
+      "scrambled": "source"
+    },
+    "96/8/1": {
+      "blur": "row",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "win64",
+      "scrambled": "source"
+    },
+    "96/8/4": {
+      "blur": "row",
+      "warped": "output",
+      "shared": "source",
+      "disjoint": "win64",
+      "scrambled": "source"
+    },
+    "96/32/0.25": {
+      "blur": "row",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "win64",
+      "scrambled": "source"
+    },
+    "96/32/1": {
+      "blur": "row",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "win64",
+      "scrambled": "source"
+    },
+    "96/32/4": {
+      "blur": "row",
+      "warped": "source",
+      "shared": "source",
+      "disjoint": "win64",
+      "scrambled": "source"
+    }
+  },
+  "scores": {
+    "32/2/0.25": {
+      "blur": {
+        "picked": "output",
+        "cost": 1810,
+        "output": 1810,
+        "source": 1810,
+        "row": 3072
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 1646.1458333333333,
+        "output": 2241.7083333333335,
+        "source": 1646.1458333333333,
+        "row": 3735.625
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 4327.25,
+        "output": 6149.166666666667,
+        "source": 4327.25,
+        "row": 7969.333333333333
+      },
+      "disjoint": {
+        "picked": "output",
+        "cost": 5740.5,
+        "output": 5740.5,
+        "source": 5834.625,
+        "row": 7585.333333333333
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 1875.6458333333333,
+        "output": 8667.125,
+        "source": 1875.6458333333333,
+        "row": 8668.583333333334
+      }
+    },
+    "32/2/1": {
+      "blur": {
+        "picked": "output",
+        "cost": 2002,
+        "output": 2002,
+        "source": 2002,
+        "row": 3264
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 2249.333333333333,
+        "output": 2433.7083333333335,
+        "source": 2249.333333333333,
+        "row": 3927.625
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 5181.5,
+        "output": 6533.166666666667,
+        "source": 5181.5,
+        "row": 8353.333333333332
+      },
+      "disjoint": {
+        "picked": "output",
+        "cost": 6124.5,
+        "output": 6124.5,
+        "source": 6610.5,
+        "row": 7969.333333333333
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 2638.8333333333335,
+        "output": 8859.125,
+        "source": 2638.8333333333335,
+        "row": 8860.583333333334
+      }
+    },
+    "32/2/4": {
+      "blur": {
+        "picked": "output",
+        "cost": 2770,
+        "output": 2770,
+        "source": 2770,
+        "row": 4032
+      },
+      "warped": {
+        "picked": "output",
+        "cost": 3201.7083333333335,
+        "output": 3201.7083333333335,
+        "source": 4662.083333333333,
+        "row": 4695.625
+      },
+      "shared": {
+        "picked": "output",
+        "cost": 8069.166666666667,
+        "output": 8069.166666666667,
+        "source": 8598.5,
+        "row": 9889.333333333332
+      },
+      "disjoint": {
+        "picked": "output",
+        "cost": 7660.5,
+        "output": 7660.5,
+        "source": 9714,
+        "row": 9505.333333333332
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 5691.583333333334,
+        "output": 9627.125,
+        "source": 5691.583333333334,
+        "row": 9628.583333333334
+      }
+    },
+    "32/8/0.25": {
+      "blur": {
+        "picked": "output",
+        "cost": 1810,
+        "output": 1810,
+        "source": 1810,
+        "row": 3072
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 1568.8020833333333,
+        "output": 2241.7083333333335,
+        "source": 1568.8020833333333,
+        "row": 3735.625
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 4185.291666666667,
+        "output": 6149.166666666667,
+        "source": 4185.291666666667,
+        "row": 7969.333333333333
+      },
+      "disjoint": {
+        "picked": "win16",
+        "cost": 5676.5,
+        "output": 5740.5,
+        "source": 5733.333333333333,
+        "row": 7585.333333333333
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 1871.3958333333333,
+        "output": 8667.125,
+        "source": 1871.3958333333333,
+        "row": 8668.583333333334
+      }
+    },
+    "32/8/1": {
+      "blur": {
+        "picked": "output",
+        "cost": 2002,
+        "output": 2002,
+        "source": 2002,
+        "row": 3264
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 1939.9583333333333,
+        "output": 2433.7083333333335,
+        "source": 1939.9583333333333,
+        "row": 3927.625
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 4613.666666666667,
+        "output": 6533.166666666667,
+        "source": 4613.666666666667,
+        "row": 8353.333333333332
+      },
+      "disjoint": {
+        "picked": "win16",
+        "cost": 6060.5,
+        "output": 6124.5,
+        "source": 6205.333333333333,
+        "row": 7969.333333333333
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 2621.8333333333335,
+        "output": 8859.125,
+        "source": 2621.8333333333335,
+        "row": 8860.583333333334
+      }
+    },
+    "32/8/4": {
+      "blur": {
+        "picked": "output",
+        "cost": 2770,
+        "output": 2770,
+        "source": 2770,
+        "row": 4032
+      },
+      "warped": {
+        "picked": "win64",
+        "cost": 2995.083333333333,
+        "output": 3201.7083333333335,
+        "source": 3424.583333333333,
+        "row": 4695.625
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 6327.166666666666,
+        "output": 8069.166666666667,
+        "source": 6327.166666666666,
+        "row": 9889.333333333332
+      },
+      "disjoint": {
+        "picked": "win16",
+        "cost": 7596.5,
+        "output": 7660.5,
+        "source": 8093.333333333334,
+        "row": 9505.333333333332
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 5623.583333333334,
+        "output": 9627.125,
+        "source": 5623.583333333334,
+        "row": 9628.583333333334
+      }
+    },
+    "32/32/0.25": {
+      "blur": {
+        "picked": "output",
+        "cost": 1810,
+        "output": 1810,
+        "source": 1810,
+        "row": 3072
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 1510.1770833333333,
+        "output": 2241.7083333333335,
+        "source": 1510.1770833333333,
+        "row": 3735.625
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 4170.5,
+        "output": 6149.166666666667,
+        "source": 4170.5,
+        "row": 7969.333333333333
+      },
+      "disjoint": {
+        "picked": "win16",
+        "cost": 5676.5,
+        "output": 5740.5,
+        "source": 5704,
+        "row": 7585.333333333333
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 1853.5520833333333,
+        "output": 8667.125,
+        "source": 1853.5520833333333,
+        "row": 8668.583333333334
+      }
+    },
+    "32/32/1": {
+      "blur": {
+        "picked": "output",
+        "cost": 2002,
+        "output": 2002,
+        "source": 2002,
+        "row": 3264
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 1705.4583333333333,
+        "output": 2433.7083333333335,
+        "source": 1705.4583333333333,
+        "row": 3927.625
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 4554.5,
+        "output": 6533.166666666667,
+        "source": 4554.5,
+        "row": 8353.333333333332
+      },
+      "disjoint": {
+        "picked": "win16",
+        "cost": 6060.5,
+        "output": 6124.5,
+        "source": 6088,
+        "row": 7969.333333333333
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 2550.4583333333335,
+        "output": 8859.125,
+        "source": 2550.4583333333335,
+        "row": 8860.583333333334
+      }
+    },
+    "32/32/4": {
+      "blur": {
+        "picked": "output",
+        "cost": 2770,
+        "output": 2770,
+        "source": 2770,
+        "row": 4032
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 2486.583333333333,
+        "output": 3201.7083333333335,
+        "source": 2486.583333333333,
+        "row": 4695.625
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 6090.5,
+        "output": 8069.166666666667,
+        "source": 6090.5,
+        "row": 9889.333333333332
+      },
+      "disjoint": {
+        "picked": "win16",
+        "cost": 7596.5,
+        "output": 7660.5,
+        "source": 7624,
+        "row": 9505.333333333332
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 5338.083333333334,
+        "output": 9627.125,
+        "source": 5338.083333333334,
+        "row": 9628.583333333334
+      }
+    },
+    "96/2/0.25": {
+      "blur": {
+        "picked": "row",
+        "cost": 1088,
+        "output": 1340,
+        "source": 1340,
+        "row": 1088
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 1303.7291666666667,
+        "output": 1414.625,
+        "source": 1303.7291666666667,
+        "row": 3323.4583333333335
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 3749.75,
+        "output": 4986.666666666667,
+        "source": 3749.75,
+        "row": 7905
+      },
+      "disjoint": {
+        "picked": "output",
+        "cost": 4690.333333333333,
+        "output": 4690.333333333333,
+        "source": 4812.958333333333,
+        "row": 7439.666666666667
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 1513.3125,
+        "output": 8110.916666666667,
+        "source": 1513.3125,
+        "row": 8108.333333333333
+      }
+    },
+    "96/2/1": {
+      "blur": {
+        "picked": "row",
+        "cost": 1280,
+        "output": 1532,
+        "source": 1532,
+        "row": 1280
+      },
+      "warped": {
+        "picked": "output",
+        "cost": 1606.625,
+        "output": 1606.625,
+        "source": 1906.9166666666667,
+        "row": 3515.4583333333335
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 4604,
+        "output": 5370.666666666667,
+        "source": 4604,
+        "row": 8289
+      },
+      "disjoint": {
+        "picked": "output",
+        "cost": 5074.333333333333,
+        "output": 5074.333333333333,
+        "source": 5588.833333333333,
+        "row": 7823.666666666667
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 2276.5,
+        "output": 8302.916666666668,
+        "source": 2276.5,
+        "row": 8300.333333333332
+      }
+    },
+    "96/2/4": {
+      "blur": {
+        "picked": "row",
+        "cost": 2048,
+        "output": 2300,
+        "source": 2300,
+        "row": 2048
+      },
+      "warped": {
+        "picked": "output",
+        "cost": 2374.625,
+        "output": 2374.625,
+        "source": 4319.666666666667,
+        "row": 4283.458333333334
+      },
+      "shared": {
+        "picked": "output",
+        "cost": 6906.666666666667,
+        "output": 6906.666666666667,
+        "source": 8021,
+        "row": 9825
+      },
+      "disjoint": {
+        "picked": "output",
+        "cost": 6610.333333333333,
+        "output": 6610.333333333333,
+        "source": 8692.333333333332,
+        "row": 9359.666666666668
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 5329.25,
+        "output": 9070.916666666668,
+        "source": 5329.25,
+        "row": 9068.333333333332
+      }
+    },
+    "96/8/0.25": {
+      "blur": {
+        "picked": "row",
+        "cost": 1088,
+        "output": 1340,
+        "source": 1340,
+        "row": 1088
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 1226.3854166666667,
+        "output": 1414.625,
+        "source": 1226.3854166666667,
+        "row": 3323.4583333333335
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 3607.7916666666665,
+        "output": 4986.666666666667,
+        "source": 3607.7916666666665,
+        "row": 7905
+      },
+      "disjoint": {
+        "picked": "win64",
+        "cost": 4635,
+        "output": 4690.333333333333,
+        "source": 4711.666666666666,
+        "row": 7439.666666666667
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 1509.0625,
+        "output": 8110.916666666667,
+        "source": 1509.0625,
+        "row": 8108.333333333333
+      }
+    },
+    "96/8/1": {
+      "blur": {
+        "picked": "row",
+        "cost": 1280,
+        "output": 1532,
+        "source": 1532,
+        "row": 1280
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 1597.5416666666667,
+        "output": 1606.625,
+        "source": 1597.5416666666667,
+        "row": 3515.4583333333335
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 4036.1666666666665,
+        "output": 5370.666666666667,
+        "source": 4036.1666666666665,
+        "row": 8289
+      },
+      "disjoint": {
+        "picked": "win64",
+        "cost": 5019,
+        "output": 5074.333333333333,
+        "source": 5183.666666666666,
+        "row": 7823.666666666667
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 2259.5,
+        "output": 8302.916666666668,
+        "source": 2259.5,
+        "row": 8300.333333333332
+      }
+    },
+    "96/8/4": {
+      "blur": {
+        "picked": "row",
+        "cost": 2048,
+        "output": 2300,
+        "source": 2300,
+        "row": 2048
+      },
+      "warped": {
+        "picked": "output",
+        "cost": 2374.625,
+        "output": 2374.625,
+        "source": 3082.166666666667,
+        "row": 4283.458333333334
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 5749.666666666666,
+        "output": 6906.666666666667,
+        "source": 5749.666666666666,
+        "row": 9825
+      },
+      "disjoint": {
+        "picked": "win64",
+        "cost": 6555,
+        "output": 6610.333333333333,
+        "source": 7071.666666666666,
+        "row": 9359.666666666668
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 5261.25,
+        "output": 9070.916666666668,
+        "source": 5261.25,
+        "row": 9068.333333333332
+      }
+    },
+    "96/32/0.25": {
+      "blur": {
+        "picked": "row",
+        "cost": 1088,
+        "output": 1340,
+        "source": 1340,
+        "row": 1088
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 1167.7604166666667,
+        "output": 1414.625,
+        "source": 1167.7604166666667,
+        "row": 3323.4583333333335
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 3593,
+        "output": 4986.666666666667,
+        "source": 3593,
+        "row": 7905
+      },
+      "disjoint": {
+        "picked": "win64",
+        "cost": 4635,
+        "output": 4690.333333333333,
+        "source": 4682.333333333333,
+        "row": 7439.666666666667
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 1491.21875,
+        "output": 8110.916666666667,
+        "source": 1491.21875,
+        "row": 8108.333333333333
+      }
+    },
+    "96/32/1": {
+      "blur": {
+        "picked": "row",
+        "cost": 1280,
+        "output": 1532,
+        "source": 1532,
+        "row": 1280
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 1363.0416666666667,
+        "output": 1606.625,
+        "source": 1363.0416666666667,
+        "row": 3515.4583333333335
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 3977,
+        "output": 5370.666666666667,
+        "source": 3977,
+        "row": 8289
+      },
+      "disjoint": {
+        "picked": "win64",
+        "cost": 5019,
+        "output": 5074.333333333333,
+        "source": 5066.333333333333,
+        "row": 7823.666666666667
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 2188.125,
+        "output": 8302.916666666668,
+        "source": 2188.125,
+        "row": 8300.333333333332
+      }
+    },
+    "96/32/4": {
+      "blur": {
+        "picked": "row",
+        "cost": 2048,
+        "output": 2300,
+        "source": 2300,
+        "row": 2048
+      },
+      "warped": {
+        "picked": "source",
+        "cost": 2144.166666666667,
+        "output": 2374.625,
+        "source": 2144.166666666667,
+        "row": 4283.458333333334
+      },
+      "shared": {
+        "picked": "source",
+        "cost": 5513,
+        "output": 6906.666666666667,
+        "source": 5513,
+        "row": 9825
+      },
+      "disjoint": {
+        "picked": "win64",
+        "cost": 6555,
+        "output": 6610.333333333333,
+        "source": 6602.333333333333,
+        "row": 9359.666666666668
+      },
+      "scrambled": {
+        "picked": "source",
+        "cost": 4975.75,
+        "output": 9070.916666666668,
+        "source": 4975.75,
+        "row": 9068.333333333332
+      }
+    }
+  }
+}
