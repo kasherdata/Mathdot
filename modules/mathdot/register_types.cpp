@@ -41,6 +41,7 @@
 #include "mathdot_route_oracle.h"
 #include "mathdot_local_diffusion.h"
 #include "mathdot_animation_binding.h"
+#include "mathdot_owned_scene.h"
 #include "mathdot_media.h"
 #include "mathdot_coverage_mask.h"
 #include "mathdot_triangle_distance.h"
@@ -58,6 +59,12 @@
 #include "core/object/class_db.h"
 
 void initialize_mathdot_module(ModuleInitializationLevel p_level) {
+#ifdef TOOLS_ENABLED
+	if (p_level == MODULE_INITIALIZATION_LEVEL_EDITOR) {
+		GDREGISTER_CLASS(MathdotOwnedScene);
+		return;
+	}
+#endif
 	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
 		return;
 	}
