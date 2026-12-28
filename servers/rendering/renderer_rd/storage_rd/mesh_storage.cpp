@@ -871,7 +871,7 @@ AABB MeshStorage::mesh_get_aabb(RID p_mesh, RID p_skeleton) {
 					const AABB expected = skbones[j].size == Vector3(-1, -1, -1) ? skbones[j] : surface.mesh_to_skeleton_xform.xform(skbones[j]);
 					CRASH_COND_MSG(!_mathdot_static_bone_bounds_same_bits(expected, static_skeleton_bounds[j]), "Mathdot cached static bone bound differs from original native transform");
 				}
-				print_verbose("MATHDOT_STATIC_BONE_BOUNDS_PARITY " + itos(bs));
+				print_line("MATHDOT_STATIC_BONE_BOUNDS_PARITY " + itos(bs));
 			}
 #endif
 

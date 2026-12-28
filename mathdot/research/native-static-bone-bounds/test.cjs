@@ -11,7 +11,7 @@ for(let mode of modes){
  let cfg=fs.readFileSync(path.join(__dirname,"project.godot"),"utf8");
  if(mode!=="default")cfg+="\nmathdot/rd_static_bone_bounds="+(mode==="on"?"true":"false")+"\n";
  fs.writeFileSync(path.join(project,"project.godot"),cfg,{flag:"wx"});
- const run=cp.spawnSync(engine,["--path",project,"--rendering-method",renderer,"--rendering-driver","vulkan","--audio-driver","Dummy","--verbose"],{encoding:"utf8",windowsHide:true,timeout:120000,maxBuffer:16*1024*1024,env:{...process.env,APPDATA:roaming,LOCALAPPDATA:local}});
+ const run=cp.spawnSync(engine,["--path",project,"--rendering-method",renderer,"--rendering-driver","vulkan","--audio-driver","Dummy"],{encoding:"utf8",windowsHide:true,timeout:120000,maxBuffer:16*1024*1024,env:{...process.env,APPDATA:roaming,LOCALAPPDATA:local}});
  let log=(run.stdout||"")+"\n"+(run.stderr||"");
  fs.writeFileSync(path.join(dir,"native.log"),log,{flag:"wx"});
  assert.equal(run.status,0,mode+" exit; inspect retained own log "+dir);
