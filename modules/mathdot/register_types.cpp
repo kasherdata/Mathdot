@@ -41,6 +41,7 @@
 #include "mathdot_route_oracle.h"
 #include "mathdot_local_diffusion.h"
 #include "mathdot_media.h"
+#include "mathdot_coverage_mask.h"
 #include "mathdot_motion.h"
 #include "mathdot_network.h"
 #include "mathdot_planning.h"
@@ -87,6 +88,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(MathdotSkill);
 	GDREGISTER_ABSTRACT_CLASS(MathdotSound);
 	GDREGISTER_ABSTRACT_CLASS(MathdotTexture);
+	GDREGISTER_ABSTRACT_CLASS(MathdotCoverageMask);
 	GDREGISTER_CLASS(MathdotSchedule);
 	GDREGISTER_CLASS(MathdotLootTable);
 	GDREGISTER_CLASS(MathdotStateDiff);
