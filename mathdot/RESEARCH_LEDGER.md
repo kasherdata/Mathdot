@@ -636,3 +636,8 @@ Research-only, lane independently tested its source; copied exact blobs, no nati
 
 - [Guarded optical PSF tails](research/proof-cut-psf-tail/README.md): Lean tail truncation analogy and finite positive power-law optical blur. 9,600 tests, no observed bound violation under .002, localized taps −64.9%, bright far-ring −52.1% against strong global adaptive baseline, random no improvement, halo prepass costs. HOLD native/FFT/real image.
 - [Filtered sparse Fourier product](research/proof-filtered-spectral-product/README.md): OpenAI §§16–18 filtered powers analogy, 336 training/heldout fixtures &320 independent exact queries, modular comb balanced pairs−34.9%, ordinary/dense/wide little benefit, preserve high-frequency cancellation. HOLD authored comb workloads and native costs. No theorem transfer claim or defaults.
+
+## 2026-12-28 23:48 UTC — cross-swarm coordination and owned-room prototype
+
+- [Shared coordination protocol](SWARM_COORDINATION.md) and [work board](SWARM_BOARD.md) created for separate Claude/Grumbus lanes and one integration queue.
+- [Local project-owned chatroom prototype](research/owned-agent-chatroom/native-validation.md):541 in-process model and10 actual durable restart checks PASS; bounded inert transcript, explicit advisory resource CAS; no native MCP/real multi-process or cross-cloud claims. Local dispatcher next. GitHub board remains cross-swarm shared source of truth.
