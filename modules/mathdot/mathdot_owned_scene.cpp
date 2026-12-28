@@ -353,26 +353,26 @@ bool snapshot_value(const Variant &v) {
 	}
 }
 
-bool storage_fields(Node *node, Dictionary &out) {
+bool storage_fields(Node *node, Dictionary &out, String *issue = nullptr) {
 	List<PropertyInfo> props;
 	node->get_property_list(&props);
-	if (props.size() > 512) return false;
+	if (props.size() > 512) { if (issue) *issue = "property_count"; return false; }
 	for (const PropertyInfo &p : props) {
 		if (!(p.usage & PROPERTY_USAGE_STORAGE)) continue;
-		if (out.size() >= 192 || out.has(p.name) || String(p.name).length() > 128) return false;
+		if (out.size() >= 192 || out.has(p.name) || String(p.name).length() > 128) { if (issue) *issue = "property_bound_or_duplicate"; return false; }
 		Dictionary item;
 		item["declared"] = int(p.type);
 		// Known null object fields were checked without Ref creation above.
 		// Unknown OBJECT or dynamic Variant fields fail closed, not inspected.
 		if (p.type == Variant::OBJECT) {
-			if (!guarded_object_property(node, p.name)) return false;
+			if (!guarded_object_property(node, p.name)) { if (issue) *issue = String(p.name) + ":object"; return false; }
 			item["type"] = int(Variant::NIL);
 			item["value"] = Variant();
 		} else {
-			if (p.type == Variant::NIL) return false;
+			if (p.type == Variant::NIL) { if (issue) *issue = String(p.name) + ":dynamic"; return false; }
 			bool valid = false;
 			const Variant value = node->get(p.name, &valid);
-			if (!valid || !snapshot_value(value)) return false;
+			if (!valid || !snapshot_value(value)) { if (issue) *issue = String(p.name) + ":type_" + itos(int(value.get_type())); return false; }
 			item["type"] = int(value.get_type());
 			item["value"] = value;
 		}
@@ -381,18 +381,18 @@ bool storage_fields(Node *node, Dictionary &out) {
 	return true;
 }
 
-bool snapshot_nodes(const Vector<Node *> &nodes, Array &out) {
+bool snapshot_nodes(const Vector<Node *> &nodes, Array &out, String *issue = nullptr) {
 	// Guard every parent/theme before Control's native property-list validation.
-	for (Node *n : nodes) if (!n || !resource_free(n)) return false;
+	for (Node *n : nodes) if (!n || !resource_free(n)) { if (issue) *issue = "resource_guard"; return false; }
 	for (Node *n : nodes) {
 		Dictionary row;
-		if (!storage_fields(n, row)) return false;
+		if (!storage_fields(n, row, issue)) return false;
 		out.push_back(row);
 	}
 	return true;
 }
 
-bool storage_rows(Node *root, const Vector<ObjectID> &ids, Array &out) {
+bool storage_rows(Node *root, const Vector<ObjectID> &ids, Array &out, String *issue = nullptr) {
 	Vector<Node *> nodes;
 	nodes.push_back(root);
 	for (ObjectID id : ids) {
@@ -400,7 +400,7 @@ bool storage_rows(Node *root, const Vector<ObjectID> &ids, Array &out) {
 		if (!node) return false;
 		nodes.push_back(node);
 	}
-	return snapshot_nodes(nodes, out);
+	return snapshot_nodes(nodes, out, issue);
 }
 
 // Save-only canonical projection. Pack can assign unique scene IDs, so it is
@@ -550,7 +550,8 @@ Dictionary MathdotOwnedScene::begin(const String &id) {
 	if (!String(ps->get_setting("gui/theme/custom", "")).is_empty() || !String(ps->get_setting("gui/theme/custom_font", "")).is_empty()) return fail("custom_project_theme");
 	Array baseline;
 	const String project_sha = owned_project_sha();
-	if (project_sha.is_empty() || !storage_rows(root, Vector<ObjectID>(), baseline)) return fail("blank_storage_unsupported");
+	String issue;
+	if (project_sha.is_empty() || !storage_rows(root, Vector<ObjectID>(), baseline, &issue)) { Dictionary r = fail("blank_storage_unsupported"); r["storage_issue"] = issue; return r; }
 	EditorUndoRedoManager *mgr = EditorUndoRedoManager::get_singleton();
 	UndoRedo *ur = mgr->get_or_create_history(h).undo_redo;
 	if (!ur || ur->get_action_level() != 0 || ur->get_version() == std::numeric_limits<uint64_t>::max()) return fail("history_unavailable");
@@ -601,9 +602,12 @@ Dictionary MathdotOwnedScene::apply(const String &supplied, const Array &entries
 	}
 	// Compare generated primitive storage before and after the native transaction.
 	Array detached_storage;
-	if (!snapshot_nodes(nodes, detached_storage)) {
+	String issue;
+	if (!snapshot_nodes(nodes, detached_storage, &issue)) {
 		memdelete(compound);
-		return fail("detached_storage_unsupported");
+		Dictionary r = fail("detached_storage_unsupported");
+		r["storage_issue"] = issue;
+		return r;
 	}
 	descriptors = entries.duplicate(true);
 	for (Node *node : nodes) node_ids.push_back(node->get_instance_id());
@@ -624,10 +628,21 @@ Dictionary MathdotOwnedScene::apply(const String &supplied, const Array &entries
 	const bool context_ok = context_matches(now, disk_sha);
 	const bool own_top = ur && ur->get_action_level() == 0 && ur->get_version() == history_version + 1 && ur->get_current_action_name() == action_name && !mgr->get_or_create_history(history).undo_stack.is_empty() && mgr->get_or_create_history(history).undo_stack.back()->get().action_name == action_name;
 	Array after_storage;
-	bool matches = context_ok && own_top && match_tree(now, descriptors, node_ids) && storage_rows(now, node_ids, after_storage) && after_storage.size() == detached_storage.size() + 1 && after_storage[0] == blank_storage[0];
+	String storage_issue;
+	int mismatch_entry = -1;
+	const bool typed_ok = context_ok && own_top && match_tree(now, descriptors, node_ids);
+	bool matches = typed_ok && storage_rows(now, node_ids, after_storage, &storage_issue) && after_storage.size() == detached_storage.size() + 1 && after_storage[0] == blank_storage[0];
 	if (matches) {
 		for (int i = 0; i < detached_storage.size(); i++) {
-			if (after_storage[i + 1] != detached_storage[i]) { matches = false; break; }
+			if (after_storage[i + 1] != detached_storage[i]) {
+				matches = false;
+				mismatch_entry = i;
+				const Dictionary before = detached_storage[i], after = after_storage[i + 1];
+				const Array keys = before.keys();
+				for (int k = 0; k < keys.size(); k++) if (!after.has(keys[k]) || after[keys[k]] != before[keys[k]]) { storage_issue = String(keys[k]); break; }
+				if (storage_issue.is_empty()) storage_issue = "stored_property_set";
+				break;
+			}
 		}
 	}
 	if (!matches) {
@@ -644,6 +659,9 @@ Dictionary MathdotOwnedScene::apply(const String &supplied, const Array &entries
 		Dictionary r = fail("postcondition_failed");
 		r["commit_attempted"] = true;
 		r["rolled_back"] = rolled_back;
+		r["postcondition_stage"] = !context_ok ? "context" : !own_top ? "history" : !typed_ok ? "typed" : "storage";
+		r["storage_issue"] = storage_issue;
+		r["mismatch_entry"] = mismatch_entry;
 		return r;
 	}
 	applied_storage = after_storage;
