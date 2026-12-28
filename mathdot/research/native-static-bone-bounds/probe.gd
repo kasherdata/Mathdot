@@ -129,8 +129,26 @@ func _ready() -> void:
 	# on same mesh (exercise RID lifecycle and original unskinned path).
 	a.skeleton = NodePath()
 	a.skin = null
-	var no_skin := await sample("detach")
-	require(probe(no_skin, 4, 0), "detached instance")
+	var no_skin := await sample("detach_shared")
+	require(a.skeleton.is_empty() and a.skin == null and a.get_skin_reference() == null, "actual MeshInstance3D skin reference and skeleton path detached")
+	# The renderer's existing shared mesh->aabb is also its last skinned bound.
+	# With no skeleton, MeshStorage::mesh_get_aabb returns that cached value,
+	# not necessarily the authored static bound. Keep this exact parity trace.
+	var detached_hit := false
+	for row in no_skin:
+		detached_hit = detached_hit or bool(row[0])
+	require(detached_hit and not probe(no_skin, -7, 0) and not probe(no_skin, 79, 0), "detached shared instance remains discoverable in bounded region")
+	# A fresh independent, never-skinned mesh has a known static AABB. Keep
+	# the actual detached instance, replace its resource, then change old rig.
+	var unskinned := ArrayMesh.new()
+	surface(unskinned, 3.0, 12)
+	a.mesh = unskinned
+	var independent := await sample("detach_independent")
+	require(probe(independent, 4, 0), "detached instance fresh independent static bound")
+	pose(sa, 45.0, 0.1)
+	var after_old_rig := await sample("detach_old_rig_moved")
+	require(independent == after_old_rig, "detached instance no longer follows former rig")
+	require(a.skeleton.is_empty() and a.get_skin_reference() == null, "detachment remains after former rig motion")
 	a.get_parent().queue_free()
 	await get_tree().process_frame
 	p = pair("A2", 0, shared)
