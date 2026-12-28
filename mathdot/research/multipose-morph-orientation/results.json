@@ -1,0 +1,520 @@
+{
+  "seed": "0x5f41b2a7",
+  "smallCases": 490,
+  "refVisits": 21107,
+  "small": {
+    "mild": {
+      "n": 70,
+      "safe": 70,
+      "unsafe": 0,
+      "cone": 70,
+      "pair": 0,
+      "triple": 0,
+      "vertex": 0,
+      "witness": 0,
+      "refVisits": 6906
+    },
+    "random_positive": {
+      "n": 70,
+      "safe": 9,
+      "unsafe": 61,
+      "cone": 1,
+      "pair": 64,
+      "triple": 5,
+      "vertex": 0,
+      "witness": 61,
+      "refVisits": 892
+    },
+    "random": {
+      "n": 70,
+      "safe": 0,
+      "unsafe": 70,
+      "cone": 0,
+      "pair": 2,
+      "triple": 0,
+      "vertex": 68,
+      "witness": 70,
+      "refVisits": 189
+    },
+    "hidden": {
+      "n": 70,
+      "safe": 0,
+      "unsafe": 70,
+      "cone": 0,
+      "pair": 0,
+      "triple": 70,
+      "vertex": 0,
+      "witness": 70,
+      "refVisits": 490
+    },
+    "sparse_safe": {
+      "n": 70,
+      "safe": 70,
+      "unsafe": 0,
+      "cone": 0,
+      "pair": 0,
+      "triple": 70,
+      "vertex": 0,
+      "witness": 0,
+      "refVisits": 6394
+    },
+    "dense_safe": {
+      "n": 70,
+      "safe": 70,
+      "unsafe": 0,
+      "cone": 0,
+      "pair": 0,
+      "triple": 70,
+      "vertex": 0,
+      "witness": 0,
+      "refVisits": 6026
+    },
+    "singular": {
+      "n": 70,
+      "safe": 0,
+      "unsafe": 70,
+      "cone": 0,
+      "pair": 70,
+      "triple": 0,
+      "vertex": 0,
+      "witness": 70,
+      "refVisits": 210
+    }
+  },
+  "large": {
+    "16_mild": {
+      "status": "safe",
+      "route": "cone",
+      "negativeEdges": 0,
+      "conePairs": 0,
+      "graphPairs": 120,
+      "allTriples": 560,
+      "graphTriples": 0,
+      "wedgeVisits": 0,
+      "adaptiveStrategy": "none",
+      "adaptivePairs": 0,
+      "adaptiveTriples": 0
+    },
+    "16_sparse_safe": {
+      "status": "safe",
+      "route": "triples",
+      "negativeEdges": 4,
+      "conePairs": 120,
+      "graphPairs": 120,
+      "allTriples": 560,
+      "graphTriples": 4,
+      "wedgeVisits": 4,
+      "adaptiveStrategy": "graph",
+      "adaptivePairs": 120,
+      "adaptiveTriples": 4
+    },
+    "16_dense_safe": {
+      "status": "safe",
+      "route": "triples",
+      "negativeEdges": 64,
+      "conePairs": 120,
+      "graphPairs": 120,
+      "allTriples": 560,
+      "graphTriples": 448,
+      "wedgeVisits": 448,
+      "adaptiveStrategy": "all",
+      "adaptivePairs": 120,
+      "adaptiveTriples": 560
+    },
+    "16_hidden": {
+      "status": "unsafe",
+      "route": "triple",
+      "negativeEdges": 79,
+      "conePairs": 120,
+      "graphPairs": 120,
+      "allTriples": 1,
+      "graphTriples": 1,
+      "wedgeVisits": 1,
+      "adaptiveStrategy": "all",
+      "adaptivePairs": 120,
+      "adaptiveTriples": 1
+    },
+    "32_mild": {
+      "status": "safe",
+      "route": "cone",
+      "negativeEdges": 0,
+      "conePairs": 0,
+      "graphPairs": 496,
+      "allTriples": 4960,
+      "graphTriples": 0,
+      "wedgeVisits": 0,
+      "adaptiveStrategy": "none",
+      "adaptivePairs": 0,
+      "adaptiveTriples": 0
+    },
+    "32_sparse_safe": {
+      "status": "safe",
+      "route": "triples",
+      "negativeEdges": 4,
+      "conePairs": 496,
+      "graphPairs": 496,
+      "allTriples": 4960,
+      "graphTriples": 4,
+      "wedgeVisits": 4,
+      "adaptiveStrategy": "graph",
+      "adaptivePairs": 496,
+      "adaptiveTriples": 4
+    },
+    "32_dense_safe": {
+      "status": "safe",
+      "route": "triples",
+      "negativeEdges": 256,
+      "conePairs": 496,
+      "graphPairs": 496,
+      "allTriples": 4960,
+      "graphTriples": 3840,
+      "wedgeVisits": 3840,
+      "adaptiveStrategy": "all",
+      "adaptivePairs": 496,
+      "adaptiveTriples": 4960
+    },
+    "32_hidden": {
+      "status": "unsafe",
+      "route": "triple",
+      "negativeEdges": 331,
+      "conePairs": 496,
+      "graphPairs": 496,
+      "allTriples": 1,
+      "graphTriples": 1,
+      "wedgeVisits": 1,
+      "adaptiveStrategy": "all",
+      "adaptivePairs": 496,
+      "adaptiveTriples": 1
+    },
+    "64_mild": {
+      "status": "safe",
+      "route": "cone",
+      "negativeEdges": 0,
+      "conePairs": 0,
+      "graphPairs": 2016,
+      "allTriples": 41664,
+      "graphTriples": 0,
+      "wedgeVisits": 0,
+      "adaptiveStrategy": "none",
+      "adaptivePairs": 0,
+      "adaptiveTriples": 0
+    },
+    "64_sparse_safe": {
+      "status": "safe",
+      "route": "triples",
+      "negativeEdges": 4,
+      "conePairs": 2016,
+      "graphPairs": 2016,
+      "allTriples": 41664,
+      "graphTriples": 4,
+      "wedgeVisits": 4,
+      "adaptiveStrategy": "graph",
+      "adaptivePairs": 2016,
+      "adaptiveTriples": 4
+    },
+    "64_dense_safe": {
+      "status": "safe",
+      "route": "triples",
+      "negativeEdges": 1024,
+      "conePairs": 2016,
+      "graphPairs": 2016,
+      "allTriples": 41664,
+      "graphTriples": 31744,
+      "wedgeVisits": 31744,
+      "adaptiveStrategy": "all",
+      "adaptivePairs": 2016,
+      "adaptiveTriples": 41664
+    },
+    "64_hidden": {
+      "status": "unsafe",
+      "route": "triple",
+      "negativeEdges": 1341,
+      "conePairs": 2016,
+      "graphPairs": 2016,
+      "allTriples": 1,
+      "graphTriples": 1,
+      "wedgeVisits": 1,
+      "adaptiveStrategy": "all",
+      "adaptivePairs": 2016,
+      "adaptiveTriples": 1
+    }
+  },
+  "budget": {
+    "hidden": "unknown",
+    "dense": "unknown",
+    "mild": "safe",
+    "invalid": "unknown"
+  },
+  "timing": {
+    "32_mild": {
+      "reps": 3,
+      "allMs": [
+        10,
+        10,
+        11,
+        11,
+        11,
+        9,
+        10
+      ],
+      "graphMs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "hybridMs": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "adaptiveMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medians": {
+        "A": 10,
+        "G": 1,
+        "H": 0,
+        "X": 0
+      }
+    },
+    "32_sparse_safe": {
+      "reps": 3,
+      "allMs": [
+        9,
+        8,
+        11,
+        8,
+        10,
+        8,
+        8
+      ],
+      "graphMs": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "hybridMs": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "adaptiveMs": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "medians": {
+        "A": 8,
+        "G": 1,
+        "H": 1,
+        "X": 1
+      }
+    },
+    "32_dense_safe": {
+      "reps": 3,
+      "allMs": [
+        8,
+        9,
+        10,
+        9,
+        8,
+        8,
+        9
+      ],
+      "graphMs": [
+        11,
+        10,
+        9,
+        11,
+        10,
+        10,
+        11
+      ],
+      "hybridMs": [
+        12,
+        11,
+        12,
+        10,
+        11,
+        12,
+        12
+      ],
+      "adaptiveMs": [
+        9,
+        10,
+        8,
+        8,
+        8,
+        9,
+        9
+      ],
+      "medians": {
+        "A": 9,
+        "G": 10,
+        "H": 12,
+        "X": 9
+      }
+    },
+    "64_mild": {
+      "reps": 1,
+      "allMs": [
+        23,
+        24,
+        25,
+        24,
+        25,
+        27,
+        27
+      ],
+      "graphMs": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "hybridMs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "adaptiveMs": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medians": {
+        "A": 25,
+        "G": 1,
+        "H": 0,
+        "X": 0
+      }
+    },
+    "64_sparse_safe": {
+      "reps": 1,
+      "allMs": [
+        26,
+        21,
+        20,
+        19,
+        20,
+        20,
+        24
+      ],
+      "graphMs": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "hybridMs": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "adaptiveMs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "medians": {
+        "A": 20,
+        "G": 2,
+        "H": 2,
+        "X": 1
+      }
+    },
+    "64_dense_safe": {
+      "reps": 1,
+      "allMs": [
+        20,
+        22,
+        23,
+        23,
+        22,
+        26,
+        21
+      ],
+      "graphMs": [
+        28,
+        28,
+        32,
+        29,
+        30,
+        40,
+        28
+      ],
+      "hybridMs": [
+        25,
+        29,
+        29,
+        32,
+        31,
+        31,
+        33
+      ],
+      "adaptiveMs": [
+        24,
+        20,
+        25,
+        28,
+        20,
+        22,
+        22
+      ],
+      "medians": {
+        "A": 22,
+        "G": 29,
+        "H": 31,
+        "X": 22
+      }
+    }
+  }
+}
