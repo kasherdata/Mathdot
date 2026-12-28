@@ -137,6 +137,7 @@ public:
 
 	void set_label_settings(const Ref<LabelSettings> &p_settings);
 	Ref<LabelSettings> get_label_settings() const;
+	bool has_label_settings_for_owned_authoring() const { return settings.is_valid(); }
 
 	void set_text_direction(TextDirection p_text_direction);
 	TextDirection get_text_direction() const;
