@@ -42,6 +42,7 @@ cell_data;
 #define LIGHT_TYPE_SPOT 2
 #define LIGHT_TYPE_AREA 3
 
+#include "../../../storage/metal_f82_inc.glsl"
 #include "../area_lights_inc.glsl"
 
 #if defined(MODE_COMPUTE_LIGHT) || defined(MODE_DYNAMIC_LIGHTING)
