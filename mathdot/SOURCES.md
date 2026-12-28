@@ -449,6 +449,10 @@ A plain bug fix. `String.similarity()` compares the pairs of neighboring charact
 
 Felix Knöppel, Keenan Crane, Ulrich Pinkall and Peter Schröder. *Globally Optimal Direction Fields.* ACM Transactions on Graphics 32(4), 2013, [doi:10.1145/2461912.2462005](https://doi.org/10.1145/2461912.2462005), [authors' project and paper](https://www.cs.cmu.edu/~kmcrane/Projects/GloballyOptimalDirectionFields/). This independent implementation uses the angle-scaled vertex connection, positive-clamped cotangent weights, hard stroke constraints and a matrix-free PCG solve. The normalized output is not asserted to minimize nonlinear unit-vector energy. See [grooming regression](checks/groom-directions/README.md).
 
+### Periodic squared distance and signed morphology
+
+Pedro F. Felzenszwalb and Daniel P. Huttenlocher. [*Distance Transforms of Sampled Functions*](https://www.theoryofcomputing.org/articles/v008a019/). Theory of Computing 8(19), 415–428, 2012. The [binary distance checks](checks/periodic-edt/README.md) use finite costs to cross-check [signed parabolic erosion and dilation](checks/parabolic-morphology/README.md) against exhaustive nearest-site distances. The periodic one-unit breakpoint cases are independent regression fixtures.
+
 ### Deferred performance ideas (briefs 110 and 112)
 
 [Independent actual-engine and native candidate workload checks](checks/workload-performance/README.md) compare the remaining neighbor-list and timer-wheel proposals without changing engine code. Sources: L. Verlet, Physical Review 159, 98–103 (1967), [doi:10.1103/PhysRev.159.98](https://doi.org/10.1103/PhysRev.159.98); G. Varghese and T. Lauck, *Hashed and Hierarchical Timing Wheels: Data Structures for the Efficient Implementation of a Timer Facility*, SOSP 1987, [paper](https://www.cs.columbia.edu/~nahum/w6998/papers/sosp87-timing-wheels.pdf). Both have useful specialized performance characteristics but the tested candidates fail behavioral equivalence, and one regresses dense crowds. Deferred pending actual game workload and a correctness-preserving design.
