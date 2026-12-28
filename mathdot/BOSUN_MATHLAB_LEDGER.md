@@ -139,3 +139,19 @@ python -B mathdot/checks/bosun-lifting/independent_power_cells_probe.py --tool /
 ```
 Default mode characterizes current coercion and is a passing witness on the published baseline. Add `--require-strict-numeric-json` only for testing a proposed strict-schema CLI. No private inputs, engine modification or device/GPU claims. Prefer adding the small fixture to the existing application tool tests with maintainer review rather than creating a replacement solver.
 
+## 2026-12-28 UTC — Bounded decorative motion transitions: continuity is not sufficient
+
+The latest [Mathdot ledger at 93de8064](https://github.com/kasherdata/Mathdot/blob/93de80643797d8c76c9ffc449fa958c9b74c676a/mathdot/RESEARCH_LEDGER.md) describes sampled falling-plate path blending and a remaining chaotic velocity jump. This follow-up uses **only synthetic smooth 2D decorative path translations** to isolate transition math. It does not recreate falling-plate aerodynamics, prove realistic leaf motion, or address 3D orientation, collision, sampling/curve interpolation, engine performance or GPU. [Flash and Hogan (1985)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6565116/) motivates jerk and endpoint kinematic continuity; this independently authored toy experiment is not a port.
+
+[Runnable original witness](checks/bosun-lifting/leaf_transition_probe.py): 181 phase candidates ±.45s chosen by position/velocity/acceleration descriptor distance, same selected phase for direct switch, cubic smoothstep blend, quintic smoothstep blend and one-target-plus-quintic-offset method. Quintic offset coefficients in normalized time u for p/v/a matching at start and zero correction at end: c0=Δp, c1=TΔv, c2=.5T²Δa, c3=−10c0−6c1−3c2, c4=15c0+8c1+3c2, c5=−6c0−3c1−c2. Ordinary cubic fixes velocity continuity but can jump in acceleration; both quintic methods give C2 at boundaries. Independent four-point one-sided finite derivatives check analytic endpoint calculations.
+
+NumPy RNG seed 27431, 40 ordinary synthetic clip pairs and 12 adversarial incompatible downward-rate pairs, .15/.30/.60s, 624 method-duration cases ×513 samples. Direct phase-matched velocity jump up to 1.4003 ordinary /4.985 high-mismatch. Cubic ordinary acceleration jump up to134.55 at .15s. C2 max independent measured velocity jump ≤6.37e-10, acceleration ≤2.04e-4; both eliminate analytic jumps but can generate large interior jerk or path distortion. Quintic crossfade stays within the same-time source/target segment; offset correction can overshoot, .07339 observed at .60s.
+
+Illustrative numerical refusal envelope (NOT perceptual/physical thresholds): initial velocity mismatch≤1.5; segment overshoot≤.04; nearest-path distance≤.20; speed ratio≤1.35; jerk≤max(80,4×source/target reference peak); exact C2. No .15/.30s candidate accepted. At .60s, 17/40 ordinary pairs accepted (11 offset and 6 crossfade, choose lower peak jerk when both qualify), 23 refused, all 12 high-mismatch refused. Selected max deviation .11682, overshoot .03898, speed ratio 1.3166, interior peak jerk75.78. No visual-preference inference. Full vectorized CPU analysis ~1.085s with 5.8ms total phase setup; not a renderer/frame benchmark. The one-target correction avoids evaluating both clips during transition, but adds polynomial and setup/selection.
+
+**KEEP BASELINE globally;** if evaluating a visual-only prototype, permit long, bounded C2 only when a measured transition satisfies application-specific visual limits; stay on the existing clip when refusal conditions trigger, never snap just to meet a timer. Need actual authored sampled paths, 3D rotation, visual A/B and runtime cost before adoption. No engine source changes.
+
+```sh
+python -B mathdot/checks/bosun-lifting/leaf_transition_probe.py --verbose
+```
+
