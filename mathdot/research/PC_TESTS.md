@@ -12,3 +12,13 @@ Pull the ordinary `mathdot-4.8` branch to get all four standalone rendering expe
 Each folder contains its documented controls or test scripts. The CPU research scripts and reproducible numerical results are also included. Headless startup/parser checks passed, but actual graphics-driver compilation, visual comparison and GPU performance are still required. The scalar cavity and glint experiments are not physical directional reflection or complete hair rendering.
 
 Engine-level experimental features remain on explicitly named review branches until their validation gates are satisfied. Test projects requiring candidate engine APIs must use the matching review-branch engine. This index will be maintained as new standalone projects are added.
+
+## Agent-operated tests (no editor interaction)
+
+From the repository root:
+
+    python mathdot/research/run_pc_tests.py --engine /path/to/godot-or-mathdot
+
+On Windows use your installed executable path (quote spaces). The runner copies only the four standalone projects to disposable profiles, checks startup and selected CPU tests, writes JSON and logs to a new result directory, and exits nonzero on failures. It passed all eight checks on official Godot 4.8 and stable Mathdot89525fc. It does not render or benchmark a GPU; automated offscreen visual test capture is the next stage. No game project files changed.
+
+Native MCP engine-level fixture branches: [scene snapshot](https://github.com/kasherdata/Mathdot/tree/review/native-editor-snapshot), [run observer](https://github.com/kasherdata/Mathdot/tree/review/native-editor-run-snapshot). These require matching review-branch engine builds, and the ordinary main engine remains unchanged. See [agent editor roadmap](AGENT_EDITOR_ROADMAP.md).
