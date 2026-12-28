@@ -62,6 +62,19 @@
 				[param bone_transform_array] is an [Array] which can be either empty or contain [Transform3D]s which, for each of the mesh's bone IDs, will apply mesh skinning when generating the LOD mesh variations. This is usually used to account for discrepancies in scale between the mesh itself and its skinning data.
 			</description>
 		</method>
+		<method name="generate_lods_with_uv_weights">
+			<return type="int" enum="Error" />
+			<param index="0" name="normal_merge_angle" type="float" />
+			<param index="1" name="bone_transform_array" type="Array" />
+			<param index="2" name="uv_weight" type="float" />
+			<param index="3" name="uv2_weight" type="float" default="0.0" />
+			<description>
+				An explicit, experimental alternative to [method generate_lods]. Adds UV and/or UV2 values to the existing mesh simplifier's normal and color attribute error metric for static indexed triangle surfaces. Weights are dimensionless priorities relative to the simplifier's normalized positions and existing attributes, not texel or screen-pixel tolerances. Each weight must be finite and between 0 and 64. Zero omits that channel. Both zero use the existing unweighted route.
+				If a requested channel is absent on a surface, that channel is omitted. Skinned or blend-shape meshes keep the existing simplification route, since this metric does not validate deformed appearance. Weighted channels preserve distinct UV values when merging coincident vertices. No material subset or default importer settings are changed.
+				Nonzero-weight calls validate indexed input arrays before changing any LOD lists. Weighted surfaces require matching explicit normals, finite UV values (absolute value at most 65536 in each weighted channel), and finite bounded geometry/color attributes (absolute position components at most 1e12, normal components at most 2, color components at most 65536). Invalid weighted inputs are rejected before modifying LOD lists. Returns [constant OK] on success or an [enum Error] on invalid input/unavailable simplifier. Call during offline mesh preparation before generating the shadow mesh. Cached render mesh is invalidated after a nonzero-weight call.
+				This metric may change triangle counts and LOD distances and cannot guarantee a maximum UV displacement or better visual appearance in every case. Validate chosen weights on the intended asset. Existing [method generate_lods] and automatic import behavior are unchanged.
+			</description>
+		</method>
 		<method name="get_blend_shape_count" qualifiers="const">
 			<return type="int" />
 			<description>

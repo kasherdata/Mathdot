@@ -568,6 +568,91 @@ void ImporterMesh::optimize_indices() {
 	write_array[vert_idx] = transformed_vert;
 
 void ImporterMesh::generate_lods(float p_normal_merge_angle, Array p_bone_transform_array) {
+	_generate_lods_internal(p_normal_merge_angle, p_bone_transform_array, 0.0f, 0.0f);
+}
+
+Error ImporterMesh::generate_lods_with_uv_weights(float p_normal_merge_angle, Array p_bone_transform_array, float p_uv_weight, float p_uv2_weight) {
+	ERR_FAIL_COND_V_MSG(!Math::is_finite(p_normal_merge_angle) || p_normal_merge_angle < 0.0f || p_normal_merge_angle > 180.0f, ERR_INVALID_PARAMETER, "Normal merge angle must be finite and between 0 and 180 degrees.");
+	ERR_FAIL_COND_V_MSG(!Math::is_finite(p_uv_weight) || !Math::is_finite(p_uv2_weight) || p_uv_weight < 0.0f || p_uv2_weight < 0.0f || p_uv_weight > 64.0f || p_uv2_weight > 64.0f, ERR_INVALID_PARAMETER, "UV weights must be finite and between 0 and 64.");
+	ERR_FAIL_COND_V_MSG(!SurfaceTool::simplify_scale_func || !SurfaceTool::simplify_with_attrib_func, ERR_UNAVAILABLE, "Mesh simplification is unavailable.");
+	for (int i = 0; i < p_bone_transform_array.size(); i++) {
+		ERR_FAIL_COND_V_MSG(p_bone_transform_array[i].get_type() != Variant::TRANSFORM3D, ERR_INVALID_PARAMETER, "Bone transforms must be Transform3D values.");
+	}
+	if (p_uv_weight == 0.0f && p_uv2_weight == 0.0f) {
+		// The existing API and its default path are unchanged.
+		generate_lods(p_normal_merge_angle, p_bone_transform_array);
+		return OK;
+	}
+
+	// Validate indexed inputs before changing any LOD lists. Missing requested
+	// channels and deformable surfaces keep the pre-existing simplification
+	// route, not an approximation to it. Extra numerical bounds apply only
+	// on surfaces that would use the new metric.
+	for (int i = 0; i < surfaces.size(); i++) {
+		if (surfaces[i].primitive != Mesh::PRIMITIVE_TRIANGLES) {
+			continue;
+		}
+		const Vector<int> bones = surfaces[i].arrays[RSE::ARRAY_BONES];
+		const Vector<float> weights = surfaces[i].arrays[RSE::ARRAY_WEIGHTS];
+		const bool deformable = !bones.is_empty() || !blend_shapes.is_empty();
+		const Vector<Vector2> uvs = surfaces[i].arrays[RSE::ARRAY_TEX_UV];
+		const Vector<Vector2> uv2s = surfaces[i].arrays[RSE::ARRAY_TEX_UV2];
+		const bool use_uv = !deformable && p_uv_weight > 0.0f && !uvs.is_empty();
+		const bool use_uv2 = !deformable && p_uv2_weight > 0.0f && !uv2s.is_empty();
+		const bool weighted = use_uv || use_uv2;
+		const PackedInt32Array indices = surfaces[i].arrays[RSE::ARRAY_INDEX];
+		if (indices.is_empty()) {
+			continue;
+		}
+		const Vector<Vector3> vertices = surfaces[i].arrays[RSE::ARRAY_VERTEX];
+		const Vector<Vector3> normals = surfaces[i].arrays[RSE::ARRAY_NORMAL];
+		const Vector<float> tangents = surfaces[i].arrays[RSE::ARRAY_TANGENT];
+		const Vector<Color> colors = surfaces[i].arrays[RSE::ARRAY_COLOR];
+		const int64_t n = vertices.size();
+		ERR_FAIL_COND_V_MSG(n == 0 || (weighted && normals.size() != n) || (!normals.is_empty() && normals.size() != n) || (normals.is_empty() && n > indices.size()) || indices.size() % 3 != 0 || (!uvs.is_empty() && uvs.size() != n) || (!uv2s.is_empty() && uv2s.size() != n) || (!tangents.is_empty() && tangents.size() != n * 4) || (!colors.is_empty() && colors.size() != n), ERR_INVALID_DATA, "UV-weighted LODs require indexed triangles and matching vertex attributes, with explicit normals on weighted surfaces.");
+		if (!bones.is_empty() && !weights.is_empty() && !p_bone_transform_array.is_empty()) {
+			const int bone_count = surfaces[i].flags & Mesh::ARRAY_FLAG_USE_8_BONE_WEIGHTS ? 8 : 4;
+			ERR_FAIL_COND_V_MSG(bones.size() != n * bone_count || weights.size() != n * bone_count, ERR_INVALID_DATA, "Invalid skinning arrays.");
+			for (int64_t j = 0; j < weights.size(); j++) {
+				ERR_FAIL_COND_V_MSG(!Math::is_finite(weights[j]) || (weights[j] >= FLT_EPSILON && (bones[j] < 0 || bones[j] >= p_bone_transform_array.size())), ERR_INVALID_DATA, "Invalid skinning index or weight.");
+			}
+		}
+		for (int j = 0; j < indices.size(); j++) {
+			ERR_FAIL_COND_V_MSG(indices[j] < 0 || indices[j] >= n, ERR_INVALID_DATA, "UV-weighted LOD input has an invalid index.");
+		}
+		for (int64_t j = 0; j < n; j++) {
+			const Vector3 &v = vertices[j];
+			ERR_FAIL_COND_V_MSG(!v.is_finite() || (weighted && (Math::abs(v.x) > 1e12 || Math::abs(v.y) > 1e12 || Math::abs(v.z) > 1e12)), ERR_INVALID_DATA, "UV-weighted LOD input has non-finite or out-of-range positions.");
+			if (!normals.is_empty()) {
+				const Vector3 &normal = normals[j];
+				ERR_FAIL_COND_V_MSG(!normal.is_finite() || (weighted && (Math::abs(normal.x) > 2.0 || Math::abs(normal.y) > 2.0 || Math::abs(normal.z) > 2.0)), ERR_INVALID_DATA, "UV-weighted LOD input has non-finite or out-of-range normals.");
+			}
+			if (!uvs.is_empty()) {
+				const Vector2 &uv = uvs[j];
+				ERR_FAIL_COND_V_MSG(!uv.is_finite() || (use_uv && (Math::abs(uv.x) > 65536.0 || Math::abs(uv.y) > 65536.0)), ERR_INVALID_DATA, "UV-weighted LOD input has a non-finite or out-of-range UV.");
+			}
+			if (!uv2s.is_empty()) {
+				const Vector2 &uv = uv2s[j];
+				ERR_FAIL_COND_V_MSG(!uv.is_finite() || (use_uv2 && (Math::abs(uv.x) > 65536.0 || Math::abs(uv.y) > 65536.0)), ERR_INVALID_DATA, "UV-weighted LOD input has a non-finite or out-of-range UV2.");
+			}
+			if (!colors.is_empty()) {
+				const Color &c = colors[j];
+				ERR_FAIL_COND_V_MSG(!Math::is_finite(c.r) || !Math::is_finite(c.g) || !Math::is_finite(c.b) || !Math::is_finite(c.a) || (weighted && (Math::abs(c.r) > 65536.0 || Math::abs(c.g) > 65536.0 || Math::abs(c.b) > 65536.0 || Math::abs(c.a) > 65536.0)), ERR_INVALID_DATA, "UV-weighted LOD input has a non-finite or out-of-range color.");
+			}
+			if (!tangents.is_empty()) {
+				ERR_FAIL_COND_V_MSG(!Math::is_finite(tangents[j * 4 + 3]), ERR_INVALID_DATA, "UV-weighted LOD input has a non-finite tangent sign.");
+			}
+		}
+	}
+
+	_generate_lods_internal(p_normal_merge_angle, p_bone_transform_array, p_uv_weight, p_uv2_weight);
+	// Explicit authoring API may be invoked after get_mesh(). Recreate the
+	// cached ArrayMesh on its next request with the updated LODs.
+	mesh.unref();
+	return OK;
+}
+
+void ImporterMesh::_generate_lods_internal(float p_normal_merge_angle, Array p_bone_transform_array, float p_uv_weight, float p_uv2_weight) {
 	if (!SurfaceTool::simplify_scale_func) {
 		return;
 	}
@@ -623,6 +708,8 @@ void ImporterMesh::generate_lods(float p_normal_merge_angle, Array p_bone_transf
 		}
 
 		bool deformable = bones.size() > 0 || blend_shapes.size() > 0;
+		const bool use_uv_metric = !deformable && p_uv_weight > 0.0f && !uvs.is_empty();
+		const bool use_uv2_metric = !deformable && p_uv2_weight > 0.0f && !uv2s.is_empty();
 
 		if (bones.size() > 0 && weights.size() && bone_transform_vector.size() > 0) {
 			Vector3 *vertices_ptrw = vertices.ptrw();
@@ -666,8 +753,8 @@ void ImporterMesh::generate_lods(float p_normal_merge_angle, Array p_bone_transf
 
 				bool found = false;
 				for (const Pair<int, int> &idx : close_verts) {
-					bool is_uvs_close = (!uvs_ptr || uvs_ptr[j].distance_squared_to(uvs_ptr[idx.second]) < CMP_EPSILON2);
-					bool is_uv2s_close = (!uv2s_ptr || uv2s_ptr[j].distance_squared_to(uv2s_ptr[idx.second]) < CMP_EPSILON2);
+					bool is_uvs_close = (!uvs_ptr || (use_uv_metric ? uvs_ptr[j] == uvs_ptr[idx.second] : uvs_ptr[j].distance_squared_to(uvs_ptr[idx.second]) < CMP_EPSILON2));
+					bool is_uv2s_close = (!uv2s_ptr || (use_uv2_metric ? uv2s_ptr[j] == uv2s_ptr[idx.second] : uv2s_ptr[j].distance_squared_to(uv2s_ptr[idx.second]) < CMP_EPSILON2));
 					bool is_tang_aligned = !tangents_ptr || (tangents_ptr[j * 4 + 3] < 0) == (tangents_ptr[idx.second * 4 + 3] < 0);
 					ERR_FAIL_INDEX(idx.second, normals.size());
 					bool is_normals_close = normals[idx.second].dot(n) > normal_merge_threshold;
@@ -722,9 +809,9 @@ void ImporterMesh::generate_lods(float p_normal_merge_angle, Array p_bone_transf
 		Vector<float> merged_vertices_f32 = vector3_to_float32_array(merged_vertices_ptr, merged_vertex_count);
 		float scale = SurfaceTool::simplify_scale_func(merged_vertices_f32.ptr(), merged_vertex_count, sizeof(float) * 3);
 
-		const size_t attrib_count = 6; // 3 for normal + 3 for color (if present)
-
-		float attrib_weights[attrib_count] = {};
+		// Keep the original 6-channel layout for every unweighted surface.
+		const size_t attrib_count = (use_uv_metric || use_uv2_metric) ? 10 : 6;
+		float attrib_weights[10] = {};
 
 		// Give some weight to normal preservation
 		attrib_weights[0] = attrib_weights[1] = attrib_weights[2] = 1.0f;
@@ -732,6 +819,13 @@ void ImporterMesh::generate_lods(float p_normal_merge_angle, Array p_bone_transf
 		// Give some weight to colors but only if present to avoid redundant computations during simplification
 		if (colors_ptr) {
 			attrib_weights[3] = attrib_weights[4] = attrib_weights[5] = 1.0f;
+		}
+
+		if (use_uv_metric) {
+			attrib_weights[6] = attrib_weights[7] = p_uv_weight;
+		}
+		if (use_uv2_metric) {
+			attrib_weights[8] = attrib_weights[9] = p_uv2_weight;
 		}
 
 		LocalVector<float> merged_attribs;
@@ -751,6 +845,16 @@ void ImporterMesh::generate_lods(float p_normal_merge_angle, Array p_bone_transf
 				merged_attribs_ptr[j * attrib_count + 3] = colors_ptr[rj].r;
 				merged_attribs_ptr[j * attrib_count + 4] = colors_ptr[rj].g;
 				merged_attribs_ptr[j * attrib_count + 5] = colors_ptr[rj].b;
+			}
+			if (use_uv_metric) {
+				const Vector2 &uv = uvs_ptr[vertex_inverse_remap[j]];
+				merged_attribs_ptr[j * attrib_count + 6] = uv.x;
+				merged_attribs_ptr[j * attrib_count + 7] = uv.y;
+			}
+			if (use_uv2_metric) {
+				const Vector2 &uv = uv2s_ptr[vertex_inverse_remap[j]];
+				merged_attribs_ptr[j * attrib_count + 8] = uv.x;
+				merged_attribs_ptr[j * attrib_count + 9] = uv.y;
 			}
 		}
 
@@ -1570,6 +1674,7 @@ void ImporterMesh::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_surface_material", "surface_idx", "material"), &ImporterMesh::set_surface_material);
 
 	ClassDB::bind_method(D_METHOD("generate_lods", "normal_merge_angle", "normal_split_angle", "bone_transform_array"), &ImporterMesh::_generate_lods_bind);
+	ClassDB::bind_method(D_METHOD("generate_lods_with_uv_weights", "normal_merge_angle", "bone_transform_array", "uv_weight", "uv2_weight"), &ImporterMesh::generate_lods_with_uv_weights, DEFVAL(0.0f));
 	ClassDB::bind_method(D_METHOD("get_mesh", "base_mesh"), &ImporterMesh::get_mesh, DEFVAL(Ref<ArrayMesh>()));
 	ClassDB::bind_static_method("ImporterMesh", D_METHOD("from_mesh", "mesh"), &ImporterMesh::from_mesh);
 	ClassDB::bind_method(D_METHOD("clear"), &ImporterMesh::clear);
