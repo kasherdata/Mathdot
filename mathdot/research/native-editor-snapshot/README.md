@@ -20,3 +20,5 @@ godot --headless --path mathdot/research/native-editor-snapshot/runtime-fixture 
 ```
 
 This is an editor-only structural snapshot primitive, not a finished MCP. The production engine branch is unchanged.
+
+Regression control: final candidate and stable Mathdot89525fc each passed all 89 `[Mathdot]` selected C++ tests with exactly 1,015,307 assertions and zero failures. Both printed the same test-cleanup and PagedAllocator diagnostics after a successful doctest summary/exit 0. No new regression was observed in this selected suite; other native tests were not executed.
