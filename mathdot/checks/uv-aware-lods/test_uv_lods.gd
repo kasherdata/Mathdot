@@ -187,14 +187,53 @@ func _initialize() -> void:
 	check(skin1.generate_lods_with_uv_weights(60.0, pose, 4.0, 0.0) == OK, "skinned fallback return")
 	check(snapshot(skin0) == snapshot(skin1), "skinned fallback exact parity")
 
+	var skin8_data := plane("localized", 1, true)
+	var a8: Array = skin8_data.arrays
+	var b8 := PackedInt32Array()
+	var w8 := PackedFloat32Array()
+	for j in range((N + 1) * (N + 1)):
+		b8.append_array(PackedInt32Array([0, 0, 0, 0, 0, 0, 0, 0]))
+		w8.append_array(PackedFloat32Array([0.25, 0.25, 0.25, 0.25, 0, 0, 0, 0]))
+	a8[Mesh.ARRAY_BONES] = b8
+	a8[Mesh.ARRAY_WEIGHTS] = w8
+	var sk8a := ImporterMesh.new()
+	var sk8b := ImporterMesh.new()
+	for m in [sk8a, sk8b]:
+		m.add_surface(Mesh.PRIMITIVE_TRIANGLES, a8, [], {}, null, "", Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
+	sk8a.generate_lods(60.0, 0.0, pose)
+	check(sk8b.generate_lods_with_uv_weights(60.0, pose, 4.0, 0.0) == OK, "8-weight fallback")
+	check(snapshot(sk8a) == snapshot(sk8b) and sk8a.get_surface_lod_count(0) > 0, "8-weight nonvacuous parity")
+	var morph_data := plane("localized")
+	var morph_arrays: Array = []
+	morph_arrays.resize(Mesh.ARRAY_MAX)
+	morph_arrays[Mesh.ARRAY_VERTEX] = morph_data.arrays[Mesh.ARRAY_VERTEX]
+	morph_arrays[Mesh.ARRAY_NORMAL] = morph_data.arrays[Mesh.ARRAY_NORMAL]
+	var morph_a := ImporterMesh.new()
+	var morph_b := ImporterMesh.new()
+	for m in [morph_a, morph_b]:
+		m.add_blend_shape("Morph")
+		m.add_surface(Mesh.PRIMITIVE_TRIANGLES, morph_data.arrays, [morph_arrays])
+	morph_a.generate_lods(60.0, 0.0, [])
+	check(morph_b.generate_lods_with_uv_weights(60.0, [], 4.0, 0.0) == OK, "morph fallback")
+	check(snapshot(morph_a) == snapshot(morph_b) and morph_a.get_surface_lod_count(0) > 0, "morph nonvacuous parity")
+
+	var both := make_mesh(uv2_data)
+	check(both.generate_lods_with_uv_weights(60.0, [], 1.0, 1.0) == OK, "both UV channels")
+	record("both_uv0", uv2_data, both)
+	record("both_uv2", uv2_data, both, true)
+
 	var seam := seam_data()
 	var s := make_mesh(seam)
 	check(s.generate_lods_with_uv_weights(60.0, [], 1.0, 0.0) == OK, "near-seam return")
+	check(s.get_surface_lod_count(0) > 0, "near seam nonvacuous LOD")
 	for l in range(s.get_surface_lod_count(0)):
+		var seen := [false, false]
 		var inds := s.get_surface_lod_indices(0, l)
 		for i in range(0, inds.size(), 3):
 			var c: int = seam.chart[inds[i]]
 			check(c == seam.chart[inds[i + 1]] and c == seam.chart[inds[i + 2]], "weighted seam stays in original chart")
+			seen[c] = true
+		check(seen[0] and seen[1], "both seam charts survive")
 
 	var mats := ImporterMesh.new()
 	var ma := StandardMaterial3D.new()
@@ -216,6 +255,31 @@ func _initialize() -> void:
 	for bad in [-1.0, INF, NAN, 65.0]:
 		check(invalid.generate_lods_with_uv_weights(60.0, [], bad, 0.0) == ERR_INVALID_PARAMETER, "invalid weight")
 		check(snapshot(invalid) == before, "invalid weight preserves LODs")
+	var mixed := ImporterMesh.new()
+	mixed.add_surface(Mesh.PRIMITIVE_TRIANGLES, plane("localized").arrays, [], seeded)
+	mixed.add_surface(Mesh.PRIMITIVE_TRIANGLES, plane("localized", 1, false, "uv_short").arrays, [], seeded)
+	var initial0 := snapshot(mixed, 0)
+	var initial1 := snapshot(mixed, 1)
+	check(mixed.generate_lods_with_uv_weights(60.0, [], 1.0) == ERR_INVALID_DATA, "invalid second surface")
+	check(snapshot(mixed, 0) == initial0 and snapshot(mixed, 1) == initial1, "all surface LODs preserved")
+	var tiny_data := plane("affine")
+	var tiny_verts: PackedVector3Array = tiny_data.arrays[Mesh.ARRAY_VERTEX]
+	for j in range(tiny_verts.size()):
+		tiny_verts[j] *= 1e-40
+	tiny_data.arrays[Mesh.ARRAY_VERTEX] = tiny_verts
+	var tiny := make_mesh(tiny_data, null, seeded)
+	check(tiny.generate_lods_with_uv_weights(60.0, [], 1.0) == ERR_INVALID_DATA and snapshot(tiny).size() == 1, "tiny float extent rejected")
+	var bones_bad := make_mesh(skin_data, null, seeded)
+	var nan_pose := [Transform3D(Basis.IDENTITY, Vector3(NAN, 0, 0))]
+	var huge_pose := [Transform3D(Basis.IDENTITY, Vector3(1e20, 0, 0))]
+	for bad_pose in [nan_pose, huge_pose]:
+		check(bones_bad.generate_lods_with_uv_weights(60.0, bad_pose, 1.0) == ERR_INVALID_DATA and snapshot(bones_bad).size() == 1, "unsafe pose rejected")
+	var cached := make_mesh(plane("localized"))
+	var old_render := cached.get_mesh()
+	check(cached.generate_lods_with_uv_weights(60.0, [], 1.0) == OK, "cached input accepted")
+	var new_render := cached.get_mesh()
+	check(old_render != new_render and new_render != null, "cached render recreated")
+
 	print("UV_AWARE_LODS checks=", checks, " failures=", failures)
 	var args := OS.get_cmdline_user_args()
 	if args.size() > 0:

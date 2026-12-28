@@ -584,22 +584,23 @@ Error ImporterMesh::generate_lods_with_uv_weights(float p_normal_merge_angle, Ar
 		return OK;
 	}
 
+	ERR_FAIL_COND_V_MSG(shadow_mesh.is_valid(), ERR_INVALID_DATA, "UV-weighted LOD generation requires no existing shadow mesh.");
+	for (int i = 0; i < p_bone_transform_array.size(); i++) {
+		const Transform3D transform = p_bone_transform_array[i];
+		ERR_FAIL_COND_V_MSG(!transform.is_finite(), ERR_INVALID_DATA, "Bone transforms must be finite.");
+	}
+
 	// Validate indexed inputs before changing any LOD lists. Missing requested
 	// channels and deformable surfaces keep the pre-existing simplification
-	// route, not an approximation to it. Extra numerical bounds apply only
-	// on surfaces that would use the new metric.
+	// route, not an approximation to it. Numerical bounds apply also to ordinary fallback surfaces in this explicit API.
 	for (int i = 0; i < surfaces.size(); i++) {
 		if (surfaces[i].primitive != Mesh::PRIMITIVE_TRIANGLES) {
 			continue;
 		}
 		const Vector<int> bones = surfaces[i].arrays[RSE::ARRAY_BONES];
 		const Vector<float> weights = surfaces[i].arrays[RSE::ARRAY_WEIGHTS];
-		const bool deformable = !bones.is_empty() || !blend_shapes.is_empty();
 		const Vector<Vector2> uvs = surfaces[i].arrays[RSE::ARRAY_TEX_UV];
 		const Vector<Vector2> uv2s = surfaces[i].arrays[RSE::ARRAY_TEX_UV2];
-		const bool use_uv = !deformable && p_uv_weight > 0.0f && !uvs.is_empty();
-		const bool use_uv2 = !deformable && p_uv2_weight > 0.0f && !uv2s.is_empty();
-		const bool weighted = use_uv || use_uv2;
 		const PackedInt32Array indices = surfaces[i].arrays[RSE::ARRAY_INDEX];
 		if (indices.is_empty()) {
 			continue;
@@ -609,40 +610,67 @@ Error ImporterMesh::generate_lods_with_uv_weights(float p_normal_merge_angle, Ar
 		const Vector<float> tangents = surfaces[i].arrays[RSE::ARRAY_TANGENT];
 		const Vector<Color> colors = surfaces[i].arrays[RSE::ARRAY_COLOR];
 		const int64_t n = vertices.size();
-		ERR_FAIL_COND_V_MSG(n == 0 || (weighted && normals.size() != n) || (!normals.is_empty() && normals.size() != n) || (normals.is_empty() && n > indices.size()) || indices.size() % 3 != 0 || (!uvs.is_empty() && uvs.size() != n) || (!uv2s.is_empty() && uv2s.size() != n) || (!tangents.is_empty() && tangents.size() != n * 4) || (!colors.is_empty() && colors.size() != n), ERR_INVALID_DATA, "UV-weighted LODs require indexed triangles and matching vertex attributes, with explicit normals on weighted surfaces.");
-		if (!bones.is_empty() && !weights.is_empty() && !p_bone_transform_array.is_empty()) {
+		ERR_FAIL_COND_V_MSG(n == 0 || normals.size() != n || indices.size() % 3 != 0 || (!uvs.is_empty() && uvs.size() != n) || (!uv2s.is_empty() && uv2s.size() != n) || (!tangents.is_empty() && tangents.size() != n * 4) || (!colors.is_empty() && colors.size() != n), ERR_INVALID_DATA, "UV-weighted LODs require indexed triangles and matching vertex attributes, with explicit normals on all processed surfaces.");
+		ERR_FAIL_COND_V_MSG(bones.is_empty() != weights.is_empty(), ERR_INVALID_DATA, "Incomplete skinning arrays.");
+		if (!bones.is_empty()) {
 			const int bone_count = surfaces[i].flags & Mesh::ARRAY_FLAG_USE_8_BONE_WEIGHTS ? 8 : 4;
 			ERR_FAIL_COND_V_MSG(bones.size() != n * bone_count || weights.size() != n * bone_count, ERR_INVALID_DATA, "Invalid skinning arrays.");
 			for (int64_t j = 0; j < weights.size(); j++) {
-				ERR_FAIL_COND_V_MSG(!Math::is_finite(weights[j]) || (weights[j] >= FLT_EPSILON && (bones[j] < 0 || bones[j] >= p_bone_transform_array.size())), ERR_INVALID_DATA, "Invalid skinning index or weight.");
+				ERR_FAIL_COND_V_MSG(!Math::is_finite(weights[j]) || (weights[j] >= FLT_EPSILON && !p_bone_transform_array.is_empty() && (bones[j] < 0 || bones[j] >= p_bone_transform_array.size())), ERR_INVALID_DATA, "Invalid skinning index or weight.");
 			}
 		}
 		for (int j = 0; j < indices.size(); j++) {
 			ERR_FAIL_COND_V_MSG(indices[j] < 0 || indices[j] >= n, ERR_INVALID_DATA, "UV-weighted LOD input has an invalid index.");
 		}
+		Vector3 lower(1e12, 1e12, 1e12);
+		Vector3 upper(-1e12, -1e12, -1e12);
+		Vector<Vector3> posed_vertices;
+		posed_vertices.resize(n);
 		for (int64_t j = 0; j < n; j++) {
 			const Vector3 &v = vertices[j];
-			ERR_FAIL_COND_V_MSG(!v.is_finite() || (weighted && (Math::abs(v.x) > 1e12 || Math::abs(v.y) > 1e12 || Math::abs(v.z) > 1e12)), ERR_INVALID_DATA, "UV-weighted LOD input has non-finite or out-of-range positions.");
+			ERR_FAIL_COND_V_MSG(!v.is_finite() || Math::abs(v.x) > 1e12 || Math::abs(v.y) > 1e12 || Math::abs(v.z) > 1e12, ERR_INVALID_DATA, "UV-weighted LOD input has non-finite or out-of-range positions.");
+			Vector3 posed = v;
+			if (!bones.is_empty() && !p_bone_transform_array.is_empty()) {
+				posed = Vector3();
+				const int count = surfaces[i].flags & Mesh::ARRAY_FLAG_USE_8_BONE_WEIGHTS ? 8 : 4;
+				for (int k = 0; k < count; k++) {
+					const float w = weights[j * count + k];
+					if (w >= FLT_EPSILON) {
+						const Transform3D transform = p_bone_transform_array[bones[j * count + k]];
+						posed += transform.xform(v) * w;
+					}
+				}
+			}
+			ERR_FAIL_COND_V_MSG(!posed.is_finite() || Math::abs(posed.x) > 1e12 || Math::abs(posed.y) > 1e12 || Math::abs(posed.z) > 1e12, ERR_INVALID_DATA, "Unsafe posed position.");
+			// Match the float32 positions passed into meshoptimizer.
+			posed_vertices.write[j] = Vector3(float(posed.x), float(posed.y), float(posed.z));
 			if (!normals.is_empty()) {
 				const Vector3 &normal = normals[j];
-				ERR_FAIL_COND_V_MSG(!normal.is_finite() || (weighted && (Math::abs(normal.x) > 2.0 || Math::abs(normal.y) > 2.0 || Math::abs(normal.z) > 2.0)), ERR_INVALID_DATA, "UV-weighted LOD input has non-finite or out-of-range normals.");
+				ERR_FAIL_COND_V_MSG(!normal.is_finite() || ((Math::abs(normal.x) > 2.0 || Math::abs(normal.y) > 2.0 || Math::abs(normal.z) > 2.0)), ERR_INVALID_DATA, "UV-weighted LOD input has non-finite or out-of-range normals.");
 			}
 			if (!uvs.is_empty()) {
 				const Vector2 &uv = uvs[j];
-				ERR_FAIL_COND_V_MSG(!uv.is_finite() || (use_uv && (Math::abs(uv.x) > 65536.0 || Math::abs(uv.y) > 65536.0)), ERR_INVALID_DATA, "UV-weighted LOD input has a non-finite or out-of-range UV.");
+				ERR_FAIL_COND_V_MSG(!uv.is_finite() || (Math::abs(uv.x) > 65536.0 || Math::abs(uv.y) > 65536.0), ERR_INVALID_DATA, "UV-weighted LOD input has a non-finite or out-of-range UV.");
 			}
 			if (!uv2s.is_empty()) {
 				const Vector2 &uv = uv2s[j];
-				ERR_FAIL_COND_V_MSG(!uv.is_finite() || (use_uv2 && (Math::abs(uv.x) > 65536.0 || Math::abs(uv.y) > 65536.0)), ERR_INVALID_DATA, "UV-weighted LOD input has a non-finite or out-of-range UV2.");
+				ERR_FAIL_COND_V_MSG(!uv.is_finite() || (Math::abs(uv.x) > 65536.0 || Math::abs(uv.y) > 65536.0), ERR_INVALID_DATA, "UV-weighted LOD input has a non-finite or out-of-range UV2.");
 			}
 			if (!colors.is_empty()) {
 				const Color &c = colors[j];
-				ERR_FAIL_COND_V_MSG(!Math::is_finite(c.r) || !Math::is_finite(c.g) || !Math::is_finite(c.b) || !Math::is_finite(c.a) || (weighted && (Math::abs(c.r) > 65536.0 || Math::abs(c.g) > 65536.0 || Math::abs(c.b) > 65536.0 || Math::abs(c.a) > 65536.0)), ERR_INVALID_DATA, "UV-weighted LOD input has a non-finite or out-of-range color.");
+				ERR_FAIL_COND_V_MSG(!Math::is_finite(c.r) || !Math::is_finite(c.g) || !Math::is_finite(c.b) || !Math::is_finite(c.a) || ((Math::abs(c.r) > 65536.0 || Math::abs(c.g) > 65536.0 || Math::abs(c.b) > 65536.0 || Math::abs(c.a) > 65536.0)), ERR_INVALID_DATA, "UV-weighted LOD input has a non-finite or out-of-range color.");
 			}
 			if (!tangents.is_empty()) {
 				ERR_FAIL_COND_V_MSG(!Math::is_finite(tangents[j * 4 + 3]), ERR_INVALID_DATA, "UV-weighted LOD input has a non-finite tangent sign.");
 			}
 		}
+		for (int j = 0; j < indices.size(); j++) {
+			const Vector3 &v = posed_vertices[indices[j]];
+			lower = lower.min(v);
+			upper = upper.max(v);
+		}
+		const Vector3 extent = upper - lower;
+		ERR_FAIL_COND_V_MSG(MAX(extent.x, MAX(extent.y, extent.z)) < 1e-15, ERR_INVALID_DATA, "Referenced geometry has unsafe float32 extent.");
 	}
 
 	_generate_lods_internal(p_normal_merge_angle, p_bone_transform_array, p_uv_weight, p_uv2_weight);
@@ -874,6 +902,24 @@ void ImporterMesh::_generate_lods_internal(float p_normal_merge_angle, Array p_b
 			PackedInt32Array new_indices;
 			new_indices.resize(current_index_count);
 
+			// Sparse simplification re-normalizes the *current* subset. A
+			// later subset may be much smaller than the original surface.
+			// Never call it with unsafe float32 extent in the explicit API.
+			if (p_uv_weight > 0.0f || p_uv2_weight > 0.0f) {
+				Vector3 lower(1e12, 1e12, 1e12);
+				Vector3 upper(-1e12, -1e12, -1e12);
+				for (unsigned int j = 0; j < current_index_count; j++) {
+					const float *p = merged_vertices_f32.ptr() + current_indices[j] * 3;
+					const Vector3 v(p[0], p[1], p[2]);
+					lower = lower.min(v);
+					upper = upper.max(v);
+				}
+				const Vector3 extent = upper - lower;
+				if (MAX(extent.x, MAX(extent.y, extent.z)) < 1e-15) {
+					break;
+				}
+			}
+
 			int simplify_options = SurfaceTool::SIMPLIFY_SPARSE; // Does not change appearance, but speeds up subsequent iterations.
 
 			// Lock geometric boundary in case the mesh is composed of multiple material subsets.
@@ -903,6 +949,10 @@ void ImporterMesh::_generate_lods_internal(float p_normal_merge_angle, Array p_b
 					max_mesh_error,
 					simplify_options,
 					&step_error);
+
+			if ((p_uv_weight > 0.0f || p_uv2_weight > 0.0f) && (!Math::is_finite(step_error) || step_error < 0.0f)) {
+				break;
+			}
 
 			if (new_index_count == 0 && allow_prune) {
 				// If the best result the simplifier could arrive at with pruning enabled is 0 triangles, there might still be an opportunity
