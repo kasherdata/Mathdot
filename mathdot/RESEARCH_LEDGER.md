@@ -631,3 +631,8 @@ Research-only, lane independently tested its source; copied exact blobs, no nati
 ## 2026-12-28 23:39 UTC — actual built-in Forward+ material baseline witness
 
 - [Native direct/sky/combined witness](research/native-standard-binary-material-witness/native-validation.md): 144 actual co-located HDR captures, all calibration/repeat/constant controls pass; ordinary native parameter mixing versus independent endpoint renders produces equal-bright RMSE .001586–.029972, peak .107429, 75381/98304 mixed pixels >.003; distinct roughness and dark controls smaller. Native baseline error genuinely confirmed; no new renderer hook tested. HOLD production until explicit common-roughness native opt-in, actual reference and workload/cost gates. No speed or broad default claim.
+
+## 2026-12-28 23:46 UTC — further proof-inspired bounded research
+
+- [Guarded optical PSF tails](research/proof-cut-psf-tail/README.md): Lean tail truncation analogy and finite positive power-law optical blur. 9,600 tests, no observed bound violation under .002, localized taps −64.9%, bright far-ring −52.1% against strong global adaptive baseline, random no improvement, halo prepass costs. HOLD native/FFT/real image.
+- [Filtered sparse Fourier product](research/proof-filtered-spectral-product/README.md): OpenAI §§16–18 filtered powers analogy, 336 training/heldout fixtures &320 independent exact queries, modular comb balanced pairs−34.9%, ordinary/dense/wide little benefit, preserve high-frequency cancellation. HOLD authored comb workloads and native costs. No theorem transfer claim or defaults.

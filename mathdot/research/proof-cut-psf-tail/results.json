@@ -1,0 +1,197 @@
+{
+  "N": 128,
+  "B": 8,
+  "R": 24,
+  "eps": 0.002,
+  "radii": [
+    1,
+    2,
+    4,
+    8,
+    12,
+    16,
+    24
+  ],
+  "kernels": [
+    [
+      1,
+      2.5
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      4,
+      1.3
+    ],
+    [
+      6,
+      1.15
+    ]
+  ],
+  "results": [
+    {
+      "family": "smooth",
+      "queries": 1600,
+      "full": 2868800,
+      "fixed": 315200,
+      "global": 2230400,
+      "local": 1911116,
+      "globalViol": 0,
+      "localViol": 0,
+      "fixedViol": 628,
+      "localBoundFailure": 0,
+      "localMax": 0.0006515471280519325,
+      "globalMax": 0.00010966178526922166,
+      "fixedMax": 0.032505771689010476,
+      "localBoundMax": 0.00199085062806709,
+      "localChosen": [
+        0,
+        0,
+        24,
+        376,
+        0,
+        317,
+        883
+      ],
+      "localPrepassReads": 655360,
+      "localTileBounds": 72079
+    },
+    {
+      "family": "lowcontrast",
+      "queries": 1600,
+      "full": 2868800,
+      "fixed": 315200,
+      "global": 8000,
+      "local": 8000,
+      "globalViol": 0,
+      "localViol": 0,
+      "fixedViol": 0,
+      "localBoundFailure": 0,
+      "localMax": 0.0006912079462093323,
+      "globalMax": 0.0006912079462093323,
+      "fixedMax": 0.00009360415143513934,
+      "localBoundMax": 0.0019623906962091212,
+      "localChosen": [
+        1600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "localPrepassReads": 655360,
+      "localTileBounds": 72765
+    },
+    {
+      "family": "localized",
+      "queries": 1600,
+      "full": 2868800,
+      "fixed": 315200,
+      "global": 2470400,
+      "local": 867024,
+      "globalViol": 0,
+      "localViol": 0,
+      "fixedViol": 236,
+      "localBoundFailure": 0,
+      "localMax": 0.0013011744072084497,
+      "globalMax": 0.0013011744072084497,
+      "fixedMax": 3.9395102433963225,
+      "localBoundMax": 0.0017806415583219587,
+      "localChosen": [
+        288,
+        275,
+        0,
+        555,
+        0,
+        112,
+        370
+      ],
+      "localPrepassReads": 655360,
+      "localTileBounds": 72716
+    },
+    {
+      "family": "randomHDR",
+      "queries": 1600,
+      "full": 2868800,
+      "fixed": 315200,
+      "global": 2470400,
+      "local": 2470400,
+      "globalViol": 0,
+      "localViol": 0,
+      "fixedViol": 1298,
+      "localBoundFailure": 0,
+      "localMax": 0.00041254496650555694,
+      "globalMax": 0.00041254496650555694,
+      "fixedMax": 0.33941786146977293,
+      "localBoundMax": 0.0013044373379572387,
+      "localChosen": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        400,
+        1200
+      ],
+      "localPrepassReads": 655360,
+      "localTileBounds": 72569
+    },
+    {
+      "family": "constant",
+      "queries": 1600,
+      "full": 2868800,
+      "fixed": 315200,
+      "global": 8000,
+      "local": 8000,
+      "globalViol": 0,
+      "localViol": 0,
+      "fixedViol": 0,
+      "localBoundFailure": 0,
+      "localMax": 0,
+      "globalMax": 0,
+      "fixedMax": 0,
+      "localBoundMax": 0,
+      "localChosen": [
+        1600,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "localPrepassReads": 655360,
+      "localTileBounds": 72520
+    },
+    {
+      "family": "farRing",
+      "queries": 1600,
+      "full": 2868800,
+      "fixed": 315200,
+      "global": 2470400,
+      "local": 1183004,
+      "globalViol": 0,
+      "localViol": 0,
+      "fixedViol": 387,
+      "localBoundFailure": 0,
+      "localMax": 0.0011189224093159922,
+      "globalMax": 0.0011189224093159922,
+      "fixedMax": 1.4348973903034752,
+      "localBoundMax": 0.0013045226176343946,
+      "localChosen": [
+        837,
+        0,
+        0,
+        0,
+        0,
+        190,
+        573
+      ],
+      "localPrepassReads": 655360,
+      "localTileBounds": 72422
+    }
+  ]
+}
