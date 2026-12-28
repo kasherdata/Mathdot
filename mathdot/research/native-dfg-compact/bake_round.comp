@@ -1,0 +1,35 @@
+#version 450
+layout(local_size_x=64,local_size_y=1,local_size_z=1) in;
+struct Case { uvec4 range; vec4 params; };
+struct Gauss { vec4 p; vec4 q; };
+layout(set=0,binding=0,std430) readonly buffer Cases { Case cases[]; } cbuf;
+layout(set=0,binding=1,std430) readonly buffer Panels { vec4 panels[]; } pbuf;
+layout(set=0,binding=2,std430) readonly buffer GaussTable { Gauss rows[]; } gbuf;
+layout(set=0,binding=3,std430) writeonly buffer Output { vec2 pairs[]; } dst;
+layout(rg16f,set=0,binding=4) uniform restrict writeonly image2D output_half;
+shared vec2 sums[64];
+const float PI=3.14159265358979323846;
+void main(){
+ uint ci=gl_WorkGroupID.x,lane=gl_LocalInvocationIndex;if(ci>=16512u)return;
+ Case c=cbuf.cases[ci];float v=c.params.x,a2=c.params.y,Dv=c.params.z,vx=c.params.w,a=sqrt(a2),k=a*0.5;
+ uint n=c.range.w,outerCount=c.range.y*n;precise vec2 acc=vec2(0.0);
+ for(uint j=lane;j<outerCount;j+=64u){
+  vec4 p=pbuf.panels[c.range.x+j/n];Gauss g=gbuf.rows[c.range.z+j%n];
+  float y=fma(p.z,g.p.z,p.x),gap=fma(p.z,g.p.w,p.y),sy,cy;
+  if(y<=PI/4.0){sy=sin(y);cy=cos(y);}else{sy=cos(gap);cy=sin(gap);}
+  float ash=a*sy,d=sqrt(max(0.0,fma(ash,ash,cy*cy)));if(!(d>0.0))continue;
+  float hz=cy/d,hs=ash/d,hv0=v*hz,hv1=vx*hs,nl0=v*((hz-hs)*(hz+hs)),nl1=(2.0*vx)*(hs*hz);
+  float phi=nl1>0.0?acos(clamp(-nl0/nl1,-1.0,1.0)):(nl0>0.0?PI:0.0);
+  float K=((((g.q.x*p.z)*sy)*d)*phi)/(2.0*PI);if(!(phi>0.0&&K>0.0))continue;
+  for(uint t=0u;t<n;t++){
+   vec2 qw=gbuf.rows[c.range.z+t].p.xy;float cp=cos(phi*qw.x);
+   float hv=fma(hv1,cp,hv0),nl=fma(nl1,cp,nl0);if(!(hv>0.0&&nl>0.0))continue;
+   hv=min(1.0,hv);nl=min(1.0,nl);
+   float Dl=fma(nl,1.0-k,k),wt=(K*qw.y)*(nl*hv/(Dv*Dl));
+   float f=1.0-hv,f2=f*f,fc=f2*f2*f;
+   acc+=vec2(wt*fc,wt);
+  }
+ }
+ sums[lane]=acc;barrier();for(uint d=32u;d>0u;d>>=1u){if(lane<d)sums[lane]+=sums[lane+d];barrier();}
+ if(lane==0u){vec2 value=sums[0];dst.pairs[ci]=value;vec2 rounded=unpackHalf2x16(packHalf2x16(value));imageStore(output_half,ivec2(ci%128u,ci/128u),vec4(rounded,0.0,1.0));}
+}

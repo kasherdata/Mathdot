@@ -5516,7 +5516,7 @@ RenderForwardClustered::RenderForwardClustered() {
 	/* DFG LUT */
 	{
 		Vector<String> modes;
-		modes.push_back("\n");
+		modes.push_back(bool(GLOBAL_GET("rendering/reflections/sky_reflections/mathdot_safe_dfg_radial")) ? "\n#define MATHDOT_SAFE_DFG_RADIAL\n" : "\n");
 		dfg_lut.shader.initialize(modes);
 		dfg_lut.shader_version = dfg_lut.shader.version_create();
 		dfg_lut.pipeline = RD::get_singleton()->compute_pipeline_create(dfg_lut.shader.version_get_shader(dfg_lut.shader_version, 0));
