@@ -6,6 +6,8 @@ const MAX_FILE := 16 * 1024 * 1024
 const MAX_VERTICES := 100000
 const CODE_DEN := 65535
 var phase := "manifest"
+var qa_world: Node3D
+var active_pid := -1
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -94,6 +96,11 @@ func _mesh_safe(mesh: ArrayMesh, binds: int) -> bool:
 					return false
 	return true
 
+func _proper_rotation(b: Basis) -> bool:
+	# Basis.is_rotation() is C++ only; use the exposed finite/dot/determinant APIs.
+	const EPS := 1e-5
+	return b.is_finite() and absf(b.x.length_squared() - 1.0) <= EPS and absf(b.y.length_squared() - 1.0) <= EPS and absf(b.z.length_squared() - 1.0) <= EPS and absf(b.x.dot(b.y)) <= EPS and absf(b.x.dot(b.z)) <= EPS and absf(b.y.dot(b.z)) <= EPS and absf(b.determinant() - 1.0) <= EPS
+
 func _near(a: Transform3D, b: Transform3D) -> bool:
 	var x = _array(a)
 	var y = _array(b)
@@ -128,6 +135,9 @@ func _rs_slots(skel: Skeleton3D, inst: MeshInstance3D, skin: Skin, mapping: Arra
 func _clip(native: Animation, skeleton: Skeleton3D, source_path: String) -> Animation:
 	if native == null or not _number(native.length, 3600.0) or native.length <= 0 or native.get_track_count() < 1 or native.get_track_count() > skeleton.get_bone_count() * 3:
 		return null
+	for i in native.get_track_count():
+		if native.track_is_compressed(i):
+			return null # refuse before key enumeration or copying compressed data
 	var copy = native.duplicate(true) as Animation
 	for i in copy.get_track_count():
 		var typ = copy.track_get_type(i)
@@ -156,6 +166,16 @@ func _clip(native: Animation, skeleton: Skeleton3D, source_path: String) -> Anim
 
 func _run() -> void:
 	var result = await _work()
+	if not result is Dictionary:
+		result = _bad()
+	if active_pid > 0 and OS.is_process_running(active_pid):
+		OS.kill(active_pid)
+	active_pid = -1
+	if is_instance_valid(qa_world):
+		qa_world.free()
+		qa_world = null
+	RenderingServer.force_sync()
+	await process_frame
 	print(JSON.stringify(result))
 	quit(0 if result.get("status") == "OK" else 2)
 
@@ -165,8 +185,8 @@ func _work() -> Dictionary:
 		if String(p.name).begins_with("autoload/"):
 			return _bad()
 	var args = OS.get_cmdline_user_args()
-	if args.size() != 1:
-		return _bad() # manifest only; fixed Node entrypoint in this isolated project
+	if args.size() != 1 or not args[0].begins_with("res://") or ".." in args[0] or not args[0].ends_with(".json"):
+		return _bad() # isolated local manifest only; fixed Node entrypoint
 	var f = FileAccess.open(args[0], FileAccess.READ)
 	if f == null or f.get_length() < 2 or f.get_length() > MAX_FILE:
 		return _bad()
@@ -189,9 +209,11 @@ func _work() -> Dictionary:
 
 	phase = "skeleton"
 	var world = Node3D.new()
+	qa_world = world
 	root.add_child(world)
 	var skel = Skeleton3D.new()
 	skel.name = "Rig"
+	world.add_child(skel)
 	for i in m.bones.size():
 		var b = m.bones[i]
 		if not b is Dictionary or typeof(b.get("name")) != TYPE_STRING or b.name.is_empty() or ":" in b.name or "/" in b.name or skel.find_bone(b.name) >= 0 or not _integer(b.get("parent"), -1, i - 1) or not b.get("rest") is Array or b.rest.size() != 12:
@@ -200,14 +222,13 @@ func _work() -> Dictionary:
 			if not _number(x, 1e4):
 				return _bad()
 		var t = _transform(b.rest)
-		if not t.basis.is_rotation():
+		if not _proper_rotation(t.basis):
 			return _bad() # narrow rigid-rest control; do not decompose scaled/sheared rests
 		skel.add_bone(b.name)
 		if int(b.parent) >= 0:
 			skel.set_bone_parent(i, int(b.parent))
 		skel.set_bone_rest(i, t)
 	skel.reset_bone_poses(true)
-	world.add_child(skel)
 	var mapping: Array = []
 	for i in skin.get_bind_count():
 		var name = skin.get_bind_name(i)
@@ -284,6 +305,7 @@ func _work() -> Dictionary:
 	var player = AnimationPlayer.new()
 	player.root_node = NodePath("..")
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	world.add_child(player)
 	var lib = AnimationLibrary.new()
 	var clip_names: Array = []
 	var clip_paths: Array = []
@@ -315,7 +337,6 @@ func _work() -> Dictionary:
 	if train_count < int(m.budget) or hold_count < 2 or train_count + hold_count > 128:
 		return _bad()
 	player.add_animation_library(&"", lib)
-	world.add_child(player)
 
 	phase = "native_bake"
 	var poses: Array = []
@@ -384,13 +405,18 @@ func _work() -> Dictionary:
 	var pipe = OS.execute_with_pipe("node", PackedStringArray([runner]), true)
 	if pipe.is_empty():
 		return _bad()
+	active_pid = int(pipe.get("pid", -1))
 	var io = pipe.get("stdio")
-	if io == null:
-		OS.kill(pipe.pid)
+	if io == null or active_pid <= 0 or not io.store_line(encoded):
 		return _bad()
-	io.store_line(encoded)
+	# Fixed Node runner has a 60-second watchdog, including worker computation.
 	var reply = io.get_line()
 	var fit = JSON.parse_string(reply)
-	if not fit is Dictionary or fit.get("status") != "OK":
+	for attempt in 40:
+		if not OS.is_process_running(active_pid):
+			break
+		await create_timer(0.05).timeout
+	if OS.is_process_running(active_pid) or OS.get_process_exit_code(active_pid) != 0 or not fit is Dictionary or fit.get("status") != "OK":
 		return _bad()
+	active_pid = -1
 	return {"status": "OK", "eligible_vertices": eligible.size(), "sampled_vertices": n, "invalid_weight_sum": invalid_sum, "reference_samples": errors, "reference_native_rms": sqrt(sum_sq / errors), "reference_native_max": max_error, "reference_sample_extent_relative_max": max_error / extent if extent > 1e-8 else null, "fit": fit.metrics}
