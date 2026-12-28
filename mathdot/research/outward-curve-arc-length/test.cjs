@@ -1,0 +1,18 @@
+const api=require('./interval.cjs'),fixture=require('./fixture.cjs');
+const run=(api,F)=>{
+const {dyadic,sum,sub,mul,div,sq,sqrt,cmpSq,scale}=api;const solve=(p,opts={})=>api.solve(p,{provenance:'local',...opts});
+let seed=167893,x=seed;function rnd(){x^=x<<13;x^=x>>>17;x^=x<<5;return(x>>>0)/4294967296}
+function rat(x){let[m,e]=dyadic(x);return e>=0?[m<<BigInt(e),1n]:[m,1n<<BigInt(-e)]}
+const add=(a,b)=>[a[0]*b[1]+b[0]*a[1],a[1]*b[1]],neg=a=>[-a[0],a[1]],m=(a,b)=>[a[0]*b[0],a[1]*b[1]],d=(a,b)=>b[0]<0n?[-a[0]*b[1],-a[1]*b[0]]:[a[0]*b[1],a[1]*b[0]],cmp=(a,b)=>{let l=a[0]*b[1],r=b[0]*a[1];return l<r?-1:l>r?1:0};
+function encl(z,r){return (z[0]===-Infinity||cmp(rat(z[0]),r)<=0)&&(z[1]===Infinity||cmp(rat(z[1]),r)>=0)}
+let checks=0,bad=[];function test(ok,msg){checks++;if(!ok)bad.push(msg)}
+function rand(){return (rnd()*2-1)*2**Math.floor(-1000+2000*rnd())}for(let i=0;i<2500;i++){let a=rand(),b=rand(),c=rand(),e=rand(),A=[Math.min(a,c),Math.max(a,c)],B=[Math.min(b,e),Math.max(b,e)];for(let u of A)for(let v of B){let p=rat(u),q=rat(v);test(encl(sum(A,B),add(p,q)),'sum');test(encl(sub(A,B),add(p,neg(q))),'sub');test(encl(mul(A,B),m(p,q)),'mul');if(B[0]>0||B[1]<0)test(encl(div(A,B),d(p,q)),'div');}for(let u of A)test(encl(sq(A),m(rat(u),rat(u))),'square');let V=Math.abs(a),z=sqrt([V,V]);test(cmpSq(z[0],V)<=0&&cmpSq(z[1],V)>=0,'sqrt')}
+let rows=[];for(let q of F.rows){let a=solve(q.p,{abs:q.tol,rel:0,projected:false}),b=solve(q.p,{abs:q.tol,rel:0,projected:true}),c=solve(q.p,{abs:q.tol*.2,rel:1e-6});rows.push({family:q.f,p:q.p,tol:q.tol,oracle:q.ref2,a,b,c})}
+let summary={};for(let name of ['a','b','c']){let z=rows.map(q=>({r:q[name],q}));summary[name]={accepted:z.filter(y=>y.r.accepted).length,refused:z.filter(y=>!y.r.accepted).length,nodes:z.reduce((s,y)=>s+y.r.nodes,0),proj:z.reduce((s,y)=>s+y.r.proj,0),good:z.reduce((s,y)=>s+y.r.good,0),caps:z.filter(y=>y.r.cap).length,oracleOutside:z.filter(y=>y.r.accepted&&(y.q.oracle<y.r.lo-1e-8||y.q.oracle>y.r.hi+1e-8)).length,maxRadiusBudgetRatio:Math.max(...z.filter(y=>y.r.accepted).map(y=>y.r.rad/(name==='c'?y.q.tol*.2+1e-6*y.r.lo:y.q.tol)))}}
+const loop=[[0,0,0],[1,1,0],[-1,1,0],[0,0,0]],rev=[[0,0,0],[1,0,0],[-1,0,0],[0,0,0]],line=[[0,0,0],[1,2,3],[2,4,6],[3,6,9]],point=Array.from({length:4},()=>[1e300,1,0]),localTiny=[[0,0,0],[0,0,0],[Number.MIN_VALUE,0,0],[Number.MIN_VALUE,0,0]];
+let controls={point:solve(point,{abs:0,rel:0}),line:solve(line),lineExact:Math.sqrt(126),reversal:solve(rev),reversalExact:2/Math.sqrt(3),loopCap:solve(loop,{abs:1e-12,rel:0,maxNodes:1}),loopDepthCap:solve(loop,{abs:1e-12,rel:0,maxDepth:0}),nonfinite:solve([[0,0,0],[Infinity,1,0],[-1,1,0],[0,0,0]]),unknownProvenance:api.solve(loop),collapsedWorld:solve(loop.map(a=>a.map(x=>x+2**54)),{provenance:'world'}),roundedLocalStillPoint:solve(loop.map(a=>a.map(x=>x+2**54))),subnormal:solve(localTiny),subnormalStrict:solve(localTiny,{abs:0,rel:1e-7}),overflowsLength:solve(loop.map(a=>a.map(x=>x*1e308))),tooTight:solve(loop,{abs:0,rel:0,maxNodes:2001})};
+let scales=[];for(let k of [-1000,-700,-300,-100,0,100,300,700,1000])for(let q of [loop,rev,line]){let v=q.map(p=>p.map(x=>x*2**k)),ref=q===loop?2.036693895484153:q===rev?2/Math.sqrt(3):Math.sqrt(126),result=solve(v,{abs:0,rel:1e-5});scales.push({k,ref:ref*2**k,result,relativeError:result.accepted?Math.abs(result.mid/2**k-ref)/ref:null});}
+return{primitive:{seed,checks,bad},freshSeed:F.seed,summary,rows,controls,scales}
+};
+const r=run(api,fixture());console.log(JSON.stringify(r));
+if(r.primitive.bad.length||Object.values(r.summary).some(q=>q.oracleOutside||q.refused))process.exitCode=1;
