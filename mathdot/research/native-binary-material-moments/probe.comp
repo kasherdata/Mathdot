@@ -1,0 +1,26 @@
+#version 450
+layout(local_size_x=64) in;
+struct C { vec4 a,b,par,ctl,n0,n1,l,v; };
+struct O { vec4 bd,be,cd,ce; };
+layout(set=0,binding=0,std430) readonly buffer Input { C cases[]; };
+layout(set=0,binding=1,std430) writeonly buffer Output { O result[]; };
+layout(set=0,binding=2) uniform sampler2D lut;
+layout(push_constant,std430) uniform PC { uint count,mode,pad0,pad1; } pc;
+const float PI=3.141592653589793;
+struct P { vec3 f,d; float fd,fe; };
+struct K { float q,t,lam,A,B,k; vec3 sky; };
+struct S { vec3 d,e; };
+P matp(vec4 a,float s){ P p; p.f=mix(vec3(.16*s*s),a.rgb,a.w); p.d=(1.-a.w)*a.rgb; p.fd=clamp(16.5*(p.f.r+p.f.g+p.f.b),a.w,1.); p.fe=clamp(50.*p.f.g,a.w,1.); return p; }
+K kern(vec3 n,vec3 l,vec3 v,float r){
+ K z; vec3 h=normalize(l+v); float nl=max(0.,dot(n,l)),nv=clamp(dot(n,v),.0001,1.),nh=clamp(dot(n,h),0.,1.),lh=clamp(dot(l,h),0.,1.);
+ float a=r*r; vec3 nxh=cross(n,h); float den=dot(nxh,nxh)+a*a*nh*nh;
+ z.q=0.; if(nl>0.&&r>0.) z.q=nl*a*a/(PI*den*den)*(.5/mix(2.*nl*nv,nl+nv,a));
+ float f=1.-lh; z.t=f*f*f*f*f; z.lam=nl/PI;
+ vec2 uv=(vec2(sqrt(sqrt(clamp((nv-.0001)/.9999,0.,1.))),sqrt(clamp(r,0.,1.)))*127.+.5)/128.;
+ vec2 ab=textureLod(lut,uv,0.).rg; z.A=ab.x; z.B=ab.y; z.k=1./z.B-1.;
+ z.sky=vec3(.35,.6,.95)+vec3(.85,.35,.1)*(1.-r)*(1.-r); return z;
+}
+S shade(P p,K z){S o;vec3 comp=1.+z.k*p.f;o.d=z.q*comp*((1.-z.t)*p.f+z.t*p.fd)+z.lam*p.d;o.e=z.sky*comp*((z.B-z.A)*p.f+z.A*p.fe)+.25*p.d;return o;}
+S ordinary(C c,float p,vec3 l,vec3 v){vec4 a=mix(c.a,c.b,p);float s=mix(c.par.x,c.par.y,p),r=clamp(mix(c.par.z,c.par.w,p),0.,1.);vec3 n=normalize(mix(c.n0.xyz,c.n1.xyz,p));return shade(matp(a,s),kern(n,l,v,r));}
+S moment_common(P a,P b,float p,K z){S o;vec3 m1=mix(a.f,b.f,p),m2=mix(a.f*a.f,b.f*b.f,p),df=mix(a.d,b.d,p),cd=mix(a.f*a.fd,b.f*b.fd,p),ce=mix(a.f*a.fe,b.f*b.fe,p);float fd=mix(a.fd,b.fd,p),fe=mix(a.fe,b.fe,p);o.d=z.q*((1.-z.t)*m1+z.t*fd+z.k*((1.-z.t)*m2+z.t*cd))+z.lam*df;o.e=z.sky*(z.A*fe+(z.B-z.A)*m1+z.k*(z.A*ce+(z.B-z.A)*m2))+.25*df;return o;}
+void main(){uint i=gl_GlobalInvocationID.x;if(i>=pc.count)return;C c=cases[i];float p=clamp(c.ctl.x,0.,1.);vec3 l=normalize(c.l.xyz),v=normalize(c.v.xyz),n=normalize(c.n0.xyz);bool sameN=all(equal(c.n0.xyz,c.n1.xyz));bool good=c.ctl.z==1.&&c.ctl.x>=0.&&c.ctl.x<=1.&&sameN&&c.par.z>=.06&&c.par.w>=.06&&c.par.z<=1.&&c.par.w<=1.&&((c.ctl.y==0.&&c.par.z==c.par.w)||c.ctl.y==1.);O o;o.bd=vec4(0.);o.be=vec4(0.);o.cd=vec4(0.);o.ce=vec4(0.);S base;if(pc.mode!=2u||!good)base=ordinary(c,p,l,v);if(pc.mode!=2u){o.bd=vec4(base.d,0.);o.be=vec4(base.e,0.);}if(pc.mode!=1u){S outv;float status=0.;if(!good)outv=base;else{P a=matp(c.a,c.par.x),b=matp(c.b,c.par.y);if(c.ctl.y==0.){outv=moment_common(a,b,p,kern(n,l,v,c.par.z));status=1.;}else{S aa=shade(a,kern(n,l,v,c.par.z)),bb=shade(b,kern(n,l,v,c.par.w));outv.d=mix(aa.d,bb.d,p);outv.e=mix(aa.e,bb.e,p);status=2.;}}o.cd=vec4(outv.d,status);o.ce=vec4(outv.e,0.);}result[i]=o;}
