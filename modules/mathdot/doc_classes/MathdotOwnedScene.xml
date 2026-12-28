@@ -4,7 +4,7 @@
 		Experimental editor-only one-compound authoring pilot for an explicitly owned blank synthetic project.
 	</brief_description>
 	<description>
-		Only for a trusted fresh isolated local project created by the associated launcher with the fixed blank scene, random project identity and initial scene hash. Disabled without explicit startup project settings. Not a general production project editor, arbitrary node/resource method interface, MCP endpoint, project loader or security boundary. Supports one finite resource-free compound transaction, own-action undo or discard, and terminal fixed scene save with readback. No scripts, arbitrary paths, custom resources, network, process or command interface. Main thread, stable exclusive editor state, no active game/import; no-tools runtime omits this class.
+		Only for a trusted fresh isolated local project created by the associated launcher with the fixed blank scene, random project identity and initial scene hash. Disabled without explicit startup project settings. Not a general production project editor, arbitrary node/resource method interface, MCP endpoint, project loader or security boundary. Supports one finite resource-free compound transaction, own-action undo or discard, and terminal fixed scene save with readback. No scripts, arbitrary paths, custom resources, network, process or command interface. Native stored-property snapshot is bounded and internal only; no caller-selected properties. Untracked stored changes refuse subsequent operations. Main thread, stable exclusive editor state, no active game/import; no-tools runtime omits this class.
 	</description>
 	<methods>
 		<method name="begin">
@@ -14,7 +14,7 @@
 		</method>
 		<method name="capture">
 			<return type="Dictionary" />
-			<description>Returns bounded typed descriptor projection and current token after checking the known tree, disk digest, owner and history.</description>
+			<description>Returns bounded typed descriptor projection and current token after checking the known tree, native stored-property snapshot, project and scene disk digests, owner and history.</description>
 		</method>
 		<method name="apply">
 			<return type="Dictionary" />
