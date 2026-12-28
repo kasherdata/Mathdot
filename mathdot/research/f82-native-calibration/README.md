@@ -16,7 +16,7 @@ Source refs: servers/rendering/storage/metal_f82_inc.glsl (analytic coefficient 
 
 From repository root using a compiled Mathdot binary:
 ```sh
-godot --path mathdot/research/f82-native-calibration --rendering-method forward_plus --rendering-driver vulkan --resolution 1280x720 --script probe.gd -- direct /absolute/direct.json
+godot --path mathdot/research/f82-native-calibration --rendering-method forward_plus --rendering-driver vulkan --resolution 1280x720 --script probe_direct_colocated.gd -- direct /absolute/direct.json
 godot --path mathdot/research/f82-native-calibration --rendering-method forward_plus --rendering-driver vulkan --resolution 1280x720 --script probe.gd -- env /absolute/env.json
 node mathdot/research/f82-native-calibration/analyze.mjs /absolute/direct.json /absolute/env.json /absolute/repo
 ```
@@ -29,3 +29,13 @@ CPU truth already disproves universal improvement even at ideal implementation: 
 ## Timing
 
 Four separate launches ABBA per mode (timing-direct-off, timing-direct-on, timing-direct-on, timing-direct-off; analogous timing-env). Same 28 fixed tiles, same optical inputs, same c=.25 rough=.55, 120+120 warm frames then 240 viewport GPU samples, no concurrent workload. Use `node timing.mjs <8 JSON paths in direct ABBA then env ABBA order>`. Report per-run medians and ABBA paired mean; hold if increase >max(.05ms,5%). This is synthetic tile workload and not real-game timing; GPU timings must be positive and same adapter. Verify identical driver and viewport externally. Frame time/VRAM effects in a varied scene still pending. No actual GPU here.
+
+## Co-located direct calibration correction (v2)
+
+The first actual Radeon run exposed invalid side-by-side direct calibration (controls diverged massively; environment atlas parity .000489573 remained good). Forward+ `scene_forward_clustered.glsl:1202,1354` computes fragment view as normalized negative vertex even for orthographic camera. At camera z=5 and offset ±4.44, the side-by-side view directions differed drastically; using custom normal relative to view did not preserve the fixed directional lamp half-vector. `storage_rd/light_storage.cpp:764` confirms light direction is camera-transformed local +Z, so the original direction formula was correct.
+
+Replace **direct only** launch with:
+```sh
+godot --path mathdot/research/f82-native-calibration --rendering-method forward_plus --rendering-driver vulkan --resolution 1280x720 --script probe_direct_colocated.gd -- direct /absolute/direct.json
+``
+The original probe.gd is byte-identical and must still be used for environment and timing modes. Do not use the old side-by-side direct mode. New direct probe swaps every material on the same QuadMesh instance at world origin, camera z1000/far2000, identical 5×5 pixel center, light basis and tuned white energy held fixed per angle/roughness. Warm all variants; capture two repeats per material, recheck white before and after, and use an unshaded geometry cosine diagnostic at the same center (L·H, N·V, N·L should each equal c within .001). HDR ramp and all original thresholds unchanged. Analyzer now rejects old direct metadata and enforces geometry/white lock checks. No native rerun claim.
