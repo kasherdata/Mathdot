@@ -145,6 +145,7 @@ public:
 
 	void set_shortcut(const Ref<Shortcut> &p_shortcut);
 	Ref<Shortcut> get_shortcut() const;
+	bool has_button_resources_for_owned_authoring() const { return shortcut.is_valid() || button_group.is_valid(); }
 
 	virtual Control *make_custom_tooltip(const String &p_text) const override;
 
