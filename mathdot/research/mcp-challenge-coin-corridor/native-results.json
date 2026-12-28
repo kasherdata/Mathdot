@@ -1,0 +1,365 @@
+{
+  "title": "Coin Corridor native acceptance",
+  "base": "c8596d04b1f8920fe8db332b4451672fe2bb6cbc",
+  "engine_console_sha256": "5C91B7F535B9339CC32194DBD25616A4FBB8089CFBD883DD7E84EB71012D1185",
+  "engine_banner": "Mathdot v4.8.stable.custom_build.d58d0133b (2026-12-28 10:39:11 UTC)",
+  "source_sha256": {
+    "game.gd": "49CD7B2F6BF167FA5F9FA7111CE9DD47B543146F2A18229F4A6A07F808E3F071",
+    "native_test.gd": "9E07E14BFB8FDD3105AD52E4BCBBD8BA4DEC4361D19F65A5526DF505D9788B02",
+    "main.tscn": "F4889855A7BD29ABEC3EFC43F4387951C2CD952CD7510F512E84DEF336EE1F7F",
+    "project.godot": "393716BC52B06C63CC5D809D9087043F12030D96A631EC2518D248DA66640392"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "diagnostics": [],
+      "marker": {
+        "checks": 48,
+        "failures": [],
+        "observations": {
+          "hazard_loss": {
+            "coins": 0,
+            "contacts": 36,
+            "events": [
+              "start",
+              "loss:Hazard touched"
+            ],
+            "locked_attempts": 0,
+            "loss": "Hazard touched",
+            "position": [
+              221.925262451172,
+              297
+            ],
+            "state": 3,
+            "ticks": 1018
+          },
+          "locked_exit": {
+            "coins": 2,
+            "contacts": 0,
+            "events": [
+              "start",
+              "coin_0",
+              "coin_1",
+              "gate_locked"
+            ],
+            "locked_attempts": 1,
+            "loss": "",
+            "position": [
+              560,
+              120
+            ],
+            "state": 1,
+            "ticks": 1037
+          },
+          "replay_win": {
+            "coins": 3,
+            "contacts": 0,
+            "events": [
+              "start",
+              "coin_0",
+              "coin_1",
+              "gate_locked",
+              "coin_2",
+              "win"
+            ],
+            "locked_attempts": 1,
+            "loss": "",
+            "position": [
+              560,
+              147
+            ],
+            "state": 2,
+            "ticks": 913
+          },
+          "timeout_loss": {
+            "coins": 0,
+            "contacts": 0,
+            "events": [
+              "start",
+              "loss:Time expired"
+            ],
+            "locked_attempts": 0,
+            "loss": "Time expired",
+            "position": [
+              80,
+              120
+            ],
+            "state": 3,
+            "ticks": 0
+          },
+          "wall": {
+            "coins": 0,
+            "contacts": 36,
+            "events": [
+              "start"
+            ],
+            "locked_attempts": 0,
+            "loss": "",
+            "position": [
+              275.93359375,
+              222
+            ],
+            "state": 1,
+            "ticks": 1062
+          },
+          "win": {
+            "coins": 3,
+            "contacts": 0,
+            "events": [
+              "start",
+              "coin_0",
+              "coin_1",
+              "gate_locked",
+              "coin_2",
+              "win"
+            ],
+            "locked_attempts": 1,
+            "loss": "",
+            "position": [
+              560,
+              147
+            ],
+            "state": 2,
+            "ticks": 913
+          }
+        }
+      }
+    },
+    {
+      "run": 2,
+      "diagnostics": [],
+      "marker": {
+        "checks": 48,
+        "failures": [],
+        "observations": {
+          "hazard_loss": {
+            "coins": 0,
+            "contacts": 36,
+            "events": [
+              "start",
+              "loss:Hazard touched"
+            ],
+            "locked_attempts": 0,
+            "loss": "Hazard touched",
+            "position": [
+              221.925262451172,
+              297
+            ],
+            "state": 3,
+            "ticks": 1018
+          },
+          "locked_exit": {
+            "coins": 2,
+            "contacts": 0,
+            "events": [
+              "start",
+              "coin_0",
+              "coin_1",
+              "gate_locked"
+            ],
+            "locked_attempts": 1,
+            "loss": "",
+            "position": [
+              560,
+              120
+            ],
+            "state": 1,
+            "ticks": 1037
+          },
+          "replay_win": {
+            "coins": 3,
+            "contacts": 0,
+            "events": [
+              "start",
+              "coin_0",
+              "coin_1",
+              "gate_locked",
+              "coin_2",
+              "win"
+            ],
+            "locked_attempts": 1,
+            "loss": "",
+            "position": [
+              560,
+              147
+            ],
+            "state": 2,
+            "ticks": 913
+          },
+          "timeout_loss": {
+            "coins": 0,
+            "contacts": 0,
+            "events": [
+              "start",
+              "loss:Time expired"
+            ],
+            "locked_attempts": 0,
+            "loss": "Time expired",
+            "position": [
+              80,
+              120
+            ],
+            "state": 3,
+            "ticks": 0
+          },
+          "wall": {
+            "coins": 0,
+            "contacts": 36,
+            "events": [
+              "start"
+            ],
+            "locked_attempts": 0,
+            "loss": "",
+            "position": [
+              275.93359375,
+              222
+            ],
+            "state": 1,
+            "ticks": 1062
+          },
+          "win": {
+            "coins": 3,
+            "contacts": 0,
+            "events": [
+              "start",
+              "coin_0",
+              "coin_1",
+              "gate_locked",
+              "coin_2",
+              "win"
+            ],
+            "locked_attempts": 1,
+            "loss": "",
+            "position": [
+              560,
+              147
+            ],
+            "state": 2,
+            "ticks": 913
+          }
+        }
+      }
+    },
+    {
+      "run": 3,
+      "diagnostics": [],
+      "marker": {
+        "checks": 48,
+        "failures": [],
+        "observations": {
+          "hazard_loss": {
+            "coins": 0,
+            "contacts": 36,
+            "events": [
+              "start",
+              "loss:Hazard touched"
+            ],
+            "locked_attempts": 0,
+            "loss": "Hazard touched",
+            "position": [
+              221.925262451172,
+              297
+            ],
+            "state": 3,
+            "ticks": 1018
+          },
+          "locked_exit": {
+            "coins": 2,
+            "contacts": 0,
+            "events": [
+              "start",
+              "coin_0",
+              "coin_1",
+              "gate_locked"
+            ],
+            "locked_attempts": 1,
+            "loss": "",
+            "position": [
+              560,
+              120
+            ],
+            "state": 1,
+            "ticks": 1037
+          },
+          "replay_win": {
+            "coins": 3,
+            "contacts": 0,
+            "events": [
+              "start",
+              "coin_0",
+              "coin_1",
+              "gate_locked",
+              "coin_2",
+              "win"
+            ],
+            "locked_attempts": 1,
+            "loss": "",
+            "position": [
+              560,
+              147
+            ],
+            "state": 2,
+            "ticks": 913
+          },
+          "timeout_loss": {
+            "coins": 0,
+            "contacts": 0,
+            "events": [
+              "start",
+              "loss:Time expired"
+            ],
+            "locked_attempts": 0,
+            "loss": "Time expired",
+            "position": [
+              80,
+              120
+            ],
+            "state": 3,
+            "ticks": 0
+          },
+          "wall": {
+            "coins": 0,
+            "contacts": 36,
+            "events": [
+              "start"
+            ],
+            "locked_attempts": 0,
+            "loss": "",
+            "position": [
+              275.93359375,
+              222
+            ],
+            "state": 1,
+            "ticks": 1062
+          },
+          "win": {
+            "coins": 3,
+            "contacts": 0,
+            "events": [
+              "start",
+              "coin_0",
+              "coin_1",
+              "gate_locked",
+              "coin_2",
+              "win"
+            ],
+            "locked_attempts": 1,
+            "loss": "",
+            "position": [
+              560,
+              147
+            ],
+            "state": 2,
+            "ticks": 913
+          }
+        }
+      }
+    }
+  ],
+  "normal_menu_launch": {
+    "exit_code": 0,
+    "diagnostics": []
+  },
+  "repeat_semantic_identical": true,
+  "visual": "not attempted; headless semantic and UI state only"
+}
