@@ -584,3 +584,7 @@ The actively updated [Bosun research branch](https://github.com/kasherdata/Mathd
 
 - [Owned-scene local stdio MCP](research/native-owned-scene-stdio-host/native-validation.md): actual pinned protocol51 checks and native30 requests across save/undo/discard, disabled zero tools. Clean exits/source hashes and fixed receipt verified; initialization parse error fixed by isolated member rename, not a general bridge.
 - [End-to-end authored coin scene](research/mcp-owned-coin-scene-acceptance/native-validation.md): actual 16 MCP-authored native descriptors, save17 nodes, 24 gameplay checks twice exact traces in trusted prewritten controller fixture. Geometry/UI truly MCP-authored; gameplay logic and physics source fallback, no claim entire game authored. Hardened native core verification pending.
+
+## 2026-12-28 23:22 UTC — Bosun MathLab update
+
+- Incorporated exact appended affine tangent witness from collaborator PR #2 c18203fd72d7ccf564c31a2882d6653ba7470fd0, corroborating already validated opt-in tangent frame. [Independent exact dyadic sign stress](research/bosun-affine-sign-stress/README.md): 6,000 rounded float32 matrices, exact BigInt sign reference. At scale 1e−8, 124 separate-rounded float32 determinant sign mismatches despite all 1,000 passing illustrative float64 threshold; at 1e−9, 362 mismatches among 981 admitted. Not actual GPU arithmetic or new engine fault; threshold insufficient for general float32 certification, retain default. Source and reproducible evidence archived.
