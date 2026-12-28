@@ -30,6 +30,9 @@
 
 #include "mesh_storage.h"
 
+// LOCAL DIAGNOSTIC SOURCE VARIANT ONLY. Never merge or benchmark this variant.
+#define MATHDOT_STATIC_BONE_BOUNDS_DIAGNOSTIC_ONLY
+
 #include "core/config/project_settings.h"
 
 #include <cfenv>
@@ -37,7 +40,7 @@
 #if defined(__x86_64__) || defined(_M_X64)
 #include <xmmintrin.h>
 #endif
-#ifdef TESTS_ENABLED
+#ifdef MATHDOT_STATIC_BONE_BOUNDS_DIAGNOSTIC_ONLY
 #include "core/string/print_string.h"
 #endif
 
@@ -88,7 +91,7 @@ static bool _mathdot_static_bone_bounds_input_ok(const AABB &p_box) {
 	return true;
 }
 
-#ifdef TESTS_ENABLED
+#ifdef MATHDOT_STATIC_BONE_BOUNDS_DIAGNOSTIC_ONLY
 static bool _mathdot_static_bone_bounds_same_bits(const AABB &p_a, const AABB &p_b) {
 	for (int k = 0; k < 3; k++) {
 		if (std::memcmp(&p_a.position[k], &p_b.position[k], sizeof(real_t)) != 0 || std::memcmp(&p_a.size[k], &p_b.size[k], sizeof(real_t)) != 0) {
@@ -861,7 +864,7 @@ AABB MeshStorage::mesh_get_aabb(RID p_mesh, RID p_skeleton) {
 			if (!skeleton->use_2d && !surface.mathdot_static_bone_aabbs.is_empty() && surface.mathdot_static_bone_aabbs.size() == bs && _mathdot_static_bone_bounds_rounding_ok()) {
 				static_skeleton_bounds = surface.mathdot_static_bone_aabbs.ptr();
 			}
-#ifdef TESTS_ENABLED
+#ifdef MATHDOT_STATIC_BONE_BOUNDS_DIAGNOSTIC_ONLY
 			if (static_skeleton_bounds) {
 				// Actual native gate, independent of the stored cache. No script-facing accessor.
 				for (int j = 0; j < bs; j++) {
