@@ -692,6 +692,7 @@ void SceneShaderForwardMobile::init(const String p_defines) {
 		actions.renames["PREMUL_ALPHA_FACTOR"] = "premul_alpha_highp";
 		actions.renames["METALLIC"] = "metallic_highp";
 		actions.renames["METAL_F82"] = "metal_f82_highp";
+		actions.renames["MATHDOT_BINARY_DIRECT"] = "mathdot_binary_direct_highp";
 		actions.renames["SPECULAR"] = "specular_highp";
 		actions.renames["ROUGHNESS"] = "roughness_highp";
 		actions.renames["RIM"] = "rim_highp";
@@ -753,6 +754,7 @@ void SceneShaderForwardMobile::init(const String p_defines) {
 		actions.usage_defines["BINORMAL"] = "@TANGENT";
 		actions.usage_defines["RIM"] = "#define LIGHT_RIM_USED\n";
 		actions.usage_defines["METAL_F82"] = "#define METAL_F82_USED\n";
+		actions.usage_defines["MATHDOT_BINARY_DIRECT"] = "#define MATHDOT_BINARY_DIRECT_USED\n";
 		actions.usage_defines["RIM_TINT"] = "@RIM";
 		actions.usage_defines["CLEARCOAT"] = "#define LIGHT_CLEARCOAT_USED\n";
 		actions.usage_defines["CLEARCOAT_ROUGHNESS"] = "@CLEARCOAT";

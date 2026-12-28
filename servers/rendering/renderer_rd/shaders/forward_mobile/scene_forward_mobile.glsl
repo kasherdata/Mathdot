@@ -1118,6 +1118,10 @@ void main() {
 #ifdef METAL_F82_USED
 	vec3 metal_f82_highp = vec3(-1.0);
 #endif
+#ifdef MATHDOT_BINARY_DIRECT_USED
+	// Explicit authored palette output. Unsupported renderers keep the ordinary fallback.
+	mat4 mathdot_binary_direct_highp = mat4(0.0);
+#endif
 	vec3 backlight_highp = vec3(0.0);
 	vec4 transmittance_color_highp = vec4(0.0);
 	float transmittance_depth_highp = 0.0;

@@ -85,6 +85,13 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	uses_z_clip_scale = false;
 
 	int depth_drawi = DEPTH_DRAW_OPAQUE;
+	bool binary_direct_used = false;
+	bool binary_direct_diffuse_lambert = false;
+	bool binary_direct_specular_ggx = false;
+	bool binary_direct_ambient_disabled = false;
+	bool binary_direct_fog_disabled = false;
+	bool binary_direct_specular_occlusion_disabled = false;
+	bool binary_direct_emission_used = false;
 
 	int stencil_readi = 0;
 	int stencil_writei = 0;
@@ -121,6 +128,13 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	actions.render_mode_flags["wireframe"] = &wireframe;
 	actions.render_mode_flags["particle_trails"] = &uses_particle_trails;
 	actions.render_mode_flags["world_vertex_coords"] = &uses_world_coordinates;
+	actions.render_mode_flags["diffuse_lambert"] = &binary_direct_diffuse_lambert;
+	actions.render_mode_flags["specular_schlick_ggx"] = &binary_direct_specular_ggx;
+	actions.render_mode_flags["ambient_light_disabled"] = &binary_direct_ambient_disabled;
+	actions.render_mode_flags["fog_disabled"] = &binary_direct_fog_disabled;
+	actions.render_mode_flags["specular_occlusion_disabled"] = &binary_direct_specular_occlusion_disabled;
+	actions.usage_flag_pointers["MATHDOT_BINARY_DIRECT"] = &binary_direct_used;
+	actions.usage_flag_pointers["EMISSION"] = &binary_direct_emission_used;
 
 	actions.usage_flag_pointers["ALPHA"] = &uses_alpha;
 	actions.usage_flag_pointers["ALPHA_SCISSOR_THRESHOLD"] = &uses_alpha_clip;
@@ -231,6 +245,14 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	print_line("\n**vertex_globals:\n" + gen_code.stage_globals[ShaderCompiler::STAGE_VERTEX]);
 	print_line("\n**fragment_globals:\n" + gen_code.stage_globals[ShaderCompiler::STAGE_FRAGMENT]);
 #endif
+	// Explicit author-only opaque direct palette. Compile ordinary fallbacks for all excluded metadata.
+	if (binary_direct_used && binary_direct_diffuse_lambert && binary_direct_specular_ggx && binary_direct_ambient_disabled && binary_direct_fog_disabled && binary_direct_specular_occlusion_disabled &&
+			!binary_direct_emission_used && !unshaded && !wireframe && !uses_alpha && !uses_alpha_clip && !uses_alpha_antialiasing && !uses_depth_prepass_alpha && !uses_discard &&
+			alpha_antialiasing_mode == ALPHA_ANTIALIASING_OFF && blend_mode == BLEND_MODE_MIX && depth_draw == DEPTH_DRAW_OPAQUE && depth_test == DEPTH_TEST_ENABLED && !stencil_enabled &&
+			!uses_sss && !uses_transmittance && !uses_screen_texture && !uses_depth_texture && !uses_normal_texture && !uses_normal && !uses_normal_map && !uses_bent_normal_map &&
+			!uses_point_size && !uses_tangent && !writes_tangent && !writes_modelview_or_projection && !uses_vertex && !uses_position && !uses_world_coordinates && !uses_particle_trails && !uses_z_clip_scale && !uses_time) {
+		gen_code.defines.push_back("#define MATHDOT_BINARY_DIRECT_ELIGIBLE\n");
+	}
 	SceneShaderForwardClustered::singleton->shader.version_set_code(version, gen_code.code, gen_code.uniforms, gen_code.stage_globals[ShaderCompiler::STAGE_VERTEX], gen_code.stage_globals[ShaderCompiler::STAGE_FRAGMENT], gen_code.defines);
 
 	ubo_size = gen_code.uniform_total_size;
@@ -767,6 +789,7 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 		actions.renames["PREMUL_ALPHA_FACTOR"] = "premul_alpha";
 		actions.renames["METALLIC"] = "metallic_highp";
 		actions.renames["METAL_F82"] = "metal_f82_highp";
+		actions.renames["MATHDOT_BINARY_DIRECT"] = "mathdot_binary_direct_highp";
 		actions.renames["SPECULAR"] = "specular";
 		actions.renames["ROUGHNESS"] = "roughness_highp";
 		actions.renames["RIM"] = "rim";
@@ -828,6 +851,7 @@ void SceneShaderForwardClustered::init(const String p_defines) {
 		actions.usage_defines["BINORMAL"] = "@TANGENT";
 		actions.usage_defines["RIM"] = "#define LIGHT_RIM_USED\n";
 		actions.usage_defines["METAL_F82"] = "#define METAL_F82_USED\n";
+		actions.usage_defines["MATHDOT_BINARY_DIRECT"] = "#define MATHDOT_BINARY_DIRECT_USED\n";
 		actions.usage_defines["RIM_TINT"] = "@RIM";
 		actions.usage_defines["CLEARCOAT"] = "#define LIGHT_CLEARCOAT_USED\n";
 		actions.usage_defines["CLEARCOAT_ROUGHNESS"] = "@CLEARCOAT";

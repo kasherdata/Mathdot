@@ -1050,6 +1050,57 @@ layout(location = 2) out vec2 motion_vector;
 #include "../scene_forward_gi_inc.glsl"
 #include "../scene_forward_lights_inc.glsl"
 
+// No payload, branch or extra arithmetic in ordinary shaders. All unsupported variants
+// retain the user's ordinary filtered material outputs.
+#if defined(MATHDOT_BINARY_DIRECT_USED) && defined(MATHDOT_BINARY_DIRECT_ELIGIBLE) && defined(AMBIENT_LIGHT_DISABLED) && defined(FOG_DISABLED) && defined(SPECULAR_OCCLUSION_DISABLED) && defined(SPECULAR_SCHLICK_GGX) && !defined(DIFFUSE_BURLEY) && !defined(DIFFUSE_LAMBERT_WRAP) && !defined(DIFFUSE_TOON) && !defined(LIGHT_CODE_USED) && !defined(AREA_LIGHT_CODE_USED) && !defined(LIGHT_CLEARCOAT_USED) && !defined(LIGHT_RIM_USED) && !defined(LIGHT_ANISOTROPY_USED) && !defined(LIGHT_TRANSMITTANCE_USED) && !defined(LIGHT_BACKLIGHT_USED) && !defined(ENABLE_SSS) && !defined(METAL_F82_USED) && !defined(NORMAL_MAP_USED) && !defined(BENT_NORMAL_MAP_USED) && !defined(AO_USED) && !defined(CUSTOM_RADIANCE_USED) && !defined(CUSTOM_IRRADIANCE_USED) && !defined(LIGHT_VERTEX_USED) && !defined(USE_VERTEX_LIGHTING) && !defined(USE_MULTIVIEW) && !defined(USE_LIGHTMAP) && !defined(MODE_SEPARATE_SPECULAR) && !defined(MODE_RENDER_MATERIAL) && !defined(MODE_RENDER_VOXEL_GI) && !defined(MODE_RENDER_SDF) && !defined(MODE_RENDER_NORMAL_ROUGHNESS) && !defined(USE_SHADOW_TO_OPACITY) && !defined(DEBUG_DRAW_PSSM_SPLITS)
+#define MATHDOT_BINARY_DIRECT_ACTIVE
+
+bool mathdot_binary_direct_finite(vec4 p) {
+	return !any(isnan(p)) && !any(isinf(p)) && all(greaterThanEqual(p, vec4(0.0))) && all(lessThanEqual(p, vec4(1.0)));
+}
+
+bool mathdot_binary_direct_palette(mat4 p, vec3 albedo, float metallic, float specular, float roughness) {
+	if (!mathdot_binary_direct_finite(p[0]) || !mathdot_binary_direct_finite(p[1]) || !mathdot_binary_direct_finite(p[2]) || !mathdot_binary_direct_finite(p[3])) {
+		return false;
+	}
+	float coverage = p[2].x;
+	if (p[2].w != 1.0 || coverage <= 0.0 || coverage >= 1.0 || p[3].x != p[3].y || p[3].x < 0.2 || p[3].z != 0.0 || p[3].w != 0.0) {
+		return false;
+	}
+	// Endpoints and constant materials already have an ordinary exact path.
+	if (all(equal(p[0], p[1])) && p[2].y == p[2].z) {
+		return false;
+	}
+	vec3 expected_albedo = mix(p[0].rgb, p[1].rgb, coverage);
+	float expected_metal = mix(p[0].a, p[1].a, coverage);
+	float expected_specular = mix(p[2].y, p[2].z, coverage);
+	// No inference from existing materials: the author supplies both explicit
+	// class constants and the ordinary fallback, and they must agree.
+	return all(lessThanEqual(abs(albedo - expected_albedo), vec3(0.000001))) && abs(metallic - expected_metal) <= 0.000001 && abs(specular - expected_specular) <= 0.000001 && abs(roughness - p[3].x) <= 0.000001;
+}
+
+// Only the directional-only active path calls this helper. Use the native
+// Schlick/GGX/Lambert scalar factors with existing half precision conventions.
+// Diffuse is premultiplied by the weighted endpoint diffuse reflectance once.
+void mathdot_binary_direct_light(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, half attenuation, half roughness, half specular_amount, vec3 diffuse_material, vec3 mean_f0, float mean_f90, inout vec3 diffuse_light, inout vec3 specular_light) {
+	half NdotL = min(A + dot(N, L), half(1.0));
+	half cNdotV = max(dot(N, V), half(1e-4));
+	half cNdotL = max(NdotL, half(0.0));
+	hvec3 H = normalize(V + L);
+	half cLdotH = clamp(A + dot(L, H), half(0.0), half(1.0));
+	half cNdotH = clamp(A + dot(N, H), half(0.0), half(1.0));
+	half alpha_ggx = roughness * roughness;
+	half D = D_GGX(cNdotH, alpha_ggx, N, H);
+	half G = V_GGX(cNdotL, cNdotV, alpha_ggx);
+	half t = SchlickFresnel(cLdotH);
+	half diffuse_brdf_NL = cNdotL * half(1.0 / M_PI);
+	hvec3 F = hvec3(mean_f0 + (vec3(mean_f90) - mean_f0) * float(t));
+	hvec3 specular_brdf_NL = cNdotL * D * F * G;
+	diffuse_light += vec3(light_color * diffuse_brdf_NL * attenuation) * diffuse_material;
+	specular_light += vec3(specular_brdf_NL * light_color * attenuation * specular_amount);
+}
+#endif // MATHDOT_BINARY_DIRECT_ACTIVE
+
 #endif //!defined(MODE_RENDER_DEPTH) && !defined(MODE_UNSHADED)
 
 #ifndef MODE_RENDER_DEPTH
@@ -1204,6 +1255,10 @@ void fragment_shader(in SceneData scene_data) {
 	vec3 albedo_highp = vec3(1.0);
 #ifdef METAL_F82_USED
 	vec3 metal_f82_highp = vec3(-1.0);
+#endif
+#ifdef MATHDOT_BINARY_DIRECT_USED
+	// Explicit authored palette output. Unsupported renderers keep the ordinary fallback.
+	mat4 mathdot_binary_direct_highp = mat4(0.0);
 #endif
 	vec3 backlight = vec3(0.0);
 	vec4 transmittance_color = vec4(0.0, 0.0, 0.0, 1.0);
@@ -1705,6 +1760,35 @@ void fragment_shader(in SceneData scene_data) {
 	}
 #endif
 	//apply energy conservation
+#ifdef MATHDOT_BINARY_DIRECT_ACTIVE
+	bool binary_direct_active = false;
+	vec3 binary_direct_diffuse = vec3(0.0);
+	vec3 binary_direct_f0 = vec3(0.0);
+	float binary_direct_f90 = 0.0;
+	uint binary_direct_scene_reject = uint(SCENE_DATA_FLAGS_USE_AMBIENT_LIGHT | SCENE_DATA_FLAGS_USE_AMBIENT_CUBEMAP | SCENE_DATA_FLAGS_USE_REFLECTION_COLOR | SCENE_DATA_FLAGS_USE_REFLECTION_CUBEMAP | SCENE_DATA_FLAGS_USE_FOG | SCENE_DATA_FLAGS_USE_ROUGHNESS_LIMITER | SCENE_DATA_FLAGS_IN_SHADOW_PASS | SCENE_DATA_FLAGS_USE_UV2_MATERIAL);
+	uint binary_direct_instance_reject = uint(INSTANCE_FLAGS_USE_GI_BUFFERS | INSTANCE_FLAGS_USE_SDFGI | INSTANCE_FLAGS_USE_LIGHTMAP_CAPTURE | INSTANCE_FLAGS_USE_LIGHTMAP | INSTANCE_FLAGS_USE_SH_LIGHTMAP | INSTANCE_FLAGS_USE_VOXEL_GI);
+	if (bool(scene_data.flags & SCENE_DATA_FLAGS_BINARY_DIRECT_MAIN_PASS) && (scene_data.flags & binary_direct_scene_reject) == 0u && (instances.data[instance_index].flags & binary_direct_instance_reject) == 0u && implementation_data.ss_effects_flags == 0u && sc_moment_pass() == MOMENT_PASS_NONE && alpha == 1.0 && ao == 1.0 && all(equal(emission, vec3(0.0))) && mathdot_binary_direct_palette(mathdot_binary_direct_highp, albedo, metallic, specular, roughness)) {
+		// Same native per-lane cluster ranges as the ordinary decal and local
+		// light loops. item_max==0 is the native empty sentinel (no entries).
+		// Reject conservatively on any nonempty range, even an unrelated layer.
+		uint binary_range = cluster_offset + implementation_data.max_cluster_element_count_div_32 + cluster_z;
+		uint binary_type_stride = implementation_data.cluster_type_size;
+		bool binary_no_local = (cluster_buffer.data[binary_range] >> 16) == 0u && (cluster_buffer.data[binary_range + binary_type_stride] >> 16) == 0u && (!sc_cluster_has_area_light() || (cluster_buffer.data[binary_range + binary_type_stride * 2u] >> 16) == 0u);
+		bool binary_no_decal = (cluster_buffer.data[binary_range + binary_type_stride * 3u] >> 16) == 0u;
+		if (binary_no_local && binary_no_decal) {
+			mat4 palette = mathdot_binary_direct_highp;
+			float coverage = palette[2].x;
+			hvec3 f0_class = F0(half(palette[0].a), half(palette[2].y), hvec3(palette[0].rgb));
+			hvec3 f1_class = F0(half(palette[1].a), half(palette[2].z), hvec3(palette[1].rgb));
+			half f90_class0 = clamp(dot(f0_class, hvec3(50.0 * 0.33)), half(palette[0].a), half(1.0));
+			half f90_class1 = clamp(dot(f1_class, hvec3(50.0 * 0.33)), half(palette[1].a), half(1.0));
+			binary_direct_f0 = mix(vec3(f0_class), vec3(f1_class), coverage);
+			binary_direct_f90 = mix(float(f90_class0), float(f90_class1), coverage);
+			binary_direct_diffuse = mix(palette[0].rgb * (1.0 - palette[0].a), palette[1].rgb * (1.0 - palette[1].a), coverage);
+			binary_direct_active = true;
+		}
+	}
+#endif
 
 	vec3 direct_specular_light = vec3(0.0, 0.0, 0.0);
 	vec3 indirect_specular_light = vec3(0.0, 0.0, 0.0);
@@ -2807,6 +2891,11 @@ void fragment_shader(in SceneData scene_data) {
 
 			float size_A = sc_use_directional_soft_shadows() ? directional_lights.data[i].size : 0.0;
 
+			#ifdef MATHDOT_BINARY_DIRECT_ACTIVE
+			if (binary_direct_active) {
+				mathdot_binary_direct_light(hvec3(normal), hvec3(directional_lights.data[i].direction), hvec3(normalize(view)), half(size_A), hvec3(directional_lights.data[i].color * directional_lights.data[i].energy), half(shadow), half(roughness), half(directional_lights.data[i].specular), binary_direct_diffuse, binary_direct_f0, binary_direct_f90, diffuse_light, direct_specular_light);
+			} else
+			#endif
 			light_compute(normal, directional_lights.data[i].direction, normalize(view), size_A,
 #ifndef DEBUG_DRAW_PSSM_SPLITS
 					directional_lights.data[i].color * directional_lights.data[i].energy,
@@ -3190,6 +3279,9 @@ void fragment_shader(in SceneData scene_data) {
 #else
 
 	// multiply by albedo
+#ifdef MATHDOT_BINARY_DIRECT_ACTIVE
+	if (!binary_direct_active)
+#endif
 	diffuse_light *= albedo; // ambient must be multiplied by albedo at the end
 
 	// apply direct light AO
@@ -3197,6 +3289,9 @@ void fragment_shader(in SceneData scene_data) {
 	direct_specular_light *= ao;
 
 	// apply metallic
+#ifdef MATHDOT_BINARY_DIRECT_ACTIVE
+	if (!binary_direct_active)
+#endif
 	diffuse_light *= 1.0 - metallic;
 	ambient_light *= 1.0 - metallic;
 
