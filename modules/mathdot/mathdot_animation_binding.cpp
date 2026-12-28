@@ -64,7 +64,12 @@ Dictionary refusal(const char *p_reason) {
 // No script virtuals, even through get_script(): check the instance pointer
 // and ClassDB metadata directly. Call only on stable, live native objects.
 bool unsupported_object(const Object *p_object) {
-	return p_object->get_script_instance() != nullptr || ClassDB::is_gdextension(p_object->get_class_name());
+	if (p_object->get_script_instance() != nullptr) {
+		return true;
+	}
+	const StringName &name = p_object->get_class_name();
+	const ClassDB::APIType api = ClassDB::get_api_type(name);
+	return (api != ClassDB::API_CORE && api != ClassDB::API_EDITOR) || ClassDB::is_gdextension(name);
 }
 
 // Before converting a NodePath to String, limit every component and count.
