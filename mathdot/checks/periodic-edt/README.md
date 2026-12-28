@@ -11,9 +11,17 @@ The independent compiled C++ oracle exercises every 3×3 binary mask, all four a
 
 An independent SciPy 1.17.0 optimized exact Euclidean distance transform on explicitly tiled arrays matched another 5,610,852 output values. At 1024² with both axes wrapping, native O2 measured 47.265 ms for its transform vs 760.133 ms including SciPy tiling and extracting/rounding the center copy. The tiled baseline allocates a 3×3 image; comparison is against that reasonable implementation, not an incumbent Godot API, GPU, or optimal periodic SciPy-specific algorithm. Ordinary planar-native result at 1024² also matched unwrapped SciPy. This validates semantics and identifies practical savings for CPU tile authoring, not a game-frame rendering optimization.
 
+### Checking the signed and binary kernels together
+
+The standalone oracle compares both kernels to direct distances, even with `NDEBUG` defined. A mismatch prints the dimensions, wrap flags (X = 1, Y = 2) and failing pixel index and exits nonzero. To check the failure path, temporarily increment `out[0]` after the first binary transform in the test loop. The very first empty mask must fail with expected −1 and actual 0.
+
+For unit curvature, put −1 at marked pixels and (width − 1)² + (height − 1)² + 1 elsewhere. When a mark exists, its cost beats any background value everywhere. Signed erosion therefore gives the squared distance minus one. In-place dilation of the negated field gives the negative of that erosion. An empty mask returns −1 everywhere while a finite constant field stays constant. The checks include all four wrapping combinations and both single-axis shapes.
+
+A separate 4096-pixel periodic line puts costs 0 and 1 at indices 0 and 2, with all other costs at the allowed maximum. At curvature 10⁹ the first site wins at pixel 1 by exactly one. In the middle copy, rounding both quadratic intercepts to binary64 before subtraction can discard that unit. The row and column tests check every pixel against the direct minimum of the two marked parabolas and the constant background.
+
 Reproduction from engine root:
 ```
-g++ -O2 -std=c++17 mathdot/checks/periodic-edt/oracle.cpp -o /tmp/periodic-oracle
+g++ -O2 -std=c++17 -I. -DNDEBUG -Wall -Wextra -Werror mathdot/checks/periodic-edt/oracle.cpp -o /tmp/periodic-oracle
 /tmp/periodic-oracle
 g++ -O2 -std=c++17 mathdot/checks/periodic-edt/run_transform.cpp -o /tmp/periodic-transform
 python3 mathdot/checks/periodic-edt/scipy_compare.py /tmp/periodic-transform
