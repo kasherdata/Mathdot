@@ -622,3 +622,8 @@ Research-only, lane independently tested its source; copied exact blobs, no nati
 ## 2026-12-28 23:33 UTC — native scoped editor authoring gate passed
 
 - [Hardened owned-scene native validation](research/native-owned-scene-authoring/native-validation.md): exact cdf363af source, 283 native tests,154 host,51 protocol +30 actual requests,48 real authored fixture gameplay checks, no-tools packaged class absence and ordinary runtime controls and 1,440 actual ARPG frames pass. Merge explicit editor-only opt-in P0 only, no user game/default change, no generic project/runtime command/editor control. Existing standalone typed local studio host is opt-in fixture; general arbitrary project/game script authoring not solved. Native math research ongoing.
+
+## 2026-12-28 23:35 UTC — actual material surface and optical interference
+
+- [Actual Radeon custom material surface](research/native-joint-material-surface/native-validation.md):72 actual 128² HDR captures, nine conditions, two-lobe RMSE reduced99.656–99.877% versus ordinary parameter mix, max.000179291, CPU formula max.000477871, all gates pass. Independent rendered endpoints and correct/incorrect roughness and sRGB controls. Custom unshaded BRDF and synthetic radiance, not native standard lighting or a speed measurement; HOLD native renderer integration.
+- [Thin-film phase footprint](research/thin-film-phase-footprint/README.md): optical metrology Airy normal-incidence single film; 1,500 synthetic cases789 guarded center/short-series,711 exact-real primitive fallback, max error7.16e−6, high contrast refuses Fourier, narrow cancellation avoided by guard, broad error .07885 center/.002555 midpoint16/.000001365 hybrid. No general BRDF/angle/spectral/native speed claim; HOLD.
