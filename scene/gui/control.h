@@ -803,6 +803,8 @@ public:
 
 	void set_theme(const Ref<Theme> &p_theme);
 	Ref<Theme> get_theme() const;
+	// Native-only owned authoring guard before property-list inspection.
+	bool has_local_theme_for_owned_authoring() const { return data.theme.is_valid() || !data.theme_icon_override.is_empty() || !data.theme_style_override.is_empty() || !data.theme_font_override.is_empty() || !data.theme_font_size_override.is_empty() || !data.theme_color_override.is_empty() || !data.theme_constant_override.is_empty() || !data.theme_sound_override.is_empty(); }
 
 	void set_theme_type_variation(const StringName &p_theme_type);
 	StringName get_theme_type_variation() const;
