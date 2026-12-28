@@ -1,0 +1,13 @@
+[gd_scene format=3]
+[node name="MathdotSceneFixture" type="Node"]
+[node name="Left" type="Node2D" parent="."]
+position = Vector2(10,0)
+[node name="Leaf" type="Node2D" parent="Left"]
+position = Vector2(1,2)
+[node name="Sibling" type="Node2D" parent="Left"]
+position = Vector2(3,4)
+[node name="Right" type="Node2D" parent="."]
+position = Vector2(-5,0)
+[node name="Probe_Conflict" type="Node2D" parent="Right"]
+[node name="Independent" type="Node2D" parent="."]
+position = Vector2(0,8)
