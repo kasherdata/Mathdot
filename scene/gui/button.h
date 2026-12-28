@@ -147,6 +147,7 @@ public:
 
 	void set_button_icon(const Ref<Texture2D> &p_icon);
 	Ref<Texture2D> get_button_icon() const;
+	bool has_icon_for_owned_authoring() const { return icon.is_valid(); }
 
 	void set_expand_icon(bool p_enabled);
 	bool is_expand_icon() const;
