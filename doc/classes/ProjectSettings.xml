@@ -3378,6 +3378,9 @@
 		<member name="rendering/reflections/sky_reflections/roughness_layers" type="int" setter="" getter="" default="8">
 			Limits the number of layers to use in radiance maps when using importance sampling. A lower number will be slightly faster and take up less VRAM.
 		</member>
+		<member name="rendering/reflections/sky_reflections/mathdot_safe_dfg_radial" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], Forward+ prevents a negative rounded square-root argument while integrating the DFG reflectance lookup table. This preserves the existing roughness coordinates and avoids losing valid samples on very smooth surfaces. Requires a restart.
+		</member>
 		<member name="rendering/reflections/sky_reflections/texture_array_reflections" type="bool" setter="" getter="" default="true">
 			If [code]true[/code], uses texture arrays instead of mipmaps for reflection probes and panorama backgrounds (sky). This reduces jitter noise and upscaling artifacts on reflections, but is significantly slower to compute and uses [member rendering/reflections/sky_reflections/roughness_layers] times more memory.
 			[b]Note:[/b] Texture array reflections are always disabled on macOS on Intel GPUs due to driver bugs.

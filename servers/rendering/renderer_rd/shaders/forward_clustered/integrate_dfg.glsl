@@ -1,6 +1,8 @@
 #[compute]
 #version 450
 
+#VERSION_DEFINES
+
 // References:
 // https://www.gamedevs.org/uploads/real-shading-in-unreal-engine-4.pdf
 // https://google.github.io/filament/Filament.html
@@ -36,7 +38,12 @@ vec3 importance_sample_ggx(vec2 Xi, vec3 N, float roughness) {
 
 	float phi = 2.0 * M_PI * Xi.x;
 	float cosTheta = sqrt((1.0 - Xi.y) / (1.0 + (a * a - 1.0) * Xi.y));
+	#ifdef MATHDOT_SAFE_DFG_RADIAL
+	// Floating-point cosTheta can round above one; the exact radicand is nonnegative.
+	float sinTheta = sqrt(max(0.0, 1.0 - cosTheta * cosTheta));
+	#else
 	float sinTheta = sqrt(1.0 - cosTheta * cosTheta);
+	#endif
 
 	// from spherical coordinates to cartesian coordinates - halfway vector
 	vec3 H;
