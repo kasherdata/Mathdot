@@ -1,0 +1,508 @@
+{
+  "initial": {
+    "0": {
+      "binary64sourceChanged": 0,
+      "world": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 7.697766433915577e-7
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 983,
+          "unknown": 2413,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 4.1145826801257423e-7
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 3.6300241611894813e-7
+        }
+      },
+      "local": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 7.697766433915577e-7
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 983,
+          "unknown": 2413,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 4.1145826801257423e-7
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 3.6300241611894813e-7
+        }
+      }
+    },
+    "1000": {
+      "binary64sourceChanged": 0,
+      "world": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 0.00014972947528211429
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 1697,
+          "unknown": 3802,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 0.00014970513585631999
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 0.00014972947528211429
+        }
+      },
+      "local": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 7.697766433915577e-7
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 983,
+          "unknown": 2413,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 4.1145826801257423e-7
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 3.6300241611894813e-7
+        }
+      }
+    },
+    "1000000": {
+      "binary64sourceChanged": 242,
+      "world": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 21,
+          "unknown": 440,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 0.15309333339424117
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 1995,
+          "unknown": 4000,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 0.15309330906074103
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 1,
+          "unknown": 340,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 0.15309333339424117
+        }
+      },
+      "local": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 7.697766433915577e-7
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 972,
+          "unknown": 2413,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 4.1145826801257423e-7
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 3.6300241611894813e-7
+        }
+      }
+    },
+    "100000000": {
+      "binary64sourceChanged": 702,
+      "world": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 2988,
+          "unknown": 4000,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 0,
+          "maxBound": 13.856406696829888
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 1998,
+          "unknown": 4000,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 0,
+          "maxBound": 13.856406662417129
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 2000,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 0,
+          "maxBound": 13.856406696829888
+        }
+      },
+      "local": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 7.697766433915577e-7
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 885,
+          "unknown": 2411,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 4.1145826801257423e-7
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 3.6300241611894813e-7
+        }
+      }
+    }
+  },
+  "holdout": {
+    "0": {
+      "binary64sourceChanged": 0,
+      "world": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 7.126593135231494e-7
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 1006,
+          "unknown": 2437,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 4.204036730692094e-7
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 3.507831577738824e-7
+        }
+      },
+      "local": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 7.126593135231494e-7
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 1006,
+          "unknown": 2437,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 4.204036730692094e-7
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 3.507831577738824e-7
+        }
+      }
+    },
+    "1000": {
+      "binary64sourceChanged": 0,
+      "world": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.3322676295501878e-15,
+          "maxBound": 0.00014971457412092044
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 1651,
+          "unknown": 3799,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 0.00014970712354032351
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 0.00014970513585631999
+        }
+      },
+      "local": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 7.126593135231494e-7
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 1006,
+          "unknown": 2437,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 4.204036730692094e-7
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 3.507831577738824e-7
+        }
+      }
+    },
+    "1000000": {
+      "binary64sourceChanged": 267,
+      "world": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 23,
+          "unknown": 454,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 0.15309331849307997
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 1958,
+          "unknown": 4000,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 0.15309331104249937
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 1,
+          "unknown": 376,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 0.15309330906074103
+        }
+      },
+      "local": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 7.126593135231494e-7
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 1000,
+          "unknown": 2437,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 4.204036730692094e-7
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 3.507831577738824e-7
+        }
+      }
+    },
+    "100000000": {
+      "binary64sourceChanged": 719,
+      "world": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 2956,
+          "unknown": 4000,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 0,
+          "maxBound": 13.856406681928727
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 1987,
+          "unknown": 4000,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 0,
+          "maxBound": 13.856406674478146
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 2000,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 0,
+          "maxBound": 13.856406662417129
+        }
+      },
+      "local": {
+        "random": {
+          "n": 4000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 7.126593135231494e-7
+        },
+        "grazing": {
+          "n": 4000,
+          "rawWrong": 936,
+          "unknown": 2431,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 1.1102230246251565e-16,
+          "maxBound": 4.204036730692094e-7
+        },
+        "face": {
+          "n": 2000,
+          "rawWrong": 0,
+          "unknown": 0,
+          "decidedWrong": 0,
+          "inputErrorBoundFailures": 0,
+          "maxOracleError": 8.881784197001252e-16,
+          "maxBound": 3.507831577738824e-7
+        }
+      }
+    }
+  },
+  "example": [
+    {
+      "sourceRelative": 0.25,
+      "sourceHit": true,
+      "worldRounded": 0,
+      "localRounded": 0.25
+    },
+    {
+      "sourceRelative": 0.4000000059604645,
+      "sourceHit": false,
+      "worldRounded": 0,
+      "localRounded": 0.4000000059604645
+    }
+  ]
+}

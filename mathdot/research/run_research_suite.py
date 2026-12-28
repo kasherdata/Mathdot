@@ -12,7 +12,9 @@ import time
 
 ROOT = Path(__file__).resolve().parent
 MATH = ("frontier-layered-optics", "frontier-integral-textures", "frontier-sg-cap",
-        "frontier-volume-lod", "frontier-shutter-coverage", "frontier-swept-skinning")
+        "frontier-volume-lod", "frontier-shutter-coverage", "frontier-swept-skinning",
+        "frontier-disk-visibility", "frontier-sphere-box-sweep",
+        "frontier-ridge-normal-moments", "frontier-ridge-moment-packing")
 
 def check_math(name, data):
     if name == "frontier-layered-optics":
@@ -41,6 +43,16 @@ def check_math(name, data):
     if name == "frontier-swept-skinning":
         x=data["stats"]
         return sum(y["n"] for y in x.values())==67392 and data["precision"]<1e-8 and x["bend"]["rmse"][6]<.001 and x["combined"]["rmse"][6]<.001 and x["linear_authored"]["rmse"][6]==0
+    if name == "frontier-disk-visibility":
+        return len(data["normal"])==5 and len(data["stress"])==3 and max(data["invariants"])<1e-12 and all(y["stats"][2]["worst"]<1e-5 for y in data["normal"]+data["stress"]) and all(y["d"]==0 for y in data["fair"])
+    if name == "frontier-sphere-box-sweep":
+        cases=[f["hybrid"] for group in [data["result"],data["holdout"]] for f in group["by"].values()]
+        return sum(x["n"] for x in cases)==42000 and all(x["fn"]==x["fp"]==x["unresolved"]==0 and x["max"]<1e-8 for x in cases) and data["precision"]["inputClassificationChanges"]>0
+    if name == "frontier-ridge-normal-moments":
+        return sum(x["n"] for x in data["normal"]+data["stress"])==25600 and all(x["rmse"][3]<1e-12 for x in data["normal"]+data["stress"] if x["family"] in (0,1)) and data["quantization"]["st"]["16"]["rmse"]<data["quantization"]["st"]["8"]["rmse"]
+    if name == "frontier-ridge-moment-packing":
+        x=data["constant"]; y=x["results"]
+        return sum(data[k]["n"] for k in ["constant","binary","varyingAmplitude"])==28800 and x["maxGrouping"]<1e-12 and y["occ8"]["rmse"]<y["raw8"]["rmse"] and abs(y["occ8"]["rmse"]-y["scaled_raw8"]["rmse"])<1e-12
     return False
 
 def resolve_program(name):
@@ -132,6 +144,16 @@ def main():
                     d["fixture_sha256"]=="0ef369b6d7dbbb88f4c71f0f029952b28262c026bbd94d6fb59e6804cb1e8bfd")
         save("asset-import",run([sys.executable,str(asset/"run.py"),engine],
                                asset,os.environ,output/"asset-import.json",validate_asset,a.timeout*3))
+        for name, marker, editor, extra in [
+            ("native-animation-fixture","NATIVE_ANIMATION_EDIT_CHECKS=20 FAILED=0",True,[]),
+            ("native-terrain-edit-fixture","NATIVE_TERRAIN_CHECKS=26 FAILED=0",True,[]),
+            ("native-animation-preview","NATIVE_ANIMATION_PREVIEW_CHECKS=54 FAILED=0",False,["--script","preview.gd"])
+        ]:
+            project=base/name
+            shutil.copytree(ROOT/name/"fixture",project,ignore=shutil.ignore_patterns(".godot","*.uid"))
+            env=isolated_env(base/(name+"-profile"))
+            argv=[engine,"--headless"]+(["--editor"] if editor else [])+["--path",str(project)]+extra
+            save(name,run(argv,project,env,output/(name+".log"),lambda o,e,m=marker:m in o and no_engine_errors(o,e),a.timeout))
         if a.headless_editor:
             save("headless-editor",run([sys.executable,str(ROOT/"headless-editor-tests/run.py"),"--engine",engine],
                                       ROOT,os.environ,output/"headless-editor.log",
