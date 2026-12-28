@@ -268,12 +268,12 @@ bool safe_storage(const Variant &v) {
 		case Variant::INT: return true;
 		case Variant::FLOAT: return Math::is_finite(double(v));
 		case Variant::STRING: return String(v).length() <= 128;
-		case Variant::STRING_NAME: return String(StringName(v)).length() <= 128;
+		case Variant::STRING_NAME: { const StringName name = v; return String(name).length() <= 128; }
 		case Variant::VECTOR2: return Vector2(v).is_finite();
 		case Variant::VECTOR3: return Vector3(v).is_finite();
-		case Variant::TRANSFORM2D: return Transform2D(v).is_finite();
-		case Variant::TRANSFORM3D: return Transform3D(v).is_finite();
-		case Variant::NODE_PATH: return NodePath(v).is_empty();
+		case Variant::TRANSFORM2D: { const Transform2D t = v; return t.is_finite(); }
+		case Variant::TRANSFORM3D: { const Transform3D t = v; return t.is_finite(); }
+		case Variant::NODE_PATH: { const NodePath path = v; return path.is_empty(); }
 		case Variant::COLOR: return finite_color(v);
 		case Variant::RECT2: {
 			const Rect2 r = v;
