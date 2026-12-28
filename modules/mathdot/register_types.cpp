@@ -40,6 +40,7 @@
 #include "mathdot_surface_flow.h"
 #include "mathdot_route_oracle.h"
 #include "mathdot_local_diffusion.h"
+#include "mathdot_animation_binding.h"
 #include "mathdot_media.h"
 #include "mathdot_coverage_mask.h"
 #include "mathdot_triangle_distance.h"
@@ -76,6 +77,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(MathdotSurfaceFlow);
 	GDREGISTER_CLASS(MathdotRouteOracle);
 	GDREGISTER_CLASS(MathdotLocalDiffusion);
+	GDREGISTER_ABSTRACT_CLASS(MathdotAnimationBinding);
 	GDREGISTER_CLASS(MathdotRegex);
 	GDREGISTER_ABSTRACT_CLASS(MathdotGroom);
 	GDREGISTER_ABSTRACT_CLASS(MathdotTerrain);
