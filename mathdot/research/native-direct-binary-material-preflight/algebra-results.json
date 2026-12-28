@@ -1,0 +1,20 @@
+{
+  "seed": "0x1d8fe117",
+  "cases": 20000,
+  "channels": 60000,
+  "endpoint": 2000,
+  "constant": 2000,
+  "dark": 2000,
+  "negative": {
+    "nonfinite": 2000,
+    "range": 1000,
+    "roughness": 1000,
+    "marker": 1000,
+    "ambiguous": 1000
+  },
+  "max_candidate_normalized_error": 3.8343187706221573e-16,
+  "rmse_candidate": 1.011184258514416e-17,
+  "rmse_ordinary": 0.004705967544212924,
+  "ordinary_channels_gt_normalized_point003": 8829,
+  "scope": "ideal direct-only common-lobe algebra; scalar D/G shared surrogate, no GPU/native-half or engine speed claim"
+}
