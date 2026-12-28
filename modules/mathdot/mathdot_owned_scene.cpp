@@ -291,6 +291,118 @@ bool safe_storage(const Variant &v) {
 	}
 }
 
+
+// The property list is native and internally selected, not caller-supplied.
+// Ref-bearing known properties are checked using unbound pointer/bool accessors
+// before any property-list/getter enumeration. No getters copy unknown Refs.
+bool resource_free(Node *node) {
+	if (const CanvasItem *item = Object::cast_to<CanvasItem>(node); item && item->has_material_for_owned_authoring()) return false;
+	if (const Control *control = Object::cast_to<Control>(node); control && (control->has_local_theme_for_owned_authoring() || control->get_shortcut_context())) return false;
+	if (const Label *label = Object::cast_to<Label>(node); label && label->has_label_settings_for_owned_authoring()) return false;
+	if (const BaseButton *button = Object::cast_to<BaseButton>(node); button && button->has_button_resources_for_owned_authoring()) return false;
+	if (const Button *button = Object::cast_to<Button>(node); button && button->has_icon_for_owned_authoring()) return false;
+	if (const Polygon2D *poly = Object::cast_to<Polygon2D>(node); poly && poly->has_texture_for_owned_authoring()) return false;
+	return true;
+}
+
+bool guarded_object_property(const Node *node, const StringName &name) {
+	if (name == SNAME("script")) return node->get_script_instance() == nullptr;
+	if (name == SNAME("material")) return Object::cast_to<CanvasItem>(node) != nullptr;
+	if (name == SNAME("theme") || name == SNAME("shortcut_context")) return Object::cast_to<Control>(node) != nullptr;
+	if (name == SNAME("label_settings")) return Object::cast_to<Label>(node) != nullptr;
+	if (name == SNAME("button_group") || name == SNAME("shortcut")) return Object::cast_to<BaseButton>(node) != nullptr;
+	if (name == SNAME("icon")) return Object::cast_to<Button>(node) != nullptr;
+	if (name == SNAME("texture")) return Object::cast_to<Polygon2D>(node) != nullptr;
+	return false;
+}
+
+bool snapshot_value(const Variant &v) {
+	switch (v.get_type()) {
+		case Variant::OBJECT:
+		case Variant::CALLABLE:
+		case Variant::SIGNAL:
+		case Variant::RID: return false;
+		case Variant::DICTIONARY: return Dictionary(v).is_empty();
+		case Variant::VECTOR2I:
+		case Variant::VECTOR3I:
+		case Variant::RECT2I: return true;
+		case Variant::QUATERNION: {
+			const Quaternion q = v;
+			return Math::is_finite(q.x) && Math::is_finite(q.y) && Math::is_finite(q.z) && Math::is_finite(q.w);
+		}
+		case Variant::BASIS: {
+			const Basis b = v;
+			return b.is_finite();
+		}
+		case Variant::NODE_PATH: {
+			const NodePath path = v;
+			if (path.get_name_count() > 32 || path.get_subname_count() > 16) return false;
+			for (int i = 0; i < path.get_name_count(); i++) if (String(path.get_name(i)).length() > 128) return false;
+			for (int i = 0; i < path.get_subname_count(); i++) if (String(path.get_subname(i)).length() > 128) return false;
+			return true; // compared, never traversed
+		}
+		case Variant::PACKED_BYTE_ARRAY: return PackedByteArray(v).is_empty();
+		case Variant::PACKED_INT32_ARRAY: return PackedInt32Array(v).is_empty();
+		case Variant::PACKED_INT64_ARRAY: return PackedInt64Array(v).is_empty();
+		case Variant::PACKED_FLOAT32_ARRAY: return PackedFloat32Array(v).is_empty();
+		case Variant::PACKED_FLOAT64_ARRAY: return PackedFloat64Array(v).is_empty();
+		case Variant::PACKED_STRING_ARRAY: return PackedStringArray(v).is_empty();
+		case Variant::PACKED_VECTOR3_ARRAY: return PackedVector3Array(v).is_empty();
+		case Variant::PACKED_COLOR_ARRAY: return PackedColorArray(v).is_empty();
+		default: return safe_storage(v);
+	}
+}
+
+bool storage_fields(Node *node, Dictionary &out) {
+	List<PropertyInfo> props;
+	node->get_property_list(&props);
+	if (props.size() > 512) return false;
+	for (const PropertyInfo &p : props) {
+		if (!(p.usage & PROPERTY_USAGE_STORAGE)) continue;
+		if (out.size() >= 192 || out.has(p.name) || String(p.name).length() > 128) return false;
+		Dictionary item;
+		item["declared"] = int(p.type);
+		// Known null object fields were checked without Ref creation above.
+		// Unknown OBJECT or dynamic Variant fields fail closed, not inspected.
+		if (p.type == Variant::OBJECT) {
+			if (!guarded_object_property(node, p.name)) return false;
+			item["type"] = int(Variant::NIL);
+			item["value"] = Variant();
+		} else {
+			if (p.type == Variant::NIL) return false;
+			bool valid = false;
+			const Variant value = node->get(p.name, &valid);
+			if (!valid || !snapshot_value(value)) return false;
+			item["type"] = int(value.get_type());
+			item["value"] = value;
+		}
+		out[p.name] = item;
+	}
+	return true;
+}
+
+bool snapshot_nodes(const Vector<Node *> &nodes, Array &out) {
+	// Guard every parent/theme before Control's native property-list validation.
+	for (Node *n : nodes) if (!n || !resource_free(n)) return false;
+	for (Node *n : nodes) {
+		Dictionary row;
+		if (!storage_fields(n, row)) return false;
+		out.push_back(row);
+	}
+	return true;
+}
+
+bool storage_rows(Node *root, const Vector<ObjectID> &ids, Array &out) {
+	Vector<Node *> nodes;
+	nodes.push_back(root);
+	for (ObjectID id : ids) {
+		Node *node = Object::cast_to<Node>(ObjectDB::get_instance(id));
+		if (!node) return false;
+		nodes.push_back(node);
+	}
+	return snapshot_nodes(nodes, out);
+}
+
 // Save-only canonical projection. Pack can assign unique scene IDs, so it is
 // never called during capture or a refused/stale apply.
 bool packed_rows(const Ref<PackedScene> &packed, Array &out) {
@@ -314,12 +426,14 @@ bool packed_rows(const Ref<PackedScene> &packed, Array &out) {
 	return true;
 }
 
-String owned_disk_sha() {
-	Ref<FileAccess> f = FileAccess::open(SCENE_PATH, FileAccess::READ);
+String bounded_file_sha(const char *path) {
+	Ref<FileAccess> f = FileAccess::open(path, FileAccess::READ);
 	if (f.is_null() || f->get_length() == 0 || f->get_length() > 1024 * 1024) return String();
 	f.unref();
-	return FileAccess::get_sha256(SCENE_PATH);
+	return FileAccess::get_sha256(path);
 }
+String owned_disk_sha() { return bounded_file_sha(SCENE_PATH); }
+String owned_project_sha() { return bounded_file_sha("res://project.godot"); }
 bool project_matches(const String &id) {
 	const ProjectSettings *ps = ProjectSettings::get_singleton();
 	const Variant enabled = ps->get_setting("mathdot/owned_authoring/enabled", false);
@@ -398,15 +512,26 @@ MathdotOwnedScene::~MathdotOwnedScene() {
 	if (claim == get_instance_id()) claim = ObjectID();
 }
 
+bool MathdotOwnedScene::context_matches(Node *&root, const String &expected_disk) const {
+	int h = 0;
+	return editor_ready(root, h) && project_matches(project_id) &&
+			ProjectSettings::get_singleton()->get_resource_path() == project_root_path &&
+			root->get_instance_id() == root_id && h == history &&
+			owned_disk_sha() == expected_disk && owned_project_sha() == project_file_sha;
+}
+
 bool MathdotOwnedScene::verify(Node *&root, const char *&reason) const {
 	int current_history = 0;
 	if (busy || phase == SEALED || phase == SAVED || phase == UNOPENED || claim != get_instance_id()) { reason = "not_active"; return false; }
 	if (!editor_ready(root, current_history)) { reason = "editor_busy_or_ineligible"; return false; }
-	if (!project_matches(project_id) || ProjectSettings::get_singleton()->get_resource_path() != project_root_path || root->get_instance_id() != root_id || current_history != history || owned_disk_sha() != disk_sha) { reason = "root_or_disk_changed"; return false; }
+	if (!project_matches(project_id) || ProjectSettings::get_singleton()->get_resource_path() != project_root_path || root->get_instance_id() != root_id || current_history != history || owned_disk_sha() != disk_sha || owned_project_sha() != project_file_sha) { reason = "project_root_or_disk_changed"; return false; }
 	EditorUndoRedoManager *mgr = EditorUndoRedoManager::get_singleton();
 	UndoRedo *ur = mgr->has_history(history) ? mgr->get_history_undo_redo(history) : nullptr;
 	if (!ur || ur->get_action_level() != 0 || ur->get_version() != history_version) { reason = "history_changed"; return false; }
-	if (!match_tree(root, phase == APPLIED ? descriptors : Array(), phase == APPLIED ? node_ids : Vector<ObjectID>())) { reason = "typed_scene_changed"; return false; }
+	const Vector<ObjectID> ids = phase == APPLIED ? node_ids : Vector<ObjectID>();
+	if (!match_tree(root, phase == APPLIED ? descriptors : Array(), ids)) { reason = "typed_scene_changed"; return false; }
+	Array actual;
+	if (!storage_rows(root, ids, actual) || actual != (phase == APPLIED ? applied_storage : blank_storage)) { reason = "storage_changed_or_unsupported"; return false; }
 	return true;
 }
 
@@ -422,6 +547,10 @@ Dictionary MathdotOwnedScene::begin(const String &id) {
 	int h = 0;
 	if (!editor_ready(root, h)) return fail("editor_busy_or_ineligible");
 	if (root->get_child_count(true) != 0 || owned_disk_sha() != String(sha)) return fail("not_original_blank");
+	if (!String(ps->get_setting("gui/theme/custom", "")).is_empty() || !String(ps->get_setting("gui/theme/custom_font", "")).is_empty()) return fail("custom_project_theme");
+	Array baseline;
+	const String project_sha = owned_project_sha();
+	if (project_sha.is_empty() || !storage_rows(root, Vector<ObjectID>(), baseline)) return fail("blank_storage_unsupported");
 	EditorUndoRedoManager *mgr = EditorUndoRedoManager::get_singleton();
 	UndoRedo *ur = mgr->get_or_create_history(h).undo_redo;
 	if (!ur || ur->get_action_level() != 0 || ur->get_version() == std::numeric_limits<uint64_t>::max()) return fail("history_unavailable");
@@ -436,9 +565,12 @@ Dictionary MathdotOwnedScene::begin(const String &id) {
 	root_id = root->get_instance_id();
 	project_id = id;
 	project_root_path = ps->get_resource_path();
+	project_file_sha = project_sha;
+	blank_storage = baseline;
 	disk_sha = String(sha);
 	history = h;
 	history_version = ur->get_version();
+	initial_history_version = history_version;
 	phase = EMPTY;
 	revision = 1;
 	return result();
@@ -467,6 +599,12 @@ Dictionary MathdotOwnedScene::apply(const String &supplied, const Array &entries
 			return fail("detached_validation");
 		}
 	}
+	// Compare generated primitive storage before and after the native transaction.
+	Array detached_storage;
+	if (!snapshot_nodes(nodes, detached_storage)) {
+		memdelete(compound);
+		return fail("detached_storage_unsupported");
+	}
 	descriptors = entries.duplicate(true);
 	for (Node *node : nodes) node_ids.push_back(node->get_instance_id());
 	const String before_token = token;
@@ -482,15 +620,25 @@ Dictionary MathdotOwnedScene::apply(const String &supplied, const Array &entries
 	mgr->add_undo_method(root, SNAME("remove_child"), compound);
 	mgr->commit_action();
 	UndoRedo *ur = mgr->has_history(history) ? mgr->get_history_undo_redo(history) : nullptr;
-	Node *now = EditorInterface::get_singleton()->get_edited_scene_root();
+	Node *now = nullptr;
+	const bool context_ok = context_matches(now, disk_sha);
 	const bool own_top = ur && ur->get_action_level() == 0 && ur->get_version() == history_version + 1 && ur->get_current_action_name() == action_name && !mgr->get_or_create_history(history).undo_stack.is_empty() && mgr->get_or_create_history(history).undo_stack.back()->get().action_name == action_name;
-	const bool matches = now && now->get_instance_id() == root_id && own_top && match_tree(now, descriptors, node_ids);
+	Array after_storage;
+	bool matches = context_ok && own_top && match_tree(now, descriptors, node_ids) && storage_rows(now, node_ids, after_storage) && after_storage.size() == detached_storage.size() + 1 && after_storage[0] == blank_storage[0];
+	if (matches) {
+		for (int i = 0; i < detached_storage.size(); i++) {
+			if (after_storage[i + 1] != detached_storage[i]) { matches = false; break; }
+		}
+	}
 	if (!matches) {
 		bool rolled_back = false;
-		if (now && now->get_instance_id() == root_id && own_top && !mgr->has_pending_action_for_external_edit()) {
+		if (context_ok && own_top) {
 			const bool undone = mgr->undo_history(history);
-			now = EditorInterface::get_singleton()->get_edited_scene_root();
-			rolled_back = undone && now && now->get_instance_id() == root_id && now->get_child_count(true) == 0;
+			Array restored;
+			UndoRedo *after_undo = mgr->has_history(history) ? mgr->get_history_undo_redo(history) : nullptr;
+			rolled_back = undone && context_matches(now, disk_sha) && after_undo && after_undo->get_version() == initial_history_version &&
+					!mgr->get_or_create_history(history).redo_stack.is_empty() && mgr->get_or_create_history(history).redo_stack.back()->get().action_name == action_name &&
+					now->get_child_count(true) == 0 && storage_rows(now, Vector<ObjectID>(), restored) && restored == blank_storage;
 		}
 		seal();
 		Dictionary r = fail("postcondition_failed");
@@ -498,6 +646,7 @@ Dictionary MathdotOwnedScene::apply(const String &supplied, const Array &entries
 		r["rolled_back"] = rolled_back;
 		return r;
 	}
+	applied_storage = after_storage;
 	history_version = ur->get_version();
 	busy = false;
 	phase = APPLIED;
@@ -517,9 +666,12 @@ Dictionary MathdotOwnedScene::undo(const String &supplied) {
 	if (!ur || ur->get_current_action_name() != action_name || mgr->get_or_create_history(history).undo_stack.is_empty() || mgr->get_or_create_history(history).undo_stack.back()->get().action_name != action_name) return fail("not_own_top_action");
 	busy = true;
 	const bool undone = mgr->undo_history(history);
-	Node *now = EditorInterface::get_singleton()->get_edited_scene_root();
+	Node *now = nullptr;
 	ur = mgr->has_history(history) ? mgr->get_history_undo_redo(history) : nullptr;
-	if (!undone || !now || now->get_instance_id() != root_id || now->get_child_count(true) != 0 || !ur) { seal(); return fail("undo_failed"); }
+	Array restored;
+	if (!undone || !context_matches(now, disk_sha) || !ur || ur->get_version() != initial_history_version ||
+			mgr->get_or_create_history(history).redo_stack.is_empty() || mgr->get_or_create_history(history).redo_stack.back()->get().action_name != action_name ||
+			now->get_child_count(true) != 0 || !storage_rows(now, Vector<ObjectID>(), restored) || restored != blank_storage) { seal(); return fail("undo_failed"); }
 	history_version = ur->get_version();
 	busy = false;
 	phase = UNDONE;
@@ -550,9 +702,16 @@ Dictionary MathdotOwnedScene::save(const String &supplied) {
 	Ref<PackedScene> actual;
 	actual.instantiate();
 	Array expected_rows, actual_rows;
-	if (shadow_error != OK || !packed_rows(expected, expected_rows) || actual->pack(root) != OK || !packed_rows(actual, actual_rows) || expected_rows != actual_rows || owned_disk_sha() != disk_sha) {
+	if (shadow_error != OK || !packed_rows(expected, expected_rows) || actual->pack(root) != OK || !packed_rows(actual, actual_rows) || expected_rows != actual_rows) {
 		seal();
 		return fail("save_projection_refused");
+	}
+	Node *now = nullptr;
+	Array before_write;
+	UndoRedo *save_history = EditorUndoRedoManager::get_singleton()->get_history_undo_redo(history);
+	if (!context_matches(now, disk_sha) || !save_history || save_history->get_version() != history_version || !match_tree(now, descriptors, node_ids) || !storage_rows(now, node_ids, before_write) || before_write != applied_storage) {
+		seal();
+		return fail("save_context_changed");
 	}
 	// Terminal owned synthetic scene save: actual error code; no save-all,
 	// no arbitrary filename, no thumbnail or editor plugin save callbacks.
@@ -562,7 +721,8 @@ Dictionary MathdotOwnedScene::save(const String &supplied) {
 	Error load_error = OK;
 	Ref<PackedScene> readback = ResourceLoader::load(SCENE_PATH, "PackedScene", ResourceLoader::CACHE_MODE_IGNORE_DEEP, &load_error);
 	Array rows;
-	if (load_error != OK || written.is_empty() || !packed_rows(readback, rows) || rows != expected_rows || owned_disk_sha() != written) {
+	Array after_write;
+	if (load_error != OK || written.is_empty() || !packed_rows(readback, rows) || rows != expected_rows || !context_matches(now, written) || !match_tree(now, descriptors, node_ids) || !storage_rows(now, node_ids, after_write) || after_write != applied_storage) {
 		seal();
 		Dictionary r = fail("disk_readback_failed");
 		r["disk_write_attempted"] = true;
