@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotCubicArcLength" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>Bounds the arc length of one cubic Bézier in local coordinates.</brief_description>
+	<description>
+		Opt-in offline helper; does not modify [Curve3D] or its baked cache. The enclosure targets the exact represented finite binary64 input coordinates under supported IEEE arithmetic. It cannot reconstruct geometry lost before conversion to local coordinates. The explicit local_coordinates flag is caller attestation, not proof of original precision.
+	</description>
+	<methods>
+		<method name="query" qualifiers="const">
+			<return type="Dictionary" />
+			<param index="0" name="points" type="PackedFloat64Array" />
+			<param index="1" name="local_coordinates" type="bool" />
+			<param index="2" name="abs_tolerance" type="float" />
+			<param index="3" name="relative_tolerance" type="float" default="0.0" />
+			<param index="4" name="max_depth" type="int" default="20" />
+			<param index="5" name="max_nodes" type="int" default="20001" />
+			<param index="6" name="projected" type="bool" default="true" />
+			<description>
+				Provide exactly twelve numbers for the four control points P0, P1, P2, P3, each XYZ. The tolerances are finite, nonnegative, in the supplied coordinate units (relative is dimensionless, at most 1). Limits: depth 0 through 24 and nodes 1 through 1000000. If [param local_coordinates] is false, the input is refused.
+
+				Returns [code]ok[/code] and [code]status[/code]. A successful result contains [code]lower[/code], [code]upper[/code], [code]midpoint[/code], [code]radius[/code] such that the midpoint error is enclosed by radius, which does not exceed absolute tolerance plus relative tolerance times true length. [code]REFUSED_TOLERANCE[/code] may return a wider interval but must not be used as a tolerance-qualified result. [code]INVALID_INPUT[/code] and [code]UNSUPPORTED_ARITHMETIC[/code] return no interval. Additional diagnostic fields are node count, maximum depth, projection counts, point/line fast paths, and whether a local cap was reached. A capped leaf does not necessarily preclude global tolerance success. Projected=false uses only the ordinary control-polygon/chord bounds. Unsupported arithmetic includes fast-math, non-nearest rounding, non-gradual underflow, and operations whose finite enclosure cannot be established. No promise of a speed improvement or of baked PathFollow semantics.
+			</description>
+		</method>
+	</methods>
+</class>
