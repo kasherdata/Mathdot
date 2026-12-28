@@ -1,0 +1,278 @@
+{
+  "meshes": {
+    "sphere": {
+      "qem": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 0.11893977929881556,
+        "rms": 0.06820517503070347,
+        "max": 0.19011839861681898,
+        "ms": 358,
+        "tested": 5832,
+        "constraint": 0,
+        "selected": 0,
+        "guardRejected": 0
+      },
+      "volume": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 9.305828417886288e-16,
+        "rms": 0.053146722876459815,
+        "max": 0.19331340603633593,
+        "ms": 386,
+        "tested": 5832,
+        "constraint": 5823,
+        "selected": 48,
+        "guardRejected": 3
+      },
+      "hybrid": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 0.03977996364750843,
+        "rms": 0.058713865175107675,
+        "max": 0.15637079887976055,
+        "ms": 452,
+        "tested": 5832,
+        "constraint": 5815,
+        "selected": 45,
+        "guardRejected": 24
+      }
+    },
+    "ellipsoid": {
+      "qem": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 0.10769021740879309,
+        "rms": 0.04873466900515963,
+        "max": 0.10590357474068701,
+        "ms": 346,
+        "tested": 5832,
+        "constraint": 0,
+        "selected": 0,
+        "guardRejected": 0
+      },
+      "volume": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 4.3162469470715683e-16,
+        "rms": 0.04352977637755914,
+        "max": 0.14569295196827559,
+        "ms": 402,
+        "tested": 5832,
+        "constraint": 5832,
+        "selected": 48,
+        "guardRejected": 31
+      },
+      "hybrid": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 0.08878906029585465,
+        "rms": 0.05265740903629812,
+        "max": 0.12484758938627039,
+        "ms": 361,
+        "tested": 5832,
+        "constraint": 5802,
+        "selected": 39,
+        "guardRejected": 57
+      }
+    },
+    "torus": {
+      "qem": {
+        "faces": 48,
+        "chi": 0,
+        "manifold": true,
+        "vol": 0.23020877953028682,
+        "rms": 0.05913286598677911,
+        "max": 0.16738410691787398,
+        "ms": 619,
+        "tested": 13068,
+        "constraint": 0,
+        "selected": 0,
+        "guardRejected": 0
+      },
+      "volume": {
+        "faces": 48,
+        "chi": 0,
+        "manifold": true,
+        "vol": 4.3777846331626225e-16,
+        "rms": 0.05043657011861336,
+        "max": 0.16222204438618423,
+        "ms": 910,
+        "tested": 13068,
+        "constraint": 12839,
+        "selected": 72,
+        "guardRejected": 404
+      },
+      "hybrid": {
+        "faces": 48,
+        "chi": 0,
+        "manifold": true,
+        "vol": 0.0711057696130706,
+        "rms": 0.053720600226415546,
+        "max": 0.1719266539929702,
+        "ms": 889,
+        "tested": 13068,
+        "constraint": 12884,
+        "selected": 66,
+        "guardRejected": 437
+      }
+    },
+    "bumpy": {
+      "qem": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 0.08514269131779609,
+        "rms": 0.06128687771604299,
+        "max": 0.1500137382965432,
+        "ms": 296,
+        "tested": 5832,
+        "constraint": 0,
+        "selected": 0,
+        "guardRejected": 0
+      },
+      "volume": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 1.167504238319252e-16,
+        "rms": 0.049771560749203476,
+        "max": 0.16298066289865895,
+        "ms": 380,
+        "tested": 5832,
+        "constraint": 5590,
+        "selected": 48,
+        "guardRejected": 323
+      },
+      "hybrid": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 0.02456096676654697,
+        "rms": 0.054136303716667236,
+        "max": 0.21598473034688262,
+        "ms": 419,
+        "tested": 5832,
+        "constraint": 5586,
+        "selected": 46,
+        "guardRejected": 323
+      }
+    },
+    "box": {
+      "qem": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 0.0431974888108506,
+        "rms": 0.0358891912326219,
+        "max": 0.09937400912979755,
+        "ms": 270,
+        "tested": 5832,
+        "constraint": 0,
+        "selected": 0,
+        "guardRejected": 0
+      },
+      "volume": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 7.05231270809951e-16,
+        "rms": 0.03480849548841357,
+        "max": 0.13408785749229632,
+        "ms": 336,
+        "tested": 5832,
+        "constraint": 5813,
+        "selected": 48,
+        "guardRejected": 462
+      },
+      "hybrid": {
+        "faces": 32,
+        "chi": 2,
+        "manifold": true,
+        "vol": 7.05231270809951e-16,
+        "rms": 0.03480849548841357,
+        "max": 0.13408785749229632,
+        "ms": 367,
+        "tested": 5832,
+        "constraint": 5813,
+        "selected": 48,
+        "guardRejected": 462
+      }
+    },
+    "thin": {
+      "qem": {
+        "faces": 48,
+        "chi": 0,
+        "manifold": true,
+        "vol": 0.45828610419843085,
+        "rms": 0.040237579237035144,
+        "max": 0.10398772367012002,
+        "ms": 590,
+        "tested": 13068,
+        "constraint": 0,
+        "selected": 0,
+        "guardRejected": 0
+      },
+      "volume": {
+        "faces": 48,
+        "chi": 0,
+        "manifold": true,
+        "vol": 1.140048081552767e-16,
+        "rms": 0.03310047115357267,
+        "max": 0.13330248367213485,
+        "ms": 1036,
+        "tested": 13068,
+        "constraint": 11175,
+        "selected": 72,
+        "guardRejected": 622
+      },
+      "hybrid": {
+        "faces": 48,
+        "chi": 0,
+        "manifold": true,
+        "vol": 0.3669278693248656,
+        "rms": 0.03695521235286713,
+        "max": 0.0973966721191563,
+        "ms": 712,
+        "tested": 13068,
+        "constraint": 10774,
+        "selected": 49,
+        "guardRejected": 536
+      }
+    }
+  },
+  "crease": {
+    "n": 192,
+    "locks": 44,
+    "qem": {
+      "f": 96,
+      "retained": true,
+      "manifold": true,
+      "chi": 2,
+      "vol": 2.442490654175338e-15,
+      "selected": 0
+    },
+    "volume": {
+      "f": 96,
+      "retained": true,
+      "manifold": true,
+      "chi": 2,
+      "vol": 1.9984014443252766e-15,
+      "selected": 48
+    },
+    "hybrid": {
+      "f": 96,
+      "retained": true,
+      "manifold": true,
+      "chi": 2,
+      "vol": 2.442490654175338e-15,
+      "selected": 39
+    }
+  }
+}

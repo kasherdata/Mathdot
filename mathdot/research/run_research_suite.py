@@ -1,0 +1,142 @@
+"""Run fixed Mathdot CPU/headless research checks. No GPU or real game access."""
+from __future__ import annotations
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parent
+MATH = ("frontier-layered-optics", "frontier-integral-textures", "frontier-sg-cap",
+        "frontier-volume-lod", "frontier-shutter-coverage", "frontier-swept-skinning")
+
+def check_math(name, data):
+    if name == "frontier-layered-optics":
+        a = data["aggregate"]
+        return (a["n"] == 28000 and a["tn"] == 27300
+                and not any(a["violations"]) and a["rmse"][7] < .55*a["rmse"][1]
+                and a["temporal"][7] < .55*a["temporal"][1])
+    if name == "frontier-integral-textures":
+        selected = [r for r in data["hybrid"] if r["route"] == 1]
+        initial = data["initial"]
+        return (len(initial) == 8 and len(data["hybrid"]) == 24
+                and len(selected) > 0 and all(r["held"]["mse"][1] <= r["held"]["mse"][0] for r in selected)
+                and initial["6"]["rank5"][0] > initial["6"]["bc4_64"][0]
+                and initial["7"]["rank5"][0] > initial["7"]["bc4_64"][0])
+    if name == "frontier-sg-cap":
+        s = data["out"]["Canon24"]
+        return (data["n"] == 23584 and data["maxRef"] < 1e-10
+                and s["bad1e5"] == 0 and s["evals"] < data["out"]["Arc24"]["evals"]
+                and sum(x["bad1e5"] for x in data["precision"][2:]) > 0)
+    if name == "frontier-volume-lod":
+        x = data["meshes"]
+        return len(x)==6 and all(m["volume"]["manifold"] and m["volume"]["vol"]<1e-10 for m in x.values()) and data["crease"]["volume"]["retained"] and data["crease"]["volume"]["f"]>48
+    if name == "frontier-shutter-coverage":
+        x = data["normal"]
+        return sum(y["n"] for y in x)==9600 and all(y["rmse"][3]<y["rmse"][0] for y in x) and sum(y["fallback"] for y in data["stress_guard"])>0 and data["stress_raw"][2]["rmse"][3]>data["stress_raw"][2]["rmse"][0]
+    if name == "frontier-swept-skinning":
+        x=data["stats"]
+        return sum(y["n"] for y in x.values())==67392 and data["precision"]<1e-8 and x["bend"]["rmse"][6]<.001 and x["combined"]["rmse"][6]<.001 and x["linear_authored"]["rmse"][6]==0
+    return False
+
+def resolve_program(name):
+    p = shutil.which(name)
+    if p is None:
+        p = str(Path(name).expanduser().resolve())
+    if not Path(p).is_file():
+        raise ValueError("Missing required executable: " + name)
+    return str(Path(p).resolve())
+
+def run(args, cwd, env, output, validator, timeout):
+    start = time.monotonic()
+    status, rc = "failed", None
+    try:
+        proc = subprocess.run(args, cwd=cwd, env=env, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True, errors="replace", timeout=timeout)
+        rc = proc.returncode
+        output.write_text(proc.stdout, encoding="utf-8")
+        output.with_suffix(output.suffix + ".stderr").write_text(proc.stderr, encoding="utf-8")
+        if rc == 0 and validator(proc.stdout, proc.stderr):
+            status = "passed"
+    except subprocess.TimeoutExpired:
+        status = "timeout"
+    except (ValueError, KeyError, TypeError, IndexError, OSError) as e:
+        output.with_suffix(output.suffix + ".error").write_text(type(e).__name__, encoding="utf-8")
+    return {"status": status, "returncode": rc, "elapsed_s": round(time.monotonic()-start, 3)}
+
+def isolated_env(base):
+    env = dict(os.environ)
+    for key, dirname in (("XDG_DATA_HOME", "data"), ("XDG_CONFIG_HOME", "config"),
+                         ("XDG_CACHE_HOME", "cache"), ("APPDATA", "appdata"),
+                         ("LOCALAPPDATA", "localappdata")):
+        p = base / dirname
+        p.mkdir(parents=True)
+        env[key] = str(p)
+    return env
+
+def no_engine_errors(stdout, stderr):
+    return not any(line.lstrip().startswith(("ERROR:", "SCRIPT ERROR:", "SHADER ERROR:"))
+                   for line in (stdout+"\n"+stderr).splitlines())
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--engine", required=True, help="Trusted locally installed Godot/Mathdot executable")
+    p.add_argument("--node", default="node", help="Trusted local Node.js executable")
+    p.add_argument("--output", type=Path, required=True, help="New output directory (never overwritten)")
+    p.add_argument("--headless-editor", action="store_true", help="Also run stable Mathdot headless editor regressions (stock engine may fail)")
+    p.add_argument("--timeout", type=int, choices=range(30,601), default=180, metavar="30..600")
+    a = p.parse_args()
+    engine, node = resolve_program(a.engine), resolve_program(a.node)
+    output = a.output.expanduser().resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    results = {}
+    def save(name, value):
+        results[name] = value
+        print(name + ": " + value["status"], flush=True)
+        (output/"summary.json").write_text(json.dumps(results, indent=2)+"\n", encoding="utf-8")
+    with tempfile.TemporaryDirectory(prefix="mathdot-research-suite-") as t:
+        base = Path(t)
+        for name in MATH:
+            source = ROOT/name/"benchmark.js"
+            save(name, run([node, str(source)], source.parent, os.environ, output/(name+".json"),
+                           lambda o,e,n=name: not e.strip() and check_math(n,json.loads(o)), a.timeout))
+        # Existing standalone GPU-lab startup checks are intentionally headless parse/logic tests.
+        save("pc-labs",run([sys.executable,str(ROOT/"run_pc_tests.py"),"--engine",engine,
+                            "--output",str(output/"pc-labs-results"),"--timeout",str(a.timeout)],
+                           ROOT,os.environ,output/"pc-labs.log",lambda o,e: True,a.timeout*8))
+        rig = base/"rig"
+        shutil.copytree(ROOT/"agent-rig-validation", rig, ignore=shutil.ignore_patterns(".godot","*.uid","*.log"))
+        rig_env = isolated_env(base/"rig-profile")
+        def validate_rig(o,e):
+            lines = [json.loads(l) for l in o.splitlines() if l.startswith('{"fixture":')]
+            return len(lines)==8 and all(x["match"] for x in lines) and "VALIDATION_FAILURES=0" in o and no_engine_errors(o,e)
+        save("rig-validation",run([engine,"--headless","--path",str(rig),"--script","validate.gd"],
+                                  rig,rig_env,output/"rig-validation.log",validate_rig,a.timeout))
+        diagnostics = base/"diagnostics"
+        shutil.copytree(ROOT/"native-game-diagnostics",diagnostics,ignore=shutil.ignore_patterns(".godot","*.uid",".runtime","*-results.json"))
+        def validate_diagnostics(o,e):
+            d=json.loads(o)
+            return d["cases"]==8 and d["comparison_selftests"]==5 and d["median_paired_ratio"]>=3
+        save("game-diagnostics",run([sys.executable,str(diagnostics/"run_tests.py"),"--godot",engine],
+                                    diagnostics,os.environ,output/"game-diagnostics.json",validate_diagnostics,a.timeout))
+        asset = ROOT/"native-import-asset-proof"
+        def validate_asset(o,e):
+            d=json.loads(o)
+            return ("PREFLIGHT_CASES 8" in d["preflight"] and
+                    "NATIVE_GLTF_CASES=17 FAILURES=0" in d["direct"] and
+                    "NATIVE_GLTF_CASES=17 FAILURES=0" in d["imported"] and
+                    d["fixture_sha256"]=="0ef369b6d7dbbb88f4c71f0f029952b28262c026bbd94d6fb59e6804cb1e8bfd")
+        save("asset-import",run([sys.executable,str(asset/"run.py"),engine],
+                               asset,os.environ,output/"asset-import.json",validate_asset,a.timeout*3))
+        if a.headless_editor:
+            save("headless-editor",run([sys.executable,str(ROOT/"headless-editor-tests/run.py"),"--engine",engine],
+                                      ROOT,os.environ,output/"headless-editor.log",
+                                      lambda o,e: o.count("PASS (exit 0)")==2,a.timeout*2))
+    return 0 if all(r["status"]=="passed" for r in results.values()) else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())

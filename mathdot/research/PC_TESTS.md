@@ -42,3 +42,7 @@ Run `python mathdot/research/headless-editor-tests/run.py --engine /path/to/Math
 - `godot --headless --path mathdot/research/agent-rig-validation --script validate.gd` — eight fixed rig-readiness fixtures. Fresh profile recommended.
 - `python mathdot/research/native-game-diagnostics/run_tests.py --godot /path/to/Mathdot` — eight fixed launch cases, five comparisons. No real GPU in cloud.
 - [Native structural scene edit](https://github.com/kasherdata/Mathdot/tree/review/native-structural-scene-edit) requires matching experimental review engine; 31 native checks twice. This experimental class is not in default.
+
+## One-command research regression suite
+
+`python mathdot/research/run_research_suite.py --engine /path/to/godot --output /new/results/directory` runs six fixed CPU mathematical experiments, eight existing standalone PC startup/logic checks, rig readiness, game diagnostics and synthetic native asset import. Node.js required. Add `--headless-editor` with current Mathdot to include the two stable headless editor regressions. Outputs are saved to a new directory; no real game, no network, no editor UI. Actual stock Godot 4.8 run: all ten groups passed (not GPU tests). The optional headless-editor group expects Mathdot's stable fixes; stock Godot may fail. New CPU experiments are documented in the respective `frontier-volume-lod`, `frontier-shutter-coverage`, `frontier-swept-skinning` folders. [Capability schema review](https://github.com/kasherdata/Mathdot/tree/review/native-capability-schema) validates proposals only, no mutation dispatch.
