@@ -1,0 +1,59 @@
+{
+  "domain_m": 256,
+  "tolerance_C": 0.05,
+  "seed": "0x93428e21",
+  "cases": {
+    "smooth": {
+      "fields": 120,
+      "queries": 12000,
+      "selected": 110,
+      "refused": 10,
+      "full_modes": 384000,
+      "used_modes": 90000,
+      "max_error": 0.0400401810721398,
+      "max_bound_violation": 0,
+      "fixed4_fail": 1174,
+      "range_fail": 0,
+      "precompute_terms": 3840
+    },
+    "dense": {
+      "fields": 120,
+      "queries": 12000,
+      "selected": 60,
+      "refused": 60,
+      "full_modes": 384000,
+      "used_modes": 234400,
+      "max_error": 0.04093295551024312,
+      "max_bound_violation": 0,
+      "fixed4_fail": 5754,
+      "range_fail": 0,
+      "precompute_terms": 3840
+    },
+    "slow-diffusion": {
+      "fields": 120,
+      "queries": 12000,
+      "selected": 0,
+      "refused": 120,
+      "full_modes": 384000,
+      "used_modes": 384000,
+      "max_error": 0,
+      "max_bound_violation": 0,
+      "fixed4_fail": 11262,
+      "range_fail": 0,
+      "precompute_terms": 3840
+    },
+    "invalid-flow": {
+      "fields": 120,
+      "queries": 12000,
+      "selected": 0,
+      "refused": 120,
+      "full_modes": 384000,
+      "used_modes": 384000,
+      "max_error": 0,
+      "max_bound_violation": 0,
+      "fixed4_fail": 4681,
+      "range_fail": 0,
+      "precompute_terms": 3840
+    }
+  }
+}
