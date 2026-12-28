@@ -1,0 +1,139 @@
+{
+  "results": {
+    "mixed": {
+      "rigs": 12,
+      "wins": 9,
+      "loss": 3,
+      "ties": 0,
+      "metrics": {
+        "uniform": {
+          "solved": 240,
+          "rank_refused": 0,
+          "low_information_estimate": 129,
+          "weight_rms": 0.021753187373056187,
+          "heldout_rms": 0.00014090075732655583,
+          "heldout_worst": 0.0005483720156052078
+        },
+        "selected": {
+          "solved": 240,
+          "rank_refused": 0,
+          "low_information_estimate": 67,
+          "weight_rms": 0.021553599075584177,
+          "heldout_rms": 0.0001197578067203827,
+          "heldout_worst": 0.0004345486645770308
+        },
+        "full": {
+          "solved": 240,
+          "rank_refused": 0,
+          "low_information_estimate": 133,
+          "weight_rms": 0.011337215068940958,
+          "heldout_rms": 0.00006384301675859934,
+          "heldout_worst": 0.00029102230352017584
+        }
+      }
+    },
+    "correlated": {
+      "rigs": 12,
+      "wins": 12,
+      "loss": 0,
+      "ties": 0,
+      "metrics": {
+        "uniform": {
+          "solved": 240,
+          "rank_refused": 0,
+          "low_information_estimate": 240,
+          "weight_rms": 0.37742897208585874,
+          "heldout_rms": 0.0033269489379161208,
+          "heldout_worst": 0.011682761637672548
+        },
+        "selected": {
+          "solved": 240,
+          "rank_refused": 0,
+          "low_information_estimate": 76,
+          "weight_rms": 0.018862066224524025,
+          "heldout_rms": 0.00010503997922718534,
+          "heldout_worst": 0.00035951595598499275
+        },
+        "full": {
+          "solved": 240,
+          "rank_refused": 0,
+          "low_information_estimate": 240,
+          "weight_rms": 0.019206613039384184,
+          "heldout_rms": 0.00010500846236938146,
+          "heldout_worst": 0.0003539492060864293
+        }
+      }
+    },
+    "weak": {
+      "rigs": 12,
+      "wins": 10,
+      "loss": 2,
+      "ties": 0,
+      "metrics": {
+        "uniform": {
+          "solved": 240,
+          "rank_refused": 0,
+          "low_information_estimate": 240,
+          "weight_rms": 0.6438606044096267,
+          "heldout_rms": 0.00010477022036838282,
+          "heldout_worst": 0.00038813130298200396
+        },
+        "selected": {
+          "solved": 240,
+          "rank_refused": 0,
+          "low_information_estimate": 240,
+          "weight_rms": 0.6238303281345783,
+          "heldout_rms": 0.00009192026109923133,
+          "heldout_worst": 0.0003357768633132618
+        },
+        "full": {
+          "solved": 240,
+          "rank_refused": 0,
+          "low_information_estimate": 240,
+          "weight_rms": 0.4668143071538609,
+          "heldout_rms": 0.00005474304606140093,
+          "heldout_worst": 0.00023850420641121698
+        }
+      }
+    },
+    "duplicate": {
+      "rigs": 12,
+      "wins": 0,
+      "loss": 0,
+      "ties": 0,
+      "metrics": {
+        "uniform": {
+          "solved": 0,
+          "rank_refused": 240,
+          "low_information_estimate": 240,
+          "weight_rms": null,
+          "heldout_rms": null,
+          "heldout_worst": null
+        },
+        "selected": {
+          "solved": 0,
+          "rank_refused": 240,
+          "low_information_estimate": 240,
+          "weight_rms": null,
+          "heldout_rms": null,
+          "heldout_worst": null
+        },
+        "full": {
+          "solved": 0,
+          "rank_refused": 240,
+          "low_information_estimate": 240,
+          "weight_rms": null,
+          "heldout_rms": null,
+          "heldout_worst": null
+        }
+      }
+    }
+  },
+  "negative_controls": {
+    "malformed_input_rejections": 6,
+    "selection_independent_of_reference_and_heldout": true,
+    "fit_independent_of_reference_and_heldout": true,
+    "duplicate_rank_refused": 240,
+    "missing_reference_weight_metrics_omitted": true
+  }
+}
