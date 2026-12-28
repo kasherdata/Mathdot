@@ -53,7 +53,7 @@ void JacobianIK3D::_solve_iteration(double p_delta, Skeleton3D *p_skeleton, Iter
 	int chain_size = (int)p_setting->chain.size();
 
 	// Keep the original path for ordinary/larger chains and unsupported settings.
-	// An opt-in sub-unit rigid chain uses the same epsilon policy as a unit chain.
+	// An opt-in tiny rigid chain uses the same epsilon policy as a unit chain.
 	real_t normalization_scale = 1.0;
 	if (normalize_small_chains && chain_size >= 2 && chain_size == joint_size && !p_setting->extend_end_bone && p_destination.is_finite()) {
 		double total_length = 0.0;
@@ -90,7 +90,7 @@ void JacobianIK3D::_solve_iteration(double p_delta, Skeleton3D *p_skeleton, Iter
 		// This is a conservative eligibility heuristic, not a proof at epsilon ties.
 		const double coordinate_roundoff_budget = 8.0 * std::numeric_limits<real_t>::epsilon() * (max_coordinate + 2.0 * total_length);
 		// Very distant or numerically unsupported targets retain the original behavior.
-		if (supported && Math::is_finite(total_length) && total_length > 0.0 && total_length < 1.0 &&
+		if (supported && Math::is_finite(total_length) && total_length > 0.0 && total_length <= 0.125 &&
 				coordinate_roundoff_budget <= CMP_EPSILON * total_length &&
 				p_destination.distance_to(p_setting->chain[0]) <= 10000.0 * total_length) {
 			normalization_scale = total_length;

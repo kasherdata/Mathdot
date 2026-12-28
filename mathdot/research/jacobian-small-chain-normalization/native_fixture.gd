@@ -93,17 +93,17 @@ func _run():
 		push_error("Default must be false")
 	check_default.free()
 	var unit: Dictionary = await _sample(1.0, false, false, false)
-	for length in [0.0001, 0.0005, 0.001, 0.005, 0.01, 0.1, 1.0, 10.0, 100.0]:
+	for length in [0.0001, 0.0005, 0.001, 0.005, 0.01, 0.1, 0.125, 0.2, 0.5, 0.9, 1.0, 10.0, 100.0]:
 		var raw: Dictionary = await _sample(length, false, false, false)
 		var opt: Dictionary = await _sample(length, true, false, false)
 		print("L=", length, " raw=", raw.get("residual"), " opt=", opt.get("residual"))
-		if length < 1.0:
+		if length <= 0.125:
 			_same(unit, opt, "unit-relative small chain", 0.0002)
 			if not raw.is_empty() and not opt.is_empty() and opt.residual >= raw.residual:
 				failures += 1
 				push_error("Small chain failed to improve")
 		else:
-			_same(raw, opt, "unit or larger no-op", 0.0)
+			_same(raw, opt, "moderate or larger no-op", 0.0)
 	var a: Dictionary = await _sample(0.01, false, true, false)
 	var b: Dictionary = await _sample(0.01, true, true, false)
 	_same(a, b, "axis constraint fallback", 0.0)

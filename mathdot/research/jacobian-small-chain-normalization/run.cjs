@@ -14,7 +14,7 @@ function source(P,T,lim){P=clone(P);for(let i=0;i<P.length-1;i++){
 
 
 function scoped(P,T,lim,L,eligible=true){
- if(!eligible||!(L>0&&L<1))return source(P,T,lim);
+ if(!eligible||!(L>0&&L<=.125))return source(P,T,lim);
  P=clone(P);
  for(let i=0;i<P.length-1;i++){
  let len=norm(sub(P[i+1],P[i]));
@@ -29,21 +29,21 @@ function runScoped(P,T,L,lim=.2,iters=30,enable=true,eligible=true){let Q=clone(
 const result=(()=>{const stats=(()=>{
 let rng=913178;function rand(){rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296}function rv(){return unit([rand()-.5,rand()-.5,rand()-.5])}
 let maxResidualDiff=0,maxJointDiff=0,drift=0,largeWorse=0,smallBetter=0,smallWorse=0,total=0,selected=[],largeBitExact=0,ineligibleBitExact=0;
-let scales=[.0001,.001,.01,.1,1,10,100,1000];
+let scales=[.0001,.001,.01,.1,.125,.2,.5,.9,1,10,100,1000];
 for(let i=0;i<500;i++){
  let n=2+i%7,P=[[0,0,0]],len=Array.from({length:n},()=>.15+rand()),L=len.reduce((s,v)=>s+v,0);
  for(let a of len)P.push(add(P.at(-1),mul(i%5===0?[1,0,0]:rv(),a/L)));
  let T=i%5===0?[.7,.2,0]:i%5===1?mul(rv(),1.2):mul(rv(),.1+.8*rand());
  let unitBase=runScoped(P,T,1,.2,30,false);
  for(let s of scales){let Q=P.map(v=>mul(v,s)),U=mul(T,s),r=runScoped(Q,U,s),old=runScoped(Q,U,s,.2,30,false);total++;
- if(s<=1)maxResidualDiff=Math.max(maxResidualDiff,Math.abs(r.e-unitBase.e));
-if(s>=1&&JSON.stringify(r)===JSON.stringify(old))largeBitExact++;
- if(s<=1)for(let j=0;j<Q.length;j++)maxJointDiff=Math.max(maxJointDiff,norm(sub(mul(r.P[j],1/s),unitBase.P[j])));
+ if(s<=.125)maxResidualDiff=Math.max(maxResidualDiff,Math.abs(r.e-unitBase.e));
+if(s>.125&&JSON.stringify(r)===JSON.stringify(old))largeBitExact++;
+ if(s<=.125)for(let j=0;j<Q.length;j++)maxJointDiff=Math.max(maxJointDiff,norm(sub(mul(r.P[j],1/s),unitBase.P[j])));
  for(let j=0;j<n;j++)drift=Math.max(drift,Math.abs(norm(sub(r.P[j+1],r.P[j]))-len[j]*s/L)/(len[j]*s/L));
- if(s>1&&r.e>old.e+1e-9)largeWorse++;if(s<1&&r.e<old.e-1e-9)smallBetter++;if(s<1&&r.e>old.e+1e-9)smallWorse++;
+ if(s>.125&&r.e>old.e+1e-9)largeWorse++;if(s<=.125&&r.e<old.e-1e-9)smallBetter++;if(s<=.125&&r.e>old.e+1e-9)smallWorse++;
  if(JSON.stringify(runScoped(Q,U,s,.2,30,true,false))===JSON.stringify(old))ineligibleBitExact++;
  if(i===0)selected.push({s,old:old.e,normalized:r.e,unitBase:unitBase.e});
  }
 }
 return{total,maxResidualDiff,maxJointDiff,drift,largeWorse,smallBetter,smallWorse,largeBitExact,ineligibleBitExact,selected};
-})();if(stats.largeBitExact!==2000||stats.ineligibleBitExact!==4000||stats.smallWorse!==0||stats.maxJointDiff>1e-10)throw Error("regression");return stats;})();console.log(JSON.stringify(result,null,2));
+})();if(stats.largeBitExact!==3500||stats.ineligibleBitExact!==6000||stats.smallWorse!==0||stats.maxJointDiff>1e-10)throw Error("regression");return stats;})();console.log(JSON.stringify(result,null,2));

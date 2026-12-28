@@ -12,8 +12,8 @@
 	</tutorials>
 	<members>
 		<member name="normalize_small_chains" type="bool" setter="set_normalize_small_chains" getter="is_normalizing_small_chains" default="false">
-			If [code]true[/code], an eligible chain shorter than one skeleton-space unit uses normalized coordinates when calculating the rotation step. This reduces scale-dependent numerical dead zones when calculating and applying coordinate updates, without changing the angular delta limit or the minimum target distance.
-			This option applies only to rigid chains with no joint rotation-axis restrictions, no joint limitations, no extended end bone, non-degenerate finite links, and coordinates with adequate floating-point precision. Ineligible chains and chains of at least one unit retain the original behavior. This does not resolve a perfectly collinear stationary pose. Changing this option does not reset the previous pose; see [member IterateIK3D.deterministic].
+			If [code]true[/code], an eligible chain no longer than one eighth (0.125) of a skeleton-space unit uses normalized coordinates when calculating the rotation step. This reduces scale-dependent numerical dead zones when calculating and applying coordinate updates, without changing the angular delta limit or the minimum target distance.
+			This option applies only to rigid chains with no joint rotation-axis restrictions, no joint limitations, no extended end bone, non-degenerate finite links, and coordinates with adequate floating-point precision. Ineligible chains and chains longer than 0.125 units retain the original behavior. This does not resolve a perfectly collinear stationary pose. Changing this option does not reset the previous pose; see [member IterateIK3D.deterministic].
 		</member>
 	</members>
 </class>
