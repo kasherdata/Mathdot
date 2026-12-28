@@ -1,0 +1,14 @@
+config_version=5
+[application]
+config/name="Mathdot SDFGI Probe MODE"
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+[rendering]
+renderer/rendering_method="forward_plus"
+rendering_device/driver.windows="vulkan"
+global_illumination/sdfgi/mathdot_correct_directions=VALUE
+global_illumination/sdfgi/probe_ray_count=1
+global_illumination/sdfgi/frames_to_converge=5
+
+global_illumination/sdfgi/mathdot_linear_bg_color=LINEAR
