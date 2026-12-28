@@ -1,0 +1,193 @@
+{
+  "families": {
+    "single": {
+      "naive": {
+        "queries": 600,
+        "relativeRMS": 4.669794210155078e-15,
+        "maxAbsolute": 4.263256414560601e-14,
+        "relativeTemporalRMS": 3.0533716617514546e-14
+      },
+      "isotropic": {
+        "queries": 600,
+        "relativeRMS": 2.015587884814733e-15,
+        "maxAbsolute": 1.5987211554602254e-14,
+        "relativeTemporalRMS": 3.197981237721291e-14
+      },
+      "lean": {
+        "queries": 600,
+        "relativeRMS": 2.015587884814733e-15,
+        "maxAbsolute": 1.5987211554602254e-14,
+        "relativeTemporalRMS": 3.197981237721291e-14
+      },
+      "two_groups": {
+        "queries": 600,
+        "relativeRMS": 2.015587884814733e-15,
+        "maxAbsolute": 1.5987211554602254e-14,
+        "relativeTemporalRMS": 3.197981237721291e-14
+      }
+    },
+    "anisotropic": {
+      "naive": {
+        "queries": 600,
+        "relativeRMS": 2.355104944010127,
+        "maxAbsolute": 7.00369863258757,
+        "relativeTemporalRMS": 1.0215350995214456
+      },
+      "isotropic": {
+        "queries": 600,
+        "relativeRMS": 0.5721860293548605,
+        "maxAbsolute": 1.427067825117291,
+        "relativeTemporalRMS": 0.8812905111447497
+      },
+      "lean": {
+        "queries": 600,
+        "relativeRMS": 0.1108591889709019,
+        "maxAbsolute": 0.27250739521065864,
+        "relativeTemporalRMS": 0.30613709626222
+      },
+      "two_groups": {
+        "queries": 600,
+        "relativeRMS": 0.11218062206489705,
+        "maxAbsolute": 0.2592512601640095,
+        "relativeTemporalRMS": 0.3135571214765283
+      }
+    },
+    "roughness-only": {
+      "naive": {
+        "queries": 600,
+        "relativeRMS": 0.672359250529829,
+        "maxAbsolute": 1.7916453872245426,
+        "relativeTemporalRMS": 1.7383225760512018
+      },
+      "isotropic": {
+        "queries": 600,
+        "relativeRMS": 0.6893122298061503,
+        "maxAbsolute": 3.0022199849293036,
+        "relativeTemporalRMS": 1.3022080896979018
+      },
+      "lean": {
+        "queries": 600,
+        "relativeRMS": 0.6893122298061503,
+        "maxAbsolute": 3.0022199849293036,
+        "relativeTemporalRMS": 1.3022080896979018
+      },
+      "two_groups": {
+        "queries": 600,
+        "relativeRMS": 1.9896523057141852e-15,
+        "maxAbsolute": 9.769962616701378e-15,
+        "relativeTemporalRMS": 2.8838419430291666e-14
+      }
+    },
+    "correlated": {
+      "naive": {
+        "queries": 600,
+        "relativeRMS": 0.5974513119345183,
+        "maxAbsolute": 3.6439633022110693,
+        "relativeTemporalRMS": 0.8916573051079657
+      },
+      "isotropic": {
+        "queries": 600,
+        "relativeRMS": 0.47315501988307407,
+        "maxAbsolute": 2.7545570695588264,
+        "relativeTemporalRMS": 1.0091400476058883
+      },
+      "lean": {
+        "queries": 600,
+        "relativeRMS": 0.5177442897189288,
+        "maxAbsolute": 2.9863829358386216,
+        "relativeTemporalRMS": 1.1984201694908254
+      },
+      "two_groups": {
+        "queries": 600,
+        "relativeRMS": 0.08220550804630304,
+        "maxAbsolute": 0.4516679017058711,
+        "relativeTemporalRMS": 0.6034873490855707
+      }
+    },
+    "separated-narrow": {
+      "naive": {
+        "queries": 600,
+        "relativeRMS": 1.1072902641524265,
+        "maxAbsolute": 27.02114795842137,
+        "relativeTemporalRMS": 0.9999999999694581
+      },
+      "isotropic": {
+        "queries": 600,
+        "relativeRMS": 0.9714928577402822,
+        "maxAbsolute": 26.31478442616858,
+        "relativeTemporalRMS": 0.9969441065404084
+      },
+      "lean": {
+        "queries": 600,
+        "relativeRMS": 0.8785016585170757,
+        "maxAbsolute": 22.474066613192207,
+        "relativeTemporalRMS": 0.8126514113738386
+      },
+      "two_groups": {
+        "queries": 600,
+        "relativeRMS": 0.8785066648313885,
+        "maxAbsolute": 22.47360437984737,
+        "relativeTemporalRMS": 0.812578884888471
+      }
+    },
+    "ring": {
+      "naive": {
+        "queries": 600,
+        "relativeRMS": 3.7567489218759818,
+        "maxAbsolute": 15.192168465697783,
+        "relativeTemporalRMS": 1.0000000025649922
+      },
+      "isotropic": {
+        "queries": 600,
+        "relativeRMS": 0.9389586772480911,
+        "maxAbsolute": 2.126683891934621,
+        "relativeTemporalRMS": 0.9981433851141001
+      },
+      "lean": {
+        "queries": 600,
+        "relativeRMS": 0.9284507249066232,
+        "maxAbsolute": 2.0627824713072487,
+        "relativeTemporalRMS": 0.9959177741481724
+      },
+      "two_groups": {
+        "queries": 600,
+        "relativeRMS": 0.9299694709341152,
+        "maxAbsolute": 2.0664328004849244,
+        "relativeTemporalRMS": 0.9962638988461064
+      }
+    },
+    "four-mode": {
+      "naive": {
+        "queries": 600,
+        "relativeRMS": 1.4528323945679102,
+        "maxAbsolute": 17.264237445594585,
+        "relativeTemporalRMS": 0.999997210544901
+      },
+      "isotropic": {
+        "queries": 600,
+        "relativeRMS": 0.8887004268529963,
+        "maxAbsolute": 14.884383810025774,
+        "relativeTemporalRMS": 0.9676549903803199
+      },
+      "lean": {
+        "queries": 600,
+        "relativeRMS": 0.8885853565806519,
+        "maxAbsolute": 14.882413692106272,
+        "relativeTemporalRMS": 0.9676071347002758
+      },
+      "two_groups": {
+        "queries": 600,
+        "relativeRMS": 0.8011016754546555,
+        "maxAbsolute": 12.616972928458871,
+        "relativeTemporalRMS": 0.45215314578588356
+      }
+    }
+  },
+  "checks": {
+    "maxProjectionQuadratureRel": 6.306257354722517e-7,
+    "maxBrdfQuadratureRel": 1.4182678156789968e-8,
+    "maxEnergy": 0.9999997160633202,
+    "nonfinite": 0,
+    "maxReciprocity": 2.5579538487363607e-13
+  }
+}
