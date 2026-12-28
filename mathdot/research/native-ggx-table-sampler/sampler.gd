@@ -151,8 +151,13 @@ func parse_input(model: String) -> Dictionary:
 		if absf(v-expected_points[i][0])>1e-14 or absf(r-expected_points[i][1])>1e-14 or v<0.0001 or v>1.0 or r<0.0 or r>1.0:
 			problem="fixed heldout sequence mismatch "+model
 			return {}
-		var u: float=(float(N-1)*pow(clampf((v-0.0001)/0.9999,0.0,1.0),0.25)+0.5)/float(N)
-		var w: float=(float(N-1)*sqrt(r)+0.5)/float(N)
+		# Native JSON decimal parsing counts leading zeros toward its 18-digit mantissa.
+		# At grazing the fourth root magnifies that tiny loss; regenerate UV from
+		# the independently checked, canonical fixed seed/list instead of parsed v/r.
+		var cv: float=expected_points[i][0]
+		var cr: float=expected_points[i][1]
+		var u: float=(float(N-1)*pow(clampf((cv-0.0001)/0.9999,0.0,1.0),0.25)+0.5)/float(N)
+		var w: float=(float(N-1)*sqrt(cr)+0.5)/float(N)
 		if absf(u-q.uv[0])>1e-11 or absf(w-q.uv[1])>1e-11:
 			problem="normalized UV mismatch "+model
 			return {}
