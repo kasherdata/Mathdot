@@ -3369,6 +3369,9 @@
 		<member name="rendering/reflections/sky_reflections/fast_filter_high_quality" type="bool" setter="" getter="" default="false">
 			Use a higher quality variant of the fast filtering algorithm. Significantly slower than using default quality, but results in smoother reflections. Should only be used when the scene is especially detailed.
 		</member>
+		<member name="rendering/reflections/sky_reflections/mathdot_center_dfg" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], Forward+ integrates its DFG reflectance lookup table at the roughness texel centers used by the material lookup. This corrects a one-row offset; previously tuned materials may look slightly different. Requires a restart.
+		</member>
 		<member name="rendering/reflections/sky_reflections/ggx_samples" type="int" setter="" getter="" default="32">
 			Sets the number of samples to take when using importance sampling for [Sky]s and [ReflectionProbe]s. A higher value will result in smoother, higher quality reflections, but increases time to calculate radiance maps. In general, fewer samples are needed for simpler, low dynamic range environments while more samples are needed for HDR environments and environments with a high level of detail.
 		</member>

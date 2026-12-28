@@ -109,7 +109,12 @@ vec2 integrate_brdf(float n_dot_v, float roughness) {
 
 void main() {
 	ivec2 pos = ivec2(gl_GlobalInvocationID.xy);
+	#ifdef MATHDOT_CENTER_DFG
+	// The lookup uses (NoV, 1 - roughness); evaluate each texel center.
+	float roughness = float(SIZE - pos.y - 0.5f) / SIZE;
+	#else
 	float roughness = float(SIZE - pos.y + 0.5f) / SIZE;
+	#endif
 	float NdotV = float(pos.x + 0.5f) / SIZE;
 	vec2 brdf = integrate_brdf(NdotV, roughness);
 	imageStore(current_image, pos, vec4(brdf, 0.0, 1.0));
