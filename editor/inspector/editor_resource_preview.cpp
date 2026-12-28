@@ -488,6 +488,13 @@ void EditorResourcePreview::_queue_edited_resource_preview(const Ref<Resource> &
 
 void EditorResourcePreview::queue_edited_resource_preview(const Ref<Resource> &p_res, const Callable &p_callback) {
 	ERR_FAIL_COND(p_res.is_null());
+	// start() deliberately does not run a preview worker in headless mode.
+	// Report an unavailable preview instead of retaining resources forever.
+	if (DisplayServer::get_singleton()->get_name() == "headless") {
+		const String path_id = "ID:" + itos(p_res->get_instance_id());
+		p_callback.call_deferred(path_id, Ref<Texture2D>(), Ref<Texture2D>());
+		return;
+	}
 	_update_thumbnail_sizes();
 
 	{
@@ -520,6 +527,10 @@ void EditorResourcePreview::_queue_resource_preview(const String &p_path, Object
 }
 
 void EditorResourcePreview::queue_resource_preview(const String &p_path, const Callable &p_callback) {
+	if (DisplayServer::get_singleton()->get_name() == "headless") {
+		p_callback.call_deferred(p_path, Ref<Texture2D>(), Ref<Texture2D>());
+		return;
+	}
 	_update_thumbnail_sizes();
 
 	{
