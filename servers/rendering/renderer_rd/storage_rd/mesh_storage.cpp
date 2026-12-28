@@ -30,6 +30,8 @@
 
 #include "mesh_storage.h"
 
+#include "core/config/project_settings.h"
+
 #include "servers/rendering/renderer_viewport.h"
 #include "servers/rendering/rendering_server.h"
 #include "servers/rendering/rendering_server_types.h"
@@ -164,7 +166,9 @@ MeshStorage::MeshStorage() {
 	{
 		Vector<String> skeleton_modes;
 		skeleton_modes.push_back("\n#define MODE_2D\n");
-		skeleton_modes.push_back("");
+		// Keep the existing 2D mode and push/descriptor layouts unchanged.
+		const bool affine_tangent_frame = GLOBAL_GET("rendering/mathdot/rd_affine_tangent_frame");
+		skeleton_modes.push_back(affine_tangent_frame ? "\n#define MATHDOT_RD_AFFINE_TANGENT_FRAME\n" : "");
 
 		skeleton_shader.shader.initialize(skeleton_modes);
 		skeleton_shader.version = skeleton_shader.shader.version_create();

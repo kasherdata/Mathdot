@@ -188,6 +188,49 @@ mat4 get_blended_bone() {
 	return mat4(vec4(rows[0], t.x), vec4(rows[1], t.y), vec4(rows[2], t.z), vec4(0.0, 0.0, 0.0, 1.0));
 }
 
+#ifdef MATHDOT_RD_AFFINE_TANGENT_FRAME
+// Fixed narrow research alternative: no scaling or change to normal/tangent XYZ.
+bool mathdot_affine_frame_sign(vec3 n, vec3 t, mat3 m, float w, out float corrected_w) {
+	corrected_w = w;
+	if (any(isnan(n)) || any(isinf(n)) || any(isnan(t)) || any(isinf(t)) ||
+			abs(length(n) - 1.0) > 0.001 || abs(length(t) - 1.0) > 0.001 ||
+			abs(dot(n, t)) > 0.001 || abs(w) != 1.0) {
+		return false;
+	}
+	float M = 0.0;
+	for (int i = 0; i < 3; i++) {
+		if (any(isnan(m[i])) || any(isinf(m[i]))) {
+			return false;
+		}
+		M = max(M, max(abs(m[i].x), max(abs(m[i].y), abs(m[i].z))));
+	}
+	if (M < 0.0009765625 || M > 1024.0) {
+		return false;
+	}
+	float det = dot(m[0], cross(m[1], m[2]));
+	float margin = 0.0000152587890625 * M * M * M;
+	if (isnan(det) || isinf(det) || abs(det) <= margin) {
+		return false;
+	}
+	if (det < 0.0) {
+		corrected_w = -w;
+	}
+	return true;
+}
+
+uint mathdot_encode_tang_to_uint_oct(vec4 base) {
+	vec2 oct = vec3_to_oct(base.xyz);
+	// Match the CPU Vector3::octahedron_tangent_encode seam protection.
+	oct.y = max(oct.y, 1.0 / 32767.0);
+	oct.y = oct.y * 0.5f + 0.5f;
+	oct.y = base.w >= 0.0f ? oct.y : 1 - oct.y;
+	if (oct.x == 0.0 && oct.y == 1.0) {
+		oct.x = 1.0;
+	}
+	return vec2_to_uint(oct);
+}
+
+#endif
 void main() {
 	uint index = gl_GlobalInvocationID.x;
 	if (index >= params.vertex_count) {
@@ -260,6 +303,9 @@ void main() {
 	vec3 vertex;
 	vec3 normal;
 	vec4 tangent;
+#ifdef MATHDOT_RD_AFFINE_TANGENT_FRAME
+	bool mathdot_frame_eligible = false;
+#endif
 
 	vertex = uintBitsToFloat(uvec3(src_vertices.data[src_offset + 0], src_vertices.data[src_offset + 1], src_vertices.data[src_offset + 2]));
 
@@ -369,6 +415,16 @@ void main() {
 			m = get_blended_bone();
 		}
 
+#ifdef MATHDOT_RD_AFFINE_TANGENT_FRAME
+		if (params.has_normal && params.has_tangent && !params.keep_volume) {
+			float corrected_w;
+			mathdot_frame_eligible = mathdot_affine_frame_sign(normal, tangent.xyz, mat3(m), tangent.w, corrected_w);
+			if (mathdot_frame_eligible) {
+				tangent.w = corrected_w;
+			}
+		}
+
+#endif
 		//reverse order because its transposed
 		vertex = (vec4(vertex, 1.0) * m).xyz;
 		normal = skin_normal(normal, mat3(m));
@@ -390,7 +446,11 @@ void main() {
 	}
 
 	if (params.has_tangent) {
+#ifdef MATHDOT_RD_AFFINE_TANGENT_FRAME
+		dst_vertices.data[dst_normal] = mathdot_frame_eligible ? mathdot_encode_tang_to_uint_oct(tangent) : encode_tang_to_uint_oct(tangent);
+#else
 		dst_vertices.data[dst_normal] = encode_tang_to_uint_oct(tangent);
+#endif
 	}
 
 #endif
