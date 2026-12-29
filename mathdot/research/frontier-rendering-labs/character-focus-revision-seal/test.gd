@@ -7,6 +7,8 @@ var owner:Seal
 var seal_rows:Array[Dictionary]=[]
 var full_check_us:Array[float]=[]
 var placement_check_us:Array[float]=[]
+var placement_geometry_us:Array[float]=[]
+var structure_seal_us:Array[float]=[]
 const SIZE := Vector2i(256, 192)
 const BOX := Rect2i(57, 43, 128, 96)
 const WORLD_HEIGHT := 3.0
@@ -342,7 +344,10 @@ func placement_ok()->bool:
 
 func seal_current()->bool:
 	if owner.structure_dirty():
-		if not owner.seal_structure(admissible.bind(true,true,true)):
+		var structure_start:=Time.get_ticks_usec()
+		var accepted:bool=owner.seal_structure(admissible.bind(true,true,true))
+		structure_seal_us.append(float(Time.get_ticks_usec()-structure_start))
+		if not accepted:
 			return false
 	var t:=Time.get_ticks_usec()
 	var ok:bool=owner.seal_placement(special,placement_ok)
@@ -630,7 +635,7 @@ func run()->void:
 	check(sealed,"canonical native metadata and bytes must exactly match two independent authored images")
 	if not sealed:
 		crop.render_target_update_mode=SubViewport.UPDATE_DISABLED
-		print("FOCUS_ALPHA_SPECIALIST=",JSON.stringify({"status":"FAIL","rows":[],"failures":failures,"canonical_images":canonical_diagnostics}))
+		print("FOCUS_REVISION_SEAL=",JSON.stringify({"status":"FAIL","rows":[],"failures":failures,"canonical_images":canonical_diagnostics}))
 		quit(1)
 		return
 	var rows:Array[Dictionary]=[]
@@ -650,13 +655,17 @@ func run()->void:
 		phase(k)
 		full.size=SIZE
 		await next_frames(1)
+		var placement_t:=Time.get_ticks_usec()
 		var selected:=select_special()
+		var selection_us:=Time.get_ticks_usec()-placement_t
 		check(selected,"specialist geometry phase "+str(k)+": "+selection_reason)
 		if not selected:
 			crop.render_target_update_mode=SubViewport.UPDATE_DISABLED
 			break
 		await next_frames(1)
+		placement_t=Time.get_ticks_usec()
 		var projection:=verify_projection()
+		placement_geometry_us.append(float(selection_us+Time.get_ticks_usec()-placement_t))
 		check(projection_verified,"perspective analytic registration phase "+str(k))
 		if not projection_verified:
 			break
@@ -914,10 +923,12 @@ func run()->void:
 	hair_material.albedo_color=Color(.8,.8,.8,1)
 	check(not admissible(true,true,true) and guard_reason=="material mutation","registered resource mutation refused")
 	hair_material.albedo_color=Color.WHITE
+	check(seal_current() and not owner.structure_dirty(),"owner clean before unexpected child probe")
+	crop.size=special.size*4
 	var extra:=MeshInstance3D.new()
 	extra.mesh=BoxMesh.new()
 	full.add_child(extra)
-	check(not owner.fast_apply(true),"unexpected direct child invalidates sealed owner")
+	check(owner.structure_dirty() and not owner.fast_apply(true),"unexpected direct child invalidates sealed owner")
 	check(not admissible(true,true,true) and guard_reason=="unregistered fixture child","unregistered direct instance refused")
 	full.remove_child(extra)
 	extra.free()
@@ -947,5 +958,5 @@ func run()->void:
 	hairs[0].global_position=camera.global_position
 	check(not select_special() and selection_reason=="card intersects unsupported depth","near-plane card refused")
 	hairs[0].global_position=old_position
-	print("FOCUS_REVISION_SEAL=",JSON.stringify({"status":"PASS" if failures.is_empty() else "FAIL","rows":rows,"canonical_images":canonical_diagnostics,"texture_mutation_control":texture_mutation_control,"gpu_composite_rows":gpu_composite_rows,"dynamic_witness":dynamic_witness,"timing_rows":timing_rows,"timing_status":"MEASURED" if timing_missing==0 and timing_rows.size()==4 else "INCONCLUSIVE","timing_missing":timing_missing,"fast_guard_us":stats(guard_timings_us),"full_comparison_guard_us":stats(full_check_us),"placement_seal_us":stats(placement_check_us),"seal_rows":seal_rows,"owner_summary":owner.summary(),"native_alpha_control":alpha_control,"guard_rows":guard_rows,"hair_mixed_rmse_ratio":sqrt(sum_hair_mixed.y/maxf(sum_hair_mixed.x,1e-20)),"projection_max_px":projection_max_px,"projection_max_depth":projection_max_depth,"crop_rmse_ratio":sqrt(sum_error.y/maxf(sum_error.x,1e-20)),"mixed_edge_rmse_ratio":sqrt(sum_mixed.y/maxf(sum_mixed.x,1e-20)),"border_rmse_ratio":sqrt(sum_border.y/maxf(sum_border.x,1e-20)),"seam_gradient_rmse_ratio":sqrt(sum_seam.y/maxf(sum_seam.x,1e-20)),"motion_residual_ratio":sqrt(sum_temporal.y/maxf(sum_temporal.x,1e-20)),"failures":failures}))
+	print("FOCUS_REVISION_SEAL=",JSON.stringify({"status":"PASS" if failures.is_empty() else "FAIL","rows":rows,"canonical_images":canonical_diagnostics,"texture_mutation_control":texture_mutation_control,"gpu_composite_rows":gpu_composite_rows,"dynamic_witness":dynamic_witness,"timing_rows":timing_rows,"timing_status":"MEASURED" if timing_missing==0 and timing_rows.size()==4 else "INCONCLUSIVE","timing_missing":timing_missing,"fast_guard_us":stats(guard_timings_us),"full_comparison_guard_us":stats(full_check_us),"placement_seal_us":stats(placement_check_us),"placement_geometry_us":stats(placement_geometry_us),"structure_seal_us":stats(structure_seal_us),"seal_rows":seal_rows,"owner_summary":owner.summary(),"native_alpha_control":alpha_control,"guard_rows":guard_rows,"hair_mixed_rmse_ratio":sqrt(sum_hair_mixed.y/maxf(sum_hair_mixed.x,1e-20)),"projection_max_px":projection_max_px,"projection_max_depth":projection_max_depth,"crop_rmse_ratio":sqrt(sum_error.y/maxf(sum_error.x,1e-20)),"mixed_edge_rmse_ratio":sqrt(sum_mixed.y/maxf(sum_mixed.x,1e-20)),"border_rmse_ratio":sqrt(sum_border.y/maxf(sum_border.x,1e-20)),"seam_gradient_rmse_ratio":sqrt(sum_seam.y/maxf(sum_seam.x,1e-20)),"motion_residual_ratio":sqrt(sum_temporal.y/maxf(sum_temporal.x,1e-20)),"failures":failures}))
 	quit(0 if failures.is_empty() else 1)
