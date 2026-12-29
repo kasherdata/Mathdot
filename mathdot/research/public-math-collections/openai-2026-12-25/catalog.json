@@ -38,24 +38,24 @@
       "Partial differential equations": 16
     },
     "stage": {
-      "metadata_only": 307,
-      "independent_related_model_tested": 11,
+      "metadata_only": 291,
+      "independent_related_model_tested": 12,
       "selected_statement_read": 21,
       "independent_math_model_tested": 9,
+      "selected_comparator_statement_read": 27,
       "independent_lane_abstract_screen": 1,
       "independent_lane_selected_statement_read": 14,
-      "selected_comparator_statement_read": 12,
       "selected_sections_read": 5,
       "prior_selected_sections_read": 2
     },
     "paper_stage": {
-      "metadata_only": 688,
-      "independent_related_model_tested": 11,
+      "metadata_only": 672,
+      "independent_related_model_tested": 12,
       "selected_statement_read": 22,
       "independent_math_model_tested": 9,
+      "selected_comparator_statement_read": 27,
       "independent_lane_abstract_screen": 1,
       "independent_lane_selected_statement_read": 14,
-      "selected_comparator_statement_read": 12,
       "selected_sections_read": 5,
       "prior_selected_sections_read": 2
     }
@@ -1896,15 +1896,16 @@
       "lean_family_doc": "lean/docs/081.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Riesz transforms and uniform rectifiability in higher codimension",
           "path": "preprints/Riesz-transforms-and-uniform-rectifiability-in-higher-codimension-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Quantitative higher-codimension AD regular Riesz L² hard-truncation bound gives Lipschitz image pieces; d≥4, n≤d−2. No 3D triangle quality repair or finite local sampling threshold."
     },
     {
       "family_id": "082",
@@ -1913,7 +1914,7 @@
       "lean_family_doc": "lean/docs/082.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Annular variation of the triangular Hilbert transform at the symmetric point",
@@ -1931,9 +1932,10 @@
           "title": "The maximal triangular Hilbert transform at the symmetric point",
           "path": "preprints/The-maximal-triangular-Hilbert-transform-at-the-symmetric-point-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Continuous maximal triangular Hilbert transform L³×L³→L³/²; global norm, no finite filter kernel or worst pixel guarantee. Companion annular/dyadic papers not read."
     },
     {
       "family_id": "083",
@@ -1942,15 +1944,16 @@
       "lean_family_doc": "lean/docs/083.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A uniform Hilbert transform estimate for Lipschitz directions",
           "path": "preprints/A-uniform-Hilbert-transform-estimate-for-Lipschitz-directions-September-25-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Planar short Hilbert transform along Lipschitz unit field, radius≤1/(10^6K), unknown absolute bound; global L², no discrete anisotropic texture filtering or finite tap convergence."
     },
     {
       "family_id": "084",
@@ -1959,7 +1962,7 @@
       "lean_family_doc": "lean/docs/084.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The geometric case of the Erdős similarity conjecture",
@@ -1971,9 +1974,10 @@
           "title": "The dyadic case of the Erdős similarity conjecture",
           "path": "preprints/The-dyadic-case-of-the-Erdos-similarity-conjecture-September-25-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Compact large-measure subset of [0,1] avoids an infinite affine dyadic sequence, not finite mip sample avoidance or texture tiling. General geometric paper not read."
     },
     {
       "family_id": "085",
@@ -2086,7 +2090,7 @@
           "reading_status": "metadata_only"
         }
       ],
-      "transfer_disposition": "Actual planar weighted graph L1 constant-distortion existence theorem, constant unspecified; finite directed navigation not covered. HOLD direct pathfinding, prior exact landmark guards stronger for current use. Additional independent actual Thm1.1 PDF f8af4bde3d9659911cdd6c7ec57e190d8e65c97b confirms admissibility scaling needed; 4045fac2."
+      "transfer_disposition": "Actual planar weighted graph L1 constant-distortion existence theorem, constant unspecified; finite directed navigation not covered. HOLD direct pathfinding, prior exact landmark guards stronger for current use. Additional independent actual Thm1.1 PDF f8af4bde3d9659911cdd6c7ec57e190d8e65c97b confirms admissibility scaling needed; 4045fac2. Independent scope and PlanarL1/BoundedTreewidthL1 comparator statements c4681138; no direct A* implementation."
     },
     {
       "family_id": "090",
@@ -2274,15 +2278,16 @@
       "lean_family_doc": "lean/docs/098.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A doubling Hilbert subset with no finite-dimensional bi-Lipschitz embedding",
           "path": "preprints/A-doubling-Hilbert-subset-with-no-finite-dimensional-bi-Lipschitz-embedding-September-25-2026/main.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "One doubling Hilbert subset admits no finite-dimensional bi-Lipschitz embedding, not lower bound for finite bounded game animation feature vectors. No arbitrary finite rig compression claim."
     },
     {
       "family_id": "099",
@@ -2291,13 +2296,13 @@
       "lean_family_doc": "lean/docs/099.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Edit Distance in l1: Matching Bounds up to Constants in the Exponent",
           "path": "preprints/Edit-Distance-in-l1-Matching-Bounds-up-to-Constants-in-the-Exponent-September-27-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Finite-Circle Obstructions, Binary Codes, and Histogram Embeddings for Edit Distance",
@@ -2311,7 +2316,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Asymptotic finite alphabet unit edit distance ℓ1 distortion exponent, not exact asset graph distance or practical near-small length constants. Companion finite histogram construction scope only."
     },
     {
       "family_id": "100",
@@ -2347,7 +2353,7 @@
           "reading_status": "metadata_only"
         }
       ],
-      "transfer_disposition": "Actual Thm1.1 tetrahedron angular cylindrical cover PDF 4946dc42304978d94d778b4d620947a05997f2e1; differing axes not fixed view occlusion, HOLD (437f16f5)."
+      "transfer_disposition": "Actual Thm1.1 tetrahedron angular cylindrical cover PDF 4946dc42304978d94d778b4d620947a05997f2e1; differing axes not fixed view occlusion, HOLD (437f16f5). Independent related ruled moving-segment cylinder broadphase negative c4681138; scope and two comparators."
     },
     {
       "family_id": "101",
@@ -2579,7 +2585,7 @@
           "reading_status": "metadata_only"
         }
       ],
-      "transfer_disposition": "Oblivious request finite sequence theorem with additive constant and arbitrary metric; not dynamic geometry, resource size, cache or frame scheduling. Uniform algorithm companion scope polynomial but no practical constants."
+      "transfer_disposition": "Oblivious request finite sequence theorem with additive constant and arbitrary metric; not dynamic geometry, resource size, cache or frame scheduling. Uniform algorithm companion scope polynomial but no practical constants. Additional independent scope/KServer comparator screen c4681138."
     },
     {
       "family_id": "111",
@@ -2814,7 +2820,7 @@
           "reading_status": "selected_comparator_statement_read"
         }
       ],
-      "transfer_disposition": "Randomized unit-cost integer edit distance asymptotic work/2/3 success, not exact asset/draw-tree diff, no small input guarantee."
+      "transfer_disposition": "Randomized unit-cost integer edit distance asymptotic work/2/3 success, not exact asset/draw-tree diff, no small input guarantee. Additional independent scope and EditApproximation concluding theorem screen c4681138."
     },
     {
       "family_id": "122",
@@ -3434,15 +3440,16 @@
       "lean_family_doc": "lean/docs/151.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A C^1 Counterexample to the Entropy Conjecture",
           "path": "preprints/A-C1-Counterexample-to-the-Entropy-Conjecture-September-25-2026/article.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Noninvertible C1 compact manifold zero topological entropy despite homology eigenvalue 2; no inference about local numerical chaos/frame dynamics."
     },
     {
       "family_id": "152",
@@ -3451,15 +3458,16 @@
       "lean_family_doc": "lean/docs/152.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A zero-entropy system without a smooth positive-volume model",
           "path": "preprints/A-finite-entropy-system-without-a-smooth-positive-volume-model-September-25-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Comparator only finite entropy, not stronger title zero entropy; measurable conjugacy modulo null sets and no compact positive smooth-volume model, not a finite visual simulation obstruction."
     },
     {
       "family_id": "153",
@@ -8004,7 +8012,7 @@
       "lean_family_doc": "lean/docs/353.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A Smooth Nonquadratic Entire Affine Maximal Graph in Dimension Ten",
@@ -8016,9 +8024,10 @@
           "title": "The affine Bernstein theorem in dimensions three through nine",
           "path": "preprints/The-affine-Bernstein-theorem-in-dimensions-three-through-nine-September-24-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Complete Euclidean affine maximal convex smooth graph dimension 3–9 rigidity to positive-definite quadratic; no finite patch/adaptive mesh fitting. Dimension10 paper not read."
     },
     {
       "family_id": "354",
@@ -8169,13 +8178,13 @@
       "lean_family_doc": "lean/docs/361.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A counterexample to integer-degree harmonic dimension comparison",
           "path": "preprints/A-counterexample-to-integer-degree-harmonic-dimension-comparison-September-25-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "A Three-Dimensional Counterexample to Integer-Degree Harmonic Dimension Comparison",
@@ -8183,7 +8192,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Comparator existence even n≥8 and k≥2; scope describes explicit 16D degree50000; no local 3D harmonics or texture compression bound. 3D companion not read."
     },
     {
       "family_id": "362",
@@ -8192,15 +8202,16 @@
       "lean_family_doc": "lean/docs/362.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Global classical solutions of the three-dimensional relativistic Vlasov–Maxwell system",
           "path": "preprints/Global-classical-solutions-of-the-three-dimensional-relativistic-Vlasov-Maxwell-system-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Global classical one-species relativistic Vlasov-Maxwell on R3 smooth compact particle density, finite energy fields satisfying constraints; existence/uniqueness not stable cheap numerical solver."
     },
     {
       "family_id": "363",
@@ -8305,15 +8316,16 @@
       "lean_family_doc": "lean/docs/367.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The critical dimension for one-phase Bernoulli minimizers",
           "path": "preprints/The-critical-dimension-for-one-phase-Bernoulli-minimizers-September-24-2026/The-critical-dimension-for-one-phase-Bernoulli-minimizers-September-24-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Existence of nonflat one-homogeneous global minimizer in dimension 7 only, not classification ≤6 selected comparator; no 3D free boundary solver."
     },
     {
       "family_id": "368",
@@ -8364,15 +8376,16 @@
       "lean_family_doc": "lean/docs/370.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The Subcritical Hénon–Lane–Emden Conjecture",
           "path": "preprints/The-Subcritical-Henon-Lane-Emden-Conjecture-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Positive entire continuous C2 off origin subcritical Henon-Lane-Emden system nonexistence; not bounded-domain engine Poisson solver or stability."
     },
     {
       "family_id": "371",
@@ -8381,15 +8394,16 @@
       "lean_family_doc": "lean/docs/371.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Stable self-similar blowup for a supercritical defocusing Schrödinger equation on the torus",
           "path": "preprints/Stable-Self-Similar-Blowup-for-a-Supercritical-Defocusing-Schrodinger-Equation-on-the-Torus-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Twelve-torus arbitrarily large odd powers stable blowup and positive Gaussian probability; not every sufficiently large odd power, 3D game waves or numerical stability."
     },
     {
       "family_id": "372",
@@ -8416,15 +8430,16 @@
       "lean_family_doc": "lean/docs/373.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A counterexample to the Monge ansatz for the three-marginal Coulomb cost",
           "path": "preprints/A-counterexample-to-the-Monge-ansatz-for-the-three-marginal-Coulomb-cost-September-25-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Three-marginal Coulomb cost R3 smooth density, Monge nonattainment with equal infima; no finite particle transport assignment error/cost guarantee. Useful caution only."
     },
     {
       "family_id": "374",
@@ -8468,7 +8483,7 @@
       "lean_family_doc": "lean/docs/376.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "Finite Instructions and Solenoidal Shear Flows",
@@ -8522,9 +8537,10 @@
           "title": "Incompressible Box Transport and Finite Computation",
           "path": "preprints/Incompressible-Box-Transport-and-Finite-Computation-October-6-2026/manuscript.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_related_model_tested"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected BalancedBoxRouting compact smooth divergence-free exact determinant-one box routing; independent authored periodic shear split model, no theorem algorithm, HOLD general. Other computational subpapers not reviewed."
     },
     {
       "family_id": "377",
