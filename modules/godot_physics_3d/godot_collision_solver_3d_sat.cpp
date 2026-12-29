@@ -1622,6 +1622,55 @@ static void _collision_box_face(const GodotShape3D *p_a, const Transform3D &p_tr
 	separator.generate_contacts();
 }
 
+// Capsule/capsule contact rescue only. The public closest-point helper and capsule/cylinder SAT
+// intentionally keep their legacy semantics; a smaller axis distance need not improve a cylinder cap test.
+static void _refine_missed_capsule_capsule_contact(const Vector3 &p_p0, const Vector3 &p_p1, const Vector3 &p_q0, const Vector3 &p_q1, real_t p_radius_a, real_t p_radius_b, Vector3 &r_ps, Vector3 &r_qt) {
+	const real_t radius_sum = p_radius_a + p_radius_b;
+	if (!(p_radius_a >= 0.0 && p_radius_b >= 0.0 && radius_sum > 0.0) || !Math::is_finite(radius_sum)) {
+		return;
+	}
+	// Preserve every legacy contact, including its chosen point, normal, and exact tangency.
+	const real_t old_distance = (r_qt - r_ps).length();
+	if (!Math::is_finite(old_distance) || !(old_distance > radius_sum)) {
+		return;
+	}
+	const double ux = (double)p_p1.x - p_p0.x, uy = (double)p_p1.y - p_p0.y, uz = (double)p_p1.z - p_p0.z;
+	const double vx = (double)p_q1.x - p_q0.x, vy = (double)p_q1.y - p_q0.y, vz = (double)p_q1.z - p_q0.z;
+	const double rx = (double)p_p0.x - p_q0.x, ry = (double)p_p0.y - p_q0.y, rz = (double)p_p0.z - p_q0.z;
+	const double a = ux * ux + uy * uy + uz * uz, c = vx * vx + vy * vy + vz * vz;
+	const double scale = a * c;
+	const double nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+	const double det = nx * nx + ny * ny + nz * nz;
+	// Only the resolvably nonparallel interval in the original approximate branch.
+	if (!(scale >= 1e-200 && scale <= 1e200 && det > 1e-14 * scale && det <= 1e-10 * scale)) {
+		return;
+	}
+	const double s = -((ry * vz - rz * vy) * nx + (rz * vx - rx * vz) * ny + (rx * vy - ry * vx) * nz) / det;
+	const double t = -((ry * uz - rz * uy) * nx + (rz * ux - rx * uz) * ny + (rx * uy - ry * ux) * nz) / det;
+	// No correction at endpoints or on uncertain near-boundary solutions.
+	if (!(s > 1e-6 && s < 1.0 - 1e-6 && t > 1e-6 && t < 1.0 - 1e-6)) {
+		return;
+	}
+	const double dx = rx + s * ux - t * vx, dy = ry + s * uy - t * vy, dz = rz + s * uz - t * vz;
+	const double distance = Math::sqrt(dx * dx + dy * dy + dz * dz);
+	// Keep a conservative arithmetic margin relative to the input point magnitudes.
+	// This is a double precision heuristic, not interval certification.
+	const double mag = Math::abs((double)p_p0.x) + Math::abs((double)p_p0.y) + Math::abs((double)p_p0.z) + Math::abs((double)p_p1.x) + Math::abs((double)p_p1.y) + Math::abs((double)p_p1.z) + Math::abs((double)p_q0.x) + Math::abs((double)p_q0.y) + Math::abs((double)p_q0.z) + Math::abs((double)p_q1.x) + Math::abs((double)p_q1.y) + Math::abs((double)p_q1.z);
+	const double guard = 1.5e-14 * mag;
+	if (!Math::is_finite(distance) || !Math::is_finite(guard) || !(distance + guard < (double)radius_sum * (1.0 - 1e-6))) {
+		return;
+	}
+	const Vector3 candidate_p = (1 - (real_t)s) * p_p0 + (real_t)s * p_p1;
+	const Vector3 candidate_q = (1 - (real_t)t) * p_q0 + (real_t)t * p_q1;
+	const real_t rounded_distance = (candidate_q - candidate_p).length();
+	// Check the actual centers that will enter the existing real_t sphere test.
+	if (Math::is_finite(rounded_distance) && rounded_distance < radius_sum * (real_t)(1.0 - 1e-6)) {
+		r_ps = candidate_p;
+		r_qt = candidate_q;
+	}
+}
+
+
 static void _collision_capsule_capsule(const GodotShape3D *p_a, const Transform3D &p_transform_a, const GodotShape3D *p_b, const Transform3D &p_transform_b, _CollectorCallback *p_collector, bool p_with_margin, real_t p_margin_a, real_t p_margin_b) {
 	const GodotCapsuleShape3D *capsule_A = static_cast<const GodotCapsuleShape3D *>(p_a);
 	const GodotCapsuleShape3D *capsule_B = static_cast<const GodotCapsuleShape3D *>(p_b);
@@ -1642,12 +1691,25 @@ static void _collision_capsule_capsule(const GodotShape3D *p_a, const Transform3
 			capsule_A_closest,
 			capsule_B_closest);
 
+	// Correct a strict missed overlap only; all existing contacts keep their original centers.
+	const real_t radius_a = capsule_A->get_radius() * scale_A;
+	const real_t radius_b = capsule_B->get_radius() * scale_B;
+	_refine_missed_capsule_capsule_contact(
+			p_transform_a.origin + capsule_A_axis,
+			p_transform_a.origin - capsule_A_axis,
+			p_transform_b.origin + capsule_B_axis,
+			p_transform_b.origin - capsule_B_axis,
+			p_with_margin ? radius_a + p_margin_a : radius_a,
+			p_with_margin ? radius_b + p_margin_b : radius_b,
+			capsule_A_closest,
+			capsule_B_closest);
+
 	// Perform the analytic collision between the two closest capsule spheres
 	analytic_sphere_collision(
 			capsule_A_closest,
-			capsule_A->get_radius() * scale_A,
+			radius_a,
 			capsule_B_closest,
-			capsule_B->get_radius() * scale_B,
+			radius_b,
 			p_collector,
 			p_with_margin,
 			p_margin_a,
