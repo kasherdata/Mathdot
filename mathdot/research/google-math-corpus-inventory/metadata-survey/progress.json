@@ -71,134 +71,144 @@
     66,
     67,
     68,
-    69
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79
   ],
-  "returned_ids": 14000,
-  "expected_ids": 14000,
-  "works": 14000,
+  "returned_ids": 16000,
+  "expected_ids": 16000,
+  "works": 16000,
   "status": {
-    "METADATA_ONLY_NOT_PROOF_READ": 13486,
-    "METADATA_SCOPE_EXCLUDED": 514
+    "METADATA_ONLY_NOT_PROOF_READ": 15411,
+    "METADATA_SCOPE_EXCLUDED": 589
   },
   "priority": {
-    "P3": 6476,
-    "P2": 6356,
-    "P1": 654,
-    "EXCLUDED": 514
+    "P3": 7440,
+    "P2": 7226,
+    "P1": 745,
+    "EXCLUDED": 589
   },
   "primary_categories": {
-    "math.GR": 195,
-    "math.CV": 178,
-    "math.RA": 298,
-    "math.PR": 538,
-    "math.LO": 181,
-    "math.QA": 21,
-    "cs.DS": 375,
-    "math.CO": 1789,
-    "quant-ph": 489,
-    "math.OC": 1449,
-    "math.FA": 489,
-    "math.NA": 925,
-    "math.ST": 298,
-    "math.AT": 35,
-    "math.MG": 142,
-    "math.NT": 663,
-    "math.GM": 258,
-    "math.AC": 95,
-    "math.AP": 416,
-    "math.CT": 55,
-    "math-ph": 261,
-    "cs.CC": 129,
-    "math.CA": 264,
-    "cond-mat.stat-mech": 62,
-    "cond-mat.mes-hall": 10,
+    "math.GR": 225,
+    "math.CV": 205,
+    "math.RA": 343,
+    "math.PR": 622,
+    "math.LO": 204,
+    "math.QA": 28,
+    "cs.DS": 431,
+    "math.CO": 2022,
+    "quant-ph": 537,
+    "math.OC": 1652,
+    "math.FA": 551,
+    "math.NA": 1050,
+    "math.ST": 328,
+    "math.AT": 42,
+    "math.MG": 155,
+    "math.NT": 773,
+    "math.GM": 289,
+    "math.AC": 114,
+    "math.AP": 480,
+    "math.CT": 64,
+    "math-ph": 298,
+    "cs.CC": 144,
+    "math.CA": 313,
+    "cond-mat.stat-mech": 74,
+    "cond-mat.mes-hall": 11,
     "econ.GN": 6,
-    "stat.ME": 120,
-    "cs.IT": 613,
-    "cs.LO": 249,
-    "cs.CG": 60,
-    "physics.flu-dyn": 31,
+    "stat.ME": 137,
+    "cs.IT": 737,
+    "cs.LO": 281,
+    "cs.CG": 67,
+    "physics.flu-dyn": 40,
     "eess.AS": 3,
-    "cs.LG": 629,
-    "eess.SP": 60,
-    "math.RT": 77,
-    "q-bio.NC": 11,
-    "cs.CR": 204,
-    "math.DS": 436,
-    "hep-th": 78,
-    "math.HO": 81,
-    "math.AG": 74,
-    "math.OA": 33,
-    "math.DG": 136,
-    "stat.ML": 143,
-    "math.GN": 112,
-    "cs.SI": 19,
-    "cs.MA": 9,
-    "eess.SY": 159,
-    "nlin.AO": 12,
-    "cs.GT": 76,
+    "cs.LG": 700,
+    "eess.SP": 73,
+    "math.RT": 88,
+    "q-bio.NC": 14,
+    "cs.CR": 230,
+    "math.DS": 499,
+    "hep-th": 89,
+    "math.HO": 93,
+    "math.AG": 81,
+    "math.OA": 35,
+    "math.DG": 165,
+    "stat.ML": 154,
+    "math.GN": 135,
+    "cs.SI": 21,
+    "cs.MA": 10,
+    "eess.SY": 186,
+    "nlin.AO": 13,
+    "cs.GT": 93,
     "physics.app-ph": 6,
-    "cs.PL": 26,
-    "cs.RO": 25,
-    "stat.CO": 22,
-    "q-bio.PE": 45,
+    "cs.PL": 28,
+    "cs.RO": 28,
+    "stat.CO": 24,
+    "q-bio.PE": 53,
     "cs.GR": 4,
-    "cs.AI": 54,
-    "math.SP": 37,
-    "q-fin.PM": 6,
-    "cs.DM": 86,
+    "cs.AI": 57,
+    "math.SP": 45,
+    "q-fin.PM": 7,
+    "cs.DM": 102,
     "cs.PF": 2,
-    "cs.FL": 76,
+    "cs.FL": 94,
     "cs.CL": 13,
     "math.SG": 4,
-    "gr-qc": 38,
-    "nlin.SI": 36,
+    "gr-qc": 47,
+    "nlin.SI": 46,
     "hep-lat": 3,
-    "cs.CE": 12,
-    "math.GT": 44,
+    "cs.CE": 13,
+    "math.GT": 54,
     "nlin.PS": 10,
     "cs.IR": 6,
-    "eess.IV": 9,
-    "nlin.CD": 16,
+    "eess.IV": 10,
+    "nlin.CD": 19,
     "physics.chem-ph": 5,
     "physics.comp-ph": 14,
-    "q-fin.MF": 10,
-    "physics.optics": 10,
+    "q-fin.MF": 11,
+    "physics.optics": 11,
     "nucl-th": 2,
-    "cond-mat.soft": 12,
-    "cs.DB": 28,
-    "math.KT": 2,
-    "cond-mat.str-el": 6,
-    "cs.DC": 50,
+    "cond-mat.soft": 13,
+    "cs.DB": 31,
+    "math.KT": 3,
+    "cond-mat.str-el": 8,
+    "cs.DC": 59,
     "cs.HC": 1,
-    "econ.EM": 10,
-    "q-fin.ST": 1,
+    "econ.EM": 11,
+    "q-fin.ST": 2,
     "cond-mat.mtrl-sci": 5,
     "q-bio.CB": 3,
-    "cs.CV": 25,
-    "cond-mat.supr-con": 2,
+    "cs.CV": 26,
+    "cond-mat.supr-con": 3,
     "physics.ao-ph": 4,
-    "physics.class-ph": 7,
-    "physics.soc-ph": 25,
+    "physics.class-ph": 10,
+    "physics.soc-ph": 28,
     "cs.ET": 1,
-    "cs.NI": 7,
-    "cs.NE": 5,
+    "cs.NI": 9,
+    "cs.NE": 6,
     "astro-ph.EP": 3,
-    "cs.SC": 22,
-    "econ.TH": 14,
-    "q-fin.RM": 9,
+    "cs.SC": 27,
+    "econ.TH": 16,
+    "q-fin.RM": 10,
     "cs.MS": 3,
-    "stat.AP": 11,
+    "stat.AP": 12,
     "cs.SD": 2,
     "astro-ph.CO": 3,
     "physics.space-ph": 1,
-    "physics.plasm-ph": 7,
+    "physics.plasm-ph": 8,
     "cs.CY": 1,
     "hep-ph": 4,
     "q-bio.MN": 7,
     "astro-ph.SR": 3,
     "q-bio.GN": 1,
-    "q-bio.QM": 3,
+    "q-bio.QM": 5,
     "physics.atom-ph": 1,
     "physics.geo-ph": 4,
     "physics.bio-ph": 2,
@@ -208,24 +218,24 @@
     "astro-ph.GA": 1,
     "q-fin.TR": 3,
     "q-fin.PR": 2,
-    "cond-mat.dis-nn": 10,
+    "cond-mat.dis-nn": 12,
     "physics.data-an": 3,
     "astro-ph.IM": 1,
     "stat.OT": 3,
     "q-bio.TO": 2,
     "astro-ph.HE": 1,
-    "cond-mat.quant-gas": 1,
+    "cond-mat.quant-gas": 2,
     "physics.acc-ph": 1,
     "physics.hist-ph": 1
   },
   "labels": {
-    "optimization_algorithms": 2540,
-    "physical_simulation": 1748,
-    "numeric_algorithms": 2795,
-    "geometry_animation": 661,
-    "graphics_optics": 188,
-    "interdisciplinary": 290,
-    "agent_story_tools": 285
+    "optimization_algorithms": 2881,
+    "physical_simulation": 1998,
+    "numeric_algorithms": 3162,
+    "geometry_animation": 736,
+    "graphics_optics": 211,
+    "interdisciplinary": 326,
+    "agent_story_tools": 332
   },
   "missing": [],
   "top": {
@@ -257,6 +267,27 @@
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "2306.10064",
+        "title": "Computing leaky Lamb waves for waveguides between elastic half-spaces using spectral collocation",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2306.10064"
+      },
+      {
+        "id": "2307.02913",
+        "title": "Numerical Methods with Coordinate Transforms for Efficient Brownian Dynamics Simulations",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2307.02913"
+      },
+      {
+        "id": "2307.14688",
+        "title": "Theoretical results on a block preconditioner used in ice-sheet modeling: eigenvalue bounds for singular power-law fluids",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2307.14688"
       },
       {
         "id": "2310.16101",
@@ -383,30 +414,16 @@
         "score": 14,
         "primary": "math.NA",
         "work": "formal-papers-2026/arxiv/2605.11721"
-      },
-      {
-        "id": "2606.29291",
-        "title": "A Data-Assimilation-Augmented Optimization Framework for Parameter Estimation in Dynamical Systems",
-        "score": 14,
-        "primary": "math.DS",
-        "work": "formal-papers-2026/arxiv/2606.29291"
-      },
-      {
-        "id": "2608.09102",
-        "title": "Efficient Multigrid Methods for Semi-implicit Landau-Lifshitz Schemes in Micromagnetic Simulations",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2608.09102"
-      },
-      {
-        "id": "2608.22903",
-        "title": "A Fully Matrix-Free Three-Grid Preconditioner for the Time-Harmonic Maxwell Equations at Extreme Scale",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2608.22903"
       }
     ],
     "numeric_algorithms": [
+      {
+        "id": "2309.02014",
+        "title": "PROMISE: Preconditioned Stochastic Optimization Methods by Incorporating Scalable Curvature Estimates",
+        "score": 18,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2309.02014"
+      },
       {
         "id": "2401.03964",
         "title": "Well-balanced convex limiting for finite element discretizations of steady convection-diffusion-reaction equations",
@@ -427,6 +444,27 @@
         "score": 15,
         "primary": "cond-mat.soft",
         "work": "formal-papers-2026/arxiv/2604.21448"
+      },
+      {
+        "id": "2306.10064",
+        "title": "Computing leaky Lamb waves for waveguides between elastic half-spaces using spectral collocation",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2306.10064"
+      },
+      {
+        "id": "2307.02913",
+        "title": "Numerical Methods with Coordinate Transforms for Efficient Brownian Dynamics Simulations",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2307.02913"
+      },
+      {
+        "id": "2307.14688",
+        "title": "Theoretical results on a block preconditioner used in ice-sheet modeling: eigenvalue bounds for singular power-law fluids",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2307.14688"
       },
       {
         "id": "2310.16101",
@@ -553,37 +591,16 @@
         "score": 14,
         "primary": "math.NA",
         "work": "formal-papers-2026/arxiv/2601.19877"
-      },
-      {
-        "id": "2603.08757",
-        "title": "On the intrinsic geometry of polyhedra: Convex polygon coordinates",
-        "score": 14,
-        "primary": "math.MG",
-        "work": "formal-papers-2026/arxiv/2603.08757"
-      },
-      {
-        "id": "2605.04688",
-        "title": "Hamiltonian Interface Dynamics for Reduced-Order Optimization of Incompressible Mixing",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2605.04688"
-      },
-      {
-        "id": "2605.11721",
-        "title": "A stabilized dual-SAV parametric finite element framework for constrained planar geometric flows with mesh regularization",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2605.11721"
-      },
-      {
-        "id": "2606.29291",
-        "title": "A Data-Assimilation-Augmented Optimization Framework for Parameter Estimation in Dynamical Systems",
-        "score": 14,
-        "primary": "math.DS",
-        "work": "formal-papers-2026/arxiv/2606.29291"
       }
     ],
     "geometry_animation": [
+      {
+        "id": "2309.02014",
+        "title": "PROMISE: Preconditioned Stochastic Optimization Methods by Incorporating Scalable Curvature Estimates",
+        "score": 18,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2309.02014"
+      },
       {
         "id": "2403.03665",
         "title": "Robust radial basis function interpolation based on geodesic distance for the numerical coupling of multiphysics problems",
@@ -604,6 +621,13 @@
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "2307.14688",
+        "title": "Theoretical results on a block preconditioner used in ice-sheet modeling: eigenvalue bounds for singular power-law fluids",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2307.14688"
       },
       {
         "id": "2310.16101",
@@ -739,28 +763,21 @@
         "work": "formal-papers-2026/arxiv/2609.33406"
       },
       {
-        "id": "2311.06511",
-        "title": "Chebyshev admissible meshes and Lebesgue constants of complex polynomial projections",
+        "id": "2305.02802",
+        "title": "Dual-Quaternion Fourier Transform",
         "score": 13,
         "primary": "math.NA",
-        "work": "formal-papers-2023/arxiv/2311.06511"
-      },
-      {
-        "id": "2311.18656",
-        "title": "Evaluating Lebesgue constants by Chebyshev polynomial meshes on cube, simplex and ball",
-        "score": 13,
-        "primary": "math.NA",
-        "work": "formal-papers-2023/arxiv/2311.18656"
-      },
-      {
-        "id": "2403.01847",
-        "title": "Numerical Simulation of Phase Transition with the Hyperbolic Godunov-Peshkov-Romenski Model",
-        "score": 13,
-        "primary": "math.NA",
-        "work": "formal-papers-2024/arxiv/2403.01847"
+        "work": "formal-papers-2023/arxiv/2305.02802"
       }
     ],
     "optimization_algorithms": [
+      {
+        "id": "2309.02014",
+        "title": "PROMISE: Preconditioned Stochastic Optimization Methods by Incorporating Scalable Curvature Estimates",
+        "score": 18,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2309.02014"
+      },
       {
         "id": "2401.03964",
         "title": "Well-balanced convex limiting for finite element discretizations of steady convection-diffusion-reaction equations",
@@ -881,6 +898,27 @@
         "work": "formal-papers-2026/arxiv/2607.06723"
       },
       {
+        "id": "2305.08536",
+        "title": "A Dynamical Systems Perspective on Discrete Optimization",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2305.08536"
+      },
+      {
+        "id": "2308.15758",
+        "title": "An Improved Greedy Curvature Bound in Finite-Horizon String Optimization with Application to a Sensor Coverage Problem",
+        "score": 13,
+        "primary": "cs.DS",
+        "work": "formal-papers-2023/arxiv/2308.15758"
+      },
+      {
+        "id": "2309.06427",
+        "title": "Symmetric Stair Preconditioning of Linear Systems for Parallel Trajectory Optimization",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2309.06427"
+      },
+      {
         "id": "2312.11157",
         "title": "A low-rank non-convex norm method for multiview graph clustering",
         "score": 13,
@@ -907,34 +945,6 @@
         "score": 13,
         "primary": "math.OC",
         "work": "formal-papers-2024/arxiv/2404.18625"
-      },
-      {
-        "id": "2406.00502",
-        "title": "Non-geodesically-convex optimization in the Wasserstein space",
-        "score": 13,
-        "primary": "math.OC",
-        "work": "formal-papers-2024/arxiv/2406.00502"
-      },
-      {
-        "id": "2406.08938",
-        "title": "Mirror and Preconditioned Gradient Descent in Wasserstein Space",
-        "score": 13,
-        "primary": "math.OC",
-        "work": "formal-papers-2024/arxiv/2406.08938"
-      },
-      {
-        "id": "2407.06834",
-        "title": "Efficient nonlocal linear image denoising: Bilevel optimization with Nonequispaced Fast Fourier Transform and matrix-free preconditioning",
-        "score": 13,
-        "primary": "math.NA",
-        "work": "formal-papers-2024/arxiv/2407.06834"
-      },
-      {
-        "id": "2409.19279",
-        "title": "Distributed Optimization via Energy Conservation Laws in Dilated Coordinates",
-        "score": 13,
-        "primary": "math.OC",
-        "work": "formal-papers-2024/arxiv/2409.19279"
       }
     ],
     "agent_story_tools": [
@@ -1065,53 +1075,53 @@
         "work": "formal-papers-2026/arxiv/2607.01203"
       },
       {
+        "id": "2305.17568",
+        "title": "Scalable Primal-Dual Actor-Critic Method for Safe Multi-Agent RL with General Utilities",
+        "score": 9,
+        "primary": "cs.LG",
+        "work": "formal-papers-2023/arxiv/2305.17568"
+      },
+      {
+        "id": "2306.01032",
+        "title": "Chaos persists in large-scale multi-agent learning despite adaptive learning rates",
+        "score": 9,
+        "primary": "cs.LG",
+        "work": "formal-papers-2023/arxiv/2306.01032"
+      },
+      {
+        "id": "2306.05187",
+        "title": "Safe Adaptive Multi-Agent Coverage Control",
+        "score": 9,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2306.05187"
+      },
+      {
+        "id": "2306.15941",
+        "title": "Stochastic Trip Planning in High Dimensional Public Transit Network",
+        "score": 9,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2306.15941"
+      },
+      {
+        "id": "2307.09479",
+        "title": "A Model of Competitive Assortment Planning Algorithm",
+        "score": 9,
+        "primary": "econ.TH",
+        "work": "formal-papers-2023/arxiv/2307.09479"
+      },
+      {
+        "id": "2309.12577",
+        "title": "Distributed Optimal Control and Application to Consensus of Multi-Agent Systems",
+        "score": 9,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2309.12577"
+      },
+      {
         "id": "2312.13769",
         "title": "Counting Problems in Trees, with Applications to Fixed Points of Cellular Automata",
         "score": 9,
         "primary": "cs.DS",
         "work": "formal-papers-2023/arxiv/2312.13769"
-      },
-      {
-        "id": "2406.16010",
-        "title": "Multi-Period Stochastic Logistic Hub Capacity Planning for Relay Transportation",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2024/arxiv/2406.16010"
-      },
-      {
-        "id": "2408.08224",
-        "title": "An Efficient Integer Programming Model for Solving the Master Planning Problem of Container Vessel Stowage",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2024/arxiv/2408.08224"
-      },
-      {
-        "id": "2501.05046",
-        "title": "Quantum-Assisted Space Logistics Mission Planning",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2025/arxiv/2501.05046"
-      },
-      {
-        "id": "2502.04586",
-        "title": "Automatic Ply Partitioning for Laminar Composite Process Planning",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2025/arxiv/2502.04586"
-      },
-      {
-        "id": "2503.07812",
-        "title": "Operational route planning under uncertainty for Demand Adaptive Systems",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2025/arxiv/2503.07812"
-      },
-      {
-        "id": "2505.11273",
-        "title": "Bilevel Transmission Expansion Planning with Joint Chance-Constrained Dispatch",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2025/arxiv/2505.11273"
       }
     ],
     "graphics_optics": [
@@ -1128,6 +1138,13 @@
         "score": 14,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.18486"
+      },
+      {
+        "id": "2306.00271",
+        "title": "A fast and accurate computation method for reflective diffraction simulations",
+        "score": 13,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2306.00271"
       },
       {
         "id": "2404.10159",
@@ -1198,6 +1215,13 @@
         "score": 12,
         "primary": "cs.IT",
         "work": "formal-papers-2025/arxiv/2505.08356"
+      },
+      {
+        "id": "2307.15210",
+        "title": "Integrable scattering theory with higher derivative Hamiltonians",
+        "score": 11,
+        "primary": "hep-th",
+        "work": "formal-papers-2023/arxiv/2307.15210"
       },
       {
         "id": "2501.00357",
@@ -1275,20 +1299,6 @@
         "score": 10,
         "primary": "cond-mat.mtrl-sci",
         "work": "formal-papers-2026/arxiv/2603.14105"
-      },
-      {
-        "id": "2604.26548",
-        "title": "Projections for handling uncertainties and enabling domain truncation in diffuse optical tomography",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2604.26548"
-      },
-      {
-        "id": "2607.03967",
-        "title": "Second-Moment Method for Transport Problems with Anisotropic Scattering",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2607.03967"
       }
     ],
     "interdisciplinary": [
@@ -1298,6 +1308,20 @@
         "score": 15,
         "primary": "cond-mat.soft",
         "work": "formal-papers-2026/arxiv/2604.21448"
+      },
+      {
+        "id": "2306.10064",
+        "title": "Computing leaky Lamb waves for waveguides between elastic half-spaces using spectral collocation",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2306.10064"
+      },
+      {
+        "id": "2307.02913",
+        "title": "Numerical Methods with Coordinate Transforms for Efficient Brownian Dynamics Simulations",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2307.02913"
       },
       {
         "id": "2408.15913",
@@ -1326,6 +1350,13 @@
         "score": 14,
         "primary": "math.OC",
         "work": "formal-papers-2026/arxiv/2607.06723"
+      },
+      {
+        "id": "2310.01255",
+        "title": "Physics-Dynamics-Chemistry Coupling Across Different Meshes in LFRic-Atmosphere: Formulation and Idealised Tests",
+        "score": 13,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2310.01255"
       },
       {
         "id": "2505.00834",
@@ -1377,11 +1408,25 @@
         "work": "formal-papers-2026/arxiv/2610.02474"
       },
       {
+        "id": "2308.11482",
+        "title": "On Polymer Statistical Mechanics: From Gaussian Distribution to Maxwell-Boltzmann Distribution to Fermi-Dirac Distribution",
+        "score": 11,
+        "primary": "cond-mat.stat-mech",
+        "work": "formal-papers-2023/arxiv/2308.11482"
+      },
+      {
         "id": "2505.08491",
         "title": "Numerical Solution of Mixed-Dimensional PDEs Using a Neural Preconditioner",
         "score": 11,
         "primary": "math.NA",
         "work": "formal-papers-2025/arxiv/2505.08491"
+      },
+      {
+        "id": "2310.00236",
+        "title": "Half precision wave simulation",
+        "score": 10,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2310.00236"
       },
       {
         "id": "2501.18013",
@@ -1431,41 +1476,6 @@
         "score": 9,
         "primary": "math.NA",
         "work": "formal-papers-2024/arxiv/2406.17981"
-      },
-      {
-        "id": "2501.14911",
-        "title": "Goal-Oriented Real-Time Bayesian Inference for Linear Autonomous Dynamical Systems With Application to Digital Twins for Tsunami Early Warning",
-        "score": 9,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2501.14911"
-      },
-      {
-        "id": "2502.04586",
-        "title": "Automatic Ply Partitioning for Laminar Composite Process Planning",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2025/arxiv/2502.04586"
-      },
-      {
-        "id": "2506.04809",
-        "title": "Numerical evaluation of the Kirchhoff-Helmholtz integral outside a sphere",
-        "score": 9,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2506.04809"
-      },
-      {
-        "id": "2508.13487",
-        "title": "The Lévy flight foraging hypothesis: comparison between stationary distributions and anomalous diffusion",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2025/arxiv/2508.13487"
-      },
-      {
-        "id": "2406.05476",
-        "title": "Deformation localisation in stretched liquid crystal elastomers",
-        "score": 8,
-        "primary": "cond-mat.soft",
-        "work": "formal-papers-2024/arxiv/2406.05476"
       }
     ]
   },
@@ -1479,7 +1489,15 @@
     "batch_size": 200,
     "batch_count": 124
   },
-  "completed_batch_count": 70,
-  "checkpoint": "060-069",
-  "updated": "2026-12-29T03:03:16.019Z"
+  "non_arxiv": {
+    "title_metadata_found": 166,
+    "unresolved": 0,
+    "p2_title_only": 7,
+    "p3_title_only": 159,
+    "yaml": 164,
+    "readme": 2
+  },
+  "completed_batch_count": 80,
+  "checkpoint": "070-079",
+  "updated": "2026-12-29T03:05:43.888Z"
 }
