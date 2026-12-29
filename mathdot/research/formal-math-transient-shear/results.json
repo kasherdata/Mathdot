@@ -1,0 +1,89 @@
+{
+  "families": {
+    "damped": {
+      "cases": 1000,
+      "accepted": 1000,
+      "maxRel": 9.558369207494484e-16,
+      "maxIndexDelta": 0,
+      "transient": 447,
+      "stableEigenvalueTransient": 447,
+      "closedEvaluations": 4241,
+      "directEvaluations": 512851
+    },
+    "weak_damping": {
+      "cases": 1000,
+      "accepted": 1000,
+      "maxRel": 1.2677363461812866e-14,
+      "maxIndexDelta": 0,
+      "transient": 999,
+      "stableEigenvalueTransient": 999,
+      "closedEvaluations": 4996,
+      "directEvaluations": 510008
+    },
+    "near_threshold": {
+      "cases": 1000,
+      "accepted": 1000,
+      "maxRel": 2.2204394254452975e-16,
+      "maxIndexDelta": 0,
+      "transient": 82,
+      "stableEigenvalueTransient": 82,
+      "closedEvaluations": 3607,
+      "directEvaluations": 518751
+    },
+    "nilpotent": {
+      "cases": 1000,
+      "accepted": 1000,
+      "maxRel": 0,
+      "maxIndexDelta": 0,
+      "transient": 386,
+      "stableEigenvalueTransient": 386,
+      "closedEvaluations": 2000,
+      "directEvaluations": 505735
+    },
+    "negative": {
+      "cases": 1000,
+      "accepted": 1000,
+      "maxRel": 1.029622038539469e-15,
+      "maxIndexDelta": 0,
+      "transient": 452,
+      "stableEigenvalueTransient": 452,
+      "closedEvaluations": 4214,
+      "directEvaluations": 522016
+    },
+    "tiny": {
+      "cases": 1000,
+      "accepted": 1000,
+      "maxRel": 2.6998355197882945e-14,
+      "maxIndexDelta": 0,
+      "transient": 433,
+      "stableEigenvalueTransient": 433,
+      "closedEvaluations": 3985,
+      "directEvaluations": 510974
+    },
+    "unit": {
+      "cases": 1000,
+      "accepted": 1000,
+      "maxRel": 2.5229900892377337e-14,
+      "maxIndexDelta": 0,
+      "transient": 1000,
+      "stableEigenvalueTransient": 0,
+      "closedEvaluations": 2999,
+      "directEvaluations": 520357
+    }
+  },
+  "controls": {
+    "differentDiagonal": true,
+    "feedback": true,
+    "unstablePole": true,
+    "normalDamped": {
+      "max": 1,
+      "index": 0,
+      "evals": 3
+    },
+    "shearedDamped": {
+      "max": 11.635514369191164,
+      "index": 9,
+      "evals": 8
+    }
+  }
+}
