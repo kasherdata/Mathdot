@@ -1,0 +1,282 @@
+[
+  {
+    "attractor": false,
+    "author_gravity": [
+      0,
+      0,
+      0
+    ],
+    "disable_z": true,
+    "force_y_exact_zero_at_zero_acceleration": false,
+    "friction": true,
+    "label": "zero_authored_2d",
+    "opt": true,
+    "parameters": {
+      "linear_accel": [
+        0,
+        0
+      ],
+      "orbit_velocity": [
+        0,
+        0
+      ],
+      "radial_accel": [
+        0,
+        0
+      ],
+      "radial_velocity": [
+        0,
+        0
+      ],
+      "tangent_accel": [
+        0,
+        0
+      ]
+    },
+    "submitted_gravity": [
+      0,
+      -9.99999997475243e-7,
+      0
+    ]
+  },
+  {
+    "attractor": false,
+    "author_gravity": [
+      0,
+      0,
+      0
+    ],
+    "disable_z": false,
+    "force_y_exact_zero_at_zero_acceleration": false,
+    "friction": true,
+    "label": "zero_authored_3d",
+    "opt": true,
+    "parameters": {
+      "linear_accel": [
+        0,
+        0
+      ],
+      "orbit_velocity": [
+        0,
+        0
+      ],
+      "radial_accel": [
+        0,
+        0
+      ],
+      "radial_velocity": [
+        0,
+        0
+      ],
+      "tangent_accel": [
+        0,
+        0
+      ]
+    },
+    "submitted_gravity": [
+      0,
+      -9.99999997475243e-7,
+      0
+    ]
+  },
+  {
+    "attractor": false,
+    "author_gravity": [
+      0,
+      -9.99999997475243e-7,
+      0
+    ],
+    "disable_z": true,
+    "force_y_exact_zero_at_zero_acceleration": false,
+    "friction": true,
+    "label": "sentinel_authored",
+    "opt": true,
+    "parameters": {
+      "linear_accel": [
+        0,
+        0
+      ],
+      "orbit_velocity": [
+        0,
+        0
+      ],
+      "radial_accel": [
+        0,
+        0
+      ],
+      "radial_velocity": [
+        0,
+        0
+      ],
+      "tangent_accel": [
+        0,
+        0
+      ]
+    },
+    "submitted_gravity": [
+      0,
+      -9.99999997475243e-7,
+      0
+    ]
+  },
+  {
+    "attractor": false,
+    "author_gravity": [
+      0,
+      -0.00000199999999495049,
+      0
+    ],
+    "disable_z": true,
+    "force_y_exact_zero_at_zero_acceleration": false,
+    "friction": true,
+    "label": "small_real_force",
+    "opt": true,
+    "parameters": {
+      "linear_accel": [
+        0,
+        0
+      ],
+      "orbit_velocity": [
+        0,
+        0
+      ],
+      "radial_accel": [
+        0,
+        0
+      ],
+      "radial_velocity": [
+        0,
+        0
+      ],
+      "tangent_accel": [
+        0,
+        0
+      ]
+    },
+    "submitted_gravity": [
+      0,
+      -0.00000199999999495049,
+      0
+    ]
+  },
+  {
+    "attractor": false,
+    "author_gravity": [
+      0,
+      0,
+      0
+    ],
+    "disable_z": true,
+    "force_y_exact_zero_at_zero_acceleration": false,
+    "friction": true,
+    "label": "ordinary",
+    "opt": false,
+    "parameters": {
+      "linear_accel": [
+        0,
+        0
+      ],
+      "orbit_velocity": [
+        0,
+        0
+      ],
+      "radial_accel": [
+        0,
+        0
+      ],
+      "radial_velocity": [
+        0,
+        0
+      ],
+      "tangent_accel": [
+        0,
+        0
+      ]
+    },
+    "submitted_gravity": [
+      0,
+      -9.99999997475243e-7,
+      0
+    ]
+  },
+  {
+    "attractor": false,
+    "author_gravity": [
+      0,
+      0,
+      0
+    ],
+    "disable_z": true,
+    "force_y_exact_zero_at_zero_acceleration": false,
+    "friction": false,
+    "label": "nonfriction",
+    "opt": true,
+    "parameters": {
+      "linear_accel": [
+        0,
+        0
+      ],
+      "orbit_velocity": [
+        0,
+        0
+      ],
+      "radial_accel": [
+        0,
+        0
+      ],
+      "radial_velocity": [
+        0,
+        0
+      ],
+      "tangent_accel": [
+        0,
+        0
+      ]
+    },
+    "submitted_gravity": [
+      0,
+      -9.99999997475243e-7,
+      0
+    ]
+  },
+  {
+    "attractor": true,
+    "author_gravity": [
+      0,
+      0,
+      0
+    ],
+    "disable_z": true,
+    "force_y_exact_zero_at_zero_acceleration": false,
+    "friction": true,
+    "label": "attractor",
+    "opt": true,
+    "parameters": {
+      "linear_accel": [
+        0,
+        0
+      ],
+      "orbit_velocity": [
+        0,
+        0
+      ],
+      "radial_accel": [
+        0,
+        0
+      ],
+      "radial_velocity": [
+        0,
+        0
+      ],
+      "tangent_accel": [
+        0,
+        0
+      ]
+    },
+    "submitted_gravity": [
+      0,
+      -9.99999997475243e-7,
+      0
+    ]
+  }
+]
