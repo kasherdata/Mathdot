@@ -1,0 +1,1119 @@
+{
+  "primary": {
+    "rows": 2400,
+    "deterministic_metrics_sha256_excluding_import_ms": "2797206acb6d1d33f281bb2432564da77036e8a6e66abbbb17327d1cfd3c444e",
+    "cohorts": {
+      "all": {
+        "mode_stats": {
+          "0": {
+            "N": 480,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.0251385093756875,
+            "screen_rmse": 0.013176690782165417,
+            "normal_vec_rmse": 0.020756819859791668,
+            "spec_rmse": 0.023758816780375,
+            "depth_rmse": 0.005754941132916667,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.0158472002846875,
+            "import_ms": 2.22517825625
+          },
+          "1": {
+            "N": 480,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.022259456209,
+            "screen_rmse": 0.011720891554534376,
+            "normal_vec_rmse": 0.02101922576214583,
+            "spec_rmse": 0.024601494603802083,
+            "depth_rmse": 0.00587615650134375,
+            "silhouette_mismatch": 0.00000182428488125,
+            "lod_error": 0.016039856175910416,
+            "import_ms": 2.23083556875
+          },
+          "2": {
+            "N": 480,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.021155017221479167,
+            "screen_rmse": 0.011146851326559166,
+            "normal_vec_rmse": 0.021189199876270833,
+            "spec_rmse": 0.024857657725041667,
+            "depth_rmse": 0.005929921033364583,
+            "silhouette_mismatch": 0.000005474852326041666,
+            "lod_error": 0.0187037865386875,
+            "import_ms": 2.23402970625
+          },
+          "3": {
+            "N": 480,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.0205158274454375,
+            "screen_rmse": 0.010872657978554792,
+            "normal_vec_rmse": 0.02166694595228125,
+            "spec_rmse": 0.025213650838416667,
+            "depth_rmse": 0.006022769879729167,
+            "silhouette_mismatch": 0.000004561271885416667,
+            "lod_error": 0.022332085684027083,
+            "import_ms": 2.22343440625
+          },
+          "4": {
+            "N": 480,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.019751530007541665,
+            "screen_rmse": 0.01042279193247375,
+            "normal_vec_rmse": 0.021050679348366668,
+            "spec_rmse": 0.024544388447427082,
+            "depth_rmse": 0.005930276158054167,
+            "silhouette_mismatch": 0.0000020074006729166666,
+            "lod_error": 0.017783577428090624,
+            "import_ms": 2.39249174375
+          }
+        },
+        "paired_candidate": {
+          "0": {
+            "same_triangles": 480,
+            "screen_better": 275,
+            "screen_worse": 80
+          },
+          "1": {
+            "same_triangles": 480,
+            "screen_better": 317,
+            "screen_worse": 98
+          },
+          "2": {
+            "same_triangles": 480,
+            "screen_better": 252,
+            "screen_worse": 85
+          },
+          "3": {
+            "same_triangles": 480,
+            "screen_better": 257,
+            "screen_worse": 173
+          }
+        }
+      },
+      "warped_stripe_plane": {
+        "mode_stats": {
+          "0": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.03616666524148148,
+            "screen_rmse": 0.018161063752222224,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.000036599377083333335,
+            "import_ms": 2.2394723333333335
+          },
+          "1": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.019919793180925925,
+            "screen_rmse": 0.009837761088333334,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.001622131454611111,
+            "import_ms": 3.1535735555555555
+          },
+          "2": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.020277430114629628,
+            "screen_rmse": 0.010008730730925926,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.006324591651,
+            "import_ms": 2.6515881111111113
+          },
+          "3": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.02021859159796296,
+            "screen_rmse": 0.009985307606907407,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.01292608829888889,
+            "import_ms": 2.9553255
+          },
+          "4": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.014553630190925926,
+            "screen_rmse": 0.007126879340759259,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.005238203957518519,
+            "import_ms": 3.989485888888889
+          }
+        },
+        "paired_candidate": {
+          "0": {
+            "same_triangles": 54,
+            "screen_better": 54,
+            "screen_worse": 0
+          },
+          "1": {
+            "same_triangles": 54,
+            "screen_better": 54,
+            "screen_worse": 0
+          },
+          "2": {
+            "same_triangles": 54,
+            "screen_better": 54,
+            "screen_worse": 0
+          },
+          "3": {
+            "same_triangles": 54,
+            "screen_better": 54,
+            "screen_worse": 0
+          }
+        }
+      },
+      "warped_stripe_curved": {
+        "mode_stats": {
+          "0": {
+            "N": 162,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.041292459816049384,
+            "screen_rmse": 0.020256502753580246,
+            "normal_vec_rmse": 0.027675759813055555,
+            "spec_rmse": 0.03167842237383333,
+            "depth_rmse": 0.0076732548438888885,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.021117400587222224,
+            "import_ms": 1.8972326666666666
+          },
+          "1": {
+            "N": 162,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.03958153517265432,
+            "screen_rmse": 0.019359087097160495,
+            "normal_vec_rmse": 0.028031185074314815,
+            "spec_rmse": 0.033053071294444444,
+            "depth_rmse": 0.00780998414562963,
+            "silhouette_mismatch": 0.0000032431731222222223,
+            "lod_error": 0.021007464029814814,
+            "import_ms": 1.830547537037037
+          },
+          "2": {
+            "N": 162,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.03674413538895062,
+            "screen_rmse": 0.017861821095617285,
+            "normal_vec_rmse": 0.028383272180555554,
+            "spec_rmse": 0.03344884325575926,
+            "depth_rmse": 0.007851965777981482,
+            "silhouette_mismatch": 0.000009733070801851852,
+            "lod_error": 0.02420028323425926,
+            "import_ms": 1.9071870925925927
+          },
+          "3": {
+            "N": 162,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.035640202355061726,
+            "screen_rmse": 0.017312591781419754,
+            "normal_vec_rmse": 0.02905889370225926,
+            "spec_rmse": 0.03368415309,
+            "depth_rmse": 0.008174237469425926,
+            "silhouette_mismatch": 0.000008108927796296296,
+            "lod_error": 0.028144484331296297,
+            "import_ms": 1.701240148148148
+          },
+          "4": {
+            "N": 162,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.03464809403185185,
+            "screen_rmse": 0.016855608439141974,
+            "normal_vec_rmse": 0.028273091453117283,
+            "spec_rmse": 0.03304608256419136,
+            "depth_rmse": 0.008025897892222222,
+            "silhouette_mismatch": 0.000002162541736419753,
+            "lod_error": 0.02347635949,
+            "import_ms": 1.9916088703703703
+          }
+        },
+        "paired_candidate": {
+          "0": {
+            "same_triangles": 162,
+            "screen_better": 132,
+            "screen_worse": 29
+          },
+          "1": {
+            "same_triangles": 162,
+            "screen_better": 128,
+            "screen_worse": 33
+          },
+          "2": {
+            "same_triangles": 162,
+            "screen_better": 121,
+            "screen_worse": 40
+          },
+          "3": {
+            "same_triangles": 162,
+            "screen_better": 89,
+            "screen_worse": 72
+          }
+        }
+      },
+      "warped_cross": {
+        "mode_stats": {
+          "0": {
+            "N": 72,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.028438831412361112,
+            "screen_rmse": 0.014321854901111111,
+            "normal_vec_rmse": 0.020756819859791668,
+            "spec_rmse": 0.023758816780375,
+            "depth_rmse": 0.005754941132916667,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.0158472002846875,
+            "import_ms": 2.665230541666667
+          },
+          "1": {
+            "N": 72,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.02476369796625,
+            "screen_rmse": 0.012468754127763888,
+            "normal_vec_rmse": 0.02102338880573611,
+            "spec_rmse": 0.024789803470833333,
+            "depth_rmse": 0.0058574881092222225,
+            "silhouette_mismatch": 0.0000024323798416666664,
+            "lod_error": 0.01616113088601389,
+            "import_ms": 2.790812
+          },
+          "2": {
+            "N": 72,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.023056772553055556,
+            "screen_rmse": 0.011617180973222223,
+            "normal_vec_rmse": 0.021287454135416668,
+            "spec_rmse": 0.025086632441819443,
+            "depth_rmse": 0.005888974333486111,
+            "silhouette_mismatch": 0.000007299803101388889,
+            "lod_error": 0.019731360338444446,
+            "import_ms": 1.8659980416666666
+          },
+          "3": {
+            "N": 72,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.022462365808888888,
+            "screen_rmse": 0.011315056014875,
+            "normal_vec_rmse": 0.021794170276694443,
+            "spec_rmse": 0.0252631148175,
+            "depth_rmse": 0.0061306781020694446,
+            "silhouette_mismatch": 0.000006081695847222222,
+            "lod_error": 0.024339885323194446,
+            "import_ms": 2.2493113333333334
+          },
+          "4": {
+            "N": 72,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.023056772553055556,
+            "screen_rmse": 0.011617180973222223,
+            "normal_vec_rmse": 0.021287454135416668,
+            "spec_rmse": 0.025086632441819443,
+            "depth_rmse": 0.005888974333486111,
+            "silhouette_mismatch": 0.000007299803101388889,
+            "lod_error": 0.019731360338444446,
+            "import_ms": 2.1267124583333334
+          }
+        },
+        "paired_candidate": {
+          "0": {
+            "same_triangles": 72,
+            "screen_better": 59,
+            "screen_worse": 13
+          },
+          "1": {
+            "same_triangles": 72,
+            "screen_better": 53,
+            "screen_worse": 19
+          },
+          "2": {
+            "same_triangles": 72,
+            "screen_better": 0,
+            "screen_worse": 0
+          },
+          "3": {
+            "same_triangles": 72,
+            "screen_better": 25,
+            "screen_worse": 46
+          }
+        }
+      },
+      "warped_constant": {
+        "mode_stats": {
+          "0": {
+            "N": 72,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0.0033927011582333333,
+            "normal_vec_rmse": 0.020756819859791668,
+            "spec_rmse": 0.023758816780375,
+            "depth_rmse": 0.005754941132916667,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.0158472002846875,
+            "import_ms": 2.161205625
+          },
+          "1": {
+            "N": 72,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0.00353518720615,
+            "normal_vec_rmse": 0.02102338880573611,
+            "spec_rmse": 0.024789803470833333,
+            "depth_rmse": 0.0058574881092222225,
+            "silhouette_mismatch": 0.0000024323798416666664,
+            "lod_error": 0.01616113088601389,
+            "import_ms": 1.8438264583333333
+          },
+          "2": {
+            "N": 72,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0.0035899808439819447,
+            "normal_vec_rmse": 0.021287454135416668,
+            "spec_rmse": 0.025086632441819443,
+            "depth_rmse": 0.005888974333486111,
+            "silhouette_mismatch": 0.000007299803101388889,
+            "lod_error": 0.019731360338444446,
+            "import_ms": 2.4410494583333335
+          },
+          "3": {
+            "N": 72,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0.003640986307698611,
+            "normal_vec_rmse": 0.021794170276694443,
+            "spec_rmse": 0.0252631148175,
+            "depth_rmse": 0.0061306781020694446,
+            "silhouette_mismatch": 0.000006081695847222222,
+            "lod_error": 0.024339885323194446,
+            "import_ms": 2.0006587916666665
+          },
+          "4": {
+            "N": 72,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0.0033927011582333333,
+            "normal_vec_rmse": 0.020756819859791668,
+            "spec_rmse": 0.023758816780375,
+            "depth_rmse": 0.005754941132916667,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.0158472002846875,
+            "import_ms": 2.009161166666667
+          }
+        },
+        "paired_candidate": {
+          "0": {
+            "same_triangles": 72,
+            "screen_better": 0,
+            "screen_worse": 0
+          },
+          "1": {
+            "same_triangles": 72,
+            "screen_better": 33,
+            "screen_worse": 14
+          },
+          "2": {
+            "same_triangles": 72,
+            "screen_better": 38,
+            "screen_worse": 16
+          },
+          "3": {
+            "same_triangles": 72,
+            "screen_better": 39,
+            "screen_worse": 15
+          }
+        }
+      },
+      "affine": {
+        "mode_stats": {
+          "0": {
+            "N": 120,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.011470918545,
+            "screen_rmse": 0.006559272087221667,
+            "normal_vec_rmse": 0.020756819859791668,
+            "spec_rmse": 0.023758816780375,
+            "depth_rmse": 0.005754941132916667,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.0158472002846875,
+            "import_ms": 2.435824675
+          },
+          "1": {
+            "N": 120,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.01178062664175,
+            "screen_rmse": 0.0067194413468725,
+            "normal_vec_rmse": 0.021006736631375,
+            "spec_rmse": 0.024036568002708335,
+            "depth_rmse": 0.005932161677708333,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.0156760320456,
+            "import_ms": 2.252211925
+          },
+          "2": {
+            "N": 120,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.012056579027416667,
+            "screen_rmse": 0.006845720907914167,
+            "normal_vec_rmse": 0.020894437098833332,
+            "spec_rmse": 0.024170733574708333,
+            "depth_rmse": 0.006052761133,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.015621065139416667,
+            "import_ms": 2.5839731
+          },
+          "3": {
+            "N": 120,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.011373250898,
+            "screen_rmse": 0.00665161919265,
+            "normal_vec_rmse": 0.021285272979041668,
+            "spec_rmse": 0.025065258901166666,
+            "depth_rmse": 0.005699045212708333,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.016308686766525,
+            "import_ms": 2.717184875
+          },
+          "4": {
+            "N": 120,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.011847995969416667,
+            "screen_rmse": 0.006723071354838334,
+            "normal_vec_rmse": 0.020807479534633334,
+            "spec_rmse": 0.024258072794733333,
+            "depth_rmse": 0.005899793197875,
+            "silhouette_mismatch": 7.302894866666666e-7,
+            "lod_error": 0.015736896246099998,
+            "import_ms": 2.604502175
+          }
+        },
+        "paired_candidate": {
+          "0": {
+            "same_triangles": 120,
+            "screen_better": 30,
+            "screen_worse": 38
+          },
+          "1": {
+            "same_triangles": 120,
+            "screen_better": 49,
+            "screen_worse": 32
+          },
+          "2": {
+            "same_triangles": 120,
+            "screen_better": 39,
+            "screen_worse": 29
+          },
+          "3": {
+            "same_triangles": 120,
+            "screen_better": 50,
+            "screen_worse": 40
+          }
+        }
+      }
+    }
+  },
+  "heldout": {
+    "rows": 1800,
+    "deterministic_metrics_sha256_excluding_import_ms": "dc921b7874de1e6a14cec92019389ceec020b91778f6130e4c48ba30a1d9c00f",
+    "cohorts": {
+      "all": {
+        "mode_stats": {
+          "0": {
+            "N": 360,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.022484200987222223,
+            "screen_rmse": 0.010664721319777777,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.000036599377083333335,
+            "import_ms": 1.521364225
+          },
+          "1": {
+            "N": 360,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.013391941135805555,
+            "screen_rmse": 0.006261961119777778,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.0012274736171694444,
+            "import_ms": 1.8187466
+          },
+          "2": {
+            "N": 360,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.013477738757666667,
+            "screen_rmse": 0.006297587770611111,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.0048362301194722224,
+            "import_ms": 1.9997056416666668
+          },
+          "3": {
+            "N": 360,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.013441271357,
+            "screen_rmse": 0.0062864872961083335,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.009754951115969444,
+            "import_ms": 1.72666265
+          },
+          "4": {
+            "N": 360,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.010621505478066666,
+            "screen_rmse": 0.004945599381313889,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.0033858009877680557,
+            "import_ms": 1.8909728083333333
+          }
+        },
+        "paired_candidate": {
+          "0": {
+            "same_triangles": 360,
+            "screen_better": 216,
+            "screen_worse": 0
+          },
+          "1": {
+            "same_triangles": 360,
+            "screen_better": 187,
+            "screen_worse": 29
+          },
+          "2": {
+            "same_triangles": 360,
+            "screen_better": 162,
+            "screen_worse": 0
+          },
+          "3": {
+            "same_triangles": 360,
+            "screen_better": 183,
+            "screen_worse": 33
+          }
+        }
+      },
+      "warped_stripe_plane": {
+        "mode_stats": {
+          "0": {
+            "N": 162,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.041974820338024695,
+            "screen_rmse": 0.01967284407895062,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.000036599377083333335,
+            "import_ms": 1.567540537037037
+          },
+          "1": {
+            "N": 162,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.02506455246882716,
+            "screen_rmse": 0.011587390164808642,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.001624379581537037,
+            "import_ms": 2.058234759259259
+          },
+          "2": {
+            "N": 162,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.025200613315,
+            "screen_rmse": 0.011636495573339506,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.006436117393962963,
+            "import_ms": 1.7982748703703704
+          },
+          "3": {
+            "N": 162,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.025150286085925927,
+            "screen_rmse": 0.011626669858407407,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.012994359207037037,
+            "import_ms": 1.8413312222222222
+          },
+          "4": {
+            "N": 162,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.01885342824922222,
+            "screen_rmse": 0.00863207693045679,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.005318261057234568,
+            "import_ms": 1.9892246851851851
+          }
+        },
+        "paired_candidate": {
+          "0": {
+            "same_triangles": 162,
+            "screen_better": 162,
+            "screen_worse": 0
+          },
+          "1": {
+            "same_triangles": 162,
+            "screen_better": 162,
+            "screen_worse": 0
+          },
+          "2": {
+            "same_triangles": 162,
+            "screen_better": 162,
+            "screen_worse": 0
+          },
+          "3": {
+            "same_triangles": 162,
+            "screen_better": 161,
+            "screen_worse": 1
+          }
+        }
+      },
+      "warped_cross": {
+        "mode_stats": {
+          "0": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.023970212234074074,
+            "screen_rmse": 0.012079609895,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.000036599377083333335,
+            "import_ms": 1.6186877777777777
+          },
+          "1": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.014085950165555555,
+            "screen_rmse": 0.006984236970759259,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.001624379581537037,
+            "import_ms": 1.961984
+          },
+          "2": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.014249751772777777,
+            "screen_rmse": 0.007074431750722222,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.006436117393962963,
+            "import_ms": 3.172610722222222
+          },
+          "3": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.014157617455555556,
+            "screen_rmse": 0.007029905732166667,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.012994359207037037,
+            "import_ms": 1.6790842222222222
+          },
+          "4": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0.014249751772777777,
+            "screen_rmse": 0.007074431750722222,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.006436117393962963,
+            "import_ms": 1.878328888888889
+          }
+        },
+        "paired_candidate": {
+          "0": {
+            "same_triangles": 54,
+            "screen_better": 54,
+            "screen_worse": 0
+          },
+          "1": {
+            "same_triangles": 54,
+            "screen_better": 25,
+            "screen_worse": 29
+          },
+          "2": {
+            "same_triangles": 54,
+            "screen_better": 0,
+            "screen_worse": 0
+          },
+          "3": {
+            "same_triangles": 54,
+            "screen_better": 22,
+            "screen_worse": 32
+          }
+        }
+      },
+      "warped_constant": {
+        "mode_stats": {
+          "0": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.000036599377083333335,
+            "import_ms": 1.4521852222222222
+          },
+          "1": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.001624379581537037,
+            "import_ms": 1.8352205555555556
+          },
+          "2": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.006436117393962963,
+            "import_ms": 2.5508188333333335
+          },
+          "3": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.012994359207037037,
+            "import_ms": 2.012916
+          },
+          "4": {
+            "N": 54,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.000036599377083333335,
+            "import_ms": 1.9995190555555555
+          }
+        },
+        "paired_candidate": {
+          "0": {
+            "same_triangles": 54,
+            "screen_better": 0,
+            "screen_worse": 0
+          },
+          "1": {
+            "same_triangles": 54,
+            "screen_better": 0,
+            "screen_worse": 0
+          },
+          "2": {
+            "same_triangles": 54,
+            "screen_better": 0,
+            "screen_worse": 0
+          },
+          "3": {
+            "same_triangles": 54,
+            "screen_better": 0,
+            "screen_worse": 0
+          }
+        }
+      },
+      "affine": {
+        "mode_stats": {
+          "0": {
+            "N": 90,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.000036599377083333335,
+            "import_ms": 1.4213601333333334
+          },
+          "1": {
+            "N": 90,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.00003675572406666667,
+            "import_ms": 1.2918411
+          },
+          "2": {
+            "N": 90,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.000036568296,
+            "import_ms": 1.3278700666666667
+          },
+          "3": {
+            "N": 90,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.00003672684276666667,
+            "import_ms": 1.3770542666666667
+          },
+          "4": {
+            "N": 90,
+            "triangles": 597.3333333333334,
+            "texture_rmse": 0,
+            "screen_rmse": 0,
+            "normal_vec_rmse": 0,
+            "spec_rmse": 0,
+            "depth_rmse": 0,
+            "silhouette_mismatch": 0,
+            "lod_error": 0.00008670398542222223,
+            "import_ms": 1.6565780333333333
+          }
+        },
+        "paired_candidate": {
+          "0": {
+            "same_triangles": 90,
+            "screen_better": 0,
+            "screen_worse": 0
+          },
+          "1": {
+            "same_triangles": 90,
+            "screen_better": 0,
+            "screen_worse": 0
+          },
+          "2": {
+            "same_triangles": 90,
+            "screen_better": 0,
+            "screen_worse": 0
+          },
+          "3": {
+            "same_triangles": 90,
+            "screen_better": 0,
+            "screen_worse": 0
+          }
+        }
+      }
+    },
+    "source_selector_average_triangles": {
+      "48": {
+        "0": 256,
+        "1": 256,
+        "2": 256,
+        "3": 256,
+        "4": 256
+      },
+      "96": {
+        "0": 256,
+        "1": 256,
+        "2": 256,
+        "3": 355.55555555555554,
+        "4": 256
+      },
+      "192": {
+        "0": 256,
+        "1": 256,
+        "2": 355.55555555555554,
+        "3": 512,
+        "4": 331.85185185185185
+      },
+      "512": {
+        "0": 256,
+        "1": 284.44444444444446,
+        "2": 512,
+        "3": 853.3333333333334,
+        "4": 512
+      },
+      "1080": {
+        "0": 256,
+        "1": 483.55555555555554,
+        "2": 853.3333333333334,
+        "3": 1365.3333333333333,
+        "4": 749.0370370370371
+      },
+      "1920": {
+        "0": 256,
+        "1": 512,
+        "2": 1365.3333333333333,
+        "3": 2048,
+        "4": 1042.962962962963
+      }
+    }
+  },
+  "overlay": {
+    "rows": 270,
+    "deterministic_metrics_sha256": "8dc88e3a44709e2be13ecb056eba1a6009216aba30f754e786477a708e638157",
+    "violations_total": 0,
+    "mode_stats": {
+      "0": {
+        "N": 54,
+        "valid": 54,
+        "max_dominant_uv": 0.01972779859631148,
+        "max_uv": 0.024541396176061665,
+        "max_tex_lipschitz_bound": 0.3817593621524426,
+        "max_observed_tex": 0.326812553185,
+        "tested_pairs": 14587.666666666666,
+        "overlay_points": 52867.333333333336
+      },
+      "1": {
+        "N": 54,
+        "valid": 54,
+        "max_dominant_uv": 0.010158376806578518,
+        "max_uv": 0.011873786188822223,
+        "max_tex_lipschitz_bound": 0.2115495741817963,
+        "max_observed_tex": 0.18137209614119815,
+        "tested_pairs": 15173.444444444445,
+        "overlay_points": 56490.88888888889
+      },
+      "2": {
+        "N": 54,
+        "valid": 54,
+        "max_dominant_uv": 0.010378488856688888,
+        "max_uv": 0.011831286076142223,
+        "max_tex_lipschitz_bound": 0.21291830450469074,
+        "max_observed_tex": 0.18256198449277591,
+        "tested_pairs": 15196.333333333334,
+        "overlay_points": 56604.22222222222
+      },
+      "3": {
+        "N": 54,
+        "valid": 54,
+        "max_dominant_uv": 0.01042194300260074,
+        "max_uv": 0.012124271434002777,
+        "max_tex_lipschitz_bound": 0.21561799124847592,
+        "max_observed_tex": 0.18558230554623148,
+        "tested_pairs": 15163.888888888889,
+        "overlay_points": 56635.77777777778
+      },
+      "4": {
+        "N": 54,
+        "valid": 54,
+        "max_dominant_uv": 0.007534783289369815,
+        "max_uv": 0.017174533255719073,
+        "max_tex_lipschitz_bound": 0.15669118385050926,
+        "max_observed_tex": 0.1348107247440185,
+        "tested_pairs": 15372.851851851852,
+        "overlay_points": 57162.37037037037
+      }
+    },
+    "paired_candidate": {
+      "0": {
+        "max_tex_lipschitz_bound": {
+          "better": 54,
+          "worse": 0
+        },
+        "max_observed_tex": {
+          "better": 54,
+          "worse": 0
+        },
+        "max_uv": {
+          "better": 36,
+          "worse": 18
+        }
+      },
+      "1": {
+        "max_tex_lipschitz_bound": {
+          "better": 50,
+          "worse": 4
+        },
+        "max_observed_tex": {
+          "better": 50,
+          "worse": 4
+        },
+        "max_uv": {
+          "better": 4,
+          "worse": 50
+        }
+      },
+      "2": {
+        "max_tex_lipschitz_bound": {
+          "better": 49,
+          "worse": 5
+        },
+        "max_observed_tex": {
+          "better": 49,
+          "worse": 5
+        },
+        "max_uv": {
+          "better": 6,
+          "worse": 48
+        }
+      },
+      "3": {
+        "max_tex_lipschitz_bound": {
+          "better": 51,
+          "worse": 1
+        },
+        "max_observed_tex": {
+          "better": 49,
+          "worse": 5
+        },
+        "max_uv": {
+          "better": 6,
+          "worse": 48
+        }
+      }
+    }
+  }
+}
