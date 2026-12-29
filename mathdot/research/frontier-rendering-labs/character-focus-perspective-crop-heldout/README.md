@@ -23,3 +23,7 @@ Actual visible alpha object refuses and returns byte-identical baseline; switchi
     godot --path mathdot/research/frontier-rendering-labs/character-focus-perspective-crop-heldout --rendering-method forward_plus --rendering-driver vulkan --script res://test.gd > focus_perspective_crop_heldout.log 2>&1
 
 Actual visible Forward+ only; host timeout 120 s recommended, stop only this fixture PID if stalled. Native machine-readable `FOCUS_PERSPECTIVE_CROP_HELDOUT=`; exit0 PASS, exit1 FAIL, exit2 unsupported renderer/headless. Author not compiled or run; no GPU claim until actual result. No private game assets, game saves, core engine modification, whole-scene candidate supersampling, or production integration.
+
+## Actual Radeon result
+
+**PASS** all eight phases, exit0. Crop ROI RMSE ratio .2951388, motion residual .300963, mixed-edge .394337, border .330225, cross-seam gradient .728231; max independent projection pixel residual .000216944, depth coefficient residual zero; all unanimous control pixels agreed and outside crop exactly unchanged. Restricted opaque perspective local-frustum correctness only; no automatic eligibility, transparent handling, production, or runtime performance claim. Earlier failed orthographic tests remain recorded.
