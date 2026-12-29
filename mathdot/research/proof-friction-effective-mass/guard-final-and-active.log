@@ -1,0 +1,11 @@
+GUARD ordinary prepared16000 admitted16000 negative0 >tol0 maxrel5.90403206746e-08 fallback_bitdiff0 factorPosWhenStoredNonpos0 | 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+GUARD staticB prepared16000 admitted16000 negative0 >tol0 maxrel5.90313103895e-08 fallback_bitdiff0 factorPosWhenStoredNonpos0 | 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+GUARD soft prepared16000 admitted16000 negative0 >tol0 maxrel5.92571698733e-08 fallback_bitdiff0 factorPosWhenStoredNonpos0 | 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+GUARD anisotropic prepared16000 admitted16000 negative0 >tol0 maxrel5.92787388463e-08 fallback_bitdiff0 factorPosWhenStoredNonpos0 | 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+GUARD near_parallel prepared16000 admitted1962 negative0 >tol0 maxrel5.84179599599e-08 fallback_bitdiff0 factorPosWhenStoredNonpos0 | 0/0/0 0/0/0 3370/281/1.53059e+11 0/0/0 0/0/0
+GUARD extreme_factor_null prepared6295 admitted0 negative0 >tol0 maxrel0 fallback_bitdiff0 factorPosWhenStoredNonpos8400 | 1549/975/3.15356e+15 1549/975/3.15356e+15 1448/655/1.66112e+15 0/0/0 1549/975/3.15356e+15
+GUARD nonunit prepared16000 admitted16000 negative0 >tol0 maxrel5.92678254443e-08 fallback_bitdiff0 factorPosWhenStoredNonpos0 | 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+GUARD zero_offset prepared16000 admitted16000 negative0 >tol0 maxrel5.95970678004e-08 fallback_bitdiff0 factorPosWhenStoredNonpos0 | 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+GUARD invalid_matrix prepared0 admitted0 negative0 >tol0 maxrel0 fallback_bitdiff0 factorPosWhenStoredNonpos0 | 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+STALE guarded source bitwise 1
+ACTIVE ordinary n4000 min0 p251 median7 p7516 p9016 max16 mean8.193 full161305 zero1000\nACTIVE staticB n4000 min0 p252 median11 p7516 p9016 max16 mean9.259 full161804 zero1000\nACTIVE soft n4000 min0 p251 median7 p7516 p9016 max16 mean8.274 full161459 zero1000\n

@@ -1,0 +1,71 @@
+{
+  "baseline_hash": "f71086c8cb16f369087f9433a63199be2720e05c6669adff0f296388eaa09d40",
+  "native_world_receipt_sha256": "8ab426e96d4d3fcd7ada892e1de3ec83100021b86944c1ca7261825cc79806ec",
+  "baseline_queries": {
+    "preserved": 2984,
+    "not_collision": 3744,
+    "eligible_empty": 760
+  },
+  "native_world_receipts": 760,
+  "replay": {
+    "recovered": 760
+  },
+  "certified_pairs": 3040,
+  "max_old_cap_emulation_peak": 17,
+  "max_whole_reselection_work": 2308,
+  "max_actual_reselection_work": 524,
+  "max_bounded_full_clip_peak": 256,
+  "independent_actual": {
+    "old_chart": "recovered",
+    "old_chart_pairs": 4,
+    "world_plane_B": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      0.0
+    ],
+    "new_guard": "source_world_plane_B"
+  },
+  "policy_controls_239": {
+    "old_nonempty_preserved": 109,
+    "shallow_or_tangent_empty": 28,
+    "not_collision": 68,
+    "missing_world_receipt_empty": 7,
+    "unsupported_tilt_empty": 20,
+    "active_margin_empty": 7
+  },
+  "explicit_refusals": {
+    "old_emitted_sink_empty": "old_emitted_preserved",
+    "unknown_status": "old_status_refused",
+    "old_incomplete": "old_status_refused",
+    "old_error": "old_status_refused",
+    "negative_calls": "old_status_refused",
+    "missing_calls": "old_status_refused",
+    "no_callback": "no_callback",
+    "collision_only": "no_callback",
+    "active_margin": "margin",
+    "source_margin_active": "margin",
+    "unsupported_precision": "precision",
+    "other_feature": "feature",
+    "other_shape": "feature",
+    "whole_V": "whole_mesh_budget",
+    "whole_F": "whole_mesh_budget",
+    "whole_I": "whole_mesh_budget",
+    "whole_combined": "whole_mesh_budget",
+    "reselection_count_invalid": "whole_mesh_budget",
+    "face_count257": "face_budget",
+    "prefix_mismatch_A": "prefix",
+    "prefix_mismatch_B": "prefix",
+    "nonuniform": "transform",
+    "reflection": "transform",
+    "tilt": "transform",
+    "world_duplicate": "world_geometry",
+    "world_nonplanar": "world_geometry",
+    "world_exact_tangent": "shallow_or_tangent",
+    "world_shallow": "shallow_or_tangent",
+    "world_negative_depth": "shallow_or_tangent"
+  },
+  "seconds": 87.72910621799974
+}
