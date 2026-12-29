@@ -1,0 +1,24 @@
+Mathdot v4.8.stable.custom_build.edf98d6e8 (2026-12-28 04:48:16 UTC) - https://github.com/kasherdata/Mathdot
+
+{"case":"cross","contacts":"[]","expected_hit":true,"hits":0,"public_axis":0.00000399999998990097,"public_expected_legacy":0.00000399999998990097,"rest":"{ \"point\": (0.0, 0.500001, 0.0), \"normal\": (0.0, 1.0, 0.0), \"rid\": RID(115964116992), \"collider_id\": 27749516823, \"shape\": 0, \"linear_velocity\": (0.0, 0.0, 0.0) }"}
+Contact mismatch cross
+{"case":"near_contact","contacts":"[]","expected_hit":true,"hits":0,"public_axis":0.0000040311288103112,"public_expected_legacy":0.0000040311288103112,"rest":"{ \"point\": (0.0, 0.500001, 0.0), \"normal\": (0.0, 1.0, 0.0), \"rid\": RID(115964116992), \"collider_id\": 27749516823, \"shape\": 0, \"linear_velocity\": (0.0, 0.0, 0.0) }"}
+Contact mismatch near_contact
+{"case":"far_control","contacts":"[]","expected_hit":false,"hits":0,"public_axis":0.00000499999987368938,"public_expected_legacy":0.00000499999987368938,"rest":"{ \"point\": (0.0, 0.500001, 0.0), \"normal\": (0.0, 1.0, 0.0), \"rid\": RID(115964116992), \"collider_id\": 27749516823, \"shape\": 0, \"linear_velocity\": (0.0, 0.0, 0.0) }"}
+{"case":"ordinary_contact","contacts":"[(0.0, -0.000001, 0.0), (0.0, 0.000001, 0.0)]","expected_hit":true,"hits":1,"public_axis":0.000000499999998737621,"public_expected_legacy":0.0000005,"rest":"{ \"point\": (0.0, 0.000001, 0.0), \"normal\": (0.0, 1.0, 0.0), \"rid\": RID(115964116992), \"collider_id\": 27749516823, \"shape\": 0, \"linear_velocity\": (0.0, 0.0, 0.0) }"}
+{"case":"parallel_contact","contacts":"[(0.0, 0.5, 0.0), (0.0, 0.500001, 0.0)]","expected_hit":true,"hits":1,"public_axis":0.000000499999998737621,"public_expected_legacy":0.0000005,"rest":"{ \"point\": (0.0, 0.500001, 0.0), \"normal\": (0.0, 1.0, 0.0), \"rid\": RID(115964116992), \"collider_id\": 27749516823, \"shape\": 0, \"linear_velocity\": (0.0, 0.0, 0.0) }"}
+{"case":"scaled_cross","contacts":"[]","expected_hit":true,"hits":0,"public_axis":4.0,"public_expected_legacy":4.0,"rest":"{  }"}
+Contact mismatch scaled_cross
+{"case":"scaled_near_contact","contacts":"[]","expected_hit":true,"hits":0,"public_axis":4.03112888336182,"public_expected_legacy":4.03112888336182,"rest":"{  }"}
+Contact mismatch scaled_near_contact
+{"case":"scaled_far_control","contacts":"[]","expected_hit":false,"hits":0,"public_axis":5.0,"public_expected_legacy":5.0,"rest":"{  }"}
+{"case":"scaled_ordinary_contact","contacts":"[(0.0, 0.0, -0.5), (0.0, 0.0, 1.0)]","expected_hit":true,"hits":1,"public_axis":0.5,"public_expected_legacy":0.5,"rest":"{ \"point\": (0.0, 0.0, 1.0), \"normal\": (0.0, 0.0, 1.0), \"rid\": RID(115964116992), \"collider_id\": 27749516823, \"shape\": 0, \"linear_velocity\": (0.0, 0.0, 0.0) }"}
+{"case":"scaled_ordinary_cross","contacts":"[(0.0, -1.0, 0.0), (0.0, 1.0, 0.0)]","expected_hit":true,"hits":1,"public_axis":0.0,"public_expected_legacy":0.0,"rest":"{ \"point\": (0.0, 1.0, 0.0), \"normal\": (0.0, 1.0, 0.0), \"rid\": RID(115964116992), \"collider_id\": 27749516823, \"shape\": 0, \"linear_velocity\": (0.0, 0.0, 0.0) }"}
+{"case":"scaled_parallel_contact","contacts":"[(0.0, 500000.0, -0.5), (0.0, 500000.0, 1.0)]","expected_hit":true,"hits":1,"public_axis":0.5,"public_expected_legacy":0.5,"rest":"{ \"point\": (0.0, 500000.0, 1.0), \"normal\": (0.0, 0.0, 1.0), \"rid\": RID(115964116992), \"collider_id\": 27749516823, \"shape\": 0, \"linear_velocity\": (0.0, 0.0, 0.0) }"}
+{"case":"ordinary_character","contacts":"[(0.000002, 0.5, -0.1), (-0.000006, 0.5, 0.3)]","expected_hit":true,"hits":1,"public_axis":0.200000002980232,"public_expected_legacy":0.200000002980232,"rest":"{ \"point\": (-0.000006, 0.5, 0.3), \"normal\": (-0.00002, 0.0, 1.0), \"rid\": RID(115964116992), \"collider_id\": 27749516823, \"shape\": 0, \"linear_velocity\": (0.0, 0.0, 0.0) }"}
+Contact mismatch scaled_margin_hit
+{"case":"scaled_margin_hit","contacts":"[]","expected_hit":true,"hits":0,"public_axis":4.71699047088623,"public_expected_legacy":4.71699047088623,"rest":"{  }"}
+{"case":"scaled_margin_miss","contacts":"[]","expected_hit":false,"hits":0,"public_axis":4.71699047088623,"public_expected_legacy":4.71699047088623,"rest":"{  }"}
+{"case":"ordinary_miss","contacts":"[]","expected_hit":false,"hits":0,"public_axis":3.0,"public_expected_legacy":3.0,"rest":"{  }"}
+{"case":"cylinder_counterexample","contacts":"[(8999.999, 0.0, 0.0), (9000.0, 0.0, 0.0)]","hits":1}
+REGRESSION_FAILURES=5

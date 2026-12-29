@@ -1,0 +1,691 @@
+[
+  {
+    "family": "240",
+    "scope": "lean/docs/240.md",
+    "scope_blob": "d616594fc18948fdd4cc26c7f8ca993fdb526f76",
+    "comparator": "lean/ComparatorChallenges/CHObstruction.lean",
+    "comparator_blob": "3593ffad8091dbe4356fe01f7c4c7d7dfa8ce6ac",
+    "range": [
+      80,
+      108
+    ],
+    "disposition": "CH-conditional AEC threshold obstruction; no effective finite-state consequence.",
+    "selected_papers": [
+      "preprints/A-CH-Obstruction-to-a-Prescribed-Categoricity-Threshold-September-24-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "241",
+    "scope": "lean/docs/241.md",
+    "scope_blob": "a3f7a6cfde613509d0a953c92601ae93d36225f3",
+    "comparator": "lean/ComparatorChallenges/DegreeRigidity.lean",
+    "comparator_blob": "6a90bf57d0240e799a371c917cb2aee14a354d03",
+    "range": [
+      22,
+      45
+    ],
+    "disposition": "Order automorphisms of full Turing degree structure fix each degree; not a computable finite canonicalization.",
+    "selected_papers": [
+      "preprints/Rigidity-of-the-Turing-degrees-September-24-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "242",
+    "scope": "lean/docs/242.md",
+    "scope_blob": "bd25e975fa489a857799fe63e10890a3de33e9a7",
+    "comparator": "lean/ComparatorChallenges/SingleFold.lean",
+    "comparator_blob": "1ca4b4e2c4aabdc4a3a8d45d661502273f4bf919",
+    "range": [
+      8,
+      30
+    ],
+    "disposition": "Unique complete tuple natural witness for recursively enumerable sets. Not a tractable solver; undecidability companion not selected.",
+    "selected_papers": [
+      "preprints/Single-fold-Diophantine-representations-September-24-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "243",
+    "scope": "lean/docs/243.md",
+    "scope_blob": "107bc77eda4fa98af2252539cd189a621188001b",
+    "comparator": "lean/ComparatorChallenges/ChoicelessPolynomialTime.lean",
+    "comparator_blob": "bd3c72dce00153c675c2bd897bb1a7ed4cba9c15",
+    "range": [
+      533,
+      561
+    ],
+    "disposition": "One explicit finite isomorphism-invariant polynomial-time query outside stated CPT language. Symmetric-choice companion unselected; no graph-layout algorithm.",
+    "selected_papers": [
+      "preprints/Choiceless-polynomial-time-with-counting-does-not-capture-polynomial-time-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "244",
+    "scope": "lean/docs/244.md",
+    "scope_blob": "5756099ffd08f45da45dc7d97d2f6b95b61e1988",
+    "comparator": "lean/ComparatorChallenges/PartitionPrinciple.lean",
+    "comparator_blob": "e551315f882d35ba66f9f24bd67f27ce30cfd2f5",
+    "range": [
+      246,
+      278
+    ],
+    "disposition": "Ground-model construction with countability and inaccessible-cardinal hypotheses. Relative-consistency separate comparator unselected.",
+    "selected_papers": [
+      "preprints/The-Partition-Principle-does-not-imply-Choice-September-24-2026/partition-principle-without-choice.pdf"
+    ]
+  },
+  {
+    "family": "245",
+    "scope": "lean/docs/245.md",
+    "scope_blob": "aa178b65d140bba1898a8c462b18bbe0ce1e4fa4",
+    "comparator": "lean/ComparatorChallenges/TypeSystemNormalization.lean",
+    "comparator_blob": "6a4260f96d16d6fb9821424b0d125de562d7e2b5",
+    "range": [
+      100,
+      123
+    ],
+    "disposition": "System-wide weak normalization implies strong normalization for legal terms of pure type system, any sort/rules. A terminating path for one shader/script does NOT prove termination; no direct engine proof gate.",
+    "selected_papers": [
+      "preprints/Weak-and-strong-normalization-in-pure-type-systems-September-25-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "246",
+    "scope": "lean/docs/246.md",
+    "scope_blob": "bef79858e71e71da41bed7429271edd013567224",
+    "comparator": "lean/ComparatorChallenges/CannonGeometricAction.lean",
+    "comparator_blob": "4ede8c0a47dadbee68a946392420d572e4b04a21",
+    "range": [
+      73,
+      100
+    ],
+    "disposition": "Thin triangles + boundary S² imply proper cocompact isometric H³ action with finite kernel; not arbitrary navigation mesh or finite routing.",
+    "selected_papers": [
+      "preprints/A-Modulus-Proof-of-Cannons-Conjecture-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "247",
+    "scope": "lean/docs/247.md",
+    "scope_blob": "48b7524fc27a628da6dcad6b41798ce7eaafd3b2",
+    "comparator": "lean/ComparatorChallenges/PeriodicGroup.lean",
+    "comparator_blob": "7656ab1dcbfc8aefbd95c1c68a2d9a97f8f58fd9",
+    "range": [
+      35,
+      57
+    ],
+    "disposition": "Infinite finitely presented periodic group and Steinberg characteristic2 witness; no common exponent or nil-algebra conclusion in selected statement.",
+    "selected_papers": [
+      "preprints/An-infinite-finitely-presented-periodic-group-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "248",
+    "scope": "lean/docs/248.md",
+    "scope_blob": "6f26d2c9e0b9574f778412c41e66467fa04d6965",
+    "comparator": "lean/ComparatorChallenges/ThompsonNonamenability.lean",
+    "comparator_blob": "7a364bdc7a964d0ae8665a0f97517e878c9109f6",
+    "range": [
+      62,
+      90
+    ],
+    "disposition": "No invariant normalized positive mean for dyadic PL interval homeomorphism group. No explicit finite boundary coefficient.",
+    "selected_papers": [
+      "preprints/Thompsons-group-F-is-nonamenable-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "249",
+    "scope": "lean/docs/249.md",
+    "scope_blob": "dff8a4c12de8dee1a3e9ded98a1fd820f4262493",
+    "comparator": "lean/ComparatorChallenges/EilenbergGanea.lean",
+    "comparator_blob": "677151ca9a12208e29f94e5cad9b9735854439d5",
+    "range": [
+      97,
+      125
+    ],
+    "disposition": "FG residually finite group cohomological dim2, classifying space dim3 but none dim2. Not a finite mesh topology criterion.",
+    "selected_papers": [
+      "preprints/A-finitely-generated-counterexample-to-the-Eilenberg-Ganea-conjecture-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "250",
+    "scope": "lean/docs/250.md",
+    "scope_blob": "c82fa71607d70509c56908ae7384392dca7bebe2",
+    "comparator": "lean/ComparatorChallenges/BooneHigman.lean",
+    "comparator_blob": "a6371d178ba092822c066e530fb14c7ee0a19d39",
+    "range": [
+      10,
+      33
+    ],
+    "disposition": "FG groups decidable word problem iff inject into FP simple group. No bounded algorithm, higher finiteness companion unselected.",
+    "selected_papers": [
+      "preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "251",
+    "scope": "lean/docs/251.md",
+    "scope_blob": "977c418c3c311854bfe782781ad322c205b37668",
+    "comparator": "lean/ComparatorChallenges/DixmierAllDiscrete.lean",
+    "comparator_blob": "b507e5de028de94d25d1315bf0bb9bee413dcebd",
+    "range": [
+      27,
+      50
+    ],
+    "disposition": "Discrete group amenability iff unitarizability, near-unitary norm nonamenable witnesses. Infinite operators, not finite matrix conditioning bound; separate separable comparator unselected.",
+    "selected_papers": [
+      "preprints/Unitarizability-Implies-Amenability-for-Countable-Groups-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "252",
+    "scope": "lean/docs/252.md",
+    "scope_blob": "d93c36a2aa10b21aaecfdc0adf4b50c05ecf8c15",
+    "comparator": "lean/ComparatorChallenges/TorsionFreeHyperbolic.lean",
+    "comparator_blob": "83f9be6b2243d87bdc338c6e4e021a913704af90",
+    "range": [
+      21,
+      44
+    ],
+    "disposition": "Torsion-free word-hyperbolic nonresidually-finite group exists. Not selected nonlinearity result.",
+    "selected_papers": [
+      "preprints/a-torsion-free-hyperbolic-group-that-is-not-residually-finite-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "253",
+    "scope": "lean/docs/253.md",
+    "scope_blob": "2e9033ed75b008259409a3aec96a19aec5d14143",
+    "comparator": "lean/ComparatorChallenges/SimpleAmenable.lean",
+    "comparator_blob": "f5aa7393f767e42476cd02fea732c1fa1d9be5ad",
+    "range": [
+      1,
+      22
+    ],
+    "disposition": "Infinite FP simple Følner-amenable group existence. No finite sampler or geometry algorithm.",
+    "selected_papers": [
+      "preprints/An-Infinite-Finitely-Presented-Simple-Amenable-Group-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "254",
+    "scope": "lean/docs/254.md",
+    "scope_blob": "3daef005137f48059e9a4c37aa2c2ef43b6bdd98",
+    "comparator": "lean/ComparatorChallenges/HarmonicArtin.lean",
+    "comparator_blob": "1e9134ddc8003b8cea85271c56f613b425bbec67",
+    "range": [
+      43,
+      66
+    ],
+    "disposition": "All finite Coxeter generator sets Salvetti cover contractible. Parabolic and CAT(0) obstruction companion comparators unselected.",
+    "selected_papers": [
+      "preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "255",
+    "scope": "lean/docs/255.md",
+    "scope_blob": "0805f2aa9a0cf941ee415229a36bf6a0746a9fdb",
+    "comparator": "lean/ComparatorChallenges/PolycyclicRecognition.lean",
+    "comparator_blob": "7010023a67931b9c31128e4938defcba27481da9",
+    "range": [
+      220,
+      250
+    ],
+    "disposition": "Lattice recognition in solvable Lie model gives finite-index subgroup uniform lattice possibly different ambient; height symmetry bound in same selected range. Not local Euclidean move or solver guarantee.",
+    "selected_papers": [
+      "preprints/quasi-isometric-recognition-of-virtually-polycyclic-groups-September-24-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "256",
+    "scope": "lean/docs/256.md",
+    "scope_blob": "d84092b79c3b5384daf059e00f0d18fb25453dcf",
+    "comparator": "lean/ComparatorChallenges/Kervaire.lean",
+    "comparator_blob": "faf3e5c7338cd5d4d9ed496aa39d5699301f5704",
+    "range": [
+      15,
+      40
+    ],
+    "disposition": "Unimodular relator exponent sum ±1 in group free product implies coefficient map injective. Not generic nonlinear constraint solve.",
+    "selected_papers": [
+      "preprints/The-Kervaire-Theorem-for-Groups-September-24-2026/The-Kervaire-Theorem-for-Groups-September-24-2026.pdf"
+    ]
+  },
+  {
+    "family": "257",
+    "scope": "lean/docs/257.md",
+    "scope_blob": "48a4e713c3a1f0fecdb4b66ff545de6406e8e3c7",
+    "comparator": "lean/ComparatorChallenges/HyperbolicObstruction.lean",
+    "comparator_blob": "48a977c226cfce90f8ffe3cb503be7508b31ced3",
+    "range": [
+      138,
+      164
+    ],
+    "disposition": "Finite aspherical complex linear disk filling, hyperbolic fundamental group no geometric CAT(0) and no finite homotopy equivalent locally CAT(-1). Cannot assume arbitrary scene graph CAT(0).",
+    "selected_papers": [
+      "preprints/A-hyperbolic-group-with-no-geometric-CAT0-action-September-25-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "272",
+    "scope": "lean/docs/272.md",
+    "scope_blob": "959f2b1015727cd054c8786a340c3abaa284c78c",
+    "comparator": "lean/ComparatorChallenges/DimensionTenChannel.lean",
+    "comparator_blob": "229466188e477a520b3a2250fc5981da4d447d67",
+    "range": [
+      29,
+      56
+    ],
+    "disposition": "Selected trace-preserving PPT channel dimension21 square not entanglement breaking. Dimension10 pair and secret-key conclusion not selected. No ordinary real PSD filtering implication.",
+    "selected_papers": [
+      "preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "274",
+    "scope": "lean/docs/274.md",
+    "scope_blob": "ce7dfdfdd23adbf658a561b00bf5281fd1f8dd54",
+    "comparator": "lean/ComparatorChallenges/QACParity.lean",
+    "comparator_blob": "8befca08a4e620cdc873f06efa0780f6955e1778",
+    "range": [
+      55,
+      77
+    ],
+    "disposition": "Fixed-depth polynomial total-qubit parity lower bound measured output; no finite classical shader speed result or product localization algorithm in selected range.",
+    "selected_papers": [
+      "preprints/Product-projection-localization-and-the-QAC0-parity-lower-bound-September-24-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "275",
+    "scope": "lean/docs/275.md",
+    "scope_blob": "85c1f1f8df0a30bb4a69c87d689eefe0e5e6c3e4",
+    "comparator": "lean/ComparatorChallenges/ContinuumCoulombHardness.lean",
+    "comparator_blob": "1ac01a012aafbdf4a6e0128856d438bbd66f0f41",
+    "range": [
+      533,
+      557
+    ],
+    "disposition": "Unit and binary charge Coulomb continuum promise hardness endpoints. No constructive efficient approximation; solver complexity caution; no physical simulation implementation inferred.",
+    "selected_papers": [
+      "preprints/Continuum-Coulomb-hardness-with-binary-nuclear-charges-September-24-2026/Continuum-Coulomb-hardness-with-binary-nuclear-charges-September-24-2026.pdf",
+      "preprints/QMA-hardness-of-continuum-Coulomb-energy-with-unit-nuclear-charges-September-24-2026/QMA-hardness-of-continuum-Coulomb-energy-with-unit-nuclear-charges-September-24-2026.pdf"
+    ]
+  },
+  {
+    "family": "279",
+    "scope": "lean/docs/279.md",
+    "scope_blob": "2217dfc3bb1e3cd8455177e3c0fbdf1e9446a20f",
+    "comparator": "lean/ComparatorChallenges/ExactQuantumFactoring.lean",
+    "comparator_blob": "2072f20cb47134ae2fd8eb213a9c2146e1c02ae4",
+    "range": [
+      133,
+      155
+    ],
+    "disposition": "Selected theorem statement only: uniform exact quantum factorization polynomial resource claim. No engineering or graphics application pursued.",
+    "selected_papers": [
+      "preprints/Exact-quantum-factoring-over-a-fixed-finite-gate-set-September-25-2026/main.pdf"
+    ]
+  },
+  {
+    "family": "287",
+    "scope": "lean/docs/287.md",
+    "scope_blob": "f88043225c5eafde7df79a32c5272f5cb14c44dc",
+    "comparator": "lean/ComparatorChallenges/InterpolatedFactors.lean",
+    "comparator_blob": "0075fd568149594df4dc90ff7228d86b12b97381",
+    "range": [
+      200,
+      226
+    ],
+    "disposition": "All interpolated free-group factors r,s>1 (incl infinity) normally tracial isomorphic. No finite numerical matrix representation guarantee.",
+    "selected_papers": [
+      "preprints/An-isomorphism-of-the-free-group-factors-September-23-2026/An-isomorphism-of-the-free-group-factors-September-23-2026.pdf"
+    ]
+  },
+  {
+    "family": "288",
+    "scope": "lean/docs/288.md",
+    "scope_blob": "4f53f8d88aee49fb6220f300b09a9754df5f5045",
+    "comparator": "lean/ComparatorChallenges/KadisonSimilarity.lean",
+    "comparator_blob": "62538591f6e231a1babb1bc8bdda23720135e367",
+    "range": [
+      99,
+      123
+    ],
+    "disposition": "Uniform commutator/hyperreflexivity and star-similarity named endpoints. Explicit universal constants but no finite practical conditioning algorithm from selected theorem; deeper uniform commutator companion unselected.",
+    "selected_papers": [
+      "preprints/Kadisons-similarity-theorem-through-uniform-derivation-estimates-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "289",
+    "scope": "lean/docs/289.md",
+    "scope_blob": "5626f7421f04cffbbe214cc3b8ece7a90aa3db37",
+    "comparator": "lean/ComparatorChallenges/StrongKadisonKastler.lean",
+    "comparator_blob": "b827c24d923c399a14b818265bc9d8e8bca97f86",
+    "range": [
+      21,
+      45
+    ],
+    "disposition": "Uniform existential near-identity unitary conjugacy for close unital vN algebras in KK distance. Not a constructive mesh similarity method.",
+    "selected_papers": [
+      "preprints/Universal-strong-Kadison-Kastler-stability-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "290",
+    "scope": "lean/docs/290.md",
+    "scope_blob": "3cccb68ec70fcd48b307dea633126cb0884ef96d",
+    "comparator": "lean/ComparatorChallenges/BoundedRecovery.lean",
+    "comparator_blob": "dc79037dec593ee06aba18c07ecc774ef2802422",
+    "range": [
+      72,
+      103
+    ],
+    "disposition": "Positive limiting modular average with scalar centralizer + shrinking support -> bounded algebra elements nonvanishing subsequence in 4× spectral width. Infinite-state existential, not finite Fourier repair.",
+    "selected_papers": [
+      "preprints/Bounded-recovery-for-modular-spectral-averages-September-23-2026/Bounded-recovery-for-modular-spectral-averages-September-23-2026.pdf"
+    ]
+  },
+  {
+    "family": "291",
+    "scope": "lean/docs/291.md",
+    "scope_blob": "b0918b0dc20ad3fcd50e73b0555aabeb00aa0044",
+    "comparator": "lean/ComparatorChallenges/UniformGamma.lean",
+    "comparator_blob": "7ca382715b35db791e19c4c7dccce01de8948a0d",
+    "range": [
+      584,
+      608
+    ],
+    "disposition": "Uniform Gamma under tracial completion ultrapower RR0, specified free ultrafilter and finite/nuclear/simple setting. Additional comparison scope not selected.",
+    "selected_papers": [
+      "preprints/Tracial-projection-methods-and-uniform-property-Gamma-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "292",
+    "scope": "lean/docs/292.md",
+    "scope_blob": "a6f876b86751a164d581b0841c5be2078260f99c",
+    "comparator": "lean/ComparatorChallenges/NuclearUltrapower.lean",
+    "comparator_blob": "2bf8cc14aef3be796a94f1bfa6861b6cafa17c6c",
+    "range": [
+      192,
+      214
+    ],
+    "disposition": "Separable full dyadic group algebra no unital nuclear norm-ultrapower embedding; no ordinary finite GPU memory compression implication.",
+    "selected_papers": [
+      "preprints/An-explicit-obstruction-to-nuclear-norm-ultrapower-embeddings-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "293",
+    "scope": "lean/docs/293.md",
+    "scope_blob": "1249174d1aa65d93fee7ee8f2530a6aa85c02eb6",
+    "comparator": "lean/ComparatorChallenges/FiniteFactor.lean",
+    "comparator_blob": "e419f31f1b6879e6fb7eecf068e4b21efb687ad7",
+    "range": [
+      25,
+      47
+    ],
+    "disposition": "Selected finite-factor nonzero quasinilpotent no nontrivial invariant star projection in factor. Other rotation/intertwiner and Brown companions unselected.",
+    "selected_papers": [
+      "preprints/Invariant-projection-counterexamples-for-every-irrational-rotation-September-27-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "294",
+    "scope": "lean/docs/294.md",
+    "scope_blob": "5f4d7a3457804ea21fc8d404b883b3f517e93884",
+    "comparator": "lean/ComparatorChallenges/KaplanskyQuasitrace.lean",
+    "comparator_blob": "00e9ac6caf61bb945684394040ecafa76ce9574d",
+    "range": [
+      32,
+      56
+    ],
+    "disposition": "Separable C* algebra normalized 2-quasitraces, fixed positive contractions exhibit defect at least 1/144. Not finite matrix trace additivity counterexample; stable finiteness companion unselected.",
+    "selected_papers": [
+      "preprints/A-counterexample-to-Kaplanskys-quasitrace-conjecture-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "295",
+    "scope": "lean/docs/295.md",
+    "scope_blob": "d16c3ee0110ecbf28cf66f4f55d2a2aee898c747",
+    "comparator": "lean/ComparatorChallenges/KadisonRingrose.lean",
+    "comparator_blob": "d962126578d6a04bd6220fa45a4c1a6aac35e3f2",
+    "range": [
+      14,
+      44
+    ],
+    "disposition": "Bounded Hochschild cocycles degree>=2 have bounded primitive in complex vN algebra, coefficient itself. No explicit finite norm/cost bound.",
+    "selected_papers": [
+      "preprints/Vanishing-of-higher-bounded-Hochschild-cohomology-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "296",
+    "scope": "lean/docs/296.md",
+    "scope_blob": "7880f066737ca81ff0a7b0c174175eae0b4d6d61",
+    "comparator": "lean/ComparatorChallenges/FactorGeneration.lean",
+    "comparator_blob": "a8b9d4d4b4fe8864fdec3053e0bca4b70e197f66",
+    "range": [
+      25,
+      51
+    ],
+    "disposition": "Separable predual II1 factor singly generated with weak closure. Relative-generator companion unselected; no finite rank factorization efficiency.",
+    "selected_papers": [
+      "preprints/Relative-generation-and-the-generator-problem-for-finite-factors-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "297",
+    "scope": "lean/docs/297.md",
+    "scope_blob": "c7330efc3100050dd191c1cfe24d6807aafab8b4",
+    "comparator": "lean/ComparatorChallenges/Naimark.lean",
+    "comparator_blob": "702192c1f36cc75b8ca889b3d93c4a3b26a30f86",
+    "range": [
+      28,
+      58
+    ],
+    "disposition": "Infinite simple complex algebra, faithful tracial state, unique irreducible representation but not compact-operator algebra. No finite engineering method.",
+    "selected_papers": [
+      "preprints/A-counterexample-to-Naimarks-problem-in-ZFC-September-24-2026/naimark-counterexample-zfc.pdf"
+    ]
+  },
+  {
+    "family": "298",
+    "scope": "lean/docs/298.md",
+    "scope_blob": "aebc04d1615efaa41f701aa58e625e0616e14c8d",
+    "comparator": "lean/ComparatorChallenges/FiniteEntropySeparation.lean",
+    "comparator_blob": "3c538a4c995d6bc60df8fd8079933c485cdb09f0",
+    "range": [
+      92,
+      126
+    ],
+    "disposition": "Finite separation microstates vs nonmicrostates free entropy for bounded self-adjoint tuple under faithful normal trace. Asymptotic noncommutative entropy, not Shannon texture compression guarantee.",
+    "selected_papers": [
+      "preprints/A-finite-entropy-separation-of-microstates-and-nonmicrostates-free-entropy-September-25-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "299",
+    "scope": "lean/docs/299.md",
+    "scope_blob": "1994ca1d2247cbb868cb7f454c718fd9d2e7553e",
+    "comparator": "lean/ComparatorChallenges/CharacterCriterion.lean",
+    "comparator_blob": "d45ee2022ccf474501e99a042afea7eb6c5494ae",
+    "range": [
+      2112,
+      2139
+    ],
+    "disposition": "Separable nontrivial C* norm central algebra no characters iff Jiang–Su tensor absorption. Infinite operator algebra; no finite factorization algorithm.",
+    "selected_papers": [
+      "preprints/The-Kirchberg-Rordam-character-criterion-September-25-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "301",
+    "scope": "lean/docs/301.md",
+    "scope_blob": "a653c075ba0ade3af5f6156a86d1a8c55858a206",
+    "comparator": "lean/ComparatorChallenges/TraceIdealTransportSupport.lean",
+    "comparator_blob": "8774ac11d74a8d364abc97b48e2cf9b8b7e88a72",
+    "range": [
+      213,
+      238
+    ],
+    "disposition": "Trace cone equivalence induces order isomorphism and matches finite/zero ideals. Does not prove actual stabilization isomorphism; no finite mesh or resource cache result.",
+    "selected_papers": [
+      "preprints/The-trace-cone-classifies-Razak-Jacelon-stabilizations-September-25-2026/The-trace-cone-classifies-Razak-Jacelon-stabilizations-September-25-2026.pdf"
+    ]
+  },
+  {
+    "family": "303",
+    "scope": "lean/docs/303.md",
+    "scope_blob": "7049784005b725f96532c0c0c471a270ec519b06",
+    "comparator": "lean/ComparatorChallenges/ExactInfiniteness.lean",
+    "comparator_blob": "120a81f42019fbc086d9f87745be55952c81fe69",
+    "range": [
+      154,
+      180
+    ],
+    "disposition": "Exact nonunital C* + fixed amplification properly infinite every nonzero positive -> individual proper infinity and strongly pure. Not finite matrix storage statement.",
+    "selected_papers": [
+      "preprints/Weak-pure-infiniteness-and-O-infinity-absorption-September-25-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "307",
+    "scope": "lean/docs/307.md",
+    "scope_blob": "c8e04530f3808bd9a4073e9731db397e4b5e396a",
+    "comparator": "lean/ComparatorChallenges/CoarseAssembly.lean",
+    "comparator_blob": "d62b6a1210309ad42b5cca23a8e27babaddf223e",
+    "range": [
+      6613,
+      6649
+    ],
+    "disposition": "Bounded degree finite connected graph disjoint union, coarse K class infinite order annihilated mapped, rational injectivity fails; comparator ordinary assembly not necessarily maximal heading. No routing speed improvement.",
+    "selected_papers": [
+      "preprints/A-counterexample-to-the-coarse-Novikov-conjecture-September-23-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "312",
+    "scope": "lean/docs/312.md",
+    "scope_blob": "8809125a2f4e2152d42ff19606abd00cdc00fbed",
+    "comparator": "lean/ComparatorChallenges/GrothendieckElementaryExpansion.lean",
+    "comparator_blob": "6d29a8739830ee5d52483648037eccde4677add2",
+    "range": [
+      449,
+      477
+    ],
+    "disposition": "Boundary cellular coherator elementary pushout expansion weak equivalence. Full homotopy hypothesis comparison not selected; not arbitrary mesh collapse guarantee.",
+    "selected_papers": [
+      "preprints/The-Grothendieck-homotopy-hypothesis-via-elementary-expansions-September-24-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "317",
+    "scope": "lean/docs/317.md",
+    "scope_blob": "4b60778639253c6f9e0e02712dffc489db4698cc",
+    "comparator": "lean/ComparatorChallenges/ThomasonModelStructures.lean",
+    "comparator_blob": "7a89b56b5d5a4084951baec9e6af544463bb032a",
+    "range": [
+      2447,
+      2474
+    ],
+    "disposition": "Strict category Thomason model endpoint and nerve detection all dimensions; no finite practical geometric/mesh equivalence tester in selected range.",
+    "selected_papers": [
+      "preprints/Thomason-Model-Structures-in-Every-Strict-Higher-Dimension-September-25-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "381",
+    "scope": "lean/docs/381.md",
+    "scope_blob": "93884c229acd68f98ce10375e27cd69480988960",
+    "comparator": "lean/ComparatorChallenges/SmoothPoincare.lean",
+    "comparator_blob": "8e7aebaef4326d8b5dce4aeceb1164d540cb24fa",
+    "range": [
+      35,
+      44
+    ],
+    "disposition": "Negation smooth 4D Poincare; comparator not any particular accompanying construction/Yamabe claim; family association only, no unique selected source paper.",
+    "selected_papers": []
+  },
+  {
+    "family": "382",
+    "scope": "lean/docs/382.md",
+    "scope_blob": "fda2e1a45472986b29b51ec52db4eb5a02de941c",
+    "comparator": "lean/ComparatorChallenges/Schanuel.lean",
+    "comparator_blob": "8896c30d528065d73fbb4ac8e0f14d34b7c21b0e",
+    "range": [
+      40,
+      43
+    ],
+    "disposition": "Selected complex Schanuel transcendence degree bound for rationally independent tuple; cited arithmetic tensor geometry and adelic comparison general bounds explicitly outside comparator. These cited constructive prerequisites warrant primary-paper reading separately; no numeric tolerance from transcendence alone.",
+    "selected_papers": [
+      "preprints/Schanuels-conjecture-December-11-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "383",
+    "scope": "lean/docs/383.md",
+    "scope_blob": "334a744541872e4c28e074fb3c2d1cdd132a1112",
+    "comparator": "lean/ComparatorChallenges/ClassicalABC.lean",
+    "comparator_blob": "d8cb73a220546e9d30838755995eaf64360bcd83",
+    "range": [
+      46,
+      68
+    ],
+    "disposition": "Selected classical abc finite exceptions/uniform inequality/quality. Explicit effective threshold, primitive-recursive optima and Vojta/Zilber-Pink comparators unselected. No finite engine algorithm.",
+    "selected_papers": [
+      "preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "385",
+    "scope": "lean/docs/385.md",
+    "scope_blob": "8f7262b832763df46c0aa6fa4ce60bd629d58001",
+    "comparator": "lean/ComparatorChallenges/Beal.lean",
+    "comparator_blob": "11bb73aaf64a673bbe76285363553b9616558699",
+    "range": [
+      22,
+      28
+    ],
+    "disposition": "Selected Beal common divisor claim for positive bases/exponents>2. Lean proof differs from first paper, other three papers outside selected comparison; associated Fermat comparator not read.",
+    "selected_papers": [
+      "preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "386",
+    "scope": "lean/docs/386.md",
+    "scope_blob": "413018b513cba89e2d555365ed70c4092174e718",
+    "comparator": "lean/ComparatorChallenges/BSD.lean",
+    "comparator_blob": "c3ea383b41d990a4c104ffecf493d81a6cd90494",
+    "range": [
+      53,
+      58
+    ],
+    "disposition": "Selected weak BSD over Q named endpoint; Tate, Sha, function field and elliptic RH scope companions not selected. No compute guarantee.",
+    "selected_papers": [
+      "preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+    ]
+  },
+  {
+    "family": "387",
+    "scope": "lean/docs/387.md",
+    "scope_blob": "c902b5d1ca18dcd7abcde5ff32f7bfaff85b013a",
+    "comparator": "lean/ComparatorChallenges/NumberFieldBSD.lean",
+    "comparator_blob": "9def5259b3d47525b1ad6841790dbe6d875de410",
+    "range": [
+      626,
+      633
+    ],
+    "disposition": "Selected number-field AV strong BSD endpoint incl finite rational module/Sha and leading coefficient. Twisted order and Sato-Tate companions unselected. No numerical rendering use.",
+    "selected_papers": [
+      "preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf"
+    ]
+  }
+]

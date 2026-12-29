@@ -1,0 +1,61 @@
+{
+  "n": 7200,
+  "badOld": 164,
+  "badSafe": 0,
+  "badEdge": 0,
+  "invalid": 3,
+  "untrustedMetadata": {
+    "B": 0.000125,
+    "actualError": 1.0000586900462003
+  },
+  "results": {
+    "aligned": {
+      "iso": 115,
+      "metric": 464,
+      "safe": 501,
+      "truth": 793,
+      "badOld": 60,
+      "badSafe": 0
+    },
+    "rotated": {
+      "iso": 149,
+      "metric": 261,
+      "safe": 297,
+      "truth": 606,
+      "badOld": 0,
+      "badSafe": 0
+    },
+    "isotropic": {
+      "iso": 150,
+      "metric": 212,
+      "safe": 242,
+      "truth": 432,
+      "badOld": 0,
+      "badSafe": 0
+    },
+    "multiscale": {
+      "iso": 34,
+      "metric": 93,
+      "safe": 103,
+      "truth": 154,
+      "badOld": 0,
+      "badSafe": 0
+    },
+    "near_collinear": {
+      "iso": 169,
+      "metric": 233,
+      "safe": 268,
+      "truth": 516,
+      "badOld": 0,
+      "badSafe": 0
+    },
+    "rank1": {
+      "iso": 133,
+      "metric": 466,
+      "safe": 519,
+      "truth": 802,
+      "badOld": 104,
+      "badSafe": 0
+    }
+  }
+}

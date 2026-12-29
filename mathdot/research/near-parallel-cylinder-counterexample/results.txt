@@ -1,0 +1,10 @@
+$ ./counter
+p0 9000 0 0
+p1 8999.98047 20000 0
+old P 9000 0 0
+old Q 0 0 0
+new P 8999.99023 10000.0088 0
+new Q 0 10000 0
+radius 0.00100000005 height 20000.002 cylinder old 0 new 0.0087890625 old hit 1 new hit 0
+$ ./controls
+changed 41949 aliasdiff 0 tiediff 0 rangefail 0 rounded_reg 0 newtiny 0 swapdiff 0 oldswap 0 maxres 1.81586415e-07
