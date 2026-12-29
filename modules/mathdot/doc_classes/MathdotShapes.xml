@@ -8,8 +8,39 @@
 	</description>
 	<tutorials>
 		<link title="Smith and others: A chiral aperiodic monotile">https://arxiv.org/abs/2305.17743</link>
+		<link title="Burnside: Theory of Groups of Finite Order">https://doi.org/10.1017/CBO9781139237253</link>
+		<link title="Wang: Proving Theorems by Pattern Recognition — II">https://doi.org/10.1002/j.1538-7305.1961.tb03975.x</link>
 	</tutorials>
 	<methods>
+		<method name="canonical_tile_grid" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="cells" type="PackedInt32Array" />
+			<param index="1" name="side" type="int" />
+			<param index="2" name="mirror" type="bool" default="true" />
+			<description>
+				Finds the smallest turned or flipped copy of a square grid of [param side] by [param side] whole numbers, stored row by row from top-left to bottom-right. Two tiles that only differ by a quarter turn (or a mirror flip when [param mirror] is [code]true[/code]) always give the same [code]cells[/code].
+				Operations [code]0[/code] to [code]3[/code] are clockwise quarter turns ([code]0[/code], [code]90[/code], [code]180[/code] and [code]270[/code] degrees). Operations [code]4[/code] to [code]7[/code] flip left-to-right, top-to-bottom, across the top-left to bottom-right diagonal, and across the top-right to bottom-left diagonal.
+				Returns a dictionary with [code]cells[/code] ([PackedInt32Array]), the smallest operation [code]op[/code] that turns the input into [code]cells[/code], an 8-bit [code]stabilizer_mask[/code] with bit [code]g[/code] set whenever operation [code]g[/code] leaves the input unchanged, and [code]orbit_size[/code] (how many distinct turned or flipped copies the tile has). Returns an empty dictionary if [param side] is outside [code]1[/code] to [code]256[/code] or [param cells] does not contain [code]side * side[/code] numbers.
+			</description>
+		</method>
+		<method name="canonical_wang_corners" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="corners" type="PackedInt32Array" />
+			<param index="1" name="mirror" type="bool" default="true" />
+			<description>
+				Finds the smallest turned or flipped copy of a 4-corner Wang tile given as four color numbers in clockwise order: north-west, north-east, south-east and south-west. Uses the same eight square operations as [method canonical_tile_grid], matching the four outer corners of a 3 by 3 grid.
+				Returns a dictionary with [code]corners[/code] ([PackedInt32Array]), [code]op[/code], [code]stabilizer_mask[/code] and [code]orbit_size[/code], or an empty dictionary if [param corners] does not have 4 numbers.
+			</description>
+		</method>
+		<method name="canonical_wang_edges" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="edges" type="PackedInt32Array" />
+			<param index="1" name="mirror" type="bool" default="true" />
+			<description>
+				Finds the smallest turned or flipped copy of a 4-edge Wang tile given as four color numbers in clockwise order: north, east, south and west. Uses the same eight square operations as [method canonical_tile_grid], matching the four border midpoints of a 3 by 3 grid.
+				Returns a dictionary with [code]edges[/code] ([PackedInt32Array]), [code]op[/code], [code]stabilizer_mask[/code] and [code]orbit_size[/code], or an empty dictionary if [param edges] does not have 4 numbers.
+			</description>
+		</method>
 		<method name="count_links" qualifiers="static">
 			<return type="int" />
 			<param index="0" name="loop_a" type="PackedVector3Array" />
@@ -17,6 +48,15 @@
 			<description>
 				Counts how many times two closed loops are linked, with a sign for the direction. Moving and stretching never changes this number. So if it changes from one frame to the next, one rope or chain has passed through the other, and you can take the step back.
 				Close an open rope through the points where it is fixed. A few tangled shapes still give [code]0[/code].
+			</description>
+		</method>
+		<method name="count_wang_orbits" qualifiers="static">
+			<return type="int" />
+			<param index="0" name="colors" type="int" />
+			<param index="1" name="mirror" type="bool" default="true" />
+			<description>
+				Returns how many distinct 4-edge (or 4-corner) Wang tiles exist for [param colors] edge or corner colors after grouping turned copies together, and also flipped copies when [param mirror] is [code]true[/code]. For example, 3 colors have 81 raw tiles, 24 distinct tiles under turns alone, and 21 when mirror flips are also shared.
+				Returns [code]-1[/code] if [param colors] is negative or so large that the count exceeds a signed 64-bit integer (above [code]77935[/code] without mirror flips, or above [code]92681[/code] with mirror flips).
 			</description>
 		</method>
 		<method name="find_die_face" qualifiers="static">

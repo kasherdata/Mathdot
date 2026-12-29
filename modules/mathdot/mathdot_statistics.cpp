@@ -32,6 +32,7 @@
 #include "mathdot_statistics.h"
 
 #include "mathdot_matchups.h"
+#include "mathdot_sprt_audit.h"
 
 #include "core/math/random_pcg.h"
 #include "core/object/class_db.h"
@@ -281,6 +282,60 @@ PackedInt32Array MathdotStatistics::rank_votes(const TypedArray<PackedInt32Array
 	return result;
 }
 
+Dictionary MathdotStatistics::audit_early_judge(double p_fine_rate, double p_bad_rate, double p_alpha, double p_beta, int p_max_trials, double p_true_rate) {
+	Dictionary result;
+	MathdotSprtAudit::EarlyJudgeAudit audit;
+	ERR_FAIL_COND_V_MSG(!MathdotSprtAudit::audit_early_judge(p_fine_rate, p_bad_rate, p_alpha, p_beta, p_max_trials, p_true_rate, audit), result, "Invalid sequential test rates, error bounds or trial limit.");
+	result["accept_fine"] = audit.accept_fine;
+	result["accept_bad"] = audit.accept_bad;
+	result["undecided"] = audit.undecided;
+	result["expected_trials"] = audit.expected_trials;
+	result["lower_bound"] = audit.lower_bound;
+	result["upper_bound"] = audit.upper_bound;
+	result["fixed_trials"] = audit.fixed_trials;
+	return result;
+}
+
+TypedArray<PackedInt32Array> MathdotStatistics::cover_pairs_deterministic(const PackedInt32Array &p_choices, const PackedInt32Array &p_impossible) {
+	TypedArray<PackedInt32Array> runs;
+	std::vector<std::vector<int32_t>> raw_runs;
+	ERR_FAIL_COND_V_MSG(!MathdotSprtAudit::cover_pairs_deterministic(p_choices.ptr(), p_choices.size(), p_impossible.ptr(), p_impossible.size(), raw_runs), runs, "Invalid pairwise choices or impossible constraint tuples.");
+	for (const std::vector<int32_t> &raw : raw_runs) {
+		PackedInt32Array row;
+		ERR_FAIL_COND_V(row.resize(static_cast<int>(raw.size())) != OK, TypedArray<PackedInt32Array>());
+		int32_t *w = row.ptrw();
+		for (size_t i = 0; i < raw.size(); i++) {
+			w[i] = raw[i];
+		}
+		runs.push_back(row);
+	}
+	return runs;
+}
+
+Dictionary MathdotStatistics::audit_pair_coverage(const TypedArray<PackedInt32Array> &p_runs, const PackedInt32Array &p_choices, const PackedInt32Array &p_impossible, bool p_check_triples) {
+	Dictionary result;
+	std::vector<std::vector<int32_t>> raw_runs;
+	raw_runs.reserve(p_runs.size());
+	for (int i = 0; i < p_runs.size(); i++) {
+		const PackedInt32Array row = p_runs[i];
+		raw_runs.emplace_back(row.ptr(), row.ptr() + row.size());
+	}
+	MathdotSprtAudit::PairCoverageAudit audit;
+	ERR_FAIL_COND_V_MSG(!MathdotSprtAudit::audit_pair_coverage(raw_runs, p_choices.ptr(), p_choices.size(), p_impossible.ptr(), p_impossible.size(), p_check_triples, audit), result, "Invalid pairwise choices or impossible constraint tuples.");
+	result["valid_runs"] = audit.valid_runs;
+	result["run_count"] = audit.run_count;
+	result["forbidden_hits"] = audit.forbidden_hits;
+	result["feasible_pairs"] = audit.feasible_pairs;
+	result["covered_pairs"] = audit.covered_pairs;
+	result["pair_ratio"] = audit.pair_ratio;
+	if (audit.has_triples) {
+		result["total_triples"] = audit.total_triples;
+		result["covered_triples"] = audit.covered_triples;
+		result["triple_ratio"] = audit.triple_ratio;
+	}
+	return result;
+}
+
 void MathdotStatistics::_bind_methods() {
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("split_matchups", "wins", "characters"), &MathdotStatistics::split_matchups);
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("rank_votes", "ballots", "options", "seed"), &MathdotStatistics::rank_votes, DEFVAL(0));
@@ -288,7 +343,10 @@ void MathdotStatistics::_bind_methods() {
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("get_queue_length", "arrivals", "service_time", "servers"), &MathdotStatistics::get_queue_length);
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("unload_wait", "break_even", "roll"), &MathdotStatistics::unload_wait, DEFVAL(1.0));
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("judge_early", "wins", "losses", "fine_rate", "bad_rate", "error"), &MathdotStatistics::judge_early, DEFVAL(0.05));
+	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("audit_early_judge", "fine_rate", "bad_rate", "alpha", "beta", "max_trials", "true_rate"), &MathdotStatistics::audit_early_judge);
 	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("cover_pairs", "choices", "impossible", "seed"), &MathdotStatistics::cover_pairs, DEFVAL(PackedInt32Array()), DEFVAL(0));
+	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("cover_pairs_deterministic", "choices", "impossible"), &MathdotStatistics::cover_pairs_deterministic, DEFVAL(PackedInt32Array()));
+	ClassDB::bind_static_method("MathdotStatistics", D_METHOD("audit_pair_coverage", "runs", "choices", "impossible", "check_triples"), &MathdotStatistics::audit_pair_coverage, DEFVAL(PackedInt32Array()), DEFVAL(false));
 }
 
 // MathdotSkill
