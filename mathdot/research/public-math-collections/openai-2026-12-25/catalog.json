@@ -38,19 +38,23 @@
       "Partial differential equations": 16
     },
     "stage": {
-      "metadata_only": 370,
-      "selected_sections_read": 4,
-      "independent_math_model_tested": 3,
+      "metadata_only": 342,
+      "independent_related_model_tested": 6,
+      "independent_math_model_tested": 7,
       "independent_lane_abstract_screen": 2,
-      "selected_statement_read": 1,
+      "selected_statement_read": 12,
+      "selected_sections_read": 5,
+      "independent_lane_selected_statement_read": 6,
       "prior_selected_sections_read": 2
     },
     "paper_stage": {
-      "metadata_only": 753,
-      "selected_sections_read": 4,
-      "independent_math_model_tested": 3,
+      "metadata_only": 724,
+      "independent_related_model_tested": 6,
+      "independent_math_model_tested": 7,
       "independent_lane_abstract_screen": 1,
-      "selected_statement_read": 1,
+      "selected_statement_read": 13,
+      "selected_sections_read": 5,
+      "independent_lane_selected_statement_read": 6,
       "prior_selected_sections_read": 2
     }
   },
@@ -1663,13 +1667,13 @@
       "lean_family_doc": "lean/docs/071.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "Removable Boundaries and Rigidity of Circle Domains",
           "path": "preprints/Removable-Boundaries-and-Rigidity-of-Circle-Domains-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_related_model_tested"
         },
         {
           "title": "Koebe's Circle-Domain Conjecture",
@@ -1677,7 +1681,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Independent actual circle-domain uniformization statement read; separate authored conformal bilinear footprint guard, commit542524f..., HOLD general."
     },
     {
       "family_id": "072",
@@ -1686,13 +1691,13 @@
       "lean_family_doc": "lean/docs/072.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "Brennan's conjecture and sharp inverse-square integral means",
           "path": "preprints/Brennans-conjecture-and-sharp-inverse-square-integral-means-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_related_model_tested"
         },
         {
           "title": "A strict inverse-first-power bound for univalent functions",
@@ -1700,7 +1705,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Independent actual integral-means/derivative integrability statement read; same authored conformal footprint guard, no theorem implementation. HOLD general."
     },
     {
       "family_id": "073",
@@ -1766,13 +1772,13 @@
       "lean_family_doc": "lean/docs/076.md",
       "triage_priority": "A",
       "triage_reason": "Finite low-spectral-peak sequences for sampling/texture; constructive and finite control needed.",
-      "reading_stage": "selected_sections_read",
+      "reading_stage": "independent_math_model_tested",
       "papers": [
         {
           "title": "Ultraflat real Littlewood polynomials",
           "path": "preprints/Ultraflat-real-Littlewood-polynomials-October-5-2026/ultraflat-real-littlewood-polynomials.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "selected_sections_read"
+          "reading_status": "independent_math_model_tested"
         },
         {
           "title": "Nearly minimal maxima and positive minima of Littlewood polynomials",
@@ -1787,7 +1793,7 @@
           "reading_status": "metadata_only"
         }
       ],
-      "transfer_disposition": "October ultraflat paper introduction/rounding/completion read; finite defect-sensitive rounding lemma candidate, no effective all-length signing algorithm. See coverage delta."
+      "transfer_disposition": "Finite near-binary 1D confidence/flip-budget spectral rounding witness; negative vs stochastic8/direct standalone and diffusion mip quality; HOLD."
     },
     {
       "family_id": "077",
@@ -1796,13 +1802,13 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Positive-curvature directional spectral filtering, investigate finite constants/local estimates.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "Elliptic capacity propagation and Fourier restriction to the sphere",
           "path": "preprints/Elliptic-capacity-propagation-and-Fourier-restriction-to-the-sphere-September-24-2026/Elliptic-capacity-propagation-and-Fourier-restriction-to-the-sphere-September-24-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_related_model_tested"
         },
         {
           "title": "Diagonal Fourier extension for positively curved surfaces in three dimensions",
@@ -1810,7 +1816,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Independent source Fourier extension Lp>3 theorem read; no finite renderer coefficient claim; companion quadratic-phase authored shutter model being tested. Shared independent authored quadratic-phase shutter witness 0b0a766...,4200 means no observed bound violations,2880 frame motion; not theorem implementation or proof check."
     },
     {
       "family_id": "078",
@@ -1837,7 +1844,7 @@
       "lean_family_doc": "lean/docs/079.md",
       "triage_priority": "A",
       "triage_reason": "Wave equation smoothing, potential offline wave-field approximations; theorem not integrator.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "Local smoothing for the Euclidean wave equation",
@@ -1849,9 +1856,10 @@
           "title": "Critical local smoothing for the three-dimensional wave equation",
           "path": "preprints/Critical-local-smoothing-for-the-three-dimensional-wave-equation-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_related_model_tested"
         }
-      ]
+      ],
+      "transfer_disposition": "Independent 3D local-smoothing source L3 space-time [1,2] positive Sobolev loss read, no direct renderer integration; shutter model active. Shared independent authored quadratic-phase shutter witness 0b0a766...,4200 means no observed bound violations,2880 frame motion; not theorem implementation or proof check. Separate local-wave-envelope specialist 17c4ebc... tested bounded authored local visual wave envelope; source scope/comparator read only in that lane, not PDE proof implementation."
     },
     {
       "family_id": "080",
@@ -1860,13 +1868,13 @@
       "lean_family_doc": null,
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "Endpoint convergence for the planar Schrodinger equation",
           "path": "preprints/Endpoint-convergence-for-the-planar-Schrodinger-equation-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_related_model_tested"
         },
         {
           "title": "Endpoint pointwise convergence for the Schrodinger equation in higher dimensions",
@@ -1874,7 +1882,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Independent planar Schrödinger endpoint source abstract/theorem review; no direct game solver, related authored phase shutter model active. Shared independent authored quadratic-phase shutter witness 0b0a766...,4200 means no observed bound violations,2880 frame motion; not theorem implementation or proof check."
     },
     {
       "family_id": "081",
@@ -2173,15 +2182,16 @@
       "lean_family_doc": "lean/docs/094.md",
       "triage_priority": "A",
       "triage_reason": "Dimension reduction; potential latent asset geometry, need constructive small-dimensional guarantee.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Subpolynomial dimension reduction in Lp",
           "path": "preprints/Subpolynomial-dimension-reduction-in-Lp-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "L_p subpolynomial finite-set embedding theorem and constructive caveat read; existential, constants depend p,D, no efficient algorithm; HOLD direct asset reduction."
     },
     {
       "family_id": "095",
@@ -2478,13 +2488,13 @@
       "lean_family_doc": "lean/docs/107.md",
       "triage_priority": "A",
       "triage_reason": "Asymptotic arithmetic matrix multiplication, inspect actual finite kernels/stability before claims.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_sections_read",
       "papers": [
         {
           "title": "An Upper Bound of 9/4 for the Matrix Multiplication Exponent",
           "path": "preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_sections_read"
         },
         {
           "title": "Complex Matrix Multiplication Below 2.258 and Rectangular Bounds",
@@ -2498,7 +2508,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "October 9/4 matrix multiplication proof intro and recursive existence read; no competitive finite block size or F32 stability; HOLD direct GPU matrix kernel."
     },
     {
       "family_id": "108",
@@ -2759,15 +2770,16 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Maximum matching and degree factor; offline rig/mesh correspondence and assignment.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_sections_read",
       "papers": [
         {
           "title": "Almost-Linear-Time Maximum-Cardinality Matching in General Graphs",
           "path": "preprints/Almost-Linear-Time-Maximum-Cardinality-Matching-in-Sparse-General-Graphs-September-24-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_sections_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual almost-linear randomized matching intro and state source read; success≥2/3, capped negative results may fail, no finite frame-time claim; HOLD direct port, explicit matching cert possible."
     },
     {
       "family_id": "121",
@@ -2839,13 +2851,13 @@
       "lean_family_doc": "lean/docs/125.md",
       "triage_priority": "A",
       "triage_reason": "k-median metric clustering, candidate LOD proxy assignment; baseline strong.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_math_model_tested",
       "papers": [
         {
           "title": "Single-exponential recovery and bounded-price strictness for metric k-median",
           "path": "preprints/Single-Exponential-Recovery-and-Bounded-Price-Strictness-for-Metric-k-Median-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_math_model_tested"
         },
         {
           "title": "The approximation threshold for metric k-median",
@@ -2853,7 +2865,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Independent finite metric medoid proxy-group certificate 48 exact optimum/lex ties and3584 checks,19–53% lookup saves on key cases, dense fallback. Published7b9dee5..., not manuscript algorithm."
     },
     {
       "family_id": "126",
@@ -3131,15 +3144,16 @@
       "lean_family_doc": "lean/docs/139.md",
       "triage_priority": "A",
       "triage_reason": "Log-concave sampling; rendering Monte Carlo proposals, constraints and exact replay needed.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "Subpolynomial query complexity for well-conditioned log-concave sampling",
           "path": "preprints/Subpolynomial-query-complexity-for-well-conditioned-log-concave-sampling-September-26-2026/article.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Well-conditioned log-concave sampling exact oracle query count, known minimizer and Hessian I–2I, TV bound; no practical arithmetic/time. HOLD, c69e44ba..."
     },
     {
       "family_id": "140",
@@ -3303,7 +3317,7 @@
       "lean_family_doc": null,
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_math_model_tested",
       "papers": [
         {
           "title": "Continuous Phase Foliations Create Analytic Caustic Collars",
@@ -3315,9 +3329,10 @@
           "title": "Rigidity of Smooth Billiards with a Continuous Caustic Collar",
           "path": "preprints/Rigidity-of-Smooth-Billiards-with-a-Continuous-Caustic-Collar-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_math_model_tested"
         }
-      ]
+      ],
+      "transfer_disposition": "Independent authored analytic ellipse reflection pruning 74.7% direct slab rejection, strong BVH combined proxy2.74% worse. HOLD. c69e44ba..."
     },
     {
       "family_id": "148",
@@ -3326,15 +3341,16 @@
       "lean_family_doc": "lean/docs/148.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "The entropy-rate dimension formula for self-similar measures on the line",
           "path": "preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026/main.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Independent actual finite real similarities entropy-rate dimension statement read, exact overlaps/signed unequal ratios, no absolute continuity; authored common-base finite microtexture histogram/CDF model active."
     },
     {
       "family_id": "149",
@@ -6102,13 +6118,13 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Tensor-network approximation; potential low-rank texture/material representation under strong assumptions.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "A two-dimensional area law from a global spectral gap",
           "path": "preprints/A-two-dimensional-area-law-from-a-global-spectral-gap-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         },
         {
           "title": "Polynomial PEPS approximation of gapped square-grid ground states",
@@ -6116,7 +6132,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual area-law theorem for unique gapped finite-range quantum ground state on square-lattice subgraph; entropy boundary bound is not general texture/geometry compression. HOLD."
     },
     {
       "family_id": "266",
@@ -7517,15 +7534,16 @@
       "lean_family_doc": "lean/docs/333.md",
       "triage_priority": "A",
       "triage_reason": "Isometric immersion construction; offline surface/rig deformation; avoid higher-dimensional mysticism.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "Smooth isometric immersions of closed surfaces into Euclidean four-space",
           "path": "preprints/Smooth-isometric-immersions-of-closed-surfaces-into-Euclidean-four-space-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Independent actual smooth immersion R4 statement allows self-intersections; local wave lane also read scope/comparator; no embedding/rig reconstruction guarantee. HOLD."
     },
     {
       "family_id": "334",
@@ -7534,15 +7552,16 @@
       "lean_family_doc": "lean/docs/334.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "A Smooth Metric with No Local Isometric Immersion into Three-Space",
           "path": "preprints/A-Smooth-Metric-with-No-Local-Isometric-Immersion-into-Three-Space-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Smooth positive metric non-immersible locally in R3 with both curvature signs; no universal 3D rig metric reconstruction. HOLD, c69e44ba..."
     },
     {
       "family_id": "335",
@@ -7872,13 +7891,13 @@
       "lean_family_doc": "lean/docs/350.md",
       "triage_priority": "A",
       "triage_reason": "Nodal set bounds; level-set geometry/sampling; counterexamples warn naive heuristics.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "Sharp nodal length on smooth surfaces",
           "path": "preprints/Sharp-nodal-length-on-smooth-surfaces-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         },
         {
           "title": "Smooth counterexamples to Yau's nodal upper bound in dimensions three and four",
@@ -7892,7 +7911,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Fixed smooth closed 2D manifold global eigenfunction nodal length, no local tile guarantee; HOLD, c69e44ba..."
     },
     {
       "family_id": "351",
@@ -7970,15 +7990,16 @@
       "lean_family_doc": "lean/docs/354.md",
       "triage_priority": "A",
       "triage_reason": "Periodic volume minimization/isoperimetry; geometry in wrapped simulations, specialist.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_math_model_tested",
       "papers": [
         {
           "title": "The Isoperimetric Conjecture for the Cubic Flat Three-Torus",
           "path": "preprints/The-Isoperimetric-Conjecture-for-the-Cubic-Flat-Three-Torus-September-24-2026/article.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_math_model_tested"
         }
-      ]
+      ],
+      "transfer_disposition": "Cubic periodic isoperimetric candidate profile; independent explicit ball/tube/slab occupancy volume-texture sectional bracket and exact clipping witness. Useful offline specialist, HOLD native/physics/global theorem verification. Independent local geometry lane also read exact Lean scope/comparator and screened direct general algorithm."
     },
     {
       "family_id": "355",
@@ -7987,15 +8008,16 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Tangent flows at first singularity; offline mesh flow limitations, not native solver.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Uniqueness of tangent flows at the first singular time of embedded surface mean-curvature flow",
           "path": "preprints/Tangent-flow-uniqueness-2026-09-24/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Fixed-center uniqueness at first singularity of smooth embedded mean-curvature flow; no numerical timestep, finite resolution or through-singularity continuation. HOLD."
     },
     {
       "family_id": "356",
@@ -8004,7 +8026,7 @@
       "lean_family_doc": "lean/docs/356.md",
       "triage_priority": "A",
       "triage_reason": "Alexandrov curvature and weak Hessian along geodesics; finite geometric certificates possible.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "Gigli’s distributional curvature characterization of Alexandrov spaces",
@@ -8016,9 +8038,10 @@
           "title": "Weak Hessian bounds along every geodesic in RCD spaces",
           "path": "preprints/Weak-Hessian-bounds-along-every-geodesic-in-RCD-spaces-September-24-2026/weak-hessian-geodesics.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_related_model_tested"
         }
-      ]
+      ],
+      "transfer_disposition": "Weak Hessian bound along every minimizing geodesic on full-support RCD(K,N) space; distributional one-sided inequality, not arbitrary mesh/discrete Hessian or collision. HOLD. Separate independent analytic heightfield-ray model d93998... tested by local geometry lane, not theorem proof/implementation."
     },
     {
       "family_id": "357",
@@ -8027,15 +8050,16 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Local bilipschitz charts; mapping/mesh parameterization, local regularity assumptions.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Bi-Lipschitz Coordinates at Regular Points of Noncollapsed RCD Spaces",
           "path": "preprints/Bi-Lipschitz-Coordinates-at-Regular-Points-of-Noncollapsed-RCD-Spaces-September-25-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Every regular point with all Euclidean tangents on noncollapsed RCD(K,n) has local dimension-dependent bi-Lipschitz chart; neighborhood radius nonuniform/no constructive finite UV solver. HOLD."
     },
     {
       "family_id": "358",
@@ -8084,13 +8108,13 @@
       "lean_family_doc": "lean/docs/360.md",
       "triage_priority": "A",
       "triage_reason": "Optimal-transport global support/injectivity; finite assignment guards, overlap with 374.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Global Support and Convex Injectivity Domains under Weak MTW",
           "path": "preprints/Global-Support-and-Convex-Injectivity-Domains-under-Weak-MTW-September-25-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         },
         {
           "title": "Uniform Bi-Holder Transport from Weak MTW",
@@ -8098,7 +8122,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Weak MTW on smooth compact manifold implies convex tangent injectivity domain; no arbitrary cost/polyhedral mesh or finite solver, finite-family formalized subresults only. HOLD. Independent material lane also read corresponding actual theorem statement."
     },
     {
       "family_id": "361",
@@ -8170,13 +8195,13 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Kinetic limits/fluctuations; particle models, requires authored gas scaling regime.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "The Boltzmann–Grad limit for stable radial potentials on regular kinetic intervals",
           "path": "preprints/The-Boltzmann-Grad-limit-for-stable-radial-potentials-on-regular-kinetic-intervals-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         },
         {
           "title": "Hard-sphere fluctuations on the regular Boltzmann lifespan",
@@ -8184,7 +8209,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Boltzmann-Grad L1 convergence fixed-order marginals on regular kinetic interval with bounded classical solution and specific scaling, no finite particle-count error rate. HOLD ordinary game gas/particle simulation."
     },
     {
       "family_id": "365",
@@ -8193,7 +8219,7 @@
       "lean_family_doc": "lean/docs/365.md",
       "triage_priority": "A",
       "triage_reason": "Inverse geometry/material recovery; offline inverse problems, observational assumptions.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Determination of a metric and a unitary connection from one boundary patch",
@@ -8211,9 +8237,10 @@
           "title": "Nonuniqueness for bounded measurable scalar conductivities in three dimensions",
           "path": "preprints/Nonuniqueness-for-Bounded-Measurable-Scalar-Conductivities-in-Three-Dimensions-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Distinct bounded measurable positive conductivities yield identical full static boundary response; negative identifiability caution, not reconstruction. HOLD direct solver."
     },
     {
       "family_id": "366",
@@ -8222,15 +8249,16 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Mumford–Shah regularity; segmentation/texture denoising, no finite algorithm guarantee.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Interior regularity of planar Mumford–Shah minimizers",
           "path": "preprints/Interior-regularity-of-planar-Mumford-Shah-minimizers-September-24-2026/Interior-regularity-of-planar-Mumford-Shah-minimizers-September-24-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Reduced absolute planar Mumford-Shah minimizer interior jump arcs/triple120° and compact local component finiteness; not arbitrary masks, finite grid solver, or boundary guarantee. HOLD."
     },
     {
       "family_id": "367",
@@ -8256,7 +8284,7 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Diffeomorphic approximation constraints for deformation/rig; actual constructive steps need audit.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "Strong diffeomorphic approximation in three dimensions for 1≤p≤2",
@@ -8268,9 +8296,10 @@
           "title": "Strong diffeomorphic approximation in three dimensions for p>2",
           "path": "preprints/Strong-diffeomorphic-approximation-in-three-dimensions-for-p-gt-2-September-24-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Independent p>2 forward Sobolev diffeomorphism approximation theorem, no inverse convergence or singular determinant elastic-energy guarantee. HOLD direct rig."
     },
     {
       "family_id": "369",
@@ -8279,15 +8308,16 @@
       "lean_family_doc": "lean/docs/369.md",
       "triage_priority": "A",
       "triage_reason": "Heat-equation hot spots; temperature visualization/thermal model, not arbitrary numerical solver.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Strict hot spots and absence of interior critical points on smooth simply connected planar domains",
           "path": "preprints/Strict-hot-spots-and-absence-of-interior-critical-points-on-smooth-simply-connected-planar-domains-September-24-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "First positive Neumann eigenfunction on smooth bounded simply connected plane has no interior critical points; arbitrary heat field/multiple excited modes/holes not covered. HOLD thermal culling. Independent local geometry lane also read exact Lean scope/comparator and screened direct general algorithm. Independent material lane also read corresponding actual theorem statement."
     },
     {
       "family_id": "370",
@@ -8330,15 +8360,16 @@
       "lean_family_doc": "lean/docs/372.md",
       "triage_priority": "A",
       "triage_reason": "Inverse elasticity; identification not runtime elasticity speed.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Global Uniqueness for the Smooth Isotropic Elasticity Inverse Problem",
           "path": "preprints/Global-Uniqueness-for-the-Smooth-Isotropic-Elasticity-Inverse-Problem-September-24-2026/article.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Smooth isotropic moduli uniquely recovered in principle from full static displacement-to-traction map; uniqueness not practical reconstruction algorithm or time-dependent solver. HOLD. Independent local geometry lane also read exact Lean scope/comparator and screened direct general algorithm."
     },
     {
       "family_id": "373",
@@ -8464,15 +8495,16 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Infinity-harmonic regularity with nonexplicit constant; potential interpolation theory, not runtime bound.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Uniform Interior C<sup>1,α</sup> Estimates for Infinity-Harmonic Functions",
           "path": "preprints/Uniform-Interior-C1alpha-Estimates-for-Infinity-Harmonic-Functions-October-4-2026/interior-c1-infinity-harmonic.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Infinity-harmonic interior C1α estimate in d≥3, exponent nonexplicit, no boundary/endpoint result; no finite interpolation budget. HOLD. Independent material lane also read corresponding actual theorem statement."
     },
     {
       "family_id": "378",
@@ -8534,7 +8566,7 @@
           "title": "The matrix multiplication exponent is nine fourths",
           "path": "preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         },
         {
           "title": "An exponential bound for sunflowers",
@@ -8542,7 +8574,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected prior geometry source read. November matrix exponent manuscript abstract/main declaration read, lower-bound asymptotics not practical kernel."
     },
     {
       "family_id": "380",

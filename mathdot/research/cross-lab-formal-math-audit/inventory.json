@@ -1,0 +1,547 @@
+{
+  "version": "1.0",
+  "snapshot_utc": "2026-12-29T02:24:38Z",
+  "scope": "Independent representative cross-audit; primary provider lanes own full release enumeration. Counts are distinct source-reported or text-counted units, not a completed ingestion claim.",
+  "collections": [
+    {
+      "id": "openai-math",
+      "provider": "OpenAI",
+      "name": "openai/math",
+      "kind": "research-manuscripts",
+      "url": "https://github.com/openai/math",
+      "revision": "0364b3e06d1c3b91010358658966a9ae79491f15",
+      "inventory_counts": [
+        {
+          "unit": "manuscript",
+          "count": 764,
+          "status": "provider-reported",
+          "source": "README.md"
+        },
+        {
+          "unit": "family",
+          "count": 382,
+          "status": "provider-reported",
+          "source": "README.md"
+        },
+        {
+          "unit": "Lean catalogue source title entries",
+          "count": 212,
+          "status": "independently-text-counted",
+          "source": "lean/formalization.yaml"
+        },
+        {
+          "unit": "unique main-result declaration names",
+          "count": 310,
+          "status": "independently-text-counted",
+          "source": "lean/formalization.yaml"
+        },
+        {
+          "unit": "unique declared Lean file paths",
+          "count": 250,
+          "status": "independently-text-counted",
+          "source": "lean/formalization.yaml"
+        },
+        {
+          "unit": "comparator config entries",
+          "count": 310,
+          "status": "independently-text-counted",
+          "source": "lean/formalization.yaml"
+        }
+      ],
+      "coverage_scope": "indexed-primary-lane",
+      "owner_lane": "OpenAI provider lane",
+      "metadata_format": "formalization.yaml v0.4",
+      "note": "Distinct units, not 310 proven papers. Catalogue status partial progress."
+    },
+    {
+      "id": "openai-prime186",
+      "provider": "OpenAI",
+      "name": "PrimeGaps186",
+      "kind": "specific-formalization",
+      "url": "https://github.com/openai/PrimeGaps186",
+      "revision": "61340d0b74163003b32756bb16e91d9209a5e330",
+      "inventory_counts": [
+        {
+          "unit": "main-result declarations",
+          "count": 3,
+          "status": "provider-reported",
+          "source": "formalization.yaml"
+        }
+      ],
+      "coverage_scope": "representative-cross-audit",
+      "owner_lane": "OpenAI provider lane",
+      "metadata_format": "formalization.yaml v0.4",
+      "note": "Conditional nonstandard axioms; no independent semantic review."
+    },
+    {
+      "id": "google-formal-papers",
+      "provider": "Google DeepMind",
+      "name": "Formal Papers period repositories",
+      "kind": "paper-formalizations",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "revision": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "inventory_counts": [
+        {
+          "unit": "formalized papers at initial 2026-12-05 release",
+          "count": 25000,
+          "status": "approximate-release",
+          "source": "README.md release history",
+          "note": "Initial ~25k, not current count."
+        },
+        {
+          "unit": "period repositories at initial release",
+          "count": 43,
+          "status": "provider-reported",
+          "source": "README.md release history"
+        }
+      ],
+      "coverage_scope": "indexed-primary-lane",
+      "owner_lane": "Google provider lane",
+      "metadata_format": "per-work formalization.yaml",
+      "note": "Individual pinned standalone Lake packages, not root library."
+    },
+    {
+      "id": "google-paperlib",
+      "provider": "Google DeepMind",
+      "name": "PaperLib reusable Layer3",
+      "kind": "shared-lean-library",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "revision": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "inventory_counts": [
+        {
+          "unit": "Lean module",
+          "count": null,
+          "status": "unknown",
+          "source": "PaperLib.lean root intentionally empty; lakefile glob"
+        }
+      ],
+      "coverage_scope": "representative-cross-audit",
+      "owner_lane": "Cross-lab audit",
+      "metadata_format": "annotation JSONL, per-paper union axioms",
+      "note": "Meghatheorem private axioms and transitive dependents; no independent Lean build."
+    },
+    {
+      "id": "google-conjectures",
+      "provider": "Google DeepMind",
+      "name": "Formal Conjectures",
+      "kind": "statement-only",
+      "url": "https://github.com/google-deepmind/formal-conjectures",
+      "revision": "01fdb69ae97b3672491f085c4d5196f2cfd5047f",
+      "inventory_counts": [
+        {
+          "unit": "conjecture statements",
+          "count": null,
+          "status": "unknown",
+          "source": "README.md"
+        }
+      ],
+      "coverage_scope": "representative-cross-audit",
+      "owner_lane": "Google provider lane",
+      "note": "Statements, not solved results; inspect category/formal_proof metadata per declaration."
+    },
+    {
+      "id": "google-alphaevolve",
+      "provider": "Google DeepMind",
+      "name": "AlphaEvolve",
+      "kind": "algorithmic-discovery",
+      "url": "https://github.com/google-deepmind/alphaevolve",
+      "revision": "c42694909d50f92cb01c2d50916f022b1c7e74d1",
+      "inventory_counts": [
+        {
+          "unit": "circle-packing finite constructions independently audited here",
+          "count": 3,
+          "status": "independently-text-counted",
+          "source": "maths/circle_packing/verification.ipynb"
+        }
+      ],
+      "coverage_scope": "representative-cross-audit",
+      "owner_lane": "Google provider lane",
+      "note": "Original problem and result repositories overlap; deduplicate by source problem ID and witness hash."
+    },
+    {
+      "id": "anthropic-quantum-topology",
+      "provider": "Anthropic collaboration with formal-math-library",
+      "name": "Quantum topology pinnacles",
+      "kind": "specific-formalization",
+      "url": "https://github.com/formal-math-library/quantum-topology",
+      "revision": "4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf",
+      "inventory_counts": [
+        {
+          "unit": "pinnacle",
+          "count": 421,
+          "status": "provider-reported",
+          "source": "README.md"
+        },
+        {
+          "unit": "fully proved pinnacle",
+          "count": 380,
+          "status": "provider-reported",
+          "source": "README.md"
+        },
+        {
+          "unit": "pinnacles containing unproved conjectures",
+          "count": 34,
+          "status": "provider-reported",
+          "source": "README.md"
+        },
+        {
+          "unit": "pinnacles with contradiction to source reading",
+          "count": 5,
+          "status": "provider-reported",
+          "source": "README.md"
+        },
+        {
+          "unit": "pinnacle with open result",
+          "count": 1,
+          "status": "provider-reported",
+          "source": "README.md"
+        },
+        {
+          "unit": "pinnacle published result not yet proved here",
+          "count": 1,
+          "status": "provider-reported",
+          "source": "README.md"
+        },
+        {
+          "unit": "unproved conjectures",
+          "count": 58,
+          "status": "provider-reported",
+          "source": "README.md"
+        },
+        {
+          "unit": "results",
+          "count": 1819,
+          "status": "provider-reported",
+          "source": "README.md"
+        },
+        {
+          "unit": "Lean files",
+          "count": 356343,
+          "status": "provider-reported",
+          "source": "README.md"
+        }
+      ],
+      "coverage_scope": "indexed-primary-lane",
+      "owner_lane": "Anthropic provider lane",
+      "note": "Not officially supported Anthropic product; version-pinned distinct units."
+    },
+    {
+      "id": "anthropic-golden-audit",
+      "provider": "Anthropic collaboration",
+      "name": "Golden library tooling and spot audit",
+      "kind": "audit-toolkit",
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "revision": null,
+      "inventory_counts": [
+        {
+          "unit": "outside libraries sampled",
+          "count": 6,
+          "status": "provider-reported",
+          "source": "Dec 23 2026 article"
+        },
+        {
+          "unit": "sampled definitions/theorems",
+          "count": 13605,
+          "status": "provider-reported",
+          "source": "Dec 23 2026 article"
+        }
+      ],
+      "coverage_scope": "representative-cross-audit",
+      "owner_lane": "Anthropic provider lane",
+      "note": "Around 1% major/critical errors across sampled corpora, not an exhaustive reliability claim."
+    },
+    {
+      "id": "formalization-standard",
+      "provider": "Mathlib initiative",
+      "name": "formalization.yaml metadata standard",
+      "kind": "metadata-standard",
+      "url": "https://github.com/mathlib-initiative/formalization.yaml",
+      "revision": "99c678e569c7c4c0772db297c5ddd5e4c9b6322e",
+      "inventory_counts": [],
+      "coverage_scope": "representative-cross-audit",
+      "owner_lane": "Cross-lab audit",
+      "note": "Extend with coverage/engine disposition rather than duplicate provider metadata."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "paperlib-trapezoid",
+      "collection_id": "google-paperlib",
+      "kind": "theorem",
+      "immutable_ref": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "path": "PaperLib/NumericalAnalysis/Quadrature/PiecewiseC2Trapezoid.lean",
+      "blob": "a7c8dc739ba1c566e080021fa4d27bf6952ea201",
+      "declaration": "Quadrature.abs_integral_sub_trapezoidalRule_le_of_interior_C2",
+      "source": {
+        "citation": "Davis/Rabinowitz; Süli/Mayers; Dang Quang A, Dang Quang Long arXiv:2101.09519; annotation 2b9a95f3",
+        "locator": "lines192–198",
+        "relationship": "relatedMatch"
+      },
+      "verification": {
+        "status": "source-statement-inspected",
+        "evidence": "Actual Lean declaration and proof text inspected; no Lean build or declaration axiom command run.",
+        "axiom_scope": "unknown",
+        "axioms": null,
+        "toolchain": "Lean4 v4.37.0",
+        "dependency_pins": {
+          "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+          "TauCeti": "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+        },
+        "sorry_count": null
+      },
+      "semantic_audit": {
+        "status": "hypotheses-screened",
+        "notes": "Lean statement and relevant assumptions reviewed; no claim original literature fully semantically verified."
+      },
+      "applicability": {
+        "domain": "authored periodic UNORM8 alpha coverage validation",
+        "assumptions": [
+          "continuous closed interval",
+          "twice differentiable smooth interior",
+          "bounded second derivative"
+        ],
+        "evidence_level": "synthetic-cpu",
+        "experiment_ref": "alpha-rational-audit.mjs",
+        "limits": "Exact rational interval experiment plus full Bosun archived certificate; threshold discontinuity requires partition and special handling."
+      },
+      "disposition": "candidate",
+      "ingestion_stage": "practical-experiment"
+    },
+    {
+      "id": "paperlib-sort",
+      "collection_id": "google-paperlib",
+      "kind": "theorem",
+      "immutable_ref": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "path": "PaperLib/Analysis/Convex/SortContraction.lean",
+      "blob": "2ff84c0ab3cceebd8fcf48d1c223303fa9a5d40e",
+      "declaration": "Convex.sum_sub_sq_decSort_le",
+      "source": {
+        "citation": "Balan/Tsoukanis/Wellershoff arXiv:2410.05446; annotation 38db87d0",
+        "locator": "lines72–77",
+        "relationship": "relatedMatch"
+      },
+      "verification": {
+        "status": "source-statement-inspected",
+        "evidence": "Actual Lean declaration and proof text inspected; no Lean build or declaration axiom command run.",
+        "axiom_scope": "unknown",
+        "axioms": null,
+        "toolchain": "Lean4 v4.37.0",
+        "dependency_pins": {
+          "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+          "TauCeti": "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+        },
+        "sorry_count": null
+      },
+      "semantic_audit": {
+        "status": "hypotheses-screened",
+        "notes": "Lean statement and relevant assumptions reviewed; no claim original literature fully semantically verified."
+      },
+      "applicability": {
+        "domain": "unordered material/color distribution lower-bound QA",
+        "assumptions": [
+          "finite same-size real tuples",
+          "permutation-invariant comparison"
+        ],
+        "evidence_level": "analogy",
+        "experiment_ref": null,
+        "limits": "Sorting destroys spatial correspondence; not a texture reconstruction or spatial acceptance metric."
+      },
+      "disposition": "hold",
+      "ingestion_stage": "statement-screened"
+    },
+    {
+      "id": "paperlib-periodic",
+      "collection_id": "google-paperlib",
+      "kind": "theorem",
+      "immutable_ref": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "path": "PaperLib/NumericalAnalysis/Quadrature/LatticePeriodic.lean",
+      "blob": "911a06326df767d5e118bd91a050cf55f0a7fdd8",
+      "declaration": "Quadrature.abs_eval_sub_integral_unitCube_le_of_periodic",
+      "source": {
+        "citation": "Bailo/Binard/Degond/Noble arXiv:2511.08774",
+        "locator": "lines1013–1018",
+        "relationship": "relatedMatch"
+      },
+      "verification": {
+        "status": "source-statement-inspected",
+        "evidence": "Actual Lean declaration and proof text inspected; no Lean build or declaration axiom command run.",
+        "axiom_scope": "unknown",
+        "axioms": null,
+        "toolchain": "Lean4 v4.37.0",
+        "dependency_pins": {
+          "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+          "TauCeti": "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+        },
+        "sorry_count": null
+      },
+      "semantic_audit": {
+        "status": "hypotheses-screened",
+        "notes": "Lean statement and relevant assumptions reviewed; no claim original literature fully semantically verified."
+      },
+      "applicability": {
+        "domain": "smooth periodic texture approximation error",
+        "assumptions": [
+          "dimension d <= derivative order m",
+          "coordinate-periodic globally C^m function"
+        ],
+        "evidence_level": "analogy",
+        "experiment_ref": null,
+        "limits": "Hard cutouts and bilinear seams violate smoothness. Need explicit differentiability hypotheses; not immediate GPU sampler."
+      },
+      "disposition": "hold",
+      "ingestion_stage": "statement-screened"
+    },
+    {
+      "id": "paperlib-perimeter",
+      "collection_id": "google-paperlib",
+      "kind": "theorem",
+      "immutable_ref": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "path": "PaperLib/Geometry/FractionalPerimeter/Interpolation.lean",
+      "blob": "5420535f97e2487b83424baca5e6bed48d41ce33",
+      "declaration": "MeasureTheory.nonlocalInteraction_compl_le_volume_rpow_mul_perimeter_rpow",
+      "source": {
+        "citation": "Julin/Palatucci arXiv:2610.27973; annotation c6a74428",
+        "locator": "lines816–821",
+        "relationship": "relatedMatch"
+      },
+      "verification": {
+        "status": "source-statement-inspected",
+        "evidence": "Actual Lean declaration and proof text inspected; no Lean build or declaration axiom command run.",
+        "axiom_scope": "unknown",
+        "axioms": null,
+        "toolchain": "Lean4 v4.37.0",
+        "dependency_pins": {
+          "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+          "TauCeti": "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+        },
+        "sorry_count": null
+      },
+      "semantic_audit": {
+        "status": "hypotheses-screened",
+        "notes": "Lean statement and relevant assumptions reviewed; no claim original literature fully semantically verified."
+      },
+      "applicability": {
+        "domain": "offline boundary-complexity estimate",
+        "assumptions": [
+          "0<s<1",
+          "finite-volume null-measurable set in nontrivial Euclidean inner product space"
+        ],
+        "evidence_level": "analogy",
+        "experiment_ref": null,
+        "limits": "Whole-space perimeter not identical to periodic UV domain; proof of portability needed, topology not preserved by one scalar."
+      },
+      "disposition": "hold",
+      "ingestion_stage": "statement-screened"
+    },
+    {
+      "id": "openai-conditional-primegap",
+      "collection_id": "openai-prime186",
+      "kind": "conditional-theorem",
+      "immutable_ref": "61340d0b74163003b32756bb16e91d9209a5e330",
+      "path": "formalization.yaml",
+      "blob": "2628de17791001cb9c0062c413be9c765cd0d311",
+      "declaration": "PrimeGap186.primeGapLiminf_le_186",
+      "source": {
+        "citation": "Improved Gaps Between Primes",
+        "locator": "Theorem1.1",
+        "relationship": "formalizes"
+      },
+      "verification": {
+        "status": "provider-reported-conditional",
+        "evidence": "Metadata reports Comparator/Nanoda/kernel checks, self-assessed",
+        "axiom_scope": "declaration-provider-reported",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "PrimeGap186.kloosterman3_bound",
+          "PrimeGap186.kloosterman2_correlation_bound",
+          "PrimeGap186.physical_integral_bounds"
+        ],
+        "sorry_count": 0
+      },
+      "semantic_audit": {
+        "status": "provider-self-report",
+        "notes": "No independent human semantic review; whole-file sorry count not established."
+      },
+      "applicability": {
+        "domain": "number theory",
+        "assumptions": [
+          "three nonstandard inputs"
+        ],
+        "evidence_level": "none",
+        "limits": "No direct graphics transfer."
+      },
+      "disposition": "background",
+      "ingestion_stage": "source-fetched"
+    },
+    {
+      "id": "google-circle-constructions",
+      "collection_id": "google-alphaevolve",
+      "kind": "algorithm-certificate",
+      "immutable_ref": "c42694909d50f92cb01c2d50916f022b1c7e74d1",
+      "path": "maths/circle_packing/verification.ipynb",
+      "blob": "dd08662e2e75efa5876c6e70b1aabce1f98a5df7",
+      "source": {
+        "citation": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+        "locator": "circle packing constructions1–3",
+        "relationship": "original-certificate"
+      },
+      "verification": {
+        "status": "independent-finite-certificate",
+        "evidence": "Exact binary64-as-rational positivity/count, dimensions, pair squared distances and objective independently checked",
+        "axiom_scope": "not-applicable",
+        "axioms": null
+      },
+      "semantic_audit": {
+        "status": "conditional-domain-gap",
+        "notes": "Reusable verifier lacks explicit positive radii/dims/count checks; all three fixed witnesses independently satisfy them."
+      },
+      "applicability": {
+        "domain": "circle packing",
+        "assumptions": [
+          "fixed supplied points and variable circle radii",
+          "exact represented rational values"
+        ],
+        "evidence_level": "mathematical-derivation",
+        "experiment_ref": "alpha-rational-audit.mjs",
+        "limits": "Finite lower-bound witness not globally optimal or rectangular texture atlas."
+      },
+      "disposition": "background",
+      "ingestion_stage": "independently-audited"
+    },
+    {
+      "id": "anthropic-golden-audit-report",
+      "collection_id": "anthropic-golden-audit",
+      "kind": "audit-report",
+      "immutable_ref": null,
+      "path": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "blob": null,
+      "source": {
+        "citation": "David Jordan, Tools for building a golden library for all of mathematics, Dec23 2026",
+        "locator": "definition/theorem audit spot checks",
+        "relationship": "provider-claim"
+      },
+      "verification": {
+        "status": "not-applicable",
+        "evidence": "Article inspected; no reproduction of external sample audit",
+        "axiom_scope": "not-applicable",
+        "axioms": null
+      },
+      "semantic_audit": {
+        "status": "provider-self-report",
+        "notes": "Distinguishes definition errors from kernel validity; sample not whole universe."
+      },
+      "applicability": {
+        "domain": "formal research ingestion quality",
+        "assumptions": [
+          "representative sampled libraries"
+        ],
+        "evidence_level": "none",
+        "limits": "Not a numerical error rate guarantee for future releases."
+      },
+      "disposition": "background",
+      "ingestion_stage": "source-fetched"
+    }
+  ]
+}

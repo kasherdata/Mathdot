@@ -1,0 +1,64 @@
+{
+  "result": {
+    "tetra": {
+      "cases": 900,
+      "strongAccept": 0,
+      "weakFalseAccept": 900,
+      "strongFalseAccept": 0,
+      "strongFalseRefuse": 0,
+      "globalVisits": 5400,
+      "localVisits": 5400
+    },
+    "bipyramid": {
+      "cases": 900,
+      "strongAccept": 68,
+      "weakFalseAccept": 800,
+      "strongFalseAccept": 0,
+      "strongFalseRefuse": 0,
+      "globalVisits": 5800,
+      "localVisits": 5532
+    },
+    "sphere": {
+      "cases": 900,
+      "strongAccept": 454,
+      "weakFalseAccept": 54,
+      "strongFalseAccept": 0,
+      "strongFalseRefuse": 0,
+      "globalVisits": 35764,
+      "localVisits": 10225
+    },
+    "torus": {
+      "cases": 900,
+      "strongAccept": 830,
+      "weakFalseAccept": 0,
+      "strongFalseAccept": 0,
+      "strongFalseRefuse": 0,
+      "globalVisits": 137988,
+      "localVisits": 11101
+    },
+    "thin_torus": {
+      "cases": 900,
+      "strongAccept": 0,
+      "weakFalseAccept": 0,
+      "strongFalseAccept": 0,
+      "strongFalseRefuse": 0,
+      "globalVisits": 30600,
+      "localVisits": 10800
+    },
+    "large_sphere": {
+      "cases": 900,
+      "strongAccept": 457,
+      "weakFalseAccept": 0,
+      "strongFalseAccept": 0,
+      "strongFalseRefuse": 0,
+      "globalVisits": 358248,
+      "localVisits": 18713
+    }
+  },
+  "C": {
+    "pinchedVertexRefused": true,
+    "boundaryRefused": true,
+    "duplicateRefused": true,
+    "mixedWindingRefused": true
+  }
+}
