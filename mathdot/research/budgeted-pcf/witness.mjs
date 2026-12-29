@@ -55,7 +55,7 @@ function run(mode='skewed'){
    }
   }
   for(let name of methods)stats[name].wave+=Array.from(wave[name].values()).reduce((a,b)=>a+b,0);
-  if(frame===3){strip=["reference","fixed4","fixed8","partial.003","partial.01","partial.03","partialSorted.01","meanSorted.01"].map(k=>pixels[k].map(a=>a.map(v=>Math.round(255*Math.sqrt(v/(1+v))))))}
+  if(frame===3){strip=["reference","fixed4","spread4","meanSorted.003","fixed8","meanSorted.01","meanSortedCheap.01","partialSorted.01"].map(k=>pixels[k].map(a=>a.map(v=>Math.round(255*Math.sqrt(v/(1+v))))))}
   previous=pixels;
  }
  let result=Object.fromEntries(methods.map(k=>{let s=stats[k];return [k,{laneTaps:s.taps,waveTaps:s.wave,lightEval:s.lightEval,tapRatio:s.taps/stats.zero.taps,waveRatio:s.wave/stats.zero.wave,rmse:Math.sqrt(s.err2/s.n),displayRMSE:Math.sqrt(s.disp2/s.n),temporalRMSE:Math.sqrt(s.temporal2/s.nt),displayTemporalRMSE:Math.sqrt(s.displayTemporal2/s.nt),peak:s.max,boundViol:s.boundViol,meanCharged:s.sumBound/(W*H*F)}]}));
@@ -67,7 +67,7 @@ for(let scene of scenes)if(scene.badUpper||Object.values(scene.result).some(s=>s
 console.log(JSON.stringify(scenes.map(({strip,...m})=>m),null,2));
 if(process.argv.includes("--filmstrip")){
  const fs=await import("node:fs");
- const labels=["12 taps reference","Fixed 4","Fixed 8","Midpoint budget .003","Midpoint budget .01","Midpoint budget .03","Sorted midpoint .01","Sorted retained mean .01"];
+ const labels=["12 taps reference","Fixed 4 prefix","Fixed 4 spread","Sorted mean .003","Fixed 8 prefix","Sorted mean .01","Cheap sorted mean .01","Sorted midpoint .01"];
  const W=scenes[0].width,H=scenes[0].height;let out='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="960" viewBox="0 0 240 192"><rect width="240" height="192" fill="#16191f"/>';
  for(let j=0;j<scenes[0].strip.length;j++){
   let ox=(j%4)*60+6,oy=Math.floor(j/4)*48+11;
