@@ -1,0 +1,587 @@
+{
+  "tiny_center": {
+    "n": 1200,
+    "gated": 1200,
+    "changes": 1200,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 1,
+        "normalWorst": 1,
+        "surfaceWorst": 1,
+        "pointFail": 1200
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 3.3096334161771354e-7,
+        "normalWorst": 5.960464477539063e-8,
+        "surfaceWorst": 3.309633416215263e-7,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      }
+    }
+  },
+  "tiny_off": {
+    "n": 1200,
+    "gated": 1200,
+    "changes": 1200,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 1,
+        "normalWorst": 1.4135758110160312,
+        "surfaceWorst": 1,
+        "pointFail": 1200
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 4.2502144120074275e-7,
+        "normalWorst": 4.011681158764801e-7,
+        "surfaceWorst": 3.535446746472104e-7,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 5.8247326240100194e-8,
+        "normalWorst": 0,
+        "surfaceWorst": 5.8153120208181974e-8,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 5.8247326240100194e-8,
+        "normalWorst": 4.0029660424867215e-16,
+        "surfaceWorst": 5.8153120208181974e-8,
+        "pointFail": 0
+      }
+    }
+  },
+  "tiny_partial": {
+    "n": 1200,
+    "gated": 1200,
+    "changes": 1200,
+    "methods": {
+      "legacy": {
+        "miss": 1200,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 4.2058330586869216e-7,
+        "normalWorst": 4.01573055806335e-7,
+        "surfaceWorst": 3.591092219146219e-7,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 5.458113471793669e-8,
+        "normalWorst": 0,
+        "surfaceWorst": 5.3732560290065123e-8,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 5.458113471793669e-8,
+        "normalWorst": 4.577566798522237e-16,
+        "surfaceWorst": 5.3732560290065123e-8,
+        "pointFail": 0
+      }
+    }
+  },
+  "normal_graze": {
+    "n": 1200,
+    "gated": 1200,
+    "changes": 1200,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0.002392078115987406,
+        "normalWorst": 0.002392079826936838,
+        "surfaceWorst": 0.00000286102294921875,
+        "pointFail": 1200
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 2.798328679887163e-8,
+        "normalWorst": 2.798328679887163e-8,
+        "surfaceWorst": 5.8633875532621e-11,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 6.464384583182436e-11,
+        "normalWorst": 0,
+        "surfaceWorst": 1.545430450278218e-13,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 6.464384583182436e-11,
+        "normalWorst": 0,
+        "surfaceWorst": 1.545430450278218e-13,
+        "pointFail": 0
+      }
+    }
+  },
+  "normal_graze_partial": {
+    "n": 1200,
+    "gated": 1200,
+    "changes": 1200,
+    "methods": {
+      "legacy": {
+        "miss": 1200,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 2.7983286576827027e-8,
+        "normalWorst": 2.7983286576827027e-8,
+        "surfaceWorst": 5.8633875532621e-11,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 6.464362378721944e-11,
+        "normalWorst": 8.43769498715119e-15,
+        "surfaceWorst": 1.545430450278218e-13,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 6.464362378721944e-11,
+        "normalWorst": 8.43769498715119e-15,
+        "surfaceWorst": 1.545430450278218e-13,
+        "pointFail": 0
+      }
+    }
+  },
+  "ordinary": {
+    "n": 1200,
+    "gated": 0,
+    "changes": 0,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 5.443677093668974e-7,
+        "normalWorst": 5.050209676109447e-7,
+        "surfaceWorst": 3.753577881848713e-7,
+        "pointFail": 0
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 5.443677093668974e-7,
+        "normalWorst": 5.050209676109447e-7,
+        "surfaceWorst": 3.753577881848713e-7,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 5.4668659584867064e-8,
+        "normalWorst": 0,
+        "surfaceWorst": 5.432493943580141e-8,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 5.443677093668974e-7,
+        "normalWorst": 5.050209676109447e-7,
+        "surfaceWorst": 3.753577881848713e-7,
+        "pointFail": 0
+      }
+    }
+  },
+  "outside": {
+    "n": 1200,
+    "gated": 0,
+    "changes": 0,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      }
+    }
+  },
+  "tangent": {
+    "n": 1200,
+    "gated": 0,
+    "changes": 0,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      }
+    }
+  },
+  "oblique": {
+    "n": 1200,
+    "gated": 0,
+    "changes": 0,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 4.7221098808081473e-7,
+        "normalWorst": 4.2094382875895033e-7,
+        "surfaceWorst": 4.2233997377127963e-7,
+        "pointFail": 0
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 4.7221098808081473e-7,
+        "normalWorst": 4.2094382875895033e-7,
+        "surfaceWorst": 4.2233997377127963e-7,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 5.5216666880128136e-8,
+        "normalWorst": 4.847302891456678e-16,
+        "surfaceWorst": 5.516448409181862e-8,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 4.7221098808081473e-7,
+        "normalWorst": 4.2094382875895033e-7,
+        "surfaceWorst": 4.2233997377127963e-7,
+        "pointFail": 0
+      }
+    }
+  },
+  "translated": {
+    "n": 1200,
+    "gated": 453,
+    "changes": 453,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0.9999940021487566,
+        "normalWorst": 1.411762390722646,
+        "surfaceWorst": 0.996536523929471,
+        "pointFail": 453
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0.000019782638347550232,
+        "normalWorst": 0.000016487080694270896,
+        "surfaceWorst": 0.000018522073445326193,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0.000019782638347550232,
+        "normalWorst": 3.6415315207705135e-14,
+        "surfaceWorst": 0.000018522073445326193,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0.000019782638347550232,
+        "normalWorst": 0.000008869424812951154,
+        "surfaceWorst": 0.000018522073445326193,
+        "pointFail": 0
+      }
+    }
+  },
+  "tiny_inside": {
+    "n": 1200,
+    "gated": 1200,
+    "changes": 0,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 1200,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 1200,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      }
+    }
+  },
+  "tiny_boundary": {
+    "n": 1200,
+    "gated": 1200,
+    "changes": 0,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 1,
+        "normalWorst": 1,
+        "surfaceWorst": 1,
+        "pointFail": 1200
+      },
+      "minimal": {
+        "miss": 166,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 5.960464477539063e-8,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 1200,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 1,
+        "normalWorst": 1,
+        "surfaceWorst": 1,
+        "pointFail": 1200
+      }
+    }
+  },
+  "tiny_before": {
+    "n": 1200,
+    "gated": 1200,
+    "changes": 0,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      }
+    }
+  },
+  "tiny_endpoint": {
+    "n": 1200,
+    "gated": 1200,
+    "changes": 0,
+    "methods": {
+      "legacy": {
+        "miss": 1200,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 3.2293733465608464e-7,
+        "normalWorst": 5.960464477539063e-8,
+        "surfaceWorst": 3.229373346513853e-7,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 1200,
+        "falseHit": 0,
+        "pointWorst": 0,
+        "normalWorst": 0,
+        "surfaceWorst": 0,
+        "pointFail": 0
+      }
+    }
+  },
+  "tiny_oblique": {
+    "n": 1200,
+    "gated": 1200,
+    "changes": 1200,
+    "methods": {
+      "legacy": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 1,
+        "normalWorst": 1.4126875122376281,
+        "surfaceWorst": 1,
+        "pointFail": 1200
+      },
+      "minimal": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 4.2863650605811915e-7,
+        "normalWorst": 4.174576620915215e-7,
+        "surfaceWorst": 3.48061321764348e-7,
+        "pointFail": 0
+      },
+      "f64": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 5.755861335669142e-8,
+        "normalWorst": 0,
+        "surfaceWorst": 5.73252632030119e-8,
+        "pointFail": 0
+      },
+      "hybrid": {
+        "miss": 0,
+        "falseHit": 0,
+        "pointWorst": 5.755861335669142e-8,
+        "normalWorst": 4.710277376051326e-16,
+        "surfaceWorst": 5.73252632030119e-8,
+        "pointFail": 0
+      }
+    }
+  }
+}
