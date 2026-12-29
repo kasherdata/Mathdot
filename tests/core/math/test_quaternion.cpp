@@ -37,6 +37,8 @@ TEST_FORCE_LINK(test_quaternion)
 #include "core/math/quaternion.h"
 #include "core/math/vector3.h"
 
+#include <limits>
+
 namespace TestQuaternion {
 
 Quaternion quat_euler_yxz_deg(Vector3 angle) {
@@ -461,6 +463,65 @@ TEST_CASE("[Quaternion] Finite number checks") {
 	CHECK_FALSE_MESSAGE(
 			Quaternion(x, x, x, x).is_finite(),
 			"Quaternion with four components infinite should not be finite.");
+}
+
+TEST_CASE("[Quaternion] slerpni preserves near-collinear paths and signed endpoints") {
+	const Quaternion identity;
+	const real_t angle = Math::deg_to_rad((real_t)1.0);
+	const Quaternion target(Vector3(0, 0, 1), angle);
+	for (real_t weight : { (real_t)-0.5, (real_t)0.25, (real_t)0.5, (real_t)0.75, (real_t)1.5 }) {
+		const Quaternion expected(Vector3(0, 0, 1), angle * weight);
+		const Quaternion long_expected(Vector3(0, 0, 1), (angle - (real_t)Math::TAU) * weight);
+		const Quaternion short_result = identity.slerpni(target, weight);
+		const Quaternion long_result = identity.slerpni(-target, weight);
+		CHECK(short_result.is_equal_approx(expected));
+		CHECK(long_result.is_equal_approx(long_expected));
+		CHECK(short_result.is_normalized());
+		CHECK(long_result.is_normalized());
+	}
+	CHECK(identity.slerpni(target, 0) == identity);
+	CHECK(identity.slerpni(target, 1) == target);
+	CHECK(identity.slerpni(-target, 1) == -target);
+	CHECK(identity.slerpni(-identity, 0.5) == identity); // No unique great circle.
+	CHECK(identity.slerpni(-identity, 1) == -identity);
+	CHECK(identity.slerpni(identity, 0.5) == identity);
+}
+
+TEST_CASE("[Quaternion] slerpni recovers a quantized tiny antipodal axis") {
+	const Quaternion a((real_t)0.5, (real_t)0.5, (real_t)0.5, (real_t)0.5);
+	// Exact dyadic perturbation in the stored quaternion gives a direction
+	// that the scalar dot product does not resolve. Relative vector is proportional to (1, -1, 1).
+	const real_t delta = std::numeric_limits<real_t>::epsilon();
+	const Quaternion b((real_t)-0.5 + delta, (real_t)-0.5, (real_t)-0.5, (real_t)-0.5);
+	const Quaternion q = a.slerpni(b, 0.5);
+	const Vector3 axis = Vector3(1, -1, 1).normalized();
+	const Quaternion expected = (a * Quaternion(axis, (real_t)Math::PI)).normalized();
+	CHECK(q.is_normalized());
+	CHECK(q.is_equal_approx(expected));
+	CHECK(a.slerpni(b, 1) == b);
+}
+
+TEST_CASE("[Quaternion] slerpni ordinary branch retains legacy formula") {
+	const Quaternion a;
+	for (real_t angle : { (real_t)0.03, (real_t)1.0, (real_t)3.0 }) {
+		const Quaternion target(Vector3(0, 1, 0), angle);
+		for (int sign : { -1, 1 }) {
+			const Quaternion b = sign < 0 ? -target : target;
+			const real_t dot = a.dot(b);
+			REQUIRE(Math::abs(dot) <= 0.9999f);
+			for (real_t t : { (real_t)-0.5, (real_t)0.25, (real_t)0.5, (real_t)1.5 }) {
+				const real_t theta = Math::acos(dot);
+				const real_t sin_t = 1.0f / Math::sin(theta);
+				const real_t new_factor = Math::sin(t * theta) * sin_t;
+				const real_t inv_factor = Math::sin((1.0f - t) * theta) * sin_t;
+				const Quaternion legacy(inv_factor * a.x + new_factor * b.x,
+						inv_factor * a.y + new_factor * b.y,
+						inv_factor * a.z + new_factor * b.z,
+						inv_factor * a.w + new_factor * b.w);
+				CHECK(a.slerpni(b, t) == legacy);
+			}
+		}
+	}
 }
 
 } // namespace TestQuaternion
