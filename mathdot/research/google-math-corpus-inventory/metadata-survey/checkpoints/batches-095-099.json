@@ -1,0 +1,82 @@
+[
+  {
+    "batch": 95,
+    "expected_ids": 200,
+    "returned_ids": 200,
+    "failure": null,
+    "counts": {
+      "METADATA_ONLY_NOT_PROOF_READ": 195,
+      "METADATA_SCOPE_EXCLUDED": 5
+    },
+    "priorities": {
+      "P3": 99,
+      "P2": 88,
+      "P1": 8,
+      "EXCLUDED": 5
+    }
+  },
+  {
+    "batch": 96,
+    "expected_ids": 200,
+    "returned_ids": 200,
+    "failure": null,
+    "counts": {
+      "METADATA_ONLY_NOT_PROOF_READ": 198,
+      "METADATA_SCOPE_EXCLUDED": 2
+    },
+    "priorities": {
+      "P2": 88,
+      "P3": 95,
+      "P1": 15,
+      "EXCLUDED": 2
+    }
+  },
+  {
+    "batch": 97,
+    "expected_ids": 200,
+    "returned_ids": 200,
+    "failure": null,
+    "counts": {
+      "METADATA_ONLY_NOT_PROOF_READ": 185,
+      "METADATA_SCOPE_EXCLUDED": 15
+    },
+    "priorities": {
+      "P2": 81,
+      "EXCLUDED": 15,
+      "P3": 93,
+      "P1": 11
+    }
+  },
+  {
+    "batch": 98,
+    "expected_ids": 200,
+    "returned_ids": 200,
+    "failure": null,
+    "counts": {
+      "METADATA_ONLY_NOT_PROOF_READ": 194,
+      "METADATA_SCOPE_EXCLUDED": 6
+    },
+    "priorities": {
+      "P2": 84,
+      "P3": 102,
+      "P1": 8,
+      "EXCLUDED": 6
+    }
+  },
+  {
+    "batch": 99,
+    "expected_ids": 200,
+    "returned_ids": 200,
+    "failure": null,
+    "counts": {
+      "METADATA_ONLY_NOT_PROOF_READ": 190,
+      "METADATA_SCOPE_EXCLUDED": 10
+    },
+    "priorities": {
+      "P3": 94,
+      "P2": 91,
+      "EXCLUDED": 10,
+      "P1": 5
+    }
+  }
+]

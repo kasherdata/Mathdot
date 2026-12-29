@@ -91,173 +91,204 @@
     86,
     87,
     88,
-    89
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
   ],
-  "returned_ids": 18000,
-  "expected_ids": 18000,
-  "works": 18000,
+  "returned_ids": 20000,
+  "expected_ids": 20000,
+  "works": 20000,
   "status": {
-    "METADATA_ONLY_NOT_PROOF_READ": 17351,
-    "METADATA_SCOPE_EXCLUDED": 649
+    "METADATA_ONLY_NOT_PROOF_READ": 19287,
+    "METADATA_SCOPE_EXCLUDED": 713
   },
   "priority": {
-    "P3": 8391,
-    "P2": 8134,
-    "P1": 826,
-    "EXCLUDED": 649
+    "P3": 9361,
+    "P2": 9001,
+    "P1": 925,
+    "EXCLUDED": 713
   },
   "primary_categories": {
-    "math.GR": 252,
-    "math.CV": 226,
-    "math.RA": 391,
-    "math.PR": 700,
-    "math.LO": 235,
-    "math.QA": 30,
-    "cs.DS": 487,
-    "math.CO": 2265,
-    "quant-ph": 611,
-    "math.OC": 1843,
-    "math.FA": 626,
-    "math.NA": 1174,
-    "math.ST": 356,
-    "math.AT": 51,
-    "math.MG": 174,
-    "math.NT": 872,
-    "math.GM": 320,
-    "math.AC": 129,
-    "math.AP": 544,
-    "math.CT": 71,
-    "math-ph": 338,
-    "cs.CC": 161,
-    "math.CA": 359,
-    "cond-mat.stat-mech": 76,
+    "math.GR": 288,
+    "math.CV": 243,
+    "math.RA": 434,
+    "math.PR": 778,
+    "math.LO": 253,
+    "math.QA": 33,
+    "cs.DS": 533,
+    "math.CO": 2516,
+    "quant-ph": 657,
+    "math.OC": 2050,
+    "math.FA": 715,
+    "math.NA": 1315,
+    "math.ST": 389,
+    "math.AT": 57,
+    "math.MG": 195,
+    "math.NT": 980,
+    "math.GM": 344,
+    "math.AC": 146,
+    "math.AP": 610,
+    "math.CT": 79,
+    "math-ph": 372,
+    "cs.CC": 177,
+    "math.CA": 411,
+    "cond-mat.stat-mech": 87,
     "cond-mat.mes-hall": 14,
-    "econ.GN": 6,
-    "stat.ME": 161,
-    "cs.IT": 854,
-    "cs.LO": 310,
-    "cs.CG": 79,
-    "physics.flu-dyn": 46,
+    "econ.GN": 8,
+    "stat.ME": 175,
+    "cs.IT": 1007,
+    "cs.LO": 343,
+    "cs.CG": 90,
+    "physics.flu-dyn": 49,
     "eess.AS": 3,
-    "cs.LG": 764,
-    "eess.SP": 85,
-    "math.RT": 98,
+    "cs.LG": 820,
+    "eess.SP": 92,
+    "math.RT": 108,
     "q-bio.NC": 14,
-    "cs.CR": 250,
-    "math.DS": 583,
-    "hep-th": 99,
-    "math.HO": 107,
-    "math.AG": 92,
-    "math.OA": 41,
-    "math.DG": 180,
-    "stat.ML": 169,
-    "math.GN": 155,
-    "cs.SI": 25,
-    "cs.MA": 11,
-    "eess.SY": 210,
-    "nlin.AO": 15,
-    "cs.GT": 102,
+    "cs.CR": 277,
+    "math.DS": 643,
+    "hep-th": 109,
+    "math.HO": 118,
+    "math.AG": 103,
+    "math.OA": 46,
+    "math.DG": 195,
+    "stat.ML": 181,
+    "math.GN": 166,
+    "cs.SI": 27,
+    "cs.MA": 12,
+    "eess.SY": 238,
+    "nlin.AO": 16,
+    "cs.GT": 112,
     "physics.app-ph": 6,
-    "cs.PL": 35,
-    "cs.RO": 34,
-    "stat.CO": 27,
-    "q-bio.PE": 58,
+    "cs.PL": 38,
+    "cs.RO": 38,
+    "stat.CO": 30,
+    "q-bio.PE": 63,
     "cs.GR": 4,
-    "cs.AI": 64,
-    "math.SP": 49,
-    "q-fin.PM": 9,
-    "cs.DM": 109,
+    "cs.AI": 69,
+    "math.SP": 58,
+    "q-fin.PM": 12,
+    "cs.DM": 118,
     "cs.PF": 3,
-    "cs.FL": 111,
-    "cs.CL": 13,
-    "math.SG": 5,
-    "gr-qc": 52,
-    "nlin.SI": 52,
+    "cs.FL": 123,
+    "cs.CL": 14,
+    "math.SG": 7,
+    "gr-qc": 57,
+    "nlin.SI": 59,
     "hep-lat": 3,
-    "cs.CE": 13,
-    "math.GT": 60,
+    "cs.CE": 14,
+    "math.GT": 68,
     "nlin.PS": 13,
-    "cs.IR": 7,
-    "eess.IV": 10,
-    "nlin.CD": 22,
-    "physics.chem-ph": 5,
-    "physics.comp-ph": 14,
-    "q-fin.MF": 11,
-    "physics.optics": 12,
+    "cs.IR": 8,
+    "eess.IV": 12,
+    "nlin.CD": 24,
+    "physics.chem-ph": 6,
+    "physics.comp-ph": 15,
+    "q-fin.MF": 13,
+    "physics.optics": 14,
     "nucl-th": 2,
     "cond-mat.soft": 13,
-    "cs.DB": 33,
+    "cs.DB": 39,
     "math.KT": 3,
     "cond-mat.str-el": 8,
-    "cs.DC": 69,
+    "cs.DC": 74,
     "cs.HC": 1,
     "econ.EM": 11,
-    "q-fin.ST": 2,
-    "cond-mat.mtrl-sci": 6,
-    "q-bio.CB": 3,
-    "cs.CV": 29,
+    "q-fin.ST": 3,
+    "cond-mat.mtrl-sci": 7,
+    "q-bio.CB": 4,
+    "cs.CV": 33,
     "cond-mat.supr-con": 3,
-    "physics.ao-ph": 4,
-    "physics.class-ph": 12,
-    "physics.soc-ph": 36,
+    "physics.ao-ph": 5,
+    "physics.class-ph": 13,
+    "physics.soc-ph": 40,
     "cs.ET": 2,
     "cs.NI": 10,
-    "cs.NE": 7,
+    "cs.NE": 8,
     "astro-ph.EP": 3,
-    "cs.SC": 34,
-    "econ.TH": 19,
+    "cs.SC": 38,
+    "econ.TH": 23,
     "q-fin.RM": 11,
     "cs.MS": 3,
-    "stat.AP": 17,
+    "stat.AP": 20,
     "cs.SD": 2,
-    "astro-ph.CO": 3,
+    "astro-ph.CO": 4,
     "physics.space-ph": 1,
     "physics.plasm-ph": 8,
     "cs.CY": 1,
-    "hep-ph": 4,
+    "hep-ph": 5,
     "q-bio.MN": 8,
     "astro-ph.SR": 3,
     "q-bio.GN": 2,
-    "q-bio.QM": 7,
+    "q-bio.QM": 10,
     "physics.atom-ph": 1,
     "physics.geo-ph": 5,
     "physics.bio-ph": 4,
     "physics.med-ph": 2,
     "q-bio.BM": 3,
-    "q-fin.CP": 4,
+    "q-fin.CP": 5,
     "astro-ph.GA": 1,
     "q-fin.TR": 3,
     "q-fin.PR": 2,
-    "cond-mat.dis-nn": 13,
-    "physics.data-an": 3,
+    "cond-mat.dis-nn": 14,
+    "physics.data-an": 5,
     "astro-ph.IM": 1,
-    "stat.OT": 4,
+    "stat.OT": 5,
     "q-bio.TO": 2,
-    "astro-ph.HE": 1,
+    "astro-ph.HE": 2,
     "cond-mat.quant-gas": 2,
     "physics.acc-ph": 1,
-    "physics.hist-ph": 1,
+    "physics.hist-ph": 2,
     "q-fin.GN": 1,
     "cs.OH": 1
   },
   "labels": {
-    "optimization_algorithms": 3211,
-    "physical_simulation": 2251,
-    "numeric_algorithms": 3530,
-    "geometry_animation": 810,
-    "graphics_optics": 239,
-    "interdisciplinary": 361,
-    "agent_story_tools": 375
+    "optimization_algorithms": 3553,
+    "physical_simulation": 2513,
+    "numeric_algorithms": 3918,
+    "geometry_animation": 870,
+    "graphics_optics": 260,
+    "interdisciplinary": 393,
+    "agent_story_tools": 415
   },
   "missing": [],
   "top": {
     "physical_simulation": [
+      {
+        "id": "2206.11675",
+        "title": "Convexification for a CIP for the RTE]{Convexification Numerical Method for a Coefficient Inverse Problem for the Radiative Transport Equation",
+        "score": 18,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2206.11675"
+      },
       {
         "id": "2401.03964",
         "title": "Well-balanced convex limiting for finite element discretizations of steady convection-diffusion-reaction equations",
         "score": 18,
         "primary": "math.NA",
         "work": "formal-papers-2024/arxiv/2401.03964"
+      },
+      {
+        "id": "2112.09622",
+        "title": "On the Numerical Treatment of Interlaced Target Values -- Modeling, Optimization and Simulation of Regulating Valves in Gas Networks",
+        "score": 17,
+        "primary": "math.OC",
+        "work": "formal-papers-2021/arxiv/2112.09622"
+      },
+      {
+        "id": "2201.06518",
+        "title": "Structured model order reduction for vibro-acoustic problems using interpolation and balancing methods",
+        "score": 15,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2201.06518"
       },
       {
         "id": "2403.03665",
@@ -279,6 +310,13 @@
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "2207.13736",
+        "title": "A mass conservative Eulerian-Lagrangian Runge-Kutta discontinuous Galerkin method for wave equations with large time stepping",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2207.13736"
       },
       {
         "id": "2211.10020",
@@ -398,37 +436,23 @@
         "score": 14,
         "primary": "math.NA",
         "work": "formal-papers-2024/arxiv/2411.12443"
-      },
-      {
-        "id": "2502.15548",
-        "title": "Modal analysis of a domain decomposition method for Maxwell's equations in a waveguide",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2502.15548"
-      },
-      {
-        "id": "2505.01808",
-        "title": "Integrated optimization of operations and capacity planning under uncertainty for drayage procurement in container logistics",
-        "score": 14,
-        "primary": "math.OC",
-        "work": "formal-papers-2025/arxiv/2505.01808"
-      },
-      {
-        "id": "2510.17580",
-        "title": "Numerical Error Analysis of the Poisson Equation under RHS Inaccuracies in Particle-in-Cell Simulations",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2510.17580"
-      },
-      {
-        "id": "2512.24051",
-        "title": "$L^p$ Estimates for Numerical Approximation of Convex Hamilton-Jacobi Equations",
-        "score": 14,
-        "primary": "math.AP",
-        "work": "formal-papers-2025/arxiv/2512.24051"
       }
     ],
     "numeric_algorithms": [
+      {
+        "id": "2203.00996",
+        "title": "A modified convolution quadrature combined with the method of fundamental solutions and Galerkin BEM for acoustic scattering",
+        "score": 18,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2203.00996"
+      },
+      {
+        "id": "2206.11675",
+        "title": "Convexification for a CIP for the RTE]{Convexification Numerical Method for a Coefficient Inverse Problem for the Radiative Transport Equation",
+        "score": 18,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2206.11675"
+      },
       {
         "id": "2309.02014",
         "title": "PROMISE: Preconditioned Stochastic Optimization Methods by Incorporating Scalable Curvature Estimates",
@@ -444,6 +468,20 @@
         "work": "formal-papers-2024/arxiv/2401.03964"
       },
       {
+        "id": "2112.09622",
+        "title": "On the Numerical Treatment of Interlaced Target Values -- Modeling, Optimization and Simulation of Regulating Valves in Gas Networks",
+        "score": 17,
+        "primary": "math.OC",
+        "work": "formal-papers-2021/arxiv/2112.09622"
+      },
+      {
+        "id": "2201.06518",
+        "title": "Structured model order reduction for vibro-acoustic problems using interpolation and balancing methods",
+        "score": 15,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2201.06518"
+      },
+      {
         "id": "2403.03665",
         "title": "Robust radial basis function interpolation based on geodesic distance for the numerical coupling of multiphysics problems",
         "score": 15,
@@ -456,6 +494,13 @@
         "score": 15,
         "primary": "cond-mat.soft",
         "work": "formal-papers-2026/arxiv/2604.21448"
+      },
+      {
+        "id": "2207.13736",
+        "title": "A mass conservative Eulerian-Lagrangian Runge-Kutta discontinuous Galerkin method for wave equations with large time stepping",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2207.13736"
       },
       {
         "id": "2209.07870",
@@ -568,41 +613,6 @@
         "score": 14,
         "primary": "cs.LG",
         "work": "formal-papers-2024/arxiv/2410.18262"
-      },
-      {
-        "id": "2411.03090",
-        "title": "Adjoint lattice kinetic scheme for topology optimization in fluid problems",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2024/arxiv/2411.03090"
-      },
-      {
-        "id": "2411.12443",
-        "title": "Local interaction simulation approach for the acoustic wave equation with perfectly matched layer",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2024/arxiv/2411.12443"
-      },
-      {
-        "id": "2411.17129",
-        "title": "Minimum-distortion continuous cartograms by numerically optimized meshes",
-        "score": 14,
-        "primary": "cs.CG",
-        "work": "formal-papers-2024/arxiv/2411.17129"
-      },
-      {
-        "id": "2502.15548",
-        "title": "Modal analysis of a domain decomposition method for Maxwell's equations in a waveguide",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2502.15548"
-      },
-      {
-        "id": "2503.22779",
-        "title": "Mean-Variance Team Stochastic Games: Policy Optimization and Multi-Agent Reinforcement Learning",
-        "score": 14,
-        "primary": "cs.MA",
-        "work": "formal-papers-2025/arxiv/2503.22779"
       }
     ],
     "geometry_animation": [
@@ -633,6 +643,13 @@
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "2207.13736",
+        "title": "A mass conservative Eulerian-Lagrangian Runge-Kutta discontinuous Galerkin method for wave equations with large time stepping",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2207.13736"
       },
       {
         "id": "2209.07870",
@@ -773,16 +790,16 @@
         "score": 14,
         "primary": "math.OC",
         "work": "formal-papers-2026/arxiv/2607.06723"
-      },
-      {
-        "id": "2608.09102",
-        "title": "Efficient Multigrid Methods for Semi-implicit Landau-Lifshitz Schemes in Micromagnetic Simulations",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2608.09102"
       }
     ],
     "optimization_algorithms": [
+      {
+        "id": "2206.11675",
+        "title": "Convexification for a CIP for the RTE]{Convexification Numerical Method for a Coefficient Inverse Problem for the Radiative Transport Equation",
+        "score": 18,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2206.11675"
+      },
       {
         "id": "2309.02014",
         "title": "PROMISE: Preconditioned Stochastic Optimization Methods by Incorporating Scalable Curvature Estimates",
@@ -796,6 +813,13 @@
         "score": 18,
         "primary": "math.NA",
         "work": "formal-papers-2024/arxiv/2401.03964"
+      },
+      {
+        "id": "2112.09622",
+        "title": "On the Numerical Treatment of Interlaced Target Values -- Modeling, Optimization and Simulation of Regulating Valves in Gas Networks",
+        "score": 17,
+        "primary": "math.OC",
+        "work": "formal-papers-2021/arxiv/2112.09622"
       },
       {
         "id": "2403.03665",
@@ -938,25 +962,11 @@
         "work": "formal-papers-2026/arxiv/2607.06723"
       },
       {
-        "id": "2208.13910",
-        "title": "Numerical Optimization of the Dirichlet Boundary Condition in the Phase Field Model with an Application to Pure Substance Solidification",
+        "id": "2201.05868",
+        "title": "Large-Scale Inventory Optimization: A Recurrent-Neural-Networks-Inspired Simulation Approach",
         "score": 13,
         "primary": "math.OC",
-        "work": "formal-papers-2022/arxiv/2208.13910"
-      },
-      {
-        "id": "2210.00307",
-        "title": "Primal Characterizations of Error Bounds for Composite-convex Inequalities",
-        "score": 13,
-        "primary": "math.OC",
-        "work": "formal-papers-2022/arxiv/2210.00307"
-      },
-      {
-        "id": "2210.09589",
-        "title": "The Sparse(st) Optimization Problem: Reformulations, Optimality, Stationarity, and Numerical Results",
-        "score": 13,
-        "primary": "math.OC",
-        "work": "formal-papers-2022/arxiv/2210.09589"
+        "work": "formal-papers-2022/arxiv/2201.05868"
       }
     ],
     "agent_story_tools": [
@@ -980,6 +990,27 @@
         "score": 14,
         "primary": "math.OC",
         "work": "formal-papers-2025/arxiv/2505.01808"
+      },
+      {
+        "id": "2203.17033",
+        "title": "An optimization model with stochastic variables for flexible production logistics planning",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2022/arxiv/2203.17033"
+      },
+      {
+        "id": "2204.01229",
+        "title": "Dual Quaternion Matrices in Multi-Agent Formation Control",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2022/arxiv/2204.01229"
+      },
+      {
+        "id": "2205.07524",
+        "title": "A Two-Phase Method for Production Planning and Machine Speed Optimization Problem",
+        "score": 13,
+        "primary": "cs.CE",
+        "work": "formal-papers-2022/arxiv/2205.07524"
       },
       {
         "id": "2211.06809",
@@ -1113,30 +1144,23 @@
         "score": 10,
         "primary": "eess.SY",
         "work": "formal-papers-2026/arxiv/2607.01203"
-      },
-      {
-        "id": "2302.12654",
-        "title": "Multi-objective near-optimal necessary conditions for multi-sectoral planning",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2023/arxiv/2302.12654"
-      },
-      {
-        "id": "2303.01288",
-        "title": "Statistical Linearization for Robust Motion Planning",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2023/arxiv/2303.01288"
-      },
-      {
-        "id": "2305.17568",
-        "title": "Scalable Primal-Dual Actor-Critic Method for Safe Multi-Agent RL with General Utilities",
-        "score": 9,
-        "primary": "cs.LG",
-        "work": "formal-papers-2023/arxiv/2305.17568"
       }
     ],
     "graphics_optics": [
+      {
+        "id": "2203.00996",
+        "title": "A modified convolution quadrature combined with the method of fundamental solutions and Galerkin BEM for acoustic scattering",
+        "score": 18,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2203.00996"
+      },
+      {
+        "id": "2201.06518",
+        "title": "Structured model order reduction for vibro-acoustic problems using interpolation and balancing methods",
+        "score": 15,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2201.06518"
+      },
       {
         "id": "2606.29387",
         "title": "Dipole Diffusion Error in Thin Geometry: Optical Thickness Laws for Grid-Free Subsurface Scattering",
@@ -1297,23 +1321,23 @@
         "score": 10,
         "primary": "math.NA",
         "work": "formal-papers-2025/arxiv/2508.17517"
-      },
-      {
-        "id": "2511.20824",
-        "title": "Truncated kernel windowed Fourier projection: a fast algorithm for the 3D free-space wave equation",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2511.20824"
-      },
-      {
-        "id": "2602.03526",
-        "title": "Q-Learning for 3D Coverage in VCSEL-based Optical Wireless Systems",
-        "score": 10,
-        "primary": "math.OC",
-        "work": "formal-papers-2026/arxiv/2602.03526"
       }
     ],
     "interdisciplinary": [
+      {
+        "id": "2203.00996",
+        "title": "A modified convolution quadrature combined with the method of fundamental solutions and Galerkin BEM for acoustic scattering",
+        "score": 18,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2203.00996"
+      },
+      {
+        "id": "2201.06518",
+        "title": "Structured model order reduction for vibro-acoustic problems using interpolation and balancing methods",
+        "score": 15,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2201.06518"
+      },
       {
         "id": "2604.21448",
         "title": "Continuum granular flow model with restitution-derived viscoelastic damping",
@@ -1434,6 +1458,27 @@
         "work": "formal-papers-2025/arxiv/2505.08491"
       },
       {
+        "id": "2112.15340",
+        "title": "Modelling Virus Contact Mechanics under Atomic Force Imaging Conditions",
+        "score": 10,
+        "primary": "math.AP",
+        "work": "formal-papers-2021/arxiv/2112.15340"
+      },
+      {
+        "id": "2205.11294",
+        "title": "Constraint Energy Minimizing Generalized Multiscale Finite Element Method for multi-continuum Richards equations",
+        "score": 10,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2205.11294"
+      },
+      {
+        "id": "2206.06901",
+        "title": "Improving sampling efficacy on high dimensional distributions with thin high density regions using Conservative Hamiltonian Monte Carlo",
+        "score": 10,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2206.06901"
+      },
+      {
         "id": "2209.00713",
         "title": "Strongly imposing the free surface boundary condition for wave equations with finite difference operators",
         "score": 10,
@@ -1453,41 +1498,6 @@
         "score": 10,
         "primary": "math.NA",
         "work": "formal-papers-2025/arxiv/2501.18013"
-      },
-      {
-        "id": "2503.17774",
-        "title": "Tensor-based homogeneous polynomial dynamical system analysis from data",
-        "score": 10,
-        "primary": "math.DS",
-        "work": "formal-papers-2025/arxiv/2503.17774"
-      },
-      {
-        "id": "2508.15343",
-        "title": "Eig-PIELM: A Mesh-Free Approach for Efficient Eigen-Analysis with Physics-Informed Extreme Learning Machines",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2508.15343"
-      },
-      {
-        "id": "2511.03343",
-        "title": "A Spectral Split-Step Padé Method for Guided Wave Propagation",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2511.03343"
-      },
-      {
-        "id": "2603.26149",
-        "title": "Graph-Based Meshfree Multi-scale Coarse Space Approximation for Two-Level Schwarz Methods",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2603.26149"
-      },
-      {
-        "id": "2609.07388",
-        "title": "Frequency Domain Biot--Allard Equations for Isotropic and Anisotropic Poroelastic Media: Two-field formulations and iterative splitting",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2609.07388"
       }
     ]
   },
@@ -1509,7 +1519,7 @@
     "yaml": 164,
     "readme": 2
   },
-  "completed_batch_count": 90,
-  "checkpoint": "080-089",
-  "updated": "2026-12-29T03:06:32.837Z"
+  "completed_batch_count": 100,
+  "checkpoint": "090-099",
+  "updated": "2026-12-29T03:07:49.073Z"
 }
