@@ -1,0 +1,162 @@
+[
+  {
+    "d": 1,
+    "bits": 4,
+    "coeffL1": 32,
+    "boundedReach": 1,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 1.4551915228366852e-11,
+    "expected": 1.4551915228366852e-11
+  },
+  {
+    "d": 1,
+    "bits": 12,
+    "coeffL1": 8192,
+    "boundedReach": 0.00390625,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 3.725290298461914e-9,
+    "expected": 3.725290298461914e-9
+  },
+  {
+    "d": 1,
+    "bits": 24,
+    "coeffL1": 33554432,
+    "boundedReach": 9.5367431640625e-7,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 0.0000152587890625,
+    "expected": 0.0000152587890625
+  },
+  {
+    "d": 1,
+    "bits": 40,
+    "coeffL1": 2199023255552,
+    "boundedReach": 1.4551915228366852e-11,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 1,
+    "expected": 1
+  },
+  {
+    "d": 2,
+    "bits": 4,
+    "coeffL1": 1024,
+    "boundedReach": 0.46875,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 2.9103830456733704e-11,
+    "expected": 2.9103830456733704e-11
+  },
+  {
+    "d": 2,
+    "bits": 12,
+    "coeffL1": 67108864,
+    "boundedReach": 0.000007152557373046875,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 7.450580596923828e-9,
+    "expected": 7.450580596923828e-9
+  },
+  {
+    "d": 2,
+    "bits": 24,
+    "coeffL1": 1125899906842624,
+    "boundedReach": 4.263256414560601e-13,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 0.000030517578125,
+    "expected": 0.000030517578125
+  },
+  {
+    "d": 2,
+    "bits": 40,
+    "coeffL1": 4.835703278458517e+24,
+    "boundedReach": 9.926167350636332e-23,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 2,
+    "expected": 2
+  },
+  {
+    "d": 4,
+    "bits": 4,
+    "coeffL1": 1048576,
+    "boundedReach": 0.02777099609375,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 5.820766091346741e-11,
+    "expected": 5.820766091346741e-11
+  },
+  {
+    "d": 4,
+    "bits": 12,
+    "coeffL1": 4503599627370496,
+    "boundedReach": 6.465938895416912e-12,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 1.4901161193847656e-8,
+    "expected": 1.4901161193847656e-8
+  },
+  {
+    "d": 4,
+    "bits": 24,
+    "coeffL1": 1.2676506002282294e+30,
+    "boundedReach": 2.2971629560035864e-26,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 0.00006103515625,
+    "expected": 0.00006103515625
+  },
+  {
+    "d": 4,
+    "bits": 40,
+    "coeffL1": 2.3384026197294447e+49,
+    "boundedReach": 1.2452945337261558e-45,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 6,
+    "expected": 6
+  },
+  {
+    "d": 8,
+    "bits": 4,
+    "coeffL1": 1099511627776,
+    "boundedReach": 0.000002996530383825302,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 1.1641532182693481e-10,
+    "expected": 1.1641532182693481e-10
+  },
+  {
+    "d": 8,
+    "bits": 12,
+    "coeffL1": 2.028240960365167e+31,
+    "boundedReach": 1.6244223760311075e-25,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 2.9802322387695312e-8,
+    "expected": 2.9802322387695312e-8
+  },
+  {
+    "d": 8,
+    "bits": 24,
+    "coeffL1": 1.6069380442589903e+60,
+    "boundedReach": 2.050309289627466e-54,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 0.0001220703125,
+    "expected": 0.0001220703125
+  },
+  {
+    "d": 8,
+    "bits": 40,
+    "coeffL1": 5.46812681195753e+98,
+    "boundedReach": 6.025317468488859e-93,
+    "expandedError": 0,
+    "factoredError": 0,
+    "deltaError": 70,
+    "expected": 70
+  }
+]
