@@ -1,0 +1,46 @@
+[
+  {
+    "size": 4,
+    "triangles": 32,
+    "checks": 583,
+    "rejected": 1417,
+    "rowMiss": 0,
+    "directOps": 4664,
+    "mutationOps": 4664,
+    "fullOps": 55968,
+    "adverse": 583
+  },
+  {
+    "size": 8,
+    "triangles": 128,
+    "checks": 673,
+    "rejected": 1327,
+    "rowMiss": 0,
+    "directOps": 5384,
+    "mutationOps": 5384,
+    "fullOps": 258432,
+    "adverse": 673
+  },
+  {
+    "size": 16,
+    "triangles": 512,
+    "checks": 858,
+    "rejected": 1142,
+    "rowMiss": 0,
+    "directOps": 6864,
+    "mutationOps": 6864,
+    "fullOps": 1317888,
+    "adverse": 858
+  },
+  {
+    "size": 32,
+    "triangles": 2048,
+    "checks": 1151,
+    "rejected": 849,
+    "rowMiss": 0,
+    "directOps": 9208,
+    "mutationOps": 9208,
+    "fullOps": 7071744,
+    "adverse": 1151
+  }
+]
