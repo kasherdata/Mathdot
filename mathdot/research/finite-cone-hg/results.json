@@ -1,0 +1,57 @@
+{
+  "stats": {
+    "cases": 425,
+    "accepted": 288,
+    "rejected": 137,
+    "axis": 36,
+    "series": 237,
+    "point": 15,
+    "meanTerms": 8.17361111111111,
+    "maxRelative": 0.00030435923018976393,
+    "maxBoundViolation": 2.247091401841317e-12,
+    "pointMaxRelative": 58.720153254497376,
+    "pointMeanRelative": 0.5915068218199124,
+    "seriesRelativeSum": 0.000016487687555898676,
+    "maxQuadratureDelta": 9.279070995657653e-8,
+    "lowQuadMaxRelative": 0.04263874738018512,
+    "positive": 162,
+    "negative": 126,
+    "failures": 0
+  },
+  "counterexamples": [
+    {
+      "x": 1,
+      "c": 0.85,
+      "g": 0.9,
+      "specialist": {
+        "v": 11.414324078823952,
+        "L": 0,
+        "b": 0,
+        "kind": "axis"
+      },
+      "point": 189.9999999999997,
+      "reference": 11.414324078817295
+    },
+    {
+      "x": 0.99,
+      "c": 0.85,
+      "g": 0.9,
+      "specialist": null,
+      "point": 40.552399245274,
+      "reference": 11.293025254005842
+    },
+    {
+      "x": 0.1,
+      "c": 0.5,
+      "g": 0.55,
+      "specialist": {
+        "v": 0.7985917868751092,
+        "L": 22,
+        "b": 0.00011728618122871463,
+        "kind": "series"
+      },
+      "point": 0.5356198091080956,
+      "reference": 0.7985918981293154
+    }
+  ]
+}
