@@ -1,0 +1,40 @@
+Exploratory seed 12833: 32,000 profiles, 28,000 accepted, 4,000 near-plane refused, zero outward-proof failures, oracle underbounds, FP32 sample violations. Two-axis timings not comparable to initial one-axis cert, archived initial source only.
+Heldout seed 98931, 32,000 profiles:
+type,n,eligible,refused,fast_reject,interval_disagree,oracle_fail,samplefail,box_ratio,exact_ratio,raw32max,center32max,raw64max,center64max
+0,4000,4000,0,0,0,0,0,0.471751739,1,2.90569733e-05,5.10810021e-07,3.19744231e-14,8.8817842e-16
+1,4000,4000,0,0,0,0,0,0.498714442,1,7.03150009e-05,3.95461124e-07,4.75175455e-14,8.8817842e-16
+2,4000,4000,0,0,0,0,0,0.99784444,1,0.000908097421,2.26841669e-07,7.06524839e-10,4.4408921e-16
+3,4000,4000,0,0,0,0,0,1,1,0.000904235542,1.35794779e-07,2.51514911e-08,4.4408921e-16
+4,4000,0,4000,0,0,0,0,0,0,0,0,0,0
+5,4000,4000,0,0,0,0,0,0.756839002,1,3.84885116e-05,3.06159838e-05,4.26325641e-14,4.26325641e-14
+6,4000,4000,0,0,0,0,0,0.490601498,1,0.000241751275,1.55741446e-06,2.7000624e-13,3.55271368e-15
+7,4000,4000,0,0,0,0,0,0.660575852,1,1.15927855e-05,1.33244905e-05,1.04360964e-14,8.8817842e-15
+timing_mode_0 77.105ms
+timing_mode_1 16.922ms
+timing_mode_2 27.738ms
+timing_mode_3 859.108ms
+timing_mode_4 94.752ms
+Heldout seed 117253, 32,000 profiles, exact direct.cpp comparison output:
+type,n,eligible,refused,fast_reject,interval_disagree,oracle_fail,samplefail,box_ratio,exact_ratio,raw32max,center32max,raw64max,center64max
+0,4000,4000,0,0,0,0,0,0.473075794,1,4.40443469e-05,4.92138186e-07,6.59472477e-14,8.8817842e-16
+direct_cert_fail 0 pixel_area_diff 0
+1,4000,4000,0,0,0,0,0,0.493036893,1,2.84342844e-05,8.41668499e-07,6.43929354e-14,8.8817842e-16
+direct_cert_fail 0 pixel_area_diff 0
+2,4000,4000,0,0,0,0,0,0.996753247,1,0.000886232966,2.1322407e-07,5.07636599e-10,4.4408921e-16
+direct_cert_fail 0 pixel_area_diff 0
+3,4000,4000,0,0,0,0,0,1,1,0.000903844656,1.24217934e-07,1.92801726e-08,4.4408921e-16
+direct_cert_fail 5 pixel_area_diff 0
+4,4000,0,4000,0,0,0,0,0,0,0,0,0,0
+direct_cert_fail 0 pixel_area_diff 0
+5,4000,4000,0,0,0,0,0,0.754996525,1,3.30245611e-05,3.27158919e-05,2.84217094e-14,2.84217094e-14
+direct_cert_fail 0 pixel_area_diff 0
+6,4000,4000,0,0,0,0,0,0.464734435,1,0.000833033025,1.82009915e-06,4.36095604e-13,3.55271368e-15
+direct_cert_fail 0 pixel_area_diff 0
+7,4000,4000,0,0,0,0,0,0.664015446,1,7.10170171e-06,8.49867397e-06,7.10542736e-15,7.10542736e-15
+direct_cert_fail 0 pixel_area_diff 0
+timing_mode_0 116.423ms
+timing_mode_1 20.215ms
+timing_mode_2 119.009ms
+timing_mode_3 940.179ms
+timing_mode_4 97.487ms
+timing_mode_5 86.558ms
