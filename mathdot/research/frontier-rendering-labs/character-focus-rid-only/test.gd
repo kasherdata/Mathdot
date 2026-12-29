@@ -321,7 +321,7 @@ func compare(b:Image,c:Image,hi:Image,r:Image)->Dictionary:
 	return {"outside_wrong":outside,"max_rgb_code_error":worst,"baseline_rmse":sqrt(e.x/(3*n)),"candidate_rmse":sqrt(e.y/(3*n)),"ratio":sqrt(e.y/maxf(e.x,1e-20)),"mixed":mixed,"mixed_ratio":sqrt(edge.y/maxf(edge.x,1e-20)),"unanimous":[count.x,count.y,count.z],"wrong":[wrong.x,wrong.y,wrong.z]}
 
 func alpha_control(r:Image)->void:
-mutate()
+	mutate()
 	recipe_supported=false
 	for i in cards:
 		RenderingServer.instance_geometry_set_material_override(i,solid_hair)
