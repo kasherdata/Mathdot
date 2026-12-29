@@ -1,0 +1,1862 @@
+[
+  {
+    "config": "lean/ComparatorChallenges/AbelianVarietyLFunctionNonvanishing.json",
+    "declaration": "OAI.AlgebraicGeometry.AbelianVariety.exists_hasseWeilLFunction_and_nonvanishing",
+    "file": "lean/OAI/AlgebraicGeometry/AbelianVariety/LFunctionNonvanishing.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/AbhyankarSathaye.json",
+    "declaration": "OAI.AbhyankarSathaye.exists_noncoordinate_polynomial",
+    "file": "lean/OAI/AlgebraicGeometry/AbhyankarSathaye/Counterexample.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/AlgebraicIndependenceEPi.json",
+    "declaration": "OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_e_pi",
+    "file": "lean/OAI/NumberTheory/Transcendence/Exponential/EulerPi.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/AlgebraicIndependenceExpPi.json",
+    "declaration": "OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_exp_pi",
+    "file": "lean/OAI/NumberTheory/Transcendence/Exponential/EulerPi.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/AlgebraicIndependenceExpPi.json",
+    "declaration": "OAI.NumberTheory.Transcendence.Exponential.algebraicIndependent_e_add_pi_e_mul_pi",
+    "file": "lean/OAI/NumberTheory/Transcendence/Exponential/EulerPi.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/AmplitudeDamping.json",
+    "declaration": "OAI.GAD.main",
+    "file": "lean/OAI/InformationTheory/AmplitudeDamping/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ArithmeticHierarchy.json",
+    "declaration": "OAI.Hierarchy.Valiant.strict_inclusions",
+    "file": "lean/OAI/Hierarchy/Strict.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ArnoldCounterexample.json",
+    "declaration": "OAI.ArnoldCounterexample.main",
+    "file": "lean/OAI/Geometry/Arnold/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ArtinCAT0.json",
+    "declaration": "OAI.ArtinCAT0.main",
+    "file": "lean/OAI/GroupTheory/ArtinCAT0/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/AsymptoticallyMinimalLittlewood.json",
+    "declaration": "OAI.AsymptoticallyMinimalLittlewood.main",
+    "file": "lean/OAI/Analysis/Littlewood/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/AuslanderReiten.json",
+    "declaration": "OAI.ArExplicit.Statement.main",
+    "file": "lean/OAI/Algebra/AuslanderReiten/All.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BSD.json",
+    "declaration": "WeierstrassCurve.Affine.Rat.weakBSD",
+    "file": "lean/OAI/NumberTheory/BSD/WeakBSD.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BackwardIntertwiners.json",
+    "declaration": "OAI.BackwardIntertwiners.direct_algebra_corollary",
+    "file": "lean/OAI/Analysis/BackwardIntertwiners/AlgebraCorollary.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BassTrace.json",
+    "declaration": "OAI.BassTrace.RightProjective.bassTraceModules_vanishing_and_support",
+    "file": "lean/OAI/RingTheory/BassTrace/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Beal.json",
+    "declaration": "BealConjecture.beal_conjecture",
+    "file": "lean/OAI/NumberTheory/Beal/GCD.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BiholderTransport.json",
+    "declaration": "OAI.WeakMTWTransport.uniform_biHolder_transport",
+    "file": "lean/OAI/Analysis/BiholderTransport/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BinPackingGap.json",
+    "declaration": "OAI.BinPackingGap.main_results",
+    "file": "lean/OAI/Computability/BinPacking/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BinaryMatching.json",
+    "declaration": "OAI.BinaryMatching.deterministic_approximate_counting",
+    "file": "lean/OAI/Computability/MatchingCount/BinarySolve.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BinarySweep.json",
+    "declaration": "OAI.binary_sweep_contraction_and_mixing",
+    "file": "lean/OAI/Probability/BinarySweep/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BipartiteCrossing.json",
+    "declaration": "OAI.Zarankiewicz.mainTarget_proof",
+    "file": "lean/OAI/Combinatorics/Crossing/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BorsukNine.json",
+    "declaration": "OAI.BorsukNine.main_theorem",
+    "file": "lean/OAI/Geometry/Borsuk/Counterexample.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BoundedRecovery.json",
+    "declaration": "OAI.BoundedRecovery.bounded_recovery",
+    "file": "lean/OAI/Analysis/ModularRecovery/Recovery.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BoundedTreePotentials.json",
+    "declaration": "OAI.BoundedTreePotentials.TreeCalculus.main_counterexample",
+    "file": "lean/OAI/Analysis/TreePotential/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BoundedTreewidthL1.json",
+    "declaration": "OAI.BoundedTreewidthL1.main_theorem",
+    "file": "lean/OAI/Combinatorics/TreewidthL1/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Brennan.json",
+    "declaration": "OAI.Brennan.main_theorem",
+    "file": "lean/OAI/Analysis/IntegralMeans/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/BrennanSharp.json",
+    "declaration": "OAI.Brennan.Sharp.sharp_endpoints",
+    "file": "lean/OAI/Analysis/IntegralMeans/SharpEndpoints.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/C0Absorption.json",
+    "declaration": "OAI.C0Absorption.main_result",
+    "file": "lean/OAI/Analysis/C0Absorption/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CHObstruction.json",
+    "declaration": "OAI.CHObstruction.main",
+    "file": "lean/OAI/ModelTheory/Categoricity/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CartierChartCompactnessSupport.json",
+    "declaration": "OAI.CartierSections.isCompact_closedChartFieldRetraction_cone",
+    "file": "lean/OAI/AlgebraicGeometry/CartierSections/ChartCompactness.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CharacterCriterion.json",
+    "declaration": "OAI.KirchbergRordam.character_criterion",
+    "file": "lean/OAI/Analysis/CharacterCriterion/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CharacterVarietiesAllSeamsSupport.json",
+    "declaration": "OAI.IntegralCharacterVarieties.SurfacePresentation.Diagram.producedMarkedValues_allSeams",
+    "file": "lean/OAI/AlgebraicGeometry/CharacterVarieties/Seams/ProducedSolution.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ChoicelessPolynomialTime.json",
+    "declaration": "OAI.CPTSeparation.main",
+    "file": "lean/OAI/ModelTheory/Choiceless/Separation.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CirculantHadamard.json",
+    "declaration": "OAI.CirculantHadamard.exists_iff_order_one_or_four",
+    "file": "lean/OAI/LinearAlgebra/CirculantHadamard/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ClassicalABC.json",
+    "declaration": "OAI.NumberTheory.ABC.abc",
+    "file": "lean/OAI/NumberTheory/ABC/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ClassicalABC.json",
+    "declaration": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+    "file": "lean/OAI/NumberTheory/ABC/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ClassicalABC.json",
+    "declaration": "OAI.NumberTheory.ABC.abc.variants.quality",
+    "file": "lean/OAI/NumberTheory/ABC/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ClassicalON.json",
+    "declaration": "OAI.ClassicalON.main",
+    "file": "lean/OAI/Probability/ClassicalON/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CliqueFreeLog.json",
+    "declaration": "OAI.CliqueFreeLog.logarithmic_independence_bound",
+    "file": "lean/OAI/Combinatorics/CliqueFree/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CommonBasesFPRAS.json",
+    "declaration": "OAI.common_bases_fpras",
+    "file": "lean/OAI/Combinatorics/MatroidCounting/CommonBases.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CommutingDerivations.json",
+    "declaration": "OAI.AbhyankarSathaye.CommutingDerivations.commuting_derivations_with_ordinary_extras",
+    "file": "lean/OAI/AlgebraicGeometry/CommutingDerivations/OrdinaryExtraMain.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CompactBanach.json",
+    "declaration": "OAI.CompactBanach.main",
+    "file": "lean/OAI/Geometry/DoublingHilbert/CompactBanach.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CompleteCrossing.json",
+    "declaration": "OAI.Paper170.complete_graph_crossing_number",
+    "file": "lean/OAI/Combinatorics/CompleteCrossing/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CompleteCrouzeix.json",
+    "declaration": "OAI.CompleteCrouzeix.main",
+    "file": "lean/OAI/Analysis/NumericalRange/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ComplexCancellation.json",
+    "declaration": "OAI.ComplexCancellation.main",
+    "file": "lean/OAI/Algebra/AffineCancellation/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ComplexFourExponentials.json",
+    "declaration": "OAI.NumberTheory.Transcendence.Exponential.four_exponentials_logarithm",
+    "file": "lean/OAI/NumberTheory/Transcendence/Exponential/FourExponentials.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ComplexLogarithms.json",
+    "declaration": "OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_logarithms",
+    "file": "lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ComplexLogarithms.json",
+    "declaration": "OAI.NumberTheory.Transcendence.MixedTate.algebraicIndependent_pi_primeLogs",
+    "file": "lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Conductivity.json",
+    "declaration": "OAI.ScalarConductivity.main_nonuniqueness",
+    "file": "lean/OAI/Analysis/Conductivity/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ConjugateEigenformRanks.json",
+    "declaration": "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Flute.conjugate_eigenform_ranks",
+    "file": "lean/OAI/NumberTheory/BirchSwinnertonDyer/ConjugateEigenformRanks.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ConjugatePoints.json",
+    "declaration": "OAI.ThreeManifold.main_theorem",
+    "file": "lean/OAI/Geometry/ConjugatePoints/ThreeManifold.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ContinuumTransition.json",
+    "declaration": "OAI.ContinuumTemperature.main_theorem",
+    "file": "lean/OAI/Probability/ContinuumTransition/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CoordinateSweeps.json",
+    "declaration": "OAI.CoordinateSweeps.conditional_main",
+    "file": "lean/OAI/Probability/CoordinateSweeps/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Cotype.json",
+    "declaration": "OAI.Cotype.mainTarget_proved",
+    "file": "lean/OAI/Analysis/Cotype/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CoulombIonization.json",
+    "declaration": "OAI.CoulombAtom.generalized_ionization",
+    "file": "lean/OAI/Analysis/CoulombIonization/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CourtadeKumar.json",
+    "declaration": "OAI.LeanBlast.CourtadeKumar.courtadeKumarAndAttainment",
+    "file": "lean/OAI/InformationTheory/BooleanNoise/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CriticalSK.json",
+    "declaration": "OAI.CriticalSK.covariance_and_linear_tests",
+    "file": "lean/OAI/MathematicalPhysics/CriticalSK/Rayleigh.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CriticalSKMixing.json",
+    "declaration": "OAI.CriticalSK.critical_mixing_bounds",
+    "file": "lean/OAI/MathematicalPhysics/CriticalMixing/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CriticalZ3.json",
+    "declaration": "OAI.CriticalZ3.critical_no_infinite",
+    "file": "lean/OAI/Probability/CriticalZ3/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CurvePeriodApproximation.json",
+    "declaration": "OAI.NumberTheory.Transcendence.CurvePeriods.irrationality_exponent",
+    "file": "lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CurvePeriodApproximation.json",
+    "declaration": "OAI.NumberTheory.Transcendence.CurvePeriods.polynomial_approximation",
+    "file": "lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CurvePeriodApproximation.json",
+    "declaration": "OAI.NumberTheory.Transcendence.CurvePeriods.simultaneous_approximation",
+    "file": "lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CurvePeriodSubspace.json",
+    "declaration": "OAI.NumberTheory.Transcendence.CurvePeriods.projective_subspace",
+    "file": "lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CurvePeriodSubspace.json",
+    "declaration": "OAI.NumberTheory.Transcendence.CurvePeriods.integer_subspace",
+    "file": "lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/CycleDecomposition.json",
+    "declaration": "OAI.ErdosGallai.erdos_gallai",
+    "file": "lean/OAI/Combinatorics/CycleDecomposition/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/DaugavetModuli.json",
+    "declaration": "OAI.ExactModuli.exact_example",
+    "file": "lean/OAI/Analysis/Daugavet/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/DegreeRigidity.json",
+    "declaration": "OAI.TuringRigidity.ManuscriptMain.rigidity",
+    "file": "lean/OAI/Computability/DegreeRigidity/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/DeligneDrinfeld.json",
+    "declaration": "OAI.DeligneDrinfeld.main",
+    "file": "lean/OAI/Algebra/Drinfeld/Completion.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/DepthThree.json",
+    "declaration": "OAI.DepthThreeLowerBound.exists_polynomial_time_language_depth_three_lower_bound",
+    "file": "lean/OAI/Computability/DepthThree/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/DiamondDistortion.json",
+    "declaration": "OAI.DiamondDistortion.headline_all_pairs",
+    "file": "lean/OAI/Analysis/DiamondDistortion/Descent.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/DirectCrouzeix.json",
+    "declaration": "OAI.DirectCrouzeix.complete_crouzeix",
+    "file": "lean/OAI/Analysis/DirectCrouzeix/CompleteBound.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/DirectionalBallisticity.json",
+    "declaration": "OAI.DirectionalTransience.directional_transience_implies_ballisticity",
+    "file": "lean/OAI/Probability/Ballisticity/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/DirichletSevenEighths.json",
+    "declaration": "OAI.DirichletCharacter.LFunction_ne_zero_of_seven_eighths_lt_re",
+    "file": "lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/DixmierAllDiscrete.json",
+    "declaration": "OAI.Dixmier.current_main_theorem",
+    "file": "lean/OAI/Analysis/Unitarizability/AllDiscrete.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/DoublingHilbert.json",
+    "declaration": "OAI.DoublingHilbert.main",
+    "file": "lean/OAI/Geometry/DoublingHilbert/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EffectiveABC.json",
+    "declaration": "OAI.NumberTheory.ABC.Effective.log_radical_bound",
+    "file": "lean/OAI/NumberTheory/ABC/Effective/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EffectiveABC.json",
+    "declaration": "OAI.NumberTheory.ABC.Effective.explicit_abc_bound",
+    "file": "lean/OAI/NumberTheory/ABC/Effective/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EffectiveABC.json",
+    "declaration": "OAI.NumberTheory.ABC.Effective.strict_cutoff",
+    "file": "lean/OAI/NumberTheory/ABC/Effective/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EffectiveABC.json",
+    "declaration": "OAI.NumberTheory.ABC.Effective.optimal_multiplier",
+    "file": "lean/OAI/NumberTheory/ABC/Effective/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EffectiveABC.json",
+    "declaration": "OAI.NumberTheory.ABC.Effective.primrec_maximizers",
+    "file": "lean/OAI/NumberTheory/ABC/Effective/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EffectiveABC.json",
+    "declaration": "OAI.NumberTheory.ABC.Effective.primrec_optimum",
+    "file": "lean/OAI/NumberTheory/ABC/Effective/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EffectiveVojta.json",
+    "declaration": "OAI.NumberTheory.EffectiveVojta.Solvers.coverage",
+    "file": "lean/OAI/NumberTheory/EffectiveVojta/SolverTheorems.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EffectiveVojta.json",
+    "declaration": "OAI.NumberTheory.EffectiveVojta.Solvers.solve_correct",
+    "file": "lean/OAI/NumberTheory/EffectiveVojta/SolverTheorems.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EffectiveVojta.json",
+    "declaration": "OAI.NumberTheory.EffectiveVojta.Solvers.prescribed_correct",
+    "file": "lean/OAI/NumberTheory/EffectiveVojta/SolverTheorems.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EffectiveZilberPink.json",
+    "declaration": "OAI.AlgebraicGeometry.ZilberPink.Effective.computable_degree_bound",
+    "file": "lean/OAI/AlgebraicGeometry/ZilberPink/EffectiveTheorems.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EffectiveZilberPink.json",
+    "declaration": "OAI.AlgebraicGeometry.ZilberPink.Effective.computable_optimal_listing",
+    "file": "lean/OAI/AlgebraicGeometry/ZilberPink/EffectiveTheorems.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EgyptianFractions.json",
+    "declaration": "OAI.Problem337.main_double_log_order",
+    "file": "lean/OAI/NumberTheory/EgyptianFractions/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EgyptianFractions.json",
+    "declaration": "OAI.Problem337.counting_double_log_order",
+    "file": "lean/OAI/NumberTheory/EgyptianFractions/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EgyptianFractions.json",
+    "declaration": "OAI.Problem337.prescribed_denominator_corollary",
+    "file": "lean/OAI/NumberTheory/EgyptianFractions/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EllipticCurveRiemannHypothesis.json",
+    "declaration": "OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis",
+    "file": "lean/OAI/NumberTheory/EllipticCurve/LSeries/CriticalLine.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EntangledGames.json",
+    "declaration": "OAI.ThresholdParallelRepetition.threshold_parallel_repetition",
+    "file": "lean/OAI/Probability/EntangledGames/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EquivariantBSDRank.json",
+    "declaration": "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P7.equivariant_bsd_rank",
+    "file": "lean/OAI/NumberTheory/BirchSwinnertonDyer/EquivariantBSDRank.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EuclideanFiveColor.json",
+    "declaration": "OAI.EuclideanFiveColor.no_proper_five_coloring",
+    "file": "lean/OAI/Geometry/PlaneColoring/Five.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/EuclideanRamsey.json",
+    "declaration": "OAI.EuclideanRamsey.classification",
+    "file": "lean/OAI/Combinatorics/EuclideanRamsey/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ExactFourier.json",
+    "declaration": "OAI.ExactFourier.main_theorem",
+    "file": "lean/OAI/Computability/FourierCircuit/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ExactFourier.json",
+    "declaration": "OAI.LinearAlgebra.FiniteFourier.fourierComplexity",
+    "file": "lean/OAI/LinearAlgebra/FiniteFourier/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ExactFourier.json",
+    "declaration": "OAI.LinearAlgebra.FiniteFourier.batchedFourierComplexity",
+    "file": "lean/OAI/LinearAlgebra/FiniteFourier/BatchedTheorem.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ExponentialPowers.json",
+    "declaration": "OAI.NumberTheory.Transcendence.Exponential.transcendental_two_pow_e",
+    "file": "lean/OAI/NumberTheory/Transcendence/Exponential/Powers.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ExponentialPowers.json",
+    "declaration": "OAI.NumberTheory.Transcendence.Exponential.transcendental_e_pow_e_mul_two_pow_e",
+    "file": "lean/OAI/NumberTheory/Transcendence/Exponential/Powers.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ExtendedRiemannHypothesis.json",
+    "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+    "file": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ExtendedRiemannHypothesis.json",
+    "declaration": "OAI.NumberTheory.GRH.generalized_riemann_hypothesis",
+    "file": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ExtendedRiemannHypothesis.json",
+    "declaration": "OAI.NumberTheory.ERH.extended_riemann_hypothesis",
+    "file": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/FCStrongBSD.json",
+    "declaration": "WeierstrassCurve.Affine.Rat.strongBSD",
+    "file": "lean/OAI/NumberTheory/EllipticCurve/BSD/FormalConjectures.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/FactorGeneration.json",
+    "declaration": "OAI.Generator.single_generation_of_II1_separable_predual",
+    "file": "lean/OAI/Analysis/FactorGeneration/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/FermatLastTheorem.json",
+    "declaration": "OAI.NumberTheory.Beal.fermatLastTheorem",
+    "file": "lean/OAI/NumberTheory/Beal/FermatLastTheorem.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/FinitisticAsymmetry.json",
+    "declaration": "OAI.LittleFinitistic.extreme_left_right_asymmetry",
+    "file": "lean/OAI/Algebra/FinitisticAsymmetry/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ForestSpace.json",
+    "declaration": "OAI.ForestSpace.main_theorem",
+    "file": "lean/OAI/Analysis/ForestSpace/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/FoulkesHowe.json",
+    "declaration": "OAI.Problem346.canonical_foulkes_howe_surjective",
+    "file": "lean/OAI/RepresentationTheory/FoulkesHowe/Stabilization.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/FourExponentials.json",
+    "declaration": "OAI.NumberTheory.Transcendence.Exponential.four_exponentials_conjecture",
+    "file": "lean/OAI/NumberTheory/Transcendence/Exponential/FourExponentials.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/FourExponentials.json",
+    "declaration": "OAI.NumberTheory.Transcendence.Exponential.two_pow_three_pow_transcendental",
+    "file": "lean/OAI/NumberTheory/Transcendence/Exponential/FourExponentials.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/FourierLLogL.json",
+    "declaration": "OAI.FourierLLogL.paperMain",
+    "file": "lean/OAI/Analysis/FourierLLogL/PaperMain.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/FreeIsing.json",
+    "declaration": "OAI.Problem367.free_ising_factor_iff_threshold",
+    "file": "lean/OAI/Probability/FreeIsing/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/FunctionFieldBSD.json",
+    "declaration": "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer",
+    "file": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/GaussianMoat.json",
+    "declaration": "OAI.GaussianMoat.fullMain",
+    "file": "lean/OAI/NumberTheory/GaussianMoat/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/GaussianPropeller.json",
+    "declaration": "OAI.GaussianPropeller.all_partitions",
+    "file": "lean/OAI/Probability/GaussianPropeller/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/GaussianReplacement.json",
+    "declaration": "OAI.CurrentProjection.hybridBlockMain",
+    "file": "lean/OAI/Probability/GaussianReplacement/Hybrid.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/GaussianReplacement.json",
+    "declaration": "OAI.CurrentProjection.fiberBlockMain",
+    "file": "lean/OAI/Probability/GaussianReplacement/FiberBlock.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/GotsmanLinial.json",
+    "declaration": "OAI.LeanBlast.GotsmanLinial.gotsmanLinialStatement",
+    "file": "lean/OAI/Combinatorics/GotsmanLinial/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/GrahamSpherical.json",
+    "declaration": "OAI.GrahamSpherical.full_main",
+    "file": "lean/OAI/Combinatorics/SphericalRamsey/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/GrothendieckElementaryExpansion.json",
+    "declaration": "OAI.Grothendieck.elementary_expansion",
+    "file": "lean/OAI/CategoryTheory/Globular/ElementaryExpansion.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/GroupRingDeterminant.json",
+    "declaration": "OAI.GroupRingDeterminant.main",
+    "file": "lean/OAI/Analysis/GroupDeterminants/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HadwigerCounterexample.json",
+    "declaration": "OAI.HadwigerCounterexample.not_hadwiger_conjecture",
+    "file": "lean/OAI/Combinatorics/HadwigerCounterexample/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HarmonicArtin.json",
+    "declaration": "OAI.HarmonicArtin.salvetti_cover_contractible",
+    "file": "lean/OAI/Topology/ArtinGroups/Realizations/SalvettiCoverContractible.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HarmonicGrowth.json",
+    "declaration": "OAI.HarmonicCounterexample.main",
+    "file": "lean/OAI/Geometry/HarmonicGrowth/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HeckeArtin.json",
+    "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction",
+    "file": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HeckeArtin.json",
+    "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction",
+    "file": "lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HeckeSevenEighths.json",
+    "declaration": "OAI.SevenEighths.HeckeFamily.LFunction_ne_zero_of_seven_eighths_lt_re",
+    "file": "lean/OAI/NumberTheory/DirichletL/Hecke/Nonvanishing.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HenonEmden.json",
+    "declaration": "OAI.HenonLaneEmden.main_nonexistence",
+    "file": "lean/OAI/Analysis/HenonEmden/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Hirsch.json",
+    "declaration": "OAI.Geometry.Hirsch.main",
+    "file": "lean/OAI/Geometry/Hirsch/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Hirsch.json",
+    "declaration": "OAI.Geometry.Hirsch.theorem_1_1",
+    "file": "lean/OAI/Geometry/Hirsch/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Hirsch.json",
+    "declaration": "OAI.Geometry.Hirsch.superpolynomial_graph_diameter",
+    "file": "lean/OAI/Geometry/Hirsch/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Hirsch.json",
+    "declaration": "OAI.Geometry.Hirsch.graph_diameter_beats_polynomials",
+    "file": "lean/OAI/Geometry/Hirsch/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Hirsch.json",
+    "declaration": "OAI.Geometry.Hirsch.not_polynomialHirsch",
+    "file": "lean/OAI/Geometry/Hirsch/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Hirsch.json",
+    "declaration": "OAI.Geometry.Hirsch.theorem_1_2",
+    "file": "lean/OAI/Geometry/Hirsch/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/main.json",
+    "declaration": "HodgeCM.hodge_conjecture_for_cm_abelian_varieties",
+    "file": "lean/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/Solution.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HoffmanBasis.json",
+    "declaration": "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.algebraicIndependent_pi_oddZeta",
+    "file": "lean/OAI/NumberTheory/Transcendence/MixedTate/HoffmanBasis.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HoffmanBasis.json",
+    "declaration": "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_rat",
+    "file": "lean/OAI/NumberTheory/Transcendence/MixedTate/HoffmanBasis.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HoffmanBasis.json",
+    "declaration": "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_alg",
+    "file": "lean/OAI/NumberTheory/Transcendence/MixedTate/HoffmanBasis.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HoneycombBridgeMassSupport.json",
+    "declaration": "OAI.CriticalHoneycomb.finiteBridgeMassEstimate",
+    "file": "lean/OAI/Combinatorics/HoneycombChords/BridgeMass.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HyperbolicCones.json",
+    "declaration": "OAI.Paper256.main_result",
+    "file": "lean/OAI/Analysis/HyperbolicCones/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/HyperbolicObstruction.json",
+    "declaration": "OAI.HyperbolicObstruction.main",
+    "file": "lean/OAI/Geometry/HyperbolicGroups/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/IndependentProducts.json",
+    "declaration": "OAI.IndependentProducts.main_general",
+    "file": "lean/OAI/Analysis/ProductSpaces/WeakNullity.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/IndependentProducts.json",
+    "declaration": "OAI.IndependentProducts.main_exponential",
+    "file": "lean/OAI/Analysis/ProductSpaces/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/IndependentSets.json",
+    "declaration": "OAI.LargeIndependentSets.mainTheoremReal",
+    "file": "lean/OAI/Combinatorics/IndependentSets/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/InfiniteMatroid.json",
+    "declaration": "OAI.InfiniteMatroidCounterexample.main",
+    "file": "lean/OAI/Combinatorics/InfiniteMatroid/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/IsometricImmersion.json",
+    "declaration": "OAI.SmoothLocal.Geometry.exists_local_metric_without_local_immersion",
+    "file": "lean/OAI/Geometry/IsometricImmersion/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Jacobsthal.json",
+    "declaration": "OAI.Erdos970.Erdos970Final.erdos_970_quadratic",
+    "file": "lean/OAI/NumberTheory/Jacobsthal/Conclusions/QuadraticBound.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/KMedianRecovery.json",
+    "declaration": "OAI.MetricKMedianRecovery.global_application",
+    "file": "lean/OAI/Combinatorics/KMedianRecovery/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/KahlerSplitting.json",
+    "declaration": "OAI.UniversalCoverSplitting.main",
+    "file": "lean/OAI/Geometry/KahlerSplitting/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/KaplanskyFinitelyPresented.json",
+    "declaration": "OAI.KaplanskyCounterexample.finitelyPresented_counterexample",
+    "file": "lean/OAI/RingTheory/DirectFiniteness/FinitelyPresented.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/KaplanskyQuasitrace.json",
+    "declaration": "OAI.Kaplansky.kaplansky_quasitrace_counterexample",
+    "file": "lean/OAI/Analysis/Kaplansky/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/KatoMainConjecture.json",
+    "declaration": "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Kato.kato_main_conjecture",
+    "file": "lean/OAI/NumberTheory/BirchSwinnertonDyer/KatoMainConjecture.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LinearProgramming.json",
+    "declaration": "OAI.Optimization.LinearProgramming.strongly_polynomial_feasibility",
+    "file": "lean/OAI/Optimization/LinearProgramming/Feasibility.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LinearProgramming.json",
+    "declaration": "OAI.Optimization.LinearProgramming.strongly_polynomial_optimization",
+    "file": "lean/OAI/Optimization/LinearProgramming/Optimization.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LocalSmoothing.json",
+    "declaration": "OAI.Analysis.Fourier.LocalSmoothing.Comparator.euclidean_local_smoothing",
+    "file": "lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LocalSmoothing.json",
+    "declaration": "OAI.Analysis.Fourier.LocalSmoothing.Comparator.bochner_riesz",
+    "file": "lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LocalSmoothing.json",
+    "declaration": "OAI.Analysis.Fourier.LocalSmoothing.Comparator.spherical_restriction",
+    "file": "lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LocalSmoothing.json",
+    "declaration": "OAI.Analysis.Fourier.LocalSmoothing.Comparator.kakeya_maximal",
+    "file": "lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LocalSmoothing.json",
+    "declaration": "OAI.Analysis.Fourier.LocalSmoothing.Comparator.kakeya",
+    "file": "lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LocalSmoothing.json",
+    "declaration": "OAI.Analysis.Fourier.LocalSmoothing.Comparator.stein_square",
+    "file": "lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Laughlin.json",
+    "declaration": "OAI.Laughlin.mainTarget_proved",
+    "file": "lean/OAI/Analysis/Laughlin/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LiebThirring.json",
+    "declaration": "OAI.SharpLiebThirring.sharp_lieb_thirring",
+    "file": "lean/OAI/Analysis/LiebThirring/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LipschitzEquivalence.json",
+    "declaration": "OAI.LipschitzCounterexample.main",
+    "file": "lean/OAI/Analysis/LipschitzEquivalence/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LittleFinitistic.json",
+    "declaration": "OAI.LittleFinitistic.Main.exists_counterexample",
+    "file": "lean/OAI/Algebra/Finitistic/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LogBrunnMinkowski.json",
+    "declaration": "OAI.LogBrunnMinkowski.main",
+    "file": "lean/OAI/Geometry/LogVolume/BrunnMinkowski.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LogConcaveQuery.json",
+    "declaration": "OAI.LogConcaveSampling.exact_source_main",
+    "file": "lean/OAI/Probability/LogConcave/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/LogspaceEquality.json",
+    "declaration": "OAI.ExactDerandomization.exact_logarithmic_space_derandomization",
+    "file": "lean/OAI/Computability/Logspace/Equality.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MahlerConjecture.json",
+    "declaration": "OAI.SymmetricMahler.symmetric_mahler",
+    "file": "lean/OAI/Analysis/Mahler/MainTheorem.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MarkovType.json",
+    "declaration": "OAI.MarkovSuperreflexivity.hasNontrivialMarkovType_iff_hasEquivalentUCNorm",
+    "file": "lean/OAI/Analysis/MarkovType/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MatchingEntropy.json",
+    "declaration": "OAI.MatchingEntropy.entropy_main",
+    "file": "lean/OAI/Combinatorics/PerfectMatching/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MatrixExponent.json",
+    "declaration": "OAI.LinearAlgebra.SpectralBooks.square_exponent",
+    "file": "lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MatrixExponent.json",
+    "declaration": "OAI.LinearAlgebra.SpectralBooks.dual_exponent",
+    "file": "lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MatrixExponent.json",
+    "declaration": "OAI.LinearAlgebra.SpectralBooks.rectangular_exponent",
+    "file": "lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MatrixFields.json",
+    "declaration": "OAI.MatrixAllFields.MatrixMultiplication.AllFieldMain.omega_lt_source_constant",
+    "file": "lean/OAI/LinearAlgebra/MatrixFields/Conclusions/AllFieldsBound.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MatrixRemoval.json",
+    "declaration": "OAI.Problem348.no_polynomial_removal_bound",
+    "file": "lean/OAI/Combinatorics/MatrixRemoval/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MaximalSeshadriConstants.json",
+    "declaration": "OAI.MaximalSeshadri.Geometry.maximalSeshadriConstants",
+    "file": "lean/OAI/AlgebraicGeometry/Seshadri/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MemoryPrecision.json",
+    "declaration": "OAI.MemoryPrecision.main",
+    "file": "lean/OAI/Probability/MemoryPrecision/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MetricEntropyDuality.json",
+    "declaration": "OAI.MetricEntropyDuality.exists_entropy_duality_counterexample_with_covers",
+    "file": "lean/OAI/Analysis/MetricEntropy/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MidpointLenses.json",
+    "declaration": "OAI.SegmentLenses.midpoint_lens_main",
+    "file": "lean/OAI/Analysis/SegmentLenses/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MinimalFourTermException.json",
+    "declaration": "OAI.NumberTheory.Vojta.Unbounded.minimal_four_term_exception",
+    "file": "lean/OAI/NumberTheory/Vojta/Unbounded/Four/MinimalException.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MonodromyIndependence.json",
+    "declaration": "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Monodromy.monodromy_independence",
+    "file": "lean/OAI/NumberTheory/BirchSwinnertonDyer/MonodromyIndependence.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MultitapeWeakETH.json",
+    "declaration": "OAI.Computability.MultitapeWeakETH.main_of_weakETH",
+    "file": "lean/OAI/Computability/MultitapeWeakETH/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/MultitapeWeakETH.json",
+    "declaration": "OAI.Computability.MultitapeWeakETH.optimal_exponent_of_weakETH",
+    "file": "lean/OAI/Computability/MultitapeWeakETH/NearRoot.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Nagata.json",
+    "declaration": "OAI.Nagata.nagata_conjecture",
+    "file": "lean/OAI/AlgebraicGeometry/PlaneCurves/Nagata.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/NearSquareRootMultiplication.json",
+    "declaration": "OAI.Computability.IntegerMultiplication.sub_nlogn_integer_multiplication",
+    "file": "lean/OAI/Computability/IntegerMultiplication/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/NearSquareRootMultiplication.json",
+    "declaration": "OAI.Computability.NearSquareRoot.uniformIntegerMultiplication",
+    "file": "lean/OAI/Computability/NearSquareRoot/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/NumberFieldBSD.json",
+    "declaration": "OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer",
+    "file": "lean/OAI/AlgebraicGeometry/AbelianVariety/BirchSwinnertonDyer.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/OddKaplansky.json",
+    "declaration": "OAI.OddKaplansky.main_theorem",
+    "file": "lean/OAI/Algebra/OddKaplansky/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/OneTapeSpace.json",
+    "declaration": "OAI.Fifths.Single.capped",
+    "file": "lean/OAI/Computability/SpaceSimulation/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/OneTapeSpace.json",
+    "declaration": "OAI.Fifths.Single.unknown",
+    "file": "lean/OAI/Computability/SpaceSimulation/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/OneWayLiveness.json",
+    "declaration": "OAI.OneWayLiveness.main_theorem",
+    "file": "lean/OAI/Combinatorics/Automata/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/OptimalMaxCut.json",
+    "declaration": "OAI.OptimalMaxCut.main",
+    "file": "lean/OAI/Computability/MaxCut/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PadicLogarithms.json",
+    "declaration": "OAI.NumberTheory.Transcendence.PadicLogarithms.algebraicIndependent_logarithms",
+    "file": "lean/OAI/NumberTheory/Transcendence/PadicLogarithms/AlgebraicIndependence.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PadicLogarithms.json",
+    "declaration": "OAI.NumberTheory.Transcendence.PadicLogarithms.logarithmRelationIdeal",
+    "file": "lean/OAI/NumberTheory/Transcendence/PadicLogarithms/AlgebraicIndependence.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PadicLogarithms.json",
+    "declaration": "OAI.NumberTheory.Transcendence.PadicLogarithms.logarithmMeasure",
+    "file": "lean/OAI/NumberTheory/Transcendence/PadicLogarithms/AlgebraicIndependence.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PadicLogarithms.json",
+    "declaration": "OAI.NumberTheory.Transcendence.PadicLogarithms.fourExponentials",
+    "file": "lean/OAI/NumberTheory/Transcendence/PadicLogarithms/AlgebraicIndependence.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PadicLogarithms.json",
+    "declaration": "OAI.NumberTheory.Transcendence.PadicLogarithms.leopoldt",
+    "file": "lean/OAI/NumberTheory/Transcendence/PadicLogarithms/AlgebraicIndependence.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PadicLogarithms.json",
+    "declaration": "OAI.NumberTheory.Transcendence.PadicLogarithms.grossKuzmin_localNormLog",
+    "file": "lean/OAI/NumberTheory/Transcendence/PadicLogarithms/AlgebraicIndependence.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PadicSchanuel.json",
+    "declaration": "OAI.NumberTheory.Transcendence.PadicSchanuel.trdeg_ge_rationalRank",
+    "file": "lean/OAI/NumberTheory/Transcendence/PadicSchanuel/Theorem.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PadicSchanuel.json",
+    "declaration": "OAI.NumberTheory.Transcendence.PadicSchanuel.finrank_span_discrepancy",
+    "file": "lean/OAI/NumberTheory/Transcendence/PadicSchanuel/Theorem.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PartitionPrinciple.json",
+    "declaration": "OAI.PartitionPilot.Forcing.TransitiveGround.exists_model_partitionPrinciple_without_choice",
+    "file": "lean/OAI/SetTheory/PartitionPrinciple/Models/Separation.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PerfectCompleteness.json",
+    "declaration": "OAI.PerfectCompleteness.Theorem11.exists_reduction",
+    "file": "lean/OAI/Computability/PerfectCompleteness/Theorem11.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PeriodicTilingThree.json",
+    "declaration": "OAI.PeriodicTilingThree.periodic_tiling_counterexample_and_minimality",
+    "file": "lean/OAI/Geometry/PeriodicTiling/Counterexample.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PettyProjectionVolume.json",
+    "declaration": "OAI.PettyProjection.petty_projection_volume",
+    "file": "lean/OAI/Geometry/ProjectionBodies/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PiPolynomialApproximation.json",
+    "declaration": "OAI.NumberTheory.Transcendence.CurvePeriods.PiApproximation.polynomial_approximation",
+    "file": "lean/OAI/NumberTheory/Transcendence/CurvePeriods/PiApproximation.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PiPolynomialApproximation.json",
+    "declaration": "OAI.NumberTheory.Transcendence.CurvePeriods.PiApproximation.simultaneous_approximation",
+    "file": "lean/OAI/NumberTheory/Transcendence/CurvePeriods/PiApproximation.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PinchedKahler.json",
+    "declaration": "OAI.PinchedHartogs.main_theorem",
+    "file": "lean/OAI/Geometry/Kahler/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PinnedDistances.json",
+    "declaration": "OAI.WeakPinned.main",
+    "file": "lean/OAI/Geometry/PinnedDistances/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PlanarFalconer.json",
+    "declaration": "OAI.PlanarFalconer.mainTarget_proved",
+    "file": "lean/OAI/MeasureTheory/Falconer/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PlanarFirstPassage.json",
+    "declaration": "OAI.PlanarFPP.manuscriptMain",
+    "file": "lean/OAI/Probability/FirstPassage/BoundaryCurve.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PlanarL1.json",
+    "declaration": "OAI.PlanarL1.planar_graph_metrics_embed_L1",
+    "file": "lean/OAI/Combinatorics/PlanarL1/Embedding.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PlaneColoring.json",
+    "declaration": "OAI.Problem160.properColoring_seven",
+    "file": "lean/OAI/Geometry/PlaneColoring/Seven.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PosteriorReplicas.json",
+    "declaration": "OAI.PosteriorReplicas.source_main",
+    "file": "lean/OAI/Probability/PosteriorReplicas/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PowerFreeValues.json",
+    "declaration": "OAI.QuarticPowerFree.allDegrees",
+    "file": "lean/OAI/NumberTheory/PowerFree/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/PrescribedSha.json",
+    "declaration": "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.prescribed_sha",
+    "file": "lean/OAI/NumberTheory/BirchSwinnertonDyer/PrescribedSha.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ProjectionCounterexample.json",
+    "declaration": "OAI.ProjectionCounterexample.universal_simplex_upper_bound_false",
+    "file": "lean/OAI/Geometry/ProjectionBody/Counterexample.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ProjectionMoments.json",
+    "declaration": "OAI.ProjectionMoments.main",
+    "file": "lean/OAI/Probability/ProjectionMoments/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ProjectionVolume.json",
+    "declaration": "OAI.Paper092.product_counterexample",
+    "file": "lean/OAI/Geometry/ProjectionVolume/ProductCounterexample.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/QACParity.json",
+    "declaration": "OAI.QAC.parity_lower_bound",
+    "file": "lean/OAI/InformationTheory/QuantumCircuit/Parity.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/QuadricBundles.json",
+    "declaration": "OAI.QuadricCounterexample.main_theorem",
+    "file": "lean/OAI/Geometry/QuadricBundles/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/QuantitativeVanDerWaerden.json",
+    "declaration": "OAI.QuantitativeVanDerWaerden.uniform_lower_bound",
+    "file": "lean/OAI/Combinatorics/ProgressionColoring/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/QuasiRiemannHypothesis.json",
+    "declaration": "OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re",
+    "file": "lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/QuinticLienard.json",
+    "declaration": "OAI.QuinticLienard.main",
+    "file": "lean/OAI/Analysis/LienardCycles/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RadialTransition.json",
+    "declaration": "OAI.RadialTransition.main",
+    "file": "lean/OAI/Probability/RadialTransition/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RandomizedMeanPayoff.json",
+    "declaration": "OAI.randomized_quasipolynomial_mean_payoff",
+    "file": "lean/OAI/Computability/RandomMean/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RationalHitting.json",
+    "declaration": "OAI.RationalHitting.main",
+    "file": "lean/OAI/Computability/RationalHitting/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RecursivePotentials.json",
+    "declaration": "OAI.ComparatorModel.RecursivePotentials.main",
+    "file": "lean/OAI/Analysis/RecursivePotentials/Challenge.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ReflexiveFixedPoints.json",
+    "declaration": "OAI.ReflexiveFixedPoints.exists_fixedPoint_of_canonicallyReflexive",
+    "file": "lean/OAI/Analysis/Nonexpansive/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RegularParity.json",
+    "declaration": "OAI.QAC.parity_lower_bound_polynomial_size",
+    "file": "lean/OAI/InformationTheory/QuantumCircuit/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RiemannZetaValues.json",
+    "declaration": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_seven",
+    "file": "lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RiemannZetaValues.json",
+    "declaration": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_nine",
+    "file": "lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RiemannZetaValues.json",
+    "declaration": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_eleven",
+    "file": "lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RiemannZetaValues.json",
+    "declaration": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.irrational_odd",
+    "file": "lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RiemannZetaValues.json",
+    "declaration": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues.transcendental_three",
+    "file": "lean/OAI/NumberTheory/Transcendence/MixedTate/RiemannZetaValues.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RieszQuantitative.json",
+    "declaration": "OAI.RieszRectifiability.quantitative_higher_codimension_riesz_rectifiability",
+    "file": "lean/OAI/Analysis/RieszRectifiability/Uniformity/Rectifiability.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RyserCovering.json",
+    "declaration": "OAI.RyserCoveringCounterexample.exists_prime_eventually_counterexampleRank",
+    "file": "lean/OAI/Combinatorics/Ryser/Construction/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/RyserOddExtensions.json",
+    "declaration": "OAI.RyserOdd.eventualOddFailures_and_infinite",
+    "file": "lean/OAI/Combinatorics/Ryser/OddExtensions.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SatoTate.json",
+    "declaration": "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sato.Equidistribution.sato_tate",
+    "file": "lean/OAI/NumberTheory/BirchSwinnertonDyer/SatoTate.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Saxl.json",
+    "declaration": "OAI.Saxl.saxl_conjecture",
+    "file": "lean/OAI/RepresentationTheory/Saxl/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Schanuel.json",
+    "declaration": "OAI.NumberTheory.Transcendence.schanuel",
+    "file": "lean/OAI/NumberTheory/Transcendence/Schanuel.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SchanuelDiscrepancies.json",
+    "declaration": "OAI.NumberTheory.Transcendence.Schanuel.finrank_span_discrepancy",
+    "file": "lean/OAI/NumberTheory/Transcendence/Schanuel/Discrepancy.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SchanuelDiscrepancies.json",
+    "declaration": "OAI.NumberTheory.Transcendence.Schanuel.exists_derivation_discrepancy_eq",
+    "file": "lean/OAI/NumberTheory/Transcendence/Schanuel/Discrepancy.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SecondKahnKalai.json",
+    "declaration": "OAI.LeanBlast.SecondKahnKalai.secondKahnKalaiBounds",
+    "file": "lean/OAI/Combinatorics/GraphThreshold/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SelfSimilar.json",
+    "declaration": "OAI.EntropyRateDimension.entropy_rate_dimension",
+    "file": "lean/OAI/MeasureTheory/SelfSimilar/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SensitivitySeparation.json",
+    "declaration": "OAI.Paper320.quantitative_separation",
+    "file": "lean/OAI/Combinatorics/Sensitivity/Separation.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SeymourSecondNeighborhood.json",
+    "declaration": "OAI.SeymourSecondNeighborhood.exists_goodVertex",
+    "file": "lean/OAI/Combinatorics/SecondNeighborhood/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ShaAV.json",
+    "declaration": "SAV.AbVar.finite_tateShafarevich",
+    "file": "lean/OAI/NumberTheory/ShaAV/Comparator.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ShaFiniteness.json",
+    "declaration": "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+    "file": "lean/OAI/NumberTheory/ShaFiniteness/Comparator.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SharpHigherABC.json",
+    "declaration": "OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc",
+    "file": "lean/OAI/NumberTheory/Vojta/Unbounded/SharpHigherAbc.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SiegelZeros.json",
+    "declaration": "OAI.SiegelZeros.WeightedTorusJets.exists_absolute_real_zero_gap",
+    "file": "lean/OAI/NumberTheory/SiegelZeros/Conclusions/Theorem.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SignedFiniteBand.json",
+    "declaration": "OAI.SignedDisk.CenteredDiskEndpoint.main_signed_finite_band",
+    "file": "lean/OAI/Analysis/SignedDisk/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SimpleAmenable.json",
+    "declaration": "OAI.SimpleAmenable.main",
+    "file": "lean/OAI/GroupTheory/SimpleAmenable/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SingleFold.json",
+    "declaration": "OAI.SingleFold.main",
+    "file": "lean/OAI/NumberTheory/SingleFold/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SingleLatticeCovering.json",
+    "declaration": "OAI.SingleLatticeCovering.single_lattice_covering",
+    "file": "lean/OAI/Geometry/LatticeCovering/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SingletonLoopMatching.json",
+    "declaration": "OAI.LoopMatching.fullEndpoint",
+    "file": "lean/OAI/Computability/LoopMatching/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SmoothPoincare.json",
+    "declaration": "OAI.Geometry.SmoothPoincare.smooth_dimension_four_false",
+    "file": "lean/OAI/Geometry/SmoothPoincare.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SmoothPoincareClearing.json",
+    "declaration": "OAI.Geometry.SmoothPoincareClearing.smooth_dimension_four_false",
+    "file": "lean/OAI/Geometry/SmoothPoincareClearing.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SmoothYau.json",
+    "declaration": "OAI.YauCounterexamples.sphere_three",
+    "file": "lean/OAI/Geometry/SmoothYau/SphereMetric/ThreeSphere.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SmoothYau.json",
+    "declaration": "OAI.YauCounterexamples.sphere_two_torus_two",
+    "file": "lean/OAI/Geometry/SmoothYau/ProductMetric/SphereProduct.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/StableCoordinateFour.json",
+    "declaration": "OAI.StableCoordinate.principal_package",
+    "file": "lean/OAI/AlgebraicGeometry/StableCoordinate/Principal.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SteinitzBergstrom.json",
+    "declaration": "OAI.EuclideanSteinitzBergstrom.main",
+    "file": "lean/OAI/Analysis/Steinitz/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/StrictMeans.json",
+    "declaration": "OAI.StrictInverseFirstPower.main",
+    "file": "lean/OAI/Analysis/StrictMeans/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/StrongBSD.json",
+    "declaration": "OAI.NumberTheory.EllipticCurve.BSD.strong_bsd",
+    "file": "lean/OAI/NumberTheory/EllipticCurve/BSD/MinimalEquation.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/StrongThinTree.json",
+    "declaration": "OAI.StrongThinTree.strongThinTree",
+    "file": "lean/OAI/Combinatorics/ThinTrees/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/StructuralCrouzeix.json",
+    "declaration": "OAI.StructuralCrouzeixReference.challenge",
+    "file": "lean/OAI/Analysis/StructuralCrouzeix/Endpoint.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SubexponentialSAT.json",
+    "declaration": "OAI.Algorithms.SubexponentialSAT.SqrtLogSpace.exact_count_and_sat",
+    "file": "lean/OAI/Algorithms/SubexponentialSAT/SqrtLogSpace/Final.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SubpolynomialLp.json",
+    "declaration": "OAI.SubpolynomialLp.source_main",
+    "file": "lean/OAI/Analysis/LpDimension/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SubsphereCurrent.json",
+    "declaration": "OAI.SubsphereCurrent.full_current_main_scope",
+    "file": "lean/OAI/Probability/Subsphere/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Sunflower.json",
+    "declaration": "OAI.Combinatorics.Sunflower.erdosRadoSunflower",
+    "file": "lean/OAI/Combinatorics/Sunflower/FixedBase.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Superstring.json",
+    "declaration": "OAI.Superstring.main",
+    "file": "lean/OAI/Computability/Superstring/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SurfaceConeCandidateSupport.json",
+    "declaration": "OAI.SmallCM.candidate_ring_properties",
+    "file": "lean/OAI/AlgebraicGeometry/SurfaceCones/CandidateRing.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SymmetricDomains.json",
+    "declaration": "OAI.Release061.main",
+    "file": "lean/OAI/Analysis/SymmetricDomains/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SymmetricMahlerEquality.json",
+    "declaration": "OAI.SymmetricMahler.symmetric_mahler_equality",
+    "file": "lean/OAI/Analysis/Mahler/Classification.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/SymmetricPolar.json",
+    "declaration": "OAI.SymmetricPolar.symmetric_polar_main",
+    "file": "lean/OAI/Geometry/PolarProducts/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/Tachikawa.json",
+    "declaration": "OAI.Tachikawa.main_theorem",
+    "file": "lean/OAI/RingTheory/Tachikawa/Counterexample.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TalagrandDiscreteConvexity.json",
+    "declaration": "OAI.TalagrandDiscreteConvexity.talagrand_discrete_convexity",
+    "file": "lean/OAI/Combinatorics/DiscreteConvexity/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TalagrandExpectationThreshold.json",
+    "declaration": "OAI.TalagrandThreshold.talagrand_expectation_threshold_equivalence",
+    "file": "lean/OAI/Combinatorics/ExpectationThreshold/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TamingCompatibility.json",
+    "declaration": "OAI.TamingCompatibility.taming_implies_compatibility",
+    "file": "lean/OAI/Geometry/TamingCompatibility/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TateDivisorsSurface.json",
+    "declaration": "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface",
+    "file": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TateDivisorsSurface.json",
+    "declaration": "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral",
+    "file": "lean/OAI/AlgebraicGeometry/FunctionFieldBSD/Comparator.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ThompsonNonamenability.json",
+    "declaration": "OAI.ThompsonNonamenability.thompson_F_nonamenable_composition",
+    "file": "lean/OAI/GroupTheory/Thompson/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ThorpRouting.json",
+    "declaration": "OAI.ThorpNine.main",
+    "file": "lean/OAI/Probability/ThorpRouting/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ThorpWeightedCompatibility.json",
+    "declaration": "OAI.ThorpCompatibility.weightedCompatibility_main",
+    "file": "lean/OAI/Probability/ThorpCompatibility/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TingleySphereIsometry.json",
+    "declaration": "OAI.Tingley.tingley_sphere_isometry_full",
+    "file": "lean/OAI/Analysis/SphereIsometry/Extension.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TorsionFreeHyperbolic.json",
+    "declaration": "OAI.Release075.main",
+    "file": "lean/OAI/GroupTheory/Hyperbolic/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TorsionFreeZeroDivisors.json",
+    "declaration": "OAI.TorsionFreeZeroDivisors.main",
+    "file": "lean/OAI/Algebra/GroupRing/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TraceIdealTransportSupport.json",
+    "declaration": "OAI.TraceConeClassification.TraceConeEquiv.idealOrderIso_finIdeal",
+    "file": "lean/OAI/Analysis/TraceCone/IdealTransport.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TraceIdealTransportSupport.json",
+    "declaration": "OAI.TraceConeClassification.TraceConeEquiv.idealOrderIso_zeroIdeal",
+    "file": "lean/OAI/Analysis/TraceCone/IdealTransport.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TraceIdealTransportSupport.json",
+    "declaration": "OAI.TraceConeClassification.closed_ideal_weight_exists",
+    "file": "lean/OAI/Analysis/TraceCone/FiniteIdeal.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TranscendentalExpExp.json",
+    "declaration": "OAI.NumberTheory.Transcendence.Exponential.exp_exp_transcendental",
+    "file": "lean/OAI/NumberTheory/Transcendence/Exponential/Powers.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TriangularHilbert.json",
+    "declaration": "OAI.TriangularHilbert.main_estimate",
+    "file": "lean/OAI/Analysis/TriangularHilbert/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TruncatedVojta.json",
+    "declaration": "OAI.NumberTheory.Vojta.truncated_height_inequality",
+    "file": "lean/OAI/NumberTheory/Vojta/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TruncatedVojta.json",
+    "declaration": "OAI.NumberTheory.Vojta.height_bound_on_open",
+    "file": "lean/OAI/NumberTheory/Vojta/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TruncatedVojta.json",
+    "declaration": "OAI.NumberTheory.Vojta.strong_bombieri_lang",
+    "file": "lean/OAI/NumberTheory/Vojta/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TwoWayComplementation.json",
+    "declaration": "OAI.TwoWayComplementation.complementation_lower_bound_finite",
+    "file": "lean/OAI/Combinatorics/TwoWayAutomata/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/TwoWayDeterminization.json",
+    "declaration": "OAI.TwoWayComplementation.explicit_family_main",
+    "file": "lean/OAI/Combinatorics/TwoWayAutomata/ExplicitFamily.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/UnboundedVojta.json",
+    "declaration": "OAI.NumberTheory.Vojta.Unbounded.relative_truncated_height_inequality",
+    "file": "lean/OAI/NumberTheory/Vojta/Unbounded/RelativeTruncatedHeight.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/UniformFourier.json",
+    "declaration": "OAI.PowerSaving.transform_main",
+    "file": "lean/OAI/Computability/FourierTransform/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/UniformFourier.json",
+    "declaration": "OAI.PowerSaving.convolution_main",
+    "file": "lean/OAI/Computability/FourierTransform/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/UniformGamma.json",
+    "declaration": "OAI.ComparatorModel.CurrentMain.main",
+    "file": "lean/OAI/Analysis/TracialSplitting/Challenge.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/UniformSparsestCut.json",
+    "declaration": "OAI.UniformSparsestCut.mainGap",
+    "file": "lean/OAI/Combinatorics/SparsestCut/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/UniqueGamesTheorem.json",
+    "declaration": "OAI.UniqueGamesTheorem.theorem11",
+    "file": "lean/OAI/Computability/UniqueGames/Theorem.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/UniversalFInfinity.json",
+    "declaration": "OAI.UniversalFInfinity.universal_group_of_type_FInfinity",
+    "file": "lean/OAI/GroupTheory/UniversalGroup/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/VPVNP.json",
+    "declaration": "OAI.Computability.VPVNP.Standalone.vp_ne_vnp",
+    "file": "lean/OAI/Computability/VPVNP/ClassSeparation.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/VertexCover.json",
+    "declaration": "OAI.VertexCover.every_fixed_factor_below_two",
+    "file": "lean/OAI/Computability/VertexCover/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/VlasovMaxwell.json",
+    "declaration": "OAI.RVM.global_classical_solution",
+    "file": "lean/OAI/Analysis/VlasovMaxwell/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/WeakHessian.json",
+    "declaration": "OAI.WeakHessian.every_geodesic",
+    "file": "lean/OAI/Geometry/WeakHessian/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/WeakMTWGlobalSupport.json",
+    "declaration": "OAI.WeakMTWGlobalSupport.current_main_convexity",
+    "file": "lean/OAI/Geometry/WeakMTW/Convexity.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/YamabeFamily.json",
+    "declaration": "OAI.Yamabe.family",
+    "file": "lean/OAI/Yamabe/Family.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/YauCounterexample.json",
+    "declaration": "OAI.Yau.Target.yau_nodal_set_upper_bound_counterexample",
+    "file": "lean/OAI/Geometry/NodalSets/Main.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  },
+  {
+    "config": "lean/ComparatorChallenges/ZagierMZV.json",
+    "declaration": "OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV.zagier_conjecture",
+    "file": "lean/OAI/NumberTheory/Transcendence/MixedTate/ZagierMZV.lean",
+    "verification": "listed_by_publisher_not_independently_checked"
+  }
+]

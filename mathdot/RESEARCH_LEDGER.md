@@ -812,3 +812,14 @@ All items below are research or explicitly bounded experimental fixtures; no new
 - Bosun MathLab public contribution PR2 `1b4640f49f52e7b9bd60a2ae2c0b456f79c983b0` recoverable scene transactions, exact three files. Independent cloud Python run from exact Git blobs: 13/13 tests PASS in .087s, including subprocess exit after durable commit, retry, stale/cancel/tamper and compensating undo. Toy fixed three-cell SQLite model, no native MCP or engine integration, no general code reuse/license claim. Existing native scoped editor safeguards retained; future owned-project artifact prototype may use public transaction patterns. No private code imported.
 
 New research direction: systematic pinned coverage inventories for official OpenAI, Google/DeepMind and Anthropic mathematical corpora, with formal proof status, actual read/verification coverage and practical relevance separately tracked. Indexed does not imply read or validated.
+
+
+### 2026-12-29 — Systematic public AI mathematics corpus inventories
+
+The new research programme tracks exact source pins and per-item reading/disposition rather than equating metadata discovery with theorem verification.
+
+- [Anthropic register](research/anthropic-math-corpus-register/README.md), exact `9783e729d7f5622575bee28393b830009c3ffee4`: 555 formal-math target slots, 41 Dec 7 raw statements, 287 abc rewrite targets, 423 quantum topology pinnacle/group rows, 1,883 related result rows. These scopes overlap and are not unique new theorem counts. Metadata/selected statement reading, no full build or verification.
+- [OpenAI public collection](research/public-math-collections/openai-2026-12-25/README.md), exact `6d3968b9f1064a883153ab884391174ca10de340`: official pinned 382 families and 764 manuscripts, 17 categories, 310 declaration records, 47 priority A families, 5 selected/prior-read source papers. Over 62k Lean files indexed as a lower bound, remaining child trees explicitly unexpanded. Distinguish metadata from actual mathematical review.
+- [Google/DeepMind register](research/google-math-corpus-inventory/README.md), exact `02e3aa674030bdaf6e4098582b3b0e551c1b9f16`: 24,834 distinct indexed work directories in 43 published period repositories, 3,450 ancillary file metadata records, 165 search hits, 38 separately read/triaged entries; no corpus-wide proof or reading claim. Includes scope exclusions and unresolved verification statuses.
+
+Continue actual priority reading, record covered items in overlays, derive testable engine-specific techniques with independent controls, and distinguish new proof mechanisms from established mathematics or analogies. No private code or proof-corpus source copies in these inventories.
