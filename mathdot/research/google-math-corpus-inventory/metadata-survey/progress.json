@@ -16,146 +16,203 @@
     11,
     12,
     13,
-    14
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
   ],
-  "returned_ids": 3000,
-  "expected_ids": 3000,
-  "works": 3000,
+  "returned_ids": 5000,
+  "expected_ids": 5000,
+  "works": 5000,
   "status": {
-    "METADATA_ONLY_NOT_PROOF_READ": 2890,
-    "METADATA_SCOPE_EXCLUDED": 110
+    "METADATA_ONLY_NOT_PROOF_READ": 4814,
+    "METADATA_SCOPE_EXCLUDED": 186
   },
   "priority": {
-    "P3": 1455,
-    "P2": 1302,
-    "P1": 133,
-    "EXCLUDED": 110
+    "P3": 2345,
+    "P2": 2255,
+    "P1": 214,
+    "EXCLUDED": 186
   },
   "primary_categories": {
-    "math.GR": 44,
-    "math.CV": 38,
-    "math.RA": 64,
-    "math.PR": 122,
-    "math.LO": 44,
+    "math.GR": 73,
+    "math.CV": 68,
+    "math.RA": 105,
+    "math.PR": 185,
+    "math.LO": 66,
     "math.QA": 5,
-    "cs.DS": 67,
-    "math.CO": 477,
-    "quant-ph": 94,
-    "math.OC": 279,
-    "math.FA": 103,
-    "math.NA": 179,
-    "math.ST": 61,
-    "math.AT": 7,
-    "math.MG": 36,
-    "math.NT": 189,
-    "math.GM": 49,
-    "math.AC": 34,
-    "math.AP": 90,
-    "math.CT": 9,
-    "math-ph": 55,
-    "cs.CC": 27,
-    "math.CA": 69,
-    "cond-mat.stat-mech": 15,
-    "cond-mat.mes-hall": 1,
-    "econ.GN": 1,
-    "stat.ME": 28,
-    "cs.IT": 127,
-    "cs.LO": 56,
-    "cs.CG": 8,
-    "physics.flu-dyn": 9,
-    "eess.AS": 1,
-    "cs.LG": 119,
-    "eess.SP": 7,
-    "math.RT": 14,
-    "q-bio.NC": 3,
-    "cs.CR": 32,
-    "math.DS": 90,
-    "hep-th": 19,
-    "math.HO": 14,
-    "math.AG": 12,
-    "math.OA": 9,
-    "math.DG": 25,
-    "stat.ML": 28,
-    "math.GN": 25,
-    "cs.SI": 5,
+    "cs.DS": 131,
+    "math.CO": 718,
+    "quant-ph": 184,
+    "math.OC": 487,
+    "math.FA": 152,
+    "math.NA": 293,
+    "math.ST": 107,
+    "math.AT": 10,
+    "math.MG": 55,
+    "math.NT": 275,
+    "math.GM": 96,
+    "math.AC": 48,
+    "math.AP": 148,
+    "math.CT": 15,
+    "math-ph": 82,
+    "cs.CC": 54,
+    "math.CA": 90,
+    "cond-mat.stat-mech": 20,
+    "cond-mat.mes-hall": 2,
+    "econ.GN": 3,
+    "stat.ME": 48,
+    "cs.IT": 220,
+    "cs.LO": 106,
+    "cs.CG": 20,
+    "physics.flu-dyn": 14,
+    "eess.AS": 2,
+    "cs.LG": 237,
+    "eess.SP": 14,
+    "math.RT": 20,
+    "q-bio.NC": 6,
+    "cs.CR": 59,
+    "math.DS": 160,
+    "hep-th": 26,
+    "math.HO": 30,
+    "math.AG": 18,
+    "math.OA": 11,
+    "math.DG": 44,
+    "stat.ML": 50,
+    "math.GN": 38,
+    "cs.SI": 7,
     "cs.MA": 2,
-    "eess.SY": 25,
-    "nlin.AO": 4,
-    "cs.GT": 13,
+    "eess.SY": 53,
+    "nlin.AO": 6,
+    "cs.GT": 25,
     "physics.app-ph": 1,
-    "cs.PL": 5,
-    "cs.RO": 9,
-    "stat.CO": 4,
-    "q-bio.PE": 7,
+    "cs.PL": 14,
+    "cs.RO": 13,
+    "stat.CO": 9,
+    "q-bio.PE": 11,
     "cs.GR": 3,
-    "cs.AI": 15,
-    "math.SP": 4,
-    "q-fin.PM": 1,
-    "cs.DM": 12,
+    "cs.AI": 22,
+    "math.SP": 11,
+    "q-fin.PM": 2,
+    "cs.DM": 21,
     "cs.PF": 1,
-    "cs.FL": 19,
-    "cs.CL": 3,
-    "math.SG": 2,
-    "gr-qc": 7,
-    "nlin.SI": 5,
+    "cs.FL": 24,
+    "cs.CL": 5,
+    "math.SG": 3,
+    "gr-qc": 13,
+    "nlin.SI": 7,
     "hep-lat": 1,
-    "cs.CE": 4,
-    "math.GT": 6,
-    "nlin.PS": 2,
-    "cs.IR": 1,
-    "eess.IV": 1,
-    "nlin.CD": 1,
-    "physics.chem-ph": 1,
+    "cs.CE": 7,
+    "math.GT": 17,
+    "nlin.PS": 4,
+    "cs.IR": 3,
+    "eess.IV": 2,
+    "nlin.CD": 2,
+    "physics.chem-ph": 2,
     "physics.comp-ph": 5,
-    "q-fin.MF": 3,
-    "physics.optics": 1,
+    "q-fin.MF": 6,
+    "physics.optics": 3,
     "nucl-th": 1,
-    "cond-mat.soft": 1,
-    "cs.DB": 3,
+    "cond-mat.soft": 3,
+    "cs.DB": 10,
     "math.KT": 1,
     "cond-mat.str-el": 2,
-    "cs.DC": 6,
+    "cs.DC": 14,
     "cs.HC": 1,
-    "econ.EM": 2,
+    "econ.EM": 4,
     "q-fin.ST": 1,
-    "cond-mat.mtrl-sci": 1,
-    "q-bio.CB": 1,
-    "cs.CV": 2,
+    "cond-mat.mtrl-sci": 2,
+    "q-bio.CB": 2,
+    "cs.CV": 7,
     "cond-mat.supr-con": 1,
     "physics.ao-ph": 1,
-    "physics.class-ph": 1,
-    "physics.soc-ph": 1,
+    "physics.class-ph": 3,
+    "physics.soc-ph": 7,
     "cs.ET": 1,
     "cs.NI": 1,
-    "cs.NE": 1,
+    "cs.NE": 2,
     "astro-ph.EP": 1,
-    "cs.SC": 3,
-    "econ.TH": 3,
+    "cs.SC": 6,
+    "econ.TH": 5,
     "q-fin.RM": 1,
     "cs.MS": 1,
-    "stat.AP": 1,
+    "stat.AP": 3,
     "cs.SD": 1,
     "astro-ph.CO": 1,
-    "physics.space-ph": 1
+    "physics.space-ph": 1,
+    "physics.plasm-ph": 2,
+    "cs.CY": 1,
+    "hep-ph": 2,
+    "q-bio.MN": 2,
+    "astro-ph.SR": 1,
+    "q-bio.GN": 1,
+    "q-bio.QM": 2,
+    "physics.atom-ph": 1,
+    "physics.geo-ph": 1,
+    "physics.bio-ph": 1,
+    "physics.med-ph": 1,
+    "q-bio.BM": 1
   },
   "labels": {
-    "optimization_algorithms": 522,
-    "physical_simulation": 335,
-    "numeric_algorithms": 541,
-    "geometry_animation": 172,
-    "graphics_optics": 38,
-    "interdisciplinary": 62,
-    "agent_story_tools": 46
+    "optimization_algorithms": 916,
+    "physical_simulation": 598,
+    "numeric_algorithms": 960,
+    "geometry_animation": 261,
+    "graphics_optics": 67,
+    "interdisciplinary": 112,
+    "agent_story_tools": 90
   },
   "missing": [],
   "top": {
     "physical_simulation": [
+      {
+        "id": "2604.21448",
+        "title": "Continuum granular flow model with restitution-derived viscoelastic damping",
+        "score": 15,
+        "primary": "cond-mat.soft",
+        "work": "formal-papers-2026/arxiv/2604.21448"
+      },
       {
         "id": "2606.29387",
         "title": "Dipole Diffusion Error in Thin Geometry: Optical Thickness Laws for Grid-Free Subsurface Scattering",
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "2512.24051",
+        "title": "$L^p$ Estimates for Numerical Approximation of Convex Hamilton-Jacobi Equations",
+        "score": 14,
+        "primary": "math.AP",
+        "work": "formal-papers-2025/arxiv/2512.24051"
+      },
+      {
+        "id": "2601.19877",
+        "title": "An Energy-Preserving Domain of Dependence Stabilization for the Linear Wave Equation on Cut-Cell Meshes",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2601.19877"
+      },
+      {
+        "id": "2605.04688",
+        "title": "Hamiltonian Interface Dynamics for Reduced-Order Optimization of Incompressible Mixing",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2605.04688"
+      },
+      {
+        "id": "2605.11721",
+        "title": "A stabilized dual-SAV parametric finite element framework for constrained planar geometric flows with mesh regularization",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2605.11721"
       },
       {
         "id": "2606.29291",
@@ -249,6 +306,20 @@
         "work": "formal-papers-2026/arxiv/2610.02474"
       },
       {
+        "id": "2602.01071",
+        "title": "Vortex Stretching in the Navier-Stokes Equations and Information Dissipation in Diffusion Models: A Reformulation from a Partial Differential Equation Viewpoint",
+        "score": 11,
+        "primary": "math.AP",
+        "work": "formal-papers-2026/arxiv/2602.01071"
+      },
+      {
+        "id": "2603.06872",
+        "title": "Kernel Methods for Some Transport Equations with Application to Learning Kernels for the Approximation of Koopman Eigenfunctions: A Unified Approach via Variational Methods, Green's Functions and the Method of Characteristics",
+        "score": 11,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2603.06872"
+      },
+      {
         "id": "2605.26659",
         "title": "FINOM: Fast Sinkhorn on Non-uniform Meshes",
         "score": 11,
@@ -270,63 +341,56 @@
         "work": "formal-papers-2026/arxiv/2611.13588"
       },
       {
-        "id": "2606.14181",
-        "title": "Robin-Neumann Coupling of PINN and FEM Solvers: A Steklov-Poincaré View, with Application to Fluid-Structure Interaction with Contact",
+        "id": "2601.16911",
+        "title": "Cell-vertex WENO schemes with shock-capturing quadrature for high-order finite element discretizations of hyperbolic problems",
         "score": 10,
         "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2606.14181"
-      },
-      {
-        "id": "2606.14188",
-        "title": "Robustness without Wrinkles: Parallel Simulation and Robust MPC for Certified Deformable Manipulation",
-        "score": 10,
-        "primary": "cs.RO",
-        "work": "formal-papers-2026/arxiv/2606.14188"
-      },
-      {
-        "id": "2606.15571",
-        "title": "Liquid Random Feature Methods for Time-Dependent Partial Differential Equations",
-        "score": 10,
-        "primary": "physics.comp-ph",
-        "work": "formal-papers-2026/arxiv/2606.15571"
-      },
-      {
-        "id": "2606.29195",
-        "title": "Second-Order Area/Volume-Preserving PFEMs for Surface Diffusion via Simpson--Boole Geometric Identities",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2606.29195"
-      },
-      {
-        "id": "2606.30674",
-        "title": "Unveiling the Multiphysics Complexity: An Isogeometric Framework for Inducing Bifurcation and Tracing Post-Buckling Paths in Electroelastic Thin Shells",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2606.30674"
-      },
-      {
-        "id": "2607.03967",
-        "title": "Second-Moment Method for Transport Problems with Anisotropic Scattering",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2607.03967"
-      },
-      {
-        "id": "2607.11110",
-        "title": "Neural Discovery of Memory and Nonlocal Kernels in Integro-Differential Equations with Constrained Kolmogorov--Arnold Networks",
-        "score": 10,
-        "primary": "cs.LG",
-        "work": "formal-papers-2026/arxiv/2607.11110"
-      },
-      {
-        "id": "2608.26046",
-        "title": "A family of second order, linear, unconditionally stable methods for the Cahn-Hilliard-Navier-Stokes equations",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2608.26046"
+        "work": "formal-papers-2026/arxiv/2601.16911"
       }
     ],
     "numeric_algorithms": [
+      {
+        "id": "2604.21448",
+        "title": "Continuum granular flow model with restitution-derived viscoelastic damping",
+        "score": 15,
+        "primary": "cond-mat.soft",
+        "work": "formal-papers-2026/arxiv/2604.21448"
+      },
+      {
+        "id": "2512.24051",
+        "title": "$L^p$ Estimates for Numerical Approximation of Convex Hamilton-Jacobi Equations",
+        "score": 14,
+        "primary": "math.AP",
+        "work": "formal-papers-2025/arxiv/2512.24051"
+      },
+      {
+        "id": "2601.19877",
+        "title": "An Energy-Preserving Domain of Dependence Stabilization for the Linear Wave Equation on Cut-Cell Meshes",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2601.19877"
+      },
+      {
+        "id": "2603.08757",
+        "title": "On the intrinsic geometry of polyhedra: Convex polygon coordinates",
+        "score": 14,
+        "primary": "math.MG",
+        "work": "formal-papers-2026/arxiv/2603.08757"
+      },
+      {
+        "id": "2605.04688",
+        "title": "Hamiltonian Interface Dynamics for Reduced-Order Optimization of Incompressible Mixing",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2605.04688"
+      },
+      {
+        "id": "2605.11721",
+        "title": "A stabilized dual-SAV parametric finite element framework for constrained planar geometric flows with mesh regularization",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2605.11721"
+      },
       {
         "id": "2606.29291",
         "title": "A Data-Assimilation-Augmented Optimization Framework for Parameter Estimation in Dynamical Systems",
@@ -354,6 +418,27 @@
         "score": 14,
         "primary": "math.NA",
         "work": "formal-papers-2026/arxiv/2609.33406"
+      },
+      {
+        "id": "2602.01707",
+        "title": "Curvature Preserving Fractal Interpolation Functions: A Hybrid Geometric Approach",
+        "score": 13,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2602.01707"
+      },
+      {
+        "id": "2602.16574",
+        "title": "Optimal bounds for numerical approximations of finite horizon problems based on dynamic programming approach",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2026/arxiv/2602.16574"
+      },
+      {
+        "id": "2603.27579",
+        "title": "A Robust Low-Rank Prior Model for Structured Cartoon-Texture Image Decomposition with Heavy-Tailed Noise",
+        "score": 13,
+        "primary": "cs.CV",
+        "work": "formal-papers-2026/arxiv/2603.27579"
       },
       {
         "id": "2606.05977",
@@ -438,78 +523,43 @@
         "score": 13,
         "primary": "math.NA",
         "work": "formal-papers-2026/arxiv/2610.27017"
-      },
-      {
-        "id": "2608.15837",
-        "title": "A Structure- and Pressure-Positivity-Preserving Semi-implicit IMEX Finite Volume Scheme for Ideal MHD at All Acoustic Mach and Alfvén Mach Numbers with Generic Equation of State",
-        "score": 12,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2608.15837"
-      },
-      {
-        "id": "2609.34613",
-        "title": "Probabilistic Geodesic Flow Matching on Location-Scale Families",
-        "score": 12,
-        "primary": "stat.ML",
-        "work": "formal-papers-2026/arxiv/2609.34613"
-      },
-      {
-        "id": "2605.26659",
-        "title": "FINOM: Fast Sinkhorn on Non-uniform Meshes",
-        "score": 11,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2605.26659"
-      },
-      {
-        "id": "2605.28385",
-        "title": "Operator-Norm Transfer and Cohomological Rigidity for Quaternionic Quasi-Lie Structures with Application to Sliding Mode $β$-Exponential Stability",
-        "score": 11,
-        "primary": "math.OC",
-        "work": "formal-papers-2026/arxiv/2605.28385"
-      },
-      {
-        "id": "2608.00020",
-        "title": "Quaternionic Kittaneh Numerical Radius Inequalities",
-        "score": 11,
-        "primary": "math.FA",
-        "work": "formal-papers-2026/arxiv/2608.00020"
-      },
-      {
-        "id": "2611.13588",
-        "title": "Two nodally bound-preserving and mass-conservative discontinuous Galerkin methods for reaction-diffusion problems",
-        "score": 11,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2611.13588"
-      },
-      {
-        "id": "2606.14188",
-        "title": "Robustness without Wrinkles: Parallel Simulation and Robust MPC for Certified Deformable Manipulation",
-        "score": 10,
-        "primary": "cs.RO",
-        "work": "formal-papers-2026/arxiv/2606.14188"
-      },
-      {
-        "id": "2606.15571",
-        "title": "Liquid Random Feature Methods for Time-Dependent Partial Differential Equations",
-        "score": 10,
-        "primary": "physics.comp-ph",
-        "work": "formal-papers-2026/arxiv/2606.15571"
-      },
-      {
-        "id": "2606.29195",
-        "title": "Second-Order Area/Volume-Preserving PFEMs for Surface Diffusion via Simpson--Boole Geometric Identities",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2606.29195"
       }
     ],
     "geometry_animation": [
+      {
+        "id": "2604.21448",
+        "title": "Continuum granular flow model with restitution-derived viscoelastic damping",
+        "score": 15,
+        "primary": "cond-mat.soft",
+        "work": "formal-papers-2026/arxiv/2604.21448"
+      },
       {
         "id": "2606.29387",
         "title": "Dipole Diffusion Error in Thin Geometry: Optical Thickness Laws for Grid-Free Subsurface Scattering",
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "2601.19877",
+        "title": "An Energy-Preserving Domain of Dependence Stabilization for the Linear Wave Equation on Cut-Cell Meshes",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2601.19877"
+      },
+      {
+        "id": "2603.08757",
+        "title": "On the intrinsic geometry of polyhedra: Convex polygon coordinates",
+        "score": 14,
+        "primary": "math.MG",
+        "work": "formal-papers-2026/arxiv/2603.08757"
+      },
+      {
+        "id": "2605.11721",
+        "title": "A stabilized dual-SAV parametric finite element framework for constrained planar geometric flows with mesh regularization",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2605.11721"
       },
       {
         "id": "2606.18486",
@@ -545,6 +595,20 @@
         "score": 14,
         "primary": "math.NA",
         "work": "formal-papers-2026/arxiv/2609.33406"
+      },
+      {
+        "id": "2602.01707",
+        "title": "Curvature Preserving Fractal Interpolation Functions: A Hybrid Geometric Approach",
+        "score": 13,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2602.01707"
+      },
+      {
+        "id": "2602.16574",
+        "title": "Optimal bounds for numerical approximations of finite horizon problems based on dynamic programming approach",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2026/arxiv/2602.16574"
       },
       {
         "id": "2606.12833",
@@ -589,6 +653,20 @@
         "work": "formal-papers-2026/arxiv/2610.02474"
       },
       {
+        "id": "2603.00910",
+        "title": "Curvature-Weighted Capacity Allocation: A Minimum Description Length Framework for Layer-Adaptive Large Language Model Optimization",
+        "score": 11,
+        "primary": "cs.IT",
+        "work": "formal-papers-2026/arxiv/2603.00910"
+      },
+      {
+        "id": "2603.06872",
+        "title": "Kernel Methods for Some Transport Equations with Application to Learning Kernels for the Approximation of Koopman Eigenfunctions: A Unified Approach via Variational Methods, Green's Functions and the Method of Characteristics",
+        "score": 11,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2603.06872"
+      },
+      {
         "id": "2605.26659",
         "title": "FINOM: Fast Sinkhorn on Non-uniform Meshes",
         "score": 11,
@@ -622,62 +700,6 @@
         "score": 11,
         "primary": "math.NA",
         "work": "formal-papers-2026/arxiv/2611.13588"
-      },
-      {
-        "id": "2606.14181",
-        "title": "Robin-Neumann Coupling of PINN and FEM Solvers: A Steklov-Poincaré View, with Application to Fluid-Structure Interaction with Contact",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2606.14181"
-      },
-      {
-        "id": "2606.15571",
-        "title": "Liquid Random Feature Methods for Time-Dependent Partial Differential Equations",
-        "score": 10,
-        "primary": "physics.comp-ph",
-        "work": "formal-papers-2026/arxiv/2606.15571"
-      },
-      {
-        "id": "2606.29195",
-        "title": "Second-Order Area/Volume-Preserving PFEMs for Surface Diffusion via Simpson--Boole Geometric Identities",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2606.29195"
-      },
-      {
-        "id": "2606.30674",
-        "title": "Unveiling the Multiphysics Complexity: An Isogeometric Framework for Inducing Bifurcation and Tracing Post-Buckling Paths in Electroelastic Thin Shells",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2606.30674"
-      },
-      {
-        "id": "2608.00293",
-        "title": "A Phase-Field Method for Curvature Flow of Networks with Triple Junction Drag",
-        "score": 10,
-        "primary": "math.AP",
-        "work": "formal-papers-2026/arxiv/2608.00293"
-      },
-      {
-        "id": "2608.26046",
-        "title": "A family of second order, linear, unconditionally stable methods for the Cahn-Hilliard-Navier-Stokes equations",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2608.26046"
-      },
-      {
-        "id": "2609.10628",
-        "title": "Convexity of a ratio function involving polygamma functions and monotonicity of the sectional curvature of the Fisher--Rao manifold",
-        "score": 10,
-        "primary": "math.GM",
-        "work": "formal-papers-2026/arxiv/2609.10628"
-      },
-      {
-        "id": "2611.11442",
-        "title": "A Geometry-Robust Nečas-Type Inequality for Stokes Preconditioning",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2611.11442"
       }
     ],
     "optimization_algorithms": [
@@ -687,6 +709,27 @@
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "2512.24051",
+        "title": "$L^p$ Estimates for Numerical Approximation of Convex Hamilton-Jacobi Equations",
+        "score": 14,
+        "primary": "math.AP",
+        "work": "formal-papers-2025/arxiv/2512.24051"
+      },
+      {
+        "id": "2603.08757",
+        "title": "On the intrinsic geometry of polyhedra: Convex polygon coordinates",
+        "score": 14,
+        "primary": "math.MG",
+        "work": "formal-papers-2026/arxiv/2603.08757"
+      },
+      {
+        "id": "2605.04688",
+        "title": "Hamiltonian Interface Dynamics for Reduced-Order Optimization of Incompressible Mixing",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2605.04688"
       },
       {
         "id": "2606.18486",
@@ -708,6 +751,13 @@
         "score": 14,
         "primary": "math.OC",
         "work": "formal-papers-2026/arxiv/2607.06723"
+      },
+      {
+        "id": "2602.16574",
+        "title": "Optimal bounds for numerical approximations of finite horizon problems based on dynamic programming approach",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2026/arxiv/2602.16574"
       },
       {
         "id": "2607.17313",
@@ -766,6 +816,20 @@
         "work": "formal-papers-2026/arxiv/2609.34613"
       },
       {
+        "id": "2603.00910",
+        "title": "Curvature-Weighted Capacity Allocation: A Minimum Description Length Framework for Layer-Adaptive Large Language Model Optimization",
+        "score": 11,
+        "primary": "cs.IT",
+        "work": "formal-papers-2026/arxiv/2603.00910"
+      },
+      {
+        "id": "2603.06872",
+        "title": "Kernel Methods for Some Transport Equations with Application to Learning Kernels for the Approximation of Koopman Eigenfunctions: A Unified Approach via Variational Methods, Green's Functions and the Method of Characteristics",
+        "score": 11,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2603.06872"
+      },
+      {
         "id": "2605.26659",
         "title": "FINOM: Fast Sinkhorn on Non-uniform Meshes",
         "score": 11,
@@ -794,67 +858,25 @@
         "work": "formal-papers-2026/arxiv/2611.13588"
       },
       {
-        "id": "2606.14181",
-        "title": "Robin-Neumann Coupling of PINN and FEM Solvers: A Steklov-Poincaré View, with Application to Fluid-Structure Interaction with Contact",
+        "id": "2602.03526",
+        "title": "Q-Learning for 3D Coverage in VCSEL-based Optical Wireless Systems",
+        "score": 10,
+        "primary": "math.OC",
+        "work": "formal-papers-2026/arxiv/2602.03526"
+      },
+      {
+        "id": "2603.14105",
+        "title": "Vacuum Wannier Functions for First-Principles Scattering and Photoemission",
+        "score": 10,
+        "primary": "cond-mat.mtrl-sci",
+        "work": "formal-papers-2026/arxiv/2603.14105"
+      },
+      {
+        "id": "2603.15112",
+        "title": "Generalized Tadmor Conditions and Structure-Preserving Numerical Fluxes for the Compressible Flow of Real Gases",
         "score": 10,
         "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2606.14181"
-      },
-      {
-        "id": "2607.01203",
-        "title": "GPU-Parallel Linearization Error Bounds for Real-Time Robust Optimal Control of Nonlinear and Neural Network Dynamics",
-        "score": 10,
-        "primary": "eess.SY",
-        "work": "formal-papers-2026/arxiv/2607.01203"
-      },
-      {
-        "id": "2607.11110",
-        "title": "Neural Discovery of Memory and Nonlocal Kernels in Integro-Differential Equations with Constrained Kolmogorov--Arnold Networks",
-        "score": 10,
-        "primary": "cs.LG",
-        "work": "formal-papers-2026/arxiv/2607.11110"
-      },
-      {
-        "id": "2608.00293",
-        "title": "A Phase-Field Method for Curvature Flow of Networks with Triple Junction Drag",
-        "score": 10,
-        "primary": "math.AP",
-        "work": "formal-papers-2026/arxiv/2608.00293"
-      },
-      {
-        "id": "2609.10628",
-        "title": "Convexity of a ratio function involving polygamma functions and monotonicity of the sectional curvature of the Fisher--Rao manifold",
-        "score": 10,
-        "primary": "math.GM",
-        "work": "formal-papers-2026/arxiv/2609.10628"
-      },
-      {
-        "id": "2609.24332",
-        "title": "Autoencoders vs. Numerical Analysis--Informed Manifold Learning for Navier--Stokes Flows",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2609.24332"
-      },
-      {
-        "id": "2609.32887",
-        "title": "Neural Network-Assisted Refinement of Traditional Schemes for One-Dimensional Scalar Conservation Laws",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2609.32887"
-      },
-      {
-        "id": "2610.23428",
-        "title": "Accelerated Born series for high-frequency strong scattering by weakly non-radial media",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2610.23428"
-      },
-      {
-        "id": "2610.28627",
-        "title": "Matrix Multiplication from Polynomial Packings: A Constructive and Elementary Proof of $ω\\le9/4$",
-        "score": 10,
-        "primary": "cs.CC",
-        "work": "formal-papers-2026/arxiv/2610.28627"
+        "work": "formal-papers-2026/arxiv/2603.15112"
       }
     ],
     "agent_story_tools": [
@@ -864,6 +886,20 @@
         "score": 13,
         "primary": "cs.LG",
         "work": "formal-papers-2026/arxiv/2610.38197"
+      },
+      {
+        "id": "2605.00007",
+        "title": "Mean-Field Path-Integral Diffusion: From Samples to Interacting Agents",
+        "score": 10,
+        "primary": "math.OC",
+        "work": "formal-papers-2026/arxiv/2605.00007"
+      },
+      {
+        "id": "2605.19992",
+        "title": "Robust synchronization for multi-agent systems governed by PDEs with observable and unobservable disturbances",
+        "score": 10,
+        "primary": "eess.SY",
+        "work": "formal-papers-2026/arxiv/2605.19992"
       },
       {
         "id": "2606.14188",
@@ -878,6 +914,27 @@
         "score": 10,
         "primary": "eess.SY",
         "work": "formal-papers-2026/arxiv/2607.01203"
+      },
+      {
+        "id": "2601.11107",
+        "title": "Modular and Mobile Capacity Planning for Hyperconnected Supply Chain Networks",
+        "score": 9,
+        "primary": "math.OC",
+        "work": "formal-papers-2026/arxiv/2601.11107"
+      },
+      {
+        "id": "2601.17750",
+        "title": "Multi-Criteria Inverse Robustness in Radiotherapy Planning Using Semidefinite Programming",
+        "score": 9,
+        "primary": "math.OC",
+        "work": "formal-papers-2026/arxiv/2601.17750"
+      },
+      {
+        "id": "2602.15269",
+        "title": "Operating room planning with pooling downstream beds among specialties: A stochastic programming approach",
+        "score": 9,
+        "primary": "math.OC",
+        "work": "formal-papers-2026/arxiv/2602.15269"
       },
       {
         "id": "2606.22671",
@@ -915,6 +972,13 @@
         "work": "formal-papers-2026/arxiv/2608.30874"
       },
       {
+        "id": "2604.19641",
+        "title": "Regulation Zero 2: A Flow-Centric Sequential Regulation Planning Framework to Counter Regulation Cascading in Pre-tactical Air Traffic Flow Management",
+        "score": 8,
+        "primary": "math.OC",
+        "work": "formal-papers-2026/arxiv/2604.19641"
+      },
+      {
         "id": "2606.24386",
         "title": "Line Planning at Scale: Models, Methods, and Insights",
         "score": 8,
@@ -945,6 +1009,13 @@
         "work": "formal-papers-2026/arxiv/2606.18486"
       },
       {
+        "id": "2603.27579",
+        "title": "A Robust Low-Rank Prior Model for Structured Cartoon-Texture Image Decomposition with Heavy-Tailed Noise",
+        "score": 13,
+        "primary": "cs.CV",
+        "work": "formal-papers-2026/arxiv/2603.27579"
+      },
+      {
         "id": "2606.05977",
         "title": "Direct reconstruction for acoustic inverse Born scattering",
         "score": 13,
@@ -966,6 +1037,27 @@
         "work": "formal-papers-2026/arxiv/2609.17431"
       },
       {
+        "id": "2602.03526",
+        "title": "Q-Learning for 3D Coverage in VCSEL-based Optical Wireless Systems",
+        "score": 10,
+        "primary": "math.OC",
+        "work": "formal-papers-2026/arxiv/2602.03526"
+      },
+      {
+        "id": "2603.14105",
+        "title": "Vacuum Wannier Functions for First-Principles Scattering and Photoemission",
+        "score": 10,
+        "primary": "cond-mat.mtrl-sci",
+        "work": "formal-papers-2026/arxiv/2603.14105"
+      },
+      {
+        "id": "2604.26548",
+        "title": "Projections for handling uncertainties and enabling domain truncation in diffuse optical tomography",
+        "score": 10,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2604.26548"
+      },
+      {
         "id": "2607.03967",
         "title": "Second-Moment Method for Transport Problems with Anisotropic Scattering",
         "score": 10,
@@ -980,6 +1072,34 @@
         "work": "formal-papers-2026/arxiv/2610.23428"
       },
       {
+        "id": "2602.17344",
+        "title": "Invertibility of the Fourier Diffraction Relation in Raster Scan Diffraction Tomography",
+        "score": 9,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2602.17344"
+      },
+      {
+        "id": "2512.24812",
+        "title": "Four collapsing one-dimensional particles: a dynamical system approach of the spherical billiard reduction",
+        "score": 8,
+        "primary": "math.DS",
+        "work": "formal-papers-2025/arxiv/2512.24812"
+      },
+      {
+        "id": "2602.18950",
+        "title": "Efficient computation of the singular value decomposition with linear photonic circuits",
+        "score": 8,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2602.18950"
+      },
+      {
+        "id": "2605.23210",
+        "title": "Fundamental Bounds and Efficient Estimation for Dead-Time-Constrained Event Detection, with Application to Single-Photon Lidar",
+        "score": 8,
+        "primary": "eess.SP",
+        "work": "formal-papers-2026/arxiv/2605.23210"
+      },
+      {
         "id": "2607.27181",
         "title": "Reconfigurable Optical Platform for One-way Quantum Communication Complexity",
         "score": 8,
@@ -988,6 +1108,13 @@
       }
     ],
     "interdisciplinary": [
+      {
+        "id": "2604.21448",
+        "title": "Continuum granular flow model with restitution-derived viscoelastic damping",
+        "score": 15,
+        "primary": "cond-mat.soft",
+        "work": "formal-papers-2026/arxiv/2604.21448"
+      },
       {
         "id": "2607.06723",
         "title": "Optimization Geometrodynamics: Variational Reduction and Interaction Curvature",
@@ -1017,11 +1144,25 @@
         "work": "formal-papers-2026/arxiv/2610.02474"
       },
       {
+        "id": "2603.26149",
+        "title": "Graph-Based Meshfree Multi-scale Coarse Space Approximation for Two-Level Schwarz Methods",
+        "score": 10,
+        "primary": "math.NA",
+        "work": "formal-papers-2026/arxiv/2603.26149"
+      },
+      {
         "id": "2609.07388",
         "title": "Frequency Domain Biot--Allard Equations for Isotropic and Anisotropic Poroelastic Media: Two-field formulations and iterative splitting",
         "score": 10,
         "primary": "math.NA",
         "work": "formal-papers-2026/arxiv/2609.07388"
+      },
+      {
+        "id": "2512.18358",
+        "title": "Ground states and phase transitions for an aggregation model with fast diffusion on sphere",
+        "score": 8,
+        "primary": "math.AP",
+        "work": "formal-papers-2025/arxiv/2512.18358"
       },
       {
         "id": "2606.15228",
@@ -1056,7 +1197,7 @@
     "batch_size": 200,
     "batch_count": 124
   },
-  "checkpoint": "010-014",
-  "completed_batch_count": 15,
-  "updated": "2026-12-29T02:55:25.516Z"
+  "completed_batch_count": 25,
+  "checkpoint": "015-024",
+  "updated": "2026-12-29T02:58:22.435Z"
 }
