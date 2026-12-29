@@ -1,0 +1,18 @@
+test_01_prepare_is_not_playable (test_transactions.TransactionTests.test_01_prepare_is_not_playable) ... ok
+test_02_replay_receipt_even_after_stale_base (test_transactions.TransactionTests.test_02_replay_receipt_even_after_stale_base) ... ok
+test_03_operation_key_conflict (test_transactions.TransactionTests.test_03_operation_key_conflict) ... ok
+test_04_two_staged_writers (test_transactions.TransactionTests.test_04_two_staged_writers) ... ok
+test_05_import_generation_changes (test_transactions.TransactionTests.test_05_import_generation_changes) ... ok
+test_06_tamper_stage_and_recomputed_hash (test_transactions.TransactionTests.test_06_tamper_stage_and_recomputed_hash) ... ok
+test_07_cancel_unpublished (test_transactions.TransactionTests.test_07_cancel_unpublished) ... ok
+test_08_late_cancel_returns_committed_receipt (test_transactions.TransactionTests.test_08_late_cancel_returns_committed_receipt) ... ok
+test_09_process_exit_after_commit_lost_reply (test_transactions.TransactionTests.test_09_process_exit_after_commit_lost_reply) ... ok
+test_10_failure_before_commit_rolls_back_both (test_transactions.TransactionTests.test_10_failure_before_commit_rolls_back_both) ... ok
+test_11_compensating_undo_preserves_disjoint_edit (test_transactions.TransactionTests.test_11_compensating_undo_preserves_disjoint_edit) ... ok
+test_12_undo_refuses_overlap_even_if_value_returns (test_transactions.TransactionTests.test_12_undo_refuses_overlap_even_if_value_returns) ... ok
+test_13_wrong_project_bad_request_and_unknown_stage (test_transactions.TransactionTests.test_13_wrong_project_bad_request_and_unknown_stage) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.087s
+
+OK
