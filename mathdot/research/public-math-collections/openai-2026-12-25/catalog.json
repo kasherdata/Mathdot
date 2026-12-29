@@ -48,12 +48,12 @@
     },
     "paper_stage": {
       "selected_statement_read": 102,
-      "metadata_only": 333,
+      "metadata_only": 293,
       "selected_comparator_statement_read": 196,
       "independent_lane_selected_statement_read": 58,
       "independent_related_model_tested": 19,
+      "selected_primary_companion_statement_read": 78,
       "independent_math_model_tested": 9,
-      "selected_primary_companion_statement_read": 38,
       "selected_sections_read": 8,
       "prior_selected_sections_read": 1
     }
@@ -1746,7 +1746,16 @@
           "title": "Koebe's Circle-Domain Conjecture",
           "path": "preprints/Koebes-Circle-Domain-Conjecture-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Koebes-Circle-Domain-Conjecture-September-23-2026/build/sections/00-introduction.tex",
+            "blob": "e1340931fa37f8fb1499d4037229755bf2c48fcc",
+            "lines": [
+              2,
+              12
+            ],
+            "disposition": "Conformal equivalence arbitrary connected open sphere domain to circle domain incl uncountably many complement components. No finite chart approximation solver; exact selected TeX same named PDF peer read earlier, individual catalog path now actual."
+          }
         }
       ],
       "transfer_disposition": "Independent actual circle-domain uniformization statement read; separate authored conformal bilinear footprint guard, commit542524f..., HOLD general."
@@ -1770,7 +1779,16 @@
           "title": "A strict inverse-first-power bound for univalent functions",
           "path": "preprints/A-strict-inverse-first-power-bound-for-univalent-functions-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/A-strict-inverse-first-power-bound-for-univalent-functions-September-24-2026/build/sections/00-introduction.tex",
+            "blob": "15cbd452de44374c2455d48200883208b9c5c208",
+            "lines": [
+              37,
+              52
+            ],
+            "disposition": "Normalized univalent inverse-derivative first-power integral means uniformly <(1-r)^(-1/4+eps), r>=.5, nonnumeric gap; distinct inverse-square companion. Not local footprint filter."
+          }
         }
       ],
       "transfer_disposition": "Independent actual integral-means/derivative integrability statement read; same authored conformal footprint guard, no theorem implementation. HOLD general."
@@ -1812,7 +1830,16 @@
           "title": "Every four-dimensional Kakeya set has full Hausdorff dimension",
           "path": "preprints/Every-four-dimensional-Kakeya-set-has-full-Hausdorff-dimension-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Every-four-dimensional-Kakeya-set-has-full-Hausdorff-dimension-September-24-2026/build/sections/01-introduction.tex",
+            "blob": "47261a37c5661198bf8114c47dc8fce6324c7a6c",
+            "lines": [
+              1,
+              15
+            ],
+            "disposition": "Any 4D set containing unit segment every direction Hausdorff dim4, no measurability. Not finite directional sampling or raster guarantees."
+          }
         }
       ],
       "transfer_disposition": " Actual Kakeya maximal 3D Thm1.1 L³ tube maximal δ^-ε, not BVH/ray cost. PDF fa215607c58ade54fc6d60dec81530b33f15ab0c d64d27fd."
@@ -1986,7 +2013,16 @@
           "title": "Endpoint pointwise convergence for the Schrodinger equation in higher dimensions",
           "path": "preprints/Endpoint-pointwise-convergence-for-the-Schrodinger-equation-in-higher-dimensions-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Endpoint-pointwise-convergence-for-the-Schrodinger-equation-in-higher-dimensions-September-24-2026/build/sections/introduction.tex",
+            "blob": "efb0b0568c54d91eb40a41459313c59a96ab6bb8",
+            "lines": [
+              27,
+              49
+            ],
+            "disposition": "Schrödinger Gaussian regularization endpoint convergence uniform in 0<t<1 a.e. x for fixed n>=3 Sobolev data; no finite resolution/rate. Distinct planar endpoint companion."
+          }
         }
       ],
       "transfer_disposition": "Independent planar Schrödinger endpoint source abstract/theorem review; no direct game solver, related authored phase shutter model active. Shared independent authored quadratic-phase shutter witness 0b0a766...,4200 means no observed bound violations,2880 frame motion; not theorem implementation or proof check."
@@ -2028,7 +2064,16 @@
           "title": "An L³ bound for the dyadic triangular Hilbert form",
           "path": "preprints/An-L3-bound-for-the-dyadic-triangular-Hilbert-form-October-5-2026/dyadic-triangular-hilbert.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/An-L3-bound-for-the-dyadic-triangular-Hilbert-form-October-5-2026/build/sections/01-introduction.tex",
+            "blob": "586cfdc4c596a65d25a36fdd8ccd531511233dbb",
+            "lines": [
+              32,
+              47
+            ],
+            "disposition": "Dyadic triangular Hilbert absolute form sum ≤40 product three L3 norms, finite scale sets and bounded compact functions; not arbitrary continuous filter or finite kernel accuracy."
+          }
         },
         {
           "title": "The maximal triangular Hilbert transform at the symmetric point",
@@ -2136,13 +2181,31 @@
           "title": "The Mahler Conjecture for General Convex Bodies",
           "path": "preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/The-Mahler-Conjecture-for-General-Convex-Bodies-September-22-2026/build/sections/00-introduction.tex",
+            "blob": "1d4b1e83a4c3fba5e5fdaf53cfbc1d90343bae52",
+            "lines": [
+              19,
+              32
+            ],
+            "disposition": "General convex K arbitrary n, Mahler product lower simplex equality; stronger symmetric constant belongs separate companion. No finite oriented bound selection."
+          }
         },
         {
           "title": "Symplectic Balls in Symmetric Polar Products",
           "path": "preprints/Symplectic-Balls-in-Symmetric-Polar-Products-September-22-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Symplectic-Balls-in-Symmetric-Polar-Products-September-22-2026/build/sections/introduction.tex",
+            "blob": "42a174c723dfb8322baaa7c123252a86d9529d0d",
+            "lines": [
+              15,
+              30
+            ],
+            "disposition": "Every origin-symmetric convex K n>=2 polar product capacity4, smooth symplectic ball embedding all c<4. Implies volume lower bound, no collision hull algorithm."
+          }
         }
       ],
       "transfer_disposition": " Actual symmetric Mahler Thm1.1 PDF d124c4468dfada3cb69ccd32d576b808c2a08cb6, polar geometry conceptual; joint temporal projection tree threshold 10800 frames, conditional wins; 4045fac2. Additional peer official scope/selected comparator screen 8adeeec1, direct engine transfer deferred."
@@ -2313,7 +2376,16 @@
           "title": "Translative covering densities of order n log n",
           "path": "preprints/Translative-covering-densities-of-order-n-log-n-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Translative-covering-densities-of-order-n-log-n-September-23-2026/build/sections/01-introduction.tex",
+            "blob": "37fc46cd9df8c5b460909383cafc23a6f1aac9ae",
+            "lines": [
+              42,
+              56
+            ],
+            "disposition": "Centrally symmetric convex bodies high-dimensional translative covering density >c n log n; not ordinary 3D tile bound or finite culling."
+          }
         }
       ],
       "transfer_disposition": "Scope and selected SingleLatticeCovering comparator R^n exact O(n log n) lattice covering existence, not finite broadphase grid; 3d1c897f HOLD. Actual manuscript not read. Actual full-rank convex-body lattice covering density O(n log n) Thm1.1, no finite optimized 2D patterns. PDF adf75041edf0b59322ccfeaa75a9bd6ef6862349 d64d27fd."
@@ -2379,7 +2451,16 @@
           "title": "An Exact Semidefinite Lift of a Nonspectrahedral Hyperbolicity Cone",
           "path": "preprints/An-Exact-Semidefinite-Lift-of-a-Nonspectrahedral-Hyperbolicity-Cone-October-5-2026/Exact-Semidefinite-Lift-of-a-Nonspectrahedral-Hyperbolicity-Cone.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/An-Exact-Semidefinite-Lift-of-a-Nonspectrahedral-Hyperbolicity-Cone-October-5-2026/build/sections/introduction.tex",
+            "blob": "ceaf48aa51c5d1e1bec782db341352eedd785a0f",
+            "lines": [
+              61,
+              79
+            ],
+            "disposition": "Specific 23D cone exact closed PSD lift with 307 auxiliaries 100×100 matrices, includes singular X. Not a general efficient cone solver; explicit lifting distinct from no-lift claim."
+          }
         }
       ],
       "transfer_disposition": "Explicit degree-20 23-variable hyperbolic cone lacks a direct PSD pencil; companion lifts differ from spectrahedral representation. No finite collision/optimization shortcut; scope and comparator only. Additional peer official scope/selected comparator screen 8adeeec1, direct engine transfer deferred."
@@ -2457,13 +2538,31 @@
           "title": "Finite-Circle Obstructions, Binary Codes, and Histogram Embeddings for Edit Distance",
           "path": "preprints/Finite-Circle-Obstructions-Binary-Codes-and-Histogram-Embeddings-for-Edit-Distance-September-27-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Finite-Circle-Obstructions-Binary-Codes-and-Histogram-Embeddings-for-Edit-Distance-September-27-2026/build/sections/introduction.tex",
+            "blob": "6a3216f5cc213a3e1827b900048ea3e32829c15a",
+            "lines": [
+              21,
+              41
+            ],
+            "disposition": "Edit distance L1 worst distortion exp Θ(sqrt(log d log log d)), two lower constructions and deterministic finite histogram map upper, cap length d, finite alphabet≥2. Not nearest distance exactness."
+          }
         },
         {
           "title": "Tree Constructions for the l1 Distortion of Binary Edit Distance",
           "path": "preprints/Tree-Constructions-for-the-l1-Distortion-of-Binary-Edit-Distance-September-27-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Tree-Constructions-for-the-l1-Distortion-of-Binary-Edit-Distance-September-27-2026/build/sections/introduction.tex",
+            "blob": "c742d6d1c1fb845d28b3cd296f1442ae6c91c9ac",
+            "lines": [
+              29,
+              45
+            ],
+            "disposition": "Binary equal-length finite witnesses lower distortion exp(c sqrt(log d log log d)) all sufficiently large cap; tree constructions, distinct lower-only companion."
+          }
         }
       ],
       "transfer_disposition": "Asymptotic finite alphabet unit edit distance ℓ1 distortion exponent, not exact asset graph distance or practical near-small length constants. Companion finite histogram construction scope only."
@@ -2487,19 +2586,46 @@
           "title": "Finite cylinder approximation of ruled sets",
           "path": "preprints/Finite-cylinder-approximation-of-ruled-sets-September-27-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Finite-cylinder-approximation-of-ruled-sets-September-27-2026/build/sections/introduction.tex",
+            "blob": "d7545325807f4063bef02593a83fcc5fecb2c63f",
+            "lines": [
+              67,
+              93
+            ],
+            "disposition": "C1 slope field on compact D, trace0 and det in (-L^-2,0], finite oriented square tiles cover swept set cost ≤ integral+eps. Explicit strong assumptions and no arbitrary motion bound."
+          }
         },
         {
           "title": "Slope-field perturbations of the two-cylinder covering",
           "path": "preprints/Slope-field-perturbations-of-the-two-cylinder-covering-September-27-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Slope-field-perturbations-of-the-two-cylinder-covering-September-27-2026/build/sections/introduction.tex",
+            "blob": "151f23226892eaea865f0f4225d8a75aec1f1abe",
+            "lines": [
+              44,
+              61
+            ],
+            "disposition": "Regular tetrahedron finite compact parallelogram cylinder bases sum area below half minimum projection; direction-normalized cost also below half and affine extension. Existing finite broadphase negative, no general collision proof."
+          }
         },
         {
           "title": "Finite triangular approximation of radial sweeps",
           "path": "preprints/Finite-triangular-approximation-of-radial-sweeps-September-27-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Finite-triangular-approximation-of-radial-sweeps-September-27-2026/build/introduction.tex",
+            "blob": "6431cb8c13433c65a5e21a2b6cc732e6cbc2294b",
+            "lines": [
+              35,
+              95
+            ],
+            "disposition": "Compact radial sweep varying directions with w' aligned along ray; finite triangular covers from frozen tags, total projected base area converges uniformly, transverse residual second order. No guaranteed advantage over finite AABB/BVH, previous independent ruled sweep negative."
+          }
         }
       ],
       "transfer_disposition": "Actual Thm1.1 tetrahedron angular cylindrical cover PDF 4946dc42304978d94d778b4d620947a05997f2e1; differing axes not fixed view occlusion, HOLD (437f16f5). Independent related ruled moving-segment cylinder broadphase negative c4681138; scope and two comparators."
@@ -2541,25 +2667,61 @@
           "title": "A Direct Proof of Optimal Max-Cut Hardness",
           "path": "preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/build/sections/introduction.tex",
+            "blob": "912186f714f2465079c48e9d1555bd904afa97d2",
+            "lines": [
+              32,
+              42
+            ],
+            "disposition": "NP-hard approximation Max-Cut above GW threshold simple unweighted graphs; exact combinatorial limit not game solver."
+          }
         },
         {
           "title": "The Factor-Two Hardness Threshold for Vertex Cover",
           "path": "preprints/The-Factor-Two-Hardness-Threshold-for-Vertex-Cover-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/The-Factor-Two-Hardness-Threshold-for-Vertex-Cover-September-23-2026/build/sections/introduction.tex",
+            "blob": "8bbe13595c5ce217086b897cbee3d17254f23faa",
+            "lines": [
+              8,
+              31
+            ],
+            "disposition": "Fixed m>=4 explicit unweighted vertex-cover gap tau<(.5+1/m)V vs tau>(1−1/m)V, reductions; no asset graph algorithm."
+          }
         },
         {
           "title": "Constant-factor hardness of Min-UnCut",
           "path": "preprints/Constant-factor-hardness-of-Min-UnCut-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Constant-factor-hardness-of-Min-UnCut-September-23-2026/build/sections/introduction.tex",
+            "blob": "5c6cbd2c0db17ac21ae231e3868e9f2632c0539e",
+            "lines": [
+              43,
+              66
+            ],
+            "disposition": "Simple finite unweighted Min-UnCut fixed K≥2 gap optimum≤k vs >Kk, no practical partition solver."
+          }
         },
         {
           "title": "Constant-factor hardness of directed feedback vertex set",
           "path": "preprints/Constant-factor-hardness-of-directed-feedback-vertex-set-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Constant-factor-hardness-of-directed-feedback-vertex-set-September-23-2026/build/sections/introduction.tex",
+            "blob": "a65d64342c0ebfbbffa14a145cd4266d228e9752",
+            "lines": [
+              43,
+              62
+            ],
+            "disposition": "Fixed A>=1 unweighted directed feedback vertex set approximation hardness, guarantee conditional P=NP; no practical cycle detector."
+          }
         }
       ],
       "transfer_disposition": "Fixed error ε,δ∈(0,1/2) translation unique games reduction from binary 3SAT; hardness theorem, not game AI solver. Max-Cut/cover/uncut companions not individually read."
@@ -2601,7 +2763,16 @@
           "title": "Mean-payoff parity games in quasipolynomial time",
           "path": "preprints/Mean-payoff-parity-games-in-quasipolynomial-time-October-5-2026/mean-payoff-parity.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Mean-payoff-parity-games-in-quasipolynomial-time-October-5-2026/build/sections/01-introduction.tex",
+            "blob": "5caefe70b7ab839d5d20ba32aa5084f8999b44c8",
+            "lines": [
+              26,
+              42
+            ],
+            "disposition": "Finite turn-based mean-payoff parity game exact winning set, deterministic quasipoly bit operations 2^O(log²L), arbitrary rewards/priorities. Distinct objective strengthening; static game solving potentially editor QA but no validated improvement over existing exact branch verifier."
+          }
         },
         {
           "title": "Deterministic quasipolynomial-time mean-payoff games",
@@ -2910,7 +3081,16 @@
           "title": "Uniform Matrix Hitting Points in Every Positive Characteristic",
           "path": "preprints/Uniform-Matrix-Hitting-Points-in-Every-Positive-Characteristic-October-4-2026/uniform-matrix-hitting-points-positive-characteristic.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Uniform-Matrix-Hitting-Points-in-Every-Positive-Characteristic-October-4-2026/build/sections/introduction.tex",
+            "blob": "4a798efdc42349bfbe378eede3862750b5cd91b7",
+            "lines": [
+              19,
+              44
+            ],
+            "disposition": "Prime p binary, n,s unary, universal dense finite field matrix tuple dimension O(n³s⁶) detects nonzero size-s NC formulas over characteristic p, polynomial bit output. No actual floating-point shader checking."
+          }
         },
         {
           "title": "One Rational Matrix Hitting Point for Noncommutative Formulas",
@@ -2922,7 +3102,16 @@
           "title": "Polynomial Hitting Lists for Noncommutative Rational Formulas",
           "path": "preprints/Polynomial-Hitting-Lists-for-Noncommutative-Rational-Formulas-September-24-2026/Polynomial-Hitting-Lists-for-Noncommutative-Rational-Formulas-September-24-2026.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Polynomial-Hitting-Lists-for-Noncommutative-Rational-Formulas-September-24-2026/build/sections/introduction.tex",
+            "blob": "62a23dfad01beab83efb0013c922226b3ffc01ad",
+            "lines": [
+              13,
+              24
+            ],
+            "disposition": "Deterministic rational matrix hitting lists polynomial bit length for valid noncommutative rational formula size s, detect defined invertible eval; exact formula identity only. Not numerical tolerance to overflow or shader optimization."
+          }
         }
       ],
       "transfer_disposition": "Universal rational matrix hitting tuple for division-free noncommutative formula size≤s, characteristic zero; no floating tolerance, polynomial construction bound or GPU benefit in selected theorem. Positive-char/rational formula companions not selected."
@@ -2988,7 +3177,16 @@
           "title": "Hellinger contraction with arbitrary Boolean output bias",
           "path": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026/build/main.tex",
+            "blob": "9018d27ec69b6fd895c2836a9bade442a722647a",
+            "lines": [
+              47,
+              61
+            ],
+            "disposition": "Boolean hypercube arbitrary output bias H(m)−EH(Tρf)≤1−H(ρ), uniform, equality signed coordinates. Does not yield generic graphical denoising entropy threshold."
+          }
         }
       ],
       "transfer_disposition": "Uniform Boolean cube and independent symmetric binary noise, not arbitrary visual compression or correlated frame noise. Other channel bias/Hellinger paper not read."
@@ -3183,7 +3381,16 @@
           "title": "An exponential two-way deterministic state lower bound for one-way liveness",
           "path": "preprints/An-exponential-two-way-deterministic-state-lower-bound-for-one-way-liveness-September-25-2026/main.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/An-exponential-two-way-deterministic-state-lower-bound-for-one-way-liveness-September-25-2026/build/sections/introduction.tex",
+            "blob": "dfdb874773c1cbe0a5297416633424908c16c336",
+            "lines": [
+              92,
+              110
+            ],
+            "disposition": "One-way liveness h+3 nondeterministic states, equivalent deterministic two-way states exponential lower bound; no runtime narrative optimizer."
+          }
         }
       ],
       "transfer_disposition": "Two-way NFA complement exponential state lower bound, alphabet depends on n; no fixed-alphabet DFA or task graph memory improvement."
@@ -3332,13 +3539,31 @@
           "title": "Finite Monoid Computations and a Uniform Generalized Star-Height Bound",
           "path": "preprints/Finite-Monoid-Computations-and-a-Uniform-Generalized-Star-Height-Bound-September-25-2026/Finite-Monoid-Computations-and-a-Uniform-Generalized-Star-Height-Bound-September-25-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Finite-Monoid-Computations-and-a-Uniform-Generalized-Star-Height-Bound-September-25-2026/build/sections/introduction.tex",
+            "blob": "c62babe3d4ca88b483df209dd6429ea0ffe5fa2d",
+            "lines": [
+              26,
+              39
+            ],
+            "disposition": "All regular languages uniform generalized star height ≤13; distinct earlier/weaker construction, no minimum computation or expression-size bound."
+          }
         },
         {
           "title": "Generalized Star Height at Most Four",
           "path": "preprints/Generalized-Star-Height-at-Most-Four-September-25-2026/Generalized-Star-Height-at-Most-Four-September-25-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Generalized-Star-Height-at-Most-Four-September-25-2026/build/sections/01-introduction.tex",
+            "blob": "cc12141939f5b92bb27186d5921c1721ae26da36",
+            "lines": [
+              17,
+              27
+            ],
+            "disposition": "All regular languages generalized star height ≤4 with complement, finite exhaustive construction no useful size bound; sharper companion than ≤13."
+          }
         },
         {
           "title": "Generalized Star Height at Most Three",
@@ -3422,7 +3647,16 @@
           "title": "A Low-Space Algorithm for Worst-Case Subset Sum",
           "path": "preprints/A-Low-Space-Algorithm-for-Worst-Case-Subset-Sum-September-26-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/A-Low-Space-Algorithm-for-Worst-Case-Subset-Sum-September-26-2026/build/introduction.tex",
+            "blob": "b40bf9c43f7d8e6ee7596a54ef0d03e0bfc10e94",
+            "lines": [
+              63,
+              84
+            ],
+            "disposition": "Uniform Monte Carlo subset sum no false yes, yes success≥2/3, polynomial input bits, time ~2^(n/2), writable words ~2^(.199n), not deterministic exact budget allocator."
+          }
         }
       ],
       "transfer_disposition": "Actual primary TeX statement preprints/Subset-Sum-in-Time-2-power-0-49n-October-4-2026/build/sections/introduction.tex L30–72, blob 052634c7597641f4d0bba6d09413ffe3c7c99b8d, read; no independent proof verification. Randomized classical subset sum word-RAM, correct >=2/3 all n>=2, fixed polynomial b<=n^c for asymptotic worst-case C_c2^.49n. Potential offline large exact selection but randomized decision vs deterministic exact game demands, ordinary DP/meet-in-middle strong baselines; no direct optimization claimed. HOLD direct transfer."
@@ -3587,7 +3821,16 @@
           "title": "Uniform bounds for planar polynomial limit cycles",
           "path": "preprints/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026/build/sections/01-introduction.tex",
+            "blob": "5a2884e91fad9203ccaa8a33bd977ca952bf2fbc",
+            "lines": [
+              5,
+              16
+            ],
+            "disposition": "Planar polynomial vector field degree≤d uniform finite number limit cycles, no coefficient restriction or effective B(d). Not time integrator stability."
+          }
         },
         {
           "title": "Two limit cycles for quintic Liénard systems",
@@ -3665,7 +3908,16 @@
           "title": "Continuous Phase Foliations Create Analytic Caustic Collars",
           "path": "preprints/Continuous-Phase-Foliations-Create-Analytic-Caustic-Collars-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Continuous-Phase-Foliations-Create-Analytic-Caustic-Collars-September-24-2026/build/sections/introduction.tex",
+            "blob": "6df55b7cbefdcad5ca5ffbad7406047de56f3878",
+            "lines": [
+              1,
+              39
+            ],
+            "disposition": "Strictly convex C∞ positive curvature billiard, invariant annulus grazing foliation continuous essential invariant leaves implies ellipse. Not generic optical acceleration; prior confocal cavity test HOLD."
+          }
         },
         {
           "title": "Rigidity of Smooth Billiards with a Continuous Caustic Collar",
@@ -3713,7 +3965,16 @@
           "title": "Boundedness and persistence of weakly reversible mass-action systems",
           "path": "preprints/Boundedness-and-persistence-of-weakly-reversible-mass-action-systems-September-25-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Boundedness-and-persistence-of-weakly-reversible-mass-action-systems-September-25-2026/build/sections/01-introduction.tex",
+            "blob": "1a15087bd27bba24eadfd37dfbe12ad5b91068c1",
+            "lines": [
+              33,
+              51
+            ],
+            "disposition": "Finite weakly reversible mass-action network positive constant rates initial strictly positive, global bounded persistent trajectories with network-dependent eps. Not general numerical integrator; prior exact isolated binding tested."
+          }
         }
       ],
       "transfer_disposition": "Actual weakly reversible mass-action permanence theorem; independent isolated reversible binding scalar exact flow600ae111, coupled network splitting negative. HOLD general. Also scope and comparator / independent ETD2 isolated stiff mode narrow tests 3d1c897f; no general chemistry."
@@ -3731,7 +3992,16 @@
           "title": "Weak mixing of triangular billiards with an irrational angle",
           "path": "preprints/Weak-mixing-of-triangular-billiards-with-an-irrational-angle-October-5-2026/weak-mixing-triangular-billiards.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Weak-mixing-of-triangular-billiards-with-an-irrational-angle-October-5-2026/build/sections/introduction.tex",
+            "blob": "a80940eea29c1d87e83da316e4a984cee91b4b4e",
+            "lines": [
+              9,
+              20
+            ],
+            "disposition": "Unit-speed billiard flow nondegenerate triangle with ≥1 irrational angle/π weak mixing normalized Liouville; rational directions invariant, no finite ray mixing time."
+          }
         },
         {
           "title": "Ergodicity of triangular billiards with an irrational angle",
@@ -3815,13 +4085,31 @@
           "title": "Pointwise convergence of fourfold ergodic averages for mixing transformations",
           "path": "preprints/Pointwise-convergence-of-fourfold-ergodic-averages-for-mixing-transformations-October-4-2026/fourfold-ergodic-averages.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Pointwise-convergence-of-fourfold-ergodic-averages-for-mixing-transformations-October-4-2026/build/sections/01-introduction.tex",
+            "blob": "a32cf31677863ab226bac0b14e991bff6380b216",
+            "lines": [
+              14,
+              32
+            ],
+            "disposition": "Invertible bimeasurable mixing probability system, bounded four functions, almost-everywhere product averages convergence along all N; no finite Monte Carlo rate."
+          }
         },
         {
           "title": "Triple ergodic averages with distinct integer slopes",
           "path": "preprints/Triple-ergodic-averages-with-distinct-integer-slopes-October-4-2026/triple-ergodic-distinct-slopes.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Triple-ergodic-averages-with-distinct-integer-slopes-October-4-2026/build/sections/introduction.tex",
+            "blob": "bf7d99007cd9db871618b274f414105a2ec76350",
+            "lines": [
+              12,
+              30
+            ],
+            "disposition": "Mixing invertible system triple pairwise distinct nonzero integer slopes ±, bounded measurable functions, a.e. convergence all N; separate general slopes companion, no finite rate."
+          }
         },
         {
           "title": "Pointwise convergence of triple ergodic averages for mixing transformations",
@@ -3881,13 +4169,31 @@
           "title": "A counterexample to Hadwiger's conjecture",
           "path": "preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026/build/sections/01-introduction.tex",
+            "blob": "00aa2f455fc218d503c7b6c6c11eda57dff71782",
+            "lines": [
+              13,
+              28
+            ],
+            "disposition": "Arbitrarily large finite simple graphs alpha≤2 connected matching <m/100; Hadwiger counterexample via minor bound. Not engine graph scheduling."
+          }
         },
         {
           "title": "A counterexample to the Colin de Verdière chromatic conjecture",
           "path": "preprints/A-counterexample-to-the-Colin-de-Verdiere-chromatic-conjecture-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/A-counterexample-to-the-Colin-de-Verdiere-chromatic-conjecture-September-23-2026/build/sections/01-introduction.tex",
+            "blob": "bbe26508e562a33bd8b335d67fceaf9a883a2ad4",
+            "lines": [
+              35,
+              49
+            ],
+            "disposition": "Arbitrarily large finite graphs alpha≤2 with Colin de Verdière μ+1<|V|/2≤chromatic; well-signed one-negative-eigenvalue rank obstruction; not practical graph coloring."
+          }
         },
         {
           "title": "A linear list-coloring bound in terms of the Hadwiger number",
@@ -3989,7 +4295,16 @@
           "title": "A counterexample to Ryser's covering conjecture",
           "path": "preprints/A-Counterexample-to-Rysers-Covering-Conjecture-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/A-Counterexample-to-Rysers-Covering-Conjecture-September-23-2026/build/paper.tex",
+            "blob": "141ed64572de469c899d6d12d21790ee066128fa",
+            "lines": [
+              108,
+              125
+            ],
+            "disposition": "Large prime s=2 mod3 odd exponent n sufficiently large, q=s^n, finite intersecting q+1-partite uniform hypergraph cover number q+1. No practical game resource covering."
+          }
         }
       ],
       "transfer_disposition": "Prime q sufficiently large equal-part-size hypergraph counterexample τ=q+1, ν=1, no finite numerical threshold; not general scheduling/cover approximation. Other rank papers scope only."
@@ -4031,7 +4346,16 @@
           "title": "The crossing number of complete bipartite graphs",
           "path": "preprints/The-crossing-number-of-complete-bipartite-graphs-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/The-crossing-number-of-complete-bipartite-graphs-September-23-2026/build/sections/introduction.tex",
+            "blob": "27c501ed2b5c4fa6dd424ef44905a239407376c2",
+            "lines": [
+              22,
+              35
+            ],
+            "disposition": "Ordinary crossing-point number complete bipartite K_m,n product d_m d_n, all positive m,n, not arbitrary graph drawing or engine draw-order optimization."
+          }
         }
       ],
       "transfer_disposition": "Ordinary complete graph crossing number exact over arbitrary simple continuous edge paths; not fixed embedded game geometry or generic graph layout minimization."
@@ -4067,7 +4391,16 @@
           "title": "The weak pinned planar distance theorem",
           "path": "preprints/The-weak-pinned-planar-distance-theorem-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/The-weak-pinned-planar-distance-theorem-September-23-2026/build/sections/introduction.tex",
+            "blob": "ac5a73671f19cae8e88b3932faac2b08666bb60b",
+            "lines": [
+              1,
+              45
+            ],
+            "disposition": "Uniform planar finite point sets, fixed s>0 fraction ordered pairs whose pinned distance fiber size≥n^s→0; no finite separation/rate, no approximate nearest-neighbor speed."
+          }
         },
         {
           "title": "A power saving for planar unit distances",
@@ -4133,7 +4466,16 @@
           "title": "Sharp logarithmic exponents for fixed off-diagonal Ramsey numbers",
           "path": "preprints/Sharp-Logarithmic-Exponents-for-Fixed-Off-Diagonal-Ramsey-Numbers-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Sharp-Logarithmic-Exponents-for-Fixed-Off-Diagonal-Ramsey-Numbers-September-24-2026/build/sections/00-introduction.tex",
+            "blob": "098eb1c1e1a155c7d5b4dc608527758523a5942a",
+            "lines": [
+              3,
+              23
+            ],
+            "disposition": "Fixed s>=6 large t off-diagonal Ramsey log exponent s−2, asymptotic no precise constant or finite scheduling bound."
+          }
         }
       ],
       "transfer_disposition": "Sharp asymptotic logarithmic exponent of R(5,t), existential constants, not finite graph sampling or every fixed s comparator selected."
@@ -4229,7 +4571,16 @@
           "title": "Graph Decompositions at the Integral Expectation Threshold",
           "path": "preprints/Graph-Decompositions-at-the-Integral-Expectation-Threshold-October-5-2026/graph-threshold-decompositions.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/Graph-Decompositions-at-the-Integral-Expectation-Threshold-October-5-2026/build/main.tex",
+            "blob": "928bb7e06d85629e06b700bc69080b179bacbb96",
+            "lines": [
+              73,
+              91
+            ],
+            "disposition": "Every graph H ≤n vertices partition edges into fixed absolute k pieces with p_c(H_i;n)≤Lq(H;n), chosen before host. Random graph embedding threshold not runtime structural work partition."
+          }
         },
         {
           "title": "Integral and fractional expectation thresholds are equivalent",
@@ -4373,7 +4724,16 @@
           "title": "A Power Saving for Polynomial Differences at Prime Arguments",
           "path": "preprints/A-Power-Saving-for-Polynomial-Differences-at-Prime-Arguments-October-5-2026/prime-argument-polynomial-differences.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_primary_companion_statement_read",
+          "companion_receipt": {
+            "source": "preprints/A-Power-Saving-for-Polynomial-Differences-at-Prime-Arguments-October-5-2026/build/sections/introduction.tex",
+            "blob": "84b0c227d9054a710de57ec9785b08d0206dbd61",
+            "lines": [
+              12,
+              29
+            ],
+            "disposition": "Fixed prime-intersective integer h degree≥2 positive leading, avoiding nonzero h(primes) differences gives |A|≤C_h N^(1−c_h). Constants h-dependent; no finite texture-pattern guarantee."
+          }
         },
         {
           "title": "A power saving for square-difference-free sets",
