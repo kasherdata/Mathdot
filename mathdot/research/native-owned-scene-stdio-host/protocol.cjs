@@ -1,27 +1,46 @@
 "use strict";
 const VERSION="2025-06-18", SERVER={name:"mathdot-owned-scene-local-fixture",version:"0.1.0"};
 const OPERATIONS=["status","begin","capture","apply","undo","save","discard"];
-const KINDS=["group","node2d","node3d","rect2d","control","label","button","color_rect"];
+const KINDS=["group","node2d","node3d","rect2d","control","label","button","color_rect","mesh3d","collision3d","static_body3d","character_body3d","area3d","camera3d","light3d"];
+const MAX_ENTRIES=64,MAX_TURN=6.2832;
 const prefix="owned_scene_";
 const obj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
 const keys=(v,expected)=>obj(v)&&Object.keys(v).length===expected.length&&expected.every(k=>Object.hasOwn(v,k));
 const int=(v,lo,hi)=>Number.isSafeInteger(v)&&v>=lo&&v<=hi;
 const vec=(v,n,lo,hi)=>Array.isArray(v)&&v.length===n&&v.every(x=>typeof x==="number"&&Number.isFinite(x)&&x>=lo&&x<=hi);
-const parents={group:["node2d","node3d","rect2d","control","label","button","color_rect"],node2d:["node2d","rect2d"],node3d:["node3d"],control:["control","label","button","color_rect"]};
+const BODIES=["static_body3d","character_body3d","area3d"],PLACED=["mesh3d","collision3d",...BODIES,"camera3d","light3d"],PLACED_FREE=PLACED.filter(k=>k!=="collision3d");
+const parents={group:["node2d","node3d","rect2d","control","label","button","color_rect",...PLACED_FREE],node2d:["node2d","rect2d"],node3d:["node3d",...PLACED_FREE],...Object.fromEntries(BODIES.map(b=>[b,["node3d","mesh3d","collision3d","camera3d"]])),control:["control","label","button","color_rect"]};
+// Sizes are the bounding box, checked as the 32-bit numbers the engine keeps.
+function solidValid(d){
+ if(!vec(d.size,3,0,100))return false;
+ const [x,y,z]=d.size.map(Math.fround),min=Math.fround(0.01);
+ if(x<min||z<min)return false;
+ if(d.shape==="plane")return d.kind==="mesh3d"&&y===0;
+ if(y<min)return false;
+ return d.shape==="box"||x===z&&(d.shape==="cylinder"||d.shape==="sphere"&&y===x||d.shape==="capsule"&&y>=x);
+}
 function shape(kind){
- const k=["kind","name","parent"];if(kind!=="group")k.push("position");
+ const k=["kind","name","parent"];
+ if(PLACED.includes(kind)){k.push("position","rotation");if(["mesh3d","collision3d"].includes(kind))k.push("shape","size");if(["mesh3d","light3d"].includes(kind))k.push("color");return k}
+ if(kind!=="group")k.push("position");
  if(!["group","node2d","node3d"].includes(kind))k.push("size");
  if(["rect2d","color_rect"].includes(kind))k.push("color");
  if(["label","button"].includes(kind))k.push("text");return k;
 }
 function entriesValid(entries){
- if(!Array.isArray(entries)||entries.length<1||entries.length>16)return false;
+ if(!Array.isArray(entries)||entries.length<1||entries.length>MAX_ENTRIES)return false;
  let depths=[],siblings=new Set;
  for(let i=0;i<entries.length;i++){
-  const d=entries[i];if(!obj(d)||!KINDS.includes(d.kind)||!keys(d,shape(d.kind))||typeof d.name!=="string"||!/^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(d.name)||!int(d.parent,-1,15))return false;
-  if(i===0){if(d.parent!==-1)return false;depths.push(0)}else{if(d.parent<0||d.parent>=i||!(parents[entries[d.parent].kind]||[]).includes(d.kind))return false;depths.push(depths[d.parent]+1);if(depths[i]>4)return false}
+  const d=entries[i];if(!obj(d)||!KINDS.includes(d.kind)||!keys(d,shape(d.kind))||typeof d.name!=="string"||!/^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(d.name)||!int(d.parent,-1,MAX_ENTRIES-1))return false;
+  if(i===0){if(d.parent!==-1||d.kind==="collision3d")return false;depths.push(0)}else{if(d.parent<0||d.parent>=i||!(parents[entries[d.parent].kind]||[]).includes(d.kind))return false;depths.push(depths[d.parent]+1);if(depths[i]>4)return false}
   if(d.kind==="group"&&i!==0)return false;
   const sibling=d.parent+":"+d.name;if(siblings.has(sibling))return false;siblings.add(sibling);
+  if(PLACED.includes(d.kind)){
+   if(!vec(d.position,3,-100,100)||!vec(d.rotation,3,-MAX_TURN,MAX_TURN))return false;
+   if(Object.hasOwn(d,"shape")&&!solidValid(d))return false;
+   if(Object.hasOwn(d,"color")&&(!vec(d.color,4,0,1)||d.color[3]!==1))return false;
+   continue;
+  }
   if(d.kind==="node3d"&&!vec(d.position,3,-100,100))return false;
   if(!["group","node3d"].includes(d.kind)&&!vec(d.position,2,-4096,4096))return false;
   if(Object.hasOwn(d,"size")&&!vec(d.size,2,1,1024))return false;
@@ -32,7 +51,13 @@ function entriesValid(entries){
 }
 const tuple=(n,lo,hi)=>({type:"array",minItems:n,maxItems:n,items:{type:"number",minimum:lo,maximum:hi}});
 function entrySchema(kind){
- const props={kind:{const:kind},name:{type:"string",pattern:"^[A-Za-z][A-Za-z0-9_]{0,31}$"},parent:{type:"integer",minimum:-1,maximum:15}};
+ const props={kind:{const:kind},name:{type:"string",pattern:"^[A-Za-z][A-Za-z0-9_]{0,31}$"},parent:{type:"integer",minimum:-1,maximum:MAX_ENTRIES-1}};
+ if(PLACED.includes(kind)){
+  props.position=tuple(3,-100,100);props.rotation={...tuple(3,-MAX_TURN,MAX_TURN),description:"Euler angles in radians"};
+  if(shape(kind).includes("shape")){props.shape={enum:["box","sphere","capsule","cylinder",...(kind==="mesh3d"?["plane"]:[])]};props.size={...tuple(3,0,100),description:"Bounding box, each side at least 0.01. Round shapes need x equal to z, a sphere three equal sides, a capsule y of at least x. A plane has y 0."}}
+  if(shape(kind).includes("color"))props.color={...tuple(4,0,1),description:"Red, green, blue and an alpha of 1"};
+  return {type:"object",properties:props,required:shape(kind),additionalProperties:false};
+ }
  if(kind!=="group")props.position=kind==="node3d"?tuple(3,-100,100):tuple(2,-4096,4096);
  if(shape(kind).includes("size"))props.size=tuple(2,1,1024);
  if(shape(kind).includes("color"))props.color=tuple(4,0,1);
@@ -52,7 +77,7 @@ function toolList(){
  return OPERATIONS.map(op=>{
   const properties={},required=[];
   if(op!=="status"){properties.expected_revision={type:"integer",minimum:0,maximum:8};required.push("expected_revision")}
-  if(op==="apply"){properties.entries={type:"array",minItems:1,maxItems:16,items:{oneOf:KINDS.map(entrySchema)}};required.push("entries")}
+  if(op==="apply"){properties.entries={type:"array",minItems:1,maxItems:MAX_ENTRIES,items:{oneOf:KINDS.map(entrySchema)}};required.push("entries")}
   return {name:prefix+op,description:descriptions[op],inputSchema:{type:"object",properties,required,additionalProperties:false},annotations:{readOnlyHint:["status","capture"].includes(op)}};
  });
 }

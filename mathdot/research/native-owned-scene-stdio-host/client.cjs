@@ -50,7 +50,12 @@ const entries=[
  {kind:"control",name:"Menu",parent:0,position:[10,10],size:[320,220]},
  {kind:"label",name:"Title",parent:4,position:[8,8],size:[250,60],text:"Coin Corridor"},
  {kind:"color_rect",name:"Badge",parent:4,position:[8,70],size:[100,40],color:[0.5,0.25,0.75,1]},
- {kind:"button",name:"Start",parent:4,position:[8,120],size:[160,50],text:"START"}
+ {kind:"button",name:"Start",parent:4,position:[8,120],size:[160,50],text:"START"},
+ {kind:"static_body3d",name:"Floor",parent:3,position:[0,-0.5,0],rotation:[0,0.5,0]},
+ {kind:"collision3d",name:"FloorShape",parent:8,position:[0,0,0],rotation:[0,0,0],shape:"box",size:[20,1,20]},
+ {kind:"mesh3d",name:"FloorMesh",parent:8,position:[0,0,0],rotation:[0,0,0],shape:"box",size:[20,1,20],color:[0.25,0.5,0.25,1]},
+ {kind:"camera3d",name:"Eye",parent:3,position:[0,8,14],rotation:[-0.5,0,0]},
+ {kind:"light3d",name:"Sun",parent:3,position:[0,10,0],rotation:[-1,0,0],color:[1,1,0.75,1]}
 ];
 async function run(mode){
  const c=new Client(mode!=="disabled");
