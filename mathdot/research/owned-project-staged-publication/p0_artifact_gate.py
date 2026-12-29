@@ -36,7 +36,7 @@ def canonical(v):
         if x is None or type(x) is bool or type(x) is str:
             return x
         if type(x) is int or type(x) is float:
-            require(math.isfinite(x) and abs(x) <= 9007199254740991, "unsafe_numeric")
+            require(abs(x) <= 9007199254740991 and math.isfinite(x), "unsafe_numeric")
             return int(x) if int(x) == x else x
         if type(x) is list:
             return [norm(y) for y in x]
@@ -91,8 +91,8 @@ class VerifiedArtifact:
 
 def verify(stage_dir, expected, native_receipt, evidence):
     """Consume a trusted host's real future P0 evidence. Tests use synthetic evidence."""
-    require(exact_keys(expected,{"project_id","revision","entries","project_sha256","engine_sha256","source_commit"}),"expected_shape")
-    require(valid_key(expected["project_id"]) and type(expected["revision"]) is int and expected["revision"]>=1,"expected_identity")
+    require(exact_keys(expected,{"publication_scope","project_id","revision","entries","project_sha256","engine_sha256","source_commit"}),"expected_shape")
+    require(valid_key(expected["publication_scope"]) and valid_key(expected["project_id"]) and type(expected["revision"]) is int and expected["revision"]>=1,"expected_identity")
     require(type(expected["entries"]) is list and 1<=len(expected["entries"])<=16,"entry_count")
     require(valid_hex(expected["project_sha256"]) and valid_hex(expected["engine_sha256"]) and type(expected["source_commit"]) is str and COMMIT.fullmatch(expected["source_commit"]),"expected_digests")
     keys={"ok","project_id","token","revision","phase","entries","committed","saved","disk_sha256","readback_nodes","editor_history_marked_saved","terminal"}
@@ -117,7 +117,7 @@ def verify(stage_dir, expected, native_receipt, evidence):
     data=read_regular(Path(stage_dir)/SCENE)
     require(sha(data)==native_receipt["disk_sha256"],"staged_bytes_mismatch")
     manifest={
-      "format":1,"scene_sha256":sha(data),"scene_size":len(data),
+      "format":1,"publication_scope":expected["publication_scope"],"scene_sha256":sha(data),"scene_size":len(data),
       "project_id":expected["project_id"],"native_revision":expected["revision"],
       "entries_sha256":identity(expected["entries"]),"native_receipt_sha256":identity(native_receipt),
       "launcher_evidence_sha256":identity(evidence),"engine_sha256":expected["engine_sha256"],
@@ -154,7 +154,9 @@ class Publisher:
           op_key TEXT PRIMARY KEY, semantics TEXT NOT NULL, receipt TEXT NOT NULL);
         """)
         self.db.execute("INSERT OR IGNORE INTO current_pointer VALUES(1,?,0,NULL,NULL)",(scope,))
-        require(self.pointer()["scope"]==scope,"wrong_scope")
+        if self.pointer()["scope"]!=scope:
+            self.db.close()
+            raise Refusal("wrong_scope")
 
     def close(self):
         self.db.close()
@@ -183,6 +185,7 @@ class Publisher:
     def spool(self,bundle):
         require(isinstance(bundle,VerifiedArtifact),"trusted_verified_object_required")
         m=bundle.manifest
+        require(m["publication_scope"]==self.scope,"wrong_bundle_scope")
         require(m["scene_sha256"]==sha(bundle.data) and m["scene_size"]==len(bundle.data),"bundle_mutated")
         target=self.object_path(m["scene_sha256"])
         if target.exists() or target.is_symlink():
