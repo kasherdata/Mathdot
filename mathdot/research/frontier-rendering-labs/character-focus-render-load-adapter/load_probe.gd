@@ -1,8 +1,8 @@
 extends Node
 
 # Public synthetic game-load adapter: no real game material admission.
-const Seal=preload("res://sealed_compositor.gd")
-const Tracked=preload("res://tracked_card.gd")
+const Seal=preload("sealed_compositor.gd")
+const Tracked=preload("tracked_card.gd")
 var owner:Seal
 var seal_rows:Array[Dictionary]=[]
 var full_check_us:Array[float]=[]
