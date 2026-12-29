@@ -1,0 +1,26 @@
+# Native uncertain trilinear LOD sampler fixture — prepared, NOT RUN
+
+Source-only standalone future acceptance fixture for [joint proof compact uncertain LOD model](https://github.com/kasherdata/Mathdot/tree/033301601a579d243aee8b0a6ca1c5a98ca0bab6/mathdot/research/proof-compact-uncertain-trilinear-lod).
+No GPU, Godot script execution, GLSL compiler or hardware timing attempted in this lane. Synthetic preparation/analyzer plumbing executed in host JS with in-memory file stubs, ideal oracle-generated F32 diagnostics, deliberately corrupted one result correctly failed. **Synthetic logs are not native evidence.** Generated binaries not committed; fixture isolated from actual games and saves.
+
+## Source and controlled conditions
+
+Mathdot current inspected `servers/rendering/renderer_rd/storage_rd/material_storage.cpp` blob 05f9d8841ad3cca42a6566d535a2dff897c4f528 lines2700–2750: ordinary material sampler can use global nearest-mip setting, mip bias and optional anisotropy. This isolated local RenderingDevice fixture deliberately selects linear spatial interpolation, linear mip interpolation, repeat U/V, mip range [0,5], no anisotropy/bias. Separate same-spatial-filter **nearest mip** sampler negative control. RGBA32F linear channel explicit texel data with 6 mip levels. Reject incompatible API/device/format instead of using software or alternate renderer. Local RD compute pass uses actual `textureLod` on bound sampler with no implicit derivatives or color conversion. Native source references: `rendering_device_binds.h` RDSamplerState lines177–214 and `rendering_device_commons.h` blob 0e40f7549712393747f52a677a957ff98addea83 lines192,504,508. Script pattern follows prior native-binary-material-moments local RD fixture. No engine code modified or full material integration attempted.
+
+Run in a disposable checkout of this fixture directory:
+```
+node prepare.mjs
+godot --path . --rendering-method forward_plus --rendering-driver vulkan --script probe.gd
+node analyze.mjs
+```
+Use actual Mathdot editor build, not --headless; physical graphics adapter and actual Vulkan local RD required. Run Node from fixture directory. No sign-in, external network, game scene or asset. Result files are local generated (ignored), publish verified report separately only after actual capture. If source API changed or SPIR-V fails, report failure; no fallback to synthetic render.
+
+Seven 32² texture chains, 6 generated box mip chains and seventh deliberate constant alternating-per-level sampler control. 1024 queries each: 960 valid h∈[0,1] and64 unsupported positive-wide/negative h controls; total 6720 valid,448 refuse. Input F32, mip data F32, independent CPU ideal segmented Gauss reference with F64. Offline per-level adjacent bilinear metadata exact-real corner partition with small F32 pad (not an independently proven native sampler error bound). Shader:
+- evaluates exact-real compact quadratic density weights in F32, validates sum and nonnegative (tiny negative roundoff max1e−6 clamp, renormalize, reject bad);
+- packs at most2 adjacent ideal trilinear calls, reads all 6 integer levels as authoritative native weighted comparison (not representative runtime cost);
+- probes mean, explicit F32 weighting, conservative TV/metadata one-read branch (.00085 guard leaves .00015 of .001 target), nearest packed control;
+- provides full six sampled levels to CPU analyzer; repeat dispatch byte-identical required; unsupported h explicitly no reads and status1.
+
+Output stride64 bytes/row, four vec4: packed,mean,hybrid,explicit weighted; tap count,status,TV,transport bound; level0–3; level4,level5,nearest packed,gate. Source rejects native numerical invalid weight/status2, not accepted as valid. Analyzer predeclares maximum absolute errors: packed vs exact CPU weights on actual integer native levels ≤.00015, explicit F32 weighted ≤2e−6, mean vs linear combination of actual integer native levels ≤.00015, hybrid vs weighted native ≤.001, native integer-level vs ideal CPU bilinear ≤.003 (diagnostic separate spatial sampling), observed adjacent metadata excess ≤1e−5. Actual hardware interpolation may fail these gates, in which case HOLD, do not silently widen tolerance. Selected nearest control must differ from exact expected nearest-lod mean by at least .02. Constant mip sample must match exact constant levels. These are empirical fixture tolerances, not proof of device-independent subtexel rounding. Numerical verification does not establish image quality or need for uncertain LOD in real scene. Actual kernel timing not meaningful because shader deliberately reads all levels and both sampler modes; dispatch wall times are capture diagnostics only. Later performance fixture should isolate pure candidate vs baseline at same explicit render task and actual renderer, not compare this debug instrumentation.
+
+Production eligibility requires h authored, finite/range/format/bias/address/mip semantics validated, actual global metadata bounds extended to hardware rounding if used, or verified scalar range bound only. Candidate exactly reproduces the chosen uncertainty expectation in ideal real interpolation, not necessarily natural hardware uncertainty or temporal antialiasing improvement.

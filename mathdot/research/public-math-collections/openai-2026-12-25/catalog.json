@@ -38,23 +38,23 @@
       "Partial differential equations": 16
     },
     "stage": {
-      "metadata_only": 187,
+      "metadata_only": 182,
       "independent_related_model_tested": 18,
       "selected_statement_read": 20,
-      "independent_lane_selected_statement_read": 32,
+      "independent_lane_selected_statement_read": 36,
       "independent_math_model_tested": 9,
       "selected_comparator_statement_read": 110,
-      "selected_sections_read": 5,
+      "selected_sections_read": 6,
       "prior_selected_sections_read": 1
     },
     "paper_stage": {
-      "metadata_only": 561,
+      "metadata_only": 556,
       "independent_related_model_tested": 18,
       "selected_statement_read": 19,
-      "independent_lane_selected_statement_read": 37,
+      "independent_lane_selected_statement_read": 41,
       "independent_math_model_tested": 9,
       "selected_comparator_statement_read": 114,
-      "selected_sections_read": 5,
+      "selected_sections_read": 6,
       "prior_selected_sections_read": 1
     }
   },
@@ -2177,15 +2177,16 @@
       "lean_family_doc": null,
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "A dimension-free logarithmic Sobolev inequality for subgaussian log-concave measures",
           "path": "preprints/A-dimension-free-logarithmic-Sobolev-inequality-for-subgaussian-log-concave-measures-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual Thm1.1 centered logconcave density with uniform linear subgaussian exponential moment, dimension-free log Sobolev C a²; no verified arbitrary texture distribution. PDF 2f23cab747ac4e5dcf054dadd2c2a0ad2e6e23a1 bbdf7173."
     },
     {
       "family_id": "094",
@@ -4942,13 +4943,13 @@
       "lean_family_doc": null,
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "Fixed-energy universality for weak Anderson disorder on random regular graphs",
           "path": "preprints/Fixed-energy-universality-for-weak-Anderson-disorder-on-random-regular-graphs-October-5-2026/fixed-energy-universality-weak-anderson-disorder-random-regular-graphs.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         },
         {
           "title": "GOE bulk universality for fixed-degree random regular graphs",
@@ -4956,7 +4957,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual Thm1.1 fixed d≥3 labeled random regular graph and weak fixed disorder, fixed bulk energy asymptotic GOE microscopic limit, not finite irregular mesh. PDF 805ba6d7de0d7ff6f87a93377798678fa85be025 bbdf7173."
     },
     {
       "family_id": "220",
@@ -5608,13 +5610,13 @@
       "lean_family_doc": null,
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "The sharp exponential rate of singularity for symmetric Bernoulli matrices",
           "path": "preprints/The-sharp-exponential-rate-of-singularity-for-symmetric-Bernoulli-matrices-October-3-2026/symmetric-bernoulli-singularity.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         },
         {
           "title": "The sharp singularity rate for biased symmetric sign matrices",
@@ -5622,7 +5624,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual Thm1.1 uniform independent symmetric sign random matrix singularity rate (1/2+o(1))^n, no deterministic rank or conditioning bound. PDF 0ac711e1288692cf0570bbd3454952e940001890 bbdf7173."
     },
     {
       "family_id": "240",
@@ -7651,15 +7654,16 @@
       "lean_family_doc": null,
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_sections_read",
       "papers": [
         {
           "title": "Metric Markov Cotype Two of <i>ℓ</i><sub>1</sub> ",
           "path": "preprints/Metric-Markov-Cotype-Two-of-l1-October-5-2026/l1-markov-cotype.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_sections_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual Def1.1/Thm1.2 and §§1–2 finite reversible chain metric Markov cotype2 in l1, expected coordinatewise median of geometric walk endpoints. Separate rig experiment active, HOLD theorem transfer. PDF 3ed9fb79100921fefbfbd42c22a35b823ab7a1f8 bbdf7173."
     },
     {
       "family_id": "333",
@@ -7727,13 +7731,13 @@
       "lean_family_doc": null,
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "Spectral scalar curvature and uniform Urysohn width",
           "path": "preprints/Spectral-scalar-curvature-and-uniform-Urysohn-width-October-5-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         },
         {
           "title": "Spectral scalar curvature and Urysohn width in dimension three",
@@ -7747,7 +7751,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual Thm1.1 smooth complete connected boundaryless n≥4, -4Δ+Scal≥1, continuous n−2 complex map bounded fiber diameter, no finite mesh simplification. PDF ff53ccab5d8968b32b1527e2aa28c33164d003ab bbdf7173."
     },
     {
       "family_id": "337",
@@ -8907,7 +8912,7 @@
           "reading_status": "independent_related_model_tested"
         }
       ],
-      "transfer_disposition": "Selected ERH manuscript source sections and independent mathematical analogies across prior studies, not proof verification. New stable source main.tex d2783a3c lines3501–3594,3654–3745,3909–4088,4524–4564,5005–5069,5607–5742,5902–5958,6263–6381,6559–6672,11479–11522. Bose-measure inspired stochastic periodic discrete Laplacian spectral diffusion with λ=πr cothπr−1, exact positivity, heat/Poisson bounded between gains, fast low/high approximations independent finite tests. HOLD renderer integration. Subsequent selective direct TeX sections §3 (1584–2003),§4 (2244–2341,2488–2648),§8 (4648–4702,4733–4806,4880–4932),§9 (5314–5367,5446–5500),§16 (8024–8129,8162–8239,8314–8446),§18 (9390–9445): normalized partitions, paired rows, residue transfer, exact shared-leading cancellation. New joint ERH 3.3 and GRH Packing.lean partition unity inspired independently derived exact compact uncertain trilinear LOD mixture, adjacent-pair packing ≤2 ideal reads and TV/adjacent difference metadata guard. Native not yet."
+      "transfer_disposition": "Selected ERH manuscript source sections and independent mathematical analogies across prior studies, not proof verification. New stable source main.tex d2783a3c lines3501–3594,3654–3745,3909–4088,4524–4564,5005–5069,5607–5742,5902–5958,6263–6381,6559–6672,11479–11522. Bose-measure inspired stochastic periodic discrete Laplacian spectral diffusion with λ=πr cothπr−1, exact positivity, heat/Poisson bounded between gains, fast low/high approximations independent finite tests. HOLD renderer integration. Subsequent selective direct TeX sections §3 (1584–2003),§4 (2244–2341,2488–2648),§8 (4648–4702,4733–4806,4880–4932),§9 (5314–5367,5446–5500),§16 (8024–8129,8162–8239,8314–8446),§18 (9390–9445): normalized partitions, paired rows, residue transfer, exact shared-leading cancellation. New joint ERH 3.3 and GRH Packing.lean partition unity inspired independently derived exact compact uncertain trilinear LOD mixture, adjacent-pair packing ≤2 ideal reads and TV/adjacent difference metadata guard. Native not yet. Read contiguous Part IV §§13–14 (TeX6878–7538) complete selected construction block, from digit theorem assumptions through assembly estimate and three precision buckets, including independent prior prefix vs fresh signal and error accumulation common nominal increment. No new arithmetic transfer forced; native uncertain LOD source-only fixture prepared, synthetic generator/analyzer checked, actual GPU unrun. Joint peer typed block assignment 1a0a64d0fa251833784f53318769595f7f7fa818."
     },
     {
       "family_id": "385",
