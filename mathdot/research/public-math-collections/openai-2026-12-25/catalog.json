@@ -38,23 +38,23 @@
       "Partial differential equations": 16
     },
     "stage": {
-      "metadata_only": 342,
-      "independent_related_model_tested": 6,
-      "independent_math_model_tested": 7,
+      "metadata_only": 328,
+      "independent_related_model_tested": 8,
+      "selected_statement_read": 21,
+      "independent_math_model_tested": 9,
       "independent_lane_abstract_screen": 2,
-      "selected_statement_read": 12,
       "selected_sections_read": 5,
-      "independent_lane_selected_statement_read": 6,
+      "independent_lane_selected_statement_read": 7,
       "prior_selected_sections_read": 2
     },
     "paper_stage": {
-      "metadata_only": 724,
-      "independent_related_model_tested": 6,
-      "independent_math_model_tested": 7,
+      "metadata_only": 710,
+      "independent_related_model_tested": 8,
+      "selected_statement_read": 22,
+      "independent_math_model_tested": 9,
       "independent_lane_abstract_screen": 1,
-      "selected_statement_read": 13,
       "selected_sections_read": 5,
-      "independent_lane_selected_statement_read": 6,
+      "independent_lane_selected_statement_read": 7,
       "prior_selected_sections_read": 2
     }
   },
@@ -1715,15 +1715,16 @@
       "lean_family_doc": "lean/docs/073.md",
       "triage_priority": "A",
       "triage_reason": "Geometric sampling distance statistics; inspect finite constructive estimates rather than dimension theorem.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "The Falconer distance conjecture in all dimensions",
           "path": "preprints/The-Falconer-distance-conjecture-in-all-dimensions-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual Falconer dimension theorem intro and independent comparator scope read. Positive measure of continuum distance set at strict dim>d/2 not finite pairwise distance algorithm or point-cloud estimator. HOLD."
     },
     {
       "family_id": "074",
@@ -1755,15 +1756,16 @@
       "lean_family_doc": "lean/docs/075.md",
       "triage_priority": "A",
       "triage_reason": "Fourier convergence, potential texture convergence bounds; avoid inferring finite error.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Almost-everywhere Fourier convergence in L log L",
           "path": "preprints/Almost-everywhere-Fourier-convergence-in-L-log-L-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual L log L Fourier a.e. convergence full sequence theorem and independent scope read; no finite uniform rate/reconstruction guarantee. HOLD."
     },
     {
       "family_id": "076",
@@ -2066,13 +2068,13 @@
       "lean_family_doc": "lean/docs/089.md",
       "triage_priority": "A",
       "triage_reason": "Graph metric embeddings for navigation/asset clustering; preserve exact path validity.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Planar Graph Metrics Embed into L1 with Constant Distortion",
           "path": "preprints/Planar-Graph-Metrics-Embed-into-L1-with-Constant-Distortion-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         },
         {
           "title": "L1 Embeddings of Graphs of Bounded Treewidth",
@@ -2080,7 +2082,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual planar weighted graph L1 constant-distortion existence theorem, constant unspecified; finite directed navigation not covered. HOLD direct pathfinding, prior exact landmark guards stronger for current use."
     },
     {
       "family_id": "090",
@@ -2116,7 +2119,7 @@
           "reading_status": "metadata_only"
         }
       ],
-      "transfer_disposition": "Atomic certificate introduction theorem and Lean scope read; finite CPU raw SSAO pattern witness, distinct ideal objective. HOLD native."
+      "transfer_disposition": "Atomic certificate introduction theorem and Lean scope read; finite CPU raw SSAO pattern witness, distinct ideal objective. HOLD native. Independent finite wrapped-lattice spectral guard18c059e7 negative; exact scope/selected TriangularEnergy/PlanarPacking/AtomicGaussian comparators read."
     },
     {
       "family_id": "091",
@@ -2191,7 +2194,7 @@
           "reading_status": "selected_statement_read"
         }
       ],
-      "transfer_disposition": "L_p subpolynomial finite-set embedding theorem and constructive caveat read; existential, constants depend p,D, no efficient algorithm; HOLD direct asset reduction."
+      "transfer_disposition": "L_p subpolynomial finite-set embedding theorem and constructive caveat read; existential, constants depend p,D, no efficient algorithm; HOLD direct asset reduction. Independent scope/comparator screen also found no finite direct algorithm."
     },
     {
       "family_id": "095",
@@ -2246,15 +2249,16 @@
       "lean_family_doc": "lean/docs/097.md",
       "triage_priority": "A",
       "triage_reason": "Signed/zero-sum prefix balancing; selected source read; no efficient algorithm theorem, possible offline guarded reordering.",
-      "reading_stage": "selected_sections_read",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "The Euclidean Steinitz–Bergström theorem",
           "path": "preprints/The-Euclidean-Steinitz-Bergstrom-theorem-September-24-2026/The-Euclidean-Steinitz-Bergstrom-theorem-September-24-2026.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "selected_sections_read"
+          "reading_status": "independent_related_model_tested"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected source read plus independent offline morph summation-order witness 3d1943f4, negative vs Neumaier; no theorem algorithm."
     },
     {
       "family_id": "098",
@@ -2609,13 +2613,13 @@
       "lean_family_doc": "lean/docs/113.md",
       "triage_priority": "A",
       "triage_reason": "Matching-polytope entropy and randomized approximate counting for offline assignment; exact small baseline.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "A Fully Polynomial Randomized Approximation Scheme for Perfect Matchings in General Graphs",
           "path": "preprints/A-Fully-Polynomial-Randomized-Approximation-Scheme-for-Perfect-Matchings-in-General-Graphs-September-23-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         },
         {
           "title": "Entropy and Face Dimension of the Perfect-Matching Polytope",
@@ -2623,7 +2627,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual FPRAS perfect-matching count relative error randomized and zero exact, no exact labeled assignment sample or practical crossover. HOLD."
     },
     {
       "family_id": "114",
@@ -2632,7 +2637,7 @@
       "lean_family_doc": "lean/docs/114.md",
       "triage_priority": "A",
       "triage_reason": "Integer polymatroid base counting and structured resource assignments; no direct rendering.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "An FPRAS for Common Integer Polymatroid Bases with Binary Capacities",
@@ -2644,9 +2649,10 @@
           "title": "Approximate counting of common bases of two matroids",
           "path": "preprints/Approximate-counting-of-common-bases-of-two-matroids-September-23-2026/main.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual common-bases FPRAS with independent equal-rank matroid oracles and polynomial worst-run bit/oracle counts. General capped allocations not matroid bases automatically. HOLD."
     },
     {
       "family_id": "115",
@@ -2655,13 +2661,13 @@
       "lean_family_doc": "lean/docs/115.md",
       "triage_priority": "A",
       "triage_reason": "Contingency table sampler for constrained procedural distributions; exact finite RNG semantics.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_math_model_tested",
       "papers": [
         {
           "title": "Exact Uniform Sampling of Contingency Tables with Arbitrary Margins",
           "path": "preprints/Exact-Uniform-Sampling-of-Contingency-Tables-with-Arbitrary-Margins-September-24-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_math_model_tested"
         },
         {
           "title": "An FPRAS for Cell-Bounded Contingency Tables",
@@ -2669,7 +2675,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual exact arbitrary-margin table theorem intro/model/signatures/transport read; independent finite bounded labels/suffix-symmetry BigInt DP exact unranking, dynamic cap-suffix merge. Useful restricted offline allocation; variable caps budget refusal, HOLD native."
     },
     {
       "family_id": "116",
@@ -2834,15 +2841,16 @@
       "lean_family_doc": "lean/docs/124.md",
       "triage_priority": "A",
       "triage_reason": "Job scheduling exact complexity; potential agent/build resource plans, restricted unit job model.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "A Polynomial-Time Algorithm for Three-Machine Unit-Job Scheduling",
           "path": "preprints/A-polynomial-time-algorithm-for-three-machine-unit-job-scheduling-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual deterministic optimal unit-job precedence scheduling on exactly three identical machines, published polynomial exponent150020; not mixed GPU/build jobs. HOLD."
     },
     {
       "family_id": "125",
@@ -2972,15 +2980,16 @@
       "lean_family_doc": "lean/docs/131.md",
       "triage_priority": "A",
       "triage_reason": "Graph switch mixing, stochastic procedural constrained graphs; finite burn-in and native needs.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Polynomial mixing of the switch chain for every graphical degree sequence",
           "path": "preprints/Polynomial-Mixing-of-the-Switch-Chain-for-Every-Graphical-Degree-Sequence-September-25-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual simple undirected fixed-degree switch-chain bound 2n^8 and expected-time exact sampling corollary; huge practical burn-in and no connectivity guarantee. HOLD procedural graph generation."
     },
     {
       "family_id": "132",
@@ -3006,13 +3015,13 @@
       "lean_family_doc": "lean/docs/133.md",
       "triage_priority": "A",
       "triage_reason": "Graph refinement geometry/mesh isomorphism; complexity result, not direct faster WL.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Parity lifts and bounded-treewidth witnesses for Weisfeiler–Leman equivalence",
           "path": "preprints/Parity-lifts-and-bounded-treewidth-witnesses-for-Weisfeiler-Leman-equivalence-September-25-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         },
         {
           "title": "The complexity of identifying a graph by Weisfeiler–Leman refinement",
@@ -3032,7 +3041,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual k≥4 parity-lift equivalence reduction and independent selected comparator scope; complexity/counterexamples not practical graph-isomorphism solver. HOLD."
     },
     {
       "family_id": "134",
@@ -3162,7 +3172,7 @@
       "lean_family_doc": "lean/docs/140.md",
       "triage_priority": "A",
       "triage_reason": "Projection moments/cap domination, memory–sample tradeoffs; potential positive angular transport, no direct solver.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_sections_read",
       "papers": [
         {
           "title": "Memory and precision in noiseless Gaussian regression",
@@ -3186,7 +3196,7 @@
           "title": "Projection moments, positive cap domination, and Riesz estimates on the sphere",
           "path": "preprints/Projection-moments-positive-cap-domination-and-Riesz-estimates-on-the-sphere-September-27-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_sections_read"
         },
         {
           "title": "Replacing Gaussian observations in memory-constrained inference",
@@ -3200,7 +3210,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual projection moment and cap domination sections read; high-d Gaussian routing with d sufficiently large,k=floor(d/16), positive measure and a.e. density hypotheses; no direct 3D lighting bound. HOLD."
     },
     {
       "family_id": "141",
@@ -3341,16 +3352,16 @@
       "lean_family_doc": "lean/docs/148.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "independent_lane_selected_statement_read",
+      "reading_stage": "independent_math_model_tested",
       "papers": [
         {
           "title": "The entropy-rate dimension formula for self-similar measures on the line",
           "path": "preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026/main.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "independent_lane_selected_statement_read"
+          "reading_status": "independent_math_model_tested"
         }
       ],
-      "transfer_disposition": "Independent actual finite real similarities entropy-rate dimension statement read, exact overlaps/signed unequal ratios, no absolute continuity; authored common-base finite microtexture histogram/CDF model active."
+      "transfer_disposition": "Actual self-similar dimension theorem + independent aligned integer-base finite histogram witness6073296d; depth80 exact aligned wins, arbitrary carry CDF loses, infinite-tail interval checked. HOLD general."
     },
     {
       "family_id": "149",
@@ -3359,13 +3370,13 @@
       "lean_family_doc": "lean/docs/149.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "Uniform Permanence in Weakly Reversible Mass-Action Systems",
           "path": "preprints/Uniform-Permanence-in-Weakly-Reversible-Mass-Action-Systems-October-5-2026/permanence.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_related_model_tested"
         },
         {
           "title": "Boundedness and persistence of weakly reversible mass-action systems",
@@ -3373,7 +3384,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual weakly reversible mass-action permanence theorem; independent isolated reversible binding scalar exact flow600ae111, coupled network splitting negative. HOLD general."
     },
     {
       "family_id": "150",
@@ -7396,15 +7408,16 @@
       "lean_family_doc": "lean/docs/327.md",
       "triage_priority": "A",
       "triage_reason": "Markov type geometric regularity; candidate diagnostics but abstract.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Nontrivial Markov Type Forces Superreflexivity",
           "path": "preprints/Nontrivial-Markov-Type-Forces-Superreflexivity-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual Banach-space nontrivial Markov type implies superreflexivity, independent comparator scope; no finite stochastic scene solver. HOLD."
     },
     {
       "family_id": "328",
@@ -7912,7 +7925,7 @@
           "reading_status": "metadata_only"
         }
       ],
-      "transfer_disposition": "Fixed smooth closed 2D manifold global eigenfunction nodal length, no local tile guarantee; HOLD, c69e44ba..."
+      "transfer_disposition": "Fixed smooth closed 2D manifold global eigenfunction nodal length, no local tile guarantee; HOLD, c69e44ba... Independent selected NodalLength comparator scope screened."
     },
     {
       "family_id": "351",
@@ -7921,7 +7934,7 @@
       "lean_family_doc": null,
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "A closed Ricci flow with bounded scalar curvature and finite-time curvature blowup",
@@ -7933,7 +7946,7 @@
           "title": "Bounded scalar curvature and smooth extension of four-dimensional Ricci flow",
           "path": "preprints/Bounded-scalar-curvature-and-smooth-extension-of-four-dimensional-Ricci-flow-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         },
         {
           "title": "Path selection and an elliptic inequality on degenerating Ricci-flat trees",
@@ -7941,7 +7954,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual bounded scalar curvature extension for smooth closed 4D Ricci flow Thm1.1, not arbitrary mesh solver. HOLD."
     },
     {
       "family_id": "352",
@@ -8123,7 +8137,7 @@
           "reading_status": "metadata_only"
         }
       ],
-      "transfer_disposition": "Weak MTW on smooth compact manifold implies convex tangent injectivity domain; no arbitrary cost/polyhedral mesh or finite solver, finite-family formalized subresults only. HOLD. Independent material lane also read corresponding actual theorem statement."
+      "transfer_disposition": "Weak MTW on smooth compact manifold implies convex tangent injectivity domain; no arbitrary cost/polyhedral mesh or finite solver, finite-family formalized subresults only. HOLD. Independent material lane also read corresponding actual theorem statement. Same independent selfsimilar research source note confirms strict assumptions, HOLD."
     },
     {
       "family_id": "361",
@@ -8172,13 +8186,13 @@
       "lean_family_doc": "lean/docs/363.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "Nonuniqueness with local conservation for the hard-sphere Boltzmann equation",
           "path": "preprints/Nonuniqueness-with-local-conservation-for-the-hard-sphere-Boltzmann-equation-October-5-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         },
         {
           "title": "Nonuniqueness for the periodic hard-sphere Boltzmann equation",
@@ -8186,7 +8200,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual conservative entropy-solution hard-sphere Boltzmann nonuniqueness Thm1.2, not classical solver failure. HOLD."
     },
     {
       "family_id": "364",
@@ -8210,7 +8225,7 @@
           "reading_status": "metadata_only"
         }
       ],
-      "transfer_disposition": "Boltzmann-Grad L1 convergence fixed-order marginals on regular kinetic interval with bounded classical solution and specific scaling, no finite particle-count error rate. HOLD ordinary game gas/particle simulation."
+      "transfer_disposition": "Boltzmann-Grad L1 convergence fixed-order marginals on regular kinetic interval with bounded classical solution and specific scaling, no finite particle-count error rate. HOLD ordinary game gas/particle simulation. Independent actual theorem A also read by binding lane; no graphics solver implication."
     },
     {
       "family_id": "365",
@@ -8317,7 +8332,7 @@
           "reading_status": "selected_statement_read"
         }
       ],
-      "transfer_disposition": "First positive Neumann eigenfunction on smooth bounded simply connected plane has no interior critical points; arbitrary heat field/multiple excited modes/holes not covered. HOLD thermal culling. Independent local geometry lane also read exact Lean scope/comparator and screened direct general algorithm. Independent material lane also read corresponding actual theorem statement."
+      "transfer_disposition": "First positive Neumann eigenfunction on smooth bounded simply connected plane has no interior critical points; arbitrary heat field/multiple excited modes/holes not covered. HOLD thermal culling. Independent local geometry lane also read exact Lean scope/comparator and screened direct general algorithm. Independent material lane also read corresponding actual theorem statement. Same independent selfsimilar source confirms first-mode scope, HOLD."
     },
     {
       "family_id": "370",
@@ -8504,7 +8519,7 @@
           "reading_status": "selected_statement_read"
         }
       ],
-      "transfer_disposition": "Infinity-harmonic interior C1α estimate in d≥3, exponent nonexplicit, no boundary/endpoint result; no finite interpolation budget. HOLD. Independent material lane also read corresponding actual theorem statement."
+      "transfer_disposition": "Infinity-harmonic interior C1α estimate in d≥3, exponent nonexplicit, no boundary/endpoint result; no finite interpolation budget. HOLD. Independent material lane also read corresponding actual theorem statement. Same independent selfsimilar source confirms nonexplicit interior exponent, HOLD."
     },
     {
       "family_id": "378",
