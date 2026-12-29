@@ -367,7 +367,24 @@ static Error _parse_obj(const String &p_path, List<Ref<ImporterMesh>> &r_meshes,
 						surf_tool->set_normal(normals[norm]);
 						if (generate_tangents && !uses_uvs) {
 							// We can't generate tangents without UVs, so create dummy tangents.
-							Vector3 tan = Vector3(normals[norm].z, -normals[norm].x, normals[norm].y).cross(normals[norm].normalized()).normalized();
+							const Vector3 unit_normal = normals[norm].normalized();
+							Vector3 tan = Vector3(normals[norm].z, -normals[norm].x, normals[norm].y).cross(unit_normal).normalized();
+							// Keep the existing dummy tangent on well-conditioned inputs.
+							// The historical permutation can be parallel to the normal;
+							// normalization then yields zero or amplifies cancellation.
+							// Match the existing OBJ compression perpendicularity tolerance.
+							if (unit_normal.is_finite() && unit_normal.is_normalized()) {
+								const Vector3 permuted(unit_normal.z, -unit_normal.x, unit_normal.y);
+								if (permuted.cross(unit_normal).length_squared() <= 1e-10 ||
+										!tan.is_finite() || Math::abs(tan.length_squared() - 1.0) > 0.0001 ||
+										Math::abs(tan.dot(unit_normal)) > 0.0001) {
+									const Vector3 magnitude = unit_normal.abs();
+									const Vector3 axis = magnitude.x <= magnitude.y && magnitude.x <= magnitude.z ? Vector3(1, 0, 0) :
+											magnitude.y <= magnitude.z ? Vector3(0, 1, 0) : Vector3(0, 0, 1);
+									// The least-aligned axis guarantees a nonzero, well-conditioned cross.
+									tan = axis.cross(unit_normal).normalized();
+								}
+							}
 							surf_tool->set_tangent(Plane(tan.x, tan.y, tan.z, 1.0));
 						}
 					} else {
