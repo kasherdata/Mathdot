@@ -1,0 +1,123 @@
+#version 450
+
+// Offline GPU mathematics workshop - Lane 1 (Material and texture bakery).
+// Pass 1 (horizontal rows): exact 32-bit signed integer 1D parabolic lower
+// envelope for the 2D separable periodic Euclidean feature transform.
+//
+// Core Vulkan 1.1 / GLSL 450 with zero GL_ARB_gpu_shader_int64 dependency.
+// Across all valid_dimensions (1 <= W, H <= 8192, W * H <= 4,194,304) and
+// integer step weights 1..3, every numerator satisfies:
+//   |num| <= 3 * (3 * 8192 - 1)^2 = 1,811,791,875 < INT32_MAX (2,147,483,647).
+
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(set = 0, binding = 0, std430) readonly buffer ParamsBuf {
+	int width;
+	int height;
+	int wrap_x;
+	int wrap_y;
+	int weight_x;
+	int weight_y;
+	int pad0;
+	int pad1;
+} params;
+
+layout(set = 0, binding = 1, std430) readonly buffer MaskBuf {
+	int mask[];
+} src_mask;
+
+layout(set = 0, binding = 2, std430) buffer Stack1Buf {
+	// Per-row envelope stack slice: ivec4(unrolled_pos, start_query, site_id, 0).
+	ivec4 entries[];
+} scratch;
+
+layout(set = 0, binding = 3, std430) writeonly buffer Pass1OutBuf {
+	// Per-pixel Pass-1 output: ivec4(horiz_cost, site_id, offset_x, 0).
+	ivec4 cells[];
+} pass1_out;
+
+const int EMPTY = -1;
+const int NEG_INF = (-2147483647 - 1);
+
+void main() {
+	int w = params.width;
+	int h = params.height;
+	int wx = params.weight_x;
+	int wy = params.weight_y;
+	if (w < 1 || h < 1 || w > 8192 || h > 8192 || (w * h) > 4194304) {
+		return;
+	}
+	if (wx < 1 || wx > 3 || wy < 1 || wy > 3) {
+		return;
+	}
+
+	int y = int(gl_GlobalInvocationID.x);
+	if (y >= h) {
+		return;
+	}
+
+	int copies_x = (params.wrap_x != 0) ? 3 : 1;
+	int query_base_x = (params.wrap_x != 0) ? w : 0;
+	int row_offset = y * w;
+	int stack_base = y * (copies_x * w);
+	int count = 0;
+
+	for (int copy = 0; copy < copies_x; ++copy) {
+		int copy_offset = copy * w;
+		for (int sx = 0; sx < w; ++sx) {
+			if (src_mask.mask[row_offset + sx] == 0) {
+				continue;
+			}
+			int q = copy_offset + sx;
+			int site_id = row_offset + sx;
+			int start = NEG_INF;
+
+			while (count > 0) {
+				ivec4 prev = scratch.entries[stack_base + count - 1];
+				int prev_p = prev.x;
+				int prev_start = prev.y;
+				int prev_id = prev.z;
+
+				int diff_sq = (q - prev_p) * (q + prev_p);
+				int num = wx * diff_sq;
+				int denom = 2 * wx * (q - prev_p);
+
+				// GLSL 4.50 Section 5.9 leaves '%' undefined for negative operands;
+				// compute exact truncation-quotient remainder using '/', '*', '-'.
+				int q_div = num / denom;
+				int rem = num - q_div * denom;
+				int ceil_q = q_div + (rem > 0 ? 1 : 0);
+				start = ceil_q + ((rem == 0 && site_id > prev_id) ? 1 : 0);
+
+				if (start > prev_start) {
+					break;
+				}
+				--count;
+			}
+
+			if (count == 0) {
+				start = NEG_INF;
+			}
+			scratch.entries[stack_base + count] = ivec4(q, start, site_id, 0);
+			++count;
+		}
+	}
+
+	if (count == 0) {
+		for (int x = 0; x < w; ++x) {
+			pass1_out.cells[row_offset + x] = ivec4(EMPTY, EMPTY, 0, 0);
+		}
+		return;
+	}
+
+	int cur_idx = 0;
+	for (int x = 0; x < w; ++x) {
+		int query_x = query_base_x + x;
+		while ((cur_idx + 1) < count && scratch.entries[stack_base + cur_idx + 1].y <= query_x) {
+			++cur_idx;
+		}
+		ivec4 win = scratch.entries[stack_base + cur_idx];
+		int dx = query_x - win.x;
+		pass1_out.cells[row_offset + x] = ivec4(wx * dx * dx, win.z, dx, 0);
+	}
+}
