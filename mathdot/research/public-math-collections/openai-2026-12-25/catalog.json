@@ -40,17 +40,17 @@
     "stage": {
       "metadata_only": 370,
       "selected_sections_read": 4,
-      "selected_statement_read": 2,
+      "independent_math_model_tested": 3,
       "independent_lane_abstract_screen": 2,
-      "independent_math_model_tested": 2,
+      "selected_statement_read": 1,
       "prior_selected_sections_read": 2
     },
     "paper_stage": {
       "metadata_only": 753,
       "selected_sections_read": 4,
-      "selected_statement_read": 2,
+      "independent_math_model_tested": 3,
       "independent_lane_abstract_screen": 1,
-      "independent_math_model_tested": 2,
+      "selected_statement_read": 1,
       "prior_selected_sections_read": 2
     }
   },
@@ -1819,16 +1819,16 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Radial Bochner–Riesz multipliers and band filtering; compare with standard kernels.",
-      "reading_stage": "selected_statement_read",
+      "reading_stage": "independent_math_model_tested",
       "papers": [
         {
           "title": "Bochner–Riesz multipliers in three dimensions",
           "path": "preprints/Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026/Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "selected_statement_read"
+          "reading_status": "independent_math_model_tested"
         }
       ],
-      "transfer_disposition": "Actual Bochner–Riesz paper introduction theorem read; continuum L3 boundedness no finite numerical constants or GPU kernel. HOLD direct filter transfer. Independent material-skeptic lane active on 3D filter comparison."
+      "transfer_disposition": "Actual paper intro statement and independent PDF Eq1.1/Thm1.1 read. Independent lane radial 3D volume filter test HOLD: negative step ringing, strong direct midpoint more accurate in mixed/near/high/axis/diagonal; original polynomial sinc product guarded alternative separate. Published dcbfdae5... no theorem proof or native claim."
     },
     {
       "family_id": "079",
