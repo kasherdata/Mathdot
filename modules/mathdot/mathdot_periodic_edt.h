@@ -176,4 +176,133 @@ inline void transform_values(const int64_t *p_values, int p_width, int p_height,
 	}
 }
 
+inline bool valid_step_weights(int64_t p_weight_x, int64_t p_weight_y) {
+	return p_weight_x >= 1 && p_weight_x <= MAX_CURVATURE && p_weight_y >= 1 && p_weight_y <= MAX_CURVATURE;
+}
+
+struct FeatureSite {
+	int64_t position;
+	int64_t cost;
+	int64_t start;
+	int32_t site_id;
+	int32_t offset_x;
+};
+
+struct FeatureColumnEntry {
+	int64_t cost;
+	int32_t site_id;
+	int32_t offset_x;
+};
+
+// Exact canonical periodic feature transform (discrete Voronoi diagram and
+// shortest torus offsets). Ties in weighted squared distance break by smaller
+// row-major site index (sy * width + sx), then by smaller signed offset.
+inline void transform_features(const uint8_t *p_mask, int p_width, int p_height, bool p_wrap_x, bool p_wrap_y, int64_t p_weight_x, int64_t p_weight_y, int32_t *r_sites, int32_t *r_offset_x, int32_t *r_offset_y, int64_t *r_distance_squared) {
+	std::vector<FeatureSite> stack(std::max((p_wrap_x ? 3 : 1) * p_width, (p_wrap_y ? 3 : 1) * p_height));
+	bool any_site = false;
+	const int copies_x = p_wrap_x ? 3 : 1;
+	const int query_base_x = p_wrap_x ? p_width : 0;
+	for (int y = 0; y < p_height; ++y) {
+		const int row_offset = y * p_width;
+		int count = 0;
+		for (int copy = 0; copy < copies_x; ++copy) {
+			for (int sx = 0; sx < p_width; ++sx) {
+				if (!p_mask[row_offset + sx]) {
+					continue;
+				}
+				const int64_t q = int64_t(copy) * p_width + sx;
+				const int32_t site_id = y * p_width + sx;
+				int64_t start = std::numeric_limits<int64_t>::min();
+				while (count > 0) {
+					const FeatureSite &prev = stack[count - 1];
+					const int64_t num = p_weight_x * (q * q - prev.position * prev.position);
+					const int64_t denom = 2 * p_weight_x * (q - prev.position);
+					start = ceil_div(num, denom) + ((num % denom == 0 && site_id > prev.site_id) ? 1 : 0);
+					if (start > prev.start) {
+						break;
+					}
+					--count;
+				}
+				if (count == 0) {
+					start = std::numeric_limits<int64_t>::min();
+				}
+				stack[count++] = { q, 0, start, site_id, 0 };
+			}
+		}
+		if (count == 0) {
+			std::fill_n(r_distance_squared + row_offset, p_width, EMPTY);
+			continue;
+		}
+		any_site = true;
+		int active = 0;
+		for (int x = 0; x < p_width; ++x) {
+			const int64_t query_x = int64_t(query_base_x) + x;
+			while (active + 1 < count && stack[active + 1].start <= query_x) {
+				++active;
+			}
+			const int64_t dx = query_x - stack[active].position;
+			const int idx = row_offset + x;
+			r_sites[idx] = stack[active].site_id;
+			r_offset_x[idx] = static_cast<int32_t>(dx);
+			r_distance_squared[idx] = p_weight_x * dx * dx;
+		}
+	}
+	if (!any_site) {
+		const int64_t total = int64_t(p_width) * p_height;
+		std::fill_n(r_sites, total, int32_t(-1));
+		std::fill_n(r_offset_x, total, int32_t(0));
+		std::fill_n(r_offset_y, total, int32_t(0));
+		std::fill_n(r_distance_squared, total, EMPTY);
+		return;
+	}
+	std::vector<FeatureColumnEntry> column(p_height);
+	const int copies_y = p_wrap_y ? 3 : 1;
+	const int query_base_y = p_wrap_y ? p_height : 0;
+	for (int x = 0; x < p_width; ++x) {
+		for (int y = 0; y < p_height; ++y) {
+			const int idx = y * p_width + x;
+			column[y] = { r_distance_squared[idx], r_sites[idx], r_offset_x[idx] };
+		}
+		int count = 0;
+		for (int copy = 0; copy < copies_y; ++copy) {
+			for (int sy = 0; sy < p_height; ++sy) {
+				const FeatureColumnEntry &entry = column[sy];
+				if (entry.cost == EMPTY) {
+					continue;
+				}
+				const int64_t q = int64_t(copy) * p_height + sy;
+				int64_t start = std::numeric_limits<int64_t>::min();
+				while (count > 0) {
+					const FeatureSite &prev = stack[count - 1];
+					const int64_t num = entry.cost - prev.cost + p_weight_y * (q * q - prev.position * prev.position);
+					const int64_t denom = 2 * p_weight_y * (q - prev.position);
+					start = ceil_div(num, denom) + ((num % denom == 0 && entry.site_id > prev.site_id) ? 1 : 0);
+					if (start > prev.start) {
+						break;
+					}
+					--count;
+				}
+				if (count == 0) {
+					start = std::numeric_limits<int64_t>::min();
+				}
+				stack[count++] = { q, entry.cost, start, entry.site_id, entry.offset_x };
+			}
+		}
+		int active = 0;
+		for (int y = 0; y < p_height; ++y) {
+			const int64_t query_y = int64_t(query_base_y) + y;
+			while (active + 1 < count && stack[active + 1].start <= query_y) {
+				++active;
+			}
+			const FeatureSite &win = stack[active];
+			const int64_t dy = query_y - win.position;
+			const int idx = y * p_width + x;
+			r_sites[idx] = win.site_id;
+			r_offset_x[idx] = win.offset_x;
+			r_offset_y[idx] = static_cast<int32_t>(dy);
+			r_distance_squared[idx] = win.cost + p_weight_y * dy * dy;
+		}
+	}
+}
+
 } // namespace MathdotPeriodicEDT

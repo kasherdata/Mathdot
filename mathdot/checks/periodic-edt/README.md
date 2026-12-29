@@ -19,6 +19,14 @@ For unit curvature, put −1 at marked pixels and (width − 1)² + (height − 
 
 A separate 4096-pixel periodic line puts costs 0 and 1 at indices 0 and 2, with all other costs at the allowed maximum. At curvature 10⁹ the first site wins at pixel 1 by exactly one. In the middle copy, rounding both quadratic intercepts to binary64 before subtraction can discard that unit. The row and column tests check every pixel against the direct minimum of the two marked parabolas and the constant background.
 
+### Nearest-site Voronoi features and signed torus steps
+
+`MathdotTexture.nearest_site(mask, width, height, wrap_x=false, wrap_y=false, weight_x=1, weight_y=1)` and `MathdotPeriodicEDT::transform_features` return the winning row-major site index `sites` (`site_y * width + site_x`), the shortest signed pixel offsets `offset_x` and `offset_y` (`x - site_x` and `y - site_y`, adjusted across any wrapped seam), and the weighted squared distance `weight_x * dx^2 + weight_y * dy^2`. Carrying the winning site dimension by dimension follows Calvin R. Maurer, Jr., Rensheng Qi and Vijay Raghavan, *A Linear Time Algorithm for Computing Exact Euclidean Distance Transforms of Binary Images in Arbitrary Dimensions* (IEEE Transactions on Pattern Analysis and Machine Intelligence 25(2), 265–270, 2003, DOI 10.1109/TPAMI.2003.1177156).
+
+Across three periodic copies per wrapped axis, naive parabola ordering can flip equal-distance winners across a tile seam because copy order and site-index order disagree across the border. Here, exact integer parabola crossings add one pixel whenever two parabolas tie at an integer coordinate and the right parabola has a larger canonical site index (`site_y * width + site_x`). When two periodic copies of the same site tie halfway across an even axis, their site indices are equal, so the right copy wins and deterministically gives `-width / 2` or `-height / 2`. An all-zero mask fills `sites` and `distance_squared` with `-1` and both offsets with `0`. Step weights are bounded to `1..1000000000`, keeping all intermediate numerators well within signed 64-bit arithmetic.
+
+Compiled with GCC 13.5 (`g++ -std=c++17 -O2 -Wall -Wextra -Werror -I.` and `-O2 -DNDEBUG -Wall -Wextra -Werror -I.`), `oracle.cpp` verified 3,464 binary/signed mask-wrap cases (1,739,556 binary distances and 3,479,112 signed values), 13,416 feature cases (4,867,820 pixels / 19,471,280 output entries across all 512 3×3 masks × 4 wrap modes × 5 isotropic/anisotropic weight pairs, 350 random rectangular masks, even-period antipodal self-ties, circularly shifted seam ties, 12-site and 16-site co-circular and co-elliptical rings, and 8192×1 / 1×8192 strips at maximum step weight), 9 live `-DNDEBUG` negative mutation rejections, and 8,192 crossing values.
+
 Reproduction from engine root:
 ```
 g++ -O2 -std=c++17 -I. -DNDEBUG -Wall -Wextra -Werror mathdot/checks/periodic-edt/oracle.cpp -o /tmp/periodic-oracle

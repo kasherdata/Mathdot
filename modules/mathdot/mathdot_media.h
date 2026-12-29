@@ -62,5 +62,7 @@ public:
 	static PackedInt64Array parabolic_erode(const PackedInt64Array &p_values, int64_t p_width, int64_t p_height, int64_t p_curvature_x, int64_t p_curvature_y, bool p_wrap_x = false, bool p_wrap_y = false);
 	static PackedInt64Array parabolic_dilate(const PackedInt64Array &p_values, int64_t p_width, int64_t p_height, int64_t p_curvature_x, int64_t p_curvature_y, bool p_wrap_x = false, bool p_wrap_y = false);
 	static PackedInt64Array parabolic_open(const PackedInt64Array &p_values, int64_t p_width, int64_t p_height, int64_t p_curvature_x, int64_t p_curvature_y, bool p_wrap_x = false, bool p_wrap_y = false);
+	static PackedInt64Array parabolic_close(const PackedInt64Array &p_values, int64_t p_width, int64_t p_height, int64_t p_curvature_x, int64_t p_curvature_y, bool p_wrap_x = false, bool p_wrap_y = false);
 	static PackedInt64Array distance_squared(const PackedByteArray &p_mask, int64_t p_width, int64_t p_height, bool p_wrap_x = false, bool p_wrap_y = false);
+	static Dictionary nearest_site(const PackedByteArray &p_mask, int64_t p_width, int64_t p_height, bool p_wrap_x = false, bool p_wrap_y = false, int64_t p_weight_x = 1, int64_t p_weight_y = 1);
 };
