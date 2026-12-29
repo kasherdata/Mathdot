@@ -1,0 +1,64 @@
+bin 0 0.001 cap_reference 35862 half_axis_zero 45310
+half n 72176 invalid 60740 zero_when_nonzero 8 rel>1% 8 relative>10% 8 maxrel 1.0 RMSE log1p 1.8485847060367059e-09
+half_ftz n 72176 invalid 72176 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0 RMSE log1p nan
+fp32_source n 72176 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0 RMSE log1p 0.0
+promoted_half_axes n 72176 invalid 45310 zero_when_nonzero 6 rel>1% 495 relative>10% 271 maxrel 5.25 RMSE log1p 0.028482090399563228
+promoted_ratio n 72176 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0 RMSE log1p 0.0
+gate_r0125 n 72176 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0 RMSE log1p 0.0
+bin 0.001 0.01 cap_reference 14122 half_axis_zero 0
+half n 35910 invalid 16728 zero_when_nonzero 3715 rel>1% 3715 relative>10% 3715 maxrel 1.0 RMSE log1p 1.3492281904894081
+half_ftz n 35910 invalid 35260 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0 RMSE log1p 0.0
+fp32_source n 35910 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0005743825387708214 RMSE log1p 4.021910522849856e-06
+promoted_half_axes n 35910 invalid 0 zero_when_nonzero 2 rel>1% 952 relative>10% 50 maxrel 0.5960464477539062 RMSE log1p 0.006233195228327766
+promoted_ratio n 35910 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0005830903790087463 RMSE log1p 4.055605824971845e-06
+gate_r0125 n 35910 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0005830903790087463 RMSE log1p 4.055605824971845e-06
+bin 0.01 0.05 cap_reference 6583 half_axis_zero 0
+half n 25078 invalid 1173 zero_when_nonzero 2128 rel>1% 12990 relative>10% 8539 maxrel 4332.081136950905 RMSE log1p 1.6120220545494535
+half_ftz n 25078 invalid 13638 zero_when_nonzero 9337 rel>1% 9337 relative>10% 9337 maxrel 1.0 RMSE log1p 0.05248704928040404
+fp32_source n 25078 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0009514747859181732 RMSE log1p 6.8921923768270185e-06
+promoted_half_axes n 25078 invalid 0 zero_when_nonzero 0 rel>1% 83 relative>10% 5 maxrel 0.5960464477539062 RMSE log1p 0.0004311311174378917
+promoted_ratio n 25078 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0008547008547008547 RMSE log1p 3.742798455345348e-06
+gate_r0125 n 25078 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0008547008547008547 RMSE log1p 3.742798455345348e-06
+bin 0.05 0.125 cap_reference 0 half_axis_zero 0
+half n 14414 invalid 0 zero_when_nonzero 0 rel>1% 1150 relative>10% 774 maxrel 5.519108280254777 RMSE log1p 0.19436370796798313
+half_ftz n 14414 invalid 2855 zero_when_nonzero 7079 rel>1% 7979 relative>10% 7452 maxrel 4.177966101694915 RMSE log1p 0.7573864082175956
+fp32_source n 14414 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0006591957811470006 RMSE log1p 6.906053722861163e-06
+promoted_half_axes n 14414 invalid 0 zero_when_nonzero 0 rel>1% 63 relative>10% 1 maxrel 0.3333333333333333 RMSE log1p 0.0004426833253809301
+promoted_ratio n 14414 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0 RMSE log1p 0.0
+gate_r0125 n 14414 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0 RMSE log1p 0.0
+bin 0.125 0.25 cap_reference 0 half_axis_zero 0
+half n 10876 invalid 0 zero_when_nonzero 0 rel>1% 4 relative>10% 0 maxrel 0.017241379310344827 RMSE log1p 0.0005480000263832449
+half_ftz n 10876 invalid 0 zero_when_nonzero 306 rel>1% 627 relative>10% 316 maxrel 1.0 RMSE log1p 0.006786424838105471
+fp32_source n 10876 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.000757002271006813 RMSE log1p 7.247910028352038e-08
+promoted_half_axes n 10876 invalid 0 zero_when_nonzero 0 rel>1% 3 relative>10% 0 maxrel 0.017241379310344827 RMSE log1p 0.00036289517761333784
+promoted_ratio n 10876 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.000671591672263264 RMSE log1p 7.247904593597061e-08
+gate_r0125 n 10876 invalid 0 zero_when_nonzero 0 rel>1% 4 relative>10% 0 maxrel 0.017241379310344827 RMSE log1p 0.0005480000263832449
+bin 0.25 1.0001 cap_reference 0 half_axis_zero 0
+half n 21543 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.007929515418502203 RMSE log1p 0.00045766629572203065
+half_ftz n 21543 invalid 0 zero_when_nonzero 11 rel>1% 11 relative>10% 11 maxrel 1.0 RMSE log1p 0.0004576284631537268
+fp32_source n 21543 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0009302325581395349 RMSE log1p 6.171117812434926e-06
+promoted_half_axes n 21543 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.006811989100817439 RMSE log1p 0.0002768117354449325
+promoted_ratio n 21543 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0009302325581395349 RMSE log1p 5.467331763005467e-06
+gate_r0125 n 21543 invalid 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.007929515418502203 RMSE log1p 0.00045766629572203065
+control 0.001 reference [6.55e+04 6.55e+04 6.55e+04 0.00e+00] source [nan nan nan  0.] ratio [65504. 65504. 65504.     0.]
+control 0.005 reference [6.55e+04 6.55e+04 6.55e+04 0.00e+00] source [nan nan nan  0.] ratio [65504. 65504. 65504.     0.]
+control 0.01 reference [6.55e+04 6.55e+04 6.55e+04 0.00e+00] source [nan nan nan  0.] ratio [65504. 65504. 65504.     0.]
+control 0.02 reference [6.55e+04 6.55e+04 6.55e+04 0.00e+00] source [65504. 65504. 65504.     0.] ratio [65504. 65504. 65504.     0.]
+control 0.05 reference [5.098e+04 3.888e+04 2.042e+04 6.557e-07] source [6.55040000e+04 6.55040000e+04 6.55040000e+04 6.55651093e-07] ratio [5.09760000e+04 3.88800000e+04 2.04160000e+04 6.55651093e-07]
+control 0.1 reference [3.186e+03 2.430e+03 1.276e+03 1.025e-05] source [3.18600000e+03 2.42800000e+03 1.27400000e+03 1.03116035e-05] ratio [3.18600000e+03 2.43000000e+03 1.27600000e+03 1.02519989e-05]
+control 0.2 reference [1.991e+02 1.524e+02 8.044e+01 1.637e-04] source [1.99125000e+02 1.52500000e+02 8.03750000e+01 1.64151192e-04] ratio [1.99125000e+02 1.52375000e+02 8.04375000e+01 1.63674355e-04]
+control 0.5 reference [5.094    4.348    2.88     0.006184] source [5.09375    4.34765625 2.87695312 0.00620651] ratio [5.09375    4.34765625 2.88085938 0.00618362]
+energy 0.005 0 cap_mass 0.02317227131647606 source_finite_mass 0.0 invalid 49984 promoted_mass 0.023172238999776783
+energy 0.005 0.95 cap_mass 0.021264703862475816 source_finite_mass 0.0 invalid 49985 promoted_mass 0.02126464421113736
+energy 0.01 0 cap_mass 0.08892392502689904 source_finite_mass 0.0 invalid 45804 promoted_mass 0.08892358411822304
+energy 0.01 0.95 cap_mass 0.08809427904507515 source_finite_mass 0.0 invalid 45757 promoted_mass 0.08809436766848637
+energy 0.02 0 cap_mass 0.3317751886044866 source_finite_mass 3.58374323711739 invalid 0 promoted_mass 0.3317751295584531
+energy 0.02 0.95 cap_mass 0.3310165278206657 source_finite_mass 3.5126303261942695 invalid 0 promoted_mass 0.33101629271488814
+energy 0.05 0 cap_mass 1.0 source_finite_mass 2.2732500630343777 invalid 0 promoted_mass 1.0000015358211447
+energy 0.05 0.95 cap_mass 1.0 source_finite_mass 2.257193610467361 invalid 0 promoted_mass 1.0000003935613977
+energy 0.1 0 cap_mass 1.0 source_finite_mass 1.0002466266446213 invalid 0 promoted_mass 1.0000002507046095
+energy 0.1 0.95 cap_mass 1.0 source_finite_mass 1.0000179199855201 invalid 0 promoted_mass 0.9999999698505457
+energy 0.2 0 cap_mass 1.0 source_finite_mass 1.0003219437035786 invalid 0 promoted_mass 1.0000015095675503
+energy 0.2 0.95 cap_mass 1.0 source_finite_mass 1.000021649875181 invalid 0 promoted_mass 1.000000046685068
+energy 0.5 0 cap_mass 1.0 source_finite_mass 1.0001631303692613 invalid 0 promoted_mass 0.999999702238678
+energy 0.5 0.95 cap_mass 1.0 source_finite_mass 1.0004053710387903 invalid 0 promoted_mass 0.9999997596853631

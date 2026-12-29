@@ -1,0 +1,36 @@
+source valid_target 55044 unrepresentable_target 62256 source_or_candidate_invalid_on_valid 15454
+source n 4262 invalid 3559 nan 3559 inf 0 zero_when_nonzero 703 rel>1% 703 relative>10% 703 maxrel 1.0 RMSE log1p 6.935201132974575
+source n 14877 invalid 10807 nan 185 inf 10622 zero_when_nonzero 1232 rel>1% 3220 relative>10% 1558 maxrel 1.4894795127353266 RMSE log1p 4.199922170476862
+source n 11577 invalid 1088 nan 0 inf 1088 zero_when_nonzero 0 rel>1% 103 relative>10% 0 maxrel 0.017272185824895772 RMSE log1p 0.0021082935453547625
+source n 24326 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 2 relative>10% 0 maxrel 0.025 RMSE log1p 0.000594122940552967
+D_cap valid_target 55044 unrepresentable_target 62256 source_or_candidate_invalid_on_valid 0
+D_cap n 4262 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 2157 relative>10% 2089 maxrel 0.9896298363095238 RMSE log1p 1.6079538498212989
+D_cap n 14877 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 5617 relative>10% 5378 maxrel 0.989956452404318 RMSE log1p 1.1872611733930956
+D_cap n 11577 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.002102312543798178 RMSE log1p 0.0004945459552070092
+D_cap n 24326 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 1 relative>10% 0 maxrel 0.025 RMSE log1p 0.00031664374144122035
+D32_product valid_target 55044 unrepresentable_target 62256 source_or_candidate_invalid_on_valid 0
+D32_product n 4262 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0011204481792717086 RMSE log1p 0.00038562633517638645
+D32_product n 14877 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.001184834123222749 RMSE log1p 0.0003927781812581909
+D32_product n 11577 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0016233766233766235 RMSE log1p 0.00037859240001592037
+D32_product n 24326 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.004081632653061225 RMSE log1p 0.0002546967719497171
+D32_G32_product valid_target 55044 unrepresentable_target 62256 source_or_candidate_invalid_on_valid 0
+D32_G32_product n 4262 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0005595970900951316 RMSE log1p 8.573834078492065e-06
+D32_G32_product n 14877 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0007980845969672786 RMSE log1p 8.416129686077892e-06
+D32_G32_product n 11577 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0006688963210702341 RMSE log1p 8.035289763720386e-06
+D32_G32_product n 24326 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0009302325581395349 RMSE log1p 9.052086780079085e-06
+final representability refused 62256
+aligned dielectric 0.005 D32 5.0886083e+08 physical product 5.0896955e+06 capped D product 655.179931640625
+aligned dielectric 0.01 D32 3.1803802e+07 physical product 318105.97 capped D product 655.179931640625
+aligned dielectric 0.02 D32 1.9877376e+06 physical product 19881.623 capped D product 655.179931640625
+aligned dielectric 0.03 D32 393039.12 physical product 3931.231 capped D product 655.179931640625
+aligned dielectric 0.05 D32 50979.348 physical product 509.90237 capped D product 509.90237
+aligned dielectric 0.1 D32 3186.2092 physical product 31.868898 capped D product 31.868898
+full-light scalar channel valid represented 66906 unrepresentable 50394 source invalid 33866 promoted gate invalid 0 candidate invalid 0
+full_source n 11383 invalid 11383 nan 11383 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0 RMSE log1p nan
+full_promoted_gate n 11383 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0005777007510109763 RMSE log1p 5.416168885642296e-06
+full_source n 19617 invalid 19617 nan 2911 inf 16706 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0 RMSE log1p nan
+full_promoted_gate n 19617 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0008968609865470852 RMSE log1p 8.97702023165424e-06
+full_source n 11578 invalid 2866 nan 0 inf 2866 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.004329004329004329 RMSE log1p 0.0005600778441757011
+full_promoted_gate n 11578 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0006215040397762585 RMSE log1p 4.981819456035655e-06
+full_source n 24326 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0032232070910556 RMSE log1p 0.00020428885396890975
+full_promoted_gate n 24326 invalid 0 nan 0 inf 0 zero_when_nonzero 0 rel>1% 0 relative>10% 0 maxrel 0.0032232070910556 RMSE log1p 0.00020428885396890975

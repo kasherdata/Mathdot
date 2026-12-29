@@ -1,0 +1,5 @@
+float32_source 138240 invalid 0 absolute max 16.0 nonmatch 8 maxrel 0.13794796269023074
+max_case 0.0003424 1.0 6.104e-05 31520.0 31504.0
+ratio 138240 invalid 0 absolute max 16.0 nonmatch 1 maxrel 0.0005076142131979696
+max_case 0.0003424 1.0 6.104e-05 31520.0 31504.0
+outside semantics hold: roughness=0 caller skips; zero H, nonfinite/out-of-range anisotropy must not define physical NDF.
