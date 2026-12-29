@@ -25,3 +25,7 @@ Separate fast selector warm vs cold cache costs, exact cache rebuild count and c
     godot --path mathdot/research/frontier-rendering-labs/character-focus-placement-fast --rendering-method forward_plus --rendering-driver vulkan --script res://test.gd > focus_placement_fast.log 2>&1
 
 Visible Forward+ only, same scene/pixel cap, 180s host timeout suggested. JSON `FOCUS_PLACEMENT_FAST=` contains all prior GPU and visual results plus placement rows/timing strata. Exit0 PASS, exit1 failure, exit2 unsupported. Author uncompiled/unrun; parser/runtime/visual failure must be retained. No quality thresholds changed. No claims about arbitrary scene eligibility, true transparent/mipmapped/shaded hair, native renderer integration, or full-game cost.
+
+## Actual Radeon result
+
+**PASS** all eight phases and all unchanged prior visual/occlusion/guard controls. Combined bounded placement geometry median 216µs vs prior diagnostic-inclusive 1533µs; warm selector median163µs vs independent old native corner selector1471µs. Native same workload/pixel cap, no generalized scene eligibility or real-game performance claim. Next compatibility benchmark must run under a separate actual heavier game renderer without silently admitting its arbitrary materials/world.
