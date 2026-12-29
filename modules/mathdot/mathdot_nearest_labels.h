@@ -78,6 +78,7 @@ inline bool key_less(int64_t p_distance_a, int32_t p_label_a, int64_t p_distance
 // Indexed heap: every unsettled vertex/label slot has exactly one heap entry.
 // The slot indices also identify their points; keys live in the result buffers.
 class Frontier {
+	static constexpr int32_t CHILDREN = 4; // Flatter than a binary heap, so fewer far apart reads.
 	int32_t *labels;
 	int64_t *distances;
 	std::vector<int32_t> heap;
@@ -90,21 +91,23 @@ class Frontier {
 		return key_less(distances[p_a], labels[p_a], distances[p_b], labels[p_b]);
 	}
 
-	void exchange(int32_t p_a, int32_t p_b) {
-		std::swap(heap[p_a], heap[p_b]);
-		positions[heap[p_a]] = p_a;
-		positions[heap[p_b]] = p_b;
-	}
-
+	// The entry that moves is written once at the end, not swapped at each level.
 	void bubble_up(int32_t p_index) {
+		const int32_t slot = heap[p_index];
 		while (p_index > 0) {
-			const int32_t parent = (p_index - 1) / 2;
-			if (!less(heap[p_index], heap[parent])) {
+			const int32_t parent = (p_index - 1) / CHILDREN;
+			if (!less(slot, heap[parent])) {
 				break;
 			}
-			exchange(p_index, parent);
+			place(p_index, heap[parent]);
 			p_index = parent;
 		}
+		place(p_index, slot);
+	}
+
+	void place(int32_t p_index, int32_t p_slot) {
+		heap[p_index] = p_slot;
+		positions[p_slot] = p_index;
 	}
 
 public:
@@ -130,24 +133,27 @@ public:
 		if (heap.empty()) {
 			return result;
 		}
-		heap.front() = tail;
-		positions[tail] = 0;
 		int32_t index = 0;
 		const int32_t size = static_cast<int32_t>(heap.size());
 		for (;;) {
-			int32_t child = 2 * index + 1;
-			if (child >= size) {
+			const int32_t first = CHILDREN * index + 1;
+			if (first >= size) {
 				break;
 			}
-			if (child + 1 < size && less(heap[child + 1], heap[child])) {
-				++child;
+			const int32_t end = std::min(first + CHILDREN, size);
+			int32_t child = first;
+			for (int32_t i = first + 1; i < end; ++i) {
+				if (less(heap[i], heap[child])) {
+					child = i;
+				}
 			}
-			if (!less(heap[child], heap[index])) {
+			if (!less(heap[child], tail)) {
 				break;
 			}
-			exchange(index, child);
+			place(index, heap[child]);
 			index = child;
 		}
+		place(index, tail);
 		return result;
 	}
 };
@@ -183,35 +189,46 @@ inline void run(int32_t p_points, const int32_t *p_links, const int64_t *p_costs
 		costs[slot] = p_costs[i];
 	}
 	Frontier frontier(slots, r_labels, r_distances);
+	// Each block fills from its start. A full one remembers its worst slot.
+	std::vector<uint8_t> filled(p_points, 0);
+	std::vector<uint8_t> worst(p_points, 0);
 	auto offer = [&](int32_t p_point, int32_t p_label, int64_t p_distance) {
 		const int32_t base = p_point * p_k;
-		int32_t empty_slot = -1;
-		int32_t worst_slot = -1;
-		for (int32_t j = 0; j < p_k; ++j) {
-			const int32_t slot = base + j;
-			if (r_labels[slot] == p_label) {
-				if (frontier.pending(slot) && p_distance < r_distances[slot]) {
-					r_distances[slot] = p_distance;
-					frontier.add_or_decrease(slot);
-				}
+		const int32_t count = filled[p_point];
+		int32_t chosen = base + count;
+		if (count == p_k) {
+			// Nothing in a full block is worse than this slot, so an offer that
+			// doesn't beat it can't improve a label or push one out.
+			chosen = base + worst[p_point];
+			if (!key_less(p_distance, p_label, r_distances[chosen], r_labels[chosen])) {
 				return;
 			}
-			if (r_labels[slot] == NO_LABEL) {
-				empty_slot = slot;
-			} else if (frontier.pending(slot) &&
-					(worst_slot == -1 || key_less(r_distances[worst_slot], r_labels[worst_slot], r_distances[slot], r_labels[slot]))) {
-				worst_slot = slot;
+		}
+		for (int32_t slot = base; slot < base + count; ++slot) {
+			if (r_labels[slot] == p_label) {
+				if (!frontier.pending(slot) || p_distance >= r_distances[slot]) {
+					return;
+				}
+				chosen = slot;
+				break;
 			}
 		}
-		int32_t chosen = empty_slot;
-		if (chosen == -1 && worst_slot != -1 &&
-				key_less(p_distance, p_label, r_distances[worst_slot], r_labels[worst_slot])) {
-			chosen = worst_slot;
+		// Slots settle in order of their keys, and an offer is never better than
+		// the slot it came from. So a slot that is worse than an offer is pending.
+		if (chosen == base + count) {
+			++filled[p_point];
 		}
-		if (chosen != -1) {
-			r_labels[chosen] = p_label;
-			r_distances[chosen] = p_distance;
-			frontier.add_or_decrease(chosen);
+		r_labels[chosen] = p_label;
+		r_distances[chosen] = p_distance;
+		frontier.add_or_decrease(chosen);
+		if (filled[p_point] == p_k) {
+			int32_t last = base;
+			for (int32_t slot = base + 1; slot < base + p_k; ++slot) {
+				if (key_less(r_distances[last], r_labels[last], r_distances[slot], r_labels[slot])) {
+					last = slot;
+				}
+			}
+			worst[p_point] = static_cast<uint8_t>(last - base);
 		}
 	};
 	for (int32_t i = 0; i < p_seeds; ++i) {
