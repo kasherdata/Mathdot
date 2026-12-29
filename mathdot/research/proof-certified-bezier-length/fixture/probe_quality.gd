@@ -142,5 +142,61 @@ func _run() -> void:
 	need(changed.call(STATUS)==3 and changed.get_baked_points().is_empty(),"dirty refusal")
 	changed.set_point_out(0,Vector3(1,0,0))
 	need(changed.call(STATUS)==1 and absf(changed.get_baked_length()-3.0)<0.00001,"dirty recovery")
+	# Explicit stored property roundtrip; unique isolated test output only.
+	var saved := make_curve([Vector3.ZERO,Vector3(1,0,0),Vector3(2,0,0),Vector3(3,0,0)])
+	saved.set(OPT,true)
+	saved.set(ERROR,0.002)
+	var filename := "user://mathdot_quality_roundtrip_"+str(Time.get_ticks_usec())+".tres"
+	need(not FileAccess.file_exists(filename),"unique roundtrip fixture path")
+	if not FileAccess.file_exists(filename):
+		var save_error := ResourceSaver.save(saved,filename)
+		need(save_error==OK,"resource save")
+		if save_error==OK:
+			var loaded := ResourceLoader.load(filename,"Curve3D",ResourceLoader.CACHE_MODE_IGNORE) as Curve3D
+			need(loaded!=null,"resource load")
+			if loaded!=null:
+				need(loaded.get(OPT)==true and absf(float(loaded.get(ERROR))-0.002)<1e-7 and loaded.call(STATUS)==1 and loaded.get_baked_points()==saved.get_baked_points(),"stored property and bake parity")
+		if FileAccess.file_exists(filename):
+			need(DirAccess.remove_absolute(ProjectSettings.globalize_path(filename))==OK,"remove own roundtrip fixture")
+	# Attached follower does not sample a refused empty cache and can recover.
+	var repair := make_curve([Vector3.ZERO,Vector3(1,0,0),Vector3(2,0,0),Vector3(3,0,0)])
+	repair.set(OPT,true)
+	var repair_path := Path3D.new()
+	repair_path.curve = repair
+	root.add_child(repair_path)
+	var repair_follower := PathFollow3D.new()
+	repair_follower.loop = false
+	repair_follower.rotation_mode = PathFollow3D.ROTATION_ORIENTED
+	repair_follower.cubic_interp = false
+	repair_path.add_child(repair_follower)
+	repair_follower.progress = 1.0
+	var prior_transform := repair_follower.transform
+	repair.set_point_out(0,Vector3(INF,0,0))
+	need(repair.call(STATUS)==3 and repair.get_baked_length()==0.0,"attached refusal")
+	repair_follower.progress = 2.0
+	need(repair_follower.progress_ratio==0.0 and repair_follower.transform==prior_transform and frame_ok(repair_follower.transform),"attached refuses without changing pose")
+	repair.set_point_out(0,Vector3(1,0,0))
+	repair_follower.progress = 1.5
+	need(repair.call(STATUS)==1 and repair_follower.position.distance_to(Vector3(1.5,0,0))<0.00015 and frame_ok(repair_follower.transform),"attached recovery")
+	repair_path.free()
+	var cap := Curve3D.new()
+	cap.set(OPT,true)
+	cap.set_point_count(16385)
+	need(cap.call(STATUS)==4 and cap.get_baked_points().is_empty(),"global endpoint count exceeds cap")
+	# Long simple path: old .1m debug rule would request 60,002 frames.
+	# Smoke only: actual private debug sample count is not script-visible.
+	var long_curve := make_curve([Vector3(-3000,0,0),Vector3(-1000,0,0),Vector3(1000,0,0),Vector3(3000,0,0)])
+	long_curve.bake_interval=512.0
+	long_curve.set(OPT,true)
+	need(long_curve.call(STATUS)==1 and absf(long_curve.get_baked_length()-6000.0)<0.001 and long_curve.get_baked_points().size()==17,"long path controlled cache")
+	var old_debug_hint := is_debugging_paths_hint()
+	set_debug_paths_hint(true)
+	var debug_path := Path3D.new()
+	debug_path.curve = long_curve
+	root.add_child(debug_path)
+	long_curve.set_point_tilt(0,0.2)
+	need(long_curve.call(STATUS)==1,"long debug resampling smoke")
+	debug_path.free()
+	set_debug_paths_hint(old_debug_hint)
 	print("NATIVE_QUALITY_CURVE3D="+JSON.stringify({"ok":failures==0,"checks":checks,"failures":failures,"rows":rows}))
 	quit(0 if failures==0 else 1)

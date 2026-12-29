@@ -116,7 +116,8 @@ void Path3D::_update_debug_mesh() {
 		return;
 	}
 
-	const int sample_count = int(length / interval) + 2;
+	// Bound quality-mode debug sampling independently of the actual bake cache.
+	const int sample_count = curve->is_mathdot_quality_bake_enabled() ? int(MIN(double(length) / double(interval) + 2.0, 16384.0)) : int(length / interval) + 2;
 	interval = length / (sample_count - 1);
 
 	Vector<Vector3> ribbon;

@@ -51,9 +51,58 @@
 #include "servers/physics_3d/direct_states/physics_direct_space_state_3d.h"
 #endif // PHYSICS_3D_DISABLED
 
+// Refused opt-in quality caches have no baked posture. Keep position/control
+// edits available for repair without fabricating a sampled orientation.
+static bool mathdot_path_has_baked_posture(const Ref<Curve3D> &p_curve) {
+	if (!p_curve->is_mathdot_quality_bake_enabled()) {
+		return true;
+	}
+	const int status = p_curve->get_mathdot_quality_bake_status();
+	return status == 1 || (status == 2 && p_curve->get_point_count() == 1);
+}
+
+static bool mathdot_path_refused_tilt_handle(const Ref<Curve3D> &p_curve, int p_id, bool p_secondary) {
+	return p_secondary && p_id >= 0 && p_id % 3 == 2 && !mathdot_path_has_baked_posture(p_curve);
+}
+
+// Scope raw-geometry guards to explicit quality refusal only.
+static bool mathdot_path_refused_raw_handle(const Ref<Curve3D> &p_curve, int p_id, bool p_secondary) {
+	if (mathdot_path_has_baked_posture(p_curve)) {
+		return false;
+	}
+	const int idx = p_secondary ? p_id / 3 : p_id;
+	if (p_id < 0 || idx >= p_curve->get_point_count()) {
+		return true;
+	}
+	const Vector3 pos = p_curve->get_point_position(idx);
+	if (!pos.is_finite()) {
+		return true;
+	}
+	if (p_secondary && p_id % 3 == 0) {
+		return !(pos + p_curve->get_point_in(idx)).is_finite();
+	}
+	if (p_secondary && p_id % 3 == 1) {
+		return !(pos + p_curve->get_point_out(idx)).is_finite();
+	}
+	return false;
+}
+
+static bool mathdot_path_has_nonfinite_raw_geometry(const Ref<Curve3D> &p_curve) {
+	if (mathdot_path_has_baked_posture(p_curve)) {
+		return false;
+	}
+	for (int i = 0; i < p_curve->get_point_count(); ++i) {
+		const Vector3 pos = p_curve->get_point_position(i);
+		if (!pos.is_finite() || !(pos + p_curve->get_point_in(i)).is_finite() || !(pos + p_curve->get_point_out(i)).is_finite()) {
+			return true;
+		}
+	}
+	return false;
+}
+
 String Path3DGizmo::get_handle_name(int p_id, bool p_secondary) const {
 	Ref<Curve3D> c = path->get_curve();
-	if (c.is_null()) {
+	if (c.is_null() || mathdot_path_refused_tilt_handle(c, p_id, p_secondary) || mathdot_path_refused_raw_handle(c, p_id, p_secondary)) {
 		return "";
 	}
 
@@ -78,7 +127,7 @@ String Path3DGizmo::get_handle_name(int p_id, bool p_secondary) const {
 
 Variant Path3DGizmo::get_handle_value(int p_id, bool p_secondary) const {
 	Ref<Curve3D> c = path->get_curve();
-	if (c.is_null()) {
+	if (c.is_null() || mathdot_path_refused_tilt_handle(c, p_id, p_secondary) || mathdot_path_refused_raw_handle(c, p_id, p_secondary)) {
 		return Variant();
 	}
 
@@ -108,10 +157,13 @@ Variant Path3DGizmo::get_handle_value(int p_id, bool p_secondary) const {
 
 void Path3DGizmo::set_handle(int p_id, bool p_secondary, Camera3D *p_camera, const Point2 &p_point) {
 	Ref<Curve3D> c = path->get_curve();
-	if (c.is_null()) {
+	if (c.is_null() || mathdot_path_refused_tilt_handle(c, p_id, p_secondary) || mathdot_path_refused_raw_handle(c, p_id, p_secondary)) {
 		return;
 	}
 
+	if (!mathdot_path_has_baked_posture(c) && !original.is_finite()) {
+		return;
+	}
 	const Transform3D gt = path->get_global_transform();
 	const Transform3D gi = gt.affine_inverse();
 	const Vector3 ray_from = p_camera->project_ray_origin(p_point);
@@ -183,6 +235,12 @@ void Path3DGizmo::set_handle(int p_id, bool p_secondary, Camera3D *p_camera, con
 
 				// Determine if control points should be swapped based on delta movement.
 				// Only run on the next update after an overlap is detected, to get proper delta movement.
+				if (control_points_overlapped && !mathdot_path_has_baked_posture(c) &&
+						(idx <= 0 || idx >= c->get_point_count() - 1 ||
+								!c->get_point_position(idx - 1).is_finite() || !c->get_point_position(idx + 1).is_finite() ||
+								!c->get_point_in(idx).is_finite() || !c->get_point_out(idx).is_finite())) {
+					control_points_overlapped = false;
+				}
 				if (control_points_overlapped) {
 					control_points_overlapped = false;
 					Vector3 delta = local - (info.type == HANDLE_TYPE_IN ? c->get_point_in(idx) : c->get_point_out(idx));
@@ -207,12 +265,14 @@ void Path3DGizmo::set_handle(int p_id, bool p_secondary, Camera3D *p_camera, con
 
 				if (control_type == HandleType::HANDLE_TYPE_IN) {
 					c->set_point_in(idx, local);
-					if (Path3DEditorPlugin::singleton->mirror_angle_enabled()) {
+					if (Path3DEditorPlugin::singleton->mirror_angle_enabled() &&
+							(mathdot_path_has_baked_posture(c) || ((base + c->get_point_out(idx)).is_finite() && Math::is_finite(orig_out_length)))) {
 						c->set_point_out(idx, Path3DEditorPlugin::singleton->mirror_length_enabled() ? -local : (-local.normalized() * orig_out_length));
 					}
 				} else {
 					c->set_point_out(idx, local);
-					if (Path3DEditorPlugin::singleton->mirror_angle_enabled()) {
+					if (Path3DEditorPlugin::singleton->mirror_angle_enabled() &&
+							(mathdot_path_has_baked_posture(c) || ((base + c->get_point_in(idx)).is_finite() && Math::is_finite(orig_in_length)))) {
 						c->set_point_in(idx, Path3DEditorPlugin::singleton->mirror_length_enabled() ? -local : (-local.normalized() * orig_in_length));
 					}
 				}
@@ -220,6 +280,9 @@ void Path3DGizmo::set_handle(int p_id, bool p_secondary, Camera3D *p_camera, con
 			break;
 		}
 		case HandleType::HANDLE_TYPE_TILT: {
+			if (!mathdot_path_has_baked_posture(c)) {
+				return;
+			}
 			const int idx = info.point_idx;
 			const Vector3 position = c->get_point_position(idx);
 			const Basis posture = c->get_point_baked_posture(idx);
@@ -260,6 +323,31 @@ void Path3DGizmo::commit_handle(int p_id, bool p_secondary, const Variant &p_res
 
 	EditorUndoRedoManager *ur = EditorUndoRedoManager::get_singleton();
 
+	if (mathdot_path_refused_tilt_handle(c, p_id, p_secondary)) {
+		// A drag may have started with a valid posture. Never calculate a new angle
+		// from the refused frame; retain cancellation/undo for an already-applied edit.
+		const int idx = p_id / 3;
+		if (idx >= 0 && idx < c->get_point_count() && p_restore.get_type() == Variant::FLOAT) {
+			const real_t restore = p_restore;
+			const real_t current = c->get_point_tilt(idx);
+			if (Math::is_finite(restore) && Math::is_finite(current) && restore != current) {
+				if (p_cancel) {
+					c->set_point_tilt(idx, restore);
+				} else {
+					ur->create_action(TTR("Set Curve Point Tilt"));
+					ur->add_do_method(c.ptr(), "set_point_tilt", idx, current);
+					ur->add_undo_method(c.ptr(), "set_point_tilt", idx, restore);
+					ur->commit_action(false);
+				}
+			}
+		}
+		return;
+	}
+
+	if (mathdot_path_refused_raw_handle(c, p_id, p_secondary)) {
+		return;
+	}
+
 	// Primary handles: position.
 	if (!p_secondary && !Path3DEditorPlugin::singleton->curve_edit->is_pressed()) {
 		// Special case for primary handle, the handle id equals control point id.
@@ -291,7 +379,8 @@ void Path3DGizmo::commit_handle(int p_id, bool p_secondary, const Variant &p_res
 			ur->add_do_method(c.ptr(), "set_point_out", idx, c->get_point_out(idx));
 			ur->add_undo_method(c.ptr(), "set_point_out", idx, p_restore);
 
-			if (Path3DEditorPlugin::singleton->mirror_angle_enabled()) {
+			if (Path3DEditorPlugin::singleton->mirror_angle_enabled() &&
+					(mathdot_path_has_baked_posture(c) || ((c->get_point_position(idx) + c->get_point_in(idx)).is_finite() && Math::is_finite(orig_in_length)))) {
 				ur->add_do_method(c.ptr(), "set_point_in", idx, Path3DEditorPlugin::singleton->mirror_length_enabled() ? -c->get_point_out(idx) : (-c->get_point_out(idx).normalized() * orig_in_length));
 				ur->add_undo_method(c.ptr(), "set_point_in", idx, Path3DEditorPlugin::singleton->mirror_length_enabled() ? -static_cast<Vector3>(p_restore) : (-static_cast<Vector3>(p_restore).normalized() * orig_in_length));
 			}
@@ -309,7 +398,8 @@ void Path3DGizmo::commit_handle(int p_id, bool p_secondary, const Variant &p_res
 			ur->add_do_method(c.ptr(), "set_point_in", idx, c->get_point_in(idx));
 			ur->add_undo_method(c.ptr(), "set_point_in", idx, p_restore);
 
-			if (Path3DEditorPlugin::singleton->mirror_angle_enabled()) {
+			if (Path3DEditorPlugin::singleton->mirror_angle_enabled() &&
+					(mathdot_path_has_baked_posture(c) || ((c->get_point_position(idx) + c->get_point_out(idx)).is_finite() && Math::is_finite(orig_out_length)))) {
 				ur->add_do_method(c.ptr(), "set_point_out", idx, Path3DEditorPlugin::singleton->mirror_length_enabled() ? -c->get_point_in(idx) : (-c->get_point_in(idx).normalized() * orig_out_length));
 				ur->add_undo_method(c.ptr(), "set_point_out", idx, Path3DEditorPlugin::singleton->mirror_length_enabled() ? -static_cast<Vector3>(p_restore) : (-static_cast<Vector3>(p_restore).normalized() * orig_out_length));
 			}
@@ -368,10 +458,12 @@ void Path3DGizmo::redraw() {
 
 	real_t interval = 0.1;
 	const real_t length = c->get_baked_length();
+	const bool posture_available = mathdot_path_has_baked_posture(c);
 
 	// 1. Draw curve and bones if it is visible (alpha > 0.0).
 	if (length > CMP_EPSILON && path_color.a > 0.0) {
-		const int sample_count = int(length / interval) + 2;
+		// Bound quality-mode debug sampling independently of the actual bake cache.
+		const int sample_count = c->is_mathdot_quality_bake_enabled() ? int(MIN(double(length) / double(interval) + 2.0, 16384.0)) : int(length / interval) + 2;
 		interval = length / (sample_count - 1); // Recalculate real interval length.
 
 		Vector<Transform3D> frames;
@@ -440,6 +532,8 @@ void Path3DGizmo::redraw() {
 		PackedVector3Array handle_lines;
 		PackedVector3Array tilt_handle_lines;
 		PackedVector3Array primary_handle_points;
+		PackedInt32Array finite_primary_ids;
+		bool skipped_nonfinite_primary = false;
 		PackedVector3Array secondary_handle_points;
 		PackedInt32Array collected_secondary_handle_ids; // Avoid shadowing member on Node3DEditorGizmo.
 
@@ -450,13 +544,21 @@ void Path3DGizmo::redraw() {
 		for (int idx = 0; idx < c->get_point_count(); idx++) {
 			// Collect primary-handles.
 			const Vector3 pos = c->get_point_position(idx);
+			if (!posture_available && !pos.is_finite()) {
+				skipped_nonfinite_primary = true;
+				continue;
+			}
 			primary_handle_points.append(pos);
+			if (!posture_available) {
+				finite_primary_ids.append(idx);
+			}
 
 			HandleInfo info;
 			info.point_idx = idx;
 
 			// Collect in-handles except for the first point.
-			if (idx > (c->is_closed() ? -1 : 0) && Path3DEditorPlugin::singleton->curve_edit_curve->is_pressed()) {
+			if (idx > (c->is_closed() ? -1 : 0) && Path3DEditorPlugin::singleton->curve_edit_curve->is_pressed() &&
+					(posture_available || (pos + c->get_point_in(idx)).is_finite())) {
 				const Vector3 in = c->get_point_in(idx);
 
 				info.type = HandleType::HANDLE_TYPE_IN;
@@ -470,7 +572,8 @@ void Path3DGizmo::redraw() {
 			}
 
 			// Collect out-handles except for the last point.
-			if (idx < (c->is_closed() ? c->get_point_count() : c->get_point_count() - 1) && Path3DEditorPlugin::singleton->curve_edit_curve->is_pressed()) {
+			if (idx < (c->is_closed() ? c->get_point_count() : c->get_point_count() - 1) && Path3DEditorPlugin::singleton->curve_edit_curve->is_pressed() &&
+					(posture_available || (pos + c->get_point_out(idx)).is_finite())) {
 				const Vector3 out = c->get_point_out(idx);
 
 				info.type = HandleType::HANDLE_TYPE_OUT;
@@ -484,7 +587,7 @@ void Path3DGizmo::redraw() {
 			}
 
 			// Collect tilt-handles.
-			if (Path3DEditorPlugin::singleton->curve_edit_tilt->is_pressed()) {
+			if (posture_available && Path3DEditorPlugin::singleton->curve_edit_tilt->is_pressed()) {
 				// Tilt handle.
 				{
 					info.type = HandleType::HANDLE_TYPE_TILT;
@@ -527,7 +630,10 @@ void Path3DGizmo::redraw() {
 			add_lines(tilt_handle_lines, path_tilt_material);
 		}
 
-		if (!Path3DEditorPlugin::singleton->curve_edit->is_pressed() && primary_handle_points.size()) {
+		if (!Path3DEditorPlugin::singleton->curve_edit->is_pressed() && primary_handle_points.size() && skipped_nonfinite_primary) {
+			// Refused paths keep all finite position handles with their original IDs.
+			add_handles(primary_handle_points, handles_material, finite_primary_ids);
+		} else if (!Path3DEditorPlugin::singleton->curve_edit->is_pressed() && primary_handle_points.size()) {
 			// Need to define indices separately.
 			// Point count.
 			const int pc = primary_handle_points.size();
@@ -635,6 +741,11 @@ EditorPlugin::AfterGUIInput Path3DEditorPlugin::forward_3d_gui_input(Camera3D *p
 		}
 
 		if (mb->is_pressed() && mb->get_button_index() == MouseButton::LEFT && (curve_create->is_pressed() || (curve_edit->is_pressed() && mb->is_command_or_control_pressed()))) {
+			// Do not tessellate nonfinite raw geometry for a refused quality path.
+			// Finite position/control handles remain available to repair it.
+			if (mathdot_path_has_nonfinite_raw_geometry(c)) {
+				return EditorPlugin::AFTER_GUI_INPUT_PASS;
+			}
 			//click into curve, break it down
 			Vector<Vector3> v3a = c->tessellate();
 			int rc = v3a.size();
@@ -741,11 +852,20 @@ EditorPlugin::AfterGUIInput Path3DEditorPlugin::forward_3d_gui_input(Camera3D *p
 
 		} else if (mb->is_pressed() && ((mb->get_button_index() == MouseButton::LEFT && curve_del->is_pressed()) || (mb->get_button_index() == MouseButton::RIGHT && curve_edit->is_pressed()))) {
 			const float disk_size = EDITOR_GET("editors/3d_gizmos/gizmo_settings/path3d_tilt_disk_size");
+			const bool posture_available = mathdot_path_has_baked_posture(c);
 			for (int i = 0; i < c->get_point_count(); i++) {
-				real_t dist_to_p = viewport->point_to_screen(gt.xform(c->get_point_position(i))).distance_to(mbpos);
-				real_t dist_to_p_out = viewport->point_to_screen(gt.xform(c->get_point_position(i) + c->get_point_out(i))).distance_to(mbpos);
-				real_t dist_to_p_in = viewport->point_to_screen(gt.xform(c->get_point_position(i) + c->get_point_in(i))).distance_to(mbpos);
-				real_t dist_to_p_up = viewport->point_to_screen(gt.xform(c->get_point_position(i) + c->get_point_baked_posture(i, true).get_column(1) * disk_size)).distance_to(mbpos);
+				const Vector3 pos = c->get_point_position(i);
+				if (!posture_available && !pos.is_finite()) {
+					continue;
+				}
+				const Vector3 out = pos + c->get_point_out(i);
+				const Vector3 in = pos + c->get_point_in(i);
+				const bool out_valid = posture_available || out.is_finite();
+				const bool in_valid = posture_available || in.is_finite();
+				real_t dist_to_p = viewport->point_to_screen(gt.xform(pos)).distance_to(mbpos);
+				real_t dist_to_p_out = out_valid ? viewport->point_to_screen(gt.xform(out)).distance_to(mbpos) : 0.0;
+				real_t dist_to_p_in = in_valid ? viewport->point_to_screen(gt.xform(in)).distance_to(mbpos) : 0.0;
+				real_t dist_to_p_up = posture_available ? viewport->point_to_screen(gt.xform(c->get_point_position(i) + c->get_point_baked_posture(i, true).get_column(1) * disk_size)).distance_to(mbpos) : 0.0;
 
 				// Find the offset and point index of the place to break up.
 				// Also check for the control points.
@@ -756,21 +876,21 @@ EditorPlugin::AfterGUIInput Path3DEditorPlugin::forward_3d_gui_input(Camera3D *p
 					ur->add_undo_method(c.ptr(), "add_point", c->get_point_position(i), c->get_point_in(i), c->get_point_out(i), i);
 					ur->commit_action();
 					return EditorPlugin::AFTER_GUI_INPUT_STOP;
-				} else if (dist_to_p_out < click_dist) {
+				} else if (out_valid && dist_to_p_out < click_dist) {
 					EditorUndoRedoManager *ur = EditorUndoRedoManager::get_singleton();
 					ur->create_action(TTR("Reset Out-Control Point"));
 					ur->add_do_method(c.ptr(), "set_point_out", i, Vector3());
 					ur->add_undo_method(c.ptr(), "set_point_out", i, c->get_point_out(i));
 					ur->commit_action();
 					return EditorPlugin::AFTER_GUI_INPUT_STOP;
-				} else if (dist_to_p_in < click_dist) {
+				} else if (in_valid && dist_to_p_in < click_dist) {
 					EditorUndoRedoManager *ur = EditorUndoRedoManager::get_singleton();
 					ur->create_action(TTR("Reset In-Control Point"));
 					ur->add_do_method(c.ptr(), "set_point_in", i, Vector3());
 					ur->add_undo_method(c.ptr(), "set_point_in", i, c->get_point_in(i));
 					ur->commit_action();
 					return EditorPlugin::AFTER_GUI_INPUT_STOP;
-				} else if (dist_to_p_up < click_dist) {
+				} else if (posture_available && dist_to_p_up < click_dist) {
 					EditorUndoRedoManager *ur = EditorUndoRedoManager::get_singleton();
 					ur->create_action(TTR("Reset Point Tilt"));
 					ur->add_do_method(c.ptr(), "set_point_tilt", i, 0.0f);
@@ -1168,7 +1288,11 @@ void Path3DGizmoPlugin::redraw(EditorNode3DGizmo *p_gizmo) {
 	PackedVector3Array common_pt;
 	PackedVector3Array selected_pt;
 	int last = curve->get_point_count() - 1;
+	const bool posture_available = mathdot_path_has_baked_posture(curve);
 	for (int i = 0; i <= last; i++) {
+		if (!posture_available && !curve->get_point_position(i).is_finite()) {
+			continue;
+		}
 		if (selected_points.has(i)) {
 			selected_pt.push_back(curve->get_point_position(i));
 		} else if (i == 0) {
@@ -1202,7 +1326,11 @@ int Path3DGizmoPlugin::subgizmos_intersect_ray(const EditorNode3DGizmo *p_gizmo,
 	int ret = -1;
 	if (Path3DEditorPlugin::singleton->curve_edit->is_pressed()) {
 		for (int idx = 0; idx < curve->get_point_count(); ++idx) {
-			Vector3 pos = path->get_global_transform().xform(curve->get_point_position(idx));
+			const Vector3 local_point = curve->get_point_position(idx);
+			if (!mathdot_path_has_baked_posture(curve) && !local_point.is_finite()) {
+				continue;
+			}
+			Vector3 pos = path->get_global_transform().xform(local_point);
 			if (p_camera->unproject_position(pos).distance_to(p_point) < 20) {
 				ret = idx;
 				break;
@@ -1227,7 +1355,11 @@ Vector<int> Path3DGizmoPlugin::subgizmos_intersect_frustum(const EditorNode3DGiz
 
 	if (Path3DEditorPlugin::singleton->curve_edit->is_pressed()) {
 		for (int idx = 0; idx < curve->get_point_count(); ++idx) {
-			Vector3 pos = path->get_global_transform().xform(curve->get_point_position(idx));
+			const Vector3 local_point = curve->get_point_position(idx);
+			if (!mathdot_path_has_baked_posture(curve) && !local_point.is_finite()) {
+				continue;
+			}
+			Vector3 pos = path->get_global_transform().xform(local_point);
 			bool is_contained_in_frustum = true;
 			for (int i = 0; i < p_frustum.size(); ++i) {
 				if (p_frustum[i].distance_to(pos) > 0) {
@@ -1256,8 +1388,18 @@ Transform3D Path3DGizmoPlugin::get_subgizmo_transform(const EditorNode3DGizmo *p
 	ERR_FAIL_COND_V(curve.is_null(), Transform3D());
 	ERR_FAIL_INDEX_V(p_id, curve->get_point_count(), Transform3D());
 
-	Basis basis = transformation_locked_basis.has(p_id) ? transformation_locked_basis[p_id] : curve->get_point_baked_posture(p_id, true);
+	// The subgizmo only edits point position. Refused quality paths can be
+	// repaired using neutral path-local axes, not a fabricated sampled posture.
+	Basis basis = transformation_locked_basis.has(p_id) ? transformation_locked_basis[p_id] : (mathdot_path_has_baked_posture(curve) ? curve->get_point_baked_posture(p_id, true) : Basis());
 	Vector3 pos = curve->get_point_position(p_id);
+	if (!mathdot_path_has_baked_posture(curve)) {
+		if (!pos.is_finite()) {
+			return Transform3D();
+		}
+		if (!basis.is_finite()) {
+			basis = Basis();
+		}
+	}
 
 	Transform3D t = Transform3D(basis, pos);
 	return t;
@@ -1270,8 +1412,11 @@ void Path3DGizmoPlugin::set_subgizmo_transform(const EditorNode3DGizmo *p_gizmo,
 	ERR_FAIL_COND(curve.is_null());
 	ERR_FAIL_INDEX(p_id, curve->get_point_count());
 
+	if (!mathdot_path_has_baked_posture(curve) && (!curve->get_point_position(p_id).is_finite() || !p_transform.is_finite())) {
+		return;
+	}
 	if (!transformation_locked_basis.has(p_id)) {
-		transformation_locked_basis[p_id] = Basis(curve->get_point_baked_posture(p_id, true));
+		transformation_locked_basis[p_id] = mathdot_path_has_baked_posture(curve) ? curve->get_point_baked_posture(p_id, true) : Basis();
 	}
 	curve->set_point_position(p_id, p_transform.origin);
 }
@@ -1283,20 +1428,36 @@ void Path3DGizmoPlugin::commit_subgizmos(const EditorNode3DGizmo *p_gizmo, const
 	ERR_FAIL_COND(curve.is_null());
 
 	transformation_locked_basis.clear();
+	const bool posture_available = mathdot_path_has_baked_posture(curve);
 
 	if (p_cancel) {
 		for (int i = 0; i < p_ids.size(); ++i) {
+			if (!posture_available && (!curve->get_point_position(p_ids[i]).is_finite() || !p_restore[i].origin.is_finite())) {
+				continue;
+			}
 			curve->set_point_position(p_ids[i], p_restore[i].origin);
 		}
 		return;
 	}
 
+	if (!posture_available) {
+		bool any_finite = false;
+		for (int i = 0; i < p_ids.size(); ++i) {
+			any_finite |= curve->get_point_position(p_ids[i]).is_finite() && p_restore[i].origin.is_finite();
+		}
+		if (!any_finite) {
+			return;
+		}
+	}
 	EditorUndoRedoManager *undo_redo = EditorUndoRedoManager::get_singleton();
 
 	undo_redo->create_action(TTR("Set Curve Point Position"));
 
 	for (int i = 0; i < p_ids.size(); ++i) {
 		const int idx = p_ids[i];
+		if (!posture_available && (!curve->get_point_position(idx).is_finite() || !p_restore[i].origin.is_finite())) {
+			continue;
+		}
 		undo_redo->add_do_method(curve.ptr(), "set_point_position", idx, curve->get_point_position(idx));
 		undo_redo->add_undo_method(curve.ptr(), "set_point_position", idx, p_restore[i].origin);
 	}
