@@ -1,0 +1,285 @@
+{
+  "study": "ramanujan-lps-so3q",
+  "all_passed": true,
+  "total_assertions": 19022,
+  "total_failures": 0,
+  "suite1_jacobi_generators": {
+    "primes_1mod4_verified": 21,
+    "primes_non_1mod4_refused": 24,
+    "composites_refused": 151
+  },
+  "suite2_lps_projective_graphs": {
+    "graphs_audited": 100,
+    "zero_bridge_graphs": 100,
+    "ramanujan_verified_graphs": 100,
+    "worst_nontrivial_lambda_to_2sqrtp_ratio": 0.99579441,
+    "lazy_gossip_mixing_comparison": [
+      {
+        "family": "lps_y_5_q",
+        "vertices": 42,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 4.15632517,
+        "walk_spectral_radius": 0.69272086,
+        "lazy_l2_error_step16": 0.02033312,
+        "lazy_steps_to_l2_1e3": 31
+      },
+      {
+        "family": "torus_2d_4reg",
+        "vertices": 42,
+        "degree": 4,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 3.80193774,
+        "walk_spectral_radius": 0.95048443,
+        "lazy_l2_error_step16": 0.05208061,
+        "lazy_steps_to_l2_1e3": 55
+      },
+      {
+        "family": "ring_chord_6reg",
+        "vertices": 42,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 5.69074500,
+        "walk_spectral_radius": 0.94845750,
+        "lazy_l2_error_step16": 0.14954693,
+        "lazy_steps_to_l2_1e3": 207
+      },
+      {
+        "family": "seeded_random_6reg_mean5",
+        "vertices": 42,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 4.39619876,
+        "walk_spectral_radius": 0.73269979,
+        "lazy_l2_error_step16": 0.02592117,
+        "lazy_steps_to_l2_1e3": 36
+      },
+      {
+        "family": "lps_y_5_q",
+        "vertices": 110,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 4.21924442,
+        "walk_spectral_radius": 0.70320740,
+        "lazy_l2_error_step16": 0.02431253,
+        "lazy_steps_to_l2_1e3": 35
+      },
+      {
+        "family": "torus_2d_4reg",
+        "vertices": 110,
+        "degree": 4,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 3.91898595,
+        "walk_spectral_radius": 0.97974649,
+        "lazy_l2_error_step16": 0.10456623,
+        "lazy_steps_to_l2_1e3": 123
+      },
+      {
+        "family": "ring_chord_6reg",
+        "vertices": 110,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 5.95440935,
+        "walk_spectral_radius": 0.99240156,
+        "lazy_l2_error_step16": 0.19256749,
+        "lazy_steps_to_l2_1e3": 1289
+      },
+      {
+        "family": "seeded_random_6reg_mean5",
+        "vertices": 110,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 4.41881788,
+        "walk_spectral_radius": 0.73646965,
+        "lazy_l2_error_step16": 0.02421424,
+        "lazy_steps_to_l2_1e3": 37
+      },
+      {
+        "family": "lps_y_5_q",
+        "vertices": 150,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 4.34158062,
+        "walk_spectral_radius": 0.72359677,
+        "lazy_l2_error_step16": 0.03632665,
+        "lazy_steps_to_l2_1e3": 40
+      },
+      {
+        "family": "torus_2d_4reg",
+        "vertices": 150,
+        "degree": 4,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 3.95629520,
+        "walk_spectral_radius": 0.98907380,
+        "lazy_l2_error_step16": 0.11546179,
+        "lazy_steps_to_l2_1e3": 218
+      },
+      {
+        "family": "ring_chord_6reg",
+        "vertices": 150,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 5.97546078,
+        "walk_spectral_radius": 0.99591013,
+        "lazy_l2_error_step16": 0.19876237,
+        "lazy_steps_to_l2_1e3": 2320
+      },
+      {
+        "family": "seeded_random_6reg_mean5",
+        "vertices": 150,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 4.42276016,
+        "walk_spectral_radius": 0.73712669,
+        "lazy_l2_error_step16": 0.02495863,
+        "lazy_steps_to_l2_1e3": 37
+      },
+      {
+        "family": "lps_y_5_q",
+        "vertices": 198,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 4.32241437,
+        "walk_spectral_radius": 0.72040239,
+        "lazy_l2_error_step16": 0.02810265,
+        "lazy_steps_to_l2_1e3": 36
+      },
+      {
+        "family": "torus_2d_4reg",
+        "vertices": 198,
+        "degree": 4,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 3.91898595,
+        "walk_spectral_radius": 0.97974649,
+        "lazy_l2_error_step16": 0.12199018,
+        "lazy_steps_to_l2_1e3": 304
+      },
+      {
+        "family": "ring_chord_6reg",
+        "vertices": 198,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 5.98591028,
+        "walk_spectral_radius": 0.99765171,
+        "lazy_l2_error_step16": 0.20278719,
+        "lazy_steps_to_l2_1e3": 3925
+      },
+      {
+        "family": "seeded_random_6reg_mean5",
+        "vertices": 198,
+        "degree": 6,
+        "bridges": 0,
+        "max_nontrivial_abs_lambda": 4.39287674,
+        "walk_spectral_radius": 0.73214612,
+        "lazy_l2_error_step16": 0.02694083,
+        "lazy_steps_to_l2_1e3": 38
+      }
+    ]
+  },
+  "suite3_so3q_vs_super_fibonacci": {
+    "p5_reduced_rotations_verified": 937,
+    "p13_reduced_rotations_verified": 197,
+    "sh25_orthonormality_max_gram_err": 4.44089210e-15,
+    "hecke_operator_spectral_norms": [
+      { "p": 5, "harmonic_degree_l": 1, "operator_norm": 0.06666667, "ramanujan_bound": 0.74535599 },
+      { "p": 5, "harmonic_degree_l": 2, "operator_norm": 0.49333333, "ramanujan_bound": 0.74535599 },
+      { "p": 5, "harmonic_degree_l": 3, "operator_norm": 0.57333333, "ramanujan_bound": 0.74535599 },
+      { "p": 5, "harmonic_degree_l": 4, "operator_norm": 0.55306667, "ramanujan_bound": 0.74535599 },
+      { "p": 13, "harmonic_degree_l": 1, "operator_norm": 0.12087912, "ramanujan_bound": 0.51507875 },
+      { "p": 13, "harmonic_degree_l": 2, "operator_norm": 0.20202874, "ramanujan_bound": 0.51507875 },
+      { "p": 13, "harmonic_degree_l": 3, "operator_norm": 0.35041290, "ramanujan_bound": 0.51507875 },
+      { "p": 13, "harmonic_degree_l": 4, "operator_norm": 0.44539757, "ramanujan_bound": 0.51507875 }
+    ],
+    "equal_n_so3_benchmarks": [
+      {
+        "method": "lps_hecke_p5_shell",
+        "n": 30,
+        "exact_rational_zero_float": true,
+        "min_pairwise_so3_angle_deg": 46.14783613,
+        "mean_nearest_so3_angle_deg": 53.13258975,
+        "zh3_quadrature_rmse_iso": 0.11528744,
+        "sh9_quadrature_rmse_iso": 0.12607922,
+        "sh25_quadrature_rmse_iso": 0.15137028,
+        "sh9_quadrature_rmse_rational_probe": 0.13132668,
+        "sh25_quadrature_rmse_rational_probe": 0.12298537
+      },
+      {
+        "method": "super_fibonacci_alexa2022",
+        "n": 30,
+        "exact_rational_zero_float": false,
+        "min_pairwise_so3_angle_deg": 43.60238619,
+        "mean_nearest_so3_angle_deg": 59.21573355,
+        "zh3_quadrature_rmse_iso": 0.02936942,
+        "sh9_quadrature_rmse_iso": 0.04309966,
+        "sh25_quadrature_rmse_iso": 0.16318424,
+        "sh9_quadrature_rmse_rational_probe": 0.05721158,
+        "sh25_quadrature_rmse_rational_probe": 0.11864939
+      },
+      {
+        "method": "lps_hecke_p5_shell",
+        "n": 150,
+        "exact_rational_zero_float": true,
+        "min_pairwise_so3_angle_deg": 29.06749380,
+        "mean_nearest_so3_angle_deg": 33.11770944,
+        "zh3_quadrature_rmse_iso": 0.05524442,
+        "sh9_quadrature_rmse_iso": 0.05270518,
+        "sh25_quadrature_rmse_iso": 0.05295144,
+        "sh9_quadrature_rmse_rational_probe": 0.03812284,
+        "sh25_quadrature_rmse_rational_probe": 0.06468143
+      },
+      {
+        "method": "super_fibonacci_alexa2022",
+        "n": 150,
+        "exact_rational_zero_float": false,
+        "min_pairwise_so3_angle_deg": 31.64516484,
+        "mean_nearest_so3_angle_deg": 36.38195717,
+        "zh3_quadrature_rmse_iso": 0.00624214,
+        "sh9_quadrature_rmse_iso": 0.00735400,
+        "sh25_quadrature_rmse_iso": 0.01304396,
+        "sh9_quadrature_rmse_rational_probe": 0.01026165,
+        "sh25_quadrature_rmse_rational_probe": 0.01544458
+      },
+      {
+        "method": "lps_hecke_p5_shell",
+        "n": 750,
+        "exact_rational_zero_float": true,
+        "min_pairwise_so3_angle_deg": 12.97147936,
+        "mean_nearest_so3_angle_deg": 17.69533927,
+        "zh3_quadrature_rmse_iso": 0.02751899,
+        "sh9_quadrature_rmse_iso": 0.03627307,
+        "sh25_quadrature_rmse_iso": 0.03230413,
+        "sh9_quadrature_rmse_rational_probe": 0.03918012,
+        "sh25_quadrature_rmse_rational_probe": 0.03271901
+      },
+      {
+        "method": "super_fibonacci_alexa2022",
+        "n": 750,
+        "exact_rational_zero_float": false,
+        "min_pairwise_so3_angle_deg": 19.27674510,
+        "mean_nearest_so3_angle_deg": 24.90339689,
+        "zh3_quadrature_rmse_iso": 0.00105239,
+        "sh9_quadrature_rmse_iso": 0.00110395,
+        "sh25_quadrature_rmse_iso": 0.00174876,
+        "sh9_quadrature_rmse_rational_probe": 0.00124432,
+        "sh25_quadrature_rmse_rational_probe": 0.00204824
+      }
+    ]
+  },
+  "suite4_negative_mutation_controls": [
+    { "name": "missing_conjugate_symmetry", "caught": true, "detail": "Asymmetric dart perturbation rejected (A != A^T)" },
+    { "name": "p_equals_q_singularity", "caught": true, "detail": "Builder refused p==q==5 and projective step caught [0:0]" },
+    { "name": "infinity_pole_off_by_one", "caught": true, "detail": "Pole collapse infinity->0 caught by symmetry/degree/component audit" },
+    { "name": "self_loop_plus2_degree_bug", "caught": true, "detail": "Misweighted self-loop on Y^{13,5} broke 14-regularity" },
+    { "name": "backtracking_identity_collapse", "caught": true, "detail": "Unfiltered L=2 shell collapsed 6/36 words to denom=1 identity" },
+    { "name": "non_homomorphic_matrix_sign_flip", "caught": true, "detail": "Caught M^T M skew, det=-d^3 reflection, and anti-homomorphism transpose" },
+    { "name": "p_3mod4_acceptance_trap", "caught": true, "detail": "p=7 refused and verified 0 odd-a0/even-imag solutions (vs p+1=8)" },
+    { "name": "non_ramanujan_ring_eigenvalue_escape", "caught": true, "detail": "6-reg N=198 ring passed regularity/0-bridges, rejected by lambda_2 > 2*sqrt(5)" },
+    { "name": "composite_1mod4_trap", "caught": true, "detail": "Composite 9 == 1 (mod 4) refused by generator solver, graph builder, and mod_inv" },
+    { "name": "single_bridge_regular_dumbbell_trap", "caught": true, "detail": "Connected 5-regular 14-node dumbbell caught with bridges == 1" }
+  ],
+  "decision_summary": {
+    "projective_lps_expander_graphs": "ADOPT_CANDIDATE",
+    "exact_rational_so3q_and_markov_probe_transitions": "ADOPT_CANDIDATE",
+    "static_arbitrary_n_float_so3_minimum_spacing": "HOLD_KEEP_SUPER_FIBONACCI"
+  }
+}
