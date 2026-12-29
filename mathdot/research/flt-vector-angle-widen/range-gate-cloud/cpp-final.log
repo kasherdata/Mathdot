@@ -1,0 +1,130 @@
+control legacy 0 1 0
+control legacy 0 1 0
+control legacy 1078530011 1 0
+control legacy 0 1 0
+control legacy 1061752795 1 0
+control legacy 2143289344 0 1
+control legacy 1075235812 1 0
+control legacy 2143289344 0 1
+cancellation legacy 6.28037e-16 7.13313e-15
+stats legacy axis 1600 0 0 805 2.84217e-14
+stats legacy boundary 1600 0 1 66 3.69549e-06
+stats legacy cancellation-control 1 0 0 1 6.50509e-15
+stats legacy huge 1600 1598 2 2 0.672563
+stats legacy mixed 1600 156 769 901 2.63561
+stats legacy near-antiparallel 1600 167 462 668 1.5708
+stats legacy near-orthogonal 1600 24 322 550 1.57082
+stats legacy near-parallel 1600 178 495 1327 1.5708
+stats legacy ordinary 1600 0 0 262 2.38419e-07
+stats legacy subnormal 1579 0 1579 1579 3.14159
+stats legacy tiny 1600 0 1600 1600 2.91349
+stats legacy unit 1600 0 0 280 2.38419e-07
+stats legacy wide-coordinate 1600 35 534 612 3.14159
+control wide 0 1 0
+control wide 0 1 0
+control wide 1078530011 1 0
+control wide 0 1 0
+control wide 1061752795 1 0
+control wide 2143289344 0 1
+control wide 1075235812 1 0
+control wide 2143289344 0 1
+cancellation wide 7.13313e-15 7.13313e-15
+stats wide axis 1600 0 0 0 0
+stats wide boundary 1600 0 0 0 0
+stats wide cancellation-control 1 0 0 0 0
+stats wide huge 1600 0 0 0 0
+stats wide mixed 1600 0 0 0 0
+stats wide near-antiparallel 1600 0 0 0 0
+stats wide near-orthogonal 1600 0 0 0 0
+stats wide near-parallel 1600 0 0 0 0
+stats wide ordinary 1600 0 0 0 0
+stats wide subnormal 1579 0 0 0 0
+stats wide tiny 1600 0 0 0 0
+stats wide unit 1600 0 0 0 0
+stats wide wide-coordinate 1600 0 0 0 0
+control strict_gate 0 1 0
+control strict_gate 0 1 0
+control strict_gate 1078530011 1 0
+control strict_gate 0 1 0
+control strict_gate 1061752795 1 0
+control strict_gate 2143289344 0 1
+control strict_gate 1075235812 1 0
+control strict_gate 2143289344 0 1
+cancellation strict_gate 7.13313e-15 7.13313e-15
+stats strict_gate axis 1600 0 0 0 0
+stats strict_gate boundary 1600 0 0 44 2.38419e-07
+stats strict_gate cancellation-control 1 0 0 0 0
+stats strict_gate huge 1600 0 0 0 0
+stats strict_gate mixed 1600 0 0 7 2.38419e-07
+stats strict_gate near-antiparallel 1600 0 0 3 2.38419e-07
+stats strict_gate near-orthogonal 1600 0 0 11 1.19209e-07
+stats strict_gate near-parallel 1600 0 0 28 3.79157e-08
+stats strict_gate ordinary 1600 0 0 171 2.38419e-07
+stats strict_gate subnormal 1579 0 0 0 0
+stats strict_gate tiny 1600 0 0 0 0
+stats strict_gate unit 1600 0 0 275 2.38419e-07
+stats strict_gate wide-coordinate 1600 0 0 0 0
+control risk_gate 0 1 0
+control risk_gate 0 1 0
+control risk_gate 1078530011 1 0
+control risk_gate 0 1 0
+control risk_gate 1061752795 1 0
+control risk_gate 2143289344 0 1
+control risk_gate 1075235812 1 0
+control risk_gate 2143289344 0 1
+cancellation risk_gate 6.28037e-16 7.13313e-15
+stats risk_gate axis 1600 0 0 0 0
+stats risk_gate boundary 1600 0 0 64 2.38419e-07
+stats risk_gate cancellation-control 1 0 0 1 6.50509e-15
+stats risk_gate huge 1600 0 0 0 0
+stats risk_gate mixed 1600 0 0 117 2.38419e-07
+stats risk_gate near-antiparallel 1600 0 0 19 2.38419e-07
+stats risk_gate near-orthogonal 1600 0 0 99 1.19209e-07
+stats risk_gate near-parallel 1600 0 0 606 4.16218e-08
+stats risk_gate ordinary 1600 0 0 262 2.38419e-07
+stats risk_gate subnormal 1579 0 0 0 0
+stats risk_gate tiny 1600 0 0 0 0
+stats risk_gate unit 1600 0 0 280 2.38419e-07
+stats risk_gate wide-coordinate 1600 0 0 35 1.19209e-07
+gate axis 1600 53 665 0
+gate boundary 1600 937 1597 0
+gate cancellation-control 1 0 1 0
+gate huge 1600 0 0 0
+gate mixed 1600 27 656 0
+gate near-antiparallel 1600 27 600 0
+gate near-orthogonal 1600 76 1019 0
+gate near-parallel 1600 30 606 0
+gate ordinary 1600 1082 1600 0
+gate subnormal 1579 0 0 0
+gate tiny 1600 0 0 0
+gate unit 1600 1573 1600 0
+gate wide-coordinate 1600 0 431 0
+timing legacy 0 105.092
+timing wide 0 117.132
+timing strict_gate 0 88.9149
+timing risk_gate 0 96.0314
+timing wide 1 115.803
+timing strict_gate 1 133.937
+timing risk_gate 1 132.367
+timing legacy 1 214.497
+timing strict_gate 2 181.354
+timing risk_gate 2 72.5998
+timing legacy 2 108.981
+timing wide 2 111.142
+timing risk_gate 3 77.8557
+timing legacy 3 74.3368
+timing wide 3 167.506
+timing strict_gate 3 118.791
+timing legacy 4 134.164
+timing wide 4 190.559
+timing strict_gate 4 132.952
+timing risk_gate 4 107.455
+timing wide 5 107.531
+timing strict_gate 5 78.0047
+timing risk_gate 5 136.945
+timing legacy 5 105.628
+timing strict_gate 6 138.32
+timing risk_gate 6 86.5179
+timing legacy 6 77.5174
+timing wide 6 108.595
+sink 1.42372e+08
