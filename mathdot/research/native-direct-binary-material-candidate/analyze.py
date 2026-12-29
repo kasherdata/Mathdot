@@ -33,13 +33,14 @@ levels=chain(base);mask=(D/'mask.bin').read_bytes()
 assert mask==struct.pack('<'+'e'*len(flat(levels)),*flat(levels))
 meta=json.loads((D/'meta.json').read_text())
 record={(r['material'],r['condition'],r['mode']):r for r in meta['records']}
-assert len(record)==len(meta['records'])==120
+assert len(record)==len(meta['records'])==122
 rows=[];neg={}
 for k,label in enumerate(MATS):
     for j,(phase,lod) in enumerate(CONDS):
         frames=[];raw=[];timing={}
-        for mode in range(22 if k==j==0 else 14):
+        for mode in range(24 if k==j==0 else 14):
             r=record[k,j,mode];buf=(D/r['name']).read_bytes();n=r['channels']
+            assert r['ssao_enabled']==(mode in (22,23))
             assert n in (3,4) and len(buf)==N*N*n*2
             raw.append(buf)
             frames.append([s[:3] for s in struct.iter_unpack('<'+'e'*n,buf)])
@@ -58,7 +59,7 @@ for k,label in enumerate(MATS):
         if not expected_accept:
             assert raw[7]==raw[3], ('unsupported/shared-class fallback',k,j,frame_delta(frames[7],frames[3]))
         if k==j==0:
-            for off,on,name in ((14,15,'omni'),(16,17,'ambient-enabled'),(18,19,'explicit-alpha'),(20,21,'roughness-below-0.2')):
+            for off,on,name in ((14,15,'omni'),(16,17,'ambient-enabled'),(18,19,'explicit-alpha'),(20,21,'roughness-below-0.2'),(22,23,'ssao-enabled')):
                 assert raw[off]==raw[on], ('negative scenario parity',name,frame_delta(frames[off],frames[on]))
                 neg[name]={'exact':True,'max_diff':frame_delta(frames[off],frames[on])}
             # A real active local light must change its ordinary output relative to the
@@ -66,6 +67,9 @@ for k,label in enumerate(MATS):
             local_delta=frame_delta(frames[14],frames[3])
             assert local_delta>.01, ('omni no measurable effect',local_delta)
             neg['omni']['actual_light_delta']=local_delta
+            ssao_refusal_delta=frame_delta(frames[23],frames[7])
+            assert ssao_refusal_delta>.003, ('SSAO-enabled case did not observably refuse',ssao_refusal_delta)
+            neg['ssao-enabled']['delta_from_accepted_direct_candidate']=ssao_refusal_delta
         pm=0;e0=[];e1=[];contrast=[];changed=0;baseline_bad=0
         for i in range(N*N):
             xy=((i%N+.5)/N,(i//N+.5)/N);uv=(xy[0]*2+phase,xy[1]*2+phase*.5);p=sample(levels,uv,lod)

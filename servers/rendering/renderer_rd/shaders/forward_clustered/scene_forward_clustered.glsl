@@ -1767,7 +1767,9 @@ void fragment_shader(in SceneData scene_data) {
 	float binary_direct_f90 = 0.0;
 	uint binary_direct_scene_reject = uint(SCENE_DATA_FLAGS_USE_AMBIENT_LIGHT | SCENE_DATA_FLAGS_USE_AMBIENT_CUBEMAP | SCENE_DATA_FLAGS_USE_REFLECTION_COLOR | SCENE_DATA_FLAGS_USE_REFLECTION_CUBEMAP | SCENE_DATA_FLAGS_USE_FOG | SCENE_DATA_FLAGS_USE_ROUGHNESS_LIMITER | SCENE_DATA_FLAGS_IN_SHADOW_PASS | SCENE_DATA_FLAGS_USE_UV2_MATERIAL);
 	uint binary_direct_instance_reject = uint(INSTANCE_FLAGS_USE_GI_BUFFERS | INSTANCE_FLAGS_USE_SDFGI | INSTANCE_FLAGS_USE_LIGHTMAP_CAPTURE | INSTANCE_FLAGS_USE_LIGHTMAP | INSTANCE_FLAGS_USE_SH_LIGHTMAP | INSTANCE_FLAGS_USE_VOXEL_GI);
-	if (bool(scene_data.flags & SCENE_DATA_FLAGS_BINARY_DIRECT_MAIN_PASS) && (scene_data.flags & binary_direct_scene_reject) == 0u && (instances.data[instance_index].flags & binary_direct_instance_reject) == 0u && implementation_data.ss_effects_flags == 0u && sc_moment_pass() == MOMENT_PASS_NONE && alpha == 1.0 && ao == 1.0 && all(equal(emission, vec3(0.0))) && mathdot_binary_direct_palette(mathdot_binary_direct_highp, albedo, metallic, specular, roughness)) {
+	// RESOLVE_SSR is an unconditional resolution selector in ordinary opaque render buffers;
+	// it is inert without USE_SSR. Reject every actual effect and any unknown bit, not this selector alone.
+	if (bool(scene_data.flags & SCENE_DATA_FLAGS_BINARY_DIRECT_MAIN_PASS) && (scene_data.flags & binary_direct_scene_reject) == 0u && (instances.data[instance_index].flags & binary_direct_instance_reject) == 0u && (implementation_data.ss_effects_flags & ~uint(SCREEN_SPACE_EFFECTS_FLAGS_RESOLVE_SSR)) == 0u && sc_moment_pass() == MOMENT_PASS_NONE && alpha == 1.0 && ao == 1.0 && all(equal(emission, vec3(0.0))) && mathdot_binary_direct_palette(mathdot_binary_direct_highp, albedo, metallic, specular, roughness)) {
 		// Same native per-lane cluster ranges as the ordinary decal and local
 		// light loops. item_max==0 is the native empty sentinel (no entries).
 		// Reject conservatively on any nonempty range, even an unrelated layer.

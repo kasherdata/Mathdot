@@ -47,6 +47,9 @@ func run():
 	e.background_color=Color.BLACK
 	e.tonemap_mode=Environment.TONE_MAPPER_LINEAR
 	e.glow_enabled=false
+	e.ssao_enabled=false
+	e.ssil_enabled=false
+	e.ssr_enabled=false
 	var sky:=Sky.new()
 	sky.radiance_size=Sky.RADIANCE_SIZE_128
 	var sky_mat:=ShaderMaterial.new()
@@ -130,18 +133,22 @@ func run():
 				for sm in [standard,unlit,authored,authored_ambient,authored_alpha]:
 					sm.set_shader_parameter("phase",condition.x)
 					sm.set_shader_parameter("lod",condition.y)
-				var modes:=14 if k!=0 or j!=0 else 22
+				var modes:=14 if k!=0 or j!=0 else 24
 				for mode in range(modes):
 					var sm:=unlit if mode in [0,4] else standard
 					if mode>=6:
 						sm=authored_ambient if mode in [16,17] else authored_alpha if mode in [18,19] else authored
-						var marker:=0.0 if mode in [6,14,16,18,20] else 2.0 if mode==8 else 1.0
+						var marker:=0.0 if mode in [6,14,16,18,20,22] else 2.0 if mode==8 else 1.0
 						var invalid_kind:=1 if mode==9 else 2 if mode==10 else 3 if mode==13 else 0
 						sm.set_shader_parameter("marker",marker)
 						sm.set_shader_parameter("invalid_kind",invalid_kind)
 						sm.set_shader_parameter("r0",0.1 if mode in [20,21] else params.r0)
 						sm.set_shader_parameter("r1",0.1 if mode in [20,21] else params.r1)
 					local_light.visible=mode in [14,15]
+					e.ssao_enabled=mode in [22,23]
+					if e.ssao_enabled != (mode in [22,23]):
+						fail("SSAO toggle refused")
+						return
 					quad.material_override=sm
 					sm.set_shader_parameter("mode",1 if mode==11 else 2 if mode==12 else mode)
 					await frames(8)
@@ -159,7 +166,7 @@ func run():
 					if not write_data(out.path_join(name),im.get_data()):
 						fail("readback output write failed")
 						return
-					records.append({"lamp":lamp,"material":k,"condition":j,"mode":mode,"channels":channels,"name":name,"gpu_ms":timings})
+					records.append({"lamp":lamp,"material":k,"condition":j,"mode":mode,"channels":channels,"name":name,"gpu_ms":timings,"ssao_enabled":e.ssao_enabled})
 	var f:=FileAccess.open(out.path_join("meta.json"),FileAccess.WRITE)
 	if f==null:
 		fail("metadata output write failed")
