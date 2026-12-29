@@ -81,161 +81,173 @@
     76,
     77,
     78,
-    79
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
   ],
-  "returned_ids": 16000,
-  "expected_ids": 16000,
-  "works": 16000,
+  "returned_ids": 18000,
+  "expected_ids": 18000,
+  "works": 18000,
   "status": {
-    "METADATA_ONLY_NOT_PROOF_READ": 15411,
-    "METADATA_SCOPE_EXCLUDED": 589
+    "METADATA_ONLY_NOT_PROOF_READ": 17351,
+    "METADATA_SCOPE_EXCLUDED": 649
   },
   "priority": {
-    "P3": 7440,
-    "P2": 7226,
-    "P1": 745,
-    "EXCLUDED": 589
+    "P3": 8391,
+    "P2": 8134,
+    "P1": 826,
+    "EXCLUDED": 649
   },
   "primary_categories": {
-    "math.GR": 225,
-    "math.CV": 205,
-    "math.RA": 343,
-    "math.PR": 622,
-    "math.LO": 204,
-    "math.QA": 28,
-    "cs.DS": 431,
-    "math.CO": 2022,
-    "quant-ph": 537,
-    "math.OC": 1652,
-    "math.FA": 551,
-    "math.NA": 1050,
-    "math.ST": 328,
-    "math.AT": 42,
-    "math.MG": 155,
-    "math.NT": 773,
-    "math.GM": 289,
-    "math.AC": 114,
-    "math.AP": 480,
-    "math.CT": 64,
-    "math-ph": 298,
-    "cs.CC": 144,
-    "math.CA": 313,
-    "cond-mat.stat-mech": 74,
-    "cond-mat.mes-hall": 11,
+    "math.GR": 252,
+    "math.CV": 226,
+    "math.RA": 391,
+    "math.PR": 700,
+    "math.LO": 235,
+    "math.QA": 30,
+    "cs.DS": 487,
+    "math.CO": 2265,
+    "quant-ph": 611,
+    "math.OC": 1843,
+    "math.FA": 626,
+    "math.NA": 1174,
+    "math.ST": 356,
+    "math.AT": 51,
+    "math.MG": 174,
+    "math.NT": 872,
+    "math.GM": 320,
+    "math.AC": 129,
+    "math.AP": 544,
+    "math.CT": 71,
+    "math-ph": 338,
+    "cs.CC": 161,
+    "math.CA": 359,
+    "cond-mat.stat-mech": 76,
+    "cond-mat.mes-hall": 14,
     "econ.GN": 6,
-    "stat.ME": 137,
-    "cs.IT": 737,
-    "cs.LO": 281,
-    "cs.CG": 67,
-    "physics.flu-dyn": 40,
+    "stat.ME": 161,
+    "cs.IT": 854,
+    "cs.LO": 310,
+    "cs.CG": 79,
+    "physics.flu-dyn": 46,
     "eess.AS": 3,
-    "cs.LG": 700,
-    "eess.SP": 73,
-    "math.RT": 88,
+    "cs.LG": 764,
+    "eess.SP": 85,
+    "math.RT": 98,
     "q-bio.NC": 14,
-    "cs.CR": 230,
-    "math.DS": 499,
-    "hep-th": 89,
-    "math.HO": 93,
-    "math.AG": 81,
-    "math.OA": 35,
-    "math.DG": 165,
-    "stat.ML": 154,
-    "math.GN": 135,
-    "cs.SI": 21,
-    "cs.MA": 10,
-    "eess.SY": 186,
-    "nlin.AO": 13,
-    "cs.GT": 93,
+    "cs.CR": 250,
+    "math.DS": 583,
+    "hep-th": 99,
+    "math.HO": 107,
+    "math.AG": 92,
+    "math.OA": 41,
+    "math.DG": 180,
+    "stat.ML": 169,
+    "math.GN": 155,
+    "cs.SI": 25,
+    "cs.MA": 11,
+    "eess.SY": 210,
+    "nlin.AO": 15,
+    "cs.GT": 102,
     "physics.app-ph": 6,
-    "cs.PL": 28,
-    "cs.RO": 28,
-    "stat.CO": 24,
-    "q-bio.PE": 53,
+    "cs.PL": 35,
+    "cs.RO": 34,
+    "stat.CO": 27,
+    "q-bio.PE": 58,
     "cs.GR": 4,
-    "cs.AI": 57,
-    "math.SP": 45,
-    "q-fin.PM": 7,
-    "cs.DM": 102,
-    "cs.PF": 2,
-    "cs.FL": 94,
+    "cs.AI": 64,
+    "math.SP": 49,
+    "q-fin.PM": 9,
+    "cs.DM": 109,
+    "cs.PF": 3,
+    "cs.FL": 111,
     "cs.CL": 13,
-    "math.SG": 4,
-    "gr-qc": 47,
-    "nlin.SI": 46,
+    "math.SG": 5,
+    "gr-qc": 52,
+    "nlin.SI": 52,
     "hep-lat": 3,
     "cs.CE": 13,
-    "math.GT": 54,
-    "nlin.PS": 10,
-    "cs.IR": 6,
+    "math.GT": 60,
+    "nlin.PS": 13,
+    "cs.IR": 7,
     "eess.IV": 10,
-    "nlin.CD": 19,
+    "nlin.CD": 22,
     "physics.chem-ph": 5,
     "physics.comp-ph": 14,
     "q-fin.MF": 11,
-    "physics.optics": 11,
+    "physics.optics": 12,
     "nucl-th": 2,
     "cond-mat.soft": 13,
-    "cs.DB": 31,
+    "cs.DB": 33,
     "math.KT": 3,
     "cond-mat.str-el": 8,
-    "cs.DC": 59,
+    "cs.DC": 69,
     "cs.HC": 1,
     "econ.EM": 11,
     "q-fin.ST": 2,
-    "cond-mat.mtrl-sci": 5,
+    "cond-mat.mtrl-sci": 6,
     "q-bio.CB": 3,
-    "cs.CV": 26,
+    "cs.CV": 29,
     "cond-mat.supr-con": 3,
     "physics.ao-ph": 4,
-    "physics.class-ph": 10,
-    "physics.soc-ph": 28,
-    "cs.ET": 1,
-    "cs.NI": 9,
-    "cs.NE": 6,
+    "physics.class-ph": 12,
+    "physics.soc-ph": 36,
+    "cs.ET": 2,
+    "cs.NI": 10,
+    "cs.NE": 7,
     "astro-ph.EP": 3,
-    "cs.SC": 27,
-    "econ.TH": 16,
-    "q-fin.RM": 10,
+    "cs.SC": 34,
+    "econ.TH": 19,
+    "q-fin.RM": 11,
     "cs.MS": 3,
-    "stat.AP": 12,
+    "stat.AP": 17,
     "cs.SD": 2,
     "astro-ph.CO": 3,
     "physics.space-ph": 1,
     "physics.plasm-ph": 8,
     "cs.CY": 1,
     "hep-ph": 4,
-    "q-bio.MN": 7,
+    "q-bio.MN": 8,
     "astro-ph.SR": 3,
-    "q-bio.GN": 1,
-    "q-bio.QM": 5,
+    "q-bio.GN": 2,
+    "q-bio.QM": 7,
     "physics.atom-ph": 1,
-    "physics.geo-ph": 4,
-    "physics.bio-ph": 2,
+    "physics.geo-ph": 5,
+    "physics.bio-ph": 4,
     "physics.med-ph": 2,
     "q-bio.BM": 3,
     "q-fin.CP": 4,
     "astro-ph.GA": 1,
     "q-fin.TR": 3,
     "q-fin.PR": 2,
-    "cond-mat.dis-nn": 12,
+    "cond-mat.dis-nn": 13,
     "physics.data-an": 3,
     "astro-ph.IM": 1,
-    "stat.OT": 3,
+    "stat.OT": 4,
     "q-bio.TO": 2,
     "astro-ph.HE": 1,
     "cond-mat.quant-gas": 2,
     "physics.acc-ph": 1,
-    "physics.hist-ph": 1
+    "physics.hist-ph": 1,
+    "q-fin.GN": 1,
+    "cs.OH": 1
   },
   "labels": {
-    "optimization_algorithms": 2881,
-    "physical_simulation": 1998,
-    "numeric_algorithms": 3162,
-    "geometry_animation": 736,
-    "graphics_optics": 211,
-    "interdisciplinary": 326,
-    "agent_story_tools": 332
+    "optimization_algorithms": 3211,
+    "physical_simulation": 2251,
+    "numeric_algorithms": 3530,
+    "geometry_animation": 810,
+    "graphics_optics": 239,
+    "interdisciplinary": 361,
+    "agent_story_tools": 375
   },
   "missing": [],
   "top": {
@@ -267,6 +279,27 @@
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "2211.10020",
+        "title": "Perception-Based Sampled-Data Optimization of Dynamical Systems",
+        "score": 14,
+        "primary": "eess.SY",
+        "work": "formal-papers-2022/arxiv/2211.10020"
+      },
+      {
+        "id": "2301.00228",
+        "title": "A Lattice Boltzmann Method for Elastic Solids Under Plane Strain Deformation",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2301.00228"
+      },
+      {
+        "id": "2302.04077",
+        "title": "MGProx: A nonsmooth multigrid proximal gradient method with adaptive restriction for strongly convex optimization",
+        "score": 14,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2302.04077"
       },
       {
         "id": "2306.10064",
@@ -393,27 +426,6 @@
         "score": 14,
         "primary": "math.AP",
         "work": "formal-papers-2025/arxiv/2512.24051"
-      },
-      {
-        "id": "2601.19877",
-        "title": "An Energy-Preserving Domain of Dependence Stabilization for the Linear Wave Equation on Cut-Cell Meshes",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2601.19877"
-      },
-      {
-        "id": "2605.04688",
-        "title": "Hamiltonian Interface Dynamics for Reduced-Order Optimization of Incompressible Mixing",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2605.04688"
-      },
-      {
-        "id": "2605.11721",
-        "title": "A stabilized dual-SAV parametric finite element framework for constrained planar geometric flows with mesh regularization",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2605.11721"
       }
     ],
     "numeric_algorithms": [
@@ -444,6 +456,41 @@
         "score": 15,
         "primary": "cond-mat.soft",
         "work": "formal-papers-2026/arxiv/2604.21448"
+      },
+      {
+        "id": "2209.07870",
+        "title": "A regularization-patching dual quaternion optimization method for solving the hand-eye calibration problem",
+        "score": 14,
+        "primary": "cs.RO",
+        "work": "formal-papers-2022/arxiv/2209.07870"
+      },
+      {
+        "id": "2211.10020",
+        "title": "Perception-Based Sampled-Data Optimization of Dynamical Systems",
+        "score": 14,
+        "primary": "eess.SY",
+        "work": "formal-papers-2022/arxiv/2211.10020"
+      },
+      {
+        "id": "2211.16620",
+        "title": "TetraFreeQ: tetrahedra-free quadrature on polyhedral elements",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2211.16620"
+      },
+      {
+        "id": "2301.00228",
+        "title": "A Lattice Boltzmann Method for Elastic Solids Under Plane Strain Deformation",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2301.00228"
+      },
+      {
+        "id": "2302.04077",
+        "title": "MGProx: A nonsmooth multigrid proximal gradient method with adaptive restriction for strongly convex optimization",
+        "score": 14,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2302.04077"
       },
       {
         "id": "2306.10064",
@@ -556,41 +603,6 @@
         "score": 14,
         "primary": "cs.MA",
         "work": "formal-papers-2025/arxiv/2503.22779"
-      },
-      {
-        "id": "2505.01808",
-        "title": "Integrated optimization of operations and capacity planning under uncertainty for drayage procurement in container logistics",
-        "score": 14,
-        "primary": "math.OC",
-        "work": "formal-papers-2025/arxiv/2505.01808"
-      },
-      {
-        "id": "2510.17580",
-        "title": "Numerical Error Analysis of the Poisson Equation under RHS Inaccuracies in Particle-in-Cell Simulations",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2510.17580"
-      },
-      {
-        "id": "2510.17581",
-        "title": "An Inexact General Descent Method with Applications in Differential Equation-Constrained Optimization",
-        "score": 14,
-        "primary": "math.OC",
-        "work": "formal-papers-2025/arxiv/2510.17581"
-      },
-      {
-        "id": "2512.24051",
-        "title": "$L^p$ Estimates for Numerical Approximation of Convex Hamilton-Jacobi Equations",
-        "score": 14,
-        "primary": "math.AP",
-        "work": "formal-papers-2025/arxiv/2512.24051"
-      },
-      {
-        "id": "2601.19877",
-        "title": "An Energy-Preserving Domain of Dependence Stabilization for the Linear Wave Equation on Cut-Cell Meshes",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2601.19877"
       }
     ],
     "geometry_animation": [
@@ -621,6 +633,27 @@
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "2209.07870",
+        "title": "A regularization-patching dual quaternion optimization method for solving the hand-eye calibration problem",
+        "score": 14,
+        "primary": "cs.RO",
+        "work": "formal-papers-2022/arxiv/2209.07870"
+      },
+      {
+        "id": "2211.16620",
+        "title": "TetraFreeQ: tetrahedra-free quadrature on polyhedral elements",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2211.16620"
+      },
+      {
+        "id": "2301.00228",
+        "title": "A Lattice Boltzmann Method for Elastic Solids Under Plane Strain Deformation",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2023/arxiv/2301.00228"
       },
       {
         "id": "2307.14688",
@@ -747,27 +780,6 @@
         "score": 14,
         "primary": "math.NA",
         "work": "formal-papers-2026/arxiv/2608.09102"
-      },
-      {
-        "id": "2608.22903",
-        "title": "A Fully Matrix-Free Three-Grid Preconditioner for the Time-Harmonic Maxwell Equations at Extreme Scale",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2608.22903"
-      },
-      {
-        "id": "2609.33406",
-        "title": "Some new numerical schemes for delay sub-diffusion equations via the idea of symmetry",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2026/arxiv/2609.33406"
-      },
-      {
-        "id": "2305.02802",
-        "title": "Dual-Quaternion Fourier Transform",
-        "score": 13,
-        "primary": "math.NA",
-        "work": "formal-papers-2023/arxiv/2305.02802"
       }
     ],
     "optimization_algorithms": [
@@ -798,6 +810,34 @@
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "2209.07870",
+        "title": "A regularization-patching dual quaternion optimization method for solving the hand-eye calibration problem",
+        "score": 14,
+        "primary": "cs.RO",
+        "work": "formal-papers-2022/arxiv/2209.07870"
+      },
+      {
+        "id": "2211.10020",
+        "title": "Perception-Based Sampled-Data Optimization of Dynamical Systems",
+        "score": 14,
+        "primary": "eess.SY",
+        "work": "formal-papers-2022/arxiv/2211.10020"
+      },
+      {
+        "id": "2211.16620",
+        "title": "TetraFreeQ: tetrahedra-free quadrature on polyhedral elements",
+        "score": 14,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2211.16620"
+      },
+      {
+        "id": "2302.04077",
+        "title": "MGProx: A nonsmooth multigrid proximal gradient method with adaptive restriction for strongly convex optimization",
+        "score": 14,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2302.04077"
       },
       {
         "id": "2402.06778",
@@ -898,53 +938,25 @@
         "work": "formal-papers-2026/arxiv/2607.06723"
       },
       {
-        "id": "2305.08536",
-        "title": "A Dynamical Systems Perspective on Discrete Optimization",
+        "id": "2208.13910",
+        "title": "Numerical Optimization of the Dirichlet Boundary Condition in the Phase Field Model with an Application to Pure Substance Solidification",
         "score": 13,
         "primary": "math.OC",
-        "work": "formal-papers-2023/arxiv/2305.08536"
+        "work": "formal-papers-2022/arxiv/2208.13910"
       },
       {
-        "id": "2308.15758",
-        "title": "An Improved Greedy Curvature Bound in Finite-Horizon String Optimization with Application to a Sensor Coverage Problem",
-        "score": 13,
-        "primary": "cs.DS",
-        "work": "formal-papers-2023/arxiv/2308.15758"
-      },
-      {
-        "id": "2309.06427",
-        "title": "Symmetric Stair Preconditioning of Linear Systems for Parallel Trajectory Optimization",
+        "id": "2210.00307",
+        "title": "Primal Characterizations of Error Bounds for Composite-convex Inequalities",
         "score": 13,
         "primary": "math.OC",
-        "work": "formal-papers-2023/arxiv/2309.06427"
+        "work": "formal-papers-2022/arxiv/2210.00307"
       },
       {
-        "id": "2312.11157",
-        "title": "A low-rank non-convex norm method for multiview graph clustering",
-        "score": 13,
-        "primary": "cs.LG",
-        "work": "formal-papers-2023/arxiv/2312.11157"
-      },
-      {
-        "id": "2403.20123",
-        "title": "Shadoks Approach to Knapsack Polygonal Packing",
-        "score": 13,
-        "primary": "cs.CG",
-        "work": "formal-papers-2024/arxiv/2403.20123"
-      },
-      {
-        "id": "2404.12095",
-        "title": "Convex Sequence and Convex Polygon",
-        "score": 13,
-        "primary": "math.MG",
-        "work": "formal-papers-2024/arxiv/2404.12095"
-      },
-      {
-        "id": "2404.18625",
-        "title": "Towards topology optimization of a hybrid-excited machine using recursive material interpolation",
+        "id": "2210.09589",
+        "title": "The Sparse(st) Optimization Problem: Reformulations, Optimality, Stationarity, and Numerical Results",
         "score": 13,
         "primary": "math.OC",
-        "work": "formal-papers-2024/arxiv/2404.18625"
+        "work": "formal-papers-2022/arxiv/2210.09589"
       }
     ],
     "agent_story_tools": [
@@ -970,11 +982,25 @@
         "work": "formal-papers-2025/arxiv/2505.01808"
       },
       {
+        "id": "2211.06809",
+        "title": "Stochastic optimization: Glauber dynamics versus stochastic cellular automata",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2022/arxiv/2211.06809"
+      },
+      {
         "id": "2610.38197",
         "title": "Convex-SKM-Net: Low-Latency Block Halfspace Corrections for Neural Convex Constraint Satisfaction",
         "score": 13,
         "primary": "cs.LG",
         "work": "formal-papers-2026/arxiv/2610.38197"
+      },
+      {
+        "id": "2208.09725",
+        "title": "On Robustness in Nonconvex Optimization with Application to Defense Planning",
+        "score": 12,
+        "primary": "math.OC",
+        "work": "formal-papers-2022/arxiv/2208.09725"
       },
       {
         "id": "2503.17839",
@@ -1003,6 +1029,20 @@
         "score": 11,
         "primary": "math.NA",
         "work": "formal-papers-2025/arxiv/2511.19716"
+      },
+      {
+        "id": "2209.03811",
+        "title": "Multi-agent Performative Prediction with Greedy Deployment and Consensus Seeking Agents",
+        "score": 10,
+        "primary": "math.OC",
+        "work": "formal-papers-2022/arxiv/2209.03811"
+      },
+      {
+        "id": "2210.12812",
+        "title": "Symmetric (Optimistic) Natural Policy Gradient for Multi-agent Learning with Parameter Convergence",
+        "score": 10,
+        "primary": "math.OC",
+        "work": "formal-papers-2022/arxiv/2210.12812"
       },
       {
         "id": "2411.01370",
@@ -1075,53 +1115,25 @@
         "work": "formal-papers-2026/arxiv/2607.01203"
       },
       {
+        "id": "2302.12654",
+        "title": "Multi-objective near-optimal necessary conditions for multi-sectoral planning",
+        "score": 9,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2302.12654"
+      },
+      {
+        "id": "2303.01288",
+        "title": "Statistical Linearization for Robust Motion Planning",
+        "score": 9,
+        "primary": "math.OC",
+        "work": "formal-papers-2023/arxiv/2303.01288"
+      },
+      {
         "id": "2305.17568",
         "title": "Scalable Primal-Dual Actor-Critic Method for Safe Multi-Agent RL with General Utilities",
         "score": 9,
         "primary": "cs.LG",
         "work": "formal-papers-2023/arxiv/2305.17568"
-      },
-      {
-        "id": "2306.01032",
-        "title": "Chaos persists in large-scale multi-agent learning despite adaptive learning rates",
-        "score": 9,
-        "primary": "cs.LG",
-        "work": "formal-papers-2023/arxiv/2306.01032"
-      },
-      {
-        "id": "2306.05187",
-        "title": "Safe Adaptive Multi-Agent Coverage Control",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2023/arxiv/2306.05187"
-      },
-      {
-        "id": "2306.15941",
-        "title": "Stochastic Trip Planning in High Dimensional Public Transit Network",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2023/arxiv/2306.15941"
-      },
-      {
-        "id": "2307.09479",
-        "title": "A Model of Competitive Assortment Planning Algorithm",
-        "score": 9,
-        "primary": "econ.TH",
-        "work": "formal-papers-2023/arxiv/2307.09479"
-      },
-      {
-        "id": "2309.12577",
-        "title": "Distributed Optimal Control and Application to Consensus of Multi-Agent Systems",
-        "score": 9,
-        "primary": "math.OC",
-        "work": "formal-papers-2023/arxiv/2309.12577"
-      },
-      {
-        "id": "2312.13769",
-        "title": "Counting Problems in Trees, with Applications to Fixed Points of Cellular Automata",
-        "score": 9,
-        "primary": "cs.DS",
-        "work": "formal-papers-2023/arxiv/2312.13769"
       }
     ],
     "graphics_optics": [
@@ -1252,6 +1264,13 @@
         "work": "formal-papers-2025/arxiv/2512.08295"
       },
       {
+        "id": "2212.06068",
+        "title": "Solving the Wide-band Inverse Scattering Problem via Equivariant Neural Networks",
+        "score": 10,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2212.06068"
+      },
+      {
         "id": "2404.18723",
         "title": "Exploring Chebyshev Polynomial Approximations: Error Estimates for Functions of Bounded Variation",
         "score": 10,
@@ -1292,13 +1311,6 @@
         "score": 10,
         "primary": "math.OC",
         "work": "formal-papers-2026/arxiv/2602.03526"
-      },
-      {
-        "id": "2603.14105",
-        "title": "Vacuum Wannier Functions for First-Principles Scattering and Photoemission",
-        "score": 10,
-        "primary": "cond-mat.mtrl-sci",
-        "work": "formal-papers-2026/arxiv/2603.14105"
       }
     ],
     "interdisciplinary": [
@@ -1422,6 +1434,13 @@
         "work": "formal-papers-2025/arxiv/2505.08491"
       },
       {
+        "id": "2209.00713",
+        "title": "Strongly imposing the free surface boundary condition for wave equations with finite difference operators",
+        "score": 10,
+        "primary": "math.NA",
+        "work": "formal-papers-2022/arxiv/2209.00713"
+      },
+      {
         "id": "2310.00236",
         "title": "Half precision wave simulation",
         "score": 10,
@@ -1469,13 +1488,6 @@
         "score": 10,
         "primary": "math.NA",
         "work": "formal-papers-2026/arxiv/2609.07388"
-      },
-      {
-        "id": "2406.17981",
-        "title": "A Split Fast Fourier Transform Algorithm for Block Toeplitz Matrix-Vector Multiplication",
-        "score": 9,
-        "primary": "math.NA",
-        "work": "formal-papers-2024/arxiv/2406.17981"
       }
     ]
   },
@@ -1497,7 +1509,7 @@
     "yaml": 164,
     "readme": 2
   },
-  "completed_batch_count": 80,
-  "checkpoint": "070-079",
-  "updated": "2026-12-29T03:05:43.888Z"
+  "completed_batch_count": 90,
+  "checkpoint": "080-089",
+  "updated": "2026-12-29T03:06:32.837Z"
 }
