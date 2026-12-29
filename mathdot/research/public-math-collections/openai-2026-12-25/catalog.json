@@ -38,15 +38,19 @@
       "Partial differential equations": 16
     },
     "stage": {
-      "metadata_only": 375,
-      "independent_lane_abstract_screen": 1,
-      "selected_sections_read": 3,
-      "independent_lane_active": 1,
+      "metadata_only": 370,
+      "selected_sections_read": 4,
+      "selected_statement_read": 2,
+      "independent_lane_abstract_screen": 2,
+      "independent_math_model_tested": 2,
       "prior_selected_sections_read": 2
     },
     "paper_stage": {
-      "metadata_only": 759,
-      "selected_sections_read": 3,
+      "metadata_only": 753,
+      "selected_sections_read": 4,
+      "selected_statement_read": 2,
+      "independent_lane_abstract_screen": 1,
+      "independent_math_model_tested": 2,
       "prior_selected_sections_read": 2
     }
   },
@@ -1762,13 +1766,13 @@
       "lean_family_doc": "lean/docs/076.md",
       "triage_priority": "A",
       "triage_reason": "Finite low-spectral-peak sequences for sampling/texture; constructive and finite control needed.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_sections_read",
       "papers": [
         {
           "title": "Ultraflat real Littlewood polynomials",
           "path": "preprints/Ultraflat-real-Littlewood-polynomials-October-5-2026/ultraflat-real-littlewood-polynomials.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_sections_read"
         },
         {
           "title": "Nearly minimal maxima and positive minima of Littlewood polynomials",
@@ -1782,7 +1786,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "October ultraflat paper introduction/rounding/completion read; finite defect-sensitive rounding lemma candidate, no effective all-length signing algorithm. See coverage delta."
     },
     {
       "family_id": "077",
@@ -1814,15 +1819,16 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Radial Bochner–Riesz multipliers and band filtering; compare with standard kernels.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "Bochner–Riesz multipliers in three dimensions",
           "path": "preprints/Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026/Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Actual Bochner–Riesz paper introduction theorem read; continuum L3 boundedness no finite numerical constants or GPU kernel. HOLD direct filter transfer. Independent material-skeptic lane active on 3D filter comparison."
     },
     {
       "family_id": "079",
@@ -1969,9 +1975,10 @@
           "title": "An Endpoint Gradient Bound for the Centered Disk Maximal Operator",
           "path": "preprints/An-Endpoint-Gradient-Bound-for-the-Centered-Disk-Maximal-Operator-September-26-2026/article.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_abstract_screen"
         }
-      ]
+      ],
+      "transfer_disposition": "Centered disk maximal W1,1 endpoint statement lacks direct local finite quadrature coefficient bound; HOLD."
     },
     {
       "family_id": "086",
@@ -2026,7 +2033,7 @@
       "lean_family_doc": "lean/docs/088.md",
       "triage_priority": "A",
       "triage_reason": "Projection-body bounds for culling/material angular measures; finite algorithm needed.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_abstract_screen",
       "papers": [
         {
           "title": "Petty’s projection-volume conjecture in dimensions at least four",
@@ -2040,7 +2047,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "High-dimensional projection-volume/ellipsoid statement not direct finite 3D proxy; HOLD."
     },
     {
       "family_id": "089",
@@ -2072,13 +2080,13 @@
       "lean_family_doc": "lean/docs/090.md",
       "triage_priority": "A",
       "triage_reason": "Lattice/packing/Fourier certificates for procedural sample layouts; finite boundaries matter.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_math_model_tested",
       "papers": [
         {
           "title": "An atomic certificate for triangular-lattice universal optimality",
           "path": "preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_math_model_tested"
         },
         {
           "title": "Universal optimality of the triangular lattice",
@@ -2098,7 +2106,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Atomic certificate introduction theorem and Lean scope read; finite CPU raw SSAO pattern witness, distinct ideal objective. HOLD native."
     },
     {
       "family_id": "091",
@@ -7329,13 +7338,13 @@
       "lean_family_doc": "lean/docs/325.md",
       "triage_priority": "A",
       "triage_reason": "Crouzeix polynomial matrix bounds; potential error gating for sparse matrix functions.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_statement_read",
       "papers": [
         {
           "title": "A direct proof of the complete Crouzeix inequality",
           "path": "preprints/A-direct-proof-of-the-complete-Crouzeix-inequality-September-26-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_statement_read"
         },
         {
           "title": "The complete Crouzeix theorem: optimal similarity and a common positive boundary representation",
@@ -7343,7 +7352,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Direct complete Crouzeix paper numerical range theorem and publisher scope read; candidate polynomial matrix error certificates with independently established looser constant, no engine integration."
     },
     {
       "family_id": "326",
@@ -8354,15 +8364,16 @@
       "lean_family_doc": "lean/docs/374.md",
       "triage_priority": "A",
       "triage_reason": "Sharp transport stability; active independent material-skeptic lane, finite assignment guard.",
-      "reading_stage": "independent_lane_active",
+      "reading_stage": "independent_math_model_tested",
       "papers": [
         {
           "title": "Sharp One-Third Stability of Brenier Maps",
           "path": "preprints/Sharp-One-Third-Stability-of-Brenier-Maps-September-25-2026/article.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_math_model_tested"
         }
-      ]
+      ],
+      "transfer_disposition": "Independent lane read sharp example Lemma2.1/Prop2.2 and tested top-K temporal affine/Laguerre label guard; published a8b7373..., not an OT solver or theorem proof."
     },
     {
       "family_id": "375",
