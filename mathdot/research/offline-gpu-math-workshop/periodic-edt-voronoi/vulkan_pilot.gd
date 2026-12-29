@@ -280,6 +280,39 @@ func build_test_cases() -> Array[Dictionary]:
 	return cases
 
 
+# The largest rasters, only on request because the reference takes a minute or more:
+# -- --large=<512x8192|8192x512>,<one|sparse|dense>
+func build_large_cases() -> Array[Dictionary]:
+	var cases: Array[Dictionary] = []
+	for arg in OS.get_cmdline_user_args():
+		if not arg.begins_with("--large="):
+			continue
+		var parts: PackedStringArray = arg.trim_prefix("--large=").split(",")
+		var w: int = int(parts[0].get_slice("x", 0))
+		var h: int = int(parts[0].get_slice("x", 1))
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 8192 + w
+		var mask := PackedInt32Array()
+		mask.resize(w * h)
+		mask.fill(0)
+		match parts[1]:
+			"one":
+				mask[rng.randi_range(0, w * h - 1)] = 1
+			"sparse":
+				# Fewer sites than rows, so many rows are empty.
+				for _i in range(700):
+					mask[rng.randi_range(0, w * h - 1)] = 1
+			"dense":
+				for i in range(w * h):
+					mask[i] = 1 if rng.randi_range(0, 9) < 3 else 0
+		cases.append({
+			"name": arg.trim_prefix("--large="),
+			"w": w, "h": h, "wrap_x": true, "wrap_y": true, "wx": 3, "wy": 3,
+			"mask": mask
+		})
+	return cases
+
+
 func compile_compute_shader(path: String) -> RID:
 	var glsl_text: String = FileAccess.get_file_as_string(path)
 	if glsl_text.is_empty():
@@ -312,6 +345,7 @@ func run() -> void:
 		return
 
 	var cases: Array[Dictionary] = build_test_cases()
+	cases.append_array(build_large_cases())
 	var max_periodic_stack_bytes: int = 3 * MAX_PIXELS * 8
 	var max_planar_stack_bytes: int = MAX_PIXELS * 8
 	var max_pass1_bytes: int = MAX_PIXELS * 8
@@ -479,7 +513,7 @@ func run() -> void:
 		var groups_pass1: int = (h + 63) / 64
 		@warning_ignore("integer_division")
 		var groups_pass2: int = (w + 63) / 64
-		var repeats: int = 4 if (w == 128 and not is_software_device) else 1
+		var repeats: int = 4 if ((w == 128 or total == 4194304) and not is_software_device) else 1
 		var dispatch_ms_last: float = 0.0
 		var readback_ms_last: float = 0.0
 

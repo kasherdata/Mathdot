@@ -1,6 +1,6 @@
 # Offline 32-bit Vulkan periodic Voronoi and Euclidean distance transform pilot
 
-**Status:** CPU oracle, 32-bit shader-ALU parity, and Vulkan 1.1 SPIR-V compilation verified; physical AMD/NVIDIA GPU timing pending `GPU-VALIDATE` window. No engine runtime settings, shipping shaders, or texture import defaults changed.
+**Status:** CPU oracle, 32-bit shader-ALU parity, and Vulkan 1.1 SPIR-V compilation verified; results exact on an AMD graphics card, also at the largest sizes; no controlled timing yet. No engine runtime settings, shipping shaders, or texture import defaults changed.
 
 This folder implements the Lane-1 (*Material and texture bakery*) exact periodic mask distance and Voronoi feature-transform demonstrator from the [offline GPU mathematics workshop proposal](../README.md). Given a binary mask $M \in \{0, 1\}^{W \times H}$ on a planar or periodic torus lattice $\mathbb{Z}_W \times \mathbb{Z}_H$, it computes at every pixel $i = y W + x$ the exact nearest marked pixel center:
 
@@ -126,7 +126,15 @@ Verified on Linux x86_64 (`g++ 14.2.0` across `-std=c++17 -O2`, `-std=c++17 -O2 
 
 - **SPIR-V shader validation:** `glslangValidator -V --target-env vulkan1.1` (Glslang `15.2.0`) and `spirv-val --target-env vulkan1.1` (SPIRV-Tools `v2025.1`) pass with zero warnings/errors (`8,120` bytes for `edt_pass1_32bit.spv`, `11,736` bytes for `edt_pass2_32bit.spv`; `spirv-dis` confirms `0` `Int64` capability, `0` `OpSRem` / `OpSMod` in both shaders, `0` `OpSDiv` in Pass 1, and `1` `OpSDiv` in Pass 2 with `0` final `pass1_in` rereads).
 - **Godot 4.8 offline probe ([`vulkan_pilot.gd`](vulkan_pilot.gd)):** Verified under headless Godot `4.8.stable` (`--headless --path . --script res://vulkan_pilot.gd`), passing its 64-bit CPU reference and `128 MiB` Vulkan 1.1 SSBO budget self-checks (`96 MiB` max periodic stack, `32 MiB` max planar stack, `32 MiB` max Pass-1 buffer, `64 MiB` max final output buffer) and cleanly reporting `SKIPPED_NO_VULKAN_DEVICE` with `"physical_gpu_verified": false` and `"gpu_timing_claimed": false`.
-- **Physical GPU status:** CPU & shader-compile verified; physical AMD/NVIDIA GPU timing pending `GPU-VALIDATE` window. When a physical Vulkan hardware window is open, run without `--headless`:
+- **Physical GPU status:** run on 2026-12-29 on an AMD Radeon RX 9060 XT (Vulkan 1.4.367, Windows). All six built-in cases match the CPU reference in every field, and so do the largest sizes, periodic with weight 3:
+
+  | Marked sites | `512 x 8192` | `8192 x 512` |
+  | --- | ---: | ---: |
+  | 1 | 0 mismatches, 11.3 ms | 0 mismatches, 8.4 ms |
+  | up to 700, so many rows are empty | 0 mismatches, 18.7 ms | 0 mismatches, 25.4 ms |
+  | about 30% of all pixels | 0 mismatches, 41.5 ms | 0 mismatches, 29.3 ms |
+
+  The times are wall time for both passes and the wait, from the last of four repeats while other programs ran, so they are no benchmark. Not run on NVIDIA. To run it again, without `--headless` (add `-- --large=512x8192,sparse` or similar for the large sizes):
 
 ```sh
 g++ -std=c++17 -O2 -Wall -Wextra -Werror -pthread oracle_and_jfa_bench.cpp -o oracle_and_jfa_bench

@@ -19,6 +19,7 @@ These are experiments on their own. None of them is part of the engine, so a fai
 | reflection-probe-box-exit | pass |
 | squared-distance-variance-guard | pass, also the 4-bit guard |
 | ssr-cone-nested-mip | pass |
+| offline-gpu-math-workshop/periodic-edt-voronoi | pass, also 512x8192 and 8192x512 |
 | anisotropic-ggx-half-product | **fail**. All rescued rows are right (largest error 4.7e-7), but 49 of 121 ordinary rows are infinite in half precision on this card, where the CPU model expected finite numbers |
 | bilinear-pom-first-root | **fail**. 110 first roots and the count of solved rays (213 instead of 216, and 210 instead of 213) differ from the CPU reference |
 | stable-hg-sky-phase | **fail**. 37 lookups in the half-float table miss by up to a factor of 1.86, and 25 point rows differ from the reference |
