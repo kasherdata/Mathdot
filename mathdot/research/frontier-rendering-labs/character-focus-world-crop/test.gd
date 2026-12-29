@@ -2,7 +2,7 @@ extends SceneTree
 
 # Display-space correctness fixture only. Not the separate portrait Budget implementation.
 const SIZE := Vector2i(256, 192)
-const BOX := Rect2i(64, 48, 128, 96)
+const BOX := Rect2i(60, 44, 128, 96)
 const WORLD_HEIGHT := 3.0
 var full: SubViewport
 var crop: SubViewport
@@ -130,6 +130,17 @@ func shot(v: SubViewport, extent: Vector2i) -> Image:
 func admissible(known_opaque_scene: bool, orthographic: bool, independent_shading: bool) -> bool:
 	return known_opaque_scene and orthographic and independent_shading and not transparent_object.visible
 
+func composite(base: Image, enhanced: Image, eligible: bool) -> Image:
+	var result := base.duplicate() as Image
+	if not eligible:
+		return result
+	for y in range(BOX.size.y):
+		for x in range(BOX.size.x):
+			var p := Vector2i(x,y)
+			var c := average(enhanced,p,2)
+			result.set_pixelv(BOX.position+p,Color(c.x,c.y,c.z).linear_to_srgb())
+	return result
+
 func run() -> void:
 	if DisplayServer.get_name()=="headless" or RenderingServer.get_current_rendering_method()!="forward_plus":
 		push_error("Visible Forward+ required")
@@ -158,6 +169,12 @@ func run() -> void:
 		check(admissible(true,true,true),"opaque fixture eligible")
 		if not failures.is_empty():
 			break
+		var combined := composite(b,enhanced,admissible(true,true,true))
+		for y in range(SIZE.y):
+			for x in range(SIZE.x):
+				var p := Vector2i(x,y)
+				if not BOX.has_point(p):
+					check(combined.get_pixelv(p)==b.get_pixelv(p),"outside crop must remain bit-identical")
 		var e0 := 0.0
 		var e2 := 0.0
 		var ea := 0.0
@@ -177,7 +194,7 @@ func run() -> void:
 				var p := Vector2i(x,y)
 				var bp := linear(b.get_pixelv(BOX.position+p))
 				var ap := linear(alignment.get_pixelv(p))
-				var cp := average(enhanced,p,2)
+				var cp := linear(combined.get_pixelv(BOX.position+p))
 				var rp := average(ref,BOX.position+p,4)
 				e0 += (bp-rp).length_squared()
 				e2 += (cp-rp).length_squared()
@@ -216,6 +233,9 @@ func run() -> void:
 	# Unsupported authored cases must refuse before attempting enhanced composition.
 	transparent_object.visible=true
 	check(not admissible(true,true,true),"visible translucent object refused")
+	var unsupported_baseline := await shot(full,SIZE)
+	var fallback := composite(unsupported_baseline,Image.new(),admissible(true,true,true))
+	check(fallback.get_data()==unsupported_baseline.get_data(),"unsupported scene returns unchanged baseline")
 	transparent_object.visible=false
 	check(not admissible(false,true,true),"unknown world refused")
 	check(not admissible(true,false,true),"perspective refused")
@@ -224,5 +244,5 @@ func run() -> void:
 	if rows.size()==8:
 		check(sum_base>1e-7,"nontrivial reference error")
 		check(sum_candidate<=.85*.85*sum_base,"local 2x reduces aggregate RMSE by 15%")
-	print("FOCUS_WORLD_CROP=",JSON.stringify({"status":"PASS" if failures.is_empty() else "FAIL","rows":rows,"crop_rmse_ratio":sqrt(sum_candidate/maxf(sum_base,1e-20)),"motion_residual_ratio":sqrt(sum_motion_candidate/maxf(sum_motion_base,1e-20)),"registration_rmse":sqrt(sum_align/maxf(1.0,float(3*n*rows.size()))),"outside_crop":"identical baseline by definition; not an engine composite","failures":failures}))
+	print("FOCUS_WORLD_CROP=",JSON.stringify({"status":"PASS" if failures.is_empty() else "FAIL","rows":rows,"crop_rmse_ratio":sqrt(sum_candidate/maxf(sum_base,1e-20)),"motion_residual_ratio":sqrt(sum_motion_candidate/maxf(sum_motion_base,1e-20)),"registration_rmse":sqrt(sum_align/maxf(1.0,float(3*n*rows.size()))),"outside_crop":"verified bit-identical in CPU composite; not an engine composite","failures":failures}))
 	quit(0 if failures.is_empty() else 1)
