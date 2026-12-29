@@ -66,12 +66,13 @@ On Linux, 3,168 tests of a newer version of the game: the same 9 fail in both en
 
 ## Where a speed-up is slower
 
-- **Nearest labels** (`review/cloud-nearest-labels-speed`): large graphs with 1 label run at 0.94 and 0.98 times the old speed, and a large grid with 4 labels at 0.98. All larger label counts are faster, and all answers are the same.
-- **Columns in bands for the periodic distance transform** (`review/cloud-column-bands`): masks of 2000x1500 run at 0.98 times the old speed. Other large images are 1.09 to 1.40 times as fast, with the same answers.
+- **Nearest labels** (merged): large graphs with 1 label run at 0.94 and 0.98 times the old speed, and a large grid with 4 labels at 0.98. All larger label counts are faster, and all answers are the same.
+- **Columns in bands for the periodic distance transform** (merged): masks of 2000x1500 run at 0.98 times the old speed. Other large images are 1.09 to 1.40 times as fast, with the same answers.
 
 ## Couldn't be reproduced
 
-- **Crash when the editor closes while it still prepares its help** (`review/cloud-editor-help-shutdown`): 12 quick closes were clean both with and without the fix. It rests on reading the code only.
+- **Imports aren't the same twice, also in official Godot:** when a whole project is imported again, about 385 of 1,448 high quality compressed JPG textures differ, usually in about 7 of several thousand blocks. Official 4.8 against Mathdot differs in the same way, and 120 of them imported on their own were identical everywhere. The cause is unknown. All 1,704 model files differ between any two imports too. So don't compare whole imports byte for byte; PNG textures, sounds and fonts can be compared.
+- **Crash when the editor closes while it still prepares its help** (fix merged): 12 quick closes were clean both with and without the fix. It rests on reading the code only.
 
 ## Failed on be48cb01 and pass now
 
