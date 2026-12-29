@@ -1,0 +1,442 @@
+{
+  "N": 16,
+  "SEEDS": 16,
+  "SUB": 5,
+  "modes": {
+    "smooth": {
+      "points": 102400,
+      "modified": 0,
+      "fallback": 0,
+      "work": 0,
+      "controlViolations": 0,
+      "seamMax": 0,
+      "selectNodes": 4096,
+      "selectActive": 0,
+      "selectPasses": 16,
+      "selectFailures": 0,
+      "stats": {
+        "raw": {
+          "rmse": 0.0001725725013216659,
+          "worst": 0.0004425450890167548,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "clamped": {
+          "rmse": 0.0001725725013216659,
+          "worst": 0.0004425450890167548,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "linear": {
+          "rmse": 0.0030890037149223968,
+          "worst": 0.008448279318114954,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "pchip": {
+          "rmse": 0.0012288318982610837,
+          "worst": 0.007399407775285166,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "global": {
+          "rmse": 0.0001725725013216659,
+          "worst": 0.0004425450890167548,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "scale": {
+          "rmse": 0.0001725725013216659,
+          "worst": 0.0004425450890167548,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "project": {
+          "rmse": 0.0001725725013216659,
+          "worst": 0.0004425450890167548,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "selective": {
+          "rmse": 0.0001725725013216659,
+          "worst": 0.0004425450890167548,
+          "overshoot": 0,
+          "overshootMax": 0
+        }
+      }
+    },
+    "saturated": {
+      "points": 102400,
+      "modified": 1024,
+      "fallback": 0,
+      "work": 172032,
+      "controlViolations": 0,
+      "seamMax": 0,
+      "selectNodes": 30464,
+      "selectActive": 0,
+      "selectPasses": 16,
+      "selectFailures": 0,
+      "stats": {
+        "raw": {
+          "rmse": 0.00041888738845691296,
+          "worst": 0.0010113249994935236,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "clamped": {
+          "rmse": 0.00041888738845691296,
+          "worst": 0.0010113249994935236,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "linear": {
+          "rmse": 0.009422796139673641,
+          "worst": 0.018989820430365123,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "pchip": {
+          "rmse": 0.002815771395796891,
+          "worst": 0.011844388639610568,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "global": {
+          "rmse": 0.011075013586474763,
+          "worst": 0.03411072041865276,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "scale": {
+          "rmse": 0.001506116777318381,
+          "worst": 0.004837696094516786,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "project": {
+          "rmse": 0.0011473112375976753,
+          "worst": 0.00421345671242266,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "selective": {
+          "rmse": 0.00041888738845691296,
+          "worst": 0.0010113249994935236,
+          "overshoot": 0,
+          "overshootMax": 0
+        }
+      }
+    },
+    "soft_edges": {
+      "points": 102400,
+      "modified": 2636,
+      "fallback": 0,
+      "work": 656512,
+      "controlViolations": 0,
+      "seamMax": 0,
+      "selectNodes": 14156,
+      "selectActive": 2628,
+      "selectPasses": 33,
+      "selectFailures": 0,
+      "stats": {
+        "raw": {
+          "rmse": 0.023071687309404888,
+          "worst": 0.11166253450046937,
+          "overshoot": 19478,
+          "overshootMax": 0.02348075526522897
+        },
+        "clamped": {
+          "rmse": 0.022773543180775,
+          "worst": 0.11166253450046937,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "linear": {
+          "rmse": 0.04137098503212122,
+          "worst": 0.14027900385711312,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "pchip": {
+          "rmse": 0.020954308944072634,
+          "worst": 0.10266096041074674,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "global": {
+          "rmse": 0.03905565808250638,
+          "worst": 0.1856077444079744,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "scale": {
+          "rmse": 0.02010141209778178,
+          "worst": 0.10624629956618048,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "project": {
+          "rmse": 0.019779630762959396,
+          "worst": 0.10045884863602389,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "selective": {
+          "rmse": 0.02006643047249742,
+          "worst": 0.10045884863602389,
+          "overshoot": 0,
+          "overshootMax": 0
+        }
+      }
+    },
+    "hard_edges": {
+      "points": 102400,
+      "modified": 2560,
+      "fallback": 0,
+      "work": 671744,
+      "controlViolations": 0,
+      "seamMax": 0,
+      "selectNodes": 11328,
+      "selectActive": 3584,
+      "selectPasses": 32,
+      "selectFailures": 0,
+      "stats": {
+        "raw": {
+          "rmse": 0.20684844547469386,
+          "worst": 1.0691490119853686,
+          "overshoot": 42149,
+          "overshootMax": 0.15465157483815428
+        },
+        "clamped": {
+          "rmse": 0.20363415086217446,
+          "worst": 1,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "linear": {
+          "rmse": 0.2062932714701068,
+          "worst": 0.99965759990625,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "pchip": {
+          "rmse": 0.20630729357610297,
+          "worst": 0.9999994421673877,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "global": {
+          "rmse": 0.20898975750302137,
+          "worst": 0.9999994421673877,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "scale": {
+          "rmse": 0.20898975750302137,
+          "worst": 0.9999994421673877,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "project": {
+          "rmse": 0.20898975750302137,
+          "worst": 0.9999994421673877,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "selective": {
+          "rmse": 0.20898975750302137,
+          "worst": 0.9999994421673877,
+          "overshoot": 0,
+          "overshootMax": 0
+        }
+      }
+    },
+    "spot": {
+      "points": 102400,
+      "modified": 3562,
+      "fallback": 0,
+      "work": 631616,
+      "controlViolations": 0,
+      "seamMax": 0,
+      "selectNodes": 17098,
+      "selectActive": 3567,
+      "selectPasses": 38,
+      "selectFailures": 0,
+      "stats": {
+        "raw": {
+          "rmse": 0.006867638631495879,
+          "worst": 0.1444196104539196,
+          "overshoot": 39720,
+          "overshootMax": 0.002844765676015891
+        },
+        "clamped": {
+          "rmse": 0.006858878502420007,
+          "worst": 0.1444196104539196,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "linear": {
+          "rmse": 0.014301407507143413,
+          "worst": 0.2789085070792251,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "pchip": {
+          "rmse": 0.009708089712504248,
+          "worst": 0.2721942941920611,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "global": {
+          "rmse": 0.014548356319359275,
+          "worst": 0.2723399814859776,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "scale": {
+          "rmse": 0.006776958250780286,
+          "worst": 0.1444196104539196,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "project": {
+          "rmse": 0.00676507159509974,
+          "worst": 0.1444196104539196,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "selective": {
+          "rmse": 0.006806149155210796,
+          "worst": 0.1444196104539196,
+          "overshoot": 0,
+          "overshootMax": 0
+        }
+      }
+    },
+    "near_nyquist": {
+      "points": 102400,
+      "modified": 464,
+      "fallback": 0,
+      "work": 69632,
+      "controlViolations": 0,
+      "seamMax": 0,
+      "selectNodes": 7808,
+      "selectActive": 0,
+      "selectPasses": 16,
+      "selectFailures": 0,
+      "stats": {
+        "raw": {
+          "rmse": 0.12099455936501358,
+          "worst": 0.3501750259982852,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "clamped": {
+          "rmse": 0.12099455936501358,
+          "worst": 0.3501750259982852,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "linear": {
+          "rmse": 0.16374492340345687,
+          "worst": 0.4262870202762191,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "pchip": {
+          "rmse": 0.1447722439466374,
+          "worst": 0.42077328884241555,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "global": {
+          "rmse": 0.13895698629434228,
+          "worst": 0.3858220851270145,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "scale": {
+          "rmse": 0.12123357371571605,
+          "worst": 0.3501750259982852,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "project": {
+          "rmse": 0.12117168771407093,
+          "worst": 0.3501750259982852,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "selective": {
+          "rmse": 0.12099455936501358,
+          "worst": 0.3501750259982852,
+          "overshoot": 0,
+          "overshootMax": 0
+        }
+      }
+    },
+    "clipped": {
+      "points": 102400,
+      "modified": 1160,
+      "fallback": 0,
+      "work": 325280,
+      "controlViolations": 0,
+      "seamMax": 0,
+      "selectNodes": 9878,
+      "selectActive": 2124,
+      "selectPasses": 32,
+      "selectFailures": 0,
+      "stats": {
+        "raw": {
+          "rmse": 0.00653096002399551,
+          "worst": 0.04378622070472037,
+          "overshoot": 17823,
+          "overshootMax": 0.02126315720062446
+        },
+        "clamped": {
+          "rmse": 0.005966377526184472,
+          "worst": 0.04378622070472037,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "linear": {
+          "rmse": 0.011145282170996942,
+          "worst": 0.06091989128398578,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "pchip": {
+          "rmse": 0.006977179334653891,
+          "worst": 0.043668450778166716,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "global": {
+          "rmse": 0.015437770500881293,
+          "worst": 0.0667499401726482,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "scale": {
+          "rmse": 0.006245714306290072,
+          "worst": 0.039660754582829194,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "project": {
+          "rmse": 0.005916596054186699,
+          "worst": 0.03874127481817197,
+          "overshoot": 0,
+          "overshootMax": 0
+        },
+        "selective": {
+          "rmse": 0.005916596054186699,
+          "worst": 0.03874127481817197,
+          "overshoot": 0,
+          "overshootMax": 0
+        }
+      }
+    }
+  },
+  "invalid": 4
+}
