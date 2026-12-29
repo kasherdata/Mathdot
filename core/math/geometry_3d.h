@@ -152,6 +152,38 @@ inline bool segment_intersects_sphere(const Vector3 &p_from, const Vector3 &p_to
 
 	if (inters_d2 >= (real_t)CMP_EPSILON) {
 		inters_d -= Math::sqrt(inters_d2);
+	} else if (p_sphere_radius > 0.0 && (!r_res || (r_res != &p_from && r_res != &p_to && r_res != &p_sphere_pos && r_res != r_norm)) && (!r_norm || (r_norm != &p_from && r_norm != &p_to && r_norm != &p_sphere_pos))) {
+		// Refine only strict outside-start, interior entries in the old small-chord branch.
+		// Preserve the legacy path at tangencies, uncertain endpoints, and unrepresentable scales.
+		const double dx = (double)p_to.x - p_from.x, dy = (double)p_to.y - p_from.y, dz = (double)p_to.z - p_from.z;
+		const double mx = (double)p_sphere_pos.x - p_from.x, my = (double)p_sphere_pos.y - p_from.y, mz = (double)p_sphere_pos.z - p_from.z;
+		const double r = p_sphere_radius;
+		const double a = dx * dx + dy * dy + dz * dz, b = dx * mx + dy * my + dz * mz;
+		const double m2 = mx * mx + my * my + mz * mz, r2 = r * r, c = m2 - r2;
+		const double nx = dy * mz - dz * my, ny = dz * mx - dx * mz, nz = dx * my - dy * mx;
+		const double ar = a * r2, dm = a * m2;
+		const double disc = ar - (nx * nx + ny * ny + nz * nz);
+		// Conservative heuristic guard in double precision. The exact fallback below is unchanged.
+		if (Math::is_finite(a) && Math::is_finite(b) && Math::is_finite(c) && Math::is_finite(disc) && a > 0.0 && b > 0.0 && ar >= 1e-200 && ar <= 1e200 && dm <= 1e200 && c > 1e-10 * (m2 + r2) && disc > 1e-10 * (ar + dm)) {
+			const double t = c / (b + Math::sqrt(disc));
+			if (t > 1e-6 && t < 1.0 - 1e-6) {
+				const double ux = (dx * t - mx) / r, uy = (dy * t - my) / r, uz = (dz * t - mz) / r;
+				const double u2 = ux * ux + uy * uy + uz * uz;
+				const Vector3 candidate((real_t)((double)p_from.x + dx * t), (real_t)((double)p_from.y + dy * t), (real_t)((double)p_from.z + dz * t));
+				const double ex = (double)candidate.x - p_sphere_pos.x, ey = (double)candidate.y - p_sphere_pos.y, ez = (double)candidate.z - p_sphere_pos.z;
+				const double surface_ratio = Math::sqrt(ex * ex + ey * ey + ez * ez) / r;
+				if (u2 > 0.999998 && u2 < 1.000002 && Math::is_finite(surface_ratio) && Math::abs(surface_ratio - 1.0) <= 1e-4) {
+					const Vector3 candidate_normal = Vector3((real_t)ux, (real_t)uy, (real_t)uz).normalized();
+					if (r_res) {
+						*r_res = candidate;
+					}
+					if (r_norm) {
+						*r_norm = candidate_normal;
+					}
+					return true;
+				}
+			}
+		}
 	}
 
 	// Check in segment.
