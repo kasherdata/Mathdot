@@ -1,0 +1,602 @@
+{
+  "balanced/affine": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.00023766786790589754,
+        "mse": 0.00023766786790589754,
+        "maxBoundViolation": 0,
+        "signCount": 40
+      },
+      "wls": {
+        "bound": 0.0004405189095254258,
+        "mse": 0.0004405189095254258,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.00042864237638615425,
+        "mse": 0.00042864237638615425,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.00023886937969431015,
+        "mse": 0.00023886937969431015,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      }
+    }
+  },
+  "balanced/quad": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.0010373783333140238,
+        "mse": 0.0010035678083959278,
+        "maxBoundViolation": 2.970713952610282e-17,
+        "signCount": 32
+      },
+      "wls": {
+        "bound": 0.0011969631217242987,
+        "mse": 0.0011969631217242983,
+        "maxBoundViolation": 7.806255641895632e-18,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.0011198719842110717,
+        "mse": 0.0011198719842110717,
+        "maxBoundViolation": 1.1058862159352145e-17,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.0009214109365261225,
+        "mse": 0.000921410936526123,
+        "maxBoundViolation": 1.6479873021779667e-17,
+        "signCount": 0
+      }
+    }
+  },
+  "balanced/saddle": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.0010352288685286058,
+        "mse": 0.0003084092248294724,
+        "maxBoundViolation": 0,
+        "signCount": 56
+      },
+      "wls": {
+        "bound": 0.001194184104283473,
+        "mse": 0.0004420488463021053,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.0011162287678873578,
+        "mse": 0.0006010360551068689,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.0009209149143593693,
+        "mse": 0.0003356768624550395,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      }
+    }
+  },
+  "balanced/wave": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.004345468875423368,
+        "mse": 0.0003432177285213294,
+        "maxBoundViolation": 0,
+        "signCount": 52
+      },
+      "wls": {
+        "bound": 0.004348155240394512,
+        "mse": 0.0005450387765736209,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.003427223737468961,
+        "mse": 0.0008258886654096328,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.003242893913728661,
+        "mse": 0.0006196815161297703,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      }
+    }
+  },
+  "balanced/step": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.00433392772280182,
+        "mse": 0.006312847536306249,
+        "maxBoundViolation": 0.012631302815217396,
+        "signCount": 44
+      },
+      "wls": {
+        "bound": 0.0043158364352195045,
+        "mse": 0.006048619827985774,
+        "maxBoundViolation": 0.0083808942699252,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.003436850995365562,
+        "mse": 0.007044815270019827,
+        "maxBoundViolation": 0.0157438488153178,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.0032234500459746374,
+        "mse": 0.006512168075519897,
+        "maxBoundViolation": 0.011147452766434227,
+        "signCount": 0
+      }
+    }
+  },
+  "balanced/wrongbound": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.00023133567944408324,
+        "mse": 0.0009756009119469497,
+        "maxBoundViolation": 0.0013609451604302283,
+        "signCount": 41
+      },
+      "wls": {
+        "bound": 0.00042675244481880107,
+        "mse": 0.0011654359812883674,
+        "maxBoundViolation": 0.0012570286836915234,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.0003908941578009616,
+        "mse": 0.0011506830095877945,
+        "maxBoundViolation": 0.0015715492815017442,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.00023166982698842115,
+        "mse": 0.0009763977875976522,
+        "maxBoundViolation": 0.0013514542385457168,
+        "signCount": 0
+      }
+    }
+  },
+  "irregular/affine": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.00022336578062138253,
+        "mse": 0.00022336578062138253,
+        "maxBoundViolation": 0,
+        "signCount": 57
+      },
+      "wls": {
+        "bound": 0.00045633161939024713,
+        "mse": 0.00045633161939024713,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.00038520199938217375,
+        "mse": 0.00038520199938217375,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.0002257173726187394,
+        "mse": 0.0002257173726187394,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      }
+    }
+  },
+  "irregular/quad": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.0018660174388234147,
+        "mse": 0.0017646658475824225,
+        "maxBoundViolation": 3.122502256758253e-17,
+        "signCount": 52
+      },
+      "wls": {
+        "bound": 0.0017884950526926,
+        "mse": 0.0017884950526926,
+        "maxBoundViolation": 1.214306433183765e-17,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.0011095591736218124,
+        "mse": 0.0011095591736218124,
+        "maxBoundViolation": 1.951563910473908e-17,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.0009013543781153093,
+        "mse": 0.0009013543781153098,
+        "maxBoundViolation": 4.206704429243757e-17,
+        "signCount": 0
+      }
+    }
+  },
+  "irregular/saddle": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.001900181187125051,
+        "mse": 0.0004434463270785904,
+        "maxBoundViolation": 0,
+        "signCount": 67
+      },
+      "wls": {
+        "bound": 0.001790568707311801,
+        "mse": 0.0004974867083781864,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.001026033490258864,
+        "mse": 0.0007060683173039606,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.0008474400824901447,
+        "mse": 0.00046330262010048546,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      }
+    }
+  },
+  "irregular/wave": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.008374403807765886,
+        "mse": 0.0004265309899132282,
+        "maxBoundViolation": 0,
+        "signCount": 71
+      },
+      "wls": {
+        "bound": 0.007072191527504781,
+        "mse": 0.0006256755572427282,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.0022251015061788607,
+        "mse": 0.0010581101404641378,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.002048641726603349,
+        "mse": 0.0007996575482138133,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      }
+    }
+  },
+  "irregular/step": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.008827939733923595,
+        "mse": 0.005266925881291719,
+        "maxBoundViolation": 0.015632194080949107,
+        "signCount": 48
+      },
+      "wls": {
+        "bound": 0.007275204580157171,
+        "mse": 0.0052885139617474125,
+        "maxBoundViolation": 0.009001126189380822,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.002569059732164629,
+        "mse": 0.00487357345875449,
+        "maxBoundViolation": 0.018729638955135543,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.002391843071637966,
+        "mse": 0.0044884574819248286,
+        "maxBoundViolation": 0.0167144900516394,
+        "signCount": 0
+      }
+    }
+  },
+  "irregular/wrongbound": {
+    "n": 180,
+    "refused": 0,
+    "methods": {
+      "inv": {
+        "bound": 0.0002465484882582711,
+        "mse": 0.0018930451087119616,
+        "maxBoundViolation": 0.007492975222095403,
+        "signCount": 69
+      },
+      "wls": {
+        "bound": 0.0004930195064950783,
+        "mse": 0.0019260268763415427,
+        "maxBoundViolation": 0.005266852811024687,
+        "signCount": 0
+      },
+      "basic": {
+        "bound": 0.0004226219883841628,
+        "mse": 0.0021625405800180303,
+        "maxBoundViolation": 0.00996950884356918,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.00024811579434796,
+        "mse": 0.001817172106798348,
+        "maxBoundViolation": 0.006839110137666019,
+        "signCount": 0
+      }
+    }
+  },
+  "near_boundary/affine": {
+    "n": 180,
+    "refused": 7,
+    "methods": {
+      "inv": {
+        "bound": 0.0005129517223823546,
+        "mse": 0.0005129517223823546,
+        "maxBoundViolation": 0,
+        "signCount": 168
+      },
+      "wls": {
+        "bound": 0.0009332469871299488,
+        "mse": 0.0009332469871299488,
+        "maxBoundViolation": 0,
+        "signCount": 173
+      },
+      "basic": {
+        "bound": 0.0010603372720986532,
+        "mse": 0.0010603372720986532,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.0010017585922001424,
+        "mse": 0.0010017585922001424,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      }
+    }
+  },
+  "near_boundary/quad": {
+    "n": 180,
+    "refused": 6,
+    "methods": {
+      "inv": {
+        "bound": 0.003420887434425124,
+        "mse": 0.001417298356815165,
+        "maxBoundViolation": 1.2576745200831851e-17,
+        "signCount": 172
+      },
+      "wls": {
+        "bound": 0.0025633610712428824,
+        "mse": 0.00168100022675076,
+        "maxBoundViolation": 0,
+        "signCount": 174
+      },
+      "basic": {
+        "bound": 0.0020601922778145194,
+        "mse": 0.002060192277814523,
+        "maxBoundViolation": 1.448494102440634e-16,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.00199875020053564,
+        "mse": 0.001998750200535643,
+        "maxBoundViolation": 1.6349768761081407e-16,
+        "signCount": 0
+      }
+    }
+  },
+  "near_boundary/saddle": {
+    "n": 180,
+    "refused": 12,
+    "methods": {
+      "inv": {
+        "bound": 0.0031443557718820003,
+        "mse": 0.0016271748515467779,
+        "maxBoundViolation": 0,
+        "signCount": 162
+      },
+      "wls": {
+        "bound": 0.002556039561057057,
+        "mse": 0.001880852461083095,
+        "maxBoundViolation": 0,
+        "signCount": 168
+      },
+      "basic": {
+        "bound": 0.0020066270390604744,
+        "mse": 0.0018499858938823277,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.0019320257715409361,
+        "mse": 0.0017745115866858129,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      }
+    }
+  },
+  "near_boundary/wave": {
+    "n": 180,
+    "refused": 9,
+    "methods": {
+      "inv": {
+        "bound": 0.015159163967934925,
+        "mse": 0.0008293214074341184,
+        "maxBoundViolation": 0,
+        "signCount": 169
+      },
+      "wls": {
+        "bound": 0.00912983006432749,
+        "mse": 0.0012029788922889842,
+        "maxBoundViolation": 0,
+        "signCount": 171
+      },
+      "basic": {
+        "bound": 0.00497779622567357,
+        "mse": 0.0017037917957699457,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.004936955433656759,
+        "mse": 0.001633659673473134,
+        "maxBoundViolation": 0,
+        "signCount": 0
+      }
+    }
+  },
+  "near_boundary/step": {
+    "n": 180,
+    "refused": 4,
+    "methods": {
+      "inv": {
+        "bound": 0.01688426482635397,
+        "mse": 0.003906488918069036,
+        "maxBoundViolation": 0.01887164530678917,
+        "signCount": 172
+      },
+      "wls": {
+        "bound": 0.010119082933139676,
+        "mse": 0.0025133094076250626,
+        "maxBoundViolation": 0,
+        "signCount": 176
+      },
+      "basic": {
+        "bound": 0.005929215676331476,
+        "mse": 0.0019535697254224296,
+        "maxBoundViolation": 0.0033134177700341483,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.005885454291774637,
+        "mse": 0.0018444013075106075,
+        "maxBoundViolation": 0.0033134177700341483,
+        "signCount": 0
+      }
+    }
+  },
+  "near_boundary/wrongbound": {
+    "n": 180,
+    "refused": 10,
+    "methods": {
+      "inv": {
+        "bound": 0.0005361877131802441,
+        "mse": 0.0016949660881700641,
+        "maxBoundViolation": 0.008392307913391139,
+        "signCount": 165
+      },
+      "wls": {
+        "bound": 0.0009585407066005913,
+        "mse": 0.0017878503184015446,
+        "maxBoundViolation": 0.005740075050012635,
+        "signCount": 169
+      },
+      "basic": {
+        "bound": 0.0010328620225011434,
+        "mse": 0.0025864607252911,
+        "maxBoundViolation": 0.008841802848783354,
+        "signCount": 0
+      },
+      "best": {
+        "bound": 0.0009610564529056764,
+        "mse": 0.002428299776932189,
+        "maxBoundViolation": 0.00787320696106147,
+        "signCount": 0
+      }
+    }
+  },
+  "one_sided/affine": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  },
+  "one_sided/quad": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  },
+  "one_sided/saddle": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  },
+  "one_sided/wave": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  },
+  "one_sided/step": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  },
+  "one_sided/wrongbound": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  },
+  "collinear/affine": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  },
+  "collinear/quad": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  },
+  "collinear/saddle": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  },
+  "collinear/wave": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  },
+  "collinear/step": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  },
+  "collinear/wrongbound": {
+    "n": 180,
+    "refused": 180,
+    "methods": {}
+  }
+}
