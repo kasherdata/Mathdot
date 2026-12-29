@@ -283,6 +283,8 @@ func setup()->void:
 	compositor=owner.compositor
 	camera=cam(full,WORLD_HEIGHT)
 	crop_cam=cam(crop,WORLD_HEIGHT)
+	camera.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
+	crop_cam.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
 	environment_node=WorldEnvironment.new()
 	environment_node.environment=Environment.new()
 	environment_node.environment.background_mode=Environment.BG_COLOR
@@ -317,6 +319,7 @@ func setup()->void:
 		var quad:=QuadMesh.new()
 		quad.size=Vector2(.36,.46)
 		var hair:=register(quad,Vector3(-.15+.15*i,.53,.38+.06*i),hair_material,true)
+		hair.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
 		hair.rotation_degrees.y=-21+21*i
 		hairs.append(hair)
 	occluder=box(Vector3(-.31,.0,1.12),Vector3(.14,2.0,.12),red)
@@ -465,14 +468,14 @@ func select_special()->bool:
 	projection_verified=false
 	selection_reason=""
 	var t:=Time.get_ticks_usec()
-	if camera.projection!=Camera3D.PROJECTION_PERSPECTIVE or camera.keep_aspect!=Camera3D.KEEP_HEIGHT or camera.h_offset!=0.0 or camera.v_offset!=0.0 or camera.fov<20.0 or camera.fov>80.0 or camera.near<.1 or camera.near>.5 or camera.far<10.0 or camera.far>40.0:
+	if not is_finite(camera.fov+camera.near+camera.far) or camera.physics_interpolation_mode!=Node.PHYSICS_INTERPOLATION_MODE_OFF or camera.projection!=Camera3D.PROJECTION_PERSPECTIVE or camera.keep_aspect!=Camera3D.KEEP_HEIGHT or camera.h_offset!=0.0 or camera.v_offset!=0.0 or camera.fov<20.0 or camera.fov>80.0 or camera.near<.1 or camera.near>.5 or camera.far<10.0 or camera.far>40.0:
 		selection_reason="unsupported camera constraints"
 		return false
 	if not prepare_support():
 		selection_reason="unsupported immutable cached card geometry"
 		return false
-	var ct:=camera.global_transform
-	if not rigid(ct.basis) or not bounded(ct.origin,16.0):
+	var ct:=camera.get_camera_transform()
+	if not rigid(camera.global_transform.basis) or not rigid(ct.basis) or not bounded(ct.origin,16.0):
 		selection_reason="nonrigid or unbounded camera"
 		return false
 	var cx:=ct.basis.x
@@ -485,7 +488,7 @@ func select_special()->bool:
 	var max_y:=-INF
 	for item in support_cache:
 		var card:MeshInstance3D=item.card
-		if not is_instance_valid(card) or not card.is_visible_in_tree() or card.mesh!=item.mesh or card.get_parent()!=full:
+		if not is_instance_valid(card) or not card.is_visible_in_tree() or card.physics_interpolation_mode!=Node.PHYSICS_INTERPOLATION_MODE_OFF or card.mesh!=item.mesh or card.get_parent()!=full:
 			selection_reason="unsupported cached card identity"
 			return false
 		var tr:=card.global_transform
@@ -543,7 +546,7 @@ func close4(a:Vector4,b:Vector4)->bool:
 func verify_projection_fast()->bool:
 	var t:=Time.get_ticks_usec()
 	projection_verified=false
-	if not special_valid or not camera.global_transform.is_equal_approx(crop_cam.global_transform) or camera.keep_aspect!=Camera3D.KEEP_HEIGHT or crop_cam.keep_aspect!=Camera3D.KEEP_HEIGHT or camera.h_offset!=0.0 or camera.v_offset!=0.0 or crop_cam.h_offset!=0.0 or crop_cam.v_offset!=0.0 or camera.near!=crop_cam.near or camera.far!=crop_cam.far or full.size!=SIZE or crop.size!=special.size:
+	if not special_valid or camera.projection!=Camera3D.PROJECTION_PERSPECTIVE or crop_cam.projection!=Camera3D.PROJECTION_FRUSTUM or camera.physics_interpolation_mode!=Node.PHYSICS_INTERPOLATION_MODE_OFF or crop_cam.physics_interpolation_mode!=Node.PHYSICS_INTERPOLATION_MODE_OFF or not camera.global_transform.is_equal_approx(crop_cam.global_transform) or camera.keep_aspect!=Camera3D.KEEP_HEIGHT or crop_cam.keep_aspect!=Camera3D.KEEP_HEIGHT or camera.h_offset!=0.0 or camera.v_offset!=0.0 or crop_cam.h_offset!=0.0 or crop_cam.v_offset!=0.0 or camera.near!=crop_cam.near or camera.far!=crop_cam.far or full.size!=SIZE or crop.size!=special.size:
 		return false
 	var p0:=camera.get_camera_projection()
 	var p1:=crop_cam.get_camera_projection()
