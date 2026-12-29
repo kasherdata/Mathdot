@@ -101,115 +101,120 @@
     96,
     97,
     98,
-    99
+    99,
+    100,
+    101,
+    102,
+    103,
+    104
   ],
-  "returned_ids": 20000,
-  "expected_ids": 20000,
-  "works": 20000,
+  "returned_ids": 21000,
+  "expected_ids": 21000,
+  "works": 21000,
   "status": {
-    "METADATA_ONLY_NOT_PROOF_READ": 19287,
-    "METADATA_SCOPE_EXCLUDED": 713
+    "METADATA_ONLY_NOT_PROOF_READ": 20246,
+    "METADATA_SCOPE_EXCLUDED": 754
   },
   "priority": {
-    "P3": 9361,
-    "P2": 9001,
-    "P1": 925,
-    "EXCLUDED": 713
+    "P3": 9835,
+    "P2": 9432,
+    "P1": 979,
+    "EXCLUDED": 754
   },
   "primary_categories": {
-    "math.GR": 288,
-    "math.CV": 243,
-    "math.RA": 434,
-    "math.PR": 778,
-    "math.LO": 253,
-    "math.QA": 33,
-    "cs.DS": 533,
-    "math.CO": 2516,
-    "quant-ph": 657,
-    "math.OC": 2050,
-    "math.FA": 715,
-    "math.NA": 1315,
-    "math.ST": 389,
-    "math.AT": 57,
-    "math.MG": 195,
-    "math.NT": 980,
-    "math.GM": 344,
-    "math.AC": 146,
-    "math.AP": 610,
-    "math.CT": 79,
-    "math-ph": 372,
-    "cs.CC": 177,
-    "math.CA": 411,
-    "cond-mat.stat-mech": 87,
-    "cond-mat.mes-hall": 14,
+    "math.GR": 295,
+    "math.CV": 258,
+    "math.RA": 455,
+    "math.PR": 815,
+    "math.LO": 259,
+    "math.QA": 35,
+    "cs.DS": 560,
+    "math.CO": 2636,
+    "quant-ph": 695,
+    "math.OC": 2152,
+    "math.FA": 754,
+    "math.NA": 1375,
+    "math.ST": 409,
+    "math.AT": 60,
+    "math.MG": 204,
+    "math.NT": 1028,
+    "math.GM": 360,
+    "math.AC": 151,
+    "math.AP": 639,
+    "math.CT": 87,
+    "math-ph": 396,
+    "cs.CC": 190,
+    "math.CA": 438,
+    "cond-mat.stat-mech": 93,
+    "cond-mat.mes-hall": 16,
     "econ.GN": 8,
-    "stat.ME": 175,
-    "cs.IT": 1007,
-    "cs.LO": 343,
-    "cs.CG": 90,
+    "stat.ME": 181,
+    "cs.IT": 1075,
+    "cs.LO": 364,
+    "cs.CG": 97,
     "physics.flu-dyn": 49,
     "eess.AS": 3,
-    "cs.LG": 820,
-    "eess.SP": 92,
-    "math.RT": 108,
+    "cs.LG": 854,
+    "eess.SP": 101,
+    "math.RT": 113,
     "q-bio.NC": 14,
-    "cs.CR": 277,
-    "math.DS": 643,
-    "hep-th": 109,
-    "math.HO": 118,
-    "math.AG": 103,
-    "math.OA": 46,
-    "math.DG": 195,
-    "stat.ML": 181,
-    "math.GN": 166,
+    "cs.CR": 294,
+    "math.DS": 674,
+    "hep-th": 114,
+    "math.HO": 121,
+    "math.AG": 110,
+    "math.OA": 49,
+    "math.DG": 211,
+    "stat.ML": 184,
+    "math.GN": 176,
     "cs.SI": 27,
-    "cs.MA": 12,
-    "eess.SY": 238,
+    "cs.MA": 14,
+    "eess.SY": 250,
     "nlin.AO": 16,
-    "cs.GT": 112,
+    "cs.GT": 116,
     "physics.app-ph": 6,
-    "cs.PL": 38,
-    "cs.RO": 38,
+    "cs.PL": 39,
+    "cs.RO": 39,
     "stat.CO": 30,
-    "q-bio.PE": 63,
+    "q-bio.PE": 65,
     "cs.GR": 4,
     "cs.AI": 69,
-    "math.SP": 58,
-    "q-fin.PM": 12,
-    "cs.DM": 118,
-    "cs.PF": 3,
-    "cs.FL": 123,
+    "math.SP": 60,
+    "q-fin.PM": 13,
+    "cs.DM": 123,
+    "cs.PF": 6,
+    "cs.FL": 126,
     "cs.CL": 14,
-    "math.SG": 7,
-    "gr-qc": 57,
-    "nlin.SI": 59,
+    "math.SG": 8,
+    "gr-qc": 60,
+    "nlin.SI": 65,
     "hep-lat": 3,
     "cs.CE": 14,
-    "math.GT": 68,
+    "math.GT": 74,
     "nlin.PS": 13,
     "cs.IR": 8,
     "eess.IV": 12,
     "nlin.CD": 24,
-    "physics.chem-ph": 6,
+    "physics.chem-ph": 7,
     "physics.comp-ph": 15,
     "q-fin.MF": 13,
     "physics.optics": 14,
     "nucl-th": 2,
     "cond-mat.soft": 13,
-    "cs.DB": 39,
-    "math.KT": 3,
+    "cs.DB": 40,
+    "math.KT": 4,
     "cond-mat.str-el": 8,
-    "cs.DC": 74,
+    "cs.DC": 80,
     "cs.HC": 1,
     "econ.EM": 11,
     "q-fin.ST": 3,
     "cond-mat.mtrl-sci": 7,
     "q-bio.CB": 4,
-    "cs.CV": 33,
+    "cs.CV": 35,
     "cond-mat.supr-con": 3,
     "physics.ao-ph": 5,
     "physics.class-ph": 13,
-    "physics.soc-ph": 40,
+    "physics.soc-ph": 44,
     "cs.ET": 2,
     "cs.NI": 10,
     "cs.NE": 8,
@@ -220,9 +225,9 @@
     "cs.MS": 3,
     "stat.AP": 20,
     "cs.SD": 2,
-    "astro-ph.CO": 4,
+    "astro-ph.CO": 5,
     "physics.space-ph": 1,
-    "physics.plasm-ph": 8,
+    "physics.plasm-ph": 9,
     "cs.CY": 1,
     "hep-ph": 5,
     "q-bio.MN": 8,
@@ -236,7 +241,7 @@
     "q-bio.BM": 3,
     "q-fin.CP": 5,
     "astro-ph.GA": 1,
-    "q-fin.TR": 3,
+    "q-fin.TR": 4,
     "q-fin.PR": 2,
     "cond-mat.dis-nn": 14,
     "physics.data-an": 5,
@@ -245,19 +250,19 @@
     "q-bio.TO": 2,
     "astro-ph.HE": 2,
     "cond-mat.quant-gas": 2,
-    "physics.acc-ph": 1,
+    "physics.acc-ph": 2,
     "physics.hist-ph": 2,
     "q-fin.GN": 1,
     "cs.OH": 1
   },
   "labels": {
-    "optimization_algorithms": 3553,
-    "physical_simulation": 2513,
-    "numeric_algorithms": 3918,
-    "geometry_animation": 870,
-    "graphics_optics": 260,
-    "interdisciplinary": 393,
-    "agent_story_tools": 415
+    "optimization_algorithms": 3695,
+    "physical_simulation": 2638,
+    "numeric_algorithms": 4097,
+    "geometry_animation": 922,
+    "graphics_optics": 271,
+    "interdisciplinary": 407,
+    "agent_story_tools": 437
   },
   "missing": [],
   "top": {
@@ -496,6 +501,13 @@
         "work": "formal-papers-2026/arxiv/2604.21448"
       },
       {
+        "id": "2109.14243",
+        "title": "DN-ADMM: Distributed Newton ADMM for Multi-agent Optimization",
+        "score": 14,
+        "primary": "math.OC",
+        "work": "formal-papers-2021/arxiv/2109.14243"
+      },
+      {
         "id": "2207.13736",
         "title": "A mass conservative Eulerian-Lagrangian Runge-Kutta discontinuous Galerkin method for wave equations with large time stepping",
         "score": 14,
@@ -606,13 +618,6 @@
         "score": 14,
         "primary": "math.NA",
         "work": "formal-papers-2024/arxiv/2408.15913"
-      },
-      {
-        "id": "2410.18262",
-        "title": "Hamiltonian Matching for Symplectic Neural Integrators",
-        "score": 14,
-        "primary": "cs.LG",
-        "work": "formal-papers-2024/arxiv/2410.18262"
       }
     ],
     "geometry_animation": [
@@ -836,6 +841,13 @@
         "work": "formal-papers-2026/arxiv/2606.29387"
       },
       {
+        "id": "2109.14243",
+        "title": "DN-ADMM: Distributed Newton ADMM for Multi-agent Optimization",
+        "score": 14,
+        "primary": "math.OC",
+        "work": "formal-papers-2021/arxiv/2109.14243"
+      },
+      {
         "id": "2209.07870",
         "title": "A regularization-patching dual quaternion optimization method for solving the hand-eye calibration problem",
         "score": 14,
@@ -960,16 +972,16 @@
         "score": 14,
         "primary": "math.OC",
         "work": "formal-papers-2026/arxiv/2607.06723"
-      },
-      {
-        "id": "2201.05868",
-        "title": "Large-Scale Inventory Optimization: A Recurrent-Neural-Networks-Inspired Simulation Approach",
-        "score": 13,
-        "primary": "math.OC",
-        "work": "formal-papers-2022/arxiv/2201.05868"
       }
     ],
     "agent_story_tools": [
+      {
+        "id": "2109.14243",
+        "title": "DN-ADMM: Distributed Newton ADMM for Multi-agent Optimization",
+        "score": 14,
+        "primary": "math.OC",
+        "work": "formal-papers-2021/arxiv/2109.14243"
+      },
       {
         "id": "2402.06778",
         "title": "Distributed Quasi-Newton Method for Multi-Agent Optimization",
@@ -1062,6 +1074,13 @@
         "work": "formal-papers-2025/arxiv/2511.19716"
       },
       {
+        "id": "2108.06719",
+        "title": "Synchronization of Frequency Modulated Multi-Agent Systems",
+        "score": 10,
+        "primary": "math.OC",
+        "work": "formal-papers-2021/arxiv/2108.06719"
+      },
+      {
         "id": "2209.03811",
         "title": "Multi-agent Performative Prediction with Greedy Deployment and Consensus Seeking Agents",
         "score": 10,
@@ -1130,20 +1149,6 @@
         "score": 10,
         "primary": "eess.SY",
         "work": "formal-papers-2026/arxiv/2605.19992"
-      },
-      {
-        "id": "2606.14188",
-        "title": "Robustness without Wrinkles: Parallel Simulation and Robust MPC for Certified Deformable Manipulation",
-        "score": 10,
-        "primary": "cs.RO",
-        "work": "formal-papers-2026/arxiv/2606.14188"
-      },
-      {
-        "id": "2607.01203",
-        "title": "GPU-Parallel Linearization Error Bounds for Real-Time Robust Optimal Control of Nonlinear and Neural Network Dynamics",
-        "score": 10,
-        "primary": "eess.SY",
-        "work": "formal-papers-2026/arxiv/2607.01203"
       }
     ],
     "graphics_optics": [
@@ -1174,6 +1179,13 @@
         "score": 14,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.18486"
+      },
+      {
+        "id": "2107.12593",
+        "title": "PoBO: A Polynomial Bounding Method for Chance-Constrained Yield-Aware Optimization of Photonic ICs",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2021/arxiv/2107.12593"
       },
       {
         "id": "2306.00271",
@@ -1288,6 +1300,13 @@
         "work": "formal-papers-2025/arxiv/2512.08295"
       },
       {
+        "id": "2111.14217",
+        "title": "A null infinity layer for wave scattering",
+        "score": 10,
+        "primary": "math.NA",
+        "work": "formal-papers-2021/arxiv/2111.14217"
+      },
+      {
         "id": "2212.06068",
         "title": "Solving the Wide-band Inverse Scattering Problem via Equivariant Neural Networks",
         "score": 10,
@@ -1307,20 +1326,6 @@
         "score": 10,
         "primary": "math.NA",
         "work": "formal-papers-2025/arxiv/2503.19379"
-      },
-      {
-        "id": "2506.07474",
-        "title": "Erdős-Kac type theorem for the number of scattering geodesics on modular surface",
-        "score": 10,
-        "primary": "math.NT",
-        "work": "formal-papers-2025/arxiv/2506.07474"
-      },
-      {
-        "id": "2508.17517",
-        "title": "Solving advection equations with reduction multigrids on GPUs",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2508.17517"
       }
     ],
     "interdisciplinary": [
@@ -1388,6 +1393,13 @@
         "work": "formal-papers-2026/arxiv/2607.06723"
       },
       {
+        "id": "2110.15494",
+        "title": "Error Bounds for Extended Source Inversion applied to an Acoustic Transmission Inverse Problem",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2021/arxiv/2110.15494"
+      },
+      {
         "id": "2310.01255",
         "title": "Physics-Dynamics-Chemistry Coupling Across Different Meshes in LFRic-Atmosphere: Formulation and Idealised Tests",
         "score": 13,
@@ -1407,6 +1419,13 @@
         "score": 13,
         "primary": "math.NA",
         "work": "formal-papers-2026/arxiv/2606.05977"
+      },
+      {
+        "id": "2109.09404",
+        "title": "Low-rank decomposition for quantum simulations with complex basis functions",
+        "score": 12,
+        "primary": "quant-ph",
+        "work": "formal-papers-2021/arxiv/2109.09404"
       },
       {
         "id": "2310.13971",
@@ -1458,6 +1477,13 @@
         "work": "formal-papers-2025/arxiv/2505.08491"
       },
       {
+        "id": "2108.06719",
+        "title": "Synchronization of Frequency Modulated Multi-Agent Systems",
+        "score": 10,
+        "primary": "math.OC",
+        "work": "formal-papers-2021/arxiv/2108.06719"
+      },
+      {
         "id": "2112.15340",
         "title": "Modelling Virus Contact Mechanics under Atomic Force Imaging Conditions",
         "score": 10,
@@ -1477,27 +1503,6 @@
         "score": 10,
         "primary": "math.NA",
         "work": "formal-papers-2022/arxiv/2206.06901"
-      },
-      {
-        "id": "2209.00713",
-        "title": "Strongly imposing the free surface boundary condition for wave equations with finite difference operators",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2022/arxiv/2209.00713"
-      },
-      {
-        "id": "2310.00236",
-        "title": "Half precision wave simulation",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2023/arxiv/2310.00236"
-      },
-      {
-        "id": "2501.18013",
-        "title": "A comprehensive numerical investigation of a coupled mathematical model of neuronal excitability",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2501.18013"
       }
     ]
   },
@@ -1519,7 +1524,7 @@
     "yaml": 164,
     "readme": 2
   },
-  "completed_batch_count": 100,
-  "checkpoint": "090-099",
-  "updated": "2026-12-29T03:07:49.073Z"
+  "completed_batch_count": 105,
+  "checkpoint": "100-104",
+  "updated": "2026-12-29T03:08:45.415Z"
 }
