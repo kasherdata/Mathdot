@@ -116,91 +116,100 @@
     111,
     112,
     113,
-    114
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123
   ],
-  "returned_ids": 23000,
-  "expected_ids": 23000,
-  "works": 23000,
+  "returned_ids": 24668,
+  "expected_ids": 24668,
+  "works": 24668,
   "status": {
-    "METADATA_ONLY_NOT_PROOF_READ": 22183,
-    "METADATA_SCOPE_EXCLUDED": 817
+    "METADATA_ONLY_NOT_PROOF_READ": 23789,
+    "METADATA_SCOPE_EXCLUDED": 879
   },
   "priority": {
-    "P3": 10756,
-    "P2": 10345,
-    "P1": 1082,
-    "EXCLUDED": 817
+    "P3": 11655,
+    "P2": 11003,
+    "P1": 1131,
+    "EXCLUDED": 879
   },
   "primary_categories": {
-    "math.GR": 320,
-    "math.CV": 290,
-    "math.RA": 499,
-    "math.PR": 887,
-    "math.LO": 274,
-    "math.QA": 35,
-    "cs.DS": 615,
-    "math.CO": 2867,
-    "quant-ph": 758,
-    "math.OC": 2344,
-    "math.FA": 817,
-    "math.NA": 1534,
-    "math.ST": 457,
-    "math.AT": 66,
-    "math.MG": 219,
-    "math.NT": 1168,
-    "math.GM": 390,
-    "math.AC": 160,
-    "math.AP": 705,
-    "math.CT": 96,
-    "math-ph": 426,
-    "cs.CC": 208,
-    "math.CA": 477,
-    "cond-mat.stat-mech": 104,
+    "math.GR": 342,
+    "math.CV": 329,
+    "math.RA": 545,
+    "math.PR": 929,
+    "math.LO": 302,
+    "math.QA": 41,
+    "cs.DS": 662,
+    "math.CO": 3063,
+    "quant-ph": 797,
+    "math.OC": 2466,
+    "math.FA": 893,
+    "math.NA": 1618,
+    "math.ST": 494,
+    "math.AT": 72,
+    "math.MG": 230,
+    "math.NT": 1256,
+    "math.GM": 425,
+    "math.AC": 181,
+    "math.AP": 735,
+    "math.CT": 110,
+    "math-ph": 490,
+    "cs.CC": 223,
+    "math.CA": 562,
+    "cond-mat.stat-mech": 108,
     "cond-mat.mes-hall": 17,
     "econ.GN": 8,
-    "stat.ME": 187,
-    "cs.IT": 1241,
-    "cs.LO": 384,
-    "cs.CG": 109,
-    "physics.flu-dyn": 53,
+    "stat.ME": 190,
+    "cs.IT": 1337,
+    "cs.LO": 430,
+    "cs.CG": 122,
+    "physics.flu-dyn": 54,
     "eess.AS": 3,
-    "cs.LG": 906,
-    "eess.SP": 115,
-    "math.RT": 118,
-    "q-bio.NC": 15,
-    "cs.CR": 315,
-    "math.DS": 743,
-    "hep-th": 119,
-    "math.HO": 140,
-    "math.AG": 117,
-    "math.OA": 52,
-    "math.DG": 233,
-    "stat.ML": 194,
-    "math.GN": 196,
-    "cs.SI": 34,
-    "cs.MA": 15,
-    "eess.SY": 278,
+    "cs.LG": 923,
+    "eess.SP": 126,
+    "math.RT": 131,
+    "q-bio.NC": 16,
+    "cs.CR": 346,
+    "math.DS": 797,
+    "hep-th": 123,
+    "math.HO": 164,
+    "math.AG": 127,
+    "math.OA": 61,
+    "math.DG": 272,
+    "stat.ML": 203,
+    "math.GN": 217,
+    "cs.SI": 35,
+    "cs.MA": 16,
+    "eess.SY": 288,
     "nlin.AO": 17,
-    "cs.GT": 129,
+    "cs.GT": 133,
     "physics.app-ph": 6,
-    "cs.PL": 40,
+    "cs.PL": 43,
     "cs.RO": 40,
     "stat.CO": 31,
-    "q-bio.PE": 71,
-    "cs.GR": 5,
-    "cs.AI": 75,
-    "math.SP": 65,
+    "q-bio.PE": 74,
+    "cs.GR": 6,
+    "cs.AI": 76,
+    "math.SP": 71,
     "q-fin.PM": 14,
-    "cs.DM": 141,
-    "cs.PF": 7,
-    "cs.FL": 142,
+    "cs.DM": 152,
+    "cs.PF": 9,
+    "cs.FL": 167,
     "cs.CL": 15,
-    "math.SG": 8,
-    "gr-qc": 68,
-    "nlin.SI": 72,
+    "math.SG": 10,
+    "gr-qc": 70,
+    "nlin.SI": 76,
     "hep-lat": 5,
-    "cs.CE": 16,
-    "math.GT": 78,
+    "cs.CE": 17,
+    "math.GT": 80,
     "nlin.PS": 16,
     "cs.IR": 8,
     "eess.IV": 12,
@@ -211,35 +220,35 @@
     "physics.optics": 15,
     "nucl-th": 2,
     "cond-mat.soft": 13,
-    "cs.DB": 41,
-    "math.KT": 4,
+    "cs.DB": 48,
+    "math.KT": 5,
     "cond-mat.str-el": 9,
-    "cs.DC": 86,
+    "cs.DC": 96,
     "cs.HC": 1,
     "econ.EM": 11,
     "q-fin.ST": 3,
     "cond-mat.mtrl-sci": 7,
     "q-bio.CB": 4,
-    "cs.CV": 40,
+    "cs.CV": 42,
     "cond-mat.supr-con": 3,
     "physics.ao-ph": 5,
     "physics.class-ph": 13,
-    "physics.soc-ph": 45,
+    "physics.soc-ph": 47,
     "cs.ET": 2,
-    "cs.NI": 12,
+    "cs.NI": 15,
     "cs.NE": 9,
     "astro-ph.EP": 3,
-    "cs.SC": 39,
+    "cs.SC": 40,
     "econ.TH": 26,
     "q-fin.RM": 12,
     "cs.MS": 3,
-    "stat.AP": 20,
+    "stat.AP": 21,
     "cs.SD": 2,
     "astro-ph.CO": 5,
     "physics.space-ph": 1,
     "physics.plasm-ph": 9,
     "cs.CY": 1,
-    "hep-ph": 5,
+    "hep-ph": 6,
     "q-bio.MN": 8,
     "astro-ph.SR": 3,
     "q-bio.GN": 2,
@@ -252,7 +261,7 @@
     "q-fin.CP": 8,
     "astro-ph.GA": 1,
     "q-fin.TR": 4,
-    "q-fin.PR": 2,
+    "q-fin.PR": 4,
     "cond-mat.dis-nn": 15,
     "physics.data-an": 5,
     "astro-ph.IM": 2,
@@ -266,13 +275,13 @@
     "cs.OH": 1
   },
   "labels": {
-    "optimization_algorithms": 4056,
-    "physical_simulation": 2905,
-    "numeric_algorithms": 4516,
-    "geometry_animation": 1007,
-    "graphics_optics": 289,
-    "interdisciplinary": 447,
-    "agent_story_tools": 477
+    "optimization_algorithms": 4272,
+    "physical_simulation": 3059,
+    "numeric_algorithms": 4789,
+    "geometry_animation": 1081,
+    "graphics_optics": 306,
+    "interdisciplinary": 474,
+    "agent_story_tools": 513
   },
   "missing": [],
   "top": {
@@ -511,6 +520,13 @@
         "work": "formal-papers-2026/arxiv/2604.21448"
       },
       {
+        "id": "1806.00125",
+        "title": "Accelerating Incremental Gradient Optimization with Curvature Information",
+        "score": 14,
+        "primary": "math.OC",
+        "work": "formal-papers-2018/arxiv/1806.00125"
+      },
+      {
         "id": "2109.14243",
         "title": "DN-ADMM: Distributed Newton ADMM for Multi-agent Optimization",
         "score": 14,
@@ -621,13 +637,6 @@
         "score": 14,
         "primary": "math.NA",
         "work": "formal-papers-2024/arxiv/2405.09835"
-      },
-      {
-        "id": "2408.15913",
-        "title": "A simulation platform for slender, semiflexible, and inextensible fibers with Brownian hydrodynamics and steric repulsion",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2024/arxiv/2408.15913"
       }
     ],
     "geometry_animation": [
@@ -665,6 +674,13 @@
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "1806.00125",
+        "title": "Accelerating Incremental Gradient Optimization with Curvature Information",
+        "score": 14,
+        "primary": "math.OC",
+        "work": "formal-papers-2018/arxiv/1806.00125"
       },
       {
         "id": "2207.13736",
@@ -798,13 +814,6 @@
         "score": 14,
         "primary": "math.NA",
         "work": "formal-papers-2026/arxiv/2605.11721"
-      },
-      {
-        "id": "2606.18486",
-        "title": "Rendering Separoid Information: Rate-Distortion Reconstruction of Convex Apartness Scenes",
-        "score": 14,
-        "primary": "cs.GR",
-        "work": "formal-papers-2026/arxiv/2606.18486"
       }
     ],
     "optimization_algorithms": [
@@ -856,6 +865,13 @@
         "score": 15,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.29387"
+      },
+      {
+        "id": "1806.00125",
+        "title": "Accelerating Incremental Gradient Optimization with Curvature Information",
+        "score": 14,
+        "primary": "math.OC",
+        "work": "formal-papers-2018/arxiv/1806.00125"
       },
       {
         "id": "2109.14243",
@@ -975,13 +991,6 @@
         "score": 14,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.18486"
-      },
-      {
-        "id": "2606.29291",
-        "title": "A Data-Assimilation-Augmented Optimization Framework for Parameter Estimation in Dynamical Systems",
-        "score": 14,
-        "primary": "math.DS",
-        "work": "formal-papers-2026/arxiv/2606.29291"
       }
     ],
     "agent_story_tools": [
@@ -1019,6 +1028,20 @@
         "score": 14,
         "primary": "math.OC",
         "work": "formal-papers-2025/arxiv/2505.01808"
+      },
+      {
+        "id": "1806.00877",
+        "title": "Multi-Agent Reinforcement Learning via Double Averaging Primal-Dual Optimization",
+        "score": 13,
+        "primary": "cs.LG",
+        "work": "formal-papers-2018/arxiv/1806.00877"
+      },
+      {
+        "id": "1909.04351",
+        "title": "Subgradient averaging for multi-agent optimisation with different constraint sets",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2019/arxiv/1909.04351"
       },
       {
         "id": "2106.08826",
@@ -1145,20 +1168,6 @@
         "score": 10,
         "primary": "math.OC",
         "work": "formal-papers-2025/arxiv/2504.17102"
-      },
-      {
-        "id": "2504.19699",
-        "title": "Optimal Virtual Power Plant Investment Planning via Time Series Aggregation with Bounded Error",
-        "score": 10,
-        "primary": "math.OC",
-        "work": "formal-papers-2025/arxiv/2504.19699"
-      },
-      {
-        "id": "2510.09357",
-        "title": "What Are We Clustering For? Establishing Performance Guarantees for Time Series Aggregation in Generation Expansion Planning",
-        "score": 10,
-        "primary": "math.OC",
-        "work": "formal-papers-2025/arxiv/2510.09357"
       }
     ],
     "graphics_optics": [
@@ -1310,6 +1319,13 @@
         "work": "formal-papers-2025/arxiv/2512.08295"
       },
       {
+        "id": "1605.09113",
+        "title": "Primal-dual method to the minimized surface regularization for image restoration",
+        "score": 10,
+        "primary": "math.OC",
+        "work": "formal-papers-2016/arxiv/1605.09113"
+      },
+      {
         "id": "2011.01034",
         "title": "Wavefronts for degenerate diffusion-convection reaction equations with sign-changing diffusivity",
         "score": 10,
@@ -1329,13 +1345,6 @@
         "score": 10,
         "primary": "math.NA",
         "work": "formal-papers-2021/arxiv/2111.14217"
-      },
-      {
-        "id": "2212.06068",
-        "title": "Solving the Wide-band Inverse Scattering Problem via Equivariant Neural Networks",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2022/arxiv/2212.06068"
       }
     ],
     "interdisciplinary": [
@@ -1534,7 +1543,7 @@
     "yaml": 164,
     "readme": 2
   },
-  "completed_batch_count": 115,
-  "checkpoint": "105-114",
-  "updated": "2026-12-29T03:09:56.851Z"
+  "completed_batch_count": 124,
+  "checkpoint": "115-123",
+  "updated": "2026-12-29T03:10:44.010Z"
 }
