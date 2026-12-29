@@ -38,7 +38,7 @@ Mean absolute visibility error versus isolated unbiased pre-storage reference:
 | Basic interval projection of legacy | .015460 | .041516 | .003846 | .000163 |
 | Tight interval projection of legacy | .012355 | .030062 | .003702 | .000163 |
 | Tight midpoint or fallback legacy | .023029 | .073876 | .004681 | .000319 |
-| Ordinary unbiased FP32 position arithmetic | 3.33e-8 | 1.07e-7 | 6.7e-8 approx | 0 |
+| Ordinary unbiased FP32 position arithmetic | 3.33e-8 | 1.07e-7 | 4.37e-8 | 0 |
 
 Signed mean legacy contact +.07162 (too bright, loses shadow), small shift +.01487, tight projection +.02845, lower interval +.03898. Sloped-plane false-dark worst legacy .595, unbiased half .382, small shift .213, conservative lower interval 0, tight projection .498 (it never made reference absolute error worse, but substantial ambiguous errors survive fallback). Flat all zero except midpoint methods may introduce small error. Projection altered 19.97% overall, 64.87% ordinary contact and 18.98% at z50 /14.55% at z100; tight midpoint only26.04% overall, 0.32% at z50, zero at z100. Quality0 separate full fade reference projection error .011198 versus .023988 legacy. Modeled UNORM8 main visibility error tight projection .012353, legacy .025541; zero worsening. No actual blur, interleave, adaptive texture, composited native scene or frame timing. Exact radius/normal/geometry source metadata outside scope, no universal validity.
 
