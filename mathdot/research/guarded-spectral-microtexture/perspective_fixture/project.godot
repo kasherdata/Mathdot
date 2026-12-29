@@ -1,0 +1,12 @@
+config_version=5
+[application]
+config/name="Mathdot spectral perspective isolated workload"
+[display]
+window/size/viewport_width=384
+window/size/viewport_height=384
+window/size/window_width_override=384
+window/size/window_height_override=384
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+textures/default_filters/anisotropic_filtering_level=3
