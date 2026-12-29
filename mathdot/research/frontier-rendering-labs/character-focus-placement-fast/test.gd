@@ -13,6 +13,8 @@ var cache_revision:=-1
 var cache_builds:=0
 var support_cache:Array[Dictionary]=[]
 var fast_selector_us:Array[float]=[]
+var warm_selector_us:Array[float]=[]
+var cold_selector_us:Array[float]=[]
 var fast_matrix_us:Array[float]=[]
 var old_selector_us:Array[float]=[]
 var diagnostic_projection_us:Array[float]=[]
@@ -471,6 +473,7 @@ func select_special()->bool:
 	if not is_finite(camera.fov+camera.near+camera.far) or camera.physics_interpolation_mode!=Node.PHYSICS_INTERPOLATION_MODE_OFF or camera.projection!=Camera3D.PROJECTION_PERSPECTIVE or camera.keep_aspect!=Camera3D.KEEP_HEIGHT or camera.h_offset!=0.0 or camera.v_offset!=0.0 or camera.fov<20.0 or camera.fov>80.0 or camera.near<.1 or camera.near>.5 or camera.far<10.0 or camera.far>40.0:
 		selection_reason="unsupported camera constraints"
 		return false
+	var warm:bool=cache_revision==owner.structure_revision
 	if not prepare_support():
 		selection_reason="unsupported immutable cached card geometry"
 		return false
@@ -535,7 +538,12 @@ func select_special()->bool:
 	crop.size=special.size
 	special_valid=true
 	selection_reason="bounded support"
-	fast_selector_us.append(float(Time.get_ticks_usec()-t))
+	var elapsed:=float(Time.get_ticks_usec()-t)
+	fast_selector_us.append(elapsed)
+	if warm:
+		warm_selector_us.append(elapsed)
+	else:
+		cold_selector_us.append(elapsed)
 	return true
 
 func close4(a:Vector4,b:Vector4)->bool:
@@ -786,7 +794,10 @@ func run()->void:
 		full.size=SIZE
 		await next_frames(1)
 		var placement_t:=Time.get_ticks_usec()
+		var expected_cache_miss:bool=cache_revision!=owner.structure_revision
+		var builds_before:=cache_builds
 		var selected:=select_special()
+		check(not selected or (cache_revision==owner.structure_revision and cache_builds==builds_before+(1 if expected_cache_miss else 0)),"one cache build only per structural revision")
 		var selection_us:=Time.get_ticks_usec()-placement_t
 		check(selected,"specialist geometry phase "+str(k)+": "+selection_reason)
 		if not selected:
@@ -1095,9 +1106,14 @@ func run()->void:
 	special=Rect2i(BOX.position,BOX.size)
 	check(not admissible(true,true,true) and guard_reason=="specialist bounds","over-budget specialist refused")
 	special=saved_special
+	var old_fov:float=camera.fov
+	owner.begin_placement("unsupported FOV control")
+	camera.fov=95.0
+	check(not select_special() and selection_reason=="unsupported camera constraints","out-of-domain camera refused")
+	camera.fov=old_fov
 	var old_position:=hairs[0].global_position
 	hairs[0].global_position=camera.global_position
 	check(not select_special() and selection_reason=="card intersects unsupported depth","near-plane card refused")
 	hairs[0].global_position=old_position
-	print("FOCUS_PLACEMENT_FAST=",JSON.stringify({"status":"PASS" if failures.is_empty() else "FAIL","rows":rows,"canonical_images":canonical_diagnostics,"texture_mutation_control":texture_mutation_control,"gpu_composite_rows":gpu_composite_rows,"dynamic_witness":dynamic_witness,"timing_rows":timing_rows,"timing_status":"MEASURED" if timing_missing==0 and timing_rows.size()==4 else "INCONCLUSIVE","timing_missing":timing_missing,"fast_guard_us":stats(guard_timings_us),"full_comparison_guard_us":stats(full_check_us),"placement_seal_us":stats(placement_check_us),"placement_geometry_us":stats(placement_geometry_us),"cache_build_us":stats(cache_build_us),"cache_builds":cache_builds,"fast_selector_us":stats(fast_selector_us),"fast_matrix_us":stats(fast_matrix_us),"old_selector_us":stats(old_selector_us),"diagnostic_projection_us":stats(diagnostic_projection_us),"placement_rows":placement_rows,"structure_seal_us":stats(structure_seal_us),"seal_rows":seal_rows,"owner_summary":owner.summary(),"native_alpha_control":alpha_control,"guard_rows":guard_rows,"hair_mixed_rmse_ratio":sqrt(sum_hair_mixed.y/maxf(sum_hair_mixed.x,1e-20)),"projection_max_px":projection_max_px,"projection_max_depth":projection_max_depth,"crop_rmse_ratio":sqrt(sum_error.y/maxf(sum_error.x,1e-20)),"mixed_edge_rmse_ratio":sqrt(sum_mixed.y/maxf(sum_mixed.x,1e-20)),"border_rmse_ratio":sqrt(sum_border.y/maxf(sum_border.x,1e-20)),"seam_gradient_rmse_ratio":sqrt(sum_seam.y/maxf(sum_seam.x,1e-20)),"motion_residual_ratio":sqrt(sum_temporal.y/maxf(sum_temporal.x,1e-20)),"failures":failures}))
+	print("FOCUS_PLACEMENT_FAST=",JSON.stringify({"status":"PASS" if failures.is_empty() else "FAIL","rows":rows,"canonical_images":canonical_diagnostics,"texture_mutation_control":texture_mutation_control,"gpu_composite_rows":gpu_composite_rows,"dynamic_witness":dynamic_witness,"timing_rows":timing_rows,"timing_status":"MEASURED" if timing_missing==0 and timing_rows.size()==4 else "INCONCLUSIVE","timing_missing":timing_missing,"fast_guard_us":stats(guard_timings_us),"full_comparison_guard_us":stats(full_check_us),"placement_seal_us":stats(placement_check_us),"placement_geometry_us":stats(placement_geometry_us),"cache_build_us":stats(cache_build_us),"cache_builds":cache_builds,"fast_selector_us":stats(fast_selector_us),"warm_selector_us":stats(warm_selector_us),"cold_selector_us":stats(cold_selector_us),"fast_matrix_us":stats(fast_matrix_us),"old_selector_us":stats(old_selector_us),"diagnostic_projection_us":stats(diagnostic_projection_us),"placement_rows":placement_rows,"structure_seal_us":stats(structure_seal_us),"seal_rows":seal_rows,"owner_summary":owner.summary(),"native_alpha_control":alpha_control,"guard_rows":guard_rows,"hair_mixed_rmse_ratio":sqrt(sum_hair_mixed.y/maxf(sum_hair_mixed.x,1e-20)),"projection_max_px":projection_max_px,"projection_max_depth":projection_max_depth,"crop_rmse_ratio":sqrt(sum_error.y/maxf(sum_error.x,1e-20)),"mixed_edge_rmse_ratio":sqrt(sum_mixed.y/maxf(sum_mixed.x,1e-20)),"border_rmse_ratio":sqrt(sum_border.y/maxf(sum_border.x,1e-20)),"seam_gradient_rmse_ratio":sqrt(sum_seam.y/maxf(sum_seam.x,1e-20)),"motion_residual_ratio":sqrt(sum_temporal.y/maxf(sum_temporal.x,1e-20)),"failures":failures}))
 	quit(0 if failures.is_empty() else 1)
