@@ -16,7 +16,7 @@ def fixture(stage,label="Group",scope="room"):
     entries=[{"kind":"group","name":label,"parent":-1},{"kind":"node2d","name":"Child","parent":0,"position":[1,2]}]
     exp={"publication_scope":scope,"project_id":"owned_"+label,"revision":3,"entries":entries,
          "project_sha256":sha(b"trusted-project-template"),"engine_sha256":sha(b"test-engine"),"source_commit":"a"*40}
-    nr={"ok":True,"project_id":exp["project_id"],"token":"","revision":3,"phase":"saved","entries":entries,
+    nr={"ok":True,"project_id":exp["project_id"],"token":"","revision":3,"phase":"saved","entries":json.loads(json.dumps(entries)),
         "committed":True,"saved":True,"disk_sha256":sha(data),"readback_nodes":3,"editor_history_marked_saved":False,"terminal":True}
     ev={"evidence_kind":"synthetic-test","engine_sha256":exp["engine_sha256"],"source_commit":exp["source_commit"],
         "project_sha_before":exp["project_sha256"],"project_sha_after":exp["project_sha256"],"source_unchanged":True,
