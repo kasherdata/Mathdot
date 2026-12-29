@@ -128,4 +128,35 @@ TEST_CASE("[VariantUtility] Type conversion") {
 	}
 }
 
+TEST_CASE("[Mathdot][VariantUtility] Errors and warnings from scripts have the same name with every compiler") {
+	struct Seen {
+		String function;
+		ErrorHandlerType type = ERR_HANDLER_SCRIPT;
+		static void handle(void *p_self, const char *p_func, const char *p_file, int p_line, const char *p_error, const char *p_errorexp, bool p_editor_notify, ErrorHandlerType p_type) {
+			((Seen *)p_self)->function = p_func;
+			((Seen *)p_self)->type = p_type;
+		}
+	} seen;
+	ErrorHandlerList handler;
+	handler.errfunc = Seen::handle;
+	handler.userdata = &seen;
+	const Variant text = "A message";
+	const Variant *args[1] = { &text };
+	Callable::CallError call_error;
+
+	ERR_PRINT_OFF;
+	add_error_handler(&handler);
+	VariantUtilityFunctions::push_warning(args, 1, call_error);
+	const Seen warning = seen;
+	VariantUtilityFunctions::push_error(args, 1, call_error);
+	const Seen error = seen;
+	remove_error_handler(&handler);
+	ERR_PRINT_ON;
+
+	CHECK(warning.function == "push_warning");
+	CHECK(warning.type == ERR_HANDLER_WARNING);
+	CHECK(error.function == "push_error");
+	CHECK(error.type == ERR_HANDLER_ERROR);
+}
+
 } // namespace TestVariantUtility

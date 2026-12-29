@@ -1021,7 +1021,8 @@ void VariantUtilityFunctions::push_error(const Variant **p_args, int p_arg_count
 		r_error.expected = 1;
 	}
 
-	ERR_PRINT(join_string(p_args, p_arg_count));
+	// Not the macro: Microsoft's compiler would put the class in front of the name, and test addons compare it.
+	_err_print_error("push_error", __FILE__, __LINE__, join_string(p_args, p_arg_count), false, ERR_HANDLER_ERROR);
 	r_error.error = Callable::CallError::CALL_OK;
 }
 
@@ -1031,7 +1032,8 @@ void VariantUtilityFunctions::push_warning(const Variant **p_args, int p_arg_cou
 		r_error.expected = 1;
 	}
 
-	WARN_PRINT(join_string(p_args, p_arg_count));
+	// Not the macro: Microsoft's compiler would put the class in front of the name, and test addons compare it.
+	_err_print_error("push_warning", __FILE__, __LINE__, join_string(p_args, p_arg_count), false, ERR_HANDLER_WARNING);
 	r_error.error = Callable::CallError::CALL_OK;
 }
 
