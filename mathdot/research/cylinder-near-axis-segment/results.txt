@@ -1,0 +1,43 @@
+inside accepted 88
+inside accepted_hit 88
+inside eligible 88
+inside old_false_negative 13
+inside queries 3000
+inside unchanged 2912
+near accepted 23978
+near accepted_hit 12086
+near accepted_miss 11892
+near eligible 23978
+near old_false_negative 489
+near old_false_positive 428
+near queries 24000
+near unchanged 22
+ordinary queries 16000
+ordinary unchanged 16000
+parallel queries 8000
+parallel unchanged 8000
+small_chord accepted 5000
+small_chord accepted_hit 3518
+small_chord accepted_miss 1482
+small_chord eligible 5000
+small_chord old_false_negative 1081
+small_chord old_false_positive 843
+small_chord queries 5000
+threshold accepted 3000
+threshold accepted_hit 1528
+threshold accepted_miss 1472
+threshold eligible 3000
+threshold old_false_negative 220
+threshold old_false_positive 187
+threshold queries 6000
+threshold unchanged 3000
+max candidate-vs-strong-F64-point error 0.0 None
+max normalized source surface residual 3.0465982098215605e-09 max normal unit residual 5.622169862995463e-08
+explicit exact_cap_side_tie near True exact_hit True chord 1.0 old False candidate uncertain False feature None
+explicit exact_endpoint_entry near True exact_hit True chord 1.0 old False candidate uncertain False feature None
+explicit exact_radial_tangent near True exact_hit False chord 0.0 old False candidate decided False feature None
+explicit short_false_positive near True exact_hit False chord 0.6399999713897699 old True candidate decided False feature None
+explicit short_false_negative near True exact_hit True chord 0.6399999713897699 old False candidate decided True feature 1
+explicit short_side_entry near True exact_hit True chord 0.6399999713897699 old False candidate decided True feature 0
+explicit just_below_chord_cutoff near True exact_hit False chord 9.89434655807031e-06 old False candidate decided False feature None
+explicit just_above_chord_cutoff near True exact_hit True chord 1.0132763943460077e-05 old True candidate decided True feature 1
