@@ -34,6 +34,8 @@
 #include <array>
 #include <cfenv>
 #include <cmath>
+#include <cstdint>
+#include <cstring>
 #include <limits>
 
 // Bounded offline distance enclosure for represented IEEE binary64 inputs.
@@ -72,8 +74,19 @@ inline double rounded_sub(double a, double b) { volatile double r = a - b; retur
 inline double rounded_mul(double a, double b) { volatile double r = a * b; return r; }
 inline double rounded_div(double a, double b) { volatile double r = a / b; return r; }
 inline double rounded_sqrt(double a) { volatile double r = std::sqrt(a); return r; }
-inline double down(double a) { return std::nextafter(a, -std::numeric_limits<double>::infinity()); }
-inline double up(double a) { return std::nextafter(a, std::numeric_limits<double>::infinity()); }
+// The neighbouring double, the same as std::nextafter but without a call into the
+// C library. Every rounded step needs two of them.
+inline double neighbour(double a, bool upwards) {
+	if (!(std::abs(a) <= std::numeric_limits<double>::max())) return std::nextafter(a, upwards ? std::numeric_limits<double>::infinity() : -std::numeric_limits<double>::infinity());
+	uint64_t bits = 0;
+	std::memcpy(&bits, &a, sizeof(bits));
+	if ((bits << 1) == 0) bits = upwards ? 1 : (uint64_t(1) << 63) | 1;
+	else bits = ((bits >> 63) == 0) == upwards ? bits + 1 : bits - 1;
+	std::memcpy(&a, &bits, sizeof(bits));
+	return a;
+}
+inline double down(double a) { return neighbour(a, false); }
+inline double up(double a) { return neighbour(a, true); }
 
 inline bool supported_arithmetic() {
 #if defined(__FAST_MATH__) || defined(_M_FP_FAST) || (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__ > 0)
@@ -121,6 +134,14 @@ struct Ops {
 	}
 	Interval mul(Interval a, Interval b) {
 		if (zero(a) || zero(b)) return {};
+		// With known signs, two of the four products are the ends. Rounding keeps their order.
+		if (a.lo >= 0.0) {
+			if (b.lo >= 0.0) return hull(rounded_mul(a.lo, b.lo), rounded_mul(a.hi, b.hi));
+			if (b.hi <= 0.0) return hull(rounded_mul(a.hi, b.lo), rounded_mul(a.lo, b.hi));
+		} else if (a.hi <= 0.0) {
+			if (b.lo >= 0.0) return hull(rounded_mul(a.lo, b.hi), rounded_mul(a.hi, b.lo));
+			if (b.hi <= 0.0) return hull(rounded_mul(a.hi, b.hi), rounded_mul(a.lo, b.lo));
+		}
 		const std::array<double, 4> t = { rounded_mul(a.lo,b.lo), rounded_mul(a.lo,b.hi), rounded_mul(a.hi,b.lo), rounded_mul(a.hi,b.hi) };
 		double lo=t[0], hi=t[0];
 		for (double x:t) { if (!std::isfinite(x)) { valid=false; return {}; } lo=min2(lo,x); hi=max2(hi,x); }

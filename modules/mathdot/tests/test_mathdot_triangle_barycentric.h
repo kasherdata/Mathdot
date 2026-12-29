@@ -48,6 +48,38 @@ static void check_bounds(const BaryResult &r,const std::array<double,3> &lo,cons
 		CHECK(r.midpoint[k]<=r.bounds[k].hi);
 	}
 }
+TEST_CASE("[Mathdot][TriangleBarycentric] Fast rounding steps equal the plain ones") {
+	const double inf=std::numeric_limits<double>::infinity();
+	const auto same=[](double a,double b){uint64_t x=0,y=0;std::memcpy(&x,&a,8);std::memcpy(&y,&b,8);return x==y||(a!=a&&b!=b);};
+	uint64_t state=20261229;
+	const auto next=[&](){state^=state<<13;state^=state>>7;state^=state<<17;return state;};
+	const auto number=[&](uint64_t bits){double a=0;std::memcpy(&a,&bits,8);return a;};
+	int wrong=0;
+	for(int i=0;i<300000;++i){
+		// Random bits reach every size, the smallest numbers, infinities and NaN.
+		const uint64_t edge[]={0,1,0x000fffffffffffff,0x0010000000000000,0x7fefffffffffffff,0x7ff0000000000000,0x7ff8000000000000};
+		const double a=number(i<14?edge[i/2]|(uint64_t(i%2)<<63):next());
+		wrong+=!same(up(a),std::nextafter(a,inf))||!same(down(a),std::nextafter(a,-inf));
+	}
+	CHECK(wrong==0);
+	for(int i=0;i<100000;++i){
+		// Ordinary sizes with every combination of signs, and some products that overflow.
+		const int size=i%10==0?700:20;
+		double v[4];
+		for(double &x:v)x=std::ldexp(double(int64_t(next()))*0x1p-63,int(next()%(2*size))-size);
+		if(i%7==0)v[next()%4]=0.0;
+		const Interval a={min2(v[0],v[1]),max2(v[0],v[1])},b={min2(v[2],v[3]),max2(v[2],v[3])};
+		Ops fast,plain;
+		const Interval r=fast.mul(a,b);
+		Interval e;
+		if(!zero(a)&&!zero(b)){
+			const double t[4]={a.lo*b.lo,a.lo*b.hi,a.hi*b.lo,a.hi*b.hi};
+			e=plain.hull(min2(min2(t[0],t[1]),min2(t[2],t[3])),max2(max2(t[0],t[1]),max2(t[2],t[3])));
+		}
+		wrong+=fast.valid!=plain.valid||r.lo!=e.lo||r.hi!=e.hi;
+	}
+	CHECK(wrong==0);
+}
 TEST_CASE("[Mathdot][TriangleBarycentric] Skinny source witnesses and scale"){
 	REQUIRE(mathdot_cubic_arc_length::arc_supported_arithmetic());
 	const std::array<double,3> expected={0.25,0.5,0.25};
