@@ -1,0 +1,1094 @@
+[
+  {
+    "anisotropy_project_setting": 3,
+    "anisotropy_viewport": 3,
+    "candidate_arithmetic_slack": 0.0015,
+    "checks": 65,
+    "diagnostics": [
+      {
+        "condition": "magnify_exact_zero_sinc",
+        "encoded_tolerance": 0.001,
+        "uv_du_dv_implicit_grad_max": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "condition": "tiny_sinc_periodic_seam",
+        "encoded_tolerance": 0.001,
+        "uv_du_dv_implicit_grad_max": [
+          0,
+          0.000012814998626709,
+          0.000231355428695679,
+          0
+        ]
+      },
+      {
+        "condition": "anisotropic",
+        "encoded_tolerance": 0.001,
+        "uv_du_dv_implicit_grad_max": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "condition": "rotated_sheared",
+        "encoded_tolerance": 0.001,
+        "uv_du_dv_implicit_grad_max": [
+          0,
+          0.00048828125,
+          0.000310719013214111,
+          0
+        ]
+      },
+      {
+        "condition": "heavy_minify",
+        "encoded_tolerance": 0.001,
+        "uv_du_dv_implicit_grad_max": [
+          0,
+          0.00048828125,
+          0.00048828125,
+          0
+        ]
+      }
+    ],
+    "driver": "vulkan",
+    "failures": 0,
+    "mip_count": 8,
+    "ok": true,
+    "renderer": "forward_plus",
+    "rows": [
+      {
+        "accepted": true,
+        "bound": 1.64657832124604e-8,
+        "condition": "magnify_exact_zero_sinc",
+        "mae_candidate_tri_anis": [
+          0.000172347206145088,
+          0.026118361314569,
+          0.026118361314569
+        ],
+        "max_candidate_tri_anis": [
+          0.000490267121506904,
+          0.117184754485997,
+          0.117184754485997
+        ],
+        "pattern": "weave",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000490272430819894,
+        "tail_max": 1.19734318015929e-8,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.64657832124604e-8,
+        "condition": "tiny_sinc_periodic_seam",
+        "mae_candidate_tri_anis": [
+          0.000169929327233175,
+          0.0257826404659046,
+          0.0257826404659046
+        ],
+        "max_candidate_tri_anis": [
+          0.000492520924126993,
+          0.108292994441527,
+          0.108292994441527
+        ],
+        "pattern": "weave",
+        "refusal_mismatch": 0,
+        "shader_max": 0.00049252654402232,
+        "tail_max": 1.17316342196361e-8,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.64657832124604e-8,
+        "condition": "anisotropic",
+        "mae_candidate_tri_anis": [
+          0.00018502928983979,
+          0.0629722601372067,
+          0.0164574715233105
+        ],
+        "max_candidate_tri_anis": [
+          0.000488140936254156,
+          0.144150426426872,
+          0.039755387101755
+        ],
+        "pattern": "weave",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000488146500403852,
+        "tail_max": 5.7103920481083e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.64657832124604e-8,
+        "condition": "rotated_sheared",
+        "mae_candidate_tri_anis": [
+          0.000182853293303721,
+          0.0234421416631036,
+          0.015775064830078
+        ],
+        "max_candidate_tri_anis": [
+          0.000488431937334277,
+          0.086186010406375,
+          0.0506788721816013
+        ],
+        "pattern": "weave",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000488431142553036,
+        "tail_max": 2.76390504927448e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.64657832124604e-8,
+        "condition": "heavy_minify",
+        "mae_candidate_tri_anis": [
+          0.000183105468750011,
+          0.00135253394298502,
+          0.00153041684026753
+        ],
+        "max_candidate_tri_anis": [
+          0.000359114069111821,
+          0.00327591027920637,
+          0.00352005090420637
+        ],
+        "pattern": "weave",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000359114079478418,
+        "tail_max": 1.85895188131724e-11,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.01774931196286e-8,
+        "condition": "magnify_exact_zero_sinc",
+        "mae_candidate_tri_anis": [
+          0.000178004113984889,
+          0.0340587083997024,
+          0.0340587083997024
+        ],
+        "max_candidate_tri_anis": [
+          0.000493013253061614,
+          0.0990104572478496,
+          0.0990104572478496
+        ],
+        "pattern": "brushed",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000493009118375687,
+        "tail_max": 7.31947458199045e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.01774931196286e-8,
+        "condition": "tiny_sinc_periodic_seam",
+        "mae_candidate_tri_anis": [
+          0.000181416692463588,
+          0.0323694688820977,
+          0.0323694688820977
+        ],
+        "max_candidate_tri_anis": [
+          0.00049175141018698,
+          0.0831097889050354,
+          0.0831097889050354
+        ],
+        "pattern": "brushed",
+        "refusal_mismatch": 0,
+        "shader_max": 0.00049174865914059,
+        "tail_max": 7.59855622867178e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.01774931196286e-8,
+        "condition": "anisotropic",
+        "mae_candidate_tri_anis": [
+          0.000184075283923665,
+          0.0760402356105896,
+          0.0287465709009009
+        ],
+        "max_candidate_tri_anis": [
+          0.000490166800175329,
+          0.212802385880231,
+          0.0880465265052315
+        ],
+        "pattern": "brushed",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000490168151834336,
+        "tail_max": 7.52898754452502e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.01774931196286e-8,
+        "condition": "rotated_sheared",
+        "mae_candidate_tri_anis": [
+          0.000184128623541028,
+          0.013277569625768,
+          0.0124739176908221
+        ],
+        "max_candidate_tri_anis": [
+          0.000489159267816675,
+          0.0394444309659928,
+          0.0378662720941243
+        ],
+        "pattern": "brushed",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000489161474726107,
+        "tail_max": 2.79321971108359e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.01774931196286e-8,
+        "condition": "heavy_minify",
+        "mae_candidate_tri_anis": [
+          0.000180244445800785,
+          0.00818256218383125,
+          0.00569766743058001
+        ],
+        "max_candidate_tri_anis": [
+          0.000484547826495763,
+          0.0164655768881231,
+          0.0118991408748184
+        ],
+        "pattern": "brushed",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000484549055853045,
+        "tail_max": 1.8971211823704e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 0.00200001491606232,
+        "condition": "magnify_exact_zero_sinc",
+        "mae_candidate_tri_anis": [
+          0.000825128967043754,
+          0.0147790222518983,
+          0.0147790222518983
+        ],
+        "max_candidate_tri_anis": [
+          0.00245123782500589,
+          0.0676140394843503,
+          0.0676140394843503
+        ],
+        "pattern": "layered",
+        "refusal_mismatch": 0,
+        "shader_max": 0.00048978472919714,
+        "tail_max": 0.00197530024459691,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 0.00200001491606232,
+        "condition": "tiny_sinc_periodic_seam",
+        "mae_candidate_tri_anis": [
+          0.00081742615591561,
+          0.0144117796687303,
+          0.0144117796687303
+        ],
+        "max_candidate_tri_anis": [
+          0.00242945703065378,
+          0.0633284431939066,
+          0.0633284431939066
+        ],
+        "pattern": "layered",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000491960243392819,
+        "tail_max": 0.0019480842527505,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 0.00200001491606232,
+        "condition": "anisotropic",
+        "mae_candidate_tri_anis": [
+          0.000320299167197671,
+          0.0280008808091812,
+          0.00800409747482242
+        ],
+        "max_candidate_tri_anis": [
+          0.00109574601760842,
+          0.087985797145257,
+          0.0226083045293732
+        ],
+        "pattern": "layered",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000488600210414525,
+        "tail_max": 0.000613063032862571,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 0.00200001491606232,
+        "condition": "rotated_sheared",
+        "mae_candidate_tri_anis": [
+          0.000415076182911924,
+          0.0170872407968609,
+          0.00790432511072602
+        ],
+        "max_candidate_tri_anis": [
+          0.00137947998783761,
+          0.0575058614628874,
+          0.029561320046359
+        ],
+        "pattern": "layered",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000488675750669909,
+        "tail_max": 0.000910582261306692,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 0.00200001491606232,
+        "condition": "heavy_minify",
+        "mae_candidate_tri_anis": [
+          0.000181212377507818,
+          0.0261855888230176,
+          0.0180621909958692
+        ],
+        "max_candidate_tri_anis": [
+          0.000486791022845878,
+          0.0495522014695198,
+          0.0346246507742864
+        ],
+        "pattern": "layered",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000487904735895883,
+        "tail_max": 0.00000522785381174007,
+        "violations": 0
+      },
+      {
+        "accepted": false,
+        "bound": 0.0800000083744525,
+        "condition": "magnify_exact_zero_sinc",
+        "mae_candidate_tri_anis": [
+          0.0101713028965625,
+          0.0101713028965625,
+          0.0101713028965625
+        ],
+        "max_candidate_tri_anis": [
+          0.0551927483638215,
+          0.0551927483638215,
+          0.0551927483638215
+        ],
+        "pattern": "dense_refusal",
+        "refusal_mismatch": 0,
+        "shader_max": 0,
+        "tail_max": 0,
+        "violations": 0
+      },
+      {
+        "accepted": false,
+        "bound": 0.0800000083744525,
+        "condition": "tiny_sinc_periodic_seam",
+        "mae_candidate_tri_anis": [
+          0.00991010826120799,
+          0.00991010826120799,
+          0.00991010826120799
+        ],
+        "max_candidate_tri_anis": [
+          0.0563795990037962,
+          0.0563795990037962,
+          0.0563795990037962
+        ],
+        "pattern": "dense_refusal",
+        "refusal_mismatch": 0,
+        "shader_max": 0,
+        "tail_max": 0,
+        "violations": 0
+      },
+      {
+        "accepted": false,
+        "bound": 0.0800000083744525,
+        "condition": "anisotropic",
+        "mae_candidate_tri_anis": [
+          0.0153418543858282,
+          0.0153418543858282,
+          0.00393528273596133
+        ],
+        "max_candidate_tri_anis": [
+          0.0630025894900931,
+          0.0630025894900931,
+          0.0124334314176106
+        ],
+        "pattern": "dense_refusal",
+        "refusal_mismatch": 0,
+        "shader_max": 0,
+        "tail_max": 0,
+        "violations": 0
+      },
+      {
+        "accepted": false,
+        "bound": 0.0800000083744525,
+        "condition": "rotated_sheared",
+        "mae_candidate_tri_anis": [
+          0.0148229484861559,
+          0.0148229484861559,
+          0.00626218115380745
+        ],
+        "max_candidate_tri_anis": [
+          0.0608335762816308,
+          0.0608335762816308,
+          0.0273863106566308
+        ],
+        "pattern": "dense_refusal",
+        "refusal_mismatch": 0,
+        "shader_max": 0,
+        "tail_max": 0,
+        "violations": 0
+      },
+      {
+        "accepted": false,
+        "bound": 0.0800000083744525,
+        "condition": "heavy_minify",
+        "mae_candidate_tri_anis": [
+          0.00759503415625758,
+          0.00759503415625758,
+          0.00517595090264051
+        ],
+        "max_candidate_tri_anis": [
+          0.0167338984743277,
+          0.0167338984743277,
+          0.0122177476017327
+        ],
+        "pattern": "dense_refusal",
+        "refusal_mismatch": 0,
+        "shader_max": 0,
+        "tail_max": 0,
+        "violations": 0
+      }
+    ],
+    "texture_size": 256,
+    "viewport_timing": [
+      {
+        "gpu_ms": [
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258
+        ],
+        "mode": 4
+      },
+      {
+        "gpu_ms": [
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00700000021606684,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961
+        ],
+        "mode": 5
+      },
+      {
+        "gpu_ms": [
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981
+        ],
+        "mode": 6
+      },
+      {
+        "gpu_ms": [
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258
+        ],
+        "mode": 6
+      },
+      {
+        "gpu_ms": [
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961
+        ],
+        "mode": 5
+      },
+      {
+        "gpu_ms": [
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258
+        ],
+        "mode": 4
+      }
+    ]
+  },
+  {
+    "anisotropy_project_setting": 3,
+    "anisotropy_viewport": 3,
+    "candidate_arithmetic_slack": 0.0015,
+    "checks": 65,
+    "diagnostics": [
+      {
+        "condition": "magnify_exact_zero_sinc",
+        "encoded_tolerance": 0.001,
+        "uv_du_dv_implicit_grad_max": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "condition": "tiny_sinc_periodic_seam",
+        "encoded_tolerance": 0.001,
+        "uv_du_dv_implicit_grad_max": [
+          0,
+          0.000012814998626709,
+          0.000231355428695679,
+          0
+        ]
+      },
+      {
+        "condition": "anisotropic",
+        "encoded_tolerance": 0.001,
+        "uv_du_dv_implicit_grad_max": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "condition": "rotated_sheared",
+        "encoded_tolerance": 0.001,
+        "uv_du_dv_implicit_grad_max": [
+          0,
+          0.00048828125,
+          0.000310719013214111,
+          0
+        ]
+      },
+      {
+        "condition": "heavy_minify",
+        "encoded_tolerance": 0.001,
+        "uv_du_dv_implicit_grad_max": [
+          0,
+          0.00048828125,
+          0.00048828125,
+          0
+        ]
+      }
+    ],
+    "driver": "vulkan",
+    "failures": 0,
+    "mip_count": 8,
+    "ok": true,
+    "renderer": "mobile",
+    "rows": [
+      {
+        "accepted": true,
+        "bound": 1.64657832124604e-8,
+        "condition": "magnify_exact_zero_sinc",
+        "mae_candidate_tri_anis": [
+          0.000172347206145088,
+          0.026118361314569,
+          0.026118361314569
+        ],
+        "max_candidate_tri_anis": [
+          0.000490267121506904,
+          0.117184754485997,
+          0.117184754485997
+        ],
+        "pattern": "weave",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000490272430819894,
+        "tail_max": 1.19734318015929e-8,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.64657832124604e-8,
+        "condition": "tiny_sinc_periodic_seam",
+        "mae_candidate_tri_anis": [
+          0.000169929327233175,
+          0.0257826404659046,
+          0.0257826404659046
+        ],
+        "max_candidate_tri_anis": [
+          0.000492520924126993,
+          0.108292994441527,
+          0.108292994441527
+        ],
+        "pattern": "weave",
+        "refusal_mismatch": 0,
+        "shader_max": 0.00049252654402232,
+        "tail_max": 1.17316342196361e-8,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.64657832124604e-8,
+        "condition": "anisotropic",
+        "mae_candidate_tri_anis": [
+          0.00018502928983979,
+          0.0629722601372067,
+          0.0164574715233105
+        ],
+        "max_candidate_tri_anis": [
+          0.000488140936254156,
+          0.144150426426872,
+          0.039755387101755
+        ],
+        "pattern": "weave",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000488146500403852,
+        "tail_max": 5.7103920481083e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.64657832124604e-8,
+        "condition": "rotated_sheared",
+        "mae_candidate_tri_anis": [
+          0.000182853293303721,
+          0.0234421416631036,
+          0.015775064830078
+        ],
+        "max_candidate_tri_anis": [
+          0.000488431937334277,
+          0.086186010406375,
+          0.0506788721816013
+        ],
+        "pattern": "weave",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000488431142553036,
+        "tail_max": 2.76390504927448e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.64657832124604e-8,
+        "condition": "heavy_minify",
+        "mae_candidate_tri_anis": [
+          0.000183105468750011,
+          0.00135253394298502,
+          0.00153041684026753
+        ],
+        "max_candidate_tri_anis": [
+          0.000359114069111821,
+          0.00327591027920637,
+          0.00352005090420637
+        ],
+        "pattern": "weave",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000359114079478418,
+        "tail_max": 1.85895188131724e-11,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.01774931196286e-8,
+        "condition": "magnify_exact_zero_sinc",
+        "mae_candidate_tri_anis": [
+          0.000178004113984889,
+          0.0340587083997024,
+          0.0340587083997024
+        ],
+        "max_candidate_tri_anis": [
+          0.000493013253061614,
+          0.0990104572478496,
+          0.0990104572478496
+        ],
+        "pattern": "brushed",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000493009118375687,
+        "tail_max": 7.31947458199045e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.01774931196286e-8,
+        "condition": "tiny_sinc_periodic_seam",
+        "mae_candidate_tri_anis": [
+          0.000181416692463588,
+          0.0323694688820977,
+          0.0323694688820977
+        ],
+        "max_candidate_tri_anis": [
+          0.00049175141018698,
+          0.0831097889050354,
+          0.0831097889050354
+        ],
+        "pattern": "brushed",
+        "refusal_mismatch": 0,
+        "shader_max": 0.00049174865914059,
+        "tail_max": 7.59855622867178e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.01774931196286e-8,
+        "condition": "anisotropic",
+        "mae_candidate_tri_anis": [
+          0.000184075283923665,
+          0.0760402356105896,
+          0.0287465709009009
+        ],
+        "max_candidate_tri_anis": [
+          0.000490166800175329,
+          0.212802385880231,
+          0.0880465265052315
+        ],
+        "pattern": "brushed",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000490168151834336,
+        "tail_max": 7.52898754452502e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.01774931196286e-8,
+        "condition": "rotated_sheared",
+        "mae_candidate_tri_anis": [
+          0.000184128623541028,
+          0.013277569625768,
+          0.0124739176908221
+        ],
+        "max_candidate_tri_anis": [
+          0.000489159267816675,
+          0.0394444309659928,
+          0.0378662720941243
+        ],
+        "pattern": "brushed",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000489161474726107,
+        "tail_max": 2.79321971108359e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 1.01774931196286e-8,
+        "condition": "heavy_minify",
+        "mae_candidate_tri_anis": [
+          0.000180244445800785,
+          0.00818256218383125,
+          0.00569766743058001
+        ],
+        "max_candidate_tri_anis": [
+          0.000484547826495763,
+          0.0164655768881231,
+          0.0118991408748184
+        ],
+        "pattern": "brushed",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000484549055853045,
+        "tail_max": 1.8971211823704e-9,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 0.00200001491606232,
+        "condition": "magnify_exact_zero_sinc",
+        "mae_candidate_tri_anis": [
+          0.000825128967043754,
+          0.0147790222518983,
+          0.0147790222518983
+        ],
+        "max_candidate_tri_anis": [
+          0.00245123782500589,
+          0.0676140394843503,
+          0.0676140394843503
+        ],
+        "pattern": "layered",
+        "refusal_mismatch": 0,
+        "shader_max": 0.00048978472919714,
+        "tail_max": 0.00197530024459691,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 0.00200001491606232,
+        "condition": "tiny_sinc_periodic_seam",
+        "mae_candidate_tri_anis": [
+          0.00081742615591561,
+          0.0144117796687303,
+          0.0144117796687303
+        ],
+        "max_candidate_tri_anis": [
+          0.00242945703065378,
+          0.0633284431939066,
+          0.0633284431939066
+        ],
+        "pattern": "layered",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000491960243392819,
+        "tail_max": 0.0019480842527505,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 0.00200001491606232,
+        "condition": "anisotropic",
+        "mae_candidate_tri_anis": [
+          0.000320299167197671,
+          0.0280008808091812,
+          0.00800409747482242
+        ],
+        "max_candidate_tri_anis": [
+          0.00109574601760842,
+          0.087985797145257,
+          0.0226083045293732
+        ],
+        "pattern": "layered",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000488600210414525,
+        "tail_max": 0.000613063032862571,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 0.00200001491606232,
+        "condition": "rotated_sheared",
+        "mae_candidate_tri_anis": [
+          0.000415076182911924,
+          0.0170872407968609,
+          0.00790432511072602
+        ],
+        "max_candidate_tri_anis": [
+          0.00137947998783761,
+          0.0575058614628874,
+          0.029561320046359
+        ],
+        "pattern": "layered",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000488675750669909,
+        "tail_max": 0.000910582261306692,
+        "violations": 0
+      },
+      {
+        "accepted": true,
+        "bound": 0.00200001491606232,
+        "condition": "heavy_minify",
+        "mae_candidate_tri_anis": [
+          0.000181212377507818,
+          0.0261855888230176,
+          0.0180621909958692
+        ],
+        "max_candidate_tri_anis": [
+          0.000486791022845878,
+          0.0495522014695198,
+          0.0346246507742864
+        ],
+        "pattern": "layered",
+        "refusal_mismatch": 0,
+        "shader_max": 0.000487904735895883,
+        "tail_max": 0.00000522785381174007,
+        "violations": 0
+      },
+      {
+        "accepted": false,
+        "bound": 0.0800000083744525,
+        "condition": "magnify_exact_zero_sinc",
+        "mae_candidate_tri_anis": [
+          0.0101713028965625,
+          0.0101713028965625,
+          0.0101713028965625
+        ],
+        "max_candidate_tri_anis": [
+          0.0551927483638215,
+          0.0551927483638215,
+          0.0551927483638215
+        ],
+        "pattern": "dense_refusal",
+        "refusal_mismatch": 0,
+        "shader_max": 0,
+        "tail_max": 0,
+        "violations": 0
+      },
+      {
+        "accepted": false,
+        "bound": 0.0800000083744525,
+        "condition": "tiny_sinc_periodic_seam",
+        "mae_candidate_tri_anis": [
+          0.00991010826120799,
+          0.00991010826120799,
+          0.00991010826120799
+        ],
+        "max_candidate_tri_anis": [
+          0.0563795990037962,
+          0.0563795990037962,
+          0.0563795990037962
+        ],
+        "pattern": "dense_refusal",
+        "refusal_mismatch": 0,
+        "shader_max": 0,
+        "tail_max": 0,
+        "violations": 0
+      },
+      {
+        "accepted": false,
+        "bound": 0.0800000083744525,
+        "condition": "anisotropic",
+        "mae_candidate_tri_anis": [
+          0.0153418543858282,
+          0.0153418543858282,
+          0.00393528273596133
+        ],
+        "max_candidate_tri_anis": [
+          0.0630025894900931,
+          0.0630025894900931,
+          0.0124334314176106
+        ],
+        "pattern": "dense_refusal",
+        "refusal_mismatch": 0,
+        "shader_max": 0,
+        "tail_max": 0,
+        "violations": 0
+      },
+      {
+        "accepted": false,
+        "bound": 0.0800000083744525,
+        "condition": "rotated_sheared",
+        "mae_candidate_tri_anis": [
+          0.0148229484861559,
+          0.0148229484861559,
+          0.00626218115380745
+        ],
+        "max_candidate_tri_anis": [
+          0.0608335762816308,
+          0.0608335762816308,
+          0.0273863106566308
+        ],
+        "pattern": "dense_refusal",
+        "refusal_mismatch": 0,
+        "shader_max": 0,
+        "tail_max": 0,
+        "violations": 0
+      },
+      {
+        "accepted": false,
+        "bound": 0.0800000083744525,
+        "condition": "heavy_minify",
+        "mae_candidate_tri_anis": [
+          0.00759503415625758,
+          0.00759503415625758,
+          0.00517595090264051
+        ],
+        "max_candidate_tri_anis": [
+          0.0167338984743277,
+          0.0167338984743277,
+          0.0122177476017327
+        ],
+        "pattern": "dense_refusal",
+        "refusal_mismatch": 0,
+        "shader_max": 0,
+        "tail_max": 0,
+        "violations": 0
+      }
+    ],
+    "texture_size": 256,
+    "viewport_timing": [
+      {
+        "gpu_ms": [
+          0.00999999977648258,
+          0.00899999961256981,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258
+        ],
+        "mode": 4
+      },
+      {
+        "gpu_ms": [
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00700000021606684,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961
+        ],
+        "mode": 5
+      },
+      {
+        "gpu_ms": [
+          0.00999999977648258,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981,
+          0.00899999961256981
+        ],
+        "mode": 6
+      },
+      {
+        "gpu_ms": [
+          0.0529999993741512,
+          0.00999999977648258,
+          0.00899999961256981,
+          0.00999999977648258,
+          0.00899999961256981,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258
+        ],
+        "mode": 6
+      },
+      {
+        "gpu_ms": [
+          0.00700000021606684,
+          0.00800000037997961,
+          0.00700000021606684,
+          0.00700000021606684,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961,
+          0.00800000037997961
+        ],
+        "mode": 5
+      },
+      {
+        "gpu_ms": [
+          0.00899999961256981,
+          0.00999999977648258,
+          0.00899999961256981,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00999999977648258,
+          0.00899999961256981,
+          0.00999999977648258
+        ],
+        "mode": 4
+      }
+    ]
+  }
+]
