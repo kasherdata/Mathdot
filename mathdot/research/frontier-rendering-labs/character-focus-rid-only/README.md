@@ -21,3 +21,7 @@ Separate native GPU timing A/B/B/A fixed static bypass vs bounded enhanced, 18 s
     godot --path mathdot/research/frontier-rendering-labs/character-focus-rid-only --rendering-method forward_plus --rendering-driver vulkan --script res://test.gd > focus_rid_only.log 2>&1
 
 Actual visible Forward+ only; suggested host timeout 120s, stop only fixture PID if stalled. Final `FOCUS_RID_ONLY=` JSON with visual/control/ownership/cleanup/timing results, exit0 PASS, exit1 fail, exit2 unsupported. Author uncompiled/unrun. Treat invalid shader, missing draw, viewport texture RID replacement, native API/parse error or acceptance gate failure as real failure; fix exact issue in separate successor before further testing. No real-game integration attempted. Only after this separate raw path is validated should a local root runner consider attaching an equivalent owned offscreen synthetic workload; never use this to bypass game style on actual game geometry.
+
+## Actual Radeon result
+
+**PASS** all four phases. Aggregate local ROI error reduction 99.03% against native4× reference; exact exterior and native1× registration; at most one 8-bit code interior GPU-vs-CPU oracle difference. Actual binary alpha/occlusion, raw mutation refusal, two cleanup lifetimes and native timestamps passed. This proves only the small isolated raw-RID synthetic path. Node-based actual-game adaptation remains a correct refusal. No real-game hair/scene integration or performance result implied. Further plans are cloud-only while the PC is released to the user.
