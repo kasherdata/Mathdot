@@ -39,7 +39,7 @@ static func prefix(sat:PackedFloat64Array,base:PackedByteArray,lut:PackedFloat64
 	if v>0.0 and y<h:
 		value+=v*(sat[at+stride]-sat[at])
 	if u>0.0 and v>0.0 and x<w and y<h:
-		value+=u*lut[base[(y*w+x)*3+c]]
+		value+=u*v*lut[base[(y*w+x)*3+c]]
 	return value
 static func prepare(source:Image,authored_opaque_srgb:bool)->Dictionary:
 	if source==null or not authored_opaque_srgb or source.is_empty() or source.get_format()!=Image.FORMAT_RGB8 or source.has_mipmaps() or source.is_compressed():
