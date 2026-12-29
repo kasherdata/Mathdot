@@ -33,6 +33,7 @@
 #include "core/config/project_settings.h"
 #include "core/config/engine.h"
 #include "core/object/class_db.h"
+#include "core/string/print_string.h"
 #include "core/version.h"
 #include "servers/rendering/rendering_server.h"
 
@@ -1440,6 +1441,18 @@ void ParticleProcessMaterial::_update_shader() {
 	code += "		ACTIVE = false;\n";
 	code += "	}\n";
 	code += "}\n";
+
+	// Diagnostic-only source dump: no generated shader or simulation output change.
+	if (particle_flags[PARTICLE_FLAG_MATHDOT_EXACT_QUADRATIC_DRAG]) {
+		print_line(vformat("MATHDOT_DRAG_DIAG static=%d key_flag=%d source_predicate=%d source_ratio=%d friction=%d collision=%d turbulence=%d attractor=%d limiter=%d",
+				int(mathdot_exact_drag), int((mk.particle_flags & ((uint64_t)1 << PARTICLE_FLAG_MATHDOT_EXACT_QUADRATIC_DRAG)) != 0),
+				int(code.contains("force.x == 0.0 && force.y == 0.0 && force.z == 0.0")), int(code.contains("mathdot_drag_ratio")),
+				int(particle_flags[PARTICLE_FLAG_DAMPING_AS_FRICTION]), int(collision_mode), int(turbulence_enabled), int(attractor_interaction_enabled), int(velocity_limit_curve.is_valid())));
+		const int guard_at = code.find("if (force.x == 0.0");
+		if (guard_at >= 0) {
+			print_line("MATHDOT_DRAG_DIAG_GENERATED=" + code.substr(guard_at, 460));
+		}
+	}
 
 	// We must create the shader outside the shader_map_mutex to avoid potential deadlocks with
 	// other tasks in the WorkerThreadPool simultaneously creating materials, which
