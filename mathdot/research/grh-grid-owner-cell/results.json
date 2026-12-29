@@ -1,0 +1,68 @@
+{
+  "sparse": {
+    "cases": 100,
+    "refused": 0,
+    "members": 24158,
+    "visits": 0,
+    "checks": 0,
+    "hashchecks": 0,
+    "sweepchecks": 3273,
+    "gridAcceptedSweepchecks": 3273,
+    "actualPairs": 0
+  },
+  "moderate": {
+    "cases": 100,
+    "refused": 0,
+    "members": 47475,
+    "visits": 6315,
+    "checks": 3950,
+    "hashchecks": 3950,
+    "sweepchecks": 74344,
+    "gridAcceptedSweepchecks": 74344,
+    "actualPairs": 739
+  },
+  "dense": {
+    "cases": 100,
+    "refused": 0,
+    "members": 115269,
+    "visits": 2733894,
+    "checks": 748988,
+    "hashchecks": 748988,
+    "sweepchecks": 669808,
+    "gridAcceptedSweepchecks": 669808,
+    "actualPairs": 416689
+  },
+  "mixed": {
+    "cases": 100,
+    "refused": 45,
+    "members": 413094,
+    "visits": 8093,
+    "checks": 898,
+    "hashchecks": 898,
+    "sweepchecks": 50325,
+    "gridAcceptedSweepchecks": 28110,
+    "actualPairs": 1111
+  },
+  "sheet": {
+    "cases": 100,
+    "refused": 0,
+    "members": 39383,
+    "visits": 8093,
+    "checks": 5367,
+    "hashchecks": 5367,
+    "sweepchecks": 41422,
+    "gridAcceptedSweepchecks": 41422,
+    "actualPairs": 1613
+  },
+  "boundary": {
+    "cases": 100,
+    "refused": 0,
+    "members": 98694,
+    "visits": 57084,
+    "checks": 23344,
+    "hashchecks": 23344,
+    "sweepchecks": 246263,
+    "gridAcceptedSweepchecks": 246263,
+    "actualPairs": 23344
+  }
+}
