@@ -106,122 +106,132 @@
     101,
     102,
     103,
-    104
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
   ],
-  "returned_ids": 21000,
-  "expected_ids": 21000,
-  "works": 21000,
+  "returned_ids": 23000,
+  "expected_ids": 23000,
+  "works": 23000,
   "status": {
-    "METADATA_ONLY_NOT_PROOF_READ": 20246,
-    "METADATA_SCOPE_EXCLUDED": 754
+    "METADATA_ONLY_NOT_PROOF_READ": 22183,
+    "METADATA_SCOPE_EXCLUDED": 817
   },
   "priority": {
-    "P3": 9835,
-    "P2": 9432,
-    "P1": 979,
-    "EXCLUDED": 754
+    "P3": 10756,
+    "P2": 10345,
+    "P1": 1082,
+    "EXCLUDED": 817
   },
   "primary_categories": {
-    "math.GR": 295,
-    "math.CV": 258,
-    "math.RA": 455,
-    "math.PR": 815,
-    "math.LO": 259,
+    "math.GR": 320,
+    "math.CV": 290,
+    "math.RA": 499,
+    "math.PR": 887,
+    "math.LO": 274,
     "math.QA": 35,
-    "cs.DS": 560,
-    "math.CO": 2636,
-    "quant-ph": 695,
-    "math.OC": 2152,
-    "math.FA": 754,
-    "math.NA": 1375,
-    "math.ST": 409,
-    "math.AT": 60,
-    "math.MG": 204,
-    "math.NT": 1028,
-    "math.GM": 360,
-    "math.AC": 151,
-    "math.AP": 639,
-    "math.CT": 87,
-    "math-ph": 396,
-    "cs.CC": 190,
-    "math.CA": 438,
-    "cond-mat.stat-mech": 93,
-    "cond-mat.mes-hall": 16,
+    "cs.DS": 615,
+    "math.CO": 2867,
+    "quant-ph": 758,
+    "math.OC": 2344,
+    "math.FA": 817,
+    "math.NA": 1534,
+    "math.ST": 457,
+    "math.AT": 66,
+    "math.MG": 219,
+    "math.NT": 1168,
+    "math.GM": 390,
+    "math.AC": 160,
+    "math.AP": 705,
+    "math.CT": 96,
+    "math-ph": 426,
+    "cs.CC": 208,
+    "math.CA": 477,
+    "cond-mat.stat-mech": 104,
+    "cond-mat.mes-hall": 17,
     "econ.GN": 8,
-    "stat.ME": 181,
-    "cs.IT": 1075,
-    "cs.LO": 364,
-    "cs.CG": 97,
-    "physics.flu-dyn": 49,
+    "stat.ME": 187,
+    "cs.IT": 1241,
+    "cs.LO": 384,
+    "cs.CG": 109,
+    "physics.flu-dyn": 53,
     "eess.AS": 3,
-    "cs.LG": 854,
-    "eess.SP": 101,
-    "math.RT": 113,
-    "q-bio.NC": 14,
-    "cs.CR": 294,
-    "math.DS": 674,
-    "hep-th": 114,
-    "math.HO": 121,
-    "math.AG": 110,
-    "math.OA": 49,
-    "math.DG": 211,
-    "stat.ML": 184,
-    "math.GN": 176,
-    "cs.SI": 27,
-    "cs.MA": 14,
-    "eess.SY": 250,
-    "nlin.AO": 16,
-    "cs.GT": 116,
+    "cs.LG": 906,
+    "eess.SP": 115,
+    "math.RT": 118,
+    "q-bio.NC": 15,
+    "cs.CR": 315,
+    "math.DS": 743,
+    "hep-th": 119,
+    "math.HO": 140,
+    "math.AG": 117,
+    "math.OA": 52,
+    "math.DG": 233,
+    "stat.ML": 194,
+    "math.GN": 196,
+    "cs.SI": 34,
+    "cs.MA": 15,
+    "eess.SY": 278,
+    "nlin.AO": 17,
+    "cs.GT": 129,
     "physics.app-ph": 6,
-    "cs.PL": 39,
-    "cs.RO": 39,
-    "stat.CO": 30,
-    "q-bio.PE": 65,
-    "cs.GR": 4,
-    "cs.AI": 69,
-    "math.SP": 60,
-    "q-fin.PM": 13,
-    "cs.DM": 123,
-    "cs.PF": 6,
-    "cs.FL": 126,
-    "cs.CL": 14,
+    "cs.PL": 40,
+    "cs.RO": 40,
+    "stat.CO": 31,
+    "q-bio.PE": 71,
+    "cs.GR": 5,
+    "cs.AI": 75,
+    "math.SP": 65,
+    "q-fin.PM": 14,
+    "cs.DM": 141,
+    "cs.PF": 7,
+    "cs.FL": 142,
+    "cs.CL": 15,
     "math.SG": 8,
-    "gr-qc": 60,
-    "nlin.SI": 65,
-    "hep-lat": 3,
-    "cs.CE": 14,
-    "math.GT": 74,
-    "nlin.PS": 13,
+    "gr-qc": 68,
+    "nlin.SI": 72,
+    "hep-lat": 5,
+    "cs.CE": 16,
+    "math.GT": 78,
+    "nlin.PS": 16,
     "cs.IR": 8,
     "eess.IV": 12,
-    "nlin.CD": 24,
+    "nlin.CD": 28,
     "physics.chem-ph": 7,
-    "physics.comp-ph": 15,
+    "physics.comp-ph": 16,
     "q-fin.MF": 13,
-    "physics.optics": 14,
+    "physics.optics": 15,
     "nucl-th": 2,
     "cond-mat.soft": 13,
-    "cs.DB": 40,
+    "cs.DB": 41,
     "math.KT": 4,
-    "cond-mat.str-el": 8,
-    "cs.DC": 80,
+    "cond-mat.str-el": 9,
+    "cs.DC": 86,
     "cs.HC": 1,
     "econ.EM": 11,
     "q-fin.ST": 3,
     "cond-mat.mtrl-sci": 7,
     "q-bio.CB": 4,
-    "cs.CV": 35,
+    "cs.CV": 40,
     "cond-mat.supr-con": 3,
     "physics.ao-ph": 5,
     "physics.class-ph": 13,
-    "physics.soc-ph": 44,
+    "physics.soc-ph": 45,
     "cs.ET": 2,
-    "cs.NI": 10,
-    "cs.NE": 8,
+    "cs.NI": 12,
+    "cs.NE": 9,
     "astro-ph.EP": 3,
-    "cs.SC": 38,
-    "econ.TH": 23,
-    "q-fin.RM": 11,
+    "cs.SC": 39,
+    "econ.TH": 26,
+    "q-fin.RM": 12,
     "cs.MS": 3,
     "stat.AP": 20,
     "cs.SD": 2,
@@ -237,17 +247,17 @@
     "physics.atom-ph": 1,
     "physics.geo-ph": 5,
     "physics.bio-ph": 4,
-    "physics.med-ph": 2,
+    "physics.med-ph": 3,
     "q-bio.BM": 3,
-    "q-fin.CP": 5,
+    "q-fin.CP": 8,
     "astro-ph.GA": 1,
     "q-fin.TR": 4,
     "q-fin.PR": 2,
-    "cond-mat.dis-nn": 14,
+    "cond-mat.dis-nn": 15,
     "physics.data-an": 5,
-    "astro-ph.IM": 1,
-    "stat.OT": 5,
-    "q-bio.TO": 2,
+    "astro-ph.IM": 2,
+    "stat.OT": 7,
+    "q-bio.TO": 3,
     "astro-ph.HE": 2,
     "cond-mat.quant-gas": 2,
     "physics.acc-ph": 2,
@@ -256,13 +266,13 @@
     "cs.OH": 1
   },
   "labels": {
-    "optimization_algorithms": 3695,
-    "physical_simulation": 2638,
-    "numeric_algorithms": 4097,
-    "geometry_animation": 922,
-    "graphics_optics": 271,
-    "interdisciplinary": 407,
-    "agent_story_tools": 437
+    "optimization_algorithms": 4056,
+    "physical_simulation": 2905,
+    "numeric_algorithms": 4516,
+    "geometry_animation": 1007,
+    "graphics_optics": 289,
+    "interdisciplinary": 447,
+    "agent_story_tools": 477
   },
   "missing": [],
   "top": {
@@ -287,6 +297,13 @@
         "score": 17,
         "primary": "math.OC",
         "work": "formal-papers-2021/arxiv/2112.09622"
+      },
+      {
+        "id": "2010.14428",
+        "title": "Optimal model-based trajectory planning with static polygonal constraints",
+        "score": 15,
+        "primary": "eess.SY",
+        "work": "formal-papers-2020/arxiv/2010.14428"
       },
       {
         "id": "2201.06518",
@@ -434,13 +451,6 @@
         "score": 14,
         "primary": "math.NA",
         "work": "formal-papers-2024/arxiv/2411.03090"
-      },
-      {
-        "id": "2411.12443",
-        "title": "Local interaction simulation approach for the acoustic wave equation with perfectly matched layer",
-        "score": 14,
-        "primary": "math.NA",
-        "work": "formal-papers-2024/arxiv/2411.12443"
       }
     ],
     "numeric_algorithms": [
@@ -629,6 +639,13 @@
         "work": "formal-papers-2023/arxiv/2309.02014"
       },
       {
+        "id": "2010.14428",
+        "title": "Optimal model-based trajectory planning with static polygonal constraints",
+        "score": 15,
+        "primary": "eess.SY",
+        "work": "formal-papers-2020/arxiv/2010.14428"
+      },
+      {
         "id": "2403.03665",
         "title": "Robust radial basis function interpolation based on geodesic distance for the numerical coupling of multiphysics problems",
         "score": 15,
@@ -788,13 +805,6 @@
         "score": 14,
         "primary": "cs.GR",
         "work": "formal-papers-2026/arxiv/2606.18486"
-      },
-      {
-        "id": "2607.06723",
-        "title": "Optimization Geometrodynamics: Variational Reduction and Interaction Curvature",
-        "score": 14,
-        "primary": "math.OC",
-        "work": "formal-papers-2026/arxiv/2607.06723"
       }
     ],
     "optimization_algorithms": [
@@ -825,6 +835,13 @@
         "score": 17,
         "primary": "math.OC",
         "work": "formal-papers-2021/arxiv/2112.09622"
+      },
+      {
+        "id": "2010.14428",
+        "title": "Optimal model-based trajectory planning with static polygonal constraints",
+        "score": 15,
+        "primary": "eess.SY",
+        "work": "formal-papers-2020/arxiv/2010.14428"
       },
       {
         "id": "2403.03665",
@@ -965,16 +982,16 @@
         "score": 14,
         "primary": "math.DS",
         "work": "formal-papers-2026/arxiv/2606.29291"
-      },
-      {
-        "id": "2607.06723",
-        "title": "Optimization Geometrodynamics: Variational Reduction and Interaction Curvature",
-        "score": 14,
-        "primary": "math.OC",
-        "work": "formal-papers-2026/arxiv/2607.06723"
       }
     ],
     "agent_story_tools": [
+      {
+        "id": "2010.14428",
+        "title": "Optimal model-based trajectory planning with static polygonal constraints",
+        "score": 15,
+        "primary": "eess.SY",
+        "work": "formal-papers-2020/arxiv/2010.14428"
+      },
       {
         "id": "2109.14243",
         "title": "DN-ADMM: Distributed Newton ADMM for Multi-agent Optimization",
@@ -1002,6 +1019,13 @@
         "score": 14,
         "primary": "math.OC",
         "work": "formal-papers-2025/arxiv/2505.01808"
+      },
+      {
+        "id": "2106.08826",
+        "title": "A discrete optimisation approach for target path planning whilst evading sensors",
+        "score": 13,
+        "primary": "math.OC",
+        "work": "formal-papers-2021/arxiv/2106.08826"
       },
       {
         "id": "2203.17033",
@@ -1074,6 +1098,13 @@
         "work": "formal-papers-2025/arxiv/2511.19716"
       },
       {
+        "id": "2011.11211",
+        "title": "Risk-Sensitive Motion Planning using Entropic Value-at-Risk",
+        "score": 10,
+        "primary": "eess.SY",
+        "work": "formal-papers-2020/arxiv/2011.11211"
+      },
+      {
         "id": "2108.06719",
         "title": "Synchronization of Frequency Modulated Multi-Agent Systems",
         "score": 10,
@@ -1128,27 +1159,6 @@
         "score": 10,
         "primary": "math.OC",
         "work": "formal-papers-2025/arxiv/2510.09357"
-      },
-      {
-        "id": "2512.10461",
-        "title": "T-SKM-Net: Trainable Neural Network Framework for Linear Constraint Satisfaction via Sampling Kaczmarz-Motzkin Method",
-        "score": 10,
-        "primary": "cs.LG",
-        "work": "formal-papers-2025/arxiv/2512.10461"
-      },
-      {
-        "id": "2605.00007",
-        "title": "Mean-Field Path-Integral Diffusion: From Samples to Interacting Agents",
-        "score": 10,
-        "primary": "math.OC",
-        "work": "formal-papers-2026/arxiv/2605.00007"
-      },
-      {
-        "id": "2605.19992",
-        "title": "Robust synchronization for multi-agent systems governed by PDEs with observable and unobservable disturbances",
-        "score": 10,
-        "primary": "eess.SY",
-        "work": "formal-papers-2026/arxiv/2605.19992"
       }
     ],
     "graphics_optics": [
@@ -1300,6 +1310,20 @@
         "work": "formal-papers-2025/arxiv/2512.08295"
       },
       {
+        "id": "2011.01034",
+        "title": "Wavefronts for degenerate diffusion-convection reaction equations with sign-changing diffusivity",
+        "score": 10,
+        "primary": "math.AP",
+        "work": "formal-papers-2020/arxiv/2011.01034"
+      },
+      {
+        "id": "2105.14964",
+        "title": "A Capacity Region Outer Bound for the Two-User Perturbative Nonlinear Fiber Optical Channel",
+        "score": 10,
+        "primary": "cs.IT",
+        "work": "formal-papers-2021/arxiv/2105.14964"
+      },
+      {
         "id": "2111.14217",
         "title": "A null infinity layer for wave scattering",
         "score": 10,
@@ -1312,20 +1336,6 @@
         "score": 10,
         "primary": "math.NA",
         "work": "formal-papers-2022/arxiv/2212.06068"
-      },
-      {
-        "id": "2404.18723",
-        "title": "Exploring Chebyshev Polynomial Approximations: Error Estimates for Functions of Bounded Variation",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2024/arxiv/2404.18723"
-      },
-      {
-        "id": "2503.19379",
-        "title": "Kernel compensation method for Maxwell eigenproblem with mimetic finite difference discretization",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2025/arxiv/2503.19379"
       }
     ],
     "interdisciplinary": [
@@ -1477,6 +1487,20 @@
         "work": "formal-papers-2025/arxiv/2505.08491"
       },
       {
+        "id": "2010.08416",
+        "title": "New bounds on the condition number of the Hessian of the preconditioned variational data assimilation problem",
+        "score": 10,
+        "primary": "math.NA",
+        "work": "formal-papers-2020/arxiv/2010.08416"
+      },
+      {
+        "id": "2105.14964",
+        "title": "A Capacity Region Outer Bound for the Two-User Perturbative Nonlinear Fiber Optical Channel",
+        "score": 10,
+        "primary": "cs.IT",
+        "work": "formal-papers-2021/arxiv/2105.14964"
+      },
+      {
         "id": "2108.06719",
         "title": "Synchronization of Frequency Modulated Multi-Agent Systems",
         "score": 10,
@@ -1489,20 +1513,6 @@
         "score": 10,
         "primary": "math.AP",
         "work": "formal-papers-2021/arxiv/2112.15340"
-      },
-      {
-        "id": "2205.11294",
-        "title": "Constraint Energy Minimizing Generalized Multiscale Finite Element Method for multi-continuum Richards equations",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2022/arxiv/2205.11294"
-      },
-      {
-        "id": "2206.06901",
-        "title": "Improving sampling efficacy on high dimensional distributions with thin high density regions using Conservative Hamiltonian Monte Carlo",
-        "score": 10,
-        "primary": "math.NA",
-        "work": "formal-papers-2022/arxiv/2206.06901"
       }
     ]
   },
@@ -1524,7 +1534,7 @@
     "yaml": 164,
     "readme": 2
   },
-  "completed_batch_count": 105,
-  "checkpoint": "100-104",
-  "updated": "2026-12-29T03:08:45.415Z"
+  "completed_batch_count": 115,
+  "checkpoint": "105-114",
+  "updated": "2026-12-29T03:09:56.851Z"
 }
