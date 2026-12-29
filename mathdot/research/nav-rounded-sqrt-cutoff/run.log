@@ -1,0 +1,43 @@
+stats invalid 10000 0 0 0 0 1667 1667 0 0
+stats near-threshold 10000 10000 0 0 0 143 143 0 0
+stats ordinary 10000 10000 0 0 0 0 0 0 0
+stats sentinel-explicit 32 8 0 0 0 3 3 0 0
+stats tied-rounded-length 10000 10000 0 0 0 2516 2516 0 0
+stats wide 10000 10000 0 0 0 0 0 0 0
+scalar_stencil 5871165 0 475643
+timing 0 0 17.4926
+timing 1 0 20.9203
+timing 2 0 17.7156
+timing 3 0 147.53
+timing 4 0 15.5679
+timing 1 1 12.6013
+timing 2 1 10.7719
+timing 3 1 97.7031
+timing 4 1 12.9192
+timing 0 1 9.61222
+timing 2 2 11.1874
+timing 3 2 118.479
+timing 4 2 10.6257
+timing 0 2 11.818
+timing 1 2 8.57046
+timing 3 3 87.4611
+timing 4 3 9.95414
+timing 0 3 10.9699
+timing 1 3 9.1189
+timing 2 3 10.4694
+timing 4 4 18.5249
+timing 0 4 44.3631
+timing 1 4 52.8268
+timing 2 4 20.4769
+timing 3 4 147.59
+timing 0 5 11.3675
+timing 1 5 8.2057
+timing 2 5 10.7876
+timing 3 5 73.3944
+timing 4 5 12.2544
+timing 1 6 10.8618
+timing 2 6 10.6185
+timing 3 6 78.3648
+timing 4 6 8.1618
+timing 0 6 14.8538
+sink 54606300
