@@ -28,3 +28,6 @@ node generate_cases.mjs 5000 > cases.json
 On Windows PowerShell using native node with default output redirection encoding (if older PS writes UTF-16): use explicit UTF-8 `node generate_cases.mjs 128 | Set-Content -Encoding utf8 cases.json` or Node console redirection in modern pwsh. Checked-in compact file needs no Node. Use scratch copy if regenerating, not shared game directory.
 
 The actual check isolates a real engine calculation; no test claims arbitrary scene/physics integration. If successful, record actual outputs and only then consider native filtered exact multi-limb fallback and output-bearing callsite audit. Real-time cost, native FP modes/compiler, double builds, integration and tests against alternate exact strategies remain pending. No PC or engine/main changes made in preparing these files.
+
+## Initial native parse failure (preserved)
+Root integrator reported actual native invocation of abad431891045b335b9d65e0482fab114f84c9d9 exited 1 before execution, parse error line 147: Expected variable name after 'var'. The GDScript reserved keyword `pass` had been used as a variable name. This successor renames it to `passed` only; no candidate formula, tolerance, fixture inputs, golden values or status logic changed. Native rerun remains pending.

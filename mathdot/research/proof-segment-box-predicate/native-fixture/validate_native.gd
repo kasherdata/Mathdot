@@ -144,7 +144,7 @@ func _initialize() -> void:
 			if report["filter_examples"].size() < MAX_EXAMPLES:
 				report["filter_examples"].append({"family": family, "id": int(row[1]), "actual": candidate, "expected": predicted, "exact": exact})
 		report["families"][family] = by_family
-	var pass: bool = report["queries"] == int(expected["queries"]) and report["fixture_invalid_rows"] == 0 and report["input_or_end_bit_mismatch"] == 0 and report["native_stage_prediction_mismatch"] == 0 and report["filter_prediction_mismatch"] == 0 and report["filter_exact_mismatch"] == 0 and report["filter_accept"] == int(expected["filter_accept"]) and report["filter_refuse"] == int(expected["filter_refuse"]) and report["native_exact_mismatch"] == int(expected["legacy_exact_mismatch"])
-	report["status"] = "PASS" if pass else "REVIEW"
+	var passed: bool = report["queries"] == int(expected["queries"]) and report["fixture_invalid_rows"] == 0 and report["input_or_end_bit_mismatch"] == 0 and report["native_stage_prediction_mismatch"] == 0 and report["filter_prediction_mismatch"] == 0 and report["filter_exact_mismatch"] == 0 and report["filter_accept"] == int(expected["filter_accept"]) and report["filter_refuse"] == int(expected["filter_refuse"]) and report["native_exact_mismatch"] == int(expected["legacy_exact_mismatch"])
+	report["status"] = "PASS" if passed else "REVIEW"
 	print("MATHDOT_SEGMENT_BOX_RESULT=" + JSON.stringify(report))
-	quit(0 if pass else 1)
+	quit(0 if passed else 1)
