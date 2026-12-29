@@ -1,0 +1,416 @@
+{
+  "linear_reference_delta": 6.234737122e-12,
+  "refusals": 7,
+  "rows": [
+    {
+      "family": 0,
+      "fps": 60,
+      "wins_four": 0,
+      "double": {
+        "rmse": 0.00000772464296447,
+        "max": 0.0000233000500663,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "float": {
+        "rmse": 0.00000727352364106,
+        "max": 0.0000183039764588,
+        "raw_energy_rises": 1,
+        "material_energy_rises": 0,
+        "max_energy_rise": 1.49011611938e-8,
+        "updates": 2880
+      },
+      "sdirk": {
+        "rmse": 0.00000923943481279,
+        "max": 0.0000265495500567,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "sdirk4": {
+        "rmse": 5.77008701091e-7,
+        "max": 0.00000165628202213,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      }
+    },
+    {
+      "family": 0,
+      "fps": 30,
+      "wins_four": 0,
+      "double": {
+        "rmse": 0.0000309802026909,
+        "max": 0.0000931848851469,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "float": {
+        "rmse": 0.0000311187895388,
+        "max": 0.0000941369636454,
+        "raw_energy_rises": 1,
+        "material_energy_rises": 0,
+        "max_energy_rise": 2.98023223877e-8,
+        "updates": 1440
+      },
+      "sdirk": {
+        "rmse": 0.0000372049130218,
+        "max": 0.000106455973007,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "sdirk4": {
+        "rmse": 0.00000232170009526,
+        "max": 0.00000662924575539,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      }
+    },
+    {
+      "family": 1,
+      "fps": 60,
+      "wins_four": 0,
+      "double": {
+        "rmse": 0.000136639136054,
+        "max": 0.000510067171023,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "float": {
+        "rmse": 0.000136430419559,
+        "max": 0.000510024834206,
+        "raw_energy_rises": 1,
+        "material_energy_rises": 0,
+        "max_energy_rise": 3.72529029846e-9,
+        "updates": 2880
+      },
+      "sdirk": {
+        "rmse": 0.000731458590344,
+        "max": 0.0138992834394,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "sdirk4": {
+        "rmse": 0.0000460319323924,
+        "max": 0.000861062668597,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      }
+    },
+    {
+      "family": 1,
+      "fps": 30,
+      "wins_four": 0,
+      "double": {
+        "rmse": 0.000489560149465,
+        "max": 0.00158578431567,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "float": {
+        "rmse": 0.000489661232701,
+        "max": 0.00158575949317,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "sdirk": {
+        "rmse": 0.00266140393708,
+        "max": 0.038439231648,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "sdirk4": {
+        "rmse": 0.00016841544301,
+        "max": 0.00242361950568,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      }
+    },
+    {
+      "family": 2,
+      "fps": 60,
+      "wins_four": 18,
+      "double": {
+        "rmse": 0.000010937680152,
+        "max": 0.00036942650741,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "float": {
+        "rmse": 0.0000110928332402,
+        "max": 0.000369432560738,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "sdirk": {
+        "rmse": 0.0159808448076,
+        "max": 0.252106303589,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "sdirk4": {
+        "rmse": 0.000115353032905,
+        "max": 0.00288123937591,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      }
+    },
+    {
+      "family": 2,
+      "fps": 30,
+      "wins_four": 23,
+      "double": {
+        "rmse": 0.0000185630560825,
+        "max": 0.000184339546558,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "float": {
+        "rmse": 0.0000186480967546,
+        "max": 0.000184338584903,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "sdirk": {
+        "rmse": 0.0191500890416,
+        "max": 0.209029967757,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "sdirk4": {
+        "rmse": 0.000177922155207,
+        "max": 0.00398988474777,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      }
+    },
+    {
+      "family": 3,
+      "fps": 60,
+      "wins_four": 18,
+      "double": {
+        "rmse": 0.000648480356458,
+        "max": 0.00364989096788,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "float": {
+        "rmse": 0.000648458559081,
+        "max": 0.00364989504707,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "sdirk": {
+        "rmse": 0.0448037820012,
+        "max": 0.456655152457,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "sdirk4": {
+        "rmse": 0.00245664421433,
+        "max": 0.0540140131611,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      }
+    },
+    {
+      "family": 3,
+      "fps": 30,
+      "wins_four": 19,
+      "double": {
+        "rmse": 0.00134480430455,
+        "max": 0.00496319990954,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "float": {
+        "rmse": 0.00134488321439,
+        "max": 0.00496321017844,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "sdirk": {
+        "rmse": 0.0754564359554,
+        "max": 0.506075632179,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "sdirk4": {
+        "rmse": 0.0134736761634,
+        "max": 0.158820683178,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      }
+    },
+    {
+      "family": 4,
+      "fps": 60,
+      "wins_four": 1,
+      "double": {
+        "rmse": 0.000909889959061,
+        "max": 0.0309513436261,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "float": {
+        "rmse": 0.000909795243364,
+        "max": 0.0309513985892,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "sdirk": {
+        "rmse": 0.00407716788973,
+        "max": 0.140467743497,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      },
+      "sdirk4": {
+        "rmse": 0.000274412456002,
+        "max": 0.00819369848097,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 2880
+      }
+    },
+    {
+      "family": 4,
+      "fps": 30,
+      "wins_four": 2,
+      "double": {
+        "rmse": 0.0024902592495,
+        "max": 0.034817907489,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "float": {
+        "rmse": 0.00249029704555,
+        "max": 0.0348179163544,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "sdirk": {
+        "rmse": 0.00990778004059,
+        "max": 0.227534580437,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      },
+      "sdirk4": {
+        "rmse": 0.000655950316679,
+        "max": 0.0139856216938,
+        "raw_energy_rises": 0,
+        "material_energy_rises": 0,
+        "max_energy_rise": 0,
+        "updates": 1440
+      }
+    }
+  ],
+  "reference_delta": 9.32454834861e-12,
+  "timing": [
+    {
+      "method": 0,
+      "ms": 16.284504
+    },
+    {
+      "method": 1,
+      "ms": 12.769619
+    },
+    {
+      "method": 2,
+      "ms": 40.32895
+    },
+    {
+      "method": 2,
+      "ms": 53.800606
+    },
+    {
+      "method": 1,
+      "ms": 10.970769
+    },
+    {
+      "method": 0,
+      "ms": 20.976874
+    },
+    {
+      "method": 1,
+      "ms": 14.489509
+    },
+    {
+      "method": 0,
+      "ms": 14.542515
+    },
+    {
+      "method": 2,
+      "ms": 57.065555
+    }
+  ],
+  "checksum": -2252.35441596
+}

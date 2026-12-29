@@ -1,0 +1,6 @@
+source	status	followup
+PaperLib/Geometry/Metric/HadamardBarycenter.lean	read-selected-statement-tested-Euclidean-specialization	squared-distance-variance-guard; CAT0 inequality not lower bound, Euclidean identity used
+PaperLib/Geometry/Euclidean/Barycentric.lean	read-selected-statement-tested-transfer	squared-distance-variance-guard; compatible tetra weights
+PaperLib/Geometry/Euclidean/FedererReach.lean	read-selected-statement-DEFER	normal projection requires unique nearest point
+PaperLib/NumericalAnalysis/IntervalArithmetic/RealInterval.lean	read-selected-statement-precision-caveat	squared-distance-variance-guard; hardware bound not certified
+PaperLib/NumericalAnalysis/FiniteVolume/BarycentricBox.lean	read-module-overview-DEFER	dual box flux does not directly establish distance guard

@@ -1,0 +1,60 @@
+#version 450
+layout(local_size_x=64,local_size_y=1,local_size_z=1) in;
+layout(set=0,binding=0,std430) readonly buffer Inputs { vec4 items[]; } input_data;
+layout(set=0,binding=1,std430) writeonly buffer Outputs { vec4 items[]; } output_data;
+layout(push_constant,std430) uniform Params { uint count; uint mode; uint padding0; uint padding1; } pc;
+#define M_TAU 6.28318530717958647692
+
+// Exact current function body from Mathdot pinned 15202f27, area_lights_inc.glsl 137–155.
+float quad_solid_angle(vec3 L[4]) {
+    vec3 c1 = cross(L[0], L[1]);
+    vec3 c2 = cross(L[1], L[2]);
+    vec3 c3 = cross(L[2], L[3]);
+    vec3 c4 = cross(L[3], L[0]);
+    vec3 n0 = normalize(c1);
+    vec3 n1 = normalize(c2);
+    vec3 n2 = normalize(c3);
+    vec3 n3 = normalize(c4);
+    float g0 = acos(clamp(dot(-n0, n1), -1.0, 1.0));
+    float g1 = acos(clamp(dot(-n1, n2), -1.0, 1.0));
+    float g2 = acos(clamp(dot(-n2, n3), -1.0, 1.0));
+    float g3 = acos(clamp(dot(-n3, n0), -1.0, 1.0));
+    float angle_sum = g0 + g1 + g2 + g3;
+    return clamp(angle_sum - M_TAU, 0.0, M_TAU);
+}
+float tri_denom(vec3 a,vec3 b,vec3 c) {
+    float la=length(a),lb=length(b),lc=length(c);
+    return la*lb*lc+dot(a,b)*lc+dot(b,c)*la+dot(c,a)*lb;
+}
+float ordinary(vec3 p[4]) {
+    return abs(2.0*atan(dot(p[0],cross(p[1],p[2])),tri_denom(p[0],p[1],p[2]))+
+               2.0*atan(dot(p[0],cross(p[2],p[3])),tri_denom(p[0],p[2],p[3])));
+}
+bool valid_float(float x) { return !isnan(x)&&!isinf(x); }
+bool candidate(vec3 center,vec3 u,vec3 v,vec3 p[4],out float out_angle) {
+    out_angle=0.0;
+    vec3 n=cross(u,v);
+    float det=4.0*dot(center,n),r=length(center),nn=length(n);
+    if (!(r>0.0&&nn>0.0&&valid_float(det)&&valid_float(r)&&valid_float(nn))) return false;
+    float face_cos=abs(det)/(4.0*r*nn);
+    if (!(face_cos>=0.001&&valid_float(face_cos))) return false;
+    for(int k=0;k<4;k++) if (!(length(p[k])>0.0&&dot(p[k],center)>0.0)) return false;
+    float da=tri_denom(p[0],p[1],p[2]),db=tri_denom(p[0],p[2],p[3]);
+    if (!(da>0.0&&db>0.0&&valid_float(da)&&valid_float(db))) return false;
+    out_angle=abs(2.0*atan(det,da)+2.0*atan(det,db));
+    return valid_float(out_angle);
+}
+void main() {
+    uint i=gl_GlobalInvocationID.x;
+    if(i>=pc.count) return;
+    vec3 c=input_data.items[3*i].xyz,u=input_data.items[3*i+1].xyz,v=input_data.items[3*i+2].xyz;
+    vec3 p[4];
+    p[0]=c-u-v;p[1]=c+u-v;p[2]=c+u+v;p[3]=c-u+v;
+    if(pc.mode==3) { output_data.items[i]=vec4(c.x+u.x+v.x,0.0,0.0,0.0); return; }
+    if(pc.mode==1) { output_data.items[i]=vec4(quad_solid_angle(p),0.0,0.0,0.0);return; }
+    float angle;
+    bool accepted=candidate(c,u,v,p,angle);
+    if(pc.mode==2) { output_data.items[i]=vec4(accepted?angle:quad_solid_angle(p),accepted?1.0:0.0,0.0,0.0);return; }
+    float baseline=quad_solid_angle(p);
+    output_data.items[i]=vec4(baseline,ordinary(p),accepted?angle:baseline,accepted?1.0:0.0);
+}
