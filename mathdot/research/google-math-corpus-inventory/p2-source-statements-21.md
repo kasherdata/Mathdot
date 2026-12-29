@@ -1,0 +1,15 @@
+# P2 selected source statements batch 21
+
+40 distinct pinned README and actual Lean declaration reads. P2 cumulative 822 / 11,003 (10,181 remaining). P1 unchanged 1,102 actual +29 excluded. Full metadata inventory 24,834. Not full proof replays or runtime benchmarks.
+
+## Practical scopes and negatives
+
+- **Six-length tetrahedron QA:** 2312.01782 CayleyMengerRealizability.lean:372,567 (blob ed014d194189835876d4a3f1c051e289c5325c3c, commit b88130070ffb844bc77a5c0ce553e87c8954dea7) gives nondegenerate 3D Euclidean realization iff strict positive triangle metric and positive Cayley–Menger determinant with SQUARED edge lengths. The source printed unsquared entries: base edges 1 and apex edges 0.57 all satisfy strict face conditions, but apex can't reach base circumradius; erroneous determinant +1.42 vs correct -0.0506. For independently predicted pairwise landmark distances, this is useful offline feasibility validation only. Strong equivalent baseline anchored 3×3 Gram matrix via squared lengths and Cholesky/eigenvalues with certified margin, no novel performance claim. Doesn't infer anatomical pivot or whole multi-tetrahedron structure, signed orientation, or full rig. Actual pairwise-length workflow not known; HOLD.
+- **Dynamics generalization:** 2402.18377 Main.lean:672,871, README identifies missing-attractor and trajectory-identical/off-manifold errors. Fit to existing poses is not an independent physical validation and can fail elsewhere. Useful caution for learned procedural motion, not a direct algorithm.
+- **Stokes/vortex inference:** 2305.02737 CirculationEstimation:116,132 derives parameter count 3Nv and the lower observation count condition 2Np≥3Nv, not sufficient identifiability or numeric conditioning; source partition loop and min/max errata. No generic fluid recovery.
+- **Exact energy under special magnetic rotation:** 2403.13911 BorisIntegration:875,926 norm-preserving magnetic rotation and radial B-spline symmetry. Those are exact-arithmetic or specific field properties, not total time-discrete energy conservation for arbitrary dynamics. Printed sign/normalization errata documented by formalization.
+- **Special-function surface areas:** 2210.08446/2210.07964/2210.02858. Selected analytical elliptic/hypergeometric formulas; 2210.07964 README shows both printed Srivastava series can diverge while stated hypotheses hold. Ordinary adaptive quadrature and signed local mesh area strong baseline; not broad high-res geometry improvement.
+- **Graph reconstruction:** 2112.04549 Betweenness and README report connected regular graph witnesses for nontermination and infinite unconditional expected iterations. No generic reconstruction or scene graph algorithm.
+- **ReLU free-knot splines:** 2207.14609 DeepRepresentation:352,365 exact representation-normalization under 1D network structure. Avoid assuming numerical conditioning or arbitrary deep-model compression; no actual scalar inference workload identified.
+
+No production, default, game or PC changes.
