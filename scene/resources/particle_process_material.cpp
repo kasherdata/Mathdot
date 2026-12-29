@@ -1164,6 +1164,16 @@ void ParticleProcessMaterial::_update_shader() {
 	code += "		// Copied from previous version.\n";
 	code += "		if (physics_params.damping > 0.0) {\n";
 	code += "			float v = length(USERDATA1.xyz);\n";
+	// Explicit visual-particle opt-in. Legacy shader text remains identical when disabled.
+	const bool mathdot_exact_drag = particle_flags[PARTICLE_FLAG_MATHDOT_EXACT_QUADRATIC_DRAG] && particle_flags[PARTICLE_FLAG_DAMPING_AS_FRICTION] && collision_mode == COLLISION_DISABLED && !turbulence_enabled && !attractor_interaction_enabled && velocity_limit_curve.is_null();
+	if (mathdot_exact_drag) {
+		code += "\t\t\tif (force.x == 0.0 && force.y == 0.0 && force.z == 0.0 && controlled_displacement.x == 0.0 && controlled_displacement.y == 0.0 && controlled_displacement.z == 0.0 && physics_params.damping <= 100.0 && DELTA >= 0.0 && DELTA <= 0.25 && all(lessThanEqual(abs(USERDATA1.xyz), vec3(4096.0)))) {\n";
+		code += "\t\t\t\tif (v > 0.001) {\n";
+		code += "\t\t\t\t\tfloat mathdot_drag_ratio = max(0.001 / v, 1.0 / (1.0 + (0.05 * physics_params.damping) * v * DELTA));\n";
+		code += "\t\t\t\t\tUSERDATA1.xyz *= mathdot_drag_ratio;\n";
+		code += "\t\t\t\t}\n";
+		code += "\t\t\t} else {\n";
+	}
 	if (!particle_flags[PARTICLE_FLAG_DAMPING_AS_FRICTION]) {
 		code += "			v -= physics_params.damping * DELTA;\n";
 	} else {
@@ -1178,6 +1188,9 @@ void ParticleProcessMaterial::_update_shader() {
 	code += "			} else {\n";
 	code += "				USERDATA1.xyz = normalize(USERDATA1.xyz) * v;\n";
 	code += "			}\n";
+	if (mathdot_exact_drag) {
+		code += "\t\t\t}\n";
+	}
 	code += "		}\n";
 	code += "	}\n\n";
 
@@ -2651,6 +2664,7 @@ void ParticleProcessMaterial::_bind_methods() {
 	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "particle_flag_damping_as_friction"), "set_particle_flag", "get_particle_flag", PARTICLE_FLAG_DAMPING_AS_FRICTION);
 	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "particle_flag_inherit_emitter_scale"), "set_particle_flag", "get_particle_flag", PARTICLE_FLAG_INHERIT_EMITTER_SCALE);
 	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "particle_flag_preserve_color"), "set_particle_flag", "get_particle_flag", PARTICLE_FLAG_PRESERVE_COLOR);
+	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "particle_flag_mathdot_exact_quadratic_drag"), "set_particle_flag", "get_particle_flag", PARTICLE_FLAG_MATHDOT_EXACT_QUADRATIC_DRAG);
 	ADD_GROUP("Spawn", "");
 	ADD_SUBGROUP("Position", "");
 	ADD_PROPERTY(PropertyInfo(Variant::VECTOR3, "emission_shape_offset"), "set_emission_shape_offset", "get_emission_shape_offset");
@@ -2795,6 +2809,7 @@ void ParticleProcessMaterial::_bind_methods() {
 	BIND_ENUM_CONSTANT(PARTICLE_FLAG_DAMPING_AS_FRICTION);
 	BIND_ENUM_CONSTANT(PARTICLE_FLAG_INHERIT_EMITTER_SCALE);
 	BIND_ENUM_CONSTANT(PARTICLE_FLAG_PRESERVE_COLOR);
+	BIND_ENUM_CONSTANT(PARTICLE_FLAG_MATHDOT_EXACT_QUADRATIC_DRAG);
 	BIND_ENUM_CONSTANT(PARTICLE_FLAG_MAX);
 
 	BIND_ENUM_CONSTANT(EMISSION_SHAPE_POINT);

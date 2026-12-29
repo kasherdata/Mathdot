@@ -295,6 +295,9 @@
 			If [code]true[/code], particles will inherit the scale of the emitter.
 			[b]Note:[/b] This has no effect when [member GPUParticles3D.local_coords] is [code]true[/code], since particles in local space are already affected by the emitter's scale.
 		</member>
+		<member name="particle_flag_mathdot_exact_quadratic_drag" type="bool" setter="set_particle_flag" getter="get_particle_flag" default="false">
+			Mathdot experimental visual-particle mode. With [member particle_flag_damping_as_friction] also enabled, uses exact quadratic speed decay with a continuous cutoff at 0.001 when force and controlled displacement are zero, collision, turbulence, attractors and velocity limit are disabled, damping is at most 100, delta is in [0, 0.25], and velocity components are finite and at most 4096 in magnitude. Otherwise uses the original damping. Changes existing damping semantics only when explicitly enabled. Does not exactly integrate particle position or combined forces.
+		</member>
 		<member name="particle_flag_preserve_color" type="bool" setter="set_particle_flag" getter="get_particle_flag" default="false">
 			If [code]true[/code], preserves the color given by manual emission. To use when using [method GPUParticles3D.emit_particle] or when working with subemitters.
 		</member>
@@ -528,7 +531,10 @@
 		<constant name="PARTICLE_FLAG_PRESERVE_COLOR" value="5" enum="ParticleFlags">
 			Use with [method set_particle_flag] to set [member particle_flag_preserve_color].
 		</constant>
-		<constant name="PARTICLE_FLAG_MAX" value="6" enum="ParticleFlags">
+		<constant name="PARTICLE_FLAG_MATHDOT_EXACT_QUADRATIC_DRAG" value="6" enum="ParticleFlags">
+			Use with [method set_particle_flag] to set [member particle_flag_mathdot_exact_quadratic_drag].
+		</constant>
+		<constant name="PARTICLE_FLAG_MAX" value="7" enum="ParticleFlags">
 			Represents the size of the [enum ParticleFlags] enum.
 		</constant>
 		<constant name="EMISSION_SHAPE_POINT" value="0" enum="EmissionShape">

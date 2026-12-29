@@ -1,0 +1,12 @@
+config_version=5
+
+[application]
+config/name="Mathdot visual particle drag native fixture"
+
+[display]
+window/size/viewport_width=160
+window/size/viewport_height=120
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
