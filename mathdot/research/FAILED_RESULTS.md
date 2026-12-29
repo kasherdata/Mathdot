@@ -52,6 +52,7 @@ Refusing is the safe outcome, but it means the prototype can't publish anything 
 
 - **Windows:** none failed.
 - **Linux, in the cloud:** 1 of 1,671 failed. `resolve_hostname` needs IPv6, which that machine lacks. It failed there before the merge too.
+- **Before this round, `mathdot-4.8` didn't compile with gcc when tests were on** (be48cb01). Two files were repaired in `review/cloud-linux-build-fixes`, which is merged. Please build with `tests=yes` on Linux before you merge.
 
 ## A private game's tests
 
@@ -60,6 +61,17 @@ Refusing is the safe outcome, but it means the prototype can't publish anything 
 - 9 fail in both, for reasons in the game.
 - 1 more failed only here, by chance: that test file fails in a different place on each run, in both engines.
 - 1 more was **a real fault of Mathdot's Windows build, now fixed**. Microsoft's compiler reports script warnings as `VariantUtilityFunctions::push_warning`, where official builds say `push_warning`. The GUT test addon compares that name, so `assert_push_warning` and `assert_push_error` could never pass.
+
+On Linux, 3,168 tests of a newer version of the game: the same 9 fail in both engines, for reasons in the game or by chance. None is specific to Mathdot.
+
+## Where a speed-up is slower
+
+- **Nearest labels** (`review/cloud-nearest-labels-speed`): large graphs with 1 label run at 0.94 and 0.98 times the old speed, and a large grid with 4 labels at 0.98. All larger label counts are faster, and all answers are the same.
+- **Columns in bands for the periodic distance transform** (`review/cloud-column-bands`): masks of 2000x1500 run at 0.98 times the old speed. Other large images are 1.09 to 1.40 times as fast, with the same answers.
+
+## Couldn't be reproduced
+
+- **Crash when the editor closes while it still prepares its help** (`review/cloud-editor-help-shutdown`): 12 quick closes were clean both with and without the fix. It rests on reading the code only.
 
 ## Failed on be48cb01 and pass now
 
