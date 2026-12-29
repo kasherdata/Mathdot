@@ -661,3 +661,8 @@ Research-only, lane independently tested its source; copied exact blobs, no nati
 ## 2026-12-29 00:07 UTC — optional native skinned-static-bounds factoring
 
 - [Native validation](research/native-static-bone-bounds/native-validation.md): independent FP guard review, Forward+/Mobile actual bitwise diagnostic and smoke parity, real isolated ARPG diagnostic 121,444 per-surface markers and3,027,601 exact entry comparisons, 60 randomized native workloads: sparse/rebuild dirty update work ~18–22% lower, dependent flush ~24–26%, mixed dense and idle no benefit, memory~150–185k for96 unique surfaces. Real same-candidate off/on1440 frames clean, one paired timing per scene not FPS proof. Default false, explicitly narrow identity/static-cache scope. Promote opt-in only; no general performance or blanket enable.
+
+## 2026-12-29 00:11 UTC — bounded live native chat panel
+
+- [Actual local live chat](research/owned-agent-chatroom/live-view/native-validation.md):31 native/stdio checks pass, two independent local fixture clients and four verified read-only panel refreshes; durable order/hash and default/tamper controls. Not cross-cloud or unrestricted editor service. GitHub board authoritative.
+- Directional binary-material candidate450c56da compiled; actual native Forward+ 120-capture fixture ran with ordinary fallback even for intended equal-bright marker1 (RMSE .025386, identical marker0). HOLD activation; diagnostic-only investigation required, no source promotion or tolerance change.
