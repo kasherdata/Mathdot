@@ -111,12 +111,38 @@ inline void line(const int64_t *p_input, int64_t *r_output, int p_length, bool p
 	}
 }
 
+// Transforms every column in place. Neighboring columns are copied out together,
+// because reading one column at a time from a wide image misses the cache on every row.
+inline void columns(int64_t *r_values, int p_width, int p_height, bool p_wrap, Site *p_stack, int64_t p_curvature = 1, bool p_skip_empty = true, int64_t p_sign = 1) {
+	constexpr int BAND = 8;
+	std::vector<int64_t> band(size_t(BAND) * p_height), output(p_height);
+	for (int left = 0; left < p_width; left += BAND) {
+		const int count = std::min(BAND, p_width - left);
+		for (int y = 0; y < p_height; ++y) {
+			const int64_t *row = r_values + int64_t(y) * p_width + left;
+			for (int i = 0; i < count; ++i) {
+				band[size_t(i) * p_height + y] = row[i];
+			}
+		}
+		for (int i = 0; i < count; ++i) {
+			int64_t *column = band.data() + size_t(i) * p_height;
+			line(column, output.data(), p_height, p_wrap, p_stack, p_curvature, p_skip_empty);
+			std::copy(output.begin(), output.end(), column);
+		}
+		for (int y = 0; y < p_height; ++y) {
+			int64_t *row = r_values + int64_t(y) * p_width + left;
+			for (int i = 0; i < count; ++i) {
+				row[i] = p_sign * band[size_t(i) * p_height + y];
+			}
+		}
+	}
+}
+
 // Destination holds exactly width * height entries. Horizontal passes write
-// directly to it; each vertical pass gathers a column before overwriting
-// that column. Only O(max(width,height)) auxiliary memory is needed.
+// directly to it; vertical passes copy a few columns
+// at a time before overwriting them. Only O(width + height) auxiliary memory is needed.
 inline void transform(const uint8_t *p_mask, int p_width, int p_height, bool p_wrap_x, bool p_wrap_y, int64_t *r_output) {
-	const int max_length = std::max(p_width, p_height);
-	std::vector<int64_t> input(max_length), output(max_length);
+	std::vector<int64_t> input(p_width);
 	std::vector<Site> stack(std::max((p_wrap_x ? 3 : 1) * p_width, (p_wrap_y ? 3 : 1) * p_height));
 	for (int y = 0; y < p_height; ++y) {
 		const int offset = y * p_width;
@@ -125,15 +151,7 @@ inline void transform(const uint8_t *p_mask, int p_width, int p_height, bool p_w
 		}
 		line(input.data(), r_output + offset, p_width, p_wrap_x, stack.data());
 	}
-	for (int x = 0; x < p_width; ++x) {
-		for (int y = 0; y < p_height; ++y) {
-			input[y] = r_output[y * p_width + x];
-		}
-		line(input.data(), output.data(), p_height, p_wrap_y, stack.data());
-		for (int y = 0; y < p_height; ++y) {
-			r_output[y * p_width + x] = output[y];
-		}
-	}
+	columns(r_output, p_width, p_height, p_wrap_y, stack.data());
 }
 
 inline bool valid_weighted_field(const int64_t *p_values, int64_t p_size, int64_t p_curvature_x, int64_t p_curvature_y) {
@@ -154,9 +172,8 @@ inline bool valid_weighted_field(const int64_t *p_values, int64_t p_size, int64_
 // feasible with zero penalty). Thus the bounds also hold in-place during
 // opening. Callers can pass the same pointer for source and destination.
 inline void transform_values(const int64_t *p_values, int p_width, int p_height, int64_t p_curvature_x, int64_t p_curvature_y, bool p_wrap_x, bool p_wrap_y, bool p_dilate, int64_t *r_output) {
-	const int max_length = std::max(p_width, p_height);
 	const int64_t sign = p_dilate ? -1 : 1;
-	std::vector<int64_t> input(max_length), output(max_length);
+	std::vector<int64_t> input(p_width);
 	std::vector<Site> stack(std::max((p_wrap_x ? 3 : 1) * p_width, (p_wrap_y ? 3 : 1) * p_height));
 	for (int y = 0; y < p_height; ++y) {
 		const int offset = y * p_width;
@@ -165,15 +182,7 @@ inline void transform_values(const int64_t *p_values, int p_width, int p_height,
 		}
 		line(input.data(), r_output + offset, p_width, p_wrap_x, stack.data(), p_curvature_x, false);
 	}
-	for (int x = 0; x < p_width; ++x) {
-		for (int y = 0; y < p_height; ++y) {
-			input[y] = r_output[y * p_width + x];
-		}
-		line(input.data(), output.data(), p_height, p_wrap_y, stack.data(), p_curvature_y, false);
-		for (int y = 0; y < p_height; ++y) {
-			r_output[y * p_width + x] = sign * output[y];
-		}
-	}
+	columns(r_output, p_width, p_height, p_wrap_y, stack.data(), p_curvature_y, false, sign);
 }
 
 inline bool valid_step_weights(int64_t p_weight_x, int64_t p_weight_y) {
