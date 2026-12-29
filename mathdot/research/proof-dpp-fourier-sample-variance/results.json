@@ -1,0 +1,399 @@
+{
+  "exact": [
+    {
+      "S": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "total": "65536",
+      "subsets": 1820,
+      "nonzero": 1276,
+      "pointChecks": 16,
+      "pairChecks": 240,
+      "frequencyChecks": 15
+    },
+    {
+      "S": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "total": "65536",
+      "subsets": 1820,
+      "nonzero": 256,
+      "pointChecks": 16,
+      "pairChecks": 240,
+      "frequencyChecks": 15
+    },
+    {
+      "S": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "total": "65536",
+      "subsets": 1820,
+      "nonzero": 1424,
+      "pointChecks": 16,
+      "pairChecks": 240,
+      "frequencyChecks": 15
+    }
+  ],
+  "large": [
+    {
+      "m": 16,
+      "q": 2,
+      "bins": {
+        "low": {
+          "n": 4,
+          "means": {
+            "dppSquare": 0.125,
+            "dppDisk": 0.15625,
+            "stratified": 0.14736663137074954,
+            "shiftedGrid": 0,
+            "uniformSubset": 0.24705882352941178
+          },
+          "maxs": {
+            "dppSquare": 0.125,
+            "dppDisk": 0.1875,
+            "stratified": 0.1473666313707498,
+            "shiftedGrid": 0,
+            "uniformSubset": 0.24705882352941178
+          },
+          "diskBetterStrat": 2,
+          "squareBetterStrat": 4
+        },
+        "mid": {
+          "n": 8,
+          "means": {
+            "dppSquare": 0.21875,
+            "dppDisk": 0.203125,
+            "stratified": 0.22893278328762479,
+            "shiftedGrid": 0.5,
+            "uniformSubset": 0.24705882352941178
+          },
+          "maxs": {
+            "dppSquare": 0.25,
+            "dppDisk": 0.25,
+            "stratified": 0.25,
+            "shiftedGrid": 1,
+            "uniformSubset": 0.24705882352941178
+          },
+          "diskBetterStrat": 6,
+          "squareBetterStrat": 4
+        },
+        "high": {
+          "n": 243,
+          "means": {
+            "dppSquare": 0.25,
+            "dppDisk": 0.25,
+            "stratified": 0.24929658933422233,
+            "shiftedGrid": 0.24279835390946503,
+            "uniformSubset": 0.24705882352941266
+          },
+          "maxs": {
+            "dppSquare": 0.25,
+            "dppDisk": 0.25,
+            "stratified": 0.25,
+            "shiftedGrid": 1,
+            "uniformSubset": 0.24705882352941178
+          },
+          "diskBetterStrat": 0,
+          "squareBetterStrat": 0
+        }
+      }
+    },
+    {
+      "m": 16,
+      "q": 4,
+      "bins": {
+        "low": {
+          "n": 12,
+          "means": {
+            "dppSquare": 0.024739583333333332,
+            "dppDisk": 0.026692708333333332,
+            "stratified": 0.022458446268194755,
+            "shiftedGrid": 0,
+            "uniformSubset": 0.05882352941176471
+          },
+          "maxs": {
+            "dppSquare": 0.03125,
+            "dppDisk": 0.0390625,
+            "stratified": 0.035826456543960196,
+            "shiftedGrid": 0,
+            "uniformSubset": 0.058823529411764705
+          },
+          "diskBetterStrat": 2,
+          "squareBetterStrat": 4
+        },
+        "mid": {
+          "n": 36,
+          "means": {
+            "dppSquare": 0.049479166666666664,
+            "dppDisk": 0.04904513888888889,
+            "stratified": 0.05391053845196944,
+            "shiftedGrid": 0.1111111111111111,
+            "uniformSubset": 0.05882352941176469
+          },
+          "maxs": {
+            "dppSquare": 0.0625,
+            "dppDisk": 0.05859375,
+            "stratified": 0.0625,
+            "shiftedGrid": 1,
+            "uniformSubset": 0.058823529411764705
+          },
+          "diskBetterStrat": 36,
+          "squareBetterStrat": 32
+        },
+        "high": {
+          "n": 207,
+          "means": {
+            "dppSquare": 0.06242451690821256,
+            "dppDisk": 0.06238677536231884,
+            "stratified": 0.061786083384109965,
+            "shiftedGrid": 0.05314009661835749,
+            "uniformSubset": 0.05882352941176453
+          },
+          "maxs": {
+            "dppSquare": 0.0625,
+            "dppDisk": 0.0625,
+            "stratified": 0.0625,
+            "shiftedGrid": 1,
+            "uniformSubset": 0.058823529411764705
+          },
+          "diskBetterStrat": 6,
+          "squareBetterStrat": 4
+        }
+      }
+    },
+    {
+      "m": 16,
+      "q": 8,
+      "bins": {
+        "low": {
+          "n": 48,
+          "means": {
+            "dppSquare": 0.005961100260416667,
+            "dppDisk": 0.005818684895833333,
+            "stratified": 0.004149606008927213,
+            "shiftedGrid": 0,
+            "uniformSubset": 0.011764705882352946
+          },
+          "maxs": {
+            "dppSquare": 0.00830078125,
+            "dppDisk": 0.0087890625,
+            "stratified": 0.007812500000000002,
+            "shiftedGrid": 0,
+            "uniformSubset": 0.011764705882352941
+          },
+          "diskBetterStrat": 0,
+          "squareBetterStrat": 0
+        },
+        "mid": {
+          "n": 146,
+          "means": {
+            "dppSquare": 0.012213720034246575,
+            "dppDisk": 0.012230441994863013,
+            "stratified": 0.012696361646796358,
+            "shiftedGrid": 0.0136986301369863,
+            "uniformSubset": 0.011764705882352915
+          },
+          "maxs": {
+            "dppSquare": 0.015625,
+            "dppDisk": 0.014892578125,
+            "stratified": 0.015625,
+            "shiftedGrid": 1,
+            "uniformSubset": 0.011764705882352941
+          },
+          "diskBetterStrat": 116,
+          "squareBetterStrat": 112
+        },
+        "high": {
+          "n": 61,
+          "means": {
+            "dppSquare": 0.015256787909836065,
+            "dppDisk": 0.015328829405737704,
+            "stratified": 0.015527051002282393,
+            "shiftedGrid": 0.01639344262295082,
+            "uniformSubset": 0.011764705882352936
+          },
+          "maxs": {
+            "dppSquare": 0.015625,
+            "dppDisk": 0.015625,
+            "stratified": 0.015625,
+            "shiftedGrid": 1,
+            "uniformSubset": 0.011764705882352941
+          },
+          "diskBetterStrat": 26,
+          "squareBetterStrat": 32
+        }
+      }
+    },
+    {
+      "m": 32,
+      "q": 4,
+      "bins": {
+        "low": {
+          "n": 12,
+          "means": {
+            "dppSquare": 0.024739583333333332,
+            "dppDisk": 0.026692708333333332,
+            "stratified": 0.02322975673706763,
+            "shiftedGrid": 0,
+            "uniformSubset": 0.06158357771260995
+          },
+          "maxs": {
+            "dppSquare": 0.03125,
+            "dppDisk": 0.0390625,
+            "stratified": 0.03684165784268745,
+            "shiftedGrid": 0,
+            "uniformSubset": 0.06158357771260997
+          },
+          "diskBetterStrat": 2,
+          "squareBetterStrat": 4
+        },
+        "mid": {
+          "n": 36,
+          "means": {
+            "dppSquare": 0.049479166666666664,
+            "dppDisk": 0.04904513888888889,
+            "stratified": 0.05447337661579656,
+            "shiftedGrid": 0.1111111111111111,
+            "uniformSubset": 0.06158357771260993
+          },
+          "maxs": {
+            "dppSquare": 0.0625,
+            "dppDisk": 0.05859375,
+            "stratified": 0.0625,
+            "shiftedGrid": 1,
+            "uniformSubset": 0.06158357771260997
+          },
+          "diskBetterStrat": 36,
+          "squareBetterStrat": 32
+        },
+        "high": {
+          "n": 975,
+          "means": {
+            "dppSquare": 0.06248397435897436,
+            "dppDisk": 0.062475961538461536,
+            "stratified": 0.062318155242037536,
+            "shiftedGrid": 0.06051282051282051,
+            "uniformSubset": 0.061583577712610686
+          },
+          "maxs": {
+            "dppSquare": 0.0625,
+            "dppDisk": 0.0625,
+            "stratified": 0.0625,
+            "shiftedGrid": 1,
+            "uniformSubset": 0.06158357771260997
+          },
+          "diskBetterStrat": 6,
+          "squareBetterStrat": 4
+        }
+      }
+    },
+    {
+      "m": 32,
+      "q": 8,
+      "bins": {
+        "low": {
+          "n": 48,
+          "means": {
+            "dppSquare": 0.005961100260416667,
+            "dppDisk": 0.005818684895833333,
+            "stratified": 0.0049143748188863875,
+            "shiftedGrid": 0,
+            "uniformSubset": 0.014662756598240458
+          },
+          "maxs": {
+            "dppSquare": 0.00830078125,
+            "dppDisk": 0.0087890625,
+            "stratified": 0.008956614135990049,
+            "shiftedGrid": 0,
+            "uniformSubset": 0.01466275659824047
+          },
+          "diskBetterStrat": 4,
+          "squareBetterStrat": 4
+        },
+        "mid": {
+          "n": 148,
+          "means": {
+            "dppSquare": 0.012259818412162162,
+            "dppDisk": 0.012276314400337838,
+            "stratified": 0.013449575039520307,
+            "shiftedGrid": 0.02702702702702703,
+            "uniformSubset": 0.01466275659824046
+          },
+          "maxs": {
+            "dppSquare": 0.015625,
+            "dppDisk": 0.014892578125,
+            "stratified": 0.015625,
+            "shiftedGrid": 1,
+            "uniformSubset": 0.01466275659824047
+          },
+          "diskBetterStrat": 148,
+          "squareBetterStrat": 140
+        },
+        "high": {
+          "n": 827,
+          "means": {
+            "dppSquare": 0.015597840462515115,
+            "dppDisk": 0.015603154285066506,
+            "stratified": 0.015445674610452766,
+            "shiftedGrid": 0.013301088270858524,
+            "uniformSubset": 0.01466275659824076
+          },
+          "maxs": {
+            "dppSquare": 0.015625,
+            "dppDisk": 0.015625,
+            "stratified": 0.015625,
+            "shiftedGrid": 1,
+            "uniformSubset": 0.01466275659824047
+          },
+          "diskBetterStrat": 40,
+          "squareBetterStrat": 32
+        }
+      }
+    }
+  ]
+}
