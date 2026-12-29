@@ -38,24 +38,24 @@
       "Partial differential equations": 16
     },
     "stage": {
-      "metadata_only": 190,
-      "independent_related_model_tested": 15,
-      "selected_statement_read": 21,
-      "independent_lane_selected_statement_read": 25,
+      "metadata_only": 187,
+      "independent_related_model_tested": 18,
+      "selected_statement_read": 20,
+      "independent_lane_selected_statement_read": 32,
       "independent_math_model_tested": 9,
-      "selected_comparator_statement_read": 115,
+      "selected_comparator_statement_read": 110,
       "selected_sections_read": 5,
-      "prior_selected_sections_read": 2
+      "prior_selected_sections_read": 1
     },
     "paper_stage": {
-      "metadata_only": 569,
-      "independent_related_model_tested": 15,
-      "selected_statement_read": 22,
-      "independent_lane_selected_statement_read": 25,
+      "metadata_only": 561,
+      "independent_related_model_tested": 18,
+      "selected_statement_read": 19,
+      "independent_lane_selected_statement_read": 37,
       "independent_math_model_tested": 9,
-      "selected_comparator_statement_read": 117,
+      "selected_comparator_statement_read": 114,
       "selected_sections_read": 5,
-      "prior_selected_sections_read": 2
+      "prior_selected_sections_read": 1
     }
   },
   "families": [
@@ -3568,16 +3568,16 @@
       "lean_family_doc": "lean/docs/156.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "selected_comparator_statement_read",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "A nine-dimensional counterexample to Borsuk's covering assertion",
           "path": "preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "selected_comparator_statement_read"
+          "reading_status": "independent_lane_selected_statement_read"
         }
       ],
-      "transfer_disposition": "Compact rank-one projectors on lines in R4 live trace-one 9D affine space, cannot cover by ten smaller-diameter sets. Quaternion antipodal lift is elementary; not a finite rotation cache packing or performance optimization."
+      "transfer_disposition": "Compact rank-one projectors on lines in R4 live trace-one 9D affine space, cannot cover by ten smaller-diameter sets. Quaternion antipodal lift is elementary; not a finite rotation cache packing or performance optimization. Actual Thm1.1 rank-one trace-one Sym4 Frobenius projector cover obstruction. PDF 0d18ffb4956ed7ca7f10b5d51b42ad0761fee654 3bc111e0."
     },
     {
       "family_id": "157",
@@ -7901,15 +7901,16 @@
       "lean_family_doc": null,
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "Infinitely many closed geodesic images on every Riemannian sphere",
           "path": "preprints/Infinitely-many-closed-geodesic-images-on-every-Riemannian-sphere-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": " Actual Thm1.1 PDF 94fbddbb1d21dab6964c868640fcc2c233c990d1 Distinct prime closed geodesic images every smooth sphere n≥2, not finite paths. HOLD direct, acd09649."
     },
     {
       "family_id": "346",
@@ -7984,13 +7985,13 @@
       "lean_family_doc": "lean/docs/348.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "selected_comparator_statement_read",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "Zero-Plane Rigidity for Einstein Four-Manifolds",
           "path": "preprints/Zero-Plane-Rigidity-for-Einstein-Four-Manifolds-October-4-2026/einstein-boundary.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         },
         {
           "title": "An L² Einstein Gap for Nonnegatively Curved Four-Manifolds",
@@ -8005,7 +8006,7 @@
           "reading_status": "selected_comparator_statement_read"
         }
       ],
-      "transfer_disposition": "Closed connected smooth Einstein 4-manifold strictly positive sectional curvature classification up to scaling, includes RP4 without orientability. Not nonnegative curvature gap companion or general 3D asset geometry."
+      "transfer_disposition": "Closed connected smooth Einstein 4-manifold strictly positive sectional curvature classification up to scaling, includes RP4 without orientability. Not nonnegative curvature gap companion or general 3D asset geometry. Actual Thm1.1 PDF 726d7602cc576a6c8ce40d1a44c7932cde276404 Zero-plane rigidity closed connected Einstein4 Ric=3g, nonnegative sectional curvature and zero tangent plane, universal cover product spheres radius1/√3. HOLD direct, acd09649."
     },
     {
       "family_id": "349",
@@ -8014,15 +8015,16 @@
       "lean_family_doc": null,
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "The Solomon–Yau least-volume theorem",
           "path": "preprints/The-Solomon-Yau-least-volume-theorem-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": " Actual Thm1.1 PDF cfe74fa61837000412a59de6e4ace29bedd85f1c Smooth closed connected minimal non-totally-geodesic immersion into unit sphere, m≥2 volume with multiplicity, not mesh simplification. HOLD direct, acd09649."
     },
     {
       "family_id": "350",
@@ -8091,15 +8093,16 @@
       "lean_family_doc": null,
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "A finite-time singularity of Calabi flow on projective space",
           "path": "preprints/A-finite-time-singularity-of-Calabi-flow-on-projective-space-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": " Actual Thm1.1 PDF 4fc357f5434430c36646bbf6cab0011b0b86c023 U(10)-invariant Kähler CP10 Fubini–Study class finite Calabi flow singularity, not discrete smoothing. HOLD direct, acd09649."
     },
     {
       "family_id": "353",
@@ -8108,7 +8111,7 @@
       "lean_family_doc": "lean/docs/353.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "selected_comparator_statement_read",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "A Smooth Nonquadratic Entire Affine Maximal Graph in Dimension Ten",
@@ -8120,10 +8123,10 @@
           "title": "The affine Bernstein theorem in dimensions three through nine",
           "path": "preprints/The-affine-Bernstein-theorem-in-dimensions-three-through-nine-September-24-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "selected_comparator_statement_read"
+          "reading_status": "independent_lane_selected_statement_read"
         }
       ],
-      "transfer_disposition": "Complete Euclidean affine maximal convex smooth graph dimension 3–9 rigidity to positive-definite quadratic; no finite patch/adaptive mesh fitting. Dimension10 paper not read."
+      "transfer_disposition": "Complete Euclidean affine maximal convex smooth graph dimension 3–9 rigidity to positive-definite quadratic; no finite patch/adaptive mesh fitting. Dimension10 paper not read. Actual Thm1.1 complete Euclidean affine-maximal smooth convex graph n3–9 elliptic paraboloid. PDF 4fa6a9fb1488b9fe08919f3fac6486185e009a91 3bc111e0."
     },
     {
       "family_id": "354",
@@ -8156,10 +8159,10 @@
           "title": "Uniqueness of tangent flows at the first singular time of embedded surface mean-curvature flow",
           "path": "preprints/Tangent-flow-uniqueness-2026-09-24/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "selected_statement_read"
+          "reading_status": "independent_lane_selected_statement_read"
         }
       ],
-      "transfer_disposition": "Fixed-center uniqueness at first singularity of smooth embedded mean-curvature flow; no numerical timestep, finite resolution or through-singularity continuation. HOLD."
+      "transfer_disposition": "Fixed-center uniqueness at first singularity of smooth embedded mean-curvature flow; no numerical timestep, finite resolution or through-singularity continuation. HOLD. Actual Thm1.1 first singular time embedded R3 mean curvature flow full fixed-center rescaled family locally smooth multiplicity-one shrinker. PDF df4e713b42c079553231482e7b70558427e6a1b4 3bc111e0."
     },
     {
       "family_id": "356",
@@ -8174,7 +8177,7 @@
           "title": "Gigli’s distributional curvature characterization of Alexandrov spaces",
           "path": "preprints/Giglis-distributional-curvature-characterization-of-Alexandrov-spaces-September-24-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         },
         {
           "title": "Weak Hessian bounds along every geodesic in RCD spaces",
@@ -8183,7 +8186,7 @@
           "reading_status": "independent_related_model_tested"
         }
       ],
-      "transfer_disposition": "Weak Hessian bound along every minimizing geodesic on full-support RCD(K,N) space; distributional one-sided inequality, not arbitrary mesh/discrete Hessian or collision. HOLD. Separate independent analytic heightfield-ray model d93998... tested by local geometry lane, not theorem proof/implementation."
+      "transfer_disposition": "Weak Hessian bound along every minimizing geodesic on full-support RCD(K,N) space; distributional one-sided inequality, not arbitrary mesh/discrete Hessian or collision. HOLD. Separate independent analytic heightfield-ray model d93998... tested by local geometry lane, not theorem proof/implementation. Actual Thm1.1 PDF 720b5625aaf8d584fb4bc459f5e93b3ed9c74c17 Complete separable integer n≥2 full-support RCD((n−1)κ,n) exact Hausdorff measure plus distributional curvature, not navmesh certificate. HOLD direct, acd09649."
     },
     {
       "family_id": "357",
@@ -8192,16 +8195,16 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Local bilipschitz charts; mapping/mesh parameterization, local regularity assumptions.",
-      "reading_stage": "selected_statement_read",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "Bi-Lipschitz Coordinates at Regular Points of Noncollapsed RCD Spaces",
           "path": "preprints/Bi-Lipschitz-Coordinates-at-Regular-Points-of-Noncollapsed-RCD-Spaces-September-25-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "selected_statement_read"
+          "reading_status": "independent_related_model_tested"
         }
       ],
-      "transfer_disposition": "Every regular point with all Euclidean tangents on noncollapsed RCD(K,n) has local dimension-dependent bi-Lipschitz chart; neighborhood radius nonuniform/no constructive finite UV solver. HOLD."
+      "transfer_disposition": "Every regular point with all Euclidean tangents on noncollapsed RCD(K,n) has local dimension-dependent bi-Lipschitz chart; neighborhood radius nonuniform/no constructive finite UV solver. HOLD. Actual Thm1.1 noncollapsed RCD(K,n), all pointed tangents Euclidean regular point local bi-Lipschitz chart; not construction. PDF 6187f30c59ec29bce1cdcd53579a8a73ec350568 3bc111e0. Also actual selected sections Theorem1.1/Cor1.2, Prop4.10/5.4 PDF SHA256 5500abd2391d238779793572caf1df5270a1ac488f6d88cc897d5cf51ac33093; independent affine chart native differential cache 2950fd68 positive narrow; no RCD theorem implementation."
     },
     {
       "family_id": "358",
@@ -8210,16 +8213,16 @@
       "lean_family_doc": "lean/docs/358.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "selected_comparator_statement_read",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "A Three-Manifold Without Conjugate Points and Without a Nonpositively Curved Metric",
           "path": "preprints/A-Three-Manifold-Without-Conjugate-Points-and-Without-a-Nonpositively-Curved-Metric-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "selected_comparator_statement_read"
+          "reading_status": "independent_lane_selected_statement_read"
         }
       ],
-      "transfer_disposition": "Closed orientable smooth 3-manifold metric no conjugate points although no everywhere nonpositive sectional-curvature metric exists. Cannot infer global curvature/geodesic rendering from local sampling."
+      "transfer_disposition": "Closed orientable smooth 3-manifold metric no conjugate points although no everywhere nonpositive sectional-curvature metric exists. Cannot infer global curvature/geodesic rendering from local sampling. Actual Thm1.1 3-manifold without conjugate points/no nonpositive curvature metric. PDF 0777fffe5d2b6df42948f053dc9ad978d6284e4c 3bc111e0."
     },
     {
       "family_id": "359",
@@ -8276,7 +8279,7 @@
       "lean_family_doc": "lean/docs/361.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "selected_comparator_statement_read",
+      "reading_stage": "independent_lane_selected_statement_read",
       "papers": [
         {
           "title": "A counterexample to integer-degree harmonic dimension comparison",
@@ -8288,10 +8291,10 @@
           "title": "A Three-Dimensional Counterexample to Integer-Degree Harmonic Dimension Comparison",
           "path": "preprints/A-Three-Dimensional-Counterexample-to-Integer-Degree-Harmonic-Dimension-Comparison-September-26-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         }
       ],
-      "transfer_disposition": "Comparator existence even n≥8 and k≥2; scope describes explicit 16D degree50000; no local 3D harmonics or texture compression bound. 3D companion not read. Additional independent scope/comparator screen 41ed321f, deferred."
+      "transfer_disposition": "Comparator existence even n≥8 and k≥2; scope describes explicit 16D degree50000; no local 3D harmonics or texture compression bound. 3D companion not read. Additional independent scope/comparator screen 41ed321f, deferred. Actual 3D harmonic growth dimension comparison counterexample Thm1.1 for specified ν,c and sufficiently large k. PDF 54f1a03de5e00f870faaa85a99d50a7a05f4827e 3bc111e0."
     },
     {
       "family_id": "362",
@@ -8372,7 +8375,7 @@
           "title": "Determination of a metric and a unitary connection from one boundary patch",
           "path": "preprints/Determination-of-a-metric-and-a-unitary-connection-from-one-boundary-patch-October-5-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_lane_selected_statement_read"
         },
         {
           "title": "Smooth anisotropic uniqueness in the Calderón problem from one boundary patch",
@@ -8387,7 +8390,7 @@
           "reading_status": "selected_statement_read"
         }
       ],
-      "transfer_disposition": "Distinct bounded measurable positive conductivities yield identical full static boundary response; negative identifiability caution, not reconstruction. HOLD direct solver. Additional independent scope/comparator screen 41ed321f, deferred."
+      "transfer_disposition": "Distinct bounded measurable positive conductivities yield identical full static boundary response; negative identifiability caution, not reconstruction. HOLD direct solver. Additional independent scope/comparator screen 41ed321f, deferred. Actual Thm1.1 smooth compact manifold dim≥3 with connection, boundary patch data up to fixed gauge/diffeomorphism; not sparse finite capture. PDF 14e80a4c2f47149c37f7cbff3b56f51a83338ee4 3bc111e0."
     },
     {
       "family_id": "366",
@@ -8402,10 +8405,10 @@
           "title": "Interior regularity of planar Mumford–Shah minimizers",
           "path": "preprints/Interior-regularity-of-planar-Mumford-Shah-minimizers-September-24-2026/Interior-regularity-of-planar-Mumford-Shah-minimizers-September-24-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "selected_statement_read"
+          "reading_status": "independent_lane_selected_statement_read"
         }
       ],
-      "transfer_disposition": "Reduced absolute planar Mumford-Shah minimizer interior jump arcs/triple120° and compact local component finiteness; not arbitrary masks, finite grid solver, or boundary guarantee. HOLD."
+      "transfer_disposition": "Reduced absolute planar Mumford-Shah minimizer interior jump arcs/triple120° and compact local component finiteness; not arbitrary masks, finite grid solver, or boundary guarantee. HOLD. Actual Thm1.1 PDF 0c7629c6249952a3da83a6ab83d8ba966aa555bb Reduced absolute Mumford–Shah minimizer bounded planar Lipschitz domain bounded fidelity, interior C1α arcs; no finite image edge solver. HOLD direct, acd09649."
     },
     {
       "family_id": "367",
@@ -8432,13 +8435,13 @@
       "lean_family_doc": null,
       "triage_priority": "A",
       "triage_reason": "Diffeomorphic approximation constraints for deformation/rig; actual constructive steps need audit.",
-      "reading_stage": "independent_lane_selected_statement_read",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "Strong diffeomorphic approximation in three dimensions for 1≤p≤2",
           "path": "preprints/Strong-diffeomorphic-approximation-in-three-dimensions-for-1-le-p-le-2-September-24-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "independent_related_model_tested"
         },
         {
           "title": "Strong diffeomorphic approximation in three dimensions for p>2",
@@ -8447,7 +8450,7 @@
           "reading_status": "independent_lane_selected_statement_read"
         }
       ],
-      "transfer_disposition": "Independent p>2 forward Sobolev diffeomorphism approximation theorem, no inverse convergence or singular determinant elastic-energy guarantee. HOLD direct rig."
+      "transfer_disposition": "Independent p>2 forward Sobolev diffeomorphism approximation theorem, no inverse convergence or singular determinant elastic-energy guarantee. HOLD direct rig. Actual p≤2 manuscript Theorem1.1 and §2 Theorem2.1 SHA256 245e4bde0050d2096b8f8f0ee7576c1b61703ea81ebc4e60caf7ea027e50d3eb; assumes globally homeomorphic Sobolev maps; related independently derived native affine chart skinning differential 2950fd68. No new global injectivity guarantee."
     },
     {
       "family_id": "369",
@@ -8895,15 +8898,16 @@
       "lean_family_doc": "lean/docs/384.md",
       "triage_priority": "A",
       "triage_reason": "Partial prior detailed section catalog and independent Mathdot analogies; full proof and Lean not independently checked.",
-      "reading_stage": "prior_selected_sections_read",
+      "reading_stage": "independent_related_model_tested",
       "papers": [
         {
           "title": "The extended Riemann hypothesis for Dedekind zeta functions",
           "path": "preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "prior_selected_sections_read"
+          "reading_status": "independent_related_model_tested"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected ERH manuscript source sections and independent mathematical analogies across prior studies, not proof verification. New stable source main.tex d2783a3c lines3501–3594,3654–3745,3909–4088,4524–4564,5005–5069,5607–5742,5902–5958,6263–6381,6559–6672,11479–11522. Bose-measure inspired stochastic periodic discrete Laplacian spectral diffusion with λ=πr cothπr−1, exact positivity, heat/Poisson bounded between gains, fast low/high approximations independent finite tests. HOLD renderer integration."
     },
     {
       "family_id": "385",
