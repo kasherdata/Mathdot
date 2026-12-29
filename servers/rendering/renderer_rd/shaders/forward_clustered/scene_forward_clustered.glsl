@@ -3331,6 +3331,92 @@ void fragment_shader(in SceneData scene_data) {
 //frag_color = vec4(1.0);
 #endif //USE_NO_SHADING
 
+// REVIEW DIAGNOSTIC ONLY. The impossible reserved value explicitly requests
+// diagnosis; never merge this branch. No normal/default material alters output.
+#ifdef MATHDOT_BINARY_DIRECT_USED
+	if (mathdot_binary_direct_highp[3].w == 0.75 && mathdot_binary_direct_highp[2].w == 1.0) {
+		uvec3 dx = uvec3(0u);
+		if (mathdot_binary_direct_highp[3].z == 0.125) {
+#ifdef MATHDOT_BINARY_DIAG_CPP0
+			dx.x = MATHDOT_BINARY_DIAG_CPP0;
+			dx.y = MATHDOT_BINARY_DIAG_CPP1;
+#else
+			dx.x = 1023u; // compiler usage metadata did not set
+#endif
+#ifdef MATHDOT_BINARY_DIRECT_ELIGIBLE
+			dx.z |= 1u;
+#endif
+#ifdef MATHDOT_BINARY_DIRECT_ACTIVE
+			dx.z |= 2u;
+#endif
+		} else if (mathdot_binary_direct_highp[3].z == 0.25) {
+#if !defined(AMBIENT_LIGHT_DISABLED)
+			dx.x |= 1u;
+#endif
+#if !defined(FOG_DISABLED)
+			dx.x |= 2u;
+#endif
+#if !defined(SPECULAR_OCCLUSION_DISABLED)
+			dx.x |= 4u;
+#endif
+#if !defined(SPECULAR_SCHLICK_GGX) || defined(DIFFUSE_BURLEY) || defined(DIFFUSE_LAMBERT_WRAP) || defined(DIFFUSE_TOON)
+			dx.x |= 8u;
+#endif
+#if defined(LIGHT_CODE_USED) || defined(AREA_LIGHT_CODE_USED)
+			dx.x |= 16u;
+#endif
+#if defined(LIGHT_CLEARCOAT_USED) || defined(LIGHT_RIM_USED) || defined(LIGHT_ANISOTROPY_USED) || defined(LIGHT_TRANSMITTANCE_USED) || defined(LIGHT_BACKLIGHT_USED) || defined(ENABLE_SSS)
+			dx.x |= 32u;
+#endif
+#if defined(METAL_F82_USED) || defined(NORMAL_MAP_USED) || defined(BENT_NORMAL_MAP_USED) || defined(AO_USED)
+			dx.x |= 64u;
+#endif
+#if defined(CUSTOM_RADIANCE_USED) || defined(CUSTOM_IRRADIANCE_USED) || defined(LIGHT_VERTEX_USED)
+			dx.x |= 128u;
+#endif
+#if defined(USE_VERTEX_LIGHTING) || defined(USE_MULTIVIEW) || defined(USE_LIGHTMAP)
+			dx.x |= 256u;
+#endif
+#if defined(MODE_SEPARATE_SPECULAR) || defined(MODE_RENDER_MATERIAL) || defined(MODE_RENDER_VOXEL_GI) || defined(MODE_RENDER_SDF) || defined(MODE_RENDER_NORMAL_ROUGHNESS) || defined(USE_SHADOW_TO_OPACITY) || defined(DEBUG_DRAW_PSSM_SPLITS)
+			dx.x |= 512u;
+#endif
+#ifdef MATHDOT_BINARY_DIRECT_ELIGIBLE
+			dx.y |= 1u;
+#endif
+#ifdef MATHDOT_BINARY_DIRECT_ACTIVE
+			dx.y |= 2u;
+#endif
+		} else if (mathdot_binary_direct_highp[3].z == 0.375) {
+#ifdef MATHDOT_BINARY_DIRECT_ACTIVE
+			mat4 diagnostic_palette = mathdot_binary_direct_highp;
+			diagnostic_palette[3].z = 0.0;
+			diagnostic_palette[3].w = 0.0;
+			dx.x |= !bool(scene_data.flags & SCENE_DATA_FLAGS_BINARY_DIRECT_MAIN_PASS) ? 1u : 0u;
+			dx.x |= (scene_data.flags & binary_direct_scene_reject) != 0u ? 2u : 0u;
+			dx.x |= (instances.data[instance_index].flags & binary_direct_instance_reject) != 0u ? 4u : 0u;
+			dx.x |= implementation_data.ss_effects_flags != 0u ? 8u : 0u;
+			dx.x |= sc_moment_pass() != MOMENT_PASS_NONE ? 16u : 0u;
+			dx.x |= alpha != 1.0 ? 32u : 0u;
+			dx.x |= ao != 1.0 ? 64u : 0u;
+			dx.x |= !all(equal(emission, vec3(0.0))) ? 128u : 0u;
+			dx.x |= !mathdot_binary_direct_palette(diagnostic_palette, albedo, metallic, specular, roughness) ? 256u : 0u;
+			dx.y = uint(scene_data.flags) & 1023u;
+			uint diag_range = cluster_offset + implementation_data.max_cluster_element_count_div_32 + cluster_z;
+			uint diag_stride = implementation_data.cluster_type_size;
+			dx.z |= (cluster_buffer.data[diag_range] >> 16) != 0u ? 1u : 0u;
+			dx.z |= (cluster_buffer.data[diag_range + diag_stride] >> 16) != 0u ? 2u : 0u;
+			dx.z |= (sc_cluster_has_area_light() && (cluster_buffer.data[diag_range + diag_stride * 2u] >> 16) != 0u) ? 4u : 0u;
+			dx.z |= (cluster_buffer.data[diag_range + diag_stride * 3u] >> 16) != 0u ? 8u : 0u;
+			dx.z |= diagnostic_palette[2].x <= 0.0 || diagnostic_palette[2].x >= 1.0 ? 16u : 0u;
+			dx.z |= abs(roughness - diagnostic_palette[3].x) > 0.000001 ? 32u : 0u;
+#else
+			dx.x = 1023u;
+#endif
+		}
+		frag_color.rgb = vec3(dx) / 1024.0;
+	}
+#endif // MATHDOT_BINARY_DIRECT_USED
+
 #ifndef FOG_DISABLED
 	frag_color.rgb = frag_color.rgb * fog.a + fog.rgb;
 #endif //!FOG_DISABLED

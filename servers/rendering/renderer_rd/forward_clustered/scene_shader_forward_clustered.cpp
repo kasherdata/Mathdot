@@ -245,6 +245,29 @@ void SceneShaderForwardClustered::ShaderData::set_code(const String &p_code) {
 	print_line("\n**vertex_globals:\n" + gen_code.stage_globals[ShaderCompiler::STAGE_VERTEX]);
 	print_line("\n**fragment_globals:\n" + gen_code.stage_globals[ShaderCompiler::STAGE_FRAGMENT]);
 #endif
+	// REVIEW DIAGNOSTIC ONLY: compile metadata bits for authored diagnostic shader.
+	if (binary_direct_used) {
+		uint32_t d0 = 0;
+		d0 |= !binary_direct_diffuse_lambert ? 1u : 0u;
+		d0 |= !binary_direct_specular_ggx ? 2u : 0u;
+		d0 |= !binary_direct_ambient_disabled ? 4u : 0u;
+		d0 |= !binary_direct_fog_disabled ? 8u : 0u;
+		d0 |= !binary_direct_specular_occlusion_disabled ? 16u : 0u;
+		d0 |= binary_direct_emission_used ? 32u : 0u;
+		d0 |= unshaded || wireframe ? 64u : 0u;
+		d0 |= uses_alpha || uses_alpha_clip || uses_alpha_antialiasing || uses_depth_prepass_alpha || uses_discard ? 128u : 0u;
+		d0 |= alpha_antialiasing_mode != ALPHA_ANTIALIASING_OFF || blend_mode != BLEND_MODE_MIX ? 256u : 0u;
+		d0 |= depth_draw != DEPTH_DRAW_OPAQUE || depth_test != DEPTH_TEST_ENABLED || stencil_enabled ? 512u : 0u;
+		uint32_t d1 = 0;
+		d1 |= uses_sss || uses_transmittance ? 1u : 0u;
+		d1 |= uses_screen_texture || uses_depth_texture || uses_normal_texture ? 2u : 0u;
+		d1 |= uses_normal || uses_normal_map || uses_bent_normal_map ? 4u : 0u;
+		d1 |= uses_point_size ? 8u : 0u;
+		d1 |= uses_tangent || writes_tangent ? 16u : 0u;
+		d1 |= writes_modelview_or_projection || uses_vertex || uses_position ? 32u : 0u;
+		d1 |= uses_world_coordinates || uses_particle_trails || uses_z_clip_scale || uses_time ? 64u : 0u;
+		gen_code.defines.push_back(vformat("#define MATHDOT_BINARY_DIAG_CPP0 %du\n#define MATHDOT_BINARY_DIAG_CPP1 %du\n", d0, d1));
+	}
 	// Explicit author-only opaque direct palette. Compile ordinary fallbacks for all excluded metadata.
 	if (binary_direct_used && binary_direct_diffuse_lambert && binary_direct_specular_ggx && binary_direct_ambient_disabled && binary_direct_fog_disabled && binary_direct_specular_occlusion_disabled &&
 			!binary_direct_emission_used && !unshaded && !wireframe && !uses_alpha && !uses_alpha_clip && !uses_alpha_antialiasing && !uses_depth_prepass_alpha && !uses_discard &&
