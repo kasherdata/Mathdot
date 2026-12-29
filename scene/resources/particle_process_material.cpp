@@ -163,6 +163,14 @@ void ParticleProcessMaterial::_update_shader() {
 		_mark_ready();
 	}
 
+	const bool mathdot_exact_drag = particle_flags[PARTICLE_FLAG_MATHDOT_EXACT_QUADRATIC_DRAG] && particle_flags[PARTICLE_FLAG_DAMPING_AS_FRICTION] && collision_mode == COLLISION_DISABLED && !turbulence_enabled && !attractor_interaction_enabled && velocity_limit_curve.is_null();
+	// Only eligible shaders carry this authored flag. The original gravity
+	// uniform remains unchanged for direction calculations and legacy fallback.
+	if (mathdot_exact_drag != mathdot_drag_uniform_active) {
+		mathdot_drag_uniform_active = mathdot_exact_drag;
+		RS::get_singleton()->material_set_param(_get_material(), SNAME("mathdot_authored_zero_gravity"), mathdot_exact_drag ? Variant(gravity == Vector3()) : Variant());
+	}
+
 	MaterialKey mk = _compute_key();
 	if (mk == current_key) {
 		return; // No update required in the end.
@@ -338,6 +346,9 @@ void ParticleProcessMaterial::_update_shader() {
 	code += "uniform vec4 color_value : source_color;\n";
 
 	code += "uniform vec3 gravity;\n";
+	if (mathdot_exact_drag) {
+		code += "uniform bool mathdot_authored_zero_gravity = false;\n";
+	}
 
 	if (color_ramp.is_valid()) {
 		code += "uniform sampler2D color_ramp : repeat_disable;\n";
@@ -1133,6 +1144,9 @@ void ParticleProcessMaterial::_update_shader() {
 	code += "\n";
 	code += "	process_physical_parameters(physics_params, lifetime_percent);\n";
 	code += "	vec3 force;\n";
+	if (mathdot_exact_drag) {
+		code += "\tbool mathdot_pure_drag_step = false;\n";
+	}
 	code += "	{\n";
 	code += "		// Copied from previous version.\n";
 	code += "		vec3 pos = TRANSFORM[3].xyz;\n";
@@ -1158,16 +1172,23 @@ void ParticleProcessMaterial::_update_shader() {
 		code += "		force.z = 0.0;\n";
 	}
 	code += "		// Apply attractor forces.\n";
-	code += "		USERDATA1.xyz += force * DELTA;\n";
+	if (mathdot_exact_drag) {
+		// Conservative pre-force gate: the authored gravity must be exactly zero
+		// and the native sentinel the only computed force. Dynamic accelerations
+		// must also be exactly zero, not merely canceled or rounded away.
+		code += "\t\tmathdot_pure_drag_step = mathdot_authored_zero_gravity && gravity.x == 0.0 && gravity.y == -0.000001 && gravity.z == 0.0 && force.x == gravity.x && force.y == gravity.y && force.z == gravity.z && physics_params.linear_accel == 0.0 && physics_params.radial_accel == 0.0 && physics_params.tangent_accel == 0.0 && controlled_displacement.x == 0.0 && controlled_displacement.y == 0.0 && controlled_displacement.z == 0.0 && physics_params.damping > 0.0 && physics_params.damping <= 100.0 && DELTA >= 0.0 && DELTA <= 0.25 && all(lessThanEqual(abs(USERDATA1.xyz), vec3(4096.0)));\n";
+		code += "\t\tif (!mathdot_pure_drag_step) { USERDATA1.xyz += force * DELTA; }\n";
+	} else {
+		code += "		USERDATA1.xyz += force * DELTA;\n";
+	}
 	code += "	}\n";
 	code += "	{\n";
 	code += "		// Copied from previous version.\n";
 	code += "		if (physics_params.damping > 0.0) {\n";
 	code += "			float v = length(USERDATA1.xyz);\n";
 	// Explicit visual-particle opt-in. Legacy shader text remains identical when disabled.
-	const bool mathdot_exact_drag = particle_flags[PARTICLE_FLAG_MATHDOT_EXACT_QUADRATIC_DRAG] && particle_flags[PARTICLE_FLAG_DAMPING_AS_FRICTION] && collision_mode == COLLISION_DISABLED && !turbulence_enabled && !attractor_interaction_enabled && velocity_limit_curve.is_null();
 	if (mathdot_exact_drag) {
-		code += "\t\t\tif (force.x == 0.0 && force.y == 0.0 && force.z == 0.0 && controlled_displacement.x == 0.0 && controlled_displacement.y == 0.0 && controlled_displacement.z == 0.0 && physics_params.damping <= 100.0 && DELTA >= 0.0 && DELTA <= 0.25 && all(lessThanEqual(abs(USERDATA1.xyz), vec3(4096.0)))) {\n";
+		code += "\t\t\tif (mathdot_pure_drag_step) {\n";
 		code += "\t\t\t\tif (v > 0.001) {\n";
 		code += "\t\t\t\t\tfloat mathdot_drag_ratio = max(0.001 / v, 1.0 / (1.0 + (0.05 * physics_params.damping) * v * DELTA));\n";
 		code += "\t\t\t\t\tUSERDATA1.xyz *= mathdot_drag_ratio;\n";
@@ -2212,6 +2233,9 @@ void ParticleProcessMaterial::set_gravity(const Vector3 &p_gravity) {
 		gset = Vector3(0, -0.000001, 0); //as gravity is used as upvector in some calculations
 	}
 	RenderingServer::get_singleton()->material_set_param(_get_material(), shader_names->gravity, gset);
+	if (mathdot_drag_uniform_active) {
+		RenderingServer::get_singleton()->material_set_param(_get_material(), SNAME("mathdot_authored_zero_gravity"), gravity == Vector3());
+	}
 }
 
 Vector3 ParticleProcessMaterial::get_gravity() const {
