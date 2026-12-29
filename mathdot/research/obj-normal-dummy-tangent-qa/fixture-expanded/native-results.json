@@ -1,0 +1,4811 @@
+{
+  "baseline": {
+    "capture_ok": false,
+    "errors": [
+      "near_parallel every actual packed frame valid",
+      "near_parallel_compressed every actual packed frame valid",
+      "near_directions every actual packed frame valid",
+      "near_directions_compressed every actual packed frame valid"
+    ],
+    "raw_source_formula_norm": 0,
+    "raw_source_formula_tangent": [
+      0,
+      0,
+      0
+    ],
+    "rows": [
+      {
+        "case": "ordinary",
+        "compressed": false,
+        "final_frame_valid": true,
+        "format": 34359742471,
+        "vertices": [
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              1,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              0,
+              1,
+              0
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          }
+        ]
+      },
+      {
+        "case": "near_parallel",
+        "compressed": false,
+        "final_frame_valid": false,
+        "format": 34359742471,
+        "vertices": [
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.577279627323151,
+            "position": [
+              0,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.577279627323151,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.577279627323151,
+            "position": [
+              1,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          }
+        ]
+      },
+      {
+        "case": "near_parallel_compressed",
+        "compressed": true,
+        "final_frame_valid": false,
+        "format": 34896613383,
+        "vertices": [
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.473044991493225,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.325093865394592,
+              0.32513165473938,
+              -0.888033449649811
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.98023223876953e-8,
+            "position": [
+              0,
+              1,
+              1
+            ],
+            "tangent": [
+              0.0559256672859192,
+              -0.944006741046906,
+              -0.32515150308609
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.473044991493225,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.325093865394592,
+              0.32513165473938,
+              -0.888033449649811
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.98023223876953e-8,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "tangent": [
+              0.0559256672859192,
+              -0.944006741046906,
+              -0.32515150308609
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.473044991493225,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.325093865394592,
+              0.32513165473938,
+              -0.888033449649811
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.98023223876953e-8,
+            "position": [
+              1,
+              0,
+              1
+            ],
+            "tangent": [
+              0.0559256672859192,
+              -0.944006741046906,
+              -0.32515150308609
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          }
+        ]
+      },
+      {
+        "case": "near_directions",
+        "compressed": false,
+        "final_frame_valid": false,
+        "format": 34359742471,
+        "vertices": [
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.577279627323151,
+            "position": [
+              1,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.577279627323151,
+            "position": [
+              1,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.577279627323151,
+            "position": [
+              2,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129405540064909,
+            "frame_valid": false,
+            "group": 1,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.577226996421814,
+            "position": [
+              5,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129405540064909,
+            "frame_valid": false,
+            "group": 1,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.577226996421814,
+            "position": [
+              5,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129405540064909,
+            "frame_valid": false,
+            "group": 1,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.577226996421814,
+            "position": [
+              6,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000648974455543794,
+            "frame_valid": false,
+            "group": 2,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.174181893467903,
+            "position": [
+              9,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.904565334320068,
+              0.301475822925568,
+              -0.301452994346619
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000648974455543794,
+            "frame_valid": false,
+            "group": 2,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.174181893467903,
+            "position": [
+              9,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.904565334320068,
+              0.301475822925568,
+              -0.301452994346619
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000648974455543794,
+            "frame_valid": false,
+            "group": 2,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.174181893467903,
+            "position": [
+              10,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.904565334320068,
+              0.301475822925568,
+              -0.301452994346619
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649461435386911,
+            "frame_valid": false,
+            "group": 3,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.577279627323151,
+            "position": [
+              13,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649461435386911,
+            "frame_valid": false,
+            "group": 3,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.577279627323151,
+            "position": [
+              13,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649461435386911,
+            "frame_valid": false,
+            "group": 3,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.577279627323151,
+            "position": [
+              14,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129429899971001,
+            "frame_valid": false,
+            "group": 4,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.577226996421814,
+            "position": [
+              17,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129429899971001,
+            "frame_valid": false,
+            "group": 4,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.577226996421814,
+            "position": [
+              17,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129429899971001,
+            "frame_valid": false,
+            "group": 4,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.577226996421814,
+            "position": [
+              18,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000305185094475746,
+              0,
+              -1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.0000626948531134985,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.0000468343496322632,
+            "position": [
+              21,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.816504895687103,
+              0.408202618360519,
+              -0.408277362585068
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.0000626948531134985,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.0000468343496322632,
+            "position": [
+              21,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.816504895687103,
+              0.408202618360519,
+              -0.408277362585068
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.0000626948531134985,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.0000468343496322632,
+            "position": [
+              22,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.816504895687103,
+              0.408202618360519,
+              -0.408277362585068
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.0000674062393954955,
+            "frame_valid": false,
+            "group": 6,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.00211267173290253,
+            "position": [
+              25,
+              1,
+              1
+            ],
+            "tangent": [
+              0.815256237983704,
+              -0.409485846757889,
+              0.409485846757889
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.0000674062393954955,
+            "frame_valid": false,
+            "group": 6,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.00211267173290253,
+            "position": [
+              25,
+              0,
+              0
+            ],
+            "tangent": [
+              0.815256237983704,
+              -0.409485846757889,
+              0.409485846757889
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.0000674062393954955,
+            "frame_valid": false,
+            "group": 6,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.00211267173290253,
+            "position": [
+              26,
+              0,
+              1
+            ],
+            "tangent": [
+              0.815256237983704,
+              -0.409485846757889,
+              0.409485846757889
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000236718260566704,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577165305614471,
+              0.577746748924255,
+              -0.577138662338257
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.0000180751085281372,
+            "position": [
+              29,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.816637754440308,
+              0.408069729804993,
+              -0.408144474029541
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000236718260566704,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577165305614471,
+              0.577746748924255,
+              -0.577138662338257
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.0000180751085281372,
+            "position": [
+              29,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.816637754440308,
+              0.408069729804993,
+              -0.408144474029541
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000236718260566704,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577165305614471,
+              0.577746748924255,
+              -0.577138662338257
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.0000180751085281372,
+            "position": [
+              30,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.816637754440308,
+              0.408069729804993,
+              -0.408144474029541
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              1,
+              0,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.000030518276616931,
+            "position": [
+              33,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              1,
+              0,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.000030518276616931,
+            "position": [
+              33,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              1,
+              0,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.000030518276616931,
+            "position": [
+              34,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              0,
+              1,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.32837749081227e-10,
+            "position": [
+              37,
+              1,
+              1
+            ],
+            "tangent": [
+              -1,
+              0,
+              -0.0000152590218931437
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              0,
+              1,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.32837749081227e-10,
+            "position": [
+              37,
+              0,
+              0
+            ],
+            "tangent": [
+              -1,
+              0,
+              -0.0000152590218931437
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              0,
+              1,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.32837749081227e-10,
+            "position": [
+              38,
+              0,
+              1
+            ],
+            "tangent": [
+              -1,
+              0,
+              -0.0000152590218931437
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              41,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              41,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              42,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000269177508016583,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424242347478867,
+              0.565682411193848,
+              0.707122325897217
+            ],
+            "normal_length": 1.00000011920929,
+            "normal_tangent_dot": -0.0000800788402557373,
+            "position": [
+              45,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.698302924633026,
+              -0.29288512468338,
+              0.653139531612396
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000269177508016583,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424242347478867,
+              0.565682411193848,
+              0.707122325897217
+            ],
+            "normal_length": 1.00000011920929,
+            "normal_tangent_dot": -0.0000800788402557373,
+            "position": [
+              45,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.698302924633026,
+              -0.29288512468338,
+              0.653139531612396
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000269177508016583,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424242347478867,
+              0.565682411193848,
+              0.707122325897217
+            ],
+            "normal_length": 1.00000011920929,
+            "normal_tangent_dot": -0.0000800788402557373,
+            "position": [
+              46,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.698302924633026,
+              -0.29288512468338,
+              0.653139531612396
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          }
+        ]
+      },
+      {
+        "case": "near_directions_compressed",
+        "compressed": true,
+        "final_frame_valid": false,
+        "format": 34896613383,
+        "vertices": [
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.473044991493225,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.325093865394592,
+              0.32513165473938,
+              -0.888033449649811
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.98023223876953e-8,
+            "position": [
+              1,
+              1,
+              1
+            ],
+            "tangent": [
+              0.0559256672859192,
+              -0.944006741046906,
+              -0.32515150308609
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.473044991493225,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.325093865394592,
+              0.32513165473938,
+              -0.888033449649811
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.98023223876953e-8,
+            "position": [
+              1,
+              0,
+              0
+            ],
+            "tangent": [
+              0.0559256672859192,
+              -0.944006741046906,
+              -0.32515150308609
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.473044991493225,
+            "frame_valid": false,
+            "group": 0,
+            "normal": [
+              0.325093865394592,
+              0.32513165473938,
+              -0.888033449649811
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.98023223876953e-8,
+            "position": [
+              1.99977111816406,
+              0,
+              1
+            ],
+            "tangent": [
+              0.0559256672859192,
+              -0.944006741046906,
+              -0.32515150308609
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 1.03949105739594,
+            "frame_valid": false,
+            "group": 1,
+            "normal": [
+              -0.627931892871857,
+              -0.628014802932739,
+              -0.459672570228577
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              4.99977111816406,
+              1,
+              1
+            ],
+            "tangent": [
+              0.270208239555359,
+              -0.729817032814026,
+              0.627976477146149
+            ],
+            "tangent_length": 0.99999988079071,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 1.03949105739594,
+            "frame_valid": false,
+            "group": 1,
+            "normal": [
+              -0.627931892871857,
+              -0.628014802932739,
+              -0.459672570228577
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              4.99977111816406,
+              0,
+              0
+            ],
+            "tangent": [
+              0.270208239555359,
+              -0.729817032814026,
+              0.627976477146149
+            ],
+            "tangent_length": 0.99999988079071,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 1.03949105739594,
+            "frame_valid": false,
+            "group": 1,
+            "normal": [
+              -0.627931892871857,
+              -0.628014802932739,
+              -0.459672570228577
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              5.99954223632812,
+              0,
+              1
+            ],
+            "tangent": [
+              0.270208239555359,
+              -0.729817032814026,
+              0.627976477146149
+            ],
+            "tangent_length": 0.99999988079071,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.145815476775169,
+            "frame_valid": false,
+            "group": 2,
+            "normal": [
+              0.521543979644775,
+              0.502642512321472,
+              -0.689450919628143
+            ],
+            "normal_length": 1.00000011920929,
+            "normal_tangent_dot": -1.49011611938477e-8,
+            "position": [
+              8.99954223632812,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.848043501377106,
+              0.394294857978821,
+              -0.354053616523743
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.145815476775169,
+            "frame_valid": false,
+            "group": 2,
+            "normal": [
+              0.521543979644775,
+              0.502642512321472,
+              -0.689450919628143
+            ],
+            "normal_length": 1.00000011920929,
+            "normal_tangent_dot": -1.49011611938477e-8,
+            "position": [
+              8.99954223632812,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.848043501377106,
+              0.394294857978821,
+              -0.354053616523743
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.145815476775169,
+            "frame_valid": false,
+            "group": 2,
+            "normal": [
+              0.521543979644775,
+              0.502642512321472,
+              -0.689450919628143
+            ],
+            "normal_length": 1.00000011920929,
+            "normal_tangent_dot": -1.49011611938477e-8,
+            "position": [
+              10,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.848043501377106,
+              0.394294857978821,
+              -0.354053616523743
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.473044961690903,
+            "frame_valid": false,
+            "group": 3,
+            "normal": [
+              0.325093865394592,
+              0.32513165473938,
+              -0.888033449649811
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.98023223876953e-8,
+            "position": [
+              13.0000009536743,
+              1,
+              1
+            ],
+            "tangent": [
+              0.0559256672859192,
+              -0.944006741046906,
+              -0.32515150308609
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.473044961690903,
+            "frame_valid": false,
+            "group": 3,
+            "normal": [
+              0.325093865394592,
+              0.32513165473938,
+              -0.888033449649811
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.98023223876953e-8,
+            "position": [
+              13.0000009536743,
+              0,
+              0
+            ],
+            "tangent": [
+              0.0559256672859192,
+              -0.944006741046906,
+              -0.32515150308609
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.473044961690903,
+            "frame_valid": false,
+            "group": 3,
+            "normal": [
+              0.325093865394592,
+              0.32513165473938,
+              -0.888033449649811
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.98023223876953e-8,
+            "position": [
+              13.9997711181641,
+              0,
+              1
+            ],
+            "tangent": [
+              0.0559256672859192,
+              -0.944006741046906,
+              -0.32515150308609
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 1.03949105739594,
+            "frame_valid": false,
+            "group": 4,
+            "normal": [
+              -0.627931892871857,
+              -0.628014802932739,
+              -0.459672570228577
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              16.9997711181641,
+              1,
+              1
+            ],
+            "tangent": [
+              0.270208239555359,
+              -0.729817032814026,
+              0.627976477146149
+            ],
+            "tangent_length": 0.99999988079071,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 1.03949105739594,
+            "frame_valid": false,
+            "group": 4,
+            "normal": [
+              -0.627931892871857,
+              -0.628014802932739,
+              -0.459672570228577
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              16.9997711181641,
+              0,
+              0
+            ],
+            "tangent": [
+              0.270208239555359,
+              -0.729817032814026,
+              0.627976477146149
+            ],
+            "tangent_length": 0.99999988079071,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 1.03949105739594,
+            "frame_valid": false,
+            "group": 4,
+            "normal": [
+              -0.627931892871857,
+              -0.628014802932739,
+              -0.459672570228577
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              17.9995422363281,
+              0,
+              1
+            ],
+            "tangent": [
+              0.270208239555359,
+              -0.729817032814026,
+              0.627976477146149
+            ],
+            "tangent_length": 0.99999988079071,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.000145817699376494,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577350795269012,
+              0.577455937862396,
+              -0.577243983745575
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -1.49011611938477e-8,
+            "position": [
+              20.9995422363281,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.816496193408966,
+              0.408242702484131,
+              -0.408254653215408
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.000145817699376494,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577350795269012,
+              0.577455937862396,
+              -0.577243983745575
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -1.49011611938477e-8,
+            "position": [
+              20.9995422363281,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.816496193408966,
+              0.408242702484131,
+              -0.408254653215408
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.000145817699376494,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577350795269012,
+              0.577455937862396,
+              -0.577243983745575
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -1.49011611938477e-8,
+            "position": [
+              22,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.816496193408966,
+              0.408242702484131,
+              -0.408254653215408
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.00102154142223299,
+            "frame_valid": false,
+            "group": 6,
+            "normal": [
+              0.578106880187988,
+              0.577275633811951,
+              -0.576667368412018
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 1.49011611938477e-8,
+            "position": [
+              25.0000019073486,
+              1,
+              1
+            ],
+            "tangent": [
+              0.815958738327026,
+              -0.407302796840668,
+              0.410263150930405
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.00102154142223299,
+            "frame_valid": false,
+            "group": 6,
+            "normal": [
+              0.578106880187988,
+              0.577275633811951,
+              -0.576667368412018
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 1.49011611938477e-8,
+            "position": [
+              25.0000019073486,
+              0,
+              0
+            ],
+            "tangent": [
+              0.815958738327026,
+              -0.407302796840668,
+              0.410263150930405
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.00102154142223299,
+            "frame_valid": false,
+            "group": 6,
+            "normal": [
+              0.578106880187988,
+              0.577275633811951,
+              -0.576667368412018
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 1.49011611938477e-8,
+            "position": [
+              25.9997711181641,
+              0,
+              1
+            ],
+            "tangent": [
+              0.815958738327026,
+              -0.407302796840668,
+              0.410263150930405
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000859584761201404,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577224612236023,
+              0.577720284461975,
+              -0.577105760574341
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 4.4703483581543e-8,
+            "position": [
+              28.9997711181641,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.816585302352905,
+              0.408132046461105,
+              -0.408186942338943
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000859584761201404,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577224612236023,
+              0.577720284461975,
+              -0.577105760574341
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 4.4703483581543e-8,
+            "position": [
+              28.9997711181641,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.816585302352905,
+              0.408132046461105,
+              -0.408186942338943
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000859584761201404,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577224612236023,
+              0.577720284461975,
+              -0.577105760574341
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 4.4703483581543e-8,
+            "position": [
+              29.9995422363281,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.816585302352905,
+              0.408132046461105,
+              -0.408186942338943
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000305799330817536,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              0.999999940395355,
+              -0.0000305798603221774,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -5.86732937790657e-8,
+            "position": [
+              32.9995422363281,
+              1,
+              1
+            ],
+            "tangent": [
+              -2.98023223876953e-8,
+              -0.0000304562272503972,
+              0.999999940395355
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000305799330817536,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              0.999999940395355,
+              -0.0000305798603221774,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -5.86732937790657e-8,
+            "position": [
+              32.9995422363281,
+              0,
+              0
+            ],
+            "tangent": [
+              -2.98023223876953e-8,
+              -0.0000304562272503972,
+              0.999999940395355
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000305799330817536,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              0.999999940395355,
+              -0.0000305798603221774,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -5.86732937790657e-8,
+            "position": [
+              34,
+              0,
+              1
+            ],
+            "tangent": [
+              -2.98023223876953e-8,
+              -0.0000304562272503972,
+              0.999999940395355
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000304563000099733,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              -0.0000304562272503972,
+              0.999999940395355,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 2.73034025943808e-12,
+            "position": [
+              37,
+              1,
+              1
+            ],
+            "tangent": [
+              -1,
+              -0.0000304562272503972,
+              -0.0000305798603221774
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000304563000099733,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              -0.0000304562272503972,
+              0.999999940395355,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 2.73034025943808e-12,
+            "position": [
+              37,
+              0,
+              0
+            ],
+            "tangent": [
+              -1,
+              -0.0000304562272503972,
+              -0.0000305798603221774
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000304563000099733,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              -0.0000304562272503972,
+              0.999999940395355,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 2.73034025943808e-12,
+            "position": [
+              37.9997711181641,
+              0,
+              1
+            ],
+            "tangent": [
+              -1,
+              -0.0000304562272503972,
+              -0.0000305798603221774
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000305181456496939,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              3.65616870112717e-10,
+              -0.0000305181456496939,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0,
+            "position": [
+              40.9997711181641,
+              1,
+              1
+            ],
+            "tangent": [
+              0.0000239175878959941,
+              -1,
+              -0.0000305181456496939
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000305181456496939,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              3.65616870112717e-10,
+              -0.0000305181456496939,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0,
+            "position": [
+              40.9997711181641,
+              0,
+              0
+            ],
+            "tangent": [
+              0.0000239175878959941,
+              -1,
+              -0.0000305181456496939
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000305181456496939,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              3.65616870112717e-10,
+              -0.0000305181456496939,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0,
+            "position": [
+              41.9995422363281,
+              0,
+              1
+            ],
+            "tangent": [
+              0.0000239175878959941,
+              -1,
+              -0.0000305181456496939
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000756663284846582,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424210518598557,
+              0.565664291381836,
+              0.707155823707581
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              44.9995422363281,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.698298454284668,
+              -0.292856514453888,
+              0.653157293796539
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000756663284846582,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424210518598557,
+              0.565664291381836,
+              0.707155823707581
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              44.9995422363281,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.698298454284668,
+              -0.292856514453888,
+              0.653157293796539
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000756663284846582,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424210518598557,
+              0.565664291381836,
+              0.707155823707581
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              46,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.698298454284668,
+              -0.292856514453888,
+              0.653157293796539
+            ],
+            "tangent_length": 1,
+            "w": 1
+          }
+        ]
+      }
+    ],
+    "tolerance": 0.001
+  },
+  "candidate": {
+    "capture_ok": true,
+    "errors": [],
+    "raw_source_formula_norm": 0,
+    "raw_source_formula_tangent": [
+      0,
+      0,
+      0
+    ],
+    "rows": [
+      {
+        "case": "ordinary",
+        "compressed": false,
+        "final_frame_valid": true,
+        "format": 34359742471,
+        "vertices": [
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              1,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              0,
+              1,
+              0
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          }
+        ]
+      },
+      {
+        "case": "near_parallel",
+        "compressed": false,
+        "final_frame_valid": true,
+        "format": 34359742471,
+        "vertices": [
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              0,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              1,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          }
+        ]
+      },
+      {
+        "case": "near_parallel_compressed",
+        "compressed": true,
+        "final_frame_valid": true,
+        "format": 34896613383,
+        "vertices": [
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000763007192290388,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              0,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000763007192290388,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000763007192290388,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              1,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          }
+        ]
+      },
+      {
+        "case": "near_directions",
+        "compressed": false,
+        "final_frame_valid": true,
+        "format": 34359742471,
+        "vertices": [
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              1,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              1,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649217690806836,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              2,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129405540064909,
+            "frame_valid": true,
+            "group": 1,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.000124514102935791,
+            "position": [
+              5,
+              1,
+              1
+            ],
+            "tangent": [
+              0.0000431596890848596,
+              -0.707139134407043,
+              -0.707074403762817
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129405540064909,
+            "frame_valid": true,
+            "group": 1,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.000124514102935791,
+            "position": [
+              5,
+              0,
+              0
+            ],
+            "tangent": [
+              0.0000431596890848596,
+              -0.707139134407043,
+              -0.707074403762817
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129405540064909,
+            "frame_valid": true,
+            "group": 1,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.000124514102935791,
+            "position": [
+              6,
+              0,
+              1
+            ],
+            "tangent": [
+              0.0000431596890848596,
+              -0.707139134407043,
+              -0.707074403762817
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000648974455543794,
+            "frame_valid": true,
+            "group": 2,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              9,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000648974455543794,
+            "frame_valid": true,
+            "group": 2,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              9,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000648974455543794,
+            "frame_valid": true,
+            "group": 2,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              10,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649461435386911,
+            "frame_valid": true,
+            "group": 3,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              13,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649461435386911,
+            "frame_valid": true,
+            "group": 3,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              13,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000649461435386911,
+            "frame_valid": true,
+            "group": 3,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              14,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129429899971001,
+            "frame_valid": true,
+            "group": 4,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.000124514102935791,
+            "position": [
+              17,
+              1,
+              1
+            ],
+            "tangent": [
+              0.0000431596890848596,
+              -0.707139134407043,
+              -0.707074403762817
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129429899971001,
+            "frame_valid": true,
+            "group": 4,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.000124514102935791,
+            "position": [
+              17,
+              0,
+              0
+            ],
+            "tangent": [
+              0.0000431596890848596,
+              -0.707139134407043,
+              -0.707074403762817
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.000129429899971001,
+            "frame_valid": true,
+            "group": 4,
+            "normal": [
+              -0.577403128147125,
+              -0.577403128147125,
+              0.577244639396667
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.000124514102935791,
+            "position": [
+              18,
+              0,
+              1
+            ],
+            "tangent": [
+              0.0000431596890848596,
+              -0.707139134407043,
+              -0.707074403762817
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.0000626948531134985,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              21,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.0000626948531134985,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              21,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.0000626948531134985,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000437498092651367,
+            "position": [
+              22,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000215795153053477,
+              0.70710676908493,
+              0.70710676908493
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.0000674062393954955,
+            "frame_valid": true,
+            "group": 6,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.00006866455078125,
+            "position": [
+              25,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.707117557525635,
+              0,
+              -0.707095980644226
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.0000674062393954955,
+            "frame_valid": true,
+            "group": 6,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.00006866455078125,
+            "position": [
+              25,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.707117557525635,
+              0,
+              -0.707095980644226
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.0000674062393954955,
+            "frame_valid": true,
+            "group": 6,
+            "normal": [
+              0.577376782894135,
+              0.577376782894135,
+              -0.577297270298004
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.00006866455078125,
+            "position": [
+              26,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.707117557525635,
+              0,
+              -0.707095980644226
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000236718260566704,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577165305614471,
+              0.577746748924255,
+              -0.577138662338257
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.0000180751085281372,
+            "position": [
+              29,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.816637754440308,
+              0.408069729804993,
+              -0.408144474029541
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000236718260566704,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577165305614471,
+              0.577746748924255,
+              -0.577138662338257
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.0000180751085281372,
+            "position": [
+              29,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.816637754440308,
+              0.408069729804993,
+              -0.408144474029541
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000236718260566704,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577165305614471,
+              0.577746748924255,
+              -0.577138662338257
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.0000180751085281372,
+            "position": [
+              30,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.816637754440308,
+              0.408069729804993,
+              -0.408144474029541
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              1,
+              0,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.000030518276616931,
+            "position": [
+              33,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              1,
+              0,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.000030518276616931,
+            "position": [
+              33,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              1,
+              0,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -0.000030518276616931,
+            "position": [
+              34,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              0,
+              1,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.32837749081227e-10,
+            "position": [
+              37,
+              1,
+              1
+            ],
+            "tangent": [
+              -1,
+              0,
+              -0.0000152590218931437
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              0,
+              1,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.32837749081227e-10,
+            "position": [
+              37,
+              0,
+              0
+            ],
+            "tangent": [
+              -1,
+              0,
+              -0.0000152590218931437
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000152590218931437,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              0,
+              1,
+              -0.0000152590218931437
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 2.32837749081227e-10,
+            "position": [
+              38,
+              0,
+              1
+            ],
+            "tangent": [
+              -1,
+              0,
+              -0.0000152590218931437
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              41,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              41,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000215798445424298,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              -0.0000152592547237873,
+              -0.0000152592547237873,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0.0000305187422782183,
+            "position": [
+              42,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000152592547237873,
+              -1,
+              0.0000152592547237873
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000269177508016583,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424242347478867,
+              0.565682411193848,
+              0.707122325897217
+            ],
+            "normal_length": 1.00000011920929,
+            "normal_tangent_dot": -0.0000800788402557373,
+            "position": [
+              45,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.698302924633026,
+              -0.29288512468338,
+              0.653139531612396
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000269177508016583,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424242347478867,
+              0.565682411193848,
+              0.707122325897217
+            ],
+            "normal_length": 1.00000011920929,
+            "normal_tangent_dot": -0.0000800788402557373,
+            "position": [
+              45,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.698302924633026,
+              -0.29288512468338,
+              0.653139531612396
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000269177508016583,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424242347478867,
+              0.565682411193848,
+              0.707122325897217
+            ],
+            "normal_length": 1.00000011920929,
+            "normal_tangent_dot": -0.0000800788402557373,
+            "position": [
+              46,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.698302924633026,
+              -0.29288512468338,
+              0.653139531612396
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          }
+        ]
+      },
+      {
+        "case": "near_directions_compressed",
+        "compressed": true,
+        "final_frame_valid": true,
+        "format": 34896613383,
+        "vertices": [
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000763007192290388,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              1,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000763007192290388,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              1,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350258827209,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000763007192290388,
+            "frame_valid": true,
+            "group": 0,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              1.99977111816406,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000746423902455717,
+            "frame_valid": true,
+            "group": 1,
+            "normal": [
+              -0.577316462993622,
+              -0.577411115169525,
+              0.577323317527771
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -5.96046447753906e-8,
+            "position": [
+              4.99977111816406,
+              1,
+              1
+            ],
+            "tangent": [
+              0.000105857849121094,
+              -0.707105934619904,
+              -0.707107722759247
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000746423902455717,
+            "frame_valid": true,
+            "group": 1,
+            "normal": [
+              -0.577316462993622,
+              -0.577411115169525,
+              0.577323317527771
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -5.96046447753906e-8,
+            "position": [
+              4.99977111816406,
+              0,
+              0
+            ],
+            "tangent": [
+              0.000105857849121094,
+              -0.707105934619904,
+              -0.707107722759247
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350258827209,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000746423902455717,
+            "frame_valid": true,
+            "group": 1,
+            "normal": [
+              -0.577316462993622,
+              -0.577411115169525,
+              0.577323317527771
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -5.96046447753906e-8,
+            "position": [
+              5.99954223632812,
+              0,
+              1
+            ],
+            "tangent": [
+              0.000105857849121094,
+              -0.707105934619904,
+              -0.707107722759247
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000762581257731654,
+            "frame_valid": true,
+            "group": 2,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              8.99954223632812,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000762581257731654,
+            "frame_valid": true,
+            "group": 2,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              8.99954223632812,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350318431854,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000762581257731654,
+            "frame_valid": true,
+            "group": 2,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              10,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000763433345127851,
+            "frame_valid": true,
+            "group": 3,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              13.0000009536743,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000763433345127851,
+            "frame_valid": true,
+            "group": 3,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              13.0000009536743,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577350258827209,
+              0.577350199222565,
+              -0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000763433345127851,
+            "frame_valid": true,
+            "group": 3,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              13.9997711181641,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000746909936424345,
+            "frame_valid": true,
+            "group": 4,
+            "normal": [
+              -0.577316462993622,
+              -0.577411115169525,
+              0.577323317527771
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -5.96046447753906e-8,
+            "position": [
+              16.9997711181641,
+              1,
+              1
+            ],
+            "tangent": [
+              0.000105857849121094,
+              -0.707105934619904,
+              -0.707107722759247
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000746909936424345,
+            "frame_valid": true,
+            "group": 4,
+            "normal": [
+              -0.577316462993622,
+              -0.577411115169525,
+              0.577323317527771
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -5.96046447753906e-8,
+            "position": [
+              16.9997711181641,
+              0,
+              0
+            ],
+            "tangent": [
+              0.000105857849121094,
+              -0.707105934619904,
+              -0.707107722759247
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              -0.577350258827209,
+              -0.577350199222565,
+              0.577350258827209
+            ],
+            "authored_normal_deviation": 0.0000746909936424345,
+            "frame_valid": true,
+            "group": 4,
+            "normal": [
+              -0.577316462993622,
+              -0.577411115169525,
+              0.577323317527771
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -5.96046447753906e-8,
+            "position": [
+              17.9995422363281,
+              0,
+              1
+            ],
+            "tangent": [
+              0.000105857849121094,
+              -0.707105934619904,
+              -0.707107722759247
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.0000722026088624261,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              20.9995422363281,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.0000722026088624261,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              20.9995422363281,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577348351478577,
+              0.57735413312912,
+              -0.577348351478577
+            ],
+            "authored_normal_deviation": 0.0000722026088624261,
+            "frame_valid": true,
+            "group": 5,
+            "normal": [
+              0.577349007129669,
+              0.577404797077179,
+              -0.577296912670135
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 8.94069671630859e-8,
+            "position": [
+              22,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.0000239908695220947,
+              0.707052767276764,
+              0.707160770893097
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.0000727770748198964,
+            "frame_valid": true,
+            "group": 6,
+            "normal": [
+              0.577401578426361,
+              0.57729309797287,
+              -0.577356100082397
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              25.0000019073486,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.70708155632019,
+              0.00000518560409545898,
+              -0.707132041454315
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.0000727770748198964,
+            "frame_valid": true,
+            "group": 6,
+            "normal": [
+              0.577401578426361,
+              0.57729309797287,
+              -0.577356100082397
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              25.0000019073486,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.70708155632019,
+              0.00000518560409545898,
+              -0.707132041454315
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.577352166175842,
+              0.577346384525299,
+              -0.577352166175842
+            ],
+            "authored_normal_deviation": 0.0000727770748198964,
+            "frame_valid": true,
+            "group": 6,
+            "normal": [
+              0.577401578426361,
+              0.57729309797287,
+              -0.577356100082397
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              25.9997711181641,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.70708155632019,
+              0.00000518560409545898,
+              -0.707132041454315
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000859584761201404,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577224612236023,
+              0.577720284461975,
+              -0.577105760574341
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 4.4703483581543e-8,
+            "position": [
+              28.9997711181641,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.816585302352905,
+              0.408132046461105,
+              -0.408186942338943
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000859584761201404,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577224612236023,
+              0.577720284461975,
+              -0.577105760574341
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 4.4703483581543e-8,
+            "position": [
+              28.9997711181641,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.816585302352905,
+              0.408132046461105,
+              -0.408186942338943
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.57715779542923,
+              0.577735006809235,
+              -0.57715779542923
+            ],
+            "authored_normal_deviation": 0.0000859584761201404,
+            "frame_valid": true,
+            "group": 7,
+            "normal": [
+              0.577224612236023,
+              0.577720284461975,
+              -0.577105760574341
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 4.4703483581543e-8,
+            "position": [
+              29.9995422363281,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.816585302352905,
+              0.408132046461105,
+              -0.408186942338943
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000305799330817536,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              0.999999940395355,
+              -0.0000305798603221774,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -5.86732937790657e-8,
+            "position": [
+              32.9995422363281,
+              1,
+              1
+            ],
+            "tangent": [
+              -2.98023223876953e-8,
+              -0.0000304562272503972,
+              0.999999940395355
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000305799330817536,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              0.999999940395355,
+              -0.0000305798603221774,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -5.86732937790657e-8,
+            "position": [
+              32.9995422363281,
+              0,
+              0
+            ],
+            "tangent": [
+              -2.98023223876953e-8,
+              -0.0000304562272503972,
+              0.999999940395355
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              1,
+              0,
+              0
+            ],
+            "authored_normal_deviation": 0.0000305799330817536,
+            "frame_valid": true,
+            "group": 8,
+            "normal": [
+              0.999999940395355,
+              -0.0000305798603221774,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": -5.86732937790657e-8,
+            "position": [
+              34,
+              0,
+              1
+            ],
+            "tangent": [
+              -2.98023223876953e-8,
+              -0.0000304562272503972,
+              0.999999940395355
+            ],
+            "tangent_length": 0.999999940395355,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000304563000099733,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              -0.0000304562272503972,
+              0.999999940395355,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 2.73034025943808e-12,
+            "position": [
+              37,
+              1,
+              1
+            ],
+            "tangent": [
+              -1,
+              -0.0000304562272503972,
+              -0.0000305798603221774
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000304563000099733,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              -0.0000304562272503972,
+              0.999999940395355,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 2.73034025943808e-12,
+            "position": [
+              37,
+              0,
+              0
+            ],
+            "tangent": [
+              -1,
+              -0.0000304562272503972,
+              -0.0000305798603221774
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              1,
+              0
+            ],
+            "authored_normal_deviation": 0.0000304563000099733,
+            "frame_valid": true,
+            "group": 9,
+            "normal": [
+              -0.0000304562272503972,
+              0.999999940395355,
+              -2.98023223876953e-8
+            ],
+            "normal_length": 0.999999940395355,
+            "normal_tangent_dot": 2.73034025943808e-12,
+            "position": [
+              37.9997711181641,
+              0,
+              1
+            ],
+            "tangent": [
+              -1,
+              -0.0000304562272503972,
+              -0.0000305798603221774
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000305181456496939,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              3.65616870112717e-10,
+              -0.0000305181456496939,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0,
+            "position": [
+              40.9997711181641,
+              1,
+              1
+            ],
+            "tangent": [
+              0.0000239175878959941,
+              -1,
+              -0.0000305181456496939
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000305181456496939,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              3.65616870112717e-10,
+              -0.0000305181456496939,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0,
+            "position": [
+              40.9997711181641,
+              0,
+              0
+            ],
+            "tangent": [
+              0.0000239175878959941,
+              -1,
+              -0.0000305181456496939
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0,
+              0,
+              1
+            ],
+            "authored_normal_deviation": 0.0000305181456496939,
+            "frame_valid": true,
+            "group": 10,
+            "normal": [
+              3.65616870112717e-10,
+              -0.0000305181456496939,
+              1
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": 0,
+            "position": [
+              41.9995422363281,
+              0,
+              1
+            ],
+            "tangent": [
+              0.0000239175878959941,
+              -1,
+              -0.0000305181456496939
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000756663284846582,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424210518598557,
+              0.565664291381836,
+              0.707155823707581
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              44.9995422363281,
+              1,
+              1
+            ],
+            "tangent": [
+              -0.698298454284668,
+              -0.292856514453888,
+              0.653157293796539
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000756663284846582,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424210518598557,
+              0.565664291381836,
+              0.707155823707581
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              44.9995422363281,
+              0,
+              0
+            ],
+            "tangent": [
+              -0.698298454284668,
+              -0.292856514453888,
+              0.653157293796539
+            ],
+            "tangent_length": 1,
+            "w": 1
+          },
+          {
+            "authored": [
+              0.42426410317421,
+              0.565685451030731,
+              0.70710676908493
+            ],
+            "authored_normal_deviation": 0.0000756663284846582,
+            "frame_valid": true,
+            "group": 11,
+            "normal": [
+              0.424210518598557,
+              0.565664291381836,
+              0.707155823707581
+            ],
+            "normal_length": 1,
+            "normal_tangent_dot": -2.98023223876953e-8,
+            "position": [
+              46,
+              0,
+              1
+            ],
+            "tangent": [
+              -0.698298454284668,
+              -0.292856514453888,
+              0.653157293796539
+            ],
+            "tangent_length": 1,
+            "w": 1
+          }
+        ]
+      }
+    ],
+    "tolerance": 0.001
+  }
+}
