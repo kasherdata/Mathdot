@@ -729,3 +729,7 @@ Research-only, lane independently tested its source; copied exact blobs, no nati
 ## 2026-12-29 00:55 UTC — actual native spectral microtextures
 
 - [Native spectral microtexture validation](research/guarded-spectral-microtexture/native_fixture/native-validation.md): actual Radeon Forward+/Mobile each65 checks,327,680 pixels,15 admitted rows/5 dense refused raw exact, mean admitted error .000290685 vs native trilinear .0269374 and 8× anisotropic .0174781 (98.9%/98.3% lower against independent authored uniform box reference); derivative and FP32/half checks pass. Tiny viewport timings .010/.008/.009–.010ms, no general speed claim. Explicit authored affine quality specialist only, HOLD actual shaded/material workload and no engine edits.
+
+## 2026-12-29 00:58 UTC — corrected native particle partial acceptance
+
+- [Actual authored-zero particle correction](research/native-visual-particle-drag/fixture-authored-zero/native-validation.md): genuine native activation restored, exact separate authored-zero vs identical submitted-sentinel uniforms and simultaneous motion cache check10/10, 3D Mobile/F+/GL 774/774 checks pass. 2D both backends each512/534 pass; 22 exact raw fallback comparisons fail despite all numeric reference tolerances passing. HOLD source; do not weaken exact parity gate, investigate static refusal or shader-compiler differences. No engine merge.
