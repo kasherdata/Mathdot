@@ -1,0 +1,1030 @@
+{
+  "design": {
+    "acute": {
+      "n": 2000,
+      "adm": 2000,
+      "refused": 0,
+      "oracleInfeasible": 0,
+      "maxError": 1.4662680613807403e-15,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0.0034314440145727554,
+          "coldErr": 0.0157434430426497,
+          "warmViol": 0.000349185679001145,
+          "coldViol": 8.275557343595065e-18,
+          "warmPass": 1761,
+          "coldPass": 1635
+        },
+        {
+          "k": 2,
+          "warmErr": 0.0011525977414913327,
+          "coldErr": 0.004279529596195903,
+          "warmViol": 0.00017068456234269936,
+          "coldViol": 8.437871693719312e-18,
+          "warmPass": 1794,
+          "coldPass": 1756
+        },
+        {
+          "k": 4,
+          "warmErr": 0.0003652561589316728,
+          "coldErr": 0.0010183685765546542,
+          "warmViol": 0.00005294856230329663,
+          "coldViol": 8.195278379828232e-18,
+          "warmPass": 1835,
+          "coldPass": 1807
+        },
+        {
+          "k": 8,
+          "warmErr": 0.00012803972698991769,
+          "coldErr": 0.00021495288327297803,
+          "warmViol": 0.00001829867271858326,
+          "coldViol": 8.119662051890816e-18,
+          "warmPass": 1927,
+          "coldPass": 1889
+        },
+        {
+          "k": 16,
+          "warmErr": 0.00004494355592883499,
+          "coldErr": 0.000054038946396642125,
+          "warmViol": 0.000005597257076897439,
+          "coldViol": 8.506697253819575e-18,
+          "warmPass": 1973,
+          "coldPass": 1948
+        },
+        {
+          "k": 32,
+          "warmErr": 0.000012761250263226077,
+          "coldErr": 0.000014264247310402838,
+          "warmViol": 7.719884363794781e-7,
+          "coldViol": 8.445552913992165e-18,
+          "warmPass": 1990,
+          "coldPass": 1989
+        }
+      ]
+    },
+    "obtuse": {
+      "n": 2000,
+      "adm": 2000,
+      "refused": 0,
+      "oracleInfeasible": 0,
+      "maxError": 1.083406640330227e-14,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0.07902172142464726,
+          "coldErr": 0.14018957136371732,
+          "warmViol": 0.024016353641556767,
+          "coldViol": 0.06023849594792396,
+          "warmPass": 1112,
+          "coldPass": 1134
+        },
+        {
+          "k": 2,
+          "warmErr": 0.055791631425661486,
+          "coldErr": 0.10567605306697106,
+          "warmViol": 0.01417734018432547,
+          "coldViol": 0.03673121221051994,
+          "warmPass": 1122,
+          "coldPass": 1134
+        },
+        {
+          "k": 4,
+          "warmErr": 0.03649288060147822,
+          "coldErr": 0.07807191903328407,
+          "warmViol": 0.007888204259759285,
+          "coldViol": 0.021899048356986247,
+          "warmPass": 1182,
+          "coldPass": 1135
+        },
+        {
+          "k": 8,
+          "warmErr": 0.021559199854032762,
+          "coldErr": 0.05530637379443724,
+          "warmViol": 0.004024477882122437,
+          "coldViol": 0.012969498150625033,
+          "warmPass": 1378,
+          "coldPass": 1293
+        },
+        {
+          "k": 16,
+          "warmErr": 0.011511322324800555,
+          "coldErr": 0.035399021451933195,
+          "warmViol": 0.0018292016696316578,
+          "coldViol": 0.007171171928391008,
+          "warmPass": 1550,
+          "coldPass": 1493
+        },
+        {
+          "k": 32,
+          "warmErr": 0.005309738847177061,
+          "coldErr": 0.01869110093298099,
+          "warmViol": 0.0007070406569844194,
+          "coldViol": 0.0033479257130098346,
+          "warmPass": 1661,
+          "coldPass": 1621
+        }
+      ]
+    },
+    "orthogonal": {
+      "n": 2000,
+      "adm": 2000,
+      "refused": 0,
+      "oracleInfeasible": 0,
+      "maxError": 2.6871860226096855e-16,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0.0008345407235049844,
+          "coldErr": 0.005427955126845173,
+          "warmViol": 0.00037656881755398445,
+          "coldViol": 0.002140139297687777,
+          "warmPass": 1440,
+          "coldPass": 1423
+        },
+        {
+          "k": 2,
+          "warmErr": 0.000007760206952431388,
+          "coldErr": 0.00004893097541167943,
+          "warmViol": 0.0000037556442017288225,
+          "coldViol": 0.000021208054185691647,
+          "warmPass": 1772,
+          "coldPass": 1594
+        },
+        {
+          "k": 4,
+          "warmErr": 1.1425723733846927e-9,
+          "coldErr": 6.960491582168108e-9,
+          "warmViol": 6.118608267288729e-10,
+          "coldViol": 3.538698751049303e-9,
+          "warmPass": 2000,
+          "coldPass": 2000
+        },
+        {
+          "k": 8,
+          "warmErr": 5.0767188374881754e-17,
+          "coldErr": 2.4604323548723664e-16,
+          "warmViol": 3.3897522963260794e-17,
+          "coldViol": 1.661568869363359e-16,
+          "warmPass": 2000,
+          "coldPass": 2000
+        },
+        {
+          "k": 16,
+          "warmErr": 1.3525009721572768e-17,
+          "coldErr": 1.3513712935297563e-17,
+          "warmViol": 9.114799476158086e-18,
+          "coldViol": 9.123726925949914e-18,
+          "warmPass": 2000,
+          "coldPass": 2000
+        },
+        {
+          "k": 32,
+          "warmErr": 1.3525009721572768e-17,
+          "coldErr": 1.3513712935297563e-17,
+          "warmViol": 9.114799476158086e-18,
+          "coldViol": 9.123726925949914e-18,
+          "warmPass": 2000,
+          "coldPass": 2000
+        }
+      ]
+    },
+    "near_parallel": {
+      "n": 2000,
+      "adm": 0,
+      "refused": 2000,
+      "oracleInfeasible": 0,
+      "maxError": 0,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 2,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 4,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 8,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 16,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 32,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        }
+      ]
+    },
+    "near_opposite": {
+      "n": 2000,
+      "adm": 0,
+      "refused": 2000,
+      "oracleInfeasible": 0,
+      "maxError": 0,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 2,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 4,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 8,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 16,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 32,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        }
+      ]
+    },
+    "duplicate": {
+      "n": 2000,
+      "adm": 0,
+      "refused": 2000,
+      "oracleInfeasible": 0,
+      "maxError": 0,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 2,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 4,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 8,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 16,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 32,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        }
+      ]
+    },
+    "infeasible": {
+      "n": 2000,
+      "adm": 0,
+      "refused": 2000,
+      "oracleInfeasible": 2000,
+      "maxError": 0,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 2,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 4,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 8,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 16,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 32,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        }
+      ]
+    },
+    "mixed": {
+      "n": 2000,
+      "adm": 2000,
+      "refused": 0,
+      "oracleInfeasible": 0,
+      "maxError": 1.4575274491800846e-14,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0.04481102052928335,
+          "coldErr": 0.0762527419336532,
+          "warmViol": 0.010685465547043832,
+          "coldViol": 0.027671870364821206,
+          "warmPass": 1549,
+          "coldPass": 1495
+        },
+        {
+          "k": 2,
+          "warmErr": 0.0343000095955214,
+          "coldErr": 0.05732935889777948,
+          "warmViol": 0.006161676536131537,
+          "coldViol": 0.017129392480665938,
+          "warmPass": 1559,
+          "coldPass": 1556
+        },
+        {
+          "k": 4,
+          "warmErr": 0.026298079695770814,
+          "coldErr": 0.04363596348405926,
+          "warmViol": 0.0034967905265841925,
+          "coldViol": 0.009723384446441928,
+          "warmPass": 1616,
+          "coldPass": 1587
+        },
+        {
+          "k": 8,
+          "warmErr": 0.020170983707747156,
+          "coldErr": 0.033344218962076046,
+          "warmViol": 0.0020329963245015173,
+          "coldViol": 0.005336960620828351,
+          "warmPass": 1716,
+          "coldPass": 1684
+        },
+        {
+          "k": 16,
+          "warmErr": 0.01486843356709885,
+          "coldErr": 0.025899690114043365,
+          "warmViol": 0.0012308100993468703,
+          "coldViol": 0.0030534587429056144,
+          "warmPass": 1787,
+          "coldPass": 1747
+        },
+        {
+          "k": 32,
+          "warmErr": 0.009886931569380957,
+          "coldErr": 0.020122884855830334,
+          "warmViol": 0.000714410638494378,
+          "coldViol": 0.0017877329306598732,
+          "warmPass": 1861,
+          "coldPass": 1823
+        }
+      ]
+    }
+  },
+  "heldout": {
+    "acute": {
+      "n": 2000,
+      "adm": 2000,
+      "refused": 0,
+      "oracleInfeasible": 0,
+      "maxError": 4.1768243453380896e-16,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0.0029779092527068714,
+          "coldErr": 0.012224229353166794,
+          "warmViol": 0.0004038162630377603,
+          "coldViol": 5.6974780413503675e-18,
+          "warmPass": 1823,
+          "coldPass": 1687
+        },
+        {
+          "k": 2,
+          "warmErr": 0.0011613212470231097,
+          "coldErr": 0.003648623698726672,
+          "warmViol": 0.0001962792939439451,
+          "coldViol": 5.845288529929802e-18,
+          "warmPass": 1854,
+          "coldPass": 1810
+        },
+        {
+          "k": 4,
+          "warmErr": 0.0004795172899527245,
+          "coldErr": 0.0008672483995434277,
+          "warmViol": 0.00010323011985116182,
+          "coldViol": 5.717107489634837e-18,
+          "warmPass": 1892,
+          "coldPass": 1864
+        },
+        {
+          "k": 8,
+          "warmErr": 0.00016907329512293425,
+          "coldErr": 0.00030654432981966,
+          "warmViol": 0.00002863121130952119,
+          "coldViol": 6.20579117258558e-18,
+          "warmPass": 1955,
+          "coldPass": 1927
+        },
+        {
+          "k": 16,
+          "warmErr": 0.000056689411271626136,
+          "coldErr": 0.00010259590268130907,
+          "warmViol": 0.000010252616695426936,
+          "coldViol": 5.747218560626608e-18,
+          "warmPass": 1983,
+          "coldPass": 1981
+        },
+        {
+          "k": 32,
+          "warmErr": 0.000019403197064467843,
+          "coldErr": 0.000022719267339175683,
+          "warmViol": 2.4368261830533064e-7,
+          "coldViol": 6.047450273676331e-18,
+          "warmPass": 1992,
+          "coldPass": 1991
+        }
+      ]
+    },
+    "obtuse": {
+      "n": 2000,
+      "adm": 2000,
+      "refused": 0,
+      "oracleInfeasible": 0,
+      "maxError": 1.725603472927937e-14,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0.07802999906442665,
+          "coldErr": 0.14906884028584375,
+          "warmViol": 0.024571581356307028,
+          "coldViol": 0.06853035529410821,
+          "warmPass": 1103,
+          "coldPass": 1116
+        },
+        {
+          "k": 2,
+          "warmErr": 0.05390017584776168,
+          "coldErr": 0.1079209859569038,
+          "warmViol": 0.013622474031103296,
+          "coldViol": 0.04018535524815996,
+          "warmPass": 1111,
+          "coldPass": 1116
+        },
+        {
+          "k": 4,
+          "warmErr": 0.03566064435393042,
+          "coldErr": 0.07565607626874148,
+          "warmViol": 0.007209733982563239,
+          "coldViol": 0.02175643617545928,
+          "warmPass": 1162,
+          "coldPass": 1119
+        },
+        {
+          "k": 8,
+          "warmErr": 0.022124272821033984,
+          "coldErr": 0.05226296616341315,
+          "warmViol": 0.003688672146722875,
+          "coldViol": 0.011802112718791096,
+          "warmPass": 1381,
+          "coldPass": 1294
+        },
+        {
+          "k": 16,
+          "warmErr": 0.01236032331298756,
+          "coldErr": 0.03419391932843539,
+          "warmViol": 0.0017531112897174281,
+          "coldViol": 0.006225834195455382,
+          "warmPass": 1595,
+          "coldPass": 1486
+        },
+        {
+          "k": 32,
+          "warmErr": 0.005967760956316647,
+          "coldErr": 0.020456115696219357,
+          "warmViol": 0.0007276102048709097,
+          "coldViol": 0.0030007054714188144,
+          "warmPass": 1717,
+          "coldPass": 1684
+        }
+      ]
+    },
+    "orthogonal": {
+      "n": 2000,
+      "adm": 2000,
+      "refused": 0,
+      "oracleInfeasible": 0,
+      "maxError": 2.1658945967488802e-16,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0.0006224332150042624,
+          "coldErr": 0.004310715299658693,
+          "warmViol": 0.00035943560890852464,
+          "coldViol": 0.002441166643545646,
+          "warmPass": 1457,
+          "coldPass": 1436
+        },
+        {
+          "k": 2,
+          "warmErr": 0.0000046099409423659786,
+          "coldErr": 0.00003216958304481479,
+          "warmViol": 0.000002971223082530763,
+          "coldViol": 0.000021304889741012083,
+          "warmPass": 1866,
+          "coldPass": 1663
+        },
+        {
+          "k": 4,
+          "warmErr": 5.93115018363769e-10,
+          "coldErr": 4.363272121627878e-9,
+          "warmViol": 4.4941173506860737e-10,
+          "coldViol": 3.432703861440448e-9,
+          "warmPass": 2000,
+          "coldPass": 2000
+        },
+        {
+          "k": 8,
+          "warmErr": 3.762551340587009e-17,
+          "coldErr": 2.0004574208316698e-16,
+          "warmViol": 3.087721424455097e-17,
+          "coldViol": 1.8333577818600114e-16,
+          "warmPass": 2000,
+          "coldPass": 2000
+        },
+        {
+          "k": 16,
+          "warmErr": 1.4499157706910326e-17,
+          "coldErr": 1.4499157706910326e-17,
+          "warmViol": 9.809308094338432e-18,
+          "coldViol": 9.809308094338432e-18,
+          "warmPass": 2000,
+          "coldPass": 2000
+        },
+        {
+          "k": 32,
+          "warmErr": 1.4499157706910326e-17,
+          "coldErr": 1.4499157706910326e-17,
+          "warmViol": 9.809308094338432e-18,
+          "coldViol": 9.809308094338432e-18,
+          "warmPass": 2000,
+          "coldPass": 2000
+        }
+      ]
+    },
+    "near_parallel": {
+      "n": 2000,
+      "adm": 0,
+      "refused": 2000,
+      "oracleInfeasible": 0,
+      "maxError": 0,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 2,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 4,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 8,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 16,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 32,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        }
+      ]
+    },
+    "near_opposite": {
+      "n": 2000,
+      "adm": 0,
+      "refused": 2000,
+      "oracleInfeasible": 0,
+      "maxError": 0,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 2,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 4,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 8,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 16,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 32,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        }
+      ]
+    },
+    "duplicate": {
+      "n": 2000,
+      "adm": 0,
+      "refused": 2000,
+      "oracleInfeasible": 0,
+      "maxError": 0,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 2,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 4,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 8,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 16,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 32,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        }
+      ]
+    },
+    "infeasible": {
+      "n": 2000,
+      "adm": 0,
+      "refused": 2000,
+      "oracleInfeasible": 2000,
+      "maxError": 0,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 2,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 4,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 8,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 16,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        },
+        {
+          "k": 32,
+          "warmErr": 0,
+          "coldErr": 0,
+          "warmViol": 0,
+          "coldViol": 0,
+          "warmPass": 0,
+          "coldPass": 0
+        }
+      ]
+    },
+    "mixed": {
+      "n": 2000,
+      "adm": 2000,
+      "refused": 0,
+      "oracleInfeasible": 0,
+      "maxError": 1.608024808133403e-14,
+      "maxFejerExcess": 0,
+      "baseline": [
+        {
+          "k": 1,
+          "warmErr": 0.04046922265288412,
+          "coldErr": 0.07014758092727777,
+          "warmViol": 0.009457509420656311,
+          "coldViol": 0.024741605909920285,
+          "warmPass": 1518,
+          "coldPass": 1460
+        },
+        {
+          "k": 2,
+          "warmErr": 0.03108021871128251,
+          "coldErr": 0.04986467998282175,
+          "warmViol": 0.005774551666041816,
+          "coldViol": 0.01414940708230279,
+          "warmPass": 1569,
+          "coldPass": 1525
+        },
+        {
+          "k": 4,
+          "warmErr": 0.02332069421056909,
+          "coldErr": 0.03843444827808576,
+          "warmViol": 0.003569643826970293,
+          "coldViol": 0.00814008463124667,
+          "warmPass": 1666,
+          "coldPass": 1623
+        },
+        {
+          "k": 8,
+          "warmErr": 0.016368842157339112,
+          "coldErr": 0.030593453134551307,
+          "warmViol": 0.002144979752591171,
+          "coldViol": 0.005115939745943169,
+          "warmPass": 1754,
+          "coldPass": 1737
+        },
+        {
+          "k": 16,
+          "warmErr": 0.010463116921300648,
+          "coldErr": 0.023881892963231482,
+          "warmViol": 0.0011988837409581971,
+          "coldViol": 0.0034148612806541093,
+          "warmPass": 1833,
+          "coldPass": 1813
+        },
+        {
+          "k": 32,
+          "warmErr": 0.005770224363473364,
+          "coldErr": 0.016965326849104456,
+          "warmViol": 0.0005939974310627865,
+          "coldViol": 0.0021177002723425727,
+          "warmPass": 1882,
+          "coldPass": 1875
+        }
+      ]
+    }
+  }
+}
