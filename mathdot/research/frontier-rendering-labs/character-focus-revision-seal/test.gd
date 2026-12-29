@@ -3,7 +3,7 @@ extends SceneTree
 # Revision-sealed GPU owner fixture: accepted geometry/compositor, new ownership contract.
 const Seal=preload("res://sealed_compositor.gd")
 const Tracked=preload("res://tracked_card.gd")
-var owner:RefCounted
+var owner:Seal
 var seal_rows:Array[Dictionary]=[]
 var full_check_us:Array[float]=[]
 var placement_check_us:Array[float]=[]
@@ -327,7 +327,7 @@ func setup()->void:
 	for node in manifest:
 		owner.watch_visibility(node)
 	for card in hairs:
-		card.placement_changed.connect(owner.begin_placement.bind("tracked card local transform"))
+		(card as Tracked).placement_changed.connect(owner.begin_placement.bind("tracked card local transform"))
 	for id in resource_snapshots:
 		owner.watch_resource(resource_snapshots[id].object)
 
@@ -697,7 +697,7 @@ func run()->void:
 			await next_frames(2)
 			var altered_native:Image=tex.get_image()
 			var altered_meta:=image_meta(altered_native)
-			check(not owner.fast_apply(true),"actual texture signal invalidates owner")
+			check(owner.structure_dirty() and not owner.fast_apply(true),"actual texture signal invalidates owner")
 			var rejected_image:=not admissible(true,true,true)
 			var reason_image:=guard_reason
 			check(is_instance_valid(altered_native) and altered_native.get_data()==altered and altered_meta.get("sha256","")!=rec.meta.sha256 and rejected_image and reason_image=="image mutation","canonical guard detects actual single-alpha-byte update")
@@ -708,9 +708,11 @@ func run()->void:
 			check(restored_meta==rec.meta and restored,"canonical texture restoration recognized")
 			texture_mutation_control={"before":rec.meta,"mutated":altered_meta,"restored":restored_meta,"refused":rejected_image,"reason":reason_image,"accepted_restoration":restored}
 			crop.render_target_update_mode=SubViewport.UPDATE_DISABLED
+			owner.begin_structure("owned native alpha control mode change")
 			hair_material.transparency=BaseMaterial3D.TRANSPARENCY_DISABLED
 			check(not admissible(true,true,true) and guard_reason=="material mutation","cutout mode mutation refused")
 			var solid:=await shot(full,SIZE*4)
+			owner.begin_structure("restore native alpha control mode")
 			hair_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 			check(admissible(true,true,true),"cutout restore recognized")
 			var holes:=0
@@ -898,6 +900,7 @@ func run()->void:
 	check(rejected and reason=="unclassified material, including ShaderMaterial" and exact_fallback and accepted_baseline.get_data()!=screen_base.get_data(),"actual screen read refused with exact fallback and visible effect")
 	guard_rows.append({"probe":"screen_read","reason":reason,"refused":rejected,"byte_identity":exact_fallback})
 	screen_probe.visible=false
+	owner.begin_structure("owned unsupported material negative controls")
 	for mode in [BaseMaterial3D.TRANSPARENCY_ALPHA_HASH,BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS]:
 		hair_material.transparency=mode
 		rejected=not admissible(true,true,true)
@@ -926,6 +929,7 @@ func run()->void:
 	seal_rows.append(owner.summary())
 	var unknown_owner:=Seal.new()
 	check(not unknown_owner.create_views(root,false),"unowned world cannot opt in")
+	owner.begin_placement("owned unsupported projection negative control")
 	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
 	check(not admissible(true,true,true),"unsupported projection refusal")
 	camera.projection=Camera3D.PROJECTION_PERSPECTIVE
