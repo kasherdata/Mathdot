@@ -1,0 +1,62 @@
+{
+  "lumpable": {
+    "n": 960,
+    "accepted": 960,
+    "falseAccept": 0,
+    "violations": 0,
+    "maxError": 3.4880874819553072e-15,
+    "maxBound": 2.470104711796419e-15,
+    "maxAcceptedError": 3.4880874819553072e-15,
+    "minRatio": 1,
+    "maxRatio": 0,
+    "naiveAccept": 960
+  },
+  "weak-perturbation": {
+    "n": 960,
+    "accepted": 960,
+    "falseAccept": 0,
+    "violations": 0,
+    "maxError": 0.0001237631834817896,
+    "maxBound": 0.0008137958386615297,
+    "maxAcceptedError": 0.0001237631834817896,
+    "minRatio": 0.004560819693894807,
+    "maxRatio": 0.8689844101616769,
+    "naiveAccept": 960
+  },
+  "moderate-perturbation": {
+    "n": 960,
+    "accepted": 0,
+    "falseAccept": 0,
+    "violations": 0,
+    "maxError": 0.008242979725816143,
+    "maxBound": 0.06271965900976327,
+    "maxAcceptedError": 0,
+    "minRatio": 0.0038676913545679387,
+    "maxRatio": 0.8031264948781155,
+    "naiveAccept": 127
+  },
+  "strong-irregular": {
+    "n": 960,
+    "accepted": 0,
+    "falseAccept": 0,
+    "violations": 0,
+    "maxError": 0.07078962848854467,
+    "maxBound": 0.5200874789471944,
+    "maxAcceptedError": 0,
+    "minRatio": 0.002303356479756007,
+    "maxRatio": 0.8795132690957159,
+    "naiveAccept": 12
+  },
+  "fine-input": {
+    "n": 960,
+    "accepted": 0,
+    "falseAccept": 0,
+    "violations": 0,
+    "maxError": 0.1288411931731307,
+    "maxBound": 0.2383479634905894,
+    "maxAcceptedError": 0,
+    "minRatio": 0.0008665221949238284,
+    "maxRatio": 0.8828447373552882,
+    "naiveAccept": 65
+  }
+}

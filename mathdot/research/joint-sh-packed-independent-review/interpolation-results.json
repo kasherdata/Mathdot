@@ -1,0 +1,293 @@
+{
+  "fixed_classes": {
+    "8": {
+      "same_weights": {
+        "rms": 5.464675361938879e-06,
+        "max": 3.164104732289452e-05,
+        "accepted": 2048,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 3.164104732289452e-05
+      },
+      "ideal_mismatch": {
+        "rms": 0.0004301988174161733,
+        "max": 0.0023386774916069886,
+        "accepted": 2048,
+        "violations": 948,
+        "false_accept": 116,
+        "max_accepted": 0.0023386774916069886
+      },
+      "ideal_exact_offline_footprint": {
+        "rms": 0.0004301988174161733,
+        "max": 0.0023386774916069886,
+        "accepted": 1919,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.0009677934656470155
+      },
+      "ideal_generic_bound": {
+        "rms": 0.0004301988174161733,
+        "max": 0.0023386774916069886,
+        "accepted": 0,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": null
+      },
+      "same_weight_f32_final_cast": {
+        "rms": 5.4665253161947e-06,
+        "max": 3.165110009573091e-05,
+        "accepted": 2048,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 3.165110009573091e-05
+      },
+      "max_footprint": 0.0023283380064477166,
+      "mismatched_mask_4bit": {
+        "rms": 0.007302152545999536,
+        "max": 0.046100315300853234,
+        "accepted": 2048,
+        "violations": 1102,
+        "false_accept": 924,
+        "max_accepted": 0.046100315300853234
+      }
+    },
+    "4": {
+      "same_weights": {
+        "rms": 5.468629122816363e-06,
+        "max": 3.164104732289452e-05,
+        "accepted": 2048,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 3.164104732289452e-05
+      },
+      "ideal_mismatch": {
+        "rms": 0.007366669063195086,
+        "max": 0.05070622767502431,
+        "accepted": 2048,
+        "violations": 1099,
+        "false_accept": 924,
+        "max_accepted": 0.05070622767502431
+      },
+      "ideal_exact_offline_footprint": {
+        "rms": 0.007366669063195086,
+        "max": 0.05070622767502431,
+        "accepted": 1119,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.0009435855527691328
+      },
+      "ideal_generic_bound": {
+        "rms": 0.007366669063195086,
+        "max": 0.05070622767502431,
+        "accepted": 0,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": null
+      },
+      "same_weight_f32_final_cast": {
+        "rms": 5.469194685245331e-06,
+        "max": 3.165110009573091e-05,
+        "accepted": 2048,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 3.165110009573091e-05
+      },
+      "max_footprint": 0.05069034507820014,
+      "mismatched_mask_4bit": null
+    }
+  },
+  "coherent_stripe": {
+    "8": {
+      "same_weights": {
+        "rms": 0.0007930903227958007,
+        "max": 0.007963077129676144,
+        "accepted": 1015,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.000301517084120545
+      },
+      "ideal_mismatch": {
+        "rms": 0.0008581996010545992,
+        "max": 0.008347668710637857,
+        "accepted": 1015,
+        "violations": 26,
+        "false_accept": 1,
+        "max_accepted": 0.0017269658086287443
+      },
+      "ideal_exact_offline_footprint": {
+        "rms": 0.0008581996010545992,
+        "max": 0.008347668710637857,
+        "accepted": 983,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.0007695240813963833
+      },
+      "ideal_generic_bound": {
+        "rms": 0.0008581996010545992,
+        "max": 0.008347668710637857,
+        "accepted": 0,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": null
+      },
+      "same_weight_f32_final_cast": {
+        "rms": 0.0007930907448389686,
+        "max": 0.007963108950403974,
+        "accepted": 1015,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.0003015155083002097
+      },
+      "max_footprint": 0.0021039809162126666,
+      "mismatched_mask_4bit": {
+        "rms": 0.0051239585522101175,
+        "max": 0.042266889306685096,
+        "accepted": 1015,
+        "violations": 673,
+        "false_accept": 128,
+        "max_accepted": 0.01783341916508077
+      }
+    },
+    "4": {
+      "same_weights": {
+        "rms": 0.0007931475564284191,
+        "max": 0.008004072204036428,
+        "accepted": 1019,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.00029698652131604497
+      },
+      "ideal_mismatch": {
+        "rms": 0.00518976229779294,
+        "max": 0.043457670733593634,
+        "accepted": 1019,
+        "violations": 923,
+        "false_accept": 161,
+        "max_accepted": 0.01735876205935835
+      },
+      "ideal_exact_offline_footprint": {
+        "rms": 0.00518976229779294,
+        "max": 0.043457670733593634,
+        "accepted": 813,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.0008670810246629301
+      },
+      "ideal_generic_bound": {
+        "rms": 0.00518976229779294,
+        "max": 0.043457670733593634,
+        "accepted": 0,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": null
+      },
+      "same_weight_f32_final_cast": {
+        "rms": 0.0007931486599765484,
+        "max": 0.00800406799402964,
+        "accepted": 1018,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.0002969812806366823
+      },
+      "max_footprint": 0.04142316927904699,
+      "mismatched_mask_4bit": null
+    }
+  },
+  "correlated_random": {
+    "8": {
+      "same_weights": {
+        "rms": 0.009396810012674521,
+        "max": 0.12734768459474055,
+        "accepted": 32,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.00016641469323241953
+      },
+      "ideal_mismatch": {
+        "rms": 0.009395020125584507,
+        "max": 0.12798918130256742,
+        "accepted": 32,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.00022434230417767154
+      },
+      "ideal_exact_offline_footprint": {
+        "rms": 0.009395020125584507,
+        "max": 0.12798918130256742,
+        "accepted": 31,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.00022434230417767154
+      },
+      "ideal_generic_bound": {
+        "rms": 0.009395020125584507,
+        "max": 0.12798918130256742,
+        "accepted": 0,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": null
+      },
+      "same_weight_f32_final_cast": {
+        "rms": 0.009396809591279115,
+        "max": 0.12734767102224465,
+        "accepted": 32,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.0001664084041812508
+      },
+      "max_footprint": 0.0022689995290484655,
+      "mismatched_mask_4bit": {
+        "rms": 0.010451331199422383,
+        "max": 0.12844515678844493,
+        "accepted": 32,
+        "violations": 6,
+        "false_accept": 1,
+        "max_accepted": 0.0015598552473332916
+      }
+    },
+    "4": {
+      "same_weights": {
+        "rms": 0.009344543857067938,
+        "max": 0.12762684289725312,
+        "accepted": 34,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.000342853540485355
+      },
+      "ideal_mismatch": {
+        "rms": 0.010744177015599621,
+        "max": 0.1212848958756867,
+        "accepted": 34,
+        "violations": 10,
+        "false_accept": 4,
+        "max_accepted": 0.02634214163011464
+      },
+      "ideal_exact_offline_footprint": {
+        "rms": 0.010744177015599621,
+        "max": 0.1212848958756867,
+        "accepted": 23,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.0002509459568607042
+      },
+      "ideal_generic_bound": {
+        "rms": 0.010744177015599621,
+        "max": 0.1212848958756867,
+        "accepted": 0,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": null
+      },
+      "same_weight_f32_final_cast": {
+        "rms": 0.009344542721410984,
+        "max": 0.12762690351659156,
+        "accepted": 33,
+        "violations": 0,
+        "false_accept": 0,
+        "max_accepted": 0.0003428658734867529
+      },
+      "max_footprint": 0.031460529568028694,
+      "mismatched_mask_4bit": null
+    }
+  }
+}
