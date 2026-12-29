@@ -1,0 +1,81 @@
+adversarial 100000 cpu_value_diffs 0
+nofma2.log rows 648 total n 2654208 bad 0
+2 0 global lanes/waves% 97.92 97.92 chunk lanes/waves% 97.95 97.92 block lane/wave load savings% 60.68 40.6 hard lanes% 0.0
+2 1 global lanes/waves% 24.0 2.34 chunk lanes/waves% 24.7 2.34 block lane/wave load savings% 37.3 -0.04 hard lanes% 0.97
+2 2 global lanes/waves% 44.25 0.26 chunk lanes/waves% 44.35 0.26 block lane/wave load savings% 37.5 -37.99 hard lanes% 1.33
+2 3 global lanes/waves% 15.33 0.0 chunk lanes/waves% 15.34 0.0 block lane/wave load savings% 57.38 22.1 hard lanes% 0.01
+2 4 global lanes/waves% 6.34 0.0 chunk lanes/waves% 6.38 0.0 block lane/wave load savings% 22.37 -52.78 hard lanes% 0.02
+2 5 global lanes/waves% 1.42 0.0 chunk lanes/waves% 1.57 0.0 block lane/wave load savings% -6.61 -52.94 hard lanes% 5.91
+3 0 global lanes/waves% 97.92 97.92 chunk lanes/waves% 97.92 97.92 block lane/wave load savings% 67.68 59.29 hard lanes% 0.0
+3 1 global lanes/waves% 25.3 3.12 chunk lanes/waves% 26.01 3.39 block lane/wave load savings% 48.98 27.75 hard lanes% 0.81
+3 2 global lanes/waves% 40.98 0.0 chunk lanes/waves% 41.07 0.0 block lane/wave load savings% 46.9 -15.51 hard lanes% 1.52
+3 3 global lanes/waves% 15.31 0.0 chunk lanes/waves% 15.32 0.0 block lane/wave load savings% 64.93 44.18 hard lanes% 0.0
+3 4 global lanes/waves% 6.49 0.0 chunk lanes/waves% 6.49 0.0 block lane/wave load savings% 21.83 -37.3 hard lanes% 0.0
+3 5 global lanes/waves% 1.39 0.0 chunk lanes/waves% 1.46 0.0 block lane/wave load savings% -5.31 -37.32 hard lanes% 5.25
+4 0 global lanes/waves% 93.75 93.75 chunk lanes/waves% 93.78 93.75 block lane/wave load savings% 69.62 64.36 hard lanes% 0.0
+4 1 global lanes/waves% 27.25 5.47 chunk lanes/waves% 27.91 5.47 block lane/wave load savings% 55.01 41.03 hard lanes% 0.85
+4 2 global lanes/waves% 36.98 0.0 chunk lanes/waves% 37.07 0.0 block lane/wave load savings% 50.17 -6.76 hard lanes% 1.4
+4 3 global lanes/waves% 15.07 0.0 chunk lanes/waves% 15.07 0.0 block lane/wave load savings% 67.57 52.7 hard lanes% 0.0
+4 4 global lanes/waves% 6.42 0.0 chunk lanes/waves% 6.43 0.0 block lane/wave load savings% 24.7 -31.37 hard lanes% 0.0
+4 5 global lanes/waves% 1.29 0.0 chunk lanes/waves% 1.36 0.0 block lane/wave load savings% -2.61 -32.64 hard lanes% 4.87
+adversarial 100000 cpu_value_diffs 0
+fma.log rows 648 total n 2654208 bad 0
+2 0 global lanes/waves% 97.92 97.92 chunk lanes/waves% 97.95 97.92 block lane/wave load savings% 60.68 40.6 hard lanes% 0.0
+2 1 global lanes/waves% 24.0 2.34 chunk lanes/waves% 24.7 2.34 block lane/wave load savings% 37.3 -0.04 hard lanes% 0.97
+2 2 global lanes/waves% 44.25 0.26 chunk lanes/waves% 44.35 0.26 block lane/wave load savings% 37.5 -37.99 hard lanes% 1.33
+2 3 global lanes/waves% 15.33 0.0 chunk lanes/waves% 15.34 0.0 block lane/wave load savings% 57.38 22.1 hard lanes% 0.01
+2 4 global lanes/waves% 6.34 0.0 chunk lanes/waves% 6.38 0.0 block lane/wave load savings% 22.37 -52.78 hard lanes% 0.02
+2 5 global lanes/waves% 1.42 0.0 chunk lanes/waves% 1.57 0.0 block lane/wave load savings% -6.61 -52.94 hard lanes% 5.91
+3 0 global lanes/waves% 97.92 97.92 chunk lanes/waves% 97.92 97.92 block lane/wave load savings% 67.68 59.29 hard lanes% 0.0
+3 1 global lanes/waves% 25.3 3.12 chunk lanes/waves% 26.01 3.39 block lane/wave load savings% 48.98 27.75 hard lanes% 0.81
+3 2 global lanes/waves% 40.98 0.0 chunk lanes/waves% 41.07 0.0 block lane/wave load savings% 46.9 -15.51 hard lanes% 1.52
+3 3 global lanes/waves% 15.31 0.0 chunk lanes/waves% 15.32 0.0 block lane/wave load savings% 64.93 44.18 hard lanes% 0.0
+3 4 global lanes/waves% 6.49 0.0 chunk lanes/waves% 6.49 0.0 block lane/wave load savings% 21.83 -37.3 hard lanes% 0.0
+3 5 global lanes/waves% 1.39 0.0 chunk lanes/waves% 1.46 0.0 block lane/wave load savings% -5.31 -37.32 hard lanes% 5.25
+4 0 global lanes/waves% 93.75 93.75 chunk lanes/waves% 93.78 93.75 block lane/wave load savings% 69.62 64.36 hard lanes% 0.0
+4 1 global lanes/waves% 27.25 5.47 chunk lanes/waves% 27.91 5.47 block lane/wave load savings% 55.01 41.03 hard lanes% 0.85
+4 2 global lanes/waves% 36.98 0.0 chunk lanes/waves% 37.07 0.0 block lane/wave load savings% 50.17 -6.76 hard lanes% 1.4
+4 3 global lanes/waves% 15.07 0.0 chunk lanes/waves% 15.07 0.0 block lane/wave load savings% 67.57 52.7 hard lanes% 0.0
+4 4 global lanes/waves% 6.42 0.0 chunk lanes/waves% 6.43 0.0 block lane/wave load savings% 24.7 -31.37 hard lanes% 0.0
+4 5 global lanes/waves% 1.29 0.0 chunk lanes/waves% 1.36 0.0 block lane/wave load savings% -2.61 -32.64 hard lanes% 4.87
+adversarial 100000 cpu_value_diffs 0
+rows 648
+2 8 0 lane% 60.68 block skip% 99.88 wave loads proxy% 40.6 hard black% 0.0 wave hard% 0.0
+2 8 1 lane% 37.3 block skip% 72.78 wave loads proxy% -0.04 hard black% 0.97 wave hard% 0.0
+2 8 2 lane% 37.5 block skip% 73.01 wave loads proxy% -37.99 hard black% 1.33 wave hard% 0.0
+2 8 3 lane% 57.38 block skip% 96.06 wave loads proxy% 22.1 hard black% 0.01 wave hard% 0.0
+2 8 4 lane% 22.37 block skip% 55.48 wave loads proxy% -52.78 hard black% 0.02 wave hard% 0.0
+2 8 5 lane% -6.61 block skip% 21.88 wave loads proxy% -52.94 hard black% 5.91 wave hard% 0.0
+2 16 0 lane% 57.84 block skip% 100.0 wave loads proxy% 13.73 hard black% 0.0 wave hard% 0.0
+2 16 1 lane% 36.73 block skip% 70.1 wave loads proxy% -29.74 hard black% 0.79 wave hard% 0.0
+2 16 2 lane% 33.28 block skip% 65.21 wave loads proxy% -64.62 hard black% 1.15 wave hard% 0.0
+2 16 3 lane% 55.65 block skip% 96.89 wave loads proxy% -6.54 hard black% 0.0 wave hard% 0.0
+2 16 4 lane% -6.22 block skip% 9.24 wave loads proxy% -80.23 hard black% 0.0 wave hard% 0.0
+2 16 5 lane% -4.48 block skip% 11.72 wave loads proxy% -80.39 hard black% 5.78 wave hard% 0.0
+3 8 0 lane% 67.68 block skip% 99.85 wave loads proxy% 59.29 hard black% 0.0 wave hard% 0.0
+3 8 1 lane% 48.98 block skip% 79.93 wave loads proxy% 27.75 hard black% 0.81 wave hard% 0.0
+3 8 2 lane% 46.9 block skip% 77.72 wave loads proxy% -15.51 hard black% 1.52 wave hard% 0.0
+3 8 3 lane% 64.93 block skip% 96.92 wave loads proxy% 44.18 hard black% 0.0 wave hard% 0.0
+3 8 4 lane% 21.83 block skip% 51.02 wave loads proxy% -37.3 hard black% 0.0 wave hard% 0.0
+3 8 5 lane% -5.31 block skip% 22.13 wave loads proxy% -37.32 hard black% 5.25 wave hard% 0.0
+3 16 0 lane% 73.29 block skip% 99.78 wave loads proxy% 54.17 hard black% 0.0 wave hard% 0.0
+3 16 1 lane% 50.07 block skip% 73.09 wave loads proxy% 18.73 hard black% 0.8 wave hard% 0.0
+3 16 2 lane% 47.04 block skip% 69.6 wave loads proxy% -25.76 hard black% 1.21 wave hard% 0.0
+3 16 3 lane% 70.18 block skip% 96.21 wave loads proxy% 38.37 hard black% 0.03 wave hard% 0.0
+3 16 4 lane% -5.06 block skip% 9.68 wave loads proxy% -41.74 hard black% 0.0 wave hard% 0.0
+3 16 5 lane% -2.47 block skip% 12.66 wave loads proxy% -42.5 hard black% 5.28 wave hard% 0.0
+4 8 0 lane% 69.62 block skip% 99.78 wave loads proxy% 64.36 hard black% 0.0 wave hard% 0.0
+4 8 1 lane% 55.01 block skip% 84.58 wave loads proxy% 41.03 hard black% 0.85 wave hard% 0.0
+4 8 2 lane% 50.17 block skip% 79.54 wave loads proxy% -6.76 hard black% 1.4 wave hard% 0.0
+4 8 3 lane% 67.57 block skip% 97.65 wave loads proxy% 52.7 hard black% 0.0 wave hard% 0.0
+4 8 4 lane% 24.7 block skip% 53.03 wave loads proxy% -31.37 hard black% 0.0 wave hard% 0.0
+4 8 5 lane% -2.61 block skip% 24.61 wave loads proxy% -32.64 hard black% 4.87 wave hard% 0.0
+4 16 0 lane% 77.62 block skip% 99.65 wave loads proxy% 65.48 hard black% 0.0 wave hard% 0.0
+4 16 1 lane% 59.34 block skip% 79.71 wave loads proxy% 35.45 hard black% 1.36 wave hard% 0.0
+4 16 2 lane% 52.39 block skip% 72.12 wave loads proxy% -13.45 hard black% 0.75 wave hard% 0.0
+4 16 3 lane% 75.62 block skip% 97.47 wave loads proxy% 54.49 hard black% 0.02 wave hard% 0.0
+4 16 4 lane% -4.09 block skip% 10.48 wave loads proxy% -30.05 hard black% 0.0 wave hard% 0.0
+4 16 5 lane% -0.15 block skip% 14.77 wave loads proxy% -31.54 hard black% 5.34 wave hard% 0.0
+total n 2654208 bad 0
+
+Adversarial final runs: 100000 global_accept 4383 chunk_accept 4405 cpu_value_diffs 0 (both compiler modes)
