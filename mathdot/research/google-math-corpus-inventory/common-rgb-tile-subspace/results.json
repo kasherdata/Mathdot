@@ -1,0 +1,533 @@
+{
+  "N": 16,
+  "C": 3,
+  "BUDGET": 256,
+  "CASES": 40,
+  "modes": {
+    "shared": {
+      "guard": {
+        "joint": 38,
+        "independent": 0,
+        "oneSide": 0,
+        "dct": 2,
+        "raw": 0
+      },
+      "oracleDCT": {
+        "passes": 40,
+        "meanCost": 109.375,
+        "meanNRMSE": 0.001585391402652802
+      },
+      "meanSelectedCost": 122.775,
+      "meanSelectedMac": 29.6,
+      "passing": {
+        "joint": {
+          "count": 40,
+          "meanCost": 123
+        },
+        "independent": {
+          "count": 0,
+          "meanCost": null
+        },
+        "oneSide": {
+          "count": 40,
+          "meanCost": 192
+        },
+        "dct": {
+          "count": 40,
+          "meanCost": 164.0625
+        }
+      },
+      "boundViolation": 0,
+      "sampleViolation": 0,
+      "options": 57,
+      "stats": {
+        "joint": {
+          "nrmse": 5.052560485823431e-8,
+          "maxChannel": 5.6892586182054875e-8,
+          "maxPeak": 9.653301321614906e-8,
+          "maxDark": 2.4278525155080514e-7,
+          "worst": 1.2838034753194239e-7,
+          "cost": 124.325,
+          "mac": 27.525
+        },
+        "independent": {
+          "nrmse": 0.01697695827118544,
+          "maxChannel": 0.03779533611984691,
+          "maxPeak": 0.054885023226117435,
+          "maxDark": 0.2463273459611651,
+          "worst": 0.10320015664061274,
+          "cost": 256,
+          "mac": 8
+        },
+        "oneSide": {
+          "nrmse": 4.244889899318128e-8,
+          "maxChannel": 4.524802445855131e-8,
+          "maxPeak": 7.93756005788684e-8,
+          "maxDark": 2.2679314304490942e-7,
+          "worst": 1.0732732794987966e-7,
+          "cost": 243.2,
+          "mac": 11.4
+        },
+        "dct": {
+          "nrmse": 0.004908825377584209,
+          "maxChannel": 0.006552739178064838,
+          "maxPeak": 0.010401829155279048,
+          "maxDark": 0.042862455688966544,
+          "worst": 0.017603812575288806,
+          "cost": 255,
+          "mac": 170
+        }
+      }
+    },
+    "independent": {
+      "guard": {
+        "joint": 38,
+        "independent": 0,
+        "oneSide": 0,
+        "dct": 2,
+        "raw": 0
+      },
+      "oracleDCT": {
+        "passes": 40,
+        "meanCost": 149.6,
+        "meanNRMSE": 0.0027774252689123273
+      },
+      "meanSelectedCost": 175.675,
+      "meanSelectedMac": 51.25,
+      "passing": {
+        "joint": {
+          "count": 40,
+          "meanCost": 176
+        },
+        "independent": {
+          "count": 0,
+          "meanCost": null
+        },
+        "oneSide": {
+          "count": 40,
+          "meanCost": 256
+        },
+        "dct": {
+          "count": 37,
+          "meanCost": 220.5
+        }
+      },
+      "boundViolation": 0,
+      "sampleViolation": 0,
+      "options": 57,
+      "stats": {
+        "joint": {
+          "nrmse": 4.977728952601779e-8,
+          "maxChannel": 5.580174063725139e-8,
+          "maxPeak": 9.094024211202355e-8,
+          "maxDark": 2.6500566230918524e-7,
+          "worst": 1.6821090897768596e-7,
+          "cost": 178.95,
+          "mac": 49.35
+        },
+        "independent": {
+          "nrmse": 0.018513399539843028,
+          "maxChannel": 0.03996446209832447,
+          "maxPeak": 0.06109681817139273,
+          "maxDark": 0.3202838658117352,
+          "worst": 0.1137270291694788,
+          "cost": 256,
+          "mac": 8
+        },
+        "oneSide": {
+          "nrmse": 4.29768527656275e-8,
+          "maxChannel": 4.648483906340074e-8,
+          "maxPeak": 7.921564458992457e-8,
+          "maxDark": 2.3729693499085703e-7,
+          "worst": 1.246471279793181e-7,
+          "cost": 256,
+          "mac": 12
+        },
+        "dct": {
+          "nrmse": 0.008390113112847698,
+          "maxChannel": 0.011111735192623115,
+          "maxPeak": 0.0191017196306374,
+          "maxDark": 0.08125475971740835,
+          "worst": 0.03204376791287111,
+          "cost": 255,
+          "mac": 170
+        }
+      }
+    },
+    "channel_disjoint": {
+      "guard": {
+        "joint": 0,
+        "independent": 40,
+        "oneSide": 0,
+        "dct": 0,
+        "raw": 0
+      },
+      "oracleDCT": {
+        "passes": 0,
+        "meanCost": null,
+        "meanNRMSE": 0.054656110692383165
+      },
+      "meanSelectedCost": 192,
+      "meanSelectedMac": 6,
+      "passing": {
+        "joint": {
+          "count": 0,
+          "meanCost": null
+        },
+        "independent": {
+          "count": 40,
+          "meanCost": 192
+        },
+        "oneSide": {
+          "count": 0,
+          "meanCost": null
+        },
+        "dct": {
+          "count": 0,
+          "meanCost": null
+        }
+      },
+      "boundViolation": 0,
+      "sampleViolation": 0,
+      "options": 57,
+      "stats": {
+        "joint": {
+          "nrmse": 0.03208453572331957,
+          "maxChannel": 0.06117257645581207,
+          "maxPeak": 0.10512251118385967,
+          "maxDark": 0.5304700398372765,
+          "worst": 0.22128813445665999,
+          "cost": 235,
+          "mac": 75
+        },
+        "independent": {
+          "nrmse": 4.172341907675084e-8,
+          "maxChannel": 4.479241759028486e-8,
+          "maxPeak": 8.585037742611599e-8,
+          "maxDark": 1.3481274434775758e-7,
+          "worst": 1.2086173572466258e-7,
+          "cost": 256,
+          "mac": 8
+        },
+        "oneSide": {
+          "nrmse": 0.04588635255391224,
+          "maxChannel": 0.07272246021893217,
+          "maxPeak": 0.1345078167200802,
+          "maxDark": 0.7021613685327492,
+          "worst": 0.22984488457037533,
+          "cost": 256,
+          "mac": 12
+        },
+        "dct": {
+          "nrmse": 0.08056472736588308,
+          "maxChannel": 0.1098257301604336,
+          "maxPeak": 0.15962228747708035,
+          "maxDark": 1.5980712186600123,
+          "worst": 0.22060828464399565,
+          "cost": 255,
+          "mac": 170
+        }
+      }
+    },
+    "rotated_edges": {
+      "guard": {
+        "joint": 6,
+        "independent": 0,
+        "oneSide": 0,
+        "dct": 2,
+        "raw": 32
+      },
+      "oracleDCT": {
+        "passes": 8,
+        "meanCost": 162.25,
+        "meanNRMSE": 0.04236342853003992
+      },
+      "meanSelectedCost": 635.875,
+      "meanSelectedMac": 5.4,
+      "passing": {
+        "joint": {
+          "count": 8,
+          "meanCost": 115
+        },
+        "independent": {
+          "count": 8,
+          "meanCost": 152
+        },
+        "oneSide": {
+          "count": 8,
+          "meanCost": 176
+        },
+        "dct": {
+          "count": 2,
+          "meanCost": 4.5
+        }
+      },
+      "boundViolation": 0,
+      "sampleViolation": 0,
+      "options": 57,
+      "stats": {
+        "joint": {
+          "nrmse": 0.11085876897861506,
+          "maxChannel": 0.16410353531378935,
+          "maxPeak": 0.4507617996162736,
+          "maxDark": 3.627169366418953,
+          "worst": 0.7436626948665513,
+          "cost": 210.9,
+          "mac": 64.5
+        },
+        "independent": {
+          "nrmse": 0.1057232497358888,
+          "maxChannel": 0.15609009046756095,
+          "maxPeak": 0.48976750032942373,
+          "maxDark": 4.292455451021054,
+          "worst": 0.7795093478740492,
+          "cost": 256,
+          "mac": 8
+        },
+        "oneSide": {
+          "nrmse": 0.1060913411932223,
+          "maxChannel": 0.15823038396623473,
+          "maxPeak": 0.4388002837610294,
+          "maxDark": 3.4631267542866935,
+          "worst": 0.7560910683211292,
+          "cost": 240,
+          "mac": 11.25
+        },
+        "dct": {
+          "nrmse": 0.06925036518881893,
+          "maxChannel": 0.11079636565008655,
+          "maxPeak": 0.32730920658784607,
+          "maxDark": 2.628754979692851,
+          "worst": 0.8016818023291232,
+          "cost": 255,
+          "mac": 170
+        }
+      }
+    },
+    "speckle": {
+      "guard": {
+        "joint": 0,
+        "independent": 0,
+        "oneSide": 0,
+        "dct": 0,
+        "raw": 40
+      },
+      "oracleDCT": {
+        "passes": 0,
+        "meanCost": null,
+        "meanNRMSE": 0.18732201131831144
+      },
+      "meanSelectedCost": 768,
+      "meanSelectedMac": 0,
+      "passing": {
+        "joint": {
+          "count": 0,
+          "meanCost": null
+        },
+        "independent": {
+          "count": 0,
+          "meanCost": null
+        },
+        "oneSide": {
+          "count": 0,
+          "meanCost": null
+        },
+        "dct": {
+          "count": 0,
+          "meanCost": null
+        }
+      },
+      "boundViolation": 0,
+      "sampleViolation": 0,
+      "options": 57,
+      "stats": {
+        "joint": {
+          "nrmse": 0.3564890457646209,
+          "maxChannel": 0.3710313927487678,
+          "maxPeak": 0.6068168300063218,
+          "maxDark": 4.305171396128122,
+          "worst": 0.7459629855388579,
+          "cost": 234.4,
+          "mac": 74.4
+        },
+        "independent": {
+          "nrmse": 0.3315269297039934,
+          "maxChannel": 0.3560373599603697,
+          "maxPeak": 0.5737011274243531,
+          "maxDark": 4.066329661071228,
+          "worst": 0.6706290540472855,
+          "cost": 256,
+          "mac": 8
+        },
+        "oneSide": {
+          "nrmse": 0.3270743382743448,
+          "maxChannel": 0.34187342461026143,
+          "maxPeak": 0.5826233083592711,
+          "maxDark": 4.32138426483918,
+          "worst": 0.6690153681116301,
+          "cost": 256,
+          "mac": 12
+        },
+        "dct": {
+          "nrmse": 0.24611625345553056,
+          "maxChannel": 0.25608420626475986,
+          "maxPeak": 0.4901021518225791,
+          "maxDark": 3.205377890410736,
+          "worst": 0.602728654369377,
+          "cost": 255,
+          "mac": 170
+        }
+      }
+    },
+    "hdr_spots": {
+      "guard": {
+        "joint": 0,
+        "independent": 0,
+        "oneSide": 0,
+        "dct": 0,
+        "raw": 40
+      },
+      "oracleDCT": {
+        "passes": 0,
+        "meanCost": null,
+        "meanNRMSE": 0.40376386855536134
+      },
+      "meanSelectedCost": 768,
+      "meanSelectedMac": 0,
+      "passing": {
+        "joint": {
+          "count": 0,
+          "meanCost": null
+        },
+        "independent": {
+          "count": 0,
+          "meanCost": null
+        },
+        "oneSide": {
+          "count": 0,
+          "meanCost": null
+        },
+        "dct": {
+          "count": 0,
+          "meanCost": null
+        }
+      },
+      "boundViolation": 0,
+      "sampleViolation": 0,
+      "options": 57,
+      "stats": {
+        "joint": {
+          "nrmse": 0.579868699163928,
+          "maxChannel": 0.7525882028524297,
+          "maxPeak": 0.8710948022155375,
+          "maxDark": 13.726831179832411,
+          "worst": 0.9996092201162063,
+          "cost": 233.575,
+          "mac": 73.575
+        },
+        "independent": {
+          "nrmse": 0.4200296848290363,
+          "maxChannel": 0.56807009922207,
+          "maxPeak": 0.6916417692887873,
+          "maxDark": 9.566962760261905,
+          "worst": 1,
+          "cost": 256,
+          "mac": 8
+        },
+        "oneSide": {
+          "nrmse": 0.5438966560432917,
+          "maxChannel": 0.7090776938883389,
+          "maxPeak": 0.8679039484380228,
+          "maxDark": 13.448661180603699,
+          "worst": 0.9980352833190956,
+          "cost": 256,
+          "mac": 12
+        },
+        "dct": {
+          "nrmse": 0.5337798335382089,
+          "maxChannel": 0.712060675407714,
+          "maxPeak": 0.5642324002430505,
+          "maxDark": 8.241401403824643,
+          "worst": 0.9787161181185641,
+          "cost": 255,
+          "mac": 170
+        }
+      }
+    },
+    "noisy_shared": {
+      "guard": {
+        "joint": 8,
+        "independent": 0,
+        "oneSide": 0,
+        "dct": 32,
+        "raw": 0
+      },
+      "oracleDCT": {
+        "passes": 40,
+        "meanCost": 76.075,
+        "meanNRMSE": 0.008741111943370173
+      },
+      "meanSelectedCost": 111.05,
+      "meanSelectedMac": 65.675,
+      "passing": {
+        "joint": {
+          "count": 34,
+          "meanCost": 129.7941176470588
+        },
+        "independent": {
+          "count": 35,
+          "meanCost": 201.14285714285714
+        },
+        "oneSide": {
+          "count": 40,
+          "meanCost": 163.2
+        },
+        "dct": {
+          "count": 40,
+          "meanCost": 114.1125
+        }
+      },
+      "boundViolation": 0,
+      "sampleViolation": 0,
+      "options": 57,
+      "stats": {
+        "joint": {
+          "nrmse": 0.014737816305798105,
+          "maxChannel": 0.0176550645467739,
+          "maxPeak": 0.02414474190839807,
+          "maxDark": 0.057663030986395844,
+          "worst": 0.037684514325804115,
+          "cost": 234.475,
+          "mac": 74.475
+        },
+        "independent": {
+          "nrmse": 0.014154286137120725,
+          "maxChannel": 0.017075860183169207,
+          "maxPeak": 0.023781840418996673,
+          "maxDark": 0.0559304937531103,
+          "worst": 0.03443011731280334,
+          "cost": 256,
+          "mac": 8
+        },
+        "oneSide": {
+          "nrmse": 0.013650121702356285,
+          "maxChannel": 0.0163902252214349,
+          "maxPeak": 0.02324873591104853,
+          "maxDark": 0.05522449690759289,
+          "worst": 0.036149353759240895,
+          "cost": 256,
+          "mac": 12
+        },
+        "dct": {
+          "nrmse": 0.011648645856308811,
+          "maxChannel": 0.013988157537329945,
+          "maxPeak": 0.02275521156488878,
+          "maxDark": 0.0512763661837932,
+          "worst": 0.03559074010928625,
+          "cost": 255,
+          "mac": 170
+        }
+      }
+    }
+  }
+}
