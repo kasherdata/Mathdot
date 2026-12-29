@@ -33,6 +33,34 @@
 				Returns the function for the shader, with an example at its top. Save it as a [code].gdshaderinc[/code] file, and include it in your shader. It reads the texture three times.
 			</description>
 		</method>
+		<method name="nearest_site" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="mask" type="PackedByteArray" />
+			<param index="1" name="width" type="int" />
+			<param index="2" name="height" type="int" />
+			<param index="3" name="wrap_x" type="bool" default="false" />
+			<param index="4" name="wrap_y" type="bool" default="false" />
+			<param index="5" name="weight_x" type="int" default="1" />
+			<param index="6" name="weight_y" type="int" default="1" />
+			<description>
+				Finds the nearest nonzero byte in a row-major [param mask] for every pixel center, minimizing [code]weight_x * dx^2 + weight_y * dy^2[/code] in exact integer units. Returns a dictionary with [code]sites[/code] ([PackedInt32Array] of row-major indices [code]site_y * width + site_x[/code]), [code]offset_x[/code] and [code]offset_y[/code] ([PackedInt32Array] of signed pixel steps [code]x - site_x[/code] and [code]y - site_y[/code], adjusted across any wrapped seam), and [code]distance_squared[/code] ([PackedInt64Array] of weighted squared distances).
+				The two wrap flags independently allow shortest paths across the left-right and top-bottom seams. Equal distances break ties by smaller site index, then by smaller signed step (so halfway across an even wrapped axis chooses [code]-width / 2[/code] or [code]-height / 2[/code]). If no byte is marked, [code]sites[/code] and [code]distance_squared[/code] are filled with [code]-1[/code], and both offset arrays are filled with [code]0[/code]. Width and height must each be 1 to 8192 with at most 4194304 total pixels, and both step weights must be 1 to 1000000000; invalid inputs return an empty dictionary.
+			</description>
+		</method>
+		<method name="parabolic_close" qualifiers="static">
+			<return type="PackedInt64Array" />
+			<param index="0" name="values" type="PackedInt64Array" />
+			<param index="1" name="width" type="int" />
+			<param index="2" name="height" type="int" />
+			<param index="3" name="curvature_x" type="int" />
+			<param index="4" name="curvature_y" type="int" />
+			<param index="5" name="wrap_x" type="bool" default="false" />
+			<param index="6" name="wrap_y" type="bool" default="false" />
+			<description>
+				Applies [method parabolic_dilate] followed by [method parabolic_erode] with the same parameters. It fills narrow dark gaps and valleys while keeping larger or flatter shapes. Subtract the original array from the result for a nonnegative dark-detail mask. The output is never below the input, applying this method twice gives the same result, and [code]parabolic_close(f)[/code] equals [code]-parabolic_open(-f)[/code]. Uses the same bounds as [method parabolic_erode].
+				Unlike a flat-radius filter, this uses an unbounded parabolic shape, with influence that decreases as the squared distance grows.
+			</description>
+		</method>
 		<method name="parabolic_erode" qualifiers="static">
 			<return type="PackedInt64Array" />
 			<param index="0" name="values" type="PackedInt64Array" />

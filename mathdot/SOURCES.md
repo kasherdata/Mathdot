@@ -451,7 +451,11 @@ Felix Knöppel, Keenan Crane, Ulrich Pinkall and Peter Schröder. *Globally Opti
 
 ### Periodic squared distance and signed morphology
 
-Pedro F. Felzenszwalb and Daniel P. Huttenlocher. [*Distance Transforms of Sampled Functions*](https://www.theoryofcomputing.org/articles/v008a019/). Theory of Computing 8(19), 415–428, 2012. The [binary distance checks](checks/periodic-edt/README.md) use finite costs to cross-check [signed parabolic erosion and dilation](checks/parabolic-morphology/README.md) against exhaustive nearest-site distances. The periodic one-unit breakpoint cases are independent regression fixtures.
+- Pedro F. Felzenszwalb and Daniel P. Huttenlocher. [*Distance Transforms of Sampled Functions*](https://www.theoryofcomputing.org/articles/v008a019/). Theory of Computing 8(19), 415–428, 2012. [doi:10.4086/toc.2012.v008a019](https://doi.org/10.4086/toc.2012.v008a019). Lower envelopes of parabolas give exact squared distances and weighted minimum convolutions in one pass per axis.
+- Calvin R. Maurer, Jr., Rensheng Qi and Vijay Raghavan. *A Linear Time Algorithm for Computing Exact Euclidean Distance Transforms of Binary Images in Arbitrary Dimensions.* IEEE Transactions on Pattern Analysis and Machine Intelligence 25(2), 265–270, 2003. [doi:10.1109/TPAMI.2003.1177156](https://doi.org/10.1109/TPAMI.2003.1177156). Carrying the winning site along each axis builds an exact discrete Voronoi diagram in linear time, including different step weights on X and Y. Here, three copies per wrapped axis and an explicit site-index tie rule make nearest sites and signed seam offsets deterministic across periodic borders and halfway antipodes.
+- Richard Beare. *Morphology with parabolic structuring elements.* The Insight Journal, January–June 2008. [doi:10.54294/aq68pt](https://doi.org/10.54294/aq68pt). Separable parabolic erosion, dilation, opening and closing for scale-sensitive bright and dark detail extraction.
+
+The [binary distance and nearest-site checks](checks/periodic-edt/README.md) and [signed parabolic erosion, dilation, opening and closing checks](checks/parabolic-morphology/README.md) compare all outputs against exhaustive nearest-site and two-dimensional morphology references. The periodic one-unit breakpoint, seam-tie and halfway-antipode cases are independent regression fixtures.
 
 ### Deferred performance ideas (briefs 110 and 112)
 

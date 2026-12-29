@@ -70,15 +70,28 @@ static void compare(const PackedInt64Array &p_values, int p_width, int p_height,
 	const PackedInt64Array e = MathdotTexture::parabolic_erode(p_values, p_width, p_height, p_ax, p_ay, p_wrap_x, p_wrap_y);
 	const PackedInt64Array d = MathdotTexture::parabolic_dilate(p_values, p_width, p_height, p_ax, p_ay, p_wrap_x, p_wrap_y);
 	const PackedInt64Array o = MathdotTexture::parabolic_open(p_values, p_width, p_height, p_ax, p_ay, p_wrap_x, p_wrap_y);
+	const PackedInt64Array c = MathdotTexture::parabolic_close(p_values, p_width, p_height, p_ax, p_ay, p_wrap_x, p_wrap_y);
+	PackedInt64Array neg;
+	neg.resize(p_values.size());
+	for (int i = 0; i < p_values.size(); ++i) {
+		neg.set(i, -p_values[i]);
+	}
+	const PackedInt64Array open_neg = MathdotTexture::parabolic_open(neg, p_width, p_height, p_ax, p_ay, p_wrap_x, p_wrap_y);
 	CHECK(e == direct(p_values, p_width, p_height, p_ax, p_ay, p_wrap_x, p_wrap_y, false));
 	CHECK(d == direct(p_values, p_width, p_height, p_ax, p_ay, p_wrap_x, p_wrap_y, true));
 	CHECK(o == direct(e, p_width, p_height, p_ax, p_ay, p_wrap_x, p_wrap_y, true));
+	CHECK(c == direct(d, p_width, p_height, p_ax, p_ay, p_wrap_x, p_wrap_y, false));
 	CHECK(o == MathdotTexture::parabolic_open(o, p_width, p_height, p_ax, p_ay, p_wrap_x, p_wrap_y));
+	CHECK(c == MathdotTexture::parabolic_close(c, p_width, p_height, p_ax, p_ay, p_wrap_x, p_wrap_y));
 	REQUIRE(o.size() == p_values.size());
+	REQUIRE(c.size() == p_values.size());
+	REQUIRE(open_neg.size() == p_values.size());
 	for (int i = 0; i < p_values.size(); ++i) {
 		CHECK(e[i] <= p_values[i]);
 		CHECK(d[i] >= p_values[i]);
 		CHECK(o[i] <= p_values[i]);
+		CHECK(c[i] >= p_values[i]);
+		CHECK(c[i] == -open_neg[i]);
 	}
 }
 
@@ -133,13 +146,31 @@ TEST_CASE("[Mathdot][Texture][Parabolic] Full-axis and signed-range guards") {
 	}
 	CHECK(MathdotTexture::parabolic_dilate(PackedInt64Array{ -1 }, 1, 1, 1, 1, true, true)[0] == -1);
 	CHECK(MathdotTexture::parabolic_open(PackedInt64Array{ bottom }, 1, 1, 1, 1)[0] == bottom);
+	CHECK(MathdotTexture::parabolic_close(PackedInt64Array{ top }, 1, 1, 1, 1)[0] == top);
+	CHECK(MathdotTexture::parabolic_close(PackedInt64Array{ -1 }, 1, 1, 1, 1, true, true)[0] == -1);
+	const PackedInt64Array c = MathdotTexture::parabolic_close(a, 8192, 1, ax, 1, true, false);
+	PackedInt64Array neg_a;
+	neg_a.resize(a.size());
+	for (int i = 0; i < a.size(); ++i) {
+		neg_a.set(i, -a[i]);
+	}
+	const PackedInt64Array open_neg_a = MathdotTexture::parabolic_open(neg_a, 8192, 1, ax, 1, true, false);
+	REQUIRE(c.size() == a.size());
+	for (int i = 0; i < c.size(); ++i) {
+		CHECK(c[i] >= a[i]);
+		CHECK(c[i] == -open_neg_a[i]);
+	}
 	ERR_PRINT_OFF;
 	CHECK(MathdotTexture::parabolic_open(PackedInt64Array{ 0 }, 1, 1, 0, 1).is_empty());
+	CHECK(MathdotTexture::parabolic_close(PackedInt64Array{ 0 }, 1, 1, 0, 1).is_empty());
 	CHECK(MathdotTexture::parabolic_dilate(PackedInt64Array{ 0 }, 1, 1, 1, 1000000001LL).is_empty());
+	CHECK(MathdotTexture::parabolic_close(PackedInt64Array{ 0 }, 1, 1, 1, 1000000001LL).is_empty());
 	CHECK(MathdotTexture::parabolic_erode(PackedInt64Array{ INT64_MIN }, 1, 1, 1, 1).is_empty());
 	CHECK(MathdotTexture::parabolic_open(PackedInt64Array{ top + 1 }, 1, 1, 1, 1).is_empty());
+	CHECK(MathdotTexture::parabolic_close(PackedInt64Array{ bottom - 1 }, 1, 1, 1, 1).is_empty());
 	CHECK(MathdotTexture::parabolic_erode(PackedInt64Array{ 0 }, 2, 1, 1, 1).is_empty());
 	CHECK(MathdotTexture::parabolic_open(PackedInt64Array{ 0 }, INT64_MAX, INT64_MAX, 1, 1).is_empty());
+	CHECK(MathdotTexture::parabolic_close(PackedInt64Array{ 0 }, INT64_MAX, INT64_MAX, 1, 1).is_empty());
 	ERR_PRINT_ON;
 }
 

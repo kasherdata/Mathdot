@@ -284,17 +284,36 @@ PackedInt64Array MathdotTexture::distance_squared(const PackedByteArray &p_mask,
 	return result;
 }
 
+Dictionary MathdotTexture::nearest_site(const PackedByteArray &p_mask, int64_t p_width, int64_t p_height, bool p_wrap_x, bool p_wrap_y, int64_t p_weight_x, int64_t p_weight_y) {
+	ERR_FAIL_COND_V_MSG(!MathdotPeriodicEDT::valid_dimensions(p_width, p_height, p_mask.size()), Dictionary(), "Mask dimensions must be 1 to 8192 with at most 4194304 pixels, and exactly match the byte count.");
+	ERR_FAIL_COND_V_MSG(!MathdotPeriodicEDT::valid_step_weights(p_weight_x, p_weight_y), Dictionary(), "Both step weights must be between 1 and 1000000000.");
+	const int64_t count = p_width * p_height;
+	PackedInt32Array sites;
+	PackedInt32Array offset_x;
+	PackedInt32Array offset_y;
+	PackedInt64Array distance_squared;
+	ERR_FAIL_COND_V(sites.resize(count) != OK || offset_x.resize(count) != OK || offset_y.resize(count) != OK || distance_squared.resize(count) != OK, Dictionary());
+	MathdotPeriodicEDT::transform_features(p_mask.ptr(), p_width, p_height, p_wrap_x, p_wrap_y, p_weight_x, p_weight_y, sites.ptrw(), offset_x.ptrw(), offset_y.ptrw(), distance_squared.ptrw());
+	Dictionary result;
+	result["sites"] = sites;
+	result["offset_x"] = offset_x;
+	result["offset_y"] = offset_y;
+	result["distance_squared"] = distance_squared;
+	return result;
+}
+
 namespace {
-enum class ParabolicOperation { ERODE, DILATE, OPEN };
+enum class ParabolicOperation { ERODE, DILATE, OPEN, CLOSE };
 PackedInt64Array parabolic_transform(const PackedInt64Array &p_values, int64_t p_width, int64_t p_height, int64_t p_curvature_x, int64_t p_curvature_y, bool p_wrap_x, bool p_wrap_y, ParabolicOperation p_operation) {
 	ERR_FAIL_COND_V_MSG(!MathdotPeriodicEDT::valid_dimensions(p_width, p_height, p_values.size()), PackedInt64Array(), "Array dimensions must be 1 to 8192 with at most 4194304 values, and exactly match the count.");
 	ERR_FAIL_COND_V_MSG(!MathdotPeriodicEDT::valid_weighted_field(p_values.ptr(), p_values.size(), p_curvature_x, p_curvature_y), PackedInt64Array(), "Values must be between -1000000000000 and 1000000000000; both curvatures must be between 1 and 1000000000.");
 	PackedInt64Array result;
 	ERR_FAIL_COND_V(result.resize(p_width * p_height) != OK, PackedInt64Array());
 	int64_t *dest = result.ptrw();
-	MathdotPeriodicEDT::transform_values(p_values.ptr(), p_width, p_height, p_curvature_x, p_curvature_y, p_wrap_x, p_wrap_y, p_operation == ParabolicOperation::DILATE, dest);
-	if (p_operation == ParabolicOperation::OPEN) {
-		MathdotPeriodicEDT::transform_values(dest, p_width, p_height, p_curvature_x, p_curvature_y, p_wrap_x, p_wrap_y, true, dest);
+	const bool first_dilate = p_operation == ParabolicOperation::DILATE || p_operation == ParabolicOperation::CLOSE;
+	MathdotPeriodicEDT::transform_values(p_values.ptr(), p_width, p_height, p_curvature_x, p_curvature_y, p_wrap_x, p_wrap_y, first_dilate, dest);
+	if (p_operation == ParabolicOperation::OPEN || p_operation == ParabolicOperation::CLOSE) {
+		MathdotPeriodicEDT::transform_values(dest, p_width, p_height, p_curvature_x, p_curvature_y, p_wrap_x, p_wrap_y, p_operation == ParabolicOperation::OPEN, dest);
 	}
 	return result;
 }
@@ -312,11 +331,17 @@ PackedInt64Array MathdotTexture::parabolic_open(const PackedInt64Array &p_values
 	return parabolic_transform(p_values, p_width, p_height, p_curvature_x, p_curvature_y, p_wrap_x, p_wrap_y, ParabolicOperation::OPEN);
 }
 
+PackedInt64Array MathdotTexture::parabolic_close(const PackedInt64Array &p_values, int64_t p_width, int64_t p_height, int64_t p_curvature_x, int64_t p_curvature_y, bool p_wrap_x, bool p_wrap_y) {
+	return parabolic_transform(p_values, p_width, p_height, p_curvature_x, p_curvature_y, p_wrap_x, p_wrap_y, ParabolicOperation::CLOSE);
+}
+
 void MathdotTexture::_bind_methods() {
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("prepare", "image", "color"), &MathdotTexture::prepare, DEFVAL(true));
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("get_shader_code"), &MathdotTexture::get_shader_code);
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("parabolic_erode", "values", "width", "height", "curvature_x", "curvature_y", "wrap_x", "wrap_y"), &MathdotTexture::parabolic_erode, DEFVAL(false), DEFVAL(false));
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("parabolic_dilate", "values", "width", "height", "curvature_x", "curvature_y", "wrap_x", "wrap_y"), &MathdotTexture::parabolic_dilate, DEFVAL(false), DEFVAL(false));
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("parabolic_open", "values", "width", "height", "curvature_x", "curvature_y", "wrap_x", "wrap_y"), &MathdotTexture::parabolic_open, DEFVAL(false), DEFVAL(false));
+	ClassDB::bind_static_method("MathdotTexture", D_METHOD("parabolic_close", "values", "width", "height", "curvature_x", "curvature_y", "wrap_x", "wrap_y"), &MathdotTexture::parabolic_close, DEFVAL(false), DEFVAL(false));
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("distance_squared", "mask", "width", "height", "wrap_x", "wrap_y"), &MathdotTexture::distance_squared, DEFVAL(false), DEFVAL(false));
+	ClassDB::bind_static_method("MathdotTexture", D_METHOD("nearest_site", "mask", "width", "height", "wrap_x", "wrap_y", "weight_x", "weight_y"), &MathdotTexture::nearest_site, DEFVAL(false), DEFVAL(false), DEFVAL(1), DEFVAL(1));
 }
