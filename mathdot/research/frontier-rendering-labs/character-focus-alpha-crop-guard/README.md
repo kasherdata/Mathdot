@@ -33,3 +33,7 @@ Run as above with `--script res://test_canonical.gd`; use same bounded 180s host
 ### Canonical parser result
 
 First actual run of `test_canonical.gd` at b88d2c7 exited 1 before fixture execution; GDScript could not infer dictionary-comparison `exact` and derived `accepted` types (lines 146/154). Keep that parser failure. Separate `test_canonical_typed.gd` differs by exactly two declarations (`var exact:bool=...`, `var accepted:bool=...`) and nothing else. No gates, workload, texture, scene or logic changed. Run same command using `--script res://test_canonical_typed.gd`; still unverified until actual native execution.
+
+### Actual typed successor result
+
+Actual `test_canonical_typed.gd` completed all eight phases. Canonical authored/native byte comparisons, genuine one-alpha-byte mutation refusal+restore, native alpha holes 2,274 / locks 2,135 / unchanged red foreground 4,950, true blend refusal and screen-read refusal all passed. But overall visual result **FAIL**: exactly one unanimous hair-class pixel disagreed in phase1; zero foreground/rear control errors. ROI ratio .46, motion .4591, hair mixed-edge .46368, mixed-edge .44775, seam .8602. Preserve the exact unanimous-class failure; do not weaken the gate or promote. Independent specialist fixture uses spatially bounded native 4× only for conservative projected authored hair-card support and retains baseline elsewhere, not a retuning of these failed 2× results.
