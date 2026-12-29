@@ -1,0 +1,359 @@
+{
+  "result": {
+    "design/regular/quad": {
+      "n": 1800,
+      "refused": 0,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 187,
+        "cubic": 187,
+        "m": 231
+      },
+      "mae": {
+        "lin": 0.09588238570821571,
+        "tay": 3.900164335009689e-17,
+        "cubic": 4.9795960179362574e-17,
+        "m": 0.015984929783084776
+      },
+      "max": {
+        "lin": 0.6459134182153905,
+        "tay": 4.440892098500626e-16,
+        "cubic": 6.661338147750939e-16,
+        "m": 0.2824741173891055
+      },
+      "meanBound": 0.08124947883537516,
+      "maxGradientNoiseShift": 0.01881599915023513,
+      "meanLinearBound": 0.22654937461078542
+    },
+    "design/regular/sin": {
+      "n": 1800,
+      "refused": 0,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 312,
+        "cubic": 377,
+        "m": 584
+      },
+      "mae": {
+        "lin": 0.27890349165560957,
+        "tay": 0.1659395806537697,
+        "cubic": 0.14045374863203997,
+        "m": 0.1515944500105501
+      },
+      "max": {
+        "lin": 1.8359843046623403,
+        "tay": 2.4883323005515434,
+        "cubic": 2.3438970525540768,
+        "m": 2.3248631482031223
+      },
+      "meanBound": 0.6647307561988078,
+      "maxGradientNoiseShift": 0.015430021236613134,
+      "meanLinearBound": 1.9062677065910385
+    },
+    "design/regular/mixed": {
+      "n": 1800,
+      "refused": 0,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 344,
+        "cubic": 362,
+        "m": 513
+      },
+      "mae": {
+        "lin": 0.33541769445629555,
+        "tay": 0.21299889317438186,
+        "cubic": 0.1950785702081496,
+        "m": 0.18499173043586353
+      },
+      "max": {
+        "lin": 2.02922079505948,
+        "tay": 3.0272322233245856,
+        "cubic": 3.038794970955257,
+        "m": 2.9963155466231366
+      },
+      "meanBound": 0.8462720749881518,
+      "maxGradientNoiseShift": 0.018788266109868806,
+      "meanLinearBound": 2.4143512596948837
+    },
+    "design/skinny/quad": {
+      "n": 1800,
+      "refused": 1668,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 217,
+        "cubic": 217,
+        "m": 238
+      },
+      "mae": {
+        "lin": 0.05935782305735301,
+        "tay": 2.4875151610605063e-17,
+        "cubic": 3.2804163031807665e-17,
+        "m": 0.004507630029452127
+      },
+      "max": {
+        "lin": 0.44642021796301334,
+        "tay": 4.440892098500626e-16,
+        "cubic": 4.440892098500626e-16,
+        "m": 0.08019802963469376
+      },
+      "meanBound": 0.027387605519914895,
+      "maxGradientNoiseShift": 0.013765349738389054,
+      "meanLinearBound": 0.11960065685772783
+    },
+    "design/skinny/sin": {
+      "n": 1800,
+      "refused": 1704,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 222,
+        "cubic": 268,
+        "m": 464
+      },
+      "mae": {
+        "lin": 0.1878851300164494,
+        "tay": 0.09986593463685409,
+        "cubic": 0.08547716705017988,
+        "m": 0.040384510180979945
+      },
+      "max": {
+        "lin": 1.8276372167460246,
+        "tay": 2.422316826144928,
+        "cubic": 2.2973541721650435,
+        "m": 1.0165778439385031
+      },
+      "meanBound": 0.20671434769274458,
+      "maxGradientNoiseShift": 0.011612017702441912,
+      "meanLinearBound": 1.0014772247099444
+    },
+    "design/skinny/mixed": {
+      "n": 1800,
+      "refused": 1716,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 318,
+        "cubic": 374,
+        "m": 606
+      },
+      "mae": {
+        "lin": 0.24589337627266034,
+        "tay": 0.10076466430738734,
+        "cubic": 0.08674797755102209,
+        "m": 0.03929962931139414
+      },
+      "max": {
+        "lin": 1.6369582438414836,
+        "tay": 1.2231661844018271,
+        "cubic": 1.2738756359007235,
+        "m": 0.9294671277598502
+      },
+      "meanBound": 0.2331366984869263,
+      "maxGradientNoiseShift": 0.012059967033589275,
+      "meanLinearBound": 1.1389166899539065
+    },
+    "heldout/regular/quad": {
+      "n": 1800,
+      "refused": 0,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 140,
+        "cubic": 140,
+        "m": 163
+      },
+      "mae": {
+        "lin": 0.09168211381307534,
+        "tay": 3.590323447494943e-17,
+        "cubic": 4.605245101158623e-17,
+        "m": 0.012806793518725651
+      },
+      "max": {
+        "lin": 0.8749739491934434,
+        "tay": 4.440892098500626e-16,
+        "cubic": 4.440892098500626e-16,
+        "m": 0.12701250803127287
+      },
+      "meanBound": 0.06957850154681473,
+      "maxGradientNoiseShift": 0.015231913138349873,
+      "meanLinearBound": 0.1948829835853057
+    },
+    "heldout/regular/sin": {
+      "n": 1800,
+      "refused": 0,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 308,
+        "cubic": 396,
+        "m": 617
+      },
+      "mae": {
+        "lin": 0.3097353291713479,
+        "tay": 0.2195983240484072,
+        "cubic": 0.1941147249770835,
+        "m": 0.19591149313557804
+      },
+      "max": {
+        "lin": 1.8460616317773013,
+        "tay": 2.765358463100305,
+        "cubic": 2.805687157990355,
+        "m": 2.787879971732563
+      },
+      "meanBound": 0.7917661790741738,
+      "maxGradientNoiseShift": 0.014737446575966429,
+      "meanLinearBound": 2.1850518831967634
+    },
+    "heldout/regular/mixed": {
+      "n": 1800,
+      "refused": 0,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 250,
+        "cubic": 311,
+        "m": 487
+      },
+      "mae": {
+        "lin": 0.30794786873166957,
+        "tay": 0.17738798294444744,
+        "cubic": 0.14919199235403302,
+        "m": 0.15179448955130548
+      },
+      "max": {
+        "lin": 1.7960453554384612,
+        "tay": 2.0446375090723268,
+        "cubic": 2.039328657596579,
+        "m": 2.040078811466633
+      },
+      "meanBound": 0.8309817783224502,
+      "maxGradientNoiseShift": 0.018332408973167402,
+      "meanLinearBound": 2.2668986424815403
+    },
+    "heldout/skinny/quad": {
+      "n": 1800,
+      "refused": 1692,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 225,
+        "cubic": 225,
+        "m": 263
+      },
+      "mae": {
+        "lin": 0.05736169615091139,
+        "tay": 2.473659960797952e-17,
+        "cubic": 2.9351656738799136e-17,
+        "m": 0.004375329068898782
+      },
+      "max": {
+        "lin": 0.35603400983154154,
+        "tay": 4.440892098500626e-16,
+        "cubic": 4.440892098500626e-16,
+        "m": 0.07166519719648656
+      },
+      "meanBound": 0.024949226550840326,
+      "maxGradientNoiseShift": 0.01153330589512358,
+      "meanLinearBound": 0.11088904895043192
+    },
+    "heldout/skinny/sin": {
+      "n": 1800,
+      "refused": 1716,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 271,
+        "cubic": 327,
+        "m": 591
+      },
+      "mae": {
+        "lin": 0.2239273598966265,
+        "tay": 0.11724552829348513,
+        "cubic": 0.10162247754988485,
+        "m": 0.050385623717345646
+      },
+      "max": {
+        "lin": 1.9830443288476505,
+        "tay": 2.177537334713084,
+        "cubic": 2.0737011778896948,
+        "m": 2.081099781316512
+      },
+      "meanBound": 0.250705400114408,
+      "maxGradientNoiseShift": 0.012196029953043364,
+      "meanLinearBound": 1.1500772296423194
+    },
+    "heldout/skinny/mixed": {
+      "n": 1800,
+      "refused": 1668,
+      "violations": 0,
+      "noiseViolations": 0,
+      "overshoot": {
+        "lin": 0,
+        "tay": 348,
+        "cubic": 406,
+        "m": 597
+      },
+      "mae": {
+        "lin": 0.20020275518228367,
+        "tay": 0.08538331626354502,
+        "cubic": 0.06959774526888426,
+        "m": 0.04313919336414648
+      },
+      "max": {
+        "lin": 1.7540119247132955,
+        "tay": 1.5755590963354644,
+        "cubic": 1.529887521525919,
+        "m": 1.009162873893116
+      },
+      "meanBound": 0.28381156798927554,
+      "maxGradientNoiseShift": 0.01330764463467804,
+      "meanLinearBound": 1.1529624725250873
+    }
+  },
+  "seams": {
+    "max": {
+      "lin": 2.220446049250313e-16,
+      "tay": 4.440892098500626e-16,
+      "cubic": 5.551115123125783e-16,
+      "m": 0.13105559453333765
+    },
+    "count": 2720
+  },
+  "mono": {
+    "count": 10400,
+    "nonMonotone": {
+      "lin": 0,
+      "tay": 0,
+      "cubic": 0,
+      "m": 0
+    },
+    "rangeOvershoot": {
+      "lin": 0,
+      "tay": 0,
+      "cubic": 0,
+      "m": 0
+    }
+  },
+  "invalidGuard": {
+    "valid": true,
+    "missingGradient": false,
+    "missingHessian": false,
+    "discontinuous": false,
+    "degenerate": false
+  }
+}
