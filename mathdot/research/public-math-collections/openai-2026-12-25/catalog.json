@@ -38,22 +38,22 @@
       "Partial differential equations": 16
     },
     "stage": {
-      "metadata_only": 230,
+      "metadata_only": 190,
       "independent_related_model_tested": 15,
       "selected_statement_read": 21,
       "independent_lane_selected_statement_read": 25,
       "independent_math_model_tested": 9,
-      "selected_comparator_statement_read": 75,
+      "selected_comparator_statement_read": 115,
       "selected_sections_read": 5,
       "prior_selected_sections_read": 2
     },
     "paper_stage": {
-      "metadata_only": 609,
+      "metadata_only": 569,
       "independent_related_model_tested": 15,
       "selected_statement_read": 22,
       "independent_lane_selected_statement_read": 25,
       "independent_math_model_tested": 9,
-      "selected_comparator_statement_read": 77,
+      "selected_comparator_statement_read": 117,
       "selected_sections_read": 5,
       "prior_selected_sections_read": 2
     }
@@ -2380,13 +2380,13 @@
       "lean_family_doc": "lean/docs/102.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The Unique Games Theorem",
           "path": "preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "A Direct Proof of Optimal Max-Cut Hardness",
@@ -2412,7 +2412,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Fixed error ε,δ∈(0,1/2) translation unique games reduction from binary 3SAT; hardness theorem, not game AI solver. Max-Cut/cover/uncut companions not individually read."
     },
     {
       "family_id": "103",
@@ -2421,15 +2422,16 @@
       "lean_family_doc": "lean/docs/103.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Exact derandomization of logarithmic space: L = RL = BPL",
           "path": "preprints/Exact-Derandomization-of-Logarithmic-Space-L-equals-RL-equals-BPL-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Equality deterministic L, one-sided RL and bounded-error BPL in explicit polynomial-time log workspace Turing model; no finite RAM or speed compiler in selected theorem."
     },
     {
       "family_id": "104",
@@ -2474,15 +2476,16 @@
       "lean_family_doc": "lean/docs/105.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Perfect completeness for 2-to-1 games",
           "path": "preprints/Perfect-completeness-for-2-to-1-games-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Perfect-completeness 2-to-1 projections reduction with fixed rational error, game value computational hardness; not roleplaying game balance or decision algorithm."
     },
     {
       "family_id": "106",
@@ -2539,15 +2542,16 @@
       "lean_family_doc": "lean/docs/108.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A cubic lower bound for border determinantal complexity of the permanent",
           "path": "preprints/A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026/A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Complex permanent exact and coefficientwise border affine determinant representation size ≥m³/(5529600e) for m≥1408. No numeric determinant algorithm speed or arbitrary symbolic circuit bound."
     },
     {
       "family_id": "109",
@@ -2616,15 +2620,16 @@
       "lean_family_doc": "lean/docs/112.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Beyond the Square-Root Exponent for Depth-Three Boolean Circuits",
           "path": "preprints/Beyond-the-Square-Root-Exponent-for-Depth-Three-Boolean-Circuits-September-23-2026/main.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "One polynomial-time Boolean language depth-three OR-AND-OR circuit sizes eventually exceed 2^(A√n) for arbitrary fixed A. No general circuit-depth or small shader instruction bound."
     },
     {
       "family_id": "113",
@@ -2705,7 +2710,7 @@
       "lean_family_doc": "lean/docs/116.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Uniform Matrix Hitting Points in Every Positive Characteristic",
@@ -2717,7 +2722,7 @@
           "title": "One Rational Matrix Hitting Point for Noncommutative Formulas",
           "path": "preprints/One-Rational-Matrix-Hitting-Point-for-Noncommutative-Formulas-September-24-2026/One-Rational-Matrix-Hitting-Point-for-Noncommutative-Formulas-September-24-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Polynomial Hitting Lists for Noncommutative Rational Formulas",
@@ -2725,7 +2730,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Universal rational matrix hitting tuple for division-free noncommutative formula size≤s, characteristic zero; no floating tolerance, polynomial construction bound or GPU benefit in selected theorem. Positive-char/rational formula companions not selected."
     },
     {
       "family_id": "117",
@@ -2962,13 +2968,13 @@
       "lean_family_doc": "lean/docs/129.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "An exponential state lower bound for two-way nondeterministic complementation",
           "path": "preprints/An-exponential-state-lower-bound-for-two-way-nondeterministic-complementation-September-25-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "An exponential two-way deterministic state lower bound for one-way liveness",
@@ -2976,7 +2982,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Two-way NFA complement exponential state lower bound, alphabet depends on n; no fixed-alphabet DFA or task graph memory improvement."
     },
     {
       "family_id": "130",
@@ -3145,15 +3152,16 @@
       "lean_family_doc": "lean/docs/137.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Simulating One-Tape Time in Two-Fifths-Power Space",
           "path": "preprints/Simulating-One-Tape-Time-in-Two-Fifths-Power-Space-September-25-2026/article.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Fixed single writable tape with polylog-accessible initial input, simulation space O(T^(2/5) polylog), unrestricted time. Cannot translate to fast runtime memory saving."
     },
     {
       "family_id": "138",
@@ -3626,15 +3634,16 @@
       "lean_family_doc": "lean/docs/159.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Quasipolynomial Bounds for Arithmetic Progressions",
           "path": "preprints/Quasipolynomial-Bounds-for-Arithmetic-Progressions-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Divergent reciprocal sum positive integer set has arbitrarily long arithmetic progressions; selected statement not finite threshold or procedural sampling algorithm."
     },
     {
       "family_id": "160",
@@ -3643,15 +3652,16 @@
       "lean_family_doc": "lean/docs/160.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Quantitative Superexponential Bounds for van der Waerden Numbers",
           "path": "preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Uniform superexponential lower bound van der Waerden W(r,k) for large k, all r≥2; no construction usable at small finite game pattern scales."
     },
     {
       "family_id": "161",
@@ -3784,15 +3794,16 @@
       "lean_family_doc": "lean/docs/168.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Combinatorial invariance of Kazhdan–Lusztig polynomials",
           "path": "preprints/Combinatorial-Invariance-of-Kazhdan-Lusztig-Polynomials-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Bruhat interval poset isomorphism across arbitrary Coxeter systems preserves equal-parameter KL polynomial, not general graph-isomorphism hash or mesh symmetry classifier."
     },
     {
       "family_id": "169",
@@ -3801,15 +3812,16 @@
       "lean_family_doc": "lean/docs/169.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Elementary positivity of chromatic quasisymmetric functions",
           "path": "preprints/Elementary-Positivity-of-Chromatic-Quasisymmetric-Functions-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Natural unit interval graph chromatic quasisymmetric polynomial elementary expansion via nondescent permutations; not efficient graph coloring, arbitrary collision graph or minimum schedule."
     },
     {
       "family_id": "170",
@@ -3818,13 +3830,13 @@
       "lean_family_doc": "lean/docs/170.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The sharp logarithmic exponent of r(5,t)",
           "path": "preprints/The-Sharp-Logarithmic-Exponent-of-r-5-t-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Sharp logarithmic exponents for fixed off-diagonal Ramsey numbers",
@@ -3832,7 +3844,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Sharp asymptotic logarithmic exponent of R(5,t), existential constants, not finite graph sampling or every fixed s comparator selected."
     },
     {
       "family_id": "171",
@@ -3948,15 +3961,16 @@
       "lean_family_doc": "lean/docs/176.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The second Kahn–Kalai conjecture",
           "path": "preprints/The-second-Kahn-Kalai-conjecture-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Containment threshold vs expectation threshold finite random graph with H edge≥1, factor 6144 exp50 logs; not useful small-n adaptive rendering threshold or arbitrary dependent patterns."
     },
     {
       "family_id": "177",
@@ -4054,7 +4068,7 @@
       "lean_family_doc": "lean/docs/182.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A power saving for intersective polynomial differences with an exponent depending only on the degree",
@@ -4072,9 +4086,10 @@
           "title": "A power saving for square-difference-free sets",
           "path": "preprints/A-power-saving-for-square-difference-free-sets-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Power saving for integer subsets avoiding nonzero square differences in [1,N]; existential exponent and C, no general polynomial/prime variant selected, no finite dither algorithm."
     },
     {
       "family_id": "183",
@@ -4125,15 +4140,16 @@
       "lean_family_doc": "lean/docs/185.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A Counterexample to the Infinite Matroid Packing/Covering Conjecture",
           "path": "preprints/A-Counterexample-to-the-Infinite-Matroid-Packing-Covering-Conjecture-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Two countably infinite self-dual matroids without independent cover/packing-cover; not finite matroid constraints or optimization algorithm."
     },
     {
       "family_id": "186",
@@ -4166,15 +4182,16 @@
       "lean_family_doc": "lean/docs/187.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Snaky in 21 Maker moves",
           "path": "preprints/Snaky-in-21-Maker-moves-September-25-2026/article.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Exact Snaky six-cell Maker–Breaker on empty infinite Z² board, legal strategy in21 moves. No general game AI, dynamic branching or authored ARPG story."
     },
     {
       "family_id": "188",
@@ -4201,15 +4218,16 @@
       "lean_family_doc": "lean/docs/189.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Cycle--clique Ramsey numbers",
           "path": "preprints/Cycle-clique-Ramsey-numbers-September-25-2026/Cycle-clique-Ramsey-numbers-September-25-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Cycle-clique Ramsey exact range m≥n≥3, exception (3,3), not a graph layout or path algorithm."
     },
     {
       "family_id": "190",
@@ -6013,7 +6031,7 @@
       "lean_family_doc": "lean/docs/260.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The spacetime Penrose inequality with charge and original-data rigidity",
@@ -6091,9 +6109,10 @@
           "title": "Area-controlled end replacement and the Bondi Penrose inequality in the CKS class",
           "path": "preprints/Area-controlled-end-replacement-and-the-Bondi-Penrose-inequality-in-the-CKS-class-September-27-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "CKS hyperboloidal end replacement preserves compact interior, completeness/dominant energy and area/mass asymptotically; no full general Bondi-Penrose formalization, no mesh/collider simplification or finite ray metric approximation."
     },
     {
       "family_id": "261",
@@ -6102,7 +6121,7 @@
       "lean_family_doc": "lean/docs/261.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Absolutely Continuous Spectrum for Weak-Disorder Anderson Models in Dimensions at Least Three",
@@ -6114,9 +6133,10 @@
           "title": "Pure-Point Spectrum for the Two-Dimensional Anderson Model at Every Positive Disorder",
           "path": "preprints/Pure-Point-Spectrum-for-the-Two-Dimensional-Anderson-Model-at-Every-Positive-Disorder-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "2D nearest-neighbor Anderson operator IID uniform disorder [-h,h], a.s. spectrum [-4−h,4+h]. Selected support statement not pure-point localization nor 3D continuum renderer, no numerical eigensolver."
     },
     {
       "family_id": "262",
@@ -6155,7 +6175,7 @@
       "lean_family_doc": "lean/docs/263.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Uniform excess charge for Coulomb molecules and the outer radius of neutral atoms",
@@ -6167,7 +6187,7 @@
           "title": "Generalized ionization energies for full Coulomb atoms",
           "path": "preprints/Generalized-ionization-energies-for-full-Coulomb-atoms-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Generalized outer-electron radii of neutral Coulomb atoms",
@@ -6175,7 +6195,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Full nonrelativistic two-spin neutral Coulomb atoms large ionization m→∞ and Z/m→∞ Thomas–Fermi coefficient; not fixed atom simulations or material BRDF."
     },
     {
       "family_id": "264",
@@ -6237,13 +6258,13 @@
       "lean_family_doc": "lean/docs/266.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The maximum number of mutually unbiased bases in dimension six",
           "path": "preprints/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026/The-maximum-number-of-mutually-unbiased-bases-in-dimension-six-September-24-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Exact Fourier certificates for complex Hadamard matrices of order six",
@@ -6251,7 +6272,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Complex dimension6 MUB family bound at most5, not claimed at most3; Fourier character cancellation non-Tao Hadamards. Not a finite texture sampling, orthogonal basis or transform speed advantage."
     },
     {
       "family_id": "267",
@@ -6260,7 +6282,7 @@
       "lean_family_doc": "lean/docs/267.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Bose–Einstein condensation at positive temperature in the dilute hard-sphere gas",
@@ -6290,9 +6312,10 @@
           "title": "Ground-state condensation in the dilute hard-sphere gas",
           "path": "preprints/Ground-state-condensation-in-the-dilute-hard-sphere-gas-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Ground-state dilute hard-sphere Bose gas condensate fraction lower bound liminf c0 for small ρa³, mixed/pure; no positive-temperature theorem selected nor practical fluid simulation."
     },
     {
       "family_id": "268",
@@ -6324,13 +6347,13 @@
       "lean_family_doc": "lean/docs/269.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Uniform Stability of the Spherical Laughlin Gap",
           "path": "preprints/Uniform-Stability-of-the-Spherical-Laughlin-Gap-October-5-2026/uniform-stability-spherical-laughlin-gap.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "A Fock-space inequality and the Laughlin spectral gap",
@@ -6338,7 +6361,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Unperturbed antisymmetric spherical V1 gap≥1/25 times squared distance from Laughlin ground-state line at flux3(N−1), sufficiently large N. Not perturbed scalar stability or finite classical physics."
     },
     {
       "family_id": "270",
@@ -6370,7 +6394,7 @@
       "lean_family_doc": "lean/docs/271.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Bloch's Law for Finite-Range Heisenberg Ferromagnets in Three Dimensions",
@@ -6394,9 +6418,10 @@
           "title": "Spontaneous magnetization in the quantum Heisenberg ferromagnet",
           "path": "preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Quantum nearest-neighbor isotropic Heisenberg ferromagnet Z^d d≥3 low temperature KMS spontaneous magnetization≥S/4. No explicit threshold, Bloch law or finite classical shader."
     },
     {
       "family_id": "272",
@@ -6422,15 +6447,16 @@
       "lean_family_doc": "lean/docs/273.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The entropy photon-number inequality",
           "path": "preprints/The-entropy-photon-number-inequality-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Entropy photon-number inequality independent finite-energy bosonic inputs and n modes through beam splitter. Not classical lighting/ray radiance entropy or rendering noise reduction."
     },
     {
       "family_id": "274",
@@ -6485,15 +6511,16 @@
       "lean_family_doc": "lean/docs/276.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Classical capacity and entropy inequalities for generalized amplitude damping",
           "path": "preprints/Classical-capacity-and-entropy-inequalities-for-generalized-amplitude-damping-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Generalized amplitude-damping quantum channel γ,ν∈[0,1] Holevo additivity same-channel copies; classical operational capacity, not arbitrary partner channels or image/video coding."
     },
     {
       "family_id": "277",
@@ -6502,15 +6529,16 @@
       "lean_family_doc": "lean/docs/277.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Threshold parallel repetition for finite-dimensional entangled games",
           "path": "preprints/Threshold-parallel-repetition-for-finite-dimensional-entangled-games-September-25-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Finite-dimensional entangled threshold repetition universal exp(−κδ^13k/(1+log answer sizes)), not arbitrary gameplay or practical simulation sampling."
     },
     {
       "family_id": "278",
@@ -6553,15 +6581,16 @@
       "lean_family_doc": "lean/docs/280.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Strongly rational unitary vertex operator algebras and conformal nets",
           "path": "preprints/Strongly-rational-unitary-vertex-operator-algebras-and-conformal-nets-September-25-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Simple unitary strongly rational vertex operator algebra polynomial energy, locality, irreducible conformal net existence; not full rationality/tensor equivalence or finite geometry algorithm."
     },
     {
       "family_id": "281",
@@ -6570,13 +6599,13 @@
       "lean_family_doc": "lean/docs/281.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "QAOA attains the SK ground-state energy in the thermodynamic-first limit",
           "path": "preprints/QAOA-attains-the-SK-ground-state-energy-in-the-thermodynamic-first-limit-September-25-2026/QAOA-attains-the-SK-ground-state-energy-in-the-thermodynamic-first-limit-September-25-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Full support of the zero-temperature Sherrington-Kirkpatrick order parameter",
@@ -6584,7 +6613,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Conditional admissible Parisi minimizer/diffusion energy identities and limits; selected theorem does not assert QAOA circuit convergence or practical combinatorial optimization."
     },
     {
       "family_id": "282",
@@ -7393,15 +7423,16 @@
       "lean_family_doc": "lean/docs/322.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A positive solution to Tingley’s problem",
           "path": "preprints/A-positive-solution-to-Tingleys-problem-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Surjective exact unit sphere isometry real Banach nontrivial extends uniquely real-linearly. No approximate noisy embedding guarantee, arbitrary partial samples or practical rig fitting."
     },
     {
       "family_id": "323",
@@ -7410,15 +7441,16 @@
       "lean_family_doc": "lean/docs/323.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Relative independence of the separable quotient problem",
           "path": "preprints/Relative-independence-of-the-separable-quotient-problem-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Conditional CH negative direction separable quotient problem, real/complex infinite Banach. Not unconditional or finite dimension algorithm."
     },
     {
       "family_id": "324",
@@ -7427,13 +7459,13 @@
       "lean_family_doc": "lean/docs/324.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Lipschitz Equivalent Separable Banach Spaces Need Not Be Linearly Isomorphic",
           "path": "preprints/Lipschitz-Equivalent-Separable-Banach-Spaces-Need-Not-Be-Linearly-Isomorphic-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Bi-Lipschitz Absorption of c0 Without a Linear Copy of c0",
@@ -7441,7 +7473,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Separable real Banach bi-Lipschitz equivalent but no linear isomorphism/c0(l2) copy in target. Infinite-dimensional obstruction not finite skeleton feature map."
     },
     {
       "family_id": "325",
@@ -7474,15 +7507,16 @@
       "lean_family_doc": "lean/docs/326.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The cotype–cotype conjecture under the approximation property",
           "path": "preprints/The-cotype-cotype-conjecture-under-the-approximation-property-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Nonzero real Banach with approximation property K-convex iff finite cotype both space and dual; not finite mesh preconditioner or explicit numerical constant."
     },
     {
       "family_id": "327",
@@ -7545,15 +7579,16 @@
       "lean_family_doc": "lean/docs/330.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A uniformly discrete counterexample to bounded approximation in Lipschitz-free spaces",
           "path": "preprints/Failure-of-Bounded-Approximation-in-a-Lipschitz-Free-Space-over-a-Uniformly-Discrete-Metric-Space-September-26-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Countable uniformly discrete unbounded nonproper metric space Lipschitz-free AP without BAP at any bound. Not finite point-cloud compression or finite graph approximation."
     },
     {
       "family_id": "331",
@@ -7813,15 +7848,16 @@
       "lean_family_doc": "lean/docs/342.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Taming implies compatibility on four-manifolds",
           "path": "preprints/Taming-implies-compatibility-on-four-manifolds-October-6-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Fixed almost-complex structure on closed connected smooth 4-manifold, symplectic taming implies compatible form existence, no fixed class or integrability; not rigid-body integrator construction."
     },
     {
       "family_id": "343",
@@ -7906,7 +7942,7 @@
       "lean_family_doc": "lean/docs/347.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Hamiltonian Fixed Points Below the Stable Morse Number in Dimension Twenty-Two",
@@ -7936,9 +7972,10 @@
           "title": "Three fixed points on the symplectic quadric threefold",
           "path": "preprints/A-degenerate-counterexample-to-the-critical-number-Arnold-bound-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Complex quadric threefold Hamiltonian diffeo with exactly3 fixed points, smooth critical number≥4 and degenerate fixed point. Not nondegenerate stronger bound or finite discrete simulation stability."
     },
     {
       "family_id": "348",
@@ -7947,7 +7984,7 @@
       "lean_family_doc": "lean/docs/348.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Zero-Plane Rigidity for Einstein Four-Manifolds",
@@ -7965,9 +8002,10 @@
           "title": "Positively curved Einstein four-manifolds",
           "path": "preprints/Positively-curved-Einstein-four-manifolds-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Closed connected smooth Einstein 4-manifold strictly positive sectional curvature classification up to scaling, includes RP4 without orientability. Not nonnegative curvature gap companion or general 3D asset geometry."
     },
     {
       "family_id": "349",
@@ -8172,15 +8210,16 @@
       "lean_family_doc": "lean/docs/358.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A Three-Manifold Without Conjugate Points and Without a Nonpositively Curved Metric",
           "path": "preprints/A-Three-Manifold-Without-Conjugate-Points-and-Without-a-Nonpositively-Curved-Metric-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Closed orientable smooth 3-manifold metric no conjugate points although no everywhere nonpositive sectional-curvature metric exists. Cannot infer global curvature/geodesic rendering from local sampling."
     },
     {
       "family_id": "359",
@@ -8626,15 +8665,16 @@
       "lean_family_doc": "lean/docs/378.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The Exponential Time Hypothesis is False",
           "path": "preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Fixed k≥2 exact count and SAT bounded-width CNF deterministic asymptotic subexponential bit time/poly tape space in selected theorem. No practical finite constants, structured quest/nav graphs or proof verification; no general complexity claim beyond source statement."
     },
     {
       "family_id": "379",
