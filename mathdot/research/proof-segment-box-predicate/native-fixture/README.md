@@ -31,3 +31,6 @@ The actual check isolates a real engine calculation; no test claims arbitrary sc
 
 ## Initial native parse failure (preserved)
 Root integrator reported actual native invocation of abad431891045b335b9d65e0482fab114f84c9d9 exited 1 before execution, parse error line 147: Expected variable name after 'var'. The GDScript reserved keyword `pass` had been used as a variable name. This successor renames it to `passed` only; no candidate formula, tolerance, fixture inputs, golden values or status logic changed. Native rerun remains pending.
+
+## Native execution 08b6d1d (failed filter; baseline confirmed)
+Actual root integrator native run exited 1. Native stage prediction mismatches: 0; original native disagreements against exact oracle: 183, matching the golden prediction. GDScript candidate wrong: 218; accepted 808 vs expected 775; refused 88 vs expected 121. This was a transcription error in the descending-axis transform: it swapped segment endpoints while negating them, thereby reversing the parameter only on some axes. Correct reflection negates each original endpoint in place and swaps only reflected box limits. The successor changes only these assignments; all golden data, thresholds, arithmetic comparisons and native observations remain unchanged. Rerun pending.

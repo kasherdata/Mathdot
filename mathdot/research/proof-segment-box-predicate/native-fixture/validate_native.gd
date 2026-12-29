@@ -46,10 +46,9 @@ func _filtered_bool(p_from: Vector3, p_to: Vector3, box: AABB, upper: Vector3) -
 		var l: float = box.position[i]
 		var h: float = upper[i]
 		if a > b:
-			var old_a: float = a
 			var old_l: float = l
-			a = -b
-			b = -old_a
+			a = -a
+			b = -b
 			l = -h
 			h = -old_l
 		if a > h or b < l:
