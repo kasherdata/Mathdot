@@ -1,0 +1,235 @@
+{
+  "aggregate_ratio": 0.00967599539266026,
+  "alpha_witness": {
+    "holes": 865,
+    "locks": 946,
+    "red_unchanged": 758
+  },
+  "failures": [],
+  "lifetimes": [
+    {
+      "freed_by_owner": 29,
+      "root_children_unchanged": true,
+      "tracked_remaining": 0
+    },
+    {
+      "freed_by_owner": 29,
+      "root_children_unchanged": true,
+      "tracked_remaining": 0
+    }
+  ],
+  "rows": [
+    {
+      "baseline_rmse": 0.0983065563760351,
+      "candidate_rmse": 0.00101795757368941,
+      "max_rgb_code_error": 0.00392156839370728,
+      "mixed": 878,
+      "mixed_ratio": 0.0103549306497483,
+      "outside_wrong": 0,
+      "phase": 0,
+      "projection": {
+        "depth_residual": 0,
+        "max_pixel_residual": 0.0000341196900990326,
+        "points": 63
+      },
+      "ratio": 0.0103549306497483,
+      "registration_rmse": 0,
+      "unanimous": [
+        371,
+        643,
+        184
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "baseline_rmse": 0.106458302900244,
+      "candidate_rmse": 0.000949858022820215,
+      "max_rgb_code_error": 0.00392156839370728,
+      "mixed": 742,
+      "mixed_ratio": 0.0090355305673442,
+      "outside_wrong": 0,
+      "phase": 1,
+      "projection": {
+        "depth_residual": 0,
+        "max_pixel_residual": 0.0000215791860682657,
+        "points": 63
+      },
+      "ratio": 0.0089223479704563,
+      "registration_rmse": 0,
+      "unanimous": [
+        342,
+        807,
+        198
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "baseline_rmse": 0.0963167816977335,
+      "candidate_rmse": 0.000941929533438994,
+      "max_rgb_code_error": 0.00392156839370728,
+      "mixed": 750,
+      "mixed_ratio": 0.00977949550261146,
+      "outside_wrong": 0,
+      "phase": 2,
+      "projection": {
+        "depth_residual": 0,
+        "max_pixel_residual": 0.0000341196900990326,
+        "points": 63
+      },
+      "ratio": 0.00977949550261146,
+      "registration_rmse": 0,
+      "unanimous": [
+        323,
+        890,
+        118
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "baseline_rmse": 0.0949683681392461,
+      "candidate_rmse": 0.000923659495890108,
+      "max_rgb_code_error": 0.00392156839370728,
+      "mixed": 696,
+      "mixed_ratio": 0.00982901017781498,
+      "outside_wrong": 0,
+      "phase": 3,
+      "projection": {
+        "depth_residual": 0,
+        "max_pixel_residual": 0.0000244259808823699,
+        "points": 63
+      },
+      "ratio": 0.00972596996229107,
+      "registration_rmse": 0,
+      "unanimous": [
+        324,
+        891,
+        159
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "status": "PASS",
+  "texture_bytes_match": true,
+  "timing_missing": 0,
+  "timing_rows": [
+    {
+      "composite_gpu": {
+        "count": 18,
+        "max": 0.00899999961256981,
+        "median": 0.00899999961256981,
+        "p95": 0.00899999961256981
+      },
+      "crop_gpu": {
+        "count": 0
+      },
+      "enabled": false,
+      "full_gpu": {
+        "count": 18,
+        "max": 0.0579999983310699,
+        "median": 0.0320000015199184,
+        "p95": 0.0579999983310699
+      },
+      "sum_proxy_gpu": {
+        "count": 18,
+        "max": 0.063999998383224,
+        "median": 0.0410000011324883,
+        "p95": 0.063999998383224
+      }
+    },
+    {
+      "composite_gpu": {
+        "count": 18,
+        "max": 0.0130000002682209,
+        "median": 0.00800000037997961,
+        "p95": 0.0130000002682209
+      },
+      "crop_gpu": {
+        "count": 18,
+        "max": 0.0520000010728836,
+        "median": 0.0230000000447035,
+        "p95": 0.0520000010728836
+      },
+      "enabled": true,
+      "full_gpu": {
+        "count": 18,
+        "max": 0.0520000010728836,
+        "median": 0.0219999998807907,
+        "p95": 0.0520000010728836
+      },
+      "sum_proxy_gpu": {
+        "count": 18,
+        "max": 0.113000001758337,
+        "median": 0.053999999538064,
+        "p95": 0.113000001758337
+      }
+    },
+    {
+      "composite_gpu": {
+        "count": 18,
+        "max": 0.0130000002682209,
+        "median": 0.0120000001043081,
+        "p95": 0.0130000002682209
+      },
+      "crop_gpu": {
+        "count": 18,
+        "max": 0.0329999998211861,
+        "median": 0.0320000015199184,
+        "p95": 0.0329999998211861
+      },
+      "enabled": true,
+      "full_gpu": {
+        "count": 18,
+        "max": 0.0329999998211861,
+        "median": 0.0320000015199184,
+        "p95": 0.0329999998211861
+      },
+      "sum_proxy_gpu": {
+        "count": 18,
+        "max": 0.078999999910593,
+        "median": 0.0760000012814999,
+        "p95": 0.078999999910593
+      }
+    },
+    {
+      "composite_gpu": {
+        "count": 18,
+        "max": 0.00899999961256981,
+        "median": 0.00899999961256981,
+        "p95": 0.00899999961256981
+      },
+      "crop_gpu": {
+        "count": 0
+      },
+      "enabled": false,
+      "full_gpu": {
+        "count": 18,
+        "max": 0.0329999998211861,
+        "median": 0.0320000015199184,
+        "p95": 0.0329999998211861
+      },
+      "sum_proxy_gpu": {
+        "count": 18,
+        "max": 0.0419999994337559,
+        "median": 0.0410000011324883,
+        "p95": 0.0419999994337559
+      }
+    }
+  ],
+  "timing_status": "MEASURED"
+}
