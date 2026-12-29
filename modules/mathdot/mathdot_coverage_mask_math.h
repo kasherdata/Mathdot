@@ -51,7 +51,7 @@ constexpr uint16_t coverage_half_rne(uint32_t p_count, uint32_t p_shift) {
 		// The input denominator is no larger than 2^24, so this is exact.
 		return uint16_t(p_count << (24 - p_shift));
 	}
-	uint32_t significand;
+	uint32_t significand = 0;
 	if (highest <= 10) {
 		significand = p_count << (10 - highest);
 	} else {
