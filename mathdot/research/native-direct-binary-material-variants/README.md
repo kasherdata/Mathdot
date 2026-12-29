@@ -1,0 +1,24 @@
+# Additional directional binary material variant and timing gates (review-only, all native unrun)
+
+This isolated ordinary Godot project uses the exact `candidate.gdshader` and `standard.gdshader` from native direct candidate successor 1b331590bde85c792115c4f6c9ebe9cdae61fe5a. The prior actual 122 HDR captures PASS and showed equal-bright ~99.90% RMSE reduction and exact unsupported/reference controls. This fixture adds actual excluded renderer variants and a warmed multi-instance scene; no engine source/default changes. Requires matching trusted compiled candidate editor, real nonheadless Forward+ Vulkan. Never substitute mock or CPU screenshots.
+
+Stage this directory as standalone project, run scripts serially:
+```powershell
+& $editor --path . --rendering-method forward_plus --rendering-driver vulkan --script res://variants.gd
+& $editor --path . --rendering-method forward_plus --rendering-driver vulkan --script res://reflection.gd
+& $editor --path . --rendering-method forward_plus --rendering-driver vulkan --script res://timing.gd
+```
+Each prints BINARY_VARIANT_RESULT JSON with exact checks, positive controls, device and, in timing, per-run positive GPU times. Require clean exit zero, no shader errors or invalid image formats, and preserve entire result. All scenes/meshes/texture data synthetic, no private asset/path. All raw identity comparisons include full native RGBH/RGBAH bytes. If output refuses or fails any control, retain evidence; do not silently relax tests.
+
+## variants.gd
+1. Actual ordinary shader vs marker0 complete raw identity and marker0→marker1 positive main-scene change >.003 using original P0 authored material.
+2. Native RenderingServer.bake_render_uv2 on a generated ArrayMesh with explicit UV2 vertices. Compare marker0 vs marker1 raw exact across the actual returned albedo, normal, ORM, emission images. Native positive endpoint class0/1 map contrast albedo>.05 and ORM>.1; failed render/no maps does not count as refusal. The engine API implementation is renderer_scene_render_rd.cpp:1596+, returns those four images; this is a material/UV2 bake test, not lightmap bake.
+3. Actual native depth texture observer (unshaded full-screen observer only, not candidate lighting) reconstructs camera-space depth and verifies candidate marker0 vs marker1 raw equality, with moved underlying geometry >.05 positive depth change. No standalone compute substitute.
+4. Fixed excluded feature shader variants generated from the known local candidate shader: AO, emission, explicit NORMAL write, clearcoat, F82 authored use, custom light(). Each marker0 and marker1 actual Forward+ render raw identical. This tests isolated shader variant fallback, not silently turning off the feature or changing renderer settings.
+5. Native shadow-only caster uses candidate marker toggles, ordinary standard receiver. Actual directional light shadows enabled. Hiding/showing caster must visibly change receiver >.01; marker0/1 shadow raw equality. No claim of production shadow quality/performance.
+
+## reflection.gd
+Real ReflectionProbe UPDATE_ALWAYS, interior, box projection, no ambient. Camera sees an ordinary metallic mirror quad (layer1) but not target quad (layer2); target visible in the native probe capture via cull mask2, receiver reflection_mask1. Actual native probe captures target author shader; ordinary native mirror samples real captured radiance. Hiding target and changing its class endpoints must each visibly change reflection >.01, then stable repeated marker0 captures and marker0/marker1 capture raw equality. If real mirror radiance is absent, no valid capture proof: report HOLD/inconclusive. Positive controls are required because a black/missing capture trivially passes parity. This tests unsupported capture fallback only; **not** mixing native sky/probe classes in candidate shading.
+
+## timing.gd
+400 synthetic disjoint opaque quad instances filling most 1280x720 scene; single shared material, static conditions, actual native directional renderer. Standard (no builtin) vs marker0 raw identity, active marker1 must differ by >.003 at >1000 of sparsely sampled screen positions. ABBA BAAB marker sequence [0,1,1,0,1,0,0,1], 75 warm frames and 120 measured frames each, at least 112 positive viewport GPU timings per segment, per-segment median/p95 and full timing samples. Each warmed capture must be raw-identical to matching pre-timing reference. Same compiled authored shader toggles uniform only; no shader recompilation differences. Keep actual GPU clock/thermal and other workloads comparable; results only for this synthetic draw load, no frame-rate/engine-wide speed claim. Compare off/on per-segment medians and p95, not a single best frame. If candidate increases cost, document quality/performance tradeoff and retain opt-in only; no automatic activation. Actual eligible production asset and representative workload remain unverified.
