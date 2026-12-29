@@ -1,6 +1,6 @@
 @tool
 extends EditorPlugin
-const FILES := ["res://ordinary.obj", "res://near_parallel.obj", "res://near_parallel_compressed.obj"]
+const FILES := ["res://ordinary.obj", "res://near_parallel.obj", "res://near_parallel_compressed.obj", "res://near_directions.obj", "res://near_directions_compressed.obj"]
 var start_msec := 0
 var stable_msec := -1
 func _enter_tree() -> void:
