@@ -302,6 +302,13 @@ func run()->void:
 				check(e.ratio<=.85,"native mip local quality "+str(k))
 			else:
 				e["native_vs_baseline_footprint_reference_rmse"]=rgb_delta(native_ref,r)
+				if k==0:
+					# Same exact shader at footprint 1 and 4 isolates the derivative policy.
+					material_mode("gradient",1)
+					var unscaled:=await shot(full,SIZE*4)
+					e["same_shader_unscaled_vs_scaled_rmse"]=rgb_delta(unscaled,r)
+					e["native_vs_unscaled_explicit_rmse"]=rgb_delta(native_ref,unscaled)
+					check(e.same_shader_unscaled_vs_scaled_rmse>.001,"explicit gradient footprint changes rendered mip coverage/color")
 			visual_rows.append(e)
 	camera_phase(1)
 	material_mode("native",1)
