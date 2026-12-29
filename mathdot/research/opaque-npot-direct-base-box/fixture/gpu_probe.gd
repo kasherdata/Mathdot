@@ -247,8 +247,9 @@ func run():
 	var count:=0
 	var shape_count:=0
 	for k in range(SHAPES.size()):
-		var w:=SHAPES[k].x
-		var h:=SHAPES[k].y
+		var shape:Vector2i=SHAPES[k]
+		var w:int=shape.x
+		var h:int=shape.y
 		var tag:=str(w)+"x"+str(h)
 		var bytes:=source_bytes(w,h,k)
 		var original:=Image.create_from_data(w,h,false,Image.FORMAT_RGB8,bytes)
