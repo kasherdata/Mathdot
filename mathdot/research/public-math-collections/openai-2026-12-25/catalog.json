@@ -38,22 +38,22 @@
       "Partial differential equations": 16
     },
     "stage": {
-      "metadata_only": 259,
+      "metadata_only": 230,
       "independent_related_model_tested": 15,
       "selected_statement_read": 21,
       "independent_lane_selected_statement_read": 25,
       "independent_math_model_tested": 9,
-      "selected_comparator_statement_read": 46,
+      "selected_comparator_statement_read": 75,
       "selected_sections_read": 5,
       "prior_selected_sections_read": 2
     },
     "paper_stage": {
-      "metadata_only": 638,
+      "metadata_only": 609,
       "independent_related_model_tested": 15,
       "selected_statement_read": 22,
       "independent_lane_selected_statement_read": 25,
       "independent_math_model_tested": 9,
-      "selected_comparator_statement_read": 48,
+      "selected_comparator_statement_read": 77,
       "selected_sections_read": 5,
       "prior_selected_sections_read": 2
     }
@@ -2491,15 +2491,16 @@
       "lean_family_doc": "lean/docs/106.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Hardness of finding large independent sets in three-colorable graphs",
           "path": "preprints/Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026/Hardness-of-finding-large-independent-sets-in-three-colorable-graphs-September-24-2026.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "NP-hardness of finding independent set of δn under 3-colorable promise; reduction costs include adjacency matrix. No faster physics conflict coloring or practical algorithm."
     },
     {
       "family_id": "107",
@@ -2733,7 +2734,7 @@
       "lean_family_doc": "lean/docs/117.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Constant-factor hardness of uniform sparsest cut",
@@ -2745,9 +2746,10 @@
           "title": "Near-square-root logarithmic integrality gaps for uniform sparsest cut",
           "path": "preprints/Near-square-root-logarithmic-integrality-gaps-for-uniform-sparsest-cut-September-24-2026/Near-square-root-logarithmic-integrality-gaps-for-uniform-sparsest-cut-September-24-2026.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Existential sequence integrality gap √log n/(loglog n)^3 for uniform all-pairs demands with squared Euclidean triangle-constrained SDP; not every size or computational hardness. No guaranteed graph partition optimizer."
     },
     {
       "family_id": "118",
@@ -2906,15 +2908,16 @@
       "lean_family_doc": "lean/docs/126.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Exponential PSD rank of positively shifted matching matrices",
           "path": "preprints/Exponential-PSD-rank-of-positively-shifted-matching-matrices-October-5-2026/shifted-matching-psd.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected comparator superpolynomial PSD rank (>n^C for each C), not paper exponential positive-shift claim. No finite matching solver improvement."
     },
     {
       "family_id": "127",
@@ -3023,15 +3026,16 @@
       "lean_family_doc": "lean/docs/132.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A superquadratic separation between sensitivity and block sensitivity",
           "path": "preprints/A-superquadratic-separation-between-sensitivity-and-block-sensitivity-September-25-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Total Boolean block sensitivity / sensitivity² unbounded; not direct continuous shader parameter sensitivity or numerical error estimate."
     },
     {
       "family_id": "133",
@@ -3076,7 +3080,7 @@
       "lean_family_doc": "lean/docs/134.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Finite Monoid Computations and a Uniform Generalized Star-Height Bound",
@@ -3094,9 +3098,10 @@
           "title": "Generalized Star Height at Most Three",
           "path": "preprints/Generalized-Star-Height-at-Most-Three-September-25-2026/article.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Generalized regular expressions permit complement and Boolean ops; star depth3 not expression length, DFA states or execution complexity. No native regex optimization claim."
     },
     {
       "family_id": "135",
@@ -3105,15 +3110,16 @@
       "lean_family_doc": "lean/docs/135.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Homogeneous depth-five lower bounds for iterated matrix multiplication",
           "path": "preprints/Homogeneous-depth-five-lower-bounds-for-iterated-matrix-multiplication-September-25-2026/Homogeneous-depth-five-lower-bounds-for-iterated-matrix-multiplication-September-25-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Homogeneous depth-five symbolic circuits for (1,1) n-matrix product of independent variables, gate bounds asymptotic; not numeric matrix/vector multiplication, F32 throughput, or arbitrary circuit complexity."
     },
     {
       "family_id": "136",
@@ -3303,15 +3309,16 @@
       "lean_family_doc": "lean/docs/144.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A smooth three-torus diffeomorphism with simple Lebesgue spectrum",
           "path": "preprints/A-smooth-three-torus-diffeomorphism-with-simple-Lebesgue-spectrum-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Exists smooth measure-preserving 3-torus diffeomorphism with cyclic real vector and full simple Lebesgue spectrum, no explicit efficient finite transform or finite mixing/PRNG quality guarantee."
     },
     {
       "family_id": "145",
@@ -3320,15 +3327,16 @@
       "lean_family_doc": "lean/docs/145.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Rokhlin's multiple-mixing problem for one transformation",
           "path": "preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Invertible probability-preserving mixing implies all finite orders as all successive gaps→∞; no finite gap bound, empirical animation decorrelation or sample quality guarantee."
     },
     {
       "family_id": "146",
@@ -3652,15 +3660,16 @@
       "lean_family_doc": "lean/docs/161.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A counterexample to Sidorenko's conjecture",
           "path": "preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Fixed 35-vertex66-edge bipartite graph finite host violates Sidorenko hom density bound. Not finite mesh texture inference or generic independence."
     },
     {
       "family_id": "162",
@@ -3669,13 +3678,13 @@
       "lean_family_doc": "lean/docs/162.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Balanced counterexamples to Ryser's conjecture at prime orders",
           "path": "preprints/Balanced-Counterexamples-to-Rysers-Conjecture-at-Prime-Orders-September-27-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "A counterexample to Ryser's covering conjecture",
@@ -3683,7 +3692,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Prime q sufficiently large equal-part-size hypergraph counterexample τ=q+1, ν=1, no finite numerical threshold; not general scheduling/cover approximation. Other rank papers scope only."
     },
     {
       "family_id": "164",
@@ -3866,15 +3876,16 @@
       "lean_family_doc": "lean/docs/173.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A proof of Seymour’s second-neighborhood conjecture",
           "path": "preprints/A-proof-of-Seymours-second-neighborhood-conjecture-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Every nonempty finite oriented graph good vertex first outneighbors≤distinct exact distance-two neighbors; sinks trivial. No Dijkstra/physics/graph coloring cost guarantee."
     },
     {
       "family_id": "174",
@@ -4007,15 +4018,16 @@
       "lean_family_doc": "lean/docs/180.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Paired states and Hamiltonian cycles in cubic bipartite planar graphs",
           "path": "preprints/Paired-states-and-Hamiltonian-cycles-in-cubic-bipartite-planar-graphs-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Hamiltonian cycle existence for cubic bipartite planar 3-connected simple graph, no constructive efficient mesh triangle strip or general route solver."
     },
     {
       "family_id": "181",
@@ -4089,7 +4101,7 @@
       "lean_family_doc": "lean/docs/184.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Correspondence coloring graphs with a forbidden clique",
@@ -4101,9 +4113,10 @@
           "title": "A logarithmic independence bound for clique-free graphs",
           "path": "preprints/A-Logarithmic-Independence-Bound-for-Clique-Free-Graphs-September-25-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Existential logarithmic independence lower bound for K_r-free graph r≥4 avg degree≥2; unknown c_r, no algorithm or correspondence coloring theorem here."
     },
     {
       "family_id": "185",
@@ -4170,15 +4183,16 @@
       "lean_family_doc": "lean/docs/188.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The sharp terminal leave in random triangle removal",
           "path": "preprints/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026/The-Sharp-Terminal-Leave-in-Random-Triangle-Removal-September-25-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Uniform random triangle removal from complete graph, terminal remaining edge count /n^1.5 converges L² to 1/(2√2); no finite error rate or triangle mesh simplification."
     },
     {
       "family_id": "189",
@@ -4204,15 +4218,16 @@
       "lean_family_doc": "lean/docs/190.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Polynomial removal fails for ordered binary matrices",
           "path": "preprints/Polynomial-removal-fails-for-ordered-binary-matrices-September-25-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Explicit fixed 66×66 ordered binary pattern removal polynomial bound counterexample, all zeros/ones induced. Not tolerance image matching or algorithm for identifying arbitrary bad regions."
     },
     {
       "family_id": "191",
@@ -4239,15 +4254,16 @@
       "lean_family_doc": "lean/docs/192.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Unbounded Violations of the Square-Root Degree Bound",
           "path": "preprints/Unbounded-Violations-of-the-Square-Root-Degree-Bound-September-26-2026/Unbounded-Violations-of-the-Square-Root-Degree-Bound-September-26-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Unbounded degree-normalized singleton Fourier coefficient sums for Boolean functions; warns against degree-only finite signal influence bounds."
     },
     {
       "family_id": "193",
@@ -4706,7 +4722,7 @@
       "lean_family_doc": "lean/docs/213.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Critical bond and site percolation on the cubic lattice",
@@ -4718,9 +4734,10 @@
           "title": "No percolation at criticality on quasi-transitive graphs",
           "path": "preprints/No-percolation-at-criticality-on-quasi-transitive-graphs-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Critical Bernoulli bond percolation no infinite cluster on infinite connected locally finite quasi-transitive graph with pc<1; no finite-grid crack/flood threshold guarantee. Z3 site companion not selected."
     },
     {
       "family_id": "214",
@@ -4729,15 +4746,16 @@
       "lean_family_doc": "lean/docs/214.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Nonuniqueness of percolation on nonamenable quasi-transitive graphs",
           "path": "preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Infinite connected locally finite nonamenable quasi-transitive percolation separated thresholds and critical mean-field laws; no finite graph reachability/density algorithm."
     },
     {
       "family_id": "215",
@@ -4746,7 +4764,7 @@
       "lean_family_doc": "lean/docs/215.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The canonical massive continuum limit of the two-dimensional O(3) model",
@@ -4776,9 +4794,10 @@
           "title": "Exponential decay in two-dimensional classical O(n) models",
           "path": "preprints/Exponential-decay-in-two-dimensional-classical-On-models-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Finite free-boundary square-lattice O(n), n≥3, nonnegative bounded couplings exponential correlation decay existence constants. No explicit spacing threshold for 3D animation/texture; continuum mass companions not read."
     },
     {
       "family_id": "216",
@@ -4857,7 +4876,7 @@
       "lean_family_doc": "lean/docs/218.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Quenched SLE₃ limits for general weak random-bond Ising models",
@@ -4893,9 +4912,10 @@
           "title": "Buffered comparison and stopping-band resolution in critical Ising",
           "path": "preprints/Buffered-comparison-and-stopping-band-resolution-in-critical-Ising-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Finite graph ferromagnetic Ising conditional mixture likelihood ratios bounded by exp(±4 artanh q0), zero-field FK wired-terminal probability after pinned deletion. q0 exact powerset sum in comparator, not cheap local texture update. Possible independent bounded sampler if actual authored Ising texture exists and inexpensive certified q0 bound; not proposed native."
     },
     {
       "family_id": "219",
@@ -4927,7 +4947,7 @@
       "lean_family_doc": "lean/docs/220.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A directional zero–one law for finite-range-dependent random environments",
@@ -4945,9 +4965,10 @@
           "title": "Directional transience implies ballisticity",
           "path": "preprints/Directional-transience-implies-ballisticity-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "IID uniformly elliptic nearest-neighbor Z^d d≥2 directional transience implies deterministic ballistic velocity projection>0; no finite trajectory convergence rate or generic AI navigation."
     },
     {
       "family_id": "221",
@@ -4956,15 +4977,16 @@
       "lean_family_doc": "lean/docs/221.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The Mézard–Parisi formula for diluted spin glasses",
           "path": "preprints/The-Mezard-Parisi-formula-for-diluted-spin-glasses-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Diluted even-arity Ising pressure thermodynamic limit under admissibility (factorization/independence/integrability/positivity). No finite simulator/renderer."
     },
     {
       "family_id": "222",
@@ -5119,7 +5141,7 @@
       "lean_family_doc": "lean/docs/227.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Universality of critical quench autocorrelations in the Sherrington–Kirkpatrick model",
@@ -5143,7 +5165,7 @@
           "title": "Cutoff throughout the high-temperature Sherrington–Kirkpatrick phase",
           "path": "preprints/Cutoff-throughout-the-high-temperature-Sherrington-Kirkpatrick-phase-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Critical slowing down in the Sherrington–Kirkpatrick model",
@@ -5169,7 +5191,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Ratio cutoff for discrete single-site zero-field Gaussian SK heat bath β<1/2, probability over disorder as n→∞; no explicit finite iteration count, β<1 generalization or continuous-time result selected."
     },
     {
       "family_id": "228",
@@ -5202,7 +5225,7 @@
       "lean_family_doc": "lean/docs/229.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The Reconstruction Threshold for the Ferromagnetic Four-State Potts Model",
@@ -5220,9 +5243,10 @@
           "title": "The exact reconstruction threshold for the three-state symmetric channel",
           "path": "preprints/The-exact-reconstruction-threshold-for-the-three-state-symmetric-channel-September-25-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Three-state symmetric broadcast reconstruction above strict bλ²>1 or dλ²>1, regular/Poisson trees asymptotic positive advantage. No threshold converse selected; not arbitrary character hierarchy or scene graph inference."
     },
     {
       "family_id": "230",
@@ -5231,13 +5255,13 @@
       "lean_family_doc": "lean/docs/230.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "An exact Hausdorff gauge for SLE",
           "path": "preprints/An-exact-Hausdorff-gauge-for-SLE-September-25-2026/An-exact-Hausdorff-gauge-for-SLE-September-25-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "An explicit exact Hausdorff gauge for SLE",
@@ -5245,7 +5269,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Ordinary chordal SLE κ∈(0,8), positive measure of compact positive-time arc in logarithmically corrected gauge; no finite curve sampling, simplification or path length estimator."
     },
     {
       "family_id": "231",
@@ -5319,15 +5344,16 @@
       "lean_family_doc": "lean/docs/234.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "All-temperature pressure for orthogonally invariant Ising spin glasses",
           "path": "preprints/All-temperature-pressure-for-orthogonally-invariant-Ising-spin-glasses-September-25-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Orthogonally invariant Ising pressure zero-field Haar rotations of deterministic spectral data with compact limit/extreme eigenvalue convergence; no arbitrary finite game stiffness matrix or eigen solver."
     },
     {
       "family_id": "235",
@@ -5336,13 +5362,13 @@
       "lean_family_doc": "lean/docs/235.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A Limiting Satisfiability Threshold for Every Fixed Clause Size",
           "path": "preprints/A-Limiting-Satisfiability-Threshold-for-Every-Fixed-Clause-Size-September-25-2026/article.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Linear Variance of the Random 3-SAT Hitting Time",
@@ -5362,7 +5388,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Random k-SAT independent uniform signed distinct-variable clauses with replacement, asymptotic threshold existence k≥3, no solution at criticality or structured game quest constraints, no finite solver."
     },
     {
       "family_id": "236",
@@ -5371,15 +5398,16 @@
       "lean_family_doc": "lean/docs/236.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The sharp factor-of-IID threshold for the free Ising model on regular trees",
           "path": "preprints/The-sharp-factor-of-IID-threshold-for-the-free-Ising-model-on-regular-trees-September-26-2026/article.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Infinite d-regular tree free zero-field Ising factor-of-IID iff tanhβ≤1/√(d−1), including equality. No finitary coding radius, finite scene/texture local generation guarantee."
     },
     {
       "family_id": "237",
@@ -5388,7 +5416,7 @@
       "lean_family_doc": "lean/docs/237.md",
       "triage_priority": "B",
       "triage_reason": "Broad computational/geometry/physical relevance; inspect actual statement and methods before transfer.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Radial transfer estimates and polygon length laws for honeycomb walks",
@@ -5454,7 +5482,7 @@
           "title": "Critical strip-crossing mass on the honeycomb lattice",
           "path": "preprints/Critical-strip-crossing-mass-on-the-honeycomb-lattice-September-26-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Uniform marked-polygon estimates and sharp finite bridge moments",
@@ -5468,7 +5496,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Critical honeycomb strip crossing mass N^-1/4 and horizontal moment N^3/4 comparability, summability. Constants existential, not 3D path lengths or finite terrain sampling."
     },
     {
       "family_id": "238",
