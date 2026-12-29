@@ -32,11 +32,72 @@
 
 #include "core/config/project_settings.h"
 
+#include <cfenv>
+#include <cstring>
+#if defined(__x86_64__) || defined(_M_X64)
+#include <xmmintrin.h>
+#endif
+#ifdef TESTS_ENABLED
+#include "core/string/print_string.h"
+#endif
+
 #include "servers/rendering/renderer_viewport.h"
 #include "servers/rendering/rendering_server.h"
 #include "servers/rendering/rendering_server_types.h"
 
 using namespace RendererRD;
+
+// Review-only first slice: native identity surface transforms on x86-64.
+// Reject DAZ/FTZ as well as non-nearest rounding at both creation and use;
+// otherwise subnormal input comparisons can change when the FP mode changes.
+static constexpr bool _mathdot_static_bone_bounds_mxcsr_ok(uint32_t p_mxcsr) {
+	return (p_mxcsr & 0xe040U) == 0; // FTZ 0x8000, rounding 0x6000, DAZ 0x0040.
+}
+// Pure bit-pattern controls do not modify the renderer's actual FP mode.
+static_assert(_mathdot_static_bone_bounds_mxcsr_ok(0x1f80U));
+static_assert(_mathdot_static_bone_bounds_mxcsr_ok(0x001fU)); // Exception flags do not alter this gate.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x1fc0U)); // DAZ.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x9f80U)); // FTZ.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x9fc0U)); // Both.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x3f80U)); // Rounding down.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x5f80U)); // Rounding up.
+static_assert(!_mathdot_static_bone_bounds_mxcsr_ok(0x7f80U)); // Toward zero.
+
+static bool _mathdot_static_bone_bounds_rounding_ok() {
+#if (defined(__x86_64__) || defined(_M_X64)) && !defined(__FAST_MATH__) && !defined(_M_FP_FAST)
+	return std::fegetround() == FE_TONEAREST && _mathdot_static_bone_bounds_mxcsr_ok(_mm_getcsr());
+#else
+	return false;
+#endif
+}
+
+static bool _mathdot_static_bone_bounds_input_ok(const AABB &p_box) {
+	if (!p_box.is_finite()) {
+		return false;
+	}
+	for (int k = 0; k < 3; k++) {
+		if (p_box.size[k] < 0) {
+			return false;
+		}
+		const real_t p = Math::abs(p_box.position[k]);
+		const real_t s = p_box.size[k];
+		if ((p != 0 && (p < 0x1p-30 || p > 0x1p30)) || (s != 0 && (s < 0x1p-30 || s > 0x1p30))) {
+			return false;
+		}
+	}
+	return true;
+}
+
+#ifdef TESTS_ENABLED
+static bool _mathdot_static_bone_bounds_same_bits(const AABB &p_a, const AABB &p_b) {
+	for (int k = 0; k < 3; k++) {
+		if (std::memcmp(&p_a.position[k], &p_b.position[k], sizeof(real_t)) != 0 || std::memcmp(&p_a.size[k], &p_b.size[k], sizeof(real_t)) != 0) {
+			return false;
+		}
+	}
+	return true;
+}
+#endif
 
 MeshStorage *MeshStorage::singleton = nullptr;
 
@@ -46,6 +107,7 @@ MeshStorage *MeshStorage::get_singleton() {
 
 MeshStorage::MeshStorage() {
 	singleton = this;
+	mathdot_static_bone_bounds_enabled = GLOBAL_GET("rendering/mathdot/rd_static_bone_bounds");
 
 	default_rd_storage_buffer = RD::get_singleton()->storage_buffer_create(sizeof(uint32_t) * 4);
 
@@ -446,6 +508,38 @@ void MeshStorage::mesh_add_surface(RID p_mesh, const RenderingServerTypes::Surfa
 	s->bone_aabbs = new_surface.bone_aabbs; //only really useful for returning them.
 	s->mesh_to_skeleton_xform = p_surface.mesh_to_skeleton_xform;
 
+	// Bone bounds and mesh-to-skeleton transform are assigned once on Surface creation.
+	// Their derived vector dies with this Surface (including clear/remove/replacement).
+	if (mathdot_static_bone_bounds_enabled && (s->format & RSE::ARRAY_FORMAT_BONES) && s->bone_aabbs.size() >= 8 && s->bone_aabbs.size() <= 4096 && s->mesh_to_skeleton_xform == Transform3D() && _mathdot_static_bone_bounds_rounding_ok()) {
+		bool supported = true;
+		int used = 0;
+		for (const AABB &bone : s->bone_aabbs) {
+			if (bone.size == Vector3(-1, -1, -1)) {
+				continue;
+			}
+			if (!_mathdot_static_bone_bounds_input_ok(bone)) {
+				supported = false;
+				break;
+			}
+			used++;
+		}
+		if (supported && used >= 8 && s->mathdot_static_bone_aabbs.resize(s->bone_aabbs.size()) == OK) {
+			AABB *out = s->mathdot_static_bone_aabbs.ptrw();
+			for (int j = 0; j < s->bone_aabbs.size(); j++) {
+				const AABB &bone = s->bone_aabbs[j];
+				// Preserve the sentinel exactly; consumers always check original metadata.
+				out[j] = bone.size == Vector3(-1, -1, -1) ? bone : s->mesh_to_skeleton_xform.xform(bone);
+				if (!out[j].is_finite() && bone.size != Vector3(-1, -1, -1)) {
+					supported = false;
+					break;
+				}
+			}
+			if (!supported) {
+				s->mathdot_static_bone_aabbs.clear();
+			}
+		}
+	}
+
 	s->uv_scale = new_surface.uv_scale;
 
 	if (mesh->blend_shape_count > 0) {
@@ -763,6 +857,20 @@ AABB MeshStorage::mesh_get_aabb(RID p_mesh, RID p_skeleton) {
 		if ((surface.format & RSE::ARRAY_FORMAT_BONES) && surface.bone_aabbs.size()) {
 			int bs = surface.bone_aabbs.size();
 			const AABB *skbones = surface.bone_aabbs.ptr();
+			const AABB *static_skeleton_bounds = nullptr;
+			if (!skeleton->use_2d && !surface.mathdot_static_bone_aabbs.is_empty() && surface.mathdot_static_bone_aabbs.size() == bs && _mathdot_static_bone_bounds_rounding_ok()) {
+				static_skeleton_bounds = surface.mathdot_static_bone_aabbs.ptr();
+			}
+#ifdef TESTS_ENABLED
+			if (static_skeleton_bounds) {
+				// Actual native gate, independent of the stored cache. No script-facing accessor.
+				for (int j = 0; j < bs; j++) {
+					const AABB expected = skbones[j].size == Vector3(-1, -1, -1) ? skbones[j] : surface.mesh_to_skeleton_xform.xform(skbones[j]);
+					CRASH_COND_MSG(!_mathdot_static_bone_bounds_same_bits(expected, static_skeleton_bounds[j]), "Mathdot cached static bone bound differs from original native transform");
+				}
+				print_verbose("MATHDOT_STATIC_BONE_BOUNDS_PARITY " + itos(bs));
+			}
+#endif
 
 			int sbs = skeleton->size;
 			ERR_CONTINUE(bs > sbs);
@@ -823,7 +931,7 @@ AABB MeshStorage::mesh_get_aabb(RID p_mesh, RID p_skeleton) {
 					mtx.origin.z = dataptr[11];
 
 					// Transform bounds to skeleton's space before applying animation data.
-					AABB baabb = surface.mesh_to_skeleton_xform.xform(skbones[j]);
+					AABB baabb = static_skeleton_bounds ? static_skeleton_bounds[j] : surface.mesh_to_skeleton_xform.xform(skbones[j]);
 					baabb = mtx.xform(baabb);
 
 					if (!found_bone_aabb) {

@@ -65,6 +65,7 @@ public:
 
 private:
 	static MeshStorage *singleton;
+	bool mathdot_static_bone_bounds_enabled = false;
 
 	RID default_rd_storage_buffer;
 
@@ -129,6 +130,8 @@ private:
 			AABB aabb;
 
 			Vector<AABB> bone_aabbs;
+			// Empty by default; derived only from this Surface's immutable original metadata.
+			Vector<AABB> mathdot_static_bone_aabbs;
 
 			// Transform used in runtime bone AABBs compute.
 			// As bone AABBs are saved in Mesh space, but bones animation is in Skeleton space.
