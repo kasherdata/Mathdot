@@ -1,0 +1,12 @@
+# P2 selected source screen batch 6
+
+40 additional distinct work IDs, cumulative 222 / 11,003 P2 actual selected statement+README screens; 10,781 remain. 1,102 P1 actual +29 metadata-only unsuitable remain unchanged. Exact pins/blobs/declarations in TSV; no proof checker run or full manuscript claim.
+
+## Strong practical leads
+- 2607.11158, [Koehl/Tillmann](https://arxiv.org/abs/2607.11158), MeshAndAlgorithm.lean:987 proves raster Zernike moment exact via weighted differences of adjacent pixels and degree-n polynomial edge integration with Clenshaw–Curtis order >= n. README explicitly includes internal edge cancellation and weighted polygon hole contours. Adjacent equal raster pixels cancel; smooth masks/binary/flat-color contours may be efficient offline shape QA, dense noise/checkerboards lose sparsity. Could extract exact scalar rotation-invariant moment descriptors for authored painted raster contours. Compare direct pixel-integrated moments with high-order/analytic reference, existing summed-area/cartesian moment and baseline pixel-center approximation, full boundary scan and recurrence costs; no unsupported color quaternion conjugacy (source counterexample), no perceptual identity guarantee, no runtime GPU claim. Need verify not duplicating prior contour work before a witness. 
+- 2506.03025 histopolation from triangle area averages is exactly unisolvent iff generalized polynomial moment Vandermonde invertible. Potential offline texel-average reconstruction if actual explicit smooth polynomial source; not general recovery of high frequency. Strong baseline constrained moment least-squares and direct linear/cell average fitting.
+- 2112.04307 symmetric tridiagonal DMD normal equations for specified chain model, 2308.13835 positive-definite quadratic Hamiltonian continuous norm bound; 2608.02419 Taylor-macro projective scheme lacks A-stability, 2301.13547 explicit material tangent stability loss witness. All useful for offline model QA with known workload and discrete trajectory check; no broad physics/renderer replacement.
+- 2610.14620 Lanczos polynomial variational bound exact Hermitian only; 2505.08587 Anderson sketch error bound requires achievable singular-value gate; 2205.15430 standard full-row-rank SVD and 2110.13328 double saddle point Schur spectrum conditional. No duplicate sparse rig implementation.
+- 2012.13247 learned monotone map need not be subdifferential; don't assume learned image reconstruction is an energy optimizer simply because it is nonexpansive.
+
+No engine/main or PC changes. 
