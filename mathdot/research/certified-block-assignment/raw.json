@@ -1,0 +1,384 @@
+{
+  "tiny_brute": 20,
+  "rows": [
+    {
+      "family": 0,
+      "n": 64,
+      "modes": [
+        0,
+        24,
+        0,
+        0
+      ],
+      "dense_costs": 98304,
+      "candidate_costs": 12288,
+      "dense_relax": 218388,
+      "candidate_relax": 23004,
+      "constraints": 1344,
+      "dense_us": 2567.365,
+      "candidate_us": 715.991,
+      "checksum": 1193814
+    },
+    {
+      "family": 0,
+      "n": 128,
+      "modes": [
+        0,
+        24,
+        0,
+        0
+      ],
+      "dense_costs": 393216,
+      "candidate_costs": 49152,
+      "dense_relax": 1452136,
+      "candidate_relax": 144872,
+      "constraints": 1344,
+      "dense_us": 11323.019,
+      "candidate_us": 2391.48,
+      "checksum": 2034060
+    },
+    {
+      "family": 0,
+      "n": 256,
+      "modes": [
+        0,
+        24,
+        0,
+        0
+      ],
+      "dense_costs": 1572864,
+      "candidate_costs": 196608,
+      "dense_relax": 9716233,
+      "candidate_relax": 945065,
+      "constraints": 1344,
+      "dense_us": 69951.401,
+      "candidate_us": 13664.69,
+      "checksum": 3224920
+    },
+    {
+      "family": 1,
+      "n": 64,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 98304,
+      "candidate_costs": 196608,
+      "dense_relax": 408295,
+      "candidate_relax": 431479,
+      "constraints": 21504,
+      "dense_us": 2560.518,
+      "candidate_us": 3472.692,
+      "checksum": 2062012
+    },
+    {
+      "family": 1,
+      "n": 128,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 393216,
+      "candidate_costs": 786432,
+      "dense_relax": 2872178,
+      "candidate_relax": 3015871,
+      "constraints": 21504,
+      "dense_us": 22324.619,
+      "candidate_us": 22428.357,
+      "checksum": 3107155
+    },
+    {
+      "family": 1,
+      "n": 256,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 1572864,
+      "candidate_costs": 3145728,
+      "dense_relax": 20296510,
+      "candidate_relax": 21260729,
+      "constraints": 21504,
+      "dense_us": 169965.406,
+      "candidate_us": 142676.677,
+      "checksum": 4689873
+    },
+    {
+      "family": 2,
+      "n": 64,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 98304,
+      "candidate_costs": 196608,
+      "dense_relax": 841415,
+      "candidate_relax": 864274,
+      "constraints": 21504,
+      "dense_us": 12542.306,
+      "candidate_us": 11287.026,
+      "checksum": 4720008
+    },
+    {
+      "family": 2,
+      "n": 128,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 393216,
+      "candidate_costs": 786432,
+      "dense_relax": 6019059,
+      "candidate_relax": 6163336,
+      "constraints": 21504,
+      "dense_us": 84071.194,
+      "candidate_us": 88855.777,
+      "checksum": 7449441
+    },
+    {
+      "family": 2,
+      "n": 256,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 1572864,
+      "candidate_costs": 3145728,
+      "dense_relax": 43198780,
+      "candidate_relax": 44157420,
+      "constraints": 21504,
+      "dense_us": 306291.792,
+      "candidate_us": 315797.929,
+      "checksum": 12225330
+    },
+    {
+      "family": 3,
+      "n": 64,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 98304,
+      "candidate_costs": 196608,
+      "dense_relax": 214652,
+      "candidate_relax": 253125,
+      "constraints": 21504,
+      "dense_us": 2028.227,
+      "candidate_us": 2159.625,
+      "checksum": 1189658
+    },
+    {
+      "family": 3,
+      "n": 128,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 393216,
+      "candidate_costs": 786432,
+      "dense_relax": 1413657,
+      "candidate_relax": 1695094,
+      "constraints": 21504,
+      "dense_us": 7901.26,
+      "candidate_us": 12736.981,
+      "checksum": 2018057
+    },
+    {
+      "family": 3,
+      "n": 256,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 1572864,
+      "candidate_costs": 3145728,
+      "dense_relax": 9861755,
+      "candidate_relax": 11994894,
+      "constraints": 21504,
+      "dense_us": 61505.701,
+      "candidate_us": 81312.166,
+      "checksum": 3263040
+    },
+    {
+      "family": 4,
+      "n": 64,
+      "modes": [
+        24,
+        0,
+        0,
+        0
+      ],
+      "dense_costs": 98304,
+      "candidate_costs": 98304,
+      "dense_relax": 216539,
+      "candidate_relax": 216539,
+      "constraints": 0,
+      "dense_us": 840.671,
+      "candidate_us": 1187.359,
+      "checksum": 1160472
+    },
+    {
+      "family": 4,
+      "n": 128,
+      "modes": [
+        24,
+        0,
+        0,
+        0
+      ],
+      "dense_costs": 393216,
+      "candidate_costs": 393216,
+      "dense_relax": 1412137,
+      "candidate_relax": 1412137,
+      "constraints": 0,
+      "dense_us": 6686.875,
+      "candidate_us": 7732.313,
+      "checksum": 1970725
+    },
+    {
+      "family": 4,
+      "n": 256,
+      "modes": [
+        24,
+        0,
+        0,
+        0
+      ],
+      "dense_costs": 1572864,
+      "candidate_costs": 1572864,
+      "dense_relax": 9790597,
+      "candidate_relax": 9790597,
+      "constraints": 0,
+      "dense_us": 43219.083,
+      "candidate_us": 43533.902,
+      "checksum": 3195105
+    },
+    {
+      "family": 5,
+      "n": 64,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 98304,
+      "candidate_costs": 196608,
+      "dense_relax": 527301,
+      "candidate_relax": 561566,
+      "constraints": 21504,
+      "dense_us": 3382.368,
+      "candidate_us": 3982.869,
+      "checksum": 6229710
+    },
+    {
+      "family": 5,
+      "n": 128,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 393216,
+      "candidate_costs": 786432,
+      "dense_relax": 3995245,
+      "candidate_relax": 4238516,
+      "constraints": 21504,
+      "dense_us": 21814.401,
+      "candidate_us": 26706.098,
+      "checksum": 11949975
+    },
+    {
+      "family": 5,
+      "n": 256,
+      "modes": [
+        0,
+        0,
+        0,
+        24
+      ],
+      "dense_costs": 1572864,
+      "candidate_costs": 3145728,
+      "dense_relax": 31735855,
+      "candidate_relax": 33556111,
+      "constraints": 21504,
+      "dense_us": 242908.172,
+      "candidate_us": 250128.907,
+      "checksum": 23042803
+    },
+    {
+      "family": 6,
+      "n": 64,
+      "modes": [
+        0,
+        0,
+        24,
+        0
+      ],
+      "dense_costs": 98304,
+      "candidate_costs": 98304,
+      "dense_relax": 2146560,
+      "candidate_relax": 39168,
+      "constraints": 13440,
+      "dense_us": 16735.412,
+      "candidate_us": 1190.097,
+      "checksum": 1573049
+    },
+    {
+      "family": 6,
+      "n": 128,
+      "modes": [
+        0,
+        0,
+        24,
+        0
+      ],
+      "dense_costs": 393216,
+      "candidate_costs": 393216,
+      "dense_relax": 16974336,
+      "candidate_relax": 287232,
+      "constraints": 13440,
+      "dense_us": 119069.805,
+      "candidate_us": 7677.259,
+      "checksum": 12586343
+    },
+    {
+      "family": 6,
+      "n": 256,
+      "modes": [
+        0,
+        0,
+        24,
+        0
+      ],
+      "dense_costs": 1572864,
+      "candidate_costs": 1572864,
+      "dense_relax": 135005184,
+      "candidate_relax": 2196480,
+      "constraints": 13440,
+      "dense_us": 632042.992,
+      "candidate_us": 22469.626,
+      "checksum": 100680188
+    }
+  ],
+  "checks": 504
+}
