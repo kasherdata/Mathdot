@@ -1,0 +1,124 @@
+{
+  "R": 0.38,
+  "opt": {
+    "q": 1.0602319098919368,
+    "r0": 0.1955540420912457,
+    "E": 0.007928686802254004
+  },
+  "transform": {
+    "scale": [
+      3,
+      0.5,
+      1.7
+    ],
+    "worldNormal": [
+      0.6053507342034462,
+      0.4035671561356308,
+      0.6860641654305724
+    ],
+    "worldRigidVsNonuniformGeneratedDegrees": 1.9900844478148065,
+    "worldRefVsStretchedDegrees": 1.1548001581527445,
+    "localThenInverseTransposeVsProjectTransformedVectorDegrees": 22.096905563214086
+  },
+  "rhoLimits": {
+    "root": 0.22610190613973988,
+    "mean": 0.3130981847436683,
+    "mid": 0.3182440007272061,
+    "opt": 0.39113074338878695
+  },
+  "stats": {
+    "n": 40000,
+    "boundViol": 0,
+    "float32Viol": 0,
+    "maxFixed": 0.4366863061730869,
+    "maxF32": 0.4366863132600573,
+    "maxShared": 0.49360370928718417,
+    "maxNative": 18.991982328590193,
+    "meanFixed": 0.2506807154199197,
+    "meanF32": 0.250680715954306,
+    "meanShared": 0.028237677462002637,
+    "meanNative": 2.9663941912834644,
+    "fp32Delta": 0.000007638502431697889
+  },
+  "extreme": {
+    "N": [
+      0,
+      0.5716410225734287,
+      0.8205038338187121
+    ],
+    "w": [
+      0,
+      0.3267734586887953,
+      0.6732265413112046
+    ],
+    "xy": [
+      [
+        0,
+        0
+      ],
+      [
+        0.38,
+        0
+      ],
+      [
+        -0.1955540420912457,
+        0
+      ]
+    ],
+    "E": 0.45428029085023114,
+    "angle": 0.4542707719059282,
+    "f32Angle": 0.4542709075066443,
+    "slopeDifference": 0.007928686802254004,
+    "expectedAngle": 0.45427077190593296
+  },
+  "encoding": {
+    "blocks": 6000,
+    "rgbaOutside": 3272,
+    "bc5Outside": 4337,
+    "maxOriginal": 0.3800000000000001,
+    "maxRGBA": 0.38523299420369617,
+    "maxBC5": 0.4547922485021923,
+    "maxOvershoot": 0.0747922485021923
+  },
+  "height": {
+    "planar_unit": {
+      "n": 1000,
+      "meanScaled": 1.2234747763382508e-9,
+      "maxScaled": 2.741555547015453e-9,
+      "meanUnscaled": 1.2234747763382508e-9,
+      "maxUnscaled": 2.741555547015453e-9
+    },
+    "planar_scaled": {
+      "n": 1000,
+      "meanScaled": 7.458003073983144e-9,
+      "maxScaled": 1.9442828682386616e-8,
+      "meanUnscaled": 4.853057736975674,
+      "maxUnscaled": 10.9753271128645
+    },
+    "planar_negative": {
+      "n": 1000,
+      "meanScaled": 4.039481502061856e-9,
+      "maxScaled": 1.2242918229980031e-8,
+      "meanUnscaled": 9.828164720902684,
+      "maxUnscaled": 29.185386443468108
+    },
+    "sphere_frozen": {
+      "n": 1000,
+      "meanScaled": 1.4699907534862512e-9,
+      "maxScaled": 3.3047429944215705e-9,
+      "meanUnscaled": 1.4699907534862512e-9,
+      "maxUnscaled": 3.3047429944215705e-9
+    },
+    "sphere_variable": {
+      "n": 1000,
+      "meanScaled": 1.912143651767093,
+      "maxScaled": 6.02929367317112,
+      "meanUnscaled": 1.912143651767093,
+      "maxUnscaled": 6.02929367317112
+    }
+  },
+  "axisDepth": {
+    "nativeVsScaledSlopeDegrees": 0.35306668016771137,
+    "nativeVsCompatibilityDegrees": 0
+  }
+}
