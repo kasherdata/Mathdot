@@ -1,0 +1,1160 @@
+[
+  {
+    "mode": "skewed",
+    "width": 48,
+    "height": 36,
+    "frames": 6,
+    "K": 12,
+    "total": 663552,
+    "range": 267584,
+    "active": 239472,
+    "badUpper": 0,
+    "result": {
+      "reference": {
+        "laneTaps": 3211008,
+        "waveTaps": 127008,
+        "lightEval": 267584,
+        "tapRatio": 1.1173915948419857,
+        "waveRatio": 1.0468842729970327,
+        "rmse": 0,
+        "displayRMSE": 0,
+        "temporalRMSE": 0,
+        "displayTemporalRMSE": 0,
+        "peak": 0,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "zero": {
+        "laneTaps": 2873664,
+        "waveTaps": 121320,
+        "lightEval": 239472,
+        "tapRatio": 1,
+        "waveRatio": 1,
+        "rmse": 0,
+        "displayRMSE": 0,
+        "temporalRMSE": 0,
+        "displayTemporalRMSE": 0,
+        "peak": 0,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "fixed4": {
+        "laneTaps": 957888,
+        "waveTaps": 40440,
+        "lightEval": 239472,
+        "tapRatio": 0.3333333333333333,
+        "waveRatio": 0.3333333333333333,
+        "rmse": 0.0009122003150012642,
+        "displayRMSE": 0.001571806439692015,
+        "temporalRMSE": 0.0012987585001001949,
+        "displayTemporalRMSE": 0.0022472324392425235,
+        "peak": 0.014657036173632329,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "fixed6": {
+        "laneTaps": 1436832,
+        "waveTaps": 60660,
+        "lightEval": 239472,
+        "tapRatio": 0.5,
+        "waveRatio": 0.5,
+        "rmse": 0.000665067765781175,
+        "displayRMSE": 0.0011448843066830523,
+        "temporalRMSE": 0.0009661011611537845,
+        "displayTemporalRMSE": 0.0016550840085407,
+        "peak": 0.014657036173632329,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "fixed8": {
+        "laneTaps": 1915776,
+        "waveTaps": 80880,
+        "lightEval": 239472,
+        "tapRatio": 0.6666666666666666,
+        "waveRatio": 0.6666666666666666,
+        "rmse": 0.00048080034666143565,
+        "displayRMSE": 0.0008396210108019839,
+        "temporalRMSE": 0.0006894996030040793,
+        "displayTemporalRMSE": 0.0012020547760660714,
+        "peak": 0.00970202176520929,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "fixed10": {
+        "laneTaps": 2394720,
+        "waveTaps": 101100,
+        "lightEval": 239472,
+        "tapRatio": 0.8333333333333334,
+        "waveRatio": 0.8333333333333334,
+        "rmse": 0.0003110891447497845,
+        "displayRMSE": 0.0005322174600820434,
+        "temporalRMSE": 0.000456425606449431,
+        "displayTemporalRMSE": 0.0007845252316826674,
+        "peak": 0.005871525102699615,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "fixed11": {
+        "laneTaps": 2634192,
+        "waveTaps": 111210,
+        "lightEval": 239472,
+        "tapRatio": 0.9166666666666666,
+        "waveRatio": 0.9166666666666666,
+        "rmse": 0.00027596685967705756,
+        "displayRMSE": 0.00048084985090463114,
+        "temporalRMSE": 0.0004479711251654083,
+        "displayTemporalRMSE": 0.0007759043399498843,
+        "peak": 0.004425008466670939,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "spread4": {
+        "laneTaps": 957888,
+        "waveTaps": 40440,
+        "lightEval": 239472,
+        "tapRatio": 0.3333333333333333,
+        "waveRatio": 0.3333333333333333,
+        "rmse": 0.0013867774090799354,
+        "displayRMSE": 0.002412800514327917,
+        "temporalRMSE": 0.0023125254466054746,
+        "displayTemporalRMSE": 0.004014698670074958,
+        "peak": 0.027876819179453304,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "spread6": {
+        "laneTaps": 1436832,
+        "waveTaps": 60660,
+        "lightEval": 239472,
+        "tapRatio": 0.5,
+        "waveRatio": 0.5,
+        "rmse": 0.0005549681417268915,
+        "displayRMSE": 0.0009601776160416681,
+        "temporalRMSE": 0.0008664460329769718,
+        "displayTemporalRMSE": 0.0014839031999846672,
+        "peak": 0.014472014108944928,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "spread8": {
+        "laneTaps": 1915776,
+        "waveTaps": 80880,
+        "lightEval": 239472,
+        "tapRatio": 0.6666666666666666,
+        "waveRatio": 0.6666666666666666,
+        "rmse": 0.0006933887045399681,
+        "displayRMSE": 0.0011974488327376226,
+        "temporalRMSE": 0.0011562627233027381,
+        "displayTemporalRMSE": 0.0019864856946432002,
+        "peak": 0.013938409589726655,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "spread10": {
+        "laneTaps": 2394720,
+        "waveTaps": 101100,
+        "lightEval": 239472,
+        "tapRatio": 0.8333333333333334,
+        "waveRatio": 0.8333333333333334,
+        "rmse": 0.00032608489881594136,
+        "displayRMSE": 0.0005661171082808171,
+        "temporalRMSE": 0.0005210666764752963,
+        "displayTemporalRMSE": 0.0009005270925078194,
+        "peak": 0.007245459960436129,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "randMixed8": {
+        "laneTaps": 1975676,
+        "waveTaps": 90548,
+        "lightEval": 239472,
+        "tapRatio": 0.6875111356094519,
+        "waveRatio": 0.7463567424991757,
+        "rmse": 0.0004563917914782275,
+        "displayRMSE": 0.0007988870017605327,
+        "temporalRMSE": 0.0006454023759570342,
+        "displayTemporalRMSE": 0.00112407297263142,
+        "peak": 0.009173321035811546,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "wholeDrop.003": {
+        "laneTaps": 913644,
+        "waveTaps": 80772,
+        "lightEval": 239472,
+        "tapRatio": 0.31793696131489274,
+        "waveRatio": 0.6657764589515331,
+        "rmse": 0.0019091546341652684,
+        "displayRMSE": 0.003865103165037706,
+        "temporalRMSE": 0.00037915677171716664,
+        "displayTemporalRMSE": 0.0008301884514456502,
+        "peak": 0.002999989349756954,
+        "boundViol": 0,
+        "meanCharged": 0.0028008327053468812
+      },
+      "wholeMid.003": {
+        "laneTaps": 628128,
+        "waveTaps": 70740,
+        "lightEval": 239472,
+        "tapRatio": 0.21858087793144917,
+        "waveRatio": 0.5830860534124629,
+        "rmse": 0.0017542971478579222,
+        "displayRMSE": 0.0035128220223133756,
+        "temporalRMSE": 0.0006225632816770464,
+        "displayTemporalRMSE": 0.0013605783350141357,
+        "peak": 0.0029999939246225793,
+        "boundViol": 0,
+        "meanCharged": 0.0025577343521057732
+      },
+      "partial.001": {
+        "laneTaps": 2290514,
+        "waveTaps": 111786,
+        "lightEval": 239472,
+        "tapRatio": 0.7970709171287944,
+        "waveRatio": 0.9214144411473788,
+        "rmse": 0.0006989325470459129,
+        "displayRMSE": 0.0013969473043753864,
+        "temporalRMSE": 0.00028539290598466525,
+        "displayTemporalRMSE": 0.0005473829529626683,
+        "peak": 0.000999999957845582,
+        "boundViol": 0,
+        "meanCharged": 0.0009962770434756147
+      },
+      "partial.003": {
+        "laneTaps": 2019095,
+        "waveTaps": 106448,
+        "lightEval": 239472,
+        "tapRatio": 0.7026204176967106,
+        "waveRatio": 0.8774151005605012,
+        "rmse": 0.00212406261464965,
+        "displayRMSE": 0.004233434383629488,
+        "temporalRMSE": 0.0006878950484207476,
+        "displayTemporalRMSE": 0.0012783301039606294,
+        "peak": 0.002999999981118967,
+        "boundViol": 0,
+        "meanCharged": 0.0029181509686005505
+      },
+      "partial.01": {
+        "laneTaps": 1376214,
+        "waveTaps": 87831,
+        "lightEval": 239472,
+        "tapRatio": 0.47890567582013766,
+        "waveRatio": 0.7239614243323442,
+        "rmse": 0.0063800337257687465,
+        "displayRMSE": 0.011911383328335069,
+        "temporalRMSE": 0.0015140168877501236,
+        "displayTemporalRMSE": 0.002815297697935132,
+        "peak": 0.009999999935581816,
+        "boundViol": 0,
+        "meanCharged": 0.008903724399791911
+      },
+      "partial.03": {
+        "laneTaps": 322224,
+        "waveTaps": 43121,
+        "lightEval": 239472,
+        "tapRatio": 0.11213001937596044,
+        "waveRatio": 0.35543191559512033,
+        "rmse": 0.013166026720609823,
+        "displayRMSE": 0.02215201107867894,
+        "temporalRMSE": 0.002898796414392114,
+        "displayTemporalRMSE": 0.004874326442036982,
+        "peak": 0.02999999997308589,
+        "boundViol": 0,
+        "meanCharged": 0.016937679353465025
+      },
+      "partialCheap.003": {
+        "laneTaps": 2488592,
+        "waveTaps": 114526,
+        "lightEval": 239472,
+        "tapRatio": 0.8659996436604975,
+        "waveRatio": 0.9439993405868777,
+        "rmse": 0.0002049099934145758,
+        "displayRMSE": 0.0004068922577542182,
+        "temporalRMSE": 0.00010904593752090386,
+        "displayTemporalRMSE": 0.00022482350034501355,
+        "peak": 0.0011942661046494066,
+        "boundViol": 0,
+        "meanCharged": 0.0029962376241903866
+      },
+      "partialCheap.01": {
+        "laneTaps": 2377991,
+        "waveTaps": 112948,
+        "lightEval": 239472,
+        "tapRatio": 0.8275118455045545,
+        "waveRatio": 0.9309924167490933,
+        "rmse": 0.0007310570478850822,
+        "displayRMSE": 0.0014385064138717756,
+        "temporalRMSE": 0.0003304624496868916,
+        "displayTemporalRMSE": 0.000612848451886172,
+        "peak": 0.004331073145006248,
+        "boundViol": 0,
+        "meanCharged": 0.009995540539812805
+      },
+      "partialSorted.003": {
+        "laneTaps": 326776,
+        "waveTaps": 23464,
+        "lightEval": 239472,
+        "tapRatio": 0.11371405982049397,
+        "waveRatio": 0.19340586877678867,
+        "rmse": 0.0017307513753892093,
+        "displayRMSE": 0.0033450961342478608,
+        "temporalRMSE": 0.0003562590793160492,
+        "displayTemporalRMSE": 0.0007282409357370422,
+        "peak": 0.0029999994223736393,
+        "boundViol": 0,
+        "meanCharged": 0.0028111369374722982
+      },
+      "partialSorted.01": {
+        "laneTaps": 132665,
+        "waveTaps": 11005,
+        "lightEval": 239472,
+        "tapRatio": 0.04616580087303178,
+        "waveRatio": 0.09071051763930102,
+        "rmse": 0.006012008809865052,
+        "displayRMSE": 0.01125861693917386,
+        "temporalRMSE": 0.0012694800975123553,
+        "displayTemporalRMSE": 0.0023851475720039015,
+        "peak": 0.009999946873055943,
+        "boundViol": 0,
+        "meanCharged": 0.008708170059744327
+      },
+      "meanSorted.001": {
+        "laneTaps": 1310595,
+        "waveTaps": 67510,
+        "lightEval": 239472,
+        "tapRatio": 0.4560710646756197,
+        "waveRatio": 0.5564622485987472,
+        "rmse": 0.00002242803805442264,
+        "displayRMSE": 0.00004299348479860802,
+        "temporalRMSE": 0.0000310310130504605,
+        "displayTemporalRMSE": 0.00005958334810601088,
+        "peak": 0.0005001762662751874,
+        "boundViol": 0,
+        "meanCharged": 0.0009965309948110216
+      },
+      "meanSorted.003": {
+        "laneTaps": 711750,
+        "waveTaps": 42939,
+        "lightEval": 239472,
+        "tapRatio": 0.24768031335604998,
+        "waveRatio": 0.35393175074183975,
+        "rmse": 0.00005839484470519039,
+        "displayRMSE": 0.00011396981505426283,
+        "temporalRMSE": 0.00008264440485719234,
+        "displayTemporalRMSE": 0.00015911115768379585,
+        "peak": 0.0011383182024698665,
+        "boundViol": 0,
+        "meanCharged": 0.0029218307265699572
+      },
+      "meanSorted.01": {
+        "laneTaps": 441398,
+        "waveTaps": 24810,
+        "lightEval": 239472,
+        "tapRatio": 0.15360111690162803,
+        "waveRatio": 0.20450049455984173,
+        "rmse": 0.00034471999161356,
+        "displayRMSE": 0.0006542119309144975,
+        "temporalRMSE": 0.0005150885950815638,
+        "displayTemporalRMSE": 0.0009657033587084096,
+        "peak": 0.004556845202205888,
+        "boundViol": 0,
+        "meanCharged": 0.009174345462551544
+      },
+      "meanSorted.03": {
+        "laneTaps": 303352,
+        "waveTaps": 16801,
+        "lightEval": 239472,
+        "tapRatio": 0.1055627937016993,
+        "waveRatio": 0.1384849983514672,
+        "rmse": 0.0009261503152504124,
+        "displayRMSE": 0.0016880955442821542,
+        "temporalRMSE": 0.0013097846502936605,
+        "displayTemporalRMSE": 0.0023681745784597625,
+        "peak": 0.017057703405213218,
+        "boundViol": 0,
+        "meanCharged": 0.022851850590089033
+      },
+      "meanNative.003": {
+        "laneTaps": 2212760,
+        "waveTaps": 110506,
+        "lightEval": 239472,
+        "tapRatio": 0.7700134740874368,
+        "waveRatio": 0.9108638311902407,
+        "rmse": 0.00017655852526177377,
+        "displayRMSE": 0.0003245778930870401,
+        "temporalRMSE": 0.00026024354016800566,
+        "displayTemporalRMSE": 0.0004736766764351935,
+        "peak": 0.00295125638187492,
+        "boundViol": 0,
+        "meanCharged": 0.0029682625226068447
+      },
+      "meanNative.01": {
+        "laneTaps": 1859162,
+        "waveTaps": 101469,
+        "lightEval": 239472,
+        "tapRatio": 0.646965685619474,
+        "waveRatio": 0.8363748763600396,
+        "rmse": 0.00045412276262703417,
+        "displayRMSE": 0.0008436026182436323,
+        "temporalRMSE": 0.0006519734528380502,
+        "displayTemporalRMSE": 0.0011972223019349288,
+        "peak": 0.005777063187704393,
+        "boundViol": 0,
+        "meanCharged": 0.0095044414165006
+      },
+      "meanSortedCheap.003": {
+        "laneTaps": 1937963,
+        "waveTaps": 95583,
+        "lightEval": 239472,
+        "tapRatio": 0.6743874718825862,
+        "waveRatio": 0.7878585558852621,
+        "rmse": 0.000009857191808404048,
+        "displayRMSE": 0.000021199538061544702,
+        "temporalRMSE": 0.000014021882742638147,
+        "displayTemporalRMSE": 0.000030081364629891455,
+        "peak": 0.00018813354127787674,
+        "boundViol": 0,
+        "meanCharged": 0.0029890219040997375
+      },
+      "meanSortedCheap.01": {
+        "laneTaps": 1419010,
+        "waveTaps": 79436,
+        "lightEval": 239472,
+        "tapRatio": 0.49379816151087946,
+        "waveRatio": 0.6547642598087702,
+        "rmse": 0.000023795854495272566,
+        "displayRMSE": 0.00004830844325473897,
+        "temporalRMSE": 0.0000333987663008118,
+        "displayTemporalRMSE": 0.00006771949019367644,
+        "peak": 0.0004335431136008039,
+        "boundViol": 0,
+        "meanCharged": 0.009977415191676437
+      }
+    },
+    "tight": [
+      {
+        "k": 1,
+        "retained": 0,
+        "err": 0.6691666666666666,
+        "bound": 0.6691666666666666
+      },
+      {
+        "k": 1,
+        "retained": 1,
+        "err": 0.6691666666666666,
+        "bound": 0.6691666666666666
+      },
+      {
+        "k": 2,
+        "retained": 0,
+        "err": 0.6083333333333334,
+        "bound": 0.6083333333333333
+      },
+      {
+        "k": 2,
+        "retained": 1,
+        "err": 0.6083333333333334,
+        "bound": 0.6083333333333333
+      },
+      {
+        "k": 3,
+        "retained": 0,
+        "err": 0.5475,
+        "bound": 0.5475
+      },
+      {
+        "k": 3,
+        "retained": 1,
+        "err": 0.5475,
+        "bound": 0.5475
+      },
+      {
+        "k": 4,
+        "retained": 0,
+        "err": 0.48666666666666664,
+        "bound": 0.48666666666666664
+      },
+      {
+        "k": 4,
+        "retained": 1,
+        "err": 0.4866666666666667,
+        "bound": 0.48666666666666664
+      },
+      {
+        "k": 5,
+        "retained": 0,
+        "err": 0.42583333333333334,
+        "bound": 0.4258333333333333
+      },
+      {
+        "k": 5,
+        "retained": 1,
+        "err": 0.4258333333333333,
+        "bound": 0.4258333333333333
+      },
+      {
+        "k": 6,
+        "retained": 0,
+        "err": 0.365,
+        "bound": 0.365
+      },
+      {
+        "k": 6,
+        "retained": 1,
+        "err": 0.365,
+        "bound": 0.365
+      },
+      {
+        "k": 7,
+        "retained": 0,
+        "err": 0.3041666666666667,
+        "bound": 0.30416666666666664
+      },
+      {
+        "k": 7,
+        "retained": 1,
+        "err": 0.30416666666666664,
+        "bound": 0.30416666666666664
+      },
+      {
+        "k": 8,
+        "retained": 0,
+        "err": 0.24333333333333332,
+        "bound": 0.24333333333333332
+      },
+      {
+        "k": 8,
+        "retained": 1,
+        "err": 0.24333333333333335,
+        "bound": 0.24333333333333332
+      },
+      {
+        "k": 9,
+        "retained": 0,
+        "err": 0.1825,
+        "bound": 0.1825
+      },
+      {
+        "k": 9,
+        "retained": 1,
+        "err": 0.1825,
+        "bound": 0.1825
+      },
+      {
+        "k": 10,
+        "retained": 0,
+        "err": 0.12166666666666666,
+        "bound": 0.12166666666666666
+      },
+      {
+        "k": 10,
+        "retained": 1,
+        "err": 0.12166666666666663,
+        "bound": 0.12166666666666666
+      },
+      {
+        "k": 11,
+        "retained": 0,
+        "err": 0.06083333333333333,
+        "bound": 0.06083333333333333
+      },
+      {
+        "k": 11,
+        "retained": 1,
+        "err": 0.06083333333333336,
+        "bound": 0.06083333333333333
+      },
+      {
+        "k": 12,
+        "retained": 0,
+        "err": 0,
+        "bound": 0
+      },
+      {
+        "k": 12,
+        "retained": 1,
+        "err": 0,
+        "bound": 0
+      }
+    ]
+  },
+  {
+    "mode": "balanced",
+    "width": 48,
+    "height": 36,
+    "frames": 6,
+    "K": 12,
+    "total": 663552,
+    "range": 310774,
+    "active": 272972,
+    "badUpper": 0,
+    "result": {
+      "reference": {
+        "laneTaps": 3729288,
+        "waveTaps": 141384,
+        "lightEval": 310774,
+        "tapRatio": 1.1384830678604398,
+        "waveRatio": 1.0425626050791965,
+        "rmse": 0,
+        "displayRMSE": 0,
+        "temporalRMSE": 0,
+        "displayTemporalRMSE": 0,
+        "peak": 0,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "zero": {
+        "laneTaps": 3275664,
+        "waveTaps": 135612,
+        "lightEval": 272972,
+        "tapRatio": 1,
+        "waveRatio": 1,
+        "rmse": 0,
+        "displayRMSE": 0,
+        "temporalRMSE": 0,
+        "displayTemporalRMSE": 0,
+        "peak": 0,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "fixed4": {
+        "laneTaps": 1091888,
+        "waveTaps": 45204,
+        "lightEval": 272972,
+        "tapRatio": 0.3333333333333333,
+        "waveRatio": 0.3333333333333333,
+        "rmse": 0.21254343497672304,
+        "displayRMSE": 0.0019311948404137952,
+        "temporalRMSE": 0.3044357671415077,
+        "displayTemporalRMSE": 0.002238343914953912,
+        "peak": 19.138021558819958,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "fixed6": {
+        "laneTaps": 1637832,
+        "waveTaps": 67806,
+        "lightEval": 272972,
+        "tapRatio": 0.5,
+        "waveRatio": 0.5,
+        "rmse": 0.16376850616864758,
+        "displayRMSE": 0.0015051210547274106,
+        "temporalRMSE": 0.2205269702129894,
+        "displayTemporalRMSE": 0.001834390603091485,
+        "peak": 13.787813536419847,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "fixed8": {
+        "laneTaps": 2183776,
+        "waveTaps": 90408,
+        "lightEval": 272972,
+        "tapRatio": 0.6666666666666666,
+        "waveRatio": 0.6666666666666666,
+        "rmse": 0.1445314763542351,
+        "displayRMSE": 0.0010705166453125058,
+        "temporalRMSE": 0.22513748319763024,
+        "displayTemporalRMSE": 0.0014283351407489697,
+        "peak": 13.787813536419847,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "fixed10": {
+        "laneTaps": 2729720,
+        "waveTaps": 113010,
+        "lightEval": 272972,
+        "tapRatio": 0.8333333333333334,
+        "waveRatio": 0.8333333333333334,
+        "rmse": 0.10819658000508371,
+        "displayRMSE": 0.0007214138035553545,
+        "temporalRMSE": 0.16474526676218212,
+        "displayTemporalRMSE": 0.0009672254981351389,
+        "peak": 7.721352445480974,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "fixed11": {
+        "laneTaps": 3002692,
+        "waveTaps": 124311,
+        "lightEval": 272972,
+        "tapRatio": 0.9166666666666666,
+        "waveRatio": 0.9166666666666666,
+        "rmse": 0.06927673588312903,
+        "displayRMSE": 0.000595878618361499,
+        "temporalRMSE": 0.10984583208422713,
+        "displayTemporalRMSE": 0.0009433805995593957,
+        "peak": 6.267210819273899,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "spread4": {
+        "laneTaps": 1091888,
+        "waveTaps": 45204,
+        "lightEval": 272972,
+        "tapRatio": 0.3333333333333333,
+        "waveRatio": 0.3333333333333333,
+        "rmse": 0.23933220945967904,
+        "displayRMSE": 0.002721685520508133,
+        "temporalRMSE": 0.4110267687972799,
+        "displayTemporalRMSE": 0.004802820226903117,
+        "peak": 19.927633371289296,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "spread6": {
+        "laneTaps": 1637832,
+        "waveTaps": 67806,
+        "lightEval": 272972,
+        "tapRatio": 0.5,
+        "waveRatio": 0.5,
+        "rmse": 0.11098881655388776,
+        "displayRMSE": 0.0011927131486571612,
+        "temporalRMSE": 0.15356455369517802,
+        "displayTemporalRMSE": 0.0018615996451535378,
+        "peak": 8.012733961730248,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "spread8": {
+        "laneTaps": 2183776,
+        "waveTaps": 90408,
+        "lightEval": 272972,
+        "tapRatio": 0.6666666666666666,
+        "waveRatio": 0.6666666666666666,
+        "rmse": 0.1196661047298395,
+        "displayRMSE": 0.0013656698239894363,
+        "temporalRMSE": 0.20551338439863998,
+        "displayTemporalRMSE": 0.002406805679418903,
+        "peak": 9.963816685644645,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "spread10": {
+        "laneTaps": 2729720,
+        "waveTaps": 113010,
+        "lightEval": 272972,
+        "tapRatio": 0.8333333333333334,
+        "waveRatio": 0.8333333333333334,
+        "rmse": 0.05431666570963115,
+        "displayRMSE": 0.0006242840278038763,
+        "temporalRMSE": 0.08032076007654801,
+        "displayTemporalRMSE": 0.0010158553724730303,
+        "peak": 5.515100281576565,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "randMixed8": {
+        "laneTaps": 2251987,
+        "waveTaps": 101313,
+        "lightEval": 272972,
+        "tapRatio": 0.6874902309882821,
+        "waveRatio": 0.747079904433236,
+        "rmse": 0.14606362627466546,
+        "displayRMSE": 0.001018283102845931,
+        "temporalRMSE": 0.22475614531036678,
+        "displayTemporalRMSE": 0.0013145132169048311,
+        "peak": 13.787813536419847,
+        "boundViol": 0,
+        "meanCharged": 0
+      },
+      "wholeDrop.003": {
+        "laneTaps": 2330316,
+        "waveTaps": 115212,
+        "lightEval": 272972,
+        "tapRatio": 0.7114026347024603,
+        "waveRatio": 0.8495708344394302,
+        "rmse": 0.0019353905913662396,
+        "displayRMSE": 0.0024021899685522743,
+        "temporalRMSE": 0.0003694999195845246,
+        "displayTemporalRMSE": 0.0005159138771926168,
+        "peak": 0.0029999654937366005,
+        "boundViol": 0,
+        "meanCharged": 0.0029013506336660637
+      },
+      "wholeMid.003": {
+        "laneTaps": 2150784,
+        "waveTaps": 111264,
+        "lightEval": 272972,
+        "tapRatio": 0.6565948155854813,
+        "waveRatio": 0.8204583665162375,
+        "rmse": 0.0018688884732252797,
+        "displayRMSE": 0.0022660099257119544,
+        "temporalRMSE": 0.0005579609175430897,
+        "displayTemporalRMSE": 0.0007698836303242862,
+        "peak": 0.0029999699267058144,
+        "boundViol": 0,
+        "meanCharged": 0.0029434347663177306
+      },
+      "partial.001": {
+        "laneTaps": 2928612,
+        "waveTaps": 127560,
+        "lightEval": 272972,
+        "tapRatio": 0.8940514045396597,
+        "waveRatio": 0.9406247234757986,
+        "rmse": 0.0007007277978298561,
+        "displayRMSE": 0.0008733544762268411,
+        "temporalRMSE": 0.00012381574336081108,
+        "displayTemporalRMSE": 0.00017209362919965498,
+        "peak": 0.0009999999665668002,
+        "boundViol": 0,
+        "meanCharged": 0.0009993039621574902
+      },
+      "partial.003": {
+        "laneTaps": 2780617,
+        "waveTaps": 123803,
+        "lightEval": 272972,
+        "tapRatio": 0.8488712517523165,
+        "waveRatio": 0.9129206854850603,
+        "rmse": 0.0021828730311824595,
+        "displayRMSE": 0.0027127151882269888,
+        "temporalRMSE": 0.00026136915192445426,
+        "displayTemporalRMSE": 0.00040672587929177327,
+        "peak": 0.0029999992881876714,
+        "boundViol": 0,
+        "meanCharged": 0.002999252908647925
+      },
+      "partial.01": {
+        "laneTaps": 2227402,
+        "waveTaps": 106965,
+        "lightEval": 272972,
+        "tapRatio": 0.6799848824543665,
+        "waveRatio": 0.7887576320679586,
+        "rmse": 0.0070975496061614985,
+        "displayRMSE": 0.008807701423454729,
+        "temporalRMSE": 0.0005658577662543753,
+        "displayTemporalRMSE": 0.0009479550072483997,
+        "peak": 0.009999999956285699,
+        "boundViol": 0,
+        "meanCharged": 0.009990991453167454
+      },
+      "partial.03": {
+        "laneTaps": 1029865,
+        "waveTaps": 70864,
+        "lightEval": 272972,
+        "tapRatio": 0.31439885165267256,
+        "waveRatio": 0.5225496268766776,
+        "rmse": 0.020464536860002693,
+        "displayRMSE": 0.02549818504147143,
+        "temporalRMSE": 0.0017269906029572081,
+        "displayTemporalRMSE": 0.002563780749998288,
+        "peak": 0.029999999711608605,
+        "boundViol": 0,
+        "meanCharged": 0.029230789854812426
+      },
+      "partialCheap.003": {
+        "laneTaps": 3046136,
+        "waveTaps": 130200,
+        "lightEval": 272972,
+        "tapRatio": 0.9299293212002208,
+        "waveRatio": 0.9600920272542253,
+        "rmse": 0.00020548749542126108,
+        "displayRMSE": 0.00026019336104308967,
+        "temporalRMSE": 0.0000689420784415237,
+        "displayTemporalRMSE": 0.00008841191791822985,
+        "peak": 0.001158333863187977,
+        "boundViol": 0,
+        "meanCharged": 0.00295181653788389
+      },
+      "partialCheap.01": {
+        "laneTaps": 2974558,
+        "waveTaps": 128449,
+        "lightEval": 272972,
+        "tapRatio": 0.9080778736769095,
+        "waveRatio": 0.9471801905436097,
+        "rmse": 0.0007851190571949331,
+        "displayRMSE": 0.0009981986872098386,
+        "temporalRMSE": 0.00015137982142596275,
+        "displayTemporalRMSE": 0.00020567213373437433,
+        "peak": 0.00593172685233867,
+        "boundViol": 0,
+        "meanCharged": 0.00991046974821914
+      },
+      "partialSorted.003": {
+        "laneTaps": 2559017,
+        "waveTaps": 115238,
+        "lightEval": 272972,
+        "tapRatio": 0.7812208456056543,
+        "waveRatio": 0.8497625578857328,
+        "rmse": 0.002123031327492205,
+        "displayRMSE": 0.0026253571470174334,
+        "temporalRMSE": 0.00029419821935877384,
+        "displayTemporalRMSE": 0.0004342677428868421,
+        "peak": 0.002999999473664944,
+        "boundViol": 0,
+        "meanCharged": 0.002999005669823246
+      },
+      "partialSorted.01": {
+        "laneTaps": 1873555,
+        "waveTaps": 93927,
+        "lightEval": 272972,
+        "tapRatio": 0.5719618984120471,
+        "waveRatio": 0.692615697725865,
+        "rmse": 0.00687514669815659,
+        "displayRMSE": 0.008424529870885733,
+        "temporalRMSE": 0.0009024858468044823,
+        "displayTemporalRMSE": 0.0013145667505424607,
+        "peak": 0.009999999636814222,
+        "boundViol": 0,
+        "meanCharged": 0.009990010177030393
+      },
+      "meanSorted.001": {
+        "laneTaps": 2949418,
+        "waveTaps": 127031,
+        "lightEval": 272972,
+        "tapRatio": 0.900403093846011,
+        "waveRatio": 0.9367238887414093,
+        "rmse": 0.000024097026916352038,
+        "displayRMSE": 0.000032299171281745416,
+        "temporalRMSE": 0.00003469907285974125,
+        "displayTemporalRMSE": 0.000046831271165219164,
+        "peak": 0.0006584831150649867,
+        "boundViol": 0,
+        "meanCharged": 0.000998525696802568
+      },
+      "meanSorted.003": {
+        "laneTaps": 2772969,
+        "waveTaps": 121697,
+        "lightEval": 272972,
+        "tapRatio": 0.8465364579517313,
+        "waveRatio": 0.8973910863345427,
+        "rmse": 0.000058248806333024644,
+        "displayRMSE": 0.0000780215383959519,
+        "temporalRMSE": 0.00008184587905616754,
+        "displayTemporalRMSE": 0.00010889900902563767,
+        "peak": 0.001346469302781872,
+        "boundViol": 0,
+        "meanCharged": 0.002998217563763714
+      },
+      "meanSorted.01": {
+        "laneTaps": 2305820,
+        "waveTaps": 108180,
+        "lightEval": 272972,
+        "tapRatio": 0.7039244562323852,
+        "waveRatio": 0.7977170161932572,
+        "rmse": 0.0002876326795513073,
+        "displayRMSE": 0.00041357195252460065,
+        "temporalRMSE": 0.00041351216501951167,
+        "displayTemporalRMSE": 0.000601797847109323,
+        "peak": 0.006784773872373667,
+        "boundViol": 0,
+        "meanCharged": 0.00999668626210746
+      },
+      "meanSorted.03": {
+        "laneTaps": 1649625,
+        "waveTaps": 85632,
+        "lightEval": 272972,
+        "tapRatio": 0.5036001860996733,
+        "waveRatio": 0.6314485443766038,
+        "rmse": 0.0007750940337999646,
+        "displayRMSE": 0.0011013491901415361,
+        "temporalRMSE": 0.0010602274051112485,
+        "displayTemporalRMSE": 0.0015167571071046842,
+        "peak": 0.012873738472720025,
+        "boundViol": 0,
+        "meanCharged": 0.029830571055954096
+      },
+      "meanNative.003": {
+        "laneTaps": 2901654,
+        "waveTaps": 126942,
+        "lightEval": 272972,
+        "tapRatio": 0.8858216227305364,
+        "waveRatio": 0.9360676046367578,
+        "rmse": 0.00010052212081908345,
+        "displayRMSE": 0.00014655798889242808,
+        "temporalRMSE": 0.0001347698239241747,
+        "displayTemporalRMSE": 0.0002013289143468643,
+        "peak": 0.0017216509646414413,
+        "boundViol": 0,
+        "meanCharged": 0.0029985454208289546
+      },
+      "meanNative.01": {
+        "laneTaps": 2615636,
+        "waveTaps": 119040,
+        "lightEval": 272972,
+        "tapRatio": 0.7985055854324498,
+        "waveRatio": 0.8777984249181489,
+        "rmse": 0.00032867256628420726,
+        "displayRMSE": 0.0004573872258453402,
+        "temporalRMSE": 0.00045685933133787684,
+        "displayTemporalRMSE": 0.0006465113673062988,
+        "peak": 0.005315408147779463,
+        "boundViol": 0,
+        "meanCharged": 0.00999818861458461
+      },
+      "meanSortedCheap.003": {
+        "laneTaps": 3077370,
+        "waveTaps": 131011,
+        "lightEval": 272972,
+        "tapRatio": 0.9394644872001524,
+        "waveRatio": 0.9660723239831284,
+        "rmse": 0.00001018666518124382,
+        "displayRMSE": 0.00001314005996600637,
+        "temporalRMSE": 0.000014622301311888929,
+        "displayTemporalRMSE": 0.000019089516006172527,
+        "peak": 0.0003578279952960589,
+        "boundViol": 0,
+        "meanCharged": 0.0029263885898580463
+      },
+      "meanSortedCheap.01": {
+        "laneTaps": 2985826,
+        "waveTaps": 128316,
+        "lightEval": 272972,
+        "tapRatio": 0.9115177869280854,
+        "waveRatio": 0.9461994513759844,
+        "rmse": 0.00002608137851870908,
+        "displayRMSE": 0.00003460503442034003,
+        "temporalRMSE": 0.00003646516758640587,
+        "displayTemporalRMSE": 0.00004691377173787902,
+        "peak": 0.0007467522238440855,
+        "boundViol": 0,
+        "meanCharged": 0.009877570930606473
+      }
+    },
+    "tight": [
+      {
+        "k": 1,
+        "retained": 0,
+        "err": 0.6691666666666666,
+        "bound": 0.6691666666666666
+      },
+      {
+        "k": 1,
+        "retained": 1,
+        "err": 0.6691666666666666,
+        "bound": 0.6691666666666666
+      },
+      {
+        "k": 2,
+        "retained": 0,
+        "err": 0.6083333333333334,
+        "bound": 0.6083333333333333
+      },
+      {
+        "k": 2,
+        "retained": 1,
+        "err": 0.6083333333333334,
+        "bound": 0.6083333333333333
+      },
+      {
+        "k": 3,
+        "retained": 0,
+        "err": 0.5475,
+        "bound": 0.5475
+      },
+      {
+        "k": 3,
+        "retained": 1,
+        "err": 0.5475,
+        "bound": 0.5475
+      },
+      {
+        "k": 4,
+        "retained": 0,
+        "err": 0.48666666666666664,
+        "bound": 0.48666666666666664
+      },
+      {
+        "k": 4,
+        "retained": 1,
+        "err": 0.4866666666666667,
+        "bound": 0.48666666666666664
+      },
+      {
+        "k": 5,
+        "retained": 0,
+        "err": 0.42583333333333334,
+        "bound": 0.4258333333333333
+      },
+      {
+        "k": 5,
+        "retained": 1,
+        "err": 0.4258333333333333,
+        "bound": 0.4258333333333333
+      },
+      {
+        "k": 6,
+        "retained": 0,
+        "err": 0.365,
+        "bound": 0.365
+      },
+      {
+        "k": 6,
+        "retained": 1,
+        "err": 0.365,
+        "bound": 0.365
+      },
+      {
+        "k": 7,
+        "retained": 0,
+        "err": 0.3041666666666667,
+        "bound": 0.30416666666666664
+      },
+      {
+        "k": 7,
+        "retained": 1,
+        "err": 0.30416666666666664,
+        "bound": 0.30416666666666664
+      },
+      {
+        "k": 8,
+        "retained": 0,
+        "err": 0.24333333333333332,
+        "bound": 0.24333333333333332
+      },
+      {
+        "k": 8,
+        "retained": 1,
+        "err": 0.24333333333333335,
+        "bound": 0.24333333333333332
+      },
+      {
+        "k": 9,
+        "retained": 0,
+        "err": 0.1825,
+        "bound": 0.1825
+      },
+      {
+        "k": 9,
+        "retained": 1,
+        "err": 0.1825,
+        "bound": 0.1825
+      },
+      {
+        "k": 10,
+        "retained": 0,
+        "err": 0.12166666666666666,
+        "bound": 0.12166666666666666
+      },
+      {
+        "k": 10,
+        "retained": 1,
+        "err": 0.12166666666666663,
+        "bound": 0.12166666666666666
+      },
+      {
+        "k": 11,
+        "retained": 0,
+        "err": 0.06083333333333333,
+        "bound": 0.06083333333333333
+      },
+      {
+        "k": 11,
+        "retained": 1,
+        "err": 0.06083333333333336,
+        "bound": 0.06083333333333333
+      },
+      {
+        "k": 12,
+        "retained": 0,
+        "err": 0,
+        "bound": 0
+      },
+      {
+        "k": 12,
+        "retained": 1,
+        "err": 0,
+        "bound": 0
+      }
+    ]
+  }
+]
