@@ -52,6 +52,10 @@ public:
 
 	static Dictionary simplify_tile(int p_neighbors, bool p_mirror);
 	static Dictionary simplify_corners(int p_corners, bool p_mirror);
+	static Dictionary canonical_tile_grid(const PackedInt32Array &p_cells, int p_side, bool p_mirror = true);
+	static Dictionary canonical_wang_edges(const PackedInt32Array &p_edges, bool p_mirror = true);
+	static Dictionary canonical_wang_corners(const PackedInt32Array &p_corners, bool p_mirror = true);
+	static int64_t count_wang_orbits(int64_t p_colors, bool p_mirror = true);
 
 	static Vector2 ring_to_tiles(const Vector2 &p_position, double p_inner_radius, int p_around, int p_spiral);
 	static Vector2 tiles_to_ring(const Vector2 &p_tiles, double p_inner_radius, int p_around, int p_spiral);

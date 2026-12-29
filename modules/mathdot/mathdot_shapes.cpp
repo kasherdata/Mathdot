@@ -31,6 +31,8 @@
 
 #include "mathdot_shapes.h"
 
+#include "mathdot_tile_symmetry.h"
+
 #include "core/object/class_db.h"
 
 // The logarithm of sinh(x) / x, without overflow and exact near 0.
@@ -605,6 +607,66 @@ Dictionary MathdotShapes::pack_rects(const PackedVector2Array &p_sizes) {
 	ERR_FAIL_V_MSG(result, vformat("The rectangles don't fit into %d by %d pixels.", MAX_SIDE, MAX_SIDE));
 }
 
+Dictionary MathdotShapes::canonical_tile_grid(const PackedInt32Array &p_cells, int p_side, bool p_mirror) {
+	Dictionary result;
+	ERR_FAIL_COND_V_MSG(p_side < 1 || p_side > MathdotTileSymmetry::MAX_SIDE || p_cells.size() != p_side * p_side, result, "The side must be from 1 to 256, and cells must contain side * side values.");
+	MathdotTileSymmetry::CanonicalGridResult canon;
+	ERR_FAIL_COND_V(!MathdotTileSymmetry::canonical_tile_grid(p_cells.ptr(), p_cells.size(), p_side, p_mirror, canon), result);
+	PackedInt32Array cells;
+	ERR_FAIL_COND_V(cells.resize(static_cast<int>(canon.cells.size())) != OK, result);
+	int32_t *w = cells.ptrw();
+	for (size_t i = 0; i < canon.cells.size(); i++) {
+		w[i] = canon.cells[i];
+	}
+	result["cells"] = cells;
+	result["op"] = canon.op;
+	result["stabilizer_mask"] = canon.stabilizer_mask;
+	result["orbit_size"] = canon.orbit_size;
+	return result;
+}
+
+Dictionary MathdotShapes::canonical_wang_edges(const PackedInt32Array &p_edges, bool p_mirror) {
+	Dictionary result;
+	ERR_FAIL_COND_V_MSG(p_edges.size() != 4, result, "Wang edges need 4 values: north, east, south and west.");
+	MathdotTileSymmetry::CanonicalWangResult canon;
+	ERR_FAIL_COND_V(!MathdotTileSymmetry::canonical_wang_edges(p_edges.ptr(), p_edges.size(), p_mirror, canon), result);
+	PackedInt32Array edges;
+	ERR_FAIL_COND_V(edges.resize(4) != OK, result);
+	int32_t *w = edges.ptrw();
+	for (int i = 0; i < 4; i++) {
+		w[i] = canon.labels[i];
+	}
+	result["edges"] = edges;
+	result["op"] = canon.op;
+	result["stabilizer_mask"] = canon.stabilizer_mask;
+	result["orbit_size"] = canon.orbit_size;
+	return result;
+}
+
+Dictionary MathdotShapes::canonical_wang_corners(const PackedInt32Array &p_corners, bool p_mirror) {
+	Dictionary result;
+	ERR_FAIL_COND_V_MSG(p_corners.size() != 4, result, "Wang corners need 4 values: north-west, north-east, south-east and south-west.");
+	MathdotTileSymmetry::CanonicalWangResult canon;
+	ERR_FAIL_COND_V(!MathdotTileSymmetry::canonical_wang_corners(p_corners.ptr(), p_corners.size(), p_mirror, canon), result);
+	PackedInt32Array corners;
+	ERR_FAIL_COND_V(corners.resize(4) != OK, result);
+	int32_t *w = corners.ptrw();
+	for (int i = 0; i < 4; i++) {
+		w[i] = canon.labels[i];
+	}
+	result["corners"] = corners;
+	result["op"] = canon.op;
+	result["stabilizer_mask"] = canon.stabilizer_mask;
+	result["orbit_size"] = canon.orbit_size;
+	return result;
+}
+
+int64_t MathdotShapes::count_wang_orbits(int64_t p_colors, bool p_mirror) {
+	const int64_t orbits = MathdotTileSymmetry::count_wang_orbits(p_colors, p_mirror);
+	ERR_FAIL_COND_V_MSG(orbits < 0, -1, "The color count is negative or exceeds 64-bit signed limits.");
+	return orbits;
+}
+
 void MathdotShapes::_bind_methods() {
 	ClassDB::bind_static_method("MathdotShapes", D_METHOD("pack_rects", "sizes"), &MathdotShapes::pack_rects);
 	ClassDB::bind_static_method("MathdotShapes", D_METHOD("hanging_cable", "from", "to", "length", "point_count", "down"), &MathdotShapes::hanging_cable, DEFVAL(Vector3(0, -1, 0)));
@@ -613,6 +675,10 @@ void MathdotShapes::_bind_methods() {
 	ClassDB::bind_static_method("MathdotShapes", D_METHOD("turn_die", "faces", "landed", "wanted"), &MathdotShapes::turn_die);
 	ClassDB::bind_static_method("MathdotShapes", D_METHOD("simplify_tile", "neighbors", "mirror"), &MathdotShapes::simplify_tile, DEFVAL(false));
 	ClassDB::bind_static_method("MathdotShapes", D_METHOD("simplify_corners", "corners", "mirror"), &MathdotShapes::simplify_corners, DEFVAL(false));
+	ClassDB::bind_static_method("MathdotShapes", D_METHOD("canonical_tile_grid", "cells", "side", "mirror"), &MathdotShapes::canonical_tile_grid, DEFVAL(true));
+	ClassDB::bind_static_method("MathdotShapes", D_METHOD("canonical_wang_edges", "edges", "mirror"), &MathdotShapes::canonical_wang_edges, DEFVAL(true));
+	ClassDB::bind_static_method("MathdotShapes", D_METHOD("canonical_wang_corners", "corners", "mirror"), &MathdotShapes::canonical_wang_corners, DEFVAL(true));
+	ClassDB::bind_static_method("MathdotShapes", D_METHOD("count_wang_orbits", "colors", "mirror"), &MathdotShapes::count_wang_orbits, DEFVAL(true));
 	ClassDB::bind_static_method("MathdotShapes", D_METHOD("ring_to_tiles", "position", "inner_radius", "around", "spiral"), &MathdotShapes::ring_to_tiles, DEFVAL(0));
 	ClassDB::bind_static_method("MathdotShapes", D_METHOD("tiles_to_ring", "tiles", "inner_radius", "around", "spiral"), &MathdotShapes::tiles_to_ring, DEFVAL(0));
 	ClassDB::bind_static_method("MathdotShapes", D_METHOD("get_spectre_outline"), &MathdotShapes::get_spectre_outline);

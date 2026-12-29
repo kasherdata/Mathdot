@@ -49,8 +49,11 @@ public:
 	static double get_queue_length(double p_arrivals, double p_service_time, int p_servers);
 	static double unload_wait(double p_break_even, double p_roll);
 	static int judge_early(int64_t p_wins, int64_t p_losses, double p_fine_rate, double p_bad_rate, double p_error);
+	static Dictionary audit_early_judge(double p_fine_rate, double p_bad_rate, double p_alpha, double p_beta, int p_max_trials, double p_true_rate);
 	static PackedInt32Array rank_votes(const TypedArray<PackedInt32Array> &p_ballots, int p_options, uint64_t p_seed);
 	static TypedArray<PackedInt32Array> cover_pairs(const PackedInt32Array &p_choices, const PackedInt32Array &p_impossible, uint64_t p_seed);
+	static TypedArray<PackedInt32Array> cover_pairs_deterministic(const PackedInt32Array &p_choices, const PackedInt32Array &p_impossible = PackedInt32Array());
+	static Dictionary audit_pair_coverage(const TypedArray<PackedInt32Array> &p_runs, const PackedInt32Array &p_choices, const PackedInt32Array &p_impossible = PackedInt32Array(), bool p_check_triples = false);
 };
 
 // Finds out in a few games how good someone is.
