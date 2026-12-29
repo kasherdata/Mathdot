@@ -1,0 +1,79 @@
+{
+  "checks": 36,
+  "device": "AMD Radeon RX 9060 XT",
+  "failures": 0,
+  "rows": [
+    {
+      "actual_base": 0.5,
+      "actual_coarse": 1,
+      "grid": 128,
+      "oracle_coverage": 0.5,
+      "oracle_min_margin": 0.125,
+      "phase": [
+        0,
+        0
+      ],
+      "pixel_mismatches": 0
+    },
+    {
+      "actual_base": 0.5,
+      "actual_coarse": 1,
+      "grid": 128,
+      "oracle_coverage": 0.5,
+      "oracle_min_margin": 0.0703125,
+      "phase": [
+        0.0009765625,
+        0.0009765625
+      ],
+      "pixel_mismatches": 0
+    },
+    {
+      "actual_base": 0.5,
+      "actual_coarse": 1,
+      "grid": 128,
+      "oracle_coverage": 0.5,
+      "oracle_min_margin": 0.0703125,
+      "phase": [
+        -0.0009765625,
+        0.0009765625
+      ],
+      "pixel_mismatches": 0
+    },
+    {
+      "actual_base": 0.5,
+      "actual_coarse": 1,
+      "grid": 192,
+      "oracle_coverage": 0.5,
+      "oracle_min_margin": 0.055555555555554,
+      "phase": [
+        0,
+        0
+      ],
+      "pixel_mismatches": 0
+    },
+    {
+      "actual_base": 0.5,
+      "actual_coarse": 1,
+      "grid": 192,
+      "oracle_coverage": 0.5,
+      "oracle_min_margin": 0.0217013888888879,
+      "phase": [
+        0.0009765625,
+        0.0009765625
+      ],
+      "pixel_mismatches": 0
+    },
+    {
+      "actual_base": 0.5,
+      "actual_coarse": 1,
+      "grid": 192,
+      "oracle_coverage": 0.5,
+      "oracle_min_margin": 0.0217013888888879,
+      "phase": [
+        -0.0009765625,
+        0.0009765625
+      ],
+      "pixel_mismatches": 0
+    }
+  ]
+}
