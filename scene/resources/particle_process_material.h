@@ -340,6 +340,7 @@ private:
 	Vector3 velocity_pivot;
 
 	bool particle_flags[PARTICLE_FLAG_MAX];
+	bool mathdot_drag_uniform_active = false;
 
 	EmissionShape emission_shape;
 	float emission_sphere_radius = 0.0f;
