@@ -19,11 +19,12 @@ Local `dispatch(Dictionary)` exact keys:
 Integer revisions/parent indices accept exact integral JSON numbers, not strings/bools/fractional/nonfinite numbers. Local revision advances on every accepted state transition, including discard even if native revision unchanged; native token and native revision remain separately tracked. Mutations refused on stale revision, bad fields, owner/project mismatch or wrong phase before native mutation. Native failures may seal host and clear cached entries/token; responses preserve commit-attempted, rolled-back and disk-write-attempted signals, never silently retry. Terminal save receipt reports native SHA and readback node count, not a fresh capture. Disabled during session seals locally; not a rollback claim. Native save is terminal and does not mark editor history saved (per native scope); no generic editor save.
 
 ## Typed descriptors
-At most16 exact dictionaries, first parent -1, later parent earlier index, names ASCII letter then alphanumerics/underscore ≤32. Kinds fixed:
+At most 64 exact dictionaries, first parent -1, later parent earlier index, names ASCII letter then alphanumerics/underscore ≤32. Kinds fixed:
 - group: no extra fields; only first.
 - node2d: `position:[x,y]` in ±4096. node3d: `position:[x,y,z]` in ±100.
 - rect2d/color_rect: position, `size:[w,h]` 1..1024, `color:[r,g,b,a]` 0..1.
 - control: position,size. label/button: position,size,`text` printable ASCII ≤48.
+- mesh3d, collision3d, static_body3d, character_body3d, area3d, camera3d, light3d: see [3D kinds](../native-owned-scene-3d-primitives/README.md).
 All numbers finite, array lengths exact, no extra keys. Native authoritative checks parent compatibility/depth/duplicate sibling, actual built-in type, no script/resources/custom objects, ownership and editor constraints. Results convert only known native vector/color values to JSON arrays, validate resulting descriptors, never return native object or token. Native live snapshot, not inferred from request. Explicit example (local trusted fixture only):
 ```gdscript
 var response = host.dispatch({

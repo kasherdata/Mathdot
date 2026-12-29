@@ -17,12 +17,25 @@
 #include "editor/file_system/editor_file_system.h"
 #include "scene/2d/node_2d.h"
 #include "scene/2d/polygon_2d.h"
+#include "scene/3d/camera_3d.h"
+#include "scene/3d/light_3d.h"
+#include "scene/3d/mesh_instance_3d.h"
 #include "scene/3d/node_3d.h"
+#include "scene/3d/physics/area_3d.h"
+#include "scene/3d/physics/character_body_3d.h"
+#include "scene/3d/physics/collision_shape_3d.h"
+#include "scene/3d/physics/static_body_3d.h"
 #include "scene/gui/button.h"
 #include "scene/gui/color_rect.h"
 #include "scene/gui/control.h"
 #include "scene/gui/label.h"
 #include "scene/main/node.h"
+#include "scene/resources/3d/box_shape_3d.h"
+#include "scene/resources/3d/capsule_shape_3d.h"
+#include "scene/resources/3d/cylinder_shape_3d.h"
+#include "scene/resources/3d/primitive_meshes.h"
+#include "scene/resources/3d/sphere_shape_3d.h"
+#include "scene/resources/material.h"
 #include "scene/resources/packed_scene.h"
 
 #include <limits>
@@ -31,7 +44,8 @@ namespace {
 
 constexpr const char *SCENE_PATH = "res://mathdot_owned_scene.tscn";
 constexpr const char *ROOT_NAME = "MathdotOwnedScene";
-constexpr int MAX_ENTRIES = 16;
+constexpr int MAX_ENTRIES = 64;
+constexpr double MAX_TURN = 6.2832; // One turn, rounded up so that a 32-bit TAU still fits.
 
 bool hex_string(const String &s, int length) {
 	if (s.length() != length) {
@@ -85,6 +99,40 @@ bool finite_v3(const Variant &v) {
 	const Vector3 p = v;
 	return p.is_finite() && Math::abs(p.x) <= 100 && Math::abs(p.y) <= 100 && Math::abs(p.z) <= 100;
 }
+// Euler angles in radians, at most one turn each way.
+bool finite_rotation(const Variant &v) {
+	if (v.get_type() != Variant::VECTOR3) {
+		return false;
+	}
+	const Vector3 r = v;
+	return r.is_finite() && Math::abs(r.x) <= MAX_TURN && Math::abs(r.y) <= MAX_TURN && Math::abs(r.z) <= MAX_TURN;
+}
+// Every shape is described by the size of its bounding box, so a mesh and a
+// collision shape with the same descriptor cover the same space.
+bool valid_shape(const Variant &p_shape, const Variant &p_size, bool collision) {
+	if (p_shape.get_type() != Variant::STRING || p_size.get_type() != Variant::VECTOR3) {
+		return false;
+	}
+	const String shape = p_shape;
+	const Vector3 s = p_size;
+	const auto side = [](real_t v) { return v >= real_t(0.01) && v <= 100; };
+	if (!s.is_finite() || !side(s.x) || !side(s.z)) {
+		return false;
+	}
+	if (shape == "plane") {
+		return !collision && s.y == 0;
+	}
+	if (!side(s.y)) {
+		return false;
+	}
+	if (shape == "box") {
+		return true;
+	}
+	if (s.x != s.z) {
+		return false;
+	}
+	return shape == "cylinder" || (shape == "sphere" && s.y == s.x) || (shape == "capsule" && s.y >= s.x);
+}
 bool finite_color(const Variant &v) {
 	if (v.get_type() != Variant::COLOR) {
 		return false;
@@ -103,13 +151,29 @@ String native_kind(const String &kind) {
 	if (kind == "label") return "Label";
 	if (kind == "button") return "Button";
 	if (kind == "color_rect") return "ColorRect";
+	if (kind == "mesh3d") return "MeshInstance3D";
+	if (kind == "collision3d") return "CollisionShape3D";
+	if (kind == "static_body3d") return "StaticBody3D";
+	if (kind == "character_body3d") return "CharacterBody3D";
+	if (kind == "area3d") return "Area3D";
+	if (kind == "camera3d") return "Camera3D";
+	if (kind == "light3d") return "DirectionalLight3D";
 	return String();
 }
 
+bool body_kind(const String &kind) {
+	return kind == "static_body3d" || kind == "character_body3d" || kind == "area3d";
+}
+// Kinds with a rotation as well as a position.
+bool placed_kind(const String &kind) {
+	return body_kind(kind) || kind == "mesh3d" || kind == "collision3d" || kind == "camera3d" || kind == "light3d";
+}
+
 bool allowed_parent(const String &child, const String &parent) {
-	if (parent == "group") return child != "group";
+	if (parent == "group") return child != "group" && child != "collision3d";
 	if (parent == "node2d") return child == "node2d" || child == "rect2d";
-	if (parent == "node3d") return child == "node3d";
+	if (parent == "node3d") return child == "node3d" || (placed_kind(child) && child != "collision3d");
+	if (body_kind(parent)) return child == "node3d" || child == "mesh3d" || child == "collision3d" || child == "camera3d";
 	if (parent == "control") return child == "control" || child == "label" || child == "button" || child == "color_rect";
 	return false;
 }
@@ -125,7 +189,8 @@ bool valid_entries(const Array &entries) {
 		const int64_t p = d["parent"];
 		if (native_kind(kind).is_empty() || !valid_name(name)) return false;
 		if (i == 0) {
-			if (p != -1) return false;
+			// A shape without its body would never collide.
+			if (p != -1 || kind == "collision3d") return false;
 		} else {
 			if (p < 0 || p >= i || !allowed_parent(kind, String(Dictionary(entries[p])["kind"]))) return false;
 			depth[i] = depth[p] + 1;
@@ -141,6 +206,11 @@ bool valid_entries(const Array &entries) {
 			if (d.size() != 4 || !finite_v2(d.get("position", Variant()))) return false;
 		} else if (kind == "node3d") {
 			if (d.size() != 4 || !finite_v3(d.get("position", Variant()))) return false;
+		} else if (placed_kind(kind)) {
+			const bool mesh = kind == "mesh3d", solid = mesh || kind == "collision3d", color = mesh || kind == "light3d";
+			if (d.size() != 5 + (solid ? 2 : 0) + (color ? 1 : 0) || !finite_v3(d.get("position", Variant())) || !finite_rotation(d.get("rotation", Variant()))) return false;
+			if (solid && !valid_shape(d.get("shape", Variant()), d.get("size", Variant()), !mesh)) return false;
+			if (color && (!finite_color(d.get("color", Variant())) || Color(d["color"]).a != 1)) return false;
 		} else {
 			const bool color = kind == "rect2d" || kind == "color_rect";
 			const bool text = kind == "label" || kind == "button";
@@ -162,6 +232,140 @@ Vector<Vector2> rectangle(const Vector2 &size) {
 	return result;
 }
 
+Ref<Mesh> build_mesh(const String &shape, const Vector3 &size, const Color &color) {
+	Ref<PrimitiveMesh> result;
+	if (shape == "box") {
+		Ref<BoxMesh> m;
+		m.instantiate();
+		m->set_size(size);
+		result = m;
+	} else if (shape == "sphere") {
+		Ref<SphereMesh> m;
+		m.instantiate();
+		m->set_radius(size.x * 0.5f);
+		m->set_height(size.y);
+		result = m;
+	} else if (shape == "capsule") {
+		Ref<CapsuleMesh> m;
+		m.instantiate();
+		m->set_radius(size.x * 0.5f);
+		m->set_height(size.y);
+		result = m;
+	} else if (shape == "cylinder") {
+		Ref<CylinderMesh> m;
+		m.instantiate();
+		m->set_top_radius(size.x * 0.5f);
+		m->set_bottom_radius(size.x * 0.5f);
+		m->set_height(size.y);
+		result = m;
+	} else {
+		Ref<PlaneMesh> m;
+		m.instantiate();
+		m->set_size(Size2(size.x, size.z));
+		result = m;
+	}
+	Ref<StandardMaterial3D> material;
+	material.instantiate();
+	material->set_albedo(color);
+	result->set_material(material);
+	return result;
+}
+
+Ref<Shape3D> build_shape(const String &shape, const Vector3 &size) {
+	if (shape == "box") {
+		Ref<BoxShape3D> s;
+		s.instantiate();
+		s->set_size(size);
+		return s;
+	}
+	if (shape == "sphere") {
+		Ref<SphereShape3D> s;
+		s.instantiate();
+		s->set_radius(size.x * 0.5f);
+		return s;
+	}
+	if (shape == "capsule") {
+		Ref<CapsuleShape3D> s;
+		s.instantiate();
+		s->set_radius(size.x * 0.5f);
+		s->set_height(size.y);
+		return s;
+	}
+	Ref<CylinderShape3D> s;
+	s.instantiate();
+	s->set_radius(size.x * 0.5f);
+	s->set_height(size.y);
+	return s;
+}
+
+bool mesh_matches(const Mesh *mesh, const String &shape, const Vector3 &size, const Color &color) {
+	const PrimitiveMesh *primitive = Object::cast_to<PrimitiveMesh>(mesh);
+	if (!primitive) return false;
+	const Ref<Material> material = primitive->get_material();
+	const StandardMaterial3D *standard = Object::cast_to<StandardMaterial3D>(material.ptr());
+	if (!standard || standard->get_albedo() != color) return false;
+	if (shape == "box") {
+		const BoxMesh *m = Object::cast_to<BoxMesh>(mesh);
+		return m && m->get_size() == size;
+	}
+	if (shape == "sphere") {
+		const SphereMesh *m = Object::cast_to<SphereMesh>(mesh);
+		return m && m->get_radius() == size.x * 0.5f && m->get_height() == size.y;
+	}
+	if (shape == "capsule") {
+		const CapsuleMesh *m = Object::cast_to<CapsuleMesh>(mesh);
+		return m && m->get_radius() == size.x * 0.5f && m->get_height() == size.y;
+	}
+	if (shape == "cylinder") {
+		const CylinderMesh *m = Object::cast_to<CylinderMesh>(mesh);
+		return m && m->get_top_radius() == size.x * 0.5f && m->get_bottom_radius() == size.x * 0.5f && m->get_height() == size.y;
+	}
+	const PlaneMesh *m = Object::cast_to<PlaneMesh>(mesh);
+	return m && m->get_size() == Size2(size.x, size.z);
+}
+
+bool shape_matches(const Ref<Shape3D> &collision, const String &shape, const Vector3 &size) {
+	if (shape == "box") {
+		const BoxShape3D *s = Object::cast_to<BoxShape3D>(collision.ptr());
+		return s && s->get_size() == size;
+	}
+	if (shape == "sphere") {
+		const SphereShape3D *s = Object::cast_to<SphereShape3D>(collision.ptr());
+		return s && s->get_radius() == size.x * 0.5f;
+	}
+	if (shape == "capsule") {
+		const CapsuleShape3D *s = Object::cast_to<CapsuleShape3D>(collision.ptr());
+		return s && s->get_radius() == size.x * 0.5f && s->get_height() == size.y;
+	}
+	const CylinderShape3D *s = Object::cast_to<CylinderShape3D>(collision.ptr());
+	return s && s->get_radius() == size.x * 0.5f && s->get_height() == size.y;
+}
+
+Node3D *build_placed(const Dictionary &d) {
+	const String kind = d["kind"];
+	Node3D *node = nullptr;
+	if (kind == "mesh3d") {
+		MeshInstance3D *n = memnew(MeshInstance3D);
+		n->set_mesh(build_mesh(String(d["shape"]), Vector3(d["size"]), Color(d["color"])));
+		node = n;
+	} else if (kind == "collision3d") {
+		CollisionShape3D *n = memnew(CollisionShape3D);
+		n->set_shape(build_shape(String(d["shape"]), Vector3(d["size"])));
+		node = n;
+	} else if (kind == "static_body3d") node = memnew(StaticBody3D);
+	else if (kind == "character_body3d") node = memnew(CharacterBody3D);
+	else if (kind == "area3d") node = memnew(Area3D);
+	else if (kind == "camera3d") node = memnew(Camera3D);
+	else {
+		DirectionalLight3D *n = memnew(DirectionalLight3D);
+		n->set_color(Color(d["color"]));
+		node = n;
+	}
+	node->set_position(Vector3(d["position"]));
+	node->set_rotation(Vector3(d["rotation"]));
+	return node;
+}
+
 // Only validated native types; no ClassDB.instantiate or user-selected types.
 Node *build_tree(const Array &entries, Vector<Node *> &nodes) {
 	for (int i = 0; i < entries.size(); i++) {
@@ -177,6 +381,8 @@ Node *build_tree(const Array &entries, Vector<Node *> &nodes) {
 			Node3D *n = memnew(Node3D);
 			n->set_position(Vector3(d["position"]));
 			node = n;
+		} else if (placed_kind(kind)) {
+			node = build_placed(d);
 		} else if (kind == "rect2d") {
 			Polygon2D *n = memnew(Polygon2D);
 			n->set_position(Vector2(d["position"]));
@@ -230,6 +436,14 @@ bool typed_equal(Node *node, const Dictionary &d) {
 	if (kind == "group") return true;
 	if (kind == "node2d") return Object::cast_to<Node2D>(node)->get_position() == Vector2(d["position"]);
 	if (kind == "node3d") return Object::cast_to<Node3D>(node)->get_position() == Vector3(d["position"]);
+	if (placed_kind(kind)) {
+		const Node3D *n = Object::cast_to<Node3D>(node);
+		if (n->get_position() != Vector3(d["position"]) || n->get_rotation() != Vector3(d["rotation"])) return false;
+		if (kind == "mesh3d") return mesh_matches(Object::cast_to<MeshInstance3D>(node)->get_mesh_ptr(), String(d["shape"]), Vector3(d["size"]), Color(d["color"]));
+		if (kind == "collision3d") return shape_matches(Object::cast_to<CollisionShape3D>(node)->get_shape(), String(d["shape"]), Vector3(d["size"]));
+		if (kind == "light3d") return Object::cast_to<DirectionalLight3D>(node)->get_color() == Color(d["color"]);
+		return true;
+	}
 	if (kind == "rect2d") {
 		Polygon2D *n = Object::cast_to<Polygon2D>(node);
 		return n->get_position() == Vector2(d["position"]) && n->get_polygon() == rectangle(Vector2(d["size"])) && n->get_color() == Color(d["color"]);
@@ -285,6 +499,7 @@ bool safe_storage(const Variant &v) {
 			for (int i = 0; i < a.size(); i++) if (!a[i].is_finite()) return false;
 			return true;
 		}
+		case Variant::AABB: { const AABB b = v; return b.is_finite(); }
 		case Variant::ARRAY: return Array(v).is_empty();
 		case Variant::OBJECT: return v.get_validated_object() == nullptr;
 		default: return false;
@@ -353,6 +568,52 @@ bool snapshot_value(const Variant &v) {
 	}
 }
 
+// The one resource a mesh or collision node owns, or a mesh's own material.
+// These are made in build_mesh() and build_shape(), never named by a caller.
+bool owned_resource_class(const StringName &holder, const StringName &property, const Resource *res) {
+	const String type = res->get_class_name();
+	if (property == SNAME("mesh")) return holder == SNAME("MeshInstance3D") && (type == "BoxMesh" || type == "SphereMesh" || type == "CapsuleMesh" || type == "CylinderMesh" || type == "PlaneMesh");
+	if (property == SNAME("shape")) return holder == SNAME("CollisionShape3D") && (type == "BoxShape3D" || type == "SphereShape3D" || type == "CapsuleShape3D" || type == "CylinderShape3D");
+	if (property == SNAME("material")) return String(holder).ends_with("Mesh") && type == "StandardMaterial3D";
+	return false;
+}
+
+// Stored state of an owned resource. The instance is part of the live
+// snapshot, so an equal copy or a resource shared with another node is seen
+// as a change. Files have no instances, so saving compares without it.
+bool resource_row(const StringName &holder, const StringName &property, const Variant &value, bool live, Dictionary &out, String *issue = nullptr) {
+	Resource *res = Object::cast_to<Resource>(value.get_validated_object());
+	List<StringName> metadata;
+	if (res) res->get_meta_list(&metadata);
+	if (!res || !owned_resource_class(holder, property, res) || res->get_script_instance() || !metadata.is_empty() || !(res->get_path().is_empty() || res->get_path().begins_with(String(SCENE_PATH) + "::"))) {
+		if (issue) *issue = String(property) + ":resource";
+		return false;
+	}
+	out["class"] = res->get_class_name();
+	if (live) out["instance"] = uint64_t(res->get_instance_id());
+	Dictionary fields;
+	List<PropertyInfo> props;
+	res->get_property_list(&props);
+	if (props.size() > 512) { if (issue) *issue = "resource_property_count"; return false; }
+	for (const PropertyInfo &p : props) {
+		if (!(p.usage & PROPERTY_USAGE_STORAGE) || p.name == SNAME("script")) continue;
+		bool valid = false;
+		const Variant v = res->get(p.name, &valid);
+		if (valid && p.type == Variant::OBJECT) {
+			Dictionary nested;
+			if (v.get_validated_object() && !resource_row(res->get_class_name(), p.name, v, live, nested, issue)) return false;
+			fields[p.name] = nested;
+		} else if (valid && snapshot_value(v)) {
+			fields[p.name] = v;
+		} else {
+			if (issue) *issue = String(property) + "/" + String(p.name) + ":type_" + itos(int(v.get_type()));
+			return false;
+		}
+	}
+	out["fields"] = fields;
+	return true;
+}
+
 bool storage_fields(Node *node, Dictionary &out, String *issue = nullptr) {
 	List<PropertyInfo> props;
 	node->get_property_list(&props);
@@ -364,7 +625,16 @@ bool storage_fields(Node *node, Dictionary &out, String *issue = nullptr) {
 		item["declared"] = int(p.type);
 		// Known null object fields were checked without Ref creation above.
 		// Unknown OBJECT or dynamic Variant fields fail closed, not inspected.
-		if (p.type == Variant::OBJECT) {
+		if (p.type == Variant::OBJECT && Object::cast_to<Node3D>(node) && p.name != SNAME("script")) {
+			// 3D nodes have no unbound accessors, so this briefly holds a
+			// reference. Everything but an owned mesh or shape must be empty.
+			bool valid = false;
+			const Variant value = node->get(p.name, &valid);
+			Dictionary row;
+			if (!valid || (value.get_validated_object() && !resource_row(node->get_class_name(), p.name, value, true, row, issue))) return false;
+			item["type"] = int(Variant::OBJECT);
+			item["value"] = row;
+		} else if (p.type == Variant::OBJECT) {
 			if (!guarded_object_property(node, p.name)) { if (issue) *issue = String(p.name) + ":object"; return false; }
 			item["type"] = int(Variant::NIL);
 			item["value"] = Variant();
@@ -417,6 +687,13 @@ bool packed_rows(const Ref<PackedScene> &packed, Array &out) {
 		row["owner"] = s->get_node_owner_path(i);
 		for (int j = 0; j < s->get_node_property_count(i); j++) {
 			const Variant v = s->get_node_property_value(i, j);
+			if (v.get_validated_object()) {
+				Dictionary resource;
+				const StringName type = s->get_node_type(i), property = s->get_node_property_name(i, j);
+				if (!resource_row(type, property, v, false, resource)) return false;
+				properties[property] = resource;
+				continue;
+			}
 			if (!safe_storage(v)) return false;
 			properties[s->get_node_property_name(i, j)] = v;
 		}

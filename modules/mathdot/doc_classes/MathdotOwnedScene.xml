@@ -4,7 +4,7 @@
 		Experimental editor-only one-compound authoring pilot for an explicitly owned blank synthetic project.
 	</brief_description>
 	<description>
-		Only for a trusted fresh isolated local project created by the associated launcher with the fixed blank scene, random project identity and initial scene hash. Disabled without explicit startup project settings. Not a general production project editor, arbitrary node/resource method interface, MCP endpoint, project loader or security boundary. Supports one finite resource-free compound transaction, own-action undo or discard, and terminal fixed scene save with readback. No scripts, arbitrary paths, custom resources, network, process or command interface. Native stored-property snapshot is bounded and internal only; no caller-selected properties. Untracked stored changes refuse subsequent operations. Main thread, stable exclusive editor state, no active game/import; no-tools runtime omits this class.
+		Only for a trusted fresh isolated local project created by the associated launcher with the fixed blank scene, random project identity and initial scene hash. Disabled without explicit startup project settings. Not a general production project editor, arbitrary node/resource method interface, MCP endpoint, project loader or security boundary. Supports one finite compound transaction, whose only resources are primitive meshes, their materials and primitive collision shapes, own-action undo or discard, and terminal fixed scene save with readback. No scripts, arbitrary paths, custom resources, network, process or command interface. Native stored-property snapshot is bounded and internal only; no caller-selected properties. Untracked stored changes refuse subsequent operations. Main thread, stable exclusive editor state, no active game/import; no-tools runtime omits this class.
 	</description>
 	<methods>
 		<method name="begin">
@@ -20,7 +20,7 @@
 			<return type="Dictionary" />
 			<param index="0" name="token" type="String" />
 			<param index="1" name="entries" type="Array" />
-			<description>One transaction only, 1–16 native entries. Each has kind, name and parent (first -1, later earlier entry). Finite kinds group, node2d, node3d, rect2d, control, label, color_rect, button. Fields depend on kind: position Vector2/Vector3, size Vector2, text String or color Color. Names and numeric bounds validated, no generic properties. Creates one compound and an own native undo action; no save.</description>
+			<description>One transaction only, 1–64 native entries. Each has kind, name and parent (first -1, later earlier entry). Finite kinds group, node2d, node3d, rect2d, control, label, color_rect, button, and for 3D mesh3d, collision3d, static_body3d, character_body3d, area3d, camera3d, light3d. Fields depend on kind: position Vector2/Vector3, size Vector2, text String or color Color. The new 3D kinds also take rotation, a Vector3 in radians. mesh3d and collision3d take shape (box, sphere, capsule, cylinder, and plane for meshes) and size, a Vector3 with the size of the box around the shape. mesh3d takes a color, too. A collision3d needs a body or an area as its parent. Each mesh and collision shape gets a mesh, material or shape of its own, which belongs to the scene and is undone with it. Names and numeric bounds validated, no generic properties. Creates one compound and an own native undo action; no save.</description>
 		</method>
 		<method name="undo">
 			<return type="Dictionary" />
@@ -35,7 +35,7 @@
 		<method name="save">
 			<return type="Dictionary" />
 			<param index="0" name="token" type="String" />
-			<description>Terminal save of only the fixed scene in this exclusive blank synthetic project. Independently packs expected and actual resource-free state, checks stored property equivalence, saves and reloads ignoring cache. Saved result has verified disk digest. No editor global history save mark or general atomic filesystem guarantee; if write or readback fails the session seals.</description>
+			<description>Terminal save of only the fixed scene in this exclusive blank synthetic project. Independently packs expected and actual state, checks stored property equivalence, saves and reloads ignoring cache. Saved result has verified disk digest. No editor global history save mark or general atomic filesystem guarantee; if write or readback fails the session seals.</description>
 		</method>
 	</methods>
 </class>

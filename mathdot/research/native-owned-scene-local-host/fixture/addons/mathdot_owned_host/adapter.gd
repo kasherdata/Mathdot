@@ -2,6 +2,9 @@
 extends RefCounted
 ## Fixed local trusted-fixture adapter. Not an RPC listener or authentication boundary.
 
+const MAX_ENTRIES := 64
+const BODIES := ["static_body3d", "character_body3d", "area3d"]
+
 var _configured := false
 var _owner := ""
 var _project := ""
@@ -97,12 +100,12 @@ func configure(trusted_owner: String, trusted_project: String) -> Dictionary:
 	return _snapshot(false)
 
 func _native_entries(input: Variant) -> Dictionary:
-	if typeof(input) != TYPE_ARRAY or input.is_empty() or input.size() > 16:
+	if typeof(input) != TYPE_ARRAY or input.is_empty() or input.size() > MAX_ENTRIES:
 		return _reject("entry_schema")
 	var output: Array = []
 	for i in input.size():
 		var d = input[i]
-		if typeof(d) != TYPE_DICTIONARY or typeof(d.get("kind")) != TYPE_STRING or typeof(d.get("name")) != TYPE_STRING or not _integer(d.get("parent"), -1, 15):
+		if typeof(d) != TYPE_DICTIONARY or typeof(d.get("kind")) != TYPE_STRING or typeof(d.get("name")) != TYPE_STRING or not _integer(d.get("parent"), -1, MAX_ENTRIES - 1):
 			return _reject("entry_schema")
 		var kind: String = d["kind"]
 		var parent: int = int(d["parent"])
@@ -119,6 +122,28 @@ func _native_entries(input: Variant) -> Dictionary:
 				return _reject("entry_schema")
 			var p: Array = d["position"]
 			typed["position"] = Vector3(p[0], p[1], p[2])
+		elif kind in BODIES or kind in ["mesh3d", "collision3d", "camera3d", "light3d"]:
+			keys.append_array(["position", "rotation"])
+			if not _vector(d.get("position"), 3, -100.0, 100.0) or not _vector(d.get("rotation"), 3, -6.2832, 6.2832):
+				return _reject("entry_schema")
+			var p: Array = d["position"]
+			typed["position"] = Vector3(p[0], p[1], p[2])
+			var r: Array = d["rotation"]
+			typed["rotation"] = Vector3(r[0], r[1], r[2])
+			if kind in ["mesh3d", "collision3d"]:
+				keys.append_array(["shape", "size"])
+				# Native code checks which sizes fit which shape.
+				if d.get("shape") not in ["box", "sphere", "capsule", "cylinder", "plane"] or not _vector(d.get("size"), 3, 0.0, 100.0):
+					return _reject("entry_schema")
+				typed["shape"] = d["shape"]
+				var s: Array = d["size"]
+				typed["size"] = Vector3(s[0], s[1], s[2])
+			if kind in ["mesh3d", "light3d"]:
+				keys.append("color")
+				if not _vector(d.get("color"), 4, 0.0, 1.0):
+					return _reject("entry_schema")
+				var c: Array = d["color"]
+				typed["color"] = Color(c[0], c[1], c[2], c[3])
 		elif kind in ["node2d", "rect2d", "control", "label", "button", "color_rect"]:
 			keys.append("position")
 			if not _vector(d.get("position"), 2, -4096.0, 4096.0):
@@ -151,14 +176,14 @@ func _native_entries(input: Variant) -> Dictionary:
 	return {"ok": true, "entries": output}
 
 func _json_entries(input: Variant) -> Dictionary:
-	if typeof(input) != TYPE_ARRAY or input.size() > 16:
+	if typeof(input) != TYPE_ARRAY or input.size() > MAX_ENTRIES:
 		return _reject("native_protocol_refused")
 	var output: Array = []
 	for row in input:
 		if typeof(row) != TYPE_DICTIONARY:
 			return _reject("native_protocol_refused")
 		var d: Dictionary = row.duplicate(true)
-		for k in ["position", "size", "color"]:
+		for k in ["position", "rotation", "size", "color"]:
 			if not d.has(k):
 				continue
 			var v: Variant = d[k]
@@ -214,7 +239,7 @@ func _consume(reply: Dictionary, operation: String) -> Dictionary:
 	if (phase in ["blank", "undone", "sealed"] and not decoded["entries"].is_empty()) or (phase in ["applied", "saved"] and decoded["entries"].is_empty()):
 		_seal()
 		return _reject("native_protocol_refused")
-	if operation == "save" and (not reply.get("saved", false) or not reply.get("terminal", false) or not _integer(reply.get("readback_nodes"), 2, 17) or int(reply["readback_nodes"]) != decoded["entries"].size() + 1):
+	if operation == "save" and (not reply.get("saved", false) or not reply.get("terminal", false) or not _integer(reply.get("readback_nodes"), 2, MAX_ENTRIES + 1) or int(reply["readback_nodes"]) != decoded["entries"].size() + 1):
 		_seal()
 		return _reject("native_protocol_refused")
 	if operation == "discard" and not reply.get("discarded", false):
