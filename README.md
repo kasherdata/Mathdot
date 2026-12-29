@@ -168,6 +168,14 @@ These tools are part of the engine. Any script can use them, and each has a page
 
 [Four-sphere external tangency solver](mathdot/tools/tangent-spheres/README.md) is a double-precision offline Python helper, with explicit fallback precision, residual checks and degeneracy status. It can return up to two valid positive-radius solutions or abstain. Optional obstacle filtering is not a global packing solver. No engine or graphics dependency.
 
+## Tools for AI agents
+
+Local programs that an agent can use through MCP. Each has limits and tests in its README, and none of them listens on a network.
+
+- [Import assets](mathdot/tools/agent/assets/README.md): publishes a model, texture or sound as a version that never changes, and says when it is ready.
+- [Test a game](mathdot/tools/agent/game-test/README.md): plays a plan in a game that describes its own actions, and checks what happens.
+- [Build small scenes](mathdot/research/native-owned-scene-stdio-host/README.md): makes a new scene in the editor, now also with [3D shapes, collisions, a camera and a light](mathdot/research/native-owned-scene-3d-primitives/README.md).
+
 ## Building
 
 [HANDOVER.md](mathdot/HANDOVER.md) is for anyone who continues the work: rules, what is done, what is left, and how Mathdot compares with Godot 4.9.
@@ -177,7 +185,10 @@ Building works [the same way as for Godot](https://docs.godotengine.org/en/4.8/e
 ```powershell
 mathdot\build.ps1
 mathdot\test.ps1
+mathdot\templates.ps1
 ```
+
+The last line builds the two programs that finished games are exported with. Choose them in `Project > Export` under `Custom Template`.
 
 `mathdot\test.ps1 -Filter '*[Fork]*'` runs only the tests added here.
 
