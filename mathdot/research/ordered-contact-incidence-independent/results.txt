@@ -1,0 +1,96 @@
+fenv bits=32 same=1 feature=1 outtype=1 legacy_flags=32 reorder_flags=0 inexact_mask=32
+edge_threshold bits=32 failures=0 below_selected=12 at_or_above_selected=0
+fenv bits=64 same=1 feature=1 outtype=1 legacy_flags=32 reorder_flags=0 inexact_mask=32
+edge_threshold bits=64 failures=0 below_selected=10 at_or_above_selected=0
+precision=32 meshes=24 queries=123048 failures=0 invalid_controls=72
+family=0 points=24220 edges=40 faces=316 normalized_before=5126772 normalized_after=138531
+family=1 points=0 edges=0 faces=24576 normalized_before=0 normalized_after=0
+family=2 points=12213 edges=138 faces=12225 normalized_before=2538737 normalized_after=71068
+family=3 points=6064 edges=16964 faces=1548 normalized_before=2797567 normalized_after=88485
+family=4 points=24576 edges=0 faces=0 normalized_before=5271552 normalized_after=133314
+family=5 points=139 edges=24 faces=5 normalized_before=29925 normalized_after=813
+timing fam=0 src=77.3432 plain=31.4578 verified=29.0402 normal_guard=27.0708
+timing fam=1 src=6.4845 plain=6.73046 verified=6.57933 normal_guard=6.7417
+timing fam=2 src=28.3347 plain=12.8962 verified=13.6649 normal_guard=12.8138
+timing fam=3 src=31.6922 plain=13.6455 verified=15.1501 normal_guard=14.0741
+timing fam=4 src=51.1822 plain=20.2964 verified=17.5113 normal_guard=18.9469
+timing fam=-1 src=173.064 plain=67.9332 verified=68.3965 normal_guard=66.5214
+precision=64 meshes=24 queries=123048 failures=0 invalid_controls=72
+family=0 points=24220 edges=40 faces=316 normalized_before=5126772 normalized_after=138531
+family=1 points=0 edges=0 faces=24576 normalized_before=0 normalized_after=0
+family=2 points=11167 edges=143 faces=13266 normalized_before=2302556 normalized_after=64849
+family=3 points=5149 edges=17879 faces=1548 normalized_before=2699917 normalized_after=86014
+family=4 points=24576 edges=0 faces=0 normalized_before=5271552 normalized_after=133314
+family=5 points=139 edges=24 faces=5 normalized_before=29925 normalized_after=813
+fenv bits=32 same=1 feature=1 outtype=1 legacy_flags=32 reorder_flags=0 inexact_mask=32
+edge_threshold bits=32 failures=0 below_selected=12 at_or_above_selected=0
+fenv bits=64 same=1 feature=1 outtype=1 legacy_flags=32 reorder_flags=0 inexact_mask=32
+edge_threshold bits=64 failures=0 below_selected=10 at_or_above_selected=0
+precision=32 meshes=24 queries=123048 failures=0 invalid_controls=72
+family=0 points=24220 edges=40 faces=316 normalized_before=5126772 normalized_after=138531
+family=1 points=0 edges=0 faces=24576 normalized_before=0 normalized_after=0
+family=2 points=12213 edges=138 faces=12225 normalized_before=2538737 normalized_after=71068
+family=3 points=6064 edges=16964 faces=1548 normalized_before=2797567 normalized_after=88485
+family=4 points=24576 edges=0 faces=0 normalized_before=5271552 normalized_after=133314
+family=5 points=139 edges=24 faces=5 normalized_before=29925 normalized_after=813
+timing fam=0 src=44.9384 plain=14.1438 verified=17.1011 normal_guard=15.1876
+timing fam=1 src=5.07784 plain=4.92499 verified=5.00233 normal_guard=5.1632
+timing fam=2 src=24.2883 plain=9.62474 verified=11.3774 normal_guard=9.77637
+timing fam=3 src=27.8815 plain=11.3012 verified=13.8254 normal_guard=12.1391
+timing fam=4 src=45.0947 plain=14.1603 verified=17.1843 normal_guard=14.984
+timing fam=-1 src=139.124 plain=50.0241 verified=61.118 normal_guard=53.4139
+precision=64 meshes=24 queries=123048 failures=0 invalid_controls=72
+family=0 points=24220 edges=40 faces=316 normalized_before=5126772 normalized_after=138531
+family=1 points=0 edges=0 faces=24576 normalized_before=0 normalized_after=0
+family=2 points=11167 edges=143 faces=13266 normalized_before=2302556 normalized_after=64849
+family=3 points=5149 edges=17879 faces=1548 normalized_before=2699917 normalized_after=86014
+family=4 points=24576 edges=0 faces=0 normalized_before=5271552 normalized_after=133314
+family=5 points=139 edges=24 faces=5 normalized_before=29925 normalized_after=813
+fenv bits=32 same=1 feature=1 outtype=1 legacy_flags=32 reorder_flags=0 inexact_mask=32
+edge_threshold bits=32 failures=0 below_selected=12 at_or_above_selected=0
+fenv bits=64 same=1 feature=1 outtype=1 legacy_flags=32 reorder_flags=0 inexact_mask=32
+edge_threshold bits=64 failures=0 below_selected=10 at_or_above_selected=0
+precision=32 meshes=24 queries=123048 failures=0 invalid_controls=72
+family=0 points=24220 edges=40 faces=316 normalized_before=5126772 normalized_after=138531
+family=1 points=0 edges=0 faces=24576 normalized_before=0 normalized_after=0
+family=2 points=12213 edges=138 faces=12225 normalized_before=2538737 normalized_after=71068
+family=3 points=6064 edges=16964 faces=1548 normalized_before=2797567 normalized_after=88485
+family=4 points=24576 edges=0 faces=0 normalized_before=5271552 normalized_after=133314
+family=5 points=139 edges=24 faces=5 normalized_before=29925 normalized_after=813
+timing fam=0 src=52.699 plain=16.5076 verified=20.0538 normal_guard=15.6318
+timing fam=1 src=3.25172 plain=3.2948 verified=3.29674 normal_guard=3.17235
+timing fam=2 src=23.7406 plain=9.96412 verified=11.3021 normal_guard=9.94505
+timing fam=3 src=26.0208 plain=10.7928 verified=13.4833 normal_guard=11.485
+timing fam=4 src=42.9076 plain=13.773 verified=17.1059 normal_guard=14.4227
+timing fam=-1 src=140.801 plain=52.8253 verified=61.1308 normal_guard=53.8062
+precision=64 meshes=24 queries=123048 failures=0 invalid_controls=72
+family=0 points=24220 edges=40 faces=316 normalized_before=5126772 normalized_after=138531
+family=1 points=0 edges=0 faces=24576 normalized_before=0 normalized_after=0
+family=2 points=11167 edges=143 faces=13266 normalized_before=2302556 normalized_after=64849
+family=3 points=5149 edges=17879 faces=1548 normalized_before=2699917 normalized_after=86014
+family=4 points=24576 edges=0 faces=0 normalized_before=5271552 normalized_after=133314
+family=5 points=139 edges=24 faces=5 normalized_before=29925 normalized_after=813
+fenv bits=32 same=1 feature=1 outtype=1 legacy_flags=32 reorder_flags=0 inexact_mask=32
+edge_threshold bits=32 failures=0 below_selected=12 at_or_above_selected=0
+fenv bits=64 same=1 feature=1 outtype=1 legacy_flags=32 reorder_flags=0 inexact_mask=32
+edge_threshold bits=64 failures=0 below_selected=10 at_or_above_selected=0
+precision=32 meshes=24 queries=123048 failures=0 invalid_controls=72
+family=0 points=24220 edges=40 faces=316 normalized_before=5126772 normalized_after=138531
+family=1 points=0 edges=0 faces=24576 normalized_before=0 normalized_after=0
+family=2 points=12213 edges=138 faces=12225 normalized_before=2538737 normalized_after=71068
+family=3 points=6064 edges=16964 faces=1548 normalized_before=2797567 normalized_after=88485
+family=4 points=24576 edges=0 faces=0 normalized_before=5271552 normalized_after=133314
+family=5 points=139 edges=24 faces=5 normalized_before=29925 normalized_after=813
+timing fam=0 src=41.4128 plain=13.6173 verified=16.1949 normal_guard=14.0337
+timing fam=1 src=4.54236 plain=4.6822 verified=4.68872 normal_guard=4.70905
+timing fam=2 src=22.8507 plain=9.37695 verified=10.8622 normal_guard=9.42372
+timing fam=3 src=25.6916 plain=10.6467 verified=13.6044 normal_guard=11.4764
+timing fam=4 src=43.8114 plain=14.0158 verified=19.6005 normal_guard=14.1929
+timing fam=-1 src=152.526 plain=54.2586 verified=61.4673 normal_guard=54.2386
+precision=64 meshes=24 queries=123048 failures=0 invalid_controls=72
+family=0 points=24220 edges=40 faces=316 normalized_before=5126772 normalized_after=138531
+family=1 points=0 edges=0 faces=24576 normalized_before=0 normalized_after=0
+family=2 points=11167 edges=143 faces=13266 normalized_before=2302556 normalized_after=64849
+family=3 points=5149 edges=17879 faces=1548 normalized_before=2699917 normalized_after=86014
+family=4 points=24576 edges=0 faces=0 normalized_before=5271552 normalized_after=133314
+family=5 points=139 edges=24 faces=5 normalized_before=29925 normalized_after=813
