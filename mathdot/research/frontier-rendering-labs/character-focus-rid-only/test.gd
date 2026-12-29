@@ -230,6 +230,38 @@ func validate_geometry()->bool:
 				return false
 	return true
 
+func project_matrix(p:Projection,v:Vector4,extent:Vector2)->Vector2:
+	var q:Vector4=p.x*v.x+p.y*v.y+p.z*v.z+p.w*v.w
+	return Vector2((q.x/q.w+1)*.5*extent.x,(1-q.y/q.w)*.5*extent.y)
+
+# Raw Camera RID has no GDScript projection getter. Verify equivalent native
+# Projection constructors independently, then require actual 1x image registration.
+func projection_control()->Dictionary:
+	var h:=2*NEAR*tan(deg_to_rad(fov)*.5)
+	var d:=Vector2(ROI.position)+Vector2(ROI.size)*.5-Vector2(SIZE)*.5
+	var p0:=Projection.create_perspective(fov,float(SIZE.x)/SIZE.y,NEAR,FAR,false)
+	var p1:=Projection.create_frustum_aspect(h*float(ROI.size.y)/SIZE.y,float(ROI.size.x)/ROI.size.y,Vector2(d.x,-d.y)*h/float(SIZE.y),NEAR,FAR,false)
+	var residual:=0.0
+	var count:=0
+	var tangent:=tan(deg_to_rad(fov)*.5)
+	for depth in [NEAR*1.05,NEAR*2.5,1.5,3.0,5.0,11.0,FAR*.92]:
+		for x in [.06,.38,.91]:
+			for y in [.09,.51,.94]:
+				var v:=Vector4((2*x-1)*tangent*float(SIZE.x)/SIZE.y*depth,(1-2*y)*tangent*depth,-depth,1)
+				var expected:=Vector2(x,y)*Vector2(SIZE)
+				residual=maxf(residual,maxf(project_matrix(p0,v,Vector2(SIZE)).distance_to(expected),(project_matrix(p1,v,Vector2(ROI.size))+Vector2(ROI.position)).distance_to(expected)))
+				count+=1
+	var depth_residual:=maxf(absf(p0.z.z-p1.z.z),maxf(absf(p0.z.w-p1.z.w),maxf(absf(p0.w.z-p1.w.z),absf(p0.w.w-p1.w.w))))
+	return {"points":count,"max_pixel_residual":residual,"depth_residual":depth_residual}
+
+func registration_rmse(b:Image,a:Image)->float:
+	var e:=0.0
+	for y in range(ROI.size.y):
+		for x in range(ROI.size.x):
+			var p:=Vector2i(x,y)
+			e+=(lin(b.get_pixelv(ROI.position+p))-lin(a.get_pixelv(p))).length_squared()
+	return sqrt(e/(3*ROI.size.x*ROI.size.y))
+
 func seal()->bool:
 	if not validate_geometry():
 		bypass()
@@ -427,6 +459,15 @@ func run()->void:
 		var b:=read_view(full,SIZE)
 		var bypass_im:=read_view(composition,SIZE)
 		check(bypass_im.get_data()==b.get_data(),"GPU bypass exact")
+		var projection:=projection_control()
+		check(projection.points==63 and projection.max_pixel_residual<=.001 and projection.depth_residual<=1e-5,"raw equivalent projection control")
+		RenderingServer.viewport_set_size(crop,ROI.size.x,ROI.size.y)
+		RenderingServer.viewport_set_update_mode(crop,RenderingServer.VIEWPORT_UPDATE_ALWAYS)
+		await frames(8)
+		var aligned:=read_view(crop,ROI.size)
+		var registration:=registration_rmse(b,aligned)
+		check(registration<=.01,"actual raw 1x crop registration")
+		RenderingServer.viewport_set_size(crop,ROI.size.x*4,ROI.size.y*4)
 		if not seal():
 			check(false,"projected support outside fixed ROI")
 			break
@@ -440,6 +481,8 @@ func run()->void:
 		var r:=read_view(full,SIZE*4)
 		var row:=compare(b,c,hi,r)
 		row["phase"]=k
+		row["projection"]=projection
+		row["registration_rmse"]=registration
 		visual_rows.append(row)
 		check(row.outside_wrong==0 and row.max_rgb_code_error<=2.0/255.0+.000001,"raw GPU oracle exterior and interior")
 		check(row.unanimous[0]>30 and row.unanimous[1]>30 and row.unanimous[2]>30 and row.mixed>60,"populated foreground/background/hair")
