@@ -2,6 +2,8 @@ extends SceneTree
 # Fixed synthetic native RD visual particle test. No arbitrary inputs, no user project.
 const MODE := "particle_flag_mathdot_exact_quadratic_drag"
 const ORIGIN := Vector3(0.0, 0.125, 0.0)
+# Independent source reference: set_gravity submits this exact float vector only for authored zero.
+const GRAVITY_DIRECTION_SENTINEL := Vector3(0.0, -0.000001, 0.0)
 var failures := 0
 var checks := 0
 var rows: Array[Dictionary] = []
@@ -75,13 +77,24 @@ func run_case(label: String, initial: Vector3, damp: float, fps: int, count: int
 	var max_pos_error: float = 0.0
 	var max_velocity_error: float = 0.0
 	var trace: Array[Vector3] = []
+	var reference_exact_steps := 0
 	for step in range(count):
 		draw_step(p, dt)
 		var box: AABB = RenderingServer.particles_get_current_aabb(p)
 		var actual: Vector3 = box.get_center()
 		var controlled:=expected_position.normalized()*radial_control
 		var acceleration:=expected_velocity.normalized()*linear_accel
-		expected_velocity = ref_step(expected_velocity, damp, dt, friction, expected_exact, force+acceleration)
+		# Independently choose the declared model per step using authored inputs
+		# and pre-force reference velocity, never measured GPU observations.
+		# This fixture has no other enabled static features or accelerations.
+		var bounded:=expected_velocity.is_finite() and expected_velocity.abs().x<=4096.0 and expected_velocity.abs().y<=4096.0 and expected_velocity.abs().z<=4096.0
+		var step_exact:=opt and friction and force==Vector3.ZERO and linear_accel==0.0 and radial_control==0.0 and controlled==Vector3.ZERO and damp>0.0 and damp<=100.0 and dt>=0.0 and dt<=0.25 and bounded
+		if step_exact:
+			reference_exact_steps+=1
+		# The legacy branch retains the submitted direction sentinel as force.
+		# An explicitly authored identical nonzero vector is also real force.
+		var effective_gravity:=force if force!=Vector3.ZERO else (Vector3.ZERO if step_exact else GRAVITY_DIRECTION_SENTINEL)
+		expected_velocity = ref_step(expected_velocity, damp, dt, friction, step_exact, effective_gravity+acceleration)
 		var expected_motion:=expected_velocity+controlled
 		expected_position += expected_motion * dt
 		var measured_velocity: Vector3 = (actual - previous) / dt
@@ -93,11 +106,12 @@ func run_case(label: String, initial: Vector3, damp: float, fps: int, count: int
 		max_velocity_error = maxf(max_velocity_error, velocity_error)
 		previous = actual
 		trace.append(actual)
+	check(reference_exact_steps==(count if expected_exact else 0),label+" reference branch expectation")
 	# Pause/no requested time must not advance the actual GPU particle.
 	draw_step(p, 0.0)
 	var frozen: Vector3 = RenderingServer.particles_get_current_aabb(p).get_center()
 	check(frozen == previous, label + " no implicit render step")
-	rows.append({"label": label, "samples": count, "max_position_error": max_pos_error, "max_inferred_velocity_error": max_velocity_error, "final_position": [previous.x, previous.y, previous.z], "expected_final": [expected_position.x, expected_position.y, expected_position.z]})
+	rows.append({"label": label, "samples": count, "reference_exact_steps": reference_exact_steps, "max_position_error": max_pos_error, "max_inferred_velocity_error": max_velocity_error, "final_position": [previous.x, previous.y, previous.z], "expected_final": [expected_position.x, expected_position.y, expected_position.z]})
 	RenderingServer.free_rid(p)
 	RenderingServer.force_sync()
 	return trace
