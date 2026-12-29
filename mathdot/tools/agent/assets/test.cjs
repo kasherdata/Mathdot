@@ -95,6 +95,18 @@ const tests = {
 		near((await call("asset_inspect", { id: "model:crate" })).contents.size, [3, 3, 0]);
 		assert.equal((await call("asset_inspect", { id: "model:crate", number: 3 })).reason, "unknown_asset");
 	},
+	async "goes on after a server was killed halfway"() {
+		const { call, put, disk } = setup();
+		fs.mkdirSync(disk("res://imported/texture/a/r1"), { recursive: true });
+		fs.writeFileSync(disk("res://imported/texture/a/r1/half.txt"), "half");
+		put("a.png", png(2, 2, [1, 2, 3, 255]));
+		const a = await call("asset_publish", { file: "a.png", name: "a", expected_revision: 0 });
+		assert.deepEqual([a.ok, a.number, a.path], [true, 1, "res://imported/texture/a/r2/a.png"], JSON.stringify(a));
+		put("a.png", png(2, 2, [9, 2, 3, 255]));
+		const b = await call("asset_publish", { file: "a.png", name: "a", expected_revision: 1 });
+		assert.deepEqual([b.ok, b.number, b.path], [true, 2, "res://imported/texture/a/r3/a.png"], JSON.stringify(b));
+		assert.equal(fs.readFileSync(disk("res://imported/texture/a/r1/half.txt"), "utf8"), "half");
+	},
 	async "refusals leave no trace"() {
 		const { project, call, put } = setup();
 		put("short.glb", glb(1).subarray(0, 200)); put("far.glb", glb(1, j => ({ ...j, images: [{ uri: "../../secret.png" }] }))); put("fake.png", "not a picture"); put("run.gd", "extends Node");

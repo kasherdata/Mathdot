@@ -141,8 +141,10 @@ class Catalog {
 			const id = `${kind}:${name}`, versions = catalog.assets[id] ?? [], digest = sha(data);
 			if (versions.at(-1)?.sha256 === digest && this.state(versions.at(-1)) === "ready") return { ok: true, id, unchanged: true, revision: catalog.revision, ...versions.at(-1) };
 			// Every version has a folder of its own, because a model's pictures are unpacked beside it.
-			const place = `res://${this.folder}/${kind}/${name}/r${versions.length + 1}`, target = `${place}/${name}${extension}`;
-			if (fs.existsSync(this.disk(place))) throw new Refused("folder_in_use", { path: place });
+			// A folder the catalog doesn't know, such as one from a server that was killed, is left alone.
+			let folder = versions.length + 1, place;
+			while (fs.existsSync(this.disk(place = `res://${this.folder}/${kind}/${name}/r${folder}`))) folder++;
+			const target = `${place}/${name}${extension}`;
 			fs.mkdirSync(this.disk(place), { recursive: true });
 			let keep = false;
 			try {

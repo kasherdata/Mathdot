@@ -38,6 +38,7 @@ It takes `.glb`, `.png`, `.jpg`, `.webp`, `.wav`, `.ogg` and `.mp3`, up to 256 M
 
 - The engine's `--import` imports everything in the game that isn't imported yet, so the first run in a big game is slow.
 - Close the editor for that game first. Two programs importing into one folder can disturb each other.
+- If a server is killed while it publishes, its unfinished folder stays. The next version takes the next free folder, so the number in the path can then be higher than the version.
 - After a failed import, unused files can stay in `.godot/imported`. They do no harm.
 - The game's autoloads run while a file is imported or inspected, with all your rights, but in a temporary home folder, so saves are left alone. Only use it with games you trust.
 - It publishes with the game's own import defaults. Import options per file are not offered.
@@ -49,7 +50,7 @@ It takes `.glb`, `.png`, `.jpg`, `.webp`, `.wav`, `.ogg` and `.mp3`, up to 256 M
 node test.cjs <Mathdot program> [<Blender program>]
 ```
 
-6 tests, about 40 seconds. The last one goes from a Blender file to a loaded model and needs Blender.
+7 tests, about 40 seconds. The last one goes from a Blender file to a loaded model and needs Blender.
 
 ## Handoff
 
