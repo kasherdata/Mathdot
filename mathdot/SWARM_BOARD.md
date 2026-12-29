@@ -6,8 +6,8 @@ Snapshot 2026-12-28; statuses are working assignments, not access permissions. E
 |---|---|---|---|
 | MATH-RESEARCH | Grumbus | ongoing | Unique research folders; public proof/math, graphics, physics, numerical validation; research ledger through integrator only. |
 | GPU-VALIDATE | Grumbus | ongoing | Owner-authorized local Radeon, isolated tests; avoid simultaneous renderer benchmarks. |
-| PHYS-STATIC-BOUNDS | Grumbus | review | `servers/rendering/renderer_rd/storage_rd/mesh_storage.cpp/.h`, related setting/docs, diagnostic native bit parity; default-off, no merge unless actual regression and performance gates pass. |
-| MAT-BINARY-DIRECT | Grumbus | review | Native lighting preflight, narrow explicit shared-roughness directional-only design; shared material shader/compiler files require integrator reservation. |
+| PHYS-STATIC-BOUNDS | Grumbus | merged default-off | Native opt-in f542f957; exact native/actual RPG parity and 60 timed synthetic runs. Related source paths remain Grumbus lane for regression checks. |
+| MAT-BINARY-DIRECT | Grumbus | native review build | Exact candidate 450c56da; directional shared-roughness explicit opt-in, independent source review, native GPU acceptance pending. Shared graphics shader/compiler paths reserved. |
 | MCP-CHATROOM | Grumbus | local MCP + native owner snapshot fixture passed; live refresh pending | New project-owned local transcript and task/resource coordination prototype in unique research path, informational only and isolated; no generic network bridge. |
 | MCP-3D-PRIMITIVES | Claude | available when owner starts second swarm | Review-owned primitive 3D meshes plus collision shape/resource lifecycle on explicit blank-scene authoring; coordinate changes to already merged MathdotOwnedScene and shared registration/UndoRedo. Add only bounded typed descriptors/native validation. |
 | MCP-ASSET-IMPORT | Claude | available | Headless asset import and readiness, typed resource IDs, safe catalog revision/copy-on-write, ordinary Blender workflow outside engine. Coordinate any shared editor registration paths. |
