@@ -1,0 +1,15 @@
+color mode0
+old n30000 bad0 refuse13800 >1e-4 0 max 4.77767573e-07 rms 8.74226542e-09
+hybrid n30000 bad0 refuse0 >1e-4 0 max 1.1920929e-07 rms 3.64596631e-09
+atan raw comp n30000 bad0 refuse0 >1e-4 0 max 5.96046448e-08 rms 1.03238273e-09
+30k paired CPU edge sums ms old 5.9101 hybrid 6.9678 exact 10.3180
+color mode1
+old n30000 bad0 refuse13802 >1e-4 4 max 0.320950973 rms 0.00315429936
+hybrid n30000 bad0 refuse0 >1e-4 0 max 7.1587635e-07 rms 9.34070269e-09
+atan raw comp n30000 bad0 refuse0 >1e-4 0 max 1.1920929e-07 rms 1.65037788e-09
+30k paired CPU edge sums ms old 6.9271 hybrid 7.1912 exact 17.3923
+color mode2
+old n30000 bad0 refuse167 >1e-4 18528 max 1.12549122 rms 0.486125543
+hybrid n30000 bad0 refuse181 >1e-4 18463 max 1.12549122 rms 0.485939481
+atan raw comp n30000 bad0 refuse1256 >1e-4 16250 max 1.12549122 rms 0.455718066
+30k paired CPU edge sums ms old 5.8047 hybrid 6.0939 exact 10.6543
