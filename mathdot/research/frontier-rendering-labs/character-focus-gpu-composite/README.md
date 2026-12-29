@@ -25,3 +25,7 @@ Four fixed blocks A B B A: A full1× + same GPU baseline-bypass canvas output, c
     godot --path mathdot/research/frontier-rendering-labs/character-focus-gpu-composite --rendering-method forward_plus --rendering-driver vulkan --script res://test.gd > focus_gpu_composite.log 2>&1
 
 Visible Forward+ only, 180s suggested host timeout. Machine-readable `FOCUS_GPU_COMPOSITE=` final with image oracle rows, same-draw witness, original quality gates, guard/alpha controls and timing status. Author uncompiled/unrun. Parser/runtime failure or mismatched output remains failure; do not tune visual thresholds. Existing prior failures and separate passes preserved. No production integration even if this limited GPU path succeeds.
+
+## Actual Radeon result
+
+**PASS** all eight phases and one-draw motion witness, exit0. Maximum interior RGB deviation versus independent CPU oracle one 8-bit code; exterior exact. Native composite shader median .013ms. GPU sum proxy enabled .087ms vs bypass .035/.049ms. Per-frame full typed property/resource guard CPU median 3809µs, p95 5583µs: remaining major overhead despite removal of CPU image compositing. No real-game or end-to-end speedup claim. Next explicit owned revision seal experiment seeks to eliminate repeated validation on unchanged owned state; arbitrary-world eligibility still unsupported.
