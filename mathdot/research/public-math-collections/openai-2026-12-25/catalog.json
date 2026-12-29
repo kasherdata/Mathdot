@@ -38,22 +38,22 @@
       "Partial differential equations": 16
     },
     "stage": {
-      "metadata_only": 176,
+      "metadata_only": 140,
+      "selected_comparator_statement_read": 146,
       "independent_related_model_tested": 19,
       "selected_statement_read": 20,
       "independent_lane_selected_statement_read": 42,
       "independent_math_model_tested": 9,
-      "selected_comparator_statement_read": 110,
       "selected_sections_read": 5,
       "prior_selected_sections_read": 1
     },
     "paper_stage": {
-      "metadata_only": 550,
+      "metadata_only": 514,
+      "selected_comparator_statement_read": 150,
       "independent_related_model_tested": 19,
       "selected_statement_read": 19,
       "independent_lane_selected_statement_read": 47,
       "independent_math_model_tested": 9,
-      "selected_comparator_statement_read": 114,
       "selected_sections_read": 5,
       "prior_selected_sections_read": 1
     }
@@ -112,13 +112,13 @@
       "lean_family_doc": "lean/docs/003.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re <i>s</i> &gt; 7/8",
           "path": "preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "The Quasi-Riemann Hypothesis (alternate 11/12 proof)",
@@ -132,7 +132,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/QuasiRiemannHypothesis.lean, blob e7d1caf6c579dc9afbf0d2b01f79e5cd2511b028) read; challenge placeholder, no proof replay. Riemann zeta nonzero Re>7/8 only selected comparator; Dirichlet, Hecke, Siegel companions and later ERH not inferred from it. HOLD direct transfer."
     },
     {
       "family_id": "004",
@@ -164,15 +165,16 @@
       "lean_family_doc": "lean/docs/005.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Catalan's constant is irrational",
           "path": "preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/Catalan.lean, blob f7941ef960ec9d0ec745f15f2ee7b2ff46bd6058) read; challenge placeholder, no proof replay. Irrationality of specific Catalan series. No finite precision algorithm. HOLD direct transfer."
     },
     {
       "family_id": "006",
@@ -204,15 +206,16 @@
       "lean_family_doc": "lean/docs/007.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Ordinary two-point correlations of multiplicative functions",
           "path": "preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/OrdinaryElliott.lean, blob 914f601065031ff59b509058cb3d9d709fd0b23e) read; challenge placeholder, no proof replay. Shift correlation tends to zero for one-bounded multiplicative pair with one uniformly nonpretentious under fixed-modulus characters and growing frequency range; no finite decorrelation/RNG bound. HOLD direct transfer."
     },
     {
       "family_id": "008",
@@ -221,15 +224,16 @@
       "lean_family_doc": "lean/docs/008.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The Deligne-Drinfeld conjecture",
           "path": "preprints/The-Deligne-Drinfeld-conjecture-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/DeligneDrinfeld.lean, blob 35b7ac31d724c1b5383d30513443ecabda05e53c) read; challenge placeholder, no proof replay. Graded rational free Lie algebra isomorphism preserving Ihara bracket and continuous weight completion. No practical finite bracket compression algorithm. HOLD direct transfer."
     },
     {
       "family_id": "009",
@@ -238,7 +242,7 @@
       "lean_family_doc": "lean/docs/009.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Reconstruction of Function Fields from Mod-ℓ Milnor K-Theory",
@@ -256,9 +260,10 @@
           "title": "The Bogomolov-Pop reconstruction theorem",
           "path": "preprints/The-Bogomolov-Pop-reconstruction-theorem-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/BogomolovPopInjectivity.lean, blob b0446666dc770587524b19249d3d865a584e655f) read; challenge placeholder, no proof replay. Injectivity modulo Frobenius and l-adic units for essentially finite-type fields trdeg≥2 over algebraically closed constants in characteristic≠l. Not reconstruction existence. HOLD direct transfer."
     },
     {
       "family_id": "010",
@@ -325,15 +330,16 @@
       "lean_family_doc": "lean/docs/012.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The joint Dickman law for consecutive integers",
           "path": "preprints/The-joint-Dickman-law-for-consecutive-integers-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/JointDickman.lean, blob df9a8e2616a7485c59f8fc9c50291eb7601cb1ce) read; challenge placeholder, no proof replay. Natural density limit with both thresholds n^a,n^b and fixed 0<a,b<1; strict ordering limits 1/2. No finite procedural sampling quality bound. HOLD direct transfer."
     },
     {
       "family_id": "013",
@@ -342,15 +348,16 @@
       "lean_family_doc": "lean/docs/013.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The additive indecomposability of the primes",
           "path": "preprints/the-additive-indecomposability-of-the-primes-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/OstmannComplete.lean, blob 2ce3996246081109689092abdf75e91c1e473490) read; challenge placeholder, no proof replay. Nontrivial summand sets of naturals, infinite symmetric difference from primes. No useful finite sumset material algorithm. HOLD direct transfer."
     },
     {
       "family_id": "014",
@@ -418,13 +425,13 @@
       "lean_family_doc": "lean/docs/015.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Equidistribution of Prime-Degree Torus Packets with Arbitrary Local Type",
           "path": "preprints/Equidistribution-of-Prime-Degree-Torus-Packets-with-Arbitrary-Local-Type-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Equidistribution of primitive quartic torus packets for arbitrary orders",
@@ -438,7 +445,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/DukePrimeDegree.lean, blob 47ad89df9fa87c19d5f4fad08d0361336a3a30ab) read; challenge placeholder, no proof replay. Totally real varying fields fixed prime degree≥5 and discriminant→∞ with packet measure weak Haar convergence/tightness. No finite lattice graphics condition. HOLD direct transfer."
     },
     {
       "family_id": "016",
@@ -482,15 +490,16 @@
       "lean_family_doc": "lean/docs/017.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The irrationality exponent of pi is 2",
           "path": "preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/PiExponent.lean, blob bf78c83492e3f7aa3ab922b13d0b4151e7f601c3) read; challenge placeholder, no proof replay. Asymptotic irrationality exponent of pi exactly 2, nonexplicit denominator threshold. Not finite precision optimization. HOLD direct transfer."
     },
     {
       "family_id": "018",
@@ -545,15 +554,16 @@
       "lean_family_doc": "lean/docs/020.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Squarefree values of quartics and power-free values of polynomials",
           "path": "preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026/manuscript.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/PowerFreeValues.lean, blob 515e91fe8f60e8b63c74de87a313b34b12054061) read; challenge placeholder, no proof replay. Irreducible integer polynomials degree d≥4, k=d-2 local admissibility; density and positive Euler product. Not finite noise quality. HOLD direct transfer."
     },
     {
       "family_id": "021",
@@ -562,15 +572,16 @@
       "lean_family_doc": "lean/docs/021.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A quadratic bound for Jacobsthal's function",
           "path": "preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/Jacobsthal.lean, blob f647dedd8b5c4b9ee24394ee5ebbe9acef1d98d9) read; challenge placeholder, no proof replay. Quadratic Jacobsthal bound selected comparator: existence C and gap length for modulus with at most k distinct prime factors. Improved iter-log comparator not read. HOLD direct transfer."
     },
     {
       "family_id": "022",
@@ -596,15 +607,16 @@
       "lean_family_doc": "lean/docs/023.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "An unconditional first moment for cubic Gauss sums",
           "path": "preprints/An-unconditional-first-moment-for-cubic-Gauss-sums-September-25-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/PattersonFirstMoment.lean, blob 4ff9710eda593d43ff80dce2ab69ec254d015832) read; challenge placeholder, no proof replay. Fixed angular Fourier mode cancellation on primary Eisenstein primes, sharp asymptotic first-moment scope. No finite spectral texture guarantee. HOLD direct transfer."
     },
     {
       "family_id": "024",
@@ -613,15 +625,16 @@
       "lean_family_doc": "lean/docs/024.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "An asymptotic formula for the number of totients",
           "path": "preprints/An-asymptotic-formula-for-the-number-of-totients-September-25-2026/An-asymptotic-formula-for-the-number-of-totients-September-25-2026.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/TotientAsymptotic.lean, blob 37ec86e3512c5b838ffa9d7c3e94991ac11fb1bb) read; challenge placeholder, no proof replay. Totient count regular variation and weighted companion asymptotics/zero branch with stated positivity condition. No timing result or finite counting algorithm. HOLD direct transfer."
     },
     {
       "family_id": "025",
@@ -630,15 +643,16 @@
       "lean_family_doc": "lean/docs/025.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Short Egyptian fractions",
           "path": "preprints/Short-Egyptian-fractions-September-25-2026/Short-Egyptian-fractions-September-25-2026.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/EgyptianFractions.lean, blob 792eb7539b90cd9f59a8f818c149a3d658fc9ab2) read; challenge placeholder, no proof replay. Exact rational distinct unit-fraction expansion length and cardinality asymptotics. Potential authored rational weighting representation but generic integer denominators arithmetic costs and huge bounds; no practical numerical case. HOLD direct transfer."
     },
     {
       "family_id": "026",
@@ -647,15 +661,16 @@
       "lean_family_doc": "lean/docs/026.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Positive lower density of large prime gaps",
           "path": "preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/PrimeGaps.lean, blob 30450675a284489ec37f1f82004f3980717551c2) read; challenge placeholder, no proof replay. Comparator actual carries both large-gap positive-density statement and prime-ratio increases, unlike narrower scope prose. Asymptotic, no finite RNG guarantee. HOLD direct transfer."
     },
     {
       "family_id": "027",
@@ -664,15 +679,16 @@
       "lean_family_doc": "lean/docs/027.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Integral points on character varieties of curves",
           "path": "preprints/Integral-points-on-character-varieties-of-curves-September-25-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/CharacterVarietiesAllSeamsSupport.lean, blob ad7008eda1679969dc541623524d89867461aa92) read; challenge placeholder, no proof replay. Supporting marked seam equation for existing proper diagram, rank-max seam, positive-genus parent and existing solution. Does not prove integral-point existence/density or arbitrary finite mesh seam consistency. HOLD direct transfer."
     },
     {
       "family_id": "028",
@@ -681,15 +697,16 @@
       "lean_family_doc": "lean/docs/028.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Bounded-Step Walks on Gaussian Primes",
           "path": "preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/GaussianMoat.lean, blob 758b2f13cb75832c8a42f850ecdca6a3534da835) read; challenge placeholder, no proof replay. Uniform component-size bound and bounded-step injective Gaussian-prime walk exclusion for D; no constructive practical bound, not game graph pathfinding. HOLD direct transfer."
     },
     {
       "family_id": "029",
@@ -755,13 +772,13 @@
       "lean_family_doc": "lean/docs/032.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The rational Hodge conjecture for CM abelian varieties",
           "path": "preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Algebraic Kuga–Satake correspondences and Hodge conjectures on a K3 quadratic locus",
@@ -787,7 +804,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/Challenge.lean, blob 8c1726268436ce5e19513234a5b2750085db9777) read; challenge placeholder, no proof replay. Hodge class inclusion for smooth integral projective complex group scheme with CM hypothesis. Tate and arbitrary characteristic consequences not selected. HOLD direct transfer."
     },
     {
       "family_id": "033",
@@ -796,7 +814,7 @@
       "lean_family_doc": "lean/docs/033.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Orbifold and logarithmic Iitaka subadditivity",
@@ -814,7 +832,7 @@
           "title": "The reverse logarithmic Kodaira inequality and additivity",
           "path": "preprints/The-reverse-logarithmic-Kodaira-inequality-and-additivity-September-26-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Projective Hodge lines and ordinary Iitaka subadditivity",
@@ -828,7 +846,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/LogKodairaFiberNegative.lean, blob 399a9de26676b0fcf9e7e89ae6b5e31474109111) read; challenge placeholder, no proof replay. Very general negative-fiber log Kodaira branch for stratum-smooth connected fibration; total section vanishing. Finite and negative-base branches unselected. HOLD direct transfer."
     },
     {
       "family_id": "034",
@@ -1030,13 +1049,13 @@
       "lean_family_doc": "lean/docs/039.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Nagata's conjecture for plane curves",
           "path": "preprints/Nagatas-Conjecture-for-Plane-Curves-September-23-2026/main.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Maximal Seshadri constants on arbitrary polarized surfaces",
@@ -1056,7 +1075,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/Nagata.lean, blob b2b453fbdef76a33643c0cf77ee62f4a39bd6f24) read; challenge placeholder, no proof replay. Complex projective plane very-general configurations r≥10 excluding countable proper Zariski sets; degree/multiplicity inequality for effective curves and coordinate formulation. Not a finite arbitrary point interpolation bound; Seshadri companion not read. HOLD direct transfer."
     },
     {
       "family_id": "040",
@@ -1179,15 +1199,16 @@
       "lean_family_doc": "lean/docs/047.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "An explicit failure of complex affine-space cancellation",
           "path": "preprints/An-explicit-failure-of-complex-affine-space-cancellation-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/ComplexCancellation.lean, blob 4066ae67e0506a60911ca9763bb2cc4e56eeb1da) read; challenge placeholder, no proof replay. Explicit complex dimension4 domain non-polynomial, adjoining a variable yields polynomial ring. No implementable chart acceleration. HOLD direct transfer."
     },
     {
       "family_id": "048",
@@ -1213,7 +1234,7 @@
       "lean_family_doc": "lean/docs/049.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A stable coordinate that is not a coordinate in four variables",
@@ -1225,9 +1246,10 @@
           "title": "An explicit noncoordinate polynomial with affine three-space zero fibre",
           "path": "preprints/An-explicit-noncoordinate-polynomial-with-affine-three-space-zero-fibre-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/AbhyankarSathaye.lean, blob ae48f1b8a118307b7af85be71e1cfec0b4ab29d4) read; challenge placeholder, no proof replay. Affine-space quotient noncoordinate polynomial existence n≥4, stable-coordinate and derivation companions not read. Not a 3D mesh chart algorithm. HOLD direct transfer."
     },
     {
       "family_id": "050",
@@ -1236,15 +1258,16 @@
       "lean_family_doc": "lean/docs/050.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Ample rank-two bundles on the quadric surface without Griffiths-positive metrics",
           "path": "preprints/ample-rank-two-bundles-on-the-quadric-surface-without-griffiths-positive-metrics-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/QuadricBundles.lean, blob 0e56aea69f438c79cb66100f8d02deb4508e95f8) read; challenge placeholder, no proof replay. Ample power-pullback twist rank2 algebraic bundles eventually lack strictly Griffiths-positive smooth Hermitian metric. Global positive-curvature obstruction, not local real SPD metric/covariance numerical bound. HOLD direct transfer."
     },
     {
       "family_id": "051",
@@ -1270,13 +1293,13 @@
       "lean_family_doc": "lean/docs/052.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Universal-cover splitting for compact Kähler manifolds",
           "path": "preprints/Universal-cover-splitting-for-compact-Kahler-manifolds-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "Integrability of split tangent bundles on rationally connected manifolds",
@@ -1284,7 +1307,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/KahlerSplitting.lean, blob b2a65c1ad6815602906d6c2ce11af6200942fba5) read; challenge placeholder, no proof replay. Both holomorphic tangent summands integrable, compact connected Kähler manifold, universal cover compatible product. No automatic splitting for arbitrary mesh or rig; second comparator not read. HOLD direct transfer."
     },
     {
       "family_id": "053",
@@ -1420,7 +1444,7 @@
       "lean_family_doc": "lean/docs/058.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Semialgebraic universal covers of normal projective varieties",
@@ -1432,9 +1456,10 @@
           "title": "Symmetry of semialgebraic bounded domains with compact quotient",
           "path": "preprints/Symmetry-of-semialgebraic-bounded-domains-with-compact-quotient-September-24-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/SymmetricDomains.lean, blob 05d033b97fd40b6b643588da4a63194d9685bcf1) read; challenge placeholder, no proof replay. Connected bounded semialgebraic relatively open complex affine subset, proper discrete holomorphic compact quotient; smooth + bounded symmetric biholomorphism conclusion. Not local UV atlas solver. HOLD direct transfer."
     },
     {
       "family_id": "059",
@@ -1557,7 +1582,7 @@
       "lean_family_doc": "lean/docs/066.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Bounded klt complements for Fano contractions",
@@ -1569,9 +1594,10 @@
           "title": "Uniform Cartier sections for Fano type contractions",
           "path": "preprints/Uniform-Cartier-sections-for-Fano-type-contractions-September-25-2026/Uniform-Cartier-sections-for-Fano-type-contractions-September-25-2026.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/CartierChartCompactnessSupport.lean, blob 6c79c16e103614b08895c88576d6d23f4d28c8c1) read; challenge placeholder, no proof replay. Supporting compactness of normalized chart retractions on algebraically closed local formally etale chart. No global Cartier section theorem or useful finite constraint tracker. HOLD direct transfer."
     },
     {
       "family_id": "067",
@@ -4308,15 +4334,16 @@
       "lean_family_doc": "lean/docs/194.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Lech's multiplicity conjecture",
           "path": "preprints/Lechs-multiplicity-conjecture-September-23-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/DuttaDomain.lean, blob c8782275912b6b8be30b58b40bedefc5bc603b05) read; challenge placeholder, no proof replay. Complete local Noetherian domain characteristic p, bounded free short complex with finite homology; Dutta convergence and lower multiplicity. Full flat-local Lech not selected. HOLD direct transfer."
     },
     {
       "family_id": "195",
@@ -4325,15 +4352,16 @@
       "lean_family_doc": "lean/docs/195.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A Complete Local Domain without a Small Cohen–Macaulay Module",
           "path": "preprints/A-Complete-Local-Domain-Without-a-Small-Cohen-Macaulay-Module-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/SurfaceConeCandidateSupport.lean, blob 4860a4aa7ffedb6fb83d5256c4ca3645b5395563) read; challenge placeholder, no proof replay. Only existence of complete integrally closed local complex domain Krull dimension3 with residue C. No assertion absence of small CM module; candidate != counterexample. HOLD direct transfer."
     },
     {
       "family_id": "196",
@@ -4342,15 +4370,16 @@
       "lean_family_doc": "lean/docs/196.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A Torsion-Free Group Algebra with Zero Divisors",
           "path": "preprints/A-Torsion-Free-Group-Algebra-with-Zero-Divisors-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/TorsionFreeZeroDivisors.lean, blob 2dbb208512c5080fa9129b4aff5a2e5050755fc4) read; challenge placeholder, no proof replay. Finitely presented torsion-free group, finite 2-dimensional classifying space and nonzero group-algebra elements over F2 with zero product. Not a finite float matrix/physics counterexample. HOLD direct transfer."
     },
     {
       "family_id": "197",
@@ -4359,7 +4388,7 @@
       "lean_family_doc": "lean/docs/197.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "A Torsion-Free Group Algebra That Is Not Directly Finite",
@@ -4371,7 +4400,7 @@
           "title": "A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two",
           "path": "preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "A Counterexample to the Group-Ring Determinant Conjecture",
@@ -4385,7 +4414,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/KaplanskyFinitelyPresented.lean, blob 5eb5f9cacc7b82fa773f498285cd0c2b9806d972) read; challenge placeholder, no proof replay. Selected characteristic-two finite field/finitely presented group direct-finiteness counterexample explicitly has odd-order torsion; family heading must not be read as torsion-free. Other characteristic/determinant companion statements unselected. Finite ordinary square matrices unaffected. HOLD direct transfer."
     },
     {
       "family_id": "198",
@@ -4394,15 +4424,16 @@
       "lean_family_doc": "lean/docs/198.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "An algebra of infinite little finitistic dimension",
           "path": "preprints/An-algebra-of-infinite-little-finitistic-dimension-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/LittleFinitistic.lean, blob 1d9cff5c1fd669aa3e691750554e7427e0e2da46) read; challenge placeholder, no proof replay. Finite-dimensional complex algebra unbounded finite projective dimensions of finitely generated modules. Not numerical matrix dimensions. HOLD direct transfer."
     },
     {
       "family_id": "199",
@@ -4411,13 +4442,13 @@
       "lean_family_doc": "lean/docs/199.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "An explicit counterexample to the Auslander-Reiten conjecture",
           "path": "preprints/An-explicit-counterexample-to-the-Auslander-Reiten-conjecture-September-23-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "A counterexample to Tachikawa's second conjecture",
@@ -4425,7 +4456,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/AuslanderReiten.lean, blob 2cc548312795233ecac8b25a768f7a5d8161aec7) read; challenge placeholder, no proof replay. Finite algebra and nonprojective Gorenstein-projective module over rational function field F2(q,H1,H2), positive Ext vanish and other hypotheses. Tachikawa companion unselected; not finite engine solver. HOLD direct transfer."
     },
     {
       "family_id": "200",
@@ -4531,13 +4563,13 @@
       "lean_family_doc": "lean/docs/205.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Universal Tensor Squares for Symmetric Groups",
           "path": "preprints/Universal-Tensor-Squares-for-Symmetric-Groups-September-24-2026/main.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "A Cyclic Polytabloid Proof of Saxl's Conjecture",
@@ -4545,7 +4577,8 @@
           "publisher_formalization_source": true,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/UniversalTensorSquares.lean, blob 935b1ac8a650d05d05c1a313e0d831bd605a5706) read; challenge placeholder, no proof replay. Universal irreducible tensor square for symmetric groups n>0 outside {2,4,9}; all Kronecker coefficients positive/injective intertwining. Not low-rank or cheap decomposition; Saxl companion unread. HOLD direct transfer."
     },
     {
       "family_id": "206",
@@ -4554,13 +4587,13 @@
       "lean_family_doc": "lean/docs/206.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Finite congruence lattices: characterization and undecidability",
           "path": "preprints/Finite-Congruence-Lattices-Characterization-and-Undecidability-September-24-2026/paper.pdf",
           "publisher_formalization_source": false,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         },
         {
           "title": "A negative solution to the finite lattice representation problem",
@@ -4568,7 +4601,8 @@
           "publisher_formalization_source": false,
           "reading_status": "metadata_only"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/FiniteCongruenceGraph.lean, blob 99c6b56b02e6c1ee007a0b87352eddff08d5edd8) read; challenge placeholder, no proof replay. Finite congruence lattice iff finite colored graph witness with symmetry, identity bottom/triangle join, distinction and marked-equivalence closure under all admissible placements. No constructive bounded witness or runtime search guarantee; potential offline verifier pattern but existing explicit state/lattice checks simpler. HOLD direct transfer."
     },
     {
       "family_id": "207",
@@ -4577,7 +4611,7 @@
       "lean_family_doc": "lean/docs/207.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "The ℓ¹-Bass Conjecture for Discrete Groups",
@@ -4589,9 +4623,10 @@
           "title": "The Bass trace conjecture and the characteristic-zero Kaplansky idempotent conjecture",
           "path": "preprints/The-Bass-trace-conjecture-for-complex-group-rings-September-24-2026/The-Bass-trace-conjecture-for-complex-group-rings-September-24-2026.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/BassTrace.lean, blob 0393bdfd8cf50fd708574b4e89b06e00cb2750d4) read; challenge placeholder, no proof replay. Complex group-ring Hattori-Stallings trace virtual modules vanishes infinite-order conjugacy class; torsion-free companion unread. No finite shader trace estimator. HOLD direct transfer."
     },
     {
       "family_id": "208",
@@ -4640,7 +4675,7 @@
       "lean_family_doc": "lean/docs/210.md",
       "triage_priority": "C",
       "triage_reason": "Lower first-pass priority, abstract discipline; revisit for unexpected local constructive lemmas.",
-      "reading_stage": "metadata_only",
+      "reading_stage": "selected_comparator_statement_read",
       "papers": [
         {
           "title": "Foulkes' conjecture for the sixth symmetric power",
@@ -4652,9 +4687,10 @@
           "title": "Quadratic stabilization of the canonical Foulkes--Howe map",
           "path": "preprints/Quadratic-Stabilization-of-the-Canonical-Foulkes-Howe-Map-September-25-2026/paper.pdf",
           "publisher_formalization_source": true,
-          "reading_status": "metadata_only"
+          "reading_status": "selected_comparator_statement_read"
         }
-      ]
+      ],
+      "transfer_disposition": "Selected scope and actual comparator statement (lean/ComparatorChallenges/FoulkesHowe.lean, blob 2320f7269dac7ccd52e0a49325ae4acc7e28432e) read; challenge placeholder, no proof replay. Canonical averaged Foulkes–Howe surjectivity on finite-dimensional complex V, a>=2,b>=a(a−1), uniqueness canonical map. Huge permutation symmetrization, no practical low-rank or finite shader acceleration. HOLD direct transfer."
     },
     {
       "family_id": "211",
@@ -8918,7 +8954,7 @@
           "reading_status": "independent_related_model_tested"
         }
       ],
-      "transfer_disposition": "Selected ERH manuscript source sections and independent mathematical analogies across prior studies, not proof verification. New stable source main.tex d2783a3c lines3501–3594,3654–3745,3909–4088,4524–4564,5005–5069,5607–5742,5902–5958,6263–6381,6559–6672,11479–11522. Bose-measure inspired stochastic periodic discrete Laplacian spectral diffusion with λ=πr cothπr−1, exact positivity, heat/Poisson bounded between gains, fast low/high approximations independent finite tests. HOLD renderer integration. Subsequent selective direct TeX sections §3 (1584–2003),§4 (2244–2341,2488–2648),§8 (4648–4702,4733–4806,4880–4932),§9 (5314–5367,5446–5500),§16 (8024–8129,8162–8239,8314–8446),§18 (9390–9445): normalized partitions, paired rows, residue transfer, exact shared-leading cancellation. New joint ERH 3.3 and GRH Packing.lean partition unity inspired independently derived exact compact uncertain trilinear LOD mixture, adjacent-pair packing ≤2 ideal reads and TV/adjacent difference metadata guard. Native not yet. Read contiguous Part IV §§13–14 (TeX6878–7538) complete selected construction block, from digit theorem assumptions through assembly estimate and three precision buckets, including independent prior prefix vs fresh signal and error accumulation common nominal increment. No new arithmetic transfer forced; native uncertain LOD source-only fixture prepared, synthetic generator/analyzer checked, actual GPU unrun. Joint peer typed block assignment 1a0a64d0fa251833784f53318769595f7f7fa818. Further contiguous §§7.5–7.6 TeX4089–4523 (full Bose basis/mask arguments), §§11.2–11.3 L5960–6226 (activation derivative and entropy tangent bound), §12.2 L6383–6558 / §12.4 L6694–6875 (strict core coverage, staged depth and telescoping). Joint exact finite parametric basis cache inspired threshold basis insertion, direct GRH SiegelLemma.lean kernel extension related coordinate identity but no dynamic greedy theorem. 160 tables/20480 frame comparisons exact; work proxy improvement stable costs, adverse high churn loses. No automatic float rank or graphics integration. Further contiguous read Part V §§19–20, TeX L9977–11478 (1502 lines), full ordered slope-factorization, bit identity, window recurrences, integral high-digit circuit, spectral split discrepancy and angular bounds, graded quotient free correction, contradiction and Artin/Hecke corollary. No new transfer forced; strong constraints and costs analyzed in coverage-delta-015. Prior peer ERH §3.3 L1905–1924/1977–1984 and §7.4 L4014–4032 selected read with GRH PSD/Gram, square-root slope covariance hierarchy 14c6a115638ee2f79c8128f1a5fb2edc274c30b8 favors offline FP64 final packing; recursive cost and extreme density failure. Independent math not theorem implementation. Contiguous direct intro L85–529, §3.4–4.1 L2005–2243, §4.3 L2342–2478, §5 L2665–3050, §6.1–6.3 L3053–3500, appendix completion L11523–11639. Common finite functional compactness, support-min vs intersection, min/max support DC convexification, reveal submodularity, normalized local copies, Witt additive carry-preserving polynomials. No new transfer forced. Coverage-delta-016 + erh-source-coverage.json records exact 7121 unique documented TeX source lines of mathematical-body interval 85–11639 (61.63%), remaining 4434; conservative because old PDF extraction anchors not cross-mapped. Not independent proof verification. All remaining 4434 previously unscreened stable TeX body lines directly reviewed (coverage-delta-017), full documented union L85–11639 = 11555 mathematical-body lines. Full manuscript-body source screen, NOT full proof verification, proof replay, or checking cited prerequisites. HOLD new direct transfer. Peer GRH original New/ module screens82/306 separate count."
+      "transfer_disposition": "Selected ERH manuscript source sections and independent mathematical analogies across prior studies, not proof verification. New stable source main.tex d2783a3c lines3501–3594,3654–3745,3909–4088,4524–4564,5005–5069,5607–5742,5902–5958,6263–6381,6559–6672,11479–11522. Bose-measure inspired stochastic periodic discrete Laplacian spectral diffusion with λ=πr cothπr−1, exact positivity, heat/Poisson bounded between gains, fast low/high approximations independent finite tests. HOLD renderer integration. Subsequent selective direct TeX sections §3 (1584–2003),§4 (2244–2341,2488–2648),§8 (4648–4702,4733–4806,4880–4932),§9 (5314–5367,5446–5500),§16 (8024–8129,8162–8239,8314–8446),§18 (9390–9445): normalized partitions, paired rows, residue transfer, exact shared-leading cancellation. New joint ERH 3.3 and GRH Packing.lean partition unity inspired independently derived exact compact uncertain trilinear LOD mixture, adjacent-pair packing ≤2 ideal reads and TV/adjacent difference metadata guard. Native not yet. Read contiguous Part IV §§13–14 (TeX6878–7538) complete selected construction block, from digit theorem assumptions through assembly estimate and three precision buckets, including independent prior prefix vs fresh signal and error accumulation common nominal increment. No new arithmetic transfer forced; native uncertain LOD source-only fixture prepared, synthetic generator/analyzer checked, actual GPU unrun. Joint peer typed block assignment 1a0a64d0fa251833784f53318769595f7f7fa818. Further contiguous §§7.5–7.6 TeX4089–4523 (full Bose basis/mask arguments), §§11.2–11.3 L5960–6226 (activation derivative and entropy tangent bound), §12.2 L6383–6558 / §12.4 L6694–6875 (strict core coverage, staged depth and telescoping). Joint exact finite parametric basis cache inspired threshold basis insertion, direct GRH SiegelLemma.lean kernel extension related coordinate identity but no dynamic greedy theorem. 160 tables/20480 frame comparisons exact; work proxy improvement stable costs, adverse high churn loses. No automatic float rank or graphics integration. Further contiguous read Part V §§19–20, TeX L9977–11478 (1502 lines), full ordered slope-factorization, bit identity, window recurrences, integral high-digit circuit, spectral split discrepancy and angular bounds, graded quotient free correction, contradiction and Artin/Hecke corollary. No new transfer forced; strong constraints and costs analyzed in coverage-delta-015. Prior peer ERH §3.3 L1905–1924/1977–1984 and §7.4 L4014–4032 selected read with GRH PSD/Gram, square-root slope covariance hierarchy 14c6a115638ee2f79c8128f1a5fb2edc274c30b8 favors offline FP64 final packing; recursive cost and extreme density failure. Independent math not theorem implementation. Contiguous direct intro L85–529, §3.4–4.1 L2005–2243, §4.3 L2342–2478, §5 L2665–3050, §6.1–6.3 L3053–3500, appendix completion L11523–11639. Common finite functional compactness, support-min vs intersection, min/max support DC convexification, reveal submodularity, normalized local copies, Witt additive carry-preserving polynomials. No new transfer forced. Coverage-delta-016 + erh-source-coverage.json records exact 7121 unique documented TeX source lines of mathematical-body interval 85–11639 (61.63%), remaining 4434; conservative because old PDF extraction anchors not cross-mapped. Not independent proof verification. All remaining 4434 previously unscreened stable TeX body lines directly reviewed (coverage-delta-017), full documented union L85–11639 = 11555 mathematical-body lines. Full manuscript-body source screen, NOT full proof verification, proof replay, or checking cited prerequisites. HOLD new direct transfer. Peer GRH original New/ module screens82/306 separate count. Peer independent exact finite-difference local wave replay, inspired §20.5 L10980–11037 additive support propagation, review/discrete-wave-local-replay b615180e9b0504c051b05c56cc503526fd291b01: 72 heldout profiles 346.8M bitwise checks, sparse gate 16/16 win vs full 1.61–7.37x; 14/16 vs rectangular union; max cache34MiB. HOLD repeated authoring exact cache only, not proof transfer."
     },
     {
       "family_id": "385",
