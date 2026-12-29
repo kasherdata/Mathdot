@@ -1,0 +1,131 @@
+rows 285 max source-like decoded component difference vs actual native 0.0 counts {'inactive': 94, 'zero_mix': 1, 'source_rd_pack_sign_flip': 89, 'active_rd_pack_sign_flip': 89, 'bias_model_preserves': 89, 'bias_word_matches_native_corrected_norm': 89, 'inactive_source_repack_changed': 6, 'inactive_normalize_changes_old_word': 1, 'native_l1_vs_l2_pack_difference': 1}
+pre-oct y flip range 1.4901161193847656e-07 9.238719940185547e-06 threshold 1.5259021896696422e-05
+inactive source repack changed [['south_2', 0.0, 2183693393, 2183693392], ['south_19', 0.0, 2422448328, 2422448327], ['south_30', 0.0, 2540482265, 2540482264], ['south_35', 0.0, 2589635766, 2589635765], ['south_51', 0.0, 2740766393, 2740766392], ['south_74', 0.0, 2981946232, 2981946231]] explicit normalize changed old [['south_11', 0.0, 2322175188, 2322175187]]
+first source-like RD pack boundary cases [
+  {
+    "name": "south_1",
+    "weight": 0.5,
+    "base_word": 2165867057,
+    "target_word": 2165865933,
+    "expected_sign": 1,
+    "rd_encoded_word": 2147450878,
+    "rd_y": 32767,
+    "pre_oct_y": 1.4901161193847656e-07,
+    "rd_decode_sign": -1,
+    "biased_word": 2147516414,
+    "native_corrected_sign": 1.0,
+    "source_like_mix": [
+      -2.7008354663848877e-07,
+      -0.9998483657836914,
+      -3.1045652576722205e-05
+    ]
+  },
+  {
+    "name": "south_2",
+    "weight": 0.5,
+    "base_word": 2183693393,
+    "target_word": 2183691181,
+    "expected_sign": 1,
+    "rd_encoded_word": 2147450878,
+    "rd_y": 32767,
+    "pre_oct_y": 2.682209014892578e-07,
+    "rd_decode_sign": -1,
+    "biased_word": 2147516414,
+    "native_corrected_sign": 1.0,
+    "source_like_mix": [
+      -5.494803190231323e-07,
+      -0.9993915557861328,
+      -3.1595474865753204e-05
+    ]
+  },
+  {
+    "name": "south_3",
+    "weight": 0.5,
+    "base_word": 2200929887,
+    "target_word": 2200926623,
+    "expected_sign": 1,
+    "rd_encoded_word": 2147450878,
+    "rd_y": 32767,
+    "pre_oct_y": 4.172325134277344e-07,
+    "rd_decode_sign": -1,
+    "biased_word": 2147516414,
+    "native_corrected_sign": 1.0,
+    "source_like_mix": [
+      -8.381903171539307e-07,
+      -0.9986307621002197,
+      -3.2104791898746043e-05
+    ]
+  },
+  {
+    "name": "south_4",
+    "weight": 0.5,
+    "base_word": 2217642077,
+    "target_word": 2217637793,
+    "expected_sign": 1,
+    "rd_encoded_word": 2147450878,
+    "rd_y": 32767,
+    "pre_oct_y": 5.662441253662109e-07,
+    "rd_decode_sign": -1,
+    "biased_word": 2147516414,
+    "native_corrected_sign": 1.0,
+    "source_like_mix": [
+      -1.1362135410308838e-06,
+      -0.9975652694702148,
+      -3.260460653109476e-05
+    ]
+  },
+  {
+    "name": "south_5",
+    "weight": 0.5,
+    "base_word": 2233829963,
+    "target_word": 2233824691,
+    "expected_sign": 1,
+    "rd_encoded_word": 2147450878,
+    "rd_y": 32767,
+    "pre_oct_y": 7.152557373046875e-07,
+    "rd_decode_sign": -1,
+    "biased_word": 2147516414,
+    "native_corrected_sign": 1.0,
+    "source_like_mix": [
+      -1.434236764907837e-06,
+      -0.9961980581283569,
+      -3.309373641968705e-05
+    ]
+  },
+  {
+    "name": "south_6",
+    "weight": 0.5,
+    "base_word": 2249559083,
+    "target_word": 2249552851,
+    "expected_sign": 1,
+    "rd_encoded_word": 2147450878,
+    "rd_y": 32767,
+    "pre_oct_y": 8.642673492431641e-07,
+    "rd_decode_sign": -1,
+    "biased_word": 2147516414,
+    "native_corrected_sign": 1.0,
+    "source_like_mix": [
+      -1.7397105693817139e-06,
+      -0.9945271015167236,
+      -3.3540298318257555e-05
+    ]
+  }
+]
+control normalized90 0.0 1.0 1.0 1.0 0.0 3221225471 3221225471
+control normalized90 9.899999713525176e-05 1.0 1.0 1.0 0.0 3221225471 3221225471
+control normalized90 9.999999747378752e-05 1.0 1.0 1.0 0.0 3221225471 3221225471
+control normalized90 0.00010099999781232327 0.99989902973175 1.0 1.0 0.0034976437757192496 3221225471 3221291005
+control normalized90 0.5 0.70710676908493 1.0 1.0 26.5657504378694 3221225471 3489652735
+control normalized90 1.0 1.0 1.0 1.0 45.00000004669217 3221225471 3758079999
+control normalized90 -0.5 1.58113884925842 1.0 1.0 7.123699856104779 3221225471 3042241193
+control relative_sign 0.0 1.0 -1.0 -1.0 0.0 1073741823 1073741823
+control relative_sign 0.5 1.1180340051651 -1.0 -1.0 8.537736462515939e-07 1073741823 715838804
+control relative_sign 1.0 1.41421353816986 1.0 -1.0 0.006057018717116011 1073741823 3758079999
+control relative_sign 2.0 2.2360680103302 1.0 -1.0 0.005365590119206937 1073741823 3936987818
+control relative_sign -0.5 1.1180340051651 -1.0 -1.0 0.0 1073741823 1431688532
+control relative_negative_clear -2.0 2.2360680103302 -1.0 1.0 0.0053867296645479425 3221225471 1789569705
+control relative_cancel 0.0 1.0 1.0 1.0 0.0 3221225471 3221225471
+control relative_cancel 1.0 2.0 1.0 1.0 0.0 3221225471 3221225471
+control nonunit 0.5 1.1180340051651 1.0 1.0 0.0 3221225471 3579106644
+control nonunit 1.0 1.41421353816986 1.0 1.0 0.0 3221225471 3758079999
+degenerate actual native bake [0.0, 0.0, 0.0] [-3.05185094475746e-05, 0.0, -1.0, 1.0] 2147483648 no corrected pack
