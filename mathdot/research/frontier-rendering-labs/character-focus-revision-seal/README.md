@@ -23,3 +23,7 @@ Static four timestamp blocks A/B/B/A remain cap30, 24 settled/24 sampled each. A
     godot --path mathdot/research/frontier-rendering-labs/character-focus-revision-seal --rendering-method forward_plus --rendering-driver vulkan --script res://test.gd > focus_revision_seal.log 2>&1
 
 Visible Forward+ only. Previous scene/pixel bounds, 180s host timeout suggested, stop only fixture PID on stall. JSON `FOCUS_REVISION_SEAL=`, includes owner revision/call counts, seal rows, fast/full/placement/structure timing, native per-viewport cost and all acceptance statuses. Exit0 PASS, 1 FAIL, 2 unsupported. Author not compiled or run. Any parser/runtime/visual failure remains a failure; no thresholds adjusted. Source-only research, no engine integration.
+
+## Actual Radeon result
+
+Revision-sealed fixture **PASS** exit0, all eight phases plus dirty-placement, resource/visibility/transform/topology/stale-ticket and GPU fallback controls. Unchanged fast guard median 5µs/p95 10µs versus matched full guard median 3511µs; structural reseal median 3895µs, placement ticket 10µs. Bounded placement geometry still median 1533µs, max 3816µs, including independent 63-point projection checks in the research path. This motivates separating production-like algebraic checks from diagnostic projection witnesses and caching exact authored geometry; no generic world or performance claim.
