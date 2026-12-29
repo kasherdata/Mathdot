@@ -157,6 +157,34 @@ func impulse_witness():
 	need(old_codes[1]>0,"actual native adjacent impulse leakage positive",old_codes)
 	need(new_codes==[oracle_code(.2),0,0],"actual direct footprint impulse no leakage",new_codes)
 	rows.append({"impulse_15_7_3":{"baseline_codes":old_codes,"candidate_codes":new_codes,"expected_linear":[.2,0,0]}})
+func fractional_corner_witness():
+	# Independent hand-built SAT for a constant 2x2 channel. A doubly
+	# fractional prefix must include the corner with u*v, not u alone.
+	var pixels:=PackedByteArray()
+	pixels.resize(12)
+	pixels.fill(128)
+	var L:=lut[128]
+	var sat:=PackedFloat64Array([0,0,0,0,L,2*L,0,2*L,4*L])
+	var measured:=Helper.prefix(sat,pixels,lut,2,2,0,1.25,1.5)
+	var expected:=L*1.25*1.5
+	need(absf(measured-expected)<=1e-12,"native fractional SAT corner analytical oracle",{"actual":measured,"expected":expected})
+	var solid:=PackedByteArray()
+	solid.resize(31*29*3)
+	for i in range(31*29):
+		solid[i*3]=64
+		solid[i*3+1]=128
+		solid[i*3+2]=255
+	var src:=Image.create_from_data(31,29,false,Image.FORMAT_RGB8,solid)
+	var prepared:Dictionary=Helper.prepare(src,true)
+	var im:=prepared.get("image") as Image
+	need(prepared.get("status")=="prepared" and im!=null,"actual doubly-fractional solid RGB candidate")
+	if im==null:
+		return
+	var packed:=im.get_data()
+	var constant_ok:=true
+	for i in range(0,packed.size(),3):
+		constant_ok=constant_ok and packed[i]==64 and packed[i+1]==128 and packed[i+2]==255
+	need(constant_ok,"actual solid RGB all mip bytes identity")
 func refusal_controls():
 	var opaque:=Image.create(4,4,false,Image.FORMAT_RGB8)
 	var alpha:=Image.create(4,4,false,Image.FORMAT_RGBA8)
@@ -172,6 +200,7 @@ func run():
 	for i in range(256):
 		lut[i]=Color(float(i)/255.0,0.0,0.0).srgb_to_linear().r
 	refusal_controls()
+	fractional_corner_witness()
 	for dim in DIMS:
 		for p in range(PATTERNS.size()):
 			compare_case(dim.x,dim.y,p)
