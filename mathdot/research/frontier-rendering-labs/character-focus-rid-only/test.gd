@@ -24,6 +24,8 @@ var solid_hair:RID
 var canvas:RID
 var canvas_item:RID
 var canvas_mat:RID
+var borrowed_full_tex:RID
+var borrowed_crop_tex:RID
 var cards:Array[RID]=[]
 var card_transforms:Array[Transform3D]=[]
 var bar:RID
@@ -171,10 +173,13 @@ func create(owned_contract:bool)->bool:
 	canvas=own(RenderingServer.canvas_create())
 	RenderingServer.viewport_attach_canvas(composition,canvas)
 	var shader_code:="shader_type canvas_item; render_mode unshaded,blend_disabled; uniform sampler2D baseline_tex:filter_nearest,repeat_disable; uniform sampler2D crop_tex:filter_nearest,repeat_disable; uniform ivec2 origin; uniform ivec2 extent; uniform bool enable_crop=false; float dec(float x){return x<=0.04045?x/12.92:pow((x+0.055)/1.055,2.4);} float enc(float x){return x<=0.0031308?12.92*x:1.055*pow(x,1.0/2.4)-0.055;} void fragment(){ivec2 p=ivec2(floor(UV*vec2(256.0,192.0))); vec4 b=texelFetch(baseline_tex,p,0); ivec2 q=p-origin; if(enable_crop&&all(greaterThanEqual(q,ivec2(0)))&&all(lessThan(q,extent))){vec3 v=vec3(0.0);for(int j=0;j<4;j++){for(int i=0;i<4;i++){vec3 a=texelFetch(crop_tex,q*4+ivec2(i,j),0).rgb;v+=vec3(dec(a.r),dec(a.g),dec(a.b));}}v/=16.0;COLOR=vec4(enc(v.r),enc(v.g),enc(v.b),b.a);}else{COLOR=b;}}"
-	canvas_mat=raw_material(shader_code,{"baseline_tex":RenderingServer.viewport_get_texture(full),"crop_tex":RenderingServer.viewport_get_texture(crop),"origin":ROI.position,"extent":ROI.size,"enable_crop":false})
+	borrowed_full_tex=RenderingServer.viewport_get_texture(full)
+	borrowed_crop_tex=RenderingServer.viewport_get_texture(crop)
+	check(borrowed_full_tex.is_valid() and borrowed_crop_tex.is_valid(),"borrowed viewport texture RIDs valid")
+	canvas_mat=raw_material(shader_code,{"baseline_tex":borrowed_full_tex,"crop_tex":borrowed_crop_tex,"origin":ROI.position,"extent":ROI.size,"enable_crop":false})
 	canvas_item=own(RenderingServer.canvas_item_create())
 	RenderingServer.canvas_item_set_parent(canvas_item,canvas)
-	RenderingServer.canvas_item_add_texture_rect(canvas_item,Rect2(Vector2.ZERO,Vector2(SIZE)),RenderingServer.viewport_get_texture(full))
+	RenderingServer.canvas_item_add_texture_rect(canvas_item,Rect2(Vector2.ZERO,Vector2(SIZE)),borrowed_full_tex)
 	RenderingServer.canvas_item_set_material(canvas_item,canvas_mat)
 	for v in viewports:
 		RenderingServer.viewport_set_active(v,true)
@@ -270,7 +275,7 @@ func seal()->bool:
 	return true
 
 func enhance()->bool:
-	if sealed!=revision or not allowed:
+	if sealed!=revision or not allowed or RenderingServer.viewport_get_texture(full)!=borrowed_full_tex or RenderingServer.viewport_get_texture(crop)!=borrowed_crop_tex:
 		bypass()
 		return false
 	RenderingServer.viewport_set_update_mode(crop,RenderingServer.VIEWPORT_UPDATE_ALWAYS)
