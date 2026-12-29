@@ -23,4 +23,4 @@ These are experiments on their own. None of them is part of the engine, so a fai
 | bilinear-pom-first-root | **fail**. 110 first roots and the count of solved rays (213 instead of 216, and 210 instead of 213) differ from the CPU reference |
 | stable-hg-sky-phase | **fail**. 37 lookups in the half-float table miss by up to a factor of 1.86, and 25 point rows differ from the reference |
 
-The three that fail stay on hold. `bc5-joint-normal-quality` needs its own preparation and was not run.
+The three that fail stay on hold. [FAILED_RESULTS.md](FAILED_RESULTS.md) says what went wrong in each. `bc5-joint-normal-quality` needs its own preparation and was not run.
