@@ -441,7 +441,13 @@ func environment_still_sealed()->bool:
 	if environment_initial_sealed and unchanged(environment_node.environment):
 		return true
 	focus_owner.begin_structure("synthetic Environment outside settled seal")
-	var row:Dictionary={"stage":"post-seal mutation","accepted":false,"differences":environment_diff(resource_snapshots[environment_node.environment.get_instance_id()].properties,environment_properties(environment_node.environment))}
+	var e:=environment_node.environment
+	var differences:Array[Dictionary]=[]
+	if is_instance_valid(e) and resource_snapshots.has(e.get_instance_id()):
+		differences=environment_diff(resource_snapshots[e.get_instance_id()].properties,environment_properties(e))
+	else:
+		differences.append({"kind":"unregistered or invalid Environment"})
+	var row:Dictionary={"stage":"post-seal mutation","accepted":false,"differences":differences}
 	environment_seal_rows.append(row)
 	print("FOCUS_REAL_LOAD_ENVIRONMENT_SEAL=",JSON.stringify(row))
 	return false
