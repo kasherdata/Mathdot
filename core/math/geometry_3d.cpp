@@ -46,6 +46,7 @@ void Geometry3D::get_closest_points_between_segments(const Vector3 &p_p0, const 
 
 	double s = 0.0;
 	double t = 0.0;
+	bool refine_near_parallel = false;
 
 	if (a <= 0.0 && c <= 0.0) {
 		// Both segments are points.
@@ -60,6 +61,9 @@ void Geometry3D::get_closest_points_between_segments(const Vector3 &p_p0, const 
 		// Compare against the lengths involved, so that the result doesn't depend on the scale.
 		if (det > 1e-10 * a * c) {
 			s = CLAMP((b * e - c * d) / det, 0.0, 1.0);
+		} else if (a * c >= 1e-200 && a * c <= 1e200 && Math::is_finite(det) && det > 1e-14 * a * c) {
+			// Refine resolvably nonparallel cases only; legacy remains the fallback.
+			refine_near_parallel = true;
 		}
 		t = (b * s + e) / c;
 		if (t < 0.0) {
@@ -73,6 +77,59 @@ void Geometry3D::get_closest_points_between_segments(const Vector3 &p_p0, const 
 
 	r_ps = (1 - (real_t)s) * p_p0 + (real_t)s * p_p1;
 	r_qt = (1 - (real_t)t) * p_q0 + (real_t)t * p_q1;
+
+	if (refine_near_parallel && &r_ps != &r_qt && &r_ps != &p_p0 && &r_ps != &p_p1 && &r_ps != &p_q0 && &r_ps != &p_q1 && &r_qt != &p_p0 && &r_qt != &p_p1 && &r_qt != &p_q0 && &r_qt != &p_q1) {
+		// Both objective and actual rounded output points must improve; preserve ties.
+		auto objective = [&](double p_s, double p_t) {
+			const double x = rx + p_s * px - p_t * qx;
+			const double y = ry + p_s * py - p_t * qy;
+			const double z = rz + p_s * pz - p_t * qz;
+			return x * x + y * y + z * z;
+		};
+		const double old_objective = objective(s, t);
+		double best = old_objective, best_s = s, best_t = t;
+		auto consider = [&](double p_s, double p_t) {
+			if (!Math::is_finite(p_s) || !Math::is_finite(p_t)) {
+				return;
+			}
+			const double value = objective(p_s, p_t);
+			if (Math::is_finite(value) && value < best) {
+				best = value;
+				best_s = p_s;
+				best_t = p_t;
+			}
+		};
+		if (!Math::is_finite(old_objective) || old_objective <= 0.0 || !Math::is_finite(b) || !Math::is_finite(d) || !Math::is_finite(e) || !Math::is_finite(b + e) || !Math::is_finite(b - d)) {
+			return;
+		}
+		consider(0.0, CLAMP(e / c, 0.0, 1.0));
+		consider(1.0, CLAMP((b + e) / c, 0.0, 1.0));
+		consider(CLAMP(-d / a, 0.0, 1.0), 0.0);
+		consider(CLAMP((b - d) / a, 0.0, 1.0), 1.0);
+		const double nx = py * qz - pz * qy, ny = pz * qx - px * qz, nz = px * qy - py * qx;
+		const double det = nx * nx + ny * ny + nz * nz;
+		const double cs = -((ry * qz - rz * qy) * nx + (rz * qx - rx * qz) * ny + (rx * qy - ry * qx) * nz) / det;
+		const double ct = -((ry * pz - rz * py) * nx + (rz * px - rx * pz) * ny + (rx * py - ry * px) * nz) / det;
+		// Keep uncertain boundary-near interiors on the edge solution.
+		if (cs > 1e-6 && cs < 1.0 - 1e-6 && ct > 1e-6 && ct < 1.0 - 1e-6) {
+			consider(cs, ct);
+		}
+		if (!(best < 0.999999 * old_objective)) {
+			return;
+		}
+		const Vector3 candidate_p = (1 - (real_t)best_s) * p_p0 + (real_t)best_s * p_p1;
+		const Vector3 candidate_q = (1 - (real_t)best_t) * p_q0 + (real_t)best_t * p_q1;
+		auto output_distance_squared = [](const Vector3 &p_a, const Vector3 &p_b) {
+			const double dx = (double)p_a.x - p_b.x, dy = (double)p_a.y - p_b.y, dz = (double)p_a.z - p_b.z;
+			return dx * dx + dy * dy + dz * dz;
+		};
+		const double old_rounded = output_distance_squared(r_ps, r_qt);
+		const double new_rounded = output_distance_squared(candidate_p, candidate_q);
+		if (Math::is_finite(old_rounded) && Math::is_finite(new_rounded) && new_rounded < 0.999999 * old_rounded) {
+			r_ps = candidate_p;
+			r_qt = candidate_q;
+		}
+	}
 }
 
 real_t Geometry3D::get_closest_distance_between_segments(const Vector3 &p_p0, const Vector3 &p_p1, const Vector3 &p_q0, const Vector3 &p_q1) {
