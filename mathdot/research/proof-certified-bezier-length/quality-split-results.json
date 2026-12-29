@@ -1,0 +1,181 @@
+{
+  "warning": "Binary64 source split model only; native tangents, real_t sample and cumulative checks may refuse additional cases",
+  "rows": [
+    {
+      "seed": 2385939,
+      "family": "straight",
+      "accepted": 32,
+      "invalid": 0,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 257,
+      "max_gap": 0,
+      "max_depth": 8
+    },
+    {
+      "seed": 2385939,
+      "family": "smooth_arc",
+      "accepted": 32,
+      "invalid": 0,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 257,
+      "max_gap": 0.0004243004963080388,
+      "max_depth": 10
+    },
+    {
+      "seed": 2385939,
+      "family": "close_endpoint_loop",
+      "accepted": 32,
+      "invalid": 0,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 273,
+      "max_gap": 0.0005855173988589257,
+      "max_depth": 10
+    },
+    {
+      "seed": 2385939,
+      "family": "closed_loop",
+      "accepted": 32,
+      "invalid": 0,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 273,
+      "max_gap": 0.0006211214686313582,
+      "max_depth": 9
+    },
+    {
+      "seed": 2385939,
+      "family": "collinear_reversal",
+      "accepted": 1,
+      "invalid": 0,
+      "budget": 31,
+      "degenerate": 0,
+      "max_points": 56,
+      "max_gap": 0.0000014244269550545141,
+      "max_depth": 10
+    },
+    {
+      "seed": 2385939,
+      "family": "cusp_localized",
+      "accepted": 32,
+      "invalid": 0,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 107,
+      "max_gap": 0.00039582238790614177,
+      "max_depth": 8
+    },
+    {
+      "seed": 2385939,
+      "family": "random_3d",
+      "accepted": 31,
+      "invalid": 0,
+      "budget": 1,
+      "degenerate": 0,
+      "max_points": 257,
+      "max_gap": 0.00059589769974977,
+      "max_depth": 10
+    },
+    {
+      "seed": 2385939,
+      "family": "translated",
+      "accepted": 0,
+      "invalid": 32,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 0,
+      "max_gap": 0,
+      "max_depth": 0
+    },
+    {
+      "seed": 15807865,
+      "family": "straight",
+      "accepted": 32,
+      "invalid": 0,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 257,
+      "max_gap": 0,
+      "max_depth": 8
+    },
+    {
+      "seed": 15807865,
+      "family": "smooth_arc",
+      "accepted": 32,
+      "invalid": 0,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 257,
+      "max_gap": 0.00042491558574120347,
+      "max_depth": 8
+    },
+    {
+      "seed": 15807865,
+      "family": "close_endpoint_loop",
+      "accepted": 32,
+      "invalid": 0,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 265,
+      "max_gap": 0.0006766444068624367,
+      "max_depth": 9
+    },
+    {
+      "seed": 15807865,
+      "family": "closed_loop",
+      "accepted": 32,
+      "invalid": 0,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 267,
+      "max_gap": 0.0005959474292733802,
+      "max_depth": 10
+    },
+    {
+      "seed": 15807865,
+      "family": "collinear_reversal",
+      "accepted": 0,
+      "invalid": 0,
+      "budget": 32,
+      "degenerate": 0,
+      "max_points": 0,
+      "max_gap": 0,
+      "max_depth": 0
+    },
+    {
+      "seed": 15807865,
+      "family": "cusp_localized",
+      "accepted": 32,
+      "invalid": 0,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 104,
+      "max_gap": 0.00032619524542409906,
+      "max_depth": 8
+    },
+    {
+      "seed": 15807865,
+      "family": "random_3d",
+      "accepted": 32,
+      "invalid": 0,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 264,
+      "max_gap": 0.0006050800437282788,
+      "max_depth": 10
+    },
+    {
+      "seed": 15807865,
+      "family": "translated",
+      "accepted": 0,
+      "invalid": 32,
+      "budget": 0,
+      "degenerate": 0,
+      "max_points": 0,
+      "max_gap": 0,
+      "max_depth": 0
+    }
+  ]
+}

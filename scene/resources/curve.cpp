@@ -34,6 +34,7 @@
 #include "core/object/class_db.h"
 
 #include <cfloat> // FLT_EPSILON
+#include <cmath> // Mathdot quality bake uses binary64 local geometry.
 
 const char *Curve::SIGNAL_RANGE_CHANGED = "range_changed";
 const char *Curve::SIGNAL_DOMAIN_CHANGED = "domain_changed";
@@ -1549,6 +1550,162 @@ void Curve3D::_bake_segment3d_even_length(RBMap<real_t, Vector3> &r_bake, real_t
 	}
 }
 
+namespace {
+
+struct MathdotCurvePoint {
+	double x, y, z;
+	explicit MathdotCurvePoint(const Vector3 &p_v) : x(p_v.x), y(p_v.y), z(p_v.z) {}
+	MathdotCurvePoint(double p_x, double p_y, double p_z) : x(p_x), y(p_y), z(p_z) {}
+	MathdotCurvePoint midpoint(const MathdotCurvePoint &p_other) const {
+		return MathdotCurvePoint((x + p_other.x) * 0.5, (y + p_other.y) * 0.5, (z + p_other.z) * 0.5);
+	}
+	double distance(const MathdotCurvePoint &p_other) const {
+		const double dx = x - p_other.x, dy = y - p_other.y, dz = z - p_other.z;
+		return std::sqrt(dx * dx + dy * dy + dz * dz);
+	}
+};
+
+static bool mathdot_curve_bounded(const Vector3 &p_v) {
+	return p_v.is_finite() && std::abs(double(p_v.x)) <= 4096.0 && std::abs(double(p_v.y)) <= 4096.0 && std::abs(double(p_v.z)) <= 4096.0;
+}
+
+// Binary64 control-polygon criterion, not an outward-certified interval. The original
+// represented curve supplies every actual baked position; split controls only decide t keys.
+static bool mathdot_curve_split(RBMap<real_t, Vector3> &r_midpoints, const MathdotCurvePoint (&p)[4], const Vector3 (&p_original)[4], real_t p_begin, real_t p_end, int p_depth, double p_interval, double p_error, int &r_remaining, double &r_upper) {
+	const double chord = p[0].distance(p[3]);
+	const double upper = p[0].distance(p[1]) + p[1].distance(p[2]) + p[2].distance(p[3]);
+	if (upper <= p_interval && upper - chord <= p_error * double(p_end - p_begin)) {
+		r_upper += upper;
+		return true;
+	}
+	if (p_depth >= 10 || r_remaining <= 0) {
+		return false;
+	}
+	--r_remaining;
+	const real_t t = (p_begin + p_end) * 0.5;
+	r_midpoints[t] = p_original[0].bezier_interpolate(p_original[1], p_original[2], p_original[3], t);
+	const MathdotCurvePoint a = p[0].midpoint(p[1]), b = p[1].midpoint(p[2]), c = p[2].midpoint(p[3]);
+	const MathdotCurvePoint d = a.midpoint(b), e = b.midpoint(c), m = d.midpoint(e);
+	const MathdotCurvePoint left[4] = { p[0], a, d, m };
+	const MathdotCurvePoint right[4] = { m, e, c, p[3] };
+	return mathdot_curve_split(r_midpoints, left, p_original, p_begin, t, p_depth + 1, p_interval, p_error, r_remaining, r_upper) &&
+			mathdot_curve_split(r_midpoints, right, p_original, t, p_end, p_depth + 1, p_interval, p_error, r_remaining, r_upper);
+}
+
+} // namespace
+
+void Curve3D::_mathdot_clear_baked_cache() const {
+#ifdef TOOLS_ENABLED
+	points_in_cache.clear();
+#endif
+	baked_point_cache.clear();
+	baked_tilt_cache.clear();
+	baked_dist_cache.clear();
+	baked_forward_vector_cache.clear();
+	baked_up_vector_cache.clear();
+	baked_max_ofs = 0;
+}
+
+void Curve3D::_mathdot_validate_baked_frames() const {
+	if (!mathdot_quality_bake_enabled || mathdot_quality_bake_status != 1 || !up_vector_enabled) {
+		return;
+	}
+	for (int i = 0; i < baked_up_vector_cache.size(); ++i) {
+		const Vector3 up = baked_up_vector_cache[i];
+		const Vector3 forward = baked_forward_vector_cache[i];
+		if (!up.is_finite() || !up.is_normalized() || std::abs(double(up.dot(forward))) > 0.001) {
+			mathdot_quality_bake_status = 5;
+			_mathdot_clear_baked_cache();
+			return;
+		}
+	}
+}
+
+bool Curve3D::_mathdot_quality_midpoints(Vector<RBMap<real_t, Vector3>> &r_midpoints) const {
+	const int num_intervals = closed ? points.size() : points.size() - 1;
+	constexpr int max_points = 16384;
+	if (!std::isfinite(double(bake_interval)) || bake_interval < real_t(0.01) || bake_interval > real_t(512.0) ||
+			!std::isfinite(double(mathdot_quality_error_per_segment)) || mathdot_quality_error_per_segment < real_t(0.0001) || mathdot_quality_error_per_segment > real_t(1.0)) {
+		mathdot_quality_bake_status = 3;
+		return false;
+	}
+	if (num_intervals >= max_points) {
+		mathdot_quality_bake_status = 4;
+		return false;
+	}
+	int remaining = max_points - num_intervals - 1;
+	r_midpoints.resize(num_intervals);
+	real_t native_total = 0;
+	double wide_total = 0.0;
+	for (int i = 0; i < num_intervals; ++i) {
+		const Point &a = points[i];
+		const Point &b = points[(i + 1) % points.size()];
+		const Vector3 original[4] = { a.position, a.position + a.out, b.position + b.in, b.position };
+		if (!mathdot_curve_bounded(a.out) || !mathdot_curve_bounded(b.in) ||
+				!std::isfinite(double(a.tilt)) || !std::isfinite(double(b.tilt)) ||
+				std::abs(double(a.tilt)) > 4096.0 || std::abs(double(b.tilt)) > 4096.0) {
+			mathdot_quality_bake_status = 3;
+			return false;
+		}
+		for (const Vector3 &v : original) {
+			if (!mathdot_curve_bounded(v)) {
+				mathdot_quality_bake_status = 3;
+				return false;
+			}
+		}
+		const MathdotCurvePoint p[4] = { MathdotCurvePoint(original[0]), MathdotCurvePoint(original[1]), MathdotCurvePoint(original[2]), MathdotCurvePoint(original[3]) };
+		double upper = 0.0;
+		RBMap<real_t, Vector3> &map = r_midpoints.write[i];
+		if (!mathdot_curve_split(map, p, original, 0, 1, 0, bake_interval, mathdot_quality_error_per_segment, remaining, upper)) {
+			mathdot_quality_bake_status = 4;
+			return false;
+		}
+		Vector3 previous = original[0];
+		double native_segment = 0.0;
+		auto tangent_valid = [&](real_t p_t) {
+			const Vector3 tangent = _calculate_tangent(original[0], original[1], original[2], original[3], p_t);
+			return tangent.is_finite() && tangent.is_normalized() &&
+					(up_vector_enabled || std::abs(double(tangent.y)) < 1.0 - UNIT_EPSILON);
+		};
+		auto append_valid = [&](const Vector3 &p_point, real_t p_t) {
+			if (!mathdot_curve_bounded(p_point) || !tangent_valid(p_t)) {
+				return false;
+			}
+			const real_t len = previous.distance_to(p_point);
+			const real_t next = native_total + len;
+			if (!Math::is_finite(next) || len > bake_interval * (1.0 + 1e-5) || next - native_total <= FLT_EPSILON) {
+				return false;
+			}
+			native_segment += double(len);
+			native_total = next;
+			previous = p_point;
+			return true;
+		};
+		if (!tangent_valid(0)) {
+			mathdot_quality_bake_status = 5;
+			return false;
+		}
+		for (const KeyValue<real_t, Vector3> &e : map) {
+			if (!append_valid(e.value, e.key)) {
+				mathdot_quality_bake_status = 5;
+				return false;
+			}
+		}
+		if (!append_valid(original[3], 1) ||
+				std::abs(upper - native_segment) > double(mathdot_quality_error_per_segment)) {
+			mathdot_quality_bake_status = 5;
+			return false;
+		}
+		wide_total += native_segment;
+	}
+	if (std::abs(double(native_total) - wide_total) > double(mathdot_quality_error_per_segment) * num_intervals) {
+		mathdot_quality_bake_status = 5;
+		return false;
+	}
+	mathdot_quality_bake_status = 1;
+	return true;
+}
+
 Vector3 Curve3D::_calculate_tangent(const Vector3 &p_begin, const Vector3 &p_control_1, const Vector3 &p_control_2, const Vector3 &p_end, const real_t p_t) {
 	// Handle corner cases.
 	if (Math::is_zero_approx(p_t - 0.0f)) {
@@ -1583,6 +1740,12 @@ void Curve3D::_bake() const {
 
 	baked_max_ofs = 0;
 	baked_cache_dirty = false;
+	mathdot_quality_bake_status = mathdot_quality_bake_enabled ? 2 : 0;
+	if (mathdot_quality_bake_enabled && points.size() == 1 && (!mathdot_curve_bounded(points[0].position) || !std::isfinite(double(points[0].tilt)))) {
+		mathdot_quality_bake_status = 3;
+		_mathdot_clear_baked_cache();
+		return;
+	}
 
 	if (points.is_empty()) {
 #ifdef TOOLS_ENABLED
@@ -1624,7 +1787,15 @@ void Curve3D::_bake() const {
 
 	// Step 1: Tessellate curve to (almost) even length segments.
 	{
-		Vector<RBMap<real_t, Vector3>> midpoints = _tessellate_even_length(10, bake_interval);
+		Vector<RBMap<real_t, Vector3>> midpoints;
+		if (mathdot_quality_bake_enabled) {
+			if (!_mathdot_quality_midpoints(midpoints)) {
+				_mathdot_clear_baked_cache();
+				return;
+			}
+		} else {
+			midpoints = _tessellate_even_length(10, bake_interval);
+		}
 
 		const int num_intervals = closed ? points.size() : points.size() - 1;
 
@@ -1777,6 +1948,9 @@ void Curve3D::_bake() const {
 			real_t full_angle = Quaternion(up_end, up_start).get_angle();
 
 			if (std::abs(full_angle) < CMP_EPSILON) {
+				if (mathdot_quality_bake_enabled) {
+					_mathdot_validate_baked_frames();
+				}
 				return;
 			} else {
 				const real_t *dists = baked_dist_cache.ptr();
@@ -1789,6 +1963,9 @@ void Curve3D::_bake() const {
 				}
 			}
 		}
+	}
+	if (mathdot_quality_bake_enabled) {
+		_mathdot_validate_baked_frames();
 	}
 }
 
@@ -2178,6 +2355,38 @@ real_t Curve3D::get_bake_interval() const {
 	return bake_interval;
 }
 
+void Curve3D::set_mathdot_quality_bake_enabled(bool p_enable) {
+	if (mathdot_quality_bake_enabled == p_enable) {
+		return;
+	}
+	mathdot_quality_bake_enabled = p_enable;
+	mark_dirty();
+}
+
+bool Curve3D::is_mathdot_quality_bake_enabled() const {
+	return mathdot_quality_bake_enabled;
+}
+
+void Curve3D::set_mathdot_quality_error_per_segment(real_t p_error) {
+	ERR_FAIL_COND(!Math::is_finite(p_error) || p_error < real_t(0.0001) || p_error > real_t(1.0));
+	if (mathdot_quality_error_per_segment == p_error) {
+		return;
+	}
+	mathdot_quality_error_per_segment = p_error;
+	mark_dirty();
+}
+
+real_t Curve3D::get_mathdot_quality_error_per_segment() const {
+	return mathdot_quality_error_per_segment;
+}
+
+int Curve3D::get_mathdot_quality_bake_status() const {
+	if (baked_cache_dirty) {
+		_bake();
+	}
+	return mathdot_quality_bake_enabled && points.is_empty() ? 2 : mathdot_quality_bake_status;
+}
+
 void Curve3D::set_up_vector_enabled(bool p_enable) {
 	up_vector_enabled = p_enable;
 	mark_dirty();
@@ -2370,6 +2579,11 @@ void Curve3D::_bind_methods() {
 	//ClassDB::bind_method(D_METHOD("bake","subdivs"),&Curve3D::bake,DEFVAL(10));
 	ClassDB::bind_method(D_METHOD("set_bake_interval", "distance"), &Curve3D::set_bake_interval);
 	ClassDB::bind_method(D_METHOD("get_bake_interval"), &Curve3D::get_bake_interval);
+	ClassDB::bind_method(D_METHOD("set_mathdot_quality_bake_enabled", "enabled"), &Curve3D::set_mathdot_quality_bake_enabled);
+	ClassDB::bind_method(D_METHOD("is_mathdot_quality_bake_enabled"), &Curve3D::is_mathdot_quality_bake_enabled);
+	ClassDB::bind_method(D_METHOD("set_mathdot_quality_error_per_segment", "error"), &Curve3D::set_mathdot_quality_error_per_segment);
+	ClassDB::bind_method(D_METHOD("get_mathdot_quality_error_per_segment"), &Curve3D::get_mathdot_quality_error_per_segment);
+	ClassDB::bind_method(D_METHOD("get_mathdot_quality_bake_status"), &Curve3D::get_mathdot_quality_bake_status);
 	ClassDB::bind_method(D_METHOD("set_up_vector_enabled", "enable"), &Curve3D::set_up_vector_enabled);
 	ClassDB::bind_method(D_METHOD("is_up_vector_enabled"), &Curve3D::is_up_vector_enabled);
 
@@ -2391,6 +2605,8 @@ void Curve3D::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "closed"), "set_closed", "is_closed");
 
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "bake_interval", PROPERTY_HINT_RANGE, "0.01,512,0.01"), "set_bake_interval", "get_bake_interval");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "mathdot_quality_bake_enabled", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_STORAGE), "set_mathdot_quality_bake_enabled", "is_mathdot_quality_bake_enabled");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "mathdot_quality_error_per_segment", PROPERTY_HINT_RANGE, "0.0001,1,0.0001", PROPERTY_USAGE_STORAGE), "set_mathdot_quality_error_per_segment", "get_mathdot_quality_error_per_segment");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "_data", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NO_EDITOR | PROPERTY_USAGE_INTERNAL), "_set_data", "_get_data");
 	ADD_ARRAY_COUNT("Points", "point_count", "set_point_count", "get_point_count", "point_");
 

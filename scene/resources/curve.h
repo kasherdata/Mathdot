@@ -316,6 +316,12 @@ class Curve3D : public Resource {
 
 	real_t bake_interval = 0.2;
 	bool up_vector_enabled = true;
+	bool mathdot_quality_bake_enabled = false;
+	real_t mathdot_quality_error_per_segment = 0.001;
+	mutable int mathdot_quality_bake_status = 0; // 0 disabled, 1 ready, 2 trivial, 3 invalid, 4 budget, 5 degenerate/precision.
+	bool _mathdot_quality_midpoints(Vector<RBMap<real_t, Vector3>> &r_midpoints) const;
+	void _mathdot_clear_baked_cache() const;
+	void _mathdot_validate_baked_frames() const;
 
 	void _bake_segment3d(RBMap<real_t, Vector3> &r_bake, real_t p_begin, real_t p_end, const Vector3 &p_a, const Vector3 &p_out, const Vector3 &p_b, const Vector3 &p_in, int p_depth, int p_max_depth, real_t p_tol) const;
 	void _bake_segment3d_even_length(RBMap<real_t, Vector3> &r_bake, real_t p_begin, real_t p_end, const Vector3 &p_a, const Vector3 &p_out, const Vector3 &p_b, const Vector3 &p_in, int p_depth, int p_max_depth, real_t p_length) const;
@@ -366,6 +372,11 @@ public:
 	real_t get_bake_interval() const;
 	void set_up_vector_enabled(bool p_enable);
 	bool is_up_vector_enabled() const;
+	void set_mathdot_quality_bake_enabled(bool p_enable);
+	bool is_mathdot_quality_bake_enabled() const;
+	void set_mathdot_quality_error_per_segment(real_t p_error);
+	real_t get_mathdot_quality_error_per_segment() const;
+	int get_mathdot_quality_bake_status() const;
 
 	real_t get_baked_length() const;
 	Vector3 sample_baked(real_t p_offset, bool p_cubic = false) const;
