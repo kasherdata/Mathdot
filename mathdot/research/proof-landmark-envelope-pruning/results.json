@@ -1,0 +1,1098 @@
+{
+  "grid": 48,
+  "tile": 8,
+  "landmarks": 8,
+  "results": [
+    {
+      "seed": 20903,
+      "f": "open",
+      "n": 2304,
+      "setupExp": 36864,
+      "setupRelax": 72192,
+      "setupPair": 589824,
+      "queries": 64,
+      "consistency": {
+        "checked": 9024,
+        "wrong": 0,
+        "naive_mism": 0,
+        "naive_bad": 0
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 2075,
+          "relax": 6240,
+          "calls": 6244,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 2075,
+          "relax": 6240,
+          "calls": 6244,
+          "reads": 99904,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 2075,
+          "relax": 6240,
+          "calls": 6244,
+          "reads": 49952,
+          "build": 0,
+          "setup": 1024,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 2075,
+          "relax": 6240,
+          "calls": 6244,
+          "reads": 67974,
+          "build": 9792,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 3777
+        },
+        "pair8": {
+          "exp": 2075,
+          "relax": 6240,
+          "calls": 6244,
+          "reads": 46505,
+          "build": 18568,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 3777
+        },
+        "pair24": {
+          "exp": 2075,
+          "relax": 6240,
+          "calls": 6244,
+          "reads": 96253,
+          "build": 7780,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 257
+        }
+      }
+    },
+    {
+      "seed": 20903,
+      "f": "random",
+      "n": 1722,
+      "setupExp": 27552,
+      "setupRelax": 41072,
+      "setupPair": 440832,
+      "queries": 64,
+      "consistency": {
+        "checked": 5134,
+        "wrong": 0,
+        "naive_mism": 310,
+        "naive_bad": 5
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 6481,
+          "relax": 11417,
+          "calls": 10145,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 3160,
+          "relax": 6383,
+          "calls": 5944,
+          "reads": 95104,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 3359,
+          "relax": 6723,
+          "calls": 6250,
+          "reads": 50000,
+          "build": 0,
+          "setup": 1024,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 3160,
+          "relax": 6383,
+          "calls": 5944,
+          "reads": 64854,
+          "build": 8672,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 3540
+        },
+        "pair8": {
+          "exp": 3160,
+          "relax": 6383,
+          "calls": 5944,
+          "reads": 50007,
+          "build": 20790,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 3540
+        },
+        "pair24": {
+          "exp": 3160,
+          "relax": 6383,
+          "calls": 5944,
+          "reads": 85929,
+          "build": 4744,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 689
+        }
+      }
+    },
+    {
+      "seed": 20903,
+      "f": "rooms",
+      "n": 2073,
+      "setupExp": 33168,
+      "setupRelax": 60960,
+      "setupPair": 530688,
+      "queries": 64,
+      "consistency": {
+        "checked": 7620,
+        "wrong": 0,
+        "naive_mism": 529,
+        "naive_bad": 0
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 5235,
+          "relax": 11732,
+          "calls": 10668,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 3166,
+          "relax": 8066,
+          "calls": 7705,
+          "reads": 123280,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 3213,
+          "relax": 8147,
+          "calls": 7791,
+          "reads": 62328,
+          "build": 0,
+          "setup": 1024,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 3166,
+          "relax": 8066,
+          "calls": 7705,
+          "reads": 81063,
+          "build": 10912,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 4740
+        },
+        "pair8": {
+          "exp": 3166,
+          "relax": 8066,
+          "calls": 7705,
+          "reads": 58707,
+          "build": 20931,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 4740
+        },
+        "pair24": {
+          "exp": 3166,
+          "relax": 8066,
+          "calls": 7705,
+          "reads": 107322,
+          "build": 5920,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 1161
+        }
+      }
+    },
+    {
+      "seed": 20903,
+      "f": "serpentine",
+      "n": 1944,
+      "setupExp": 31104,
+      "setupRelax": 54912,
+      "setupPair": 497664,
+      "queries": 64,
+      "consistency": {
+        "checked": 6864,
+        "wrong": 0,
+        "naive_mism": 139,
+        "naive_bad": 5
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 50856,
+          "relax": 91825,
+          "calls": 62524,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 8772,
+          "relax": 19185,
+          "calls": 19025,
+          "reads": 304400,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 8965,
+          "relax": 19508,
+          "calls": 19313,
+          "reads": 154504,
+          "build": 0,
+          "setup": 1024,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 8772,
+          "relax": 19185,
+          "calls": 19025,
+          "reads": 202981,
+          "build": 27776,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 12382
+        },
+        "pair8": {
+          "exp": 8772,
+          "relax": 19185,
+          "calls": 19025,
+          "reads": 125795,
+          "build": 50069,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 12382
+        },
+        "pair24": {
+          "exp": 8772,
+          "relax": 19185,
+          "calls": 19025,
+          "reads": 268958,
+          "build": 23347,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 2433
+        }
+      }
+    },
+    {
+      "seed": 20903,
+      "f": "weighted",
+      "n": 2304,
+      "setupExp": 36864,
+      "setupRelax": 72192,
+      "setupPair": 589824,
+      "queries": 64,
+      "consistency": {
+        "checked": 9024,
+        "wrong": 0,
+        "naive_mism": 21,
+        "naive_bad": 2
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 38359,
+          "relax": 78627,
+          "calls": 52399,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 2987,
+          "relax": 8034,
+          "calls": 7562,
+          "reads": 120992,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 4943,
+          "relax": 11928,
+          "calls": 10836,
+          "reads": 86688,
+          "build": 0,
+          "setup": 1024,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 2987,
+          "relax": 8034,
+          "calls": 7562,
+          "reads": 79874,
+          "build": 10400,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 4989
+        },
+        "pair8": {
+          "exp": 2987,
+          "relax": 8034,
+          "calls": 7562,
+          "reads": 51638,
+          "build": 21238,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 4989
+        },
+        "pair24": {
+          "exp": 2987,
+          "relax": 8034,
+          "calls": 7562,
+          "reads": 104077,
+          "build": 9447,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 1210
+        }
+      }
+    },
+    {
+      "seed": 20903,
+      "f": "mixed",
+      "n": 1885,
+      "setupExp": 30160,
+      "setupRelax": 48528,
+      "setupPair": 482560,
+      "queries": 64,
+      "consistency": {
+        "checked": 6066,
+        "wrong": 0,
+        "naive_mism": 779,
+        "naive_bad": 110
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 32801,
+          "relax": 56157,
+          "calls": 39207,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 4629,
+          "relax": 9732,
+          "calls": 8870,
+          "reads": 141920,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 5168,
+          "relax": 10671,
+          "calls": 9693,
+          "reads": 77544,
+          "build": 0,
+          "setup": 1024,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 4629,
+          "relax": 9732,
+          "calls": 8870,
+          "reads": 86635,
+          "build": 9728,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 6227
+        },
+        "pair8": {
+          "exp": 4629,
+          "relax": 9732,
+          "calls": 8870,
+          "reads": 64962,
+          "build": 23835,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 6227
+        },
+        "pair24": {
+          "exp": 4629,
+          "relax": 9732,
+          "calls": 8870,
+          "reads": 109205,
+          "build": 9672,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 2567
+        }
+      }
+    },
+    {
+      "seed": 693028,
+      "f": "open",
+      "n": 2304,
+      "setupExp": 36864,
+      "setupRelax": 72192,
+      "setupPair": 589824,
+      "queries": 64,
+      "consistency": {
+        "checked": 9024,
+        "wrong": 0,
+        "naive_mism": 0,
+        "naive_bad": 0
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 2218,
+          "relax": 6650,
+          "calls": 6655,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 2218,
+          "relax": 6650,
+          "calls": 6655,
+          "reads": 106480,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 2218,
+          "relax": 6650,
+          "calls": 6655,
+          "reads": 53240,
+          "build": 0,
+          "setup": 1024,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 2218,
+          "relax": 6650,
+          "calls": 6655,
+          "reads": 71827,
+          "build": 10656,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 3981
+        },
+        "pair8": {
+          "exp": 2218,
+          "relax": 6650,
+          "calls": 6655,
+          "reads": 49955,
+          "build": 19266,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 3981
+        },
+        "pair24": {
+          "exp": 2218,
+          "relax": 6650,
+          "calls": 6655,
+          "reads": 101837,
+          "build": 7657,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 328
+        }
+      }
+    },
+    {
+      "seed": 693028,
+      "f": "random",
+      "n": 1733,
+      "setupExp": 27728,
+      "setupRelax": 41248,
+      "setupPair": 443648,
+      "queries": 63,
+      "consistency": {
+        "checked": 5156,
+        "wrong": 0,
+        "naive_mism": 329,
+        "naive_bad": 14
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 5282,
+          "relax": 9310,
+          "calls": 8276,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 2864,
+          "relax": 5763,
+          "calls": 5330,
+          "reads": 85280,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 3148,
+          "relax": 6242,
+          "calls": 5732,
+          "reads": 45856,
+          "build": 0,
+          "setup": 1008,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 2864,
+          "relax": 5763,
+          "calls": 5330,
+          "reads": 58454,
+          "build": 8064,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 3081
+        },
+        "pair8": {
+          "exp": 2864,
+          "relax": 5763,
+          "calls": 5330,
+          "reads": 47468,
+          "build": 20089,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 3081
+        },
+        "pair24": {
+          "exp": 2864,
+          "relax": 5763,
+          "calls": 5330,
+          "reads": 78532,
+          "build": 4181,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 523
+        }
+      }
+    },
+    {
+      "seed": 693028,
+      "f": "rooms",
+      "n": 2073,
+      "setupExp": 33168,
+      "setupRelax": 60960,
+      "setupPair": 530688,
+      "queries": 64,
+      "consistency": {
+        "checked": 7620,
+        "wrong": 0,
+        "naive_mism": 529,
+        "naive_bad": 0
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 4905,
+          "relax": 11062,
+          "calls": 10181,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 3134,
+          "relax": 7941,
+          "calls": 7446,
+          "reads": 119136,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 3353,
+          "relax": 8322,
+          "calls": 7839,
+          "reads": 62712,
+          "build": 0,
+          "setup": 1024,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 3134,
+          "relax": 7941,
+          "calls": 7446,
+          "reads": 79446,
+          "build": 10784,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 4607
+        },
+        "pair8": {
+          "exp": 3134,
+          "relax": 7941,
+          "calls": 7446,
+          "reads": 58474,
+          "build": 21916,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 4607
+        },
+        "pair24": {
+          "exp": 3134,
+          "relax": 7941,
+          "calls": 7446,
+          "reads": 105382,
+          "build": 7028,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 1035
+        }
+      }
+    },
+    {
+      "seed": 693028,
+      "f": "serpentine",
+      "n": 1944,
+      "setupExp": 31104,
+      "setupRelax": 54912,
+      "setupPair": 497664,
+      "queries": 64,
+      "consistency": {
+        "checked": 6864,
+        "wrong": 0,
+        "naive_mism": 139,
+        "naive_bad": 5
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 56114,
+          "relax": 101221,
+          "calls": 69072,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 9471,
+          "relax": 20730,
+          "calls": 20552,
+          "reads": 328832,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 9521,
+          "relax": 20798,
+          "calls": 20632,
+          "reads": 165056,
+          "build": 0,
+          "setup": 1024,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 9471,
+          "relax": 20730,
+          "calls": 20552,
+          "reads": 218329,
+          "build": 28800,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 13664
+        },
+        "pair8": {
+          "exp": 9471,
+          "relax": 20730,
+          "calls": 20552,
+          "reads": 132601,
+          "build": 51127,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 13664
+        },
+        "pair24": {
+          "exp": 9471,
+          "relax": 20730,
+          "calls": 20552,
+          "reads": 286612,
+          "build": 25736,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 2920
+        }
+      }
+    },
+    {
+      "seed": 693028,
+      "f": "weighted",
+      "n": 2304,
+      "setupExp": 36864,
+      "setupRelax": 72192,
+      "setupPair": 589824,
+      "queries": 64,
+      "consistency": {
+        "checked": 9024,
+        "wrong": 0,
+        "naive_mism": 21,
+        "naive_bad": 2
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 47703,
+          "relax": 97235,
+          "calls": 62303,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 3892,
+          "relax": 10083,
+          "calls": 9649,
+          "reads": 154384,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 6535,
+          "relax": 15353,
+          "calls": 14470,
+          "reads": 115760,
+          "build": 0,
+          "setup": 1024,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 3892,
+          "relax": 10083,
+          "calls": 9649,
+          "reads": 96119,
+          "build": 11968,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 6700
+        },
+        "pair8": {
+          "exp": 3892,
+          "relax": 10083,
+          "calls": 9649,
+          "reads": 61048,
+          "build": 22519,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 6700
+        },
+        "pair24": {
+          "exp": 3892,
+          "relax": 10083,
+          "calls": 9649,
+          "reads": 119662,
+          "build": 10143,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 2481
+        }
+      }
+    },
+    {
+      "seed": 693028,
+      "f": "mixed",
+      "n": 1883,
+      "setupExp": 30128,
+      "setupRelax": 48400,
+      "setupPair": 482048,
+      "queries": 64,
+      "consistency": {
+        "checked": 6050,
+        "wrong": 0,
+        "naive_mism": 714,
+        "naive_bad": 106
+      },
+      "modes": {
+        "manhattan": {
+          "exp": 32614,
+          "relax": 55685,
+          "calls": 38816,
+          "reads": 0,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "full": {
+          "exp": 5500,
+          "relax": 11021,
+          "calls": 9981,
+          "reads": 159696,
+          "build": 0,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "fixed4": {
+          "exp": 6168,
+          "relax": 12194,
+          "calls": 10949,
+          "reads": 87592,
+          "build": 0,
+          "setup": 1024,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 0
+        },
+        "interval8": {
+          "exp": 5500,
+          "relax": 11021,
+          "calls": 9981,
+          "reads": 89515,
+          "build": 10624,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 7289
+        },
+        "pair8": {
+          "exp": 5500,
+          "relax": 11021,
+          "calls": 9981,
+          "reads": 67182,
+          "build": 25483,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 7289
+        },
+        "pair24": {
+          "exp": 5500,
+          "relax": 11021,
+          "calls": 9981,
+          "reads": 116731,
+          "build": 10274,
+          "setup": 0,
+          "wrong": 0,
+          "fullExpansionMismatch": 0,
+          "point_mismatch": 0,
+          "certified_calls": 3264
+        }
+      }
+    }
+  ],
+  "negative": {
+    "oldGraphCosts": [
+      1,
+      100,
+      1
+    ],
+    "newGraphCosts": [
+      1,
+      1,
+      1
+    ],
+    "oldToGoalPotential": [
+      101,
+      1,
+      0
+    ],
+    "newTrueCost": 2,
+    "oldHeuristicStart": 101,
+    "newEdgeCost": 1,
+    "nextHeuristic": 1,
+    "violatesConsistency": true,
+    "guard": "Refuse stale graph revision, never reuse after cost decrease or topology edit."
+  }
+}
