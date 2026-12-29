@@ -20,3 +20,7 @@ Any failure remains a failure; no gate tuning based on results. Aggregate and pe
     godot --path mathdot/research/frontier-rendering-labs/character-focus-world-crop-heldout --rendering-method forward_plus --rendering-driver vulkan --script res://test.gd > focus_world_crop_heldout.log 2>&1
 
 Actual visible Forward+ only. Host timeout 120 s recommended; stop only this fixture PID if stalled. Record executable commit/hash, GPU/driver, log and status. Machine-readable `FOCUS_WORLD_CROP_HELDOUT=` line; exit0 PASS, exit1 FAIL, exit2 unsupported renderer/headless. Author has not compiled or run this fixture, no native acceptance claim. No private assets, no game saves, no engine/default changes, no production integration.
+
+## Actual Radeon result
+
+**PASS** all eight phases: crop ROI RMSE ratio .299555, temporal residual .298961, mixed edge .30869, border .33543, cross-seam gradient .76506. All 47,868 unanimous foreground/background control pixels agreed; exterior byte identity held. This establishes narrow opaque orthographic shared-world crop image correctness in this held-out scene only. It does not bypass prior failures or establish general eligibility, performance, perspective, transparency, or production integration.
