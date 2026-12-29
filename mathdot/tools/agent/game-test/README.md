@@ -70,7 +70,7 @@ Times are physics ticks. Every action takes one tick.
 node test.cjs <Mathdot program>
 ```
 
-12 tests, about 7 seconds. They include games with planted faults: a coin count that survives a restart, a value taken from the clock, a script error and a game that quits.
+13 tests, about 10 seconds. They include games with planted faults: a coin count that survives a restart, a value taken from the clock, a script error and a game that quits.
 
 ## Handoff
 

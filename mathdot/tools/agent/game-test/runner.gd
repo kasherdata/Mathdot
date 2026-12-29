@@ -5,7 +5,6 @@ extends SceneTree
 const GAME := "res://mathdot_game_test.gd"
 const MARKER := "MATHDOT_GAME_TEST="
 const MAX_FIELDS := 64
-const MAX_ROWS := 20000
 
 
 # What the game's own file gets to work with. Input goes to this game only, never to the computer.
@@ -246,7 +245,7 @@ func _look() -> void:
 	if plain.size() != kinds.size():
 		problem = "observation_changed"
 		return
-	if plain != now and rows.size() < MAX_ROWS:
+	if plain != now:
 		var changed: Dictionary = {}
 		for key: String in _differences(plain, now):
 			changed[key] = plain[key]

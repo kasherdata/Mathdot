@@ -68,6 +68,11 @@ const tests = {
 		assert.deepEqual(Object.keys(r.difference.first), ["dice"]);
 		assert.ok(r.difference.tick > 15 && r.difference.tick < 25);
 	},
+	async "finds a difference late in a long run"() {
+		const r = await client(game({ "main.gd": ["	player.move_and_slide()", "	player.move_and_slide()\n	dice = Engine.get_physics_frames()\n	if dice == 21000:\n		dice = int(Time.get_unix_time_from_system() * 1000000) + OS.get_process_id()"] }))("game_repeat", { steps: [{ wait: 10000 }, { wait: 10000 }, { wait: 1500 }], runs: 2 });
+		assert.equal(r.reason, "runs_differ", JSON.stringify(r).slice(0, 500));
+		assert.ok(r.difference.tick > 20900 && r.difference.tick < 21100);
+	},
 	async "notices what a restart leaves behind"() {
 		const r = await client(game({ "mathdot_game_test.gd": ["coins = 0", "coins += 0"] }))("game_play", { steps: [...win, { restart: true }] });
 		assert.equal(r.reason, "restart_not_clean:coins");
