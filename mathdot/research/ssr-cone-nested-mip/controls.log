@@ -1,0 +1,8 @@
+exact rational inclusion checks 35000
+adjacent FP32 tie-policy rows 26394 positive tiny rounding differences 674 max coordinate delta 4.76837158203125e-07
+dense independent envelope checks 11700117 max outward margin 1.0 minimum nested headroom 0.0011369443384759564
+stale code 0 expected_960 0.0 stale_1920 0.0 legacy 0.0
+stale code 1 expected_960 0.018300653594771243 stale_1920 0.027450980392156862 legacy 0.054901960784313725
+stale code 100 expected_960 1.8300653594771241 stale_1920 2.7450980392156863 legacy 5.490196078431373
+stale code 255 expected_960 4.666666666666667 stale_1920 7.0 legacy 14.0
+planted color counterexample 0.99739 0.9882352941176471 1.0065359477124183 0.0099739 0.00988235294117647 0.6635947712418278
