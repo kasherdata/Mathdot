@@ -197,6 +197,7 @@ class EditorHelp : public VBoxContainer {
 
 	static void _wait_for_thread(Thread &p_thread = worker_thread);
 	static void _load_doc_thread(void *p_udata);
+	static void _regenerate_doc_after_cache_miss(bool p_use_script_cache);
 	static void _gen_doc_thread(void *p_udata);
 	static void _gen_extensions_docs();
 	static void _process_postponed_docs();
