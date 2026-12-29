@@ -1,0 +1,5 @@
+# Registration review successor
+
+This branch is rebased on 5e43140948c8f2d4722f94679707d042e57f8fc0; 16 native-kernel evidence files already exist there byte-for-byte, so they are not modified. The kernel header and wrapper/fixtures are copied unchanged from cfc33d78 and 892fad8. Only shared source change is a guarded include and editor-initialization registration next to MathdotOwnedScene in modules/mathdot/register_types.cpp. New editor API XML is discovered automatically by config.py; SCsub already compiles all *.cpp. No scene-level registration, importer, profile, default renderer/game or no-tools API change.
+
+Prior no-tools TU compile and GDScript inert-class parser check stand; full matching TOOLS_ENABLED build, actual native fixture, and actual matching no-tools exported game remain **PENDING**. Source-only review. See README.md for exact commands; the former unregistered-state note refers to its original source-review commit. Actual GPU decoded-error and real material tests are separate future gates.
