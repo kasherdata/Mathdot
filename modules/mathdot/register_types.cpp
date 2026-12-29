@@ -42,6 +42,9 @@
 #include "mathdot_local_diffusion.h"
 #include "mathdot_animation_binding.h"
 #include "mathdot_owned_scene.h"
+#ifdef TOOLS_ENABLED
+#include "mathdot_bc4_quality.h"
+#endif
 #include "mathdot_media.h"
 #include "mathdot_coverage_mask.h"
 #include "mathdot_triangle_distance.h"
@@ -62,6 +65,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 #ifdef TOOLS_ENABLED
 	if (p_level == MODULE_INITIALIZATION_LEVEL_EDITOR) {
 		GDREGISTER_CLASS(MathdotOwnedScene);
+		GDREGISTER_CLASS(MathdotBC4Quality);
 		return;
 	}
 #endif
