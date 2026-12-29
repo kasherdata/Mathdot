@@ -18,4 +18,4 @@ Where represented source dot is nonzero and the intended continuous shortest phy
 
 Reproduce fixed GLB checks after regenerating the original and independent review fixture folders: `python test_preflight.py <signed-first/glbs> <signed-extra/glbs> <independent/glbs>`; test only the exact synthetic original files. No general-purpose GLB parser or project asset operation.
 
-Independent reviewer reproducibility branch: [review/gltf-signed-scale-halfturn-independent](https://github.com/kasherdata/Mathdot/tree/review/gltf-signed-scale-halfturn-independent). Exact complete artifact revision will be pinned when its receipt publication concludes.
+Independent reviewer reproducibility branch: [review/gltf-signed-scale-halfturn-independent](https://github.com/kasherdata/Mathdot/tree/4835e906e3bbbfc4a0ed626505f0e8acda79419a). Complete immutable reviewer receipt: `4835e906e3bbbfc4a0ed626505f0e8acda79419a` (native primary analysis receipt `440219f2f5fb9d6b6b88dde3b051300028bbd55d`).
