@@ -1,0 +1,13 @@
+config_version=5
+
+[application]
+config/name="Mathdot Offline Periodic EDT Voronoi Pilot"
+
+[display]
+window/size/viewport_width=320
+window/size/viewport_height=180
+
+[rendering]
+renderer/rendering_method="forward_plus"
+rendering_device/driver.windows="vulkan"
+rendering_device/driver.linuxbsd="vulkan"
