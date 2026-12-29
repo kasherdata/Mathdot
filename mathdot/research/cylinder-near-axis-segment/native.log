@@ -1,0 +1,26 @@
+Mathdot v4.8.stable.custom_build.edf98d6e8 (2026-12-28 04:48:16 UTC) - https://github.com/kasherdata/Mathdot
+
+ordinary_cap A=(0.5, 0.6, -2.0) B=(0.55, 0.6, 2.0) direct=[(0.5125, 0.6, -1.0), (0.0, 0.0, -1.0)] ray_hit=true ray_position=(0.6, -1.0, 0.5125) ray_normal=(0.0, -1.0, 0.0) raw=["090000000000003f9a99193f000000c0", "09000000cdcc0c3f9a99193f00000040"]
+ordinary_side A=(2.0, 0.3, 0.0) B=(0.0, 0.3, 0.0) direct=[(0.953939, 0.3, 0.0), (0.953939, 0.3, 0.0)] ray_hit=true ray_position=(0.3, 0.0, 0.953939) ray_normal=(0.3, 0.0, 0.953939) raw=["09000000000000409a99993e00000000", "09000000000000009a99993e00000000"]
+exact_parallel_inside A=(0.79, 0.6, -2000.0) B=(0.79, 0.6, 2000.0) direct=[(0.79, 0.6, -1.0), (0.0, 0.0, -1.0)] ray_hit=true ray_position=(0.6, -1.0, 0.79) ray_normal=(0.0, -1.0, 0.0) raw=["09000000713d4a3f9a99193f0000fac4", "09000000713d4a3f9a99193f0000fa44"]
+exact_parallel_outside A=(0.81, 0.6, -2000.0) B=(0.81, 0.6, 2000.0) direct=[] ray_hit=false ray_position=(0.0, 0.0, 0.0) ray_normal=(0.0, 0.0, 0.0) raw=["09000000295c4f3f9a99193f0000fac4", "09000000295c4f3f9a99193f0000fa44"]
+near_axis_false_positive A=(0.795, 0.6, -2000.0) B=(0.815, 0.6, 2000.0) direct=[(0.804995, 0.6, -1.0), (0.0, 0.0, -1.0)] ray_hit=true ray_position=(0.6, -1.0, 0.804995) ray_normal=(0.0, -1.0, 0.0) raw=["090000001f854b3f9a99193f0000fac4", "09000000d7a3503f9a99193f0000fa44"]
+near_axis_false_negative A=(0.805, 0.6, -2000.0) B=(0.785, 0.6, 2000.0) direct=[] ray_hit=false ray_position=(0.0, 0.0, 0.0) ray_normal=(0.0, 0.0, 0.0) raw=["090000007b144e3f9a99193f0000fac4", "09000000c3f5483f9a99193f0000fa44"]
+near_axis_false_positive_rev A=(0.815, 0.6, 2000.0) B=(0.795, 0.6, -2000.0) direct=[] ray_hit=false ray_position=(0.0, 0.0, 0.0) ray_normal=(0.0, 0.0, 0.0) raw=["09000000d7a3503f9a99193f0000fa44", "090000001f854b3f9a99193f0000fac4"]
+near_axis_false_negative_rev A=(0.785, 0.6, 2000.0) B=(0.805, 0.6, -2000.0) direct=[(0.794995, 0.6, 1.0), (0.0, 0.0, 1.0)] ray_hit=true ray_position=(0.6, 1.0, 0.794995) ray_normal=(0.0, 1.0, 0.0) raw=["09000000c3f5483f9a99193f0000fa44", "090000007b144e3f9a99193f0000fac4"]
+short_false_positive A=(0.79999, 0.6, -5.0) B=(0.80003, 0.6, 5.0) direct=[(0.800006, 0.6, -1.0), (0.0, 0.0, -1.0)] ray_hit=true ray_position=(0.6, -1.0, 0.800006) ray_normal=(0.0, -1.0, 0.0) raw=["0900000025cc4c3f9a99193f0000a0c0", "09000000c4ce4c3f9a99193f0000a040"]
+short_false_negative A=(0.80002, 0.6, -5.0) B=(0.79994, 0.6, 5.0) direct=[] ray_hit=false ray_position=(0.0, 0.0, 0.0) ray_normal=(0.0, 0.0, 0.0) raw=["090000001cce4c3f9a99193f0000a0c0", "09000000dec84c3f9a99193f0000a040"]
+short_side_entry A=(0.80002, 0.6, -5.0) B=(0.79998, 0.6, 5.0) direct=[] ray_hit=false ray_position=(0.0, 0.0, 0.0) ray_normal=(0.0, 0.0, 0.0) raw=["090000001cce4c3f9a99193f0000a0c0", "090000007dcb4c3f9a99193f0000a040"]
+cap_side_tie A=(1.000001, 0.0, -2.0) B=(0.999997, 0.0, 2.0) direct=[] ray_hit=false ray_position=(0.0, 0.0, 0.0) ray_normal=(0.0, 0.0, 0.0) raw=["090000000800803f00000000000000c0", "09000000d0ff7f3f0000000000000040"]
+above_angle_false_positive_control A=(0.785, 0.6, -1000.0) B=(0.825, 0.6, 1000.0) direct=[] ray_hit=false ray_position=(0.0, 0.0, 0.0) ray_normal=(0.0, 0.0, 0.0) raw=["09000000c3f5483f9a99193f00007ac4", "090000003333533f9a99193f00007a44"]
+above_angle_true_control A=(0.815, 0.6, -1000.0) B=(0.775, 0.6, 1000.0) direct=[(0.79502, 0.6, -1.0), (0.0, 0.0, -1.0)] ray_hit=true ray_position=(0.6, -1.0, 0.79502) ray_normal=(0.0, -1.0, 0.0) raw=["09000000d7a3503f9a99193f00007ac4", "090000006666463f9a99193f00007a44"]
+exact_tangent A=(1.0, 0.0, -2.0) B=(1.0, 0.0, 2.0) direct=[] ray_hit=false ray_position=(0.0, 0.0, 0.0) ray_normal=(0.0, 0.0, 0.0) raw=["090000000000803f00000000000000c0", "090000000000803f0000000000000040"]
+inside_start A=(0.5, 0.0, 0.0) B=(0.5, 0.0, 2.0) direct=[(0.5, 0.0, 0.0), (0.0, 0.0, 0.0)] ray_hit=false ray_position=(0.0, 0.0, 0.0) ray_normal=(0.0, 0.0, 0.0) raw=["090000000000003f0000000000000000", "090000000000003f0000000000000040"]
+zero_length A=(0.5, 0.0, 0.0) B=(0.5, 0.0, 0.0) direct=[] ray_hit=false ray_position=(0.0, 0.0, 0.0) ray_normal=(0.0, 0.0, 0.0) raw=["090000000000003f0000000000000000", "090000000000003f0000000000000000"]
+capsule near_axis_false_positive hit=true position=(0.6, -1.0, 0.804995) normal=(0.0, -1.0, 0.0)
+capsule near_axis_false_negative hit=true position=(0.6, -1.089233, 0.795005) normal=(0.600001, -0.089234, 0.795007)
+capsule near_axis_false_positive_rev hit=false position=(0.0, 0.0, 0.0) normal=(0.0, 0.0, 0.0)
+capsule near_axis_false_negative_rev hit=true position=(0.6, 1.089355, 0.794995) normal=(0.6, 0.089355, 0.794994)
+capsule short_false_positive hit=true position=(0.6, -1.0, 0.800006) normal=(0.0, -1.0, 0.0)
+capsule short_false_negative hit=true position=(0.6, -1.004388, 0.799988) normal=(0.6, -0.004388, 0.799988)
+capsule short_side_entry hit=true position=(0.6, 1.000003, 0.799996) normal=(0.600002, 0.000003, 0.799999)
