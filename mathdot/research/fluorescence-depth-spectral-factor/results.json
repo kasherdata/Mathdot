@@ -1,0 +1,65 @@
+{
+  "cases": 1720,
+  "eligible": 1066,
+  "refused": 654,
+  "orders": {
+    "1": 525,
+    "2": 336,
+    "3": 117,
+    "4": 88
+  },
+  "thresholds": {
+    "1": 0.14931226155118268,
+    "2": 1.2527688809429982,
+    "3": 2.942444827712372,
+    "4": 4.944181830244281
+  },
+  "maxRel": 0.00044786937392449563,
+  "maxChannelRel": 0.0008715572818504117,
+  "maxBoundExcess": 0,
+  "violations": 0,
+  "passivityViolations": 0,
+  "maxSimpsonDelta": 1.7312899782561764e-10,
+  "simpsonCases": 35,
+  "rank1AcceptedMax": 0.3976467146189917,
+  "noReabsorptionMax": 1.2539638442296364,
+  "meanDirectKernel": 512,
+  "meanRankFactors": 85.55347091932458,
+  "refusedCounter": {
+    "S": 274.91385856879657,
+    "reference": 0.0011113406238215883,
+    "unguarded": 3.582244160124849e-8,
+    "err": 0.9999677664607647
+  },
+  "refusedSignificant": {
+    "S": 214.96199922831016,
+    "reference": 0.042571281420491734,
+    "unguarded": 0.0000015242649614352346,
+    "err": 0.9999641949945922
+  },
+  "hybrid": {
+    "eligible": 1252,
+    "refused": 468,
+    "extra": 186,
+    "truncated": 65,
+    "worstRel": 0.0004935889126854235,
+    "worstChannel": 0.0008715572818504117,
+    "violations": 0,
+    "passivityViolations": 0,
+    "meanRankFactors": 128.05111821086263,
+    "thickEligible": 65,
+    "thickCases": 120
+  },
+  "metamerControl": {
+    "sameVisibleRGB": [
+      0.7,
+      0.7,
+      0.7
+    ],
+    "UV1": 1,
+    "UV0": 0,
+    "unitUVEscape": 0.06567943069598457,
+    "zeroUVEscape": 0
+  },
+  "badStokesRefused": true
+}
