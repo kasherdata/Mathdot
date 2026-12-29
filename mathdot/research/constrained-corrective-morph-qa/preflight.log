@@ -1,0 +1,8 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+blend actual [(1.1, 0.0, 0.0), (1.1, 1.0, 0.0), (1.1, 0.0, 1.0)]
+ERROR: The source mesh must have its skin registered with a valid skeleton.
+   at: bake_mesh_from_current_skeleton_pose (scene/3d/mesh_instance_3d.cpp:719)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://preflight.gd:20)
+skeleton bake null
