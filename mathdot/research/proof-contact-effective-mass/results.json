@@ -1,0 +1,58 @@
+{
+  "seed": 23390231,
+  "queries": 40000,
+  "accepted": 27201,
+  "refused": 12799,
+  "boundViolations": 0,
+  "relativeViolations": 0,
+  "unguardedViolations": 7931,
+  "maxAcceptedRelative": 0.0000013059903163831864,
+  "maxCandidateExactRelative": 209190713.02225158,
+  "maxBaselineExactRelative": 0.9261137110670821,
+  "maxUngatedRelative": 1073741823,
+  "doubleCacheWorstExact": 0.3637682405819753,
+  "energyWorstExact": 1.1080863499022762,
+  "energyAcceptedWorstExact": 7.784885759642622e-7,
+  "rows": [
+    {
+      "mode": "ordinary",
+      "queries": 8000,
+      "accepted": 7123,
+      "refused": 877,
+      "unguardedViolations": 0,
+      "maxAcceptedRelative": 0.0000010580846875465337
+    },
+    {
+      "mode": "extreme",
+      "queries": 8000,
+      "accepted": 6053,
+      "refused": 1947,
+      "unguardedViolations": 16,
+      "maxAcceptedRelative": 0.0000011265485818443177
+    },
+    {
+      "mode": "near-parallel",
+      "queries": 8000,
+      "accepted": 0,
+      "refused": 8000,
+      "unguardedViolations": 7915,
+      "maxAcceptedRelative": 0
+    },
+    {
+      "mode": "one-body",
+      "queries": 8000,
+      "accepted": 6979,
+      "refused": 1021,
+      "unguardedViolations": 0,
+      "maxAcceptedRelative": 6.588239634604935e-7
+    },
+    {
+      "mode": "static-heavy",
+      "queries": 8000,
+      "accepted": 7046,
+      "refused": 954,
+      "unguardedViolations": 0,
+      "maxAcceptedRelative": 0.0000013059903163831864
+    }
+  ]
+}
