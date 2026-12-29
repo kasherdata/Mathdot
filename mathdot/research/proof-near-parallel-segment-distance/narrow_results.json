@@ -1,0 +1,1342 @@
+{
+  "out": {
+    "cross": {
+      "n": 1500,
+      "small": 1500,
+      "methods": {
+        "legacy": {
+          "localWorst": 3.999999999967183,
+          "outputWorst": 4.000000000123741,
+          "localFail": 1500,
+          "outputFail": 1361,
+          "intersectionMiss": 301
+        },
+        "gram": {
+          "localWorst": 0,
+          "outputWorst": 0,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "hybrid": {
+          "localWorst": 0,
+          "outputWorst": 0,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "robust": {
+          "localWorst": 0,
+          "outputWorst": 0,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "narrow": {
+          "localWorst": 0,
+          "outputWorst": 0,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        }
+      }
+    },
+    "translated": {
+      "n": 1500,
+      "small": 1500,
+      "methods": {
+        "legacy": {
+          "localWorst": 3.9999999999674154,
+          "outputWorst": 4,
+          "localFail": 1500,
+          "outputFail": 1359,
+          "intersectionMiss": 283
+        },
+        "gram": {
+          "localWorst": 0,
+          "outputWorst": 0,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "hybrid": {
+          "localWorst": 0,
+          "outputWorst": 0,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "robust": {
+          "localWorst": 0,
+          "outputWorst": 0,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "narrow": {
+          "localWorst": 0,
+          "outputWorst": 0,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        }
+      }
+    },
+    "nearSkew": {
+      "n": 1500,
+      "small": 1474,
+      "methods": {
+        "legacy": {
+          "localWorst": 7.070923738315257,
+          "outputWorst": 7.070923738314524,
+          "localFail": 1234,
+          "outputFail": 1109,
+          "intersectionMiss": 3
+        },
+        "gram": {
+          "localWorst": 3.835858741751963e-9,
+          "outputWorst": 0.12500000000045475,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "hybrid": {
+          "localWorst": 2.328306436555637e-10,
+          "outputWorst": 0.12500000000045475,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "robust": {
+          "localWorst": 2.328306436555637e-10,
+          "outputWorst": 0.12500000000045475,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "narrow": {
+          "localWorst": 0.0014428198825955363,
+          "outputWorst": 0.12500000000045475,
+          "localFail": 7,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        }
+      }
+    },
+    "diagonalCross": {
+      "n": 1500,
+      "small": 1500,
+      "methods": {
+        "legacy": {
+          "localWorst": 1.7320508077714047,
+          "outputWorst": 1.7320508075688772,
+          "localFail": 1451,
+          "outputFail": 1451,
+          "intersectionMiss": 1451
+        },
+        "gram": {
+          "localWorst": 0.0021834198412818084,
+          "outputWorst": 0.42961647140211,
+          "localFail": 1443,
+          "outputFail": 105,
+          "intersectionMiss": 914
+        },
+        "hybrid": {
+          "localWorst": 1.9819590413305832e-10,
+          "outputWorst": 0.0931913677705769,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "robust": {
+          "localWorst": 1.9819590413305832e-10,
+          "outputWorst": 0.0931913677705769,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "narrow": {
+          "localWorst": 1.9819590413305832e-10,
+          "outputWorst": 0.0931913677705769,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        }
+      }
+    },
+    "diagonalSkew": {
+      "n": 1500,
+      "small": 1500,
+      "methods": {
+        "legacy": {
+          "localWorst": 3.4641062956115745,
+          "outputWorst": 3.4850405754452844,
+          "localFail": 983,
+          "outputFail": 757,
+          "intersectionMiss": 30
+        },
+        "gram": {
+          "localWorst": 0.00028963582650080904,
+          "outputWorst": 0.28641098093474,
+          "localFail": 22,
+          "outputFail": 4,
+          "intersectionMiss": 8
+        },
+        "hybrid": {
+          "localWorst": 6.45756337291914e-10,
+          "outputWorst": 0.2864072127034466,
+          "localFail": 0,
+          "outputFail": 1,
+          "intersectionMiss": 0
+        },
+        "robust": {
+          "localWorst": 6.45756337291914e-10,
+          "outputWorst": 0.2864072127034466,
+          "localFail": 0,
+          "outputFail": 1,
+          "intersectionMiss": 0
+        },
+        "narrow": {
+          "localWorst": 0.07730233036587097,
+          "outputWorst": 0.2864072127034466,
+          "localFail": 37,
+          "outputFail": 1,
+          "intersectionMiss": 0
+        }
+      }
+    },
+    "parallel": {
+      "n": 1500,
+      "small": 1500,
+      "methods": {
+        "legacy": {
+          "localWorst": 8.881784197001252e-16,
+          "outputWorst": 0.0625,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "gram": {
+          "localWorst": 8.881784197001252e-16,
+          "outputWorst": 0.0625,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "hybrid": {
+          "localWorst": 8.881784197001252e-16,
+          "outputWorst": 0.0625,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "robust": {
+          "localWorst": 8.881784197001252e-16,
+          "outputWorst": 0.0625,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "narrow": {
+          "localWorst": 8.881784197001252e-16,
+          "outputWorst": 0.0625,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        }
+      }
+    },
+    "degenerate": {
+      "n": 1500,
+      "small": 0,
+      "methods": {
+        "legacy": {
+          "localWorst": 1.4210854715202004e-14,
+          "outputWorst": 0.0000049851918184629085,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "gram": {
+          "localWorst": 1.4210854715202004e-14,
+          "outputWorst": 0.0000049851918184629085,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "hybrid": {
+          "localWorst": 1.4210854715202004e-14,
+          "outputWorst": 0.0000049851918184629085,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "robust": {
+          "localWorst": 1.4210854715202004e-14,
+          "outputWorst": 0.0000049851918184629085,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "narrow": {
+          "localWorst": 1.4210854715202004e-14,
+          "outputWorst": 0.0000049851918184629085,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        }
+      }
+    },
+    "ordinary": {
+      "n": 1500,
+      "small": 0,
+      "methods": {
+        "legacy": {
+          "localWorst": 2.3283064365386963e-10,
+          "outputWorst": 0.06922012963332236,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "gram": {
+          "localWorst": 2.3283064365386963e-10,
+          "outputWorst": 0.06922012963332236,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "hybrid": {
+          "localWorst": 2.3283064365386963e-10,
+          "outputWorst": 0.06922012963332236,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "robust": {
+          "localWorst": 2.3283064365386963e-10,
+          "outputWorst": 0.06922012963332236,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        },
+        "narrow": {
+          "localWorst": 2.3283064365386963e-10,
+          "outputWorst": 0.06922012963332236,
+          "localFail": 0,
+          "outputFail": 0,
+          "intersectionMiss": 0
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "kind": "cross",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1733126,
+          0,
+          0
+        ]
+      ],
+      "Q": [
+        [
+          0,
+          -2,
+          -1
+        ],
+        [
+          1733126,
+          2,
+          -1
+        ]
+      ],
+      "expected": 1,
+      "legacy": {
+        "local": 4.999999999978693,
+        "out": 5.0000000000213065,
+        "s": 0,
+        "t": 2.6633590127953943e-12,
+        "small": true
+      },
+      "hybrid": {
+        "local": 1,
+        "out": 1,
+        "s": 0.5,
+        "t": 0.5,
+        "small": true
+      }
+    },
+    {
+      "kind": "cross",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1841290,
+          0,
+          0
+        ]
+      ],
+      "Q": [
+        [
+          0,
+          -2,
+          -1
+        ],
+        [
+          1841290,
+          2,
+          -1
+        ]
+      ],
+      "expected": 1,
+      "legacy": {
+        "local": 4.999999999981123,
+        "out": 5.000000000018877,
+        "s": 0,
+        "t": 2.3596391759778153e-12,
+        "small": true
+      },
+      "hybrid": {
+        "local": 1,
+        "out": 1,
+        "s": 0.5,
+        "t": 0.5,
+        "small": true
+      }
+    },
+    {
+      "kind": "cross",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1221535,
+          0,
+          0
+        ]
+      ],
+      "Q": [
+        [
+          0,
+          -4,
+          0
+        ],
+        [
+          1221535,
+          4,
+          0
+        ]
+      ],
+      "expected": 0,
+      "legacy": {
+        "local": 15.99999999931374,
+        "out": 16.00000000068626,
+        "s": 0,
+        "t": 2.14455973713921e-11,
+        "small": true
+      },
+      "hybrid": {
+        "local": 0,
+        "out": 0,
+        "s": 0.5,
+        "t": 0.5,
+        "small": true
+      }
+    },
+    {
+      "kind": "translated",
+      "P": [
+        [
+          1000000,
+          2000000,
+          -3000000
+        ],
+        [
+          2961336,
+          2000000,
+          -3000000
+        ]
+      ],
+      "Q": [
+        [
+          1000000,
+          1999999,
+          -3000001
+        ],
+        [
+          2961336,
+          2000001,
+          -3000001
+        ]
+      ],
+      "expected": 1,
+      "legacy": {
+        "local": 1.9999999999989602,
+        "out": 2,
+        "s": 0,
+        "t": 5.199073965516086e-13,
+        "small": true
+      },
+      "hybrid": {
+        "local": 1,
+        "out": 1,
+        "s": 0.5,
+        "t": 0.5,
+        "small": true
+      }
+    },
+    {
+      "kind": "translated",
+      "P": [
+        [
+          1000000,
+          2000000,
+          -3000000
+        ],
+        [
+          2614576,
+          2000000,
+          -3000000
+        ]
+      ],
+      "Q": [
+        [
+          1000000,
+          1999998,
+          -2999999
+        ],
+        [
+          2614576,
+          2000002,
+          -2999999
+        ]
+      ],
+      "expected": 1,
+      "legacy": {
+        "local": 4.999999999975449,
+        "out": 5,
+        "s": 0,
+        "t": 3.0688312066492843e-12,
+        "small": true
+      },
+      "hybrid": {
+        "local": 1,
+        "out": 1,
+        "s": 0.5,
+        "t": 0.5,
+        "small": true
+      }
+    },
+    {
+      "kind": "translated",
+      "P": [
+        [
+          1000000,
+          2000000,
+          -3000000
+        ],
+        [
+          2865711,
+          2000000,
+          -3000000
+        ]
+      ],
+      "Q": [
+        [
+          1000000,
+          1999996,
+          -2999999
+        ],
+        [
+          2865711,
+          2000004,
+          -2999999
+        ]
+      ],
+      "expected": 1,
+      "legacy": {
+        "local": 16.99999999970582,
+        "out": 17,
+        "s": 0,
+        "t": 9.193084121134427e-12,
+        "small": true
+      },
+      "hybrid": {
+        "local": 1,
+        "out": 1,
+        "s": 0.5,
+        "t": 0.5,
+        "small": true
+      }
+    },
+    {
+      "kind": "nearSkew",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1321392,
+          -1,
+          -2
+        ]
+      ],
+      "Q": [
+        [
+          -293,
+          4,
+          5
+        ],
+        [
+          1321383,
+          4,
+          4
+        ]
+      ],
+      "expected": 40.997783166930276,
+      "legacy": {
+        "local": 40.99778316693027,
+        "out": 40.99778752453858,
+        "s": 0,
+        "t": 0.00022168822297061283,
+        "small": true
+      },
+      "hybrid": {
+        "local": 40.99778316693027,
+        "out": 40.99778752453858,
+        "s": 0,
+        "t": 0.00022168822297061283,
+        "small": true
+      }
+    },
+    {
+      "kind": "nearSkew",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1274865,
+          -2,
+          -1
+        ]
+      ],
+      "Q": [
+        [
+          872,
+          -3,
+          2
+        ],
+        [
+          1274527,
+          2,
+          5
+        ]
+      ],
+      "expected": 10.399604561628843,
+      "legacy": {
+        "local": 12.994530387296907,
+        "out": 12.994530387444906,
+        "s": 0.0006839939939796799,
+        "t": 0,
+        "small": true
+      },
+      "hybrid": {
+        "local": 10.399604561628845,
+        "out": 10.3996037662362,
+        "s": 0.20035157869016176,
+        "t": 0.19985727325415378,
+        "small": true
+      }
+    },
+    {
+      "kind": "nearSkew",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1229445,
+          1,
+          -1
+        ]
+      ],
+      "Q": [
+        [
+          932,
+          -3,
+          -3
+        ],
+        [
+          1228461,
+          2,
+          4
+        ]
+      ],
+      "expected": 1.800204308244559,
+      "legacy": {
+        "local": 18.000001149327005,
+        "out": 18.000001149326938,
+        "s": 0.0007580656312391094,
+        "t": 0,
+        "small": true
+      },
+      "hybrid": {
+        "local": 1.8002043082445582,
+        "out": 1.8002042739315716,
+        "s": 0.45008895650704384,
+        "t": 0.45003223315641977,
+        "small": true
+      }
+    },
+    {
+      "kind": "diagonalCross",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1397604,
+          2795208,
+          4192812
+        ]
+      ],
+      "Q": [
+        [
+          -698805,
+          -1397607,
+          -2096406
+        ],
+        [
+          698803,
+          1397605,
+          2096406
+        ]
+      ],
+      "expected": 0,
+      "legacy": {
+        "local": 1.3571411925383892,
+        "out": 1.375,
+        "s": 0,
+        "t": 0.5000001533237314,
+        "small": true
+      },
+      "hybrid": {
+        "local": 0,
+        "out": 0,
+        "s": 0.25,
+        "t": 0.75,
+        "small": true
+      }
+    },
+    {
+      "kind": "diagonalCross",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1400040,
+          2800080,
+          4200120
+        ]
+      ],
+      "Q": [
+        [
+          -700017,
+          -1400040,
+          -2100057
+        ],
+        [
+          700019,
+          1400040,
+          2100059
+        ]
+      ],
+      "expected": 0,
+      "legacy": {
+        "local": 0.8571442565558098,
+        "out": 0.86328125,
+        "s": 0,
+        "t": 0.49999979592415644,
+        "small": true
+      },
+      "hybrid": {
+        "local": 0,
+        "out": 0,
+        "s": 0.25,
+        "t": 0.75,
+        "small": true
+      }
+    },
+    {
+      "kind": "diagonalCross",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1738512,
+          3477024,
+          5215536
+        ]
+      ],
+      "Q": [
+        [
+          -869256,
+          -1738512,
+          -2607768
+        ],
+        [
+          869256,
+          1738516,
+          2607768
+        ]
+      ],
+      "expected": 2.8571409789240962,
+      "legacy": {
+        "local": 2.857140978599782,
+        "out": 2.98828125,
+        "s": 0,
+        "t": 0.4999998356557639,
+        "small": true
+      },
+      "hybrid": {
+        "local": 2.857140978599782,
+        "out": 2.98828125,
+        "s": 0,
+        "t": 0.4999998356557639,
+        "small": true
+      }
+    },
+    {
+      "kind": "diagonalSkew",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1236616,
+          2473232,
+          3709848
+        ]
+      ],
+      "Q": [
+        [
+          -618305,
+          -1236611,
+          -1854925
+        ],
+        [
+          618307,
+          1236617,
+          1854923
+        ]
+      ],
+      "expected": 2.7142857142857144,
+      "legacy": {
+        "local": 9.857148666242697,
+        "out": 9.62890625,
+        "s": 0,
+        "t": 0.4999997689551505,
+        "small": true
+      },
+      "hybrid": {
+        "local": 2.71428571375353,
+        "out": 2.578125,
+        "s": 0.4999998844773617,
+        "t": 1,
+        "small": true
+      }
+    },
+    {
+      "kind": "diagonalSkew",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1563936,
+          3127872,
+          4691808
+        ]
+      ],
+      "Q": [
+        [
+          -781968,
+          -1563935,
+          -2345905
+        ],
+        [
+          781968,
+          1563937,
+          2345907
+        ]
+      ],
+      "expected": 0.19999999999999998,
+      "legacy": {
+        "local": 0.21428584482085214,
+        "out": 0.203125,
+        "s": 0,
+        "t": 0.49999977163857834,
+        "small": true
+      },
+      "hybrid": {
+        "local": 0.19999999999999998,
+        "out": 0.20245361328125,
+        "s": 0.05000025576494179,
+        "t": 0.55,
+        "small": true
+      }
+    },
+    {
+      "kind": "diagonalSkew",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1612828,
+          3225656,
+          4838484
+        ]
+      ],
+      "Q": [
+        [
+          -806415,
+          -1612825,
+          -2419243
+        ],
+        [
+          806413,
+          1612827,
+          2419245
+        ]
+      ],
+      "expected": 1.8148148148148149,
+      "legacy": {
+        "local": 1.8571432622359199,
+        "out": 1.92578125,
+        "s": 0,
+        "t": 0.4999998228489433,
+        "small": true
+      },
+      "hybrid": {
+        "local": 1.814814814694088,
+        "out": 1.81378173828125,
+        "s": 0.03703722074930908,
+        "t": 0.5370370370370371,
+        "small": true
+      }
+    },
+    {
+      "kind": "parallel",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1456041,
+          0,
+          0
+        ]
+      ],
+      "Q": [
+        [
+          1918682,
+          -4,
+          -4
+        ],
+        [
+          3374723,
+          -4,
+          -4
+        ]
+      ],
+      "expected": 214036694913,
+      "legacy": {
+        "local": 214036694913,
+        "out": 214036694913,
+        "s": 1,
+        "t": 0,
+        "small": true
+      },
+      "hybrid": {
+        "local": 214036694913,
+        "out": 214036694913,
+        "s": 1,
+        "t": 0,
+        "small": true
+      }
+    },
+    {
+      "kind": "parallel",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1344176,
+          0,
+          0
+        ]
+      ],
+      "Q": [
+        [
+          -1687730,
+          5,
+          -3
+        ],
+        [
+          -343554,
+          5,
+          -3
+        ]
+      ],
+      "expected": 118029350950,
+      "legacy": {
+        "local": 118029350950,
+        "out": 118029350950,
+        "s": 0,
+        "t": 1,
+        "small": true
+      },
+      "hybrid": {
+        "local": 118029350950,
+        "out": 118029350950,
+        "s": 0,
+        "t": 1,
+        "small": true
+      }
+    },
+    {
+      "kind": "parallel",
+      "P": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1525781,
+          0,
+          0
+        ]
+      ],
+      "Q": [
+        [
+          1810786,
+          -3,
+          5
+        ],
+        [
+          3336567,
+          -3,
+          5
+        ]
+      ],
+      "expected": 81227850059,
+      "legacy": {
+        "local": 81227850059,
+        "out": 81227850059,
+        "s": 1,
+        "t": 0,
+        "small": true
+      },
+      "hybrid": {
+        "local": 81227850059,
+        "out": 81227850059,
+        "s": 1,
+        "t": 0,
+        "small": true
+      }
+    },
+    {
+      "kind": "degenerate",
+      "P": [
+        [
+          -44,
+          46,
+          -2
+        ],
+        [
+          -44,
+          46,
+          -2
+        ]
+      ],
+      "Q": [
+        [
+          -50,
+          11,
+          46
+        ],
+        [
+          -50,
+          11,
+          46
+        ]
+      ],
+      "expected": 3565,
+      "legacy": {
+        "local": 3565,
+        "out": 3565,
+        "s": 0,
+        "t": 0,
+        "small": false
+      },
+      "hybrid": {
+        "local": 3565,
+        "out": 3565,
+        "s": 0,
+        "t": 0,
+        "small": false
+      }
+    },
+    {
+      "kind": "degenerate",
+      "P": [
+        [
+          -38,
+          17,
+          40
+        ],
+        [
+          47,
+          18,
+          -3
+        ]
+      ],
+      "Q": [
+        [
+          -6,
+          -28,
+          30
+        ],
+        [
+          -47,
+          -13,
+          -41
+        ]
+      ],
+      "expected": 1900.900497558968,
+      "legacy": {
+        "local": 1900.9004975589683,
+        "out": 1900.9004714231887,
+        "s": 0.33462510722101824,
+        "t": 0.16373417738431487,
+        "small": false
+      },
+      "hybrid": {
+        "local": 1900.9004975589683,
+        "out": 1900.9004714231887,
+        "s": 0.33462510722101824,
+        "t": 0.16373417738431487,
+        "small": false
+      }
+    },
+    {
+      "kind": "degenerate",
+      "P": [
+        [
+          21,
+          36,
+          -38
+        ],
+        [
+          21,
+          36,
+          -38
+        ]
+      ],
+      "Q": [
+        [
+          17,
+          -9,
+          18
+        ],
+        [
+          -27,
+          16,
+          -24
+        ]
+      ],
+      "expected": 2657.554682080925,
+      "legacy": {
+        "local": 2657.554682080925,
+        "out": 2657.554682080925,
+        "s": 0,
+        "t": 0.7632369942196532,
+        "small": false
+      },
+      "hybrid": {
+        "local": 2657.554682080925,
+        "out": 2657.554682080925,
+        "s": 0,
+        "t": 0.7632369942196532,
+        "small": false
+      }
+    },
+    {
+      "kind": "ordinary",
+      "P": [
+        [
+          -417938,
+          -938746,
+          -550372
+        ],
+        [
+          491953,
+          585127,
+          328706
+        ]
+      ],
+      "Q": [
+        [
+          139929,
+          -702401,
+          363775
+        ],
+        [
+          574182,
+          -307041,
+          -150213
+        ]
+      ],
+      "expected": 238434942708.92395,
+      "legacy": {
+        "local": 238434942708.924,
+        "out": 238434936717.1021,
+        "s": 0.5217456333126762,
+        "t": 0.6877953395658222,
+        "small": false
+      },
+      "hybrid": {
+        "local": 238434942708.924,
+        "out": 238434936717.1021,
+        "s": 0.5217456333126762,
+        "t": 0.6877953395658222,
+        "small": false
+      }
+    },
+    {
+      "kind": "ordinary",
+      "P": [
+        [
+          472957,
+          357771,
+          -872858
+        ],
+        [
+          -312135,
+          734404,
+          -364748
+        ]
+      ],
+      "Q": [
+        [
+          893912,
+          -941885,
+          -201110
+        ],
+        [
+          -224676,
+          -149036,
+          -206739
+        ]
+      ],
+      "expected": 711633990226.3718,
+      "legacy": {
+        "local": 711633990226.3716,
+        "out": 711634015637.6975,
+        "s": 0.6840704326843394,
+        "t": 1,
+        "small": false
+      },
+      "hybrid": {
+        "local": 711633990226.3716,
+        "out": 711634015637.6975,
+        "s": 0.6840704326843394,
+        "t": 1,
+        "small": false
+      }
+    },
+    {
+      "kind": "ordinary",
+      "P": [
+        [
+          838584,
+          -875319,
+          -936616
+        ],
+        [
+          221931,
+          103652,
+          -750005
+        ]
+      ],
+      "Q": [
+        [
+          814517,
+          -912491,
+          -898522
+        ],
+        [
+          -696197,
+          440631,
+          201083
+        ]
+      ],
+      "expected": 3412130909,
+      "legacy": {
+        "local": 3412130909,
+        "out": 3412130909,
+        "s": 0,
+        "t": 0,
+        "small": false
+      },
+      "hybrid": {
+        "local": 3412130909,
+        "out": 3412130909,
+        "s": 0,
+        "t": 0,
+        "small": false
+      }
+    }
+  ]
+}
