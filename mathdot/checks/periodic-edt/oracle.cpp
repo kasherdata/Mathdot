@@ -34,6 +34,7 @@
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <random>
 #include <utility>
 #include <vector>
@@ -153,8 +154,15 @@ static FeatureBuffers brute_features(const std::vector<uint8_t> &mask, int w, in
 	return out;
 }
 
-static FeatureBuffers run_features(const std::vector<uint8_t> &mask, int w, int h, bool wx, bool wy, int64_t weight_x, int64_t weight_y) {
-	FeatureBuffers out(static_cast<size_t>(w) * static_cast<size_t>(h));
+static FeatureBuffers run_features(const std::vector<uint8_t> &mask, int w, int h, bool wx, bool wy, int64_t weight_x, int64_t weight_y, int poison_byte = 0x7F) {
+	const size_t total = static_cast<size_t>(w) * static_cast<size_t>(h);
+	FeatureBuffers out(total);
+	if (total > 0) {
+		std::memset(out.sites.data(), poison_byte, total * sizeof(int32_t));
+		std::memset(out.offset_x.data(), poison_byte, total * sizeof(int32_t));
+		std::memset(out.offset_y.data(), poison_byte, total * sizeof(int32_t));
+		std::memset(out.distance_squared.data(), poison_byte, total * sizeof(int64_t));
+	}
 	transform_features(mask.data(), w, h, wx, wy, weight_x, weight_y, out.sites.data(), out.offset_x.data(), out.offset_y.data(), out.distance_squared.data());
 	return out;
 }
@@ -541,6 +549,58 @@ int main() {
 			check_features("1x8192 single-site antipode", single_strip, 1, MAX_AXIS, mode, 1, MAX_CURVATURE);
 			feature_cases += 2;
 			feature_pixels += 2 * MAX_AXIS;
+		}
+	}
+	// Poisoned uninitialized output buffers (0x7F7F7F7F and 0x55555555) on mixed empty/seeded row grids.
+	{
+		const std::vector<std::pair<std::pair<int, int>, std::vector<uint8_t>>> mixed_grids = {
+			// Row 0 empty, row 1 seeded, row 2 empty.
+			{ { 4, 3 }, { 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0 } },
+			// Alternating empty and seam-seeded rows.
+			{ { 6, 5 }, {
+				0, 0, 0, 0, 0, 0,
+				1, 0, 0, 0, 0, 0,
+				0, 0, 0, 0, 0, 0,
+				0, 0, 0, 0, 0, 1,
+				0, 0, 0, 0, 0, 0
+			} },
+			// First row seeded, remaining rows empty.
+			{ { 5, 4 }, {
+				0, 0, 1, 0, 0,
+				0, 0, 0, 0, 0,
+				0, 0, 0, 0, 0,
+				0, 0, 0, 0, 0
+			} },
+			// Leading rows empty, last row seeded.
+			{ { 5, 4 }, {
+				0, 0, 0, 0, 0,
+				0, 0, 0, 0, 0,
+				0, 0, 0, 0, 0,
+				0, 0, 1, 0, 0
+			} },
+			// Completely empty multi-row grid.
+			{ { 4, 3 }, std::vector<uint8_t>(12, 0) }
+		};
+		const int poisons[] = { 0x7F, 0x55 };
+		const int64_t poison_weights[][2] = { { 1, 1 }, { 3, 7 } };
+		for (const auto &grid : mixed_grids) {
+			const int gw = grid.first.first;
+			const int gh = grid.first.second;
+			for (int mode = 0; mode < 4; ++mode) {
+				const bool wx_flag = (mode & 1) != 0;
+				const bool wy_flag = (mode & 2) != 0;
+				for (const auto &pw : poison_weights) {
+					const FeatureBuffers expected = brute_features(grid.second, gw, gh, wx_flag, wy_flag, pw[0], pw[1]);
+					for (int pb : poisons) {
+						const FeatureBuffers got = run_features(grid.second, gw, gh, wx_flag, wy_flag, pw[0], pw[1], pb);
+						int bad_idx = -1;
+						require(validate_features(grid.second, gw, gh, wx_flag, wy_flag, pw[0], pw[1], got, expected, &bad_idx),
+								"poisoned mixed-empty-row feature transform", gw, gh, mode, bad_idx);
+						++feature_cases;
+						feature_pixels += gw * gh;
+					}
+				}
+			}
 		}
 	}
 	check_crossing(false);

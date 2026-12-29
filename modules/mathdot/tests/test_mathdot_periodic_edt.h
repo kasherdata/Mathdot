@@ -32,6 +32,7 @@
 #pragma once
 
 #include "../mathdot_media.h"
+#include "../mathdot_periodic_edt.h"
 #include "tests/test_macros.h"
 
 namespace TestMathdotPeriodicEDT {
@@ -315,6 +316,61 @@ TEST_CASE("[Mathdot][Texture][PeriodicEDT] Canonical Voronoi tie-breaking, antip
 	CHECK(MathdotTexture::nearest_site(seam_tie, 8, 1, false, false, 1000000001LL, 1).is_empty());
 	CHECK(MathdotTexture::nearest_site(seam_tie, 8, 1, false, false, 1, INT64_MAX).is_empty());
 	ERR_PRINT_ON;
+
+	// Poisoned uninitialized output buffers across mixed empty and seeded rows.
+	auto check_poisoned = [](const PackedByteArray &p_mask, int p_w, int p_h, int32_t p_poison32, int64_t p_poison64, int64_t p_wx, int64_t p_wy) {
+		const int total = p_w * p_h;
+		for (int mode = 0; mode < 4; ++mode) {
+			const bool wrap_x = (mode & 1) != 0;
+			const bool wrap_y = (mode & 2) != 0;
+			PackedInt32Array sites;
+			PackedInt32Array offset_x;
+			PackedInt32Array offset_y;
+			PackedInt64Array dist_sq;
+			REQUIRE(sites.resize(total) == OK);
+			REQUIRE(offset_x.resize(total) == OK);
+			REQUIRE(offset_y.resize(total) == OK);
+			REQUIRE(dist_sq.resize(total) == OK);
+			sites.fill(p_poison32);
+			offset_x.fill(p_poison32);
+			offset_y.fill(p_poison32);
+			dist_sq.fill(p_poison64);
+			MathdotPeriodicEDT::transform_features(p_mask.ptr(), p_w, p_h, wrap_x, wrap_y, p_wx, p_wy, sites.ptrw(), offset_x.ptrw(), offset_y.ptrw(), dist_sq.ptrw());
+			const FeatureOracle expected = feature_oracle(p_mask, p_w, p_h, wrap_x, wrap_y, p_wx, p_wy);
+			CHECK(sites == expected.sites);
+			CHECK(offset_x == expected.offset_x);
+			CHECK(offset_y == expected.offset_y);
+			CHECK(dist_sq == expected.distance_squared);
+		}
+	};
+	const int32_t poisons32[] = { int32_t(0x7F7F7F7F), int32_t(0x55555555) };
+	const int64_t poisons64[] = { int64_t(0x7F7F7F7F7F7F7F7FLL), int64_t(0x5555555555555555LL) };
+	// Row 0 empty, row 1 seeded, row 2 empty.
+	const PackedByteArray mixed_4x3{
+		0, 0, 0, 0,
+		0, 1, 0, 1,
+		0, 0, 0, 0
+	};
+	// Alternating empty and seam-seeded rows.
+	const PackedByteArray alternating_6x5{
+		0, 0, 0, 0, 0, 0,
+		1, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 0, 1,
+		0, 0, 0, 0, 0, 0
+	};
+	const PackedByteArray empty_4x3{
+		0, 0, 0, 0,
+		0, 0, 0, 0,
+		0, 0, 0, 0
+	};
+	for (int p = 0; p < 2; ++p) {
+		check_poisoned(mixed_4x3, 4, 3, poisons32[p], poisons64[p], 1, 1);
+		check_poisoned(mixed_4x3, 4, 3, poisons32[p], poisons64[p], 3, 7);
+		check_poisoned(alternating_6x5, 6, 5, poisons32[p], poisons64[p], 1, 1);
+		check_poisoned(alternating_6x5, 6, 5, poisons32[p], poisons64[p], 4, 9);
+		check_poisoned(empty_4x3, 4, 3, poisons32[p], poisons64[p], 2, 5);
+	}
 }
 
 } // namespace TestMathdotPeriodicEDT
