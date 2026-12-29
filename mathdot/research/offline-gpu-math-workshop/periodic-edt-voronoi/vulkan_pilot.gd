@@ -8,6 +8,8 @@ extends SceneTree
 
 const EMPTY: int = -1
 const NEG_INF64: int = -4611686018427387904
+const MAX_PIXELS: int = 4194304
+const VULKAN_1_1_MIN_MAX_SSBO_RANGE: int = 134217728
 
 var rd: RenderingDevice = null
 var owned_rids: Array[RID] = []
@@ -310,6 +312,19 @@ func run() -> void:
 		return
 
 	var cases: Array[Dictionary] = build_test_cases()
+	var max_periodic_stack_bytes: int = 3 * MAX_PIXELS * 8
+	var max_planar_stack_bytes: int = MAX_PIXELS * 8
+	var max_pass1_bytes: int = MAX_PIXELS * 8
+	var max_final_out_bytes: int = MAX_PIXELS * 16
+	if (
+		max_periodic_stack_bytes > VULKAN_1_1_MIN_MAX_SSBO_RANGE
+		or max_planar_stack_bytes > VULKAN_1_1_MIN_MAX_SSBO_RANGE
+		or max_pass1_bytes > VULKAN_1_1_MIN_MAX_SSBO_RANGE
+		or max_final_out_bytes > VULKAN_1_1_MIN_MAX_SSBO_RANGE
+	):
+		fail("SSBO budget exceeds Core Vulkan 1.1 128 MiB maxStorageBufferRange")
+		return
+
 	var seam_ref: PackedInt32Array = cpu_reference_features(
 		cases[1]["mask"], 8, 1, true, false, 1, 1
 	)
@@ -325,6 +340,11 @@ func run() -> void:
 			"display_server": display_name,
 			"rendering_driver": driver_name,
 			"cpu_self_check": "PASS",
+			"max_periodic_stack_bytes": max_periodic_stack_bytes,
+			"max_planar_stack_bytes": max_planar_stack_bytes,
+			"max_pass1_bytes": max_pass1_bytes,
+			"max_final_out_bytes": max_final_out_bytes,
+			"vulkan11_min_max_ssbo_bytes": VULKAN_1_1_MIN_MAX_SSBO_RANGE,
 			"physical_gpu_verified": false,
 			"gpu_timing_claimed": false
 		}))
@@ -390,12 +410,23 @@ func run() -> void:
 		])
 		var params_bytes: PackedByteArray = params_arr.to_byte_array()
 		var mask_bytes: PackedByteArray = mask.to_byte_array()
+		var max_copies: int = maxi(3 if wrap_x else 1, 3 if wrap_y else 1)
+		var scratch_bytes: int = max_copies * total * 8
+		var pass1_bytes: int = total * 8
+		var out_bytes: int = total * 16
+		if (
+			scratch_bytes > VULKAN_1_1_MIN_MAX_SSBO_RANGE
+			or pass1_bytes > VULKAN_1_1_MIN_MAX_SSBO_RANGE
+			or out_bytes > VULKAN_1_1_MIN_MAX_SSBO_RANGE
+		):
+			fail("case SSBO exceeds Core Vulkan 1.1 128 MiB limit: " + String(c["name"]))
+			return
 
 		var b_params: RID = rd.storage_buffer_create(params_bytes.size(), params_bytes)
 		var b_mask: RID = rd.storage_buffer_create(mask_bytes.size(), mask_bytes)
-		var b_scratch: RID = rd.storage_buffer_create(3 * total * 16)
-		var b_pass1: RID = rd.storage_buffer_create(total * 16)
-		var b_out: RID = rd.storage_buffer_create(total * 16)
+		var b_scratch: RID = rd.storage_buffer_create(scratch_bytes)
+		var b_pass1: RID = rd.storage_buffer_create(pass1_bytes)
+		var b_out: RID = rd.storage_buffer_create(out_bytes)
 		if not (b_params.is_valid() and b_mask.is_valid() and b_scratch.is_valid() and b_pass1.is_valid() and b_out.is_valid()):
 			fail("storage_buffer_create failed for case " + String(c["name"]))
 			return

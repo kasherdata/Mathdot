@@ -8,7 +8,7 @@ This folder implements the Lane-1 (*Material and texture bakery*) exact periodic
 - `offset_x`, `offset_y`: shortest signed pixel offsets $(\delta_x, \delta_y)$ from the winning periodic site copy to $(x, y)$ (`0, 0` if empty),
 - `distance_squared`: exact integer weighted squared distance $w_x \delta_x^2 + w_y \delta_y^2$ (`-1` if empty).
 
-Both compute shaders ([`edt_pass1_32bit.comp`](edt_pass1_32bit.comp) and [`edt_pass2_32bit.comp`](edt_pass2_32bit.comp)) use **pure Core Vulkan 1.1 / GLSL 450 32-bit signed `int` arithmetic** with **zero `GL_ARB_gpu_shader_int64` dependency**.
+Both compute shaders ([`edt_pass1_32bit.comp`](edt_pass1_32bit.comp) and [`edt_pass2_32bit.comp`](edt_pass2_32bit.comp)) use **pure Core Vulkan 1.1 / GLSL 450 32-bit signed `int` arithmetic** with **zero `GL_ARB_gpu_shader_int64` dependency**, and compact **8-byte `ivec2` envelope stacks** (`96 MiB` maximum periodic, `32 MiB` maximum planar at $4{,}194{,}304$ pixels) strictly within Core Vulkan 1.1's `128 MiB` minimum guaranteed `maxStorageBufferRange`.
 
 ---
 
@@ -36,7 +36,9 @@ $$\mathcal{D} = \bigl\{(W, H) \in \mathbb{Z}^2 : 1 \le W \le 8192,\; 1 \le H \le
 
 and integer step weights $w_x, w_y \in \{1, 2, 3\}$:
 
-1. **Pass 1 (horizontal rows):** Base costs are zero and $0 \le p < q \le 3W - 1 \le 24{,}575$, so $(q - p)(q + p) \le 24{,}575^2 = 603{,}930{,}625$ and $|N_1| \le 3 \times 603{,}930{,}625 = 1{,}811{,}791{,}875 < \mathrm{INT32\_MAX}$.
+1. **Pass 1 (horizontal rows, division-free):** Base costs are zero and $w_x \ge 1$ cancels identically in
+   $$\frac{w_x (q^2 - p^2)}{2 w_x (q - p)} = \frac{q + p}{2}, \qquad 0 \le p < q \le 3W - 1 \le 24{,}575,$$
+   so `edt_pass1_32bit.comp` evaluates `sum_qp = q + prev_p <= 49,149` and `ceil_q = (sum_qp + 1) >> 1` with **zero integer divisions** (`0` `OpSDiv` in `spirv-dis`).
 2. **Pass 2 (vertical columns):** Horizontal output cost satisfies $0 \le c_y \le w_x (W - 1)^2$, and $0 \le p < q \le 3H - 1$, giving
    $$|N_2| \le w_x (W - 1)^2 + w_y (3H - 1)^2 \le w \cdot \Bigl((W - 1)^2 + (3H - 1)^2\Bigr), \qquad w = \max(w_x, w_y).$$
    For $1 \le H \le 512$, $W_{\max}(H) = 8192$ is constant and $(8192 - 1)^2 + (3H - 1)^2$ peaks at $(8192, 512)$ with value $69{,}448{,}706$. For $512 \le H \le 8192$ ($K = 2^{22}$), the upper envelope $\Phi(h) = (K/h - 1)^2 + (3h - 1)^2$ has strictly positive second derivative
@@ -51,11 +53,28 @@ and integer step weights $w_x, w_y \in \{1, 2, 3\}$:
 
 ---
 
-## 2. GLSL 4.50 negative-modulo hazard
+## 2. Compact 8-byte `ivec2` stack (`<= 96 MiB < 128 MiB`) and GLSL 4.50 negative-modulo safety
+
+### 2.1 Core Vulkan 1.1 `maxStorageBufferRange` (`128 MiB`) compliance
+
+Vulkan 1.1 guarantees a minimum `maxStorageBufferRange` of $2^{27} = 134{,}217{,}728\text{ bytes}$ (`128 MiB`). An uncompacted `ivec4` (`16`-byte) envelope stack across $3 \times 4{,}194{,}304$ unrolled periodic slots would require `192 MiB`. Packing both pass stacks and the intermediate Pass-1 buffer to **8-byte `ivec2`** entries keeps every storage buffer strictly under `128 MiB` across all `15,815,762` valid shapes:
+
+| Storage buffer | Element type (stride) | Max planar size ($4{,}194{,}304$ px) | Max periodic size ($4{,}194{,}304$ px) | Vulkan 1.1 `128 MiB` limit |
+| --- | --- | ---: | ---: | ---: |
+| `ParamsBuf` | `8 x int` (`32 B`) | `32 B` | `32 B` | Pass |
+| `MaskBuf` | `int` (`4 B`) | `16 MiB` | `16 MiB` | Pass |
+| `Stack1Buf` / `Stack2Buf` (shared `b_scratch`) | `ivec2` (`8 B`) | **`32 MiB`** (`33,554,432 B`) | **`96 MiB`** (`100,663,296 B`) | **Pass (`<= 96 MiB < 128 MiB`)** |
+| `Pass1OutBuf` / `Pass1InBuf` (`b_pass1`) | `ivec2(site_id, dx)` (`8 B`) | **`32 MiB`** (`33,554,432 B`) | **`32 MiB`** (`33,554,432 B`) | **Pass (`32 MiB < 128 MiB`)** |
+| `FinalOutBuf` (`b_out`) | `ivec4` (`16 B`) | **`64 MiB`** (`67,108,864 B`) | **`64 MiB`** (`67,108,864 B`) | **Pass (`64 MiB < 128 MiB`)** |
+
+- **Pass 1 (`edt_pass1_32bit.comp`):** Packs `(q << 14) | sx` into `entry.x` ($q \in [0, 24{,}575]$ in bits `14..28`, $s_x \in [0, 8191]$ in bits `0..12`, positive sign bit `0`) and `start` into `entry.y`, and writes `ivec2(site_id, dx)` (or `ivec2(-1, 0)` on empty rows) to `pass1_out`.
+- **Pass 2 (`edt_pass2_32bit.comp`):** Since $\delta_x \in [-8191, +8191]$, $\delta_x + 8192 \in [1, 16{,}383]$ fits in 14 unsigned bits (`0..13`), while $q \in [0, 24{,}575]$ fits in bits `15..29` of `entry.x = (q << 15) | (dx + 8192)` (`1 <= entry.x <= 805,289,983 < INT32_MAX`), with `entry.y = start`. On column $x$, unpacking `prev_p = entry.x >> 15` and `prev_dx = (entry.x & 32767) - 8192` directly recovers `prev_cost = wx * prev_dx * prev_dx`, `prev_sy` (by comparing `prev_p` against `h` and `2 * h`), and `prev_sx = x - prev_dx` wrapped once into $[0, W - 1]$ (since $x - \delta_x = (c - 1)W + s_x \in [-W, 2W - 1]$ for $c \in \{0, 1, 2\}$), **eliminating both the `192 MiB` stack and the final `pass1_in` SSBO reread** during Pass-2 output emission.
+
+### 2.2 GLSL 4.50 negative-modulo hazard
 
 In Pass 2, `entry_cost - prev_cost` is frequently negative (whenever a row has a site near column `x` and an earlier row had its nearest site far from column `x`), making $N_2 < 0$. Under the **GLSL 4.50 Specification (Section 5.9, Expressions)**, integer division `/` truncates toward zero (SPIR-V `OpSDiv`), whereas signed modulus `%` is explicitly **undefined if one or both operands are negative**.
 
-Both shaders therefore avoid `%` completely (`spirv-dis` confirms zero `OpSRem` and zero `OpSMod` instructions in the compiled SPIR-V bytecode) and recover the exact truncating remainder from `/`, `*`, and `-`:
+Both shaders therefore avoid `%` completely (`spirv-dis` confirms zero `OpSRem` and zero `OpSMod` instructions in both shaders, and zero `OpSDiv` in Pass 1) and Pass 2 recovers the exact truncating remainder from `/`, `*`, and `-`:
 
 ```glsl
 int q_div = num / denom;
@@ -64,7 +83,7 @@ int ceil_q = q_div + (rem > 0 ? 1 : 0);
 start = ceil_q + ((rem == 0 && site_id > prev_id) ? 1 : 0);
 ```
 
-Because `q_div` truncates toward zero and `denom > 0`, `|q_div * denom| <= |num| <= 1,812,575,238 < INT32_MAX`, `rem` lies strictly in `(-denom, +denom)`, and a live negative-control mutation in `oracle_and_jfa_bench.cpp` verifies that flipping the sign of negative `rem` immediately corrupts Voronoi cell boundaries.
+Because `q_div` truncates toward zero and `denom > 0`, `|q_div * denom| <= |num| <= 1,812,575,238 < INT32_MAX`, `rem` lies strictly in `(-denom, +denom)`, and live negative-control mutations in `oracle_and_jfa_bench.cpp` verify that either flipping the sign of negative `rem` or omitting the `prev_sx` seam wrap adjustment immediately corrupts Voronoi cell ownership.
 
 ---
 
@@ -94,19 +113,19 @@ Even `1+JFA` leaves orphaned Voronoi lobes when a seed's true Voronoi region thr
 
 ## 4. Multithreaded C++17 CPU baseline and verification summary
 
-Verified on Linux x86_64 (`g++ -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Werror -pthread`, 4 CPU worker threads, `12,996` parity cases / `81,861,504` pixels / `327,446,016` integer fields compared with `0` mismatches, `0` `int32_t` overflow events, and `9` live `-DNDEBUG` negative mutations caught; full record in [`results.json`](results.json)):
+Verified on Linux x86_64 (`g++ 14.2.0` across `-std=c++17 -O2`, `-std=c++17 -O2 -DNDEBUG`, and `-std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer` with `-Wall -Wextra -Werror -pthread`, 4 CPU worker threads, `12,996` parity cases / `81,861,504` pixels / `327,446,016` integer fields compared with `0` mismatches, `0` `int32_t` overflow/bitpack-range events, `0` ASan/UBSan diagnostics, and `10` live `-DNDEBUG` negative mutations caught; full record in [`results.json`](results.json)):
 
-| Torus size | Pixels | 64-bit CPU (1 thread) | 64-bit CPU (4 threads) | 4T speedup | 32-bit ALU emulator (1 thread) | 32-bit ALU emulator (4 threads) | Output FNV-1a64 checksum |
+| Torus size | Pixels | 64-bit CPU (1 thread) | 64-bit CPU (4 threads) | 4T speedup | 32-bit 8B-stack ALU emulator (1 thread) | 32-bit 8B-stack ALU emulator (4 threads) | Output FNV-1a64 checksum |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `128 x 128` | 16,384 | 0.982 ms | 0.477 ms | 2.06x | 1.183 ms | 0.523 ms | `0xd1eb2d479bad4d42` |
-| `512 x 512` | 262,144 | 16.026 ms | 4.546 ms | 3.52x | 19.638 ms | 5.661 ms | `0x911803acb725c31f` |
-| `1024 x 1024` | 1,048,576 | 75.018 ms | 21.679 ms | 3.46x | 86.637 ms | 23.989 ms | `0x2b3318dd88e13fb1` |
-| `2048 x 2048` | 4,194,304 | 352.095 ms | 100.603 ms | 3.50x | 382.869 ms | 111.058 ms | `0x18b13c2bd11eb920` |
+| `128 x 128` | 16,384 | 1.077 ms | 0.484 ms | 2.23x | 1.624 ms | 0.590 ms | `0xd1eb2d479bad4d42` |
+| `512 x 512` | 262,144 | 17.062 ms | 5.415 ms | 3.15x | 24.310 ms | 7.061 ms | `0x911803acb725c31f` |
+| `1024 x 1024` | 1,048,576 | 103.003 ms | 24.516 ms | 4.20x | 104.105 ms | 31.528 ms | `0x2b3318dd88e13fb1` |
+| `2048 x 2048` | 4,194,304 | 338.310 ms | 94.492 ms | 3.58x | 401.827 ms | 107.700 ms | `0x18b13c2bd11eb920` |
 
 ### Hardware status and reproduction
 
-- **SPIR-V shader validation:** `glslangValidator -V --target-env vulkan1.1` (Glslang `15.1.0`) and `spirv-val --target-env vulkan1.1` (SPIRV-Tools `v2025.1`) pass with zero warnings/errors (`8,404` bytes for `edt_pass1_32bit.spv`, `9,332` bytes for `edt_pass2_32bit.spv`; `spirv-dis` confirms zero `Int64` capability and zero `OpSRem` / `OpSMod`).
-- **Godot 4.8 offline probe ([`vulkan_pilot.gd`](vulkan_pilot.gd)):** Verified under headless Godot `4.8.stable` (`--headless --path . --script res://vulkan_pilot.gd`), passing its 64-bit CPU reference self-check and cleanly reporting `SKIPPED_NO_VULKAN_DEVICE` with `"physical_gpu_verified": false` and `"gpu_timing_claimed": false`.
+- **SPIR-V shader validation:** `glslangValidator -V --target-env vulkan1.1` (Glslang `15.2.0`) and `spirv-val --target-env vulkan1.1` (SPIRV-Tools `v2025.1`) pass with zero warnings/errors (`8,120` bytes for `edt_pass1_32bit.spv`, `11,736` bytes for `edt_pass2_32bit.spv`; `spirv-dis` confirms `0` `Int64` capability, `0` `OpSRem` / `OpSMod` in both shaders, `0` `OpSDiv` in Pass 1, and `1` `OpSDiv` in Pass 2 with `0` final `pass1_in` rereads).
+- **Godot 4.8 offline probe ([`vulkan_pilot.gd`](vulkan_pilot.gd)):** Verified under headless Godot `4.8.stable` (`--headless --path . --script res://vulkan_pilot.gd`), passing its 64-bit CPU reference and `128 MiB` Vulkan 1.1 SSBO budget self-checks (`96 MiB` max periodic stack, `32 MiB` max planar stack, `32 MiB` max Pass-1 buffer, `64 MiB` max final output buffer) and cleanly reporting `SKIPPED_NO_VULKAN_DEVICE` with `"physical_gpu_verified": false` and `"gpu_timing_claimed": false`.
 - **Physical GPU status:** CPU & shader-compile verified; physical AMD/NVIDIA GPU timing pending `GPU-VALIDATE` window. When a physical Vulkan hardware window is open, run without `--headless`:
 
 ```sh
@@ -115,6 +134,9 @@ g++ -std=c++17 -O2 -Wall -Wextra -Werror -pthread oracle_and_jfa_bench.cpp -o or
 
 g++ -std=c++17 -O2 -DNDEBUG -Wall -Wextra -Werror -pthread oracle_and_jfa_bench.cpp -o oracle_and_jfa_bench_ndebug
 ./oracle_and_jfa_bench_ndebug --json-out results.json
+
+g++ -std=c++17 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Werror -pthread oracle_and_jfa_bench.cpp -o oracle_and_jfa_bench_san
+./oracle_and_jfa_bench_san --json-out /tmp/results_san.json
 
 glslangValidator -V --target-env vulkan1.1 edt_pass1_32bit.comp -o /tmp/edt_pass1_32bit.spv
 glslangValidator -V --target-env vulkan1.1 edt_pass2_32bit.comp -o /tmp/edt_pass2_32bit.spv

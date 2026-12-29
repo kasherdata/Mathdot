@@ -84,7 +84,8 @@ inline int32_t alu_div32(int32_t num, int32_t denom) {
 }
 
 struct AluAudit32 {
-	int64_t max_pass1_num = 0;
+	int64_t max_pass1_sum_qp = 0;
+	int64_t max_pass1_horiz_cost = 0;
 	int64_t max_pass2_num = 0;
 	int64_t min_pass2_num = 0;
 	int64_t max_abs_pass2_num = 0;
@@ -463,25 +464,42 @@ void feature_transform_64bit(const uint8_t *mask, int w, int h,
 // 3. Exact 32-Bit GLSL 450 Shader-ALU Emulator (edt_pass1_32bit & edt_pass2_32bit)
 // ---------------------------------------------------------------------------
 
-struct StackNode32 {
-	int32_t pos;
-	int32_t cost;
-	int32_t start;
-	int32_t site_id;
+// 8-byte ivec2 envelope stack entry matching Stack1Buf / Stack2Buf:
+//   - Pass 1: x = (q << 14) | sx, y = start
+//   - Pass 2: x = (q << 15) | (dx + 8192), y = start
+struct StackEntry32 {
+	int32_t x;
+	int32_t y;
 };
+static_assert(sizeof(StackEntry32) == 8, "StackEntry32 must be 8 bytes (ivec2)");
 
+// 8-byte ivec2 Pass-1 output cell matching Pass1OutBuf / Pass1InBuf:
+//   - site_id (-1 if empty row), dx (0 if empty row)
 struct Pass1Cell32 {
-	int32_t cost;
 	int32_t site_id;
 	int32_t dx;
-	int32_t pad;
 };
+static_assert(sizeof(Pass1Cell32) == 8, "Pass1Cell32 must be 8 bytes (ivec2)");
+
+inline int32_t alu_shr_nonneg32(int32_t v, uint32_t shift) {
+	require_live(v >= 0 && shift < 31u, "non-negative logical/arithmetic shift", v, static_cast<int>(shift));
+	return u32_to_i32(static_cast<uint32_t>(v) >> shift);
+}
+
+inline int32_t alu_pack_p1(int32_t q, int32_t sx) {
+	return u32_to_i32((static_cast<uint32_t>(q) << 14u) | static_cast<uint32_t>(sx));
+}
+
+inline int32_t alu_pack_p2(int32_t q, int32_t biased_dx) {
+	return u32_to_i32((static_cast<uint32_t>(q) << 15u) | static_cast<uint32_t>(biased_dx));
+}
 
 void feature_transform_32bit_alu(const uint8_t *mask, int32_t w, int32_t h,
 		bool wrap_x, bool wrap_y, int32_t wx, int32_t wy,
 		FeatureOutput &out, AluAudit32 *audit = nullptr,
 		BarrierThreadPool *pool = nullptr,
-		bool bug_mutation_negative_mod = false) {
+		bool bug_mutation_negative_mod = false,
+		bool bug_mutation_no_seam_wrap_sx = false) {
 	const size_t total = static_cast<size_t>(w) * static_cast<size_t>(h);
 	out.sites.resize(total);
 	out.offset_x.resize(total);
@@ -492,18 +510,19 @@ void feature_transform_32bit_alu(const uint8_t *mask, int32_t w, int32_t h,
 	const int32_t copies_y = wrap_y ? 3 : 1;
 	const int32_t qbase_x = wrap_x ? w : 0;
 	const int32_t qbase_y = wrap_y ? h : 0;
+	const int32_t two_h = alu_add32(h, h);
 	const int nthreads = (pool != nullptr && audit == nullptr) ? pool->thread_count() : 1;
 
 	std::vector<Pass1Cell32> pass1(total);
-	std::vector<std::vector<StackNode32>> stacks(static_cast<size_t>(nthreads));
+	std::vector<std::vector<StackEntry32>> stacks(static_cast<size_t>(nthreads));
 	const size_t max_line_stack = static_cast<size_t>(std::max(copies_x * w, copies_y * h));
 	for (int t = 0; t < nthreads; ++t) {
 		stacks[static_cast<size_t>(t)].resize(max_line_stack);
 	}
 
-	// Pass 1: exact instruction mirror of edt_pass1_32bit.comp.
+	// Pass 1: exact instruction mirror of edt_pass1_32bit.comp (8-byte ivec2 stack, zero divisions).
 	auto pass1_fn = [&](int tid, int y_begin, int y_end) {
-		StackNode32 *st = stacks[static_cast<size_t>(tid)].data();
+		StackEntry32 *st = stacks[static_cast<size_t>(tid)].data();
 		for (int32_t y = y_begin; y < y_end; ++y) {
 			const int32_t row_off = alu_mul32(y, w);
 			int32_t count = 0;
@@ -517,33 +536,27 @@ void feature_transform_32bit_alu(const uint8_t *mask, int32_t w, int32_t h,
 					const int32_t site_id = alu_add32(row_off, sx);
 					int32_t start = NEG_INF32;
 
-					while (count > 0) {
-						const StackNode32 &prev = st[count - 1];
-						const int32_t prev_p = prev.pos;
-						const int32_t prev_start = prev.start;
-						const int32_t prev_id = prev.site_id;
-
-						const int32_t dm = alu_sub32(q, prev_p);
-						const int32_t dp = alu_add32(q, prev_p);
-						const int32_t diff_sq = alu_mul32(dm, dp);
-						const int32_t num = alu_mul32(wx, diff_sq);
-						const int32_t denom = alu_mul32(alu_mul32(2, wx), dm);
-
-						if (audit != nullptr) {
-							const int64_t diff_sq64 = int64_t(q - prev_p) * int64_t(q + prev_p);
-							const int64_t num64 = int64_t(wx) * diff_sq64;
-							const int64_t den64 = 2LL * int64_t(wx) * int64_t(q - prev_p);
-							audit->check_i64(diff_sq64);
-							audit->check_i64(num64);
-							audit->check_i64(den64);
-							audit->max_pass1_num = std::max(audit->max_pass1_num, num64);
+					if (audit != nullptr) {
+						if (q < 0 || q >= 32768 || sx < 0 || sx >= 8192) {
+							++audit->overflow_events;
 						}
+					}
 
-						const int32_t q_div = alu_div32(num, denom);
-						const int32_t qd_prod = alu_mul32(q_div, denom);
-						const int32_t rem = alu_sub32(num, qd_prod);
-						const int32_t ceil_q = alu_add32(q_div, (rem > 0) ? 1 : 0);
-						start = alu_add32(ceil_q, ((rem == 0 && site_id > prev_id) ? 1 : 0));
+					while (count > 0) {
+						const StackEntry32 &prev = st[count - 1];
+						const int32_t prev_p = alu_shr_nonneg32(prev.x, 14u);
+						const int32_t prev_sx = prev.x & 16383;
+						const int32_t prev_start = prev.y;
+						const int32_t prev_id = alu_add32(row_off, prev_sx);
+
+						const int32_t sum_qp = alu_add32(q, prev_p);
+						if (audit != nullptr) {
+							const int64_t sum64 = int64_t(q) + int64_t(prev_p);
+							audit->check_i64(sum64 + 1);
+							audit->max_pass1_sum_qp = std::max(audit->max_pass1_sum_qp, sum64);
+						}
+						const int32_t ceil_q = alu_shr_nonneg32(alu_add32(sum_qp, 1), 1u);
+						start = alu_add32(ceil_q, (((sum_qp & 1) == 0 && site_id > prev_id) ? 1 : 0));
 
 						if (start > prev_start) {
 							break;
@@ -554,13 +567,13 @@ void feature_transform_32bit_alu(const uint8_t *mask, int32_t w, int32_t h,
 					if (count == 0) {
 						start = NEG_INF32;
 					}
-					st[count++] = { q, 0, start, site_id };
+					st[count++] = { alu_pack_p1(q, sx), start };
 				}
 			}
 
 			if (count == 0) {
 				for (int32_t x = 0; x < w; ++x) {
-					pass1[static_cast<size_t>(row_off + x)] = { EMPTY32, EMPTY32, 0, 0 };
+					pass1[static_cast<size_t>(row_off + x)] = { EMPTY32, 0 };
 				}
 				continue;
 			}
@@ -568,16 +581,19 @@ void feature_transform_32bit_alu(const uint8_t *mask, int32_t w, int32_t h,
 			int32_t active = 0;
 			for (int32_t x = 0; x < w; ++x) {
 				const int32_t qx = alu_add32(qbase_x, x);
-				while ((active + 1) < count && st[active + 1].start <= qx) {
+				while ((active + 1) < count && st[active + 1].y <= qx) {
 					++active;
 				}
-				const StackNode32 &win = st[active];
-				const int32_t dx = alu_sub32(qx, win.pos);
-				const int32_t cost = alu_mul32(wx, alu_mul32(dx, dx));
+				const StackEntry32 &win = st[active];
+				const int32_t win_pos = alu_shr_nonneg32(win.x, 14u);
+				const int32_t win_sx = win.x & 16383;
+				const int32_t dx = alu_sub32(qx, win_pos);
 				if (audit != nullptr) {
-					audit->check_i64(int64_t(wx) * int64_t(dx) * int64_t(dx));
+					const int64_t hcost64 = int64_t(wx) * int64_t(dx) * int64_t(dx);
+					audit->check_i64(hcost64);
+					audit->max_pass1_horiz_cost = std::max(audit->max_pass1_horiz_cost, hcost64);
 				}
-				pass1[static_cast<size_t>(row_off + x)] = { cost, win.site_id, dx, 0 };
+				pass1[static_cast<size_t>(row_off + x)] = { alu_add32(row_off, win_sx), dx };
 			}
 		}
 	};
@@ -588,29 +604,47 @@ void feature_transform_32bit_alu(const uint8_t *mask, int32_t w, int32_t h,
 		pass1_fn(0, 0, h);
 	}
 
-	// Pass 2: exact instruction mirror of edt_pass2_32bit.comp.
+	// Pass 2: exact instruction mirror of edt_pass2_32bit.comp (8-byte ivec2 stack, zero final pass1_in reread).
 	auto pass2_fn = [&](int tid, int x_begin, int x_end) {
-		StackNode32 *st = stacks[static_cast<size_t>(tid)].data();
+		StackEntry32 *st = stacks[static_cast<size_t>(tid)].data();
 		for (int32_t x = x_begin; x < x_end; ++x) {
 			int32_t count = 0;
 			for (int32_t copy = 0; copy < copies_y; ++copy) {
 				const int32_t copy_off = alu_mul32(copy, h);
 				for (int32_t sy = 0; sy < h; ++sy) {
 					const Pass1Cell32 &cell = pass1[static_cast<size_t>(sy * w + x)];
-					const int32_t entry_cost = cell.cost;
-					if (entry_cost == EMPTY32) {
+					const int32_t site_id = cell.site_id;
+					if (site_id == EMPTY32) {
 						continue;
 					}
-					const int32_t site_id = cell.site_id;
+					const int32_t dx = cell.dx;
+					const int32_t entry_cost = alu_mul32(wx, alu_mul32(dx, dx));
 					const int32_t q = alu_add32(copy_off, sy);
+					const int32_t biased_dx = alu_add32(dx, 8192);
 					int32_t start = NEG_INF32;
 
+					if (audit != nullptr) {
+						if (q < 0 || q >= 32768 || biased_dx < 1 || biased_dx > 16383) {
+							++audit->overflow_events;
+						}
+					}
+
 					while (count > 0) {
-						const StackNode32 &prev = st[count - 1];
-						const int32_t prev_p = prev.pos;
-						const int32_t prev_cost = prev.cost;
-						const int32_t prev_start = prev.start;
-						const int32_t prev_id = prev.site_id;
+						const StackEntry32 &prev = st[count - 1];
+						const int32_t prev_p = alu_shr_nonneg32(prev.x, 15u);
+						const int32_t prev_dx = alu_sub32(prev.x & 32767, 8192);
+						const int32_t prev_start = prev.y;
+						const int32_t prev_cost = alu_mul32(wx, alu_mul32(prev_dx, prev_dx));
+						const int32_t prev_sy = (prev_p >= two_h) ? alu_sub32(prev_p, two_h) : ((prev_p >= h) ? alu_sub32(prev_p, h) : prev_p);
+						int32_t prev_sx = alu_sub32(x, prev_dx);
+						if (!bug_mutation_no_seam_wrap_sx) {
+							if (prev_sx < 0) {
+								prev_sx = alu_add32(prev_sx, w);
+							} else if (prev_sx >= w) {
+								prev_sx = alu_sub32(prev_sx, w);
+							}
+						}
+						const int32_t prev_id = alu_add32(alu_mul32(prev_sy, w), prev_sx);
 
 						const int32_t dm = alu_sub32(q, prev_p);
 						const int32_t dp = alu_add32(q, prev_p);
@@ -656,7 +690,7 @@ void feature_transform_32bit_alu(const uint8_t *mask, int32_t w, int32_t h,
 					if (count == 0) {
 						start = NEG_INF32;
 					}
-					st[count++] = { q, entry_cost, start, site_id };
+					st[count++] = { alu_pack_p2(q, biased_dx), start };
 				}
 			}
 
@@ -674,21 +708,32 @@ void feature_transform_32bit_alu(const uint8_t *mask, int32_t w, int32_t h,
 			int32_t active = 0;
 			for (int32_t y = 0; y < h; ++y) {
 				const int32_t qy = alu_add32(qbase_y, y);
-				while ((active + 1) < count && st[active + 1].start <= qy) {
+				while ((active + 1) < count && st[active + 1].y <= qy) {
 					++active;
 				}
-				const StackNode32 &win = st[active];
-				const int32_t win_sy = alu_div32(win.site_id, w);
-				const int32_t win_dx = pass1[static_cast<size_t>(win_sy * w + x)].dx;
-				const int32_t dy = alu_sub32(qy, win.pos);
-				const int32_t d2 = alu_add32(win.cost, alu_mul32(wy, alu_mul32(dy, dy)));
+				const StackEntry32 &win = st[active];
+				const int32_t win_pos = alu_shr_nonneg32(win.x, 15u);
+				const int32_t win_dx = alu_sub32(win.x & 32767, 8192);
+				const int32_t win_sy = (win_pos >= two_h) ? alu_sub32(win_pos, two_h) : ((win_pos >= h) ? alu_sub32(win_pos, h) : win_pos);
+				int32_t win_sx = alu_sub32(x, win_dx);
+				if (!bug_mutation_no_seam_wrap_sx) {
+					if (win_sx < 0) {
+						win_sx = alu_add32(win_sx, w);
+					} else if (win_sx >= w) {
+						win_sx = alu_sub32(win_sx, w);
+					}
+				}
+				const int32_t win_site = alu_add32(alu_mul32(win_sy, w), win_sx);
+				const int32_t win_cost = alu_mul32(wx, alu_mul32(win_dx, win_dx));
+				const int32_t dy = alu_sub32(qy, win_pos);
+				const int32_t d2 = alu_add32(win_cost, alu_mul32(wy, alu_mul32(dy, dy)));
 				if (audit != nullptr) {
-					const int64_t d2_64 = int64_t(win.cost) + int64_t(wy) * int64_t(dy) * int64_t(dy);
+					const int64_t d2_64 = int64_t(win_cost) + int64_t(wy) * int64_t(dy) * int64_t(dy);
 					audit->check_i64(d2_64);
 					audit->max_dist_sq = std::max(audit->max_dist_sq, d2_64);
 				}
 				const size_t idx = static_cast<size_t>(y * w + x);
-				out.sites[idx] = win.site_id;
+				out.sites[idx] = win_site;
 				out.offset_x[idx] = win_dx;
 				out.offset_y[idx] = dy;
 				out.distance_squared[idx] = static_cast<int64_t>(d2);
@@ -1221,9 +1266,28 @@ int64_t run_mutation_negative_controls() {
 				"negative remainder portable baseline");
 
 		FeatureOutput buggy_mod;
-		feature_transform_32bit_alu(hazard_mask.data(), 16, 8, false, false, 1, 1, buggy_mod, nullptr, nullptr, true);
+		feature_transform_32bit_alu(hazard_mask.data(), 16, 8, false, false, 1, 1, buggy_mod, nullptr, nullptr, true, false);
 		require_live(!validate_feature_buffers(hazard_mask, 16, 8, false, false, 1, 1, buggy_mod, ref),
 				"mut GLSL negative modulo sign-flip bug caught at y=0");
+		++mutations_caught;
+	}
+
+	// (10) 8-byte Pass-2 stack decode seam-wrap mutation:
+	// When wrap_x = true and a site wraps across x = 0 / (w - 1), x - dx lies in
+	// [-w, -1] or [w, 2*w - 1]; omitting the [0, w - 1] wrap recovery corrupts site_id.
+	{
+		std::vector<uint8_t> wrap_sx_mask(8 * 4, 0);
+		wrap_sx_mask[1 * 8 + 7] = 1; // At x = 0, wrapped dx = +1 -> x - dx = -1 -> must wrap to sx = 7.
+		const FeatureOutput ref = brute_force_features_64(wrap_sx_mask, 8, 4, true, true, 1, 1);
+		FeatureOutput ok;
+		feature_transform_32bit_alu(wrap_sx_mask.data(), 8, 4, true, true, 1, 1, ok, nullptr, nullptr, false, false);
+		require_live(validate_feature_buffers(wrap_sx_mask, 8, 4, true, true, 1, 1, ok, ref),
+				"8-byte bitpack seam-wrap sx baseline");
+
+		FeatureOutput buggy_sx;
+		feature_transform_32bit_alu(wrap_sx_mask.data(), 8, 4, true, true, 1, 1, buggy_sx, nullptr, nullptr, false, true);
+		require_live(!validate_feature_buffers(wrap_sx_mask, 8, 4, true, true, 1, 1, buggy_sx, ref),
+				"mut 8-byte bitpack missing seam-wrap sx caught");
 		++mutations_caught;
 	}
 
@@ -1309,10 +1373,24 @@ int main(int argc, char **argv) {
 	const auto wall_start = std::chrono::steady_clock::now();
 
 	// -----------------------------------------------------------------------
-	// Phase 0: Live -DNDEBUG Mutation Negative Controls
+	// Phase 0: Live -DNDEBUG Mutation Negative Controls & Vulkan 1.1 SSBO Budget
 	// -----------------------------------------------------------------------
 	const int64_t mutations_caught = run_mutation_negative_controls();
-	require_live(mutations_caught == 9, "all 9 negative mutations caught", static_cast<int>(mutations_caught));
+	require_live(mutations_caught == 10, "all 10 negative mutations caught", static_cast<int>(mutations_caught));
+
+	constexpr int64_t VULKAN_1_1_MIN_MAX_SSBO_BYTES = 134217728LL; // 128 MiB
+	const int64_t max_periodic_stack_bytes = 3LL * MAX_PIXELS * static_cast<int64_t>(sizeof(StackEntry32));
+	const int64_t max_planar_stack_bytes = 1LL * MAX_PIXELS * static_cast<int64_t>(sizeof(StackEntry32));
+	const int64_t max_pass1_bytes = MAX_PIXELS * static_cast<int64_t>(sizeof(Pass1Cell32));
+	const int64_t max_final_out_bytes = MAX_PIXELS * 16LL;
+	require_live(max_periodic_stack_bytes == 100663296LL && max_periodic_stack_bytes <= VULKAN_1_1_MIN_MAX_SSBO_BYTES,
+			"96 MiB periodic stack <= 128 MiB Vulkan 1.1 maxStorageBufferRange", 0, 0, max_periodic_stack_bytes);
+	require_live(max_planar_stack_bytes == 33554432LL && max_planar_stack_bytes <= VULKAN_1_1_MIN_MAX_SSBO_BYTES,
+			"32 MiB planar stack <= 128 MiB Vulkan 1.1 maxStorageBufferRange", 0, 0, max_planar_stack_bytes);
+	require_live(max_pass1_bytes == 33554432LL && max_pass1_bytes <= VULKAN_1_1_MIN_MAX_SSBO_BYTES,
+			"32 MiB Pass-1 buffer <= 128 MiB Vulkan 1.1 maxStorageBufferRange", 0, 0, max_pass1_bytes);
+	require_live(max_final_out_bytes == 67108864LL && max_final_out_bytes <= VULKAN_1_1_MIN_MAX_SSBO_BYTES,
+			"64 MiB final output buffer <= 128 MiB Vulkan 1.1 maxStorageBufferRange", 0, 0, max_final_out_bytes);
 
 	// -----------------------------------------------------------------------
 	// Phase 1 (b): Exhaustive 15,815,762-Shape Scan & Constructive Overflow Witness
@@ -1702,13 +1780,25 @@ int main(int argc, char **argv) {
 #endif
 	   << ",\n";
 	jf << "  \"mutation_negative_controls_caught\": " << mutations_caught << ",\n";
+	jf << "  \"vulkan11_ssbo_budget\": {\n";
+	jf << "    \"stack_entry_stride_bytes\": " << sizeof(StackEntry32) << ",\n";
+	jf << "    \"pass1_cell_stride_bytes\": " << sizeof(Pass1Cell32) << ",\n";
+	jf << "    \"max_periodic_stack_bytes\": " << max_periodic_stack_bytes << ",\n";
+	jf << "    \"max_planar_stack_bytes\": " << max_planar_stack_bytes << ",\n";
+	jf << "    \"max_pass1_bytes\": " << max_pass1_bytes << ",\n";
+	jf << "    \"max_final_out_bytes\": " << max_final_out_bytes << ",\n";
+	jf << "    \"vulkan11_min_max_storage_buffer_range_bytes\": " << VULKAN_1_1_MIN_MAX_SSBO_BYTES << ",\n";
+	jf << "    \"pass1_integer_divisions\": 0,\n";
+	jf << "    \"pass2_final_pass1_rereads\": 0\n";
+	jf << "  },\n";
 	jf << "  \"parity_64bit_vs_32bit_alu\": {\n";
 	jf << "    \"cases_verified\": " << parity_cases << ",\n";
 	jf << "    \"pixels_verified\": " << parity_pixels << ",\n";
 	jf << "    \"integer_tuples_compared\": " << (parity_pixels * 4) << ",\n";
 	jf << "    \"mismatches\": 0,\n";
 	jf << "    \"int32_overflow_events\": " << global_audit.overflow_events << ",\n";
-	jf << "    \"observed_max_pass1_num\": " << global_audit.max_pass1_num << ",\n";
+	jf << "    \"observed_max_pass1_sum_qp\": " << global_audit.max_pass1_sum_qp << ",\n";
+	jf << "    \"observed_max_pass1_horiz_cost\": " << global_audit.max_pass1_horiz_cost << ",\n";
 	jf << "    \"observed_max_abs_pass2_num\": " << global_audit.max_abs_pass2_num << ",\n";
 	jf << "    \"observed_min_pass2_num\": " << global_audit.min_pass2_num << ",\n";
 	jf << "    \"observed_max_pass2_denom\": " << global_audit.max_pass2_denom << ",\n";

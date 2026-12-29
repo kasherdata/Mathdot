@@ -4,11 +4,18 @@
 // Pass 2 (vertical columns): exact 32-bit signed integer 1D parabolic lower
 // envelope completing the 2D separable periodic Euclidean feature transform.
 //
-// Core Vulkan 1.1 / GLSL 450 with zero GL_ARB_gpu_shader_int64 dependency.
-// Across all valid_dimensions (1 <= W, H <= 8192, W * H <= 4,194,304) and
-// integer step weights 1..3, strict convexity of (K/H - 1)^2 + (3H - 1)^2
-// bounds every Pass-2 numerator at (W, H) = (512, 8192):
-//   |num| <= 3 * (511^2 + 24575^2) = 3 * 604,191,746 = 1,812,575,238 < INT32_MAX.
+// Core Vulkan 1.1 / GLSL 450 with zero GL_ARB_gpu_shader_int64 dependency and
+// full compliance with Vulkan 1.1's 128 MiB minimum maxStorageBufferRange:
+//   - Stack2Buf packs (q << 15) | (dx + 8192) into entry.x (q in [0, 24575] in
+//     bits 15..29; dx + 8192 in [1, 16383] in bits 0..13) and start_query into
+//     entry.y (8-byte ivec2 -> 96 MiB max periodic, 32 MiB max planar <= 128 MiB).
+//   - Recovering prev_dx, prev_cost = wx * prev_dx^2, prev_sy, prev_sx, and
+//     prev_id directly from entry.x eliminates both the 192 MiB ivec4 stack and
+//     the final pass1_in global SSBO reread during output emission.
+//   - Across all valid_dimensions (1 <= W, H <= 8192, W * H <= 4,194,304) and
+//     integer step weights 1..3, strict convexity bounds every numerator at
+//     (W, H) = (512, 8192):
+//       |num| <= 3 * (511^2 + 24575^2) = 1,812,575,238 < INT32_MAX.
 
 layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
 
@@ -24,13 +31,15 @@ layout(set = 0, binding = 0, std430) readonly buffer ParamsBuf {
 } params;
 
 layout(set = 0, binding = 1, std430) readonly buffer Pass1InBuf {
-	// Per-pixel Pass-1 result: ivec4(horiz_cost, site_id, offset_x, 0).
-	ivec4 cells[];
+	// Per-pixel 8-byte Pass-1 result: ivec2(site_id, offset_x), or ivec2(-1, 0) if empty.
+	ivec2 cells[];
 } pass1_in;
 
 layout(set = 0, binding = 2, std430) buffer Stack2Buf {
-	// Per-column envelope stack slice: ivec4(unrolled_pos, horiz_cost, start_query, site_id).
-	ivec4 entries[];
+	// Per-column 8-byte envelope stack slice:
+	//   entry.x = (q << 15) | (dx + 8192)
+	//   entry.y = start_query
+	ivec2 entries[];
 } scratch;
 
 layout(set = 0, binding = 3, std430) writeonly buffer FinalOutBuf {
@@ -61,26 +70,36 @@ void main() {
 	int copies_y = (params.wrap_y != 0) ? 3 : 1;
 	int query_base_y = (params.wrap_y != 0) ? h : 0;
 	int stack_base = x * (copies_y * h);
+	int two_h = h + h;
 	int count = 0;
 
 	for (int copy = 0; copy < copies_y; ++copy) {
 		int copy_offset = copy * h;
 		for (int sy = 0; sy < h; ++sy) {
-			ivec4 cell = pass1_in.cells[sy * w + x];
-			int entry_cost = cell.x;
-			if (entry_cost == EMPTY) {
+			ivec2 cell = pass1_in.cells[sy * w + x];
+			int site_id = cell.x;
+			if (site_id == EMPTY) {
 				continue;
 			}
-			int site_id = cell.y;
+			int dx = cell.y;
+			int entry_cost = wx * dx * dx;
 			int q = copy_offset + sy;
 			int start = NEG_INF;
 
 			while (count > 0) {
-				ivec4 prev = scratch.entries[stack_base + count - 1];
-				int prev_p = prev.x;
-				int prev_cost = prev.y;
-				int prev_start = prev.z;
-				int prev_id = prev.w;
+				ivec2 prev = scratch.entries[stack_base + count - 1];
+				int prev_p = prev.x >> 15;
+				int prev_dx = (prev.x & 32767) - 8192;
+				int prev_start = prev.y;
+				int prev_cost = wx * prev_dx * prev_dx;
+				int prev_sy = (prev_p >= two_h) ? (prev_p - two_h) : ((prev_p >= h) ? (prev_p - h) : prev_p);
+				int prev_sx = x - prev_dx;
+				if (prev_sx < 0) {
+					prev_sx += w;
+				} else if (prev_sx >= w) {
+					prev_sx -= w;
+				}
+				int prev_id = prev_sy * w + prev_sx;
 
 				int diff_sq = (q - prev_p) * (q + prev_p);
 				int num = (entry_cost - prev_cost) + wy * diff_sq;
@@ -102,7 +121,7 @@ void main() {
 			if (count == 0) {
 				start = NEG_INF;
 			}
-			scratch.entries[stack_base + count] = ivec4(q, entry_cost, start, site_id);
+			scratch.entries[stack_base + count] = ivec2((q << 15) | (dx + 8192), start);
 			++count;
 		}
 	}
@@ -117,15 +136,21 @@ void main() {
 	int cur_idx = 0;
 	for (int y = 0; y < h; ++y) {
 		int query_y = query_base_y + y;
-		while ((cur_idx + 1) < count && scratch.entries[stack_base + cur_idx + 1].z <= query_y) {
+		while ((cur_idx + 1) < count && scratch.entries[stack_base + cur_idx + 1].y <= query_y) {
 			++cur_idx;
 		}
-		ivec4 win = scratch.entries[stack_base + cur_idx];
-		int win_pos = win.x;
-		int win_cost = win.y;
-		int win_site = win.w;
-		int win_sy = win_site / w;
-		int win_dx = pass1_in.cells[win_sy * w + x].z;
+		ivec2 win = scratch.entries[stack_base + cur_idx];
+		int win_pos = win.x >> 15;
+		int win_dx = (win.x & 32767) - 8192;
+		int win_sy = (win_pos >= two_h) ? (win_pos - two_h) : ((win_pos >= h) ? (win_pos - h) : win_pos);
+		int win_sx = x - win_dx;
+		if (win_sx < 0) {
+			win_sx += w;
+		} else if (win_sx >= w) {
+			win_sx -= w;
+		}
+		int win_site = win_sy * w + win_sx;
+		int win_cost = wx * win_dx * win_dx;
 		int dy = query_y - win_pos;
 		int dist_sq = win_cost + wy * dy * dy;
 		out_features.features[y * w + x] = ivec4(win_site, win_dx, dy, dist_sq);
