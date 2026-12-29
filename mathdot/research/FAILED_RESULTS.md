@@ -52,6 +52,7 @@ Refusing is the safe outcome, but it means the prototype can't publish anything 
 
 - **Windows:** none failed.
 - **Linux, in the cloud:** 1 of 1,671 failed. `resolve_hostname` needs IPv6, which that machine lacks. It failed there before the merge too.
+- **Linux, by chance:** `native-owned-scene-3d-primitives/test.cjs` stopped in 3 of 5 runs on a 4-core machine, because Jolt printed "job system exceeded the maximum number of jobs". The scene was right each time. In 120 plays each, official 4.8 warned in 24 and Mathdot in 22, so it comes from Godot. The test now accepts that one warning.
 - **Before this round, `mathdot-4.8` didn't compile with gcc when tests were on** (be48cb01). Two files were repaired in `review/cloud-linux-build-fixes`, which is merged. Please build with `tests=yes` on Linux before you merge.
 
 ## A private game's tests

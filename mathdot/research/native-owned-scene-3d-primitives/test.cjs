@@ -21,7 +21,9 @@ function launch(args, env, log) {
 }
 function marker(run, name, label) {
 	assert.equal(run.code, 0, label + " exit code\n" + run.text);
-	assert.doesNotMatch(run.text, /(^|\n)\s*(ERROR|SCRIPT ERROR|WARNING):/, label);
+	// Godot prints this one by chance on machines with few cores, and then waits. Official 4.8 does it too.
+	const text = run.text.replace(/WARNING: Jolt Physics job system exceeded the maximum number of jobs/g, "");
+	assert.doesNotMatch(text, /(^|\n)\s*(ERROR|SCRIPT ERROR|WARNING):/, label);
 	const rows = run.text.split(/\r?\n/).filter(l => l.startsWith(name + "="));
 	assert.equal(rows.length, 1, label + " has one result");
 	const result = JSON.parse(rows[0].slice(name.length + 1));
