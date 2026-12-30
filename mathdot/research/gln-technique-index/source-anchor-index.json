@@ -274,5 +274,14 @@
       "- ForMathlib/Polynomial/Derivative/Directional.lean a7ccddbd4831ccf8b46121d744f8c0e986e6588c lines45–68 directional derivative under substitution; transfers to implicit ray depth and post-relief UV gradient.",
       "- ForMathlib/Polynomial/Norm/RootBound.lean 56d3f9cb2bd3b2f3200050d45364d1b6986035a2 lines28–46 root coefficient norm argument, not a discriminant or finite precision certificate; no claim thereof."
     ]
+  },
+  {
+    "dir": "sss-positive-kernel-aggregation",
+    "ref": "5dceb351efaad7e30c38d59a505709d5672dbb32",
+    "sha": "4ec0cdf3e286874e0ac87155fcc7c85051b11fd3",
+    "err": false,
+    "lines": [
+      "Research-only **HOLD default**. Separate from [skin surface provenance](https://github.com/kasherdata/Mathdot/tree/review/skin-sss-surface-provenance) (the present work deliberately preserves existing alpha break and cross-surface semantics; does not fix skin bleed). Established SSS prior art [Jimenez et al., Separable Subsurface Scattering](https://www.iryoku.com/separable-sss/), low-rank/separable positive diffusion profile; classical hardware bilinear tap combining/finite linear aggregation. Public GLn mechanism already screened [IntegratedBernstein.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/SteinbergForms/Canonical/Atoms/Tubes/IntegratedBernstein.lean) blob bb3ddec015800dc6b78e5c51c566aa0c4d197c5a lines20–25 mean_comm proof groups by finite preimage probabilities then commutes weighted sum. Analog transfer here groups positive filter contributions by integer reconstruction texel and retained prefix, not proof of novel mathematics or GLn validity."
+    ]
   }
 ]
