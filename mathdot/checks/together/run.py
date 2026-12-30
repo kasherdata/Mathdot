@@ -70,7 +70,7 @@ def new_rows():
         ("fire-9-smoke-in-the-sun", "fire", "fx=smoke day=1", [], None),
     ]
     # Measured before, and changed since: the bounced light, and SDFGI's occlusion on Direct3D 12.
-    again = ("light-hall-1", "light-hall-2", "light-hall-4", "light-hall-5", "walls-")
+    again = ("light2-hall", "light2-night", "light2-face", "light2-above", "walls-")
     return r + [row for row in rows() if row[0].startswith(again)]
 
 
@@ -85,9 +85,9 @@ def chosen_clips(options):
     new = [
         ("moving-square-all-on", "square", SQUARE_ON, SQUARE, None),
         ("moving-above-all-on", "square", "cam=game " + SQUARE_ON, SQUARE, None),
-        ("moving-light-hall", "light", "cam=metal preset=best+noss occ=1", settings_cfg("best") + LIGHT + [RAYS + "2"], None),
     ]
-    old = [row for row in clips() if row[0] != "moving-light-hall"]
+    new += [row for row in clips() if row[0].startswith("moving-light2")]
+    old = [row for row in clips() if not row[0].startswith("moving-light2")]
     return {"new": new, "old": old, "all": new + old}[options.set]
 
 
@@ -96,7 +96,7 @@ def reflections_cfg(name):
 
 
 # The hall of the look test, 480x270, with the software driver (--cloud), and with the path tracer (with furniture).
-HALL = ["| cloud, plain Godot | 145 | 145 | 83 | 145 | 96 |", "| cloud, Godot's best | 57 | 65 | 36 | 72 | 22 |", "| cloud, new light | 49 | 31 | 28 | 60 | 8 |", "| path tracer, how it should be | 53 | 37 | 31 | 60 | 14 |"]
+HALL = ["| cloud, plain Godot | 145 | 145 | 83 | 145 | 96 |", "| cloud, Godot's best | 57 | 65 | 36 | 72 | 22 |", "| cloud, new light, first version | 49 | 31 | 28 | 60 | 8 |", "| path tracer, how it should be | 53 | 37 | 31 | 60 | 14 |"]
 
 
 def settings_cfg(name):
@@ -185,6 +185,22 @@ def rows():
         ("light-harbor-3-other-four", "together", "sky=atmo water=new", [TRACED, HAZE, LOOK + "1"], None),
         ("light-harbor-4-all-five", "together", "sky=atmo water=new ssao=0", [TRACED, HAZE, LOOK + "1", RAYS + "2"] + LIGHT, None),
     ]
+    # Second version of the bounced light, 2026-12-30. --only light2 picks these.
+    quarter = new + [RAYS + "1"]
+    night = "cam=hall lamps=1 nosun=1 nosky=1 expo=6 walk=0"
+    r += [
+        ("light2-hall-1-godot-best", "light", "cam=hall preset=best occ=1", best, None),
+        ("light2-hall-2-new-quarter-rays", "light", "cam=hall preset=best+noss occ=1", quarter, None),
+        ("light2-hall-3-new-full-rays", "light", "cam=hall preset=best+noss occ=1", new + [RAYS + "2"], None),
+        ("light2-night-1-godot-best", "light", night + " preset=best occ=1 bounce=0.5", best, None),
+        ("light2-night-2-new-quarter-rays", "light", night + " preset=best+noss occ=1", quarter, None),
+        ("light2-face-1-godot-best", "light", "cam=face walk=0 expo=3 preset=best occ=1", best, None),
+        ("light2-face-2-new-quarter-rays", "light", "cam=face walk=0 expo=3 preset=best+noss occ=1", quarter, None),
+        ("light2-above-1-godot-best", "light", "cam=top walk=0 preset=best occ=1", best, None),
+        ("light2-above-2-new-quarter-rays", "light", "cam=top walk=0 preset=best+noss occ=1", quarter, None),
+        ("light2-harbor-1-all-off", "together", "", [], None),
+        ("light2-harbor-2-all-five-quarter-rays", "together", "sky=atmo water=new ssao=0", [TRACED, HAZE, LOOK + "1", RAYS + "1"] + LIGHT, None),
+    ]
     return r
 
 
@@ -197,6 +213,8 @@ def clips():
         ("moving-together-all-on", "together", "sky=atmo water=new", [TRACED, HAZE, LOOK + "1"], None),
         ("moving-light-hall", "light", "cam=metal preset=best+noss occ=1", settings_cfg("best") + LIGHT + [RAYS + "2"], None),
         ("moving-light-harbor-all-five", "together", "sky=atmo water=new ssao=0", [TRACED, HAZE, LOOK + "1", RAYS + "2"] + LIGHT, None),
+        ("moving-light2-walk-day", "light", "cam=hall walk=1.5 stroll=1 preset=best+noss occ=1", settings_cfg("best") + LIGHT + [RAYS + "1"], None),
+        ("moving-light2-walk-night", "light", "cam=hall lamps=1 nosun=1 nosky=1 expo=6 walk=1.5 stroll=1 preset=best+noss occ=1", settings_cfg("best") + LIGHT + [RAYS + "1"], None),
     ]
 
 

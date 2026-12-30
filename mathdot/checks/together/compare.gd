@@ -7,7 +7,7 @@ func _init() -> void:
 	var out := { "difference": {}, "walls": {}, "light": {} }
 	for driver: String in ["vulkan", "d3d12"]:
 		for f in DirAccess.get_files_at(folder.path_join(driver)):
-			if f.begins_with("light-hall") and f.ends_with(".png"):
+			if (f.begins_with("light-hall") or f.begins_with("light2-hall")) and f.ends_with(".png"):
 				# Left wall, far wall, ceiling, wall with the arches, floor.
 				var a := Image.load_from_file(folder.path_join(driver).path_join(f))
 				out.light[driver + "/" + f.get_basename()] = [mean(a, Rect2(0.02, 0.36, 0.06, 0.34)), mean(a, Rect2(0.125, 0.29, 0.025, 0.26)), mean(a, Rect2(0.24, 0.14, 0.27, 0.09)), mean(a, Rect2(0.78, 0.31, 0.07, 0.34)), mean(a, Rect2(0.10, 0.78, 0.36, 0.19))]
