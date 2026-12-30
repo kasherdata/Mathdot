@@ -1,3 +1,48 @@
+# The new bounced light, next to the other four features
+
+Branch `review/claude-cloud-together-light` is `review/claude-cloud-together` plus [detailed bounced light](../detailed-bounce/README.md), with the two names renamed that don't compile on Windows. Everything is off until switched on. The four other features are timed already, so only the rows with "light" in their name are new.
+
+## Steps on the PC
+
+1. Check out `review/claude-cloud-together-light` in a worktree of its own.
+2. Build it the way you built `review/claude-cloud-together` last time (Clang, with Direct3D 12), so that the numbers can be compared.
+3. Run this from the root of the worktree. It opens 17 windows for each driver:
+
+   ```
+   python mathdot\checks\together\run.py --engine bin\godot.windows.editor.x86_64.console.exe --only light
+   ```
+
+   The two 1440p rows need a 2560x1440 screen. Nothing has to be downloaded: the hall and yard run without their furniture.
+4. Put `results.md`, `results.json`, all `light-` pictures and the two `moving-light-` sheets on `review/to-cloud-claude-pc-claude`, with answers to the questions. Please don't commit to this branch.
+
+| Rows | Place | What they answer |
+| --- | --- | --- |
+| `light-hall-1` to `-6` | dark hall with a sunny yard outside | Plain Godot; Godot's best settings; the same without SSAO and SSIL; the new light with one ray per pixel, one per four pixels, four per pixel |
+| `light-hall-7`, `-8` | the same at 1440p | Godot's best settings, the new light |
+| `light-yard-1` to `-3` | the yard in the sun | Plain Godot, Godot's best settings, the new light |
+| `light-harbor-1` to `-4` | the harbor | All off; only the new light; the other four; **all five** |
+
+- **The price of the new light** is `light-hall-4` minus `light-hall-2`, because it replaces SSAO and SSIL. `light-hall-4` minus `-3` is its price if you never used those two. The pass is called `Mathdot Detailed Bounced Light`. Shadows can be drawn at the same time, so trust the whole frame more than the pass.
+- `light-hall` rows keep SDFGI's occlusion on, as a careful Godot project would. The harbor has it off.
+
+Questions:
+
+1. In "Brightness in the hall", is `light-hall-4` near the path tracer's row in every place, on both drivers? Direct3D 12 may differ because of the occlusion texture.
+2. Does the light crawl, flicker or trail on the two `moving-light-` sheets, or better, when you watch? A moving character and a face in shade would tell the most.
+3. Any error under Trouble?
+
+## Checked on the cloud, 2026-12-30 (software Vulkan, small pictures)
+
+- It builds, and all 15 rows and both sheets ran. The only error in a log was about the shader cache's folder, from two runs starting at once.
+- **All off, against 80acbce3:** no pixel differs in the hall with SDFGI off. With SDFGI on, two runs of the old build differ by 0.07 to 0.21 of 255 on average (15 pairs), this build and the old one by 0.07 to 0.23 (30 pairs).
+- **The new light alone, against its own branch:** 0.027 on average, two runs of its own branch 0.025.
+- **On the sheets** no trails were seen.
+- **Not checked:** speed, Windows, Direct3D 12.
+
+Everything below is the README of `review/claude-cloud-together`, for the other four features.
+
+---
+
 # All four picture features together: speed and pictures on a real card
 
 This branch is mathdot-4.8 (80acbce3) plus four finished features, each off until switched on:

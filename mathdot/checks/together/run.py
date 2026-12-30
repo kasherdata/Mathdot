@@ -22,7 +22,8 @@ def reflections_cfg(name):
     return (CHECKS / "traced-reflections" / "settings" / (name + ".cfg")).read_text().split()
 
 
-HALL = ["TODO"]
+# The hall of the look test, 480x270, with the software driver (--cloud), and with the path tracer (with furniture).
+HALL = ["| cloud, plain Godot | 145 | 145 | 83 | 145 | 96 |", "| cloud, Godot's best | 57 | 65 | 36 | 72 | 22 |", "| cloud, new light | 49 | 31 | 28 | 60 | 8 |", "| path tracer, how it should be | 53 | 37 | 31 | 60 | 14 |"]
 
 
 def settings_cfg(name):
