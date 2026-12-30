@@ -13,10 +13,10 @@ layout(std430,set=0,binding=1) readonly buffer Inputs { Query q[]; } I;
 layout(std430,set=0,binding=2) writeonly buffer Results { uvec4 r[]; } O;
 layout(push_constant) uniform Params { uint count; uint maxMip; uint powerOfTwoValid; uint reserved; } P;
 layout(constant_id=0) const uint MODE=0u; // 0=compact direct8, 1=shared first four + compact tail
-const vec2 samples8[8]=vec2[8](vec2(1,-3),vec2(-1,3),vec2(5,1),vec2(-3,-5),vec2(-5,5),vec2(-7,-1),vec2(3,7),vec2(7,-7))/16.0;
+const vec2 samples8[8]=vec2[8](vec2(1,-3),vec2(-1,3),vec2(5,1),vec2(-3,-5),vec2(-5,5),vec2(-7,-1),vec2(3,7),vec2(7,-7));
 bool finite2(vec2 a){return !any(isnan(a))&&!any(isinf(a));}
 vec2 uv_at(Query v,int k){
-  vec2 s=samples8[k];
+  vec2 s=samples8[k]*(1.0/16.0);
   precise float d=1.0+v.J1g.z*s.x+v.J1g.w*s.y;
   precise vec2 n=vec2(v.uvJ0.z*s.x+v.uvJ0.w*s.y,v.J1g.x*s.x+v.J1g.y*s.y);
   return v.uvJ0.xy+n/d;
@@ -52,8 +52,8 @@ void main(){
   if(MODE==1u){
     // One shared static texture-call site per iteration. Both populations schedule four possible requests.
     for(int k=0;k<4;k++){
-      bool active=selected||todo!=0u;
-      if(active){
+      bool doFetch=selected||todo!=0u;
+      if(doFetch){
         int s=-1;
         vec2 q;
         if(selected){q=vec2((k&1)!=0?hi.x:lo.x,(k&2)!=0?hi.y:lo.y);}
