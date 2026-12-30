@@ -1,0 +1,16 @@
+{"kind": "elbow", "interval": 0, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.3186181491691322, "samples": 2808, "det_maxerr": 3.321898311980931e-10, "det_min": 0.9999999998483827}
+{"kind": "elbow", "interval": 1, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.6881413130892101, "samples": 2808, "det_maxerr": 1.474843580595575e-09, "det_min": 0.9999999997670684}
+{"kind": "elbow", "interval": 2, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.9066708433203287, "samples": 2808, "det_maxerr": 5.9784426298392646e-09, "det_min": 0.9999999993416281}
+{"kind": "elbow", "interval": 3, "pass_interval": false, "exact_native_fallback": true}
+{"kind": "elbow", "interval": 4, "pass_interval": false, "exact_native_fallback": true}
+{"kind": "shoulder", "interval": 0, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.22584932384911013, "samples": 2808, "det_maxerr": 1.038746866299789e-10, "det_min": 0.9999999999660799}
+{"kind": "shoulder", "interval": 1, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.45488814693021895, "samples": 2808, "det_maxerr": 3.846074569935354e-10, "det_min": 0.9999999999173853}
+{"kind": "shoulder", "interval": 2, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.6823184673603087, "samples": 2808, "det_maxerr": 9.66158264503747e-10, "det_min": 0.9999999998285699}
+{"kind": "shoulder", "interval": 3, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.8305269597415025, "samples": 2808, "det_maxerr": 2.0913826226376386e-09, "det_min": 0.999999999577289}
+{"kind": "shoulder", "interval": 4, "pass_interval": false, "exact_native_fallback": true}
+{"kind": "twist", "interval": 0, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.0994774620486771, "samples": 2808, "det_maxerr": 4.068789749567259e-11, "det_min": 0.9999999999800168}
+{"kind": "twist", "interval": 1, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.20079597897868312, "samples": 2808, "det_maxerr": 1.5949397358383521e-10, "det_min": 0.9999999999393533}
+{"kind": "twist", "interval": 2, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.30508351909120146, "samples": 2808, "det_maxerr": 3.640490131573415e-10, "det_min": 0.9999999998380669}
+{"kind": "twist", "interval": 3, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.41532869067975625, "samples": 2808, "det_maxerr": 8.551550578772549e-10, "det_min": 0.9999999996560947}
+{"kind": "twist", "interval": 4, "pass_interval": true, "accepted_pose_cells": 1, "refused_pose_cells": 0, "rad_bound": 0.6311686225177514, "samples": 2808, "det_maxerr": 2.4338540072221804e-09, "det_min": 0.9999999993999417}
+{"kind": "global_contact_negative", "guard": {"pass_guard": true, "refused_cells": 0, "cells": 6, "rad_bound": 0.24528726200658824, "min_speed": 0.8601138971492108, "align_angle_bound": 1.0706068265124258}, "rest_endpoint_distance": 1.0, "posed_endpoint_distance": 3.8981718325193755e-17, "actual_coincident": true}
