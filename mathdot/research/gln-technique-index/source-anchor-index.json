@@ -261,5 +261,18 @@
     "lines": [
       "Public GLn source [IntegratedBernstein.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/SteinbergForms/Canonical/Atoms/Tubes/IntegratedBernstein.lean) blob bb3ddec015800dc6b78e5c51c566aa0c4d197c5a:20–25 actual mean_comm proof decomposes finite pushforward average into probabilities of preimages and commutes sum/mean. Finite conditional averaging transfer (previous PCF grouping used different application): trilinear F is expectation of 8 corners under three independent Bernoulli fractions. Conditioning on axis i makes it affine in that fraction with derivative the difference of conditional means of remaining two axes. This is established elementary multilinear math, not new theorem or GLn proof validation."
     ]
+  },
+  {
+    "dir": "gln-bilinear-relief-crossing",
+    "ref": "f5cc5a439b580bc40fad38c2a4004cce6a9665e3",
+    "sha": "01a12f12ccdabb753a4a254c3679f9b923fa8cbd",
+    "err": false,
+    "lines": [
+      "- ForMathlib/Polynomial/Multivariate/TotalDegree.lean cdbc95fd3621662581fff46ebdf97271b2b50d0c lines31–45 `totalDegree_aeval_le_mul`: polynomial substitution of degree≤n gives total degree≤original degree×n. For affine substitution n=1, exact bilinear cell along ray is quadratic.",
+      "- ForMathlib/Polynomial/Multivariate/Taylor.lean ef5b8ff176748b72a890376080cfc8b1715d68eb lines18–27 translation/evaluation/derivative relations, motivates local recentering rather than large-coordinate coefficient expansion.",
+      "- ForMathlib/Polynomial/Derivative/Bivariate.lean bbd349a634fca6a176cbb26a6d9af294bcca513c lines100–103, 157–160 substitution and Jacobian chain rule. Exact chart-to-chart delta composition.",
+      "- ForMathlib/Polynomial/Derivative/Directional.lean a7ccddbd4831ccf8b46121d744f8c0e986e6588c lines45–68 directional derivative under substitution; transfers to implicit ray depth and post-relief UV gradient.",
+      "- ForMathlib/Polynomial/Norm/RootBound.lean 56d3f9cb2bd3b2f3200050d45364d1b6986035a2 lines28–46 root coefficient norm argument, not a discriminant or finite precision certificate; no claim thereof."
+    ]
   }
 ]

@@ -52,3 +52,8 @@ Current implementation/GPU routing and other-engine-inspired graphics: [separate
 | [gln-sdf-physical-gradient](https://github.com/kasherdata/Mathdot/tree/c2e11c147da07c1b58d7084bb7bdc09183d542a0/mathdot/research/gln-sdf-physical-gradient) | Conditional expectation of trilinear corners, physical-coordinate derivative scaling. Native rectangular SDF model normal error lower; optional exact three-tap method HOLD. |
 
 24 independently archived engineering research references in this index; not 24 complete proofs verified. Source screening continues. Further non-GLn methods, including exact polynomial Bernstein gamut-ray prefix bounds, are in the separate graphics handoff. No integration or engine changes made here.
+
+## 20:19 ET addition
+- [gln-bilinear-relief-crossing](https://github.com/kasherdata/Mathdot/tree/f5cc5a439b580bc40fad38c2a4004cce6a9665e3/mathdot/research/gln-bilinear-relief-crossing): actual selected Lean algebra/derivative bodies and affine polynomial restriction transfer, exact fixed-mip bilinear relief crossing plus native material UV2 zero-effect source issue, optional guarded self-shadow. Root followup [prospective relief first-hit footprint](https://github.com/kasherdata/Mathdot/tree/review/grumbus-relief-footprint-certificate) independently links strict monotonic root, same-cell and Taylor bounds to projected texture covariance. Native GPU untested.
+
+25 exact engineering archive references, not complete proof ingestion or theorem verification. Public OpenAI/Anthropic and Google corpus lanes remain in scope; newest independent lightmap denoising transfer in progress.
