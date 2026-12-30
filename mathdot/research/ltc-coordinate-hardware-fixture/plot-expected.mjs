@@ -1,0 +1,7 @@
+import {readFileSync} from 'node:fs';
+const D=JSON.parse(readFileSync(new URL('./cases.json',import.meta.url),'utf8'));
+const clip=x=>Math.max(0,Math.min(1,x)),sRGB=x=>x<=.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055;
+const rgb=a=>'#'+a.map(v=>Math.round(255*sRGB(clip(v))).toString(16).padStart(2,'0')).join('');
+const rows=[.025,.05,.08,.12,.22,.55];let s='<svg xmlns="http://www.w3.org/2000/svg" width="970" height="840" viewBox="0 0 970 840"><rect width="970" height="840" fill="#191919"/><g fill="white" font-family="Arial" font-size="13"><text x="20" y="23">Expected linear-RGB LTC area-light response (fixed sRGB display; CPU predictions, not renderer screenshots)</text><text x="20" y="43">Each group: legacy / corrected / independent physical GGX; x marks unconverged physical reference.</text>';
+rows.forEach((r,i)=>{let y=60+i*125,c=D.cases.filter(c=>c.name.startsWith('target-'+r+'-'));s+='<text x="15" y="'+(y+17)+'">r='+r+'</text>';['legacy','corrected','physical'].forEach((mode,j)=>{s+='<text x="15" y="'+(y+40+j*27)+'">'+mode+'</text>';c.forEach(q=>{let n=+q.name.split('-').at(-1),x=112+n*52,Y=y+21+j*27;s+='<rect x="'+x+'" y="'+Y+'" width="48" height="24" fill="'+rgb(q[mode])+'" stroke="#555"/>';if(mode==='physical'&&!q.qualified)s+='<path d="M'+x+' '+Y+' l48 24 m0 -24 l-48 24" stroke="#999"/>';});});});
+console.log(s+'</g></svg>');
