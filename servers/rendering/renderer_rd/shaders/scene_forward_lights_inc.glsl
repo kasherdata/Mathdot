@@ -99,11 +99,43 @@ hvec3 f0_Clear_Coat_To_Surface(hvec3 f0) {
 	return clamp(f0 * (f0 * (half(0.941892) - half(0.263008) * f0) + half(0.346479)) - half(0.0285998), half(0.0), half(1.0));
 }
 
-#ifdef BACKLIGHT_DEPTH_USED
+#if defined(BACKLIGHT_DEPTH_USED) || defined(SPECULAR_HAIR)
 // Light on leaves. The sun sets these from its shadow map before light_compute().
 // Below zero they aren't set, and the light's own attenuation is used.
 half leaf_light_direct = half(-1.0); // The part that nothing but the leaf itself is in the way of.
 half leaf_light_filtered = half(0.0); // The part that has come through other leaves.
+#endif
+
+#ifdef SPECULAR_HAIR
+vec3 hair_way = vec3(0.0, 1.0, 0.0); // Along the strand, from root to tip.
+
+// The light that one strand sends to the eye: off its surface, through it, and
+// back out after one bounce inside. The numbers come from
+// mathdot/checks/hair/lobes.py.
+vec3 hair_strand(vec3 L, vec3 V, vec3 color, float roughness, out vec3 forward) {
+	float sin_l = dot(hair_way, L);
+	float sin_v = dot(hair_way, V);
+	float cos_l = sqrt(max(1.0 - sin_l * sin_l, 0.0));
+	float cos_v = sqrt(max(1.0 - sin_v * sin_v, 0.0));
+	float around = clamp((dot(L, V) - sin_l * sin_v) / max(cos_l * cos_v, 0.0001), -1.0, 1.0);
+	float cos_d = sqrt(0.5 + 0.5 * clamp(cos_l * cos_v + sin_l * sin_v, 0.0, 1.0));
+
+	// How much color the light takes on its way through one strand.
+	vec3 absorbed = log(max(color, vec3(0.001))) / 5.888;
+	vec3 through = exp(-2.0 * absorbed * absorbed / max(cos_d, 0.2));
+	forward = 0.86 * through;
+
+	// Scales on the strand tilt each kind of light by a few degrees.
+	float width = max(0.726 * roughness + 0.812 * roughness * roughness, 0.03);
+	vec3 along = (vec3(sin_l + sin_v) + vec3(-0.07, 0.035, 0.14) * HAIR_TILT) / (width * vec3(1.0, 0.5, 2.0));
+	vec3 spread = exp(-0.5 * along * along) / (width * vec3(1.0, 0.5, 2.0) * 2.5066);
+
+	float half_way = sqrt(0.5 + 0.5 * around);
+	float edge = 1.0 - cos_d * half_way;
+	float edge2 = edge * edge;
+	float mirror = 0.0465 + 0.9535 * edge2 * edge2 * edge;
+	return vec3(0.25 * half_way * mirror * spread.x) + 0.593 * through * exp(-3.2 * (1.0 + around)) * spread.y + 0.0633 * pow(through, vec3(1.8)) * exp(8.55 * (around - 1.0)) * spread.z;
+}
 #endif
 
 void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is_directional, half attenuation, hvec3 f0, half roughness, half metallic, half specular_amount, hvec3 albedo MATHDOT_F82_PARAM, inout half alpha, vec2 screen_uv, hvec3 energy_compensation,
@@ -202,6 +234,30 @@ void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is
 #endif
 
 	half cc_attenuation = half(1.0);
+
+#if defined(SPECULAR_HAIR)
+	vec3 forward;
+	vec3 strand = hair_strand(vec3(L), vec3(V), vec3(albedo), float(roughness), forward);
+	vec3 arriving;
+	vec3 deep = vec3(0.0);
+	if (leaf_light_direct < half(0.0)) {
+		// Nothing says how much hair is in the way, so take the side that faces away to be darker.
+		arriving = vec3(attenuation * clamp(NdotL * half(0.6) + half(0.4), half(0.0), half(1.0)));
+	} else {
+		// Through all the strands on the way, each of which takes some of the color.
+		// The eye sees the near side of a lock, so light from behind also comes through the lock itself.
+		// Half of what reaches the next strand went past the first, and so has no color yet.
+		vec3 taken = mix(vec3(log(dot(forward, vec3(1.0 / 3.0)))), log(forward), 0.5);
+		arriving = exp(taken * (HAIR_LOCK * float(clamp(-NdotL, half(0.0), half(1.0))) - 4.0 * log(max(float(leaf_light_filtered), 0.0001))));
+		deep = pow(max(float(leaf_light_filtered), 0.0001), HAIR_DEEP) * vec3(HAIR_DEEP_LIGHT);
+	}
+	specular_light += hvec3(vec3(light_color) * strand * arriving) * specular_amount * half(2.0);
+	// Light that went from strand to strand, and is seen from everywhere.
+	diffuse_light += hvec3(vec3(light_color) * (arriving * HAIR_MULTI + deep) / M_PI);
+	leaf_light_direct = half(-1.0);
+	leaf_light_filtered = half(0.0);
+	return;
+#endif
 
 	// We skip checking on attenuation on directional lights to avoid a branch that is not as beneficial for directional lights as the other ones.
 	if (is_directional || attenuation > HALF_FLT_MIN) {
@@ -330,7 +386,7 @@ float quick_hash(vec2 pos) {
 	return fract(magic.z * fract(dot(pos, magic.xy)));
 }
 
-#ifdef BACKLIGHT_DEPTH_USED
+#if defined(BACKLIGHT_DEPTH_USED) || defined(SPECULAR_HAIR)
 // How far the light has gone through leaves before it gets here, from the
 // distance to the first thing that the shadow map saw.
 void leaf_light_from_shadow_map(texture2D shadow, vec2 shadow_pixel_size, vec3 coord, float z_range, float depth, float taa_frame_count) {
@@ -343,8 +399,15 @@ void leaf_light_from_shadow_map(texture2D shadow, vec2 shadow_pixel_size, vec3 c
 		vec2 offset = vec2(cos(angle), sin(angle)) * sqrt((float(i) + 0.5) / float(count)) * 2.5;
 		float first = textureLod(sampler2D(shadow, SAMPLER_LINEAR_CLAMP), coord.xy + offset * shadow_pixel_size, 0.0).r;
 		float way = max((first - coord.z) * z_range, 0.0);
+#ifdef SPECULAR_HAIR
+		// Each strand on the way takes its part, so there is no sharp shadow. A
+		// quarter of the exponent, because half floats end too early for all of it.
+		float open = 0.0;
+		way *= 0.25;
+#else
 		// A leaf is thinner than this, also one that is modeled with two sides.
 		float open = 1.0 - smoothstep(0.02, 0.06, way);
+#endif
 		direct += open;
 		filtered += (1.0 - open) * exp(-way / depth);
 	}
