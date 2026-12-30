@@ -551,9 +551,29 @@ void RendererSceneRenderRD::_render_buffers_post_process_and_tonemap(const Rende
 		RD::get_singleton()->draw_command_end_label();
 	}
 
+	// Mathdot: with a look selected, one chain replaces auto exposure, glow and tone curve.
+	RendererRD::FinalPicture::Settings final_picture_settings;
+	if (can_use_effects && can_use_storage && rb->get_view_count() == 1 && p_render_data->environment.is_valid()) {
+		final_picture_settings = RendererRD::FinalPicture::get_settings();
+	}
+	const bool use_final_picture = final_picture_settings.look != RendererRD::FinalPicture::LOOK_OFF;
+	if (use_final_picture) {
+		RENDER_TIMESTAMP("Mathdot Final Picture");
+		RD::get_singleton()->draw_command_begin_label("Mathdot Final Picture");
+		if (final_picture == nullptr) {
+			final_picture = memnew(RendererRD::FinalPicture);
+		}
+		float max_value = texture_storage->render_target_is_using_hdr(render_target) ? p_render_data->window_output_max_value : 1.0;
+		color_texture = final_picture->process(rb, color_texture, color_size, final_picture_settings, environment_get_exposure(p_render_data->environment), max_value, time_step);
+		if (final_picture_settings.look == RendererRD::FinalPicture::LOOK_FILM && final_picture_settings.metering > 0.0) {
+			RenderingServerDefault::redraw_request(); // Keep going while the exposure adapts.
+		}
+		RD::get_singleton()->draw_command_end_label();
+	}
+
 	float auto_exposure_scale = 1.0;
 
-	if (can_use_effects && RSG::camera_attributes->camera_attributes_uses_auto_exposure(p_render_data->camera_attributes)) {
+	if (can_use_effects && !use_final_picture && RSG::camera_attributes->camera_attributes_uses_auto_exposure(p_render_data->camera_attributes)) {
 		RENDER_TIMESTAMP("Auto exposure");
 
 		RD::get_singleton()->draw_command_begin_label("Auto Exposure");
@@ -577,7 +597,7 @@ void RendererSceneRenderRD::_render_buffers_post_process_and_tonemap(const Rende
 		RD::get_singleton()->draw_command_end_label();
 	}
 
-	if (can_use_effects && p_render_data->environment.is_valid() && environment_get_glow_enabled(p_render_data->environment)) {
+	if (can_use_effects && !use_final_picture && p_render_data->environment.is_valid() && environment_get_glow_enabled(p_render_data->environment)) {
 		RENDER_TIMESTAMP("Glow");
 
 		rb->allocate_blur_textures();
@@ -681,14 +701,14 @@ void RendererSceneRenderRD::_render_buffers_post_process_and_tonemap(const Rende
 		bool using_hdr = texture_storage->render_target_is_using_hdr(render_target);
 
 		tonemap.exposure_texture = luminance->get_current_luminance_buffer(rb);
-		if (can_use_effects && RSG::camera_attributes->camera_attributes_uses_auto_exposure(p_render_data->camera_attributes) && tonemap.exposure_texture.is_valid()) {
+		if (can_use_effects && !use_final_picture && RSG::camera_attributes->camera_attributes_uses_auto_exposure(p_render_data->camera_attributes) && tonemap.exposure_texture.is_valid()) {
 			tonemap.use_auto_exposure = true;
 			tonemap.auto_exposure_scale = auto_exposure_scale;
 		} else {
 			tonemap.exposure_texture = texture_storage->texture_rd_get_default(RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_WHITE);
 		}
 
-		if (can_use_effects && p_render_data->environment.is_valid() && environment_get_glow_enabled(p_render_data->environment)) {
+		if (can_use_effects && !use_final_picture && p_render_data->environment.is_valid() && environment_get_glow_enabled(p_render_data->environment)) {
 			tonemap.use_glow = true;
 			tonemap.glow_mode = environment_get_glow_blend_mode(p_render_data->environment);
 			tonemap.glow_intensity = tonemap.glow_mode == RSE::ENV_GLOW_BLEND_MODE_MIX ? environment_get_glow_mix(p_render_data->environment) : environment_get_glow_intensity(p_render_data->environment);
@@ -744,6 +764,11 @@ void RendererSceneRenderRD::_render_buffers_post_process_and_tonemap(const Rende
 			tonemap.white = environment_get_white(p_render_data->environment, limit_agx_white, max_value);
 			tonemap.exposure = environment_get_exposure(p_render_data->environment);
 			tonemap.max_value = max_value;
+
+			if (use_final_picture) {
+				tonemap.tonemap_mode = RSE::ENV_TONE_MAPPER_LINEAR;
+				tonemap.exposure = 1.0;
+			}
 		}
 
 		tonemap.use_color_correction = false;
@@ -1903,6 +1928,9 @@ RendererSceneRenderRD::~RendererSceneRenderRD() {
 	memdelete(copy_effects);
 	memdelete(debug_effects);
 	memdelete(luminance);
+	if (final_picture) {
+		memdelete(final_picture);
+	}
 	memdelete(smaa);
 	memdelete(tone_mapper);
 	memdelete(vrs);

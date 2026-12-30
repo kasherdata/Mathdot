@@ -3703,6 +3703,12 @@ void RenderingServer::init() {
 	GLOBAL_DEF_RST("rendering/mathdot/rd_affine_tangent_frame", false);
 	GLOBAL_DEF_RST("rendering/mathdot/rd_static_bone_bounds", false);
 
+	GLOBAL_DEF_BASIC(PropertyInfo(Variant::INT, "rendering/mathdot/final_picture/look", PROPERTY_HINT_ENUM, "Off,Film,Painted"), 0);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/final_picture/metering", PROPERTY_HINT_RANGE, "0,1.3,0.01"), 1.0);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/final_picture/local_exposure", PROPERTY_HINT_RANGE, "0,2,0.01"), 1.0);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/final_picture/glow", PROPERTY_HINT_RANGE, "0,4,0.01"), 1.0);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/final_picture/grading", PROPERTY_HINT_RANGE, "0,2,0.01"), 1.0);
+
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality", PROPERTY_HINT_ENUM, "Hard (Fastest),Soft Very Low (Faster),Soft Low (Fast),Soft Medium (Average),Soft High (Slow),Soft Ultra (Slowest)"), 2);
 	GLOBAL_DEF("rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality.mobile", 0);
 	GLOBAL_DEF("rendering/lights_and_shadows/positional_shadow/atlas_16_bits", true);
