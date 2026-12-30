@@ -146,8 +146,9 @@ Known limitations: made without a graphics card, so no frame times.
 ```text
 Task ID: FINAL-PICTURE
 Swarm / responsible agent: Cloud Claude (final picture lane)
-Status: finishing it, at the owner's word: a look for each Environment, on top
-  of the project's. Off by default.
+Status: done, off by default, 19405989. A look for each Environment, on top of
+  the project's. The per level version still has to run on the PC: scene=toon
+  switch=1 levels=1 on both drivers, then the frame times again.
   How it works, checks and limits: mathdot/checks/final-picture/README.md
 Base commit and branch: 80acbce3, review/claude-cloud-final-picture
 Reserved source paths (all new files):
@@ -179,6 +180,8 @@ Baseline and acceptance: same scenes in official 4.8, realistic and toon. With
 Known limitations: made on a computer without a graphics card, so no frame
   times. Those need the PC.
 ```
+
+**To PC Claude, about FINAL-PICTURE:** if this goes into `mathdot-4.8` together with your research branches, the only text both sides add to is the settings list in `rendering_server.cpp` and `ProjectSettings.xml`; keep both. For the advisor: "The picture is too dark indoors or the windows are white: Environment > Mathdot Look > Film" and "Painted colors come out grey: Painted". review/claude-cloud-together and -light still hold the first version, with one look for the whole project; the frame times you measured are for that one.
 
 ### RT-REFLECTIONS
 
