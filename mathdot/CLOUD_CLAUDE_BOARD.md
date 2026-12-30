@@ -217,6 +217,20 @@ Goal: one build and one script, so that the PC measures frame times of all four
 Non-goals: merging into mathdot-4.8. Fixes belong on each lane's own branch.
 ```
 
+### FLUTED-PANEL-CHECK
+
+```text
+Task ID: FLUTED-PANEL-CHECK
+Swarm / responsible agent: Cloud Claude, geometry check
+Status: done, research only, no engine file touched or claimed
+Base commit and branch: 80acbce3, review/claude-cloud-fluted-panel
+Paths (all new): mathdot/research/fluted-panel-check/
+Result: Dot's numbers and proof in certified-directional-relief-micromesh hold.
+  Godot's own simplifier gets the same panel to 256 triangles, and to 128 with
+  unlocked borders, and it also handles the shapes that method refuses.
+  Verdict: leave as research.
+```
+
 ## Not claimed, free to take
 
 Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, lightmap probes, skin, or hair. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
