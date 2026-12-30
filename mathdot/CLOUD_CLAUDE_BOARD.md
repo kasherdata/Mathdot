@@ -347,7 +347,9 @@ Known limitations: made without a graphics card, so no frame times.
 ```text
 Task ID: FIRE-SMOKE-MAGIC
 Swarm / responsible agent: Cloud Claude, fire lane
-Status: started 30 Dec
+Status: first version pushed (873fa436), off by default, waits for frame times.
+  Steps for the PC: mathdot/checks/fire/README.md, "For the PC". The game is
+  not changed; what it could use is up to Asad.
 Base commit and branch: 880e4780, review/claude-cloud-fire-magic
 Reserved source paths (all new):
   modules/mathdot_fire/ (node, compute shaders for the gas, volume shaders)
@@ -362,7 +364,9 @@ Non-goals: volumetric fog (fog.cpp), clouds, Godot's particles, sword trails,
   lightning, wet or burnt ground.
 Baseline and acceptance: the same effects made of flat particle cards and
   plain see-through shapes, seen from a game camera above.
-Known limitations: made without a graphics card, so no frame times.
+Known limitations: made without a graphics card, so no frame times. Built and
+  run on Linux with Vulkan only: Windows and Direct3D 12 are untested. Gas
+  flows through walls. No heat shimmer. The rest is in the README.
 ```
 
 ## Not claimed, free to take
