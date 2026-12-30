@@ -1,6 +1,6 @@
 # All new picture features in one build, second round
 
-Branch `review/claude-cloud-together-2`. It holds today's `mathdot-4.8` (d412154f) and everything the cloud has published for Mathdot's picture, each off until switched on:
+Branch `review/claude-cloud-together-2`. It holds today's `mathdot-4.8` (259c66d7) and everything the cloud has published for Mathdot's picture, each off until switched on:
 
 | Feature | Switch | Details |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ What was timed on 30 December isn't in this run. `--set old` runs it again, `--s
 
 ## Checked on the cloud, 2026-12-30 (software Vulkan, small pictures)
 
-- **All off, against today's `mathdot-4.8` (d412154f):** no pixel differs in 12 of 12 places, two from each kind of check. With SDFGI on, two runs of the same engine already differ a little, so those places had it off.
+- **All off, against `mathdot-4.8` (d412154f, the same engine as today's):** no pixel differs in 12 of 12 places, two from each kind of check. With SDFGI on, two runs of the same engine already differ a little, so those places had it off.
 - **Each feature alone, against its own branch:** no pixel differs for film look, lamp shadows, stone, leaves, skin, sky and water. Fire is random in each run, and looks the same. The bounced light has the brightness its own branch reports: 54, 35, 31, 68 and 14 in the hall.
 - **Nine together:** no errors, and with Vulkan's validation nothing beyond what the software driver always reports. Skin's setting was on too, but nothing in the square uses it.
 - **The script:** every kind of row ran.
