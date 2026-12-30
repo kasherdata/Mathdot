@@ -331,7 +331,18 @@ void sdfgi_process(vec3 vertex, vec3 normal, vec3 reflection, float roughness, o
 
 		float blend;
 		vec3 diffuse, specular;
-		sdfvoxel_gi_process(cascade, cascade_pos, cam_pos, cam_normal, world_normal, reflection, world_reflection, roughness, diffuse, specular);
+#ifdef MATHDOT_DETAILED_BOUNCE
+		// On dull surfaces, detailed bounced light replaces all of this. It only needs to know where SDFGI ends.
+		const bool covered = roughness >= 0.65;
+#else
+		const bool covered = false;
+#endif
+		if (covered) {
+			diffuse = vec3(0.0);
+			specular = vec3(0.0);
+		} else {
+			sdfvoxel_gi_process(cascade, cascade_pos, cam_pos, cam_normal, world_normal, reflection, world_reflection, roughness, diffuse, specular);
+		}
 
 		{
 			//process blend
@@ -358,7 +369,7 @@ void sdfgi_process(vec3 vertex, vec3 normal, vec3 reflection, float roughness, o
 				ambient_light.a = 1.0 - blend;
 				reflection_light.a = 1.0 - blend;
 
-			} else {
+			} else if (!covered) {
 				vec3 diffuse2, specular2;
 				cascade_pos = (cam_pos - sdfgi.cascades[cascade + 1].position) * sdfgi.cascades[cascade + 1].to_probe;
 				sdfvoxel_gi_process(cascade + 1, cascade_pos, cam_pos, cam_normal, world_normal, reflection, world_reflection, roughness, diffuse2, specular2);

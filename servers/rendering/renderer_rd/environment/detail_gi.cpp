@@ -304,7 +304,7 @@ void DetailGI::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Volumes 
 		const RID guide = slice(HISTORY_GUIDE[now]);
 		{
 			RID mode_shader = begin(MODE_FILTER);
-			const int filters = 4;
+			const int filters = 5;
 			for (int i = 0; i < filters; i++) {
 				RID to_light = slice(FILTER_LIGHT[i & 1]);
 				RID to_change = slice(FILTER_CHANGE[i & 1]);

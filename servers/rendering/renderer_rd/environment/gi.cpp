@@ -440,10 +440,11 @@ void GI::SDFGI::create(RID p_env, const Vector3 &p_world_position, uint32_t p_re
 
 	{
 		RD::TextureFormat tf_render = tf_sdf;
-		tf_render.format = RD::DATA_FORMAT_R16_UINT;
-		render_albedo = create_clear_texture(tf_render, "SDFGI Render Albedo");
-
 		tf_render.format = RD::DATA_FORMAT_R32_UINT;
+		tf_render.usage_bits |= RD::TEXTURE_USAGE_STORAGE_ATOMIC_BIT; // The upper 16 bits rank surfaces that share a cell.
+		render_albedo = create_clear_texture(tf_render, "SDFGI Render Albedo");
+		tf_render.usage_bits &= ~RD::TEXTURE_USAGE_STORAGE_ATOMIC_BIT;
+
 		render_emission = create_clear_texture(tf_render, "SDFGI Render Emission");
 		render_emission_aniso = create_clear_texture(tf_render, "SDFGI Render Emission Aniso");
 
@@ -3774,6 +3775,9 @@ void GI::init(SkyRD *p_sky) {
 			variants.push_back(ShaderRD::VariantDefine(group, vrs_base + "\n#define USE_SDFGI\n\n#define USE_VOXEL_GI_INSTANCES\n#define SAMPLE_VOXEL_GI_NEAREST\n", default_enabled)); // MODE_COMBINED_WITHOUT_SAMPLER
 		}
 
+		if (detail_gi.is_enabled()) {
+			defines += "\n#define MATHDOT_DETAILED_BOUNCE\n";
+		}
 		shader.initialize(variants, defines);
 
 		bool vrs_supported = RendererSceneRenderRD::get_singleton()->is_vrs_supported();
