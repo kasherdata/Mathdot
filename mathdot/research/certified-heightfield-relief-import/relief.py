@@ -173,7 +173,7 @@ def metrics(H,V,I,ref,locked=False):
  rng=np.random.default_rng(862);q=rng.dirichlet(np.ones(3),size=8);p=np.einsum('ka,tad->tkd',q,V[I]);observed=0.
  for x,y,h in p.reshape(-1,3):observed=max(observed,abs(h-height(H,x,y)))
  used=np.unique(I).size
- return dict(vertices=len(V),used_vertices=int(used),triangles=len(I),bytes32v12tri=int(32*used+12*len(I)),native_retained_bytes32v12tri=int(32*len(V)+12*len(I)),height_error_mm=float(1000*e),sample_error_mm=1000*observed,certificate_violation=bool(observed>e+1e-10),topology=top,views={str(a):scores(ref[a],raster(H,V,I,a,normalmap=True)) for a in ref})
+ return dict(vertices=len(V),used_vertices=int(used),triangles=len(I),bytes32v12tri=int(32*used+12*len(I)),native_retained_bytes32v12tri=int(32*len(V)+12*len(I)),height_error_mm=float(1000*e) if math.isfinite(e) else None,certificate_status='bounded' if math.isfinite(e) else 'refused_zero_projected_area',sample_error_mm=1000*observed,certificate_violation=bool(math.isfinite(e) and observed>e+1e-10),topology=top,views={str(a):scores(ref[a],raster(H,V,I,a,normalmap=True)) for a in ref})
 if sys.argv[1]=='prepare':
  out={}
  for k in KINDS:
@@ -195,7 +195,7 @@ elif sys.argv[1]=='eval':
    r=metrics(H,Q,ii,ref);r['native_lod_size']=v.get('size');d['native-'+str(j)]=r
   for mm in (1,2,4):
    for lock in (True,False):
-    V,I,extra=adaptive(H,mm/1000,lock);r=metrics(H,V,I,ref,lock);r.update(extra);r['qualified']=extra['refused_cells']==0 and r['height_error_mm']<=mm and not r['certificate_violation'] and not r['topology']['open_interior'] and not r['topology']['nonmanifold'] and not r['topology']['nonpositive'] and abs(r['topology']['signed_area']-N*N)<1e-6 and r['topology']['locked_ok'];d['adapt-'+str(mm)+'-'+str(int(lock))]=r
+    V,I,extra=adaptive(H,mm/1000,lock);r=metrics(H,V,I,ref,lock);r.update(extra);r['qualified']=extra['refused_cells']==0 and r['height_error_mm'] is not None and r['height_error_mm']<=mm and not r['certificate_violation'] and not r['topology']['open_interior'] and not r['topology']['nonmanifold'] and not r['topology']['nonpositive'] and abs(r['topology']['signed_area']-N*N)<1e-6 and r['topology']['locked_ok'];d['adapt-'+str(mm)+'-'+str(int(lock))]=r
   for a in (0,65,80):
    # Normal-mapped top-plane and ideal POM upper bound (perfect interior hits on plane proxy).
    F=np.zeros_like(H)+.03;V,I=uniform(F,N);q=raster(H,V,I,a,normalmap=True);rd,rs=ref[a];mask=np.isfinite(q[0])&np.isfinite(rd);pom=(np.where(mask,rd,-np.inf),np.where(mask,rs,0))
