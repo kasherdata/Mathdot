@@ -38,7 +38,24 @@ Research: gln-bilinear-relief-crossing, thin-sheet-positive-transport, thin-film
 
 `wet_ground` takes the water level from the game. It doesn't work out where rain collects. `eye_iris` treats the front of the eye as part of the mesh, so a mesh with a bulging cornea looks best.
 
-Made on 2026-12-30 with the software driver llvmpipe (Vulkan), 960 by 540. **Not known yet:** any time on a graphics card, Direct3D 12, and how the pieces look with real textures. `deep_relief` is the one that could be slow.
+Made on 2026-12-30 with the software driver llvmpipe (Vulkan), 960 by 540. A Radeon RX 9060 XT gives the same results with Direct3D 12 and Vulkan. **Not known yet:** how the pieces look with real textures.
+
+## Graphics card, 2026-12-30
+
+AMD Radeon RX 9060 XT, Windows 11, 2560x1440, median of 6 runs each, off and on in turns, nothing else heavy running. Half a percent is the noise.
+
+| Switch or piece | Direct3D 12, ms off → on | Vulkan, ms off → on |
+| --- | --- | --- |
+| `correct_anisotropy_flow` | 0.891 → 0.893 (+0.3 %) |  |
+| `correct_clearcoat_probes` | 1.127 → 1.126 (-0.0 %) |  |
+| `leaf` | 1.068 → 1.023 (-4.2 %) |  |
+| `relief_time` | 0.878 → 1.724 (+96.4 %) |  |
+| `wet` | 1.567 → 1.715 (+9.4 %) |  |
+| `eye` | 1.127 → 1.135 (+0.7 %) |  |
+
+For the shader pieces, "off" is the common way, and the piece fills the whole view. **`deep_relief` doubles the time of such a scene**, so use it near the camera only. `wet_ground` costs 9 %, `backlit_leaf` is a little cheaper than BACKLIGHT.
+
+**Everything off** gives the same picture as `880e4780` on both drivers, compared in five more scenes (decals, flow maps, clearcoat). Where two runs of the old build already differ (TAA with contact shadows, fog), the new build differs by as much.
 
 ## Run it
 

@@ -17,7 +17,7 @@ Do not enable experimental rendering options by default. F82 metal Fresnel remai
 
 ## 2026-12-30 — Research applied, batch 3: engine faults and five more shader pieces, with discoveries
 
-**REVIEW:** branch `review/claude-applied-research-3`, on top of batch 2. Three repairs without a switch (root motion over whole loops, old collision triangles, occluders from lines), three switches that are off (decal colors, flow maps, clearcoat indoors) and the shader pieces wet_ground, thin_film, backlit_leaf, deep_relief and eye_iris. Graphics card times are pending. Results: [checks/applied-research-3](checks/applied-research-3/README.md).
+**MERGED** after tests on Windows with a Radeon RX 9060 XT, Direct3D 12 and Vulkan: branch `review/claude-applied-research-3`, on top of batch 2. Three repairs without a switch (root motion over whole loops, old collision triangles, occluders from lines), three switches that are off (decal colors, flow maps, clearcoat indoors) and the shader pieces wet_ground, thin_film, backlit_leaf, deep_relief and eye_iris. The corrections cost no measurable time; `deep_relief` doubles the time of a scene that it fills. Results: [checks/applied-research-3](checks/applied-research-3/README.md).
 
 **Discoveries made while applying them.** They hold for other engines too.
 
@@ -30,7 +30,7 @@ Do not enable experimental rendering options by default. F82 metal Fresnel remai
 
 ## 2026-12-30 — Research applied, batch 2: picture quality and shader pieces, with discoveries
 
-**REVIEW:** branch `review/claude-applied-research-2`, on top of batch 1. Six settings, all off by default, one repair of `Mesh.create_outline()`, and five shader pieces that ship inside the engine (`MathdotShaders`). Checked against exact references; graphics card times are pending. Results: [checks/applied-research-2](checks/applied-research-2/README.md).
+**MERGED** after tests on Windows with a Radeon RX 9060 XT, Direct3D 12 and Vulkan: branch `review/claude-applied-research-2`, on top of batch 1. Six settings, all off by default, one repair of `Mesh.create_outline()`, and five shader pieces that ship inside the engine (`MathdotShaders`). Checked against exact references. The corrections cost no measurable time. Results: [checks/applied-research-2](checks/applied-research-2/README.md).
 
 **Discoveries made while applying them.** They hold for other engines too.
 
@@ -43,7 +43,7 @@ Do not enable experimental rendering options by default. F82 metal Fresnel remai
 
 ## 2026-12-30 — Research applied to the renderer, batch 1, with discoveries
 
-**REVIEW:** branch `review/claude-applied-research-1`, parent `880e4780`. Ten ideas and one discovery are built in, all off by default. Native pictures are compared; graphics card times are pending. Settings, results and steps: [checks/applied-research-1](checks/applied-research-1/README.md). How an agent finds what fits its game: [AGENT_GUIDE.md](AGENT_GUIDE.md) and the class `MathdotAdvisor`.
+**MERGED** after tests on Windows with a Radeon RX 9060 XT, Direct3D 12 and Vulkan: branch `review/claude-applied-research-1`, parent `880e4780`. Ten ideas and one discovery are built in. Two speedups are on by default now, SSIL (9 to 10 % less) and unused sun shadow reads (2 % less). In a real game all together take 4.6 % off the graphics time. Three gained nothing: [FAILED_RESULTS.md](research/FAILED_RESULTS.md). Settings, results and steps: [checks/applied-research-1](checks/applied-research-1/README.md). How an agent finds what fits its game: [AGENT_GUIDE.md](AGENT_GUIDE.md) and the class `MathdotAdvisor`.
 
 **Discoveries made while applying them.** They hold for other engines too.
 

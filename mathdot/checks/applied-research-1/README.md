@@ -1,6 +1,6 @@
 # Applied research, batch 1
 
-Eleven changes from the research, built into the Forward+ renderer. Each has its own setting under `rendering/`, off by default. With all of them off, all 12 scenes give the same picture as a build without the changes (`880e4780`), pixel by pixel.
+Eleven changes from the research, built into the Forward+ renderer. Each has its own setting under `rendering/`. Two are on by default since they were timed: `skip_empty_ssil_samples` and `skip_unused_sun_shadow_reads`. With all of them off, all 12 scenes give the same picture as a build without the changes (`880e4780`), pixel by pixel.
 
 | Setting | Research it comes from | Pictures, off against on |
 | --- | --- | --- |
@@ -20,7 +20,45 @@ Made on 2026-12-30 with the software driver llvmpipe (Vulkan), 960 by 540, 12 fr
 
 **The shortcuts do run in these scenes.** A second build in which each one was broken on purpose changed between 3,584 and 518,165 pixels per case. Without that, "identical" could also mean that a switch did nothing.
 
-**Not known yet:** any time on a graphics card, and Direct3D 12. A software driver can't answer either.
+A Radeon RX 9060 XT gives the same results with Direct3D 12 and Vulkan.
+
+## Graphics card, 2026-12-30
+
+AMD Radeon RX 9060 XT, Windows 11, 2560x1440, median of 6 runs each, off and on in turns, nothing else heavy running. Half a percent is the noise.
+
+| Switch or piece | Direct3D 12, ms off → on | Vulkan, ms off → on |
+| --- | --- | --- |
+| `skip_empty_ssil_samples` | 2.526 → 2.288 (-9.4 %) | 2.377 → 2.143 (-9.8 %) |
+| `skip_lit_contact_shadow_groups` | 2.083 → 2.086 (+0.1 %) | 1.924 → 1.958 (+1.8 %) |
+| `skip_lamps_facing_away` | 1.914 → 1.856 (-3.0 %) | 1.938 → 1.863 (-3.9 %) |
+| `skip_unused_sun_shadow_reads` | 1.508 → 1.482 (-1.7 %) | 1.440 → 1.413 (-1.9 %) |
+| `skip_invisible_decal_maps` | 2.162 → 2.150 (-0.5 %) | 1.997 → 1.986 (-0.6 %) |
+| `exact_cluster_range` | 1.500 → 1.494 (-0.4 %) | 1.466 → 1.464 (-0.1 %) |
+| `grouped_volumetric_fog_filter` | 2.942 → 2.949 (+0.2 %) | 2.835 → 2.842 (+0.2 %) |
+| `single_compare_msaa_resolve` | 2.681 → 2.681 (+0.0 %) | 2.527 → 2.527 (+0.0 %) |
+| `soft_sun_shadow_blend` | 1.883 → 1.662 (-11.7 %) | 1.723 → 1.561 (-9.4 %) |
+| `even_reflection_blur` | 2.438 → 2.442 (+0.2 %) | 2.224 → 2.226 (+0.1 %) |
+| `correct_sheared_objects` | 1.907 → 1.907 (-0.0 %) | 1.751 → 1.751 (+0.0 %) |
+
+In a real game (Direct3D 12, 1920x1080, four views each in an indoor level with 44 lamps and in a sunny outdoor level, SSIL on, sun with a light size):
+
+| Switch | Indoors, 9.8 ms | Outdoors, 4.7 ms |
+| --- | --- | --- |
+| all together | -4.6 % | -4.6 % |
+| `soft_sun_shadow_blend` 0.1 | -2.9 % | -3.5 % |
+| `skip_empty_ssil_samples` | -1.5 % | -1.6 % |
+| `skip_lamps_facing_away` | 0.0 % | +0.7 % |
+| `grouped_volumetric_fog_filter` | -0.5 % | +1.0 % (no fog there, so this is noise) |
+| `skip_lit_contact_shadow_groups`, contact shadows switched on for the test | +0.2 % | |
+
+What follows from it:
+
+- **On by default:** `skip_empty_ssil_samples` and `skip_unused_sun_shadow_reads`. They gain on both drivers, lose nowhere, and the picture is the same.
+- **Worth switching on:** `soft_sun_shadow_blend` 0.1 for a sun with a light size. No line shows where the shadow maps meet, in the test scene and in the game. It stays off because it changes the picture a little.
+- **Only after measuring in your game:** `skip_lamps_facing_away`, `skip_invisible_decal_maps` and `exact_cluster_range`.
+- **No gain here:** the other three speedups. See [FAILED_RESULTS.md](../../research/FAILED_RESULTS.md). `MathdotAdvisor` no longer suggests them.
+
+**Everything off** gives the same picture as `880e4780` on both drivers, compared in all 12 scenes. Where two runs of the old build already differ (TAA with contact shadows, fog), the new build differs by as much.
 
 ## Run it
 

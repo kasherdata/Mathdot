@@ -1535,12 +1535,12 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 							prev_time = !backward ? start : end;
 						}
 						if (skipped_loops > 0) {
-							double far = backward ? start : end;
-							double near = backward ? end : start;
+							double far_time = backward ? start : end;
+							double near_time = backward ? end : start;
 							Vector3 loc[3];
-							if (a->try_position_track_interpolate(i, near, &loc[0]) == OK) {
+							if (a->try_position_track_interpolate(i, near_time, &loc[0]) == OK) {
 								a->try_position_track_interpolate(i, time, &loc[1]);
-								a->try_position_track_interpolate(i, far, &loc[2]);
+								a->try_position_track_interpolate(i, far_time, &loc[2]);
 								for (Vector3 &l : loc) {
 									l = post_process_key_value(a, i, l, t->object_id, t->bone_idx);
 								}
@@ -1548,7 +1548,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 								if (rot_track >= 0) {
 									Quaternion rot[2];
 									a->try_rotation_track_interpolate(rot_track, time, &rot[0]);
-									a->try_rotation_track_interpolate(rot_track, far, &rot[1]);
+									a->try_rotation_track_interpolate(rot_track, far_time, &rot[1]);
 									for (Quaternion &r : rot) {
 										r = post_process_key_value(a, rot_track, r, t->object_id, t->bone_idx);
 									}

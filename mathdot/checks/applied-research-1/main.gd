@@ -8,6 +8,7 @@ extends Node3D
 
 var args := {"case": "all", "out": "", "frames": "12", "time": "0", "scan": "0"}
 var _rng := RandomNumberGenerator.new()
+var _bumps: ImageTexture
 
 
 func _ready() -> void:
@@ -59,14 +60,16 @@ func _material(color: Color, bumps := false, rough := 0.6) -> StandardMaterial3D
 	material.albedo_color = color
 	material.roughness = rough
 	if bumps:
-		var noise := FastNoiseLite.new()
-		noise.seed = 3
-		noise.frequency = 0.05
-		var image := noise.get_seamless_image(256, 256)
-		image.bump_map_to_normal_map(6.0)
-		image.generate_mipmaps()
+		if _bumps == null:
+			var noise := FastNoiseLite.new()
+			noise.seed = 3
+			noise.frequency = 0.05
+			var image := noise.get_seamless_image(256, 256)
+			image.bump_map_to_normal_map(6.0)
+			image.generate_mipmaps()
+			_bumps = ImageTexture.create_from_image(image)
 		material.normal_enabled = true
-		material.normal_texture = ImageTexture.create_from_image(image)
+		material.normal_texture = _bumps
 		material.uv1_triplanar = true
 	return material
 

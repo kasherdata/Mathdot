@@ -25,7 +25,22 @@ Picture quality and new abilities. The settings are under `rendering/`, off by d
 
 Research: triplanar-surface-gradient, terrain-logit-height-gradient, foliage-elastica-wind-normals, stochastic-material-covariance-tiling and frontier-stochastic-tiling, cloth-sheen-certified-basis.
 
-Made on 2026-12-30 with the software driver llvmpipe (Vulkan), 960 by 540. **Not known yet:** any time on a graphics card, Direct3D 12, and how the pieces look with real textures.
+Made on 2026-12-30 with the software driver llvmpipe (Vulkan), 960 by 540. A Radeon RX 9060 XT gives the same results with Direct3D 12 and Vulkan, apart from the last digit. **Not known yet:** how the pieces look with real textures.
+
+## Graphics card, 2026-12-30
+
+AMD Radeon RX 9060 XT, Windows 11, 2560x1440, median of 6 runs each, off and on in turns, nothing else heavy running. Half a percent is the noise.
+
+| Switch or piece | Direct3D 12, ms off → on | Vulkan, ms off → on |
+| --- | --- | --- |
+| `single_exponent_fog` | 1.294 → 1.294 (+0.0 %) | 1.281 → 1.281 (+0.0 %) |
+| `exact_color_lut` | 0.915 → 0.916 (+0.1 %) |  |
+| `exact_bent_normal_occlusion` | 0.845 → 0.846 (+0.2 %) |  |
+| `taa_reset_offscreen` | 1.630 → 1.622 (-0.5 %) |  |
+
+The corrections cost nothing that can be measured. `single_exponent_fog` gains nothing either and is noted in [FAILED_RESULTS.md](../../research/FAILED_RESULTS.md).
+
+**Everything off** gives the same picture as `880e4780` on both drivers, compared in five more scenes (fog, color table, bent normals, TAA). Where two runs of the old build already differ (TAA with contact shadows, fog), the new build differs by as much.
 
 ## Run it
 

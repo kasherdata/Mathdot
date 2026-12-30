@@ -3704,10 +3704,10 @@ void RenderingServer::init() {
 	GLOBAL_DEF_RST("rendering/mathdot/rd_static_bone_bounds", false);
 
 	// Forward+ shortcuts that leave the picture as it is. Off until they are timed on graphics cards.
-	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_empty_ssil_samples", false);
+	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_empty_ssil_samples", true);
 	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_lit_contact_shadow_groups", false);
 	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_lamps_facing_away", false);
-	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_unused_sun_shadow_reads", false);
+	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_unused_sun_shadow_reads", true);
 	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_invisible_decal_maps", false);
 	GLOBAL_DEF_RST("rendering/mathdot/speed/exact_cluster_range", false);
 	GLOBAL_DEF_RST("rendering/mathdot/speed/grouped_volumetric_fog_filter", false);

@@ -49,14 +49,11 @@ namespace {
 
 enum FeatureId {
 	SSIL_SAMPLES,
-	CONTACT_SHADOWS,
 	LAMPS,
 	SUN_READS,
 	SUN_BLEND,
 	DECALS,
 	CLUSTER,
-	FOG_FILTER,
-	MSAA_RESOLVE,
 	BONE_BOUNDS,
 	SHEARED_OBJECTS,
 	REFLECTION_BLUR,
@@ -66,7 +63,6 @@ enum FeatureId {
 	LOOT_TABLE,
 	SCHEDULE,
 	CROWD_FLOW,
-	FOG_EXPONENT,
 	BENT_NORMALS,
 	COLOR_LUT,
 	TAA_OFFSCREEN,
@@ -100,45 +96,29 @@ struct Feature {
 
 const Feature FEATURES[] = {
 	{ SSIL_SAMPLES, "rendering/mathdot/speed/skip_empty_ssil_samples", true, false, 1,
-			"Screen-space indirect light skips texture reads for samples that add no light.",
+			"Screen-space indirect light skips texture reads for samples that add no light. On by default: 9 percent less in a test scene, 1.5 percent in a real game.",
 			"An environment uses SSIL. Best with smooth walls and floors.",
 			"One comparison per sample. Dense foliage might not gain." },
-	{ CONTACT_SHADOWS, "rendering/mathdot/speed/skip_lit_contact_shadow_groups", true, false, 1,
-			"Contact shadows skip the search for pixels that are certainly lit.",
-			"Contact shadows are on in the project and on a DirectionalLight3D. Best with smooth ground.",
-			"A lowest and highest depth per group of 64 pixels. Busy ground might not gain." },
 	{ LAMPS, "rendering/mathdot/speed/skip_lamps_facing_away", true, false, 1,
-			"Lamps are skipped on surfaces that face away from them, with their shadow.",
+			"Lamps are skipped on surfaces that face away from them, with their shadow. 3 to 4 percent less in a test scene, nothing in a real game with 44 lamps.",
 			"Omni or spot lights with shadows shine on walls and characters.",
 			"One comparison per pixel and lamp. Strong normal maps can make it slower." },
 	{ SUN_READS, "rendering/mathdot/speed/skip_unused_sun_shadow_reads", true, false, 1,
-			"Sun shadow reads without weight are skipped.",
+			"Sun shadow reads without weight are skipped. On by default: nearly 2 percent less in a test scene.",
 			"A shadowed DirectionalLight3D blends its splits and has no light size, or much of the view lies beyond its shadow distance.",
 			"One comparison per pixel." },
 	{ SUN_BLEND, "rendering/mathdot/soft_sun_shadow_blend", true, true, 0.1,
-			"Soft sun shadows read one shadow map instead of two on most pixels, and are sharper near the camera.",
+			"Soft sun shadows read one shadow map instead of two on most pixels, and are sharper near the camera. 9 to 12 percent less in a test scene, 3 percent in a real game.",
 			"A shadowed DirectionalLight3D has a light size and blends its splits.",
 			"Changes the picture a little. Check that no line shows where the shadow maps meet." },
 	{ DECALS, "rendering/mathdot/speed/skip_invisible_decal_maps", true, false, 1,
-			"Decals skip their normal and ORM textures where they are see-through.",
+			"Decals skip their normal and ORM textures where they are see-through. Half a percent less in a scene full of decals.",
 			"Many decals with normal or ORM textures overlap on the screen.",
 			"One comparison per decal and pixel." },
 	{ CLUSTER, "rendering/mathdot/speed/exact_cluster_range", true, false, 1,
-			"Pixels visit fewer lights, decals and probes that don't reach them.",
+			"Pixels visit fewer lights, decals and probes that don't reach them. The measured gain is within the noise.",
 			"More than 32 lamps, decals or reflection probes are in view at once.",
 			"Practically nothing. No gain with fewer." },
-	{ FOG_FILTER, "rendering/mathdot/speed/grouped_volumetric_fog_filter", true, false, 1,
-			"The blur of volumetric fog needs a quarter of its texture reads.",
-			"An environment uses volumetric fog, and its filter is on in the project.",
-			"Some shared memory on the graphics card. Very small fog volumes might not gain." },
-	{ MSAA_RESOLVE, "rendering/mathdot/speed/single_compare_msaa_resolve", true, false, 1,
-			"Fewer comparisons when MSAA is combined with screen-space effects or bounced light.",
-			"MSAA 4x or 8x together with SSAO, SSIL, SSR or SDFGI.",
-			"Nothing. The gain is expected to be very small." },
-	{ FOG_EXPONENT, "rendering/mathdot/speed/single_exponent_fog", true, false, 1,
-			"Fog by distance and fog by height share one exponential function.",
-			"An environment has normal fog that also depends on the height, and doesn't use the depth curve.",
-			"Nothing. The gain is expected to be very small." },
 	{ BENT_NORMALS, "rendering/mathdot/exact_bent_normal_occlusion", true, true, 1,
 			"Reflections in creases darken by the exact amount instead of an estimate.",
 			"Materials use bent normal maps, for example on armor, skin and carved walls.",
@@ -214,7 +194,7 @@ const Feature FEATURES[] = {
 	{ SHADER_WET, "MathdotShaders.get_include(\"wet_ground\")", false, true, 0,
 			"Makes ground wet: it darkens as real wet stone does, and puddles fill its low places.",
 			"Rain, shores, cellars and caves, on ground with a height texture. One number raises or dries the water.",
-			"A little arithmetic, and one height texture read if the material has none yet." },
+			"A little arithmetic, and one height texture read if the material has none yet. 9 percent more in a test scene filled with it." },
 	{ SHADER_FILM, "MathdotShaders.get_include(\"thin_film\")", false, true, 0,
 			"The shifting colors of soap bubbles, oil on water, beetle shells and heated steel.",
 			"Bubbles, oil puddles, shells, tempered blades, pearls or magic crystals.",
@@ -226,7 +206,7 @@ const Feature FEATURES[] = {
 	{ SHADER_RELIEF, "MathdotShaders.get_include(\"deep_relief\")", false, true, 0,
 			"Gives flat walls and floors real depth from a height texture, without steps or missed edges.",
 			"Brick, carvings, cobbles and scales seen up close at a slant.",
-			"Four texel reads per texel that the view passes, up to 48. Use it near the camera only." },
+			"Four texel reads per texel that the view passes, up to 48. It doubled the time of a test scene filled with it. Use it near the camera only." },
 	{ SHADER_EYE, "MathdotShaders.get_include(\"eye_iris\")", false, true, 0,
 			"Eyes whose iris lies behind a clear, bent front, so it stays deep and alive from the side.",
 			"Characters whose faces fill a good part of the screen.",
@@ -254,7 +234,6 @@ struct Counts {
 	int shadowed_lamps = 0;
 	int soft_blended_suns = 0;
 	int hard_blended_suns = 0;
-	int contact_shadow_suns = 0;
 	int decals = 0;
 	int decals_with_maps = 0;
 	int probes = 0;
@@ -263,11 +242,8 @@ struct Counts {
 	int sheared = 0;
 	int ssil = 0;
 	int ssr = 0;
-	int screen_effects = 0;
-	int volumetric_fog = 0;
 	int sdfgi = 0;
 	int sdfgi_with_sky = 0;
-	int height_fog = 0;
 	int color_tables = 0;
 	int bent_normals = 0;
 	int cutouts = 0;
@@ -289,12 +265,9 @@ void count_environment(const Ref<Environment> &p_environment, HashSet<ObjectID> 
 	const bool sky = reflections == Environment::REFLECTION_SOURCE_SKY || (reflections == Environment::REFLECTION_SOURCE_BG && p_environment->get_background() == Environment::BG_SKY);
 	r_counts.skyless += !sky;
 	r_counts.ssr += p_environment->is_ssr_enabled();
-	r_counts.volumetric_fog += p_environment->is_volumetric_fog_enabled();
 	r_counts.sdfgi += p_environment->is_sdfgi_enabled();
 	r_counts.sdfgi_with_sky += p_environment->is_sdfgi_enabled() && p_environment->is_sdfgi_reading_sky_light();
-	r_counts.height_fog += p_environment->is_fog_enabled() && p_environment->get_fog_mode() == Environment::FOG_MODE_EXPONENTIAL && Math::abs(p_environment->get_fog_height_density()) >= 0.0001;
 	r_counts.color_tables += p_environment->is_adjustment_enabled() && p_environment->get_adjustment_color_correction().is_valid();
-	r_counts.screen_effects += p_environment->is_ssao_enabled() || p_environment->is_ssil_enabled() || p_environment->is_ssr_enabled() || p_environment->is_sdfgi_enabled();
 }
 
 void count_material(const Ref<Material> &p_material, HashSet<ObjectID> &r_seen, Counts &r_counts) {
@@ -346,7 +319,6 @@ void count_nodes(Node *p_root, Counts &r_counts) {
 					const bool soft = sun->get_param(Light3D::PARAM_SIZE) > 0.0 && sun->get_param(Light3D::PARAM_SHADOW_BLUR) > 0.0;
 					(soft ? r_counts.soft_blended_suns : r_counts.hard_blended_suns)++;
 				}
-				r_counts.contact_shadow_suns += sun->get_allow_contact_shadows();
 			}
 		} else if (Object::cast_to<OmniLight3D>(node) || Object::cast_to<SpotLight3D>(node)) {
 			r_counts.lamps++;
@@ -415,12 +387,8 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 	const ProjectSettings *settings = ProjectSettings::get_singleton();
 	const String rendering_method = settings->get_setting_with_override("rendering/renderer/rendering_method");
 	const bool forward_plus = rendering_method == "forward_plus";
-	const bool contact_shadows = settings->get_setting_with_override("rendering/lights_and_shadows/contact_shadow/enabled");
-	const bool fog_filter = int(settings->get_setting_with_override("rendering/environment/volumetric_fog/use_filter")) != 0;
-	int msaa = settings->get_setting_with_override("rendering/anti_aliasing/quality/msaa_3d");
 	bool taa = settings->get_setting_with_override("rendering/anti_aliasing/quality/use_taa");
 	if (p_root->is_inside_tree()) {
-		msaa = p_root->get_viewport()->get_msaa_3d();
 		taa = p_root->get_viewport()->is_using_taa();
 	}
 
@@ -431,10 +399,6 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 			case SSIL_SAMPLES: {
 				fits = counts.ssil > 0;
 				found = vformat("%d environments with SSIL", counts.ssil);
-			} break;
-			case CONTACT_SHADOWS: {
-				fits = contact_shadows && counts.contact_shadow_suns > 0;
-				found = vformat("%d suns allow contact shadows, project setting %s", counts.contact_shadow_suns, contact_shadows ? "on" : "off");
 			} break;
 			case LAMPS: {
 				fits = counts.shadowed_lamps > 0;
@@ -455,18 +419,6 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 			case CLUSTER: {
 				fits = counts.lamps > 32 || counts.decals > 32 || counts.probes > 32;
 				found = vformat("%d lamps, %d decals, %d reflection probes", counts.lamps, counts.decals, counts.probes);
-			} break;
-			case FOG_FILTER: {
-				fits = fog_filter && counts.volumetric_fog > 0;
-				found = vformat("%d environments with volumetric fog, filter %s", counts.volumetric_fog, fog_filter ? "on" : "off");
-			} break;
-			case MSAA_RESOLVE: {
-				fits = msaa >= Viewport::MSAA_4X && counts.screen_effects > 0;
-				found = vformat("%d environments with such effects, MSAA %dx", counts.screen_effects, 1 << msaa);
-			} break;
-			case FOG_EXPONENT: {
-				fits = counts.height_fog > 0;
-				found = vformat("%d environments with fog by distance and height", counts.height_fog);
 			} break;
 			case BENT_NORMALS: {
 				fits = counts.bent_normals > 0;

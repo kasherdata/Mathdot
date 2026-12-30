@@ -51,7 +51,7 @@ static bool fits(const TypedArray<Dictionary> &p_result, const String &p_name) {
 	return false;
 }
 
-TEST_CASE("[Mathdot][Advisor] Every setting it names exists and starts off") {
+TEST_CASE("[Mathdot][Advisor] Every setting it names exists, and none that changes the picture starts on") {
 	const TypedArray<Dictionary> features = MathdotAdvisor::get_features();
 	CHECK(features.size() > 10);
 	for (int i = 0; i < features.size(); i++) {
@@ -61,7 +61,9 @@ TEST_CASE("[Mathdot][Advisor] Every setting it names exists and starts off") {
 		CHECK_FALSE(String(entry["cost"]).is_empty());
 		if (String(entry["kind"]) == "setting") {
 			CHECK_MESSAGE(ProjectSettings::get_singleton()->has_setting(entry["name"]), String(entry["name"]));
-			CHECK_MESSAGE(entry["current"] != entry["suggested"], String(entry["name"]));
+			if (entry["changes_picture"]) {
+				CHECK_MESSAGE(entry["current"] != entry["suggested"], String(entry["name"]));
+			}
 		}
 	}
 }

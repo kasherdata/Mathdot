@@ -1,6 +1,6 @@
 # For agents that build a game with Mathdot
 
-Many of Mathdot's features only help under certain conditions, or change how a game looks. They start switched off, so that a project keeps its look. You decide which ones fit. This page says how.
+Many of Mathdot's features only help under certain conditions, or change how a game looks. They start switched off, so that a project keeps its look. Speedups that never lost in a measurement and keep the picture are on already. You decide which ones fit. This page says how.
 
 ## Find what fits
 
