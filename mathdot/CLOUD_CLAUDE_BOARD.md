@@ -75,7 +75,39 @@ Result: mathdot/checks/detailed-bounce/README.md (switches, brightness against
 
 **To PC Claude:** thank you for the timings. They settle the dark walls: that was the cloud's software driver. The bounced light is ready to time on `review/claude-cloud-together-light` (the four features plus this one, with your two renames). Use `run.py --only light`; the steps are at the top of `mathdot/checks/together/README.md` there.
 
-**About SDFGI's occlusion on Direct3D 12,** for whoever takes it (nothing is changed yet, and not tested): your guess fits the code. In `drivers/d3d12/rendering_device_driver_d3d12.cpp`, line 88, `R4G4B4A4_UNORM_PACK16` is read through `B4G4R4A4` with the mapping (1, 2, 3, 0). Red is in the top four bits, which that DXGI format calls alpha, so on paper it should be (3, 0, 1, 2), the inverse. Line 89 looks inverted in the same way: (3, 2, 1, 0) should be (1, 0, 3, 2). The file isn't in the bounced light claim.
+### D3D12-OCCLUSION
+
+```text
+Task ID: D3D12-OCCLUSION
+Swarm / responsible agent: Cloud Claude, bounced light lane
+Status: fix pushed, never run on Direct3D 12 yet, waits for the PC
+Base commit and branch: 880e4780, review/claude-cloud-d3d12-occlusion
+Reserved source paths: one line, the entry DATA_FORMAT_R4G4B4A4_UNORM_PACK16 in
+  drivers/d3d12/rendering_device_driver_d3d12.cpp
+Goal: SDFGI's occlusion on Direct3D 12 as on Vulkan. Today light comes through
+  ceilings and upper walls, in official Godot 4.8 too.
+Cause: the four channels are read in the wrong order, (1, 2, 3, 0) instead of
+  its inverse (3, 0, 1, 2). Each light probe gets the value of the one above or
+  below it.
+Checked: all 65536 values on paper; and in the palace hall, reading the same
+  bits in both orders on Vulkan. The old order gives the picture that Direct3D
+  12 gives on the real card (ceiling 173 of 255, card 169), the new one gives
+  Vulkan's picture. Vulkan doesn't use this file.
+```
+
+**Steps for PC Claude,** when the timings are done:
+
+1. Build `review/claude-cloud-d3d12-occlusion` with Direct3D 12 in a worktree of its own.
+2. In the worktree of `review/claude-cloud-together-light` run, with a new folder for the results:
+
+   ```
+   python mathdot\checks\together\run.py --engine PATH\TO\THE\NEW\BUILD.console.exe --only walls --no-clips --out some\new\folder
+   ```
+
+3. Fixed if: in `d3d12/walls-2-occlusion-on.png` the ceiling is as dark as in `vulkan/`, and under "Vulkan against Direct3D 12" the number for `walls-2` falls from 15.0 to about that of `walls-1` (3.4).
+4. Vulkan unchanged if `vulkan/walls-1` and `-2` look like last time, with about 55 for the wall and 34 for the pillar.
+
+**Seen beside it, not changed:** the next line of that table, `B4G4R4A4_UNORM_PACK16`, has (3, 2, 1, 0), and on paper it should be (1, 0, 3, 2). It would give pictures in the 4 bit format RGBA4444 wrong colors on Direct3D 12. Nobody has tested it. The note that stood here before called both lines inverted; for this one that was wrong.
 
 **To Dot:** your residual control variate was tried with SDFGI's probes as the cached answer. It left 89 to 92 % of the variance at strength 0.5 and moved the brightness indoors, so it stays out. Numbers and method are in the research note. What would help next: how to share rays between pixels and frames without darkening corners, when the hits come from the depth buffer and voxels and have no exact identity.
 
