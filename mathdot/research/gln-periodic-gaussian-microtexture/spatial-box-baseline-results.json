@@ -1,0 +1,542 @@
+[
+  {
+    "lo": 40,
+    "hi": 40,
+    "deg": 0,
+    "wx": 0.003,
+    "wy": 0.003,
+    "angle": 0,
+    "separableAxis": true,
+    "method": "partial",
+    "cost": 54,
+    "selected": {
+      "n": 2,
+      "cost": 4,
+      "trainMax": 7.104640209476543e-9,
+      "holdMax": 7.104640209476543e-9,
+      "passed": true
+    }
+  },
+  {
+    "lo": 40,
+    "hi": 40,
+    "deg": 0,
+    "wx": 0.006,
+    "wy": 0.08,
+    "angle": 0,
+    "separableAxis": true,
+    "method": "partial",
+    "cost": 54,
+    "selected": {
+      "n": 4,
+      "cost": 16,
+      "trainMax": 3.615375451238023e-7,
+      "holdMax": 3.615375451238023e-7,
+      "passed": true
+    }
+  },
+  {
+    "lo": 40,
+    "hi": 40,
+    "deg": 0,
+    "wx": 0.08,
+    "wy": 0.006,
+    "angle": 0,
+    "separableAxis": true,
+    "method": "partial",
+    "cost": 54,
+    "selected": {
+      "n": 4,
+      "cost": 16,
+      "trainMax": 3.6153753746326345e-7,
+      "holdMax": 3.6153753746326345e-7,
+      "passed": true
+    }
+  },
+  {
+    "lo": 40,
+    "hi": 40,
+    "deg": 0,
+    "wx": 0.02,
+    "wy": 0.12,
+    "angle": 37,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 1456,
+    "selected": {
+      "n": 6,
+      "cost": 36,
+      "trainMax": 3.5567968570404673e-9,
+      "holdMax": 3.5567968570404673e-9,
+      "passed": true
+    }
+  },
+  {
+    "lo": 40,
+    "hi": 40,
+    "deg": 0,
+    "wx": 0.06,
+    "wy": 0.04,
+    "angle": 67,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 1456,
+    "selected": {
+      "n": 4,
+      "cost": 16,
+      "trainMax": 3.847326812689289e-8,
+      "holdMax": 3.847326812689289e-8,
+      "passed": true
+    }
+  },
+  {
+    "lo": 400,
+    "hi": 400,
+    "deg": 0,
+    "wx": 0.003,
+    "wy": 0.003,
+    "angle": 0,
+    "separableAxis": true,
+    "method": "partial",
+    "cost": 208,
+    "selected": {
+      "n": 2,
+      "cost": 4,
+      "trainMax": 7.091461938779631e-7,
+      "holdMax": 7.091461938779631e-7,
+      "passed": true
+    }
+  },
+  {
+    "lo": 400,
+    "hi": 400,
+    "deg": 0,
+    "wx": 0.006,
+    "wy": 0.08,
+    "angle": 0,
+    "separableAxis": true,
+    "method": "partial",
+    "cost": 208,
+    "selected": {
+      "n": 8,
+      "cost": 64,
+      "trainMax": 6.12116276554886e-8,
+      "holdMax": 6.12116276554886e-8,
+      "passed": true
+    }
+  },
+  {
+    "lo": 400,
+    "hi": 400,
+    "deg": 0,
+    "wx": 0.08,
+    "wy": 0.006,
+    "angle": 0,
+    "separableAxis": true,
+    "method": "partial",
+    "cost": 208,
+    "selected": {
+      "n": 8,
+      "cost": 64,
+      "trainMax": 6.121162732242169e-8,
+      "holdMax": 6.121162732242169e-8,
+      "passed": true
+    }
+  },
+  {
+    "lo": 400,
+    "hi": 400,
+    "deg": 0,
+    "wx": 0.02,
+    "wy": 0.12,
+    "angle": 37,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 13444,
+    "selected": {
+      "n": 12,
+      "cost": 144,
+      "trainMax": 1.6913971334631128e-9,
+      "holdMax": 1.6913971334631128e-9,
+      "passed": true
+    }
+  },
+  {
+    "lo": 400,
+    "hi": 400,
+    "deg": 0,
+    "wx": 0.06,
+    "wy": 0.04,
+    "angle": 67,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 13444,
+    "selected": {
+      "n": 6,
+      "cost": 36,
+      "trainMax": 5.54626546689363e-7,
+      "holdMax": 5.54626546689363e-7,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.02,
+    "hi": 120,
+    "deg": 7,
+    "wx": 0.003,
+    "wy": 0.003,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "partial",
+    "cost": 66,
+    "selected": {
+      "n": 2,
+      "cost": 68,
+      "trainMax": 3.5858693681056764e-8,
+      "holdMax": 3.5858693681056764e-8,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.02,
+    "hi": 120,
+    "deg": 7,
+    "wx": 0.006,
+    "wy": 0.08,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 68,
+    "selected": {
+      "n": 6,
+      "cost": 612,
+      "trainMax": 1.768014989966815e-8,
+      "holdMax": 1.768014989966815e-8,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.02,
+    "hi": 120,
+    "deg": 7,
+    "wx": 0.08,
+    "wy": 0.006,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "partial",
+    "cost": 66,
+    "selected": {
+      "n": 3,
+      "cost": 153,
+      "trainMax": 2.7475797192977325e-9,
+      "holdMax": 3.7020345677873934e-9,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.02,
+    "hi": 120,
+    "deg": 7,
+    "wx": 0.02,
+    "wy": 0.12,
+    "angle": 37,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 68,
+    "selected": {
+      "n": 6,
+      "cost": 612,
+      "trainMax": 3.3449610381541817e-7,
+      "holdMax": 3.3449610381541817e-7,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.02,
+    "hi": 120,
+    "deg": 7,
+    "wx": 0.06,
+    "wy": 0.04,
+    "angle": 67,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 68,
+    "selected": {
+      "n": 4,
+      "cost": 272,
+      "trainMax": 6.820098018556209e-7,
+      "holdMax": 6.820098018556209e-7,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.03,
+    "hi": 400,
+    "deg": 45,
+    "wx": 0.003,
+    "wy": 0.003,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 116,
+    "selected": {
+      "n": 2,
+      "cost": 4,
+      "trainMax": 1.7713530364726893e-7,
+      "holdMax": 1.7713530364726893e-7,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.03,
+    "hi": 400,
+    "deg": 45,
+    "wx": 0.006,
+    "wy": 0.08,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 116,
+    "selected": {
+      "n": 6,
+      "cost": 36,
+      "trainMax": 3.2786516390714837e-7,
+      "holdMax": 3.2786516390714837e-7,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.03,
+    "hi": 400,
+    "deg": 45,
+    "wx": 0.08,
+    "wy": 0.006,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 116,
+    "selected": {
+      "n": 6,
+      "cost": 36,
+      "trainMax": 3.2786516379612607e-7,
+      "holdMax": 3.2786516379612607e-7,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.03,
+    "hi": 400,
+    "deg": 45,
+    "wx": 0.02,
+    "wy": 0.12,
+    "angle": 37,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 116,
+    "selected": {
+      "n": 12,
+      "cost": 144,
+      "trainMax": 1.423832385327728e-9,
+      "holdMax": 1.423832385327728e-9,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.03,
+    "hi": 400,
+    "deg": 45,
+    "wx": 0.06,
+    "wy": 0.04,
+    "angle": 67,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 116,
+    "selected": {
+      "n": 6,
+      "cost": 36,
+      "trainMax": 1.2848938579779201e-9,
+      "holdMax": 1.2848938579779201e-9,
+      "passed": true
+    }
+  },
+  {
+    "lo": 2,
+    "hi": 70,
+    "deg": 30,
+    "wx": 0.003,
+    "wy": 0.003,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "partial",
+    "cost": 78,
+    "selected": {
+      "n": 2,
+      "cost": 12,
+      "trainMax": 7.0368322280245366e-9,
+      "holdMax": 7.0368322280245366e-9,
+      "passed": true
+    }
+  },
+  {
+    "lo": 2,
+    "hi": 70,
+    "deg": 30,
+    "wx": 0.006,
+    "wy": 0.08,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "partial",
+    "cost": 126,
+    "selected": {
+      "n": 6,
+      "cost": 108,
+      "trainMax": 1.6181012085780822e-10,
+      "holdMax": 3.609143026106487e-9,
+      "passed": true
+    }
+  },
+  {
+    "lo": 2,
+    "hi": 70,
+    "deg": 30,
+    "wx": 0.08,
+    "wy": 0.006,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "partial",
+    "cost": 108,
+    "selected": {
+      "n": 4,
+      "cost": 48,
+      "trainMax": 1.9213598489997707e-8,
+      "holdMax": 1.9213598489997707e-8,
+      "passed": true
+    }
+  },
+  {
+    "lo": 2,
+    "hi": 70,
+    "deg": 30,
+    "wx": 0.02,
+    "wy": 0.12,
+    "angle": 37,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 448,
+    "selected": {
+      "n": 6,
+      "cost": 108,
+      "trainMax": 8.096831538573213e-8,
+      "holdMax": 8.096831538573213e-8,
+      "passed": true
+    }
+  },
+  {
+    "lo": 2,
+    "hi": 70,
+    "deg": 30,
+    "wx": 0.06,
+    "wy": 0.04,
+    "angle": 67,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 448,
+    "selected": {
+      "n": 4,
+      "cost": 48,
+      "trainMax": 8.463500900113274e-9,
+      "holdMax": 8.463500900113274e-9,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.005,
+    "hi": 800,
+    "deg": 17,
+    "wx": 0.003,
+    "wy": 0.003,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 88,
+    "selected": {
+      "n": 3,
+      "cost": 99,
+      "trainMax": 2.4368027595755848e-9,
+      "holdMax": 2.9908070464657044e-9,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.005,
+    "hi": 800,
+    "deg": 17,
+    "wx": 0.006,
+    "wy": 0.08,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 88,
+    "selected": {
+      "n": 12,
+      "cost": 1584,
+      "trainMax": 3.67773589360354e-10,
+      "holdMax": 4.4109327301811163e-10,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.005,
+    "hi": 800,
+    "deg": 17,
+    "wx": 0.08,
+    "wy": 0.006,
+    "angle": 0,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 88,
+    "selected": {
+      "n": 6,
+      "cost": 396,
+      "trainMax": 8.948466412306288e-10,
+      "holdMax": 8.948466412306288e-10,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.005,
+    "hi": 800,
+    "deg": 17,
+    "wx": 0.02,
+    "wy": 0.12,
+    "angle": 37,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 88,
+    "selected": {
+      "n": 12,
+      "cost": 1584,
+      "trainMax": 3.0524111693797096e-7,
+      "holdMax": 3.0524111693797096e-7,
+      "passed": true
+    }
+  },
+  {
+    "lo": 0.005,
+    "hi": 800,
+    "deg": 17,
+    "wx": 0.06,
+    "wy": 0.04,
+    "angle": 67,
+    "separableAxis": false,
+    "method": "full",
+    "cost": 88,
+    "selected": {
+      "n": 6,
+      "cost": 396,
+      "trainMax": 1.1307926350845321e-7,
+      "holdMax": 1.3963552303319915e-7,
+      "passed": true
+    }
+  }
+]
