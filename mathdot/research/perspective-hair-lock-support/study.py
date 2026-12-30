@@ -16,7 +16,7 @@ def raw_center(k,j,s,t):
  return p
 def raw(k,j,s,t):
  h=1e-5;C=raw_center(k,j,s,t);T=unit(raw_center(k,j,s+h,t)-raw_center(k,j,s-h,t));U=unit(np.cross(T,[0,1,0]));V=unit(np.cross(T,U))
- r=(.015+.002*(j%2))*(.18+.82*(1-s)**.7);r*=1+.13*np.sin(7*PI*s+.3*j)*np.sin(PI*s)
+ r=(.015+.002*(j%2))*(.18+.82*(1-s)*(1-.25*s));r*=1+.13*np.sin(7*PI*s+.3*j)*np.sin(PI*s)
  angle=.7*s+.25*np.sin(3*PI*s)
  X=(U*np.cos(angle)[...,None]+V*np.sin(angle)[...,None])*r[...,None];Y=(-U*np.sin(angle)[...,None]+V*np.cos(angle)[...,None])*(r*(.55+.17*np.cos(2*PI*s+j)))[...,None]
  return np.stack([C,X,Y],-2)
