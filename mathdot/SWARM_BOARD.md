@@ -21,9 +21,9 @@ Snapshot 2026-12-29; statuses are working assignments, not access permissions. E
 | MCP-ASSET-IMPORT | Claude | merged | tools/agent/assets. |
 | MCP-GAME-TEST | Claude | merged | tools/agent/game-test. |
 | CONTACT-FIXES | Grumbus | merged | Missed capsule contacts (Godot Physics) and wrong entry points on tiny spheres. Their regression programs fail on be48cb01 (5 and 9 failures) and pass now. |
-| D3D12-BUILD | Claude | in progress 2026-12-29 | Windows builds with Direct3D 12. Reserved: mathdot/build.ps1, mathdot/templates.ps1. |
-| SDFGI-SWITCHES | Claude | in progress 2026-12-29 | Brief 138 goes into mathdot-4.8 as a switch, off by default, plus a new switch that counts the sky energy once. Reserved: servers/rendering/renderer_rd/environment/gi.cpp, gi.h, sky.cpp, sky.h and the SDFGI shaders. |
-| ROUGH-REFLECTIONS | Claude | planned | Brief 139 ported by hand, off by default. Reserved: the Forward+ scene shaders for lights and reflections, material_storage. Please leave these alone until this line says merged. |
+| D3D12-BUILD | Claude | merged 2026-12-29 | `-MesaLibs` in mathdot/build.ps1 and templates.ps1. All unit tests pass, and two 3D games run in it. |
+| SDFGI-SWITCHES | Claude | merged 2026-12-29, off by default | `mathdot_correct_directions` (brief 138) and `mathdot_correct_sky_energy`. Checks in checks/picture-quality-138 and checks/sdfgi-sky-energy. |
+| ROUGH-REFLECTIONS | Claude | HOLD, built, no visible gain | Brief 139 ported by hand for sky reflections and tried in a real game outdoors: no difference to see. Not merged. The scene shaders are free again. |
 | BOSUN-MATHLAB | Brother research / Grumbus review | ongoing | Separate new research notes and exact reproducible contributions; validated ledger integration by coordinator. |
 
 Grumbus's P0 native owned-scene authoring is already merged: 2599d9b24021d2a0687ca596e82fd43429f8626f. Do not duplicate. Claude lanes are intentionally distinct from ongoing Grumbus rendering/physics tests. Before new work, post task ID, branch/base and file reservation using the template in the protocol; only the integration coordinator modifies this board for shared reservations. If broad paths overlap, ask for explicit handoff rather than changing shared files independently.

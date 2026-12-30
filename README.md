@@ -190,6 +190,8 @@ mathdot\test.ps1
 mathdot\templates.ps1
 ```
 
+These build for Vulkan only. For Direct3D 12 as well, pass `-MesaLibs` to `build.ps1` and `templates.ps1`; the top of each script says what to download. A project that is set to Direct3D 12 falls back to Vulkan without it.
+
 The last line builds the two programs that finished games are exported with. Choose them in `Project > Export` under `Custom Template`.
 
 `mathdot\test.ps1 -Filter '*[Fork]*'` runs only the tests added here.
