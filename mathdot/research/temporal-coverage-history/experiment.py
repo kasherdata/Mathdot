@@ -188,8 +188,8 @@ def execute(preview=None):
   for seed in [37,93]:
    C,I,V,R,Cov,Rev,flat=scene(family,seed)
    outputs={k:simulate(C,I,V,R,Cov,Rev,flat,k) for k in MODES}
-   q={k:eval_metrics(R,o,Cov)|{"stats":s,"excess_vs_bilinear":excess(R,o,outputs["bilinear"][0])} for k,(o,s) in outputs.items()}
-   q["candidate"]["bit_equal_bilinear"]=bool(np.array_equal(outputs["candidate"][0],outputs["bilinear"][0]))
+   q={k:eval_metrics(R,o,Cov)|{"stats":s,"excess_vs_bilinear":excess(R,o,outputs["bilinear"][0]),"excess_vs_direct":excess(R,o,outputs["direct"][0])} for k,(o,s) in outputs.items()}
+   q["candidate"]["bit_equal_bilinear"]=bool(np.array_equal(outputs["candidate"][0],outputs["bilinear"][0]));q["direct_temporal"]["bit_equal_bilinear"]=bool(np.array_equal(outputs["direct_temporal"][0],outputs["bilinear"][0]))
    rows.append(q)
    if preview and family in ["thin","portrait","noise"] and seed==37:
     from PIL import Image
