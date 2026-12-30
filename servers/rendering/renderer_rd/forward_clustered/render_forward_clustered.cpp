@@ -892,6 +892,11 @@ uint32_t RenderForwardClustered::_setup_environment(const RenderDataRD *p_render
 				if (rd->has_custom_data(RB_SCOPE_FORWARD_CLUSTERED)) {
 					rb_data = rd->get_custom_data(RB_SCOPE_FORWARD_CLUSTERED);
 					ss_flags |= (rb_data.is_valid() && !rb_data->ss_effects_data.ssr.half_size) ? SCREEN_SPACE_EFFECTS_FLAGS_RESOLVE_SSR : 0;
+					if (_use_traced_reflections()) {
+						// Already in full size, and fading with roughness by itself.
+						ss_flags &= ~SCREEN_SPACE_EFFECTS_FLAGS_RESOLVE_SSR;
+						ss_flags |= SCREEN_SPACE_EFFECTS_FLAGS_TRACED_REFLECTIONS;
+					}
 				}
 			}
 		}
@@ -1626,7 +1631,17 @@ void RenderForwardClustered::_process_ssil(Ref<RenderSceneBuffersRD> p_render_bu
 	rb_data->ss_effects_data.ssil_last_frame_transform = transform;
 }
 
-void RenderForwardClustered::_process_ssr(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_environment, const RID *p_normal_slices, const Projection *p_projections, const Vector3 *p_eye_offsets, const Transform3D &p_transform) {
+bool RenderForwardClustered::_use_traced_reflections() const {
+	return GLOBAL_GET_CACHED(bool, "rendering/mathdot/traced_reflections/enabled");
+}
+
+void RenderForwardClustered::_process_ssr(RenderDataRD *p_render_data, const RID *p_normal_slices) {
+	Ref<RenderSceneBuffersRD> p_render_buffers = p_render_data->render_buffers;
+	RID p_environment = p_render_data->environment;
+	const Projection *p_projections = p_render_data->scene_data->view_projection;
+	const Vector3 *p_eye_offsets = p_render_data->scene_data->view_eye_offset;
+	const Transform3D &p_transform = p_render_data->scene_data->cam_transform;
+
 	ERR_FAIL_NULL(ss_effects);
 	ERR_FAIL_COND(p_render_buffers.is_null());
 
@@ -1649,9 +1664,65 @@ void RenderForwardClustered::_process_ssr(Ref<RenderSceneBuffersRD> p_render_buf
 
 		rb_data->ss_effects_data.ssr_last_frame_projections[v] = projection;
 	}
+	const Transform3D last_frame_transform = rb_data->ss_effects_data.ssr_last_frame_transform;
 	rb_data->ss_effects_data.ssr_last_frame_transform = p_transform;
 
-	ss_effects->screen_space_reflection(p_render_buffers, rb_data->ss_effects_data.ssr, p_normal_slices, environment_get_ssr_max_steps(p_environment), environment_get_ssr_fade_in(p_environment), environment_get_ssr_fade_out(p_environment), environment_get_ssr_depth_tolerance(p_environment), p_projections, reprojections, p_eye_offsets, *copy_effects);
+	const bool use_traced_reflections = _use_traced_reflections();
+
+	ss_effects->screen_space_reflection(p_render_buffers, rb_data->ss_effects_data.ssr, p_normal_slices, environment_get_ssr_max_steps(p_environment), environment_get_ssr_fade_in(p_environment), environment_get_ssr_fade_out(p_environment), environment_get_ssr_depth_tolerance(p_environment), p_projections, reprojections, p_eye_offsets, *copy_effects, use_traced_reflections);
+
+	if (!use_traced_reflections) {
+		return;
+	}
+
+	RENDER_TIMESTAMP("Trace Reflections");
+
+	if (traced_reflections == nullptr) {
+		traced_reflections = memnew(RendererRD::TracedReflections(get_roughness_layers(), is_using_radiance_octmap_array()));
+	}
+
+	const RendererRD::SSEffects::SSRRenderBuffers &ssr = rb_data->ss_effects_data.ssr;
+
+	RendererRD::TracedReflections::Settings settings;
+	settings.trace_size = ssr.size;
+	settings.mipmaps = ssr.mipmaps;
+	settings.half_size = ssr.half_size;
+	settings.max_steps = environment_get_ssr_max_steps(p_environment);
+	settings.fade_in = environment_get_ssr_fade_in(p_environment);
+	settings.fade_out = environment_get_ssr_fade_out(p_environment);
+	settings.depth_tolerance = environment_get_ssr_depth_tolerance(p_environment);
+	settings.max_roughness = GLOBAL_GET_CACHED(float, "rendering/mathdot/traced_reflections/max_roughness");
+	settings.normal_roughness_slices = p_normal_slices;
+	settings.projections = p_projections;
+	settings.reprojections = reprojections;
+	settings.eye_offsets = p_eye_offsets;
+	settings.cam_transform = p_transform;
+	settings.prev_cam_transform = last_frame_transform;
+
+	// The same light that reflections without a trace get from the sky, see RenderSceneDataRD::update_ubo().
+	const RSE::EnvironmentReflectionSource source = environment_get_reflection_source(p_environment);
+	const RSE::EnvironmentBG background = environment_get_background(p_environment);
+	const float background_energy = environment_get_bg_energy_multiplier(p_environment);
+	if (source == RSE::ENV_REFLECTION_SOURCE_SKY || (source == RSE::ENV_REFLECTION_SOURCE_BG && background == RSE::ENV_BG_SKY)) {
+		const RID sky_rid = environment_get_sky(p_environment);
+		if (sky_rid.is_valid()) {
+			settings.sky_mode = RendererRD::TracedReflections::Settings::SKY_TEXTURE;
+			settings.sky_radiance = sky.sky_get_radiance_texture_rd(sky_rid);
+			settings.sky_orientation = environment_get_sky_orientation(p_environment);
+			settings.sky_border_size = sky.sky_get_uv_border_size(sky_rid);
+			settings.sky_energy = background_energy;
+			if (p_render_data->camera_attributes.is_valid()) {
+				const float exposure = RSG::camera_attributes->camera_attributes_get_exposure_normalization_factor(p_render_data->camera_attributes) * environment_get_bg_intensity(p_environment) / p_render_buffers->get_luminance_multiplier();
+				settings.sky_energy *= exposure / MAX(0.001, sky.sky_get_baked_exposure(sky_rid));
+			}
+		}
+	} else if (source == RSE::ENV_REFLECTION_SOURCE_BG && (background == RSE::ENV_BG_COLOR || background == RSE::ENV_BG_CLEAR_COLOR)) {
+		settings.sky_mode = RendererRD::TracedReflections::Settings::SKY_COLOR;
+		const Color color = background == RSE::ENV_BG_COLOR ? environment_get_bg_color(p_environment) : RSG::texture_storage->get_default_clear_color();
+		settings.sky_color = color.srgb_to_linear() * background_energy;
+	}
+
+	traced_reflections->process(p_render_buffers, gi, settings);
 }
 
 void RenderForwardClustered::_process_sscs(Ref<RenderSceneBuffersRD> p_render_buffers, const Projection *p_projections, const Transform3D &p_transform, const LocalVector<int> &p_contact_shadows, const RenderShadowData *p_render_shadows, const float p_taa_frame_count) {
@@ -1833,7 +1904,7 @@ void RenderForwardClustered::_pre_opaque_render(RenderDataRD *p_render_data, boo
 		}
 
 		if (p_use_ssr) {
-			_process_ssr(rb, p_render_data->environment, p_normal_roughness_slices, p_render_data->scene_data->view_projection, p_render_data->scene_data->view_eye_offset, p_render_data->scene_data->cam_transform);
+			_process_ssr(p_render_data, p_normal_roughness_slices);
 		}
 	}
 
@@ -3991,7 +4062,11 @@ RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_rend
 
 		RID ssr;
 		if (rb_data.is_valid()) {
-			if (rb_data->ss_effects_data.ssr.half_size) {
+			if (_use_traced_reflections()) {
+				if (RendererRD::TracedReflections::has_result(rb)) {
+					ssr = RendererRD::TracedReflections::get_result(rb);
+				}
+			} else if (rb_data->ss_effects_data.ssr.half_size) {
 				if (rb->has_texture(RB_SCOPE_SSR, RB_FINAL)) {
 					ssr = rb->get_texture(RB_SCOPE_SSR, RB_FINAL);
 				}
@@ -5597,6 +5672,11 @@ RenderForwardClustered::RenderForwardClustered() {
 }
 
 RenderForwardClustered::~RenderForwardClustered() {
+	if (traced_reflections != nullptr) {
+		memdelete(traced_reflections);
+		traced_reflections = nullptr;
+	}
+
 	if (ss_effects != nullptr) {
 		memdelete(ss_effects);
 		ss_effects = nullptr;
