@@ -1,0 +1,4 @@
+vec4 self1 = vec4(equal(group1, group1));
+		vec4 shift1 = vec4(equal(group1, group1.yzwx));
+		vec2 shift2 = vec2(equal(group1.xy, group1.zw));
+		vec4 freq = self1 + shift1 + shift1.wxyz + vec4(shift2, shift2);

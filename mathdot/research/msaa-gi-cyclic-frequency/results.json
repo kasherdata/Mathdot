@@ -1,0 +1,166 @@
+{
+  "finitePartitions4": {
+    "cases": 15,
+    "freqMismatch": 0,
+    "vectorMismatch": 0,
+    "selectionMismatch": 0,
+    "uniform": 1,
+    "uniformMismatch": 0,
+    "globalMinIndexDiff": 0,
+    "globalMinFreqDiff": 0,
+    "worstFreqExcess": 0
+  },
+  "finitePartitions8": {
+    "cases": 4140,
+    "freqMismatch": 0,
+    "vectorMismatch": 0,
+    "selectionMismatch": 0,
+    "uniform": 1,
+    "uniformMismatch": 0,
+    "globalMinIndexDiff": 2030,
+    "globalMinFreqDiff": 2030,
+    "worstFreqExcess": 6
+  },
+  "nonfiniteMasks4": {
+    "cases": 225,
+    "freqMismatch": 0,
+    "vectorMismatch": 0,
+    "selectionMismatch": 0,
+    "uniform": 0,
+    "uniformMismatch": 0,
+    "globalMinIndexDiff": 0,
+    "globalMinFreqDiff": 0,
+    "worstFreqExcess": 0
+  },
+  "nonfiniteMasks8": {
+    "cases": 1055700,
+    "freqMismatch": 0,
+    "vectorMismatch": 0,
+    "selectionMismatch": 0,
+    "uniform": 0,
+    "uniformMismatch": 0,
+    "globalMinIndexDiff": 124200,
+    "globalMinFreqDiff": 124200,
+    "worstFreqExcess": 7
+  },
+  "random4": {
+    "cases": 100000,
+    "freqMismatch": 0,
+    "vectorMismatch": 0,
+    "selectionMismatch": 0,
+    "uniform": 9755,
+    "uniformMismatch": 0,
+    "globalMinIndexDiff": 0,
+    "globalMinFreqDiff": 0,
+    "worstFreqExcess": 0
+  },
+  "random8": {
+    "cases": 100000,
+    "freqMismatch": 0,
+    "vectorMismatch": 0,
+    "selectionMismatch": 0,
+    "uniform": 9583,
+    "uniformMismatch": 0,
+    "globalMinIndexDiff": 23203,
+    "globalMinFreqDiff": 23203,
+    "worstFreqExcess": 6
+  },
+  "examples": [
+    {
+      "x": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.8
+      ],
+      "f": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        1
+      ],
+      "native": 0,
+      "globalMin": 7
+    },
+    {
+      "x": [
+        0.8,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "f": [
+        1,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "native": 4,
+      "globalMin": 0
+    },
+    {
+      "x": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "f": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4
+      ],
+      "native": 4,
+      "globalMin": 0
+    },
+    {
+      "x": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "f": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "native": 0,
+      "globalMin": 0
+    }
+  ]
+}
