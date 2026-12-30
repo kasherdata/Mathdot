@@ -24,14 +24,15 @@ function lazy(inp,dest,guard=true){let E=inp.slice(1).map((x,i)=>sub(x,inp[i])),
 }
 const norm=q=>Math.hypot(...q);let seed=56903;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 function chain(n,bend,stretch=.1){let p=[[0,0,0]];for(let i=0;i<n;i++){let a=bend*(2*rnd()-1),b=bend*(2*rnd()-1),v=unit([Math.cos(a)*Math.cos(b),Math.sin(a)*Math.cos(b),Math.sin(b)]);p.push(add(p.at(-1),scale(v,stretch*(.8+.4*rnd()))));}return p}
-function run(name,n,bend,target,stretch=.1){let N=100,ok=0,refuse={},error=0,naiveError=0,naiveDiff=0,skips=0,flips=0,attempts=0,rots=0,comps=0,saved=0;
+function run(name,n,bend,target,stretch=.1){let N=100,ok=0,refuse={},error=0,naiveError=0,naiveDiff=0,skips=0,flips=0,attempts=0,rots=0,comps=0,saved=0,hybridRots=0,hybridComps=0,hybridRuns=0;
  for(let k=0;k<N;k++){let p=chain(n,bend,stretch),tip=p.at(-1),d=add(tip,[target*(rnd()-.5),target*(rnd()-.5),target*(rnd()-.5)]),a=full(p,d),b=lazy(p,d,true),c=lazy(p,d,false);
+  const v=sub(tip,p[0]),ax=cross(v,sub(d,tip)),ratio=len(ax)/Math.max(eps,dot(v,v));const pre=n>=8&&n<=20&&ratio>2*limit;if(pre){hybridRuns++;hybridRots+=b.rots+(b.fail?a.attempts:0);hybridComps+=b.comps;}else hybridRots+=a.attempts;
   skips+=a.skips;flips+=a.flips;attempts+=a.attempts;rots+=b.rots;comps+=b.comps;
   let ne=Math.max(...a.p.map((x,i)=>len(sub(x,c.p[i]))));naiveError=Math.max(ne,naiveError);if(ne>1e-9)naiveDiff++;
   if(b.fail){refuse[b.fail]=(refuse[b.fail]||0)+1;rots+=a.attempts;continue;}
   ok++;saved+=a.attempts-b.rots;error=Math.max(error,...a.p.map((x,i)=>len(sub(x,b.p[i]))));
  }
- return {name,n,N,ok,refuse,error,naiveError,naiveDiff,skips,flips,attempts,rots,comps,saved};
+ return {name,n,N,ok,refuse,error,naiveError,naiveDiff,skips,flips,attempts,rots,comps,saved,hybridRuns,hybridRots,hybridComps};
 }
 const result=[run("short",3,.15,.03),run("straight-small",8,.12,.035),run("straight-medium",16,.16,.06),run("long-small",32,.12,.03),run("long-wide-target",32,.12,.5),run("medium-wide-target",16,.12,.5),run("eight-wide-target",8,.12,.5),run("medium-far-target",16,.1,2.0),run("bent",16,1.2,.09),run("tiny-step",16,.1,.0005),run("tiny-length",16,.1,.01,.002),run("wide-near-loop",16,3,.03)];
 const witness=Array.from({length:33},(_,i)=>[i,0,0]); let W=full(witness,[32,.00012,0]), G=lazy(witness,[32,.00012,0],true), U=lazy(witness,[32,.00012,0],false);result.push({name:"epsilon-skip-witness",skips:W.skips,guard:G.fail,naiveError:Math.max(...W.p.map((x,i)=>len(sub(x,U.p[i]))))});
