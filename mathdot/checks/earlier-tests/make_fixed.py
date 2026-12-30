@@ -45,6 +45,7 @@ edit(pom / "fixture.glsl", [("1.1920929e-7&&te<1.0)", "1.1920929e-7&&te<1.0-16.0
 
 # atan() is too coarse for angles that are divided by 1 - g afterwards, and
 # fma() may round twice, which loses the small cross product.
+# w * sqrt(w) may be compiled as the root of w * w * w, which is zero for w < 2e-13.
 hg = copies("stable-hg-sky-phase")
 edit(hg / "fixture.glsl", [
     (""" precise float cd=c*d;
@@ -67,7 +68,7 @@ float small_atan(float y,float x) {
  return atan(y,x);
 }
 float pdiff("""),
-    ("float d=1.0-a;return K*d*(1.0+a)/pow(d*d+a*term,1.5);", "float d=1.0-a,w=d*d+a*term;return K*d*(1.0+a)/(w*sqrt(w));"),
+    ("float d=1.0-a;return K*d*(1.0+a)/pow(d*d+a*term,1.5);", "float d=1.0-a,w=d*d+a*term;precise float r=inversesqrt(w);precise float p1=K*d*(1.0+a)*r;precise float p2=p1*r;precise float p3=p2*r;return p3;"),
     ("clamp(atan(length(cross_result)", "clamp(small_atan(length(cross_result)"),
 ])
 

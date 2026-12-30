@@ -54,3 +54,17 @@ Expected: the three `-original` copies fail as before (118, 124 and 98 checks), 
 ## Not checked again
 
 The ideas on hold for spotlight softness, particle drag in 2D and binary materials, and every timing on the Radeon.
+
+## Run on the Radeon
+
+2026-12-30, Radeon RX 9060 XT, Vulkan, Windows. Outputs: [radeon-9060xt](radeon-9060xt).
+
+| Test | Failures, untouched | Failures, repaired |
+| --- | --- | --- |
+| `bilinear-pom-first-root` | 118 | 0 |
+| `stable-hg-sky-phase` | 124 | 50 with the first repair, 0 with the second |
+| `anisotropic-ggx-half-product` | 98 | 0 |
+
+The first repair of `stable-hg-sky-phase` gave infinity where the sun and the view were almost parallel at `1 - g = 6e-8`. Rows failed where `w = d*d + a*term` was below about 2e-13, and passed above it. `w * w * w` drops below the smallest normal 32-bit number there, so the driver most likely computes `1 / (w * sqrt(w))` as one over the root of `w * w * w`. The driver's machine code wasn't read. Multiplying by `inversesqrt(w)` three times, each marked `precise`, gives no failure and a largest error of 8.6e-7.
+
+**For other engines too:** write `x / (w * sqrt(w))` as three `precise` multiplications by `inversesqrt(w)` when `w` can be smaller than 1e-12.
