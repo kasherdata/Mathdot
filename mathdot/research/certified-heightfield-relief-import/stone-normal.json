@@ -1,0 +1,94 @@
+{
+  "full": {
+    "mean_deg_projected": 4.507487667212571,
+    "p99_deg_projected": 14.542737217177686,
+    "max_deg": 21.7936019409033,
+    "samples": 65536,
+    "zero_projected_triangles": 0
+  },
+  "native-0": {
+    "mean_deg_projected": 6.590687820880971,
+    "p99_deg_projected": 22.67211943470877,
+    "max_deg": 39.88228757440134,
+    "samples": 32416,
+    "zero_projected_triangles": 11
+  },
+  "native-1": {
+    "mean_deg_projected": 6.917364775238298,
+    "p99_deg_projected": 20.496028490375142,
+    "max_deg": 47.01456057095087,
+    "samples": 16320,
+    "zero_projected_triangles": 2
+  },
+  "native-2": {
+    "mean_deg_projected": 7.21861110053984,
+    "p99_deg_projected": 22.235216831627056,
+    "max_deg": 38.19922782053029,
+    "samples": 8032,
+    "zero_projected_triangles": 5
+  },
+  "native-3": {
+    "mean_deg_projected": 8.988081757466414,
+    "p99_deg_projected": 24.80087648787584,
+    "max_deg": 36.90480521246119,
+    "samples": 4064,
+    "zero_projected_triangles": 5
+  },
+  "adapt-1-1": {
+    "mean_deg_projected": 4.48281591755725,
+    "p99_deg_projected": 14.448509572275103,
+    "max_deg": 21.7936019409033,
+    "samples": 65536,
+    "zero_projected_triangles": 0
+  },
+  "adapt-1-0": {
+    "mean_deg_projected": 4.48281591755725,
+    "p99_deg_projected": 14.448509572275103,
+    "max_deg": 21.7936019409033,
+    "samples": 65536,
+    "zero_projected_triangles": 0
+  },
+  "adapt-2-1": {
+    "mean_deg_projected": 4.48281591755725,
+    "p99_deg_projected": 14.448509572275103,
+    "max_deg": 21.7936019409033,
+    "samples": 65536,
+    "zero_projected_triangles": 0
+  },
+  "adapt-2-0": {
+    "mean_deg_projected": 4.48281591755725,
+    "p99_deg_projected": 14.448509572275103,
+    "max_deg": 21.7936019409033,
+    "samples": 65536,
+    "zero_projected_triangles": 0
+  },
+  "adapt-4-1": {
+    "mean_deg_projected": 4.507889812518805,
+    "p99_deg_projected": 14.356476388885133,
+    "max_deg": 21.7936019409033,
+    "samples": 64064,
+    "zero_projected_triangles": 0
+  },
+  "adapt-4-0": {
+    "mean_deg_projected": 4.526071818802306,
+    "p99_deg_projected": 14.352046960712018,
+    "max_deg": 21.7936019409033,
+    "samples": 63744,
+    "zero_projected_triangles": 0
+  },
+  "reference_dense_halfstep_height_error_bound_mm": 0.8797779812314029,
+  "uniform_refinement": {
+    "1": {
+      "subdivisions_each_texel": 2,
+      "triangles": 8192
+    },
+    "2": {
+      "subdivisions_each_texel": 2,
+      "triangles": 8192
+    },
+    "4": {
+      "subdivisions_each_texel": 1,
+      "triangles": 2048
+    }
+  }
+}
