@@ -1,0 +1,13 @@
+minimum signed float32 quantization magnitude=0.00392150878906 conservative=0.00390625
+away native steps=132120576 components=396361728 inc=19353237 hash=a61258442356ffa5 sec=2.930907
+away staged interval=0 bad_idx=0 bad_byte=0 bad_error=0 steps=132120576 components=153875067 bounds=0 pruned=0 improvements=5413556 sec=1.824767
+away bound interval=1 bad_idx=0 bad_byte=0 bad_error=0 steps=122168761 components=142804949 bounds=122899786 pruned=9951815 improvements=5413556 sec=1.998502
+away bound interval=4 bad_idx=0 bad_byte=0 bad_error=0 steps=123046170 components=143758786 bounds=31558223 pruned=9074406 improvements=5413556 sec=1.798703
+away bound interval=8 bad_idx=0 bad_byte=0 bad_error=0 steps=124048824 components=144848149 bounds=15982186 pruned=8071752 improvements=5413556 sec=1.764846
+away bound interval=16 bad_idx=0 bad_byte=0 bad_error=0 steps=125423498 components=146372943 bounds=8105824 pruned=6697078 improvements=5413556 sec=1.796986
+even native steps=132120576 components=396361728 inc=19353237 hash=a61258442356ffa5 sec=2.971699
+even staged interval=0 bad_idx=0 bad_byte=0 bad_error=0 steps=132120576 components=153875067 bounds=0 pruned=0 improvements=5413556 sec=1.468002
+even bound interval=1 bad_idx=0 bad_byte=0 bad_error=0 steps=122168761 components=142804949 bounds=122899786 pruned=9951815 improvements=5413556 sec=1.749542
+even bound interval=4 bad_idx=0 bad_byte=0 bad_error=0 steps=123046170 components=143758786 bounds=31558223 pruned=9074406 improvements=5413556 sec=1.515733
+even bound interval=8 bad_idx=0 bad_byte=0 bad_error=0 steps=124048824 components=144848149 bounds=15982186 pruned=8071752 improvements=5413556 sec=1.462491
+even bound interval=16 bad_idx=0 bad_byte=0 bad_error=0 steps=125423498 components=146372943 bounds=8105824 pruned=6697078 improvements=5413556 sec=1.387353

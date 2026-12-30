@@ -1,0 +1,38 @@
+float component_error(float component, float t) {
+	float vp = component * t;
+	float quantizedp = round(clamp(vp * 0.5 + 0.5, 0.0, 1.0) * 255.0) * (1.0 / 255.0) * 2.0 - 1.0;
+	return abs((quantizedp - vp) / t);
+}
+
+float find_minimum_error(vec3 normal) {
+	float min_error = 100000.0;
+	float t_best = 0.0;
+	for (float nstep = 126.5; nstep >= 1.5; --nstep) {
+		float t = nstep / 127.5;
+#if BFN_PRUNE_INTERVAL > 0
+		if ((126 - int(nstep)) % BFN_PRUNE_INTERVAL == 0) {
+			float vp_min = normal.y * t; // chart generator guarantees 0 <= y <= x, z = 1
+			float lower = max(0.0, 1.0 / 256.0 - vp_min) / t;
+			if (lower > min_error) {
+				break;
+			}
+		}
+#endif
+		float ex = component_error(normal.x, t);
+		if (ex > min_error) {
+			continue;
+		}
+		float ey = component_error(normal.y, t);
+		if (ey > min_error) {
+			continue;
+		}
+		float ez = component_error(normal.z, t);
+		float error = max(ex, max(ey, ez));
+		// Descending search retains the source's earliest (smallest t) tie-winner.
+		if (error <= min_error) {
+			min_error = error;
+			t_best = t;
+		}
+	}
+	return t_best;
+}
