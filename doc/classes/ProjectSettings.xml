@@ -3398,7 +3398,7 @@
 			How far the [b]Film[/b] look adapts to dark and bright places. The very bright and very dark parts of the picture and its edges count less. [code]0.0[/code] keeps the exposure fixed. The [b]Painted[/b] look does not adapt.
 		</member>
 		<member name="rendering/mathdot/lamp_shadows/enabled" type="bool" setter="" getter="" default="false">
-			If [code]true[/code], every [OmniLight3D] and [SpotLight3D] without a shadow map casts shadows too, at one price for any number of lights. Only things that the camera sees cast these shadows, so they work best with a camera that looks down on the scene. Lights with [member Light3D.shadow_enabled] keep their shadow map. To leave a light out, for example a soft light that follows the player, turn off [member Light3D.shadow_contact_shadows_allow]. Use [member rendering/anti_aliasing/quality/use_taa] or another temporal anti-aliasing with it.
+			If [code]true[/code], every [OmniLight3D] and [SpotLight3D] without a shadow map casts shadows too, at one price for any number of lights. What the camera sees casts fine shadows, and [member rendering/mathdot/lamp_shadows/small_maps_per_frame] adds what it doesn't see. Lights with [member Light3D.shadow_enabled] keep their shadow map. To leave a light out, for example a soft light that follows the player, turn off [member Light3D.shadow_contact_shadows_allow]. Use [member rendering/anti_aliasing/quality/use_taa] or another temporal anti-aliasing with it.
 			[b]Note:[/b] This setting is only effective when using the Forward+ rendering method, and not in XR.
 		</member>
 		<member name="rendering/mathdot/lamp_shadows/lamp_size" type="float" setter="" getter="" default="0.08">
@@ -3406,6 +3406,9 @@
 		</member>
 		<member name="rendering/mathdot/lamp_shadows/rays_per_pixel" type="int" setter="" getter="" default="0">
 			How many lamps each pixel looks at in every frame. More makes lamp shadows calmer while things move, and slower.
+		</member>
+		<member name="rendering/mathdot/lamp_shadows/small_maps_per_frame" type="int" setter="" getter="" default="2">
+			How many lamps without a shadow map get a small one drawn in each frame, for shadows from things outside the picture or hidden in it, and for shadows in volumetric fog. A small map is only drawn again after something moved in the light of its lamp, and lamps wait for their turn. The maps take the smallest places in the shadow atlas, see [member rendering/lights_and_shadows/positional_shadow/atlas_quadrant_3_subdiv]. With [code]0[/code], only things that the camera sees cast lamp shadows, and fog gets none.
 		</member>
 		<member name="rendering/mathdot/lamp_shadows/steps" type="int" setter="" getter="" default="24">
 			How many places are checked on the way to a lamp. With fewer, thin things can lose their shadow.
@@ -3415,6 +3418,21 @@
 		</member>
 		<member name="rendering/mathdot/match_filtered_cutout_area" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Makes [b]Preserve Alpha Test Coverage[/b] of imported textures, and of [method Image.generate_mipmaps], keep the visible area of leaves, grass and fences as the graphics card shows it: smoothed between the texels, in textures that repeat. Every mipmap is made from the plain average of the one before, so errors don't add up. Replaces [member rendering/mathdot/correct_cutout_coverage] and is more exact. The very smallest mipmaps have too few texels to match, and stay all or nothing. Works with every renderer. Read when mipmaps are made: import the affected textures again after changing it.
+		</member>
+		<member name="rendering/mathdot/motion_blur/camera_motion" type="float" setter="" getter="" default="1.0">
+			How much of the camera's own motion blurs the picture. With [code]0.0[/code], only things that move by themselves are blurred. In a game where the camera follows a character, lower values keep the ground sharp while one walks.
+		</member>
+		<member name="rendering/mathdot/motion_blur/enabled" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], things that move fast are blurred along their way, as by a camera whose shutter stays open for a moment. Only in the Forward+ renderer, not in the editor's own views, and not in viewports with a transparent background or in VR. See-through materials and particles have no motion of their own and are blurred like what is behind them.
+		</member>
+		<member name="rendering/mathdot/motion_blur/longest" type="float" setter="" getter="" default="0.08">
+			The longest blur, as a part of the height of the picture. Longer ones are cut.
+		</member>
+		<member name="rendering/mathdot/motion_blur/samples" type="int" setter="" getter="" default="16">
+			How often the picture is read for each blurred pixel. More are smoother and slower.
+		</member>
+		<member name="rendering/mathdot/motion_blur/shutter" type="float" setter="" getter="" default="0.5">
+			How long the shutter is open, as a part of a sixtieth of a second. [code]0.5[/code] looks like film. The blur stays as long at any frame rate.
 		</member>
 		<member name="rendering/mathdot/rd_affine_tangent_frame" type="bool" setter="" getter="" default="false">
 			An opt-in Mathdot correction for ordinary, well-conditioned local affine 3D skinning in the RenderingDevice skeleton shader. When a vertex has a valid normal and tangent, a skeleton and no keep-volume blend, the shader checks its affine determinant and flips tangent handedness for certified reflections. It also applies the CPU-compatible tangent octahedral encoding bias to keep the sign representable at the encoding seam. Singular, ill-conditioned, extreme-scale or inconsistent input frames retain the existing path. Position and normal transforms, tangent XYZ transform, skin weights, the 2D path and the Compatibility renderer are unchanged. The encoding bias may change decoded tangent direction by a small quantization step at the sign seam. This is deliberately not a correction to the complete deformation gradient or a guarantee about skinning, normal-map appearance, or animation quality. The setting selects the 3D RenderingDevice shader variant at startup; restart required. Forward Mobile uses the shared RenderingDevice source but has not been validated by the initial Forward+ readback test.

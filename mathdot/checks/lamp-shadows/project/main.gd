@@ -6,7 +6,8 @@ extends Node3D
 ## it should look like), new = Mathdot's lamp shadows.
 ## Other keys: lamps=24 (how many), move=0.02 (camera, meters per frame),
 ## walk=0.03 (people, meters per frame), seconds=6 (measure and print GPU time),
-## film=folder (save the last 60 frames), solo=1 (two lamps), all=1 (all 20).
+## film=folder (save the last 60 frames), solo=1 (two lamps), all=1 (all 20),
+## spot=1 (spot lights), fog=0.06 (fog that the lamps light up).
 
 ## Eye relative to the place looked at, that place, field of view.
 const CAMS := {
@@ -165,12 +166,19 @@ func person(at: Vector3, turn: float, cloth: Color, skin: Color) -> void:
 
 
 func lamp(at: Vector3, color: Color, energy: float, reach: float) -> void:
-	var light := OmniLight3D.new()
+	var light: Light3D = OmniLight3D.new() if not a.has("spot") else SpotLight3D.new()
 	light.position = at
 	light.light_color = color
 	light.light_energy = energy
-	light.omni_range = reach
-	light.omni_attenuation = 1.0
+	if light is SpotLight3D:
+		light.rotation = Vector3(-1.2, at.x * 0.9, 0.0)
+		light.spot_range = reach
+		light.spot_attenuation = 1.0
+		light.spot_angle = 55.0
+		light.light_energy = energy * 2.0
+	else:
+		light.omni_range = reach
+		light.omni_attenuation = 1.0
 	light.light_specular = 0.4
 	light.shadow_enabled = a.get("mode", "none") == "maps"
 	light.shadow_blur = 1.5
@@ -272,6 +280,11 @@ func _ready() -> void:
 	env.ssao_intensity = 3.0
 	env.glow_enabled = true
 	env.glow_intensity = 0.6
+	if a.has("fog"):
+		env.volumetric_fog_enabled = true
+		env.volumetric_fog_density = float(a.fog)
+		env.volumetric_fog_length = 24.0
+		env.volumetric_fog_ambient_inject = 0.0
 	var world := WorldEnvironment.new()
 	world.environment = env
 	add_child(world)

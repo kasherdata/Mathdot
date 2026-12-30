@@ -3691,9 +3691,16 @@ void RenderingServer::init() {
 
 	GLOBAL_DEF("rendering/mathdot/lamp_shadows/enabled", false);
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/lamp_shadows/rays_per_pixel", PROPERTY_HINT_ENUM, "1 (Fast),2 (Average),4 (Slow)"), 0);
+	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/lamp_shadows/small_maps_per_frame", PROPERTY_HINT_RANGE, "0,16,1"), 2);
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/lamp_shadows/steps", PROPERTY_HINT_RANGE, "8,64,1"), 24);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/lamp_shadows/thickness", PROPERTY_HINT_RANGE, "0.05,2,0.01,or_greater,suffix:m"), 0.4f);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/lamp_shadows/lamp_size", PROPERTY_HINT_RANGE, "0,1,0.01,or_greater,suffix:m"), 0.08f);
+
+	GLOBAL_DEF("rendering/mathdot/motion_blur/enabled", false);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/motion_blur/shutter", PROPERTY_HINT_RANGE, "0,2,0.01"), 0.5f);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/motion_blur/camera_motion", PROPERTY_HINT_RANGE, "0,1,0.01"), 1.0f);
+	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/motion_blur/samples", PROPERTY_HINT_RANGE, "4,64,2"), 16);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/motion_blur/longest", PROPERTY_HINT_RANGE, "0.01,0.2,0.001"), 0.08f);
 	GLOBAL_DEF_RST("rendering/mathdot/skin/real_size", false);
 	GLOBAL_DEF_RST(PropertyInfo(Variant::FLOAT, "rendering/mathdot/skin/scale", PROPERTY_HINT_RANGE, "0.1,4,0.01,or_greater"), 1.0f);
 

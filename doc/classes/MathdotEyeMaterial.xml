@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotEyeMaterial" inherits="Material" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
+	<brief_description>
+		A material for eyes, with a clear, wet cornea over an iris that lies deeper.
+	</brief_description>
+	<description>
+		A material for eyes. Put it on a [SphereMesh] (or any ball around its own center) whose +Z axis is where the eye looks. The material gives the ball the bulge of the cornea, bends the look and the light through it, and lights the iris behind it. Rotate the [MeshInstance3D] to make the eye look somewhere.
+		The lids belong to the face and have to be modeled around the ball. For a small highlight and the shade of the lids, lights with shadows help.
+	</description>
+	<tutorials>
+	</tutorials>
+	<members>
+		<member name="cornea_bulge" type="float" setter="set_cornea_bulge" getter="get_cornea_bulge" default="0.65">
+			Size of the ball that the clear cornea is a part of. Smaller bulges more.
+		</member>
+		<member name="eye_radius" type="float" setter="set_eye_radius" getter="get_eye_radius" default="0.012">
+			Radius of the eyeball, in meters.
+		</member>
+		<member name="iris_color" type="Color" setter="set_iris_color" getter="get_iris_color" default="Color(0.32, 0.19, 0.09, 1)">
+			Color of the iris, as it looks through the cornea with the light in front. It multiplies [member iris_texture].
+		</member>
+		<member name="iris_depth" type="float" setter="set_iris_depth" getter="get_iris_depth" default="0.08">
+			How deep the iris lies behind the edge of the cornea, in eyeball radii.
+		</member>
+		<member name="iris_size" type="float" setter="set_iris_size" getter="get_iris_size" default="0.49">
+			Radius of the iris and of the cornea, in eyeball radii.
+		</member>
+		<member name="iris_texture" type="Texture2D" setter="set_iris_texture" getter="get_iris_texture">
+			A square picture of the iris from the front, with a pupil that is a third as wide. Without it, the iris gets threads made by the shader.
+		</member>
+		<member name="pupil_size" type="float" setter="set_pupil_size" getter="get_pupil_size" default="0.35">
+			Radius of the pupil as a part of the iris. It can change while the game runs, and the threads of the iris stretch with it.
+		</member>
+		<member name="rim_darkness" type="float" setter="set_rim_darkness" getter="get_rim_darkness" default="0.6">
+			How dark the ring between the iris and the white is.
+		</member>
+		<member name="rim_width" type="float" setter="set_rim_width" getter="get_rim_width" default="0.12">
+			How wide that ring is, as a part of the iris.
+		</member>
+		<member name="sclera_color" type="Color" setter="set_sclera_color" getter="get_sclera_color" default="Color(0.82, 0.78, 0.74, 1)">
+			Color of the white of the eye.
+		</member>
+		<member name="sclera_softness" type="float" setter="set_sclera_softness" getter="get_sclera_softness" default="0.5">
+			How far light creeps into the shaded side of the white.
+		</member>
+		<member name="sclera_texture" type="Texture2D" setter="set_sclera_texture" getter="get_sclera_texture">
+			Multiplies [member sclera_color], for example with veins. It uses the UVs of the mesh.
+		</member>
+		<member name="wet_roughness" type="float" setter="set_wet_roughness" getter="get_wet_roughness" default="0.05">
+			Roughness of the wet surface. A lower one is wetter.
+		</member>
+	</members>
+</class>

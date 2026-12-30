@@ -34,6 +34,9 @@ layout(set = 1, binding = 2, std430) restrict readonly buffer ClusterBuffer {
 }
 cluster_buffer;
 
+// Small shadow maps of some of the lamps, for what the camera doesn't see.
+layout(set = 1, binding = 3) uniform sampler2D shadow_atlas;
+
 const float PI = 3.14159265359;
 const int MAX_RAYS = 4;
 
@@ -45,6 +48,7 @@ struct Pick {
 	float size;
 	vec3 light;
 	float weight;
+	int small_map; // The lamp's number if it has a small shadow map, spots below -1.
 };
 
 Pick picks[MAX_RAYS];
@@ -70,7 +74,7 @@ float distance_attenuation(float light_distance, float inv_range, float decay) {
 	return nd * pow(max(light_distance, 0.0001), -decay);
 }
 
-void add_light(LightData light, bool spot, vec3 position, vec3 normal) {
+void add_light(LightData light, uint index, bool spot, vec3 position, vec3 normal) {
 	if (light.lamp_shadow < 0.5) {
 		return; // Has a shadow map, or doesn't want a shadow.
 	}
@@ -106,7 +110,7 @@ void add_light(LightData light, bool spot, vec3 position, vec3 normal) {
 	for (uint i = 0; i < scene.rays; i++) {
 		if (pick_random[i] < chance) {
 			pick_random[i] /= chance;
-			picks[i] = Pick(light.position, max(light.size, scene.lamp_size), color, weight);
+			picks[i] = Pick(light.position, max(light.size, scene.lamp_size), color, weight, light.small_shadow > 0.5 ? (spot ? -2 - int(index) : int(index)) : -1);
 		} else {
 			pick_random[i] = (pick_random[i] - chance) / (1.0 - chance);
 		}
@@ -136,16 +140,16 @@ void gather_lights(ivec2 pixel, vec3 position, vec3 normal) {
 				uint bit = findLSB(mask);
 				mask &= mask - 1;
 				if (type == 0) {
-					add_light(omni_lights.data[i * 32 + bit], false, position, normal);
+					add_light(omni_lights.data[i * 32 + bit], i * 32 + bit, false, position, normal);
 				} else {
-					add_light(spot_lights.data[i * 32 + bit], true, position, normal);
+					add_light(spot_lights.data[i * 32 + bit], i * 32 + bit, true, position, normal);
 				}
 			}
 		}
 	}
 }
 
-// 1 if nothing on the screen stands between the two points, else 0.
+// How far away something on the screen stands between the two points, or -1 if nothing does.
 float follow_ray(vec3 from, vec3 to, vec3 lamp, float jitter) {
 	// Stay in front of the camera.
 	const float near = 0.05;
@@ -163,7 +167,7 @@ float follow_ray(vec3 from, vec3 to, vec3 lamp, float jitter) {
 		vec4 clip = scene.projection * vec4(position, 1.0);
 		vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
 		if (any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) {
-			return 1.0;
+			return -1.0;
 		}
 
 		float depth = textureLod(source_depth, uv, 0.0).r;
@@ -174,12 +178,91 @@ float follow_ray(vec3 from, vec3 to, vec3 lamp, float jitter) {
 			// what is seen near the lamp is most likely the lamp itself.
 			float thickness = min(scene.thickness, distance(position, lamp) * 0.5) + abs(ray.z) * (t - previous);
 			if (behind > tolerance && behind < thickness) {
-				return 0.0;
+				return length(ray) * t;
 			}
 		}
 		previous = t;
 	}
-	return 1.0;
+	return -1.0;
+}
+
+// How far from the lamp the light first meets something in this direction, in
+// view space. `texel` is the angle between two texels.
+float first_in_map(LightData light, bool spot, vec3 direction, float far, out float texel) {
+	vec3 position = light.position + direction * far;
+	float width = light.atlas_rect.z * float(textureSize(shadow_atlas, 0).x);
+	if (spot) {
+		vec4 shadow_position = light.shadow_matrix * vec4(position, 1.0);
+		vec2 uv = shadow_position.xy / shadow_position.w;
+		texel = 2.0 * sqrt(1.0 - light.cone_angle * light.cone_angle) / max(light.cone_angle * width, 1.0);
+		if (shadow_position.w <= 0.0 || any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
+			return far;
+		}
+		float depth = textureLod(shadow_atlas, light.atlas_rect.xy + uv * light.atlas_rect.zw, 0.0).r;
+		// Back from the depth of a reversed projection that starts at 2.5 cm.
+		const float near = 0.025;
+		float range = 1.0 / light.inv_radius;
+		float z = near * range / (depth * (range - near) + near);
+		return z / max(dot(direction, light.direction), 0.01);
+	}
+
+	// Two halves of a sphere side by side.
+	texel = 4.0 / max(width, 1.0);
+	vec3 way = normalize((light.shadow_matrix * vec4(position, 1.0)).xyz);
+	vec2 corner = light.atlas_rect.xy + (way.z >= 0.0 ? light.direction.xy : vec2(0.0));
+	vec2 uv = way.xy / (1.0 + abs(way.z)) * 0.5 + 0.5;
+	vec2 edge = 0.75 / vec2(textureSize(shadow_atlas, 0)) / light.atlas_rect.zw;
+	float depth = textureLod(shadow_atlas, corner + clamp(uv, edge, 1.0 - edge) * light.atlas_rect.zw, 0.0).r;
+	return (1.0 - depth) / light.inv_radius;
+}
+
+// The same as follow_ray(), but for what the camera doesn't see. `hit` is how
+// far away follow_ray() found something, below 0 if it didn't.
+float ask_map(Pick pick, vec3 position, vec3 normal, vec2 random, float hit) {
+	bool spot = pick.small_map < -1;
+	LightData light = spot ? spot_lights.data[-2 - pick.small_map] : omni_lights.data[pick.small_map];
+
+	vec3 way = position - light.position;
+	float texel;
+	first_in_map(light, spot, normalize(way), length(way), texel);
+	float width = length(way) * texel;
+	if (hit >= 0.0 && hit < width * 6.0 + 0.1) {
+		return 0.0; // Too close for this map, and the depth buffer is good at it.
+	}
+
+	// Away from the surface by two texels, to not find the surface itself.
+	way += normal * (width * 2.0 + 0.02);
+	float far = length(way);
+	way /= far;
+	float enough = far - (width * 2.0 + 0.02);
+
+	vec3 side = normalize(cross(way, abs(way.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+	vec3 up = cross(side, way);
+	vec2 disk = vec2(cos(random.x * 2.0 * PI), sin(random.x * 2.0 * PI));
+	float holder = max(LAMP_HOLDER, pick.size);
+
+	float first = first_in_map(light, spot, way, far, texel);
+	if (hit >= 0.0) {
+		// The depth buffer doesn't know how thick things are. So something has to be
+		// on this map too, or near it, because the map may be a few frames old.
+		if (first > holder && first < enough) {
+			return 0.0;
+		}
+		for (int i = 0; i < 4; i++) {
+			disk = vec2(-disk.y, disk.x);
+			first = first_in_map(light, spot, normalize(way + (side * disk.x + up * disk.y) * texel * (1.0 + float(i))), far, texel);
+			if (first > holder && first < enough) {
+				return 0.0;
+			}
+		}
+		return 1.0;
+	}
+
+	// The farther away what is in the way, the softer the shadow.
+	float soft = first > holder && first < far ? pick.size * (far - first) / (first * far) : 0.0;
+	soft = max(soft, texel) * sqrt(random.y);
+	first = first_in_map(light, spot, normalize(way + (side * disk.x + up * disk.y) * soft), far, texel);
+	return first > holder && first < enough ? 0.0 : 1.0;
 }
 
 void main() {
@@ -227,7 +310,11 @@ void main() {
 		vec3 target = picks[i].position + (side * cos(angle) + up * sin(angle)) * radius * picks[i].size;
 		float stop = max(1.0 - max(LAMP_HOLDER, picks[i].size) / max(light_distance, 0.0001), 0.0);
 
-		float seen = follow_ray(origin, mix(origin, target, stop), picks[i].position, jitter);
+		float hit = follow_ray(origin, mix(origin, target, stop), picks[i].position, jitter);
+		float seen = hit < 0.0 ? 1.0 : 0.0;
+		if (picks[i].small_map != -1) {
+			seen = ask_map(picks[i], position, normal, vec2(fract(angle / (2.0 * PI) + jitter), radius * radius), hit);
+		}
 		blocked += picks[i].light / picks[i].weight * (1.0 - seen);
 	}
 	blocked /= float(scene.rays);

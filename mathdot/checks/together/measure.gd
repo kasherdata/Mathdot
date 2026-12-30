@@ -26,11 +26,13 @@ func measure() -> void:
 	var rd := RenderingServer.get_rendering_device()
 	var totals: Array[float] = []
 	var passes := {}
+	var cpu: Array[float] = []
 	var last_frame := -1
 	var start := Time.get_ticks_usec()
 	var count := int(orders.count)
 	for i in count:
 		await RenderingServer.frame_post_draw
+		cpu.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
 		if rd.get_captured_timestamps_frame() == last_frame:
 			continue
 		last_frame = rd.get_captured_timestamps_frame()
@@ -44,12 +46,14 @@ func measure() -> void:
 			passes[title] = passes.get(title, 0.0) + took
 	var wall := (Time.get_ticks_usec() - start) / 1000.0 / count
 	totals.sort()
+	cpu.sort()
 	for k: String in passes:
 		passes[k] = snappedf(passes[k] / maxi(totals.size(), 1), 0.001)
 	var image := get_viewport().get_texture().get_image()
 	var result := {
 		"gpu_ms": snappedf(totals[totals.size() / 2], 0.001) if totals else -1.0,
 		"gpu_ms_worst_5_percent": snappedf(totals[int(totals.size() * 0.95)], 0.001) if totals else -1.0,
+		"cpu_ms": snappedf(cpu[cpu.size() / 2], 0.001),
 		"frame_ms": snappedf(wall, 0.001),
 		"passes": passes,
 		"size": [image.get_width(), image.get_height()],

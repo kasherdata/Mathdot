@@ -3,7 +3,9 @@ extends Node3D
 ## picture features. Keys, each with what plain Godot does first:
 ##   sky=godot|atmo  water=plain|new  fire=cards|new  relief=0|1  leaves=0|1  look=0|1  ssao=1|0
 ##   cam=eye|game    sdfgi=1|0        out=x.png frames=40 (one picture, then quit)
-## Reflections, bounced light, lamp shadows and haze are project settings, see run.py.
+##   cloth=0|1       the hero's cape and robe: only on bones, or moving
+##   walk=0|1        the hero runs in a circle and swings a sword, and the game camera goes along
+## Reflections, bounced light, lamp shadows, haze and motion blur are project settings, see run.py.
 ## It borrows its parts from the other checks; run.py puts them next to this file.
 
 const Kit = preload("res://kit.gd")
@@ -13,7 +15,13 @@ const CAMS := {
 	"game": [Vector3(9.5, 13.0, 11.5), Vector3(0.0, 0.0, 0.3), 40.0],
 }
 
-var a := { "sky": "godot", "water": "plain", "fire": "cards", "relief": "0", "leaves": "0", "look": "0", "ssao": "1", "sdfgi": "1", "cam": "eye", "clouds": "1500,0" }
+var a := { "sky": "godot", "water": "plain", "fire": "cards", "relief": "0", "leaves": "0", "look": "0", "ssao": "1", "sdfgi": "1", "cam": "eye", "cloth": "0", "walk": "0", "clouds": "1500,0" }
+
+var cast: Node3D # The cloth check's script, which makes the hero.
+var hero: Dictionary
+var sword := Node3D.new()
+var camera := Camera3D.new()
+var frame := 0
 
 
 ## A test place's script as a box of tools: it never enters the tree, so its _ready() doesn't run.
@@ -73,6 +81,24 @@ func roof_tiles() -> StandardMaterial3D:
 	if tiles == null:
 		tiles = Kit.material(Kit.noise_texture(0.04, Color(0.4, 0.15, 0.09), Color(0.7, 0.3, 0.19), FastNoiseLite.TYPE_CELLULAR, 5, 1.2), 1.6)
 	return tiles
+
+
+## One sixtieth of a second further.
+func act() -> void:
+	var now := frame / 60.0
+	frame += 1
+	var turn := PI
+	if a.walk == "1":
+		# 4 meters per second around the middle of the square.
+		var way := now * 1.6
+		hero.at = Vector3(sin(way) * 2.5, 0, 6.2 + cos(way) * 2.5)
+		turn = way + PI / 2
+		sword.rotation = Vector3(0, 0.9 - 2.6 * smoothstep(0.0, 0.15, fposmod(now, 0.6)) + 2.6 * smoothstep(0.35, 0.6, fposmod(now, 0.6)), 0)
+	cast.time = now
+	cast.pose(hero)
+	hero.root.transform = Transform3D(Basis(Vector3.UP, turn), hero.at)
+	if a.walk == "1" and a.cam == "game":
+		camera.look_at_from_position(hero.at + CAMS.game[0] - CAMS.game[1], hero.at)
 
 
 func _ready() -> void:
@@ -197,6 +223,13 @@ func _ready() -> void:
 	Fire.person(self, Vector3(1.7, 0, 2.1), Color(0.1, 0.2, 0.36), -0.9)
 	Fire.person(self, Vector3(1.2, 0, -0.6), Color(0.36, 0.3, 0.16), 2.6)
 	Fire.person(self, Vector3(5.6, 0, 3.6), Color(0.16, 0.26, 0.14), -1.6)
+	cast = load("res://cloth.gd").new()
+	cast.args = { "mode": "cloth" if a.cloth == "1" else "bones", "move": "run" if a.walk == "1" else "stand", "wind": "0.6" }
+	hero = cast.make_figure(Vector3(0.7, 0, 6.6))
+	sword.position = Vector3(-0.28, 1.05, 0.25)
+	Kit.box(sword, plain(Color(0.8, 0.82, 0.86), 0.25, 0.9), Vector3(0, 0, 0.55), Vector3(0.05, 0.02, 0.95))
+	hero.root.add_child(sword)
+	take(cast)
 	var wood := Kit.material(Kit.noise_texture(0.012, Color(0.22, 0.14, 0.08), Color(0.46, 0.32, 0.2), FastNoiseLite.TYPE_SIMPLEX_SMOOTH, 9, 2.0), 1.5)
 	for b: Array in [[Vector3(-7.6, 0, 5.2), 0.9, 0.34], [Vector3(-8.2, 0, 4.4), 0.9, 0.34], [Vector3(-7.5, 0, 4.2), 0.9, 0.34], [Vector3(6.4, 0, 1.0), 0.8, 0.3]]:
 		Kit.post(self, wood, b[0], b[1], b[2])
@@ -204,15 +237,25 @@ func _ready() -> void:
 	Kit.box(self, wood, Vector3(-4.4, 0.32, -1.1), Vector3(0.64, 0.64, 0.64), -0.2)
 
 	var c: Array = CAMS[a.cam]
-	var cam := Camera3D.new()
-	cam.near = 0.1
-	cam.far = 4000.0
-	cam.fov = c[2]
-	add_child(cam)
-	cam.look_at_from_position(c[0], c[1])
-	cam.make_current()
+	camera.near = 0.1
+	camera.far = 4000.0
+	camera.fov = c[2]
+	add_child(camera)
+	camera.look_at_from_position(c[0], c[1])
+	camera.make_current()
+	act()
 	if a.has("out"):
 		for i in int(a.get("frames", "40")):
 			await RenderingServer.frame_post_draw
+			act()
 		get_viewport().get_texture().get_image().save_png(a.out)
 		get_tree().quit()
+
+
+func _process(_delta: float) -> void:
+	if not a.has("out"):
+		act()
+
+
+func _exit_tree() -> void:
+	cast.free()

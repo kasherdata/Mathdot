@@ -845,6 +845,9 @@ void BaseMaterial3D::_update_shader() {
 	if (features[FEATURE_SUBSURFACE_SCATTERING] && flags[FLAG_SUBSURFACE_MODE_SKIN]) {
 		code += ", sss_mode_skin";
 	}
+	if (features[FEATURE_HEIGHT_MAPPING] && relief) {
+		code += ", depth_only_behind"; // Relief only goes down, so what the surface hides can be skipped.
+	}
 
 	if (shading_mode == SHADING_MODE_UNSHADED) {
 		code += ", unshaded";
@@ -1231,6 +1234,15 @@ uniform vec3 uv2_offset;
 	// Generate vertex shader.
 	code += R"(
 void vertex() {)";
+
+	if (features[FEATURE_HEIGHT_MAPPING] && relief) {
+		code += R"(
+	// Height Relief: the flat surface must not cast a shadow on its own hollows.
+	if (IN_SHADOW_PASS) {
+		VERTEX -= NORMAL * heightmap_relief_depth;
+	}
+)";
+	}
 
 	if (flags[FLAG_SRGB_VERTEX_COLOR]) {
 		code += R"(
@@ -1628,7 +1640,9 @@ void fragment() {)";
 			float sink_around = relief_sink(relief_uv + uv_offset, vec2(wide.x, 0.0), vec2(0.0, wide.x));
 			relief_ao = clamp(1.0 - (sink_near - sink_around) * 2.0 * heightmap_relief_shade * relief_fade, 0.0, 1.0);
 
-			vec4 relief_clip = PROJECTION_MATRIX * vec4(VERTEX + ray * ray_length * relief_hit, 1.0);
+			// Light and shadows see the relief too, not the flat surface.
+			LIGHT_VERTEX = VERTEX + ray * ray_length * relief_hit;
+			vec4 relief_clip = PROJECTION_MATRIX * vec4(LIGHT_VERTEX, 1.0);
 			DEPTH = relief_clip.z / relief_clip.w)";
 		if (OS::get_singleton()->get_current_rendering_method() == "gl_compatibility") {
 			code += " * 0.5 + 0.5";

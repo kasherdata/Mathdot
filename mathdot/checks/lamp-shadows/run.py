@@ -17,6 +17,8 @@ ROWS = [
     ("6 shadow maps, 20 lamps", "maps", "", ["all=1"]),
     ("7 new, two rays, 20 lamps", "new", ON + "mathdot/lamp_shadows/rays_per_pixel=1\n", ["all=1"]),
     ("8 new, 48 steps, 20 lamps", "new", ON + "mathdot/lamp_shadows/steps=48\n", ["all=1"]),
+    ("9 new without small maps, 20 lamps", "new", ON + "mathdot/lamp_shadows/small_maps_per_frame=0\n", ["all=1"]),
+    ("0 new, fog, 11 lamps", "new", ON, ["cam=eye", "fog=0.08"]),
 ]
 
 

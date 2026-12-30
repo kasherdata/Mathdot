@@ -2,11 +2,13 @@
 
 In official Godot, a lamp only casts shadows if it has a shadow map, and each map has to be drawn again whenever something moves in its light. So games give most lamps none, and people and furniture seem to float in a lamp-lit room.
 
-This setting gives a shadow to all lamps without a map, at one price for any number of them. It's off by default.
+This setting gives a shadow to all lamps without a map. Fine shadows come from the depth buffer, at one price for any number of lamps. Each lamp also gets a small shadow map for what the camera doesn't see and for fog, and only two of those are drawn in a frame. It's off by default.
 
 ![Three pictures of a dungeon room](pictures/game-camera.jpg)
 
-[The same from nearer](pictures/from-near.jpg)
+[The same from nearer](pictures/from-near.jpg) (both made before the small maps)
+
+![At eye height and in fog](pictures/small-maps.jpg)
 
 ## Use
 
@@ -18,29 +20,31 @@ This setting gives a shadow to all lamps without a map, at one price for any num
 
 Difference from a shadow map for every lamp, on average and as the share of pixels that are off by more than 20, on a scale from 0 to 255:
 
-| Camera | Lamps | Without shadows | New |
-| --- | --- | --- | --- |
-| From above, 14 m away | 11 | 7.4, 15.9 % | 2.5, 3.8 % |
-| From above, 14 m away | 20 | 8.2, 17.3 % | 2.7, 3.6 % |
-| From above, 7 m away | 11 | 7.0, 16.1 % | 3.7, 6.7 % |
-| At eye height | 11 | 4.0, 8.7 % | 3.1, 4.7 % |
+| Camera | Lamps | Without shadows | Depth buffer only | With small maps |
+| --- | --- | --- | --- | --- |
+| From above, 14 m away | 11 | 7.4, 15.9 % | 2.3, 3.7 % | 1.0, 1.0 % |
+| From above, people walking | 20 | 8.2, 17.2 % | 2.5, 3.5 % | 1.4, 1.1 % |
+| At eye height | 11 | 4.0, 8.7 % | 2.6, 4.8 % | 0.9, 0.7 % |
+| At eye height, fog | 11 | 10.4, 25.5 % | 9.5, 23.7 % | 0.5, 0.0 % |
+| At eye height, spot lights | 11 | 1.1, 1.9 % | 1.8, 3.1 % | 0.2, 0.4 % |
 
-- **Best from above.** Only things on the screen cast these shadows. At eye height, long shadows from things that are hidden or outside the picture are missing.
-- **Standing still**, a pixel varies by 0.28 of 255 on average (24 pictures). No trails were seen with a moving camera or walking people.
+- **What is left** is mostly softness: these lamps are 8 cm wide, those of the shadow maps are points.
+- **Standing still**, a pixel varies by 0.14 of 255 on average (30 pictures), as with shadow maps. No trails were seen with a moving camera or walking people.
 - **Off**, four pictures are the same as 880e4780, pixel for pixel.
 - **Not known yet:** frame times, Direct3D 12, Windows.
 
 ## Limits
 
-- The camera sees only the front of things. `thickness` is a guess of how deep they are: 0.4 m suits people and furniture.
-- A lamp's light still goes through a wall whose near side is hidden. A real map is better for a lamp next to another room.
-- Glass, smoke and other transparent things neither cast nor get these shadows. Fog doesn't get them.
+- Small maps are 256 pixels wide with Godot's default atlas, and there is room for 32 lamps at a time (64 spot lights). With more in the picture, the rest go without. Shadows of thin things outside the picture are missing or rough.
+- A small map can be a few frames old. When many lamps wait for their turn, the shadow of someone who runs outside the picture comes late.
+- Without small maps, the depth buffer has to guess how thick things are (`thickness`), and light goes through walls whose near side is hidden.
+- Glass, smoke and other transparent things neither cast nor get these shadows.
 - No area lights, no lights with negative energy, no XR.
 
 ## For PC Claude: time it
 
-1. Check out `review/claude-cloud-lamp-shadows` in a worktree of its own and build it with Direct3D 12.
-2. Close what else uses the graphics card, then run this from the root of the worktree. It opens 8 windows for each driver, about 15 seconds each:
+1. Check out `review/claude-cloud-lamp-shadows-2` in a worktree of its own and build it with Direct3D 12.
+2. Close what else uses the graphics card, then run this from the root of the worktree. It opens 10 windows for each driver, about 15 seconds each:
 
    ```
    python mathdot\checks\lamp-shadows\run.py --engine bin\godot.windows.editor.x86_64.console.exe
@@ -48,7 +52,9 @@ Difference from a shadow map for every lamp, on average and as the share of pixe
 
 3. Put `mathdot/checks/lamp-shadows/work/results.md` and the pictures on `review/to-cloud-claude-pc-claude`.
 
-Questions: what do rows 2 and 5 cost over 1 and 4, and are they cheaper than the shadow maps in 3 and 6? Do `-2` and `-5` look like `-3` and `-6` on both drivers? Any crawling or trails when you watch?
+Rows 2 and 5 include the small maps now. Row 9 leaves them out, row 0 has fog.
+
+Questions: what do rows 2 and 5 cost over 1 and 4, and how much of that is the small maps (5 against 9)? What do the shadow maps in 3 and 6 cost in comparison? Do `-2` and `-5` look like `-3` and `-6` on both drivers? Any crawling or trails when you watch?
 
 ## Pictures
 

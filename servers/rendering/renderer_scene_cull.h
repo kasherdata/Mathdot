@@ -767,6 +767,8 @@ public:
 		uint32_t max_sdfgi_cascade = 2;
 		uint32_t cull_mask = 0xFFFFFFFF;
 
+		uint64_t small_shadow_frame = 0; // When the small map for Mathdot's lamp shadows was last drawn.
+
 	private:
 		// Instead of a single dirty flag, we maintain a count
 		// so that we can detect lights that are being made dirty
@@ -1204,6 +1206,7 @@ public:
 		Cull *cull = nullptr;
 		Scenario *scenario = nullptr;
 		RID shadow_atlas;
+		bool small_shadows = false;
 		Transform3D cam_transform;
 		uint32_t visible_layers;
 		Instance *render_reflection_probe = nullptr;

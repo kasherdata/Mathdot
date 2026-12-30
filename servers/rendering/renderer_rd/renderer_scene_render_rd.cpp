@@ -551,6 +551,19 @@ void RendererSceneRenderRD::_render_buffers_post_process_and_tonemap(const Rende
 		RD::get_singleton()->draw_command_end_label();
 	}
 
+	if (can_use_effects && can_use_storage && RendererRD::MotionBlur::is_enabled(rb) && !p_render_data->transparent_bg) {
+		RENDER_TIMESTAMP("Motion Blur");
+		if (motion_blur == nullptr) {
+			motion_blur = memnew(RendererRD::MotionBlur);
+		}
+		const RenderSceneDataRD *scene_data = p_render_data->scene_data;
+		const RID source = use_upscaled_texture ? rb->get_upscaled_texture(0) : rb->get_internal_texture(0);
+		const RID blurred = motion_blur->process(rb, source, color_size, scene_data->cam_projection, scene_data->cam_transform, scene_data->prev_cam_projection, scene_data->prev_cam_transform, time_step);
+		if (blurred.is_valid()) {
+			copy_effects->copy_to_rect(blurred, source, Rect2i(Vector2i(), color_size));
+		}
+	}
+
 	// Mathdot: with a look selected, one chain replaces auto exposure, glow and tone curve.
 	RendererRD::FinalPicture::Settings final_picture_settings;
 	if (can_use_effects && can_use_storage && rb->get_view_count() == 1 && p_render_data->environment.is_valid()) {
@@ -1931,6 +1944,10 @@ RendererSceneRenderRD::~RendererSceneRenderRD() {
 	memdelete(forward_id_storage);
 
 	memdelete(bokeh_dof);
+	if (motion_blur) {
+		memdelete(motion_blur);
+		motion_blur = nullptr;
+	}
 	memdelete(copy_effects);
 	memdelete(debug_effects);
 	memdelete(luminance);

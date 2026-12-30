@@ -21,7 +21,7 @@ struct LightData { //this structure needs to be as packed as possible
 	float specular_amount;
 	float shadow_opacity;
 	float lamp_shadow; // 1 if the light has no shadow map and may take part in the lamp shadows.
-	float pad;
+	float small_shadow; // 1 if it has a small one for what the camera doesn't see.
 
 	vec4 atlas_rect; // rect in the shadow atlas
 	mat4 shadow_matrix;

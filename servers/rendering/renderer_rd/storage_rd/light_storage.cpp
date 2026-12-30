@@ -390,6 +390,14 @@ void LightStorage::light_omni_set_shadow_mode(RID p_light, RSE::LightOmniShadowM
 	}
 }
 
+bool LightStorage::light_wants_small_shadow(RID p_light) const {
+	const Light *light = light_owner.get_or_null(p_light);
+	ERR_FAIL_NULL_V(light, false);
+
+	return !light->shadow && !light->negative && light->allow_contact_shadows && (light->type == RSE::LIGHT_OMNI || light->type == RSE::LIGHT_SPOT) &&
+			bool(GLOBAL_GET_CACHED(bool, "rendering/mathdot/lamp_shadows/enabled")) && int(GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/small_maps_per_frame")) > 0;
+}
+
 RSE::LightOmniShadowMode LightStorage::light_omni_get_shadow_mode(RID p_light) {
 	const Light *light = light_owner.get_or_null(p_light);
 	ERR_FAIL_NULL_V(light, RSE::LIGHT_OMNI_SHADOW_CUBE);
@@ -1160,11 +1168,13 @@ void LightStorage::update_light_buffers(RenderDataRD *p_render_data, const Paged
 			light_data.cos_spot_angle = MIN(Math::floor(Math::log2(MAX(MIN(texture_size.x, texture_size.y), 1.0f))), texture_storage->area_light_atlas_get_mipmaps()) - 1.0f; // max mipmaps
 		}
 
+		const bool small_shadow = p_render_data->lamp_shadows && !light->shadow && light_wants_small_shadow(light_instance->light);
+
 		const bool needs_shadow =
 				p_using_shadows &&
 				owns_shadow_atlas(p_shadow_atlas) &&
 				shadow_atlas_owns_light_instance(p_shadow_atlas, light_instance->self) &&
-				light->shadow;
+				(light->shadow || small_shadow);
 
 		bool in_shadow_range = true;
 		if (needs_shadow && light->distance_fade) {
@@ -1256,7 +1266,13 @@ void LightStorage::update_light_buffers(RenderDataRD *p_render_data, const Paged
 		}
 
 		light_data.lamp_shadow = p_render_data->lamp_shadows && type != RSE::LIGHT_AREA && light->allow_contact_shadows && !light->negative && light_data.shadow_opacity <= 0.001 ? 1.0 : 0.0;
-		light_data.pad = 0.0;
+		light_data.small_shadow = 0.0;
+		if (small_shadow && light_data.shadow_opacity > 0.001) {
+			// Read by the lamp shadows and by the fog. The light itself has no shadow.
+			light_data.lamp_shadow = 1.0;
+			light_data.small_shadow = 1.0;
+			light_data.shadow_opacity = 0.0;
+		}
 
 		light_instance->cull_mask = light->cull_mask;
 
