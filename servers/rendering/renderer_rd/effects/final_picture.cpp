@@ -189,7 +189,7 @@ RID FinalPicture::process(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_colo
 	// Eyes get used to bright places faster than to dark ones.
 	ubo.adapt_up = buffers->adapted ? 1.0 - Math::exp(-p_time_step * 1.2) : 1.0;
 	ubo.adapt_down = buffers->adapted ? 1.0 - Math::exp(-p_time_step * 3.0) : 1.0;
-	ubo.meter_key_log = Math::log2(0.13f);
+	ubo.meter_key_log = Math::log2(0.17f);
 	ubo.local_shadows = painted ? 1.0 : CLAMP(1.0f - 0.32f * p_settings.local_exposure, 0.0f, 1.0f);
 	ubo.local_highlights = painted ? 1.0 : CLAMP(1.0f - 0.55f * p_settings.local_exposure, 0.0f, 1.0f);
 	ubo.local_coarse = 0.4;

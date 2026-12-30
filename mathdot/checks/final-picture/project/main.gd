@@ -32,8 +32,46 @@ func _ready() -> void:
 	var frames := int(args.get("frames", "30"))
 	for i in frames:
 		await RenderingServer.frame_post_draw
+	if args.has("switch"):
+		await _switching()
 	get_viewport().get_texture().get_image().save_png(str(args.get("out", "/tmp/out.png")))
 	get_tree().quit()
+
+# switch=1: turns looks, sizes, scaling and smoothing on and off while running, ends on "off"
+# and shows whether a see-through viewport keeps its transparency.
+func _switching() -> void:
+	var before := get_viewport().get_texture().get_image()
+	var small := SubViewport.new()
+	small.size = Vector2i(200, 120)
+	small.transparent_bg = true
+	small.own_world_3d = true
+	small.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var c := Camera3D.new()
+	c.environment = Environment.new()
+	c.position.z = 3.0
+	small.add_child(c)
+	var ball := MeshInstance3D.new()
+	ball.mesh = SphereMesh.new()
+	var paint := StandardMaterial3D.new()
+	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	paint.albedo_color = Color(0.2, 0.5, 0.7)
+	ball.material_override = paint
+	small.add_child(ball)
+	add_child(small)
+	var v := get_viewport()
+	for step: Array in [[1, 1.0, 0, 0], [2, 1.0, 0, 0], [1, 0.6, 0, 0], [1, 0.6, 1, 1], [2, 1.0, 2, 0], [1, 0.7, 0, 2], [0, 1.0, 0, 0]]:
+		ProjectSettings.set_setting("rendering/mathdot/final_picture/look", step[0])
+		v.scaling_3d_scale = step[1]
+		v.screen_space_aa = step[2]
+		v.scaling_3d_mode = step[3]
+		small.size = Vector2i(200 + 30 * step[0], 120)
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		var img := v.get_texture().get_image()
+		var s := small.get_texture().get_image()
+		print("SWITCH ", step, " middle ", img.get_pixel(640, 360).to_html(false), " corner alpha ", snappedf(s.get_pixel(2, 2).a, 0.01), " ball ", s.get_pixel(s.get_width() / 2, 60).to_html())
+	var after := v.get_texture().get_image()
+	print("SWITCH back to off, same as before: ", before.get_data() == after.get_data())
 
 # ---- materials -------------------------------------------------------------
 

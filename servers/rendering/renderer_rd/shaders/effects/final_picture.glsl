@@ -95,8 +95,9 @@ float local_gain(vec3 color, vec2 uv, float exposure_log) {
 
 	const float middle = -2.4739; // log2(0.18)
 	float d = base + exposure_log - middle;
-	// Half a stop around the middle stays free, with a smooth start on both sides.
-	float amount = d * d / (abs(d) + 0.5);
+	// The middle stays free, with a smooth start on both sides. The bright side starts
+	// later, so that a sunny place keeps its sun and only a window from a dark room bends.
+	float amount = d * d / (abs(d) + (d > 0.0 ? 2.0 : 0.5));
 	float shift = d > 0.0 ? -amount * (1.0 - s.local_highlights) : amount * (1.0 - s.local_shadows);
 	return exp2(min(shift, s.local_max_lift));
 }

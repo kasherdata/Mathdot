@@ -563,6 +563,12 @@ void RendererSceneRenderRD::_render_buffers_post_process_and_tonemap(const Rende
 		if (final_picture == nullptr) {
 			final_picture = memnew(RendererRD::FinalPicture);
 		}
+		if (p_render_data->transparent_bg) {
+			// A portrait or an item in front of nothing: there is no scene to adapt to.
+			final_picture_settings.metering = 0.0;
+			final_picture_settings.local_exposure = 0.0;
+			final_picture_settings.grading = 0.0;
+		}
 		float max_value = texture_storage->render_target_is_using_hdr(render_target) ? p_render_data->window_output_max_value : 1.0;
 		color_texture = final_picture->process(rb, color_texture, color_size, final_picture_settings, environment_get_exposure(p_render_data->environment), max_value, time_step);
 		if (final_picture_settings.look == RendererRD::FinalPicture::LOOK_FILM && final_picture_settings.metering > 0.0) {

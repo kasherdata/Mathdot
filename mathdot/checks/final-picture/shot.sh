@@ -5,4 +5,4 @@ HERE="$(cd "$(dirname "$0")" && pwd)"; ENGINE="$(realpath "$1")"; OUT="$(realpat
 P="$(mktemp -d)"; trap 'rm -rf "$P"' EXIT
 cp "$HERE"/project/* "$P"/
 [ -e /usr/share/vulkan/icd.d/lvp_icd.json ] && export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json
-xvfb-run -a -s "-screen 0 1920x1080x24" "$ENGINE" --path "$P" --rendering-driver "${DRIVER:-vulkan}" --audio-driver Dummy --resolution "${RES:-1280x720}" --fixed-fps 30 -- out="$OUT" "$@" 2>&1 | grep -E 'ERROR|Parse Error' | grep -v 'X11\|xkb' | sort | uniq -c || true
+xvfb-run -a -s "-screen 0 1920x1080x24" "$ENGINE" --path "$P" --rendering-driver "${DRIVER:-vulkan}" --audio-driver Dummy --resolution "${RES:-1280x720}" --fixed-fps 30 -- out="$OUT" "$@" 2>&1 | grep -E 'ERROR|Parse Error|SWITCH' | grep -v 'shader cache dir\|X11\|xkb' | sort | uniq -c || true
