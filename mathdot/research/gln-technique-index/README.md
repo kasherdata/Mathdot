@@ -30,3 +30,13 @@ The exact source anchors, blobs, local marker caveats and independently reproduc
 - Exact topology, interpolation and numerical range bounds can be practically useful even if standard native algorithms already outperform the suggested optimization. Do not promote by mathematics alone.
 
 Current implementation/GPU routing and other-engine-inspired graphics: [separate GPU/fidelity handoff](https://github.com/kasherdata/Mathdot/tree/review/grumbus-gpu-budget-handoff-20261229/mathdot/research/graphics-gpu-budget-handoff). High priorities for Claude native reproduction are narrow row-stride cutout correction, sheared scaling/normal classification and genuine visible effects; no push to mathdot-4.8 by research lanes. 
+
+## Later selected proof-body entries (19:55 ET)
+
+| Exact research archive | Source technique | Result |
+|---|---|---|
+| [gln-ggx-authored-cap](https://github.com/kasherdata/Mathdot/tree/8d191937c1fdd0f69e0b3484c1326cb835c212d2/mathdot/research/gln-ggx-authored-cap) | Digamma Gauss/kernel positive reparameterization / majorant; independent GGX rational change of variable | Authored separate bright cap radiance reflection, 4,096 random checks and positive interval enclosure; optional, actual sky nonlinear blend/geometry and GPU unknown. Never sun-shadow137. |
+| [gln-periodic-texture-fold](https://github.com/kasherdata/Mathdot/tree/fcea26857663abb6873e8904c95759b1ab0cbf83/mathdot/research/gln-periodic-texture-fold) | Translation-invariant Fourier support, exact finite period fold | Exact repeat/mip/UV derivative under strict source conditions; actual8 distinct public textures no proven eligible ordinary UV1; offline linter only. |
+| [gln-skin-differential-covariance](https://github.com/kasherdata/Mathdot/tree/18dea167f411a4eb4b2d4ea50ca7a95396d90b37/mathdot/research/gln-skin-differential-covariance) | Gram equality/linear combination covariance and established differential LBS | Public actual animation source model 4,383 eligible vertex poses mean .873°→.268° normal error, seam/artist normal and GPU cost remain; promising optional author quality. |
+
+19 exact research archive references total, not 19 proofs verified or total corpus coverage. Active source screens continue.

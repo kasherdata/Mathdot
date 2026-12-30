@@ -178,5 +178,36 @@
     "sha": "48bf7983d77c59d110c95d73b6ee29f988c8067a",
     "err": false,
     "lines": []
+  },
+  {
+    "dir": "gln-ggx-authored-cap",
+    "ref": "8d191937c1fdd0f69e0b3484c1326cb835c212d2",
+    "sha": "2247daada6fdd4e560a8564565e58655dff4a6a6",
+    "err": false,
+    "lines": [
+      "- ForMathlib/Analysis/Digamma/Gauss.lean 6955eea26fc95481e3f1e6f21b6100cbdb5a644e lines 16–44 transforms a beta-integral difference into a more tractable domain; 85 onward applies dominated convergence. The transferable *mechanism* is changing variables to isolate troublesome kernel behavior, not the theorem or a proof validation.",
+      "- ForMathlib/Analysis/Digamma/Kernel.lean 9d1af96d38e309056069ab6f9422e335b2101b1f lines 7–44 combines derivative and magnitude bounds; 45–82 bounds inverse singular denominator and integrates a majorant. Reminder to use bounded positive representations and interval enclosures.",
+      "- ForMathlib/Analysis/GammaNorm.lean a7732d449cd8c16a0571bc0efb2cdb0d1fdb38d6 lines 6–12 integral norm bound, not used directly.",
+      "- ForMathlib/Analysis/Integral/ExtendedLog.lean 1400b286c6b05e445e1a492a4bbc77a5c4ad2266 lines 13–29 endpoint log semantics, not used.",
+      "- ForMathlib/Analysis/Integral/Semicontinuous.lean ffcc26a68e75b89b27ace6cf3890a4cc4df93b1e lines 40–74 compact max argument; does not certify finite numerical error."
+    ]
+  },
+  {
+    "dir": "gln-periodic-texture-fold",
+    "ref": "fcea26857663abb6873e8904c95759b1ab0cbf83",
+    "sha": "b069711c5b7c3778cb3a75122872598723d8acdd",
+    "err": false,
+    "lines": [
+      "**HOLD** native changes. Optional offline asset linter only. Study 2026-12-30; Mathdot inspected at ac0e24adbae937785a19ff09f02256884a2acc6b. No engine changes, GPU test or game assets. Public proof source read only: [GLn LastRow/OperatorNorm.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AutomorphicForms/UnramifiedPlaces/Rigidity/LastRow/OperatorNorm.lean) blob b46ae3dcc7659d198dd8a6f43660391b4650f62c; lines 49–67, exact theorem body fourier_lastRowIndicator_support translates integration by invariant d, factors out character phase, and concludes phase must be one if transform nonzero. No claim about whole Lean proof validation. Finite texture analog: on cyclic W×H grid, shift invariance x→x+p implies DFT coefficients supported only where exp(2πikp/W)=1. Conversely by inverse DFT this support implies exact period. This is standard Fourier/periodicity, not a novel theorem, and direct byte comparison is far cheaper and exact for stored texels than a DFT. "
+    ]
+  },
+  {
+    "dir": "gln-skin-differential-covariance",
+    "ref": "18dea167f411a4eb4b2d4ea50ca7a95396d90b37",
+    "sha": "3473052b2de3c4c2364f1b2b61fd5729709f7e1a",
+    "err": false,
+    "lines": [
+      "[ForMathlib/LinearAlgebra/UnitaryFactors/Gram.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/UnitaryFactors/Gram.lean), blob `86035699367cf1e61b6798af4e6c5b66b4bf245f` body lines10–31 expands Gram equality through inner products of arbitrary linear combinations to norm equality and isometric map on their span; 38–49 extends to unitary. Transfer is the finite Gram/linear-combination norm idea to local tangent fit and residual certification; theorem asserts exact Gram equality, not an error bound or least squares algorithm for meshes. Root cross-lane bilinear interpolation identity below also used."
+    ]
   }
 ]
