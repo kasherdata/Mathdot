@@ -1,0 +1,387 @@
+{
+  "ordinary": {
+    "groups": [
+      {
+        "kind": 0,
+        "n": 1000,
+        "varMC": 0.054771321356996826,
+        "varDerivative": 0.00033400495839755744,
+        "varSecant": 0.0003324011640177331,
+        "varLagrange": 0.000007341499738257909,
+        "varGaussCV": 0.00032351990817202974,
+        "varGuard": 0.000007341499738257909,
+        "varOptimalLinear": 0.0003203794303996366,
+        "varOptimalQuadratic": 0.000002757645021737113,
+        "varStrat2": 0.027368197548965842,
+        "meanBias": 0.00023848741028777745,
+        "quadBias": 7.813454570471304e-8,
+        "gaussBias": 2.9228405938943896e-8,
+        "negDerivative": 0,
+        "negQuad": 0,
+        "negGaussCV": 0,
+        "derivWins": 994,
+        "quadWins": 1000,
+        "gaussCVWins": 996,
+        "eligible": 1000,
+        "guardWins": 1000,
+        "maxQuadRegress": 0.541711842021603,
+        "maxGaussMomentErr": 2.7755575615628914e-17,
+        "packed": [
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 4.4440428706637227e-8,
+            "maxErr": 0.00003390085447579905
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 2.952341397617884e-8,
+            "maxErr": 0.00004936085906159793
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 3.773130813757127e-8,
+            "maxErr": 0.0000342236159509568
+          }
+        ]
+      },
+      {
+        "kind": 1,
+        "n": 1000,
+        "varMC": 30.568040693887372,
+        "varDerivative": 9.321224422332822,
+        "varSecant": 6.897583026752205,
+        "varLagrange": 1.3887259234918745,
+        "varGaussCV": 6.834842925074974,
+        "varGuard": 30.568040693887372,
+        "varOptimalLinear": 6.232440344587303,
+        "varOptimalQuadratic": 0.680138243754295,
+        "varStrat2": 15.277990556472869,
+        "meanBias": 5.0281436804669335,
+        "quadBias": 0.16598845930153683,
+        "gaussBias": 0.14046806830571498,
+        "negDerivative": 51,
+        "negQuad": 0,
+        "negGaussCV": 9,
+        "derivWins": 966,
+        "quadWins": 1000,
+        "gaussCVWins": 987,
+        "eligible": 0,
+        "guardWins": 0,
+        "maxQuadRegress": 0.522364418113268,
+        "maxGaussMomentErr": 4.163336342344337e-17,
+        "packed": [
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 0.14103170387297528,
+            "maxErr": 0.14385336041879482
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 0.14056538680405137,
+            "maxErr": 0.14172433604963386
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 0.14056571569297635,
+            "maxErr": 0.141605008056491
+          }
+        ]
+      },
+      {
+        "kind": 2,
+        "n": 1000,
+        "varMC": 7047.373393111269,
+        "varDerivative": 7033.627389263264,
+        "varSecant": 4.978812247399327e-28,
+        "varLagrange": 6.158056534286613e-28,
+        "varGaussCV": 4.978812247399327e-28,
+        "varGuard": 7047.373393111269,
+        "varOptimalLinear": 3.396036447708429e-27,
+        "varOptimalQuadratic": 3.396036447708429e-27,
+        "varStrat2": 3523.686696555635,
+        "meanBias": 3686.687164484942,
+        "quadBias": 2.5204570311669168e-27,
+        "gaussBias": 3.277848566097319e-27,
+        "negDerivative": 5916,
+        "negQuad": 0,
+        "negGaussCV": 0,
+        "derivWins": 212,
+        "quadWins": 1000,
+        "gaussCVWins": 1000,
+        "eligible": 0,
+        "guardWins": 0,
+        "maxQuadRegress": 1.4132308361497321e-24,
+        "maxGaussMomentErr": 0,
+        "packed": [
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 3.277848566097319e-27,
+            "maxErr": 5.684341886080802e-14
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 3.277848566097319e-27,
+            "maxErr": 5.684341886080802e-14
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 3.277848566097319e-27,
+            "maxErr": 5.684341886080802e-14
+          }
+        ]
+      },
+      {
+        "kind": 3,
+        "n": 1000,
+        "varMC": 0.5155362094504843,
+        "varDerivative": 0.9335006854250302,
+        "varSecant": 1.6031087644536816e-29,
+        "varLagrange": 1.5585276992128705e-29,
+        "varGaussCV": 1.6031087644536816e-29,
+        "varGuard": 0.5155362094504843,
+        "varOptimalLinear": 1.8088489014860132e-29,
+        "varOptimalQuadratic": 1.8088489014860132e-29,
+        "varStrat2": 0.2577681047252422,
+        "meanBias": 0.028937548130871207,
+        "quadBias": 1.6037832537082286e-29,
+        "gaussBias": 1.6698763545747376e-29,
+        "negDerivative": 454,
+        "negQuad": 0,
+        "negGaussCV": 0,
+        "derivWins": 127,
+        "quadWins": 1000,
+        "gaussCVWins": 1000,
+        "eligible": 0,
+        "guardWins": 0,
+        "maxQuadRegress": 6.197382954133584e-20,
+        "maxGaussMomentErr": 0,
+        "packed": [
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 1.6698763545747376e-29,
+            "maxErr": 4.996003610813204e-16
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 1.6698763545747376e-29,
+            "maxErr": 4.996003610813204e-16
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 1.6698763545747376e-29,
+            "maxErr": 4.996003610813204e-16
+          }
+        ]
+      },
+      {
+        "kind": 4,
+        "n": 1000,
+        "varMC": 1.6236201380409654,
+        "varDerivative": 2.2504459983544485,
+        "varSecant": 1.1199720294527467,
+        "varLagrange": 0.9014087789944351,
+        "varGaussCV": 1.1665019680849096,
+        "varGuard": 1.6236201380409654,
+        "varOptimalLinear": 0.8159374666647955,
+        "varOptimalQuadratic": 0.5378872745802792,
+        "varStrat2": 0.8029922636310712,
+        "meanBias": 0.43756789488225084,
+        "quadBias": 0.2094809663258012,
+        "gaussBias": 0.21846167124384358,
+        "negDerivative": 493,
+        "negQuad": 484,
+        "negGaussCV": 405,
+        "derivWins": 791,
+        "quadWins": 980,
+        "gaussCVWins": 932,
+        "eligible": 0,
+        "guardWins": 0,
+        "maxQuadRegress": 2.140373221440397,
+        "maxGaussMomentErr": 5.551115123125783e-17,
+        "packed": [
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 0.2175977681829586,
+            "maxErr": 0.21958288138434406
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 0.21858422764061075,
+            "maxErr": 0.21940773622620474
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 0.218477529954472,
+            "maxErr": 0.21934970068262394
+          }
+        ]
+      },
+      {
+        "kind": 5,
+        "n": 1000,
+        "varMC": 60.88930139959768,
+        "varDerivative": 5963.591196765213,
+        "varSecant": 94.01384227872222,
+        "varLagrange": 83.84752937367976,
+        "varGaussCV": 62.42164399388535,
+        "varGuard": 60.88930139959768,
+        "varOptimalLinear": 52.55663195202287,
+        "varOptimalQuadratic": 41.898236400639455,
+        "varStrat2": 29.691226238894036,
+        "meanBias": 41.27989196283654,
+        "quadBias": 27.503336426623157,
+        "gaussBias": 8.585817135190068,
+        "negDerivative": 688,
+        "negQuad": 268,
+        "negGaussCV": 454,
+        "derivWins": 877,
+        "quadWins": 967,
+        "gaussCVWins": 945,
+        "eligible": 0,
+        "guardWins": 0,
+        "maxQuadRegress": 3.5194227042955397,
+        "maxGaussMomentErr": 5.551115123125783e-17,
+        "packed": [
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 8.605924470805888,
+            "maxErr": 1.3590677975707832
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 8.587214190440367,
+            "maxErr": 1.3590950487364928
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 8.597128840619845,
+            "maxErr": 1.3590860233372752
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "n": 1000,
+        "varMC": 0.22340128252223207,
+        "varDerivative": 0.0026338888669393216,
+        "varSecant": 0.002518143056610101,
+        "varLagrange": 0.000178553512324451,
+        "varGaussCV": 0.002334381450548578,
+        "varGuard": 0.00018006546537217952,
+        "varOptimalLinear": 0.0022929744708690357,
+        "varOptimalQuadratic": 0.00005593985132503419,
+        "varStrat2": 0.1090651322489987,
+        "meanBias": 0.002439953126295881,
+        "quadBias": 0.0000040104642836160565,
+        "gaussBias": 0.0000011753828561593365,
+        "negDerivative": 0,
+        "negQuad": 0,
+        "negGaussCV": 0,
+        "derivWins": 995,
+        "quadWins": 1000,
+        "gaussCVWins": 1000,
+        "eligible": 997,
+        "guardWins": 997,
+        "maxQuadRegress": 0.15113800126513777,
+        "maxGaussMomentErr": 1.3877787807814457e-17,
+        "packed": [
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 0.000003091665476207525,
+            "maxErr": 0.0010984152708194972
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 0.000001164159890328155,
+            "maxErr": 0.0006515179383108638
+          },
+          {
+            "ok": 1000,
+            "variance": 0,
+            "support": 0,
+            "err2": 0.0000015550514083999176,
+            "maxErr": 0.0007630144018766494
+          }
+        ]
+      }
+    ],
+    "total": {
+      "n": 7000,
+      "invalid": 0,
+      "quadMomentMax": 5.551115123125783e-17,
+      "negativeLinear": 7602,
+      "negativeQuad": 752,
+      "negativeGaussCV": 868
+    }
+  },
+  "stress": [
+    {
+      "n": 10000,
+      "nonpositive": 2547,
+      "support": 7353,
+      "valid": 100,
+      "maxMixError": 0.008981904164936605
+    },
+    {
+      "n": 10000,
+      "nonpositive": 2948,
+      "support": 6715,
+      "valid": 337,
+      "maxMixError": 0.006761358796573136
+    },
+    {
+      "n": 10000,
+      "nonpositive": 330,
+      "support": 9032,
+      "valid": 638,
+      "maxMixError": 0.00016450865237971346
+    },
+    {
+      "n": 10000,
+      "nonpositive": 330,
+      "support": 8458,
+      "valid": 1212,
+      "maxMixError": 0.00034408468975066775
+    }
+  ]
+}
