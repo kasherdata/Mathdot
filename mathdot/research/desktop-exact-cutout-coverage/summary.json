@@ -1,0 +1,476 @@
+{
+  "BC7_compare": {
+    "pixels": 174759,
+    "max_byte_difference": 0,
+    "nonzero_components": 0
+  },
+  "mode_list": [
+    "BC",
+    "BC7"
+  ],
+  "rows": {
+    "cutout": {
+      "native": {
+        "BC-plain-shift0": 54680,
+        "BC-plain-shift1": 13720,
+        "BC-preserve-shift0": 54680,
+        "BC-preserve-shift1": 13720,
+        "BC7-plain-shift0": 54680,
+        "BC7-plain-shift1": 13720,
+        "BC7-preserve-shift0": 54680,
+        "BC7-preserve-shift1": 13720
+      },
+      "exact": {
+        "BC-split-shift0": {
+          "bytes": 48348,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-split-shift1": {
+          "bytes": 15580,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-split-shift2": {
+          "bytes": 7388,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-vq16-3": {
+          "bytes": 12564,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq16-4": {
+          "bytes": 13212,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq32-3": {
+          "bytes": 13716,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq32-4": {
+          "bytes": 14364,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-split-shift0": {
+          "bytes": 48348,
+          "strict_all_half": true,
+          "local": null
+        },
+        "BC7-split-shift1": {
+          "bytes": 15580,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC7-split-shift2": {
+          "bytes": 7388,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC7-vq16-3": {
+          "bytes": 12564,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-vq16-4": {
+          "bytes": 13212,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-vq32-3": {
+          "bytes": 13716,
+          "strict_all_half": false,
+          "local": true
+        },
+        "BC7-vq32-4": {
+          "bytes": 14364,
+          "strict_all_half": false,
+          "local": true
+        }
+      },
+      "float32": {
+        "queries": 53248,
+        "max_abs": 7.392399803407557e-08,
+        "class_mismatches": 0,
+        "uncertain_within_2e-6": 772,
+        "mismatches_outside_diagnostic_band": 0,
+        "reference_exact_half_ties": 772
+      }
+    },
+    "foliage": {
+      "native": {
+        "BC-plain-shift0": 54680,
+        "BC-plain-shift1": 13720,
+        "BC-preserve-shift0": 54680,
+        "BC-preserve-shift1": 13720,
+        "BC7-plain-shift0": 54680,
+        "BC7-plain-shift1": 13720,
+        "BC7-preserve-shift0": 54680,
+        "BC7-preserve-shift1": 13720
+      },
+      "exact": {
+        "BC-split-shift0": {
+          "bytes": 48348,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-split-shift1": {
+          "bytes": 15580,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-split-shift2": {
+          "bytes": 7388,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-vq16-3": {
+          "bytes": 12564,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq16-4": {
+          "bytes": 13212,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq32-3": {
+          "bytes": 13716,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq32-4": {
+          "bytes": 14364,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-split-shift0": {
+          "bytes": 48348,
+          "strict_all_half": true,
+          "local": null
+        },
+        "BC7-split-shift1": {
+          "bytes": 15580,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC7-split-shift2": {
+          "bytes": 7388,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC7-vq16-3": {
+          "bytes": 12564,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-vq16-4": {
+          "bytes": 13212,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-vq32-3": {
+          "bytes": 13716,
+          "strict_all_half": false,
+          "local": true
+        },
+        "BC7-vq32-4": {
+          "bytes": 14364,
+          "strict_all_half": false,
+          "local": true
+        }
+      },
+      "float32": {
+        "queries": 53248,
+        "max_abs": 6.706107258391825e-08,
+        "class_mismatches": 0,
+        "uncertain_within_2e-6": 507,
+        "mismatches_outside_diagnostic_band": 0,
+        "reference_exact_half_ties": 507
+      }
+    },
+    "needles": {
+      "native": {
+        "BC-plain-shift0": 54680,
+        "BC-plain-shift1": 13720,
+        "BC-preserve-shift0": 54680,
+        "BC-preserve-shift1": 13720,
+        "BC7-plain-shift0": 54680,
+        "BC7-plain-shift1": 13720,
+        "BC7-preserve-shift0": 54680,
+        "BC7-preserve-shift1": 13720
+      },
+      "exact": {
+        "BC-split-shift0": {
+          "bytes": 48348,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-split-shift1": {
+          "bytes": 15580,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-split-shift2": {
+          "bytes": 7388,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-vq16-3": {
+          "bytes": 12564,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq16-4": {
+          "bytes": 13212,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq32-3": {
+          "bytes": 13716,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq32-4": {
+          "bytes": 14364,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-split-shift0": {
+          "bytes": 48348,
+          "strict_all_half": true,
+          "local": null
+        },
+        "BC7-split-shift1": {
+          "bytes": 15580,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC7-split-shift2": {
+          "bytes": 7388,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC7-vq16-3": {
+          "bytes": 12564,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-vq16-4": {
+          "bytes": 13212,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-vq32-3": {
+          "bytes": 13716,
+          "strict_all_half": false,
+          "local": true
+        },
+        "BC7-vq32-4": {
+          "bytes": 14364,
+          "strict_all_half": false,
+          "local": true
+        }
+      },
+      "float32": {
+        "queries": 53248,
+        "max_abs": 7.713796867925282e-08,
+        "class_mismatches": 0,
+        "uncertain_within_2e-6": 2387,
+        "mismatches_outside_diagnostic_band": 0,
+        "reference_exact_half_ties": 2387
+      }
+    },
+    "checker": {
+      "native": {
+        "BC-plain-shift0": 54680,
+        "BC-plain-shift1": 13720,
+        "BC-preserve-shift0": 54680,
+        "BC-preserve-shift1": 13720,
+        "BC7-plain-shift0": 54680,
+        "BC7-plain-shift1": 13720,
+        "BC7-preserve-shift0": 54680,
+        "BC7-preserve-shift1": 13720
+      },
+      "exact": {
+        "BC-split-shift0": {
+          "bytes": 48348,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-split-shift1": {
+          "bytes": 15580,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-split-shift2": {
+          "bytes": 7388,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-vq16-3": {
+          "bytes": 12564,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq16-4": {
+          "bytes": 13212,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq32-3": {
+          "bytes": 13716,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq32-4": {
+          "bytes": 14364,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-split-shift0": {
+          "bytes": 48348,
+          "strict_all_half": true,
+          "local": null
+        },
+        "BC7-split-shift1": {
+          "bytes": 15580,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC7-split-shift2": {
+          "bytes": 7388,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC7-vq16-3": {
+          "bytes": 12564,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-vq16-4": {
+          "bytes": 13212,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-vq32-3": {
+          "bytes": 13716,
+          "strict_all_half": false,
+          "local": true
+        },
+        "BC7-vq32-4": {
+          "bytes": 14364,
+          "strict_all_half": false,
+          "local": true
+        }
+      },
+      "float32": {
+        "queries": 53248,
+        "max_abs": 6.020889986579903e-08,
+        "class_mismatches": 0,
+        "uncertain_within_2e-6": 36285,
+        "mismatches_outside_diagnostic_band": 0,
+        "reference_exact_half_ties": 36285
+      }
+    },
+    "sparse": {
+      "native": {
+        "BC-plain-shift0": 54680,
+        "BC-plain-shift1": 13720,
+        "BC-preserve-shift0": 54680,
+        "BC-preserve-shift1": 13720,
+        "BC7-plain-shift0": 54680,
+        "BC7-plain-shift1": 13720,
+        "BC7-preserve-shift0": 54680,
+        "BC7-preserve-shift1": 13720
+      },
+      "exact": {
+        "BC-split-shift0": {
+          "bytes": 48348,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-split-shift1": {
+          "bytes": 15580,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-split-shift2": {
+          "bytes": 7388,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC-vq16-3": {
+          "bytes": 12564,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq16-4": {
+          "bytes": 13212,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq32-3": {
+          "bytes": 13716,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC-vq32-4": {
+          "bytes": 14364,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-split-shift0": {
+          "bytes": 48348,
+          "strict_all_half": true,
+          "local": null
+        },
+        "BC7-split-shift1": {
+          "bytes": 15580,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC7-split-shift2": {
+          "bytes": 7388,
+          "strict_all_half": false,
+          "local": null
+        },
+        "BC7-vq16-3": {
+          "bytes": 12564,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-vq16-4": {
+          "bytes": 13212,
+          "strict_all_half": false,
+          "local": false
+        },
+        "BC7-vq32-3": {
+          "bytes": 13716,
+          "strict_all_half": false,
+          "local": true
+        },
+        "BC7-vq32-4": {
+          "bytes": 14364,
+          "strict_all_half": false,
+          "local": true
+        }
+      },
+      "float32": {
+        "queries": 53248,
+        "max_abs": 3.5845318824279104e-08,
+        "class_mismatches": 0,
+        "uncertain_within_2e-6": 2037,
+        "mismatches_outside_diagnostic_band": 0,
+        "reference_exact_half_ties": 2037
+      }
+    },
+    "partial": {
+      "refused": "not finite binary alpha"
+    }
+  }
+}
