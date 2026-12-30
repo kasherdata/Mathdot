@@ -2,11 +2,15 @@
   "pillars": {
     "n": 12831,
     "mismatch": 0,
+    "used2Actual": 532,
+    "alwaysActual": 12831,
     "layers": [
       0,
       12249,
       576,
-      6
+      6,
+      0,
+      0
     ],
     "minmax": {
       "0": {
@@ -50,6 +54,28 @@
         "miss": 5,
         "reads": 4.666666666666667,
         "tiles": 2.6666666666666665,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
         "used2": 0,
         "chosen2": 0
       }
@@ -98,6 +124,28 @@
         "tiles": 5.333333333333333,
         "used2": 6,
         "chosen2": 2
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
       }
     },
     "select2": {
@@ -144,17 +192,43 @@
         "tiles": 4.833333333333333,
         "used2": 5,
         "chosen2": 2
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
       }
     }
   },
   "foreground": {
     "n": 11011,
     "mismatch": 0,
+    "used2Actual": 1218,
+    "alwaysActual": 11011,
     "layers": [
       0,
       9849,
       1129,
-      33
+      33,
+      0,
+      0
     ],
     "minmax": {
       "0": {
@@ -198,6 +272,28 @@
         "miss": 31,
         "reads": 5.818181818181818,
         "tiles": 3.121212121212121,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
         "used2": 0,
         "chosen2": 0
       }
@@ -246,6 +342,28 @@
         "tiles": 6.212121212121212,
         "used2": 33,
         "chosen2": 4
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
       }
     },
     "select2": {
@@ -292,17 +410,43 @@
         "tiles": 6.03030303030303,
         "used2": 31,
         "chosen2": 4
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
       }
     }
   },
   "occluded": {
     "n": 12831,
     "mismatch": 0,
+    "used2Actual": 364,
+    "alwaysActual": 12831,
     "layers": [
       0,
       12473,
       298,
-      52
+      52,
+      8,
+      0
     ],
     "minmax": {
       "0": {
@@ -346,6 +490,28 @@
         "miss": 43,
         "reads": 2.4423076923076925,
         "tiles": 2.4423076923076925,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "4": {
+        "n": 8,
+        "rmse": 0.2501831859492267,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 8,
+        "reads": 5,
+        "tiles": 2.5,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
         "used2": 0,
         "chosen2": 0
       }
@@ -394,6 +560,28 @@
         "tiles": 4.903846153846154,
         "used2": 52,
         "chosen2": 15
+      },
+      "4": {
+        "n": 8,
+        "rmse": 0.22807916097612158,
+        "correct": 0,
+        "wrong": 2,
+        "miss": 6,
+        "reads": 7.125,
+        "tiles": 4.75,
+        "used2": 8,
+        "chosen2": 2
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
       }
     },
     "select2": {
@@ -440,16 +628,42 @@
         "tiles": 4.461538461538462,
         "used2": 43,
         "chosen2": 15
+      },
+      "4": {
+        "n": 8,
+        "rmse": 0.22807916097612158,
+        "correct": 0,
+        "wrong": 2,
+        "miss": 6,
+        "reads": 7.125,
+        "tiles": 4.75,
+        "used2": 8,
+        "chosen2": 2
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
       }
     }
   },
   "edge": {
     "n": 12831,
     "mismatch": 0,
+    "used2Actual": 2548,
+    "alwaysActual": 12831,
     "layers": [
       0,
       10261,
       2570,
+      0,
+      0,
       0
     ],
     "minmax": {
@@ -487,6 +701,28 @@
         "chosen2": 0
       },
       "3": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
         "n": 0,
         "rmse": null,
         "correct": 0,
@@ -542,6 +778,28 @@
         "tiles": 0,
         "used2": 0,
         "chosen2": 0
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
       }
     },
     "select2": {
@@ -588,15 +846,41 @@
         "tiles": 0,
         "used2": 0,
         "chosen2": 0
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
       }
     }
   },
   "edgeoff": {
     "n": 12831,
     "mismatch": 0,
+    "used2Actual": 5,
+    "alwaysActual": 12831,
     "layers": [
       546,
       12285,
+      0,
+      0,
       0,
       0
     ],
@@ -635,6 +919,28 @@
         "chosen2": 0
       },
       "3": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
         "n": 0,
         "rmse": null,
         "correct": 0,
@@ -690,6 +996,28 @@
         "tiles": 0,
         "used2": 0,
         "chosen2": 0
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
       }
     },
     "select2": {
@@ -727,6 +1055,28 @@
         "chosen2": 0
       },
       "3": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "4": {
+        "n": 0,
+        "rmse": null,
+        "correct": 0,
+        "wrong": 0,
+        "miss": 0,
+        "reads": 0,
+        "tiles": 0,
+        "used2": 0,
+        "chosen2": 0
+      },
+      "5": {
         "n": 0,
         "rmse": null,
         "correct": 0,
