@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="LUT endpoint research probe"
+[display]
+window/size/viewport_width=512
+window/size/viewport_height=256
+[rendering]
+renderer/rendering_method="forward_plus"
