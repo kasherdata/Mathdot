@@ -20,7 +20,7 @@ def normal(q):
  xy=2*q[:,:,:2]-1;z=np.sqrt(np.maximum(0,1-(xy*xy).sum(2)));n=np.dstack((xy,z));return n/np.maximum(np.linalg.norm(n,axis=2,keepdims=True),1e-12)
 def display(q):
  q=np.maximum(q,0);q=q/(1+q);q=np.where(q<=.0031308,12.92*q,1.055*q**(1/2.4)-.055);return (np.clip(q,0,1)*255+.5).astype(np.uint8)
-M=["reference","full","half","low","normal","candidate","fallback"]
+M=["reference","full","half","low","native05","native10","normal","candidate","fallback"]
 groups={}
 for path in P.glob("*-reference-light.rgba16f"):
  key=path.name[:-len("-reference-light.rgba16f")];ref=read(path)[:,:,:3];Nref=read(P/(key+"-reference-normal.rgba16f"));Rref=read(P/(key+"-reference-color.rgba16f"))
