@@ -1,0 +1,48 @@
+{
+  "cfg": {
+    "N": 256,
+    "C": 9,
+    "tol": [
+      0.008,
+      0.008,
+      0.008,
+      0.003,
+      0.003,
+      0.008,
+      0.008,
+      0.0008,
+      0.01
+    ],
+    "materials": 6,
+    "trainPerMaterial": 36,
+    "holdoutPerMaterial": 108,
+    "strides": [
+      4,
+      8,
+      16
+    ],
+    "formats": [
+      "int",
+      "f32",
+      "f16"
+    ],
+    "address": [
+      "clamp",
+      "repeat"
+    ],
+    "sampleGroups": 3,
+    "reference": "exact axis-split bilinear line, not EWA"
+  },
+  "counts": {
+    "checks": 4296024,
+    "integerMax": 2.4980018054066022e-12,
+    "certs": 2657,
+    "violations": 0,
+    "alphaChanges": 0,
+    "normalMax": 0.12612878088399018,
+    "maxRatio": 2.498001805406602,
+    "f32Error": 0.00030348540611124797,
+    "wrongAxisRefused": 1944
+  },
+  "runtime_ms": 43857
+}
