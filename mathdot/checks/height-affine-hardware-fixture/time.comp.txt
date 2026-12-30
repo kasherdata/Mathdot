@@ -1,0 +1,64 @@
+#version 450
+layout(local_size_x=64) in;
+layout(set=0,binding=0) uniform sampler2D codes;
+layout(set=0,binding=1,std430) readonly buffer Meta {uint word[];} md;
+layout(set=0,binding=2) uniform sampler2D source16;
+layout(set=0,binding=3) uniform sampler2D decoded16;
+layout(set=0,binding=4) uniform sampler2D bc4;
+layout(set=0,binding=5) uniform sampler2D bc4opt;
+layout(set=0,binding=6) uniform sampler2D bc5;
+layout(set=0,binding=7) uniform sampler2D source_clamp;
+layout(set=0,binding=8) uniform sampler2D source_aniso;
+layout(set=0,binding=9) uniform sampler2D decoded_aniso;
+layout(set=0,binding=11,std430) readonly buffer Levels {uint meta_base[8];uint route[8];} lv;
+layout(push_constant) uniform Params {uint count;float amp;uint seed;uint pad;} pc;
+const float INV65535=1.0/65535.0;
+ivec2 wrap(ivec2 p,int n){return ivec2(uint(p.x)&uint(n-1),uint(p.y)&uint(n-1));}
+uint meta_at(int l,ivec2 p,int n,int B){ivec2 g=p/B;return md.word[lv.meta_base[l]+uint(g.y*(n/B)+g.x)];}
+float decode(uint hdr,float c){return clamp(float(hdr&65535u)+c*float((hdr>>16u)&511u),0.0,65535.0);}
+float point_at(int l,ivec2 p,int n,int B){p=wrap(p,n);uint h=meta_at(l,p,n,B);return decode(h,round(texelFetch(codes,p,l).r*255.0));}
+bool interior(int l,vec2 v){int n=128>>l;int B=min(16,n);ivec2 i=ivec2(floor(v*float(n)-vec2(.5)));ivec2 a=wrap(i,n),b=wrap(i+ivec2(1,1),n);return all(equal(a/B,b/B))&&((meta_at(l,a,n,B)>>25u)&1u)==0u;}
+float affine_level(int l,vec2 v){
+ int n=128>>l;int B=min(16,n);vec2 q=v*float(n)-vec2(.5);ivec2 i=ivec2(floor(q));vec2 f=fract(q);ivec2 a=wrap(i,n),b=wrap(i+ivec2(1,1),n);uint h=meta_at(l,a,n,B);
+ if(all(equal(a/B,b/B))&&((h>>25u)&1u)==0u)return decode(h,textureLod(codes,v,float(l)).r*255.0)*INV65535;
+ return mix(mix(point_at(l,i,n,B),point_at(l,i+ivec2(1,0),n,B),f.x),mix(point_at(l,i+ivec2(0,1),n,B),point_at(l,i+ivec2(1,1),n,B),f.x),f.y)*INV65535;
+}
+float affine(vec2 v,float lod){float z=clamp(lod,0.0,7.0);int l=int(floor(z));return mix(affine_level(l,v),affine_level(min(7,l+1),v),fract(z));}
+float hilo(vec2 q,float l){vec2 v=textureLod(bc5,q,l).rg;return dot(v,vec2(256.0/257.0,1.0/257.0));}
+float routed_level(int l,vec2 q){uint r=lv.route[l];if(r==1u)return textureLod(bc4,q,float(l)).r;if(r==2u)return textureLod(bc4opt,q,float(l)).r;if(r==3u)return hilo(q,float(l));return textureLod(source16,q,float(l)).r;}
+float routed(vec2 q,float lod){float z=clamp(lod,0.0,7.0);int l=int(floor(z));return mix(routed_level(l,q),routed_level(min(7,l+1),q),fract(z));}
+float height_mode(int mode,vec2 q,float l){if(mode==1)return affine(q,l);if(mode==2)return textureLod(decoded16,q,l).r;if(mode==3)return textureLod(bc4,q,l).r;if(mode==4)return textureLod(bc4opt,q,l).r;if(mode==5)return hilo(q,l);if(mode==6)return routed(q,l);return textureLod(source16,q,l).r;}
+vec2 slope_mode(int mode,vec2 q,float lod){float d=1.0/float(128>>int(floor(clamp(lod,0.0,7.0))));return vec2(height_mode(mode,q+vec2(d,0),lod)-height_mode(mode,q-vec2(d,0),lod),height_mode(mode,q+vec2(0,d),lod)-height_mode(mode,q-vec2(0,d),lod))*pc.amp/(2.0*d);}
+float ribbon(int mode,vec2 q,float lod,vec2 dir,float ratio){float z=0.0;float width=exp2(lod)*ratio/128.0;for(int j=0;j<8;j++)z+=height_mode(mode,q+dir*((float(j)+.5)/8.0-.5)*width,lod)*.125;return z;}
+float pom(int mode,vec2 q,float lod,vec2 skew,int steps,int refine){float a=0.0,b=1.0;for(int j=0;j<=steps;j++){float t=float(j)/float(steps);if(1.0-t<=height_mode(mode,q+skew*(pc.amp*t),lod)){a=max(0.0,float(j-1)/float(steps));b=t;break;}}for(int j=0;j<refine;j++){float t=(a+b)*.5;if(1.0-t<=height_mode(mode,q+skew*(pc.amp*t),lod))b=t;else a=t;}return (a+b)*.5;}
+uint hash_u(uint x){x^=x>>16u;x*=0x7feb352du;x^=x>>15u;x*=0x846ca68bu;x^=x>>16u;return x;}
+float rng(uint x){return float(hash_u(x)>>8u)*(1.0/16777216.0);}
+struct Query{vec2 uv;float lod;float tag;vec2 dir;float ratio;};
+Query make_query(uint i){
+ uint t=i+pc.seed;Query q;float theta=rng(t*8u+3u)*6.28318530718;q.dir=vec2(cos(theta),sin(theta));q.ratio=1.0+3.0*float(i%3u);if(i%3u==2u)q.ratio=8.0;
+ q.uv=vec2(rng(t*8u+1u),rng(t*8u+2u));q.lod=7.0*rng(t*8u+4u);q.tag=1.0;
+ if(i<21845u){uint j=i;int l=0;for(;l<7;l++){uint n=128u>>uint(l);if(j<n*n)break;j-=n*n;}uint n=128u>>uint(l);q.uv=(vec2(float(j%n),float(j/n))+vec2(.5))/float(n);q.lod=float(l);q.tag=0.0;}
+ else if(i<25941u){q.tag=1.0;}
+ else if(i<30037u){q.tag=2.0;int l=int(i%8u);int n=128>>l;int B=min(16,n);float delta[5]=float[5](-.51,-.49,0.0,.49,.51);float z=(float(int(i/8u)%max(1,n/B)*B)+delta[i%5u])/float(n);if((i&1u)==0u)q.uv.x=z;else q.uv.y=z;q.lod=float(l)+((i&2u)==0u?0.0:.375);q.lod=min(7.0,q.lod);}
+ else if(i<32085u){q.tag=3.0;float v[6]=float[6](-.2,-.01,0.0,1.0,1.01,1.2);if((i&1u)==0u)q.uv.x=v[i%6u];else q.uv.y=v[i%6u];}
+ else{q.tag=4.0;float d[3]=float[3](-.001,0.0,.001);q.lod=clamp(float(i%8u)+d[i%3u],0.0,7.0);}
+ return q;
+}
+#ifndef MODE
+#define MODE 0
+#endif
+#ifndef OP
+#define OP 0
+#endif
+layout(set=0,binding=10,std430) writeonly buffer Output{float values[];} o;
+void main(){uint i=gl_GlobalInvocationID.x;if(i>=pc.count)return;uint t=i+pc.seed;vec2 q=vec2(rng(t*4u+1u),rng(t*4u+2u));float l=4.0*rng(t*4u+3u);float theta=rng(t*4u+4u)*6.28318530718;vec2 d=vec2(cos(theta),sin(theta));float v;
+#if OP==0
+ v=height_mode(MODE,q,l);
+#elif OP==1
+ vec2 g=slope_mode(MODE,q,l);v=g.x+g.y;
+#elif OP==2
+ v=pom(MODE,q,l,d*3.73205080757,24,6);
+#else
+ v=ribbon(MODE,q,l,d,8.0);
+#endif
+ o.values[i]=v;}
