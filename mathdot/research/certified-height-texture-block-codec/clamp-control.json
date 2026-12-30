@@ -1,0 +1,29 @@
+{
+  "base": 1,
+  "step": 257,
+  "codes": [
+    [
+      0,
+      255
+    ],
+    [
+      255,
+      0
+    ]
+  ],
+  "unclamped_points": [
+    [
+      1,
+      65536
+    ],
+    [
+      65536,
+      1
+    ]
+  ],
+  "clamp_flag": true,
+  "queries": 66049,
+  "unguarded_max_error_counts": 0.99609375,
+  "unguarded_nonzero_queries": 66045,
+  "guarded_fallback_error": 0.0
+}

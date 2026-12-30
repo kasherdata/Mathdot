@@ -1,0 +1,388 @@
+{
+  "wood_floor-heldout": {
+    "code_bytes": 21845,
+    "meta_bytes": 356,
+    "level_descriptor_bytes": 128,
+    "code_sha256": "5e247aafa2bfa2c6dd4b936921ff5a6647bd09aade44e825063d5bd696ca6092",
+    "meta_sha256": "7ff4d27146c9deb73047793372b741d92c58065130470303a569ae99c567342a",
+    "levels": [
+      {
+        "level": 0,
+        "size": 128,
+        "block": 16,
+        "code_offset": 0,
+        "code_bytes": 16384,
+        "meta_offset": 0,
+        "meta_bytes": 256,
+        "fine": {
+          "height_max": 0.0007629510948348211,
+          "height_rms": 0.0003206527536659948,
+          "dx_count_max": 100.0,
+          "dy_count_max": 94.0,
+          "angle_bound_deg": 1.5358671062200262
+        },
+        "material": {
+          "height_max": 0.0007629510948348211,
+          "height_rms": 0.0003206527536659948,
+          "dx_count_max": 100.0,
+          "dy_count_max": 94.0,
+          "angle_bound_deg": 0.3071734212440052
+        }
+      },
+      {
+        "level": 1,
+        "size": 64,
+        "block": 16,
+        "code_offset": 16384,
+        "code_bytes": 4096,
+        "meta_offset": 256,
+        "meta_bytes": 64,
+        "fine": {
+          "height_max": 0.0006828412298771648,
+          "height_rms": 0.00030495945065855945,
+          "dx_count_max": 88.25,
+          "dy_count_max": 87.25,
+          "angle_bound_deg": 0.6943820340112723
+        },
+        "material": {
+          "height_max": 0.0006828412298771648,
+          "height_rms": 0.00030495945065855945,
+          "dx_count_max": 88.25,
+          "dy_count_max": 87.25,
+          "angle_bound_deg": 0.13887640680225447
+        }
+      },
+      {
+        "level": 2,
+        "size": 32,
+        "block": 16,
+        "code_offset": 20480,
+        "code_bytes": 1024,
+        "meta_offset": 320,
+        "meta_bytes": 16,
+        "fine": {
+          "height_max": 0.0005741206988632029,
+          "height_rms": 0.0002733787791314829,
+          "dx_count_max": 69.6875,
+          "dy_count_max": 71.6875,
+          "angle_bound_deg": 0.27970509710386143
+        },
+        "material": {
+          "height_max": 0.0005741206988632029,
+          "height_rms": 0.0002733787791314829,
+          "dx_count_max": 69.6875,
+          "dy_count_max": 71.6875,
+          "angle_bound_deg": 0.05594101942077229
+        }
+      },
+      {
+        "level": 3,
+        "size": 16,
+        "block": 16,
+        "code_offset": 21504,
+        "code_bytes": 256,
+        "meta_offset": 336,
+        "meta_bytes": 4,
+        "fine": {
+          "height_max": 0.0002567807278553445,
+          "height_rms": 0.00014720835145390484,
+          "dx_count_max": 31.703125,
+          "dy_count_max": 33.109375,
+          "angle_bound_deg": 0.06412321506473048
+        },
+        "material": {
+          "height_max": 0.0002567807278553445,
+          "height_rms": 0.00014720835145390484,
+          "dx_count_max": 31.703125,
+          "dy_count_max": 33.109375,
+          "angle_bound_deg": 0.012824643012946097
+        }
+      },
+      {
+        "level": 4,
+        "size": 8,
+        "block": 8,
+        "code_offset": 21760,
+        "code_bytes": 64,
+        "meta_offset": 340,
+        "meta_bytes": 4,
+        "fine": {
+          "height_max": 9.137531471732662e-05,
+          "height_rms": 5.061047789412462e-05,
+          "dx_count_max": 11.2421875,
+          "dy_count_max": 11.44140625,
+          "angle_bound_deg": 0.011218968456756205
+        },
+        "material": {
+          "height_max": 9.137531471732662e-05,
+          "height_rms": 5.061047789412462e-05,
+          "dx_count_max": 11.2421875,
+          "dy_count_max": 11.44140625,
+          "angle_bound_deg": 0.002243793691351241
+        }
+      },
+      {
+        "level": 5,
+        "size": 4,
+        "block": 4,
+        "code_offset": 21824,
+        "code_bytes": 16,
+        "meta_offset": 344,
+        "meta_bytes": 4,
+        "fine": {
+          "height_max": 5.282542248416877e-05,
+          "height_rms": 2.5692533068215946e-05,
+          "dx_count_max": 5.5087890625,
+          "dy_count_max": 4.8994140625,
+          "angle_bound_deg": 0.002578179493666101
+        },
+        "material": {
+          "height_max": 5.282542248416877e-05,
+          "height_rms": 2.5692533068215946e-05,
+          "dx_count_max": 5.5087890625,
+          "dy_count_max": 4.8994140625,
+          "angle_bound_deg": 0.0005156358987332201
+        }
+      },
+      {
+        "level": 6,
+        "size": 2,
+        "block": 2,
+        "code_offset": 21840,
+        "code_bytes": 4,
+        "meta_offset": 348,
+        "meta_bytes": 4,
+        "fine": {
+          "height_max": 5.628999532692455e-06,
+          "height_rms": 4.334475820289042e-06,
+          "dx_count_max": 0.60498046875,
+          "dy_count_max": 0.07177734375,
+          "angle_bound_deg": 0.00010652609802904022
+        },
+        "material": {
+          "height_max": 5.628999532692455e-06,
+          "height_rms": 4.334475820289042e-06,
+          "dx_count_max": 0.60498046875,
+          "dy_count_max": 0.07177734375,
+          "angle_bound_deg": 2.1305219605808043e-05
+        }
+      },
+      {
+        "level": 7,
+        "size": 1,
+        "block": 1,
+        "code_offset": 21844,
+        "code_bytes": 1,
+        "meta_offset": 352,
+        "meta_bytes": 4,
+        "fine": {
+          "height_max": 2.9625823152704662e-06,
+          "height_rms": 2.9625823152704662e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0
+        },
+        "material": {
+          "height_max": 2.9625823152704662e-06,
+          "height_rms": 2.9625823152704662e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0
+        }
+      }
+    ]
+  },
+  "rock_04-heldout": {
+    "code_bytes": 21845,
+    "meta_bytes": 356,
+    "level_descriptor_bytes": 128,
+    "code_sha256": "13dff06ca15d9371a9d88195b6cab6dab36a3e98884efd62fe1272d898a47a9e",
+    "meta_sha256": "f81912ab53d8d39bf941f4973ca50edb4b7fedf2bb08e7c5f450e103162a2c5b",
+    "levels": [
+      {
+        "level": 0,
+        "size": 128,
+        "block": 16,
+        "code_offset": 0,
+        "code_bytes": 16384,
+        "meta_offset": 0,
+        "meta_bytes": 256,
+        "fine": {
+          "height_max": 0.000289921416037232,
+          "height_rms": 6.779413220041095e-05,
+          "dx_count_max": 36.0,
+          "dy_count_max": 35.0,
+          "angle_bound_deg": 0.5618827782372069
+        },
+        "material": {
+          "height_max": 0.000289921416037232,
+          "height_rms": 6.779413220041095e-05,
+          "dx_count_max": 36.0,
+          "dy_count_max": 35.0,
+          "angle_bound_deg": 0.11237655564744137
+        }
+      },
+      {
+        "level": 1,
+        "size": 64,
+        "block": 16,
+        "code_offset": 16384,
+        "code_bytes": 4096,
+        "meta_offset": 256,
+        "meta_bytes": 64,
+        "fine": {
+          "height_max": 0.0002937361715114061,
+          "height_rms": 9.977588788565828e-05,
+          "dx_count_max": 35.75,
+          "dy_count_max": 36.25,
+          "angle_bound_deg": 0.28487692507156037
+        },
+        "material": {
+          "height_max": 0.0002937361715114061,
+          "height_rms": 9.977588788565828e-05,
+          "dx_count_max": 35.75,
+          "dy_count_max": 36.25,
+          "angle_bound_deg": 0.05697538501431206
+        }
+      },
+      {
+        "level": 2,
+        "size": 32,
+        "block": 16,
+        "code_offset": 20480,
+        "code_bytes": 1024,
+        "meta_offset": 320,
+        "meta_bytes": 16,
+        "fine": {
+          "height_max": 0.00028133821622034025,
+          "height_rms": 0.00012717903460415117,
+          "dx_count_max": 34.125,
+          "dy_count_max": 34.9375,
+          "angle_bound_deg": 0.13663333138335376
+        },
+        "material": {
+          "height_max": 0.00028133821622034025,
+          "height_rms": 0.00012717903460415117,
+          "dx_count_max": 34.125,
+          "dy_count_max": 34.9375,
+          "angle_bound_deg": 0.02732666627667075
+        }
+      },
+      {
+        "level": 3,
+        "size": 16,
+        "block": 16,
+        "code_offset": 21504,
+        "code_bytes": 256,
+        "meta_offset": 336,
+        "meta_bytes": 4,
+        "fine": {
+          "height_max": 0.00032449263752193483,
+          "height_rms": 0.00018132818835557476,
+          "dx_count_max": 38.875,
+          "dy_count_max": 40.953125,
+          "angle_bound_deg": 0.07898731496045698
+        },
+        "material": {
+          "height_max": 0.00032449263752193483,
+          "height_rms": 0.00018132818835557476,
+          "dx_count_max": 38.875,
+          "dy_count_max": 40.953125,
+          "angle_bound_deg": 0.015797462992091393
+        }
+      },
+      {
+        "level": 4,
+        "size": 8,
+        "block": 8,
+        "code_offset": 21760,
+        "code_bytes": 64,
+        "meta_offset": 340,
+        "meta_bytes": 4,
+        "fine": {
+          "height_max": 0.00017512111848630503,
+          "height_rms": 9.736118119318057e-05,
+          "dx_count_max": 20.06640625,
+          "dy_count_max": 19.83203125,
+          "angle_bound_deg": 0.01973275387697215
+        },
+        "material": {
+          "height_max": 0.00017512111848630503,
+          "height_rms": 9.736118119318057e-05,
+          "dx_count_max": 20.06640625,
+          "dy_count_max": 19.83203125,
+          "angle_bound_deg": 0.003946550775394431
+        }
+      },
+      {
+        "level": 5,
+        "size": 4,
+        "block": 4,
+        "code_offset": 21824,
+        "code_bytes": 16,
+        "meta_offset": 344,
+        "meta_bytes": 4,
+        "fine": {
+          "height_max": 7.009613183794918e-05,
+          "height_rms": 4.0944690338998226e-05,
+          "dx_count_max": 7.56640625,
+          "dy_count_max": 7.998046875,
+          "angle_bound_deg": 0.003850304966092733
+        },
+        "material": {
+          "height_max": 7.009613183794918e-05,
+          "height_rms": 4.0944690338998226e-05,
+          "dx_count_max": 7.56640625,
+          "dy_count_max": 7.998046875,
+          "angle_bound_deg": 0.0007700609932185466
+        }
+      },
+      {
+        "level": 6,
+        "size": 2,
+        "block": 2,
+        "code_offset": 21840,
+        "code_bytes": 4,
+        "meta_offset": 348,
+        "meta_bytes": 4,
+        "fine": {
+          "height_max": 2.0239811026550697e-05,
+          "height_rms": 1.270787444654024e-05,
+          "dx_count_max": 0.8779296875,
+          "dy_count_max": 1.05908203125,
+          "angle_bound_deg": 0.00024054013363388282
+        },
+        "material": {
+          "height_max": 2.0239811026550697e-05,
+          "height_rms": 1.270787444654024e-05,
+          "dx_count_max": 0.8779296875,
+          "dy_count_max": 1.05908203125,
+          "angle_bound_deg": 4.810802672677656e-05
+        }
+      },
+      {
+        "level": 7,
+        "size": 1,
+        "block": 1,
+        "code_offset": 21844,
+        "code_bytes": 1,
+        "meta_offset": 352,
+        "meta_bytes": 4,
+        "fine": {
+          "height_max": 3.4478087806134127e-06,
+          "height_rms": 3.4478087806134127e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0
+        },
+        "material": {
+          "height_max": 3.4478087806134127e-06,
+          "height_rms": 3.4478087806134127e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0
+        }
+      }
+    ]
+  }
+}
