@@ -83,6 +83,7 @@ enum FeatureId {
 	ANISOTROPY_FLOW,
 	CLEARCOAT_PROBES,
 	DECAL_MIPMAPS,
+	FINAL_PICTURE,
 };
 
 struct Feature {
@@ -121,6 +122,10 @@ const Feature FEATURES[] = {
 			"Pixels visit fewer lights, decals and probes that don't reach them. The measured gain is within the noise.",
 			"More than 32 lamps, decals or reflection probes are in view at once.",
 			"Practically nothing. No gain with fewer." },
+	{ FINAL_PICTURE, "rendering/mathdot/final_picture/look", true, true, 1,
+			"One finished look in place of tone curve, glow and auto exposure. 1 is Film: dark rooms and bright windows both stay visible. 2 is Painted: toon colors stay as painted.",
+			"Rooms are too dark, windows are plain white, or painted colors come out grey. Better set for each level: Environment, group Mathdot Look.",
+			"3 to 6 percent of the frame in a real game at 1080p, 3 to 4 percent at 4K. Levels need their exposure, contrast and saturation set again." },
 	{ BENT_NORMALS, "rendering/mathdot/exact_bent_normal_occlusion", true, true, 1,
 			"Reflections in creases darken by the exact amount instead of an estimate.",
 			"Materials use bent normal maps, for example on armor, skin and carved walls.",

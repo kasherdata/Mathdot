@@ -1408,6 +1408,20 @@
 				Configures glow for the specified environment RID. See [code]glow_*[/code] properties in [Environment] for more information.
 			</description>
 		</method>
+		<method name="environment_set_mathdot_look">
+			<return type="void" />
+			<param index="0" name="env" type="RID" />
+			<param index="1" name="look" type="int" />
+			<param index="2" name="metering" type="float" />
+			<param index="3" name="local_exposure" type="float" />
+			<param index="4" name="glow" type="float" />
+			<param index="5" name="grading" type="float" />
+			<param index="6" name="contrast" type="float" />
+			<param index="7" name="warmth" type="float" />
+			<description>
+				Sets the finished look of an environment. See [member Environment.mathdot_look] and the members after it. [param look] takes the values of [enum Environment.MathdotLook].
+			</description>
+		</method>
 		<method name="environment_set_sdfgi">
 			<return type="void" />
 			<param index="0" name="env" type="RID" />

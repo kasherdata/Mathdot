@@ -3088,6 +3088,7 @@ void RenderingServer::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("environment_set_glow", "env", "enable", "levels", "intensity", "strength", "mix", "bloom_threshold", "blend_mode", "hdr_bleed_threshold", "hdr_bleed_scale", "hdr_luminance_cap", "glow_map_strength", "glow_map"), &RenderingServer::environment_set_glow);
 	ClassDB::bind_method(D_METHOD("environment_set_tonemap", "env", "tone_mapper", "exposure", "white"), &RenderingServer::environment_set_tonemap);
 	ClassDB::bind_method(D_METHOD("environment_set_tonemap_agx_contrast", "env", "agx_contrast"), &RenderingServer::environment_set_tonemap_agx_contrast);
+	ClassDB::bind_method(D_METHOD("environment_set_mathdot_look", "env", "look", "metering", "local_exposure", "glow", "grading", "contrast", "warmth"), &RenderingServer::environment_set_mathdot_look);
 	ClassDB::bind_method(D_METHOD("environment_set_adjustment", "env", "enable", "brightness", "contrast", "saturation", "use_1d_color_correction", "color_correction"), &RenderingServer::environment_set_adjustment);
 	ClassDB::bind_method(D_METHOD("environment_set_ssr", "env", "enable", "max_steps", "fade_in", "fade_out", "depth_tolerance"), &RenderingServer::environment_set_ssr);
 	ClassDB::bind_method(D_METHOD("environment_set_ssao", "env", "enable", "radius", "intensity", "power", "detail", "horizon", "sharpness", "light_affect", "ao_channel_affect"), &RenderingServer::environment_set_ssao);
@@ -3727,6 +3728,12 @@ void RenderingServer::init() {
 	GLOBAL_DEF_RST("rendering/mathdot/taa_reset_offscreen", false);
 	GLOBAL_DEF_RST("rendering/mathdot/even_reflection_blur", false);
 	GLOBAL_DEF_RST(PropertyInfo(Variant::FLOAT, "rendering/mathdot/soft_sun_shadow_blend", PROPERTY_HINT_RANGE, "0.05,1.0,0.01"), 1.0);
+
+	GLOBAL_DEF_BASIC(PropertyInfo(Variant::INT, "rendering/mathdot/final_picture/look", PROPERTY_HINT_ENUM, "Off,Film,Painted"), 0);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/final_picture/metering", PROPERTY_HINT_RANGE, "0,1.3,0.01"), 1.0);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/final_picture/local_exposure", PROPERTY_HINT_RANGE, "0,2,0.01"), 1.0);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/final_picture/glow", PROPERTY_HINT_RANGE, "0,4,0.01"), 1.0);
+	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/final_picture/grading", PROPERTY_HINT_RANGE, "0,2,0.01"), 1.0);
 
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality", PROPERTY_HINT_ENUM, "Hard (Fastest),Soft Very Low (Faster),Soft Low (Fast),Soft Medium (Average),Soft High (Slow),Soft Ultra (Slowest)"), 2);
 	GLOBAL_DEF("rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality.mobile", 0);

@@ -1032,6 +1032,84 @@ float Environment::get_volumetric_fog_temporal_reprojection_amount() const {
 	return volumetric_fog_temporal_reproject_amount;
 }
 
+// Mathdot look
+
+void Environment::set_mathdot_look(MathdotLook p_look) {
+	mathdot_look = p_look;
+	_update_mathdot_look();
+	notify_property_list_changed();
+}
+
+Environment::MathdotLook Environment::get_mathdot_look() const {
+	return mathdot_look;
+}
+
+void Environment::set_mathdot_look_metering(float p_metering) {
+	mathdot_look_metering = p_metering;
+	_update_mathdot_look();
+}
+
+float Environment::get_mathdot_look_metering() const {
+	return mathdot_look_metering;
+}
+
+void Environment::set_mathdot_look_local_exposure(float p_local_exposure) {
+	mathdot_look_local_exposure = p_local_exposure;
+	_update_mathdot_look();
+}
+
+float Environment::get_mathdot_look_local_exposure() const {
+	return mathdot_look_local_exposure;
+}
+
+void Environment::set_mathdot_look_glow(float p_glow) {
+	mathdot_look_glow = p_glow;
+	_update_mathdot_look();
+}
+
+float Environment::get_mathdot_look_glow() const {
+	return mathdot_look_glow;
+}
+
+void Environment::set_mathdot_look_grading(float p_grading) {
+	mathdot_look_grading = p_grading;
+	_update_mathdot_look();
+}
+
+float Environment::get_mathdot_look_grading() const {
+	return mathdot_look_grading;
+}
+
+void Environment::set_mathdot_look_contrast(float p_contrast) {
+	mathdot_look_contrast = p_contrast;
+	_update_mathdot_look();
+}
+
+float Environment::get_mathdot_look_contrast() const {
+	return mathdot_look_contrast;
+}
+
+void Environment::set_mathdot_look_warmth(float p_warmth) {
+	mathdot_look_warmth = p_warmth;
+	_update_mathdot_look();
+}
+
+float Environment::get_mathdot_look_warmth() const {
+	return mathdot_look_warmth;
+}
+
+void Environment::_update_mathdot_look() {
+	RS::get_singleton()->environment_set_mathdot_look(
+			environment,
+			mathdot_look,
+			mathdot_look_metering,
+			mathdot_look_local_exposure,
+			mathdot_look_glow,
+			mathdot_look_grading,
+			mathdot_look_contrast,
+			mathdot_look_warmth);
+}
+
 // Adjustment
 
 void Environment::set_adjustment_enabled(bool p_enabled) {
@@ -1112,6 +1190,16 @@ void Environment::_validate_property(PropertyInfo &p_property) const {
 		if (bg_mode != BG_SKY && ambient_source != AMBIENT_SOURCE_SKY && reflection_source != REFLECTION_SOURCE_SKY) {
 			p_property.usage = PROPERTY_USAGE_NO_EDITOR;
 		}
+		return;
+	}
+
+	// What the painted look doesn't have is hidden while an Environment asks for it.
+	if (mathdot_look == MATHDOT_LOOK_PAINTED && (p_property.name == "mathdot_look_metering" || p_property.name == "mathdot_look_local_exposure" || p_property.name == "mathdot_look_grading" || p_property.name == "mathdot_look_contrast")) {
+		p_property.usage = PROPERTY_USAGE_NO_EDITOR;
+		return;
+	}
+	if (mathdot_look == MATHDOT_LOOK_OFF && String(p_property.name).begins_with("mathdot_look_")) {
+		p_property.usage = PROPERTY_USAGE_NO_EDITOR;
 		return;
 	}
 
@@ -1575,6 +1663,32 @@ void Environment::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "volumetric_fog_temporal_reprojection_enabled"), "set_volumetric_fog_temporal_reprojection_enabled", "is_volumetric_fog_temporal_reprojection_enabled");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "volumetric_fog_temporal_reprojection_amount", PROPERTY_HINT_RANGE, "0.5,0.99,0.001"), "set_volumetric_fog_temporal_reprojection_amount", "get_volumetric_fog_temporal_reprojection_amount");
 
+	// Mathdot look
+
+	ClassDB::bind_method(D_METHOD("set_mathdot_look", "look"), &Environment::set_mathdot_look);
+	ClassDB::bind_method(D_METHOD("get_mathdot_look"), &Environment::get_mathdot_look);
+	ClassDB::bind_method(D_METHOD("set_mathdot_look_metering", "metering"), &Environment::set_mathdot_look_metering);
+	ClassDB::bind_method(D_METHOD("get_mathdot_look_metering"), &Environment::get_mathdot_look_metering);
+	ClassDB::bind_method(D_METHOD("set_mathdot_look_local_exposure", "local_exposure"), &Environment::set_mathdot_look_local_exposure);
+	ClassDB::bind_method(D_METHOD("get_mathdot_look_local_exposure"), &Environment::get_mathdot_look_local_exposure);
+	ClassDB::bind_method(D_METHOD("set_mathdot_look_glow", "glow"), &Environment::set_mathdot_look_glow);
+	ClassDB::bind_method(D_METHOD("get_mathdot_look_glow"), &Environment::get_mathdot_look_glow);
+	ClassDB::bind_method(D_METHOD("set_mathdot_look_grading", "grading"), &Environment::set_mathdot_look_grading);
+	ClassDB::bind_method(D_METHOD("get_mathdot_look_grading"), &Environment::get_mathdot_look_grading);
+	ClassDB::bind_method(D_METHOD("set_mathdot_look_contrast", "contrast"), &Environment::set_mathdot_look_contrast);
+	ClassDB::bind_method(D_METHOD("get_mathdot_look_contrast"), &Environment::get_mathdot_look_contrast);
+	ClassDB::bind_method(D_METHOD("set_mathdot_look_warmth", "warmth"), &Environment::set_mathdot_look_warmth);
+	ClassDB::bind_method(D_METHOD("get_mathdot_look_warmth"), &Environment::get_mathdot_look_warmth);
+
+	ADD_GROUP("Mathdot Look", "mathdot_look_");
+	ADD_PROPERTY(PropertyInfo(Variant::INT, "mathdot_look", PROPERTY_HINT_ENUM, "From Project Settings,Off,Film,Painted"), "set_mathdot_look", "get_mathdot_look");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "mathdot_look_metering", PROPERTY_HINT_RANGE, "0,1.3,0.01"), "set_mathdot_look_metering", "get_mathdot_look_metering");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "mathdot_look_local_exposure", PROPERTY_HINT_RANGE, "0,2,0.01"), "set_mathdot_look_local_exposure", "get_mathdot_look_local_exposure");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "mathdot_look_glow", PROPERTY_HINT_RANGE, "0,4,0.01,or_greater"), "set_mathdot_look_glow", "get_mathdot_look_glow");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "mathdot_look_grading", PROPERTY_HINT_RANGE, "0,2,0.01"), "set_mathdot_look_grading", "get_mathdot_look_grading");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "mathdot_look_contrast", PROPERTY_HINT_RANGE, "0.7,1.4,0.01"), "set_mathdot_look_contrast", "get_mathdot_look_contrast");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "mathdot_look_warmth", PROPERTY_HINT_RANGE, "-1,1,0.01"), "set_mathdot_look_warmth", "get_mathdot_look_warmth");
+
 	// Adjustment
 
 	ClassDB::bind_method(D_METHOD("set_adjustment_enabled", "enabled"), &Environment::set_adjustment_enabled);
@@ -1596,6 +1710,11 @@ void Environment::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "adjustment_color_correction", PROPERTY_HINT_RESOURCE_TYPE, "Texture2D,Texture3D"), "set_adjustment_color_correction", "get_adjustment_color_correction");
 
 	// Constants
+
+	BIND_ENUM_CONSTANT(MATHDOT_LOOK_PROJECT);
+	BIND_ENUM_CONSTANT(MATHDOT_LOOK_OFF);
+	BIND_ENUM_CONSTANT(MATHDOT_LOOK_FILM);
+	BIND_ENUM_CONSTANT(MATHDOT_LOOK_PAINTED);
 
 	BIND_ENUM_CONSTANT(BG_CLEAR_COLOR);
 	BIND_ENUM_CONSTANT(BG_COLOR);
@@ -1656,6 +1775,7 @@ Environment::Environment() {
 	_update_sdfgi();
 	_update_glow();
 	_update_fog();
+	_update_mathdot_look();
 	_update_adjustment();
 	_update_volumetric_fog();
 	_update_bg_energy();
