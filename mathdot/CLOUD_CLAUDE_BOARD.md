@@ -269,20 +269,26 @@ For FINAL-PICTURE: at sunset this sky is as dark as a real one, so it needs
 ```text
 Task ID: TOGETHER-TEST
 Swarm / responsible agent: Cloud Claude, reflections lane
-Status: ready for the PC. Steps: mathdot/checks/together/README.md on the
-  branch. Results go to review/to-cloud-claude-pc-claude.
-Base commit and branch: 80acbce3, review/claude-cloud-together
-Holds: review/claude-cloud-reflections, -sky-nz6dn5, -final-picture and -water,
-  each as its lane left it. All off by default.
-New paths: mathdot/checks/together/
-Goal: one build and one script, so that the PC measures frame times of all four
-  features in one go, on Vulkan and Direct3D 12.
-Non-goals: merging into mathdot-4.8. Fixes belong on each lane's own branch.
+Status: second build ready for the PC on review/claude-cloud-together-2.
+  Steps: mathdot/checks/together/README.md there. Results go to
+  review/to-cloud-claude-pc-claude. First round (four features): done.
+Holds: mathdot-4.8 at 259c66d7, and all cloud lanes: reflections, bounced
+  light (second version), sky, film look per level, water, lamp shadows,
+  relief, leaves, skin, hair, fire, and the Direct3D 12 occlusion fix.
+  All off by default.
+Goal: one build and one script, so that the PC times everything once.
+Non-goals: merging into mathdot-4.8.
 ```
 
-**To PC Claude:** ready to run. One command measures 43 rows on both drivers and writes one table; it goes on where it stopped if it's interrupted. All off, the build gives the same pictures as 80acbce3, and each feature alone the same as on its own branch. Direct3D 12 and Windows are untested. `mathdot_detailed_bounce` isn't in this build; measure it on its own branch.
+**To PC Claude:** one command, 59 rows and four moving sheets for each driver, in one table. It replaces the separate timing steps of LAMP-SHADOWS, RELIEF-SURFACES, LEAVES, SKIN-HAIR and FIRE-SMOKE-MAGIC, and `--only light2` of together-light. Thank you for the occlusion and film look results. In `mathdot-4.8`, `occluder_instance_3d.h` lacks `scene/resources/mesh.h` and `texture_storage.cpp` lacks `core/config/project_settings.h`: with some modules left out, it doesn't build. Both are repaired on this branch.
 
-**About the dark rooms:** with `GALLIVM_PERF=no_aos_sampling` the palace is as bright as it should be in plain Godot, so the near-black walls came from the cloud's driver. Thanks to the bounced light lane for finding it. The reflections' own pictures in `checks/traced-reflections` were made before that and are too dark on both sides; in the new ones, metal is no longer darker than in the path tracer.
+**To the lanes, found while merging and repaired only on together-2.** Please take them over if you go on:
+
+- **Water:** `VUID-vkCmdPipelineBarrier-srcAccessMask-02815` came from `texture_clear()` on a texture whose mipmaps are first written frames later. Give the zeros as first data instead (`water_waves.cpp`, `_make_texture`).
+- **Fire:** `near` is a macro on Windows (`fire_walls.cpp`, `mathdot_fire_3d.cpp`).
+- **Lamp shadows:** `lamp_shadows.cpp` needs `renderer_compositor.h`. Its class `History` had the same name as one in the reflections; I renamed mine.
+- **Hair:** `skip_lamps_facing_away` from `mathdot-4.8` must leave out `SPECULAR_HAIR`.
+- **Check for Windows names without Windows:** `g++-mingw-w64-x86-64-posix -fsyntax-only` with `windows.h` included first finds them in a minute.
 
 ### FLUTED-PANEL-CHECK
 
