@@ -1,0 +1,36 @@
+ring analytic 0.025 484 max/mean 64 2.366853157385077e-13 5.52292139122005e-15 max/mean separately rounded model32 0.00036116421301151893 7.545839369818841e-06
+ring analytic 0.065 484 max/mean 64 4.060877472472038e-14 1.8070004264952447e-15 max/mean separately rounded model32 7.360356302304653e-05 2.4801658408540825e-06
+ring analytic 0.12 484 max/mean 64 1.2158685470377125e-14 8.375322077174631e-16 max/mean separately rounded model32 2.4097451164106234e-05 1.168062837544529e-06
+ring analytic 0.25 484 max/mean 64 2.264721471980717e-15 3.1659044145277147e-16 max/mean separately rounded model32 5.781201713235653e-06 4.4789771317408046e-07
+ring analytic 0.5 484 max/mean 64 7.809975070148528e-16 1.7763030956732452e-16 max/mean separately rounded model32 1.1250386790474868e-06 1.6791467785769362e-07
+ring analytic 1.0 484 max/mean 64 1.7439342490043161e-16 1.7439342490043164e-16 max/mean separately rounded model32 4.034206022179551e-08 4.034206022179552e-08
+accepted fine 242 of 256
+ring radial fine 4 meanG/midG L2 [0.00360897 0.00210298] max rel [0.0238634  0.02072734] width mean/max 0.04079517682720627 0.16718920978476887 sampled bracket violation incl quadrature 3 within 2% width 0.4669421487603306
+ring radial fine 8 meanG/midG L2 [0.00353532 0.00213895] max rel [0.02386346 0.02078484] width mean/max 0.040560536002565734 0.166714823635032 sampled bracket violation incl quadrature 0 within 2% width 0.4669421487603306
+ring radial fine 16 meanG/midG L2 [0.00353544 0.00213896] max rel [0.02386346 0.02078483] width mean/max 0.04052301571995193 0.16656284678924713 sampled bracket violation incl quadrature 0 within 2% width 0.4669421487603306
+ring radial fine 32 meanG/midG L2 [0.00353544 0.00213896] max rel [0.02386346 0.02078483] width mean/max 0.04051793143640267 0.16654228361498713 sampled bracket violation incl quadrature 0 within 2% width 0.4669421487603306
+accepted medium 160 of 256
+ring radial medium 4 meanG/midG L2 [0.00613224 0.00602575] max rel [0.03125988 0.04838447] width mean/max 0.04997620155531432 0.21123236054606304 sampled bracket violation incl quadrature 15 within 2% width 0.45
+ring radial medium 8 meanG/midG L2 [0.00569108 0.00633296] max rel [0.03128278 0.04939722] width mean/max 0.05012373001920415 0.21097770591226966 sampled bracket violation incl quadrature 4 within 2% width 0.45
+ring radial medium 16 meanG/midG L2 [0.00575169 0.00629339] max rel [0.03128278 0.04939932] width mean/max 0.050088564210319854 0.21080445499150316 sampled bracket violation incl quadrature 0 within 2% width 0.45
+ring radial medium 32 meanG/midG L2 [0.00575159 0.00629371] max rel [0.03128278 0.04939932] width mean/max 0.05008363181056643 0.2107867369121401 sampled bracket violation incl quadrature 0 within 2% width 0.45
+accepted oily 142 of 256
+ring radial oily 4 meanG/midG L2 [0.00942226 0.00954328] max rel [0.05100195 0.06527282] width mean/max 0.03845513837999978 0.20192566370948273 sampled bracket violation incl quadrature 62 within 2% width 0.5704225352112676
+ring radial oily 8 meanG/midG L2 [0.00126214 0.00366365] max rel [0.03122711 0.06877179] width mean/max 0.039192715579286254 0.20272681778036838 sampled bracket violation incl quadrature 38 within 2% width 0.5704225352112676
+ring radial oily 16 meanG/midG L2 [0.00136592 0.00240831] max rel [0.03122711 0.06875831] width mean/max 0.03917250046287709 0.2026334241591458 sampled bracket violation incl quadrature 9 within 2% width 0.5704225352112676
+ring radial oily 32 meanG/midG L2 [0.00129097 0.00244675] max rel [0.03122711 0.06875836] width mean/max 0.03916942776750988 0.2026235355353362 sampled bracket violation incl quadrature 0 within 2% width 0.5704225352112676
+accepted deep 100 of 256
+ring radial deep 4 meanG/midG L2 [0.01260923 0.01370772] max rel [0.0504353  0.08757694] width mean/max 0.04572864110713575 0.21434608247020606 sampled bracket violation incl quadrature 63 within 2% width 0.47
+ring radial deep 8 meanG/midG L2 [0.00180006 0.0030637 ] max rel [0.01743319 0.09054339] width mean/max 0.04736603073523802 0.24328112291970436 sampled bracket violation incl quadrature 26 within 2% width 0.47
+ring radial deep 16 meanG/midG L2 [0.00150197 0.00204498] max rel [0.00989348 0.09054173] width mean/max 0.04733742907721667 0.24293398261048127 sampled bracket violation incl quadrature 4 within 2% width 0.47
+ring radial deep 32 meanG/midG L2 [0.00152209 0.00202949] max rel [0.00989348 0.09054178] width mean/max 0.04733426276724805 0.24292920243682525 sampled bracket violation incl quadrature 0 within 2% width 0.47
+accepted flat 256 of 256
+ring radial flat 4 meanG/midG L2 [6.59104579e-16 6.59104579e-16] max rel [1.49875343e-15 1.49875343e-15] width mean/max 0.0 0.0 sampled bracket violation incl quadrature 0 within 2% width 1.0
+ring radial flat 8 meanG/midG L2 [6.59340438e-16 6.59340438e-16] max rel [1.49875343e-15 1.49875343e-15] width mean/max 0.0 0.0 sampled bracket violation incl quadrature 0 within 2% width 1.0
+ring radial flat 16 meanG/midG L2 [6.5904975e-16 6.5904975e-16] max rel [1.49875343e-15 1.49875343e-15] width mean/max 0.0 0.0 sampled bracket violation incl quadrature 0 within 2% width 1.0
+ring radial flat 32 meanG/midG L2 [6.59311063e-16 6.59311063e-16] max rel [1.49875343e-15 1.49875343e-15] width mean/max 0.0 0.0 sampled bracket violation incl quadrature 0 within 2% width 1.0
+accepted needle 118 of 256
+ring radial needle 4 meanG/midG L2 [0.0154382  0.01539498] max rel [0.58625834 0.57750682] width mean/max 0.0194736482735571 0.190022013049196 sampled bracket violation incl quadrature 95 within 2% width 0.7372881355932204
+ring radial needle 8 meanG/midG L2 [0.00303587 0.00299774] max rel [0.31787767 0.31744775] width mean/max 0.021767323159585763 0.2511273980996427 sampled bracket violation incl quadrature 57 within 2% width 0.7372881355932204
+ring radial needle 16 meanG/midG L2 [0.00076975 0.00075507] max rel [0.11425052 0.11628746] width mean/max 0.02176843756376829 0.2508658442393676 sampled bracket violation incl quadrature 58 within 2% width 0.7372881355932204
+ring radial needle 32 meanG/midG L2 [0.00010866 0.00017494] max rel [0.01458552 0.11626534] width mean/max 0.021766248860800908 0.2508191328342566 sampled bracket violation incl quadrature 45 within 2% width 0.7372881355932204
