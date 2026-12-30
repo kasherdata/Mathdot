@@ -18,7 +18,7 @@ A practical cheap preselector checks 8–20 links, initial native axis above thr
 
 ## Deterministic reproduction
 
-node model.js. Ideal-real modeled single sweep uses double arithmetic, eps=1e-5 modeled, 2° clip; actual Godot epsilon details and binary precision still require validation. 1,200 randomized sweeps plus explicit witness. Across 899 admitted unconditionally attempted guarded sweeps (including no-op), modeled final point error below 1.34e-15 distance units; failures discarded. Default cheap preselection produces:
+node model.js. Ideal-real modeled single sweep uses double arithmetic, eps=1e-5 modeled, 2° clip; actual Godot epsilon details and binary precision still require validation. 1,200 randomized sweeps plus explicit witness. Across 901 admitted unconditionally attempted guarded sweeps (including no-op), modeled final point error below 1.34e-15 distance units; failures discarded. Default cheap preselection produces:
 
 | Family | Native attempted point rotations | Hybrid point rotations | Extra compositions | Preselected |
 |---|---:|---:|---:|---:|
