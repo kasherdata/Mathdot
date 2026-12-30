@@ -1,0 +1,566 @@
+{
+  "TextureCoordinateTest": {
+    "gltf": "be7bce8eccbe6e7538ee1024dfdce0c41c78adc2",
+    "bin": "258a9b56267faf9cec9eadfc13cb0b2214e7ef00",
+    "primitives": [
+      {
+        "mi": 0,
+        "pi": 0,
+        "N": 4,
+        "T": 2,
+        "lo": [
+          0.6000000238418579,
+          0
+        ],
+        "hi": [
+          1,
+          0.3999999761581421
+        ],
+        "uv2": false,
+        "base": {
+          "ok": true,
+          "sg": -1,
+          "boundary": 4
+        },
+        "modes": {
+          "native": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 0.000015228986740112305,
+            "maxTexels": 0.0623779296875,
+            "derivative": 0.00003807246911957676,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "nearest": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 2.9802322387695312e-8,
+            "maxTexels": 0.0001220703125,
+            "derivative": 7.450581041013064e-8,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "local": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 0,
+            "maxTexels": 0,
+            "derivative": 0,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "local-fma": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 0,
+            "maxTexels": 0,
+            "derivative": 0,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          }
+        }
+      },
+      {
+        "mi": 1,
+        "pi": 0,
+        "N": 4,
+        "T": 2,
+        "lo": [
+          7.915305388905836e-8,
+          0
+        ],
+        "hi": [
+          0.3999999463558197,
+          0.3999999761581421
+        ],
+        "uv2": false,
+        "base": {
+          "ok": true,
+          "sg": -1,
+          "boundary": 4
+        },
+        "modes": {
+          "native": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 0.000021515976484801218,
+            "maxTexels": 0.08812943968174579,
+            "derivative": 0.000053650347448703465,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "nearest": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 8.457768239709752e-8,
+            "maxTexels": 0.00034643018709851144,
+            "derivative": 3.5480531852367187e-7,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "local": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 0,
+            "maxTexels": 0,
+            "derivative": 0,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "local-fma": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 0,
+            "maxTexels": 0,
+            "derivative": 0,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          }
+        }
+      },
+      {
+        "mi": 2,
+        "pi": 0,
+        "N": 4,
+        "T": 2,
+        "lo": [
+          0.6000000834465027,
+          0.5999999046325684
+        ],
+        "hi": [
+          0.9999998807907104,
+          1
+        ],
+        "uv2": false,
+        "base": {
+          "ok": true,
+          "sg": -1,
+          "boundary": 4
+        },
+        "modes": {
+          "native": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 0.000021410599043534168,
+            "maxTexels": 0.08769781368231595,
+            "derivative": 0.00005342144929375101,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "nearest": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 1.7881393432617188e-7,
+            "maxTexels": 0.000732421875,
+            "derivative": 8.161707470124992e-7,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "local": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 5.960464477539063e-8,
+            "maxTexels": 0.000244140625,
+            "derivative": 3.3320031219446067e-7,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "local-fma": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 5.960464477539063e-8,
+            "maxTexels": 0.000244140625,
+            "derivative": 3.3320031219446067e-7,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          }
+        }
+      },
+      {
+        "mi": 4,
+        "pi": 0,
+        "N": 4,
+        "T": 2,
+        "lo": [
+          0,
+          0.6000000238418579
+        ],
+        "hi": [
+          0.40000009536743164,
+          0.9999999403953552
+        ],
+        "uv2": false,
+        "base": {
+          "ok": true,
+          "sg": -1,
+          "boundary": 4
+        },
+        "modes": {
+          "native": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 0.00001519944737711802,
+            "maxTexels": 0.06225693645667541,
+            "derivative": 0.00003799891854359268,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "nearest": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 1.0745380149674385e-7,
+            "maxTexels": 0.0004401307709306628,
+            "derivative": 3.0719539066770517e-7,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "local": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 8.940696716308594e-8,
+            "maxTexels": 0.0003662109375,
+            "derivative": 4.3443988016470657e-7,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          },
+          "local-fma": {
+            "top": {
+              "ok": true,
+              "sg": -1,
+              "boundary": 4
+            },
+            "maxUv": 8.940696716308594e-8,
+            "maxTexels": 0.0003662109375,
+            "derivative": 4.3443988016470657e-7,
+            "orientationChanges": 0,
+            "fine": true,
+            "relaxed": true
+          }
+        }
+      }
+    ]
+  },
+  "TextureSettingsTest": {
+    "gltf": "159721f7964d28761eb10d77028221e83d807d93",
+    "bin": "fc809a1ac5bf75d08a87d9503aec46862041f213",
+    "primitives": [
+      {
+        "mi": 0,
+        "pi": 0,
+        "N": 8,
+        "T": 4,
+        "lo": [
+          0.5419195890426636,
+          -0.7909209728240967
+        ],
+        "hi": [
+          0.7994980216026306,
+          0.793022096157074
+        ],
+        "uv2": false,
+        "base": {
+          "ok": false,
+          "why": "orientation"
+        }
+      },
+      {
+        "mi": 1,
+        "pi": 0,
+        "N": 8,
+        "T": 4,
+        "lo": [
+          0.21217460930347443,
+          0.5533087849617004
+        ],
+        "hi": [
+          1.7815489768981934,
+          0.819451093673706
+        ],
+        "uv2": false,
+        "base": {
+          "ok": false,
+          "why": "orientation"
+        }
+      },
+      {
+        "mi": 2,
+        "pi": 0,
+        "N": 8,
+        "T": 4,
+        "lo": [
+          0.5419195890426636,
+          -0.4594249725341797
+        ],
+        "hi": [
+          0.7963976263999939,
+          0.793022096157074
+        ],
+        "uv2": false,
+        "base": {
+          "ok": false,
+          "why": "Euler/boundary"
+        }
+      },
+      {
+        "mi": 3,
+        "pi": 0,
+        "N": 8,
+        "T": 4,
+        "lo": [
+          0.22355440258979797,
+          -0.6115659475326538
+        ],
+        "hi": [
+          0.44050800800323486,
+          0.019783616065979004
+        ],
+        "uv2": false,
+        "base": {
+          "ok": false,
+          "why": "Euler/boundary"
+        }
+      },
+      {
+        "mi": 5,
+        "pi": 0,
+        "N": 8,
+        "T": 4,
+        "lo": [
+          0.21217460930347443,
+          0.5533087849617004
+        ],
+        "hi": [
+          1.4706519842147827,
+          0.8176299333572388
+        ],
+        "uv2": false,
+        "base": {
+          "ok": false,
+          "why": "Euler/boundary"
+        }
+      },
+      {
+        "mi": 6,
+        "pi": 0,
+        "N": 8,
+        "T": 4,
+        "lo": [
+          0.986328125,
+          0.18080657720565796
+        ],
+        "hi": [
+          1.6069190502166748,
+          0.3992651104927063
+        ],
+        "uv2": false,
+        "base": {
+          "ok": false,
+          "why": "Euler/boundary"
+        }
+      },
+      {
+        "mi": 7,
+        "pi": 0,
+        "N": 12,
+        "T": 6,
+        "lo": [
+          0.21217460930347443,
+          0.5533087849617004
+        ],
+        "hi": [
+          0.7988584041595459,
+          0.8225514888763428
+        ],
+        "uv2": false,
+        "base": {
+          "ok": false,
+          "why": "orientation"
+        }
+      },
+      {
+        "mi": 8,
+        "pi": 0,
+        "N": 12,
+        "T": 6,
+        "lo": [
+          0.21217460930347443,
+          0.5533087849617004
+        ],
+        "hi": [
+          0.7988584041595459,
+          0.8225514888763428
+        ],
+        "uv2": false,
+        "base": {
+          "ok": false,
+          "why": "Euler/boundary"
+        }
+      },
+      {
+        "mi": 9,
+        "pi": 0,
+        "N": 64,
+        "T": 32,
+        "lo": [
+          0.0020863409154117107,
+          0.04991018772125244
+        ],
+        "hi": [
+          0.9066631197929382,
+          0.9319600462913513
+        ],
+        "uv2": false,
+        "base": {
+          "ok": false,
+          "why": "Euler/boundary"
+        }
+      }
+    ]
+  },
+  "NormalTangentTest": {
+    "gltf": "12c14743ea16b0d57df251fc41cbc0d681fbe951",
+    "bin": "8063947f09028b11818b63d58ed56473a62be30b",
+    "primitives": [
+      {
+        "mi": 0,
+        "pi": 0,
+        "N": 3983,
+        "T": 7774,
+        "lo": [
+          0.0106734000146389,
+          0.03816509246826172
+        ],
+        "hi": [
+          0.9821358323097229,
+          0.9877346754074097
+        ],
+        "uv2": false,
+        "base": {
+          "ok": false,
+          "why": "Euler/boundary"
+        }
+      }
+    ]
+  },
+  "DamagedHelmet": {
+    "gltf": "c61145a010f0571650a48daffd5fd3e99a80d9a6",
+    "bin": "662eacc1da580cdcbc08572d5535b3ed484b1579",
+    "primitives": [
+      {
+        "mi": 0,
+        "pi": 0,
+        "N": 14556,
+        "T": 15452,
+        "lo": [
+          0.002448640065267682,
+          1.0005531311035156
+        ],
+        "hi": [
+          0.9999759793281555,
+          1.9986660480499268
+        ],
+        "uv2": false,
+        "status": "not tested: dual UV or size"
+      }
+    ]
+  },
+  "MorphStressTest": {
+    "gltf": "560cb2b1d7feb345e9884f2cd28d2b4ba77cbf59",
+    "bin": "53ebd67241d1b379763630e6e77c2af3f3fcdc07",
+    "primitives": [
+      {
+        "mi": 0,
+        "pi": 0,
+        "N": 24,
+        "T": 12,
+        "lo": [
+          -6.050300598144531,
+          -1.058990240097046
+        ],
+        "hi": [
+          7.122406005859375,
+          2.116220474243164
+        ],
+        "uv2": true,
+        "status": "not tested: dual UV or size"
+      },
+      {
+        "mi": 0,
+        "pi": 1,
+        "N": 1504,
+        "T": 2400,
+        "lo": [
+          0.042271316051483154,
+          0.024425089359283447
+        ],
+        "hi": [
+          0.9422712922096252,
+          0.4744250774383545
+        ],
+        "uv2": true,
+        "status": "not tested: dual UV or size"
+      }
+    ]
+  }
+}
