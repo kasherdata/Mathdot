@@ -3,9 +3,9 @@
 layout(local_size_x=8,local_size_y=8) in;
 layout(set=0,binding=0) uniform sampler2D base_color_ao; // native sRGB RGB, linear A
 layout(set=0,binding=1) uniform sampler2D base_normal_rm; // linear
-#ifndef BASE_ONLY
+#if !defined(BASE_ONLY) || defined(NATIVE_DETAIL)
 layout(set=0,binding=2) uniform sampler2D detail0; // linear BC7/BC5 tile, repeat sampler
-#ifndef RANK1
+#if !defined(RANK1) && !defined(BASE_ONLY)
 layout(set=0,binding=3) uniform sampler2D detail1; // only direct8
 #endif
 #endif
@@ -59,6 +59,11 @@ void main(){
  vec3 orm=textureGrad(base_orm,uv,du,dv).rgb;C.a=orm.r;N.z=orm.g;N.w=orm.b;
 #endif
 #ifdef BASE_ONLY
+ #ifdef NATIVE_DETAIL
+ // Native BaseMaterial3D encoded normal mix with neutral detail color and white mask.
+ vec2 detail=textureGrad(detail0,uv*4.0,du*4.0,dv*4.0).rg;
+ N.xy=mix(N.xy,detail,NATIVE_DETAIL);
+ #endif
  write_outputs(id,C,N);return;
 #else
  vec2 p=uv*pc.fine_resolution-.5,ddx=du*pc.fine_resolution,ddy=dv*pc.fine_resolution;
