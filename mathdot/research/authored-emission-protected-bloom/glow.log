@@ -1,0 +1,38 @@
+sparse coverage 0.001
+12.0 linear 0.012 harmonic 0.006003001500749505 actual-weight 0.006000599339669979 native glow threshold 0.0
+100.0 linear 0.1 harmonic 0.010723860589811451 actual-weight 0.010719567643075715 native glow threshold 0.0
+1000.0 linear 1.0 harmonic 0.011869436201779493 actual-weight 0.011864684208309502 native glow threshold 0.0
+10000.0 linear 10.0 harmonic 0.011997600479904946 actual-weight 0.011992797123936074 native glow threshold 0.0
+sparse coverage 0.01
+12.0 linear 0.12 harmonic 0.06030150753768915 actual-weight 0.06027726819851161 native glow threshold 0.0
+100.0 linear 1.0 harmonic 0.10810810810810878 actual-weight 0.10806447980658249 native glow threshold 0.0
+1000.0 linear 10.0 harmonic 0.11976047904191489 actual-weight 0.1197121017958859 native glow threshold 0.0
+10000.0 linear 100.0 harmonic 0.1210653753026616 actual-weight 0.12101646568053255 native glow threshold 0.0
+sparse coverage 0.05
+12.0 linear 0.6000000000000001 harmonic 0.3076923076923066 actual-weight 0.3075660888683871 native glow threshold 0.0
+100.0 linear 5.0 harmonic 0.5607476635514033 actual-weight 0.5605129110867328 native glow threshold 0.0
+1000.0 linear 50.0 harmonic 0.6237006237006248 actual-weight 0.6234382084019838 native glow threshold 0.0
+10000.0 linear 500.0 harmonic 0.630782169890665 actual-weight 0.6305166262915342 native glow threshold 0.0
+sparse coverage 0.25
+12.0 linear 3.0 harmonic 1.7142857142857135 actual-weight 1.7135021639535009 native glow threshold 0.498638778279661
+100.0 linear 25.0 harmonic 3.4482758620689644 actual-weight 3.446500579778193 native glow threshold 3.446500579778193
+1000.0 linear 250.0 harmonic 3.937007874015748 actual-weight 3.9349168866935695 native glow threshold 3.9349168866935695
+10000.0 linear 2500.0 harmonic 3.9936102236421736 actual-weight 3.9914816450350274 native glow threshold 3.9914816450350274
+stable sig 0.1 energy 1.2 mean spatial rel [1. 0. 0.] temporal delta rel [1. 0. 0.] flux ratio [0. 1. 1.] flux CV [0. 0. 0.]
+stable sig 0.1 energy 12.0 mean spatial rel [1. 0. 0.] temporal delta rel [1. 0. 0.] flux ratio [0. 1. 1.] flux CV [0. 0. 0.]
+stable sig 0.25 energy 120.0 mean spatial rel [0.960922 0.       0.      ] temporal delta rel [1.078844 0.       0.      ] flux ratio [0.026129 1.       1.      ] flux CV [0.765187 0.       0.      ]
+stable sig 0.6 energy 12.0 mean spatial rel [1. 0. 0.] temporal delta rel [1. 0. 0.] flux ratio [0. 1. 1.] flux CV [0. 0. 0.]
+stable sig 1.5 energy 120.0 mean spatial rel [0.576088 0.       0.      ] temporal delta rel [0.852935 0.       0.      ] flux ratio [0.372395 1.       1.      ] flux CV [0.00039 0.      0.     ]
+firefly sig 0.1 energy 1.2 mean spatial rel [ 1.       34.849782  0.      ] temporal delta rel [1.00000000e+00 3.18476964e+03 0.00000000e+00] flux ratio [ 0.       44.411387  1.      ] flux CV [0.      1.66552 0.     ]
+firefly sig 0.1 energy 12.0 mean spatial rel [1.       3.484978 0.      ] temporal delta rel [  1.       318.476963   0.      ] flux ratio [0.       5.341139 1.      ] flux CV [0.       1.384874 0.      ]
+firefly sig 0.25 energy 120.0 mean spatial rel [0.960922 0.352292 0.      ] temporal delta rel [ 1.078844 51.043916  0.      ] flux ratio [0.026129 1.434114 1.      ] flux CV [0.765187 0.515775 0.      ]
+firefly sig 0.6 energy 12.0 mean spatial rel [1.       3.656036 0.      ] temporal delta rel [  1.       630.593641   0.      ] flux ratio [0.       5.341139 1.      ] flux CV [0.       1.384874 0.      ]
+firefly sig 1.5 energy 120.0 mean spatial rel [0.576088 0.438948 0.      ] temporal delta rel [ 0.852935 89.852791  0.      ] flux ratio [0.372395 1.434114 1.      ] flux CV [3.90000e-04 5.15775e-01 0.00000e+00]
+true_reflection sig 0.1 energy 1.2 mean spatial rel [ 1.       46.558138  0.      ] temporal delta rel [1. 0. 0.] flux ratio [ 0.       58.777778  1.      ] flux CV [0. 0. 0.]
+true_reflection sig 0.1 energy 12.0 mean spatial rel [1.       4.655814 0.      ] temporal delta rel [1. 0. 0.] flux ratio [0.       6.777778 1.      ] flux CV [0. 0. 0.]
+true_reflection sig 0.25 energy 120.0 mean spatial rel [0.960922 0.470699 0.      ] temporal delta rel [1.078844 0.       0.      ] flux ratio [0.026129 1.577778 1.      ] flux CV [0.765187 0.       0.      ]
+true_reflection sig 0.6 energy 12.0 mean spatial rel [1.      4.88364 0.     ] temporal delta rel [1. 0. 0.] flux ratio [0.       6.777778 1.      ] flux CV [0. 0. 0.]
+true_reflection sig 1.5 energy 120.0 mean spatial rel [0.576088 0.586333 0.      ] temporal delta rel [0.852935 0.       0.      ] flux ratio [0.372395 1.577778 1.      ] flux CV [0.00039 0.      0.     ]
+energy 0.12 max channel integral discrepancy 7.958078640513122e-13 min 0.12
+energy 0.4 max channel integral discrepancy 1.4210854715202004e-12 min 0.12
+energy 1.2 max channel integral discrepancy 2.2168933355715126e-12 min 0.12
