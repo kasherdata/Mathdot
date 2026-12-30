@@ -29,8 +29,14 @@ def far(a, b): d = np.abs(a - b).max(2); return 'mean %.4f, largest %3d of 255, 
 
 if 'time' in sys.argv:
     for mode in ('flat', 'shadow', 'depth') * 3: print('relief', mode, re.search(r'gpu_ms.*', run(case='shadow', mode=mode, time=1000)).group(0), flush=True)
+    for floors in (1, 4):
+        for mode in ('flat', 'shadow', 'unguarded', 'depth', 'behind') * 3: print('big floor, floors', floors, mode, re.search(r'gpu_ms.*', run(case='shadow', mode=mode, big=1, floors=floors, time=600)).group(0), flush=True)
     sys.exit()
 
+old = picture('unguarded', case='shadow', mode='unguarded')
+for mode in ('depth', 'behind'): print('has to be 0, unguarded against', mode, far(picture('same_' + mode, case='shadow', mode=mode), old), flush=True)
+print('has to be small, depth in front of the mesh is undone:', far(picture('front_behind', case='shadow', mode='behind', front=1), picture('front_shadow', case='shadow', mode='shadow')), flush=True)
+print('has to be large, without the render mode:             ', far(picture('front_depth', case='shadow', mode='depth', front=1), picture('front_shadow', case='shadow', mode='shadow')), flush=True)
 real = picture('shadow_mesh', case='shadow', mode='mesh')
 for mode in ('flat', 'shadow', 'depth'): print('relief,', mode.ljust(6), far(picture('shadow_' + mode, case='shadow', mode=mode), real), flush=True)
 for g in ('0.8', '0.95', '0.99', '0.9999'):

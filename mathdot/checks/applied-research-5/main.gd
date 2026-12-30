@@ -2,13 +2,16 @@ extends Node3D
 ## Scenes for the fifth batch. Arguments after "--":
 ##   case=shadow|sky|brushed       a shadow over relief, the glow of the sun, or brushed metal
 ##   mode=flat|shadow|depth|mesh   shadow: relief that shadows see as flat, or as relief, also for things that touch it, or real geometry
+##   mode=unguarded|behind         shadow: "depth" with the search in the shadow maps too, or with render_mode depth_only_behind
+##   big=1 floors=4                shadow: 64 m of floor from eye height, and hidden floors below it
+##   front=1                       shadow: writes a depth in front of everything, which depth_only_behind has to undo
 ##   mode=copy|exact|average       sky: Godot's formula, one without cancellation, or that one averaged over the sun's disk
 ##   g=0.8                         sky: how sharp the glow is
 ##   roughness=0.1                 brushed: of the left ball, and more for each one to the right
 ##   out=picture.png               save a picture and quit
 ##   time=600                      instead, measure that many frames and print the graphics time
 
-var args := {"case": "shadow", "mode": "depth", "roughness": "0.05", "g": "0.8", "out": "", "time": "0"}
+var args := {"case": "shadow", "mode": "depth", "roughness": "0.05", "g": "0.8", "big": "0", "front": "0", "floors": "1", "out": "", "time": "0"}
 var _camera := Camera3D.new()
 
 
@@ -32,7 +35,7 @@ func _measure(count: int) -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var view := get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(view, true)
-	for i in 200:
+	for i in (200 if count > 100 else 5):
 		await RenderingServer.frame_post_draw
 	var times: Array[float] = []
 	for i in count:
@@ -122,17 +125,22 @@ func _build_shadow() -> void:
 	ResourceSaver.save(MathdotShaders.get_include("deep_relief"), "res://out/deep_relief.gdshaderinc")
 	shader.code = "\n".join([
 		"shader_type spatial;",
+		"render_mode depth_only_behind;" if args.mode == "behind" else "",
 		"#include \"res://out/deep_relief.gdshaderinc\"",
 		"uniform sampler2D heights : filter_linear_mipmap, repeat_enable;",
 		"uniform sampler2D colors : source_color, filter_linear_mipmap_anisotropic, repeat_enable;",
 		"uniform sampler2D normals : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;",
-		"void vertex() { if (IN_SHADOW_PASS) { VERTEX -= NORMAL * %f; } }" % (DEPTH * TILE) if args.mode in ["shadow", "depth"] else "",
+		"void vertex() { if (IN_SHADOW_PASS) { VERTEX -= NORMAL * %f; } }" % (DEPTH * TILE) if args.mode in ["shadow", "depth", "unguarded", "behind"] else "",
 		"void fragment() {",
 		"	vec2 uv = UV;",
 		"	vec2 ddx = dFdx(UV); vec2 ddy = dFdy(UV);",
-		"" if args.mode == "mesh" else "	vec3 to_eye = normalize(vec3(dot(VIEW, TANGENT), -dot(VIEW, BINORMAL), dot(VIEW, NORMAL)));\n	vec3 hit = mathdot_relief(heights, UV, to_eye, %f);\n	uv = hit.xy;" % DEPTH,
-		"	LIGHT_VERTEX = mathdot_relief_place(VERTEX, UV, VIEW, to_eye, hit, %f);" % DEPTH if args.mode in ["shadow", "depth"] else "",
-		"	vec4 screen = PROJECTION_MATRIX * vec4(LIGHT_VERTEX, 1.0);\n	DEPTH = IN_SHADOW_PASS ? FRAGCOORD.z : screen.z / screen.w;" if args.mode == "depth" else "",
+		"" if args.mode == "mesh" else "	vec3 to_eye = normalize(vec3(dot(VIEW, TANGENT), -dot(VIEW, BINORMAL), dot(VIEW, NORMAL)));\n	vec3 hit = vec3(UV, 1.0);",
+		"	if (!IN_SHADOW_PASS) {" if args.mode in ["depth", "behind"] else "	{",
+		"" if args.mode == "mesh" else "		hit = mathdot_relief(heights, UV, to_eye, %f);\n		uv = hit.xy;" % DEPTH,
+		"		LIGHT_VERTEX = mathdot_relief_place(VERTEX, UV, VIEW, to_eye, hit, %f);" % DEPTH if args.mode in ["shadow", "depth", "unguarded", "behind"] else "",
+		"	}",
+		"	vec4 screen = PROJECTION_MATRIX * vec4(LIGHT_VERTEX, 1.0);\n	DEPTH = IN_SHADOW_PASS ? FRAGCOORD.z : screen.z / screen.w;" if args.mode in ["depth", "unguarded", "behind"] else "",
+		"	DEPTH = 0.999;" if int(args.front) else "",
 		"	ALBEDO = textureGrad(colors, uv, ddx, ddy).rgb;",
 		"	NORMAL_MAP = textureGrad(normals, uv, ddx, ddy).xyz;" ,
 		"	ROUGHNESS = 0.9;",
@@ -148,6 +156,9 @@ func _build_shadow() -> void:
 	ground.mesh = _ground(maps[0], 1024 if args.mode == "mesh" else 1, args.mode == "mesh")
 	ground.custom_aabb = AABB(Vector3(-2, -0.1, -2), Vector3(4, 0.3, 4))
 	add_child(ground)
+	if int(args.big):
+		_make_big(ground)
+		return
 	# Things that stand on the ground, sunk into the gaps between the stones.
 	_thing(CylinderMesh.new(), Vector3(0.035, 1.2, 0.035), Vector3(-0.45, 0.5, 0.35), Color(0.35, 0.22, 0.12))
 	_thing(CylinderMesh.new(), Vector3(0.035, 1.2, 0.035), Vector3(-0.2, 0.5, 0.2), Color(0.35, 0.22, 0.12))
@@ -155,6 +166,25 @@ func _build_shadow() -> void:
 	_thing(BoxMesh.new(), Vector3(0.3, 0.3, 0.3), Vector3(0.75, 0.09, 0.1), Color(0.2, 0.3, 0.45))
 	_camera.fov = 50
 	_camera.look_at_from_position(Vector3(0.35, 0.85, 1.75), Vector3(0.1, 0.05, 0.25))
+
+
+## A quay: 64 m of floor from eye height, sun shadows in four parts, and walls that hide more floors behind them.
+func _make_big(ground: MeshInstance3D) -> void:
+	ground.scale = Vector3(16, 1, 16)
+	(ground.material_override as ShaderMaterial).shader.code = (ground.material_override as ShaderMaterial).shader.code.replace("void vertex() {", "void vertex() { UV *= 16.0;")
+	if args.mode == "flat":
+		(ground.material_override as ShaderMaterial).shader.code = (ground.material_override as ShaderMaterial).shader.code.replace("void fragment() {", "void vertex() { UV *= 16.0; }\nvoid fragment() {")
+	for i in int(args.floors) - 1:
+		var below := ground.duplicate() as MeshInstance3D
+		below.position.y = -0.5 * (i + 1)
+		add_child(below)
+	for i in 5:
+		_thing(BoxMesh.new(), Vector3(4, 3, 0.4), Vector3(i * 7 - 14, 1.4, -6 - (i % 2) * 4), Color(0.5, 0.45, 0.4))
+	for node in get_children():
+		if node is DirectionalLight3D:
+			node.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+			node.directional_shadow_max_distance = 60
+	_camera.look_at_from_position(Vector3(0, 1.7, 8), Vector3(0, 0.6, 0))
 
 
 func _thing(mesh: Mesh, size: Vector3, at: Vector3, color: Color) -> void:
