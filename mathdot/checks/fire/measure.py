@@ -33,7 +33,10 @@ ROWS = [
 def run(engine, driver, args):
     here = str(Path(__file__).resolve().parent)
     command = [engine, "--path", here, "--rendering-driver", driver, "--resolution", "1920x1080", "--disable-vsync", "--"]
-    out = subprocess.run(command + args.split() + ["time=1"], capture_output=True, text=True, timeout=120)
+    try:
+        out = subprocess.run(command + args.split() + ["time=1"], capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        return None, ["ERROR: no answer after 120 seconds"]
     text = out.stdout + out.stderr
     found = re.search(r"GPU ms ([\d.]+)", text)
     errors = [line for line in text.splitlines() if "ERROR" in line]
@@ -47,13 +50,14 @@ def main():
     for driver in drivers:
         print(f"\n## {driver}, 1920x1080\n\n| Scene | GPU ms | over empty |\n| --- | --- | --- |")
         empty = None
+        problems = []
         for name, args in ROWS:
             ms, errors = run(engine, driver, args)
             if empty is None:
                 empty = ms or 0.0
             print(f"| {name} | {ms if ms is not None else 'no answer'} | {ms - empty:.2f} |" if ms is not None else f"| {name} | no answer | |", flush=True)
-            for line in errors[:3]:
-                print(f"\n    {line}\n", flush=True)
+            problems += [f"- {name}: `{line.strip()}`" for line in errors[:3]]
+        print("\n" + ("\n".join(problems) if problems else "No errors."), flush=True)
 
 
 if __name__ == "__main__":
