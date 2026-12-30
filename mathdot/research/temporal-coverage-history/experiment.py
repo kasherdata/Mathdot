@@ -102,7 +102,7 @@ def ordinary(cur,prev,v,oldv,neigh,oldid,id0,rev,oldrev,mode):
  dx=np.linalg.norm(near(oldv,v)-v,axis=-1);alpha=np.clip(1/16+.01*np.maximum(0,dx-2.5),0,1)
  outside=(X+v[:,:,0]<-.5)|(X+v[:,:,0]>W-.5)|(Y+v[:,:,1]<-.5)|(Y+v[:,:,1]>H-.5)
  alpha=np.where(outside,1,alpha)
- if mode in ["geometry","bilinear","candidate","direct"]:
+ if mode in ["geometry","bilinear","candidate","uncorrected","direct"]:
   prev_id=near(oldid,v)
   alpha=np.where((prev_id!=id0)|(oldrev[prev_id]!=rev[id0]),1,alpha)
  if mode=="native":
@@ -124,12 +124,12 @@ def guides(neigh,ni,cov,flat):
  return pair,ok,np.stack(E,-2)
 def simulate(C,I,V,R,Cov,Rev,flat,mode):
  out=[C[0].copy()];one=np.eye(NID)[I[0]];state=one.copy();valid=flat[I[0]]
- stats={"eligible":0,"corrected":0,"reset":0,"bad_revision":0,"support_refused":0,"coverage_identity_max":0.}
+ stats={"eligible":0,"corrected":0,"reset":0,"bad_revision":0,"support_refused":0,"coverage_identity_max":0.,"state_color_residual_max":0.}
  for t in range(1,T):
   c=C[t];ii=I[t];v=V[t];ni=neighbors(ii);neigh=neighbors(c)
   if mode=="none":out.append(c.copy());continue
   z=ordinary(c,out[-1],v,V[t-1],neigh,I[t-1],ii,Rev[t],Rev[t-1],mode)
-  if mode not in ["candidate","direct"]:out.append(z);continue
+  if mode not in ["candidate","uncorrected","direct"]:out.append(z);continue
   pair,ok,est=guides(neigh,ni,Cov[t],flat);stats["eligible"]+=int(ok.sum())
   direct=(Cov[t][...,None]*est).sum(-2)
   if mode=="direct":out.append(np.where(ok[...,None],direct,z));continue
@@ -142,17 +142,20 @@ def simulate(C,I,V,R,Cov,Rev,flat,mode):
   stable=np.all(~pair|(Rev[t]==Rev[t-1]),axis=-1)
   stats["bad_revision"]+=int((ok&~stable).sum())
   stats["support_refused"]+=int((ok&~good).sum())
-  corr=h+((Cov[t]-a)[...,None]*est).sum(-2)
-  approved=ok&good&stable&np.all(corr>=0,axis=-1)
+  corr=h+((Cov[t]-a)[...,None]*est).sum(-2) if mode=="candidate" else h
+  outside=(X+v[:,:,0]<-.5)|(X+v[:,:,0]>W-.5)|(Y+v[:,:,1]<-.5)|(Y+v[:,:,1]>H-.5)
+  approved=ok&good&stable&~outside&np.all(corr>=0,axis=-1)
   one=np.eye(NID)[ii]
   # On known-pair but uncertified source, reset to actual current shade (not invented hidden color).
   reset=ok&~approved
   f=1/16
   z=np.where(approved[...,None],corr*(1-f)+c*f,np.where(reset[...,None],c,z))
-  state=np.where(approved[...,None],Cov[t]*(1-f)+one*f,one)
+  state=np.where(approved[...,None],(Cov[t] if mode=="candidate" else a)*(1-f)+one*f,one)
   valid=ok
   stats["corrected"]+=int(approved.sum());stats["reset"]+=int(reset.sum())
   stats["coverage_identity_max"]=max(stats["coverage_identity_max"],float(np.max(abs(state.sum(-1)-1))))
+  residual=abs(z-(state[...,None]*est).sum(-2))
+  if np.any(ok):stats["state_color_residual_max"]=max(stats["state_color_residual_max"],float(residual[ok].max()))
   out.append(z)
  return np.array(out),stats
 def rms(x):return float(np.sqrt(np.mean(x*x))) if x.size else 0.
@@ -171,7 +174,7 @@ def excess(ref,test,base):
  def bound(q,k):
   q=q.reshape(len(q),-1);return float(np.sqrt(max(0,np.max(np.partition(q,q.shape[1]-k,axis=1)[:,-k:].mean(1)))))
  return {"spatial":{str(k):bound(d,k) for k in [1,16,64]},"temporal":{str(k):bound(t,k) for k in [1,16,64]}}
-MODES=["none","native","variance","geometry","bilinear","candidate","direct"]
+MODES=["none","native","variance","geometry","bilinear","uncorrected","candidate","direct"]
 def execute(preview=None):
  report={}
  for family in ["flat","thin","overlap","portrait","stationary","lighting","noise"]:
