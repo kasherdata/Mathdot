@@ -91,18 +91,27 @@ def eval_factor(fit,axes,c,ch=1):
  vv=bilin(V.T.reshape(len(dt),len(dp),ch,r),dt,dp,d,p,180)
  return vv@wa
 
+def subsample(R,Q,M,axes,steps):
+ ht,hp,dt,dp=axes;h,p,d,q=steps
+ ix=np.unique(np.r_[np.arange(0,len(ht),h),len(ht)-1]);jx=np.arange(0,len(hp),p);kx=np.unique(np.r_[np.arange(0,len(dt),d),len(dt)-1]);lx=np.arange(0,len(dp),q)
+ rr=(ix[:,None]*len(hp)+jx).ravel();cc=(kx[:,None]*len(dp)+lx).ravel()
+ return (ht[ix],hp[jx],dt[kx],dp[lx]),R[np.ix_(rr,cc)].astype(np.float16).astype(float),Q[rr[:,None],cc[None,:]].astype(np.float16).astype(float),M[np.ix_(rr,cc)]
 def compare(kind,fast=False):
  E=fabric(kind);S=grid(E,64);th,ph,D,A=build_table(E,S,20);axes=grid_axes()
  R,Q,M,mass,F=angle_table(E,S,th,ph,A,axes);M3=np.repeat(M,3,axis=1);Q2=Q.reshape(len(Q),-1)
  MM=mass_map(E,S,2);coef={}
  for r in [2,4,8]:
   coef['positive'+str(r)]=(positive_fit(R,M,r),positive_fit(Q2,M3,r))
-  if r in [4,8]:coef['signed'+str(r)]=(signed_fit(R,M,r),signed_fit(Q2,M3,r))
+  if r in [4,8]:
+   coef['signed'+str(r)]=(signed_fit(R,M,r),signed_fit(Q2,M3,r))
+   objective=M*np.maximum(1e-5,mass[:,None]/max(1e-10,mass.max()))**1.5
+   coef['weighted'+str(r)]=(positive_fit(R,objective,r),coef['positive'+str(r)][1])
+ coarse={ 'direct_compact4':subsample(R,Q,M,axes,(3,3,2,2)), 'direct_compact8':subsample(R,Q,M,axes,(2,3,2,2)) }
  # Original archived direct half-angle table and rank 8/16 H-weighted Gram comparator.
  old=half_table(E,S,th,ph,A,5,10);t,w=lagfit(6,128.);X,W=make_features(E,S,D,A,t);r0=16 if kind in ['silk','narrow'] else 8
  U=lowbasis(X,W,r0);C=(X@U).reshape(len(th),len(ph),len(t),U.shape[1]).astype(np.float16).astype(float);HH=htable(E,S,U,3)
  reps=rep_cache(E,S,clusters(S,8),A,th,ph,4)
- data={k:[] for k in list(coef)+['normalized_direct','old_half','old_gram','normalmap','native_macro']};refs=[];srefs=[];qs=[];guards=[];cover=[];specerrs={k:[] for k in data};Merr=[]
+ data={k:[] for k in list(coef)+list(coarse)+['normalized_direct','old_half','old_gram','normalmap','native_macro']};refs=[];srefs=[];qs=[];guards=[];cover=[];specerrs={k:[] for k in data};Merr=[]
  Rq=R.astype(np.float16).astype(float);Qq=Q.astype(np.float16).astype(float)
  for v,l in direction_set():
   av=direction_factor(E,S,v);al=direction_factor(E,S,l);h,dd,ff,spec,q,x,y=exact_spec(E,S,v,l,av,al,t,w);total=render_pair(E,S,v,l,av,al).mean(0);refs.append(total);srefs.append(spec)
@@ -115,6 +124,8 @@ def compare(kind,fast=False):
   da=lookup(C,th,ph,v);db=lookup(C,th,ph,l);hm=hlookup(HH,h,U.shape[1]);oldgram=max(0,ff*np.sum(w*np.einsum('ki,ij,kj->k',da,hm,db)));data['old_gram'].append(oldgram+rest);specerrs['old_gram'].append(oldgram)
   pr,sp=eval_direct(Rq,axes,c,M);qr,support=eval_direct(Qq,axes,c,M);cover.append(support)
   val=ff*massq*np.clip(pr,0,1);data['normalized_direct'].append(val+np.maximum(qr,0)*l[2]);specerrs['normalized_direct'].append(val)
+  for key,(ax,rt,qt,mt) in coarse.items():
+   p,z=eval_direct(rt,ax,c,mt);q,z=eval_direct(qt,ax,c,mt);val=ff*massq*np.clip(p,0,1);data[key].append(val+np.maximum(q,0)*l[2]);specerrs[key].append(val)
   for key,(sf,rf) in coef.items():
    val=ff*massq*np.clip(eval_factor(sf,axes,c)[0],0,1);z=np.maximum(0,eval_factor(rf,axes,c,3))*l[2]
    data[key].append(val+z);specerrs[key].append(val)
@@ -128,6 +139,7 @@ def compare(kind,fast=False):
    print(kind,key,label,'n',sel.sum(),'total/spec L2',l2(P,refs,sel),l2(sp,srefs,sel),'mean/max rel',np.mean(er[sel]),max(er[sel]),flush=True)
  for key,(sf,rf) in coef.items():
   print(kind,key,'packed spec/rest + Dmass bytes',2*sum(x.size for x in sf+rf)+2*MM[2].size,'terms',sf[0].shape[1]+3*rf[0].shape[1],flush=True)
+ for key,(ax,rt,qt,mt) in coarse.items():print(kind,key,'bytes',2*(rt.size+qt.size+MM[2].size),flush=True)
  print(kind,'normalized dense bytes',2*(R.size+Q.size+MM[2].size),'old direct scalar bytes',2*old[4].size,'old gram r',r0,flush=True)
 if __name__=='__main__':
  import argparse
