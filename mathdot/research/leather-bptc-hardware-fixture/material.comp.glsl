@@ -3,16 +3,22 @@
 layout(local_size_x=8,local_size_y=8) in;
 layout(set=0,binding=0) uniform sampler2D base_color_ao; // native sRGB RGB, linear A
 layout(set=0,binding=1) uniform sampler2D base_normal_rm; // linear
-layout(set=0,binding=2) uniform sampler2D detail0; // linear ASTC tile, repeat sampler
+#ifndef BASE_ONLY
+layout(set=0,binding=2) uniform sampler2D detail0; // linear BC7/BC5 tile, repeat sampler
+#ifndef RANK1
 layout(set=0,binding=3) uniform sampler2D detail1; // only direct8
+#endif
+#endif
 #ifdef BASE_PLANES
 layout(set=0,binding=6) uniform sampler2D base_orm;
 #endif
+#ifndef BASE_ONLY
 layout(set=0,binding=4,std140) uniform Decoding {
  vec4 scale0;vec4 center0;vec4 scale1;vec4 center1;
  // rank1 columns for [RGB,rough,AO] from [h,p,q,z]
  vec4 coefficient[5];
 } decode;
+#endif
 layout(push_constant,std430) uniform Params {float fine_resolution;float cell_size;float blend_width;uint tile_size;uint seed;uint width;uint height;float extent;float foreshorten;float angle;float pan;float light_angle;float light_z;} pc;
 layout(set=0,binding=5,rgba16f) uniform writeonly image2D material_color;
 layout(set=0,binding=7,rgba16f) uniform writeonly image2D material_normal;
@@ -54,7 +60,7 @@ void main(){
 #endif
 #ifdef BASE_ONLY
  write_outputs(id,C,N);return;
-#endif
+#else
  vec2 p=uv*pc.fine_resolution-.5,ddx=du*pc.fine_resolution,ddy=dv*pc.fine_resolution;
  Axis a=axis(p.x),b=axis(p.y);
  vec4 w=vec4(a.w.x*b.w.x,a.w.y*b.w.x,a.w.x*b.w.y,a.w.y*b.w.y);
@@ -105,4 +111,5 @@ void main(){
  vec2 xy=N.xy*2.0-1.0;vec2 baseSlope=xy/max(sqrt(max(0.0,1.0-dot(xy,xy))),.2);baseSlope.y=-baseSlope.y;
  slope+=baseSlope;slope.y=-slope.y;vec2 nxy=slope*inversesqrt(1.0+dot(slope,slope));
  write_outputs(id,vec4(clamp(C.rgb+rgb,0,1),clamp(C.a+ao,0,1)),vec4(nxy*.5+.5,clamp(N.z+rough,0,1),N.w));
+#endif
 }
