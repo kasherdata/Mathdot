@@ -37,6 +37,18 @@ Then `#include` that file in a spatial shader. `MathdotShaders.get_pieces()` say
 - **Cutouts far away:** import leaf, grass and fence textures with `mipmaps/preserve_alpha_test_coverage` on and the material's `alpha_scissor_threshold` as `mipmaps/alpha_test_threshold`. Without it they thin out and vanish. `rendering/mathdot/match_filtered_cutout_area` makes that more exact: switch it on and import them again. Look at thin wire fences from afar, where it can be worse.
 - **Trees near the camera:** if you know the branches, from a tree generator or a skeleton, `MathdotTreeSway` moves them. Its class reference has the code. To switch it off, don't call `advance()`. Use a plain wind shader for trees far away.
 
+## Older repairs that the advisor doesn't list
+
+These are merged, off by default and tested again on 2026-12-30 ([results](checks/earlier-tests/README.md)). They repair a picture or an import. None is a speedup, and their cost in a full game isn't known. Judge them by pictures of your own game.
+
+| Setting | Try it when |
+| --- | --- |
+| `rendering/global_illumination/sdfgi/mathdot_linear_bg_color` | SDFGI is on and the background is a plain color, not a sky. Bounced light is too bright without it |
+| `rendering/reflections/sky_reflections/mathdot_warped_dfg` | smooth surfaces reflect a sky or probe at a grazing angle, in Forward+ |
+| `rendering/mathdot/rd_affine_tangent_frame` | a skinned mesh with a normal map has a mirrored bone (negative scale) |
+| `metallic_f82_enabled` on a material | you know the metal's color at the edge. It isn't better for every metal |
+| `GLTFDocument.mathdot_exact_skin_weight_packing` | you need exact skin weights. The difference was too small to see on game characters |
+
 ## Three kinds of conditions
 
 | The condition is | Who checks it | Examples |
