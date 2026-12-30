@@ -27,5 +27,6 @@ struct AtmosphereParams {
 
 	vec4 cloud_shadow; // xz: center, y: half size, w: strength.
 	vec4 aerial; // x: farthest distance, y: brightness for the scene shader, z: clouds have a buffer, w: haze on objects is on.
+	vec4 night; // rgb: faint light of the night sky.
 	vec4 frame; // x: frame number, y: share of the new frame, z: steps through the clouds, w: steps to the sun.
 };

@@ -123,7 +123,7 @@ layout(set = 3, binding = 0) uniform texture3D volumetric_fog_texture;
 // "behind" is what the sky shader drew: the stars, or anything else outside the air.
 vec3 atmosphere_color(vec3 dir, vec2 screen_uv, vec3 behind) {
 	vec4 air = atm_sky_full(dir);
-	vec3 result = air.rgb;
+	vec3 result = air.rgb + atmosphere.night.rgb * (1.0 - air.a);
 	if (atm_distance_to_ground(max(atmosphere.camera.y, 0.0005), dir.y) < 0.0) {
 		result += behind * air.a;
 #ifndef USE_CUBEMAP_PASS

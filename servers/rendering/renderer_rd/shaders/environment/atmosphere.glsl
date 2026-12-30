@@ -347,7 +347,8 @@ void main() {
 			through *= s.transmittance;
 		}
 		t0 = t;
-		imageStore(dest, ivec3(pos, i), vec4(light * atmosphere.sun_illuminance.rgb, dot(through, vec3(1.0 / 3.0))));
+		float pass = dot(through, vec3(1.0 / 3.0));
+		imageStore(dest, ivec3(pos, i), vec4(light * atmosphere.sun_illuminance.rgb + atmosphere.night.rgb * (1.0 - pass), pass));
 	}
 #endif
 

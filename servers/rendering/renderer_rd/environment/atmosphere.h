@@ -65,6 +65,7 @@ public:
 		float cloud_motion[4];
 		float cloud_shadow[4];
 		float aerial[4];
+		float night[4];
 		float frame[4];
 	};
 

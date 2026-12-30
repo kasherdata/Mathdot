@@ -373,8 +373,8 @@ AtmosphereClouds atm_march_clouds(vec3 dir, int steps, int sun_steps, float jitt
 	vec3 camera = vec3(atmosphere.camera.x, 0.0, atmosphere.camera.z);
 	float middle = 0.5 * (base + top);
 	vec3 sun_light = atmosphere.sun_illuminance.rgb;
-	vec3 above = atm_ambient(0);
-	vec3 below = atm_ambient(1);
+	vec3 above = atm_ambient(0) + atmosphere.night.rgb;
+	vec3 below = atm_ambient(1) + atmosphere.night.rgb * atmosphere.ground.rgb;
 
 	float len = (t1 - t0) / float(steps);
 	float seen = 0.0;

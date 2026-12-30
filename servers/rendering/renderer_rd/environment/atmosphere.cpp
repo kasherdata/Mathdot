@@ -344,6 +344,10 @@ bool AtmosphereRD::update(const RenderDataRD *p_render_data, RID p_material, con
 	const bool cloud_buffer = p_render_data->scene_data->view_count == 1 && coverage > 0.0f && p_render_data->reflection_probe.is_null();
 	store_vec4(p.aerial, 100.0f, p_brightness, cloud_buffer ? 1.0f : 0.0f, 1.0f);
 
+	// The same faint light that AtmosphereSkyMaterial draws behind the air at night.
+	const float night = number(SNAME("night_glow"), 1.0f) * (found ? Math::smoothstep(0.03f, -0.12f, (float)sun_direction.y) : 1.0f);
+	store_vec4(p.night, 0.012f * night, 0.019f * night, 0.04f * night, 0.0f);
+
 	// How much of the new picture of the clouds to take. A still camera may average for longer.
 	bool still = b->frames > 0;
 	for (int i = 0; i < 3 && still; i++) {
@@ -400,6 +404,7 @@ bool AtmosphereRD::update(const RenderDataRD *p_render_data, RID p_material, con
 	uint32_t radiance_hash = hash_murmur3_buffer(p.sun_direction, sizeof(float) * 4 * 9, medium_hash);
 	radiance_hash = hash_murmur3_buffer(p.cloud_layer, sizeof(float) * 4 * 2, radiance_hash);
 	radiance_hash = hash_murmur3_one_float(p.cloud_motion[3], radiance_hash);
+	radiance_hash = hash_murmur3_buffer(p.night, sizeof(p.night), radiance_hash);
 	const bool redraw = radiance_hash != b->radiance_hash || b->frames == 1 || b->wind_offset.distance_to(b->radiance_wind_offset) > 0.05f * cloud_size_scale;
 	if (redraw) {
 		b->radiance_hash = radiance_hash;
