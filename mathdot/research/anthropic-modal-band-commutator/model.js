@@ -9,8 +9,8 @@ function energy(L,x){return norm(x.map((_,i)=>x.slice(i).reduce((s,v,j)=>s+L[i+j
 function generate(seed,n,kind){
  let s=seed;const rand=()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296),rr=()=>rand()-.5;
  let D=Array.from({length:n},(_,i)=>1+50*(i/(n-1))**2),H=mat(n);for(let i=0;i<n;i++)H[i][i]=1;
- const trueBands=[];for(let i=0;i<n;){let size=Math.min(n-i,3+Math.floor(rand()*9));trueBands.push([i,i+size]);i+=size;}
- function rank(v,w){for(let i=0;i<n;i++)if(v[i]!==0)for(let j=0;j<n;j++)if(v[j]!==0)H[i][j]+=w*v[i]*v[j];}
+ const factors=[];const trueBands=[];for(let i=0;i<n;){let size=Math.min(n-i,3+Math.floor(rand()*9));trueBands.push([i,i+size]);i+=size;}
+ function rank(v,w){factors.push({v:v.map(x=>x*Math.sqrt(Math.abs(w))),sign:Math.sign(w)});for(let i=0;i<n;i++)if(v[i]!==0)for(let j=0;j<n;j++)if(v[j]!==0)H[i][j]+=w*v[i]*v[j];}
  if(kind==='downdate'){let v=unit(zeros(n).map(rr));rank(v,-.998);}
  else if(kind==='broad'){for(let i=0;i<Math.ceil(n/4);i++)rank(unit(zeros(n).map(rr)),.7+.9*rand());}
  else if(kind==='attachment'){for(let i=0;i<4;i++){let x=.1+rand()*.5;rank(unit(zeros(n).map((_,j)=>Math.sin((j+1)*x))),2+5*rand());}}
@@ -19,7 +19,7 @@ function generate(seed,n,kind){
   if(kind==='weak'||kind==='moderate'||kind==='strong'){const w=kind==='weak'?.0015:kind==='moderate'?.025:.2;for(let k=0;k<6;k++)rank(unit(zeros(n).map(rr)),w);}
  }
  const A=H.map((r,i)=>r.map((v,j)=>v*Math.sqrt(D[i]*D[j]))),rhs=Array.from({length:4},(_,k)=>zeros(n).map((_,j)=>k===0?rr():k===1?(j<n/4?rr():0):k===2?(j>3*n/4?rr():0):Math.sin(j*.34)*rr()));
- return {A,D,H,trueBands,rhs,mu:Math.min(...D)*(kind==='downdate'?.002:1)};
+ return {A,D,H,trueBands,rhs,factors,mu:Math.min(...D)*(kind==='downdate'?.002:1)};
 }
 const unit=a=>mul(a,1/norm(a));
 // H normalized to actual diagonal to compare coordinate scales; all ordered finite coefficients.
@@ -60,6 +60,13 @@ function pcg(A,b,precond,mu,tol,ref){
  }
  return {iterations:it,ok,cert,error:norm(sub(x,ref))};
 }
+function woodbury(G){
+ const n=G.D.length,U=G.factors.map(x=>x.v),k=U.length,C=U.map((a,i)=>U.map((b,j)=>dot(a,b)+(i===j?G.factors[i].sign:0)));
+ const positive=G.factors.every(x=>x.sign===1),L=positive?chol(C):null;
+ if(!positive&&k!==1)return null;
+ function apply(b){const y=b.map((v,i)=>v/Math.sqrt(G.D[i])),r=U.map(u=>dot(u,y)),t=positive?solve(L,r):[r[0]/C[0][0]],z=y.map((v,i)=>v-U.reduce((s,u,j)=>s+u[i]*t[j],0));return z.map((v,i)=>v/Math.sqrt(G.D[i]));}
+ return {apply,k,setupOps:k*k*n+k*k*k/3,solveOps:4*n*k+2*k*k+2*n};
+}
 function run(seed,n,kind){
  const G=generate(seed,n,kind),A=G.A,L=chol(A),X=G.rhs.map(b=>solve(L,b));let rows=[],cases=[];
  for(const K of [1,4,8,16,24])for(const mode of K===1?['fixed']:['fixed','cut','exact']){
@@ -72,7 +79,7 @@ function run(seed,n,kind){
    rows.push({K,mode,i,eta:B.eta,be,xb,rel,abs,aCert:isFinite(aCert)?aCert:null,rCert:isFinite(rCert)?rCert:null,euCert,errorCertViol:be>aCert+1e-9||be>rCert+1e-9||abs>euCert+1e-9,admitA001:aCert/Math.sqrt(G.mu)<=.001/1.001*norm(x),admitA01:aCert/Math.sqrt(G.mu)<=.01/1.01*norm(x),admitR001:Math.min(rCert/Math.sqrt(G.mu),euCert)<=.001/1.001*norm(x),admitR01:Math.min(rCert/Math.sqrt(G.mu),euCert)<=.01/1.01*norm(x),pcg:p1,solveOps:B.solveOps,factorOps:B.factorOps});
   }
  }
- let cg=G.rhs.map((b,i)=>pcg(A,b,r=>r.slice(),G.mu,.001,X[i]));
- return {seed,n,kind,mu:G.mu,trueBands:G.trueBands.map(([a,b])=>b-a),cases,rows,cg,direct:{factorOps:n**3/3,solveOps:2*n*n}};
+ let cg=G.rhs.map((b,i)=>pcg(A,b,r=>r.slice(),G.mu,.001,X[i]));const W=woodbury(G),wood=W?{k:W.k,setupOps:W.setupOps,solveOps:W.solveOps,errors:G.rhs.map((b,i)=>norm(sub(W.apply(b),X[i]))/norm(X[i]))}:null;
+ return {seed,n,kind,mu:G.mu,trueBands:G.trueBands.map(([a,b])=>b-a),cases,rows,cg,wood,direct:{factorOps:n**3/3,solveOps:2*n*n}};
 }
 if(typeof module!=='undefined')module.exports={run,generate,partition,pre,chol,solve,pcg};
