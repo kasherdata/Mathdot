@@ -10,9 +10,10 @@ varying vec3 local_vertex;
 
 void vertex() {
 	local_vertex = VERTEX;
-	// The ground lies in the box's bottom, so keep the caster a little above it.
+	// The ground lies in the box's bottom. The caster has to stay above it by more than the
+	// shadow bias, or the ground under the box gets no shadow, with a straight edge around it.
 	if (VERTEX.y < box_min.y + 0.01) {
-		VERTEX.y += min(0.06, box_size.y * 0.1);
+		VERTEX.y += min(0.2, box_size.y * 0.1);
 	}
 }
 

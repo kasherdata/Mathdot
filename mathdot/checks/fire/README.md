@@ -10,7 +10,7 @@ What the pictures show:
 
 - **Clearly better:** smoke has shape, a lit side, a dark side and a shadow. Flying fire leaves one trail instead of a string of pictures. Things stand inside the fire, not before or behind it. The light on the floor flickers with the same flames that are on the screen. People push the gas aside when they walk through (`fx=poison walk=1 set=share_gas:0`).
 - **Walls and people stop it**, with `collision_mask`: the ring leaves the far side of a wall clear and parts around people, smoke gathers under a roof, sparks bounce off. ![Walls](pictures/walls.jpg)
-- **Hot air shimmers**, with `heat_haze`. From 17 m that is a few pixels and only shows in motion. The pictures are from 9 m. ![Hot air](pictures/shimmer.jpg)
+- **Hot air shimmers**, with `heat_haze`. From 17 m that is a few pixels and only shows in motion. The pictures are from 9 m, with `heat_haze` at 1.5. ![Hot air](pictures/shimmer.jpg)
 - **About equal:** small flames in a still picture. A good sheet of pictures is hard to beat at 60 pixels.
 
 ## Use
