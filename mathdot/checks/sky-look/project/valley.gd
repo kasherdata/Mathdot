@@ -81,7 +81,13 @@ void fragment() {
 	n.seed = 3
 	n.frequency = 0.035
 	n.fractal_octaves = 5
-	var img := n.get_seamless_image(512, 512)
+	# Mirrored so it repeats. Mathdot's own get_seamless_image() differs from Godot's, which would spoil the comparison.
+	var img := Image.create(512, 512, false, Image.FORMAT_RGB8)
+	for y in 256:
+		for x in 256:
+			var v := clampf(n.get_noise_2d(x, y) * 0.9 + 0.5, 0.0, 1.0)
+			for p: Vector2i in [Vector2i(x, y), Vector2i(511 - x, y), Vector2i(x, 511 - y), Vector2i(511 - x, 511 - y)]:
+				img.set_pixelv(p, Color(v, v, v))
 	img.generate_mipmaps()
 	m.set_shader_parameter("grain", ImageTexture.create_from_image(img))
 	return m

@@ -24,9 +24,9 @@ The last two are in the scene's shaders, so they need `rendering/mathdot/atmosph
 
 All of it on a computer without a graphics card, with Mesa's llvmpipe and Vulkan.
 
-- **Off means off.** With Godot's own sky, the picture is the same as official Godot 4.8 in every pixel, with the setting off and with it on (640x360, camera `vista`).
+- **Off means off.** With Godot's own sky, the picture is the same as official Godot 4.8 in every pixel, with the setting off and with it on (640x360, cameras `vista` and `game`).
 - **The sky's colors.** `exact.py` lets light wander through the same air with every bounce. In seven directions the clear sky is on average 4.0% off with the sun at 35 degrees, and 6.9% off at 3 degrees. The largest errors are next to the horizon at sunset, up to 18% too dark. The random walk's own noise is 1 to 5%.
-- **No complaints** from the Vulkan validation layers with SDFGI on, a reflection probe that updates all the time and a camera that turns, and none on exit.
+- **Vulkan validation layers:** nothing about the atmosphere, and no leaks on exit. With SDFGI on they complain that llvmpipe can't sample the 4 bit format of SDFGI's own occlusion texture. Runs with SDFGI, a reflection probe that updates all the time and a turning camera finish without errors.
 - **Tests:** 1,606 of 1,607 pass in the Linux editor build. `resolve_hostname` fails because this computer has no IPv6, as it did before.
 - **Mobile renderer:** the sky and the clouds show. Haze and cloud shadows don't.
 
