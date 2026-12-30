@@ -134,7 +134,8 @@ def render_case(base,cs,curves,kind,th,size,frames,aspect=1,mode_shift=None):
  # Explicit modeled anisotropically filtered taps: minor axis LOD, equally spaced major axis samples.
  # Not a hardware implementation; ordinary trilinear comparator still matches candidate taps.
  nt=int(aspect)
- modes=["plain","native","area","threshold","nearest_area","dither_fixed","dither_temporal","a2c_raw","a2c_coverage","coverage_float"]
+ modes=["plain","native","area","threshold","nearest_area","dither_fixed","dither_temporal","a2c_raw","a2c_coverage","coverage_float","hashed_coverage","oracle_binary","oracle_a2c"]
+ if "joint" in cs:modes.append("joint")
  per={m:[] for m in modes};refs=[]
  for fi in range(frames):
   shift=((fi*.7549)%1,(fi*.5698)%1)
@@ -149,13 +150,13 @@ def render_case(base,cs,curves,kind,th,size,frames,aspect=1,mode_shift=None):
     ref+=((sample(base,uu*reps,vv*reps,repeat)>=th)&ok)/64
   refs.append(ref)
   samples={}
-  for m in ["plain","native","area","coverage"]:
+  for m in ["plain","native","area","coverage"]+(["joint"] if "joint" in cs else []):
    C=cs[m];z=np.zeros_like(u);a=z.copy();b=z.copy()
    for i in range(nt):
     off=((i+.5)/nt-.5)*reps*aspect/size
     q,qa,qb,l,t=tri(C,lod,u,v+off,repeat);z+=q/nt;a+=qa/nt;b+=qb/nt
    samples[m]=(z,a,b,l,t)
-  for m in ["plain","native","area"]:per[m].append((samples[m][0]>=th)*inside)
+  for m in ["plain","native","area"]+(["joint"] if "joint" in cs else []):per[m].append((samples[m][0]>=th)*inside)
   z,a,b,l,t=samples["area"];c=curves[min(l,len(curves)-1)]
   cutoff=np.interp(t,np.linspace(0,1,len(c["q"])),c["q"]) if c["eligible"] else th
   # Deliberately evaluate isotropic LUT under explicit anisotropic negative control too.
@@ -169,6 +170,16 @@ def render_case(base,cs,curves,kind,th,size,frames,aspect=1,mode_shift=None):
   per["a2c_raw"].append(np.round(raw*8)/8*inside)
   per["a2c_coverage"].append(np.round(cv*8)/8*inside)
   per["coverage_float"].append(cv*inside)
+  # Stable screen-space hash Bernoulli comparison, not the full Wyman object-space scheme.
+  with np.errstate(over="ignore"):
+   h=(X.astype(np.uint32)*np.uint32(0x9e3779b1))^(Y.astype(np.uint32)*np.uint32(0x85ebca77))
+   h=(h^(h>>np.uint32(16)))*np.uint32(0x7feb352d);h=(h^(h>>np.uint32(15)))*np.uint32(0x846ca68b);h=h^(h>>np.uint32(16))
+  per["hashed_coverage"].append((cv>(h.astype(float)+.5)/2**32)*inside)
+  # Information-oracle lower bound: among all binary images with K ones, select top K true coverages.
+  K=int(np.round(ref.sum()));o=np.zeros(ref.size)
+  if K>0:o[np.argpartition(ref.ravel(),ref.size-K)[-K:]]=1
+  per["oracle_binary"].append(o.reshape(ref.shape))
+  per["oracle_a2c"].append(np.round(ref*8)/8)
  R=np.array(refs);rr=R.sum()/frames;region=(R>0)&(R<1)
  out={}
  for m,seq in per.items():
