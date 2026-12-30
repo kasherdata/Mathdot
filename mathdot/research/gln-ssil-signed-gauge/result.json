@@ -1,0 +1,2034 @@
+{
+  "results": {
+    "positive": {
+      "native": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6437203288078308,
+        "maxAbs": 9.416682243347168,
+        "maxGauge": 0.3562796711921692,
+        "maxBaseGauge": 0.5218852758407593,
+        "rmsToSym": 0.00006685545597549895,
+        "rmsToRaw": 342.24271578639457,
+        "positiveParity": 2400,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "drop": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6437203288078308,
+        "maxAbs": 9.416682243347168,
+        "maxGauge": 0.3562796711921692,
+        "maxBaseGauge": 0.5218852758407593,
+        "rmsToSym": 0.00006685545597549895,
+        "rmsToRaw": 342.24271578639457,
+        "positiveParity": 2400,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "clamp": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6437203288078308,
+        "maxAbs": 9.416682243347168,
+        "maxGauge": 0.3562796711921692,
+        "maxBaseGauge": 0.5218852758407593,
+        "rmsToSym": 0.00006685545597549895,
+        "rmsToRaw": 342.24271578639457,
+        "positiveParity": 2400,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "sym": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6437203288078308,
+        "maxAbs": 9.416682243347168,
+        "maxGauge": 0.3562796711921692,
+        "maxBaseGauge": 0.5218852758407593,
+        "rmsToSym": 0.00006685545597549895,
+        "rmsToRaw": 342.24271578639457,
+        "positiveParity": 2400,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "maxabs": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6971148252487183,
+        "maxAbs": 4.77074670791626,
+        "maxGauge": 0.3028852045536041,
+        "maxBaseGauge": 0.486328125,
+        "rmsToSym": 0.07793542119681378,
+        "rmsToRaw": 342.29929745708495,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb16": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6437203288078308,
+        "maxAbs": 9.416682243347168,
+        "maxGauge": 0.3562796711921692,
+        "maxBaseGauge": 0.5218852758407593,
+        "rmsToSym": 0.00006685545597549895,
+        "rmsToRaw": 342.24271578639457,
+        "positiveParity": 2400,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb32": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6437203288078308,
+        "maxAbs": 9.416682243347168,
+        "maxGauge": 0.3562796711921692,
+        "maxBaseGauge": 0.5218852758407593,
+        "rmsToSym": 0.00006685545597549895,
+        "rmsToRaw": 342.24271578639457,
+        "positiveParity": 2400,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb64": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6437203288078308,
+        "maxAbs": 9.416682243347168,
+        "maxGauge": 0.3562796711921692,
+        "maxBaseGauge": 0.5218852758407593,
+        "rmsToSym": 0.00006685545597549895,
+        "rmsToRaw": 342.24271578639457,
+        "positiveParity": 2400,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb256": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6437203288078308,
+        "maxAbs": 9.416682243347168,
+        "maxGauge": 0.3562796711921692,
+        "maxBaseGauge": 0.5218852758407593,
+        "rmsToSym": 0.00006685545597549895,
+        "rmsToRaw": 342.24271578639457,
+        "positiveParity": 2400,
+        "rmsN": 7200,
+        "changedSigned": 0
+      }
+    },
+    "negative": {
+      "native": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 1,
+        "nonpositiveDen": 443,
+        "minDen": -1266.007080078125,
+        "maxAbs": 106043.0625,
+        "maxGauge": 1267.007080078125,
+        "maxBaseGauge": 52.34834289550781,
+        "rmsToSym": 132.9934696780865,
+        "rmsToRaw": 132.99772462816284,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "drop": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 1,
+        "maxAbs": 0,
+        "maxGauge": 0,
+        "maxBaseGauge": 0,
+        "rmsToSym": 0.16407283031517295,
+        "rmsToRaw": 0.32230307022063664,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "clamp": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 1,
+        "maxAbs": 0,
+        "maxGauge": 0,
+        "maxBaseGauge": 0,
+        "rmsToSym": 0.16407283031517295,
+        "rmsToRaw": 0.32230307022063664,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "sym": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.772940993309021,
+        "maxAbs": 4.4537034034729,
+        "maxGauge": 0.22705897688865662,
+        "maxBaseGauge": 0.26039794087409973,
+        "rmsToSym": 0.00003149185275795521,
+        "rmsToRaw": 0.1589024871335226,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "maxabs": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7795463800430298,
+        "maxAbs": 4.017055511474609,
+        "maxGauge": 0.2204536497592926,
+        "maxBaseGauge": 0.263671875,
+        "rmsToSym": 0.017340807292098394,
+        "rmsToRaw": 0.17584451124216002,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb16": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.772940993309021,
+        "maxAbs": 4.4537034034729,
+        "maxGauge": 0.22705897688865662,
+        "maxBaseGauge": 0.26039794087409973,
+        "rmsToSym": 0.00003149185275795521,
+        "rmsToRaw": 0.1589024871335226,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb32": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.772940993309021,
+        "maxAbs": 4.4537034034729,
+        "maxGauge": 0.22705897688865662,
+        "maxBaseGauge": 0.26039794087409973,
+        "rmsToSym": 0.00003149185275795521,
+        "rmsToRaw": 0.1589024871335226,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb64": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.772940993309021,
+        "maxAbs": 4.4537034034729,
+        "maxGauge": 0.22705897688865662,
+        "maxBaseGauge": 0.26039794087409973,
+        "rmsToSym": 0.00003149185275795521,
+        "rmsToRaw": 0.1589024871335226,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb256": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.772940993309021,
+        "maxAbs": 4.4537034034729,
+        "maxGauge": 0.22705897688865662,
+        "maxBaseGauge": 0.26039794087409973,
+        "rmsToSym": 0.00003149185275795521,
+        "rmsToRaw": 0.1589024871335226,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      }
+    },
+    "near_pole": {
+      "native": {
+        "n": 2400,
+        "nonfinite": 2400,
+        "halfOverflow": 2400,
+        "nonpositiveDen": 0,
+        "minDen": null,
+        "maxAbs": 0,
+        "maxGauge": 0,
+        "maxBaseGauge": 0,
+        "rmsToSym": null,
+        "rmsToRaw": null,
+        "positiveParity": 0,
+        "rmsN": 0,
+        "changedSigned": 0
+      },
+      "drop": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 1,
+        "maxAbs": 0,
+        "maxGauge": 0,
+        "maxBaseGauge": 0,
+        "rmsToSym": 0.1688784913078094,
+        "rmsToRaw": 0.2872197859722791,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "clamp": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 1,
+        "maxAbs": 0,
+        "maxGauge": 0,
+        "maxBaseGauge": 0,
+        "rmsToSym": 0.1688784913078094,
+        "rmsToRaw": 0.2872197859722791,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "sym": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7699645757675171,
+        "maxAbs": 4.751397132873535,
+        "maxGauge": 0.2300354540348053,
+        "maxBaseGauge": 0.27587890625,
+        "rmsToSym": 0.00003001251175401769,
+        "rmsToRaw": 0.11848434160576676,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "maxabs": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7699645757675171,
+        "maxAbs": 4.751397132873535,
+        "maxGauge": 0.2300354391336441,
+        "maxBaseGauge": 0.27587890625,
+        "rmsToSym": 0.000030012495801780236,
+        "rmsToRaw": 0.11848434175921782,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb16": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7699645757675171,
+        "maxAbs": 4.751397132873535,
+        "maxGauge": 0.2300354540348053,
+        "maxBaseGauge": 0.27587890625,
+        "rmsToSym": 0.00003001251175401769,
+        "rmsToRaw": 0.11848434160576676,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb32": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7699645757675171,
+        "maxAbs": 4.751397132873535,
+        "maxGauge": 0.2300354540348053,
+        "maxBaseGauge": 0.27587890625,
+        "rmsToSym": 0.00003001251175401769,
+        "rmsToRaw": 0.11848434160576676,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb64": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7699645757675171,
+        "maxAbs": 4.751397132873535,
+        "maxGauge": 0.2300354540348053,
+        "maxBaseGauge": 0.27587890625,
+        "rmsToSym": 0.00003001251175401769,
+        "rmsToRaw": 0.11848434160576676,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb256": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7699645757675171,
+        "maxAbs": 4.751397132873535,
+        "maxGauge": 0.2300354540348053,
+        "maxBaseGauge": 0.27587890625,
+        "rmsToSym": 0.00003001251175401769,
+        "rmsToRaw": 0.11848434160576676,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      }
+    },
+    "signed_positive": {
+      "native": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6866276860237122,
+        "maxAbs": 9.650516510009766,
+        "maxGauge": 0.31337231397628784,
+        "maxBaseGauge": 0.438597172498703,
+        "rmsToSym": 0.00005687367056501699,
+        "rmsToRaw": 21.207691694641536,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "drop": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6866276860237122,
+        "maxAbs": 9.650516510009766,
+        "maxGauge": 0.31337231397628784,
+        "maxBaseGauge": 0.438597172498703,
+        "rmsToSym": 0.00005687367056501699,
+        "rmsToRaw": 21.207691694641536,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "clamp": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.684998631477356,
+        "maxAbs": 9.018616676330566,
+        "maxGauge": 0.31500136852264404,
+        "maxBaseGauge": 0.4414125978946686,
+        "rmsToSym": 0.05938296514287695,
+        "rmsToRaw": 21.22807668769795,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 2400
+      },
+      "sym": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6866276860237122,
+        "maxAbs": 9.650516510009766,
+        "maxGauge": 0.31337231397628784,
+        "maxBaseGauge": 0.438597172498703,
+        "rmsToSym": 0.00005687367056501699,
+        "rmsToRaw": 21.207691694641536,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "maxabs": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6900428533554077,
+        "maxAbs": 6.818704128265381,
+        "maxGauge": 0.3099571168422699,
+        "maxBaseGauge": 0.4248046875,
+        "rmsToSym": 0.05543932350034189,
+        "rmsToRaw": 21.255985833502972,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 2400
+      },
+      "hyb16": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6866276860237122,
+        "maxAbs": 9.650516510009766,
+        "maxGauge": 0.31337231397628784,
+        "maxBaseGauge": 0.438597172498703,
+        "rmsToSym": 0.00005687367056501699,
+        "rmsToRaw": 21.207691694641536,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb32": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6866276860237122,
+        "maxAbs": 9.650516510009766,
+        "maxGauge": 0.31337231397628784,
+        "maxBaseGauge": 0.438597172498703,
+        "rmsToSym": 0.00005687367056501699,
+        "rmsToRaw": 21.207691694641536,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb64": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6866276860237122,
+        "maxAbs": 9.650516510009766,
+        "maxGauge": 0.31337231397628784,
+        "maxBaseGauge": 0.438597172498703,
+        "rmsToSym": 0.00005687367056501699,
+        "rmsToRaw": 21.207691694641536,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb256": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.6866276860237122,
+        "maxAbs": 9.650516510009766,
+        "maxGauge": 0.31337231397628784,
+        "maxBaseGauge": 0.438597172498703,
+        "rmsToSym": 0.00005687367056501699,
+        "rmsToRaw": 21.207691694641536,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      }
+    },
+    "cancel": {
+      "native": {
+        "n": 2400,
+        "nonfinite": 18,
+        "halfOverflow": 85,
+        "nonpositiveDen": 40,
+        "minDen": -22.21875,
+        "maxAbs": 10826403,
+        "maxGauge": 23.21875,
+        "maxBaseGauge": 6.3837890625,
+        "rmsToSym": 49632.99113348703,
+        "rmsToRaw": 49621.8985213192,
+        "positiveParity": 0,
+        "rmsN": 7146,
+        "changedSigned": 0
+      },
+      "drop": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.792022705078125,
+        "maxAbs": 19314.064453125,
+        "maxGauge": 0.207977294921875,
+        "maxBaseGauge": 0.328521728515625,
+        "rmsToSym": 182.22801443372168,
+        "rmsToRaw": 365.1995785983869,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "clamp": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.5266319513320923,
+        "maxAbs": 27.37841033935547,
+        "maxGauge": 0.4733680188655853,
+        "maxBaseGauge": 0.5138856172561646,
+        "rmsToSym": 256.0595429828919,
+        "rmsToRaw": 455.31489392548514,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "sym": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.754302978515625,
+        "maxAbs": 27629.048828125,
+        "maxGauge": 0.245697021484375,
+        "maxBaseGauge": 0.55804443359375,
+        "rmsToSym": 10.56451753462865,
+        "rmsToRaw": 240.86520337020855,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "maxabs": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7134615182876587,
+        "maxAbs": 4.561551094055176,
+        "maxGauge": 0.2865384817123413,
+        "maxBaseGauge": 0.4306640625,
+        "rmsToSym": 256.1012212413499,
+        "rmsToRaw": 455.3520761791419,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb16": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7431527972221375,
+        "maxAbs": 74.79667663574219,
+        "maxGauge": 0.25684720277786255,
+        "maxBaseGauge": 0.42138671875,
+        "rmsToSym": 255.61253828385858,
+        "rmsToRaw": 454.8922006788183,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb32": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7641022801399231,
+        "maxAbs": 151.50042724609375,
+        "maxGauge": 0.2358977347612381,
+        "maxBaseGauge": 0.412109375,
+        "rmsToSym": 255.09956298799835,
+        "rmsToRaw": 454.40734935399894,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb64": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7702412009239197,
+        "maxAbs": 305.45367431640625,
+        "maxGauge": 0.22975879907608032,
+        "maxBaseGauge": 0.400634765625,
+        "rmsToSym": 254.09104531947943,
+        "rmsToRaw": 453.44946693244566,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb256": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7785471677780151,
+        "maxAbs": 1165.0811767578125,
+        "maxGauge": 0.22145280241966248,
+        "maxBaseGauge": 0.36083984375,
+        "rmsToSym": 248.37180964733653,
+        "rmsToRaw": 447.9390514812858,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      }
+    },
+    "mixed": {
+      "native": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 21,
+        "minDen": -38.37972640991211,
+        "maxAbs": 324.3045349121094,
+        "maxGauge": 39.37972640991211,
+        "maxBaseGauge": 36.80180740356445,
+        "rmsToSym": 1.166220934867616,
+        "rmsToRaw": 12.878899583480328,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "drop": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7269037961959839,
+        "maxAbs": 7.983662128448486,
+        "maxGauge": 0.2730962336063385,
+        "maxBaseGauge": 0.37089210748672485,
+        "rmsToSym": 0.08266768737799998,
+        "rmsToRaw": 12.816602461124544,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "clamp": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7269037961959839,
+        "maxAbs": 7.983662128448486,
+        "maxGauge": 0.2730962336063385,
+        "maxBaseGauge": 0.37089210748672485,
+        "rmsToSym": 0.08266768737799998,
+        "rmsToRaw": 12.816602461124544,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "sym": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7334155440330505,
+        "maxAbs": 7.856947898864746,
+        "maxGauge": 0.26658445596694946,
+        "maxBaseGauge": 0.34806740283966064,
+        "rmsToSym": 0.00006241728991563749,
+        "rmsToRaw": 12.834979711968424,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "maxabs": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7611494064331055,
+        "maxAbs": 4.959338188171387,
+        "maxGauge": 0.23885056376457214,
+        "maxBaseGauge": 0.3076171875,
+        "rmsToSym": 0.03218864797065636,
+        "rmsToRaw": 12.853788293198837,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb16": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7334155440330505,
+        "maxAbs": 7.856947898864746,
+        "maxGauge": 0.26658445596694946,
+        "maxBaseGauge": 0.34806740283966064,
+        "rmsToSym": 0.0000641669711794162,
+        "rmsToRaw": 12.834979562271867,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb32": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7334155440330505,
+        "maxAbs": 7.856947898864746,
+        "maxGauge": 0.26658445596694946,
+        "maxBaseGauge": 0.34806740283966064,
+        "rmsToSym": 0.00006270131766539629,
+        "rmsToRaw": 12.834979697103243,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb64": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7334155440330505,
+        "maxAbs": 7.856947898864746,
+        "maxGauge": 0.26658445596694946,
+        "maxBaseGauge": 0.34806740283966064,
+        "rmsToSym": 0.00006244902577517924,
+        "rmsToRaw": 12.834979712991471,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb256": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.7334155440330505,
+        "maxAbs": 7.856947898864746,
+        "maxGauge": 0.26658445596694946,
+        "maxBaseGauge": 0.34806740283966064,
+        "rmsToSym": 0.00006241855152057226,
+        "rmsToRaw": 12.834979712691513,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      }
+    },
+    "force_half": {
+      "native": {
+        "n": 2400,
+        "nonfinite": 112,
+        "halfOverflow": 1382,
+        "nonpositiveDen": 840,
+        "minDen": -13.09375,
+        "maxAbs": 273550848,
+        "maxGauge": 14.09375,
+        "maxBaseGauge": 8,
+        "rmsToSym": 752171.4627544016,
+        "rmsToRaw": 752121.0924901981,
+        "positiveParity": 0,
+        "rmsN": 6864,
+        "changedSigned": 0
+      },
+      "drop": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 174,
+        "nonpositiveDen": 11,
+        "minDen": -0.561279296875,
+        "maxAbs": 1250971.5,
+        "maxGauge": 1.561279296875,
+        "maxBaseGauge": 2.255859375,
+        "rmsToSym": 6909.099480632061,
+        "rmsToRaw": 8091.818166717685,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "clamp": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.04983806610107422,
+        "maxAbs": 850.3727416992188,
+        "maxGauge": 0.9501619338989258,
+        "maxBaseGauge": 0.9503251910209656,
+        "rmsToSym": 2905.4107774346016,
+        "rmsToRaw": 6264.00382703239,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "sym": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 190,
+        "nonpositiveDen": 12,
+        "minDen": -0.67919921875,
+        "maxAbs": 8887101,
+        "maxGauge": 1.67919921875,
+        "maxBaseGauge": 3.52783203125,
+        "rmsToSym": 43848.54829355589,
+        "rmsToRaw": 44071.4962601639,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "maxabs": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.24941211938858032,
+        "maxAbs": 28.416152954101562,
+        "maxGauge": 0.7505878806114197,
+        "maxBaseGauge": 0.9501953125,
+        "rmsToSym": 2909.199397595446,
+        "rmsToRaw": 6268.569860070038,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb16": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.24966365098953247,
+        "maxAbs": 453.919921875,
+        "maxGauge": 0.7503363490104675,
+        "maxBaseGauge": 0.94970703125,
+        "rmsToSym": 2906.5056008288084,
+        "rmsToRaw": 6265.366137185727,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb32": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.2499316930770874,
+        "maxAbs": 907.3896484375,
+        "maxGauge": 0.7500683069229126,
+        "maxBaseGauge": 0.94921875,
+        "rmsToSym": 2903.6372314925716,
+        "rmsToRaw": 6261.9531566804535,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb64": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.2504671812057495,
+        "maxAbs": 1810.8809814453125,
+        "maxGauge": 0.7495328187942505,
+        "maxBaseGauge": 0.9482421875,
+        "rmsToSym": 2897.915913130871,
+        "rmsToRaw": 6255.140346478972,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      },
+      "hyb256": {
+        "n": 2400,
+        "nonfinite": 0,
+        "halfOverflow": 0,
+        "nonpositiveDen": 0,
+        "minDen": 0.25366395711898804,
+        "maxAbs": 7151.107421875,
+        "maxGauge": 0.746336042881012,
+        "maxBaseGauge": 0.94384765625,
+        "rmsToSym": 2864.018171645984,
+        "rmsToRaw": 6214.631788457916,
+        "positiveParity": 0,
+        "rmsN": 7200,
+        "changedSigned": 0
+      }
+    }
+  },
+  "hybridBoundBad": 0,
+  "finiteOutputBad": 0,
+  "pole": [
+    {
+      "c": [
+        -1,
+        -1,
+        -1
+      ],
+      "luma": -1,
+      "out": {
+        "native": {
+          "y": [
+            null,
+            null,
+            null
+          ],
+          "g": null,
+          "den": null,
+          "o": [
+            null,
+            null,
+            null
+          ],
+          "packed": [
+            null,
+            null,
+            null
+          ],
+          "baseGauge": null
+        },
+        "drop": {
+          "y": [
+            0,
+            0,
+            0
+          ],
+          "g": 0,
+          "den": 1,
+          "o": [
+            0,
+            0,
+            0
+          ],
+          "packed": [
+            0,
+            0,
+            0
+          ],
+          "baseGauge": 0
+        },
+        "clamp": {
+          "y": [
+            0,
+            0,
+            0
+          ],
+          "g": 0,
+          "den": 1,
+          "o": [
+            0,
+            0,
+            0
+          ],
+          "packed": [
+            0,
+            0,
+            0
+          ],
+          "baseGauge": 0
+        },
+        "sym": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        },
+        "maxabs": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        },
+        "hyb16": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        },
+        "hyb32": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        },
+        "hyb64": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        },
+        "hyb256": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        }
+      }
+    },
+    {
+      "c": [
+        -1.0009765625,
+        -1.0009765625,
+        -1.0009765625
+      ],
+      "luma": -1.0009765625,
+      "out": {
+        "native": {
+          "y": [
+            820,
+            820,
+            820
+          ],
+          "g": 820,
+          "den": -819,
+          "o": [
+            -1.0012210607528687,
+            -1.0012210607528687,
+            -1.0012210607528687
+          ],
+          "packed": [
+            -1.0009765625,
+            -1.0009765625,
+            -1.0009765625
+          ],
+          "baseGauge": 820
+        },
+        "drop": {
+          "y": [
+            0,
+            0,
+            0
+          ],
+          "g": 0,
+          "den": 1,
+          "o": [
+            0,
+            0,
+            0
+          ],
+          "packed": [
+            0,
+            0,
+            0
+          ],
+          "baseGauge": 0
+        },
+        "clamp": {
+          "y": [
+            0,
+            0,
+            0
+          ],
+          "g": 0,
+          "den": 1,
+          "o": [
+            0,
+            0,
+            0
+          ],
+          "packed": [
+            0,
+            0,
+            0
+          ],
+          "baseGauge": 0
+        },
+        "sym": {
+          "y": [
+            -0.400146484375,
+            -0.400146484375,
+            -0.400146484375
+          ],
+          "g": 0.400146484375,
+          "den": 0.599853515625,
+          "o": [
+            -0.667073667049408,
+            -0.667073667049408,
+            -0.667073667049408
+          ],
+          "packed": [
+            -0.6669921875,
+            -0.6669921875,
+            -0.6669921875
+          ],
+          "baseGauge": 0.400146484375
+        },
+        "maxabs": {
+          "y": [
+            -0.400146484375,
+            -0.400146484375,
+            -0.400146484375
+          ],
+          "g": 0.400146484375,
+          "den": 0.599853515625,
+          "o": [
+            -0.667073667049408,
+            -0.667073667049408,
+            -0.667073667049408
+          ],
+          "packed": [
+            -0.6669921875,
+            -0.6669921875,
+            -0.6669921875
+          ],
+          "baseGauge": 0.400146484375
+        },
+        "hyb16": {
+          "y": [
+            -0.400146484375,
+            -0.400146484375,
+            -0.400146484375
+          ],
+          "g": 0.400146484375,
+          "den": 0.599853515625,
+          "o": [
+            -0.667073667049408,
+            -0.667073667049408,
+            -0.667073667049408
+          ],
+          "packed": [
+            -0.6669921875,
+            -0.6669921875,
+            -0.6669921875
+          ],
+          "baseGauge": 0.400146484375
+        },
+        "hyb32": {
+          "y": [
+            -0.400146484375,
+            -0.400146484375,
+            -0.400146484375
+          ],
+          "g": 0.400146484375,
+          "den": 0.599853515625,
+          "o": [
+            -0.667073667049408,
+            -0.667073667049408,
+            -0.667073667049408
+          ],
+          "packed": [
+            -0.6669921875,
+            -0.6669921875,
+            -0.6669921875
+          ],
+          "baseGauge": 0.400146484375
+        },
+        "hyb64": {
+          "y": [
+            -0.400146484375,
+            -0.400146484375,
+            -0.400146484375
+          ],
+          "g": 0.400146484375,
+          "den": 0.599853515625,
+          "o": [
+            -0.667073667049408,
+            -0.667073667049408,
+            -0.667073667049408
+          ],
+          "packed": [
+            -0.6669921875,
+            -0.6669921875,
+            -0.6669921875
+          ],
+          "baseGauge": 0.400146484375
+        },
+        "hyb256": {
+          "y": [
+            -0.400146484375,
+            -0.400146484375,
+            -0.400146484375
+          ],
+          "g": 0.400146484375,
+          "den": 0.599853515625,
+          "o": [
+            -0.667073667049408,
+            -0.667073667049408,
+            -0.667073667049408
+          ],
+          "packed": [
+            -0.6669921875,
+            -0.6669921875,
+            -0.6669921875
+          ],
+          "baseGauge": 0.400146484375
+        }
+      }
+    },
+    {
+      "c": [
+        -0.99951171875,
+        -0.99951171875,
+        -0.99951171875
+      ],
+      "luma": -0.99951171875,
+      "out": {
+        "native": {
+          "y": [
+            -1638,
+            -1638,
+            -1638
+          ],
+          "g": -1638,
+          "den": 1639,
+          "o": [
+            -0.9993898868560791,
+            -0.9993898868560791,
+            -0.9993898868560791
+          ],
+          "packed": [
+            -0.99951171875,
+            -0.99951171875,
+            -0.99951171875
+          ],
+          "baseGauge": -1638
+        },
+        "drop": {
+          "y": [
+            0,
+            0,
+            0
+          ],
+          "g": 0,
+          "den": 1,
+          "o": [
+            0,
+            0,
+            0
+          ],
+          "packed": [
+            0,
+            0,
+            0
+          ],
+          "baseGauge": 0
+        },
+        "clamp": {
+          "y": [
+            0,
+            0,
+            0
+          ],
+          "g": 0,
+          "den": 1,
+          "o": [
+            0,
+            0,
+            0
+          ],
+          "packed": [
+            0,
+            0,
+            0
+          ],
+          "baseGauge": 0
+        },
+        "sym": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        },
+        "maxabs": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        },
+        "hyb16": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        },
+        "hyb32": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        },
+        "hyb64": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        },
+        "hyb256": {
+          "y": [
+            -0.39990234375,
+            -0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            -0.6663954257965088,
+            -0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            -0.66650390625,
+            -0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        }
+      }
+    },
+    {
+      "c": [
+        60000,
+        -30560,
+        0
+      ],
+      "luma": 1.279296875,
+      "out": {
+        "native": {
+          "y": [
+            21056,
+            -10728,
+            0
+          ],
+          "g": -1.59228515625,
+          "den": 2.59228515625,
+          "o": [
+            8122.56298828125,
+            -4138.43359375,
+            0
+          ],
+          "packed": [
+            8124,
+            -4140,
+            0
+          ],
+          "baseGauge": -1.59228515625
+        },
+        "drop": {
+          "y": [
+            21056,
+            -10728,
+            0
+          ],
+          "g": -1.59228515625,
+          "den": 2.59228515625,
+          "o": [
+            8122.56298828125,
+            -4138.43359375,
+            0
+          ],
+          "packed": [
+            8124,
+            -4140,
+            0
+          ],
+          "baseGauge": -1.59228515625
+        },
+        "clamp": {
+          "y": [
+            2.67578125,
+            0,
+            0
+          ],
+          "g": 0.8000586032867432,
+          "den": 0.19994139671325684,
+          "o": [
+            13.382827758789062,
+            0,
+            0
+          ],
+          "packed": [
+            13.3828125,
+            0,
+            0
+          ],
+          "baseGauge": 0.8000586032867432
+        },
+        "sym": {
+          "y": [
+            21056,
+            -10728,
+            0
+          ],
+          "g": 1.59228515625,
+          "den": -0.59228515625,
+          "o": [
+            -35550.4453125,
+            18112.896484375,
+            0
+          ],
+          "packed": [
+            -35552,
+            18112,
+            0
+          ],
+          "baseGauge": 1.59228515625
+        },
+        "maxabs": {
+          "y": [
+            0.7998046875,
+            -0.407470703125,
+            0
+          ],
+          "g": 0.7998046875,
+          "den": 0.2001953125,
+          "o": [
+            3.995121955871582,
+            -2.0353658199310303,
+            0
+          ],
+          "packed": [
+            3.99609375,
+            -2.03515625,
+            0
+          ],
+          "baseGauge": 0.7998046875
+        },
+        "hyb16": {
+          "y": [
+            12.796875,
+            -6.51953125,
+            0
+          ],
+          "g": 0.7998046875,
+          "den": 0.2001953125,
+          "o": [
+            63.92195129394531,
+            -32.565853118896484,
+            0
+          ],
+          "packed": [
+            63.9375,
+            -32.5625,
+            0
+          ],
+          "baseGauge": 0.7998046875
+        },
+        "hyb32": {
+          "y": [
+            25.59375,
+            -13.03125,
+            0
+          ],
+          "g": 0.7998046875,
+          "den": 0.2001953125,
+          "o": [
+            127.84390258789062,
+            -65.09268188476562,
+            0
+          ],
+          "packed": [
+            127.875,
+            -65.0625,
+            0
+          ],
+          "baseGauge": 0.7998046875
+        },
+        "hyb64": {
+          "y": [
+            51.15625,
+            -26.046875,
+            0
+          ],
+          "g": 0.79931640625,
+          "den": 0.20068359375,
+          "o": [
+            254.90997314453125,
+            -129.79075622558594,
+            0
+          ],
+          "packed": [
+            254.875,
+            -129.75,
+            0
+          ],
+          "baseGauge": 0.79931640625
+        },
+        "hyb256": {
+          "y": [
+            203.875,
+            -103.87500762939453,
+            0
+          ],
+          "g": 0.79638671875,
+          "den": 0.20361328125,
+          "o": [
+            1001.285400390625,
+            -510.1583251953125,
+            0
+          ],
+          "packed": [
+            1001.5,
+            -510.25,
+            0
+          ],
+          "baseGauge": 0.79638671875
+        }
+      }
+    },
+    {
+      "c": [
+        1,
+        1,
+        -1
+      ],
+      "luma": 0.7720000147819519,
+      "out": {
+        "native": {
+          "y": [
+            0.4514159858226776,
+            0.4514159858226776,
+            -0.4514159858226776
+          ],
+          "g": 0.34849312901496887,
+          "den": 0.6515069007873535,
+          "o": [
+            0.6928797960281372,
+            0.6928797960281372,
+            -0.6928797960281372
+          ],
+          "packed": [
+            0.69287109375,
+            0.69287109375,
+            -0.69287109375
+          ],
+          "baseGauge": 0.34849318861961365
+        },
+        "drop": {
+          "y": [
+            0.4514159858226776,
+            0.4514159858226776,
+            -0.4514159858226776
+          ],
+          "g": 0.34849312901496887,
+          "den": 0.6515069007873535,
+          "o": [
+            0.6928797960281372,
+            0.6928797960281372,
+            -0.6928797960281372
+          ],
+          "packed": [
+            0.69287109375,
+            0.69287109375,
+            -0.69287109375
+          ],
+          "baseGauge": 0.34849318861961365
+        },
+        "clamp": {
+          "y": [
+            0.4240722954273224,
+            0.4240722954273224,
+            0
+          ],
+          "g": 0.3757280707359314,
+          "den": 0.6242719292640686,
+          "o": [
+            0.6793069839477539,
+            0.6793069839477539,
+            0
+          ],
+          "packed": [
+            0.67919921875,
+            0.67919921875,
+            0
+          ],
+          "baseGauge": 0.3757280111312866
+        },
+        "sym": {
+          "y": [
+            0.4514159858226776,
+            0.4514159858226776,
+            -0.4514159858226776
+          ],
+          "g": 0.34849312901496887,
+          "den": 0.6515069007873535,
+          "o": [
+            0.6928797960281372,
+            0.6928797960281372,
+            -0.6928797960281372
+          ],
+          "packed": [
+            0.69287109375,
+            0.69287109375,
+            -0.69287109375
+          ],
+          "baseGauge": 0.34849318861961365
+        },
+        "maxabs": {
+          "y": [
+            0.39990234375,
+            0.39990234375,
+            -0.39990234375
+          ],
+          "g": 0.39990234375,
+          "den": 0.60009765625,
+          "o": [
+            0.6663954257965088,
+            0.6663954257965088,
+            -0.6663954257965088
+          ],
+          "packed": [
+            0.66650390625,
+            0.66650390625,
+            -0.66650390625
+          ],
+          "baseGauge": 0.39990234375
+        },
+        "hyb16": {
+          "y": [
+            0.4514159858226776,
+            0.4514159858226776,
+            -0.4514159858226776
+          ],
+          "g": 0.34849312901496887,
+          "den": 0.6515069007873535,
+          "o": [
+            0.6928797960281372,
+            0.6928797960281372,
+            -0.6928797960281372
+          ],
+          "packed": [
+            0.69287109375,
+            0.69287109375,
+            -0.69287109375
+          ],
+          "baseGauge": 0.34849318861961365
+        },
+        "hyb32": {
+          "y": [
+            0.4514159858226776,
+            0.4514159858226776,
+            -0.4514159858226776
+          ],
+          "g": 0.34849312901496887,
+          "den": 0.6515069007873535,
+          "o": [
+            0.6928797960281372,
+            0.6928797960281372,
+            -0.6928797960281372
+          ],
+          "packed": [
+            0.69287109375,
+            0.69287109375,
+            -0.69287109375
+          ],
+          "baseGauge": 0.34849318861961365
+        },
+        "hyb64": {
+          "y": [
+            0.4514159858226776,
+            0.4514159858226776,
+            -0.4514159858226776
+          ],
+          "g": 0.34849312901496887,
+          "den": 0.6515069007873535,
+          "o": [
+            0.6928797960281372,
+            0.6928797960281372,
+            -0.6928797960281372
+          ],
+          "packed": [
+            0.69287109375,
+            0.69287109375,
+            -0.69287109375
+          ],
+          "baseGauge": 0.34849318861961365
+        },
+        "hyb256": {
+          "y": [
+            0.4514159858226776,
+            0.4514159858226776,
+            -0.4514159858226776
+          ],
+          "g": 0.34849312901496887,
+          "den": 0.6515069007873535,
+          "o": [
+            0.6928797960281372,
+            0.6928797960281372,
+            -0.6928797960281372
+          ],
+          "packed": [
+            0.69287109375,
+            0.69287109375,
+            -0.69287109375
+          ],
+          "baseGauge": 0.34849318861961365
+        }
+      }
+    }
+  ],
+  "W": 64,
+  "H": 40,
+  "drawModes": [
+    "native",
+    "drop",
+    "clamp",
+    "sym",
+    "hyb16",
+    "hyb32",
+    "hyb64",
+    "maxabs"
+  ],
+  "pixelNaN": {
+    "native": 77
+  },
+  "stress": {
+    "hyb16": {
+      "n": 60000,
+      "maxG": 0.953374981880188,
+      "bad": 0,
+      "witness": {
+        "c": [
+          53344,
+          -28752,
+          37632
+        ],
+        "l": 3362.4794921875,
+        "unpacked": [
+          15.066778182983398,
+          -8.120875358581543,
+          10.628993034362793
+        ],
+        "packed": [
+          15.0703125,
+          -8.1171875,
+          10.6328125
+        ],
+        "g": 0.953374981880188
+      },
+      "theoreticalUpper": 0.957421875
+    },
+    "hyb32": {
+      "n": 60000,
+      "maxG": 0.9571869373321533,
+      "bad": 0,
+      "witness": {
+        "c": [
+          63872,
+          -40448,
+          58560
+        ],
+        "l": 2030.591796875,
+        "unpacked": [
+          29.867416381835938,
+          -18.91403579711914,
+          27.383453369140625
+        ],
+        "packed": [
+          29.875,
+          -18.90625,
+          27.390625
+        ],
+        "g": 0.9571869373321533
+      },
+      "theoreticalUpper": 0.96484375
+    },
+    "hyb64": {
+      "n": 60000,
+      "maxG": 0.9638442993164062,
+      "bad": 0,
+      "witness": {
+        "c": [
+          45120,
+          -29456,
+          39520
+        ],
+        "l": 705.48779296875,
+        "unpacked": [
+          60.67196273803711,
+          -39.60889434814453,
+          53.14175033569336
+        ],
+        "packed": [
+          60.6875,
+          -39.59375,
+          53.15625
+        ],
+        "g": 0.9638442993164062
+      },
+      "theoreticalUpper": 0.9796874999999999
+    },
+    "hyb256": {
+      "n": 60000,
+      "maxG": 1.0044898986816406,
+      "bad": 43,
+      "witness": {
+        "c": [
+          61440,
+          -38752,
+          40512
+        ],
+        "l": 241.5048828125,
+        "unpacked": [
+          240.6879425048828,
+          -151.80889892578125,
+          158.70359802246094
+        ],
+        "packed": [
+          240.75,
+          -151.75,
+          158.75
+        ],
+        "g": 1.0044898986816406
+      },
+      "theoreticalUpper": 1.0687499999999999
+    }
+  }
+}
