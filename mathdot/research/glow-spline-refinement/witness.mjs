@@ -1,0 +1,27 @@
+// Exact cardinal cubic spline refinement on a common half-texel lattice.
+const clamp=(i,n)=>Math.min(n-1,Math.max(0,i)), f=Math.fround;
+const B=x=>{x=Math.abs(x);return x<1?(4-6*x*x+3*x*x*x)/6:x<2?(2-x)**3/6:0};
+function make(w,h,fun){return {w,h,a:Array.from({length:w*h},(_,i)=>fun(i%w,Math.floor(i/w)))}}
+function sample(t,x,y){return t.a[clamp(x,t.w)+t.w*clamp(y,t.h)]}
+function cubic(get,x,y){let s=0;for(let j=Math.floor(y)-1;j<=Math.floor(y)+2;j++)for(let i=Math.floor(x)-1;i<=Math.floor(x)+2;i++)s+=get(i,j)*B(x-i)*B(y-j);return s}
+const mask=[1/8,4/8,6/8,4/8,1/8];
+function refine(get,x,y,phase){let s=0;for(let dy=-2;dy<=2;dy++){if((y-phase-dy)%2)continue;for(let dx=-2;dx<=2;dx++){if((x-phase-dx)%2)continue;s+=mask[dx+2]*mask[dy+2]*get((x-phase-dx)/2,(y-phase-dy)/2)}}return s}
+function precompose(layers,weights,round=x=>x,wrongClamp=false){let prior=null;for(let l=layers.length-1;l>=0;l--){let t=layers[l],w=t.w*2,h=t.h*2;let map=make(w+5,h+5,(x,y)=>round(weights[l]*refine((i,j)=>sample(t,i,j),x-2,y-2,1)+(prior?refine(prior.get,x-2,y-2,0):0)));prior={w,h,get:(x,y)=>sample(map,wrongClamp?clamp(x,w+1)+2:x+2,wrongClamp?clamp(y,h+1)+2:y+2)};}return prior}
+function native(layers,weights,u,v){return layers.reduce((s,t,i)=>s+weights[i]*cubic((x,y)=>sample(t,x,y),u*t.w-.5,v*t.h-.5),0)}
+function combined(prior,u,v){return cubic(prior.get,u*prior.w,v*prior.h)}
+let seed=3739341;const r=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/2**32;
+function half(x){if(!x)return x;let k=Math.floor(Math.log2(Math.abs(x))), step=2**Math.max(-24,k-10);return Math.round(x/step)*step}
+const stats={};function add(key,e){let s=stats[key]??={n:0,max:0,sq:0};s.n++;s.max=Math.max(s.max,Math.abs(e));s.sq+=e*e}
+for(let trial=0;trial<72;trial++){let n=2+trial%3, w=8*2**(n-1),h=6*2**(n-1),kind=Math.floor(trial/12)%6;
+let layers=Array.from({length:n},(_,l)=>make(w/2**l,h/2**l,(x,y)=>{let u=(x+.5)/(w/2**l),v=(y+.5)/(h/2**l);return kind===0?1:kind===1?32*Math.exp(-((u-.63)**2+(v-.23)**2)*30/(l+1)):kind===2?(x===0||y===0?16:0):kind===3?((x+y)%2?16:0):kind===4?32*(2*r()-1):32*r()}));
+let wt=Array.from({length:n},(_,i)=>.1+.8*r()),a=precompose(layers,wt),b=precompose(layers,wt,f),c=precompose(layers,wt,half),d=precompose(layers,wt,x=>x,true);for(let q=0;q<1000;q++){let u=q%4===0?(q%8===0?0:1):r(),v=q%5===0?(q%10===0?0:1):r(),z=native(layers,wt,u,v);add("exact",combined(a,u,v)-z);add("f32",combined(b,u,v)-z);add("half",combined(c,u,v)-z);add("missingGhost",combined(d,u,v)-z)}}
+for(let s of Object.values(stats)){s.rms=Math.sqrt(s.sq/s.n);delete s.sq} console.log(JSON.stringify(stats,null,2));
+// Bilinear paired cubic model with rounded interpolation phases (not a device guarantee).
+function pairCubic(get,x,y,phases){let ix=Math.floor(x),iy=Math.floor(y),a=x-ix,b=y-iy;
+function pairs(t){let w=[B(t+1),B(t),B(t-1),B(t-2)];return [[-1,w[0]+w[1],w[1]/(w[0]+w[1])],[1,w[2]+w[3],w[3]/(w[2]+w[3])]]}
+let s=0;for(let [dx,wx,tx] of pairs(a))for(let [dy,wy,ty] of pairs(b)){tx=Math.round(tx*phases)/phases;ty=Math.round(ty*phases)/phases;let p=(1-tx)*get(ix+dx,iy+dy)+tx*get(ix+dx+1,iy+dy),q=(1-tx)*get(ix+dx,iy+dy+1)+tx*get(ix+dx+1,iy+dy+1);s+=wx*wy*((1-ty)*p+ty*q)}return s}
+function linear(get,x,y){let i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j;return (1-b)*((1-a)*get(i,j)+a*get(i+1,j))+b*((1-a)*get(i,j+1)+a*get(i+1,j+1))}
+let phaseStats={};function pAdd(k,e){let s=phaseStats[k]??={n:0,max:0,sq:0};s.n++;s.max=Math.max(s.max,Math.abs(e));s.sq+=e*e}
+for(let trial=0;trial<36;trial++){let n=2+trial%3,w=8*2**(n-1),h=6*2**(n-1),kind=Math.floor(trial/6)%6;let layers=Array.from({length:n},(_,l)=>make(w/2**l,h/2**l,(x,y)=>{let u=(x+.5)/(w/2**l),v=(y+.5)/(h/2**l);return kind===0?1:kind===1?32*Math.exp(-((u-.63)**2+(v-.23)**2)*30/(l+1)):kind===2?(x===0||y===0?16:0):kind===3?((x+y)%2?16:0):kind===4?32*(2*r()-1):32*r()}));let wt=layers.map(()=>.1+.8*r()),a=precompose(layers,wt,f);for(let q=0;q<500;q++){let u=r(),v=r(),z=native(layers,wt,u,v),np=layers.reduce((s,t,i)=>s+wt[i]*pairCubic((x,y)=>sample(t,x,y),u*t.w-.5,v*t.h-.5,256),0),cp=pairCubic(a.get,u*a.w,v*a.h,256),lin=layers.reduce((s,t,i)=>s+wt[i]*linear((x,y)=>sample(t,x,y),u*t.w-.5,v*t.h-.5),0);pAdd("nativePhase",np-z);pAdd("combinedPhase",cp-z);pAdd("phaseDifference",cp-np);pAdd("ordinaryLinear",lin-z)}}for(let s of Object.values(phaseStats)){s.rms=Math.sqrt(s.sq/s.n);delete s.sq}console.log(JSON.stringify(phaseStats,null,2));
+function costs(w,h,levels){let a=levels.map(l=>({l,w:Math.floor(w/2**(l+1)),h:Math.floor(h/2**(l+1))}));let groups=[];for(let x of a){let g=groups.at(-1);if(g&&g.at(-1).w===x.w*2**(x.l-g.at(-1).l)&&g.at(-1).h===x.h*2**(x.l-g.at(-1).l))g.push(x);else groups.push([x])}let p=0,b=0,peak=0;for(let g of groups){if(g.length<2)continue;for(let l=g.at(-1).l;l>=g[0].l;l--){let X=2*Math.floor(w/2**(l+1))+5,Y=2*Math.floor(h/2**(l+1))+5,reads=l===g.at(-1).l?2.25:g.some(x=>x.l===l)?4.5:2.25;p+=X*Y*reads;b+=X*Y*16;peak=Math.max(peak,X*Y*16*1.25)}}return {w,h,levels,groups:groups.map(g=>g.map(x=>x.l)),native:4*levels.length,proposed:4*groups.length+p/(w*h),writesMiB:b/2**20,peakMiB:peak/2**20}}
+let cost=[];for(let [w,h] of [[1920,1080],[2560,1440],[3840,2160],[1280,720],[1920,1200],[1366,768]])for(let lv of [[1,2,3],[0,1,2,3,4,5,6],[2,4,5],[0,1]])cost.push(costs(w,h,lv));console.log(JSON.stringify(cost,null,2));
