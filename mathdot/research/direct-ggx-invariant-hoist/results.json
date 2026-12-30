@@ -1,0 +1,54 @@
+[
+  {
+    "half": false,
+    "burley": false,
+    "pixels": 2000,
+    "lights": 64000,
+    "components": 384000,
+    "mismatch": 0,
+    "nonfiniteRefused": 0,
+    "directionalSharedNVInputDiff": 234,
+    "directionalSharedOutputDiff": 1805,
+    "maxWrongReuse": 0.171875,
+    "maxWrongRelative": 0.0000010689614143576483
+  },
+  {
+    "half": false,
+    "burley": true,
+    "pixels": 2000,
+    "lights": 64000,
+    "components": 384000,
+    "mismatch": 0,
+    "nonfiniteRefused": 0,
+    "directionalSharedNVInputDiff": 260,
+    "directionalSharedOutputDiff": 2101,
+    "maxWrongReuse": 0.000244140625,
+    "maxWrongRelative": 7.331895094826018e-7
+  },
+  {
+    "half": true,
+    "burley": false,
+    "pixels": 2000,
+    "lights": 64000,
+    "components": 384000,
+    "mismatch": 0,
+    "nonfiniteRefused": 0,
+    "directionalSharedNVInputDiff": 0,
+    "directionalSharedOutputDiff": 0,
+    "maxWrongReuse": 0,
+    "maxWrongRelative": 0
+  },
+  {
+    "half": true,
+    "burley": true,
+    "pixels": 2000,
+    "lights": 64000,
+    "components": 384000,
+    "mismatch": 0,
+    "nonfiniteRefused": 0,
+    "directionalSharedNVInputDiff": 0,
+    "directionalSharedOutputDiff": 0,
+    "maxWrongReuse": 0,
+    "maxWrongRelative": 0
+  }
+]
