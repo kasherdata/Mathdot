@@ -1,0 +1,2504 @@
+[
+  {
+    "name": "axis-box",
+    "o": [
+      4,
+      4,
+      4
+    ],
+    "S": 8,
+    "faces": 12,
+    "edges": 18,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 6,
+        "edgeMin": 4,
+        "queryRefused": 80,
+        "edgeHits": 160,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1251
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.40824829046386296,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 267,
+        "edgeHits": 640,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1064
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          0,
+          1,
+          2
+        ],
+        "faceMin": 0,
+        "unresolved": 2,
+        "edgeMin": 1.3333333333333333,
+        "queryRefused": 28,
+        "edgeHits": 56,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1303
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          12,
+          18,
+          11
+        ],
+        "faceMin": 0.3204941007114357,
+        "unresolved": 2,
+        "edgeMin": 0.1165928074658178,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          2,
+          -11,
+          -4
+        ],
+        "faceMin": 0.11909826683508273,
+        "unresolved": 2,
+        "edgeMin": 0.26204871283216735,
+        "queryRefused": 8,
+        "edgeHits": 16,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1323
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          4,
+          -1,
+          2
+        ],
+        "faceMin": 0.1543033499620919,
+        "unresolved": 2,
+        "edgeMin": 0.6246950475544243,
+        "queryRefused": 18,
+        "edgeHits": 36,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1313
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          2,
+          4
+        ],
+        "faceMin": 0.1543033499620919,
+        "unresolved": 2,
+        "edgeMin": 0.6963106238227913,
+        "queryRefused": 17,
+        "edgeHits": 34,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1314
+      }
+    ],
+    "bounds": 21296,
+    "viol": 0,
+    "bigChecks": 3056,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "axis-box",
+    "o": [
+      3,
+      5,
+      1
+    ],
+    "S": 8,
+    "faces": 12,
+    "edges": 18,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 4,
+        "edgeMin": 1,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.40824829046386296,
+        "unresolved": 1,
+        "edgeMin": 0.8164965809277261,
+        "queryRefused": 8,
+        "edgeHits": 16,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1323
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          1,
+          1,
+          2
+        ],
+        "faceMin": 0.2886751345948129,
+        "unresolved": 0,
+        "edgeMin": 0.4472135954999579,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          12,
+          18,
+          11
+        ],
+        "faceMin": 0.3204941007114357,
+        "unresolved": 2,
+        "edgeMin": 0.02976137753128688,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          3,
+          3,
+          -2
+        ],
+        "faceMin": 0.3015113445777636,
+        "unresolved": 0,
+        "edgeMin": 0.2294157338705618,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          3,
+          2,
+          -3
+        ],
+        "faceMin": 0.3015113445777636,
+        "unresolved": 0,
+        "edgeMin": 0.2773500981126145,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          2,
+          4
+        ],
+        "faceMin": 0.1543033499620919,
+        "unresolved": 0,
+        "edgeMin": 0.17407765595569782,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      }
+    ],
+    "bounds": 23958,
+    "viol": 0,
+    "bigChecks": 3438,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "axis-box",
+    "o": [
+      0,
+      0,
+      0
+    ],
+    "S": 8,
+    "faces": 12,
+    "edges": 18,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 600,
+        "edgeHits": 480,
+        "on": 180,
+        "coplanar": 968,
+        "mismatch": 0,
+        "accepted": 731
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.40824829046386296,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 610,
+        "edgeHits": 640,
+        "on": 540,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 721
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 594,
+        "edgeHits": 480,
+        "on": 180,
+        "coplanar": 968,
+        "mismatch": 0,
+        "accepted": 737
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          12,
+          18,
+          11
+        ],
+        "faceMin": 0.3204941007114357,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 402,
+        "edgeHits": 36,
+        "on": 540,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 929
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 600,
+        "edgeHits": 480,
+        "on": 180,
+        "coplanar": 968,
+        "mismatch": 0,
+        "accepted": 731
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          6,
+          -23,
+          -22
+        ],
+        "faceMin": 0.1309931266798717,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 386,
+        "edgeHits": 0,
+        "on": 540,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 945
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.40824829046386296,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 610,
+        "edgeHits": 640,
+        "on": 540,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 721
+      }
+    ],
+    "bounds": 0,
+    "viol": 0,
+    "bigChecks": 0,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "sheared-box",
+    "o": [
+      4,
+      4,
+      4
+    ],
+    "S": 8,
+    "faces": 12,
+    "edges": 18,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 4,
+        "edgeMin": 0.3321819194149599,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          1,
+          -1,
+          -1
+        ],
+        "faceMin": 0.34989921347255637,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 122,
+        "edgeHits": 287,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1209
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          0,
+          2,
+          1
+        ],
+        "faceMin": 0.13328726668338928,
+        "unresolved": 0,
+        "edgeMin": 0.17071583991052797,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          18,
+          -10,
+          11
+        ],
+        "faceMin": 0.28556043024619293,
+        "unresolved": 0,
+        "edgeMin": 0.014137806583247682,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          3,
+          3,
+          -2
+        ],
+        "faceMin": 0.2584176952729967,
+        "unresolved": 0,
+        "edgeMin": 0.07673882976766815,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          1,
+          3,
+          4
+        ],
+        "faceMin": 0.04676026644647248,
+        "unresolved": 0,
+        "edgeMin": 0.0735090461893295,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          2,
+          4
+        ],
+        "faceMin": 0.0867167021862868,
+        "unresolved": 0,
+        "edgeMin": 0.0852609112638975,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      }
+    ],
+    "bounds": 23958,
+    "viol": 0,
+    "bigChecks": 3438,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "sheared-box",
+    "o": [
+      3,
+      5,
+      1
+    ],
+    "S": 8,
+    "faces": 12,
+    "edges": 18,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 4,
+        "edgeMin": 0.08304547985373997,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          1,
+          -1,
+          -1
+        ],
+        "faceMin": 0.34989921347255637,
+        "unresolved": 0,
+        "edgeMin": 0.20359463942371506,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          1,
+          -1,
+          -1
+        ],
+        "faceMin": 0.34989921347255637,
+        "unresolved": 0,
+        "edgeMin": 0.20359463942371506,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          18,
+          -10,
+          11
+        ],
+        "faceMin": 0.28556043024619293,
+        "unresolved": 0,
+        "edgeMin": 0.0038939995113731842,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          1,
+          8,
+          -1
+        ],
+        "faceMin": 0.07459876296461367,
+        "unresolved": 0,
+        "edgeMin": 0.027022092836748206,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          3,
+          5,
+          5
+        ],
+        "faceMin": 0.15779245541362147,
+        "unresolved": 0,
+        "edgeMin": 0.04723896932779146,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.28678853562570744,
+        "unresolved": 0,
+        "edgeMin": 0.10179731971185753,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      }
+    ],
+    "bounds": 23958,
+    "viol": 0,
+    "bigChecks": 3438,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "sheared-box",
+    "o": [
+      0,
+      0,
+      0
+    ],
+    "S": 8,
+    "faces": 12,
+    "edges": 18,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 242,
+        "edgeHits": 252,
+        "on": 13,
+        "coplanar": 572,
+        "mismatch": 0,
+        "accepted": 1089
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          1,
+          -1,
+          -1
+        ],
+        "faceMin": 0.34989921347255637,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 237,
+        "edgeHits": 209,
+        "on": 202,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1094
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0.019869292589280094,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 338,
+        "edgeHits": 470,
+        "on": 202,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 993
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          18,
+          -10,
+          11
+        ],
+        "faceMin": 0.28556043024619293,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 149,
+        "edgeHits": 2,
+        "on": 202,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1182
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 242,
+        "edgeHits": 252,
+        "on": 13,
+        "coplanar": 572,
+        "mismatch": 0,
+        "accepted": 1089
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          6,
+          -23,
+          -22
+        ],
+        "faceMin": 0.21716904574490406,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 150,
+        "edgeHits": 4,
+        "on": 202,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1181
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.28678853562570744,
+        "unresolved": 18,
+        "edgeMin": 0,
+        "queryRefused": 280,
+        "edgeHits": 318,
+        "on": 202,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1051
+      }
+    ],
+    "bounds": 0,
+    "viol": 0,
+    "bigChecks": 0,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "tetra",
+    "o": [
+      4,
+      4,
+      4
+    ],
+    "S": 8,
+    "faces": 4,
+    "edges": 6,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 2,
+        "edgeMin": 4,
+        "queryRefused": 8,
+        "edgeHits": 16,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1323
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.5773502691896258,
+        "unresolved": 6,
+        "edgeMin": 0,
+        "queryRefused": 46,
+        "edgeHits": 96,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1285
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          1,
+          1,
+          2
+        ],
+        "faceMin": 0.4082482904638631,
+        "unresolved": 1,
+        "edgeMin": 1.2060453783110543,
+        "queryRefused": 8,
+        "edgeHits": 16,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1323
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          12,
+          18,
+          11
+        ],
+        "faceMin": 0.453247103886681,
+        "unresolved": 1,
+        "edgeMin": 0.1165928074658178,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          3,
+          3,
+          -2
+        ],
+        "faceMin": 0.4264014327112208,
+        "unresolved": 1,
+        "edgeMin": 0.9176629354822472,
+        "queryRefused": 8,
+        "edgeHits": 16,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1323
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          4,
+          -1,
+          2
+        ],
+        "faceMin": 0.2182178902359924,
+        "unresolved": 1,
+        "edgeMin": 0.6963106238227914,
+        "queryRefused": 8,
+        "edgeHits": 16,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1323
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          2,
+          4
+        ],
+        "faceMin": 0.2182178902359924,
+        "unresolved": 1,
+        "edgeMin": 0.6246950475544243,
+        "queryRefused": 7,
+        "edgeHits": 14,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1324
+      }
+    ],
+    "bounds": 6655,
+    "viol": 0,
+    "bigChecks": 955,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "tetra",
+    "o": [
+      3,
+      5,
+      1
+    ],
+    "S": 8,
+    "faces": 4,
+    "edges": 6,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 1,
+        "edgeMin": 1,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.5773502691896258,
+        "unresolved": 1,
+        "edgeMin": 0.8164965809277261,
+        "queryRefused": 8,
+        "edgeHits": 16,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1323
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          1,
+          1,
+          -1
+        ],
+        "faceMin": 0.2886751345948128,
+        "unresolved": 0,
+        "edgeMin": 0.8164965809277261,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          12,
+          18,
+          11
+        ],
+        "faceMin": 0.453247103886681,
+        "unresolved": 0,
+        "edgeMin": 0.02976137753128688,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          3,
+          3,
+          -2
+        ],
+        "faceMin": 0.4264014327112208,
+        "unresolved": 0,
+        "edgeMin": 0.2294157338705618,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          3,
+          2,
+          -3
+        ],
+        "faceMin": 0.2132007163556104,
+        "unresolved": 0,
+        "edgeMin": 0.2773500981126145,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          2,
+          4
+        ],
+        "faceMin": 0.2182178902359924,
+        "unresolved": 0,
+        "edgeMin": 0.17407765595569782,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      }
+    ],
+    "bounds": 7986,
+    "viol": 0,
+    "bigChecks": 1146,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "tetra",
+    "o": [
+      0,
+      0,
+      0
+    ],
+    "S": 8,
+    "faces": 4,
+    "edges": 6,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 6,
+        "edgeMin": 0,
+        "queryRefused": 287,
+        "edgeHits": 112,
+        "on": 90,
+        "coplanar": 242,
+        "mismatch": 0,
+        "accepted": 1044
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.5773502691896258,
+        "unresolved": 6,
+        "edgeMin": 0,
+        "queryRefused": 176,
+        "edgeHits": 96,
+        "on": 180,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1155
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0,
+        "unresolved": 6,
+        "edgeMin": 0,
+        "queryRefused": 287,
+        "edgeHits": 112,
+        "on": 90,
+        "coplanar": 242,
+        "mismatch": 0,
+        "accepted": 1044
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          12,
+          18,
+          11
+        ],
+        "faceMin": 0.453247103886681,
+        "unresolved": 6,
+        "edgeMin": 0,
+        "queryRefused": 130,
+        "edgeHits": 0,
+        "on": 180,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1201
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 6,
+        "edgeMin": 0,
+        "queryRefused": 287,
+        "edgeHits": 112,
+        "on": 90,
+        "coplanar": 242,
+        "mismatch": 0,
+        "accepted": 1044
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          6,
+          -23,
+          -22
+        ],
+        "faceMin": 0.1852522563283315,
+        "unresolved": 6,
+        "edgeMin": 0,
+        "queryRefused": 130,
+        "edgeHits": 0,
+        "on": 180,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1201
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.5773502691896258,
+        "unresolved": 6,
+        "edgeMin": 0,
+        "queryRefused": 176,
+        "edgeHits": 96,
+        "on": 180,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1155
+      }
+    ],
+    "bounds": 0,
+    "viol": 0,
+    "bigChecks": 0,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "octa",
+    "o": [
+      4,
+      4,
+      4
+    ],
+    "S": 8,
+    "faces": 8,
+    "edges": 12,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 4,
+        "edgeMin": 4,
+        "queryRefused": 60,
+        "edgeHits": 120,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1271
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 4,
+        "edgeMin": 4,
+        "queryRefused": 60,
+        "edgeHits": 120,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1271
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          0,
+          1,
+          3
+        ],
+        "faceMin": 0.31622776601683783,
+        "unresolved": 0,
+        "edgeMin": 0.9176629354822471,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 4,
+        "edgeMin": 4,
+        "queryRefused": 60,
+        "edgeHits": 120,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1271
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          11,
+          4,
+          1
+        ],
+        "faceMin": 0.25537695922762454,
+        "unresolved": 0,
+        "edgeMin": 0.2447960245448418,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          5,
+          4,
+          7
+        ],
+        "faceMin": 0.10540925533894595,
+        "unresolved": 0,
+        "edgeMin": 0.29897403710077436,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          2,
+          4
+        ],
+        "faceMin": 0.10910894511799617,
+        "unresolved": 4,
+        "edgeMin": 0.6246950475544243,
+        "queryRefused": 16,
+        "edgeHits": 32,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1315
+      }
+    ],
+    "bounds": 15972,
+    "viol": 0,
+    "bigChecks": 2292,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "octa",
+    "o": [
+      3,
+      5,
+      1
+    ],
+    "S": 8,
+    "faces": 8,
+    "edges": 12,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 0,
+        "edgeMin": 1,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 2,
+        "edgeMin": 1.414213562373095,
+        "queryRefused": 30,
+        "edgeHits": 60,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1301
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          0,
+          1,
+          0
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 0,
+        "edgeMin": 1,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 0,
+        "edgeMin": 1,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 0,
+        "edgeMin": 1,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          3,
+          2,
+          -3
+        ],
+        "faceMin": 0.2132007163556104,
+        "unresolved": 0,
+        "edgeMin": 0.457495710997814,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          2,
+          4
+        ],
+        "faceMin": 0.10910894511799617,
+        "unresolved": 0,
+        "edgeMin": 0.1740776559556978,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      }
+    ],
+    "bounds": 15972,
+    "viol": 0,
+    "bigChecks": 2292,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "octa",
+    "o": [
+      0,
+      0,
+      0
+    ],
+    "S": 8,
+    "faces": 8,
+    "edges": 12,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 12,
+        "edgeMin": 0,
+        "queryRefused": 149,
+        "edgeHits": 360,
+        "on": 80,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1182
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 12,
+        "edgeMin": 0,
+        "queryRefused": 149,
+        "edgeHits": 360,
+        "on": 80,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1182
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 12,
+        "edgeMin": 0,
+        "queryRefused": 149,
+        "edgeHits": 360,
+        "on": 80,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1182
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 12,
+        "edgeMin": 0,
+        "queryRefused": 149,
+        "edgeHits": 360,
+        "on": 80,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1182
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0.4999999999999999,
+        "unresolved": 12,
+        "edgeMin": 0,
+        "queryRefused": 149,
+        "edgeHits": 360,
+        "on": 80,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1182
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          6,
+          -23,
+          -22
+        ],
+        "faceMin": 0.07718844013680477,
+        "unresolved": 12,
+        "edgeMin": 0,
+        "queryRefused": 38,
+        "edgeHits": 0,
+        "on": 80,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1293
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.28867513459481287,
+        "unresolved": 12,
+        "edgeMin": 0,
+        "queryRefused": 125,
+        "edgeHits": 264,
+        "on": 80,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1206
+      }
+    ],
+    "bounds": 0,
+    "viol": 0,
+    "bigChecks": 0,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "torus-12x8-20-8",
+    "o": [
+      4,
+      4,
+      4
+    ],
+    "S": 8,
+    "faces": 192,
+    "edges": 288,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0.04225247341922307,
+        "unresolved": 56,
+        "edgeMin": 0.19611613513818402,
+        "queryRefused": 20,
+        "edgeHits": 40,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1311
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0.12313427636861232,
+        "unresolved": 76,
+        "edgeMin": 0.14704292441876154,
+        "queryRefused": 40,
+        "edgeHits": 80,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1291
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          1,
+          2,
+          0
+        ],
+        "faceMin": 0.024713969163151855,
+        "unresolved": 44,
+        "edgeMin": 0.0681598176590997,
+        "queryRefused": 20,
+        "edgeHits": 40,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1311
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          3,
+          -10,
+          -6
+        ],
+        "faceMin": 0.06613206017298051,
+        "unresolved": 62,
+        "edgeMin": 0.012772058732983555,
+        "queryRefused": 17,
+        "edgeHits": 50,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1314
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          1,
+          -24,
+          -4
+        ],
+        "faceMin": 0.021331824869027353,
+        "unresolved": 52,
+        "edgeMin": 0.007532382350585108,
+        "queryRefused": 2,
+        "edgeHits": 4,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1329
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          2,
+          5,
+          -16
+        ],
+        "faceMin": 0.005296434840202031,
+        "unresolved": 44,
+        "edgeMin": 0.00871304621603548,
+        "queryRefused": 3,
+        "edgeHits": 6,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1328
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.06631453805116937,
+        "unresolved": 52,
+        "edgeMin": 0.07820618870057751,
+        "queryRefused": 17,
+        "edgeHits": 34,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1314
+      }
+    ],
+    "bounds": 324764,
+    "viol": 0,
+    "bigChecks": 46604,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "torus-12x8-20-8",
+    "o": [
+      3,
+      5,
+      1
+    ],
+    "S": 8,
+    "faces": 192,
+    "edges": 288,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0.04225247341922307,
+        "unresolved": 19,
+        "edgeMin": 0.06984302957695783,
+        "queryRefused": 29,
+        "edgeHits": 62,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1302
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0.12313427636861232,
+        "unresolved": 9,
+        "edgeMin": 0.06984302957695783,
+        "queryRefused": 15,
+        "edgeHits": 30,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1316
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          0,
+          2,
+          -1
+        ],
+        "faceMin": 0.031656181605940976,
+        "unresolved": 4,
+        "edgeMin": 0.029247769028706173,
+        "queryRefused": 6,
+        "edgeHits": 12,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1325
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          3,
+          -10,
+          -6
+        ],
+        "faceMin": 0.06613206017298051,
+        "unresolved": 18,
+        "edgeMin": 0.005817789491226377,
+        "queryRefused": 3,
+        "edgeHits": 6,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1328
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          24,
+          4,
+          -1
+        ],
+        "faceMin": 0.0005306345169866981,
+        "unresolved": 3,
+        "edgeMin": 0.0027164587248054237,
+        "queryRefused": 1,
+        "edgeHits": 2,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1330
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          12,
+          -24,
+          1
+        ],
+        "faceMin": 0.008656236128952952,
+        "unresolved": 3,
+        "edgeMin": 0.0025284066166616718,
+        "queryRefused": 0,
+        "edgeHits": 0,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1331
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          2,
+          4
+        ],
+        "faceMin": 0.003861658742313727,
+        "unresolved": 11,
+        "edgeMin": 0.014078922384205958,
+        "queryRefused": 6,
+        "edgeHits": 12,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1325
+      }
+    ],
+    "bounds": 378004,
+    "viol": 0,
+    "bigChecks": 54244,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "torus-12x8-20-8",
+    "o": [
+      0,
+      0,
+      0
+    ],
+    "S": 8,
+    "faces": 192,
+    "edges": 288,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0.04225247341922307,
+        "unresolved": 96,
+        "edgeMin": 0.19611613513818402,
+        "queryRefused": 133,
+        "edgeHits": 700,
+        "on": 8,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1198
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0.12313427636861232,
+        "unresolved": 52,
+        "edgeMin": 0.14704292441876154,
+        "queryRefused": 72,
+        "edgeHits": 216,
+        "on": 8,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1259
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          1,
+          2,
+          1
+        ],
+        "faceMin": 0,
+        "unresolved": 42,
+        "edgeMin": 0.05629895298995755,
+        "queryRefused": 22,
+        "edgeHits": 20,
+        "on": 8,
+        "coplanar": 8,
+        "mismatch": 0,
+        "accepted": 1309
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          3,
+          -10,
+          -6
+        ],
+        "faceMin": 0.06613206017298051,
+        "unresolved": 120,
+        "edgeMin": 0.012772058732983555,
+        "queryRefused": 25,
+        "edgeHits": 82,
+        "on": 8,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1306
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          5,
+          22,
+          -9
+        ],
+        "faceMin": 0.016653821449601064,
+        "unresolved": 40,
+        "edgeMin": 0.006354459875973822,
+        "queryRefused": 8,
+        "edgeHits": 8,
+        "on": 8,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1323
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          18,
+          19,
+          9
+        ],
+        "faceMin": 0.0039900532252709914,
+        "unresolved": 40,
+        "edgeMin": 0.004861850315797672,
+        "queryRefused": 5,
+        "edgeHits": 2,
+        "on": 8,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1326
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          1,
+          1
+        ],
+        "faceMin": 0.06631453805116937,
+        "unresolved": 52,
+        "edgeMin": 0.07820618870057751,
+        "queryRefused": 21,
+        "edgeHits": 34,
+        "on": 8,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1310
+      }
+    ],
+    "bounds": 327426,
+    "viol": 0,
+    "bigChecks": 46986,
+    "bigMismatch": 0,
+    "referenceUnknown": 4,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "torus-24x12-20-8",
+    "o": [
+      4,
+      4,
+      4
+    ],
+    "S": 8,
+    "faces": 576,
+    "edges": 864,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 124,
+        "edgeMin": 0.13130643285972254,
+        "queryRefused": 92,
+        "edgeHits": 400,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1239
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0.10846522890932807,
+        "unresolved": 152,
+        "edgeMin": 0.137360563948689,
+        "queryRefused": 124,
+        "edgeHits": 360,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1207
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          0,
+          1,
+          2
+        ],
+        "faceMin": 0,
+        "unresolved": 74,
+        "edgeMin": 0.05725983343138682,
+        "queryRefused": 15,
+        "edgeHits": 30,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1316
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          1,
+          -12,
+          0
+        ],
+        "faceMin": 0.011470472266032082,
+        "unresolved": 144,
+        "edgeMin": 0.010720509244860595,
+        "queryRefused": 114,
+        "edgeHits": 500,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1217
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          1,
+          -24,
+          -4
+        ],
+        "faceMin": 0,
+        "unresolved": 66,
+        "edgeMin": 0.005351574042447001,
+        "queryRefused": 8,
+        "edgeHits": 26,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1323
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          24,
+          -19,
+          4
+        ],
+        "faceMin": 0.0020780233003450856,
+        "unresolved": 64,
+        "edgeMin": 0.004148806181643504,
+        "queryRefused": 4,
+        "edgeHits": 8,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1327
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          3,
+          9
+        ],
+        "faceMin": 0.0030607671935821254,
+        "unresolved": 84,
+        "edgeMin": 0.013332148306149432,
+        "queryRefused": 6,
+        "edgeHits": 28,
+        "on": 0,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1325
+      }
+    ],
+    "bounds": 1051490,
+    "viol": 0,
+    "bigChecks": 150890,
+    "bigMismatch": 0,
+    "referenceUnknown": 0,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "torus-24x12-20-8",
+    "o": [
+      3,
+      5,
+      1
+    ],
+    "S": 8,
+    "faces": 576,
+    "edges": 864,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 99,
+        "edgeMin": 0.12403473458920847,
+        "queryRefused": 90,
+        "edgeHits": 318,
+        "on": 6,
+        "coplanar": 33,
+        "mismatch": 0,
+        "accepted": 1241
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0.10846522890932807,
+        "unresolved": 170,
+        "edgeMin": 0.137360563948689,
+        "queryRefused": 97,
+        "edgeHits": 524,
+        "on": 6,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1234
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          1,
+          2,
+          -1
+        ],
+        "faceMin": 0,
+        "unresolved": 50,
+        "edgeMin": 0.047946330148538406,
+        "queryRefused": 11,
+        "edgeHits": 24,
+        "on": 6,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1320
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          1,
+          -12,
+          0
+        ],
+        "faceMin": 0.011470472266032082,
+        "unresolved": 96,
+        "edgeMin": 0.010720509244860595,
+        "queryRefused": 53,
+        "edgeHits": 262,
+        "on": 6,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1278
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          9,
+          -22,
+          -5
+        ],
+        "faceMin": 0.000859562157717817,
+        "unresolved": 53,
+        "edgeMin": 0.004801758149493976,
+        "queryRefused": 4,
+        "edgeHits": 6,
+        "on": 6,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1327
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          9,
+          10,
+          -21
+        ],
+        "faceMin": 0.00677147638685777,
+        "unresolved": 52,
+        "edgeMin": 0.004665212383788001,
+        "queryRefused": 3,
+        "edgeHits": 4,
+        "on": 6,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1328
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          26,
+          676
+        ],
+        "faceMin": 0.0913896967019374,
+        "unresolved": 55,
+        "edgeMin": 0.00019072478080765846,
+        "queryRefused": 1,
+        "edgeHits": 0,
+        "on": 6,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1330
+      }
+    ],
+    "bounds": 1083434,
+    "viol": 0,
+    "bigChecks": 155474,
+    "bigMismatch": 0,
+    "referenceUnknown": 1,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "torus-24x12-20-8",
+    "o": [
+      0,
+      0,
+      0
+    ],
+    "S": 8,
+    "faces": 576,
+    "edges": 864,
+    "stats": [
+      {
+        "name": "axis",
+        "d": [
+          1,
+          0,
+          0
+        ],
+        "faceMin": 0,
+        "unresolved": 280,
+        "edgeMin": 0.13130643285972254,
+        "queryRefused": 221,
+        "edgeHits": 780,
+        "on": 24,
+        "coplanar": 352,
+        "mismatch": 0,
+        "accepted": 1110
+      },
+      {
+        "name": "gridFace",
+        "d": [
+          0,
+          0,
+          1
+        ],
+        "faceMin": 0.10846522890932807,
+        "unresolved": 232,
+        "edgeMin": 0.15617376188860607,
+        "queryRefused": 96,
+        "edgeHits": 736,
+        "on": 24,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1235
+      },
+      {
+        "name": "gridJoint",
+        "d": [
+          0,
+          1,
+          1
+        ],
+        "faceMin": 0,
+        "unresolved": 108,
+        "edgeMin": 0.09016696346674323,
+        "queryRefused": 57,
+        "edgeHits": 208,
+        "on": 24,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1274
+      },
+      {
+        "name": "fibFace",
+        "d": [
+          1,
+          -12,
+          0
+        ],
+        "faceMin": 0.011470472266032082,
+        "unresolved": 256,
+        "edgeMin": 0.01151557238581858,
+        "queryRefused": 133,
+        "edgeHits": 444,
+        "on": 24,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1198
+      },
+      {
+        "name": "fibJoint",
+        "d": [
+          23,
+          -5,
+          3
+        ],
+        "faceMin": 0,
+        "unresolved": 87,
+        "edgeMin": 0.005265638142257301,
+        "queryRefused": 8,
+        "edgeHits": 8,
+        "on": 24,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1323
+      },
+      {
+        "name": "rndJoint",
+        "d": [
+          19,
+          -15,
+          13
+        ],
+        "faceMin": 0.008475698657294426,
+        "unresolved": 84,
+        "edgeMin": 0.004649101450390959,
+        "queryRefused": 8,
+        "edgeHits": 8,
+        "on": 24,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1323
+      },
+      {
+        "name": "momentJoint",
+        "d": [
+          1,
+          3,
+          9
+        ],
+        "faceMin": 0.0030607671935821254,
+        "unresolved": 84,
+        "edgeMin": 0.013332148306149432,
+        "queryRefused": 5,
+        "edgeHits": 2,
+        "on": 24,
+        "coplanar": 0,
+        "mismatch": 0,
+        "accepted": 1326
+      }
+    ],
+    "bounds": 1006236,
+    "viol": 0,
+    "bigChecks": 144396,
+    "bigMismatch": 0,
+    "referenceUnknown": 4,
+    "referenceDisagree": 0
+  },
+  {
+    "name": "torus-16x8-4-1",
+    "valid": false,
+    "duplicate": 24,
+    "deg": 48
+  },
+  {
+    "name": "torus-16x8-4-1",
+    "valid": false,
+    "duplicate": 24,
+    "deg": 48
+  },
+  {
+    "name": "torus-16x8-4-1",
+    "valid": false,
+    "duplicate": 24,
+    "deg": 48
+  }
+]
