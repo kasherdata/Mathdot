@@ -19,11 +19,25 @@ Part of what is left is the outline: the edge of the ground stays straight.
 - **A fault fixed:** dark specks along mipmap borders, seen with the software driver only.
 - **Which to choose:** `heightmap_relief` on `review/claude-cloud-relief` does triplanar walls and ordinary materials, but its shadows stay flat. This piece is for shaders of your own.
 
+## Time on a graphics card
+
+Radeon RX 9060 XT, Direct3D 12, quiet PC, whole frame in ms.
+
+| | relief as before | bent shadows | its own depth too |
+| --- | --- | --- | --- |
+| this test scene, 960 by 540 | 0.405 | 0.406 | 0.518 |
+| a quay in a real game, game camera, 1080p, FSR 4 | 3.86 | 4.11 | **11.65** |
+| the same quay at eye level | 3.37 | 3.72 | **7.79** |
+
+- **Bent shadows are cheap:** nothing here, 0.25 to 0.35 ms on the quay.
+- **Measure before you write `DEPTH`.** On the quay, one very large floor that also lies under other things, it doubled or tripled the frame. On a city's paving it added nothing. The likely reason is that a shader that writes depth turns off the early depth test, so hidden stones are worked out as well. That wasn't tested.
+- Use `DEPTH` for small pieces of floor that things really stand in, not for the ground of a whole place.
+
 `exact_deep_parallax.patch` is an idea that was built and dropped. That one, the glow of the sun and brushed metal are in [FAILED_RESULTS.md](../../research/FAILED_RESULTS.md).
 
 On a Radeon RX 9060 XT with Direct3D 12, the same table reads 2.71 and 4.16 %, 2.32 and 3.49 %, 1.45 and 2.12 %. No errors.
 
-Otherwise made on 2026-12-30 with the software driver llvmpipe (Vulkan). **Not known yet:** any time on a graphics card, lamps, and real textures.
+Otherwise made on 2026-12-30 with the software driver llvmpipe (Vulkan). **Not known yet:** lamps.
 
 ## Run it
 

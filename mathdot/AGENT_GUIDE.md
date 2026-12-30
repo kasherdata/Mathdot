@@ -46,7 +46,7 @@ These are merged, off by default and tested again on 2026-12-30 ([results](check
 | `rendering/global_illumination/sdfgi/mathdot_linear_bg_color` | SDFGI is on and the background is a plain color, not a sky. Bounced light is too bright without it |
 | `rendering/reflections/sky_reflections/mathdot_warped_dfg` | smooth surfaces reflect a sky or probe at a grazing angle, in Forward+ |
 | `rendering/mathdot/rd_affine_tangent_frame` | a skinned mesh with a normal map has a mirrored bone (negative scale) |
-| `Viewport.vrs_mode = VRS_ADAPTIVE` | materials are costly and much of the picture is plain, in Forward+. Making the rates costs about 0.13 ms at 1080p, so measure with it on and off. Works on Direct3D 12 since 2026-12-30 |
+| `Viewport.vrs_mode = VRS_ADAPTIVE` | materials are costly and much of the picture is plain, in Forward+. Making the rates costs about 0.13 ms at 1080p. In a real game it lost time at the default threshold and gained 5 to 8 % in a palace at 0.2, so measure, and look at the picture. Works on Direct3D 12 since 2026-12-30 |
 | `metallic_f82_enabled` on a material | you know the metal's color at the edge. It isn't better for every metal |
 | `GLTFDocument.mathdot_exact_skin_weight_packing` | you need exact skin weights. The difference was too small to see on game characters |
 
