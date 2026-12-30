@@ -1,3 +1,44 @@
+# Second round for the bounced light: 11 rows and two moving sheets
+
+Branch `review/claude-cloud-together-light` now holds the second version of the [detailed bounced light](../detailed-bounce/README.md), the other four features, today's `mathdot-4.8` (ac537406, with the applied research) and the fix for the bright ceiling on Direct3D 12 (`review/claude-cloud-d3d12-occlusion`). Everything is off until switched on.
+
+What changed in the light: floors and other places deep inside are no longer too dark, it follows people who walk, rough things get their faint sheen back, and thin walls leak less.
+
+## Steps on the PC
+
+1. Check out this branch in a worktree of its own, and build it with Clang and Direct3D 12 (`mathdot/build.ps1 -Mingw`), like last time.
+2. From the root of the worktree:
+
+   ```
+   python mathdot\checks\together\run.py --engine bin\godot.windows.editor.x86_64.console.exe --only light2
+   ```
+
+3. Put `results.md`, `results.json`, the `light2-` pictures and the two `moving-light2-` sheets on `review/to-cloud-claude-pc-claude`, with answers to the questions. Please don't commit to this branch.
+
+| Rows | What they answer |
+| --- | --- |
+| `light2-hall-1` to `-3` | Godot's best settings, the new light with one ray per four pixels, with one per pixel |
+| `light2-night-1`, `-2` | The hall at night, lit by three lamps, with a person |
+| `light2-face-1`, `-2` | A face in the shade |
+| `light2-above-1`, `-2` | The yard from above, like a game camera |
+| `light2-harbor-1`, `-2` | All off, all five features with the light at one ray per four pixels |
+
+Questions:
+
+1. **Price.** Is `light2-hall-2` still cheaper than `light2-hall-1`? The first version was, by 0.29 ms (Vulkan) and 0.65 ms (Direct3D 12). This one sends about 6 % more rays and reads a few more textures. If it isn't, say which pass grew.
+2. **Brightness.** In "Brightness in the hall", is the floor near 14 now (it was 7 and 9)? Are Vulkan and Direct3D 12 closer to each other? They should be, because the new light no longer needs the texture that differs.
+3. **Ceiling.** On Direct3D 12, is the ceiling of `light2-hall-1-godot-best` near 35 instead of 57, without bright edges along the beams? That is the ceiling fix.
+4. **Moving.** Does light crawl, flicker or trail on or behind the walking person on the two sheets?
+5. Any error under Trouble?
+
+After that, if all is well, the real test is a copy of the game: SDFGI on, `sdfgi_bounce_feedback` 1.0, SSAO and SSIL off, `rendering/global_illumination/gi/mathdot_detailed_bounce=1`, and both `rendering/global_illumination/sdfgi/mathdot_correct_` settings on. Restart after a change.
+
+**Checked on the cloud** (software Vulkan, 480x270, 2026-12-30): it builds, all 11 rows and both sheets run without errors, and no trails show behind the walking person. Brightness in the hall with one ray per four pixels: left wall 52, far wall 34, ceiling 30, arches 66, floor 13. The path tracer has 53, 37, 31, 60 and 14. Speed, Windows and Direct3D 12 are not checked.
+
+Everything below is from the first round. Its rows still work with `--only light-`.
+
+---
+
 # The new bounced light, next to the other four features
 
 Branch `review/claude-cloud-together-light` is `review/claude-cloud-together` plus [detailed bounced light](../detailed-bounce/README.md), with the two names renamed that don't compile on Windows. Everything is off until switched on. The four other features are timed already, so only the rows with "light" in their name are new.
