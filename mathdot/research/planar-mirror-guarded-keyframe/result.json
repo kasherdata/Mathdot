@@ -1,0 +1,474 @@
+{
+  "simple": {
+    "mirrorPixels": 70863,
+    "cropPixels": 88272,
+    "viewportPixels": 159744,
+    "tileChecks": 3523,
+    "tileGood": 2128,
+    "tileReads": 22711,
+    "pixReads": 147260,
+    "strongReads": 283452,
+    "proofN": 92090,
+    "proofViol": 0,
+    "maxBound": 0.007999355666757942,
+    "offMain": 70863,
+    "mainOccl": 0,
+    "strong": 67363,
+    "guard": 58042,
+    "tile": 58042,
+    "halfFallback": 0,
+    "tileProofViol": 0,
+    "pixelProofViol": 0,
+    "keyframePixels": 16348,
+    "keyframeCrop": 20304,
+    "nonKeyReuseStrong": 51781,
+    "nonKeyReuseGuard": 42460,
+    "nonKeyReuseTile": 42460,
+    "nonKeyPixels": 54515,
+    "halfShade": 22032,
+    "shadingProxy": {
+      "fullCrop": 88272,
+      "fullVisible": 70863,
+      "strong": 23038,
+      "guard": 32359,
+      "tile": 32359,
+      "half": 22032
+    },
+    "metrics": {
+      "half": {
+        "n": 70863,
+        "rmse": 0.006736213778910475,
+        "max": 0.11647325667246045
+      },
+      "stale": {
+        "n": 70863,
+        "rmse": 0.03690759050268345,
+        "max": 0.3674734860805927
+      },
+      "strong": {
+        "n": 70863,
+        "rmse": 0.0004895300039218793,
+        "max": 0.0036293471124898002
+      },
+      "guard": {
+        "n": 70863,
+        "rmse": 0.0002876996237432527,
+        "max": 0.0017299610706400514
+      },
+      "tile": {
+        "n": 70863,
+        "rmse": 0.0002876996237432527,
+        "max": 0.0017299610706400514
+      }
+    }
+  },
+  "clutter": {
+    "mirrorPixels": 58671,
+    "cropPixels": 88272,
+    "viewportPixels": 159744,
+    "tileChecks": 2303,
+    "tileGood": 1156,
+    "tileReads": 16263,
+    "pixReads": 152320,
+    "strongReads": 226304,
+    "proofN": 62230,
+    "proofViol": 0,
+    "maxBound": 0.007997742681336824,
+    "offMain": 57902,
+    "mainOccl": 755,
+    "strong": 51221,
+    "guard": 43734,
+    "tile": 43734,
+    "halfFallback": 213,
+    "tileProofViol": 0,
+    "pixelProofViol": 0,
+    "keyframePixels": 13748,
+    "keyframeCrop": 20304,
+    "nonKeyReuseStrong": 39233,
+    "nonKeyReuseGuard": 31746,
+    "nonKeyReuseTile": 31746,
+    "nonKeyPixels": 44923,
+    "halfShade": 22245,
+    "shadingProxy": {
+      "fullCrop": 88272,
+      "fullVisible": 58671,
+      "strong": 25994,
+      "guard": 33481,
+      "tile": 33481,
+      "half": 22245
+    },
+    "metrics": {
+      "half": {
+        "n": 58671,
+        "rmse": 0.007063034053978697,
+        "max": 0.11647325667246045
+      },
+      "stale": {
+        "n": 58671,
+        "rmse": 0.06685413406663186,
+        "max": 0.5788121656912015
+      },
+      "strong": {
+        "n": 58671,
+        "rmse": 0.0004476138044229788,
+        "max": 0.0035392221511414412
+      },
+      "guard": {
+        "n": 58671,
+        "rmse": 0.00025004970195348077,
+        "max": 0.0017299610706400514
+      },
+      "tile": {
+        "n": 58671,
+        "rmse": 0.00025004970195348077,
+        "max": 0.0017299610706400514
+      }
+    }
+  },
+  "detail": {
+    "mirrorPixels": 58671,
+    "cropPixels": 88272,
+    "viewportPixels": 159744,
+    "tileChecks": 1183,
+    "tileGood": 565,
+    "tileReads": 7812,
+    "pixReads": 71912,
+    "strongReads": 212916,
+    "proofN": 29635,
+    "proofViol": 0,
+    "maxBound": 0.00799613271884158,
+    "offMain": 57902,
+    "mainOccl": 755,
+    "strong": 48578,
+    "guard": 20595,
+    "tile": 20595,
+    "halfFallback": 213,
+    "tileProofViol": 0,
+    "pixelProofViol": 0,
+    "keyframePixels": 13748,
+    "keyframeCrop": 20304,
+    "nonKeyReuseStrong": 37087,
+    "nonKeyReuseGuard": 14601,
+    "nonKeyReuseTile": 14601,
+    "nonKeyPixels": 44923,
+    "halfShade": 22245,
+    "shadingProxy": {
+      "fullCrop": 88272,
+      "fullVisible": 58671,
+      "strong": 28140,
+      "guard": 50626,
+      "tile": 50626,
+      "half": 22245
+    },
+    "metrics": {
+      "half": {
+        "n": 58671,
+        "rmse": 0.173533567125285,
+        "max": 0.5490635257028578
+      },
+      "stale": {
+        "n": 58671,
+        "rmse": 0.2141582924993871,
+        "max": 0.7174885044138616
+      },
+      "strong": {
+        "n": 58671,
+        "rmse": 0.12872379099231382,
+        "max": 0.5490635257028578
+      },
+      "guard": {
+        "n": 58671,
+        "rmse": 0.00015930667941313188,
+        "max": 0.0017299610706400514
+      },
+      "tile": {
+        "n": 58671,
+        "rmse": 0.00015930667941313188,
+        "max": 0.0017299610706400514
+      }
+    }
+  },
+  "frequency": {
+    "mirrorPixels": 58671,
+    "cropPixels": 88272,
+    "viewportPixels": 159744,
+    "tileChecks": 2303,
+    "tileGood": 741,
+    "tileReads": 16263,
+    "pixReads": 178880,
+    "strongReads": 226304,
+    "proofN": 45865,
+    "proofViol": 0,
+    "maxBound": 0.007997742681336824,
+    "offMain": 57902,
+    "mainOccl": 755,
+    "strong": 51221,
+    "guard": 34009,
+    "tile": 34009,
+    "halfFallback": 213,
+    "tileProofViol": 0,
+    "pixelProofViol": 0,
+    "keyframePixels": 13748,
+    "keyframeCrop": 20304,
+    "nonKeyReuseStrong": 39233,
+    "nonKeyReuseGuard": 22021,
+    "nonKeyReuseTile": 22021,
+    "nonKeyPixels": 44923,
+    "halfShade": 22245,
+    "shadingProxy": {
+      "fullCrop": 88272,
+      "fullVisible": 58671,
+      "strong": 25994,
+      "guard": 43206,
+      "tile": 43206,
+      "half": 22245
+    },
+    "metrics": {
+      "half": {
+        "n": 58671,
+        "rmse": 0.02910021811108468,
+        "max": 0.23200597103737963
+      },
+      "stale": {
+        "n": 58671,
+        "rmse": 0.08778437285061456,
+        "max": 0.5865343437928972
+      },
+      "strong": {
+        "n": 58671,
+        "rmse": 0.006027449623944962,
+        "max": 0.039547728709226626
+      },
+      "guard": {
+        "n": 58671,
+        "rmse": 0.00019782900683507217,
+        "max": 0.0025285257172737996
+      },
+      "tile": {
+        "n": 58671,
+        "rmse": 0.00019782900683507217,
+        "max": 0.0025285257172737996
+      }
+    }
+  },
+  "oblique": {
+    "mirrorPixels": 41974,
+    "cropPixels": 72306,
+    "viewportPixels": 159744,
+    "tileChecks": 1739,
+    "tileGood": 1224,
+    "tileReads": 10210,
+    "pixReads": 78444,
+    "strongReads": 156780,
+    "proofN": 53904,
+    "proofViol": 0,
+    "maxBound": 0.007999524676446705,
+    "offMain": 40210,
+    "mainOccl": 1021,
+    "strong": 36234,
+    "guard": 34320,
+    "tile": 34320,
+    "halfFallback": 220,
+    "tileProofViol": 0,
+    "pixelProofViol": 0,
+    "keyframePixels": 9739,
+    "keyframeCrop": 16680,
+    "nonKeyReuseStrong": 27655,
+    "nonKeyReuseGuard": 25741,
+    "nonKeyReuseTile": 25741,
+    "nonKeyPixels": 32235,
+    "halfShade": 18262,
+    "shadingProxy": {
+      "fullCrop": 72306,
+      "fullVisible": 41974,
+      "strong": 21260,
+      "guard": 23174,
+      "tile": 23174,
+      "half": 18262
+    },
+    "metrics": {
+      "half": {
+        "n": 41974,
+        "rmse": 0.004331271442380082,
+        "max": 0.06515385109587707
+      },
+      "stale": {
+        "n": 41974,
+        "rmse": 0.05930086143240626,
+        "max": 0.5744294836302283
+      },
+      "strong": {
+        "n": 41974,
+        "rmse": 0.00030203083622411627,
+        "max": 0.003197608387395523
+      },
+      "guard": {
+        "n": 41974,
+        "rmse": 0.00021040124882934058,
+        "max": 0.0014727185304491686
+      },
+      "tile": {
+        "n": 41974,
+        "rmse": 0.00021040124882934058,
+        "max": 0.0014727185304491686
+      }
+    }
+  },
+  "motion": {
+    "simple": {
+      "half": {
+        "n": 64923,
+        "rmse": 0.006619080865384501,
+        "max": 0.12940467202563055
+      },
+      "stale": {
+        "n": 64923,
+        "rmse": 0.029584507457955645,
+        "max": 0.3674734860805927
+      },
+      "strong": {
+        "n": 64923,
+        "rmse": 0.00041096380410647507,
+        "max": 0.0035392221511415523
+      },
+      "guard": {
+        "n": 64923,
+        "rmse": 0.0002581569594143328,
+        "max": 0.0017299610706400514
+      },
+      "tile": {
+        "n": 64923,
+        "rmse": 0.0002581569594143328,
+        "max": 0.0017299610706400514
+      }
+    },
+    "clutter": {
+      "half": {
+        "n": 51078,
+        "rmse": 0.007313496759149562,
+        "max": 0.11924986472177707
+      },
+      "stale": {
+        "n": 51078,
+        "rmse": 0.0565175006387032,
+        "max": 0.5741666340630187
+      },
+      "strong": {
+        "n": 51078,
+        "rmse": 0.0004025101406133937,
+        "max": 0.0035392221511415523
+      },
+      "guard": {
+        "n": 51078,
+        "rmse": 0.00023531313352848448,
+        "max": 0.0017299610706400514
+      },
+      "tile": {
+        "n": 51078,
+        "rmse": 0.00023531313352848448,
+        "max": 0.0017299610706400514
+      }
+    },
+    "detail": {
+      "half": {
+        "n": 51078,
+        "rmse": 0.22327117817819803,
+        "max": 1.0981270514057153
+      },
+      "stale": {
+        "n": 51078,
+        "rmse": 0.22385446787930638,
+        "max": 0.7174885044138616
+      },
+      "strong": {
+        "n": 51078,
+        "rmse": 0.1794506958065139,
+        "max": 1.0177272506961943
+      },
+      "guard": {
+        "n": 51078,
+        "rmse": 0.00015702548506255686,
+        "max": 0.0017299610706400514
+      },
+      "tile": {
+        "n": 51078,
+        "rmse": 0.00015702548506255686,
+        "max": 0.0017299610706400514
+      }
+    },
+    "frequency": {
+      "half": {
+        "n": 51078,
+        "rmse": 0.028023238933185098,
+        "max": 0.2894619600034408
+      },
+      "stale": {
+        "n": 51078,
+        "rmse": 0.0713188542956259,
+        "max": 0.5845934286819832
+      },
+      "strong": {
+        "n": 51078,
+        "rmse": 0.00626642539833268,
+        "max": 0.039547728709226626
+      },
+      "guard": {
+        "n": 51078,
+        "rmse": 0.00020050352469112514,
+        "max": 0.0025285257172737996
+      },
+      "tile": {
+        "n": 51078,
+        "rmse": 0.00020050352469112514,
+        "max": 0.0025285257172737996
+      }
+    },
+    "oblique": {
+      "half": {
+        "n": 38039,
+        "rmse": 0.003517112390006884,
+        "max": 0.07831002808492576
+      },
+      "stale": {
+        "n": 38039,
+        "rmse": 0.04939347994240131,
+        "max": 0.5786786720553843
+      },
+      "strong": {
+        "n": 38039,
+        "rmse": 0.00018726122229284308,
+        "max": 0.0028944168313703167
+      },
+      "guard": {
+        "n": 38039,
+        "rmse": 0.0001548616304922778,
+        "max": 0.0014236093267551153
+      },
+      "tile": {
+        "n": 38039,
+        "rmse": 0.0001548616304922778,
+        "max": 0.0014236093267551153
+      }
+    }
+  },
+  "geometry": {
+    "mirrorErr": 0,
+    "cropErr": 0,
+    "frustumCases": 6000,
+    "obliqueCases": 16000,
+    "obliqueWrong": 0,
+    "farExpanded": 474,
+    "ratioMin": 1.2222123647886096,
+    "ratioMax": 109.78090322742503,
+    "obliqueF32Max": 0.000005869715738194006,
+    "baseF32Max": 5.72435288222235e-8
+  },
+  "controls": {
+    "tileVsPixelMismatches": 0,
+    "dynamicAccepted": 0,
+    "mirrorVisibleOutsideCrop": 0,
+    "cropTestPixels": 288850,
+    "behindMirrorWrongHits": 1116,
+    "behindMirrorClippedHits": 0
+  }
+}
