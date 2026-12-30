@@ -332,6 +332,8 @@ Baseline and acceptance: the same room with a shadow map for every lamp. With
 Known limitations: made without a graphics card, so no frame times.
 ```
 
+**Second version on `review/claude-cloud-lamp-shadows-2`** (29f3350e, on top of `review/claude-cloud-near-look`): small shadow maps, two drawn in a frame, for what the camera doesn't see and for volumetric fog. New setting `rendering/mathdot/lamp_shadows/small_maps_per_frame`, 2 by default; 0 is the first version. More hooks: `renderer_scene_cull.cpp`, `.h` (positional shadows, a few lines), `light_storage` (`light_wants_small_shadow`), `volumetric_fog_process.glsl` (which opacity counts), the last free number of `LightData`. With lamp shadows off, the room and a room with fog and shadow maps are the same as 880e4780. For `together-2`: merge it when it suits you, nothing depends on it.
+
 ### RELIEF-SURFACES
 
 ```text
