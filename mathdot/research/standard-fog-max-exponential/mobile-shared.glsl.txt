@@ -1,0 +1,27 @@
+	float fog_amount = 0.0;
+	float height_arg = 0.0;
+	bool height_enabled = sc_use_fog_height_density();
+	if (height_enabled) {
+		mat4 inv_view_matrix = transpose(mat4(scene_data_block.data.inv_view_matrix[0],
+				scene_data_block.data.inv_view_matrix[1],
+				scene_data_block.data.inv_view_matrix[2],
+				vec4(0.0, 0.0, 0.0, 1.0)));
+
+		float y = (inv_view_matrix * vec4(vertex, 1.0)).y;
+
+		float y_dist = y - scene_data_block.data.fog_height;
+
+		height_arg = min(0.0, y_dist * scene_data_block.data.fog_height_density);
+	}
+	if (sc_use_depth_fog()) {
+		float fog_z = smoothstep(scene_data_block.data.fog_depth_begin, scene_data_block.data.fog_depth_end, length(vertex));
+		float fog_quad_amount = pow(fog_z, scene_data_block.data.fog_depth_curve) * scene_data_block.data.fog_density;
+		fog_amount = fog_quad_amount;
+		if (height_enabled) {
+			float vfog_amount = 1.0 - exp(height_arg);
+			fog_amount = max(vfog_amount, fog_amount);
+		}
+	} else {
+		float fog_arg = min(0.0, -length(vertex) * scene_data_block.data.fog_density);
+		fog_amount = 1.0 - exp(min(fog_arg, height_arg));
+	}

@@ -1,0 +1,77 @@
+{
+  "results": {
+    "ordinary": {
+      "cases": 200000,
+      "active": 114322,
+      "depth": 40000,
+      "highMismatch": 0,
+      "halfMismatch": 0,
+      "colorMismatch": 0,
+      "nearTie": 0,
+      "max": 0
+    },
+    "edge": {
+      "cases": 256,
+      "highMismatch": 0,
+      "halfMismatch": 0
+    },
+    "adjacent": {
+      "cases": 100000,
+      "mismatch": 0,
+      "halfMismatch": 0
+    },
+    "adverse": {
+      "cases": 100000,
+      "nonmonotone": 12918,
+      "mismatch": 9606,
+      "max": 1.1920928955078125e-7
+    }
+  },
+  "strata": [
+    {
+      "regime": "open_sea",
+      "pixels": 16384,
+      "heightWins": 2432,
+      "distanceWins": 13952,
+      "tie": 0,
+      "nearTie": 0,
+      "guardSafe": 16384
+    },
+    {
+      "regime": "valley",
+      "pixels": 16384,
+      "heightWins": 3441,
+      "distanceWins": 12943,
+      "tie": 0,
+      "nearTie": 0,
+      "guardSafe": 16384
+    },
+    {
+      "regime": "hill",
+      "pixels": 16384,
+      "heightWins": 0,
+      "distanceWins": 16384,
+      "tie": 0,
+      "nearTie": 0,
+      "guardSafe": 16384
+    },
+    {
+      "regime": "indoor",
+      "pixels": 16384,
+      "heightWins": 16384,
+      "distanceWins": 0,
+      "tie": 0,
+      "nearTie": 0,
+      "guardSafe": 16384
+    },
+    {
+      "regime": "mixed",
+      "pixels": 16384,
+      "heightWins": 6016,
+      "distanceWins": 10368,
+      "tie": 0,
+      "nearTie": 0,
+      "guardSafe": 16384
+    }
+  ]
+}
