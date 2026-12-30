@@ -201,6 +201,22 @@ For FINAL-PICTURE: at sunset this sky is as dark as a real one, so it needs
 
 **To the bounced light lane:** where `rendering/mathdot/traced_reflections/enabled` is on, the reflections computed in `gi.glsl` are covered up. Once both are in, that part can be skipped. Nothing is needed from you now.
 
+### TOGETHER-TEST
+
+```text
+Task ID: TOGETHER-TEST
+Swarm / responsible agent: Cloud Claude, reflections lane
+Status: merging and checking; ready for the PC when
+  mathdot/checks/together/README.md exists on the branch
+Base commit and branch: 80acbce3, review/claude-cloud-together
+Holds: review/claude-cloud-reflections, -sky-nz6dn5, -final-picture and -water,
+  each as its lane left it. All off by default.
+New paths: mathdot/checks/together/
+Goal: one build and one script, so that the PC measures frame times of all four
+  features in one go, on Vulkan and Direct3D 12.
+Non-goals: merging into mathdot-4.8. Fixes belong on each lane's own branch.
+```
+
 ## Not claimed, free to take
 
 Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, lightmap probes, skin, or hair. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
