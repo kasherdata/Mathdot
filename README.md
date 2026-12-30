@@ -72,6 +72,7 @@ Each fix is one commit, so it can be read, taken or dropped separately.
 | Even cones for VoxelGI (optional) | Light from one side is spread too evenly over a surface | [Worked out here](mathdot/SOURCES.md#31-even-cones-for-voxelgi) |
 | Reaching far targets (optional) | Arms and legs that are almost stretched out need dozens of `FABRIK3D` iterations | [Paper](mathdot/SOURCES.md#32-reaching-far-targets) |
 | Corrected SDFGI (optional) | Directional light probes have biased sampling and normalization | [Brief 138](mathdot/research/picture-quality/briefs-135-to-141.md#138-live-bounced-light-equal-areas-and-true-directions) |
+| Sky light in SDFGI (optional) | The sky energy counts twice, and changes to it are missed | [Check](mathdot/checks/sdfgi-sky-energy/README.md) |
 | Mipmaps (optional) | Detailed color textures darken with distance | [Standard](mathdot/SOURCES.md#10-mipmaps-that-average-light) |
 
 Some of them are also faster. Triangulating 8,000 points takes 4 ms instead of 370 ms, and enlarging a 1024 px image to 2048 px with cubic filtering takes 63 ms instead of 230 ms. Shrinking with cubic filtering is slightly slower, because it now does the work it skipped. In rough timings, turbulence takes a bit over a third of the graphics time, and finding what a line hits takes 12 to 35% less time. On a quiet computer, sorting 20,000 visible surfaces takes 0.14 ms instead of 0.96 ms, and 2,000 surfaces 0.013 ms instead of 0.081 ms, with identical pictures.
