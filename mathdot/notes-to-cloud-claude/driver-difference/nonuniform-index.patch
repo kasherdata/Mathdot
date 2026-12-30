@@ -1,0 +1,36 @@
+diff --git a/servers/rendering/renderer_rd/shaders/environment/detail_gi.glsl b/servers/rendering/renderer_rd/shaders/environment/detail_gi.glsl
+index 34f3d19424..14f0f072f4 100644
+--- a/servers/rendering/renderer_rd/shaders/environment/detail_gi.glsl
++++ b/servers/rendering/renderer_rd/shaders/environment/detail_gi.glsl
+@@ -2,6 +2,8 @@
+ 
+ #version 450
+ 
++#extension GL_EXT_nonuniform_qualifier : require
++
+ #VERSION_DEFINES
+ 
+ // Detailed bounced light.
+@@ -202,16 +204,16 @@ vec3 sky_light(vec3 world_dir) {
+ vec3 voxel_light(uint c, vec3 uvw, vec3 ray_dir) {
+ 	vec2 e = vec2(0.5 / sdfgi.grid_size.x, 0.0);
+ 	vec3 n = vec3(
+-			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.xyy, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.xyy, 0.0).r,
+-			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.yxy, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.yxy, 0.0).r,
+-			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.yyx, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.yyx, 0.0).r);
++			textureLod(sampler3D(sdf_cascades[nonuniformEXT(c)], linear_sampler), uvw + e.xyy, 0.0).r - textureLod(sampler3D(sdf_cascades[nonuniformEXT(c)], linear_sampler), uvw - e.xyy, 0.0).r,
++			textureLod(sampler3D(sdf_cascades[nonuniformEXT(c)], linear_sampler), uvw + e.yxy, 0.0).r - textureLod(sampler3D(sdf_cascades[nonuniformEXT(c)], linear_sampler), uvw - e.yxy, 0.0).r,
++			textureLod(sampler3D(sdf_cascades[nonuniformEXT(c)], linear_sampler), uvw + e.yyx, 0.0).r - textureLod(sampler3D(sdf_cascades[nonuniformEXT(c)], linear_sampler), uvw - e.yyx, 0.0).r);
+ 	float slope = dot(n, n);
+ 	n = slope > 1e-10 ? n * inversesqrt(slope) : -ray_dir;
+ 	n = dot(n, ray_dir) > 0.0 ? -n : n;
+ 
+-	vec3 light = textureLod(sampler3D(light_cascades[c], linear_sampler), uvw, 0.0).rgb;
+-	vec4 aniso0 = textureLod(sampler3D(aniso0_cascades[c], linear_sampler), uvw, 0.0);
+-	vec3 aniso1 = vec3(aniso0.a, textureLod(sampler3D(aniso1_cascades[c], linear_sampler), uvw, 0.0).rg);
++	vec3 light = textureLod(sampler3D(light_cascades[nonuniformEXT(c)], linear_sampler), uvw, 0.0).rgb;
++	vec4 aniso0 = textureLod(sampler3D(aniso0_cascades[nonuniformEXT(c)], linear_sampler), uvw, 0.0);
++	vec3 aniso1 = vec3(aniso0.a, textureLod(sampler3D(aniso1_cascades[nonuniformEXT(c)], linear_sampler), uvw, 0.0).rg);
+ 	float facing = dot(max(vec3(0.0), n * aniso0.rgb), vec3(1.0)) + dot(max(vec3(0.0), -n * aniso1), vec3(1.0));
+ 	return light * facing * sdfgi.cascades[c].exposure_normalization * sdfgi.energy;
+ }
