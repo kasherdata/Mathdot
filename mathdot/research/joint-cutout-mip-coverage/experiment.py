@@ -134,7 +134,7 @@ def render_case(base,cs,curves,kind,th,size,frames,aspect=1,mode_shift=None):
  # Explicit modeled anisotropically filtered taps: minor axis LOD, equally spaced major axis samples.
  # Not a hardware implementation; ordinary trilinear comparator still matches candidate taps.
  nt=int(aspect)
- modes=["plain","native","area","threshold","nearest_area","dither_fixed","dither_temporal","a2c_raw","a2c_coverage","coverage_float","hashed_coverage","oracle_binary","oracle_a2c"]
+ modes=["plain","native","area","threshold","nearest_area","dither_fixed","dither_temporal","a2c_raw","a2c_coverage","coverage_float","hashed_coverage","oracle_binary","oracle_a2c","a2c_dither4","a2c_dither8","a2c_dither8_temporal"]
  if "joint" in cs:modes.append("joint")
  per={m:[] for m in modes};refs=[]
  for fi in range(frames):
@@ -170,6 +170,10 @@ def render_case(base,cs,curves,kind,th,size,frames,aspect=1,mode_shift=None):
   per["a2c_raw"].append(np.round(raw*8)/8*inside)
   per["a2c_coverage"].append(np.round(cv*8)/8*inside)
   per["coverage_float"].append(cv*inside)
+  # Stochastic/ordered fractional sample-count rounding; no actual device sample mask claim.
+  for ns,name,noise in [(4,"a2c_dither4",d),(8,"a2c_dither8",d),(8,"a2c_dither8_temporal",d2)]:
+   scaled=cv*ns;lo=np.floor(scaled);cnt=lo+(noise<scaled-lo)
+   per[name].append(cnt/ns*inside)
   # Stable screen-space hash Bernoulli comparison, not the full Wyman object-space scheme.
   with np.errstate(over="ignore"):
    h=(X.astype(np.uint32)*np.uint32(0x9e3779b1))^(Y.astype(np.uint32)*np.uint32(0x85ebca77))
