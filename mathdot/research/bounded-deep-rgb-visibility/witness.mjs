@@ -1,0 +1,80 @@
+const W=12,H=8,S=4,NR=S*S,EPS=.005,DELTA=.0005,LOGCAP=24,RANKCAP=48,ONEM=[1,1,1],BASIS=[[.2,.8,1],[1,.7,.2],[.9,.2,.6],[1,1,1]];
+const names=['coherent-ruby-glass','mixed-glass','leaf-canopy','hair-like-strands','dense-mixed-extinction','opaque-and-glass','empty','opaque-only'];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const maxDiff=(a,b)=>Math.max(...a.map((v,i)=>Math.abs(v-b[i])));
+function hash(x,y,z,k){let n=Math.imul(x+123,73856093)^Math.imul(y+434,19349663)^Math.imul(z+1234,83492791)^Math.imul(k+99,1274126177);n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return ((n^(n>>>16))>>>0)/4294967296;}
+function panes(k,x,y,frame){let rays=Array.from({length:NR},()=>[]),layers=[3,5,16,48,64,3,0,1][k],shift=(frame-1)*.35;
+for(let i=0;i<NR;i++){let sx=i%S,sy=Math.floor(i/S),u=x+(sx+.5)/S,v=y+(sy+.5)/S;
+ for(let l=0;l<layers;l++){let b=BASIS[l%4],d=(l+1)/(layers+1),coverage=true,density=.3,opaque=false;
+ if(k===0){b=BASIS[0];density=.25+.45*hash(x,y,l,1);d=[.18,.43,.74][l]+.005*shift;}
+ if(k===1){coverage=(Math.sin((u+shift)*.8+l*1.2)+Math.cos(v*.75+l*.6))>.05;density=.35+1.1*hash(x,y,l,4);d=.1+.16*l+.014*Math.sin(u*.4+l);}
+ if(k===2){b=BASIS[2];coverage=Math.sin((u+shift)*1.4+l*.18)+Math.cos(v*1.1+l*.27)>.45;density=.12+.4*hash(x*S+sx,y*S+sy,l,7);d=.14+.045*l+.01*hash(x*S+sx,y*S+sy,l,3);}
+ if(k===3){b=BASIS[3];coverage=hash(x*S+sx+frame,y*S+sy,l,8)<.36;density=.012+.13*hash(x*S+sx,y*S+sy,l,9);d=.12+.74*l/layers+.009*hash(x*S+sx,y*S+sy,l,6);}
+ if(k===4){coverage=hash(x*S+sx+frame,y*S+sy,l,15)<.75;density=.15+.9*hash(x*S+sx,y*S+sy,l,11);d=.04+.9*l/layers+.01*hash(x*S+sx,y*S+sy,l,12);opaque=(l===40&&((x+sx+frame)%7===0));}
+ if(k===5){d=[.2,.4,.67][l];b=BASIS[l===0?0:1];coverage=(Math.sin((u+shift)*1.9)+Math.cos(v*.8)>.05);density=l===0?1.2:.8;opaque=l===1;}
+ if(k===7){coverage=(Math.sin((u+shift)*1.8)+Math.cos(v*.7)>.25);opaque=true;d=.42+.01*shift;}
+ if(coverage)rays[i].push({d,l,T:opaque?[0,0,0]:b.map(a=>Math.exp(-a*density)),opaque});
+ }}return {rays,layers};}
+function curve(s){let events=[];for(let i=0;i<NR;i++)for(let e of s.rays[i])events.push({...e,i});events.sort((a,b)=>a.d-b.d);let trans=Array.from({length:NR},()=>ONEM.slice()),log=Array.from({length:NR},()=>[0,0,0]),sum=ONEM.map(()=>NR),out=[],maxLogError=0;for(let j=0;j<events.length;){let d=events[j].d,k=j;while(k<events.length&&events[k].d===d){let e=events[k],p=trans[e.i];for(let c=0;c<3;c++){let v=p[c]*e.T[c];log[e.i][c]+=e.T[c]===0?Infinity:-Math.log(e.T[c]);let lv=Math.exp(-log[e.i][c]);maxLogError=Math.max(maxLogError,Math.abs(v-lv));sum[c]+=v-p[c];p[c]=v;}k++;}out.push({d,T:sum.map(v=>clamp(v/NR,0,1))});j=k;}
+return{out,maxLogError};}
+function exact(c,z){let l=0,r=c.length;while(l<r){let m=(l+r)>>1;if(c[m].d<z)l=m+1;else r=m;}return l?c[l-1].T:ONEM;}
+function compress(c){let out=[],p=ONEM;for(let i=0;i<c.length;){let j=i,loss=maxDiff(p,c[i].T);if(loss<=2*EPS-4*DELTA){while(j+1<c.length&&maxDiff(p,c[j+1].T)<=2*EPS-4*DELTA)j++;}let e=c[j];out.push({lo:c[i].d,hi:e.d,T:e.T});p=e.T;i=j+1;}return out;}
+const directEnc=v=>Math.round(clamp(v,0,1)*65535),directDec=q=>q/65535;
+const logEnc=v=>Math.round(clamp(-Math.log(Math.max(v,Math.exp(-LOGCAP))),0,LOGCAP)*65535/LOGCAP),logDec=q=>Math.exp(-q*LOGCAP/65535);
+function rankEncode(c){for(let id=0;id<BASIS.length;id++){let v=BASIS[id],vv=v.reduce((a,s)=>a+s*s,0),records=[],ok=true,last=ONEM;for(let e of c){let tau=e.T.map(t=>-Math.log(Math.max(t,1e-30))),p=tau.reduce((a,t,i)=>a+t*v[i],0)/vv,q=Math.round(clamp(p,0,RANKCAP)*65535/RANKCAP),rec=v.map(t=>Math.exp(-t*q*RANKCAP/65535));if(maxDiff(rec,e.T)>DELTA||rec.some((x,i)=>x>last[i]+1e-13)){ok=false;break;}records.push({...e,T:rec});last=rec;}if(ok)return{rank:id,records};}return{rank:-1,records:c.map(e=>({...e,T:e.T.map(v=>directDec(directEnc(v)))}))};}
+function encoded(c,mode,zq=false){let x=mode==='rank'?rankEncode(c):{rank:-1,records:c.map(e=>({...e,T:e.T.map(mode==='direct'?v=>directDec(directEnc(v)):v=>logDec(logEnc(v)))}))};let δ=mode==='rank'&&x.rank>=0?DELTA:mode==='log'?Math.expm1(LOGCAP/(2*65535))+Math.exp(-LOGCAP):.5/65535;let records=x.records.map(e=>({...e,lo:zq?Math.round(e.lo*65535)/65535:e.lo,hi:zq?Math.round(e.hi*65535)/65535:e.hi}));return{rank:x.rank,δ,records};}
+function evalAt(a,z){let c=a.records,l=0,r=c.length;while(l<r){let m=(l+r)>>1;if(c[m].hi<z)l=m+1;else r=m;}let before=l?c[l-1].T:ONEM,lower,upper;if(l===c.length||z<=c[l].lo){lower=before;upper=before;}else{lower=c[l].T;upper=before;}return{lo:lower.map(v=>Math.max(0,v-a.δ)),hi:upper.map(v=>Math.min(1,v+a.δ))};}
+function query(a,z,dz=0){let lower=evalAt(a,z+dz).lo,upper=evalAt(a,z-dz).hi,T=lower.map((v,i)=>(v+upper[i])/2),radius=Math.max(...lower.map((v,i)=>(upper[i]-v)/2));return{lower,upper,T,radius,accept:radius<=EPS+1e-14};}
+function fixed(c,K){return Array.from({length:K+1},(_,i)=>exact(c,i/K));}
+function fixedQ(a,z){let t=z*(a.length-1),i=Math.min(a.length-2,Math.floor(t)),f=t-i;return a[i].map((v,c)=>v+(a[i+1][c]-v)*f);}
+function baseline(s,z){let opaque=0,cut=0,gray=0,geom=ONEM.slice(),ind=Array.from({length:s.layers},()=>[NR,NR,NR]),logs=[0,0,0],anyZero=[false,false,false],opaqueAny=0,transparentAvg=[0,0,0];for(let ray of s.rays){let o=1,c=1,g=1,t=ONEM.slice();for(let e of ray){if(e.d>=z)continue;let scalar=e.T.reduce((a,b)=>a+b,0)/3;if(e.opaque)o=0;else for(let j=0;j<3;j++)t[j]*=e.T[j];if(e.opaque||scalar<.5)c=0;g*=scalar;for(let j=0;j<3;j++){ind[e.l][j]+=e.T[j]-1;if(e.T[j]===0)anyZero[j]=true;else logs[j]+=Math.log(e.T[j]);}}opaque+=o;cut+=c;gray+=g;for(let j=0;j<3;j++)transparentAvg[j]+=t[j]/NR;}
+for(let j=0;j<3;j++){geom[j]=anyZero[j]?0:Math.exp(logs[j]/NR);}
+let prod=ONEM.slice();for(let v of ind)for(let j=0;j<3;j++)prod[j]*=v[j]/NR;
+return[ONEM.map(()=>opaque/NR),ONEM.map(()=>cut/NR),ONEM.map(()=>gray/NR),prod,geom,transparentAvg.map(v=>v*opaque/NR)];}
+function stat(){return{n:0,mean:0,max:0,large:0,rel:0,maxRel:0};}
+function add(s,a,b){for(let i=0;i<3;i++){let e=Math.abs(a[i]-b[i]),r=e/Math.max(1e-8,b[i]);s.n++;s.mean+=e;s.max=Math.max(s.max,e);s.large+=e>EPS+1e-12;s.rel+=r;s.maxRel=Math.max(s.maxRel,r);}}
+function done(s){return{...s,mean:s.mean/s.n,rel:s.rel/s.n};}
+function run(k){let stats=Array.from({length:13},stat),qstats=Array.from({length:4},()=>({n:0,accept:0,viol:0,falseAccept:0,maxRadius:0,maxAcceptedError:0})),rankCount=0,texels=0,events=0,records=0,steps=0,rawBytes=0,directBytes=0,rankBytes=0,maxLogError=0,randomN=0,motion=Array.from({length:4},()=>({n:0,sum:0})),prev=[];
+for(let frame=0;frame<3;frame++){let cur=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){let s=panes(k,x,y,frame),ex=curve(s),c=ex.out,comp=compress(c),eD=encoded(comp,'direct'),eL=encoded(comp,'log'),eR=encoded(comp,'rank'),qR=encoded(comp,'rank',true),F8=fixed(c,8),Fe=fixed(c,Math.max(1,comp.length)),i=y*W+x;texels++;events+=c.length;records+=comp.length;steps+=comp.filter(e=>e.lo===e.hi).length;rawBytes+=c.length*10;directBytes+=comp.length*14;rankBytes+=comp.length*(eR.rank>=0?10:14)+1;rankCount+=eR.rank>=0;maxLogError=Math.max(maxLogError,ex.maxLogError);
+let depths=Array.from({length:32},(_,l)=>(l+.25)/32);for(let j=0;j<Math.min(c.length,24);j++){let z=c[Math.floor(j*c.length/Math.min(c.length,24))].d;depths.push(clamp(z-1e-7,0,1),z,clamp(z+1e-7,0,1));}
+let per=[];for(let j=0;j<depths.length;j++){let z=depths[j],truth=exact(c,z),base=baseline(s,z),ad=query(eD,z),al=query(eL,z),ar=query(eR,z),aq=query(qR,z,.5/65535+2e-12),nq=query(qR,z),fixed8=fixedQ(F8,z),fixede=fixedQ(Fe,z);let a=[...base,fixed8,fixede,ad.T,al.T,ar.T,nq.T,aq.T];for(let q=0;q<a.length;q++)add(stats[q],a[q],truth);
+for(let q=0;q<4;q++){let g=[ad,al,ar,aq][q],u=qstats[q],e=maxDiff(truth,g.T);u.n++;u.accept+=g.accept;u.maxRadius=Math.max(u.maxRadius,g.radius);if(g.accept)u.maxAcceptedError=Math.max(u.maxAcceptedError,e);u.falseAccept+=g.accept&&e>EPS+1e-12;for(let c=0;c<3;c++)u.viol+=truth[c]<g.lower[c]-1e-12||truth[c]>g.upper[c]+1e-12;}
+if(j<32){randomN++;let v=[truth,base[0],base[3],ad.T,ar.T];per.push(v);if(frame){for(let z=0;z<4;z++){let p=prev[i][j],k=motion[z];for(let c=0;c<3;c++){k.n++;k.sum+=Math.abs((v[z+1][c]-p[z+1][c])-(v[0][c]-p[0][c]));}}}}}
+cur[i]=per;}prev=cur;}
+return{name:names[k],texels,events,records,steps,rankCount,rawBytes,directBytes,rankBytes,maxLogError,randomN,stats:stats.map(done),qstats,motion:motion.map(s=>s.sum/s.n)};}
+for(let k=0;k<names.length;k++)console.log(JSON.stringify(run(k)));
+function controls(){let same=[];for(let overlap of [true,false]){let rays=Array.from({length:NR},(_,i)=>[{d:.2,l:0,T:i<NR/2?[.1,.8,.9]:ONEM,opaque:false},{d:.4,l:1,T:(overlap?i<NR/2:i>=NR/2)?[.1,.8,.9]:ONEM,opaque:false}]);let s={rays,layers:2},T=exact(curve(s).out,.8),base=baseline(s,.8);same.push({overlap,T,independent:base[3],meanLog:base[4]});}
+console.log(JSON.stringify({correlation:same}));}
+controls();
+
+function points(c){let p=[{d:0,T:ONEM}];for(let e of c){let prev=p[p.length-1].T;if(e.d!==p[p.length-1].d||maxDiff(prev,p[p.length-1].T)>0)p.push({d:e.d,T:prev});p.push({d:e.d,T:e.T});}p.push({d:1,T:p[p.length-1].T});return p;}
+function simplify(p,tol){let out=[p[0]],i=0;while(i<p.length-1){let best=i+1,lo=[-Infinity,-Infinity,-Infinity],hi=[Infinity,Infinity,Infinity],start=p[i];
+ if(p[i+1].d===start.d){out.push(p[i+1]);i++;continue;}
+ for(let j=i+1;j<p.length;j++){let dx=p[j].d-start.d;if(dx<=0)break;let possible=true,chord=true;for(let c=0;c<3;c++){let s=(p[j].T[c]-start.T[c])/dx;lo[c]=Math.max(lo[c],s-tol/dx);hi[c]=Math.min(hi[c],s+tol/dx);if(lo[c]>hi[c]+1e-15)possible=false;if(s<lo[c]-1e-15||s>hi[c]+1e-15)chord=false;}if(!possible)break;if(chord)best=j;}
+ out.push(p[best]);i=best;}return out;}
+function evalLinear(p,z){let l=0,r=p.length;while(l<r){let m=(l+r)>>1;if(p[m].d<z)l=m+1;else r=m;}if(l===0)return p[0].T;if(l===p.length)return p[p.length-1].T;let a=p[l-1],b=p[l];if(b.d===z)return b.T;let f=clamp((z-a.d)/(b.d-a.d),0,1);return a.T.map((v,i)=>v+(b.T[i]-v)*f);}
+function linRank(vs){let a=rankEncode(vs);return {rank:a.rank,verts:a.records};}
+function linearStudy(k){let n=0,viols=0,qviols=0,qaccept=0,qFalse=0,naiveBad=0,texels=0,exactBytes=0,bandVarBytes=0,bandRankVar=0,linearDirectBytes=0,linearRankBytes=0,hybridBytes=0,hybridCounts=[0,0,0,0,0],linRankCount=0,ldstat=stat(),lrstat=stat(),maxPointError=0;
+for(let frame=0;frame<3;frame++)for(let y=0;y<H;y++)for(let x=0;x<W;x++){let s=panes(k,x,y,frame),c=curve(s).out,p=points(c),b=compress(c),rd=rankEncode(b),ld=simplify(p,EPS-.5/65535),lr=simplify(p,EPS-DELTA),rank=linRank(lr);texels++;linRankCount+=rank.rank>=0;
+let ldd=ld.map(e=>({...e,T:e.T.map(v=>directDec(directEnc(v)))})),lrr=rank.verts,lrδ=rank.rank>=0?DELTA:.5/65535,ldδ=.5/65535;
+let maxfit=0,maxfitD=0;for(let i=0;i<p.length;i++){let z=p[i].d,side=i>0&&p[i-1].d===z?2e-13:0;let td=evalLinear(ld,z+side),tr=evalLinear(lr,z+side);maxfit=Math.max(maxfit,maxDiff(tr,p[i].T));maxfitD=Math.max(maxfitD,maxDiff(td,p[i].T));}
+maxPointError=Math.max(maxPointError,maxfit,maxfitD);
+let step=b.filter(r=>r.lo===r.hi).length,eb=c.length*10,bb=step*10+(b.length-step)*14+Math.ceil(b.length/8),rb=step*(rd.rank>=0?6:10)+(b.length-step)*(rd.rank>=0?10:14)+Math.ceil(b.length/8)+1,ldb=ld.length*10,lrb=lr.length*(rank.rank>=0?6:10)+1;
+if(c.length===0){eb=bb=rb=ldb=lrb=0;}
+exactBytes+=eb;bandVarBytes+=bb;bandRankVar+=rb;linearDirectBytes+=ldb;linearRankBytes+=lrb;let costs=[eb,bb,rb,ldb,lrb],min=Math.min(...costs);hybridBytes+=min;hybridCounts[costs.indexOf(min)]++;
+let qv=lrr.map(e=>({...e,d:Math.round(e.d*65535)/65535}));let depths=Array.from({length:32},(_,j)=>(j+.25)/32);for(let j=0;j<Math.min(c.length,24);j++){let z=c[Math.floor(j*c.length/Math.min(c.length,24))].d;depths.push(clamp(z-1e-7,0,1),z,clamp(z+1e-7,0,1));}
+for(let z of depths){let t=exact(c,z),d=evalLinear(ldd,z),r=evalLinear(lrr,z),naive=evalLinear(qv,z),low=evalLinear(qv,z+.5/65535+2e-12).map(v=>Math.max(0,v-(EPS-DELTA+lrδ))),high=evalLinear(qv,z-.5/65535-2e-12).map(v=>Math.min(1,v+EPS-DELTA+lrδ)),mid=low.map((v,i)=>(v+high[i])/2),rad=Math.max(...low.map((v,i)=>(high[i]-v)/2));n++;let er=maxDiff(t,r),ed=maxDiff(t,d);viols+=er>EPS+1e-10||ed>EPS+1e-10;naiveBad+=maxDiff(t,naive)>EPS+1e-10;qaccept+=rad<=EPS+1e-13;qFalse+=rad<=EPS+1e-13&&maxDiff(t,mid)>EPS+1e-10;for(let i=0;i<3;i++)qviols+=t[i]<low[i]-1e-10||t[i]>high[i]+1e-10;add(ldstat,d,t);add(lrstat,r,t);}
+}
+return{linearStudy:names[k],texels,n,viols,qviols,qaccept,qFalse,naiveBad,maxPointError,linRankCount,exactBytes,bandVarBytes,bandRankVar,linearDirectBytes,linearRankBytes,hybridBytes,hybridCounts,direct:done(ldstat),rank:done(lrstat)};}
+for(let k=0;k<names.length;k++)console.log(JSON.stringify(linearStudy(k)));
+
+function rankScalarDirect(c){for(let id=0;id<BASIS.length;id++){let v=BASIS[id],vv=v.reduce((a,s)=>a+s*s,0),records=[],ok=true,last=ONEM;for(let e of c){let tau=e.T.map(t=>-Math.log(Math.max(t,1e-30))),p=tau.reduce((a,t,i)=>a+t*v[i],0)/vv,q=directEnc(Math.exp(-p)),rec=v.map(t=>Math.pow(directDec(q),t));if(maxDiff(rec,e.T)>DELTA||rec.some((x,i)=>x>last[i]+1e-13)){ok=false;break;}records.push({...e,T:rec});last=rec;}if(ok)return{rank:id,records};}return{rank:-1,records:c.map(e=>({...e,T:e.T.map(v=>directDec(directEnc(v)))}))};}
+function scalarStudy(){for(let k=0;k<names.length;k++){let n=0,logAccept=0,directAccept=0,both=0,logOnly=0,directOnly=0,bothLogErr=0,bothDirectErr=0;for(let frame=0;frame<3;frame++)for(let y=0;y<H;y++)for(let x=0;x<W;x++){let c=compress(curve(panes(k,x,y,frame)).out),l=rankEncode(c),d=rankScalarDirect(c);n++;logAccept+=l.rank>=0;directAccept+=d.rank>=0;both+=l.rank>=0&&d.rank>=0;logOnly+=l.rank>=0&&d.rank<0;directOnly+=l.rank<0&&d.rank>=0;if(l.rank>=0&&d.rank>=0)for(let i=0;i<c.length;i++){bothLogErr=Math.max(bothLogErr,maxDiff(c[i].T,l.records[i].T));bothDirectErr=Math.max(bothDirectErr,maxDiff(c[i].T,d.records[i].T));}}console.log(JSON.stringify({scalarStudy:names[k],n,logAccept,directAccept,both,logOnly,directOnly,bothLogErr,bothDirectErr}));}
+let v=BASIS[0],c=Array.from({length:33},(_,i)=>({d:i/32,T:v.map(t=>Math.exp(-t*i*1.5))})),l=rankEncode(c),d=rankScalarDirect(c);let maxDirect=0,maxLog=0;for(let e of c){let s=-Math.log(e.T[2]),a=v.map(t=>Math.pow(directDec(directEnc(Math.exp(-s))),t)),b=v.map(t=>Math.exp(-t*Math.round(s*65535/RANKCAP)*RANKCAP/65535));maxDirect=Math.max(maxDirect,maxDiff(a,e.T));maxLog=Math.max(maxLog,maxDiff(b,e.T));}console.log(JSON.stringify({darkSpectralControl:{logAdmit:l.rank>=0,directAdmit:d.rank>=0,maxDirect,maxLog}}));}
+scalarStudy();
+
+function numericStudy(){const f=Math.fround,U=2**-24;let st={n:0, productError:0,logError:0,pairError:0,fromStoredTError:0,viol:0,maxBound:0,maxTauError:0},worst={};function pair(v){if(v.length===0)return 0;while(v.length>1){let y=[];for(let i=0;i<v.length;i+=2)y.push(i+1<v.length?f(v[i]+v[i+1]):v[i]);v=y;}return v[0];}
+for(let j=0;j<1000;j++){let n=[1,2,8,32,128,512,4096][j%7],kind=j%4,taus=[];for(let i=0;i<n;i++){let u=hash(j,i,kind,66),t=kind===0?1e-8*(.5+u):kind===1?.001*u:kind===2?.1*u:1*u;taus.push(t);}let trueTau=taus.reduce((a,b)=>a+b,0),T=Math.exp(-trueTau),v=taus.map(f),sum=v.reduce((a,b)=>a+b,0),errTerms=v.reduce((a,b,i)=>a+Math.abs(b-taus[i]),0),seq=v.reduce((a,b)=>f(a+b),0),p=taus.reduce((a,b)=>f(a*f(Math.exp(-b))),1),stored=taus.map(t=>f(-Math.log(f(Math.exp(-t))))).reduce((a,b)=>f(a+b),0),p2=pair(v),g=(n-1)*U/(1-(n-1)*U),bound=g*sum+errTerms;
+let lo=Math.exp(-(seq+bound)),hi=Math.exp(-Math.max(0,seq-bound));st.n++;st.viol+=T<lo-1e-14||T>hi+1e-14;st.maxBound=Math.max(st.maxBound,hi-lo);st.maxTauError=Math.max(st.maxTauError,Math.abs(seq-trueTau));st.productError=Math.max(st.productError,Math.abs(p-T));st.logError=Math.max(st.logError,Math.abs(Math.exp(-seq)-T));st.pairError=Math.max(st.pairError,Math.abs(Math.exp(-p2)-T));st.fromStoredTError=Math.max(st.fromStoredTError,Math.abs(Math.exp(-stored)-T));}
+let n=4096,t=1e-8,exact=Math.exp(-n*t),stored=f(Math.exp(-t)),sum=Array(n).fill(f(t)).reduce((a,b)=>f(a+b),0);console.log(JSON.stringify({numericStudy:st,weakLayerControl:{n,t,exact,storedT:stored,product:stored**n,authoredTauLog:Math.exp(-sum),fromStoredTLog:Math.exp(n*Math.log(stored))}}));}
+numericStudy();
