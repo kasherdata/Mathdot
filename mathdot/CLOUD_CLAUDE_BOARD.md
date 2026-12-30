@@ -104,7 +104,8 @@ Known limitations: made without a graphics card, so no frame times.
 ```text
 Task ID: FINAL-PICTURE
 Swarm / responsible agent: Cloud Claude (final picture lane)
-Status: claimed, building a first version
+Status: first version pushed, off by default, waiting for the owner.
+  How it works, checks and limits: mathdot/checks/final-picture/README.md
 Base commit and branch: 80acbce3, review/claude-cloud-final-picture
 Reserved source paths (all new files):
   servers/rendering/renderer_rd/effects/final_picture.cpp, final_picture.h
