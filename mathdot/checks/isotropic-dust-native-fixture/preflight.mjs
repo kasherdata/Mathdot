@@ -17,3 +17,7 @@ for(let i=0;i<d.query_count;i++){const [mi,mo,ph,id,g,auth,joint,other]=q.slice(
 let res={admitted:admit,refused:guards,maxfp,maxsam,fpFails,sampFails,details,profileQuality:errs.map(a=>a.slice(0,4).map(z=>Math.sqrt(z/a[4])))};
 console.log(JSON.stringify(res,null,2));
 if(fpFails||sampFails||details.length)process.exit(1);
+
+// Distinct physical/native-proxy texture pairing control, actual represented query bytes.
+let metrics=[];for(let id=0;id<14;id++){let other=id<7?id+7:id-7,wrong=0,correct=0,den=0,max=0;for(let i=0;i<d.query_count;i++){if(q[i*8+3]!==id||e[i*10+7]!==1)continue;let [mi,mo]=q.slice(i*8,i*8+2),[x,fx]=idx(mi),[y,fy]=idx(mo);let fet=(dx,dy)=>tex[2*((other*16+y+dy)*16+x+dx)];let alt=ex(mix(mix(fet(0,0),fet(1,0),fx),mix(fet(0,1),fet(1,1),fx),fy));let B=e[10*i+3]-e[10*i+6],target=e[10*i+8],bad=B+alt;wrong+=(bad-target)**2;correct+=(e[10*i+3]-target)**2;den+=target*target;max=Math.max(max,Math.abs(bad-target)/target)}metrics.push({id,other,own:Math.sqrt(correct/den),wrong:Math.sqrt(wrong/den),max})}
+console.log(JSON.stringify({cross_paired_physical_native:metrics},null,2));
