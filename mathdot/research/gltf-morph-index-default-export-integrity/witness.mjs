@@ -1,0 +1,11 @@
+// CPU source-model for legal synthetic morph targets, no native execution.
+const lerp=(a,b,t)=>a+(b-a)*t,err=(a,b)=>Math.hypot(.03*(a[0]-b[0]),.02*(a[1]-b[1]));
+let cases=[], max={missing:0,swapped:0}, sums={missing:0,swapped:0}, n=0;
+for(let i=0;i<=100;i++){let t=i/100,ref=[t,0],named=[0,0],rev=[0,t];cases.push({t,ref,named,rev,missing:err(ref,named),swapped:err(ref,rev)});for(let [k,v]of [['missing',err(ref,named)],['swapped',err(ref,rev)]]){max[k]=Math.max(max[k],v);sums[k]+=v*v;}n++;}
+let staticCases=[];for(let a of [0,.2,.4,.8,1])for(let b of [0,.2,.4,.8,1])for(let override of [null,[.1,.9],[.9,.1],[0,0]]){let expected=override??[a,b],native=[0,0];staticCases.push({mesh:[a,b],override,expected,native,error:err(expected,native)})}
+function collect(order){let node=false,morph=false;for(let k of order){if(k==='trs')node=true;if(k.startsWith('morph')&&!node){node=true;morph=true;}}return morph}
+const orders=[['trs','morph0','morph1'],['trs','morph1','morph0'],['morph0','trs','morph1'],['morph0','morph1','trs'],['morph1','trs','morph0'],['morph1','morph0','trs']].map(order=>({order,legacyMorphChannel:collect(order),correctMorphChannel:true}));
+let partial=[];for(let i=0;i<=100;i++){let t=i/100,A=[t,.8],legacy=[t,0];partial.push({t,A,legacy,error:err(A,legacy)})}
+let mixed={linearFirst:{sum:0,max:0},stepFirst:{sum:0,max:0}};
+for(let j=0;j<=1000;j++){let t=j/1000,step=t<.5?0:1,linear=t,wrongLin=t<.5?2*t:1,wrongStep=t<1?0:1;for(let [k,e]of [['linearFirst',Math.abs(step-wrongLin)],['stepFirst',Math.abs(linear-wrongStep)]]){mixed[k].sum+=e*e;mixed[k].max=Math.max(mixed[k].max,e)}}for(let v of Object.values(mixed)){v.rms=Math.sqrt(v.sum/1001);delete v.sum;}
+console.log(JSON.stringify({witness:{cases,max,rms:Object.fromEntries(Object.entries(sums).map(([k,v])=>[k,Math.sqrt(v/n)]))},static:{cases:staticCases,nonzeroLost:staticCases.filter(r=>r.error>0).length,maxError:Math.max(...staticCases.map(r=>r.error))},export:{orders,partialConstantError:partial[0].error,mixed}},null,2));
