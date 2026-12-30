@@ -17,7 +17,7 @@ Do not enable experimental rendering options by default. F82 metal Fresnel remai
 
 ## 2026-12-30 — Research applied, batch 5: shadows that bend over relief, with discoveries
 
-**STABLE, merged on 2026-12-30.** The shader piece `deep_relief` gains `mathdot_relief_place()`, and reads two texels per step instead of four. Pictures and numbers: [checks/applied-research-5](checks/applied-research-5/README.md). The time on a graphics card is still to come. Nothing changes without the piece.
+**STABLE, merged on 2026-12-30.** The shader piece `deep_relief` gains `mathdot_relief_place()`, and reads two texels per step instead of four. Pictures and numbers: [checks/applied-research-5](checks/applied-research-5/README.md). Bent shadows are cheap; writing `DEPTH` can triple a frame on a large floor, so measure it. Nothing changes without the piece.
 
 **Discoveries made while applying it.** They hold for other engines too.
 
