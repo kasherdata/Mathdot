@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Measures Mathdot's five new picture features in one go. Needs only Python 3.8 and the built engine.
+"""Measures all of Mathdot's new picture features in one go. Needs only Python 3.8 and the built engine.
 
     python run.py --engine ..\\..\\..\\bin\\godot.windows.editor.x86_64.console.exe
 
 Writes results.md, results.json and pictures to --out. Rows that are done are skipped when it runs again.
+Without --set, it measures what is new since the last two times. --set all does everything, --set old the rest.
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
@@ -16,6 +17,78 @@ HAZE = "mathdot/atmosphere/haze_and_cloud_shadows=true"
 LOOK = "mathdot/final_picture/look="
 LIGHT = ["global_illumination/sdfgi/mathdot_correct_directions=true", "global_illumination/sdfgi/mathdot_correct_sky_energy=true"]
 RAYS = "global_illumination/gi/mathdot_detailed_bounce="  # 1: one ray per four pixels, 2: one per pixel, 3: four per pixel
+
+
+LAMPS = "mathdot/lamp_shadows/enabled=true"
+# What an ordinary game has on at 1080p: one ray for four pixels, both for reflections and bounced light.
+SQUARE = [TRACED, HAZE, LAMPS, RAYS + "1"] + LIGHT
+SQUARE_ON = "sky=atmo water=new fire=new relief=1 leaves=1 look=1 ssao=0"
+
+
+def new_rows():
+    """The square shows all nine features in one place, one at a time and then together."""
+    r = [
+        ("square-1-all-off", "square", "", [], None),
+        ("square-2-reflections", "square", "", [TRACED], None),
+        ("square-3-bounced-light", "square", "ssao=0", LIGHT + [RAYS + "1"], None),
+        ("square-4-sky", "square", "sky=atmo", [HAZE], None),
+        ("square-5-film-look", "square", "look=1", [], None),
+        ("square-6-water", "square", "water=new", [], None),
+        ("square-7-lamp-shadows", "square", "", [LAMPS], None),
+        ("square-8-stone", "square", "relief=1", [], None),
+        ("square-9-leaves", "square", "leaves=1", [], None),
+        ("square-10-fire", "square", "fire=new", [], None),
+        ("square-11-all-on", "square", SQUARE_ON, SQUARE, None),
+        ("square-12-all-on-best", "square", SQUARE_ON, SQUARE + [RAYS + "2", HALF + "false"], None),
+        ("square-13-all-off-1440p", "square", "", [], (2560, 1440)),
+        ("square-14-all-on-1440p", "square", SQUARE_ON, SQUARE, (2560, 1440)),
+        ("above-1-all-off", "square", "cam=game", [], None),
+        ("above-2-all-on", "square", "cam=game " + SQUARE_ON, SQUARE, None),
+        ("lamps-11-1-no-shadows", "lamp-shadows", "mode=none", [], None),
+        ("lamps-11-2-new", "lamp-shadows", "mode=new", [LAMPS], None),
+        ("lamps-11-3-shadow-maps", "lamp-shadows", "mode=maps", [], None),
+        ("lamps-20-1-no-shadows", "lamp-shadows", "mode=none all=1", [], None),
+        ("lamps-20-2-new", "lamp-shadows", "mode=new all=1", [LAMPS], None),
+        ("lamps-20-3-shadow-maps", "lamp-shadows", "mode=maps all=1", [], None),
+        ("stone-above-1-bumps", "relief", "mode=flat", [], None),
+        ("stone-above-2-new", "relief", "mode=relief", [], None),
+        ("stone-near-1-bumps", "relief", "mode=flat cam=near uv=1", [], None),
+        ("stone-near-2-new", "relief", "mode=relief cam=near uv=1", [], None),
+        ("stone-near-3-godot-parallax", "relief", "mode=parallax cam=near uv=1", [], None),
+        ("leaves-above-1-plain", "leaves", "mode=plain", [], None),
+        ("leaves-above-2-new", "leaves", "mode=new", [], None),
+        ("leaves-near-1-plain", "leaves", "mode=plain cam=near", [], None),
+        ("leaves-near-2-new", "leaves", "mode=new cam=near", [], None),
+        ("fire-1-none", "fire", "fx=none", [], None),
+        ("fire-2-one-small-fire", "fire", "fx=brazier", [], None),
+        ("fire-3-the-same-as-flat-cards", "fire", "fx=brazier look=cards", [], None),
+        ("fire-4-eight-small-fires", "fire", "fx=brazier many=8", [], None),
+        ("fire-5-explosions", "fire", "fx=explosion time=loop", [], None),
+        ("fire-6-explosions-stopped-by-walls", "fire", "fx=explosion time=loop block=wall set=collision_mask:1", [], None),
+        ("fire-7-fire-whirl", "fire", "fx=pillar", [], None),
+        ("fire-8-campfire-with-shimmer", "fire", "fx=campfire set=heat_haze:1", [], None),
+        ("fire-9-smoke-in-the-sun", "fire", "fx=smoke day=1", [], None),
+    ]
+    # Measured before, and changed since: the bounced light, and SDFGI's occlusion on Direct3D 12.
+    again = ("light-hall-1", "light-hall-2", "light-hall-4", "light-hall-5", "walls-")
+    return r + [row for row in rows() if row[0].startswith(again)]
+
+
+def chosen_rows(options):
+    new = new_rows()
+    names = {row[0] for row in new}
+    old = [row for row in rows() if row[0] not in names]
+    return {"new": new, "old": old, "all": new + old}[options.set]
+
+
+def chosen_clips(options):
+    new = [
+        ("moving-square-all-on", "square", SQUARE_ON, SQUARE, None),
+        ("moving-above-all-on", "square", "cam=game " + SQUARE_ON, SQUARE, None),
+        ("moving-light-hall", "light", "cam=metal preset=best+noss occ=1", settings_cfg("best") + LIGHT + [RAYS + "2"], None),
+    ]
+    old = [row for row in clips() if row[0] != "moving-light-hall"]
+    return {"new": new, "old": old, "all": new + old}[options.set]
 
 
 def reflections_cfg(name):
@@ -127,8 +200,21 @@ def clips():
     ]
 
 
-def make_project(place, extra, target):
-    if place == "reflections":
+def copy_place(place, target):
+    if place == "square":
+        shutil.copytree(HERE / "square", target)
+        for f in ("kit.gd", "plain.gd"):
+            shutil.copy(CHECKS / "water" / f, target)
+        shutil.copy(CHECKS / "fire" / "kit.gd", target / "fire_kit.gd")
+        shutil.copy(CHECKS / "fire" / "cards.gd", target)
+        shutil.copytree(CHECKS / "fire" / "cards", target / "cards")
+        shutil.copy(CHECKS / "relief" / "project" / "main.gd", target / "relief.gd")
+        shutil.copy(CHECKS / "leaves" / "project" / "main.gd", target / "leaves.gd")
+    elif place == "fire":
+        shutil.copytree(CHECKS / "fire", target, ignore=shutil.ignore_patterns("pictures", ".godot", "work"))
+    elif place in ("lamp-shadows", "relief", "leaves"):
+        shutil.copytree(CHECKS / place / "project", target, ignore=shutil.ignore_patterns(".godot"))
+    elif place == "reflections":
         shutil.copytree(CHECKS / "traced-reflections" / "project", target)
         shutil.copy(CHECKS / "look-test" / "project" / "world.gd", target)
         shutil.copy(CHECKS / "look-test" / "project" / "project.godot", target)
@@ -146,6 +232,15 @@ def make_project(place, extra, target):
         shutil.copytree(HERE / "project", target)
         for f in ("harbor.gd", "kit.gd", "plain.gd"):
             shutil.copy(CHECKS / "water" / f, target)
+
+
+def make_project(options, place, extra, target):
+    ready = options.shared / place
+    if not ready.exists():
+        copy_place(place, ready)
+        if (ready / "cards").exists(): # Pictures of flames, which the engine has to convert once.
+            subprocess.run([str(options.engine), "--headless", "--path", str(ready), "--import"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+    shutil.copytree(ready, target)
     shutil.copy(HERE / "measure.gd", target / "together_measure.gd")
     with open(target / "project.godot", "a", encoding="utf-8", newline="\n") as f:
         f.write('\n[autoload]\n\nTogetherMeasure="*res://together_measure.gd"\n')
@@ -167,12 +262,14 @@ def run(options, driver, row, clip):
         size = (1280, 720)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) if sys.version_info >= (3, 10) else tempfile.TemporaryDirectory() as temporary:
         project = Path(temporary) / "project"
-        make_project(place, extra, project)
+        make_project(options, place, extra, project)
         measured = Path(temporary) / "report.json"
         orders = {"warm_frames": options.warm, "warm_seconds": options.seconds, "count": options.frames, "clip": clip,
                   "picture": (folder / name).as_posix(), "report": measured.as_posix()}
         # Without out= the water scene runs on, the others need a large number of frames.
-        user = arguments.split() + ([] if place in ("water", "together") else ["frames=10000000"])
+        user = arguments.split() + ([] if place in ("water", "together", "square", "fire") else ["frames=10000000"])
+        if place in ("square", "relief"):
+            user.append("cache=" + options.shared.as_posix()) # The pictures of the stones, made once.
         command = [str(options.engine), "--path", str(project), "--rendering-driver", driver, "--audio-driver", "Dummy", "--gpu-profile",
                    "--disable-vsync", "--position", "0,0", "--resolution", "%dx%d" % size, "--"] + user
         environment = dict(os.environ, TOGETHER=json.dumps(orders))
@@ -213,16 +310,16 @@ def write_report(options, results, moving, compare):
     for d in drivers:
         head += [d + " GPU ms", "over first row", "slowest 5 %", "whole frame ms", "memory MB"]
     lines += ["| " + " | ".join(head + ["Trouble"]) + " |", "|" + " --- |" * (len(head) + 1)]
-    for row in rows():
+    for row in chosen_rows(options):
         name = row[0]
         if not any(name in results[d] for d in drivers):
             continue
-        group = re.match(r"(.*?)-\d", name).group(1)
+        group = re.match(r"(.*?)-\d+-[a-z]", name).group(1)
         cells, trouble = [name], []
         for d in drivers:
             r = results[d].get(name, {})
             ms = r.get("gpu_ms", -1)
-            base = next((v.get("gpu_ms", -1) for k, v in results[d].items() if k.startswith(group + "-1")), -1)
+            base = next((v.get("gpu_ms", -1) for k, v in results[d].items() if k.startswith(group + "-1-")), -1)
             if name.endswith("1440p"):
                 base = next((v.get("gpu_ms", -1) for k, v in results[d].items() if k.startswith(group + "-") and k.endswith("1440p")), -1)
             cells += ["%.2f" % ms if ms >= 0 else "none", "%+.2f" % (ms - base) if ms >= 0 and base >= 0 else "", "%.2f" % r.get("gpu_ms_worst_5_percent", -1), "%.2f" % r.get("frame_ms", -1), "%.0f" % r.get("video_memory_mb", -1)]
@@ -231,9 +328,9 @@ def write_report(options, results, moving, compare):
             trouble += [d + ": " + e[:110] for e in r.get("errors", [])[:1]]
         lines.append("| " + " | ".join(cells + ["; ".join(trouble).replace("|", "/")]) + " |")
     lines += ["", "## Single passes", "", "GPU milliseconds, for the passes that belong to a feature.", ""]
-    wanted = ["Mathdot Detailed Bounced Light", "Process SSAO", "Process SSIL", "Trace Reflections", "Process SSR", "Mathdot Final Picture", "Glow", "Auto exposure", "Tonemap", "Setup Sky", "Atmosphere", "Render Sky", "Render Opaque Pass", "Render 3D Transparent Pass"]
+    wanted = ["Mathdot Lamp Shadows", "Mathdot Detailed Bounced Light", "Process SSAO", "Process SSIL", "Trace Reflections", "Process SSR", "Mathdot Final Picture", "Glow", "Auto exposure", "Tonemap", "Setup Sky", "Atmosphere", "Render Sky", "Render Opaque Pass", "Render 3D Transparent Pass"]
     lines += ["| Row | " + " | ".join(d + " " + w for w in wanted for d in drivers) + " |", "|" + " --- |" * (len(wanted) * len(drivers) + 1)]
-    for row in rows():
+    for row in chosen_rows(options):
         cells = [("%.2f" % results[d].get(row[0], {}).get("passes", {})[w]) if w in results[d].get(row[0], {}).get("passes", {}) else "" for w in wanted for d in drivers]
         if any(cells):
             lines.append("| " + row[0] + " | " + " | ".join(cells) + " |")
@@ -260,6 +357,7 @@ def main():
     p.add_argument("--engine", type=Path, required=True)
     p.add_argument("--drivers", nargs="+", default=["vulkan", "d3d12"] if os.name == "nt" else ["vulkan"])
     p.add_argument("--out", type=Path, default=HERE / "results")
+    p.add_argument("--set", choices=("new", "old", "all"), default="new")
     p.add_argument("--only", default="", help="only rows whose name contains this")
     p.add_argument("--size", default=None, help="for example 1280x720; the default is 1920x1080")
     p.add_argument("--frames", type=int, default=300, help="frames that are measured")
@@ -279,15 +377,17 @@ def main():
     options.out.mkdir(parents=True, exist_ok=True)
     (options.out / ".gdignore").touch()
 
+    shared = tempfile.TemporaryDirectory(ignore_cleanup_errors=True) if sys.version_info >= (3, 10) else tempfile.TemporaryDirectory()
+    options.shared = Path(shared.name)
     results, moving = {}, []
-    todo = [r for r in rows() if options.only in r[0]]
+    todo = [r for r in chosen_rows(options) if options.only in r[0]]
     for driver in options.drivers:
         results[driver] = {}
         for i, row in enumerate(todo):
             r = results[driver][row[0]] = run(options, driver, row, False)
             print("%s %d/%d %-44s %s ms%s" % (driver, i + 1, len(todo), row[0], r.get("gpu_ms", "none"), "   " + r["errors"][0][:90] if r.get("errors") else ""), flush=True)
         if not options.no_clips:
-            for row in clips():
+            for row in chosen_clips(options):
                 if options.only in row[0]:
                     r = run(options, driver, row, True)
                     print("%s %s%s" % (driver, row[0], "   " + r["errors"][0][:90] if r.get("errors") else ""), flush=True)

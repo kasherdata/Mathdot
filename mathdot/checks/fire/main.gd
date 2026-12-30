@@ -12,7 +12,7 @@ extends Node3D
 ##   clip=a_folder      pictures all the way until at=, 30 for each second
 ##   set=lift:3,smoke_color:445566,wind:1|0|0  changes properties of the node
 ##   block=wall         things in the way: wall (and a pillar), roof or room; shapes=mesh or hull instead of plain ones
-##   many=8   that many of the effect, for frame times; time=1 prints them (bursts start again every 1.2 s)
+##   many=8   that many of the effect, for frame times; time=1 prints them (bursts start again every 1.2 s); time=loop goes on
 
 const Kit := preload("res://kit.gd")
 const Cards := preload("res://cards.gd")
@@ -118,7 +118,7 @@ func _process(delta: float) -> void:
 		if time > 2.0:
 			gpu += RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
 			counted += 1
-		if time > 7.0:
+		if time > 7.0 and args["time"] == "1":
 			print("GPU ms %.3f over %d pictures" % [gpu / counted, counted])
 			get_tree().quit()
 		return

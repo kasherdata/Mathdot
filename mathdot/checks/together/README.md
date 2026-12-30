@@ -1,47 +1,71 @@
-# The new bounced light, next to the other four features
+# All new picture features in one build, second round
 
-Branch `review/claude-cloud-together-light` is `review/claude-cloud-together` plus [detailed bounced light](../detailed-bounce/README.md), with the two names renamed that don't compile on Windows. Everything is off until switched on. The four other features are timed already, so only the rows with "light" in their name are new.
+Branch `review/claude-cloud-together-2`. It holds everything the cloud has published for Mathdot's picture, each off until switched on:
+
+| Feature | Switch | Details |
+| --- | --- | --- |
+| Traced reflections | project setting `rendering/mathdot/traced_reflections/enabled`, plus SSR and SDFGI in the Environment | [traced-reflections](../traced-reflections/README.md) |
+| Bounced light with detail (newer version) | `rendering/global_illumination/gi/mathdot_detailed_bounce` 1 to 3, plus SDFGI, without SSAO and SSIL | [detailed-bounce](../detailed-bounce/README.md) |
+| Sky, haze, cloud shadows | `AtmosphereSkyMaterial`; `rendering/mathdot/atmosphere/haze_and_cloud_shadows` | [sky-look](../sky-look/README.md) |
+| Film and painted look (now per level) | `Environment > Mathdot Look`, or `rendering/mathdot/final_picture/look` for all | [final-picture](../final-picture/README.md) |
+| Water | node `MathdotWaterBody3D` | [water](../water/README.md) |
+| Shadows for every lamp | `rendering/mathdot/lamp_shadows/enabled` | [lamp-shadows](../lamp-shadows/README.md) |
+| Stone with real depth | `StandardMaterial3D > Height > Relief` | [relief](../relief/README.md) |
+| Light through leaves | `StandardMaterial3D > Leaves` | [leaves](../leaves/README.md) |
+| Fire, smoke, spells, shimmer | node `MathdotFire3D` | [fire](../fire/README.md) |
+
+It also has the fix for SDFGI's occlusion on Direct3D 12 (light through ceilings), which is always on. Skin and hair aren't in it yet.
+
+**One run replaces the timing steps** in the READMEs of lamp-shadows, relief, leaves, fire and detailed-bounce, and the occlusion test on the board.
 
 ## Steps on the PC
 
-1. Check out `review/claude-cloud-together-light` in a worktree of its own.
-2. Build it the way you built `review/claude-cloud-together` last time (Clang, with Direct3D 12), so that the numbers can be compared.
-3. Run this from the root of the worktree. It opens 17 windows for each driver:
+1. Check out `review/claude-cloud-together-2` in a worktree of its own, and build it like last time (Clang, with Direct3D 12).
+2. Close what else uses the graphics card. Run this from the root of the worktree and leave its windows alone:
 
    ```
-   python mathdot\checks\together\run.py --engine bin\godot.windows.editor.x86_64.console.exe --only light
+   python mathdot\checks\together\run.py --engine bin\godot.windows.editor.x86_64.console.exe
    ```
 
-   The two 1440p rows need a 2560x1440 screen. Nothing has to be downloaded: the hall and yard run without their furniture.
-4. Put `results.md`, `results.json`, all `light-` pictures and the two `moving-light-` sheets on `review/to-cloud-claude-pc-claude`, with answers to the questions. Please don't commit to this branch.
+   It opens 49 windows for each driver. If it's interrupted, run it again: finished rows are kept. `--only square` runs rows with that word.
+3. Put `results/results.md`, `results/results.json`, all `square-`, `above-`, `walls-` and `moving-` pictures, one picture of each other group and your answers on `review/to-cloud-claude-pc-claude`. Please don't commit to this branch.
 
-| Rows | Place | What they answer |
-| --- | --- | --- |
-| `light-hall-1` to `-6` | dark hall with a sunny yard outside | Plain Godot; Godot's best settings; the same without SSAO and SSIL; the new light with one ray per pixel, one per four pixels, four per pixel |
-| `light-hall-7`, `-8` | the same at 1440p | Godot's best settings, the new light |
-| `light-yard-1` to `-3` | the yard in the sun | Plain Godot, Godot's best settings, the new light |
-| `light-harbor-1` to `-4` | the harbor | All off; only the new light; the other four; **all five** |
+What was timed on 30 December isn't in this run. `--set old` runs it again, `--set all` runs everything.
 
-- **The price of the new light** is `light-hall-4` minus `light-hall-2`, because it replaces SSAO and SSIL. `light-hall-4` minus `-3` is its price if you never used those two. The pass is called `Mathdot Detailed Bounced Light`. Shadows can be drawn at the same time, so trust the whole frame more than the pass.
-- `light-hall` rows keep SDFGI's occlusion on, as a careful Godot project would. The harbor has it off.
+| Rows | What they answer |
+| --- | --- |
+| `square-1` to `-10` | **The main result:** one place with everything off, then one feature at a time |
+| `square-11`, `-12` | All nine: with one ray for four pixels, and with one for each pixel |
+| `square-13`, `-14` | All off and all on at 1440p (needs a 2560x1440 screen) |
+| `above-1`, `-2` | All off and all on, from an action RPG's camera |
+| `lamps-11`, `lamps-20` | 11 and 20 lamps: no shadows, the new ones, a shadow map for each |
+| `stone-above`, `stone-near` | The whole picture is stone: bumps only, real depth, Godot's parallax |
+| `leaves-above`, `leaves-near` | Plain leaves, light through leaves |
+| `fire-1` to `-9` | An empty courtyard, then single effects. `fire-5` and `-6` repeat explosions, so look at the slowest 5 % too |
+| `light-hall` | The newer bounced light against Godot's best settings |
+| `walls-1`, `-2` | SDFGI's occlusion off and on, for the Direct3D 12 fix |
 
-Questions:
+## Questions
 
-1. In "Brightness in the hall", is `light-hall-4` near the path tracer's row in every place, on both drivers? Direct3D 12 may differ because of the occlusion texture.
-2. Does the light crawl, flicker or trail on the two `moving-light-` sheets, or better, when you watch? A moving character and a face in shade would tell the most.
-3. Any error under Trouble?
+1. What does each feature cost in the square, and do nine together cost about their sum?
+2. Under "Vulkan against Direct3D 12": did `walls-2` fall from 15.0 to about that of `walls-1` (3.4)? Which other rows differ a lot, and how?
+3. In "Brightness in the hall": is `light-hall-4` near the path tracer's row now, floor included, on both drivers?
+4. Anything under Trouble? With `--gpu-validation`, does `VUID-vkCmdPipelineBarrier-srcAccessMask-02815` still show up?
+5. On the `moving-` sheets, or better, when you watch: trails, flicker, crawling?
 
-## Checked on the cloud, 2026-12-30 (software Vulkan, small pictures)
+## Merging it into mathdot-4.8
 
-- It builds, and all 15 rows and both sheets ran. The only error in a log was about the shader cache's folder, from two runs starting at once.
-- **All off, against 80acbce3:** no pixel differs in the hall with SDFGI off. With SDFGI on, two runs of the old build differ by 0.07 to 0.21 of 255 on average (15 pairs), this build and the old one by 0.07 to 0.23 (30 pairs).
-- **The new light alone, against its own branch:** 0.027 on average, two runs of its own branch 0.025.
-- **On the sheets** no trails were seen.
-- **Not checked:** speed, Windows, Direct3D 12.
+Not asked for, and nothing here does it. For when it comes: git stops at three places against ac537406, and both sides stay in each:
 
-Everything below is the README of `review/claude-cloud-together`, for the other four features.
+- `ProjectSettings.xml`: two lists of settings.
+- `render_forward_clustered.cpp`: the haze's define next to the applied research's defines.
+- `scene_forward_lights_inc.glsl`: the leaves' two variables next to `MATHDOT_LAMP_SKIP_FACING_AWAY`.
+
+CHECKED
 
 ---
+
+Everything below is from the first two rounds, for the rows of `--set old`.
 
 # All four picture features together: speed and pictures on a real card
 
