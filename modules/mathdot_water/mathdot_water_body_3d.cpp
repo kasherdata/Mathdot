@@ -437,7 +437,7 @@ void MathdotWaterBody3D::set_shape(Shape p_shape) {
 }
 
 void MathdotWaterBody3D::set_look(Look p_look) {
-	const Color deep[2] = { Color(0.02, 0.15, 0.18), Color(0.02, 0.36, 0.55) };
+	const Color deep[2] = { Color(0.03, 0.2, 0.22), Color(0.02, 0.36, 0.55) };
 	const Color clear[2] = { Color(0.4, 0.74, 0.74), Color(0.42, 0.93, 0.9) };
 	// Colors that nobody has touched change along with the look.
 	if (deep_color.is_equal_approx(deep[look])) {

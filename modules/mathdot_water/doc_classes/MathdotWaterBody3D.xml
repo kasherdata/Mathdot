@@ -58,7 +58,7 @@
 		<member name="curve" type="Curve3D" setter="set_curve" getter="get_curve">
 			The middle of a river, from its source to its mouth, in the node's own space. The water slopes with it.
 		</member>
-		<member name="deep_color" type="Color" setter="set_deep_color" getter="get_deep_color" default="Color(0.02, 0.15, 0.18, 1)">
+		<member name="deep_color" type="Color" setter="set_deep_color" getter="get_deep_color" default="Color(0.03, 0.2, 0.22, 1)">
 			The color of water that is too deep to see the ground.
 		</member>
 		<member name="default_depth" type="float" setter="set_default_depth" getter="get_default_depth" default="20.0">

@@ -1,12 +1,13 @@
 extends Node3D
 ## godot --path mathdot/checks/water -- scene=harbor water=new look=0 camera=quay time=20 out=/tmp/a.png
 ## water: none, plain or new. look: 0 realistic, 1 painted. Without out=, it just runs.
+## clip=96 writes 96 pictures of a moving scene. set=wind_speed:12.0,look:1 changes the water.
 
 const Kit = preload("res://kit.gd")
 
 
 func _ready() -> void:
-	var args := { "scene": "harbor", "water": "new", "look": "0", "camera": "quay", "time": "20", "out": "", "frames": "12", "set": "" }
+	var args := { "scene": "harbor", "water": "new", "look": "0", "camera": "quay", "time": "20", "out": "", "frames": "12", "set": "", "clip": "0" }
 	for arg in OS.get_cmdline_user_args():
 		var parts := arg.split("=", true, 1)
 		args[parts[0]] = parts[1]
@@ -86,6 +87,16 @@ func _ready() -> void:
 	camera.make_current()
 
 	if args.out == "":
+		return
+	if args.clip != "0":
+		# A series of pictures, 24 for each second of water.
+		for i in int(args.clip) + 6:
+			if water:
+				water.set_water_time(float(args.time) + maxi(i - 6, 0) / 24.0)
+			await RenderingServer.frame_post_draw
+			if i >= 6:
+				get_viewport().get_texture().get_image().save_jpg("%s_%04d.jpg" % [args.out.get_basename(), i - 6], 0.92)
+		get_tree().quit()
 		return
 	for i in int(args.frames):
 		if water:

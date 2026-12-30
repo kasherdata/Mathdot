@@ -94,6 +94,7 @@ vec2 surf_wave(vec2 p) {
 	float phase = turn - number; // From -0.5 to 0.5, and 0 when the crest passes.
 	float vary = 0.45 + 0.9 * slow_noise(p * 0.011 + vec2(number * 0.37, number * 0.13));
 	float open_height = surf.x * vary * bed.openness * (1.0 - smoothstep(4.0, 9.0, bed.depth));
+	open_height *= 1.0 - smoothstep(0.3, 0.8, bed.depth / max(bed.shore, 0.1)); // Only slopes make rollers, not walls and rocks.
 	// Green's law: a wave that slows down grows with depth to the power of -1/4, until it breaks at 0.78 of the depth.
 	float grown = open_height * pow(4.0 / max(bed.depth, 0.05), 0.25);
 	float limit = 0.78 * bed.depth;
@@ -335,7 +336,7 @@ void fragment() {
 
 	vec3 absorb = -log(max(clear_color, vec3(0.002))) / clarity;
 	vec3 passes = exp(-absorb * (path + below * 0.6));
-	float murk = 1.0 - exp(-(path + below * 0.4) / (clarity * 1.7));
+	float murk = 1.0 - exp(-(path + below * 0.4) / (clarity * 2.6));
 	vec3 bottom_light = textureLod(screen_map, bent_uv, 0.0).rgb;
 
 	// Mean mirror strength of a rough sea: Bruneton, Neyret, Holzschuch 2010.
@@ -347,7 +348,7 @@ void fragment() {
 	float white;
 	vec2 foam_uv = wave_pos;
 #ifndef PAINTED
-	float crests = smoothstep(0.03, 0.6, s0.w * size.x * 0.6 + s1.w * size.y * 0.75) * 0.85;
+	float crests = smoothstep(0.03, 0.6, s0.w * size.x * 0.6 + s1.w * size.y * 0.75) * 0.72;
 	float ragged = slow_noise(wave_pos * 0.05 + vec2(water_time * 0.01, 0.0));
 	float shore_width = shore_foam_depth * (0.45 + 1.1 * ragged);
 	float touch = (1.0 - smoothstep(0.0, shore_width, contact)) * (0.5 + 0.6 * ragged);
@@ -364,20 +365,25 @@ void fragment() {
 	white = clamp(white * edge, 0.0, 1.0);
 	passes *= 1.0 - murk;
 	vec3 body = deep_color * murk;
-	vec3 foam_color = vec3(0.86, 0.89, 0.9);
+	vec3 foam_color = vec3(0.78, 0.82, 0.83);
 #else
 	// Drawn water: flat steps of color, a net of light lines, and clear bands of foam at the shore.
 	float line_wobble = slow_noise(wave_pos * 0.035 + water_time * 0.006) * 2.0 - 1.0;
 	float fine_wobble = slow_noise(wave_pos * 0.16 - water_time * 0.012) * 2.0 - 1.0;
-	float from_shore = min(bed.shore, contact * 2.2) + line_wobble * 0.45 + fine_wobble * 0.16;
+	#ifdef RIVER
+	float room = 0.45; // A river is narrow, so its lines stay closer to the bank.
+	#else
+	float room = 1.0;
+	#endif
+	float from_shore = min(bed.shore, contact * 3.0) + (line_wobble * 0.45 + fine_wobble * 0.16) * room;
 	float pixel = max(fwidth(from_shore), 0.002);
-	float band = 1.0 - smoothstep(0.2 - pixel, 0.2 + pixel, from_shore + 0.12 * sin(water_time * 0.9 + line_wobble * 4.0));
+	float band = 1.0 - smoothstep(0.16 - pixel, 0.16 + pixel, from_shore + 0.12 * sin(water_time * 0.9 + line_wobble * 4.0));
 	float roll = fract(water_time * 0.11 + line_wobble * 0.15);
-	float line_at = mix(2.6, 0.35, roll);
+	float line_at = mix(2.6 * room, 0.3, roll);
 	float line_size = mix(0.015, 0.075, roll) * smoothstep(0.0, 0.25, roll) * (0.4 + 1.2 * slow_noise(wave_pos * 0.21));
 	float shore_line = (1.0 - smoothstep(line_size - pixel, line_size + pixel, abs(from_shore - line_at))) * smoothstep(0.42, 0.5, slow_noise(wave_pos * 0.11 + 0.4) + roll * 0.35);
 	float roll2 = fract(roll + 0.5);
-	float line_at2 = mix(2.6, 0.35, roll2);
+	float line_at2 = mix(2.6 * room, 0.3, roll2);
 	float line_size2 = mix(0.015, 0.075, roll2) * smoothstep(0.0, 0.25, roll2) * (0.4 + 1.2 * slow_noise(wave_pos * 0.17 + 0.3));
 	shore_line = max(shore_line, (1.0 - smoothstep(line_size2 - pixel, line_size2 + pixel, abs(from_shore - line_at2))) * smoothstep(0.42, 0.5, slow_noise(wave_pos * 0.09 + 0.1) + roll2 * 0.35));
 
@@ -393,21 +399,22 @@ void fragment() {
 	#endif
 	float net_pixel = clamp(length(fwidth(net_uv)) * 9.0, 0.02, 1.0);
 	float patches = smoothstep(0.3, 0.75, slow_noise(wave_pos * 0.023 + water_time * 0.004));
-	float net_line = (1.0 - smoothstep(0.035 - net_pixel * 0.5, 0.045 + net_pixel, net)) * patches * (1.0 - smoothstep(0.3, 1.0, net_pixel));
+	float net_line = (1.0 - smoothstep(0.015, 0.03 + net_pixel, net)) * patches * (1.0 - smoothstep(0.3, 1.0, net_pixel));
 	float crests = smoothstep(0.35, 0.5, s0.w * size.x * 0.6 + s1.w * size.y);
 	white = max(max(band, shore_line), crests * step(texture(pattern_map, wave_pos / 6.0).r, 0.55));
 	white = max(white, roller.y > 0.45 ? 1.0 : 0.0);
 	#ifdef RIVER
-	float streak = flowing_foam(clamp(flow.z, 0.0, 1.0), 3.4, velocity, 2.2, 0.1);
-	white = max(white, smoothstep(0.3, 0.7, streak));
+	float streak = flowing_foam(clamp(flow.z * 0.65, 0.0, 0.6), 3.4, velocity, 2.2, 0.1);
+	white = max(white, smoothstep(0.35, 0.6, streak) * 0.92);
 	#endif
 	white = clamp(white * foam_amount * edge, 0.0, 1.0);
+	murk = max(murk, 0.3 * smoothstep(0.0, 0.3, contact)); // Drawn water has a color of its own, also where it is shallow.
 	// Three steps of depth with soft borders instead of an even fade.
 	float steps = murk * 3.0;
 	float stepped = (floor(steps) + smoothstep(0.35, 0.65, fract(steps))) / 3.0;
 	murk = mix(murk, stepped, 0.75);
 	vec3 body = mix(mix(clear_color * 0.55, deep_color, 0.35), deep_color, smoothstep(0.3, 0.9, murk)) * murk;
-	body = mix(body, clear_color * 1.15, net_line * 0.6);
+	body = mix(body, clear_color * 1.15, net_line * 0.42);
 	passes = mix(vec3(1.0), clear_color, clamp(murk * 1.6, 0.0, 1.0)) * (1.0 - murk);
 	vec3 foam_color = vec3(0.95, 0.98, 1.0);
 	mirror *= 0.75;

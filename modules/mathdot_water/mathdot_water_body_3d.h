@@ -40,7 +40,7 @@ private:
 	float surf_height = 0.0;
 	float surf_period = 7.0;
 
-	Color deep_color = Color(0.02, 0.15, 0.18);
+	Color deep_color = Color(0.03, 0.2, 0.22);
 	Color clear_color = Color(0.4, 0.74, 0.74);
 	float clarity = 4.0;
 	float refraction = 1.0;

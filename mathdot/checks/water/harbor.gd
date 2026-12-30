@@ -7,7 +7,7 @@ const Kit = preload("res://kit.gd")
 const CAMERAS := {
 	"quay": [Vector3(-27, 3.4, -24), Vector3(12, 0.2, 12), 62.0],
 	"sea": [Vector3(6, 3.6, 51), Vector3(-60, 0.4, 84), 60.0],
-	"beach": [Vector3(52, 4.2, 38), Vector3(24, -1.5, 70), 62.0],
+	"beach": [Vector3(35.5, 2.7, 50), Vector3(22, -1.2, 70), 64.0],
 	"above": [Vector3(-10, 46, 98), Vector3(4, 0, 4), 55.0],
 	"clear": [Vector3(25.5, 2.6, -8.0), Vector3(33.0, -1.4, 0.5), 60.0],
 }
