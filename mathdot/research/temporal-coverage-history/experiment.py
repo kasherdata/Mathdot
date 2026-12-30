@@ -122,12 +122,12 @@ def guides(neigh,ni,cov,flat):
  for k in range(NID):
   mask=(ni==k)[...,None];E.append((neigh*mask).sum(0)/np.maximum(mask.sum(0),1))
  return pair,ok,np.stack(E,-2)
-def simulate(C,I,V,R,Cov,Rev,flat,mode):
+def simulate(C,I,V,R,Cov,Rev,flat,mode,coverage_budget=None,noise_bound=None):
  out=[C[0].copy()];one=np.eye(NID)[I[0]];state=one.copy();valid=flat[I[0]]
  if mode in ["direct","direct_temporal","direct_temporal_uncorrected"]:
   pair,ok,est=guides(neighbors(C[0]),neighbors(I[0]),Cov[0],flat)
   out[0]=np.where(ok[...,None],(Cov[0][...,None]*est).sum(-2),C[0]);state=np.where(ok[...,None],Cov[0],one);valid=ok
- stats={"eligible":0,"corrected":0,"reset":0,"bad_revision":0,"support_refused":0,"coverage_identity_max":0.,"state_color_residual_max":0.}
+ stats={"eligible":0,"corrected":0,"reset":0,"bad_revision":0,"support_refused":0,"coverage_identity_max":0.,"state_color_residual_max":0.,"risk_limited":0}
  for t in range(1,T):
   c=C[t];ii=I[t];v=V[t];ni=neighbors(ii);neigh=neighbors(c)
   if mode=="none":out.append(c.copy());continue
@@ -152,6 +152,15 @@ def simulate(C,I,V,R,Cov,Rev,flat,mode):
   # On known-pair but uncertified source, reset to actual current shade (not invented hidden color).
   reset=ok&~approved
   f=1/16
+  if coverage_budget is not None:
+   assert mode=="direct_temporal" and noise_bound is not None and noise_bound>0
+   delta=.5*np.sum(abs(Cov[t]-a),axis=-1)
+   # Bound contribution from uncertain two-layer contrast to the blend, not total noise/history error.
+   wh=np.minimum(1-f,coverage_budget/np.maximum(2*noise_bound*delta,1e-12))
+   newly_visible=np.any((Cov[t]>1e-8)&(a<=1e-8),axis=-1)
+   wh=np.where(newly_visible,0,wh)
+   stats["risk_limited"]+=int((approved&(wh<1-f-1e-9)).sum())
+   f=(1-wh)[...,None]
   is_direct=mode in ["direct_temporal","direct_temporal_uncorrected"]
   current=direct if is_direct else c
   current_cov=Cov[t] if is_direct else one
