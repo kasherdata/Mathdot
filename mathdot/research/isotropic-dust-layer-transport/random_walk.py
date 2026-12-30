@@ -2,7 +2,7 @@
 import numpy as np
 from model import nodes,layered,symmetric_table,substrate,PI
 
-def walk(tau,omega,alpha,kd,ks,mi,N,seed):
+def walk(tau,omega,alpha,kd,ks,mi,N,seed,g=0.):
     rg=np.random.default_rng(seed)
     z=np.zeros(N);d=np.zeros((N,3));d[:,0]=-np.sqrt(1-mi*mi);d[:,2]=mi
     weight=np.ones(N);scattered=np.zeros(N,bool)
@@ -18,7 +18,15 @@ def walk(tau,omega,alpha,kd,ks,mi,N,seed):
             sflag.extend(scattered[top]);wout.extend(weight[top])
         if np.any(hit):
             count=hit.sum();u=rg.uniform(-1,1,count);p=rg.uniform(0,2*PI,count)
-            d[hit]=np.stack([np.sqrt(1-u*u)*np.cos(p),np.sqrt(1-u*u)*np.sin(p),u],1)
+            if g==0:
+                d[hit]=np.stack([np.sqrt(1-u*u)*np.cos(p),np.sqrt(1-u*u)*np.sin(p),u],1)
+            else:
+                u=(1+g*g-((1-g*g)/(1+g*u))**2)/(2*g)
+                u=np.clip(u,-1,1);axis=d[hit]
+                helper=np.zeros_like(axis);helper[:,2]=1;helper[abs(axis[:,2])>.95]=[1,0,0]
+                ex=np.cross(helper,axis);ex/=np.linalg.norm(ex,axis=1)[:,None]
+                ey=np.cross(axis,ex);s=np.sqrt(1-u*u)
+                d[hit]=u[:,None]*axis+(s*np.cos(p))[:,None]*ex+(s*np.sin(p))[:,None]*ey
             z[hit]=nz[hit];weight[hit]*=omega;scattered[hit]=True
         if np.any(bottom):
             ids=np.flatnonzero(bottom);wi=-d[ids];mi0=-wi[:,2]
