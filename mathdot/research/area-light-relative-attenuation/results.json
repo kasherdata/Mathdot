@@ -1,0 +1,1695 @@
+[
+  {
+    "frontRefused": 121,
+    "stats": {
+      "all:native": {
+        "n": 8679,
+        "finite": 8679,
+        "max": 650000000,
+        "bad01": 5895,
+        "bad1": 951,
+        "zero": 1637,
+        "nonfinite": 0,
+        "rms": 10047309.26888581
+      },
+      "C0:native": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 1215.9347534179688,
+        "bad01": 724,
+        "bad1": 7,
+        "zero": 164,
+        "nonfinite": 0,
+        "rms": 41.799759117905744
+      },
+      "e1:native": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 1814453.125,
+        "bad01": 876,
+        "bad1": 275,
+        "zero": 275,
+        "nonfinite": 0,
+        "rms": 103778.61625563877
+      },
+      "defaultAnd2:native": {
+        "n": 2492,
+        "finite": 2492,
+        "max": 1814453.125,
+        "bad01": 1404,
+        "bad1": 327,
+        "zero": 546,
+        "nonfinite": 0,
+        "rms": 77955.46471983046
+      },
+      "all:nativeRelaxed": {
+        "n": 8679,
+        "finite": 8679,
+        "max": 650000000,
+        "bad01": 5878,
+        "bad1": 951,
+        "zero": 1439,
+        "nonfinite": 0,
+        "rms": 10047311.079346973
+      },
+      "C0:nativeRelaxed": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 5.440618551384298,
+        "bad01": 709,
+        "bad1": 4,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.5806540688256876
+      },
+      "e1:nativeRelaxed": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 1814453.125,
+        "bad01": 866,
+        "bad1": 279,
+        "zero": 238,
+        "nonfinite": 0,
+        "rms": 103784.82223260627
+      },
+      "defaultAnd2:nativeRelaxed": {
+        "n": 2492,
+        "finite": 2492,
+        "max": 1814453.125,
+        "bad01": 1394,
+        "bad1": 332,
+        "zero": 471,
+        "nonfinite": 0,
+        "rms": 77958.73357615223
+      },
+      "all:localHalf": {
+        "n": 8679,
+        "finite": 8679,
+        "max": 1215.9347534179688,
+        "bad01": 3565,
+        "bad1": 37,
+        "zero": 707,
+        "nonfinite": 0,
+        "rms": 35.095694512361185
+      },
+      "C0:localHalf": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 1215.9347534179688,
+        "bad01": 724,
+        "bad1": 7,
+        "zero": 164,
+        "nonfinite": 0,
+        "rms": 41.799759117905744
+      },
+      "e1:localHalf": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 49.114227294921875,
+        "bad01": 366,
+        "bad1": 12,
+        "zero": 141,
+        "nonfinite": 0,
+        "rms": 2.834595487497107
+      },
+      "defaultAnd2:localHalf": {
+        "n": 2492,
+        "finite": 2492,
+        "max": 49.114227294921875,
+        "bad01": 788,
+        "bad1": 18,
+        "zero": 281,
+        "nonfinite": 0,
+        "rms": 2.105013246267005
+      },
+      "all:geometryF32": {
+        "n": 8679,
+        "finite": 8679,
+        "max": 1,
+        "bad01": 3019,
+        "bad1": 0,
+        "zero": 8,
+        "nonfinite": 0,
+        "rms": 0.5461793018167365
+      },
+      "C0:geometryF32": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.9999999974994876,
+        "bad01": 613,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.5484553203684517
+      },
+      "e1:geometryF32": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 1,
+        "bad01": 7,
+        "bad1": 0,
+        "zero": 2,
+        "nonfinite": 0,
+        "rms": 0.040260469737795186
+      },
+      "defaultAnd2:geometryF32": {
+        "n": 2492,
+        "finite": 2492,
+        "max": 1,
+        "bad01": 422,
+        "bad1": 0,
+        "zero": 2,
+        "nonfinite": 0,
+        "rms": 0.3779749672856488
+      },
+      "all:algebraOnly": {
+        "n": 8679,
+        "finite": 8679,
+        "max": 65504000000,
+        "bad01": 4752,
+        "bad1": 1009,
+        "zero": 1637,
+        "nonfinite": 0,
+        "rms": 841308304.5589343
+      },
+      "C0:algebraOnly": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 1214.9810791015625,
+        "bad01": 346,
+        "bad1": 7,
+        "zero": 164,
+        "nonfinite": 0,
+        "rms": 41.77105657563534
+      },
+      "e1:algebraOnly": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 1814453.125,
+        "bad01": 876,
+        "bad1": 275,
+        "zero": 275,
+        "nonfinite": 0,
+        "rms": 103751.89111070654
+      },
+      "defaultAnd2:algebraOnly": {
+        "n": 2492,
+        "finite": 2492,
+        "max": 1814453.125,
+        "bad01": 1259,
+        "bad1": 347,
+        "zero": 546,
+        "nonfinite": 0,
+        "rms": 77937.91436917559
+      },
+      "all:both": {
+        "n": 8679,
+        "finite": 8679,
+        "max": 0.029464876385131067,
+        "bad01": 305,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0031682678910472883
+      },
+      "C0:both": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.013479060189172968,
+        "bad01": 64,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0026062182615900495
+      },
+      "e1:both": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 0.02439649486366645,
+        "bad01": 6,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0014548904942601755
+      },
+      "defaultAnd2:both": {
+        "n": 2492,
+        "finite": 2492,
+        "max": 0.02439649486366645,
+        "bad01": 8,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0011470968934647059
+      },
+      "all:fullF32": {
+        "n": 8679,
+        "finite": 8679,
+        "max": 0.0044577790166803735,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.00008552568448879178
+      },
+      "C0:fullF32": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.0008812650975684229,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.00003716967907324554
+      },
+      "e1:fullF32": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 0.001063080348495259,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.00006854291552087951
+      },
+      "defaultAnd2:fullF32": {
+        "n": 2492,
+        "finite": 2492,
+        "max": 0.001063080348495259,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.00005805845711688695
+      },
+      "all:refHalf": {
+        "n": 8679,
+        "finite": 8679,
+        "max": 0.029464876385131067,
+        "bad01": 305,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0031675382910279354
+      },
+      "C0:refHalf": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.013479060189172968,
+        "bad01": 64,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0026057428505065353
+      },
+      "e1:refHalf": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 0.02439649486366645,
+        "bad01": 6,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0014540607869553477
+      },
+      "defaultAnd2:refHalf": {
+        "n": 2492,
+        "finite": 2492,
+        "max": 0.02439649486366645,
+        "bad01": 8,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0011458013153702311
+      },
+      "e2:native": {
+        "n": 1243,
+        "finite": 1243,
+        "max": 759765.625,
+        "bad01": 528,
+        "bad1": 52,
+        "zero": 271,
+        "nonfinite": 0,
+        "rms": 36897.89650386314
+      },
+      "e2:nativeRelaxed": {
+        "n": 1243,
+        "finite": 1243,
+        "max": 759765.625,
+        "bad01": 528,
+        "bad1": 53,
+        "zero": 233,
+        "nonfinite": 0,
+        "rms": 36894.20275604409
+      },
+      "e2:localHalf": {
+        "n": 1243,
+        "finite": 1243,
+        "max": 10.43081283569336,
+        "bad01": 422,
+        "bad1": 6,
+        "zero": 140,
+        "nonfinite": 0,
+        "rms": 0.8999078037461115
+      },
+      "e2:geometryF32": {
+        "n": 1243,
+        "finite": 1243,
+        "max": 0.999348449203209,
+        "bad01": 415,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.533658164378815
+      },
+      "e2:algebraOnly": {
+        "n": 1243,
+        "finite": 1243,
+        "max": 759765.625,
+        "bad01": 383,
+        "bad1": 72,
+        "zero": 271,
+        "nonfinite": 0,
+        "rms": 36899.08735680221
+      },
+      "e2:both": {
+        "n": 1243,
+        "finite": 1243,
+        "max": 0.022077158558346528,
+        "bad01": 2,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0007149058445881538
+      },
+      "e2:fullF32": {
+        "n": 1243,
+        "finite": 1243,
+        "max": 0.0005617880569893053,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.00004513347397123523
+      },
+      "e2:refHalf": {
+        "n": 1243,
+        "finite": 1243,
+        "max": 0.022077158558346528,
+        "bad01": 2,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0007124324518638281
+      },
+      "e0:native": {
+        "n": 1251,
+        "finite": 1251,
+        "max": 7089843.75,
+        "bad01": 897,
+        "bad1": 298,
+        "zero": 167,
+        "nonfinite": 0,
+        "rms": 431930.0284148272
+      },
+      "e0:nativeRelaxed": {
+        "n": 1251,
+        "finite": 1251,
+        "max": 7089843.75,
+        "bad01": 899,
+        "bad1": 298,
+        "zero": 166,
+        "nonfinite": 0,
+        "rms": 432067.052698284
+      },
+      "e0:localHalf": {
+        "n": 1251,
+        "finite": 1251,
+        "max": 242.35248565673828,
+        "bad01": 358,
+        "bad1": 3,
+        "zero": 4,
+        "nonfinite": 0,
+        "rms": 11.868254820989685
+      },
+      "e0:geometryF32": {
+        "n": 1251,
+        "finite": 1251,
+        "max": 1,
+        "bad01": 206,
+        "bad1": 0,
+        "zero": 4,
+        "nonfinite": 0,
+        "rms": 0.05759146672513753
+      },
+      "e0:algebraOnly": {
+        "n": 1251,
+        "finite": 1251,
+        "max": 7089843.75,
+        "bad01": 898,
+        "bad1": 298,
+        "zero": 167,
+        "nonfinite": 0,
+        "rms": 431888.25104917877
+      },
+      "e0:both": {
+        "n": 1251,
+        "finite": 1251,
+        "max": 0.029464876385131067,
+        "bad01": 202,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.006634852490634591
+      },
+      "e0:fullF32": {
+        "n": 1251,
+        "finite": 1251,
+        "max": 0.001911680684636854,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0000681320360468112
+      },
+      "e0:refHalf": {
+        "n": 1251,
+        "finite": 1251,
+        "max": 0.029464876385131067,
+        "bad01": 202,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0066348202969781596
+      },
+      "e-1:native": {
+        "n": 1245,
+        "finite": 1245,
+        "max": 24828124.991170518,
+        "bad01": 661,
+        "bad1": 235,
+        "zero": 92,
+        "nonfinite": 0,
+        "rms": 2100113.697368384
+      },
+      "e-1:nativeRelaxed": {
+        "n": 1245,
+        "finite": 1245,
+        "max": 24812499.991170518,
+        "bad01": 655,
+        "bad1": 232,
+        "zero": 92,
+        "nonfinite": 0,
+        "rms": 2100145.5716903694
+      },
+      "e-1:localHalf": {
+        "n": 1245,
+        "finite": 1245,
+        "max": 1215.9347534179688,
+        "bad01": 110,
+        "bad1": 8,
+        "zero": 1,
+        "nonfinite": 0,
+        "rms": 91.83753597177922
+      },
+      "e-1:geometryF32": {
+        "n": 1245,
+        "finite": 1245,
+        "max": 1,
+        "bad01": 98,
+        "bad1": 0,
+        "zero": 2,
+        "nonfinite": 0,
+        "rms": 0.04889941390998317
+      },
+      "e-1:algebraOnly": {
+        "n": 1245,
+        "finite": 1245,
+        "max": 24812499.991170518,
+        "bad01": 659,
+        "bad1": 235,
+        "zero": 92,
+        "nonfinite": 0,
+        "rms": 2100075.290996824
+      },
+      "e-1:both": {
+        "n": 1245,
+        "finite": 1245,
+        "max": 0.028951577980603105,
+        "bad01": 94,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.004774464147868929
+      },
+      "e-1:fullF32": {
+        "n": 1245,
+        "finite": 1245,
+        "max": 0.0044577790166803735,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.00019372691090906486
+      },
+      "e-1:refHalf": {
+        "n": 1245,
+        "finite": 1245,
+        "max": 0.028951577980603105,
+        "bad01": 94,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.004771986946942012
+      },
+      "e3:native": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 308593.75,
+        "bad01": 946,
+        "bad1": 43,
+        "zero": 294,
+        "nonfinite": 0,
+        "rms": 14468.387233471778
+      },
+      "e3:nativeRelaxed": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 308593.75,
+        "bad01": 945,
+        "bad1": 41,
+        "zero": 253,
+        "nonfinite": 0,
+        "rms": 14459.834463792979
+      },
+      "e3:localHalf": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 1.4901161193847656,
+        "bad01": 610,
+        "bad1": 8,
+        "zero": 142,
+        "nonfinite": 0,
+        "rms": 0.6884115684587652
+      },
+      "e3:geometryF32": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 0.9999999346150817,
+        "bad01": 600,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.6779738671280818
+      },
+      "e3:algebraOnly": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 308593.75,
+        "bad01": 898,
+        "bad1": 62,
+        "zero": 294,
+        "nonfinite": 0,
+        "rms": 14465.826135968497
+      },
+      "e3:both": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 0.015086071687725426,
+        "bad01": 1,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0005422649531880764
+      },
+      "e3:fullF32": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 0.000719123265094035,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.000045198326012555436
+      },
+      "e3:refHalf": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 0.015086071687725426,
+        "bad01": 1,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0005402383994001288
+      },
+      "e5:native": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 334500000,
+        "bad01": 987,
+        "bad1": 30,
+        "zero": 270,
+        "nonfinite": 0,
+        "rms": 9617974.10405363
+      },
+      "e5:nativeRelaxed": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 334500000,
+        "bad01": 986,
+        "bad1": 30,
+        "zero": 232,
+        "nonfinite": 0,
+        "rms": 9617974.104067449
+      },
+      "e5:localHalf": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 1,
+        "bad01": 786,
+        "bad1": 0,
+        "zero": 143,
+        "nonfinite": 0,
+        "rms": 0.7802996913376401
+      },
+      "e5:geometryF32": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 0.999999999567779,
+        "bad01": 786,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.7802960197063866
+      },
+      "e5:algebraOnly": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 35104000000,
+        "bad01": 635,
+        "bad1": 46,
+        "zero": 270,
+        "nonfinite": 0,
+        "rms": 993333546.3563828
+      },
+      "e5:both": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 0.00119563255787318,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.00011464707212678339
+      },
+      "e5:fullF32": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 0.0000013376439228058178,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 2.261233818683893e-7
+      },
+      "e5:refHalf": {
+        "n": 1249,
+        "finite": 1249,
+        "max": 0.00119563255787318,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.00011464707212678339
+      },
+      "e10:native": {
+        "n": 1193,
+        "finite": 1193,
+        "max": 650000000,
+        "bad01": 1000,
+        "bad1": 18,
+        "zero": 268,
+        "nonfinite": 0,
+        "rms": 25154214.217320357
+      },
+      "e10:nativeRelaxed": {
+        "n": 1193,
+        "finite": 1193,
+        "max": 650000000,
+        "bad01": 999,
+        "bad1": 18,
+        "zero": 225,
+        "nonfinite": 0,
+        "rms": 25154214.217320357
+      },
+      "e10:localHalf": {
+        "n": 1193,
+        "finite": 1193,
+        "max": 1,
+        "bad01": 913,
+        "bad1": 0,
+        "zero": 136,
+        "nonfinite": 0,
+        "rms": 0.8643656446900113
+      },
+      "e10:geometryF32": {
+        "n": 1193,
+        "finite": 1193,
+        "max": 0.9999999999818012,
+        "bad01": 907,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.8643700664293046
+      },
+      "e10:algebraOnly": {
+        "n": 1193,
+        "finite": 1193,
+        "max": 65504000000,
+        "bad01": 403,
+        "bad1": 21,
+        "zero": 268,
+        "nonfinite": 0,
+        "rms": 2028833405.9516692
+      },
+      "e10:both": {
+        "n": 1193,
+        "finite": 1193,
+        "max": 0.00045462731480089833,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0000670827770974008
+      },
+      "e10:fullF32": {
+        "n": 1193,
+        "finite": 1193,
+        "max": 0.0000024951394088277204,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 2.1093347232925983e-7
+      },
+      "e10:refHalf": {
+        "n": 1193,
+        "finite": 1193,
+        "max": 0.00045462731480089833,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0000670827770974008
+      },
+      "C10:native": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 1215.9347534179688,
+        "bad01": 1098,
+        "bad1": 112,
+        "zero": 31,
+        "nonfinite": 0,
+        "rms": 65.6232654109981
+      },
+      "C10:nativeRelaxed": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 1215.9347534179688,
+        "bad01": 1095,
+        "bad1": 113,
+        "zero": 1,
+        "nonfinite": 0,
+        "rms": 59.28918598476686
+      },
+      "C10:localHalf": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 1215.9347508630417,
+        "bad01": 721,
+        "bad1": 6,
+        "zero": 159,
+        "nonfinite": 0,
+        "rms": 29.014337392699357
+      },
+      "C10:geometryF32": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.9999999975413448,
+        "bad01": 611,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.5467581690005537
+      },
+      "C10:algebraOnly": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 1214.9810791015625,
+        "bad01": 739,
+        "bad1": 136,
+        "zero": 31,
+        "nonfinite": 0,
+        "rms": 65.57249464558463
+      },
+      "C10:both": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.014059355336206487,
+        "bad01": 61,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.002601400788362679
+      },
+      "C10:fullF32": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.0005363139253889033,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.00003102879684280449
+      },
+      "C10:refHalf": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.014059355336206487,
+        "bad01": 61,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0026011952240683387
+      },
+      "C100:native": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 650000000,
+        "bad01": 1331,
+        "bad1": 340,
+        "zero": 17,
+        "nonfinite": 0,
+        "rms": 15493767.316223158
+      },
+      "C100:nativeRelaxed": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 650000000,
+        "bad01": 1332,
+        "bad1": 342,
+        "zero": 13,
+        "nonfinite": 0,
+        "rms": 15493767.256660966
+      },
+      "C100:localHalf": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 1215.9341889950408,
+        "bad01": 721,
+        "bad1": 4,
+        "zero": 163,
+        "nonfinite": 0,
+        "rms": 28.99032690097962
+      },
+      "C100:geometryF32": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.9999999981582834,
+        "bad01": 611,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.5483866412629851
+      },
+      "C100:algebraOnly": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 24896000000,
+        "bad01": 1038,
+        "bad1": 359,
+        "zero": 17,
+        "nonfinite": 0,
+        "rms": 593435115.5527496
+      },
+      "C100:both": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.02312911685682443,
+        "bad01": 55,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0026935574971634914
+      },
+      "C100:fullF32": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.0010135379142280495,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.000034845051096577574
+      },
+      "C100:refHalf": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.02312911685682443,
+        "bad01": 55,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.002693400146621826
+      },
+      "C1000:native": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 576500000,
+        "bad01": 1378,
+        "bad1": 349,
+        "zero": 414,
+        "nonfinite": 0,
+        "rms": 15952616.830489011
+      },
+      "C1000:nativeRelaxed": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 576500000,
+        "bad01": 1378,
+        "bad1": 349,
+        "zero": 414,
+        "nonfinite": 0,
+        "rms": 15952616.921144696
+      },
+      "C1000:localHalf": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 1215.9347534179688,
+        "bad01": 728,
+        "bad1": 11,
+        "zero": 159,
+        "nonfinite": 0,
+        "rms": 41.02740006420476
+      },
+      "C1000:geometryF32": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.9999999999272049,
+        "bad01": 608,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.5465744331259712
+      },
+      "C1000:algebraOnly": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 65504000000,
+        "bad01": 1277,
+        "bad1": 361,
+        "zero": 414,
+        "nonfinite": 0,
+        "rms": 1771487678.3123355
+      },
+      "C1000:both": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.02835958691772267,
+        "bad01": 54,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0034884496200755857
+      },
+      "C1000:fullF32": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.001029650356277798,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.00005088110176997
+      },
+      "C1000:refHalf": {
+        "n": 1760,
+        "finite": 1760,
+        "max": 0.02835958691772267,
+        "bad01": 54,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.0034883594054137676
+      },
+      "C10000:native": {
+        "n": 1639,
+        "finite": 1639,
+        "max": 24828124.991170518,
+        "bad01": 1364,
+        "bad1": 143,
+        "zero": 1011,
+        "nonfinite": 0,
+        "rms": 1870750.9768761308
+      },
+      "C10000:nativeRelaxed": {
+        "n": 1639,
+        "finite": 1639,
+        "max": 24812499.991170518,
+        "bad01": 1364,
+        "bad1": 143,
+        "zero": 1011,
+        "nonfinite": 0,
+        "rms": 1870802.1654150784
+      },
+      "C10000:localHalf": {
+        "n": 1639,
+        "finite": 1639,
+        "max": 1214.977029239765,
+        "bad01": 671,
+        "bad1": 9,
+        "zero": 62,
+        "nonfinite": 0,
+        "rms": 32.12593859873665
+      },
+      "C10000:geometryF32": {
+        "n": 1639,
+        "finite": 1639,
+        "max": 1,
+        "bad01": 576,
+        "bad1": 0,
+        "zero": 8,
+        "nonfinite": 0,
+        "rms": 0.5402767943834206
+      },
+      "C10000:algebraOnly": {
+        "n": 1639,
+        "finite": 1639,
+        "max": 24812499.991170518,
+        "bad01": 1352,
+        "bad1": 146,
+        "zero": 1011,
+        "nonfinite": 0,
+        "rms": 1870710.2670589013
+      },
+      "C10000:both": {
+        "n": 1639,
+        "finite": 1639,
+        "max": 0.029464876385131067,
+        "bad01": 71,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.004211241920838151
+      },
+      "C10000:fullF32": {
+        "n": 1639,
+        "finite": 1639,
+        "max": 0.0044577790166803735,
+        "bad01": 0,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.00017925392426646053
+      },
+      "C10000:refHalf": {
+        "n": 1639,
+        "finite": 1639,
+        "max": 0.029464876385131067,
+        "bad01": 71,
+        "bad1": 0,
+        "zero": 0,
+        "nonfinite": 0,
+        "rms": 0.004208975611451529
+      }
+    }
+  },
+  {
+    "examples": [
+      {
+        "e": 1,
+        "d": 0.00005,
+        "R": 4.999999925494195,
+        "ideal": 0.000025,
+        "nativeHalf": 0.000025033950805664062,
+        "stableHalf": 0.000024974346160888672
+      },
+      {
+        "e": 1,
+        "d": 0.0001,
+        "R": 4.999999925494195,
+        "ideal": 0.0001,
+        "nativeHalf": 0.00010001659393310547,
+        "stableHalf": 0.00010001659393310547
+      },
+      {
+        "e": 1,
+        "d": 0.0005,
+        "R": 4.999999925494195,
+        "ideal": 0.0004999999999999999,
+        "nativeHalf": 0.0005002021789550781,
+        "stableHalf": 0.0005002021789550781
+      },
+      {
+        "e": 1,
+        "d": 0.001,
+        "R": 4.999999925494195,
+        "ideal": 0.000999999999999997,
+        "nativeHalf": 0.0010004043579101562,
+        "stableHalf": 0.0010004043579101562
+      },
+      {
+        "e": 1,
+        "d": 0.002,
+        "R": 4.999999925494195,
+        "ideal": 0.0019999999999998973,
+        "nativeHalf": 0.0020008087158203125,
+        "stableHalf": 0.0020008087158203125
+      },
+      {
+        "e": 1,
+        "d": 0.004,
+        "R": 4.999999925494195,
+        "ideal": 0.003999999999996723,
+        "nativeHalf": 0.004001617431640625,
+        "stableHalf": 0.004001617431640625
+      },
+      {
+        "e": 1,
+        "d": 0.01,
+        "R": 4.999999925494195,
+        "ideal": 0.009999999999680001,
+        "nativeHalf": 0.01000213623046875,
+        "stableHalf": 0.01000213623046875
+      },
+      {
+        "e": 1,
+        "d": 0.05,
+        "R": 4.999999925494195,
+        "ideal": 0.04999999899999995,
+        "nativeHalf": 0.04998779296875,
+        "stableHalf": 0.04998779296875
+      },
+      {
+        "e": 1,
+        "d": 1,
+        "R": 4.999999925494195,
+        "ideal": 0.9968025598095703,
+        "nativeHalf": 0.99658203125,
+        "stableHalf": 0.99658203125
+      },
+      {
+        "e": 1,
+        "d": 4.99,
+        "R": 4.999999925494195,
+        "ideal": 0.000317444553469723,
+        "nativeHalf": 0.0004360675811767578,
+        "stableHalf": 0.0003173351287841797
+      },
+      {
+        "e": 1,
+        "d": 4095,
+        "R": 4096,
+        "ideal": 0.003902436990316078,
+        "nativeHalf": 0,
+        "stableHalf": 0.003902435302734375
+      },
+      {
+        "e": 2,
+        "d": 0.00005,
+        "R": 4.999999925494195,
+        "ideal": 0.25,
+        "nativeHalf": 0.00016379356384277344,
+        "stableHalf": 0.25
+      },
+      {
+        "e": 2,
+        "d": 0.0001,
+        "R": 4.999999925494195,
+        "ideal": 1,
+        "nativeHalf": 0.0006551742553710938,
+        "stableHalf": 1
+      },
+      {
+        "e": 2,
+        "d": 0.0005,
+        "R": 4.999999925494195,
+        "ideal": 0.9999999999999998,
+        "nativeHalf": 0.016387939453125,
+        "stableHalf": 1
+      },
+      {
+        "e": 2,
+        "d": 0.001,
+        "R": 4.999999925494195,
+        "ideal": 0.9999999999999969,
+        "nativeHalf": 0.0655517578125,
+        "stableHalf": 1
+      },
+      {
+        "e": 2,
+        "d": 0.002,
+        "R": 4.999999925494195,
+        "ideal": 0.9999999999999487,
+        "nativeHalf": 0.26220703125,
+        "stableHalf": 1
+      },
+      {
+        "e": 2,
+        "d": 0.004,
+        "R": 4.999999925494195,
+        "ideal": 0.9999999999991809,
+        "nativeHalf": 1,
+        "stableHalf": 1
+      },
+      {
+        "e": 2,
+        "d": 0.01,
+        "R": 4.999999925494195,
+        "ideal": 0.999999999968,
+        "nativeHalf": 0.99951171875,
+        "stableHalf": 1
+      },
+      {
+        "e": 2,
+        "d": 0.05,
+        "R": 4.999999925494195,
+        "ideal": 0.9999999799999989,
+        "nativeHalf": 1,
+        "stableHalf": 1
+      },
+      {
+        "e": 2,
+        "d": 1,
+        "R": 4.999999925494195,
+        "ideal": 0.9968025598095703,
+        "nativeHalf": 0.99658203125,
+        "stableHalf": 0.99658203125
+      },
+      {
+        "e": 2,
+        "d": 4.99,
+        "R": 4.999999925494195,
+        "ideal": 0.00006361614297990441,
+        "nativeHalf": 0.00008744001388549805,
+        "stableHalf": 0.0000635981559753418
+      },
+      {
+        "e": 2,
+        "d": 4095,
+        "R": 4096,
+        "ideal": 9.529760660112522e-7,
+        "nativeHalf": 0,
+        "stableHalf": 9.5367431640625e-7
+      }
+    ],
+    "position": [
+      {
+        "C": 0,
+        "d": 0.0001,
+        "represented": 0.00009999999747378752,
+        "native": 0,
+        "localHalf": 0,
+        "full": 0.00009999999747378752,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 0,
+        "d": 0.001,
+        "represented": 0.0010000000474974513,
+        "native": 0.001007080078125,
+        "localHalf": 0.001007080078125,
+        "full": 0.0010000000474974513,
+        "nativeFactor": 0.06640625,
+        "stableFactor": 1
+      },
+      {
+        "C": 0,
+        "d": 0.01,
+        "represented": 0.009999999776482582,
+        "native": 0.01000213623046875,
+        "localHalf": 0.01000213623046875,
+        "full": 0.009999999776482582,
+        "nativeFactor": 0.99951171875,
+        "stableFactor": 1
+      },
+      {
+        "C": 0,
+        "d": 0.1,
+        "represented": 0.10000000149011612,
+        "native": 0.0999755859375,
+        "localHalf": 0.0999755859375,
+        "full": 0.10000000149011612,
+        "nativeFactor": 1,
+        "stableFactor": 1
+      },
+      {
+        "C": 0,
+        "d": 1,
+        "represented": 1,
+        "native": 1,
+        "localHalf": 1,
+        "full": 1,
+        "nativeFactor": 0.99658203125,
+        "stableFactor": 0.99658203125
+      },
+      {
+        "C": 10,
+        "d": 0.0001,
+        "represented": 0.00010013580322265625,
+        "native": 0,
+        "localHalf": 0,
+        "full": 0.00010013580322265625,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 10,
+        "d": 0.001,
+        "represented": 0.0010004043579101562,
+        "native": 0,
+        "localHalf": 0.001007080078125,
+        "full": 0.0010004043579101562,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 10,
+        "d": 0.01,
+        "represented": 0.010000228881835938,
+        "native": 0.0078125,
+        "localHalf": 0.01000213623046875,
+        "full": 0.010000228881835938,
+        "nativeFactor": 1,
+        "stableFactor": 1
+      },
+      {
+        "C": 10,
+        "d": 0.1,
+        "represented": 0.10000038146972656,
+        "native": 0.1015625,
+        "localHalf": 0.0999755859375,
+        "full": 0.10000038146972656,
+        "nativeFactor": 1,
+        "stableFactor": 1
+      },
+      {
+        "C": 10,
+        "d": 1,
+        "represented": 1,
+        "native": 1,
+        "localHalf": 1,
+        "full": 1,
+        "nativeFactor": 0.99658203125,
+        "stableFactor": 0.99658203125
+      },
+      {
+        "C": 100,
+        "d": 0.0001,
+        "represented": 0.00009918212890625,
+        "native": 0,
+        "localHalf": 0,
+        "full": 0.00009918212890625,
+        "nativeFactor": 0,
+        "stableFactor": 0.98388671875
+      },
+      {
+        "C": 100,
+        "d": 0.001,
+        "represented": 0.00099945068359375,
+        "native": 0,
+        "localHalf": 0.001007080078125,
+        "full": 0.00099945068359375,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 100,
+        "d": 0.01,
+        "represented": 0.01000213623046875,
+        "native": 0,
+        "localHalf": 0.01000213623046875,
+        "full": 0.01000213623046875,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 100,
+        "d": 0.1,
+        "represented": 0.09999847412109375,
+        "native": 0.125,
+        "localHalf": 0.0999755859375,
+        "full": 0.09999847412109375,
+        "nativeFactor": 1,
+        "stableFactor": 1
+      },
+      {
+        "C": 100,
+        "d": 1,
+        "represented": 1,
+        "native": 1,
+        "localHalf": 1,
+        "full": 1,
+        "nativeFactor": 0.99658203125,
+        "stableFactor": 0.99658203125
+      },
+      {
+        "C": 1000,
+        "d": 0.0001,
+        "represented": 0.0001220703125,
+        "native": 0,
+        "localHalf": 0,
+        "full": 0.0001220703125,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 1000,
+        "d": 0.001,
+        "represented": 0.0009765625,
+        "native": 0,
+        "localHalf": 0.0009765625,
+        "full": 0.0009765625,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 1000,
+        "d": 0.01,
+        "represented": 0.010009765625,
+        "native": 0,
+        "localHalf": 0.010009765625,
+        "full": 0.010009765625,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 1000,
+        "d": 0.1,
+        "represented": 0.0999755859375,
+        "native": 0,
+        "localHalf": 0.0999755859375,
+        "full": 0.0999755859375,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 1000,
+        "d": 1,
+        "represented": 1,
+        "native": 1,
+        "localHalf": 1,
+        "full": 1,
+        "nativeFactor": 0.99658203125,
+        "stableFactor": 0.99658203125
+      },
+      {
+        "C": 10000,
+        "d": 0.0001,
+        "represented": 0,
+        "native": 0,
+        "localHalf": 0,
+        "full": 0,
+        "nativeFactor": 0,
+        "stableFactor": 0
+      },
+      {
+        "C": 10000,
+        "d": 0.001,
+        "represented": 0.0009765625,
+        "native": 0,
+        "localHalf": 0.0009765625,
+        "full": 0.0009765625,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 10000,
+        "d": 0.01,
+        "represented": 0.009765625,
+        "native": 0,
+        "localHalf": 0.009765625,
+        "full": 0.009765625,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 10000,
+        "d": 0.1,
+        "represented": 0.099609375,
+        "native": 0,
+        "localHalf": 0.099609375,
+        "full": 0.099609375,
+        "nativeFactor": 0,
+        "stableFactor": 1
+      },
+      {
+        "C": 10000,
+        "d": 1,
+        "represented": 1,
+        "native": 0,
+        "localHalf": 1,
+        "full": 1,
+        "nativeFactor": 0,
+        "stableFactor": 0.99658203125
+      },
+      {
+        "C": 1000000,
+        "d": 0.0001,
+        "represented": 0,
+        "native": null,
+        "localHalf": 0,
+        "full": 0,
+        "nativeFactor": null,
+        "stableFactor": 0
+      },
+      {
+        "C": 1000000,
+        "d": 0.001,
+        "represented": 0,
+        "native": null,
+        "localHalf": 0,
+        "full": 0,
+        "nativeFactor": null,
+        "stableFactor": 0
+      },
+      {
+        "C": 1000000,
+        "d": 0.01,
+        "represented": 0,
+        "native": null,
+        "localHalf": 0,
+        "full": 0,
+        "nativeFactor": null,
+        "stableFactor": 0
+      },
+      {
+        "C": 1000000,
+        "d": 0.1,
+        "represented": 0.125,
+        "native": null,
+        "localHalf": 0.125,
+        "full": 0.125,
+        "nativeFactor": null,
+        "stableFactor": 1
+      },
+      {
+        "C": 1000000,
+        "d": 1,
+        "represented": 1,
+        "native": null,
+        "localHalf": 1,
+        "full": 1,
+        "nativeFactor": null,
+        "stableFactor": 0.99658203125
+      }
+    ],
+    "scalar": {
+      "n": 100000,
+      "srcNonfinite": 1045,
+      "srcBad01": 0,
+      "stableNonfinite": 0,
+      "stableBad01": 0,
+      "maxStable": 0.001332992487597835,
+      "maxStableAbs": 3.9837916938436138,
+      "refHalfBad01": 2667,
+      "stableHalfBad01": 2667
+    }
+  },
+  {
+    "n": 60000,
+    "inside": 30007,
+    "falseZero": 644,
+    "falseZeroFMA": 0,
+    "bad": 2399,
+    "badFMA": 0,
+    "max": 2.9977121419688113,
+    "maxFMA": 4.0764328958022586e-7
+  },
+  {
+    "0": {
+      "n": 1024,
+      "legacyCollapsed": 0,
+      "reorderCollapsed": 0,
+      "legacyBadEdge01": 0,
+      "reorderBadEdge01": 0,
+      "maxLegacy": 0.000025885249882562356,
+      "maxReorder": 0.000025885249882562356
+    },
+    "10": {
+      "n": 1024,
+      "legacyCollapsed": 0,
+      "reorderCollapsed": 0,
+      "legacyBadEdge01": 0,
+      "reorderBadEdge01": 0,
+      "maxLegacy": 0.0013059938834836249,
+      "maxReorder": 5.0283595287581306e-8
+    },
+    "100": {
+      "n": 1024,
+      "legacyCollapsed": 0,
+      "reorderCollapsed": 0,
+      "legacyBadEdge01": 0,
+      "reorderBadEdge01": 0,
+      "maxLegacy": 0.008398825187310388,
+      "maxReorder": 0.000022850335419821732
+    },
+    "1000": {
+      "n": 1024,
+      "legacyCollapsed": 0,
+      "reorderCollapsed": 0,
+      "legacyBadEdge01": 195,
+      "reorderBadEdge01": 0,
+      "maxLegacy": 0.05410971505652795,
+      "maxReorder": 4.657745655833878e-8
+    },
+    "10000": {
+      "n": 1024,
+      "legacyCollapsed": 63,
+      "reorderCollapsed": 0,
+      "legacyBadEdge01": 465,
+      "reorderBadEdge01": 0,
+      "maxLegacy": 1,
+      "maxReorder": 0.00002666650874227905
+    },
+    "100000": {
+      "n": 1024,
+      "legacyCollapsed": 253,
+      "reorderCollapsed": 0,
+      "legacyBadEdge01": 710,
+      "reorderBadEdge01": 0,
+      "maxLegacy": 1,
+      "maxReorder": 0.000015569697412454175
+    },
+    "1000000": {
+      "n": 1024,
+      "legacyCollapsed": 485,
+      "reorderCollapsed": 0,
+      "legacyBadEdge01": 931,
+      "reorderBadEdge01": 0,
+      "maxLegacy": 1,
+      "maxReorder": 0.0000015749145684251786
+    }
+  }
+]
