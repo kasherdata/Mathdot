@@ -1,0 +1,656 @@
+{
+  "frameBudget": {
+    "fps": 160,
+    "ms": 6.25,
+    "percentAtPoint1": 1.6,
+    "percentAtPoint25": 4
+  },
+  "ratio": [
+    {
+      "w": 1920,
+      "h": 1080,
+      "bytesPerSourcePixel": 2,
+      "realFps": 60,
+      "generatedFps": 60,
+      "oneSurfaceMiB": 3.955,
+      "twoHistoryMiB": 7.91,
+      "writeGBs": 0.249,
+      "twoSourceReadGBs": 0.498,
+      "totalGBs": 0.746
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "bytesPerSourcePixel": 2,
+      "realFps": 80,
+      "generatedFps": 80,
+      "oneSurfaceMiB": 3.955,
+      "twoHistoryMiB": 7.91,
+      "writeGBs": 0.332,
+      "twoSourceReadGBs": 0.664,
+      "totalGBs": 0.995
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "bytesPerSourcePixel": 2,
+      "realFps": 160,
+      "generatedFps": 160,
+      "oneSurfaceMiB": 3.955,
+      "twoHistoryMiB": 7.91,
+      "writeGBs": 0.664,
+      "twoSourceReadGBs": 1.327,
+      "totalGBs": 1.991
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "bytesPerSourcePixel": 6,
+      "realFps": 60,
+      "generatedFps": 60,
+      "oneSurfaceMiB": 11.865,
+      "twoHistoryMiB": 23.73,
+      "writeGBs": 0.746,
+      "twoSourceReadGBs": 1.493,
+      "totalGBs": 2.239
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "bytesPerSourcePixel": 6,
+      "realFps": 80,
+      "generatedFps": 80,
+      "oneSurfaceMiB": 11.865,
+      "twoHistoryMiB": 23.73,
+      "writeGBs": 0.995,
+      "twoSourceReadGBs": 1.991,
+      "totalGBs": 2.986
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "bytesPerSourcePixel": 6,
+      "realFps": 160,
+      "generatedFps": 160,
+      "oneSurfaceMiB": 11.865,
+      "twoHistoryMiB": 23.73,
+      "writeGBs": 1.991,
+      "twoSourceReadGBs": 3.981,
+      "totalGBs": 5.972
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "bytesPerSourcePixel": 2,
+      "realFps": 60,
+      "generatedFps": 60,
+      "oneSurfaceMiB": 7.031,
+      "twoHistoryMiB": 14.063,
+      "writeGBs": 0.442,
+      "twoSourceReadGBs": 0.885,
+      "totalGBs": 1.327
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "bytesPerSourcePixel": 2,
+      "realFps": 80,
+      "generatedFps": 80,
+      "oneSurfaceMiB": 7.031,
+      "twoHistoryMiB": 14.063,
+      "writeGBs": 0.59,
+      "twoSourceReadGBs": 1.18,
+      "totalGBs": 1.769
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "bytesPerSourcePixel": 2,
+      "realFps": 160,
+      "generatedFps": 160,
+      "oneSurfaceMiB": 7.031,
+      "twoHistoryMiB": 14.063,
+      "writeGBs": 1.18,
+      "twoSourceReadGBs": 2.359,
+      "totalGBs": 3.539
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "bytesPerSourcePixel": 6,
+      "realFps": 60,
+      "generatedFps": 60,
+      "oneSurfaceMiB": 21.094,
+      "twoHistoryMiB": 42.188,
+      "writeGBs": 1.327,
+      "twoSourceReadGBs": 2.654,
+      "totalGBs": 3.981
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "bytesPerSourcePixel": 6,
+      "realFps": 80,
+      "generatedFps": 80,
+      "oneSurfaceMiB": 21.094,
+      "twoHistoryMiB": 42.188,
+      "writeGBs": 1.769,
+      "twoSourceReadGBs": 3.539,
+      "totalGBs": 5.308
+    },
+    {
+      "w": 2560,
+      "h": 1440,
+      "bytesPerSourcePixel": 6,
+      "realFps": 160,
+      "generatedFps": 160,
+      "oneSurfaceMiB": 21.094,
+      "twoHistoryMiB": 42.188,
+      "writeGBs": 3.539,
+      "twoSourceReadGBs": 7.078,
+      "totalGBs": 10.617
+    },
+    {
+      "w": 3840,
+      "h": 2160,
+      "bytesPerSourcePixel": 2,
+      "realFps": 60,
+      "generatedFps": 60,
+      "oneSurfaceMiB": 15.82,
+      "twoHistoryMiB": 31.641,
+      "writeGBs": 0.995,
+      "twoSourceReadGBs": 1.991,
+      "totalGBs": 2.986
+    },
+    {
+      "w": 3840,
+      "h": 2160,
+      "bytesPerSourcePixel": 2,
+      "realFps": 80,
+      "generatedFps": 80,
+      "oneSurfaceMiB": 15.82,
+      "twoHistoryMiB": 31.641,
+      "writeGBs": 1.327,
+      "twoSourceReadGBs": 2.654,
+      "totalGBs": 3.981
+    },
+    {
+      "w": 3840,
+      "h": 2160,
+      "bytesPerSourcePixel": 2,
+      "realFps": 160,
+      "generatedFps": 160,
+      "oneSurfaceMiB": 15.82,
+      "twoHistoryMiB": 31.641,
+      "writeGBs": 2.654,
+      "twoSourceReadGBs": 5.308,
+      "totalGBs": 7.963
+    },
+    {
+      "w": 3840,
+      "h": 2160,
+      "bytesPerSourcePixel": 6,
+      "realFps": 60,
+      "generatedFps": 60,
+      "oneSurfaceMiB": 47.461,
+      "twoHistoryMiB": 94.922,
+      "writeGBs": 2.986,
+      "twoSourceReadGBs": 5.972,
+      "totalGBs": 8.958
+    },
+    {
+      "w": 3840,
+      "h": 2160,
+      "bytesPerSourcePixel": 6,
+      "realFps": 80,
+      "generatedFps": 80,
+      "oneSurfaceMiB": 47.461,
+      "twoHistoryMiB": 94.922,
+      "writeGBs": 3.981,
+      "twoSourceReadGBs": 7.963,
+      "totalGBs": 11.944
+    },
+    {
+      "w": 3840,
+      "h": 2160,
+      "bytesPerSourcePixel": 6,
+      "realFps": 160,
+      "generatedFps": 160,
+      "oneSurfaceMiB": 47.461,
+      "twoHistoryMiB": 94.922,
+      "writeGBs": 7.963,
+      "twoSourceReadGBs": 15.925,
+      "totalGBs": 23.888
+    }
+  ],
+  "skin": [
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 24,
+      "skip": 0.04,
+      "nominalWriteBytesSaved": 30720
+    },
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 24,
+      "skip": 0.55,
+      "nominalWriteBytesSaved": 433152
+    },
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 24,
+      "skip": 0.8,
+      "nominalWriteBytesSaved": 629760
+    },
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 24,
+      "skip": 0.833,
+      "nominalWriteBytesSaved": 655872
+    },
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 32,
+      "skip": 0.04,
+      "nominalWriteBytesSaved": 40960
+    },
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 32,
+      "skip": 0.55,
+      "nominalWriteBytesSaved": 577536
+    },
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 32,
+      "skip": 0.8,
+      "nominalWriteBytesSaved": 839680
+    },
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 32,
+      "skip": 0.833,
+      "nominalWriteBytesSaved": 874496
+    },
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 48,
+      "skip": 0.04,
+      "nominalWriteBytesSaved": 61440
+    },
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 48,
+      "skip": 0.55,
+      "nominalWriteBytesSaved": 866304
+    },
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 48,
+      "skip": 0.8,
+      "nominalWriteBytesSaved": 1259520
+    },
+    {
+      "vertices": 32769,
+      "bones": 192,
+      "groups": 513,
+      "groupBitsetBytes": 12312,
+      "epochBytes": 1536,
+      "assumedOutputStride": 48,
+      "skip": 0.833,
+      "nominalWriteBytesSaved": 1311744
+    }
+  ],
+  "material": [
+    {
+      "pixelFraction": 0.01,
+      "lightPairsPerEligiblePixel": 1,
+      "poreFetchesLogical": 82944,
+      "weaveDirectFetchesLogical": 414720,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.01,
+      "lightPairsPerEligiblePixel": 4,
+      "poreFetchesLogical": 331776,
+      "weaveDirectFetchesLogical": 1658880,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.01,
+      "lightPairsPerEligiblePixel": 12,
+      "poreFetchesLogical": 995328,
+      "weaveDirectFetchesLogical": 4976640,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.01,
+      "lightPairsPerEligiblePixel": 32,
+      "poreFetchesLogical": 2654208,
+      "weaveDirectFetchesLogical": 13271040,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.1,
+      "lightPairsPerEligiblePixel": 1,
+      "poreFetchesLogical": 829440,
+      "weaveDirectFetchesLogical": 4147200,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.1,
+      "lightPairsPerEligiblePixel": 4,
+      "poreFetchesLogical": 3317760,
+      "weaveDirectFetchesLogical": 16588800,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.1,
+      "lightPairsPerEligiblePixel": 12,
+      "poreFetchesLogical": 9953280,
+      "weaveDirectFetchesLogical": 49766400,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.1,
+      "lightPairsPerEligiblePixel": 32,
+      "poreFetchesLogical": 26542080,
+      "weaveDirectFetchesLogical": 132710400,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.25,
+      "lightPairsPerEligiblePixel": 1,
+      "poreFetchesLogical": 2073600,
+      "weaveDirectFetchesLogical": 10368000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.25,
+      "lightPairsPerEligiblePixel": 4,
+      "poreFetchesLogical": 8294400,
+      "weaveDirectFetchesLogical": 41472000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.25,
+      "lightPairsPerEligiblePixel": 12,
+      "poreFetchesLogical": 24883200,
+      "weaveDirectFetchesLogical": 124416000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.25,
+      "lightPairsPerEligiblePixel": 32,
+      "poreFetchesLogical": 66355200,
+      "weaveDirectFetchesLogical": 331776000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.5,
+      "lightPairsPerEligiblePixel": 1,
+      "poreFetchesLogical": 4147200,
+      "weaveDirectFetchesLogical": 20736000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.5,
+      "lightPairsPerEligiblePixel": 4,
+      "poreFetchesLogical": 16588800,
+      "weaveDirectFetchesLogical": 82944000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.5,
+      "lightPairsPerEligiblePixel": 12,
+      "poreFetchesLogical": 49766400,
+      "weaveDirectFetchesLogical": 248832000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 0.5,
+      "lightPairsPerEligiblePixel": 32,
+      "poreFetchesLogical": 132710400,
+      "weaveDirectFetchesLogical": 663552000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 1,
+      "lightPairsPerEligiblePixel": 1,
+      "poreFetchesLogical": 8294400,
+      "weaveDirectFetchesLogical": 41472000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 1,
+      "lightPairsPerEligiblePixel": 4,
+      "poreFetchesLogical": 33177600,
+      "weaveDirectFetchesLogical": 165888000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 1,
+      "lightPairsPerEligiblePixel": 12,
+      "poreFetchesLogical": 99532800,
+      "weaveDirectFetchesLogical": 497664000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    },
+    {
+      "pixelFraction": 1,
+      "lightPairsPerEligiblePixel": 32,
+      "poreFetchesLogical": 265420800,
+      "weaveDirectFetchesLogical": 1327104000,
+      "pore100MaterialKiB": 68.359,
+      "weave100MaterialMiB": 2.328
+    }
+  ],
+  "microtile": [
+    {
+      "squareSize": 32,
+      "blockSide": 4,
+      "bytesPerBlock": 16,
+      "fullMipBytes": 1392,
+      "rawR8FullMipBytes": 1365,
+      "note": "block-storage arithmetic only; actual alignment/format support required"
+    },
+    {
+      "squareSize": 32,
+      "blockSide": 6,
+      "bytesPerBlock": 16,
+      "fullMipBytes": 832,
+      "rawR8FullMipBytes": 1365,
+      "note": "block-storage arithmetic only; actual alignment/format support required"
+    },
+    {
+      "squareSize": 32,
+      "blockSide": 8,
+      "bytesPerBlock": 16,
+      "fullMipBytes": 384,
+      "rawR8FullMipBytes": 1365,
+      "note": "block-storage arithmetic only; actual alignment/format support required"
+    },
+    {
+      "squareSize": 64,
+      "blockSide": 4,
+      "bytesPerBlock": 16,
+      "fullMipBytes": 5488,
+      "rawR8FullMipBytes": 5461,
+      "note": "block-storage arithmetic only; actual alignment/format support required"
+    },
+    {
+      "squareSize": 64,
+      "blockSide": 6,
+      "bytesPerBlock": 16,
+      "fullMipBytes": 2768,
+      "rawR8FullMipBytes": 5461,
+      "note": "block-storage arithmetic only; actual alignment/format support required"
+    },
+    {
+      "squareSize": 64,
+      "blockSide": 8,
+      "bytesPerBlock": 16,
+      "fullMipBytes": 1408,
+      "rawR8FullMipBytes": 5461,
+      "note": "block-storage arithmetic only; actual alignment/format support required"
+    },
+    {
+      "squareSize": 128,
+      "blockSide": 4,
+      "bytesPerBlock": 16,
+      "fullMipBytes": 21872,
+      "rawR8FullMipBytes": 21845,
+      "note": "block-storage arithmetic only; actual alignment/format support required"
+    },
+    {
+      "squareSize": 128,
+      "blockSide": 6,
+      "bytesPerBlock": 16,
+      "fullMipBytes": 10512,
+      "rawR8FullMipBytes": 21845,
+      "note": "block-storage arithmetic only; actual alignment/format support required"
+    },
+    {
+      "squareSize": 128,
+      "blockSide": 8,
+      "bytesPerBlock": 16,
+      "fullMipBytes": 5504,
+      "rawR8FullMipBytes": 21845,
+      "note": "block-storage arithmetic only; actual alignment/format support required"
+    }
+  ],
+  "alpha": [
+    {
+      "samples": 8,
+      "smallFootprintFraction": 0.05,
+      "idealAlphaOnlyFetchReduction": 0.996,
+      "nativeViewportExposesN": true,
+      "note": "assuming all other pixels zero-savings direct fallback; no guard overhead included"
+    },
+    {
+      "samples": 16,
+      "smallFootprintFraction": 0.05,
+      "idealAlphaOnlyFetchReduction": 2.637,
+      "nativeViewportExposesN": false,
+      "note": "assuming all other pixels zero-savings direct fallback; no guard overhead included"
+    },
+    {
+      "samples": 8,
+      "smallFootprintFraction": 0.15,
+      "idealAlphaOnlyFetchReduction": 2.988,
+      "nativeViewportExposesN": true,
+      "note": "assuming all other pixels zero-savings direct fallback; no guard overhead included"
+    },
+    {
+      "samples": 16,
+      "smallFootprintFraction": 0.15,
+      "idealAlphaOnlyFetchReduction": 7.91,
+      "nativeViewportExposesN": false,
+      "note": "assuming all other pixels zero-savings direct fallback; no guard overhead included"
+    },
+    {
+      "samples": 8,
+      "smallFootprintFraction": 0.3,
+      "idealAlphaOnlyFetchReduction": 5.977,
+      "nativeViewportExposesN": true,
+      "note": "assuming all other pixels zero-savings direct fallback; no guard overhead included"
+    },
+    {
+      "samples": 16,
+      "smallFootprintFraction": 0.3,
+      "idealAlphaOnlyFetchReduction": 15.821,
+      "nativeViewportExposesN": false,
+      "note": "assuming all other pixels zero-savings direct fallback; no guard overhead included"
+    },
+    {
+      "samples": 8,
+      "smallFootprintFraction": 0.6,
+      "idealAlphaOnlyFetchReduction": 11.954,
+      "nativeViewportExposesN": true,
+      "note": "assuming all other pixels zero-savings direct fallback; no guard overhead included"
+    },
+    {
+      "samples": 16,
+      "smallFootprintFraction": 0.6,
+      "idealAlphaOnlyFetchReduction": 31.642,
+      "nativeViewportExposesN": false,
+      "note": "assuming all other pixels zero-savings direct fallback; no guard overhead included"
+    },
+    {
+      "samples": 8,
+      "smallFootprintFraction": 1,
+      "idealAlphaOnlyFetchReduction": 19.923,
+      "nativeViewportExposesN": true,
+      "note": "assuming all other pixels zero-savings direct fallback; no guard overhead included"
+    },
+    {
+      "samples": 16,
+      "smallFootprintFraction": 1,
+      "idealAlphaOnlyFetchReduction": 52.736,
+      "nativeViewportExposesN": false,
+      "note": "assuming all other pixels zero-savings direct fallback; no guard overhead included"
+    }
+  ]
+}
