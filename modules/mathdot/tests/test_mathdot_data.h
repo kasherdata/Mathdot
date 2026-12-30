@@ -110,8 +110,8 @@ TEST_CASE("[Mathdot][Statistics] Matchup split handles missing data and extreme 
 	CHECK(extreme_strength[0] > 0.0);
 	CHECK(extreme_strength[0] == -extreme_strength[1]);
 	CHECK(double(extreme["cycle_share"]) == 0.0);
-	const Dictionary near = MathdotStatistics::split_matchups({ 0, INT64_MAX, INT64_MAX - 1, 0 }, 2);
-	const PackedFloat64Array near_strength = near["strengths"];
+	const Dictionary near_value = MathdotStatistics::split_matchups({ 0, INT64_MAX, INT64_MAX - 1, 0 }, 2);
+	const PackedFloat64Array near_strength = near_value["strengths"];
 	CHECK(near_strength[0] > 0.0);
 	ERR_PRINT_OFF;
 	CHECK(MathdotStatistics::split_matchups({ 0, 0, 0, 0 }, 2).is_empty());
@@ -655,7 +655,7 @@ TEST_CASE("[Mathdot][Texture] Mixed textures keep their colors and contrast") {
 		mixed.add(look_up(sum / length + Vector3(0.5, 0.5, 0.5), 0));
 	}
 	// From afar, only the average is left.
-	const Color far = look_up(Vector3(0.5, 0.5, 0.5), 7);
+	const Color far_value = look_up(Vector3(0.5, 0.5, 0.5), 7);
 	INFO("contrast ", original.contrast(), " plain ", plain.contrast(), " mixed ", mixed.contrast(), " cracks ", original.cracks / original.count, " ", plain.cracks / plain.count, " ", mixed.cracks / mixed.count);
 	CHECK(back.contrast() == doctest::Approx(original.contrast()).epsilon(0.02));
 	CHECK(plain.contrast() < original.contrast() * 0.8);
@@ -663,8 +663,8 @@ TEST_CASE("[Mathdot][Texture] Mixed textures keep their colors and contrast") {
 	CHECK(mixed.cracks / mixed.count == doctest::Approx(original.cracks / original.count).epsilon(0.1));
 	CHECK(mixed.mean.r / mixed.count == doctest::Approx(original.mean.r / original.count).epsilon(0.02));
 	CHECK(mixed.mean.b / mixed.count == doctest::Approx(original.mean.b / original.count).epsilon(0.02));
-	CHECK(far.r == doctest::Approx(original.mean.r / original.count).epsilon(0.03));
-	CHECK(far.g == doctest::Approx(original.mean.g / original.count).epsilon(0.03));
+	CHECK(far_value.r == doctest::Approx(original.mean.r / original.count).epsilon(0.03));
+	CHECK(far_value.g == doctest::Approx(original.mean.g / original.count).epsilon(0.03));
 }
 
 } // namespace TestMathdotData
