@@ -21,7 +21,9 @@ Part of what is left is the outline: the edge of the ground stays straight.
 
 `exact_deep_parallax.patch` is an idea that was built and dropped. That one, the glow of the sun and brushed metal are in [FAILED_RESULTS.md](../../research/FAILED_RESULTS.md).
 
-Made on 2026-12-30 with the software driver llvmpipe (Vulkan). **Not known yet:** any time on a graphics card, Direct3D 12, lamps, and real textures.
+On a Radeon RX 9060 XT with Direct3D 12, the same table reads 2.71 and 4.16 %, 2.32 and 3.49 %, 1.45 and 2.12 %. No errors.
+
+Otherwise made on 2026-12-30 with the software driver llvmpipe (Vulkan). **Not known yet:** any time on a graphics card, lamps, and real textures.
 
 ## Run it
 

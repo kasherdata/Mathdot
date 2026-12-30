@@ -53,7 +53,7 @@ In a real game (Direct3D 12, 1920x1080, four views each in an indoor level with 
 
 What follows from it:
 
-- **On by default:** `skip_empty_ssil_samples` and `skip_unused_sun_shadow_reads`. They gain on both drivers, lose nowhere, and the picture is the same.
+- **On by default:** `skip_empty_ssil_samples` and `skip_unused_sun_shadow_reads`. They gain on both drivers, lose nowhere, and change the picture by at most 1 of 255. Switched off, every pixel is the same.
 - **Worth switching on:** `soft_sun_shadow_blend` 0.1 for a sun with a light size. No line shows where the shadow maps meet, in the test scene and in the game. It stays off because it changes the picture a little.
 - **Only after measuring in your game:** `skip_lamps_facing_away`, `skip_invisible_decal_maps` and `exact_cluster_range`.
 - **No gain here:** the other three speedups. See [FAILED_RESULTS.md](../../research/FAILED_RESULTS.md). `MathdotAdvisor` no longer suggests them.
