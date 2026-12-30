@@ -33,11 +33,11 @@ function partition(A,K,mode){
  for(let b=1;b<=n;b++)for(let a=Math.max(0,b-K);a<b;a++){let cost=dp[a]+(mode==='cut'?cut[a]:-within[a][b]),work=tie[a]+(b-a)**2;if(cost<dp[b]-1e-15||(Math.abs(cost-dp[b])<=1e-15&&work<tie[b])){dp[b]=cost;tie[b]=work;prev[b]=a;}}
  let p=[];for(let b=n;b>0;){let a=prev[b];p.unshift([a,b]);b=a;}return {p,cut,W};
 }
-function pre(A,P,mu){
+function pre(A,P,mu,D,alpha=1){
  const n=A.length,blocks=P.p.map(([a,b])=>({a,b,L:chol(A.slice(a,b).map(r=>r.slice(a,b)))})),invId=zeros(n);
  for(let k=0;k<blocks.length;k++)for(let i=blocks[k].a;i<blocks[k].b;i++)invId[i]=k;
- const rowSum=zeros(n);let whitenedSq=0,plainSq=0,weightedGapSq=0,cutSq=P.p.slice(1).reduce((s,[a])=>s+P.cut[a],0);
- for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(invId[i]!==invId[j]){plainSq+=P.W[i][j];weightedGapSq+=P.W[i][j]*Math.abs(invId[i]-invId[j]);}
+ const rowSum=zeros(n),cheapRows=zeros(n);let cheapSq=0,whitenedSq=0,plainSq=0,weightedGapSq=0,cutSq=P.p.slice(1).reduce((s,[a])=>s+P.cut[a],0);
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(invId[i]!==invId[j]){plainSq+=P.W[i][j];weightedGapSq+=P.W[i][j]*Math.abs(invId[i]-invId[j]);const v=Math.abs(A[i][j])/(alpha*Math.sqrt(D[i]*D[j]));cheapSq+=v*v;cheapRows[i]+=v;}
  // C=L^-1 (A-B) L^-T off-block rectangular triangular whitening.
  for(let i=0;i<blocks.length;i++)for(let j=i+1;j<blocks.length;j++){
   let u=blocks[i],v=blocks[j],Z=Array.from({length:u.b-u.a},()=>zeros(v.b-v.a));
@@ -47,8 +47,8 @@ function pre(A,P,mu){
  const apply=b=>{let out=zeros(n);for(const u of blocks){let x=solve(u.L,b.slice(u.a,u.b));x.forEach((v,i)=>out[u.a+i]=v);}return out;};
  const BE=x=>Math.sqrt(blocks.reduce((s,u)=>s+energy(u.L,x.slice(u.a,u.b))**2,0));
  const preNorm=r=>Math.sqrt(blocks.reduce((s,u)=>s+norm(lower(u.L,r.slice(u.a,u.b)))**2,0));
- const frob=Math.sqrt(whitenedSq),rowMax=Math.max(...rowSum),eta=Math.min(frob,rowMax),factorOps=blocks.reduce((s,u)=>s+(u.b-u.a)**3/3,0),solveOps=blocks.reduce((s,u)=>s+(u.b-u.a)**2*2,0);
- return {blocks,apply,BE,preNorm,eta,frob,rowMax,plainSq,cutSq,weightedGapSq,factorOps,solveOps,mu};
+ const frob=Math.sqrt(whitenedSq),rowMax=Math.max(...rowSum),eta=Math.min(frob,rowMax),etaCheap=Math.min(Math.sqrt(cheapSq),Math.max(...cheapRows)),factorOps=blocks.reduce((s,u)=>s+(u.b-u.a)**3/3,0),solveOps=blocks.reduce((s,u)=>s+(u.b-u.a)**2*2,0);
+ return {blocks,apply,BE,preNorm,eta,etaCheap,frob,rowMax,plainSq,cutSq,weightedGapSq,factorOps,solveOps,mu};
 }
 function pcg(A,b,precond,mu,tol,ref){
  let x=zeros(b.length),r=b.slice(),z=precond(r),p=z.slice(),rz=dot(r,z),it=0,cert=Infinity,normref=norm(ref);let ok=false;
@@ -70,13 +70,13 @@ function woodbury(G){
 function run(seed,n,kind){
  const G=generate(seed,n,kind),A=G.A,L=chol(A),X=G.rhs.map(b=>solve(L,b));let rows=[],cases=[];
  for(const K of [1,4,8,16,24])for(const mode of K===1?['fixed']:['fixed','cut','exact']){
-  const P=partition(A,K,mode),B=pre(A,P,G.mu);cases.push({K,mode,blocks:P.p.map(([a,b])=>b-a),eta:B.eta,frob:B.frob,rowMax:B.rowMax,plainSq:B.plainSq,cutSq:B.cutSq,weightedGapSq:B.weightedGapSq,factorOps:B.factorOps,solveOps:B.solveOps});
+  const P=partition(A,K,mode),B=pre(A,P,G.mu,G.D,kind==='downdate'?.002:1);cases.push({K,mode,blocks:P.p.map(([a,b])=>b-a),eta:B.eta,etaCheap:B.etaCheap,frob:B.frob,rowMax:B.rowMax,plainSq:B.plainSq,cutSq:B.cutSq,weightedGapSq:B.weightedGapSq,factorOps:B.factorOps,solveOps:B.solveOps});
   for(let i=0;i<G.rhs.length;i++){
    let b=G.rhs[i],ref=X[i],x=B.apply(b),r=sub(b,mv(A,x)),e=sub(ref,x),be=B.BE(e),xb=B.BE(x);
-   let aCert=B.eta<1?B.eta/(1-B.eta)*xb:Infinity,rCert=B.eta<1?B.preNorm(r)/(1-B.eta):Infinity,euCert=norm(r)/G.mu;
+   let aCert=B.eta<1?B.eta/(1-B.eta)*xb:Infinity,cheapCert=B.etaCheap<1?B.etaCheap/(1-B.etaCheap)*xb:Infinity,rCert=B.eta<1?B.preNorm(r)/(1-B.eta):Infinity,euCert=norm(r)/G.mu;
    let abs=norm(e),rel=abs/norm(ref);
    let p1=pcg(A,b,B.apply,G.mu,.001,ref);
-   rows.push({K,mode,i,eta:B.eta,be,xb,rel,abs,aCert:isFinite(aCert)?aCert:null,rCert:isFinite(rCert)?rCert:null,euCert,errorCertViol:be>aCert+1e-9||be>rCert+1e-9||abs>euCert+1e-9,admitA001:aCert/Math.sqrt(G.mu)<=.001/1.001*norm(x),admitA01:aCert/Math.sqrt(G.mu)<=.01/1.01*norm(x),admitR001:Math.min(rCert/Math.sqrt(G.mu),euCert)<=.001/1.001*norm(x),admitR01:Math.min(rCert/Math.sqrt(G.mu),euCert)<=.01/1.01*norm(x),pcg:p1,solveOps:B.solveOps,factorOps:B.factorOps});
+   rows.push({K,mode,i,eta:B.eta,be,xb,rel,abs,aCert:isFinite(aCert)?aCert:null,cheapCert:isFinite(cheapCert)?cheapCert:null,rCert:isFinite(rCert)?rCert:null,euCert,errorCertViol:be>aCert+1e-9||be>cheapCert+1e-9||be>rCert+1e-9||abs>euCert+1e-9,admitCheap001:cheapCert/Math.sqrt(G.mu)<=.001/1.001*norm(x),admitCheap01:cheapCert/Math.sqrt(G.mu)<=.01/1.01*norm(x),admitA001:aCert/Math.sqrt(G.mu)<=.001/1.001*norm(x),admitA01:aCert/Math.sqrt(G.mu)<=.01/1.01*norm(x),admitR001:Math.min(rCert/Math.sqrt(G.mu),euCert)<=.001/1.001*norm(x),admitR01:Math.min(rCert/Math.sqrt(G.mu),euCert)<=.01/1.01*norm(x),pcg:p1,solveOps:B.solveOps,factorOps:B.factorOps});
   }
  }
  let cg=G.rhs.map((b,i)=>pcg(A,b,r=>r.slice(),G.mu,.001,X[i]));const W=woodbury(G),wood=W?{k:W.k,setupOps:W.setupOps,solveOps:W.solveOps,errors:G.rhs.map((b,i)=>norm(sub(W.apply(b),X[i]))/norm(X[i]))}:null;
