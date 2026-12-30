@@ -60,3 +60,6 @@ Current implementation/GPU routing and other-engine-inspired graphics: [separate
 
 ## 20:28 ET addition
 - [sss-positive-kernel-aggregation](https://github.com/kasherdata/Mathdot/tree/5dceb351efaad7e30c38d59a505709d5672dbb32/mathdot/research/sss-positive-kernel-aggregation): previously extracted GLn finite pushforward/preimage weighted-mean identity, applied independently to exact positive SSS filter aggregation preserving alpha stop and normalized RGB weights. 91,230 small-support comparisons, modeled precision and general hero/mixed-wave regressions; HOLD default, coherent low-strength specialist only. 26 exact engineering archive references total, not 26 distinct proven theorems or proof corpus coverage. In parallel distinct Google P2 lightmap denoise source family and earlier OpenAI/Anthropic corpora remain active.
+
+## 20:35 ET addition
+- [gln-skin-transmission-profile](https://github.com/kasherdata/Mathdot/tree/2b7214a78567efc1025040be7c0ebf633ac8e5a3/mathdot/research/gln-skin-transmission-profile): selected actual GLn positive binomial-tail body guides bounded fractional powers, shared exponential profile. Stronger float LUT and exact prefix lobe skip win simplicity/quality; native default HOLD, half mismatch and dense signed-light controls. 27 engineering archive references, not 27 theorem proofs or complete source coverage.

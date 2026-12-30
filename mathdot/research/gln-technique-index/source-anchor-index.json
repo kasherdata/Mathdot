@@ -283,5 +283,14 @@
     "lines": [
       "Research-only **HOLD default**. Separate from [skin surface provenance](https://github.com/kasherdata/Mathdot/tree/review/skin-sss-surface-provenance) (the present work deliberately preserves existing alpha break and cross-surface semantics; does not fix skin bleed). Established SSS prior art [Jimenez et al., Separable Subsurface Scattering](https://www.iryoku.com/separable-sss/), low-rank/separable positive diffusion profile; classical hardware bilinear tap combining/finite linear aggregation. Public GLn mechanism already screened [IntegratedBernstein.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/SteinbergForms/Canonical/Atoms/Tubes/IntegratedBernstein.lean) blob bb3ddec015800dc6b78e5c51c566aa0c4d197c5a lines20–25 mean_comm proof groups by finite preimage probabilities then commutes weighted sum. Analog transfer here groups positive filter contributions by integer reconstruction texel and retained prefix, not proof of novel mathematics or GLn validity."
     ]
+  },
+  {
+    "dir": "gln-skin-transmission-profile",
+    "ref": "2b7214a78567efc1025040be7c0ebf633ac8e5a3",
+    "sha": "2d7d63607e02001f19f95f8205d136b3e55e39b3",
+    "err": false,
+    "lines": [
+      "Public GLn source [PolynomialApproximation.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/SteinbergRankThree/Coordinates/Algebraic/UpperBound/PolynomialApproximation.lean) blob6d7a9d6e2a892e11072ec4b551d3329682993a07; actual size_sub_truncateBinomials_le body expands finite binomial basis, low degree terms vanish from truncation residual, high terms bounded using larger-radius growth and coefficient norms. Analogy only: explicit tail accounting in special basis; independent real calculation here, no Lean execution/validity claim. "
+    ]
   }
 ]
