@@ -217,6 +217,15 @@ float AtmosphereSkyMaterial::get_star_brightness() const {
 	return star_brightness;
 }
 
+void AtmosphereSkyMaterial::set_night_glow(float p_value) {
+	night_glow = p_value;
+	RS::get_singleton()->material_set_param(_get_material(), "night_glow", night_glow);
+}
+
+float AtmosphereSkyMaterial::get_night_glow() const {
+	return night_glow;
+}
+
 void AtmosphereSkyMaterial::set_haze_color(const Color &p_color) {
 	haze_color = p_color;
 	RS::get_singleton()->material_set_param(_get_material(), "haze_color", haze_color);
@@ -303,6 +312,7 @@ shader_type sky;
 render_mode use_atmosphere, use_debanding;
 
 uniform float star_brightness = 1.0;
+uniform float night_glow = 1.0;
 
 vec3 star_hash(vec3 p) {
 	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
@@ -311,8 +321,10 @@ vec3 star_hash(vec3 p) {
 }
 
 void sky() {
-	COLOR = vec3(0.0);
-	if (!AT_CUBEMAP_PASS && star_brightness > 0.0) {
+	// Daylight hides all of this.
+	float night = LIGHT0_ENABLED ? smoothstep(0.03, -0.12, LIGHT0_DIRECTION.y) : 1.0;
+	COLOR = vec3(0.012, 0.019, 0.04) * night * night_glow;
+	if (!AT_CUBEMAP_PASS && star_brightness * night > 0.0) {
 		vec3 p = EYEDIR * 160.0;
 		vec3 cell = floor(p);
 		vec3 h = star_hash(cell + 200.0);
@@ -321,7 +333,7 @@ void sky() {
 			float d = length(EYEDIR - center) * 160.0;
 			float size = 0.12 + 0.12 * h.y * h.y;
 			vec3 tint = mix(vec3(1.0, 0.82, 0.62), vec3(0.72, 0.84, 1.0), h.z);
-			COLOR = tint * exp(-d * d / (size * size)) * pow(h.y, 4.0) * 0.35 * star_brightness;
+			COLOR += tint * exp(-d * d / (size * size)) * pow(h.y, 4.0) * 0.35 * night * star_brightness;
 		}
 	}
 }
@@ -369,6 +381,8 @@ void AtmosphereSkyMaterial::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_meters_per_unit"), &AtmosphereSkyMaterial::get_meters_per_unit);
 	ClassDB::bind_method(D_METHOD("set_star_brightness", "value"), &AtmosphereSkyMaterial::set_star_brightness);
 	ClassDB::bind_method(D_METHOD("get_star_brightness"), &AtmosphereSkyMaterial::get_star_brightness);
+	ClassDB::bind_method(D_METHOD("set_night_glow", "value"), &AtmosphereSkyMaterial::set_night_glow);
+	ClassDB::bind_method(D_METHOD("get_night_glow"), &AtmosphereSkyMaterial::get_night_glow);
 	ClassDB::bind_method(D_METHOD("set_haze_color", "color"), &AtmosphereSkyMaterial::set_haze_color);
 	ClassDB::bind_method(D_METHOD("get_haze_color"), &AtmosphereSkyMaterial::get_haze_color);
 	ClassDB::bind_method(D_METHOD("set_ground_color", "color"), &AtmosphereSkyMaterial::set_ground_color);
@@ -411,6 +425,7 @@ void AtmosphereSkyMaterial::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "meters_per_unit", PROPERTY_HINT_RANGE, "0.01,100,0.01,or_greater"), "set_meters_per_unit", "get_meters_per_unit");
 	ADD_PROPERTY(PropertyInfo(Variant::COLOR, "ground_color", PROPERTY_HINT_COLOR_NO_ALPHA), "set_ground_color", "get_ground_color");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "star_brightness", PROPERTY_HINT_RANGE, "0,16,0.01,or_greater"), "set_star_brightness", "get_star_brightness");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "night_glow", PROPERTY_HINT_RANGE, "0,16,0.01,or_greater"), "set_night_glow", "get_night_glow");
 }
 
 AtmosphereSkyMaterial::AtmosphereSkyMaterial() {
@@ -435,6 +450,7 @@ AtmosphereSkyMaterial::AtmosphereSkyMaterial() {
 	set_ground_level(ground_level);
 	set_meters_per_unit(meters_per_unit);
 	set_star_brightness(star_brightness);
+	set_night_glow(night_glow);
 	set_haze_color(haze_color);
 	set_ground_color(ground_color);
 	set_cloud_wind(cloud_wind);

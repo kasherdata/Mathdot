@@ -21,7 +21,7 @@
 		<member name="cloud_density" type="float" setter="set_cloud_density" getter="get_cloud_density" default="1.0">
 			How much light the clouds hold back.
 		</member>
-		<member name="cloud_detail" type="float" setter="set_cloud_detail" getter="get_cloud_detail" default="0.4">
+		<member name="cloud_detail" type="float" setter="set_cloud_detail" getter="get_cloud_detail" default="0.5">
 			How deeply small wisps and bumps cut into the clouds.
 		</member>
 		<member name="cloud_growth" type="float" setter="set_cloud_growth" getter="get_cloud_growth" default="0.6">
@@ -74,6 +74,9 @@
 		</member>
 		<member name="meters_per_unit" type="float" setter="set_meters_per_unit" getter="get_meters_per_unit" default="1.0">
 			How many meters one unit of the scene stands for.
+		</member>
+		<member name="night_glow" type="float" setter="set_night_glow" getter="get_night_glow" default="1.0">
+			Brightness of the faint blue light that fills the night sky, so that nights aren't black. Add a second [DirectionalLight3D] for moonlight.
 		</member>
 		<member name="ozone_density" type="float" setter="set_ozone_density" getter="get_ozone_density" default="1.0">
 			How much ozone there is, compared with the Earth. It keeps the sky blue after sunset.

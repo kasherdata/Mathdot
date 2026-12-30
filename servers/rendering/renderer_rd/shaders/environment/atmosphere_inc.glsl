@@ -259,7 +259,7 @@ float atm_cloud_density(vec3 p, float h, bool detailed) {
 	}
 	// How tall this cloud grows.
 	float tall = mix(0.25, 1.0, atm_saturate(atmosphere.cloud_motion.w * (0.45 + 0.9 * weather.g) * (0.35 + 0.65 * sqrt(cover))));
-	float profile = smoothstep(0.0, 0.08, x) * (1.0 - smoothstep(tall * 0.45, tall, x));
+	float profile = 1.0 - smoothstep(tall * 0.45, tall, x);
 	if (profile <= 0.0) {
 		return 0.0;
 	}
@@ -270,16 +270,20 @@ float atm_cloud_density(vec3 p, float h, bool detailed) {
 	vec4 n = textureLod(sampler3D(atmosphere_shape_noise, atmosphere_sampler_repeat), s, 0.0);
 	float billow = n.g * 0.625 + n.b * 0.25 + n.a * 0.125;
 	float shape = atm_saturate(atm_remap(n.r, billow - 1.0, 1.0, 0.0, 1.0));
+	// Bottoms are nearly flat, with bulges that hang down here and there.
+	float bottom = 0.14 * (1.0 - billow);
+	profile *= smoothstep(bottom, bottom + 0.1, x);
 	float amount = cover * profile;
-	float d = atm_saturate(atm_remap(shape, 1.0 - amount, 1.0, 0.0, 1.0)) * mix(0.6, 1.0, amount);
+	float d = atm_saturate(atm_remap(shape, 1.0 - amount, 1.0, 0.0, 1.0));
 	if (detailed && d > 0.0) {
 		vec3 e = textureLod(sampler3D(atmosphere_detail_noise, atmosphere_sampler_repeat), s * (atmosphere.cloud_shape.x / atmosphere.cloud_shape.w), 0.0).rgb;
 		float wisps = e.r * 0.625 + e.g * 0.25 + e.b * 0.125;
 		// Wispy below, round above.
-		float bite = mix(wisps, 1.0 - wisps, atm_saturate(x * 6.0)) * atmosphere.cloud_shape.z;
+		float bite = mix(wisps, 1.0 - wisps, atm_saturate(x * 5.0)) * atmosphere.cloud_shape.z;
 		d = atm_saturate(atm_remap(d, bite, 1.0, 0.0, 1.0));
 	}
-	// Thin at the base, solid in the middle.
+	// Clear edges, and thinner at the base than in the middle.
+	d = atm_saturate(d * 4.0);
 	return d * mix(0.45, 1.0, atm_saturate(x * 3.0));
 }
 
@@ -361,9 +365,9 @@ AtmosphereClouds atm_march_clouds(vec3 dir, int steps, int sun_steps, float jitt
 		phases[i] = mix(atm_phase_hg(cos_sun, g * k), atm_phase_hg(cos_sun, -0.3 * k), 0.35);
 		ext[i] = e;
 		amount[i] = a;
-		k *= 0.55;
-		e *= 0.42;
-		a *= 0.72;
+		k *= 0.5;
+		e *= 0.38;
+		a *= 0.68;
 	}
 
 	vec3 camera = vec3(atmosphere.camera.x, 0.0, atmosphere.camera.z);
@@ -394,7 +398,7 @@ AtmosphereClouds atm_march_clouds(vec3 dir, int steps, int sun_steps, float jitt
 		float sun_mu = sun.y + dot(dir, sun) * t / R;
 		vec3 light = sun_light * atm_sun_transmittance(h, sun_mu) * direct;
 		// Light from the sky comes in at the top and is used up on the way down.
-		light += above * mix(0.25, 1.0, x) * mix(1.0, 0.55, d) + below * (1.0 - x) * 0.5;
+		light += above * mix(0.3, 1.0, x) * mix(1.0, 0.4, d) + below * (1.0 - x) * mix(0.6, 0.25, d);
 
 		float pass = exp(-sigma * len);
 		float share = r.transmittance * (1.0 - pass);

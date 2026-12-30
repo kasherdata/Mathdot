@@ -52,13 +52,14 @@ private:
 	float cloud_thickness = 2200.0f;
 	float cloud_size = 1.0f;
 	float cloud_growth = 0.6f;
-	float cloud_detail = 0.4f;
+	float cloud_detail = 0.5f;
 	float cloud_shadow_strength = 1.0f;
 	float cloud_shadow_distance = 6000.0f;
 	float cloud_steps = 64.0f;
 	float ground_level = 0.0f;
 	float meters_per_unit = 1.0f;
 	float star_brightness = 1.0f;
+	float night_glow = 1.0f;
 	Color haze_color = Color(0.97, 0.98, 1.0);
 	Color ground_color = Color(0.42, 0.4, 0.36);
 	Vector2 cloud_wind = Vector2(12, 5);
@@ -131,6 +132,9 @@ public:
 
 	void set_star_brightness(float p_value);
 	float get_star_brightness() const;
+
+	void set_night_glow(float p_value);
+	float get_night_glow() const;
 
 	void set_haze_color(const Color &p_color);
 	Color get_haze_color() const;

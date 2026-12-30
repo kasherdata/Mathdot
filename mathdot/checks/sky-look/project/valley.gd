@@ -49,12 +49,41 @@ static func patch(root: Node3D, size: float, cells: int, hole: float, mat: Mater
 	mi.material_override = mat
 	root.add_child(mi)
 
-static func color_mat(rough := 0.95) -> StandardMaterial3D:
+static func color_mat() -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.vertex_color_use_as_albedo = true
-	m.vertex_color_is_srgb = false
-	m.roughness = rough
-	m.metallic_specular = 0.3
+	m.roughness = 1.0
+	m.metallic_specular = 0.0
+	return m
+
+## The colors of the points, with patches of earth and blades of grass mixed in so near ground isn't flat.
+static func ground_mat() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = Shader.new()
+	m.shader.code = "
+shader_type spatial;
+uniform sampler2D grain : repeat_enable, filter_linear_mipmap_anisotropic;
+varying vec3 world;
+void vertex() { world = VERTEX; }
+void fragment() {
+	float fine = texture(grain, world.xz * 0.55).r;
+	float mid = texture(grain, world.xz * 0.071).r;
+	float wide = texture(grain, world.xz * 0.0093).r;
+	float near = smoothstep(260.0, 20.0, length(VERTEX));
+	vec3 c = COLOR.rgb * mix(1.0, 0.55 + 0.9 * fine, 0.75 * near) * (0.7 + 0.6 * wide);
+	c = mix(c, vec3(0.2, 0.15, 0.09) * (0.7 + 0.5 * fine), smoothstep(0.56, 0.7, mid) * 0.7 * near);
+	ALBEDO = c;
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
+}
+"
+	var n := FastNoiseLite.new()
+	n.seed = 3
+	n.frequency = 0.035
+	n.fractal_octaves = 5
+	var img := n.get_seamless_image(512, 512)
+	img.generate_mipmaps()
+	m.set_shader_parameter("grain", ImageTexture.create_from_image(img))
 	return m
 
 static func cone(st: SurfaceTool, r: float, y0: float, y1: float, c: Color, sides := 9, jag := 0.18) -> void:
@@ -148,8 +177,8 @@ static func figure(root: Node3D, at: Vector2) -> void:
 		[SphereMesh.new(), Vector3(0, 1.74, 0.03), Vector3(0.24, 0.2, 0.26), Color(0.08, 0.05, 0.03), 0.5],
 		[CylinderMesh.new(), Vector3(0, 1.2, 0), Vector3(0.44, 0.31, 0.28), Color(0.5, 0.07, 0.05), 0.9],
 		[CylinderMesh.new(), Vector3(0, 0.62, 0), Vector3(0.5, 0.42, 0.42), Color(0.85, 0.8, 0.7), 0.95],
-		[SphereMesh.new(), Vector3(0.33, 1.35, 0), Vector3(0.26, 0.2, 0.26), Color(0.55, 0.42, 0.16), 0.3],
-		[SphereMesh.new(), Vector3(-0.33, 1.35, 0), Vector3(0.26, 0.2, 0.26), Color(0.55, 0.42, 0.16), 0.3],
+		[CapsuleMesh.new(), Vector3(0.25, 1.15, 0), Vector3(0.12, 0.34, 0.13), Color(0.46, 0.06, 0.05), 0.9],
+		[CapsuleMesh.new(), Vector3(-0.25, 1.15, 0), Vector3(0.12, 0.34, 0.13), Color(0.46, 0.06, 0.05), 0.9],
 	]
 	for p: Array in parts:
 		var mi := MeshInstance3D.new()
@@ -159,7 +188,6 @@ static func figure(root: Node3D, at: Vector2) -> void:
 		var m := StandardMaterial3D.new()
 		m.albedo_color = p[3]
 		m.roughness = p[4]
-		m.metallic = 0.8 if p[4] < 0.4 else 0.0
 		mi.material_override = m
 		n.add_child(mi)
 
@@ -168,9 +196,10 @@ static func build(root: Node3D) -> void:
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	noise.frequency = 0.01
 	noise.fractal_octaves = 5
-	patch(root, 700.0, 230, 0.0, color_mat())
-	patch(root, 5600.0, 220, 350.0, color_mat())
-	patch(root, 44000.0, 260, 2800.0, color_mat())
+	var ground := ground_mat()
+	patch(root, 700.0, 230, 0.0, ground)
+	patch(root, 5600.0, 220, 350.0, ground)
+	patch(root, 44000.0, 260, 2800.0, ground)
 	trees(root)
 	var walls := [Color(0.78, 0.72, 0.6), Color(0.66, 0.56, 0.44), Color(0.82, 0.78, 0.7)]
 	var roofs := [Color(0.42, 0.16, 0.09), Color(0.3, 0.2, 0.13), Color(0.46, 0.22, 0.12)]

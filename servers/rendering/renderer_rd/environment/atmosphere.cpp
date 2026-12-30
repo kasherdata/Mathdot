@@ -320,7 +320,7 @@ bool AtmosphereRD::update(const RenderDataRD *p_render_data, RID p_material, con
 	const float coverage = CLAMP(number(SNAME("cloud_coverage"), 0.45f), 0.0f, 1.0f);
 	store_vec4(p.cloud_layer, cloud_base, cloud_base + cloud_thickness, coverage, MAX(number(SNAME("cloud_density"), 1.0f), 0.0f) * 30.0f);
 	const float weather_size = 28.0f * cloud_size_scale;
-	store_vec4(p.cloud_shape, 4.2f * cloud_size_scale, weather_size, CLAMP(number(SNAME("cloud_detail"), 0.4f), 0.0f, 0.95f), 0.9f * cloud_size_scale);
+	store_vec4(p.cloud_shape, 4.2f * cloud_size_scale, weather_size, CLAMP(number(SNAME("cloud_detail"), 0.5f), 0.0f, 0.95f), 0.9f * cloud_size_scale);
 
 	const double time = p_render_data->scene_data->time;
 	if (b->last_time >= 0.0 && time > b->last_time && time - b->last_time < 10.0) {
