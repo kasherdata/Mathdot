@@ -47,11 +47,12 @@ def coverage_only(bounds,vals,g,moment):
     f=np.diff(bounds)@vals[:,:3]
     base=vals[0,:3];avg=(f-(1-g.width)*base)/g.width
     return base*(1-moment[13])+avg*moment[13]
-def run():
+def run(kinds=None):
+    chosen=[g for g in catalog() if kinds is None or g.name in kinds]
     uv=qmc.Sobol(2,scramble=True,seed=410).random_base2(11)
     maxerr=0.;dense=[];records={}
     widths=[.025,.12,.5,2.,8.,25.]
-    for g in catalog():
+    for g in chosen:
         for scene in ['retro','spec','ambient']:
             dat={}
             for width in widths:
@@ -93,6 +94,8 @@ def run():
     for scene in ['retro','spec','ambient']:
         for width in widths:
             print('MEDIAN',scene,width,
-                  ' '.join(k+'=%.5g/%.5g/%.5g'%tuple(np.median([records[(g.name,scene,width,k)] for g in catalog()],axis=0))
+                  ' '.join(k+'=%.5g/%.5g/%.5g'%tuple(np.median([records[(g.name,scene,width,k)] for g in chosen],axis=0))
                            for k in ['prefix','wholegroove','singleescape','normalsequence','sobol16','sobol64','sobol256','nativefit']),flush=True)
-if __name__=='__main__':run()
+if __name__=='__main__':
+    import sys
+    run(sys.argv[1:] or None)
