@@ -36,10 +36,13 @@ for path in P.glob("*-reference-light.rgba16f"):
  Image.fromarray(np.concatenate(tiles,axis=1)).save(P/(key+"-comparison.png"))
 # motion: compare difference between adjacent pan captures. Not equivalent to temporal frame pacing.
 motion=[]
+pan_keys={}
 for key in groups:
- if "-p0.0" not in key:continue
- next_key=key.replace("-p0.0","-p0.00390625")
- if next_key not in groups:continue
+ prefix,pan=key.rsplit("-p",1);pan_keys[(prefix,float(pan))]=key
+for (prefix,pan),key in pan_keys.items():
+ if pan!=0:continue
+ next_key=next((v for (a,b),v in pan_keys.items() if a==prefix and abs(b-.00390625)<1e-7),None)
+ if next_key is None:continue
  d={}
  for mode in groups[key]:
   if mode not in groups[next_key]:continue
