@@ -85,9 +85,9 @@ def save_raster(k,t,s,v,F,models):
    f.write(' '.join(map(str,eye))+'\n'+' '.join(map(str,B.ravel()))+'\n')
    for lab,Q,N in models:
     f.write(f'{lab} {s.size} {len(F)}\n');np.savetxt(f,np.concatenate([Q.reshape(-1,3),N.reshape(-1,3)],1),fmt='%.10g');np.savetxt(f,F,fmt='%d')
-def run():
+def run(families=None):
  s,v,F=mesh(97,64);T=np.linspace(0,1,81);held=(np.arange(16)+.43)/16
- for k in ['handoff','pulse_reset','local_overlap','stationary_birth','unsupported']:
+ for k in (families or ['handoff','pulse_reset','local_overlap','stationary_birth','unsupported']):
   macro='twist'if k=='pulse_reset'else 'bend'
   C=banks(k);Q=C.astype(np.float16).astype(float);rfun=source_fun(C,k);qfun=source_fun(Q,k,'registered')
   # 'registered' omits explicit unknown extra birth but otherwise uses exact authored chart.
@@ -117,4 +117,6 @@ def run():
      print(json.dumps(dict(k=k,t=t,method=method+'_'+tag,**errors(P,N,Rr,Nn))),flush=True)
      if method=='DQ':models.append((method+'_'+tag,Rr,Nn))
    if t in held[::5]and k!='unsupported':save_raster(k,t,s,v,F,models)
-if __name__=='__main__':run()
+if __name__=='__main__':
+ import sys
+ run(sys.argv[1:] or None)
