@@ -9,6 +9,7 @@ func own(x: RID)->RID:
  return x
 func fmt(s: String)->int:
  match s:
+  "R16G16B16A16_SFLOAT": return RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT
   "BC7_SRGB_BLOCK": return RenderingDevice.DATA_FORMAT_BC7_SRGB_BLOCK
   "BC7_UNORM_BLOCK": return RenderingDevice.DATA_FORMAT_BC7_UNORM_BLOCK
   "BC1_RGB_SRGB_BLOCK": return RenderingDevice.DATA_FORMAT_BC1_RGB_SRGB_BLOCK
@@ -96,8 +97,8 @@ func _initialize()->void:
  call_deferred("run")
 func run()->void:
  var args=OS.get_cmdline_user_args()
- if args.size()!=2:
-  print("Expected -- <fixture-data-dir> <output-dir>")
+ if args.size()<2 or args.size()>3:
+  print("Expected -- <fixture-data-dir> <output-dir> [full]")
   quit(2)
   return
  rd=RenderingServer.create_local_rendering_device()
@@ -105,6 +106,7 @@ func run()->void:
   print("No local RenderingDevice; do not claim GPU test")
   quit(3)
   return
+ var full=args.size()==3 and args[2]=="full"
  var root=args[0]
  var out=args[1]
  DirAccess.make_dir_recursive_absolute(out)
@@ -117,9 +119,9 @@ func run()->void:
   return
  print("BPTC=",bptc," BC1/BC5=",bc1)
  var variants={}
+ variants["base"]=shader("#define BASE_ONLY")
  if bptc:
   variants["candidate"]=shader("#define RANK1")
-  variants["base"]=shader("#define BASE_ONLY")
   if supported("BC5_UNORM_BLOCK"): variants["normal"]=shader("#define RANK1\n#define NORMALBC5")
  if bc1: variants["fallback"]=shader("#define BASE_ONLY\n#define BASE_PLANES")
  var tile=RID()
@@ -137,23 +139,23 @@ func run()->void:
   var begin=keep.size()
   var tex={}
   for mode in crop.modes:
-   if (mode=="fallback" and not bc1) or (mode!="fallback" and not bptc): continue
+   if (mode=="fallback" and not bc1) or (mode in ["full","half","low"] and not bptc): continue
    var ids:Array[RID]=[]
    for meta in crop.modes[mode]: ids.append(texture(meta,root))
    tex[mode]=ids
   var c=output()
   var n=output()
   var light=output()
-  for anis in [1.,4.,8.]:
+  for anis in ([1.,4.,8.] if full else [1.]):
    var begin_samplers=keep.size()
    var bs=sampler(anis,false)
    var ts=sampler(anis,true)
-   for view in [[0.65,1.,0.],[0.65,4.,0.4],[0.5,8.,1.25]]:
-    for illumination in [[0.3,0.9],[1.4,0.2]]:
-     for pan in [0.,0.00390625,0.0078125]:
-      for mode in ["full","half","low","candidate","normal","fallback"]:
-       var variant="base" if mode in ["full","half","low"] else mode
-       if not variants.has(variant): continue
+   for view in ([[0.65,1.,0.],[0.65,4.,0.4],[0.5,8.,1.25]] if full else [[0.65,1.,0.]]):
+    for illumination in ([[0.3,0.9],[1.4,0.2]] if full else [[0.3,0.9]]):
+     for pan in ([0.,0.00390625,0.0078125] if full else [0.,0.00390625]):
+      for mode in ["reference","full","half","low","candidate","normal","fallback"]:
+       var variant="base" if mode in ["reference","full","half","low"] else mode
+       if not variants.has(variant) or (mode not in ["candidate","normal"] and not tex.has(mode)): continue
        var tx=tex["low"] if mode in ["candidate","normal"] else tex[mode]
        var bs0=keep.size()
        var sh=variants[variant]
@@ -167,11 +169,11 @@ func run()->void:
         u.append(uniform(2,RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,[ts,tile if mode=="candidate" else ntile]))
         u.append(uniform(4,RenderingDevice.UNIFORM_TYPE_UNIFORM_BUFFER,[desc if mode=="candidate" else ndesc]))
        if mode=="fallback": u.append(uniform(6,RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,[bs,tx[2]]))
-       var set=own(rd.uniform_set_create(u,sh,0))
+       var uniform_set=own(rd.uniform_set_create(u,sh,0))
        var pipe=own(rd.compute_pipeline_create(sh))
        var list=rd.compute_list_begin()
        rd.compute_list_bind_compute_pipeline(list,pipe)
-       rd.compute_list_bind_uniform_set(list,set,0)
+       rd.compute_list_bind_uniform_set(list,uniform_set,0)
        var pc=params(int(crop.seed),view[0],view[1],view[2],pan,illumination[0],illumination[1])
        rd.compute_list_set_push_constant(list,pc,pc.size())
        rd.compute_list_dispatch(list,SIZE/8,SIZE/8,1)
