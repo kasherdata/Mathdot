@@ -33,6 +33,23 @@
 				Returns the function for the shader, with an example at its top. Save it as a [code].gdshaderinc[/code] file, and include it in your shader. It reads the texture three times.
 			</description>
 		</method>
+		<method name="height_from_normal" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="normal" type="Image" />
+			<param index="1" name="flip_y" type="bool" default="false" />
+			<description>
+				Makes a height map from a normal map, for materials that came without one. Use it with [member BaseMaterial3D.heightmap_relief]. The result has the [code]image[/code], from [code]0.0[/code] (lowest) to [code]1.0[/code] (highest), and the [code]depth[/code] between the two, as a part of the width of the texture:
+				[codeblock]
+				var made = MathdotTexture.height_from_normal(normal_texture.get_image())
+				material.heightmap_enabled = true
+				material.heightmap_relief = true
+				material.heightmap_texture = ImageTexture.create_from_image(made.image)
+				material.heightmap_relief_depth = made.depth * meters # The width that the texture covers.
+				[/codeblock]
+				The heights are those whose slopes fit the normals best. The texture has to repeat without a seam. Turn on [param flip_y] for DirectX normal maps, where green points down. Each side of the image becomes a power of two, at most 4096.
+				[b]Note:[/b] A normal map only knows slopes. A step so steep that its normals were cut off comes out lower than it was. This takes about a second for a large texture, so do it once and save the image.
+			</description>
+		</method>
 		<method name="nearest_site" qualifiers="static">
 			<return type="Dictionary" />
 			<param index="0" name="mask" type="PackedByteArray" />

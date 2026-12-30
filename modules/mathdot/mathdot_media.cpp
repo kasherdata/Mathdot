@@ -276,6 +276,144 @@ vec3 mathdot_no_repeat(sampler2D shape, sampler2D table, vec2 uv) {
 )";
 }
 
+// Fast Fourier transform of `p_count` numbers that lie `p_stride` apart, in place.
+static void _fourier(double *p_re, double *p_im, int p_count, int p_stride, bool p_inverse) {
+	for (int i = 1, j = 0; i < p_count; i++) {
+		int bit = p_count >> 1;
+		for (; j & bit; bit >>= 1) {
+			j ^= bit;
+		}
+		j ^= bit;
+		if (i < j) {
+			SWAP(p_re[i * p_stride], p_re[j * p_stride]);
+			SWAP(p_im[i * p_stride], p_im[j * p_stride]);
+		}
+	}
+	for (int size = 2; size <= p_count; size <<= 1) {
+		const int half = size / 2;
+		for (int k = 0; k < half; k++) {
+			const double angle = (p_inverse ? 2.0 : -2.0) * Math::PI * k / size;
+			const double c = Math::cos(angle);
+			const double s = Math::sin(angle);
+			for (int start = k; start < p_count; start += size) {
+				const int a = start * p_stride;
+				const int b = (start + half) * p_stride;
+				const double re = p_re[b] * c - p_im[b] * s;
+				const double im = p_re[b] * s + p_im[b] * c;
+				p_re[b] = p_re[a] - re;
+				p_im[b] = p_im[a] - im;
+				p_re[a] += re;
+				p_im[a] += im;
+			}
+		}
+	}
+}
+
+// The heights whose slopes fit the normals best, for a texture that repeats.
+// Frankot and Chellappa, "A method for enforcing integrability in shape from
+// shading algorithms", 1988.
+Dictionary MathdotTexture::height_from_normal(const Ref<Image> &p_normal, bool p_flip_y) {
+	ERR_FAIL_COND_V(p_normal.is_null() || p_normal->is_empty(), Dictionary());
+	Ref<Image> normal = p_normal->duplicate();
+	if (normal->is_compressed()) {
+		ERR_FAIL_COND_V_MSG(normal->decompress() != OK, Dictionary(), "This image can't be decompressed.");
+	}
+	normal->clear_mipmaps();
+	const int width = MIN(Math::nearest_power_of_2_templated(uint32_t(normal->get_width())), 4096u);
+	const int height = MIN(Math::nearest_power_of_2_templated(uint32_t(normal->get_height())), 4096u);
+	const int source_width = normal->get_width();
+	const double stretch_x = double(width) / normal->get_width();
+	const double stretch_y = double(height) / normal->get_height();
+	if (width != normal->get_width() || height != normal->get_height()) {
+		normal->resize(width, height, Image::INTERPOLATE_BILINEAR);
+	}
+
+	// Both slopes are real, so one transform does both: x as the real part, y as the other.
+	const int count = width * height;
+	LocalVector<double> re;
+	LocalVector<double> im;
+	re.resize(count);
+	im.resize(count);
+	for (int y = 0; y < height; y++) {
+		for (int x = 0; x < width; x++) {
+			const Color c = normal->get_pixel(x, y);
+			const double nx = c.r * 2.0 - 1.0;
+			const double ny = (c.g * 2.0 - 1.0) * (p_flip_y ? -1.0 : 1.0);
+			// Many formats only store x and y.
+			const double nz = MAX(Math::sqrt(MAX(1.0 - nx * nx - ny * ny, 0.0)), 0.05);
+			re[y * width + x] = -nx / nz / stretch_x;
+			im[y * width + x] = ny / nz / stretch_y; // Rows go down, y goes up.
+		}
+	}
+	for (int y = 0; y < height; y++) {
+		_fourier(&re[y * width], &im[y * width], width, 1, false);
+	}
+	for (int x = 0; x < width; x++) {
+		_fourier(&re[x], &im[x], height, width, false);
+	}
+
+	LocalVector<double> out_re;
+	LocalVector<double> out_im;
+	out_re.resize(count);
+	out_im.resize(count);
+	for (int v = 0; v < height; v++) {
+		for (int u = 0; u < width; u++) {
+			const int i = v * width + u;
+			const int j = ((height - v) % height) * width + (width - u) % width;
+			// The spectra of the two slopes.
+			const double x_re = 0.5 * (re[i] + re[j]);
+			const double x_im = 0.5 * (im[i] - im[j]);
+			const double y_re = 0.5 * (im[i] + im[j]);
+			const double y_im = -0.5 * (re[i] - re[j]);
+			// The highest waves have no direction that fits a slope.
+			const double wu = u * 2 == width ? 0.0 : 2.0 * Math::PI * (u * 2 < width ? u : u - width) / width;
+			const double wv = v * 2 == height ? 0.0 : 2.0 * Math::PI * (v * 2 < height ? v : v - height) / height;
+			const double length = wu * wu + wv * wv;
+			if (length <= 0.0) {
+				out_re[i] = 0.0;
+				out_im[i] = 0.0;
+				continue;
+			}
+			// -i * (wu * X + wv * Y) / (wu^2 + wv^2)
+			out_re[i] = (wu * x_im + wv * y_im) / length;
+			out_im[i] = -(wu * x_re + wv * y_re) / length;
+		}
+	}
+	for (int x = 0; x < width; x++) {
+		_fourier(&out_re[x], &out_im[x], height, width, true);
+	}
+	for (int y = 0; y < height; y++) {
+		_fourier(&out_re[y * width], &out_im[y * width], width, 1, true);
+	}
+
+	// A few stray pixels mustn't decide the range.
+	Vector<double> sorted;
+	sorted.resize(MIN(count, 65536));
+	double *sorted_ptr = sorted.ptrw();
+	for (int i = 0; i < sorted.size(); i++) {
+		sorted_ptr[i] = out_re[int64_t(i) * count / sorted.size()];
+	}
+	sorted.sort();
+	const double low = sorted[sorted.size() / 1000];
+	const double high = sorted[sorted.size() - 1 - sorted.size() / 1000];
+	const double range = high - low;
+
+	Ref<Image> image = Image::create_empty(width, height, false, Image::FORMAT_RH);
+	for (int y = 0; y < height; y++) {
+		for (int x = 0; x < width; x++) {
+			const double h = range > 0.0 ? CLAMP((out_re[y * width + x] - low) / range, 0.0, 1.0) : 1.0;
+			image->set_pixel(x, y, Color(h, h, h));
+		}
+	}
+	image->generate_mipmaps();
+
+	Dictionary result;
+	result["image"] = image;
+	// In widths of the texture: times the meters it covers, this is the depth in meters.
+	result["depth"] = range / count / source_width;
+	return result;
+}
+
 PackedInt64Array MathdotTexture::distance_squared(const PackedByteArray &p_mask, int64_t p_width, int64_t p_height, bool p_wrap_x, bool p_wrap_y) {
 	ERR_FAIL_COND_V_MSG(!MathdotPeriodicEDT::valid_dimensions(p_width, p_height, p_mask.size()), PackedInt64Array(), "Mask dimensions must be 1 to 8192 with at most 4194304 pixels, and exactly match the byte count.");
 	PackedInt64Array result;
@@ -338,6 +476,7 @@ PackedInt64Array MathdotTexture::parabolic_close(const PackedInt64Array &p_value
 void MathdotTexture::_bind_methods() {
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("prepare", "image", "color"), &MathdotTexture::prepare, DEFVAL(true));
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("get_shader_code"), &MathdotTexture::get_shader_code);
+	ClassDB::bind_static_method("MathdotTexture", D_METHOD("height_from_normal", "normal", "flip_y"), &MathdotTexture::height_from_normal, DEFVAL(false));
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("parabolic_erode", "values", "width", "height", "curvature_x", "curvature_y", "wrap_x", "wrap_y"), &MathdotTexture::parabolic_erode, DEFVAL(false), DEFVAL(false));
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("parabolic_dilate", "values", "width", "height", "curvature_x", "curvature_y", "wrap_x", "wrap_y"), &MathdotTexture::parabolic_dilate, DEFVAL(false), DEFVAL(false));
 	ClassDB::bind_static_method("MathdotTexture", D_METHOD("parabolic_open", "values", "width", "height", "curvature_x", "curvature_y", "wrap_x", "wrap_y"), &MathdotTexture::parabolic_open, DEFVAL(false), DEFVAL(false));

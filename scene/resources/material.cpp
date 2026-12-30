@@ -593,6 +593,9 @@ void BaseMaterial3D::init_shaders() {
 	shader_names->particles_anim_loop = "particles_anim_loop";
 	shader_names->heightmap_min_layers = "heightmap_min_layers";
 	shader_names->heightmap_max_layers = "heightmap_max_layers";
+	shader_names->heightmap_relief_depth = "heightmap_relief_depth";
+	shader_names->heightmap_relief_steps = "heightmap_relief_steps";
+	shader_names->heightmap_relief_shade = "heightmap_relief_shade";
 	shader_names->heightmap_flip = "heightmap_flip";
 
 	shader_names->grow = "grow";
@@ -1161,6 +1164,22 @@ uniform int heightmap_max_layers : hint_range(1, 64);
 uniform vec2 heightmap_flip;
 )",
 				texfilter_height_str);
+		if (relief) {
+			code += R"(
+uniform float heightmap_relief_depth : hint_range(0.0, 0.5, 0.001);
+uniform int heightmap_relief_steps : hint_range(1, 64);
+uniform float heightmap_relief_shade : hint_range(0.0, 1.0, 0.01);
+
+// How far below the surface the relief is, from 0.0 to 1.0.
+float relief_sink(vec2 uv, vec2 ddx, vec2 ddy) {
+)";
+			if (flags[FLAG_INVERT_HEIGHTMAP]) {
+				code += "	return textureGrad(texture_heightmap, uv, ddx, ddy).r;\n";
+			} else {
+				code += "	return 1.0 - textureGrad(texture_heightmap, uv, ddx, ddy).r;\n";
+			}
+			code += "}\n";
+		}
 	}
 	if (flags[FLAG_UV1_USE_TRIPLANAR]) {
 		code += "varying vec3 uv1_triplanar_pos;\n";
@@ -1513,7 +1532,111 @@ void fragment() {)";
 )";
 	}
 
-	if (features[FEATURE_HEIGHT_MAPPING] && flags[FLAG_UV1_USE_TRIPLANAR]) {
+	int relief_code_end = 0;
+	if (features[FEATURE_HEIGHT_MAPPING] && relief) {
+		// The place on the texture changes with the place on the surface. Both
+		// change from pixel to pixel, so no tangents are needed to compare them.
+		code += R"(
+	// Height Relief: Enabled
+	float relief_ao = 1.0;
+	DEPTH = FRAGCOORD.z;
+)";
+		if (flags[FLAG_UV1_USE_TRIPLANAR]) {
+			code += R"(	vec3 relief_pos = uv1_triplanar_pos;
+	vec2 relief_uv = relief_pos.xy;
+	int relief_side = 2;
+	if (uv1_power_normal.x > max(uv1_power_normal.y, uv1_power_normal.z)) {
+		relief_uv = relief_pos.zy * vec2(-1.0, 1.0);
+		relief_side = 0;
+	} else if (uv1_power_normal.y > uv1_power_normal.z) {
+		relief_uv = relief_pos.xz;
+		relief_side = 1;
+	}
+)";
+		} else {
+			code += "	vec2 relief_uv = base_uv;\n";
+		}
+		code += R"(	if (!IN_SHADOW_PASS && heightmap_relief_depth > 0.0) {
+		vec3 pos_dx = dFdx(VERTEX);
+		vec3 pos_dy = dFdy(VERTEX);
+		vec2 uv_dx = dFdx(relief_uv);
+		vec2 uv_dy = dFdy(relief_uv);
+)";
+		if (flags[FLAG_UV1_USE_TRIPLANAR]) {
+			// Neighboring pixels may have picked another side.
+			code += R"(		vec3 side_dx = dFdx(uv1_triplanar_pos);
+		vec3 side_dy = dFdy(uv1_triplanar_pos);
+		if (relief_side == 0) {
+			uv_dx = side_dx.zy * vec2(-1.0, 1.0);
+			uv_dy = side_dy.zy * vec2(-1.0, 1.0);
+		} else if (relief_side == 1) {
+			uv_dx = side_dx.xz;
+			uv_dy = side_dy.xz;
+		} else {
+			uv_dx = side_dx.xy;
+			uv_dy = side_dy.xy;
+		}
+)";
+		}
+		code += R"(		vec3 surface_normal = normalize(cross(pos_dy, pos_dx));
+		vec3 ray = PROJECTION_MATRIX[3][3] == 1.0 ? vec3(0.0, 0.0, -1.0) : normalize(VERTEX);
+		if (dot(surface_normal, ray) > 0.0) {
+			surface_normal = -surface_normal;
+		}
+		// From afar the relief is smaller than a pixel, and not worth the search.
+		float pixel_size = min(length(pos_dx), length(pos_dy));
+		float relief_fade = smoothstep(0.3, 0.8, heightmap_relief_depth / max(pixel_size, 0.00001));
+		if (relief_fade > 0.0) {
+			float relief_depth = heightmap_relief_depth * relief_fade;
+			float ray_length = relief_depth / max(-dot(ray, surface_normal), 0.15);
+			vec3 across_dy = cross(pos_dy, surface_normal);
+			vec3 across_dx = cross(surface_normal, pos_dx);
+			vec2 uv_travel = (uv_dx * dot(ray, across_dy) + uv_dy * dot(ray, across_dx)) / dot(pos_dx, across_dy) * ray_length;
+
+			// Go down in steps until the ray is below the relief, then assume
+			// a straight slope between the last two places.
+			float step_size = 1.0 / float(heightmap_relief_steps);
+			float above = relief_sink(relief_uv, uv_dx, uv_dy);
+			float relief_hit = above <= 0.0 ? 0.0 : 1.0;
+			for (int i = 1; above > 0.0 && i <= heightmap_relief_steps; i++) {
+				float level = float(i) * step_size;
+				float gap = relief_sink(relief_uv + uv_travel * level, uv_dx, uv_dy) - level;
+				if (gap <= 0.0) {
+					relief_hit = level - step_size * gap / min(gap - above, -0.0001);
+					break;
+				}
+				above = gap;
+			}
+
+			vec2 uv_offset = uv_travel * relief_hit;
+			// Hollows get less light from all around than their surroundings.
+			float sink_near = relief_sink(relief_uv + uv_offset, uv_dx, uv_dy);
+			vec2 wide = vec2(length(uv_travel) * 4.0 + length(uv_dx));
+			float sink_around = relief_sink(relief_uv + uv_offset, vec2(wide.x, 0.0), vec2(0.0, wide.x));
+			relief_ao = clamp(1.0 - (sink_near - sink_around) * 2.0 * heightmap_relief_shade * relief_fade, 0.0, 1.0);
+
+			vec4 relief_clip = PROJECTION_MATRIX * vec4(VERTEX + ray * ray_length * relief_hit, 1.0);
+			DEPTH = relief_clip.z / relief_clip.w)";
+		if (OS::get_singleton()->get_current_rendering_method() == "gl_compatibility") {
+			code += " * 0.5 + 0.5";
+		}
+		code += ";\n";
+		if (flags[FLAG_UV1_USE_TRIPLANAR]) {
+			code += R"(			if (relief_side == 0) {
+				relief_pos += vec3(0.0, uv_offset.y, -uv_offset.x);
+			} else if (relief_side == 1) {
+				relief_pos += vec3(uv_offset.x, 0.0, uv_offset.y);
+			} else {
+				relief_pos += vec3(uv_offset, 0.0);
+			}
+		}
+	}
+)";
+			relief_code_end = code.length();
+		} else {
+			code += "			base_uv += uv_offset;\n		}\n	}\n";
+		}
+	} else if (features[FEATURE_HEIGHT_MAPPING] && flags[FLAG_UV1_USE_TRIPLANAR]) {
 		// Display both resource name and albedo texture name.
 		// Materials are often built-in to scenes, so displaying the resource name alone may not be meaningful.
 		// On the other hand, albedo textures are almost always external to the scene.
@@ -1528,7 +1651,7 @@ void fragment() {)";
 	}
 
 	// Heightmapping isn't supported at the same time as triplanar mapping.
-	if (features[FEATURE_HEIGHT_MAPPING] && !flags[FLAG_UV1_USE_TRIPLANAR]) {
+	if (features[FEATURE_HEIGHT_MAPPING] && !relief && !flags[FLAG_UV1_USE_TRIPLANAR]) {
 		// Binormal is negative due to mikktspace. Flipping it "unflips" it.
 		code += R"(
 	{
@@ -2093,6 +2216,17 @@ void fragment() {)";
 )";
 	}
 
+	if (relief_code_end > 0) {
+		// Everything after the search reads its textures at the place that it found.
+		code = code.left(relief_code_end) + code.substr(relief_code_end).replace("uv1_triplanar_pos", "relief_pos");
+	}
+	if (features[FEATURE_HEIGHT_MAPPING] && relief) {
+		code += R"(
+	// Height Relief: Shade
+	AO *= relief_ao;
+	AO_LIGHT_AFFECT = max(AO_LIGHT_AFFECT, 0.5);
+)";
+	}
 	code += "}\n";
 
 	// We must create the shader outside the shader_map_mutex to avoid potential deadlocks with
@@ -2703,6 +2837,10 @@ void BaseMaterial3D::_validate_property(PropertyInfo &p_property) const {
 		p_property.usage = PROPERTY_USAGE_NONE;
 	}
 
+	if (p_property.name.begins_with("heightmap_relief_") && !relief) {
+		p_property.usage = PROPERTY_USAGE_NO_EDITOR;
+	}
+
 	if ((p_property.name == "heightmap_min_layers" || p_property.name == "heightmap_max_layers") && !deep_parallax) {
 		p_property.usage = PROPERTY_USAGE_NONE;
 	}
@@ -2920,6 +3058,46 @@ bool BaseMaterial3D::is_heightmap_deep_parallax_enabled() const {
 void BaseMaterial3D::set_heightmap_deep_parallax_min_layers(int p_layer) {
 	deep_parallax_min_layers = p_layer;
 	_material_set_param(shader_names->heightmap_min_layers, p_layer);
+}
+
+void BaseMaterial3D::set_heightmap_relief(bool p_enable) {
+	if (relief == p_enable) {
+		return;
+	}
+	relief = p_enable;
+	_queue_shader_change();
+	notify_property_list_changed();
+}
+
+bool BaseMaterial3D::is_heightmap_relief_enabled() const {
+	return relief;
+}
+
+void BaseMaterial3D::set_heightmap_relief_depth(float p_depth) {
+	relief_depth = p_depth;
+	_material_set_param(shader_names->heightmap_relief_depth, p_depth);
+}
+
+float BaseMaterial3D::get_heightmap_relief_depth() const {
+	return relief_depth;
+}
+
+void BaseMaterial3D::set_heightmap_relief_steps(int p_steps) {
+	relief_steps = MAX(p_steps, 1);
+	_material_set_param(shader_names->heightmap_relief_steps, relief_steps);
+}
+
+int BaseMaterial3D::get_heightmap_relief_steps() const {
+	return relief_steps;
+}
+
+void BaseMaterial3D::set_heightmap_relief_shade(float p_shade) {
+	relief_shade = p_shade;
+	_material_set_param(shader_names->heightmap_relief_shade, p_shade);
+}
+
+float BaseMaterial3D::get_heightmap_relief_shade() const {
+	return relief_shade;
 }
 
 int BaseMaterial3D::get_heightmap_deep_parallax_min_layers() const {
@@ -3550,6 +3728,18 @@ void BaseMaterial3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_heightmap_deep_parallax", "enable"), &BaseMaterial3D::set_heightmap_deep_parallax);
 	ClassDB::bind_method(D_METHOD("is_heightmap_deep_parallax_enabled"), &BaseMaterial3D::is_heightmap_deep_parallax_enabled);
 
+	ClassDB::bind_method(D_METHOD("set_heightmap_relief", "enable"), &BaseMaterial3D::set_heightmap_relief);
+	ClassDB::bind_method(D_METHOD("is_heightmap_relief_enabled"), &BaseMaterial3D::is_heightmap_relief_enabled);
+
+	ClassDB::bind_method(D_METHOD("set_heightmap_relief_depth", "depth"), &BaseMaterial3D::set_heightmap_relief_depth);
+	ClassDB::bind_method(D_METHOD("get_heightmap_relief_depth"), &BaseMaterial3D::get_heightmap_relief_depth);
+
+	ClassDB::bind_method(D_METHOD("set_heightmap_relief_steps", "steps"), &BaseMaterial3D::set_heightmap_relief_steps);
+	ClassDB::bind_method(D_METHOD("get_heightmap_relief_steps"), &BaseMaterial3D::get_heightmap_relief_steps);
+
+	ClassDB::bind_method(D_METHOD("set_heightmap_relief_shade", "shade"), &BaseMaterial3D::set_heightmap_relief_shade);
+	ClassDB::bind_method(D_METHOD("get_heightmap_relief_shade"), &BaseMaterial3D::get_heightmap_relief_shade);
+
 	ClassDB::bind_method(D_METHOD("set_heightmap_deep_parallax_min_layers", "layer"), &BaseMaterial3D::set_heightmap_deep_parallax_min_layers);
 	ClassDB::bind_method(D_METHOD("get_heightmap_deep_parallax_min_layers"), &BaseMaterial3D::get_heightmap_deep_parallax_min_layers);
 
@@ -3736,6 +3926,10 @@ void BaseMaterial3D::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "heightmap_flip_binormal"), "set_heightmap_deep_parallax_flip_binormal", "get_heightmap_deep_parallax_flip_binormal");
 	ADD_PROPERTYI(PropertyInfo(Variant::OBJECT, "heightmap_texture", PROPERTY_HINT_RESOURCE_TYPE, Texture2D::get_class_static()), "set_texture", "get_texture", TEXTURE_HEIGHTMAP);
 	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "heightmap_flip_texture"), "set_flag", "get_flag", FLAG_INVERT_HEIGHTMAP);
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "heightmap_relief"), "set_heightmap_relief", "is_heightmap_relief_enabled");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "heightmap_relief_depth", PROPERTY_HINT_RANGE, "0,0.5,0.001,or_greater,suffix:m"), "set_heightmap_relief_depth", "get_heightmap_relief_depth");
+	ADD_PROPERTY(PropertyInfo(Variant::INT, "heightmap_relief_steps", PROPERTY_HINT_RANGE, "1,64,1"), "set_heightmap_relief_steps", "get_heightmap_relief_steps");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "heightmap_relief_shade", PROPERTY_HINT_RANGE, "0,1,0.01"), "set_heightmap_relief_shade", "get_heightmap_relief_shade");
 
 	ADD_GROUP("Subsurf Scatter", "subsurf_scatter_");
 	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "subsurf_scatter_enabled", PROPERTY_HINT_GROUP_ENABLE), "set_feature", "get_feature", FEATURE_SUBSURFACE_SCATTERING);
@@ -4054,6 +4248,9 @@ BaseMaterial3D::BaseMaterial3D(bool p_orm) :
 
 	set_heightmap_deep_parallax_min_layers(8);
 	set_heightmap_deep_parallax_max_layers(32);
+	set_heightmap_relief_depth(0.03);
+	set_heightmap_relief_steps(8);
+	set_heightmap_relief_shade(0.25);
 	set_heightmap_deep_parallax_flip_tangent(false); //also sets binormal
 
 	set_z_clip_scale(1.0);
