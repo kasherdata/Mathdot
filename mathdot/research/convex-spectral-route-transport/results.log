@@ -1,0 +1,100 @@
+
+---- gemlog ----
+slab 6 BK7 counts {'ok': 157, 'route': 3} same-endpoints 157 unsafe endpoints 0 accepted truncated 0 errors 0 0 length 8.881784197001252e-16 pos 4.611102534756203e-16 angle 9.175500610899104e-14 energy 2.0539125955565396e-15 face-work ratio 0.235370611183355 mono path mismatch 17 mono angle mean,max 0.47269932577216356 75.27160796137477 mono length max 0.015199985627062151
+slab 6 SF11 counts {'ok': 155, 'route': 5} same-endpoints 155 unsafe endpoints 0 accepted truncated 0 errors 0 0 length 8.881784197001252e-16 pos 3.554447978966673e-16 angle 1.4440033503620404e-13 energy 2.942091015256665e-15 face-work ratio 0.23859649122807017 mono path mismatch 15 mono angle mean,max 0.3319018400687882 105.36590055878678 mono length max 0.029836024015186258
+slab 6 high-index synthetic counts {'ok': 153, 'route': 7} same-endpoints 153 unsafe endpoints 0 accepted truncated 0 errors 0 0 length 4.440892098500626e-16 pos 4.710277376051325e-16 angle 1.916267698857849e-13 energy 2.831068712794149e-15 face-work ratio 0.25921486364998503 mono path mismatch 25 mono angle mean,max 0.5718915023890804 137.39587764192524 mono length max 0.015677827522698085
+prism 5 BK7 counts {'ok': 158, 'route': 2} same-endpoints 158 unsafe endpoints 0 accepted truncated 0 errors 0 0 length 2.6645352591003757e-15 pos 3.6591071278906366e-15 angle 2.2844579279062977e-13 energy 7.549516567451064e-15 face-work ratio 0.20736589271417133 mono path mismatch 7 mono angle mean,max 0.41264131528714276 109.9147664687932 mono length max 3.518416908324537
+prism 5 SF11 counts {'ok': 152, 'route': 8} same-endpoints 152 unsafe endpoints 0 accepted truncated 0 errors 0 0 length 3.552713678800501e-15 pos 4.023912377456399e-15 angle 5.17737862780479e-13 energy 1.2656542480726785e-14 face-work ratio 0.2559766763848397 mono path mismatch 33 mono angle mean,max 1.5983022875408868 142.18039442833307 mono length max 1.6974046231712068
+prism 5 high-index synthetic counts {'ok': 143, 'route': 17} same-endpoints 143 unsafe endpoints 0 accepted truncated 1 errors 0 0 length 3.552713678800501e-15 pos 4.143675981565292e-15 angle 2.2176153799170796e-12 energy 9.775513731824503e-14 face-work ratio 0.3783629078420149 mono path mismatch 58 mono angle mean,max 1.8166790451673922 179.84964274342144 mono length max 5.360967168735474
+octa 8 BK7 counts {'ok': 148, 'route': 12} same-endpoints 148 unsafe endpoints 0 accepted truncated 0 errors 0 0 length 2.6645352591003757e-15 pos 2.2645896440446627e-15 angle 2.8957024686571344e-13 energy 1.3766765505351941e-14 face-work ratio 0.2888030888030888 mono path mismatch 49 mono angle mean,max 1.9102826698312787 138.80296181545035 mono length max 3.0920307045239155
+octa 8 SF11 counts {'ok': 132, 'route': 28} same-endpoints 132 unsafe endpoints 0 accepted truncated 1 errors 0 0 length 8.881784197001252e-15 pos 1.3246855511890306e-14 angle 5.721166397951423e-13 energy 1.5987211554602254e-14 face-work ratio 0.46303807405469055 mono path mismatch 110 mono angle mean,max 4.69476579718517 172.12402056933226 mono length max 6.648835723929668
+octa 8 high-index synthetic counts {'ok': 117, 'route': 43} same-endpoints 117 unsafe endpoints 0 accepted truncated 5 errors 0 0 length 1.0658141036401503e-14 pos 7.73439880124002e-15 angle 2.361482068048474e-12 energy 7.355227538141662e-14 face-work ratio 0.6441848114710568 mono path mismatch 249 mono angle mean,max 2.3370671135908707 160.81628156732938 mono length max 7.854291586255488
+cutgem 50 BK7 counts {'ok': 137, 'route': 23} same-endpoints 137 unsafe endpoints 0 accepted truncated 0 errors 0 0 length 1.7763568394002505e-15 pos 3.2969678121525797e-15 angle 2.6394891351305177e-13 energy 1.1046719095020308e-14 face-work ratio 0.4888252148997135 mono path mismatch 119 mono angle mean,max 2.5785004746277314 161.30336113764326 mono length max 8.044486202474676
+cutgem 50 SF11 counts {'ok': 108, 'route': 52} same-endpoints 108 unsafe endpoints 0 accepted truncated 0 errors 0 0 length 1.7763568394002505e-15 pos 3.668463994562336e-15 angle 9.249572553047007e-13 energy 4.1300296516055823e-14 face-work ratio 0.6917933130699088 mono path mismatch 325 mono angle mean,max 5.187731496188625 163.02906466649074 mono length max 7.535612283529758
+cutgem 50 high-index synthetic counts {'ok': 99, 'route': 61} same-endpoints 99 unsafe endpoints 0 accepted truncated 1 errors 0 0 length 7.105427357601002e-15 pos 8.937984901149841e-15 angle 5.164907682873637e-13 energy 2.275957200481571e-14 face-work ratio 0.7553851003467479 mono path mismatch 422 mono angle mean,max 4.9912617214520285 158.5400847315615 mono length max 10.619497309444979
+faceted 98 BK7 counts {'ok': 126, 'route': 34} same-endpoints 126 unsafe endpoints 0 accepted truncated 0 errors 0 0 length 2.6645352591003757e-15 pos 3.577374999557461e-15 angle 2.2588236874085686e-13 energy 4.551914400963142e-15 face-work ratio 0.6119515885022693 mono path mismatch 168 mono angle mean,max 4.335412921041004 171.0596085158912 mono length max 6.402345362941537
+faceted 98 SF11 counts {'ok': 104, 'route': 56} same-endpoints 104 unsafe endpoints 0 accepted truncated 0 errors 0 0 length 1.7763568394002505e-15 pos 3.443929001810919e-15 angle 2.273834322438939e-13 energy 5.218048215738236e-15 face-work ratio 0.7609635577516985 mono path mismatch 389 mono angle mean,max 8.339056552750442 166.42674301423128 mono length max 10.346663279962074
+faceted 98 high-index synthetic counts {'ok': 91, 'route': 69} same-endpoints 91 unsafe endpoints 0 accepted truncated 0 errors 0 0 length 5.329070518200751e-15 pos 5.076539546958586e-15 angle 2.923971104329071e-13 energy 1.4432899320127035e-15 face-work ratio 0.8107302533532041 mono path mismatch 508 mono angle mean,max 7.424482522309055 171.98635594986183 mono length max 11.093123292062865
+TOTAL [   1980     420       0       0       0       0       8 3350793 2293821
+    1980       0    2494]
+
+
+---- adaptivegemlog ----
+slab BK7 baseline 28260 adaptive traversal ratio 0.07346072186836518 incl 2 endpoint guard checks 0.1435244161358811 whole band incl guard 0.16878980891719744 shared wavelengths 2598 whole 2552 bad 0
+slab SF11 baseline 24576 adaptive traversal ratio 0.070068359375 incl 2 endpoint guard checks 0.138916015625 whole band incl guard 0.15625 shared wavelengths 2599 whole 2552 bad 0
+slab high-index synthetic baseline 21456 adaptive traversal ratio 0.06879194630872483 incl 2 endpoint guard checks 0.13590604026845637 whole band incl guard 0.14681208053691275 shared wavelengths 2604 whole 2581 bad 0
+prism BK7 baseline 30155 adaptive traversal ratio 0.06847952246725253 incl 2 endpoint guard checks 0.13546675509865694 whole band incl guard 0.14491792405902834 shared wavelengths 2599 whole 2552 bad 0
+prism SF11 baseline 32130 adaptive traversal ratio 0.08185496420790539 incl 2 endpoint guard checks 0.1584189231248055 whole band incl guard 0.21008403361344538 shared wavelengths 2576 whole 2436 bad 0
+prism high-index synthetic baseline 34455 adaptive traversal ratio 0.08358728776665215 incl 2 endpoint guard checks 0.16078943549557392 whole band incl guard 0.2085328689595124 shared wavelengths 2587 whole 2494 bad 0
+octa BK7 baseline 51960 adaptive traversal ratio 0.07621247113163972 incl 2 endpoint guard checks 0.15011547344110854 whole band incl guard 0.18937644341801385 shared wavelengths 2582 whole 2465 bad 0
+octa SF11 baseline 57368 adaptive traversal ratio 0.13484869613721936 incl 2 endpoint guard checks 0.22995398131362432 whole band incl guard 0.3599219076837261 shared wavelengths 2546 whole 2320 bad 0
+octa high-index synthetic baseline 109480 adaptive traversal ratio 0.26218487394957984 incl 2 endpoint guard checks 0.41709901351845086 whole band incl guard 0.6606503470953599 shared wavelengths 2347 whole 1769 bad 0
+cutgem BK7 baseline 328100 adaptive traversal ratio 0.18348064614446816 incl 2 endpoint guard checks 0.3017372752209692 whole band incl guard 0.44452910697957937 shared wavelengths 2506 whole 2262 bad 0
+cutgem SF11 baseline 409300 adaptive traversal ratio 0.3166381627168336 incl 2 endpoint guard checks 0.46787197654532126 whole band incl guard 0.6833618372831664 shared wavelengths 2342 whole 1827 bad 0
+cutgem high-index synthetic baseline 546350 adaptive traversal ratio 0.3991946554406516 incl 2 endpoint guard checks 0.5436075775601721 whole band incl guard 0.757847533632287 shared wavelengths 2196 whole 1537 bad 0
+faceted BK7 baseline 625142 adaptive traversal ratio 0.21178868161153785 incl 2 endpoint guard checks 0.331243141558238 whole band incl guard 0.4878507603072582 shared wavelengths 2467 whole 2146 bad 0
+faceted SF11 baseline 705404 adaptive traversal ratio 0.3946929702695193 incl 2 endpoint guard checks 0.5122256182272854 whole band incl guard 0.7036676854681856 shared wavelengths 2272 whole 1682 bad 0
+faceted high-index synthetic baseline 1027628 adaptive traversal ratio 0.5325195498760251 incl 2 endpoint guard checks 0.6587831394239939 whole band incl guard 0.8249094030135419 shared wavelengths 2078 whole 1537 bad 0
+TOTAL [4031764 1419197  505444 2517065  104462   36899   32712       0]
+
+
+---- adjgemlog ----
+slab faces 6 adjacent histogram (array([4]), array([6]))
+slab BK7 scan ratio 0.07207814078814416 incl candidate+edge visits 0.8484338160996968 candidates 2766 accepted 2755 fallback 11 bad 0 maxdir 0
+slab SF11 scan ratio 0.07275603005140371 incl candidate+edge visits 0.8494134704099117 candidates 2357 accepted 2345 fallback 12 bad 0 maxdir 0
+slab high-index synthetic scan ratio 0.06923714759535655 incl candidate+edge visits 0.8466003316749585 candidates 2250 accepted 2245 fallback 5 bad 0 maxdir 0
+prism faces 5 adjacent histogram (array([3, 4]), array([2, 3]))
+prism BK7 scan ratio 0.0703733548213806 incl candidate+edge visits 0.9635240397528875 candidates 3468 accepted 3461 fallback 7 bad 0 maxdir 0
+prism SF11 scan ratio 0.08233890214797136 incl candidate+edge visits 0.9656324582338902 candidates 3875 accepted 3845 fallback 30 bad 0 maxdir 0
+prism high-index synthetic scan ratio 0.09008281155322156 incl candidate+edge visits 0.9781862250050495 candidates 4523 accepted 4505 fallback 18 bad 0 maxdir 0
+octa faces 8 adjacent histogram (array([3]), array([8]))
+octa BK7 scan ratio 0.07460274710476704 incl candidate+edge visits 0.5378400215459197 candidates 3440 accepted 3436 fallback 4 bad 0 maxdir 0
+octa SF11 scan ratio 0.11704347826086957 incl candidate+edge visits 0.5642608695652174 candidates 5143 accepted 5077 fallback 66 bad 0 maxdir 0
+octa high-index synthetic scan ratio 0.14607843137254903 incl candidate+edge visits 0.5808823529411765 candidates 6209 accepted 6097 fallback 112 bad 0 maxdir 0
+cutgem faces 50 adjacent histogram (array([3, 8]), array([48,  2]))
+cutgem BK7 scan ratio 0.12678022898631666 incl candidate+edge visits 0.20814297682211672 candidates 3172 accepted 3127 fallback 45 bad 0 maxdir 0
+cutgem SF11 scan ratio 0.24186908192671883 incl candidate+edge visits 0.31540963359407165 candidates 3897 accepted 3683 fallback 214 bad 0 maxdir 0
+cutgem high-index synthetic scan ratio 0.27136041636547636 incl candidate+edge visits 0.3420471302587827 candidates 5323 accepted 5040 fallback 283 bad 0 maxdir 0
+faceted faces 98 adjacent histogram (array([ 3, 12]), array([96,  2]))
+faceted BK7 scan ratio 0.14558740865654862 incl candidate+edge visits 0.18509022496013583 candidates 3124 accepted 3040 fallback 84 bad 0 maxdir 0
+faceted SF11 scan ratio 0.2905692438402719 incl candidate+edge visits 0.32371300261820957 candidates 3607 accepted 3340 fallback 267 bad 0 maxdir 0
+faceted high-index synthetic scan ratio 0.35402985074626864 incl candidate+edge visits 0.38461925068534875 candidates 4677 accepted 4328 fallback 349 bad 0 maxdir 0
+TOTAL [2479072  617183  201347   57831   56324    1507       0]
+
+
+---- gemfp32log ----
+ordinary counts total,refuse,accepted,route_diff_f32,route_diff_f64,refusal_diff [11250   158 11092     0     0     0] max F32 samepath dir 0 length 3.814697265625e-06 max F64 dir deg 0.0009345283944407994
+edge-stress counts total,refuse,accepted,route_diff_f32,route_diff_f64,refusal_diff [11250  2694  8556     0     0     0] max F32 samepath dir 0 length 4.76837158203125e-06 max F64 dir deg 0.001319194294879054
+
+
+---- gemintervallog ----
+prism BK7 discovered 50 mean segments 1.0 max 1 bad 0
+prism SF11 discovered 50 mean segments 1.08 max 2 bad 0
+prism high-index synthetic discovered 50 mean segments 1.16 max 3 bad 0
+octa BK7 discovered 50 mean segments 1.06 max 4 bad 0
+octa SF11 discovered 50 mean segments 1.28 max 5 bad 0
+octa high-index synthetic discovered 50 mean segments 1.42 max 5 bad 0
+cutgem BK7 discovered 50 mean segments 1.38 max 6 bad 0
+cutgem SF11 discovered 50 mean segments 2.28 max 13 bad 0
+cutgem high-index synthetic discovered 50 mean segments 2.96 max 14 bad 0
+faceted BK7 discovered 50 mean segments 1.6 max 12 bad 0
+faceted SF11 discovered 50 mean segments 2.22 max 21 bad 0
+faceted high-index synthetic discovered 50 mean segments 2.84 max 14 bad 0
+TOTAL 600 success 600 regions 1014 traces 1014 validate 60600 bad 0 complete 546 unresolved 54
+spectral smooth radiance segment quadrature cases 160 mean relative L2 4 8 16 32 vs64 and uniform31 [1.59774582e-01 6.15150028e-03 2.53716961e-06 6.52217061e-08
+ 5.39680658e-04] max [1.74085674e-01 1.11482252e-02 3.42472575e-05 3.91665818e-06
+ 8.90808642e-03]
+
+
+---- gemspectrallog ----
+sharp False eligible complete 168 incomplete held 12 route varying 26 mean errors mono RGB3 7 13 31 [0.02727912 0.10511302 0.00681816 0.00216316 0.00080457] max [0.56010207 0.47657538 0.19331173 0.09397766 0.03176832]
+sharp True eligible complete 164 incomplete held 16 route varying 28 mean errors mono RGB3 7 13 31 [0.04557435 0.11768813 0.01366143 0.00743947 0.00213223] max [2.52639125 2.14318174 0.5317967  0.40334572 0.07082634]
+
+
+---- tirneglog ----
+1.4 2.5 negative witness count 0
+1.72 1.88 negative witness count 0
+1.513 1.531 negative witness count 0
+2.38 2.52 negative witness count 0
+
+Visual: hits 4466 missing all panels 449
