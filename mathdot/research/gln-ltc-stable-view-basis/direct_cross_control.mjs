@@ -1,0 +1,36 @@
+import { readFileSync } from "node:fs";
+const dds1=readFileSync(process.argv[2]||"servers/rendering/storage/ltc/ltc_lut1.dds").toString("base64");
+const dds2=readFileSync(process.argv[3]||"servers/rendering/storage/ltc/ltc_lut2.dds").toString("base64");
+// Original source-matched LTC basis witness; two DDS inputs at pinned commit.
+function b64(s){const abc="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";let a=[],v=0,b=0;for(let c of s){let x=abc.indexOf(c);if(x<0)continue;v=(v<<6)|x;b+=6;if(b>=8){b-=8;a.push((v>>b)&255);}}return Uint8Array.from(a);}
+function lutBytes(bytes){let view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);if(bytes.length!==65684||view.getUint32(128,true)!==2)throw Error("unexpected DDS");return Float64Array.from({length:16384},(_,i)=>view.getFloat32(148+i*4,true));}
+const A=lutBytes(b64(dds1)),B=lutBytes(b64(dds2));
+let row0={bad:0,maxScaleDifference:0,maxOffDiagonal:0};for(let i=0;i<64;i++){let [a,b,c,d]=A.slice(i*4,i*4+4),e=B[i*4];row0.bad+=a!==c||b!==0||d!==0||e!==1;row0.maxScaleDifference=Math.max(row0.maxScaleDifference,Math.abs(a-c));row0.maxOffDiagonal=Math.max(row0.maxOffDiagonal,Math.abs(b),Math.abs(d),Math.abs(e-1));}
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,b)=>a.map(x=>x*b),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(...a),unit=a=>mul(a,1/len(a));
+const F=Math.fround,vdot=(a,b)=>F(F(F(a[0]*b[0])+F(a[1]*b[1]))+F(a[2]*b[2])),vcross=(a,b)=>[F(F(a[1]*b[2])-F(a[2]*b[1])),F(F(a[2]*b[0])-F(a[0]*b[2])),F(F(a[0]*b[1])-F(a[1]*b[0]))],vnorm=a=>{let s=F(Math.sqrt(vdot(a,a)));return a.map(x=>F(x/s));};
+function half(x){if(!x)return x;let a=Math.abs(x),e=Math.max(-24,Math.floor(Math.log2(a))-10),q=a/2**e,i=Math.floor(q),r=q-i;return Math.sign(x)*(i+(r>.5||r===.5&&i%2?1:0))*2**e;}
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function thetaApprox(v){let x=Math.abs(v),r=(-.156583*x+Math.PI/2)*Math.sqrt(1-x);return v>=0?r:Math.PI-r;}
+function safeAxis(n){return Math.abs(n[2])<.7?[0,0,-1]:[1,0,0];}
+function fixed(n){let z=unit(mul(sub(safeAxis(n),mul(n,dot(n,safeAxis(n)))),-1)),x=cross(n,z);return {n,x,z,theta:0};}
+function legacy(n,e){let d=vdot(n,e),z=vnorm(n.map((x,i)=>F(-F(e[i]-F(x*d))))),x=vcross(n,z);return{n,x,z,theta:thetaApprox(d)};}
+function robust(n,e,fp=false){let N=fp?vnorm(n):unit(n),E=fp?vnorm(e):unit(e),v=fp?vcross(N,E):cross(N,E),d=fp?vdot(N,E):dot(N,E),m=len(v),theta=Math.atan2(m,d);if(m<1e-7){let f=fixed(N);return{...f,theta:0,fallback:true};}let x=fp?vnorm(mul(v,-1)):unit(mul(v,-1)),z=fp?vcross(x,N):cross(x,N);return {n:N,x,z,theta,fallback:false};}
+function interp(data,r,th,j){let x=clamp(Math.max(r,.02)*63,0,63),y=clamp(th/(Math.PI*.5)*63,0,63),ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,k=(x,y)=>data[(Math.min(63,y)*64+Math.min(63,x))*4+j];return (1-fy)*((1-fx)*k(ix,iy)+fx*k(ix+1,iy))+fy*((1-fx)*k(ix,iy+1)+fx*k(ix+1,iy+1));}
+function ltc(r,th){let a=interp(A,r,th,0),b=interp(A,r,th,1),c=interp(A,r,th,2),d=interp(A,r,th,3),e=interp(B,r,th,0),s=1/(a*e-b*d);return [[0,-d*s,-e*s],[0,a*s,b*s],[1/c,0,0]];}
+function rotate(P,b){return [dot(P,b.x),dot(P,b.n),dot(P,b.z)];}
+function MM(M,p){return M.map(a=>dot(a,p));}
+function clip(points,n){let out=[];for(let i=0;i<points.length;i++){let a=points[i],b=points[(i+1)%points.length],x=dot(n,a),y=dot(n,b);if(x>0)out.push(a);if((x>0)!==(y>0))out.push(add(mul(a,-y/(x-y)),mul(b,x/(x-y))));}return out;}
+function vectorIntegral(P){let p=P.map(unit),F=[0,0,0];for(let i=0;i<p.length;i++){let a=p[i],b=p[(i+1)%p.length],c=cross(a,b),s=len(c),theta=Math.atan2(s,dot(a,b));if(s>1e-20)F=add(F,mul(c,theta/s));}return F;}
+function integral(P,n){let p=clip(P,n);if(p.length<3)return 0;return Math.abs(dot(vectorIntegral(p),n))/(2*Math.PI);}
+function spec(P,b,r,mode="precise"){let M=ltc(r,b.theta);return integral(P.map(p=>MM(M,rotate(p,b))),[0,1,0]);}
+function texProxy(P){let F=vectorIntegral(P),lx=sub(P[1],P[0]),ly=sub(P[3],P[0]),ln=cross(lx,ly);if(dot(F,F)<1e-16)return[.5,.5,Infinity];let dist=dot(P[0],ln),d=dist/dot(F,ln),li=sub(mul(F,d),P[0]),a=dot(lx,lx),b=dot(lx,ly),yp=sub(ly,mul(lx,b/a)),v=dot(li,yp)/dot(yp,yp),u=dot(li,lx)/a-b/a*v;return[u,v,Math.log(2048*Math.abs(dist)/Math.pow(dot(ln,ln),.75))/Math.log(3)];}
+let seed=0xd018b61;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+let rows=[],stats={};for(let quant of ["half","float"]){let metrics={cases:0,legacyBasisBad:0,legacyThetaBad:0,legacySpecError:0,legacySpecNonfinite:0,legacyDiffuseError:0,legacyDiffuseNonfinite:0,robustSpecError:0,robustDiffuseError:0,robustMaxSpec:0,robustMaxDiffuse:0,worldMaxDiffuse:0,worldMaxTexture:0,exactViewCases:0,exactViewBadBasis:0,exactViewThetaBad:0,fallbacks:0};let Q=quant==="half"?half:F;
+for(let i=0;i<240;i++){let n=unit([rand()*2-1,rand()*2-1,rand()*2-1]),b=fixed(n),phi=rand()*Math.PI*2,t=add(mul(b.x,Math.cos(phi)),mul(b.z,Math.sin(phi)));let h=.03+rand()*2,w=.01+rand()*2,d=.1+rand()*4,dx=(rand()-.5)*2,dy=(rand()-.5)*2,C=add(add(mul(n,d),mul(b.x,dx)),mul(b.z,dy));let P=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>add(add(C,mul(b.x,x*w)),mul(b.z,y*h)));
+for(let th of [0,1e-7,1e-5,1e-4,.001,.01,.1,.5,1.1]){let e=add(mul(n,Math.cos(th)),mul(t,Math.sin(th))),rn=n.map(Q),re=e.map(Q),l=legacy(rn,re),r=robust(rn,re,true),ref=robust(rn,re,false),refD=integral(P,ref.n),worldD=integral(P,ref.n),fix=fixed(ref.n),orth=integral(P.map(p=>rotate(p,fix)),[0,1,0]),rough=[.02,.05,.15,.35,.75,1][i%6];metrics.cases++;let legacyBad=!Number.isFinite(len(l.x))||Math.abs(len(l.x)-1)>.01||Math.abs(dot(l.n,l.z))>.01;metrics.legacyBasisBad+=legacyBad;metrics.legacyThetaBad+=!Number.isFinite(l.theta);if(th===0){metrics.exactViewCases++;metrics.exactViewBadBasis+=legacyBad;metrics.exactViewThetaBad+=!Number.isFinite(l.theta);}
+metrics.fallbacks+=r.fallback;let refS=spec(P,ref,rough),lS=spec(P,l,rough),rS=spec(P,r,rough),lD=integral(P.map(p=>rotate(p,l)),[0,1,0]),rD=integral(P.map(p=>rotate(p,r)),[0,1,0]);
+if(!Number.isFinite(lS))metrics.legacySpecNonfinite++;else metrics.legacySpecError+=Math.abs(lS-refS)>1e-3;
+if(!Number.isFinite(lD))metrics.legacyDiffuseNonfinite++;else metrics.legacyDiffuseError+=Math.abs(lD-refD)>1e-3;
+metrics.robustSpecError+=Math.abs(rS-refS)>1e-3;metrics.robustDiffuseError+=Math.abs(rD-refD)>1e-3;metrics.robustMaxSpec=Math.max(metrics.robustMaxSpec,Math.abs(rS-refS));metrics.robustMaxDiffuse=Math.max(metrics.robustMaxDiffuse,Math.abs(rD-refD));metrics.worldMaxDiffuse=Math.max(metrics.worldMaxDiffuse,Math.abs(worldD-orth));let tp=texProxy(P),tr=texProxy(P.map(p=>rotate(p,fix)));for(let k=0;k<3;k++)if(Number.isFinite(tp[k])&&Number.isFinite(tr[k]))metrics.worldMaxTexture=Math.max(metrics.worldMaxTexture,Math.abs(tp[k]-tr[k]));rows.push({quant,th,rough,legacyBad,legacyThetaBad:!Number.isFinite(l.theta),refS,lS:Number.isFinite(lS)?lS:null,rS,refD,lD:Number.isFinite(lD)?lD:null,rD,fallback:r.fallback});}}
+stats[quant]=metrics;}
+console.log(JSON.stringify({row0,stats,rows}));
