@@ -1,0 +1,944 @@
+{
+  "portrait": [
+    {
+      "edge": {
+        "err": 0.0010054134713448973,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.003316582910051551,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.002300084257903624,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.002826914050528321,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.001039022359472427,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.00009196046393955779,
+        "use": 2292,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.001039022359472427,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.00009196046393955779,
+        "use": 2292,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.0010865744748200493,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.00009196046393955779,
+        "use": 2292,
+        "work": 10578,
+        "dualGap": 0.0000018494981482894662,
+        "trueGap": 0
+      }
+    },
+    {
+      "edge": {
+        "err": 0.0013846853234320315,
+        "motion": 0.0009627004844073615,
+        "chg": 10,
+        "obj": 0.0036327641523317697,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.00261758074446731,
+        "motion": 0.001403863280382712,
+        "chg": 8,
+        "obj": 0.002917097401345478,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.0013000690502070647,
+        "motion": 0.0010978841757119928,
+        "chg": 15,
+        "obj": 0.0004991101740930011,
+        "use": 2302,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.001366466813322427,
+        "motion": 0.001175755790920905,
+        "chg": 15,
+        "obj": 0.0022991101740930018,
+        "use": 2302,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.0014373473917589513,
+        "motion": 0.001210643626866905,
+        "chg": 15,
+        "obj": 0.0022991101740930005,
+        "use": 2302,
+        "work": 9538,
+        "dualGap": 0.000008022528683736437,
+        "trueGap": 4.336808689942018e-19
+      }
+    },
+    {
+      "edge": {
+        "err": 0.0015792803892380415,
+        "motion": 0.0015834275915258592,
+        "chg": 2,
+        "obj": 0.004172033338217604,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.002179473879161943,
+        "motion": 0.0016209089958200756,
+        "chg": 10,
+        "obj": 0.0031943241860814724,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.001963319530460211,
+        "motion": 0.001599026091544816,
+        "chg": 10,
+        "obj": 0.0010122099993042477,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.0015276432628818575,
+        "motion": 0.0009508292442641641,
+        "chg": 9,
+        "obj": 0.002117472726015376,
+        "use": 2276,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.0014976909036061342,
+        "motion": 0.0007796366598607828,
+        "chg": 9,
+        "obj": 0.002117472726015376,
+        "use": 2276,
+        "work": 8364,
+        "dualGap": 0.00011200721634175605,
+        "trueGap": 0
+      }
+    },
+    {
+      "edge": {
+        "err": 0.0015786190091782574,
+        "motion": 0.002179236775783229,
+        "chg": 6,
+        "obj": 0.004447667115516028,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.0021663997366350835,
+        "motion": 0.0004840720602186307,
+        "chg": 2,
+        "obj": 0.003113717595324321,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.0019270449803434622,
+        "motion": 0.0013930725810787341,
+        "chg": 13,
+        "obj": 0.0011257968579936114,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.00162781217770305,
+        "motion": 0.0005736336506533543,
+        "chg": 7,
+        "obj": 0.0020507638029336616,
+        "use": 2290,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.001611325377090899,
+        "motion": 0.0006412822798445481,
+        "chg": 8,
+        "obj": 0.002166058784470574,
+        "use": 2262,
+        "work": 8917,
+        "dualGap": 0.00018461019421555595,
+        "trueGap": 0.00011529498153691224
+      }
+    },
+    {
+      "edge": {
+        "err": 0.0019148683792380463,
+        "motion": 0.002081193327925742,
+        "chg": 8,
+        "obj": 0.004896968756352771,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.0022871642004927925,
+        "motion": 0.0007158046939611846,
+        "chg": 10,
+        "obj": 0.003068949628567843,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.001499390298290782,
+        "motion": 0.0012234402015397663,
+        "chg": 16,
+        "obj": 0.0007739955380609934,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.0015543187777068241,
+        "motion": 0.0005215210839839128,
+        "chg": 10,
+        "obj": 0.0022496892761568357,
+        "use": 2272,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.0014802833322794797,
+        "motion": 0.0006290619136323677,
+        "chg": 11,
+        "obj": 0.0022296013285839785,
+        "use": 2244,
+        "work": 7440,
+        "dualGap": 0.00011649727821350098,
+        "trueGap": 0.00010480191458910439
+      }
+    },
+    {
+      "edge": {
+        "err": 0.0011929046072583533,
+        "motion": 0.0015888519342349262,
+        "chg": 8,
+        "obj": 0.0039039616220874437,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.0023474321649665226,
+        "motion": 0.0005728802151413329,
+        "chg": 4,
+        "obj": 0.0033397154867873817,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.001500248138365709,
+        "motion": 0.00019111844395571314,
+        "chg": 7,
+        "obj": 0.0007678289245109366,
+        "use": 2296,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.0015582806186147209,
+        "motion": 0.000096017474159478,
+        "chg": 2,
+        "obj": 0.0012894979351595712,
+        "use": 2274,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.0015312804547110584,
+        "motion": 0.0005205874618392242,
+        "chg": 6,
+        "obj": 0.0016292186465894482,
+        "use": 2248,
+        "work": 7808,
+        "dualGap": 0.0002239657718576299,
+        "trueGap": 0.00014138972207851136
+      }
+    }
+  ],
+  "close": [
+    {
+      "edge": {
+        "err": 0.0007867213986282834,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.0032152931526893747,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.001975994873281807,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.0023750368183886824,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.0013406531355133922,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.0004927783423595401,
+        "use": 2294,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.0013406531355133922,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.0004927783423595401,
+        "use": 2294,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.0016129475620728652,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.0004927783423595401,
+        "use": 2294,
+        "work": 8843,
+        "dualGap": 0.00003597732979571664,
+        "trueGap": 0
+      }
+    },
+    {
+      "edge": {
+        "err": 0.001585824804059691,
+        "motion": 0.001757883570757072,
+        "chg": 6,
+        "obj": 0.003857699463417332,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.001965239959822355,
+        "motion": 0.00022770949109120962,
+        "chg": 6,
+        "obj": 0.002645586870840155,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.0019030684524171516,
+        "motion": 0.001759298276764112,
+        "chg": 12,
+        "obj": 0.0009290082670237429,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.001903068453780686,
+        "motion": 0.0017592985874902505,
+        "chg": 10,
+        "obj": 0.002130143318378727,
+        "use": 2300,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.0019239660268403269,
+        "motion": 0.0021134560603926467,
+        "chg": 10,
+        "obj": 0.002130143318378727,
+        "use": 2300,
+        "work": 7887,
+        "dualGap": 0.00003896851206566451,
+        "trueGap": 0
+      }
+    },
+    {
+      "edge": {
+        "err": 0.0010953386495107342,
+        "motion": 0.0016153108441784212,
+        "chg": 6,
+        "obj": 0.005488812515025137,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.0020426128782778112,
+        "motion": 0.0005797228364420462,
+        "chg": 4,
+        "obj": 0.0029163527290596942,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.002193086766189315,
+        "motion": 0.0015018728810593063,
+        "chg": 22,
+        "obj": 0.001926582742293363,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.0022061118705183204,
+        "motion": 0.0014322808135779149,
+        "chg": 15,
+        "obj": 0.003810759300158618,
+        "use": 2290,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.002196679485517028,
+        "motion": 0.0014182596064800262,
+        "chg": 15,
+        "obj": 0.00381075930015862,
+        "use": 2290,
+        "work": 9560,
+        "dualGap": 0.00015969491457806535,
+        "trueGap": 2.168404344971009e-18
+      }
+    },
+    {
+      "edge": {
+        "err": 0.0033784248471204837,
+        "motion": 0.003521960730040915,
+        "chg": 8,
+        "obj": 0.009954259813697526,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.002094666163055586,
+        "motion": 0.00044705279910044264,
+        "chg": 12,
+        "obj": 0.002781401411486059,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.002094666163055586,
+        "motion": 0.0007052728706372454,
+        "chg": 21,
+        "obj": 0.002781401411486059,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.0033967956680603156,
+        "motion": 0.0026122583442312842,
+        "chg": 10,
+        "obj": 0.004498941601827166,
+        "use": 2300,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.003395501898862472,
+        "motion": 0.0026032249366855515,
+        "chg": 10,
+        "obj": 0.0044989416018271665,
+        "use": 2300,
+        "work": 8621,
+        "dualGap": 0.00004563013586918359,
+        "trueGap": 1.734723475976807e-18
+      }
+    },
+    {
+      "edge": {
+        "err": 0.0014910912099876605,
+        "motion": 0.003669253225191386,
+        "chg": 18,
+        "obj": 0.002614701235170439,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.002058398444445248,
+        "motion": 0.0004938455464740987,
+        "chg": 12,
+        "obj": 0.0023728814628989846,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.0021854650125712957,
+        "motion": 0.0007686771094312764,
+        "chg": 33,
+        "obj": 0.0010582951209668378,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.00218963353493704,
+        "motion": 0.0026160532871156764,
+        "chg": 15,
+        "obj": 0.003117462770542061,
+        "use": 2302,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.002182905594380142,
+        "motion": 0.0026153096105377242,
+        "chg": 15,
+        "obj": 0.003117462770542061,
+        "use": 2302,
+        "work": 7616,
+        "dualGap": 0.00000377031125356345,
+        "trueGap": 0
+      }
+    },
+    {
+      "edge": {
+        "err": 0.0015038465585983812,
+        "motion": 0.00014317515828553883,
+        "chg": 0,
+        "obj": 0.002614701235170439,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.002065754905529302,
+        "motion": 0.00013182206421043805,
+        "chg": 0,
+        "obj": 0.0023728814628989846,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.0022843143757821072,
+        "motion": 0.000839690980978657,
+        "chg": 18,
+        "obj": 0.0015191913477525332,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.002215566691416472,
+        "motion": 0.0003000777070471363,
+        "chg": 7,
+        "obj": 0.0023608939247850087,
+        "use": 2298,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.0022079991422209702,
+        "motion": 0.00032081668536289456,
+        "chg": 7,
+        "obj": 0.002360893924785008,
+        "use": 2298,
+        "work": 8050,
+        "dualGap": 0.000028443788909380922,
+        "trueGap": 0
+      }
+    }
+  ],
+  "dense": [
+    {
+      "edge": {
+        "err": 0.01030037938347985,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.01227615982669826,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.008599408003501358,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.002826914050528321,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.008282392818933667,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.0023633264223007666,
+        "use": 2294,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.008282392818933667,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.0023633264223007666,
+        "use": 2294,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.008357063988342813,
+        "motion": null,
+        "chg": 0,
+        "obj": 0.002363326422300767,
+        "use": 2294,
+        "work": 9073,
+        "dualGap": 0.00003025726284559046,
+        "trueGap": 4.336808689942018e-19
+      }
+    },
+    {
+      "edge": {
+        "err": 0.009166106893067691,
+        "motion": 0.007283177807234231,
+        "chg": 10,
+        "obj": 0.009090424345595238,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.008972813599181291,
+        "motion": 0.003138451072178537,
+        "chg": 2,
+        "obj": 0.002917097401345478,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.008883802953544616,
+        "motion": 0.0035102952997808946,
+        "chg": 7,
+        "obj": 0.0026348773975763727,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.008883802953544616,
+        "motion": 0.0035102952997808946,
+        "chg": 7,
+        "obj": 0.0034748773975763728,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.00887353397612389,
+        "motion": 0.0034342167507695536,
+        "chg": 7,
+        "obj": 0.0034748773975763715,
+        "use": 2304,
+        "work": 7072,
+        "dualGap": 3.3442245660209036e-8,
+        "trueGap": 0
+      }
+    },
+    {
+      "edge": {
+        "err": 0.012047774332549764,
+        "motion": 0.010663231224446108,
+        "chg": 12,
+        "obj": 0.013720017877322311,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.009267892693966254,
+        "motion": 0.005460368278427639,
+        "chg": 12,
+        "obj": 0.003058725451203636,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.009421066085421682,
+        "motion": 0.003655587848867988,
+        "chg": 7,
+        "obj": 0.002907130027108058,
+        "use": 2296,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.009421066085421682,
+        "motion": 0.003655587848867988,
+        "chg": 7,
+        "obj": 0.0037471300271080584,
+        "use": 2296,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.009421066085421682,
+        "motion": 0.003541261953145256,
+        "chg": 7,
+        "obj": 0.0037471300271080567,
+        "use": 2296,
+        "work": 6324,
+        "dualGap": 0.000026345252990722656,
+        "trueGap": 0
+      }
+    },
+    {
+      "edge": {
+        "err": 0.008494361819154599,
+        "motion": 0.010924533040490696,
+        "chg": 8,
+        "obj": 0.008562863667838629,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.008782201418399879,
+        "motion": 0.005325441216146477,
+        "chg": 10,
+        "obj": 0.0029235583278619335,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.008786861435795629,
+        "motion": 0.005179315771052537,
+        "chg": 10,
+        "obj": 0.00286236206035158,
+        "use": 2296,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.008891497377814764,
+        "motion": 0.005354913966077132,
+        "chg": 10,
+        "obj": 0.004062362060351578,
+        "use": 2296,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.008950476132620956,
+        "motion": 0.005452284013605532,
+        "chg": 10,
+        "obj": 0.004062362060351579,
+        "use": 2296,
+        "work": 8364,
+        "dualGap": 0.00003201712349613136,
+        "trueGap": 8.673617379884035e-19
+      }
+    },
+    {
+      "edge": {
+        "err": 0.01011262298349851,
+        "motion": 0.007314832096356872,
+        "chg": 10,
+        "obj": 0.012759608267249969,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.008925373890575607,
+        "motion": 0.0035030379960973757,
+        "chg": 6,
+        "obj": 0.0031943241860814724,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.00904664619416163,
+        "motion": 0.0031169556415303044,
+        "chg": 4,
+        "obj": 0.0031331279185711183,
+        "use": 2296,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.008858652649207531,
+        "motion": 0.002063548115427758,
+        "chg": 4,
+        "obj": 0.003613127918571118,
+        "use": 2296,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.009063652154128144,
+        "motion": 0.0027492597370937814,
+        "chg": 4,
+        "obj": 0.003613127918571118,
+        "use": 2296,
+        "work": 7956,
+        "dualGap": 0.000032009013358483534,
+        "trueGap": 0
+      }
+    },
+    {
+      "edge": {
+        "err": 0.009530913227844905,
+        "motion": 0.00881125149228112,
+        "chg": 10,
+        "obj": 0.015356286719399028,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "ordinary": {
+        "err": 0.008839790476046085,
+        "motion": 0.0017149066331397318,
+        "chg": 0,
+        "obj": 0.0031943241860814724,
+        "use": 2304,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "learned": {
+        "err": 0.008949183880742766,
+        "motion": 0.0017444854201265146,
+        "chg": 0,
+        "obj": 0.0031331279185711183,
+        "use": 2296,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "stable": {
+        "err": 0.008786601267462191,
+        "motion": 0.0017318294670831608,
+        "chg": 0,
+        "obj": 0.0031331279185711188,
+        "use": 2296,
+        "work": null,
+        "dualGap": null,
+        "trueGap": null
+      },
+      "fast": {
+        "err": 0.00895637035871137,
+        "motion": 0.001756649817593012,
+        "chg": 0,
+        "obj": 0.0031331279185711183,
+        "use": 2296,
+        "work": 6355,
+        "dualGap": 0.0000019950346741345187,
+        "trueGap": 0
+      }
+    }
+  ]
+}
