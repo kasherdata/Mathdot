@@ -1,0 +1,8 @@
+// CPU LOD0 texel filter/wrap source model only
+let modes=['nearest','linear','nearest_mip','linear_mip'],wraps=['clamp','repeat'];
+let pairs=[];for(let f of modes)for(let a of wraps)for(let g of modes)for(let b of wraps)pairs.push({first:[f,a],second:[g,b],legacySecond:[g,f===g?a:b],wrong:f===g&&a!==b});
+let patterns={edge:[[0,1],[0,1]],checker:[[0,1],[1,0]],gray:[[.15,.9],[.65,.25]]};
+function tex(P,x,y,w){let ix=q=>w==='repeat'?((q%2)+2)%2:Math.max(0,Math.min(1,q));return P[ix(y)][ix(x)];}
+function sample(P,u,v,filter,wrap){if(filter==='nearest')return tex(P,Math.floor(2*u),Math.floor(2*v),wrap);let x=2*u-.5,y=2*v-.5,i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j;return (1-a)*(1-b)*tex(P,i,j,wrap)+a*(1-b)*tex(P,i+1,j,wrap)+(1-a)*b*tex(P,i,j+1,wrap)+a*b*tex(P,i+1,j+1,wrap);}
+let cases=[];for(let [name,P]of Object.entries(patterns))for(let region of ['inside','outside'])for(let f of ['nearest','linear']){let n=0,sw=0,sr=0,maxw=0,maxr=0;for(let j=0;j<96;j++)for(let i=0;i<96;i++){let u=(i+.5)/96,v=(j+.5)/96;if(region==='outside'){u=3*u-1;v=3*v-1;}let ref=sample(P,u,v,f,'clamp'),wr=sample(P,u,v,f,'repeat'),raw=sample(P,u,v,'linear','repeat');let ew=Math.abs(ref-wr),er=Math.abs(ref-raw);sw+=ew*ew;sr+=er*er;maxw=Math.max(maxw,ew);maxr=Math.max(maxr,er);n++;}cases.push({name,region,f,n,wrapOnlyRMS:Math.sqrt(sw/n),nonBaseDefaultRMS:Math.sqrt(sr/n),maxw,maxr});}
+console.log(JSON.stringify({pairs,wrongPairs:pairs.filter(x=>x.wrong).length,cases},null,2));
