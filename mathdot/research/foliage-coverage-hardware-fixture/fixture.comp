@@ -12,15 +12,16 @@ const vec3 BG=vec3(.06,.05,.04);
 struct Poly { int n; vec2 q[32]; };
 struct Mom { float a; float z; vec3 c; vec3 n; };
 vec2 point(Leaf l,int j){return ((j&1)==0)?l.p4[j>>1].xy:l.p4[j>>1].zw;}
-Poly clip(Poly P,vec3 h){Poly Q;Q.n=0;for(int j=0;j<P.n;j++){vec2 a=P.q[j],b=P.q[(j+1)%P.n];float x=dot(h,vec3(a,1)),y=dot(h,vec3(b,1));bool s=x>=0.0,t=y>=0.0;if(s)Q.q[Q.n++]=a;if(s!=t)Q.q[Q.n++]=mix(a,b,x/(x-y));}return Q;}
+void pushv(inout Poly Q,vec2 p){if(Q.n<0)return;if(Q.n>0&&length(Q.q[Q.n-1]-p)<1e-7)return;if(Q.n>=32){Q.n=-1;return;}Q.q[Q.n++]=p;}
+Poly clip(Poly P,vec3 h){if(P.n<0)return P;Poly Q;Q.n=0;for(int j=0;j<P.n;j++){vec2 a=P.q[j],b=P.q[(j+1)%P.n];float x=dot(h,vec3(a,1)),y=dot(h,vec3(b,1));bool s=x>=0.0,t=y>=0.0;if(s)pushv(Q,a);if(s!=t)pushv(Q,mix(a,b,x/(x-y)));}if(Q.n>1&&length(Q.q[Q.n-1]-Q.q[0])<1e-7)Q.n--;return Q;}
 Poly base(Leaf l,vec2 xy){Poly P;P.n=8;for(int j=0;j<8;j++)P.q[j]=point(l,j)-xy;P=clip(P,vec3(1,0,0));P=clip(P,vec3(-1,0,1));P=clip(P,vec3(0,1,0));P=clip(P,vec3(0,-1,1));return P;}
-Poly inter(Poly P,Poly Q){if(Q.n<3){P.n=0;return P;}for(int j=0;j<Q.n&&P.n>=3;j++){vec2 a=Q.q[j],b=Q.q[(j+1)%Q.n],d=b-a;vec2 n=vec2(-d.y,d.x);P=clip(P,vec3(n,-dot(n,a)));}return P;}
+Poly inter(Poly P,Poly Q){if(P.n<0||Q.n<0){P.n=-1;return P;}if(Q.n<3){P.n=0;return P;}for(int j=0;j<Q.n&&P.n>=3;j++){vec2 a=Q.q[j],b=Q.q[(j+1)%Q.n],d=b-a;vec2 n=vec2(-d.y,d.x);P=clip(P,vec3(n,-dot(n,a)));}return P;}
 vec3 moment(Poly P){vec3 s=vec3(0);for(int j=0;j<P.n;j++){vec2 a=P.q[j],b=P.q[(j+1)%P.n];float c=a.x*b.y-a.y*b.x;s+=vec3(c,c*(a.x+b.x),c*(a.y+b.y));}return s*vec3(.5,1.0/6.0,1.0/6.0);}
 vec2 mass(Poly P,vec3 z){vec3 m=moment(P);return vec2(m.x,dot(z,vec3(m.yz,m.x)));}
 Mom zero(){return Mom(0,0,vec3(0),vec3(0));}
 Mom raster(uvec4 r){Mom s=zero();vec2 xy=vec2(r.xy);for(int y=0;y<8;y++)for(int x=0;x<8;x++){vec2 p=xy+(vec2(x,y)+.5)/8.0;int best=-1;float z=-1e30;for(uint j=0;j<r.w;j++){uint id=ids[r.z+j];Leaf l=leaves[id];bool inside=true;for(int k=0;k<8;k++){vec2 a=point(l,k),b=point(l,(k+1)%8),d=b-a,v=p-a;if(d.x*v.y-d.y*v.x<0.0){inside=false;break;}}if(inside){float d=dot(l.z.xyz,vec3(p,1));if(d>z){z=d;best=int(id);}}}if(best>=0){s.a+=1.0;s.z+=z;s.c+=leaves[best].col.xyz;s.n+=leaves[best].normal.xyz;}}return Mom(s.a/64.0,s.z/64.0,s.c/64.0,s.n/64.0);}
-Mom analytic(uvec4 r,out bool accept){accept=r.w<=3u;if(!accept)return raster(r);Mom s=zero();vec2 xy=vec2(r.xy);Poly P[3];vec3 Z[3];for(uint i=0;i<r.w;i++){Leaf l=leaves[ids[r.z+i]];P[i]=base(l,xy);Z[i]=vec3(l.z.xy,l.z.z+dot(l.z.xy,xy));}
-for(uint i=0;i<r.w;i++){if(P[i].n<3)continue;Poly O[2];int nO=0;vec2 m=mass(P[i],Z[i]);for(uint j=0;j<r.w;j++){if(i==j||P[j].n<3)continue;vec3 d=Z[j]-Z[i];if(length(d)<1e-7){accept=false;return raster(r);}Poly Q=clip(inter(P[i],P[j]),d);if(Q.n>=3&&moment(Q).x>1e-8){O[nO++]=Q;m-=mass(Q,Z[i]);}}if(nO==2)m+=mass(inter(O[0],O[1]),Z[i]);m=max(m,vec2(0));Leaf l=leaves[ids[r.z+i]];s.a+=m.x;s.z+=m.y;s.c+=l.col.xyz*m.x;s.n+=l.normal.xyz*m.x;}if(s.a>1.002||s.a<0){accept=false;return raster(r);}return s;}
+Mom analytic(uvec4 r,out bool accept){accept=r.w<=3u;if(!accept)return raster(r);Mom s=zero();vec2 xy=vec2(r.xy);Poly P[3];vec3 Z[3];for(uint i=0;i<r.w;i++){Leaf l=leaves[ids[r.z+i]];P[i]=base(l,xy);if(P[i].n<0){accept=false;return raster(r);}Z[i]=vec3(l.z.xy,l.z.z+dot(l.z.xy,xy));}
+for(uint i=0;i<r.w;i++){if(P[i].n<3)continue;Poly O[2];int nO=0;vec2 m=mass(P[i],Z[i]);for(uint j=0;j<r.w;j++){if(i==j||P[j].n<3)continue;vec3 d=Z[j]-Z[i];if(length(d)<1e-7){accept=false;return raster(r);}Poly Q=clip(inter(P[i],P[j]),d);if(Q.n<0){accept=false;return raster(r);}if(Q.n>=3&&moment(Q).x>1e-8){O[nO++]=Q;m-=mass(Q,Z[i]);}}if(nO==2){Poly C=inter(O[0],O[1]);if(C.n<0){accept=false;return raster(r);}m+=mass(C,Z[i]);}m=max(m,vec2(0));Leaf l=leaves[ids[r.z+i]];s.a+=m.x;s.z+=m.y;s.c+=l.col.xyz*m.x;s.n+=l.normal.xyz*m.x;}if(s.a>1.002||s.a<0){accept=false;return raster(r);}return s;}
 void main(){uint i=gl_GlobalInvocationID.x;if(i>=uint(rows.length()))return;uvec4 r=rows[i];bool accept=true;
 #if MODE == 0
  ivec2 p=ivec2(int(i%20u),int(i/20u));outv[i*3]=texelFetch(atlas0,p,0);outv[i*3+1]=texelFetch(atlas1,p,0);outv[i*3+2]=vec4(1,0,0,0);
