@@ -166,7 +166,7 @@ Known limitations: made without a graphics card, so no frame times.
 ```text
 Task ID: SKY-CLOUDS
 Swarm / responsible agent: Cloud Claude, sky lane
-Status: claimed, in progress
+Status: first version ready for review on the branch, not merged, off by default
 Base commit and branch: 80acbce3, review/claude-cloud-sky-nz6dn5
 Reserved source paths:
   servers/rendering/renderer_rd/environment/sky.cpp, sky.h
@@ -188,6 +188,13 @@ Non-goals: volumetric fog (fog.cpp stays as it is), SDFGI's code, exposure and
 Baseline and acceptance: same scenes in official 4.8 and here. With the setting
   off, shaders and pictures are identical to today's.
 Known limitations: made on a computer without a graphics card, no frame times.
+Result: mathdot/checks/sky-look/README.md on the branch, with pictures, checks
+  and what the PC should measure.
+For GI-FINAL-GATHER: the sun's color through the air is in the light buffers
+  (LightStorage atmosphere_tint), but SDFGI reads light_get_color() and doesn't
+  get it. With this sky and a low sun, bounced sunlight is too white.
+For FINAL-PICTURE: at sunset this sky is as dark as a real one, so it needs
+  exposure that adapts.
 ```
 
 **From the reflections lane to all lanes that take pictures here:** the software driver (lavapipe) doesn't support the 4 bits per channel texture that SDFGI's occlusion uses, and Vulkan's validation says so. So with `sdfgi_use_occlusion` on, pictures made in the cloud are wrong in a way that a real graphics card isn't. Turn it off, or give it another format while testing.
