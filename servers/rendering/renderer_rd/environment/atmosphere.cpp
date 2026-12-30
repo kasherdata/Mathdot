@@ -340,7 +340,8 @@ bool AtmosphereRD::update(const RenderDataRD *p_render_data, RID p_material, con
 	const float texel = shadow_half * 2.0f / 512.0f;
 	store_vec4(p.cloud_shadow, Math::floor(p.camera[0] / texel) * texel, shadow_half, Math::floor(p.camera[2] / texel) * texel, CLAMP(number(SNAME("cloud_shadow_strength"), 1.0f), 0.0f, 1.0f));
 
-	const bool cloud_buffer = p_render_data->scene_data->view_count == 1 && coverage > 0.0f;
+	// Reflection probes draw six short-lived views, so they march through the clouds without a buffer.
+	const bool cloud_buffer = p_render_data->scene_data->view_count == 1 && coverage > 0.0f && p_render_data->reflection_probe.is_null();
 	store_vec4(p.aerial, 100.0f, p_brightness, cloud_buffer ? 1.0f : 0.0f, 1.0f);
 
 	// How much of the new picture of the clouds to take. A still camera may average for longer.
