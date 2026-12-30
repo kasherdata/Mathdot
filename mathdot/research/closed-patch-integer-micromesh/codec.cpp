@@ -1,0 +1,7 @@
+#include "meshopt/meshoptimizer.h"
+#include <bits/stdc++.h>
+using namespace std;
+int main(int argc,char**argv){if(argc!=2)return 2;ifstream f(argv[1],ios::binary);uint32_t n,s,t;f.read((char*)&n,4);f.read((char*)&s,4);f.read((char*)&t,4);vector<unsigned char> v(size_t(n)*s);vector<unsigned> idx(t);f.read((char*)v.data(),v.size());f.read((char*)idx.data(),t*4);assert(f);
+ auto run=[&](const vector<unsigned char>& vv,const vector<unsigned>& ii,size_t count,const char*name){vector<unsigned char> enc(meshopt_encodeVertexBufferBound(count,s)),back(count*s);size_t bs=meshopt_encodeVertexBufferLevel(enc.data(),enc.size(),vv.data(),count,s,3,1);assert(bs>0);assert(meshopt_decodeVertexBuffer(back.data(),count,s,enc.data(),bs)==0);assert(!memcmp(back.data(),vv.data(),count*s));vector<unsigned char> ie(meshopt_encodeIndexBufferBound(ii.size(),count));size_t ib=meshopt_encodeIndexBuffer(ie.data(),ie.size(),ii.data(),ii.size());assert(ib);vector<unsigned> dec(ii.size());assert(meshopt_decodeIndexBuffer(dec.data(),dec.size(),4,ie.data(),ib)==0);for(size_t j=0;j<ii.size();j+=3){int k=0;while(k<3&&ii[j+k]!=dec[j])k++;assert(k<3&&ii[j+(k+1)%3]==dec[j+1]&&ii[j+(k+2)%3]==dec[j+2]);}printf("%s %zu %zu %zu\n",name,count,bs,ib);};
+ run(v,idx,n,"canonical");vector<unsigned> ii(idx.size());meshopt_optimizeVertexCache(ii.data(),idx.data(),idx.size(),n);vector<unsigned char> vv(v.size());size_t c=meshopt_optimizeVertexFetch(vv.data(),ii.data(),ii.size(),v.data(),n,s);run(vv,ii,c,"cache_fetch");
+}
