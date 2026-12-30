@@ -388,6 +388,7 @@ private:
 		uint64_t deep_parallax : 1;
 		uint64_t leaves : 1;
 		uint64_t leaves_only_green : 1;
+		uint64_t relief : 1;
 		uint64_t grow : 1;
 		uint64_t proximity_fade : 1;
 		uint64_t orm : 1;
@@ -441,6 +442,7 @@ private:
 		mk.deep_parallax = deep_parallax;
 		mk.leaves = leaves;
 		mk.leaves_only_green = leaves && leaves_only_green;
+		mk.relief = relief;
 		mk.grow = grow_enabled;
 		mk.proximity_fade = proximity_fade_enabled;
 		mk.distance_fade = distance_fade;
@@ -502,6 +504,9 @@ private:
 		StringName leaves_light;
 		StringName leaves_tint;
 		StringName leaves_depth;
+		StringName heightmap_relief_depth;
+		StringName heightmap_relief_steps;
+		StringName heightmap_relief_shade;
 		StringName heightmap_flip;
 		StringName uv1_blend_sharpness;
 		StringName uv2_blend_sharpness;
@@ -601,6 +606,10 @@ private:
 	bool deep_parallax = false;
 	int deep_parallax_min_layers = 0;
 	int deep_parallax_max_layers = 0;
+	bool relief = false;
+	float relief_depth = 0.0f;
+	int relief_steps = 0;
+	float relief_shade = 0.0f;
 	bool heightmap_parallax_flip_tangent = false;
 	bool heightmap_parallax_flip_binormal = false;
 
@@ -724,6 +733,18 @@ public:
 
 	void set_heightmap_deep_parallax(bool p_enable);
 	bool is_heightmap_deep_parallax_enabled() const;
+
+	void set_heightmap_relief(bool p_enable);
+	bool is_heightmap_relief_enabled() const;
+
+	void set_heightmap_relief_depth(float p_depth);
+	float get_heightmap_relief_depth() const;
+
+	void set_heightmap_relief_steps(int p_steps);
+	int get_heightmap_relief_steps() const;
+
+	void set_heightmap_relief_shade(float p_shade);
+	float get_heightmap_relief_shade() const;
 
 	void set_heightmap_deep_parallax_min_layers(int p_layer);
 	int get_heightmap_deep_parallax_min_layers() const;
