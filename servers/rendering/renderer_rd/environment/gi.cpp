@@ -4320,6 +4320,7 @@ void GI::process_gi(Ref<RenderSceneBuffersRD> p_render_buffers, const RID *p_nor
 	RD::get_singleton()->compute_list_end();
 
 	if (use_sdfgi && detail_gi.is_enabled()) {
+		RENDER_TIMESTAMP("Mathdot Detailed Bounced Light");
 		DetailGI::Volumes volumes;
 		RID empty = texture_storage->texture_rd_get_default(RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_3D_WHITE);
 		for (uint32_t i = 0; i < SDFGI::MAX_CASCADES; i++) {

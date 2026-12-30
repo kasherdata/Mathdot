@@ -1,6 +1,7 @@
 extends Node3D
-## One place that shows all four features: the harbor of the water check after rain, with a low sun.
-## sky=godot or atmo, water=plain or new. Reflections and the final picture are project settings.
+## One place that shows all five features: the harbor of the water check after rain, with a low sun.
+## sky=godot or atmo, water=plain or new. ssao=0 turns SSAO off.
+## Reflections, bounced light and the final picture are project settings.
 ## Uses harbor.gd, kit.gd and plain.gd from mathdot/checks/water; run.py puts them next to this file.
 
 const Kit = preload("res://kit.gd")
@@ -35,7 +36,7 @@ func _ready() -> void:
 		env.fog_sky_affect = 0.0
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.glow_enabled = true
-	env.ssao_enabled = true
+	env.ssao_enabled = a.get("ssao", "1") == "1" # The detailed bounced light makes these shadows by itself.
 	env.sdfgi_enabled = true
 	env.ssr_enabled = true
 	var we := WorldEnvironment.new()

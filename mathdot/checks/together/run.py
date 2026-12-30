@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measures Mathdot's four new picture features in one go. Needs only Python 3.8 and the built engine.
+"""Measures Mathdot's five new picture features in one go. Needs only Python 3.8 and the built engine.
 
     python run.py --engine ..\\..\\..\\bin\\godot.windows.editor.x86_64.console.exe
 
@@ -14,10 +14,19 @@ TRACED = "mathdot/traced_reflections/enabled=true"
 HALF = "environment/screen_space_reflection/half_size="
 HAZE = "mathdot/atmosphere/haze_and_cloud_shadows=true"
 LOOK = "mathdot/final_picture/look="
+LIGHT = ["global_illumination/sdfgi/mathdot_correct_directions=true", "global_illumination/sdfgi/mathdot_correct_sky_energy=true"]
+RAYS = "global_illumination/gi/mathdot_detailed_bounce="  # 1: one ray per four pixels, 2: one per pixel, 3: four per pixel
 
 
 def reflections_cfg(name):
     return (CHECKS / "traced-reflections" / "settings" / (name + ".cfg")).read_text().split()
+
+
+HALL = ["TODO"]
+
+
+def settings_cfg(name):
+    return (CHECKS / "look-test" / "settings" / (name + ".cfg")).read_text().split()
 
 
 def rows():
@@ -82,6 +91,26 @@ def rows():
         ("walls-1-occlusion-off", "reflections", "cam=palace_eye occlusion=0", plain, None),
         ("walls-2-occlusion-on", "reflections", "cam=palace_eye occlusion=1", plain, None),
     ]
+    # Detailed bounced light. The names all contain "light", so that --only light picks them.
+    best = settings_cfg("best")
+    new = best + LIGHT
+    r += [
+        ("light-hall-1-plain-godot", "light", "cam=hall preset=plain", [], None),
+        ("light-hall-2-godot-best", "light", "cam=hall preset=best occ=1", best, None),
+        ("light-hall-3-godot-best-no-ssao-ssil", "light", "cam=hall preset=best+noss occ=1", best, None),
+        ("light-hall-4-new", "light", "cam=hall preset=best+noss occ=1", new + [RAYS + "2"], None),
+        ("light-hall-5-new-quarter-rays", "light", "cam=hall preset=best+noss occ=1", new + [RAYS + "1"], None),
+        ("light-hall-6-new-four-rays", "light", "cam=hall preset=best+noss occ=1", new + [RAYS + "3"], None),
+        ("light-hall-7-godot-best-1440p", "light", "cam=hall preset=best occ=1", best, (2560, 1440)),
+        ("light-hall-8-new-1440p", "light", "cam=hall preset=best+noss occ=1", new + [RAYS + "2"], (2560, 1440)),
+        ("light-yard-1-plain-godot", "light", "cam=yard preset=plain", [], None),
+        ("light-yard-2-godot-best", "light", "cam=yard preset=best occ=1", best, None),
+        ("light-yard-3-new", "light", "cam=yard preset=best+noss occ=1", new + [RAYS + "2"], None),
+        ("light-harbor-1-all-off", "together", "", [], None),
+        ("light-harbor-2-new", "together", "ssao=0", LIGHT + [RAYS + "2"], None),
+        ("light-harbor-3-other-four", "together", "sky=atmo water=new", [TRACED, HAZE, LOOK + "1"], None),
+        ("light-harbor-4-all-five", "together", "sky=atmo water=new ssao=0", [TRACED, HAZE, LOOK + "1", RAYS + "2"] + LIGHT, None),
+    ]
     return r
 
 
@@ -92,6 +121,8 @@ def clips():
         ("moving-street-traced", "reflections", "cam=street_eye occlusion=1", traced, None),
         ("moving-sky", "sky", "cam=vista sky=atmo sun=8 turn=150", [HAZE], None),
         ("moving-together-all-on", "together", "sky=atmo water=new", [TRACED, HAZE, LOOK + "1"], None),
+        ("moving-light-hall", "light", "cam=metal preset=best+noss occ=1", settings_cfg("best") + LIGHT + [RAYS + "2"], None),
+        ("moving-light-harbor-all-five", "together", "sky=atmo water=new ssao=0", [TRACED, HAZE, LOOK + "1", RAYS + "2"] + LIGHT, None),
     ]
 
 
@@ -100,6 +131,9 @@ def make_project(place, extra, target):
         shutil.copytree(CHECKS / "traced-reflections" / "project", target)
         shutil.copy(CHECKS / "look-test" / "project" / "world.gd", target)
         shutil.copy(CHECKS / "look-test" / "project" / "project.godot", target)
+        shutil.copytree(HERE / "tex", target / "tex")
+    elif place == "light":
+        shutil.copytree(CHECKS / "look-test" / "project", target, ignore=shutil.ignore_patterns("tex", "assets", ".godot"))
         shutil.copytree(HERE / "tex", target / "tex")
     elif place == "sky":
         shutil.copytree(CHECKS / "sky-look" / "project", target)
@@ -120,6 +154,8 @@ def make_project(place, extra, target):
 
 def run(options, driver, row, clip):
     name, place, arguments, extra, size = row
+    if options.cloud:
+        arguments = arguments.replace("occ=1", "occ=0")
     folder = options.out / driver
     folder.mkdir(parents=True, exist_ok=True)
     report = folder / (name + ".json")
@@ -187,14 +223,14 @@ def write_report(options, results, moving, compare):
             ms = r.get("gpu_ms", -1)
             base = next((v.get("gpu_ms", -1) for k, v in results[d].items() if k.startswith(group + "-1")), -1)
             if name.endswith("1440p"):
-                base = results[d].get("water-sea-5-plain-1440p", {}).get("gpu_ms", -1)
+                base = next((v.get("gpu_ms", -1) for k, v in results[d].items() if k.startswith(group + "-") and k.endswith("1440p")), -1)
             cells += ["%.2f" % ms if ms >= 0 else "none", "%+.2f" % (ms - base) if ms >= 0 and base >= 0 else "", "%.2f" % r.get("gpu_ms_worst_5_percent", -1), "%.2f" % r.get("frame_ms", -1), "%.0f" % r.get("video_memory_mb", -1)]
             if r.get("failed"):
                 trouble.append(d + ": no result, exit " + str(r.get("exit")))
             trouble += [d + ": " + e[:110] for e in r.get("errors", [])[:1]]
         lines.append("| " + " | ".join(cells + ["; ".join(trouble).replace("|", "/")]) + " |")
     lines += ["", "## Single passes", "", "GPU milliseconds, for the passes that belong to a feature.", ""]
-    wanted = ["Trace Reflections", "Process SSR", "Mathdot Final Picture", "Glow", "Auto exposure", "Tonemap", "Setup Sky", "Atmosphere", "Render Sky", "Render Opaque Pass", "Render 3D Transparent Pass"]
+    wanted = ["Mathdot Detailed Bounced Light", "Process SSAO", "Process SSIL", "Trace Reflections", "Process SSR", "Mathdot Final Picture", "Glow", "Auto exposure", "Tonemap", "Setup Sky", "Atmosphere", "Render Sky", "Render Opaque Pass", "Render 3D Transparent Pass"]
     lines += ["| Row | " + " | ".join(d + " " + w for w in wanted for d in drivers) + " |", "|" + " --- |" * (len(wanted) * len(drivers) + 1)]
     for row in rows():
         cells = [("%.2f" % results[d].get(row[0], {}).get("passes", {})[w]) if w in results[d].get(row[0], {}).get("passes", {}) else "" for w in wanted for d in drivers]
@@ -204,6 +240,11 @@ def write_report(options, results, moving, compare):
         lines += ["", "## Walls that only get bounced light", "", "Average brightness from 0 to 255 of a wall and of a pillar's shaded side, plain Godot light:", ""]
         lines += ["- %s: wall %s, pillar %s" % (k, *v) for k, v in sorted(compare["walls"].items())]
         lines += ["- For comparison: 47 and 34 on the cloud, 32 and 32 in the path tracer."]
+    if compare.get("light"):
+        lines += ["", "## Brightness in the hall", "", "Average from 0 to 255 at five places that get no sun. Far off in any one place is worse than a little off in all.", ""]
+        lines += ["| Picture | Left wall | Far wall | Ceiling | Wall with arches | Floor |", "| --- | --- | --- | --- | --- | --- |"]
+        lines += ["| %s | %s |" % (k, " | ".join("%d" % round(x) for x in v)) for k, v in sorted(compare["light"].items(), key=lambda p: p[0].split("/")[::-1])]
+        lines += HALL
     if compare.get("difference"):
         lines += ["", "## Vulkan against Direct3D 12", "", "Average difference per color, 0 to 255. Moving water and clouds differ by nature.", ""]
         lines += ["- %s: %s" % (k, v) for k, v in sorted(compare["difference"].items(), key=lambda p: -p[1])]
@@ -225,6 +266,7 @@ def main():
     p.add_argument("--seconds", type=float, default=4.0, help="and at least this long")
     p.add_argument("--timeout", type=int, default=180)
     p.add_argument("--again", action="store_true", help="measure rows again that are done")
+    p.add_argument("--cloud", action="store_true", help="for the software driver, which can't do SDFGI's occlusion: turns it off in the light rows")
     p.add_argument("--no-clips", action="store_true")
     options = p.parse_args()
     options.engine = options.engine.resolve()

@@ -92,9 +92,12 @@ static func new_st() -> SurfaceTool:
 	return st
 
 static func model(root: Node3D, name: String, pos: Vector3, height: float, turn := 0.0, hide: Array = []) -> Node3D:
+	var path := ProjectSettings.globalize_path("res://assets/%s/%s.gltf" % [name, name])
+	if not FileAccess.file_exists(path): # The place also works without the downloaded models, for measuring speed.
+		return null
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
-	var err := doc.append_from_file(ProjectSettings.globalize_path("res://assets/%s/%s.gltf" % [name, name]), state)
+	var err := doc.append_from_file(path, state)
 	assert(err == OK)
 	var n: Node3D = doc.generate_scene(state)
 	root.add_child(n)
