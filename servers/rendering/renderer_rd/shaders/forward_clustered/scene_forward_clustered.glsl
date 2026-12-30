@@ -1049,7 +1049,16 @@ layout(location = 2) out vec2 motion_vector;
 #if !defined(MODE_RENDER_DEPTH) && !defined(MODE_UNSHADED)
 
 // Default to SPECULAR_SCHLICK_GGX.
-#if !defined(SPECULAR_DISABLED) && !defined(SPECULAR_SCHLICK_GGX) && !defined(SPECULAR_TOON)
+#ifdef SPECULAR_HAIR
+// Matched by eye and number to pictures from a path tracer, see mathdot/checks/hair.
+#define HAIR_TILT 1.0 // How much the scales on a strand move the highlights.
+#define HAIR_MULTI 0.15 // Light that went from strand to strand near the surface.
+#define HAIR_LOCK 5.0 // Strands that a lock has in front of light from behind.
+#define HAIR_AROUND 1.8 // Light from the sky, compared to a solid thing.
+#define HAIR_DEEP 0.4 // Scattered light gets this much further, as an exponent.
+#define HAIR_DEEP_LIGHT 0.1 // And there is this much of it.
+#endif
+#if !defined(SPECULAR_DISABLED) && !defined(SPECULAR_SCHLICK_GGX) && !defined(SPECULAR_TOON) && !defined(SPECULAR_HAIR)
 #define SPECULAR_SCHLICK_GGX
 #endif
 
@@ -1239,7 +1248,9 @@ void fragment_shader(in SceneData scene_data) {
 	vec3 metal_f82_highp = vec3(-1.0);
 #endif
 	vec3 backlight = vec3(0.0);
-#ifdef BACKLIGHT_DEPTH_USED
+#ifdef SPECULAR_HAIR
+	float backlight_depth = 0.003; // How far light gets into hair before it meets a strand.
+#elif defined(BACKLIGHT_DEPTH_USED)
 	float backlight_depth = 0.0;
 #endif
 	vec4 transmittance_color = vec4(0.0, 0.0, 0.0, 1.0);
@@ -1453,7 +1464,16 @@ void fragment_shader(in SceneData scene_data) {
 #endif // UV_USED || STREAMING_LOD_USED
 
 // alpha hash can be used in unison with alpha antialiasing
-#ifdef ALPHA_HASH_USED
+#if defined(ALPHA_HASH_USED) && defined(SPECULAR_HAIR) && !defined(MODE_RENDER_MATERIAL)
+	// Strands are thinner than pixels. Draw each of them in as many frames as it
+	// covers of the pixel, and temporal anti-aliasing adds up to the right part.
+	// The distance makes sure that strands behind each other don't miss together.
+	float strand_noise = 52.9829189 * fract(dot(gl_FragCoord.xy + 5.588238 * scene_data_block.data.taa_frame_count, vec2(0.06711056, 0.00583715)));
+	strand_noise = fract(strand_noise + 205.0 * length(vertex));
+	if (alpha < clamp(strand_noise, 0.02, 0.98)) {
+		discard;
+	}
+#elif defined(ALPHA_HASH_USED)
 	vec3 object_pos = (inverse(read_model_matrix) * inv_view_matrix * vec4(vertex, 1.0)).xyz;
 #ifdef MODE_RENDER_MATERIAL
 	if (alpha < compute_alpha_hash_threshold(object_pos, alpha_hash_scale)) {
@@ -2326,6 +2346,12 @@ void fragment_shader(in SceneData scene_data) {
 		// there usually is much less of it.
 		ambient_light += ambient_light * backlight * 0.2;
 #endif
+#ifdef SPECULAR_HAIR
+		// Light from all around gets deep into hair, so gaps between locks stay
+		// brighter than between solid things, and less of it is a reflection.
+		ambient_light *= HAIR_AROUND / sqrt(max(ao, 0.05));
+		indirect_specular_light *= 0.7;
+#endif
 #ifndef SPECULAR_OCCLUSION_DISABLED
 #ifdef BENT_NORMAL_MAP_USED
 		// Apply cone to cone intersection with cosine weighted assumption:
@@ -2841,6 +2867,11 @@ void fragment_shader(in SceneData scene_data) {
 
 #ifndef USE_VERTEX_LIGHTING
 
+#ifdef SPECULAR_HAIR
+		// Meshes without tangents have no way for the strands, so let them hang down.
+		hair_way = dot(binormal, binormal) > 0.0001 ? normalize(binormal) : vec4(0.0, 1.0, 0.0, 0.0) * scene_data.view_matrix;
+#endif
+
 		for (uint i = 0; i < 8; i++) {
 			if (i >= scene_data.directional_light_count) {
 				break;
@@ -2952,8 +2983,10 @@ void fragment_shader(in SceneData scene_data) {
 
 			float size_A = sc_use_directional_soft_shadows() ? directional_lights.data[i].size : 0.0;
 
-#ifdef BACKLIGHT_DEPTH_USED
+#if defined(BACKLIGHT_DEPTH_USED) || defined(SPECULAR_HAIR)
+#ifndef SPECULAR_HAIR
 			leaf_light_direct = half(shadow);
+#endif
 			leaf_light_filtered = half(0.0);
 #ifndef SHADOWS_DISABLED
 			if (backlight_depth > 0.0 && directional_lights.data[i].shadow_opacity > 0.001) {
@@ -2977,7 +3010,11 @@ void fragment_shader(in SceneData scene_data) {
 				if (any(closer)) { // A sun with fewer splits leaves the others at zero.
 					leaf_light_from_shadow_map(directional_shadow_atlas, scene_data.directional_shadow_pixel_size, leaf_coord.xyz / leaf_coord.w, leaf_range, backlight_depth, scene_data.taa_frame_count);
 				}
+#ifdef SPECULAR_HAIR
+				leaf_light_filtered = mix(half(1.0), leaf_light_filtered, half(directional_lights.data[i].shadow_opacity));
+#else
 				leaf_light_direct = mix(half(1.0), leaf_light_direct, half(directional_lights.data[i].shadow_opacity));
+#endif
 			}
 #endif // !SHADOWS_DISABLED
 #endif // BACKLIGHT_DEPTH_USED

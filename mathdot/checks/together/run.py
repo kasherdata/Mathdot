@@ -64,6 +64,10 @@ def new_rows():
         ("skin-near-2-new", "skin", "mode=new", [SKIN], None),
         ("skin-talking-1-godot", "skin", "mode=godot cam=talk", [], None),
         ("skin-talking-2-new", "skin", "mode=new cam=talk", [SKIN], None),
+        ("hair-near-1-godot", "hair", "mode=godot", [], None),
+        ("hair-near-2-new", "hair", "mode=new", [], None),
+        ("hair-talking-1-godot", "hair", "mode=godot cam=talk", [], None),
+        ("hair-talking-2-new", "hair", "mode=new cam=talk", [], None),
         ("fire-1-none", "fire", "fx=none", [], None),
         ("fire-2-one-small-fire", "fire", "fx=brazier", [], None),
         ("fire-3-the-same-as-flat-cards", "fire", "fx=brazier look=cards", [], None),
@@ -235,7 +239,7 @@ def copy_place(place, target):
         shutil.copy(CHECKS / "leaves" / "project" / "main.gd", target / "leaves.gd")
     elif place == "fire":
         shutil.copytree(CHECKS / "fire", target, ignore=shutil.ignore_patterns("pictures", ".godot", "work"))
-    elif place in ("lamp-shadows", "relief", "leaves", "skin"):
+    elif place in ("lamp-shadows", "relief", "leaves", "skin", "hair"):
         shutil.copytree(CHECKS / place / "project", target, ignore=shutil.ignore_patterns(".godot"))
     elif place == "reflections":
         shutil.copytree(CHECKS / "traced-reflections" / "project", target)

@@ -852,6 +852,11 @@
 		<constant name="SPECULAR_DISABLED" value="2" enum="SpecularMode">
 			No specular blob. This is slightly faster to render than other specular modes.
 		</constant>
+		<constant name="SPECULAR_HAIR" value="3" enum="SpecularMode">
+			Mathdot's hair, for cards with strands on them. Light reflects off each strand, shines through it and comes back out after a bounce inside, so hair has two soft highlights and glows with the light behind it. Light from a [DirectionalLight3D] with shadows also fades strand by strand on its way into the hair.
+			The strands run along the binormal, which is up and down in the texture, so the mesh needs tangents. [member roughness] is the width of the highlights; [code]0.3[/code] is a good start. Use [constant TRANSPARENCY_ALPHA_HASH] with [member Viewport.use_taa] for soft strands, and [constant CULL_DISABLED] for cards that are seen from both sides.
+			[b]Note:[/b] Only supported in the Forward+ renderer. Other renderers use [constant SPECULAR_SCHLICK_GGX].
+		</constant>
 		<constant name="BILLBOARD_DISABLED" value="0" enum="BillboardMode">
 			Billboard mode is disabled.
 		</constant>
