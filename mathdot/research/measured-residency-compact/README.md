@@ -1,0 +1,3 @@
+# Independent compact measured texture residency witness
+
+Source-first, deterministic original synthetic materials, native-shaped BC1/BC5 bytes and CPU decoder. Linked prior measured research `review/measured-texture-residency` 257f82fb1e8ec594bd42f8dc7c88485c71a3899f whose raw cloud artifacts were lost. This is a smaller independent test, not recovery of those results. Board pinned 5852f674a4dbc98ba088130f7c48e2c5ddf2d37, textures unclaimed. No PC, native engine, GPU, proprietary code or main edits. Run `node witness.mjs` or evaluate pure V8 `witness()`; results pending, no performance claim. Source is committed before execution.\n
