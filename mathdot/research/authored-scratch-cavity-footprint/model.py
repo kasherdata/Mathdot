@@ -85,19 +85,19 @@ def trace(g,V,X,cap=32):
         active=ids
     return d,w,cnt,first,exitx,np.isfinite(exitx)
 
-def light(R,L,sigma=.055,hard=False):
+def light(R,L,sigma=.055,hard=False,ambient=0.):
     dot=np.clip(np.sum(R*L,axis=-1),-1,1)
-    if hard:return (dot>=np.cos(sigma)).astype(float)
+    if hard:return ambient+(1-ambient)*(dot>=np.cos(sigma)).astype(float)
     floor=np.exp((np.cos(3*sigma)-1)/(sigma*sigma))
-    return np.maximum(0,(np.exp((dot-1)/(sigma*sigma))-floor)/(1-floor))
+    return ambient+(1-ambient)*np.maximum(0,(np.exp((dot-1)/(sigma*sigma))-floor)/(1-floor))
 def flat(V):return np.array([-V[0],V[1],-V[2]])
 
-def intervals(g,V,L,sigma,hard=False):
+def intervals(g,V,L,sigma,hard=False,ambient=0.):
     Q,bad,cov,n=partition(g,V);center=.5;rows=[]
-    base=light(flat(V),L,sigma,hard)*np.array(g.rho)
+    base=light(flat(V),L,sigma,hard,ambient)*np.array(g.rho)
     def normal_first(row):
         j=row['first'];d=-V.copy();d[:2]-=2*(d[:2]@n[j])*n[j]
-        return light(d,L,sigma,hard)*np.array(g.rho) if d[1]>0 else np.zeros(3)
+        return light(d,L,sigma,hard,ambient)*np.array(g.rho) if d[1]>0 else np.zeros(3)
     # Channels: physical full RGB, single-escape only RGB, unoccluded single-normal RGB,
     # actual first-hit normal x/y/z + slope^2 + groove coverage. Flat first normal=(0,1,0).
     def bundle(full,single,normal,nn,slope2,coverage):
@@ -108,7 +108,7 @@ def intervals(g,V,L,sigma,hard=False):
     for p in Q:
         lo=p['lo']+center;hi=p['hi']+center
         if lo>pos+1e-10:raise ValueError(('unresolved gap',g.name,bad,pos,lo))
-        val=p['rho']*light(p['d'],L,sigma,hard)
+        val=p['rho']*light(p['d'],L,sigma,hard,ambient)
         nn=np.r_[-n[p['first']],0.] # inward normal toward opening
         slope2=(nn[0]/max(nn[1],1e-8))**2
         rows.append((lo,hi,bundle(val,val if len(p['seq'])==1 else np.zeros(3),normal_first(p),nn,slope2,1.)))
@@ -125,10 +125,10 @@ def projected_cdf(x,c,a,b):
     a,b=abs(a),abs(b);x=np.asarray(x,float)-c
     if a<1e-12 and b<1e-12:return (x>=0).astype(float)
     if min(a,b)<1e-12:return np.clip(x/max(a,b)+.5,0,1)
-    # Centered sum of two independent uniforms, positive ramp-square inclusion.
-    t=x+(a+b)/2
-    y=(np.maximum(t,0)**2-np.maximum(t-a,0)**2-np.maximum(t-b,0)**2+np.maximum(t-a-b,0)**2)/(2*a*b)
-    return np.where(t<=0,0.,np.where(t>=a+b,1.,np.clip(y,0,1)))
+    # Stable piecewise CDF of the centered sum of two independent uniforms.
+    a,b=min(a,b),max(a,b);t=x+(a+b)/2
+    return np.where(t<=0,0.,np.where(t<a,t*t/(2*a*b),np.where(t<=b,(t-.5*a)/b,
+            np.where(t<a+b,1-(a+b-t)**2/(2*a*b),1.))))
 
 def filter_cdf(bounds,values,c,a,b):
     c=c%1.;a,b=abs(a),abs(b)
@@ -161,13 +161,13 @@ def filter_prefix(bounds,values,c,a,b):
         return filter_cdf(bounds,values,c,a,b)
     return m+(eval2(c+(a+b)/2)-eval2(c+(a-b)/2)-eval2(c+(-a+b)/2)+eval2(c-(a+b)/2))/(a*b)
 
-def brute(g,V,L,center,a,b,sigma,N=256,hard=False,seed=2):
+def brute(g,V,L,center,a,b,sigma,N=256,hard=False,seed=2,ambient=0.):
     # Independent subpixel Sobol sampled ray geometry, not using intervals.
     uv=qmc.Sobol(2,scramble=True,seed=seed).random_base2(int(np.log2(N)))-.5
     X=(center+abs(a)*uv[:,0]+abs(b)*uv[:,1])%1-.5;inside=abs(X)<g.width/2
-    values=np.repeat((np.array(g.rho)*light(flat(V),L,sigma,hard))[None,:],len(X),axis=0)
+    values=np.repeat((np.array(g.rho)*light(flat(V),L,sigma,hard,ambient))[None,:],len(X),axis=0)
     if np.any(inside):
-        d,w,cnt,first,ex,ok=trace(g,V,X[inside]);values[inside]=w*light(d,L,sigma,hard)[:,None]*ok[:,None]
+        d,w,cnt,first,ex,ok=trace(g,V,X[inside]);values[inside]=w*light(d,L,sigma,hard,ambient)[:,None]*ok[:,None]
     return values.mean(0)
 
 def validate():
