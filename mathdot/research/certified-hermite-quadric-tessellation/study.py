@@ -184,7 +184,7 @@ def run():
  for k in ['sphere','ellipsoid','lobed','hidden','torus','cylinder']:
   P,F,N,G,param=make(k);hard=incidence(P,F,N);Pv=P[F[G==0]].reshape(-1,3);Nv=N[G==0].reshape(-1,3)
   Q,st=fit(Pv,Nv,2 if k=='cylinder'else 3);allow=(k in ['sphere','ellipsoid','cylinder'])and Q is not None
-  print(json.dumps(dict(kind='fit',k=k,coarse_tri=len(F),coarse_v=len(P),hard_edges=sum(hard.values()),accepted=allow,numerical_fit=Q is not None,**st)),flush=True)
+  print(json.dumps(dict(kind='fit',k=k,coarse_tri=len(F),coarse_v=len(P),hard_edges=int(sum(hard.values())),accepted=allow,numerical_fit=Q is not None,**st)),flush=True)
   # dense reference at n=24, equal real triangulation n=8.
   R=mesh(k,P,F,N,G,param,hard,Q,allow,24,'ref');U=mesh(k,P,F,N,G,param,hard,Q,allow,8,'ref');models=[('ref',R)]
   for name in ['linear','pn','pn_geom','phong','phong1','nagata_geom','candidate']:
