@@ -292,5 +292,15 @@
     "lines": [
       "Public GLn source [PolynomialApproximation.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/SteinbergRankThree/Coordinates/Algebraic/UpperBound/PolynomialApproximation.lean) blob6d7a9d6e2a892e11072ec4b551d3329682993a07; actual size_sub_truncateBinomials_le body expands finite binomial basis, low degree terms vanish from truncation residual, high terms bounded using larger-radius growth and coefficient norms. Analogy only: explicit tail accounting in special basis; independent real calculation here, no Lean execution/validity claim. "
     ]
+  },
+  {
+    "dir": "gln-fractional-lod-remap",
+    "ref": "4866c379313cae82bed4c55b492b34f60d29c89b",
+    "sha": "cf3ba5b1289ff8f7442eed9fc3e03ea63ec78aec",
+    "err": false,
+    "lines": [
+      "[constantterm/gln @9924a353b78b2920c20fdf585ae0e302d6206451](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451), anonymous claims not verified, no untrusted Lean execution. [ForMathlib/Analysis/Mellin/Basic.lean L137–158,167–191](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Analysis/Mellin/Basic.lean#L137-L191) blob `e96b0e0133de40d20dee986a0fd65a8856c11921`. New actual source path absent in prior 27-study technique index pin `9d1de5201f216168c5094f4d23d9c45bf31d563d`, JSON blob `2b916b51e8fd3c291e42107d3a2ba74efe4a7d41`. First body bounds complex exponential norm on strip using positive endpoint combination and convexity, integrates under absolute integrability. Second proves differentiation of exponential integral by domination via endpoint integrability, measurable X and strip interior, using Cauchy derivative bounds. Read actual proof bodies; no transitive axiom verification or RH result claim. Transfer is elementary **finite Gaussian scale response** (sum of exponentials, no measure/strip conditions needed for finite sum), and independent native-inspired scalar LOD study. No broad invariant of actual texture mip chain. Google P2 unchanged839.",
+      "Finite Gaussian scale response variance interpolation, same actual mip bytes. Strong native constant bias outperforms general remap, held-out motion regressions, HOLD. Independent actual source-body reading, no GLn proposition verification."
+    ]
   }
 ]
