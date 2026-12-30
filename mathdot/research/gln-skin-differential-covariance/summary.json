@@ -1,0 +1,5800 @@
+{
+  "rows": 108,
+  "vertexPoses": 70560,
+  "triChecks": 147456,
+  "triViolations": 0,
+  "formulaErr": 4.972997907393347e-16,
+  "triMaxRatio": 0.6305334925324307,
+  "maxMoment": 6.652079855371635e-15,
+  "maxPacked": 2.2618372358750426e-7,
+  "covChecked": 42978,
+  "covFine": 32628,
+  "covRelax": 36288,
+  "covViolations": 0,
+  "covTangentResidual": 2.2271811045262964e-15,
+  "groups": {
+    "smooth identity": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0.00000508634063222494,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 2.893391910477774e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_normalMap": {
+          "mean": 0.0001877366630453106,
+          "max": 0.0015386588228111372
+        },
+        "relative_normalMap": {
+          "mean": 0.00018665521134131986,
+          "max": 0.0015387587794186144
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.0001877366630453106,
+          "max": 0.0015386588228111372
+        },
+        "base_analytic": {
+          "mean": 7.830740123818727e-8,
+          "max": 0.0000012074182697257333
+        },
+        "base_sampledSmooth": {
+          "mean": 0.0002010782349202917,
+          "max": 0.0015385432250828261
+        },
+        "base_facets": {
+          "mean": 4.867347004443099,
+          "max": 11.250000024978855
+        },
+        "base_analyticEligible": {
+          "mean": 7.830740123818727e-8,
+          "max": 0.0000012074182697257333
+        },
+        "base_sampledEligible": {
+          "mean": 0.0002010782349202917,
+          "max": 0.0015385432250828261
+        },
+        "gradient_analytic": {
+          "mean": 0.00020102759019474718,
+          "max": 0.0015386588228111372
+        },
+        "gradient_sampledSmooth": {
+          "mean": 2.1033226455320202e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_facets": {
+          "mean": 4.867346971436455,
+          "max": 11.25000000649231
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.00020102759019474718,
+          "max": 0.0015386588228111372
+        },
+        "gradient_sampledEligible": {
+          "mean": 2.1033226455320202e-7,
+          "max": 0.0000017075472925031877
+        },
+        "moment_analytic": {
+          "mean": 0.00019998131440179747,
+          "max": 0.0015387578319931005
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.0000014245817609209215,
+          "max": 0.00001972937709214414
+        },
+        "moment_facets": {
+          "mean": 4.867346971438092,
+          "max": 11.25000056419643
+        },
+        "moment_analyticEligible": {
+          "mean": 0.00019998131440179747,
+          "max": 0.0015387578319931005
+        },
+        "moment_sampledEligible": {
+          "mean": 0.0000014245817609209215,
+          "max": 0.00001972937709214414
+        },
+        "relative_analytic": {
+          "mean": 0.00019997262591486904,
+          "max": 0.0015387583057059305
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.0000014505997024694012,
+          "max": 0.00001971089523601067
+        },
+        "relative_facets": {
+          "mean": 4.867346971438105,
+          "max": 11.250000564196464
+        },
+        "relative_analyticEligible": {
+          "mean": 0.00019997262591486904,
+          "max": 0.0015387583057059305
+        },
+        "relative_sampledEligible": {
+          "mean": 0.0000014505997024694012,
+          "max": 0.00001971089523601067
+        },
+        "fit_analytic": {
+          "mean": 0.00019987058513991232,
+          "max": 0.0015386465054338246
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.0000013243415418352323,
+          "max": 0.000019562411801531992
+        },
+        "fit_facets": {
+          "mean": 4.867346971438113,
+          "max": 11.25000000649218
+        },
+        "fit_analyticEligible": {
+          "mean": 0.00019987058513991232,
+          "max": 0.0015386465054338246
+        },
+        "fit_sampledEligible": {
+          "mean": 0.0000013243415418352323,
+          "max": 0.000019562411801531992
+        },
+        "area_analytic": {
+          "mean": 0.00020111754206950122,
+          "max": 0.0015386526641348066
+        },
+        "area_sampledSmooth": {
+          "mean": 2.679357298947043e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_facets": {
+          "mean": 4.867346971436414,
+          "max": 11.25000000649218
+        },
+        "area_analyticEligible": {
+          "mean": 0.00020111754206950122,
+          "max": 0.0015386526641348066
+        },
+        "area_sampledEligible": {
+          "mean": 2.679357298947043e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_analytic": {
+          "mean": 0.00020104654720712312,
+          "max": 0.001538542988193318
+        },
+        "angle_sampledSmooth": {
+          "mean": 3.15066372302356e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 4.867346971436414,
+          "max": 11.250000006491854
+        },
+        "angle_analyticEligible": {
+          "mean": 0.00020104654720712312,
+          "max": 0.001538542988193318
+        },
+        "angle_sampledEligible": {
+          "mean": 3.15066372302356e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_analytic": {
+          "mean": 0.00020102759019474718,
+          "max": 0.0015386588228111372
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 2.1033226455320202e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_facets": {
+          "mean": 4.867346971436455,
+          "max": 11.25000000649231
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.00020102759019474718,
+          "max": 0.0015386588228111372
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 2.1033226455320202e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_analytic": {
+          "mean": 0.00019997262591486904,
+          "max": 0.0015387583057059305
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.0000014505997024694012,
+          "max": 0.00001971089523601067
+        },
+        "guardMoment_facets": {
+          "mean": 4.867346971438105,
+          "max": 11.250000564196464
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.00019997262591486904,
+          "max": 0.0015387583057059305
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.0000014505997024694012,
+          "max": 0.00001971089523601067
+        }
+      }
+    },
+    "smooth rigid": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0.00000508634063222516,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 2.6097086178278384e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_normalMap": {
+          "mean": 0.00019012170912346784,
+          "max": 0.002348422792553357
+        },
+        "relative_normalMap": {
+          "mean": 0.00018929729382110604,
+          "max": 0.0023488136975591627
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.00019012170912346784,
+          "max": 0.002348422792553357
+        },
+        "base_analytic": {
+          "mean": 1.1961986160570207e-7,
+          "max": 0.0000017075472925031877
+        },
+        "base_sampledSmooth": {
+          "mean": 0.0002011296686063536,
+          "max": 0.0023483490735196223
+        },
+        "base_facets": {
+          "mean": 4.867347013582805,
+          "max": 11.250000058898813
+        },
+        "base_analyticEligible": {
+          "mean": 1.1961986160570207e-7,
+          "max": 0.0000017075472925031877
+        },
+        "base_sampledEligible": {
+          "mean": 0.0002011296686063536,
+          "max": 0.0023483490735196223
+        },
+        "gradient_analytic": {
+          "mean": 0.00020107466171461643,
+          "max": 0.0023484224821622764
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.000003790971313748701,
+          "max": 0.00003373216349912504
+        },
+        "gradient_facets": {
+          "mean": 4.867346976006299,
+          "max": 11.250000015027675
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.00020107466171461643,
+          "max": 0.0023484224821622764
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.000003790971313748701,
+          "max": 0.00003373216349912504
+        },
+        "moment_analytic": {
+          "mean": 0.00020030614156819353,
+          "max": 0.002348812766540771
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.00000466589504534692,
+          "max": 0.00003903155809829502
+        },
+        "moment_facets": {
+          "mean": 4.8673469760079895,
+          "max": 11.250000945366336
+        },
+        "moment_analyticEligible": {
+          "mean": 0.00020030614156819353,
+          "max": 0.002348812766540771
+        },
+        "moment_sampledEligible": {
+          "mean": 0.00000466589504534692,
+          "max": 0.00003903155809829502
+        },
+        "relative_analytic": {
+          "mean": 0.00020031547498795176,
+          "max": 0.0023488129217105287
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.000004682471263088839,
+          "max": 0.00003905022901928549
+        },
+        "relative_facets": {
+          "mean": 4.867346976007998,
+          "max": 11.25000094536627
+        },
+        "relative_analyticEligible": {
+          "mean": 0.00020031547498795176,
+          "max": 0.0023488129217105287
+        },
+        "relative_sampledEligible": {
+          "mean": 0.000004682471263088839,
+          "max": 0.00003905022901928549
+        },
+        "fit_analytic": {
+          "mean": 0.00019987364915207076,
+          "max": 0.002348386321320639
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.000004257081318162687,
+          "max": 0.000037904088491026364
+        },
+        "fit_facets": {
+          "mean": 4.867346976007976,
+          "max": 11.250000015027478
+        },
+        "fit_analyticEligible": {
+          "mean": 0.00019987364915207076,
+          "max": 0.002348386321320639
+        },
+        "fit_sampledEligible": {
+          "mean": 0.000004257081318162687,
+          "max": 0.000037904088491026364
+        },
+        "area_analytic": {
+          "mean": 0.00020111999722401572,
+          "max": 0.002348413325606954
+        },
+        "area_sampledSmooth": {
+          "mean": 0.0000038970152170706,
+          "max": 0.00003372135710336507
+        },
+        "area_facets": {
+          "mean": 4.867346976006303,
+          "max": 11.250000015027412
+        },
+        "area_analyticEligible": {
+          "mean": 0.00020111999722401572,
+          "max": 0.002348413325606954
+        },
+        "area_sampledEligible": {
+          "mean": 0.0000038970152170706,
+          "max": 0.00003372135710336507
+        },
+        "angle_analytic": {
+          "mean": 0.00020112576007526068,
+          "max": 0.0023483490735196223
+        },
+        "angle_sampledSmooth": {
+          "mean": 3.180223899854669e-7,
+          "max": 0.0000019090959104164224
+        },
+        "angle_facets": {
+          "mean": 4.8673469760062975,
+          "max": 11.250024920289508
+        },
+        "angle_analyticEligible": {
+          "mean": 0.00020112576007526068,
+          "max": 0.0023483490735196223
+        },
+        "angle_sampledEligible": {
+          "mean": 3.180223899854669e-7,
+          "max": 0.0000019090959104164224
+        },
+        "guardGrad_analytic": {
+          "mean": 0.00020107466171461643,
+          "max": 0.0023484224821622764
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.000003790971313748701,
+          "max": 0.00003373216349912504
+        },
+        "guardGrad_facets": {
+          "mean": 4.867346976006299,
+          "max": 11.250000015027675
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.00020107466171461643,
+          "max": 0.0023484224821622764
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.000003790971313748701,
+          "max": 0.00003373216349912504
+        },
+        "guardMoment_analytic": {
+          "mean": 0.00020031547498795176,
+          "max": 0.0023488129217105287
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.000004682471263088839,
+          "max": 0.00003905022901928549
+        },
+        "guardMoment_facets": {
+          "mean": 4.867346976007998,
+          "max": 11.25000094536627
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.00020031547498795176,
+          "max": 0.0023488129217105287
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.000004682471263088839,
+          "max": 0.00003905022901928549
+        }
+      }
+    },
+    "smooth translation": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0.00000508634063222494,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 9.112524622288866,
+          "max": 32.45535389563769
+        },
+        "gradient_normalMap": {
+          "mean": 0.21554100974870585,
+          "max": 3.3344064995812324
+        },
+        "relative_normalMap": {
+          "mean": 0.21554121412306507,
+          "max": 3.334350467732036
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.21554100974870585,
+          "max": 3.3344064995812324
+        },
+        "base_analytic": {
+          "mean": 8.336677911136562,
+          "max": 32.1296722540987
+        },
+        "base_sampledSmooth": {
+          "mean": 8.33062264426277,
+          "max": 32.017279214232175
+        },
+        "base_facets": {
+          "mean": 11.185182094578764,
+          "max": 32.395512177943004
+        },
+        "base_analyticEligible": {
+          "mean": 8.336677911136562,
+          "max": 32.1296722540987
+        },
+        "base_sampledEligible": {
+          "mean": 8.33062264426277,
+          "max": 32.017279214232175
+        },
+        "gradient_analytic": {
+          "mean": 0.19784372289626054,
+          "max": 3.2805639336029624
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.0754970331470218,
+          "max": 1.132928117220676
+        },
+        "gradient_facets": {
+          "mean": 5.080101713256229,
+          "max": 14.253868026493148
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.19784372289626054,
+          "max": 3.2805639336029624
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.0754970331470218,
+          "max": 1.132928117220676
+        },
+        "moment_analytic": {
+          "mean": 0.1978439506415039,
+          "max": 3.2804931003771003
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.07549619349697258,
+          "max": 1.1329239190775007
+        },
+        "moment_facets": {
+          "mean": 5.080101703389599,
+          "max": 14.253825067872022
+        },
+        "moment_analyticEligible": {
+          "mean": 0.1978439506415039,
+          "max": 3.2804931003771003
+        },
+        "moment_sampledEligible": {
+          "mean": 0.07549619349697258,
+          "max": 1.1329239190775007
+        },
+        "relative_analytic": {
+          "mean": 0.19784395851879666,
+          "max": 3.2804931003773223
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.07549621759922327,
+          "max": 1.1329239190778226
+        },
+        "relative_facets": {
+          "mean": 5.080101703389605,
+          "max": 14.253825067872073
+        },
+        "relative_analyticEligible": {
+          "mean": 0.19784395851879666,
+          "max": 3.2804931003773223
+        },
+        "relative_sampledEligible": {
+          "mean": 0.07549621759922327,
+          "max": 1.1329239190778226
+        },
+        "fit_analytic": {
+          "mean": 0.19784401273260255,
+          "max": 3.2804933999269275
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.0754961934037543,
+          "max": 1.132924146461813
+        },
+        "fit_facets": {
+          "mean": 5.080101703442559,
+          "max": 14.253824998802013
+        },
+        "fit_analyticEligible": {
+          "mean": 0.19784401273260255,
+          "max": 3.2804933999269275
+        },
+        "fit_sampledEligible": {
+          "mean": 0.0754961934037543,
+          "max": 1.132924146461813
+        },
+        "area_analytic": {
+          "mean": 0.19784381437101398,
+          "max": 3.280493399926816
+        },
+        "area_sampledSmooth": {
+          "mean": 0.0754960635919099,
+          "max": 1.1329241464611695
+        },
+        "area_facets": {
+          "mean": 5.080101700730897,
+          "max": 14.253824998802013
+        },
+        "area_analyticEligible": {
+          "mean": 0.19784381437101398,
+          "max": 3.280493399926816
+        },
+        "area_sampledEligible": {
+          "mean": 0.0754960635919099,
+          "max": 1.1329241464611695
+        },
+        "angle_analytic": {
+          "mean": 0.2355903302541369,
+          "max": 3.238134103468582
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.0820682336953865e-7,
+          "max": 0.0000019090959104164224
+        },
+        "angle_facets": {
+          "mean": 5.080183260121213,
+          "max": 14.61066803253447
+        },
+        "angle_analyticEligible": {
+          "mean": 0.2355903302541369,
+          "max": 3.238134103468582
+        },
+        "angle_sampledEligible": {
+          "mean": 4.0820682336953865e-7,
+          "max": 0.0000019090959104164224
+        },
+        "guardGrad_analytic": {
+          "mean": 0.19784372289626054,
+          "max": 3.2805639336029624
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.0754970331470218,
+          "max": 1.132928117220676
+        },
+        "guardGrad_facets": {
+          "mean": 5.080101713256229,
+          "max": 14.253868026493148
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.19784372289626054,
+          "max": 3.2805639336029624
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.0754970331470218,
+          "max": 1.132928117220676
+        },
+        "guardMoment_analytic": {
+          "mean": 0.19784395851879666,
+          "max": 3.2804931003773223
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.07549621759922327,
+          "max": 1.1329239190778226
+        },
+        "guardMoment_facets": {
+          "mean": 5.080101703389605,
+          "max": 14.253825067872073
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.19784395851879666,
+          "max": 3.2804931003773223
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.07549621759922327,
+          "max": 1.1329239190778226
+        }
+      }
+    },
+    "smooth bend45": {
+      "sample": 1960,
+      "eligible": 1826,
+      "folds": 0,
+      "maxVertexE": 0.08082164851766123,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 3.222717263644985,
+          "max": 16.509586280258226
+        },
+        "gradient_normalMap": {
+          "mean": 0.13119280866333974,
+          "max": 3.053188881495083
+        },
+        "relative_normalMap": {
+          "mean": 0.22271692617097935,
+          "max": 4.794044088196335
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.369589522377875,
+          "max": 16.509586280258226
+        },
+        "base_analytic": {
+          "mean": 2.942735006239167,
+          "max": 16.509586280258247
+        },
+        "base_sampledSmooth": {
+          "mean": 2.8313991881101286,
+          "max": 16.146027039085027
+        },
+        "base_facets": {
+          "mean": 6.552488862003526,
+          "max": 21.627114133526415
+        },
+        "base_analyticEligible": {
+          "mean": 2.8936197511496533,
+          "max": 16.509586280258247
+        },
+        "base_sampledEligible": {
+          "mean": 2.816889081306832,
+          "max": 16.146027039085027
+        },
+        "gradient_analytic": {
+          "mean": 0.11889823347065623,
+          "max": 3.053188881494844
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.22514757098417917,
+          "max": 3.8337336487877005
+        },
+        "gradient_facets": {
+          "mean": 5.184250479099909,
+          "max": 21.627114133526433
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.08821491864279214,
+          "max": 1.271101016296487
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.13726524572652815,
+          "max": 1.1246106566006637
+        },
+        "moment_analytic": {
+          "mean": 0.20268264565394328,
+          "max": 4.718556074033527
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.08281074431941327,
+          "max": 2.2329422084462953
+        },
+        "moment_facets": {
+          "mean": 5.174971598801774,
+          "max": 21.627115092624628
+        },
+        "moment_analyticEligible": {
+          "mean": 0.15894842012037233,
+          "max": 1.5006908944139556
+        },
+        "moment_sampledEligible": {
+          "mean": 0.04654783931322194,
+          "max": 0.4620105177905054
+        },
+        "relative_analytic": {
+          "mean": 0.20268264469276595,
+          "max": 4.718556074033527
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.08281075153080207,
+          "max": 2.2329422084462953
+        },
+        "relative_facets": {
+          "mean": 5.1749715988017675,
+          "max": 21.627115092624678
+        },
+        "relative_analyticEligible": {
+          "mean": 0.1589484211520469,
+          "max": 1.5006908944139556
+        },
+        "relative_sampledEligible": {
+          "mean": 0.046547846392598013,
+          "max": 0.46201051779129426
+        },
+        "fit_analytic": {
+          "mean": 0.2026825695199176,
+          "max": 4.718555481968337
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.08281069646716305,
+          "max": 2.2329424295534577
+        },
+        "fit_facets": {
+          "mean": 5.174971598903388,
+          "max": 21.627114133526433
+        },
+        "fit_analyticEligible": {
+          "mean": 0.15894834504138788,
+          "max": 1.5006899138347198
+        },
+        "fit_sampledEligible": {
+          "mean": 0.04654778773966812,
+          "max": 0.46201032953090737
+        },
+        "area_analytic": {
+          "mean": 0.21104826784047861,
+          "max": 4.718555481968337
+        },
+        "area_sampledSmooth": {
+          "mean": 0.07169166556500615,
+          "max": 2.097217546643598
+        },
+        "area_facets": {
+          "mean": 5.1743549593784754,
+          "max": 21.627114133526433
+        },
+        "area_analyticEligible": {
+          "mean": 0.1623993040610061,
+          "max": 1.4765008353590916
+        },
+        "area_sampledEligible": {
+          "mean": 0.040688744523848776,
+          "max": 0.40586502839021993
+        },
+        "angle_analytic": {
+          "mean": 0.2598842350937728,
+          "max": 5.3814649825097405
+        },
+        "angle_sampledSmooth": {
+          "mean": 3.766599936630897e-7,
+          "max": 0.000002091309789151873
+        },
+        "angle_facets": {
+          "mean": 5.174232561017672,
+          "max": 21.627114133526398
+        },
+        "angle_analyticEligible": {
+          "mean": 0.18761213274415917,
+          "max": 1.4849504516430696
+        },
+        "angle_sampledEligible": {
+          "mean": 3.724242907128458e-7,
+          "max": 0.000002091309789151873
+        },
+        "guardGrad_analytic": {
+          "mean": 0.3291282592200192,
+          "max": 16.509586280258247
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.33497412496235623,
+          "max": 11.12812129774875
+        },
+        "guardGrad_facets": {
+          "mean": 5.212124764328492,
+          "max": 21.627114133526415
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.08821491864279214,
+          "max": 1.271101016296487
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.13726524572652815,
+          "max": 1.1246106566006637
+        },
+        "guardMoment_analytic": {
+          "mean": 0.3950258998230291,
+          "max": 16.509586280258247
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.2504588335420724,
+          "max": 11.12812129774875
+        },
+        "guardMoment_facets": {
+          "mean": 5.2089259016768805,
+          "max": 21.627114133526415
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.1589484211520469,
+          "max": 1.5006908944139556
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.046547846392598013,
+          "max": 0.46201051779129426
+        }
+      }
+    },
+    "smooth bend90": {
+      "sample": 1960,
+      "eligible": 1712,
+      "folds": 0,
+      "maxVertexE": 0.1493389336985768,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 5.5603302514887245,
+          "max": 38.266136220214456
+        },
+        "gradient_normalMap": {
+          "mean": 0.1792483791383458,
+          "max": 4.3755778247298895
+        },
+        "relative_normalMap": {
+          "mean": 0.3133672026661928,
+          "max": 6.415243843845836
+        },
+        "guardGrad_normalMap": {
+          "mean": 1.3308576279255955,
+          "max": 38.266136220214456
+        },
+        "base_analytic": {
+          "mean": 5.236612968661718,
+          "max": 38.266136220214456
+        },
+        "base_sampledSmooth": {
+          "mean": 5.017566236257645,
+          "max": 36.89318289748383
+        },
+        "base_facets": {
+          "mean": 8.989889923432335,
+          "max": 55.656869962792754
+        },
+        "base_analyticEligible": {
+          "mean": 4.684898050773875,
+          "max": 38.266136220214456
+        },
+        "base_sampledEligible": {
+          "mean": 4.5807923599660025,
+          "max": 36.89318289748383
+        },
+        "gradient_analytic": {
+          "mean": 0.16479098018374297,
+          "max": 4.3755778247300565
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.4210115068059635,
+          "max": 8.449933257143762
+        },
+        "gradient_facets": {
+          "mean": 5.938873458161997,
+          "max": 55.65686996279276
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.11618639521411232,
+          "max": 2.116517448978399
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.21303137401716102,
+          "max": 2.8284710780024604
+        },
+        "moment_analytic": {
+          "mean": 0.292485978525938,
+          "max": 6.322217550003976
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.2421226710633503,
+          "max": 8.449933257143847
+        },
+        "moment_facets": {
+          "mean": 5.923520635204277,
+          "max": 55.65686996279278
+        },
+        "moment_analyticEligible": {
+          "mean": 0.17658455633291203,
+          "max": 1.9534956750635406
+        },
+        "moment_sampledEligible": {
+          "mean": 0.12475901462532629,
+          "max": 2.5584802085226563
+        },
+        "relative_analytic": {
+          "mean": 0.2924859887383256,
+          "max": 6.32221755000392
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.24212269189440366,
+          "max": 8.449933257143762
+        },
+        "relative_facets": {
+          "mean": 5.923520635204274,
+          "max": 55.65686996279276
+        },
+        "relative_analyticEligible": {
+          "mean": 0.17658456718703253,
+          "max": 1.9534956750635406
+        },
+        "relative_sampledEligible": {
+          "mean": 0.12475903868054185,
+          "max": 2.5584802085226563
+        },
+        "fit_analytic": {
+          "mean": 0.29248599578203344,
+          "max": 6.32221765129328
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.2421226522017723,
+          "max": 8.449933257143762
+        },
+        "fit_facets": {
+          "mean": 5.923520634643887,
+          "max": 55.65686996279276
+        },
+        "fit_analyticEligible": {
+          "mean": 0.17658457726210414,
+          "max": 1.9534956218856745
+        },
+        "fit_sampledEligible": {
+          "mean": 0.12475899087194643,
+          "max": 2.5584803237158655
+        },
+        "area_analytic": {
+          "mean": 0.3312017204339044,
+          "max": 9.093261587041585
+        },
+        "area_sampledSmooth": {
+          "mean": 0.20698239458423232,
+          "max": 6.257684802322339
+        },
+        "area_facets": {
+          "mean": 5.919055090840657,
+          "max": 55.656869962792754
+        },
+        "area_analyticEligible": {
+          "mean": 0.19058624414401068,
+          "max": 1.9534956218856745
+        },
+        "area_sampledEligible": {
+          "mean": 0.11247360863226419,
+          "max": 2.5584803237158655
+        },
+        "angle_analytic": {
+          "mean": 0.48459545650081737,
+          "max": 8.449933257143762
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.017450323072949e-7,
+          "max": 0.000002091309789151873
+        },
+        "angle_facets": {
+          "mean": 5.917763956065937,
+          "max": 55.656869962792754
+        },
+        "angle_analyticEligible": {
+          "mean": 0.276405164324671,
+          "max": 3.0640314539113684
+        },
+        "angle_sampledEligible": {
+          "mean": 3.8954511348771665e-7,
+          "max": 0.000002091309789151873
+        },
+        "guardGrad_analytic": {
+          "mean": 1.245983196050333,
+          "max": 38.266136220214456
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 1.2024607220002883,
+          "max": 33.09628920794887
+        },
+        "guardGrad_facets": {
+          "mean": 6.413546924239687,
+          "max": 55.656869962792754
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.11618639521411232,
+          "max": 2.116517448978399
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.21303137401716102,
+          "max": 2.8284710780024604
+        },
+        "guardMoment_analytic": {
+          "mean": 1.2987391503450474,
+          "max": 38.266136220214456
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 1.1253575392980988,
+          "max": 33.09628920794887
+        },
+        "guardMoment_facets": {
+          "mean": 6.410452860504252,
+          "max": 55.656869962792754
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.17658456718703253,
+          "max": 1.9534956750635406
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.12475903868054185,
+          "max": 2.5584802085226563
+        }
+      }
+    },
+    "smooth bend140": {
+      "sample": 1960,
+      "eligible": 1280,
+      "folds": 14,
+      "maxVertexE": 0.1984603990886722,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 8.009621852707186,
+          "max": 180
+        },
+        "gradient_normalMap": {
+          "mean": 0.11969349437720267,
+          "max": 3.43409778284768
+        },
+        "relative_normalMap": {
+          "mean": 0.24169463365489116,
+          "max": 4.419500469841687
+        },
+        "guardGrad_normalMap": {
+          "mean": 6.780950505916981,
+          "max": 180
+        },
+        "base_analytic": {
+          "mean": 8.27305527971191,
+          "max": 180
+        },
+        "base_sampledSmooth": {
+          "mean": 9.016693975824598,
+          "max": 180
+        },
+        "base_facets": {
+          "mean": 12.935962226029421,
+          "max": 143.97456741346414
+        },
+        "base_analyticEligible": {
+          "mean": 1.8421103185140564,
+          "max": 27.385578166119252
+        },
+        "base_sampledEligible": {
+          "mean": 1.8825592352518463,
+          "max": 27.344174693560817
+        },
+        "gradient_analytic": {
+          "mean": 0.11225893755823411,
+          "max": 3.434097782847574
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.6955638767215488,
+          "max": 120.35028301781934
+        },
+        "gradient_facets": {
+          "mean": 7.303592946064153,
+          "max": 104.72410492424075
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.08594943869868885,
+          "max": 1.981408258048771
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.07910261550563291,
+          "max": 1.3395338445025287
+        },
+        "moment_analytic": {
+          "mean": 0.23652289956777536,
+          "max": 3.7000267347091778
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.6380714801960738,
+          "max": 120.35028333238994
+        },
+        "moment_facets": {
+          "mean": 7.296719183008845,
+          "max": 104.72425016000524
+        },
+        "moment_analyticEligible": {
+          "mean": 0.13304091353281614,
+          "max": 1.8850409644867012
+        },
+        "moment_sampledEligible": {
+          "mean": 0.04917056145959684,
+          "max": 0.7186995513761874
+        },
+        "relative_analytic": {
+          "mean": 0.23652291074029264,
+          "max": 3.7000267347092763
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.638071520492639,
+          "max": 120.35028333238994
+        },
+        "relative_facets": {
+          "mean": 7.296719183008851,
+          "max": 104.72425016000523
+        },
+        "relative_analyticEligible": {
+          "mean": 0.13304093181328597,
+          "max": 1.8850409644867012
+        },
+        "relative_sampledEligible": {
+          "mean": 0.0491706232934762,
+          "max": 0.7186995513766945
+        },
+        "fit_analytic": {
+          "mean": 0.2365227349931155,
+          "max": 3.7000257124676987
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.6380712969060227,
+          "max": 120.35028301781932
+        },
+        "fit_facets": {
+          "mean": 7.296719178324575,
+          "max": 104.72410492424108
+        },
+        "fit_analyticEligible": {
+          "mean": 0.13304073598642158,
+          "max": 1.8850399083177825
+        },
+        "fit_sampledEligible": {
+          "mean": 0.04917040341660134,
+          "max": 0.718699482997278
+        },
+        "area_analytic": {
+          "mean": 0.3264086853226224,
+          "max": 13.169833366255986
+        },
+        "area_sampledSmooth": {
+          "mean": 0.456651353755092,
+          "max": 20.80656010625981
+        },
+        "area_facets": {
+          "mean": 7.254795981729115,
+          "max": 97.18675897483254
+        },
+        "area_analyticEligible": {
+          "mean": 0.12725116225961436,
+          "max": 1.8850399083177825
+        },
+        "area_sampledEligible": {
+          "mean": 0.04033509582289226,
+          "max": 0.7496808139623653
+        },
+        "angle_analytic": {
+          "mean": 0.4793972168712114,
+          "max": 18.941307827203655
+        },
+        "angle_sampledSmooth": {
+          "mean": 3.87480848280941e-7,
+          "max": 0.0000019090959104164224
+        },
+        "angle_facets": {
+          "mean": 7.25995169084547,
+          "max": 98.10815386174863
+        },
+        "angle_analyticEligible": {
+          "mean": 0.12220463385733,
+          "max": 1.8181285468523933
+        },
+        "angle_sampledEligible": {
+          "mean": 3.496522882680424e-7,
+          "max": 0.0000019090959104164224
+        },
+        "guardGrad_analytic": {
+          "mean": 7.111957177354656,
+          "max": 180
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 7.838926387418892,
+          "max": 180
+        },
+        "guardGrad_facets": {
+          "mean": 12.16520362026132,
+          "max": 143.97456741346414
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.08594943869868885,
+          "max": 1.981408258048771
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.07910261550563291,
+          "max": 1.3395338445025287
+        },
+        "guardMoment_analytic": {
+          "mean": 7.1430920488353795,
+          "max": 180
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 7.81937896393341,
+          "max": 180
+        },
+        "guardMoment_facets": {
+          "mean": 12.164204723547167,
+          "max": 143.97456741346414
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.13304093181328597,
+          "max": 1.8850409644867012
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.0491706232934762,
+          "max": 0.7186995513766945
+        }
+      }
+    },
+    "smooth twist90": {
+      "sample": 1960,
+      "eligible": 1912,
+      "folds": 0,
+      "maxVertexE": 0.04859529480600058,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 5.1722980257163576,
+          "max": 18.551857882395286
+        },
+        "gradient_normalMap": {
+          "mean": 0.1412688573692608,
+          "max": 2.2382147292299837
+        },
+        "relative_normalMap": {
+          "mean": 0.2675803202614252,
+          "max": 4.9909183485657875
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.3884451419542903,
+          "max": 17.427087214249248
+        },
+        "base_analytic": {
+          "mean": 3.7780837009670196,
+          "max": 10.226814222576758
+        },
+        "base_sampledSmooth": {
+          "mean": 3.7835917706663285,
+          "max": 10.18535540277036
+        },
+        "base_facets": {
+          "mean": 7.5792903932270805,
+          "max": 45.737261298874174
+        },
+        "base_analyticEligible": {
+          "mean": 3.7017709164842927,
+          "max": 10.226814222576758
+        },
+        "base_sampledEligible": {
+          "mean": 3.7270823265380666,
+          "max": 10.18535540277036
+        },
+        "gradient_analytic": {
+          "mean": 0.12435161942559313,
+          "max": 1.6027540451707838
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.058842975346086235,
+          "max": 0.8116501764570633
+        },
+        "gradient_facets": {
+          "mean": 5.645804661497838,
+          "max": 45.737261298874174
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.11289747608753734,
+          "max": 1.6027540451707838
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.05027619800845199,
+          "max": 0.5521812876309532
+        },
+        "moment_analytic": {
+          "mean": 0.2576704162154102,
+          "max": 4.580459764094187
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.16486850878722256,
+          "max": 3.7361814071365385
+        },
+        "moment_facets": {
+          "mean": 5.638142379840542,
+          "max": 45.737261298874174
+        },
+        "moment_analyticEligible": {
+          "mean": 0.2185209601204804,
+          "max": 3.65274878404354
+        },
+        "moment_sampledEligible": {
+          "mean": 0.13449040025385725,
+          "max": 3.0248932432528113
+        },
+        "relative_analytic": {
+          "mean": 0.2576704334237835,
+          "max": 4.580459764094347
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.16486852854548292,
+          "max": 3.7361814071366357
+        },
+        "relative_facets": {
+          "mean": 5.6381423798405415,
+          "max": 45.737261298874174
+        },
+        "relative_analyticEligible": {
+          "mean": 0.21852097532095485,
+          "max": 3.65274878404354
+        },
+        "relative_sampledEligible": {
+          "mean": 0.1344904177972015,
+          "max": 3.0248932432528113
+        },
+        "fit_analytic": {
+          "mean": 0.2576703737553911,
+          "max": 4.5804591261399015
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.16486845678096868,
+          "max": 3.7361806293071376
+        },
+        "fit_facets": {
+          "mean": 5.638142380014344,
+          "max": 45.737261298874174
+        },
+        "fit_analyticEligible": {
+          "mean": 0.2185209115246094,
+          "max": 3.652748670678886
+        },
+        "fit_sampledEligible": {
+          "mean": 0.13449034793481476,
+          "max": 3.0248930442333197
+        },
+        "area_analytic": {
+          "mean": 0.22551056558388138,
+          "max": 3.9813713143422342
+        },
+        "area_sampledSmooth": {
+          "mean": 0.12621529968957132,
+          "max": 2.857974299732577
+        },
+        "area_facets": {
+          "mean": 5.638753293722761,
+          "max": 45.73726129887415
+        },
+        "area_analyticEligible": {
+          "mean": 0.19056703154173107,
+          "max": 2.7559838211162235
+        },
+        "area_sampledEligible": {
+          "mean": 0.10221582456288446,
+          "max": 2.134633960242957
+        },
+        "angle_analytic": {
+          "mean": 0.15060278354304427,
+          "max": 1.6920846250759856
+        },
+        "angle_sampledSmooth": {
+          "mean": 3.732189737090299e-7,
+          "max": 0.000002091309789151873
+        },
+        "angle_facets": {
+          "mean": 5.642915725742346,
+          "max": 45.737261298874145
+        },
+        "angle_analyticEligible": {
+          "mean": 0.1337018132661831,
+          "max": 1.6920846250759856
+        },
+        "angle_sampledEligible": {
+          "mean": 3.703810034529368e-7,
+          "max": 0.000002091309789151873
+        },
+        "guardGrad_analytic": {
+          "mean": 0.27710103870242986,
+          "max": 10.226814222576758
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.1968298738558061,
+          "max": 9.502791619853333
+        },
+        "guardGrad_facets": {
+          "mean": 5.685220755810413,
+          "max": 45.737261298874174
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.11289747608753734,
+          "max": 1.6027540451707838
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.05027619800845199,
+          "max": 0.5521812876309532
+        },
+        "guardMoment_analytic": {
+          "mean": 0.3801378399954369,
+          "max": 10.226814222576758
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.2789817045885047,
+          "max": 9.502791619853333
+        },
+        "guardMoment_facets": {
+          "mean": 5.678605573541872,
+          "max": 45.737261298874174
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.21852097532095485,
+          "max": 3.65274878404354
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.1344904177972015,
+          "max": 3.0248932432528113
+        }
+      }
+    },
+    "smooth scale": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0.02949729429573324,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 3.494348380934674,
+          "max": 16.049524234507867
+        },
+        "gradient_normalMap": {
+          "mean": 0.08385227068706877,
+          "max": 1.7779229515580715
+        },
+        "relative_normalMap": {
+          "mean": 0.10282989584263537,
+          "max": 1.7940280438343397
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.08385227068706877,
+          "max": 1.7779229515580715
+        },
+        "base_analytic": {
+          "mean": 3.1917379616624117,
+          "max": 16.047451111021964
+        },
+        "base_sampledSmooth": {
+          "mean": 3.233919240905045,
+          "max": 15.98088538024517
+        },
+        "base_facets": {
+          "mean": 6.686629219529636,
+          "max": 25.171505585277544
+        },
+        "base_analyticEligible": {
+          "mean": 3.1917379616624117,
+          "max": 16.047451111021964
+        },
+        "base_sampledEligible": {
+          "mean": 3.233919240905045,
+          "max": 15.98088538024517
+        },
+        "gradient_analytic": {
+          "mean": 0.07651069452728224,
+          "max": 1.752799028877983
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.16560306379727477,
+          "max": 3.6041012490227704
+        },
+        "gradient_facets": {
+          "mean": 4.919262638602694,
+          "max": 25.359791336136787
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.07651069452728224,
+          "max": 1.752799028877983
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.16560306379727477,
+          "max": 3.6041012490227704
+        },
+        "moment_analytic": {
+          "mean": 0.09823205363737755,
+          "max": 1.6773130476380773
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.14987933583551616,
+          "max": 3.60306595102635
+        },
+        "moment_facets": {
+          "mean": 4.919071060763468,
+          "max": 25.248454869837136
+        },
+        "moment_analyticEligible": {
+          "mean": 0.09823205363737755,
+          "max": 1.6773130476380773
+        },
+        "moment_sampledEligible": {
+          "mean": 0.14987933583551616,
+          "max": 3.60306595102635
+        },
+        "relative_analytic": {
+          "mean": 0.0982320574212324,
+          "max": 1.6773130476380773
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.14987934626597454,
+          "max": 3.60306595102635
+        },
+        "relative_facets": {
+          "mean": 4.919071060763483,
+          "max": 25.248454869837126
+        },
+        "relative_analyticEligible": {
+          "mean": 0.0982320574212324,
+          "max": 1.6773130476380773
+        },
+        "relative_sampledEligible": {
+          "mean": 0.14987934626597454,
+          "max": 3.60306595102635
+        },
+        "fit_analytic": {
+          "mean": 0.09823200064826117,
+          "max": 1.6773134157114988
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.14987932918244976,
+          "max": 3.6030673275007845
+        },
+        "fit_facets": {
+          "mean": 4.919071060857304,
+          "max": 25.24845499194532
+        },
+        "fit_analyticEligible": {
+          "mean": 0.09823200064826117,
+          "max": 1.6773134157114988
+        },
+        "fit_sampledEligible": {
+          "mean": 0.14987932918244976,
+          "max": 3.6030673275007845
+        },
+        "area_analytic": {
+          "mean": 0.09636350070528976,
+          "max": 1.6773134157114988
+        },
+        "area_sampledSmooth": {
+          "mean": 0.1512429358998732,
+          "max": 3.6030673275007845
+        },
+        "area_facets": {
+          "mean": 4.919054914059452,
+          "max": 25.30167353065101
+        },
+        "area_analyticEligible": {
+          "mean": 0.09636350070528976,
+          "max": 1.6773134157114988
+        },
+        "area_sampledEligible": {
+          "mean": 0.1512429358998732,
+          "max": 3.6030673275007845
+        },
+        "angle_analytic": {
+          "mean": 0.2084541204184454,
+          "max": 3.632243227245801
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.0723829806083576e-7,
+          "max": 0.000002091309789151873
+        },
+        "angle_facets": {
+          "mean": 4.918998517798298,
+          "max": 24.89665811496541
+        },
+        "angle_analyticEligible": {
+          "mean": 0.2084541204184454,
+          "max": 3.632243227245801
+        },
+        "angle_sampledEligible": {
+          "mean": 4.0723829806083576e-7,
+          "max": 0.000002091309789151873
+        },
+        "guardGrad_analytic": {
+          "mean": 0.07651069452728224,
+          "max": 1.752799028877983
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.16560306379727477,
+          "max": 3.6041012490227704
+        },
+        "guardGrad_facets": {
+          "mean": 4.919262638602694,
+          "max": 25.359791336136787
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.07651069452728224,
+          "max": 1.752799028877983
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.16560306379727477,
+          "max": 3.6041012490227704
+        },
+        "guardMoment_analytic": {
+          "mean": 0.0982320574212324,
+          "max": 1.6773130476380773
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.14987934626597454,
+          "max": 3.60306595102635
+        },
+        "guardMoment_facets": {
+          "mean": 4.919071060763483,
+          "max": 25.248454869837126
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.0982320574212324,
+          "max": 1.6773130476380773
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.14987934626597454,
+          "max": 3.60306595102635
+        }
+      }
+    },
+    "smooth mirror": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 29,
+      "maxVertexE": 0.20015241085148633,
+      "metrics": {
+        "base_analytic": {
+          "mean": 90.00000000381443,
+          "max": 180
+        },
+        "base_sampledSmooth": {
+          "mean": 89.99999999897841,
+          "max": 180
+        },
+        "base_facets": {
+          "mean": 89.99999999999979,
+          "max": 176.25000000000037
+        },
+        "gradient_analytic": {
+          "mean": 0.0001857422611762888,
+          "max": 0.0014598393438659935
+        },
+        "gradient_sampledSmooth": {
+          "mean": 1.574831802922745,
+          "max": 180
+        },
+        "gradient_facets": {
+          "mean": 6.764091886219453,
+          "max": 90.00000000000018
+        },
+        "moment_analytic": {
+          "mean": 0.00018768035553999685,
+          "max": 0.0014682156513049888
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.00001400175880471098,
+          "max": 0.00013386833179902067
+        },
+        "moment_facets": {
+          "mean": 4.807692336503448,
+          "max": 11.250000564196398
+        },
+        "relative_analytic": {
+          "mean": 0.0001876604249633143,
+          "max": 0.0014682156513049888
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.09471619261651536,
+          "max": 89.44732901657481
+        },
+        "relative_facets": {
+          "mean": 4.92887627343589,
+          "max": 90.00000000000004
+        },
+        "fit_analytic": {
+          "mean": 0.00018757950343842466,
+          "max": 0.001468203239427354
+        },
+        "fit_sampledSmooth": {
+          "mean": 1.8298271700301882,
+          "max": 178.82360860743154
+        },
+        "fit_facets": {
+          "mean": 6.995142290389305,
+          "max": 176.25000000000037
+        },
+        "area_analytic": {
+          "mean": 0.00018875278772245588,
+          "max": 0.001468203239427354
+        },
+        "area_sampledSmooth": {
+          "mean": 3.1177835798076803,
+          "max": 175.72497695800064
+        },
+        "area_facets": {
+          "mean": 8.299180355491412,
+          "max": 179.33977590626844
+        },
+        "angle_analytic": {
+          "mean": 0.00019464735413668755,
+          "max": 0.0014038609178189773
+        },
+        "angle_sampledSmooth": {
+          "mean": 3.153827021781388e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 8.604967703451026,
+          "max": 179.13764694751276
+        },
+        "guardGrad_analytic": {
+          "mean": 90.00000000381443,
+          "max": 180
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 89.99999999897841,
+          "max": 180
+        },
+        "guardGrad_facets": {
+          "mean": 89.99999999999979,
+          "max": 176.25000000000037
+        },
+        "guardMoment_analytic": {
+          "mean": 90.00000000381443,
+          "max": 180
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 89.99999999897841,
+          "max": 180
+        },
+        "guardMoment_facets": {
+          "mean": 89.99999999999979,
+          "max": 176.25000000000037
+        }
+      }
+    },
+    "wrap identity": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0.000004620123257459322,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 2.6224156551409967e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_normalMap": {
+          "mean": 0.000012672259776909565,
+          "max": 0.0011163677276843959
+        },
+        "relative_normalMap": {
+          "mean": 0.000012763818914061608,
+          "max": 0.0011085158458399415
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.000012672259776909565,
+          "max": 0.0011163677276843959
+        },
+        "base_analytic": {
+          "mean": 1.215555105638903e-7,
+          "max": 0.0000012074182697257333
+        },
+        "base_sampledSmooth": {
+          "mean": 0.000023379853132413294,
+          "max": 0.002418689808395329
+        },
+        "base_facets": {
+          "mean": 4.867365097318093,
+          "max": 11.250000000000105
+        },
+        "base_analyticEligible": {
+          "mean": 1.215555105638903e-7,
+          "max": 0.0000012074182697257333
+        },
+        "base_sampledEligible": {
+          "mean": 0.000023379853132413294,
+          "max": 0.002418689808395329
+        },
+        "gradient_analytic": {
+          "mean": 0.00001338636504670859,
+          "max": 0.0011163677276843959
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.000011511498917187148,
+          "max": 0.0013023227674307967
+        },
+        "gradient_facets": {
+          "mean": 4.867365096556424,
+          "max": 11.250000000000105
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.00001338636504670859,
+          "max": 0.0011163677276843959
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.000011511498917187148,
+          "max": 0.0013023227674307967
+        },
+        "moment_analytic": {
+          "mean": 0.000013661743144809186,
+          "max": 0.0011085158458399415
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.000011930237497348184,
+          "max": 0.0013122637035209387
+        },
+        "moment_facets": {
+          "mean": 4.867365096556437,
+          "max": 11.250001962084678
+        },
+        "moment_analyticEligible": {
+          "mean": 0.000013661743144809186,
+          "max": 0.0011085158458399415
+        },
+        "moment_sampledEligible": {
+          "mean": 0.000011930237497348184,
+          "max": 0.0013122637035209387
+        },
+        "relative_analytic": {
+          "mean": 0.00001364358092842397,
+          "max": 0.0011085158458399415
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.000011929659097458979,
+          "max": 0.0013122634257835015
+        },
+        "relative_facets": {
+          "mean": 4.867365096556449,
+          "max": 11.250001962084678
+        },
+        "relative_analyticEligible": {
+          "mean": 0.00001364358092842397,
+          "max": 0.0011085158458399415
+        },
+        "relative_sampledEligible": {
+          "mean": 0.000011929659097458979,
+          "max": 0.0013122634257835015
+        },
+        "fit_analytic": {
+          "mean": 0.000013304640124885393,
+          "max": 0.0011068140572920656
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.000011579326164013299,
+          "max": 0.00131187703608199
+        },
+        "fit_facets": {
+          "mean": 4.86736509655643,
+          "max": 11.250000000000105
+        },
+        "fit_analyticEligible": {
+          "mean": 0.000013304640124885393,
+          "max": 0.0011068140572920656
+        },
+        "fit_sampledEligible": {
+          "mean": 0.000011579326164013299,
+          "max": 0.00131187703608199
+        },
+        "area_analytic": {
+          "mean": 0.000019972548490421695,
+          "max": 0.00166021856139849
+        },
+        "area_sampledSmooth": {
+          "mean": 0.000009241451777933001,
+          "max": 0.0007584725369955971
+        },
+        "area_facets": {
+          "mean": 4.867365096461425,
+          "max": 11.250000000000137
+        },
+        "area_analyticEligible": {
+          "mean": 0.000019972548490421695,
+          "max": 0.00166021856139849
+        },
+        "area_sampledEligible": {
+          "mean": 0.000009241451777933001,
+          "max": 0.0007584725369955971
+        },
+        "angle_analytic": {
+          "mean": 0.000023315690830478414,
+          "max": 0.002418689808395329
+        },
+        "angle_sampledSmooth": {
+          "mean": 2.8128207385630435e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 4.867365096633785,
+          "max": 11.250000000000105
+        },
+        "angle_analyticEligible": {
+          "mean": 0.000023315690830478414,
+          "max": 0.002418689808395329
+        },
+        "angle_sampledEligible": {
+          "mean": 2.8128207385630435e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_analytic": {
+          "mean": 0.00001338636504670859,
+          "max": 0.0011163677276843959
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.000011511498917187148,
+          "max": 0.0013023227674307967
+        },
+        "guardGrad_facets": {
+          "mean": 4.867365096556424,
+          "max": 11.250000000000105
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.00001338636504670859,
+          "max": 0.0011163677276843959
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.000011511498917187148,
+          "max": 0.0013023227674307967
+        },
+        "guardMoment_analytic": {
+          "mean": 0.00001364358092842397,
+          "max": 0.0011085158458399415
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.000011929659097458979,
+          "max": 0.0013122634257835015
+        },
+        "guardMoment_facets": {
+          "mean": 4.867365096556449,
+          "max": 11.250001962084678
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.00001364358092842397,
+          "max": 0.0011085158458399415
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.000011929659097458979,
+          "max": 0.0013122634257835015
+        }
+      }
+    },
+    "wrap rigid": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0.0000046201232574594756,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 2.539694513856364e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_normalMap": {
+          "mean": 0.00001272177283820552,
+          "max": 0.0016601026464855139
+        },
+        "relative_normalMap": {
+          "mean": 0.000013256822518024132,
+          "max": 0.0016522024570047981
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.00001272177283820552,
+          "max": 0.0016601026464855139
+        },
+        "base_analytic": {
+          "mean": 1.0471802817924846e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_sampledSmooth": {
+          "mean": 0.000024327039147069463,
+          "max": 0.0035652326008517943
+        },
+        "base_facets": {
+          "mean": 4.867365098279583,
+          "max": 11.2500000000002
+        },
+        "base_analyticEligible": {
+          "mean": 1.0471802817924846e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_sampledEligible": {
+          "mean": 0.000024327039147069463,
+          "max": 0.0035652326008517943
+        },
+        "gradient_analytic": {
+          "mean": 0.000013400900187839887,
+          "max": 0.0016601022073984872
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.000012478560794782947,
+          "max": 0.0019051300354002833
+        },
+        "gradient_facets": {
+          "mean": 4.86736509744807,
+          "max": 11.2500000000002
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.000013400900187839887,
+          "max": 0.0016601022073984872
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.000012478560794782947,
+          "max": 0.0019051300354002833
+        },
+        "moment_analytic": {
+          "mean": 0.000014135845057770502,
+          "max": 0.0016522028981912512
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.000013364241396101209,
+          "max": 0.0019130299401674514
+        },
+        "moment_facets": {
+          "mean": 4.867365097448137,
+          "max": 11.250005820700498
+        },
+        "moment_analyticEligible": {
+          "mean": 0.000014135845057770502,
+          "max": 0.0016522028981912512
+        },
+        "moment_sampledEligible": {
+          "mean": 0.000013364241396101209,
+          "max": 0.0019130299401674514
+        },
+        "relative_analytic": {
+          "mean": 0.000014141607444529953,
+          "max": 0.0016522022364115273
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.000013359974709141992,
+          "max": 0.0019130299401674514
+        },
+        "relative_facets": {
+          "mean": 4.867365097448135,
+          "max": 11.250005820700563
+        },
+        "relative_analyticEligible": {
+          "mean": 0.000014141607444529953,
+          "max": 0.0016522022364115273
+        },
+        "relative_sampledEligible": {
+          "mean": 0.000013359974709141992,
+          "max": 0.0019130299401674514
+        },
+        "fit_analytic": {
+          "mean": 0.000013308105676170538,
+          "max": 0.00165054784084785
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.000012541311605507016,
+          "max": 0.0019146855785013947
+        },
+        "fit_facets": {
+          "mean": 4.867365097448079,
+          "max": 11.250000000000167
+        },
+        "fit_analyticEligible": {
+          "mean": 0.000013308105676170538,
+          "max": 0.00165054784084785
+        },
+        "fit_sampledEligible": {
+          "mean": 0.000012541311605507016,
+          "max": 0.0019146855785013947
+        },
+        "area_analytic": {
+          "mean": 0.00002001558525499712,
+          "max": 0.0024758231598695467
+        },
+        "area_sampledSmooth": {
+          "mean": 0.000010232177327590194,
+          "max": 0.0011205843343349562
+        },
+        "area_facets": {
+          "mean": 4.867365097344389,
+          "max": 11.250000000000167
+        },
+        "area_analyticEligible": {
+          "mean": 0.00002001558525499712,
+          "max": 0.0024758231598695467
+        },
+        "area_sampledEligible": {
+          "mean": 0.000010232177327590194,
+          "max": 0.0011205843343349562
+        },
+        "angle_analytic": {
+          "mean": 0.000024295248150930143,
+          "max": 0.0035652328053067347
+        },
+        "angle_sampledSmooth": {
+          "mean": 2.990359454108414e-7,
+          "max": 0.0000019090959104164224
+        },
+        "angle_facets": {
+          "mean": 4.8673650975322795,
+          "max": 11.250000000000167
+        },
+        "angle_analyticEligible": {
+          "mean": 0.000024295248150930143,
+          "max": 0.0035652328053067347
+        },
+        "angle_sampledEligible": {
+          "mean": 2.990359454108414e-7,
+          "max": 0.0000019090959104164224
+        },
+        "guardGrad_analytic": {
+          "mean": 0.000013400900187839887,
+          "max": 0.0016601022073984872
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.000012478560794782947,
+          "max": 0.0019051300354002833
+        },
+        "guardGrad_facets": {
+          "mean": 4.86736509744807,
+          "max": 11.2500000000002
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.000013400900187839887,
+          "max": 0.0016601022073984872
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.000012478560794782947,
+          "max": 0.0019051300354002833
+        },
+        "guardMoment_analytic": {
+          "mean": 0.000014141607444529953,
+          "max": 0.0016522022364115273
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.000013359974709141992,
+          "max": 0.0019130299401674514
+        },
+        "guardMoment_facets": {
+          "mean": 4.867365097448135,
+          "max": 11.250005820700563
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.000014141607444529953,
+          "max": 0.0016522022364115273
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.000013359974709141992,
+          "max": 0.0019130299401674514
+        }
+      }
+    },
+    "wrap translation": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0.000004620123257459322,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 16.41029533795746,
+          "max": 46.45234400149537
+        },
+        "gradient_normalMap": {
+          "mean": 0.02353874651934757,
+          "max": 0.8036102731926923
+        },
+        "relative_normalMap": {
+          "mean": 0.023539400236427494,
+          "max": 0.8036098165784364
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.02353874651934757,
+          "max": 0.8036102731926923
+        },
+        "base_analytic": {
+          "mean": 18.083245135023173,
+          "max": 46.43028934770419
+        },
+        "base_sampledSmooth": {
+          "mean": 18.010608413058225,
+          "max": 46.16537834342511
+        },
+        "base_facets": {
+          "mean": 18.936058450585804,
+          "max": 57.595977819393866
+        },
+        "base_analyticEligible": {
+          "mean": 18.083245135023173,
+          "max": 46.43028934770419
+        },
+        "base_sampledEligible": {
+          "mean": 18.010608413058225,
+          "max": 46.16537834342511
+        },
+        "gradient_analytic": {
+          "mean": 0.026335144807321482,
+          "max": 0.7971434738811775
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.23538390421352776,
+          "max": 2.960938327964379
+        },
+        "gradient_facets": {
+          "mean": 4.8752354608376365,
+          "max": 30.90818220201966
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.026335144807321482,
+          "max": 0.7971434738811775
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.23538390421352776,
+          "max": 2.960938327964379
+        },
+        "moment_analytic": {
+          "mean": 0.026335600444589123,
+          "max": 0.7971430499354174
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.23538490941410695,
+          "max": 2.960938940445876
+        },
+        "moment_facets": {
+          "mean": 4.875235461291272,
+          "max": 30.908183914731566
+        },
+        "moment_analyticEligible": {
+          "mean": 0.026335600444589123,
+          "max": 0.7971430499354174
+        },
+        "moment_sampledEligible": {
+          "mean": 0.23538490941410695,
+          "max": 2.960938940445876
+        },
+        "relative_analytic": {
+          "mean": 0.026335599992415307,
+          "max": 0.7971430499358746
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.23538490941360837,
+          "max": 2.9609389404457525
+        },
+        "relative_facets": {
+          "mean": 4.875235461291262,
+          "max": 30.90818391473162
+        },
+        "relative_analyticEligible": {
+          "mean": 0.026335599992415307,
+          "max": 0.7971430499358746
+        },
+        "relative_sampledEligible": {
+          "mean": 0.23538490941360837,
+          "max": 2.9609389404457525
+        },
+        "fit_analytic": {
+          "mean": 0.026335602447247124,
+          "max": 0.7971434738816348
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.2353849042880612,
+          "max": 2.960938327964379
+        },
+        "fit_facets": {
+          "mean": 4.8752354613273825,
+          "max": 30.90818220201966
+        },
+        "fit_analyticEligible": {
+          "mean": 0.026335602447247124,
+          "max": 0.7971434738816348
+        },
+        "fit_sampledEligible": {
+          "mean": 0.2353849042880612,
+          "max": 2.960938327964379
+        },
+        "area_analytic": {
+          "mean": 0.02623528316084373,
+          "max": 0.5405145178817734
+        },
+        "area_sampledSmooth": {
+          "mean": 0.23528519932242808,
+          "max": 2.860947241222542
+        },
+        "area_facets": {
+          "mean": 4.875107387222098,
+          "max": 31.097959196438016
+        },
+        "area_analyticEligible": {
+          "mean": 0.02623528316084373,
+          "max": 0.5405145178817734
+        },
+        "area_sampledEligible": {
+          "mean": 0.23528519932242808,
+          "max": 2.860947241222542
+        },
+        "angle_analytic": {
+          "mean": 0.24694985441318434,
+          "max": 3.0222017761797613
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.3106299667514626e-7,
+          "max": 0.000002091309789151873
+        },
+        "angle_facets": {
+          "mean": 4.875221214326149,
+          "max": 29.176218671644595
+        },
+        "angle_analyticEligible": {
+          "mean": 0.24694985441318434,
+          "max": 3.0222017761797613
+        },
+        "angle_sampledEligible": {
+          "mean": 4.3106299667514626e-7,
+          "max": 0.000002091309789151873
+        },
+        "guardGrad_analytic": {
+          "mean": 0.026335144807321482,
+          "max": 0.7971434738811775
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.23538390421352776,
+          "max": 2.960938327964379
+        },
+        "guardGrad_facets": {
+          "mean": 4.8752354608376365,
+          "max": 30.90818220201966
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.026335144807321482,
+          "max": 0.7971434738811775
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.23538390421352776,
+          "max": 2.960938327964379
+        },
+        "guardMoment_analytic": {
+          "mean": 0.026335599992415307,
+          "max": 0.7971430499358746
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.23538490941360837,
+          "max": 2.9609389404457525
+        },
+        "guardMoment_facets": {
+          "mean": 4.875235461291262,
+          "max": 30.90818391473162
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.026335599992415307,
+          "max": 0.7971430499358746
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.23538490941360837,
+          "max": 2.9609389404457525
+        }
+      }
+    },
+    "wrap bend45": {
+      "sample": 1960,
+      "eligible": 1906,
+      "folds": 0,
+      "maxVertexE": 0.050017505505311706,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 12.37048191765264,
+          "max": 41.35750153296773
+        },
+        "gradient_normalMap": {
+          "mean": 0.021219314192790033,
+          "max": 0.640081444310661
+        },
+        "relative_normalMap": {
+          "mean": 0.0931663907168595,
+          "max": 2.6913087350605824
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.4761866616466602,
+          "max": 39.00302432347791
+        },
+        "base_analytic": {
+          "mean": 13.320420765479414,
+          "max": 41.25764596133353
+        },
+        "base_sampledSmooth": {
+          "mean": 13.25925584411043,
+          "max": 41.04204712488228
+        },
+        "base_facets": {
+          "mean": 14.73579763947975,
+          "max": 48.20524279341754
+        },
+        "gradient_analytic": {
+          "mean": 0.020079744873484927,
+          "max": 0.5145211005405009
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.22338898845381497,
+          "max": 2.9932329905551938
+        },
+        "gradient_facets": {
+          "mean": 5.040345811951786,
+          "max": 29.550501661056728
+        },
+        "moment_analytic": {
+          "mean": 0.09325218011420587,
+          "max": 2.691308735060718
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.18150724712731892,
+          "max": 2.493910451850163
+        },
+        "moment_facets": {
+          "mean": 5.036477026483688,
+          "max": 27.588404892680135
+        },
+        "relative_analytic": {
+          "mean": 0.09325218087832396,
+          "max": 2.6913087350608533
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.18150724756293338,
+          "max": 2.493910451850163
+        },
+        "relative_facets": {
+          "mean": 5.03647702648369,
+          "max": 27.588404892680106
+        },
+        "fit_analytic": {
+          "mean": 0.09325216416461017,
+          "max": 2.691308205709202
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.18150719247370517,
+          "max": 2.4939095345062823
+        },
+        "fit_facets": {
+          "mean": 5.036477027490078,
+          "max": 27.588404993691107
+        },
+        "area_analytic": {
+          "mean": 0.09640767124890465,
+          "max": 2.2371494439355324
+        },
+        "area_sampledSmooth": {
+          "mean": 0.16457732694330002,
+          "max": 2.1802478084412096
+        },
+        "area_facets": {
+          "mean": 5.036146112649522,
+          "max": 27.968191214713126
+        },
+        "angle_analytic": {
+          "mean": 0.22841883105908384,
+          "max": 3.490831829780612
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.325932626530908e-7,
+          "max": 0.0000019090959104164224
+        },
+        "angle_facets": {
+          "mean": 5.035562534565768,
+          "max": 27.19003037701838
+        },
+        "guardGrad_analytic": {
+          "mean": 0.5150100607074699,
+          "max": 38.93235724854193
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.6896114545058992,
+          "max": 37.45213200328516
+        },
+        "guardGrad_facets": {
+          "mean": 5.3241260715314525,
+          "max": 47.7257463034904
+        },
+        "guardMoment_analytic": {
+          "mean": 0.5783470399604116,
+          "max": 38.93235724854193
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.6582289017189797,
+          "max": 37.45213200328516
+        },
+        "guardMoment_facets": {
+          "mean": 5.32274407772686,
+          "max": 47.7257463034904
+        },
+        "base_analyticEligible": {
+          "mean": 13.18454800950048,
+          "max": 41.25764596133353
+        },
+        "base_sampledEligible": {
+          "mean": 13.132457810016993,
+          "max": 41.04204712488228
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.01633972967203617,
+          "max": 0.5145211005405009
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.20669547862933513,
+          "max": 2.9932329905551938
+        },
+        "moment_analyticEligible": {
+          "mean": 0.08147114419874932,
+          "max": 2.691308735060718
+        },
+        "moment_sampledEligible": {
+          "mean": 0.17442380668230492,
+          "max": 2.493910451850163
+        },
+        "relative_analyticEligible": {
+          "mean": 0.08147114590276322,
+          "max": 2.6913087350608533
+        },
+        "relative_sampledEligible": {
+          "mean": 0.17442380839724575,
+          "max": 2.493910451850163
+        },
+        "fit_analyticEligible": {
+          "mean": 0.08147113329311162,
+          "max": 2.691308205709202
+        },
+        "fit_sampledEligible": {
+          "mean": 0.17442374988781495,
+          "max": 2.4939095345062823
+        },
+        "area_analyticEligible": {
+          "mean": 0.0835008755469969,
+          "max": 2.2371494439355324
+        },
+        "area_sampledEligible": {
+          "mean": 0.1590945327142668,
+          "max": 2.1802478084412096
+        },
+        "angle_analyticEligible": {
+          "mean": 0.2109187565909541,
+          "max": 3.490831829780612
+        },
+        "angle_sampledEligible": {
+          "mean": 4.3509416288119026e-7,
+          "max": 0.0000019090959104164224
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.01633972967203617,
+          "max": 0.5145211005405009
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.20669547862933513,
+          "max": 2.9932329905551938
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.08147114590276322,
+          "max": 2.6913087350608533
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.17442380839724575,
+          "max": 2.493910451850163
+        }
+      }
+    },
+    "wrap bend90": {
+      "sample": 1960,
+      "eligible": 1652,
+      "folds": 0,
+      "maxVertexE": 0.09242029920725622,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 21.03786670319537,
+          "max": 56.55839895845768
+        },
+        "gradient_normalMap": {
+          "mean": 0.04091430887996472,
+          "max": 1.1916901884742064
+        },
+        "relative_normalMap": {
+          "mean": 0.16990356129523745,
+          "max": 3.922213243316912
+        },
+        "guardGrad_normalMap": {
+          "mean": 4.122626991782183,
+          "max": 56.55839895845768
+        },
+        "base_analytic": {
+          "mean": 22.673056480993683,
+          "max": 55.873056484690196
+        },
+        "base_sampledSmooth": {
+          "mean": 22.55309446285162,
+          "max": 55.689806332275424
+        },
+        "base_facets": {
+          "mean": 23.91357024913201,
+          "max": 64.52527356120895
+        },
+        "gradient_analytic": {
+          "mean": 0.0348150359250331,
+          "max": 0.6762914868681646
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.4277722218245297,
+          "max": 5.118769209167272
+        },
+        "gradient_facets": {
+          "mean": 5.698421660544032,
+          "max": 38.89924653890607
+        },
+        "moment_analytic": {
+          "mean": 0.16659617362325066,
+          "max": 3.9150386591134936
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.33772414177950194,
+          "max": 4.247659857282298
+        },
+        "moment_facets": {
+          "mean": 5.688195210489127,
+          "max": 38.97164914607879
+        },
+        "relative_analytic": {
+          "mean": 0.1665961766720547,
+          "max": 3.9150386591135877
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.3377241423943403,
+          "max": 4.247659857282298
+        },
+        "relative_facets": {
+          "mean": 5.688195210489124,
+          "max": 38.97164914607879
+        },
+        "fit_analytic": {
+          "mean": 0.16659613866373596,
+          "max": 3.9150390405345195
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.33772409873693165,
+          "max": 4.247659037457877
+        },
+        "fit_facets": {
+          "mean": 5.688195210321135,
+          "max": 38.97164912462891
+        },
+        "area_analytic": {
+          "mean": 0.19376081751577376,
+          "max": 4.2335259103141505
+        },
+        "area_sampledSmooth": {
+          "mean": 0.2998537948010555,
+          "max": 3.429938882445175
+        },
+        "area_facets": {
+          "mean": 5.685010089503689,
+          "max": 39.817258512417965
+        },
+        "angle_analytic": {
+          "mean": 0.43850103401379104,
+          "max": 5.410454050143048
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.165075015598771e-7,
+          "max": 0.0000019090959104164224
+        },
+        "angle_facets": {
+          "mean": 5.6841378249565135,
+          "max": 40.441563588858116
+        },
+        "guardGrad_analytic": {
+          "mean": 4.445080479077857,
+          "max": 55.87087492780839
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 4.628415052725872,
+          "max": 55.20795949544437
+        },
+        "guardGrad_facets": {
+          "mean": 8.989511451316277,
+          "max": 64.52527356120895
+        },
+        "guardMoment_analytic": {
+          "mean": 4.512997332858509,
+          "max": 55.87087492780839
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 4.589159319837011,
+          "max": 55.20795949544437
+        },
+        "guardMoment_facets": {
+          "mean": 8.98792178548675,
+          "max": 64.52527356120895
+        },
+        "base_analyticEligible": {
+          "mean": 21.644065330166587,
+          "max": 55.873056484690196
+        },
+        "base_sampledEligible": {
+          "mean": 21.579317426159424,
+          "max": 55.689806332275424
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.01765312450374119,
+          "max": 0.21568890893311018
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.31274863448480383,
+          "max": 3.9848980070627946
+        },
+        "moment_analyticEligible": {
+          "mean": 0.0982324396621778,
+          "max": 1.0584381989177534
+        },
+        "moment_sampledEligible": {
+          "mean": 0.2661740356267089,
+          "max": 3.4190840437569863
+        },
+        "relative_analyticEligible": {
+          "mean": 0.0982324425485804,
+          "max": 1.058438198917409
+        },
+        "relative_sampledEligible": {
+          "mean": 0.26617403614208557,
+          "max": 3.4190840437569863
+        },
+        "fit_analyticEligible": {
+          "mean": 0.09823242438562578,
+          "max": 1.0584396083136887
+        },
+        "fit_sampledEligible": {
+          "mean": 0.26617397082229693,
+          "max": 3.4190834367831138
+        },
+        "area_analyticEligible": {
+          "mean": 0.11118247414532859,
+          "max": 1.074027832028208
+        },
+        "area_sampledEligible": {
+          "mean": 0.24092289787596471,
+          "max": 3.4190834367830076
+        },
+        "angle_analyticEligible": {
+          "mean": 0.3178735614812779,
+          "max": 3.9849190033930753
+        },
+        "angle_sampledEligible": {
+          "mean": 4.154438521811928e-7,
+          "max": 0.0000019090959104164224
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.01765312450374119,
+          "max": 0.21568890893311018
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.31274863448480383,
+          "max": 3.9848980070627946
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.0982324425485804,
+          "max": 1.058438198917409
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.26617403614208557,
+          "max": 3.4190840437569863
+        }
+      }
+    },
+    "wrap bend140": {
+      "sample": 1960,
+      "eligible": 1330,
+      "folds": 0,
+      "maxVertexE": 0.12281974305231935,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 26.19119704660603,
+          "max": 84.46027137950651
+        },
+        "gradient_normalMap": {
+          "mean": 0.07386874513235044,
+          "max": 2.7766268872218074
+        },
+        "relative_normalMap": {
+          "mean": 0.22268285709676236,
+          "max": 3.974828991736412
+        },
+        "guardGrad_normalMap": {
+          "mean": 12.133431988339318,
+          "max": 84.46027137950651
+        },
+        "base_analytic": {
+          "mean": 28.30161778859258,
+          "max": 65.06545493793737
+        },
+        "base_sampledSmooth": {
+          "mean": 28.097315637874864,
+          "max": 65.04066073556628
+        },
+        "base_facets": {
+          "mean": 29.850374056686125,
+          "max": 76.13694163677951
+        },
+        "gradient_analytic": {
+          "mean": 0.06042589973930853,
+          "max": 1.5607256956097968
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.623885283152145,
+          "max": 9.245792354718365
+        },
+        "gradient_facets": {
+          "mean": 6.939184918332335,
+          "max": 60.21726999605646
+        },
+        "moment_analytic": {
+          "mean": 0.22105710760876415,
+          "max": 3.974828991736596
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.5098881467936609,
+          "max": 9.196236757580609
+        },
+        "moment_facets": {
+          "mean": 6.92384845891361,
+          "max": 62.056815451959565
+        },
+        "relative_analytic": {
+          "mean": 0.2210571085154021,
+          "max": 3.974828991736412
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.5098881467938524,
+          "max": 9.196236757580529
+        },
+        "relative_facets": {
+          "mean": 6.923848458913616,
+          "max": 62.05681545195958
+        },
+        "fit_analytic": {
+          "mean": 0.2210570745091305,
+          "max": 3.974828109684831
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.5098881357137317,
+          "max": 9.196238611374751
+        },
+        "fit_facets": {
+          "mean": 6.92384845601689,
+          "max": 62.056817679252696
+        },
+        "area_analytic": {
+          "mean": 0.35535529393148857,
+          "max": 7.418822131524588
+        },
+        "area_sampledSmooth": {
+          "mean": 0.44612943671702987,
+          "max": 11.818648360202959
+        },
+        "area_facets": {
+          "mean": 6.910967370470655,
+          "max": 65.27413149402473
+        },
+        "angle_analytic": {
+          "mean": 0.6445897229093626,
+          "max": 9.71209828760449
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.2464583395883934e-7,
+          "max": 0.000002091309789151873
+        },
+        "angle_facets": {
+          "mean": 6.908143884807774,
+          "max": 59.53294984312287
+        },
+        "guardGrad_analytic": {
+          "mean": 13.2585211487585,
+          "max": 65.06545493793737
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 13.347616169361705,
+          "max": 65.04066073556628
+        },
+        "guardGrad_facets": {
+          "mean": 17.74511423123684,
+          "max": 76.13694163677951
+        },
+        "guardMoment_analytic": {
+          "mean": 13.336500919697482,
+          "max": 65.06545493793737
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 13.290063434971193,
+          "max": 65.04066073556628
+        },
+        "guardMoment_facets": {
+          "mean": 17.742888405150012,
+          "max": 76.13694163677951
+        },
+        "base_analyticEligible": {
+          "mean": 22.19053865196595,
+          "max": 58.45209137268848
+        },
+        "base_sampledEligible": {
+          "mean": 22.13599603311692,
+          "max": 58.33009823135396
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.021764656421049848,
+          "max": 0.1533263197661008
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.39959681636075556,
+          "max": 4.540700547776377
+        },
+        "moment_analyticEligible": {
+          "mean": 0.13668221231098077,
+          "max": 2.0402594639114224
+        },
+        "moment_sampledEligible": {
+          "mean": 0.3147822604164482,
+          "max": 3.023694561654176
+        },
+        "relative_analyticEligible": {
+          "mean": 0.13668221359429458,
+          "max": 2.040259463911244
+        },
+        "relative_sampledEligible": {
+          "mean": 0.3147822604168321,
+          "max": 3.0236945616539344
+        },
+        "fit_analyticEligible": {
+          "mean": 0.13668224380237923,
+          "max": 2.0402586012430124
+        },
+        "fit_sampledEligible": {
+          "mean": 0.31478219113162004,
+          "max": 3.023693909920006
+        },
+        "area_analyticEligible": {
+          "mean": 0.21541947945347212,
+          "max": 2.0402586012430124
+        },
+        "area_sampledEligible": {
+          "mean": 0.26124797767569785,
+          "max": 3.023693909920127
+        },
+        "angle_analyticEligible": {
+          "mean": 0.402057914102247,
+          "max": 4.540393220861073
+        },
+        "angle_sampledEligible": {
+          "mean": 4.328967782895365e-7,
+          "max": 0.000002091309789151873
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.021764656421049848,
+          "max": 0.1533263197661008
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.39959681636075556,
+          "max": 4.540700547776377
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.13668221359429458,
+          "max": 2.040259463911244
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.3147822604168321,
+          "max": 3.0236945616539344
+        }
+      }
+    },
+    "wrap twist90": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0.03117125481378987,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 8.744001000130401,
+          "max": 22.949085055482534
+        },
+        "gradient_normalMap": {
+          "mean": 0.01966110641490692,
+          "max": 0.714767621778056
+        },
+        "relative_normalMap": {
+          "mean": 0.5298131255317382,
+          "max": 6.474049652879187
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.01966110641490692,
+          "max": 0.714767621778056
+        },
+        "base_analytic": {
+          "mean": 9.278584660128288,
+          "max": 22.726824823836125
+        },
+        "base_sampledSmooth": {
+          "mean": 8.999300065427427,
+          "max": 22.226719753090048
+        },
+        "base_facets": {
+          "mean": 10.675286111425969,
+          "max": 32.330321712851685
+        },
+        "base_analyticEligible": {
+          "mean": 9.278584660128288,
+          "max": 22.726824823836125
+        },
+        "base_sampledEligible": {
+          "mean": 8.999300065427427,
+          "max": 22.226719753090048
+        },
+        "gradient_analytic": {
+          "mean": 0.018093635199782528,
+          "max": 0.6909712960030279
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.33183105282347203,
+          "max": 5.75740420625651
+        },
+        "gradient_facets": {
+          "mean": 5.807442917470253,
+          "max": 34.43698388140058
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.018093635199782528,
+          "max": 0.6909712960030279
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.33183105282347203,
+          "max": 5.75740420625651
+        },
+        "moment_analytic": {
+          "mean": 0.5682168503897904,
+          "max": 6.467464128220233
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.2690645987621878,
+          "max": 2.6569516844991794
+        },
+        "moment_facets": {
+          "mean": 5.773877007510335,
+          "max": 29.913652961789726
+        },
+        "moment_analyticEligible": {
+          "mean": 0.5682168503897904,
+          "max": 6.467464128220233
+        },
+        "moment_sampledEligible": {
+          "mean": 0.2690645987621878,
+          "max": 2.6569516844991794
+        },
+        "relative_analytic": {
+          "mean": 0.5682168485420743,
+          "max": 6.467464128220177
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.2690645981891401,
+          "max": 2.6569516844993175
+        },
+        "relative_facets": {
+          "mean": 5.7738770075103405,
+          "max": 29.913652961789754
+        },
+        "relative_analyticEligible": {
+          "mean": 0.5682168485420743,
+          "max": 6.467464128220177
+        },
+        "relative_sampledEligible": {
+          "mean": 0.2690645981891401,
+          "max": 2.6569516844993175
+        },
+        "fit_analytic": {
+          "mean": 0.5682169355373059,
+          "max": 6.4674571393016365
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.2690645687334036,
+          "max": 2.65695033907654
+        },
+        "fit_facets": {
+          "mean": 5.773877006918606,
+          "max": 29.913654630137014
+        },
+        "fit_analyticEligible": {
+          "mean": 0.5682169355373059,
+          "max": 6.4674571393016365
+        },
+        "fit_sampledEligible": {
+          "mean": 0.2690645687334036,
+          "max": 2.65695033907654
+        },
+        "area_analytic": {
+          "mean": 0.5583205283064331,
+          "max": 6.236833494623488
+        },
+        "area_sampledSmooth": {
+          "mean": 0.2632645914738312,
+          "max": 2.473375255490862
+        },
+        "area_facets": {
+          "mean": 5.773753623108991,
+          "max": 30.07731268939852
+        },
+        "area_analyticEligible": {
+          "mean": 0.5583205283064331,
+          "max": 6.236833494623488
+        },
+        "area_sampledEligible": {
+          "mean": 0.2632645914738312,
+          "max": 2.473375255490862
+        },
+        "angle_analytic": {
+          "mean": 0.34265658719483566,
+          "max": 5.936782828839301
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.5663864173118784e-7,
+          "max": 0.000002091309789151873
+        },
+        "angle_facets": {
+          "mean": 5.776772452689674,
+          "max": 29.25930082035094
+        },
+        "angle_analyticEligible": {
+          "mean": 0.34265658719483566,
+          "max": 5.936782828839301
+        },
+        "angle_sampledEligible": {
+          "mean": 4.5663864173118784e-7,
+          "max": 0.000002091309789151873
+        },
+        "guardGrad_analytic": {
+          "mean": 0.018093635199782528,
+          "max": 0.6909712960030279
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.33183105282347203,
+          "max": 5.75740420625651
+        },
+        "guardGrad_facets": {
+          "mean": 5.807442917470253,
+          "max": 34.43698388140058
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.018093635199782528,
+          "max": 0.6909712960030279
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.33183105282347203,
+          "max": 5.75740420625651
+        },
+        "guardMoment_analytic": {
+          "mean": 0.5682168485420743,
+          "max": 6.467464128220177
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.2690645981891401,
+          "max": 2.6569516844993175
+        },
+        "guardMoment_facets": {
+          "mean": 5.7738770075103405,
+          "max": 29.913652961789754
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.5682168485420743,
+          "max": 6.467464128220177
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.2690645981891401,
+          "max": 2.6569516844993175
+        }
+      }
+    },
+    "wrap scale": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0.018105682074863468,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 7.151834465336291,
+          "max": 19.39612689123965
+        },
+        "gradient_normalMap": {
+          "mean": 0.011617971212085808,
+          "max": 0.351267311010759
+        },
+        "relative_normalMap": {
+          "mean": 0.08853242105762893,
+          "max": 1.26375851826068
+        },
+        "guardGrad_normalMap": {
+          "mean": 0.011617971212085808,
+          "max": 0.351267311010759
+        },
+        "base_analytic": {
+          "mean": 7.686447312714566,
+          "max": 19.39612689123969
+        },
+        "base_sampledSmooth": {
+          "mean": 7.600735657740253,
+          "max": 19.255200239922615
+        },
+        "base_facets": {
+          "mean": 9.146849947776447,
+          "max": 29.82527252293158
+        },
+        "base_analyticEligible": {
+          "mean": 7.686447312714566,
+          "max": 19.39612689123969
+        },
+        "base_sampledEligible": {
+          "mean": 7.600735657740253,
+          "max": 19.255200239922615
+        },
+        "gradient_analytic": {
+          "mean": 0.012264499023195975,
+          "max": 0.3512673110128341
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.25896302053431497,
+          "max": 3.630171836466105
+        },
+        "gradient_facets": {
+          "mean": 4.870944433447815,
+          "max": 26.355047760577147
+        },
+        "gradient_analyticEligible": {
+          "mean": 0.012264499023195975,
+          "max": 0.3512673110128341
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.25896302053431497,
+          "max": 3.630171836466105
+        },
+        "moment_analytic": {
+          "mean": 0.0954187665249084,
+          "max": 1.2626868167448617
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.18692685049479837,
+          "max": 2.7934299143636174
+        },
+        "moment_facets": {
+          "mean": 4.870897453263547,
+          "max": 26.778586517368183
+        },
+        "moment_analyticEligible": {
+          "mean": 0.0954187665249084,
+          "max": 1.2626868167448617
+        },
+        "moment_sampledEligible": {
+          "mean": 0.18692685049479837,
+          "max": 2.7934299143636174
+        },
+        "relative_analytic": {
+          "mean": 0.09541876783335103,
+          "max": 1.262686816744573
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.18692685049236718,
+          "max": 2.7934299143636174
+        },
+        "relative_facets": {
+          "mean": 4.870897453263558,
+          "max": 26.778586517368183
+        },
+        "relative_analyticEligible": {
+          "mean": 0.09541876783335103,
+          "max": 1.262686816744573
+        },
+        "relative_sampledEligible": {
+          "mean": 0.18692685049236718,
+          "max": 2.7934299143636174
+        },
+        "fit_analytic": {
+          "mean": 0.09541874383707696,
+          "max": 1.2626883684807477
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.18692685895393665,
+          "max": 2.7934293907954504
+        },
+        "fit_facets": {
+          "mean": 4.870897453269872,
+          "max": 26.778586970159132
+        },
+        "fit_analyticEligible": {
+          "mean": 0.09541874383707696,
+          "max": 1.2626883684807477
+        },
+        "fit_sampledEligible": {
+          "mean": 0.18692685895393665,
+          "max": 2.7934293907954504
+        },
+        "area_analytic": {
+          "mean": 0.09609395945786997,
+          "max": 1.4763976747731757
+        },
+        "area_sampledSmooth": {
+          "mean": 0.19065849589387418,
+          "max": 2.7934293907953203
+        },
+        "area_facets": {
+          "mean": 4.870873460161719,
+          "max": 26.818291078103467
+        },
+        "area_analyticEligible": {
+          "mean": 0.09609395945786997,
+          "max": 1.4763976747731757
+        },
+        "area_sampledEligible": {
+          "mean": 0.19065849589387418,
+          "max": 2.7934293907953203
+        },
+        "angle_analytic": {
+          "mean": 0.2631759184802441,
+          "max": 3.7831268889158047
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.6140129609266157e-7,
+          "max": 0.000002091309789151873
+        },
+        "angle_facets": {
+          "mean": 4.870884783631862,
+          "max": 25.451486487468546
+        },
+        "angle_analyticEligible": {
+          "mean": 0.2631759184802441,
+          "max": 3.7831268889158047
+        },
+        "angle_sampledEligible": {
+          "mean": 4.6140129609266157e-7,
+          "max": 0.000002091309789151873
+        },
+        "guardGrad_analytic": {
+          "mean": 0.012264499023195975,
+          "max": 0.3512673110128341
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.25896302053431497,
+          "max": 3.630171836466105
+        },
+        "guardGrad_facets": {
+          "mean": 4.870944433447815,
+          "max": 26.355047760577147
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 0.012264499023195975,
+          "max": 0.3512673110128341
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.25896302053431497,
+          "max": 3.630171836466105
+        },
+        "guardMoment_analytic": {
+          "mean": 0.09541876783335103,
+          "max": 1.262686816744573
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.18692685049236718,
+          "max": 2.7934299143636174
+        },
+        "guardMoment_facets": {
+          "mean": 4.870897453263558,
+          "max": 26.778586517368183
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 0.09541876783335103,
+          "max": 1.262686816744573
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.18692685049236718,
+          "max": 2.7934299143636174
+        }
+      }
+    },
+    "wrap mirror": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 201,
+      "maxVertexE": 0.12838695238197537,
+      "metrics": {
+        "base_analytic": {
+          "mean": 89.99999996749581,
+          "max": 180
+        },
+        "base_sampledSmooth": {
+          "mean": 90.21035075673886,
+          "max": 180
+        },
+        "base_facets": {
+          "mean": 90,
+          "max": 176.27481769308525
+        },
+        "gradient_analytic": {
+          "mean": 0.00003448447725368538,
+          "max": 0.0034440113510746696
+        },
+        "gradient_sampledSmooth": {
+          "mean": 3.4371078552755976,
+          "max": 179.99999879258175
+        },
+        "gradient_facets": {
+          "mean": 9.964230962464729,
+          "max": 176.250000000021
+        },
+        "moment_analytic": {
+          "mean": 0.00003473302793711123,
+          "max": 0.003443544204999457
+        },
+        "moment_sampledSmooth": {
+          "mean": 3.306849449739105,
+          "max": 179.99999879258175
+        },
+        "moment_facets": {
+          "mean": 9.800223235958857,
+          "max": 176.2500017473894
+        },
+        "relative_analytic": {
+          "mean": 0.00003473639670025363,
+          "max": 0.003443544204999457
+        },
+        "relative_sampledSmooth": {
+          "mean": 3.3068494507407555,
+          "max": 179.99999879258175
+        },
+        "relative_facets": {
+          "mean": 9.800223235958864,
+          "max": 176.2500017473894
+        },
+        "fit_analytic": {
+          "mean": 0.00003446536387504465,
+          "max": 0.003443141989508325
+        },
+        "fit_sampledSmooth": {
+          "mean": 3.44209252291267,
+          "max": 179.99999914622637
+        },
+        "fit_facets": {
+          "mean": 10.073197291973745,
+          "max": 176.2500000000209
+        },
+        "area_analytic": {
+          "mean": 0.28188098774299497,
+          "max": 5.453254021925509
+        },
+        "area_sampledSmooth": {
+          "mean": 3.8973480361733306,
+          "max": 179.99999879258175
+        },
+        "area_facets": {
+          "mean": 9.954944610719158,
+          "max": 178.06517164033679
+        },
+        "angle_analytic": {
+          "mean": 0.00006038884881705419,
+          "max": 0.007012533242622877
+        },
+        "angle_sampledSmooth": {
+          "mean": 2.8459502413011786e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 10.115451108936618,
+          "max": 179.7784357068865
+        },
+        "guardGrad_analytic": {
+          "mean": 89.99999996749581,
+          "max": 180
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 90.21035075673886,
+          "max": 180
+        },
+        "guardGrad_facets": {
+          "mean": 90,
+          "max": 176.27481769308525
+        },
+        "guardMoment_analytic": {
+          "mean": 89.99999996749581,
+          "max": 180
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 90.21035075673886,
+          "max": 180
+        },
+        "guardMoment_facets": {
+          "mean": 90,
+          "max": 176.27481769308525
+        }
+      }
+    },
+    "hard identity": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 0,
+      "maxVertexE": 0,
+      "metrics": {
+        "base_sampledSmooth": {
+          "mean": 9.640178559823178e-8,
+          "max": 0.0000012074182697257333
+        },
+        "base_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        },
+        "gradient_sampledSmooth": {
+          "mean": 9.640178559823178e-8,
+          "max": 0.0000012074182697257333
+        },
+        "gradient_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        },
+        "moment_sampledSmooth": {
+          "mean": 1.3595530899617322e-7,
+          "max": 0.000002091309789151873
+        },
+        "moment_facets": {
+          "mean": 4.867346938775491,
+          "max": 11.250001804439332
+        },
+        "relative_sampledSmooth": {
+          "mean": 2.00574606499498e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_facets": {
+          "mean": 4.867346938775516,
+          "max": 11.250001804439332
+        },
+        "fit_sampledSmooth": {
+          "mean": 1.4483110057825997e-7,
+          "max": 0.0000012074182697257333
+        },
+        "fit_facets": {
+          "mean": 4.8673469387755075,
+          "max": 11.250000000000073
+        },
+        "area_sampledSmooth": {
+          "mean": 2.685624664455091e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_facets": {
+          "mean": 4.867346938775511,
+          "max": 11.250000000000105
+        },
+        "angle_sampledSmooth": {
+          "mean": 2.175811779267948e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 4.867346938775507,
+          "max": 11.250000000000073
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 9.640178559823178e-8,
+          "max": 0.0000012074182697257333
+        },
+        "guardGrad_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 9.640178559823178e-8,
+          "max": 0.0000012074182697257333
+        },
+        "guardMoment_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        }
+      }
+    },
+    "hard rigid": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 0,
+      "maxVertexE": 0,
+      "metrics": {
+        "base_sampledSmooth": {
+          "mean": 1.3911219908668566e-7,
+          "max": 0.0000017075472925031877
+        },
+        "base_facets": {
+          "mean": 4.867346938775507,
+          "max": 11.250000000000137
+        },
+        "gradient_sampledSmooth": {
+          "mean": 1.3911219908668566e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_facets": {
+          "mean": 4.867346938775507,
+          "max": 11.250000000000137
+        },
+        "moment_sampledSmooth": {
+          "mean": 6.370294737362252e-7,
+          "max": 0.000007540324677666867
+        },
+        "moment_facets": {
+          "mean": 4.867346938775582,
+          "max": 11.250001624141483
+        },
+        "relative_sampledSmooth": {
+          "mean": 7.140066627662101e-7,
+          "max": 0.000007636383641665695
+        },
+        "relative_facets": {
+          "mean": 4.867346938775603,
+          "max": 11.250001624141483
+        },
+        "fit_sampledSmooth": {
+          "mean": 2.0727807910193523e-7,
+          "max": 0.0000017075472925031877
+        },
+        "fit_facets": {
+          "mean": 4.867346938775507,
+          "max": 11.250000000000137
+        },
+        "area_sampledSmooth": {
+          "mean": 2.9513251224737113e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_facets": {
+          "mean": 4.86734693877551,
+          "max": 11.2500000000002
+        },
+        "angle_sampledSmooth": {
+          "mean": 3.167044704105925e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 4.8673469387755075,
+          "max": 11.2500000000002
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 1.3911219908668566e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_facets": {
+          "mean": 4.867346938775507,
+          "max": 11.250000000000137
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 1.3911219908668566e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_facets": {
+          "mean": 4.867346938775507,
+          "max": 11.250000000000137
+        }
+      }
+    },
+    "hard translation": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 0,
+      "maxVertexE": 0,
+      "metrics": {
+        "base_sampledSmooth": {
+          "mean": 2.87561080709935,
+          "max": 42.20029104449842
+        },
+        "base_facets": {
+          "mean": 7.480856225969814,
+          "max": 82.29356744631562
+        },
+        "gradient_sampledSmooth": {
+          "mean": 1.7899855777615126,
+          "max": 34.68089856396792
+        },
+        "gradient_facets": {
+          "mean": 7.290881233706248,
+          "max": 74.8481544568473
+        },
+        "moment_sampledSmooth": {
+          "mean": 1.7899855749716436,
+          "max": 34.68089866532826
+        },
+        "moment_facets": {
+          "mean": 7.290881232407011,
+          "max": 74.84815456313083
+        },
+        "relative_sampledSmooth": {
+          "mean": 1.789985642551606,
+          "max": 34.68089866532826
+        },
+        "relative_facets": {
+          "mean": 7.2908812324070364,
+          "max": 74.84815456313083
+        },
+        "fit_sampledSmooth": {
+          "mean": 1.7899856221587989,
+          "max": 34.680898563967915
+        },
+        "fit_facets": {
+          "mean": 7.290881233706251,
+          "max": 74.84815445684728
+        },
+        "area_sampledSmooth": {
+          "mean": 1.7899857119959406,
+          "max": 34.680898563967915
+        },
+        "area_facets": {
+          "mean": 7.290881233706255,
+          "max": 74.8481544568473
+        },
+        "angle_sampledSmooth": {
+          "mean": 2.8849251873566e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 7.299999882554336,
+          "max": 42.76886519956952
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 2.87561080709935,
+          "max": 42.20029104449842
+        },
+        "guardGrad_facets": {
+          "mean": 7.480856225969814,
+          "max": 82.29356744631562
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 2.87561080709935,
+          "max": 42.20029104449842
+        },
+        "guardMoment_facets": {
+          "mean": 7.480856225969814,
+          "max": 82.29356744631562
+        }
+      }
+    },
+    "hard bend45": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 56,
+      "maxVertexE": 0.2550268251865107,
+      "metrics": {
+        "base_sampledSmooth": {
+          "mean": 2.4689922512539253,
+          "max": 90.67706217816227
+        },
+        "base_facets": {
+          "mean": 7.152695409377063,
+          "max": 175.11824658976306
+        },
+        "gradient_sampledSmooth": {
+          "mean": 1.6148231262423183,
+          "max": 128.85234952819624
+        },
+        "gradient_facets": {
+          "mean": 7.219833789682314,
+          "max": 172.90570066167194
+        },
+        "moment_sampledSmooth": {
+          "mean": 1.5919933101613952,
+          "max": 89.02348155115145
+        },
+        "moment_facets": {
+          "mean": 7.041637325689373,
+          "max": 164.7096542610668
+        },
+        "relative_sampledSmooth": {
+          "mean": 1.5919933358294118,
+          "max": 89.02348155115145
+        },
+        "relative_facets": {
+          "mean": 7.041637325689369,
+          "max": 164.70965426106682
+        },
+        "fit_sampledSmooth": {
+          "mean": 1.5919931422016675,
+          "max": 89.02348050020953
+        },
+        "fit_facets": {
+          "mean": 7.041637324901074,
+          "max": 164.70965368587844
+        },
+        "area_sampledSmooth": {
+          "mean": 1.5092574155312104,
+          "max": 76.54587988456235
+        },
+        "area_facets": {
+          "mean": 7.032091717876409,
+          "max": 163.60914147228468
+        },
+        "angle_sampledSmooth": {
+          "mean": 2.821898553310335e-7,
+          "max": 0.000002091309789151873
+        },
+        "angle_facets": {
+          "mean": 7.049661409683546,
+          "max": 146.54273236596765
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 2.4689922512539253,
+          "max": 90.67706217816227
+        },
+        "guardGrad_facets": {
+          "mean": 7.152695409377063,
+          "max": 175.11824658976306
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 2.4689922512539253,
+          "max": 90.67706217816227
+        },
+        "guardMoment_facets": {
+          "mean": 7.152695409377063,
+          "max": 175.11824658976306
+        }
+      }
+    },
+    "hard bend90": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 73,
+      "maxVertexE": 0.4712281280623023,
+      "metrics": {
+        "base_sampledSmooth": {
+          "mean": 3.444538068122364,
+          "max": 91.7943099319794
+        },
+        "base_facets": {
+          "mean": 8.143834843243901,
+          "max": 174.221117002856
+        },
+        "gradient_sampledSmooth": {
+          "mean": 1.866444481310589,
+          "max": 129.95153651934848
+        },
+        "gradient_facets": {
+          "mean": 8.076933589048837,
+          "max": 176.27192045297548
+        },
+        "moment_sampledSmooth": {
+          "mean": 2.4080711194704434,
+          "max": 82.0208476997343
+        },
+        "moment_facets": {
+          "mean": 8.03953995273885,
+          "max": 174.22111700285586
+        },
+        "relative_sampledSmooth": {
+          "mean": 2.408071179084315,
+          "max": 82.0208476997343
+        },
+        "relative_facets": {
+          "mean": 8.039539952738853,
+          "max": 174.22111700285586
+        },
+        "fit_sampledSmooth": {
+          "mean": 2.408071139753935,
+          "max": 82.02084697150514
+        },
+        "fit_facets": {
+          "mean": 8.03953995215394,
+          "max": 174.22111700285586
+        },
+        "area_sampledSmooth": {
+          "mean": 2.328294349640956,
+          "max": 82.02084697150514
+        },
+        "area_facets": {
+          "mean": 7.994645783990707,
+          "max": 174.22982453435446
+        },
+        "angle_sampledSmooth": {
+          "mean": 2.4395541281768405e-7,
+          "max": 0.000002091309789151873
+        },
+        "angle_facets": {
+          "mean": 8.049155639397803,
+          "max": 174.40021909835357
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 3.444538068122364,
+          "max": 91.7943099319794
+        },
+        "guardGrad_facets": {
+          "mean": 8.143834843243901,
+          "max": 174.221117002856
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 3.444538068122364,
+          "max": 91.7943099319794
+        },
+        "guardMoment_facets": {
+          "mean": 8.143834843243901,
+          "max": 174.221117002856
+        }
+      }
+    },
+    "hard bend140": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 84,
+      "maxVertexE": 0.6262273342985822,
+      "metrics": {
+        "base_sampledSmooth": {
+          "mean": 3.8458275432775495,
+          "max": 96.25782782965948
+        },
+        "base_facets": {
+          "mean": 8.580966758364495,
+          "max": 176.20310457159286
+        },
+        "gradient_sampledSmooth": {
+          "mean": 1.8738110031671382,
+          "max": 103.20815319699739
+        },
+        "gradient_facets": {
+          "mean": 8.439478766798782,
+          "max": 176.20310457159286
+        },
+        "moment_sampledSmooth": {
+          "mean": 2.7604549553124027,
+          "max": 83.25691233404967
+        },
+        "moment_facets": {
+          "mean": 8.65852767536026,
+          "max": 176.20310457159286
+        },
+        "relative_sampledSmooth": {
+          "mean": 2.760455060175809,
+          "max": 83.25691233404967
+        },
+        "relative_facets": {
+          "mean": 8.658527675360263,
+          "max": 176.20310457159286
+        },
+        "fit_sampledSmooth": {
+          "mean": 2.7604547151337018,
+          "max": 83.25691233404967
+        },
+        "fit_facets": {
+          "mean": 8.658527677929536,
+          "max": 176.20310457159286
+        },
+        "area_sampledSmooth": {
+          "mean": 2.5457188144687426,
+          "max": 81.98914092303121
+        },
+        "area_facets": {
+          "mean": 8.45759388669632,
+          "max": 175.32371979811467
+        },
+        "angle_sampledSmooth": {
+          "mean": 2.782044723583363e-7,
+          "max": 0.0000019090959104164224
+        },
+        "angle_facets": {
+          "mean": 8.628659906257123,
+          "max": 158.15875221052377
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 3.8458275432775495,
+          "max": 96.25782782965948
+        },
+        "guardGrad_facets": {
+          "mean": 8.580966758364495,
+          "max": 176.20310457159286
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 3.8458275432775495,
+          "max": 96.25782782965948
+        },
+        "guardMoment_facets": {
+          "mean": 8.580966758364495,
+          "max": 176.20310457159286
+        }
+      }
+    },
+    "hard twist90": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 88,
+      "maxVertexE": 0.19715738556095636,
+      "metrics": {
+        "base_sampledSmooth": {
+          "mean": 2.7661163523011245,
+          "max": 36.441770432216885
+        },
+        "base_facets": {
+          "mean": 7.861832027821055,
+          "max": 97.79173114943283
+        },
+        "gradient_sampledSmooth": {
+          "mean": 1.5961348021966122,
+          "max": 24.75870189320191
+        },
+        "gradient_facets": {
+          "mean": 8.999203242159272,
+          "max": 148.03053433712196
+        },
+        "moment_sampledSmooth": {
+          "mean": 1.793411087655692,
+          "max": 25.876431820385832
+        },
+        "moment_facets": {
+          "mean": 8.643005143179016,
+          "max": 121.10422800922768
+        },
+        "relative_sampledSmooth": {
+          "mean": 1.7934111394552774,
+          "max": 25.876431820385818
+        },
+        "relative_facets": {
+          "mean": 8.643005143179016,
+          "max": 121.10422800922768
+        },
+        "fit_sampledSmooth": {
+          "mean": 1.7934111023613246,
+          "max": 25.876429782587206
+        },
+        "fit_facets": {
+          "mean": 8.643005139930994,
+          "max": 121.10422610221984
+        },
+        "area_sampledSmooth": {
+          "mean": 2.318910237578985,
+          "max": 39.5260981543335
+        },
+        "area_facets": {
+          "mean": 8.06269598080481,
+          "max": 86.24801621635157
+        },
+        "angle_sampledSmooth": {
+          "mean": 2.3801913241124629e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 8.482340493699553,
+          "max": 125.1951932915781
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 2.7661163523011245,
+          "max": 36.441770432216885
+        },
+        "guardGrad_facets": {
+          "mean": 7.861832027821055,
+          "max": 97.79173114943283
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 2.7661163523011245,
+          "max": 36.441770432216885
+        },
+        "guardMoment_facets": {
+          "mean": 7.861832027821055,
+          "max": 97.79173114943283
+        }
+      }
+    },
+    "hard scale": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 0,
+      "maxVertexE": 0.10382374654578037,
+      "metrics": {
+        "base_sampledSmooth": {
+          "mean": 1.5923157777318282,
+          "max": 33.29063870423868
+        },
+        "base_facets": {
+          "mean": 6.175084474435963,
+          "max": 66.10589623016251
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.8351292319163549,
+          "max": 24.16710635418256
+        },
+        "gradient_facets": {
+          "mean": 6.127548279570502,
+          "max": 63.1278179519456
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.8778505787337051,
+          "max": 22.30661318933412
+        },
+        "moment_facets": {
+          "mean": 6.092575837423249,
+          "max": 54.456262336185596
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.8778506062034889,
+          "max": 22.306613189334087
+        },
+        "relative_facets": {
+          "mean": 6.092575837423302,
+          "max": 54.456262336185596
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.877850524454279,
+          "max": 22.30661313446049
+        },
+        "fit_facets": {
+          "mean": 6.092575834823138,
+          "max": 54.45626227590098
+        },
+        "area_sampledSmooth": {
+          "mean": 0.8916948656708746,
+          "max": 23.958317508155805
+        },
+        "area_facets": {
+          "mean": 6.094542286570489,
+          "max": 56.06299398061914
+        },
+        "angle_sampledSmooth": {
+          "mean": 3.3788280591682514e-7,
+          "max": 0.0000019090959104164224
+        },
+        "angle_facets": {
+          "mean": 6.07050914365298,
+          "max": 56.78770826294775
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 1.5923157777318282,
+          "max": 33.29063870423868
+        },
+        "guardGrad_facets": {
+          "mean": 6.175084474435963,
+          "max": 66.10589623016251
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 1.5923157777318282,
+          "max": 33.29063870423868
+        },
+        "guardMoment_facets": {
+          "mean": 6.175084474435963,
+          "max": 66.10589623016251
+        }
+      }
+    },
+    "hard mirror": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 25,
+      "maxVertexE": 0.6305334925324307,
+      "metrics": {
+        "base_sampledSmooth": {
+          "mean": 90.2171117104631,
+          "max": 180
+        },
+        "base_facets": {
+          "mean": 90,
+          "max": 176.25000000000028
+        },
+        "gradient_sampledSmooth": {
+          "mean": 3.6038602497740984,
+          "max": 180
+        },
+        "gradient_facets": {
+          "mean": 8.632653061224485,
+          "max": 176.25000000000028
+        },
+        "moment_sampledSmooth": {
+          "mean": 1.3449396429322265e-7,
+          "max": 0.000002091309789151873
+        },
+        "moment_facets": {
+          "mean": 4.807692307692287,
+          "max": 11.250001804439332
+        },
+        "relative_sampledSmooth": {
+          "mean": 1.625090637104089,
+          "max": 180
+        },
+        "relative_facets": {
+          "mean": 7.396408839778985,
+          "max": 176.2500011846819
+        },
+        "fit_sampledSmooth": {
+          "mean": 2.5080718991707034,
+          "max": 180
+        },
+        "fit_facets": {
+          "mean": 7.396408839779003,
+          "max": 176.25000000000028
+        },
+        "area_sampledSmooth": {
+          "mean": 3.040777725816876,
+          "max": 180
+        },
+        "area_facets": {
+          "mean": 7.510344827586208,
+          "max": 179.68494882292396
+        },
+        "angle_sampledSmooth": {
+          "mean": 2.2328297577351315e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 8.494037478705277,
+          "max": 179.94006752598096
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 90.2171117104631,
+          "max": 180
+        },
+        "guardGrad_facets": {
+          "mean": 90,
+          "max": 176.25000000000028
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 90.2171117104631,
+          "max": 180
+        },
+        "guardMoment_facets": {
+          "mean": 90,
+          "max": 176.25000000000028
+        }
+      }
+    },
+    "constant identity": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 2.6206344105316317e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_normalMap": {
+          "mean": 2.6206344105316317e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_normalMap": {
+          "mean": 3.394551713685862e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardGrad_normalMap": {
+          "mean": 2.6206344105316317e-7,
+          "max": 0.0000017075472925031877
+        },
+        "base_analytic": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "base_sampledSmooth": {
+          "mean": 1.3937128144240033e-7,
+          "max": 0.0000012074182697257333
+        },
+        "base_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        },
+        "base_analyticEligible": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "base_sampledEligible": {
+          "mean": 1.3937128144240033e-7,
+          "max": 0.0000012074182697257333
+        },
+        "gradient_analytic": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "gradient_sampledSmooth": {
+          "mean": 1.3937128144240033e-7,
+          "max": 0.0000012074182697257333
+        },
+        "gradient_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        },
+        "gradient_analyticEligible": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "gradient_sampledEligible": {
+          "mean": 1.3937128144240033e-7,
+          "max": 0.0000012074182697257333
+        },
+        "moment_analytic": {
+          "mean": 3.9327237434873914e-7,
+          "max": 0.0000014787793334710982
+        },
+        "moment_sampledSmooth": {
+          "mean": 4.481777130042621e-7,
+          "max": 0.0000017075472925031877
+        },
+        "moment_facets": {
+          "mean": 4.867346938775484,
+          "max": 11.25000048366174
+        },
+        "moment_analyticEligible": {
+          "mean": 3.9327237434873914e-7,
+          "max": 0.0000014787793334710982
+        },
+        "moment_sampledEligible": {
+          "mean": 4.481777130042621e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_analytic": {
+          "mean": 2.0903704353674013e-7,
+          "max": 0.0000012074182697257333
+        },
+        "relative_sampledSmooth": {
+          "mean": 2.6577195563430526e-7,
+          "max": 0.0000014787793334710982
+        },
+        "relative_facets": {
+          "mean": 4.867346938775478,
+          "max": 11.250000483661776
+        },
+        "relative_analyticEligible": {
+          "mean": 2.0903704353674013e-7,
+          "max": 0.0000012074182697257333
+        },
+        "relative_sampledEligible": {
+          "mean": 2.6577195563430526e-7,
+          "max": 0.0000014787793334710982
+        },
+        "fit_analytic": {
+          "mean": 5.676449492946205e-8,
+          "max": 0.0000012074182697257333
+        },
+        "fit_sampledSmooth": {
+          "mean": 6.522661443353615e-8,
+          "max": 0.0000012074182697257333
+        },
+        "fit_facets": {
+          "mean": 4.867346938775504,
+          "max": 11.250000000000073
+        },
+        "fit_analyticEligible": {
+          "mean": 5.676449492946205e-8,
+          "max": 0.0000012074182697257333
+        },
+        "fit_sampledEligible": {
+          "mean": 6.522661443353615e-8,
+          "max": 0.0000012074182697257333
+        },
+        "area_analytic": {
+          "mean": 1.8126286802884822e-7,
+          "max": 0.0000014787793334710982
+        },
+        "area_sampledSmooth": {
+          "mean": 2.1603671281646245e-7,
+          "max": 0.0000014787793334710982
+        },
+        "area_facets": {
+          "mean": 4.867346938775506,
+          "max": 11.250000000000073
+        },
+        "area_analyticEligible": {
+          "mean": 1.8126286802884822e-7,
+          "max": 0.0000014787793334710982
+        },
+        "area_sampledEligible": {
+          "mean": 2.1603671281646245e-7,
+          "max": 0.0000014787793334710982
+        },
+        "angle_analytic": {
+          "mean": 5.873641233183304e-8,
+          "max": 0.0000012074182697257333
+        },
+        "angle_sampledSmooth": {
+          "mean": 1.9196026204218833e-7,
+          "max": 0.0000014787793334710982
+        },
+        "angle_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        },
+        "angle_analyticEligible": {
+          "mean": 5.873641233183304e-8,
+          "max": 0.0000012074182697257333
+        },
+        "angle_sampledEligible": {
+          "mean": 1.9196026204218833e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardGrad_analytic": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 1.3937128144240033e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardGrad_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 1.3937128144240033e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardMoment_analytic": {
+          "mean": 2.0903704353674013e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 2.6577195563430526e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardMoment_facets": {
+          "mean": 4.867346938775478,
+          "max": 11.250000483661776
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 2.0903704353674013e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 2.6577195563430526e-7,
+          "max": 0.0000014787793334710982
+        }
+      }
+    },
+    "constant rigid": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 2.5225833011758155e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_normalMap": {
+          "mean": 2.5225833011758155e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_normalMap": {
+          "mean": 6.808581198121044e-7,
+          "max": 0.000002091309789151873
+        },
+        "guardGrad_normalMap": {
+          "mean": 2.5225833011758155e-7,
+          "max": 0.0000017075472925031877
+        },
+        "base_analytic": {
+          "mean": 1.0504964742332876e-7,
+          "max": 0.0000012074182697257333
+        },
+        "base_sampledSmooth": {
+          "mean": 2.1471273479655096e-7,
+          "max": 0.0000017075472925031877
+        },
+        "base_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.2500000000002
+        },
+        "base_analyticEligible": {
+          "mean": 1.0504964742332876e-7,
+          "max": 0.0000012074182697257333
+        },
+        "base_sampledEligible": {
+          "mean": 2.1471273479655096e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_analytic": {
+          "mean": 1.0504964742332876e-7,
+          "max": 0.0000012074182697257333
+        },
+        "gradient_sampledSmooth": {
+          "mean": 2.1471273479655096e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.2500000000002
+        },
+        "gradient_analyticEligible": {
+          "mean": 1.0504964742332876e-7,
+          "max": 0.0000012074182697257333
+        },
+        "gradient_sampledEligible": {
+          "mean": 2.1471273479655096e-7,
+          "max": 0.0000017075472925031877
+        },
+        "moment_analytic": {
+          "mean": 9.342569844110223e-7,
+          "max": 0.0000017075472925031877
+        },
+        "moment_sampledSmooth": {
+          "mean": 9.429656876682704e-7,
+          "max": 0.000002091309789151873
+        },
+        "moment_facets": {
+          "mean": 4.867346938775596,
+          "max": 11.250000945366402
+        },
+        "moment_analyticEligible": {
+          "mean": 9.342569844110223e-7,
+          "max": 0.0000017075472925031877
+        },
+        "moment_sampledEligible": {
+          "mean": 9.429656876682704e-7,
+          "max": 0.000002091309789151873
+        },
+        "relative_analytic": {
+          "mean": 7.496041503462548e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_sampledSmooth": {
+          "mean": 7.652527784333076e-7,
+          "max": 0.0000019090959104164224
+        },
+        "relative_facets": {
+          "mean": 4.867346938775569,
+          "max": 11.250000945366336
+        },
+        "relative_analyticEligible": {
+          "mean": 7.496041503462548e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_sampledEligible": {
+          "mean": 7.652527784333076e-7,
+          "max": 0.0000019090959104164224
+        },
+        "fit_analytic": {
+          "mean": 9.611894009657857e-8,
+          "max": 0.0000014787793334710982
+        },
+        "fit_sampledSmooth": {
+          "mean": 1.505067918380706e-7,
+          "max": 0.0000017075472925031877
+        },
+        "fit_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000137
+        },
+        "fit_analyticEligible": {
+          "mean": 9.611894009657857e-8,
+          "max": 0.0000014787793334710982
+        },
+        "fit_sampledEligible": {
+          "mean": 1.505067918380706e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_analytic": {
+          "mean": 1.9201578538795658e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_sampledSmooth": {
+          "mean": 2.6945423180904396e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_facets": {
+          "mean": 4.867346938775509,
+          "max": 11.2500000000002
+        },
+        "area_analyticEligible": {
+          "mean": 1.9201578538795658e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_sampledEligible": {
+          "mean": 2.6945423180904396e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_analytic": {
+          "mean": 1.4792807058387738e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_sampledSmooth": {
+          "mean": 3.127078406543556e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 4.867346938775507,
+          "max": 11.2500000000002
+        },
+        "angle_analyticEligible": {
+          "mean": 1.4792807058387738e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_sampledEligible": {
+          "mean": 3.127078406543556e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_analytic": {
+          "mean": 1.0504964742332876e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 2.1471273479655096e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.2500000000002
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 1.0504964742332876e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 2.1471273479655096e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_analytic": {
+          "mean": 7.496041503462548e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 7.652527784333076e-7,
+          "max": 0.0000019090959104164224
+        },
+        "guardMoment_facets": {
+          "mean": 4.867346938775569,
+          "max": 11.250000945366336
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 7.496041503462548e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 7.652527784333076e-7,
+          "max": 0.0000019090959104164224
+        }
+      }
+    },
+    "constant translation": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 2.6206344105316317e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_normalMap": {
+          "mean": 2.6206344105316317e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_normalMap": {
+          "mean": 3.394551713685862e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardGrad_normalMap": {
+          "mean": 2.6206344105316317e-7,
+          "max": 0.0000017075472925031877
+        },
+        "base_analytic": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "base_sampledSmooth": {
+          "mean": 2.4533907904735983e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        },
+        "base_analyticEligible": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "base_sampledEligible": {
+          "mean": 2.4533907904735983e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_analytic": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "gradient_sampledSmooth": {
+          "mean": 2.4533907904735983e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        },
+        "gradient_analyticEligible": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "gradient_sampledEligible": {
+          "mean": 2.4533907904735983e-7,
+          "max": 0.0000014787793334710982
+        },
+        "moment_analytic": {
+          "mean": 3.9327237434873914e-7,
+          "max": 0.0000014787793334710982
+        },
+        "moment_sampledSmooth": {
+          "mean": 4.650728321115488e-7,
+          "max": 0.0000017075472925031877
+        },
+        "moment_facets": {
+          "mean": 4.867346938775475,
+          "max": 11.250000483661806
+        },
+        "moment_analyticEligible": {
+          "mean": 3.9327237434873914e-7,
+          "max": 0.0000014787793334710982
+        },
+        "moment_sampledEligible": {
+          "mean": 4.650728321115488e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_analytic": {
+          "mean": 2.0903704353674013e-7,
+          "max": 0.0000012074182697257333
+        },
+        "relative_sampledSmooth": {
+          "mean": 3.5577109890066594e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_facets": {
+          "mean": 4.8673469387754835,
+          "max": 11.250000483661776
+        },
+        "relative_analyticEligible": {
+          "mean": 2.0903704353674013e-7,
+          "max": 0.0000012074182697257333
+        },
+        "relative_sampledEligible": {
+          "mean": 3.5577109890066594e-7,
+          "max": 0.0000017075472925031877
+        },
+        "fit_analytic": {
+          "mean": 1.9601945959858032e-8,
+          "max": 8.537736462515939e-7
+        },
+        "fit_sampledSmooth": {
+          "mean": 1.3199399030150567e-7,
+          "max": 0.0000014787793334710982
+        },
+        "fit_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        },
+        "fit_analyticEligible": {
+          "mean": 1.9601945959858032e-8,
+          "max": 8.537736462515939e-7
+        },
+        "fit_sampledEligible": {
+          "mean": 1.3199399030150567e-7,
+          "max": 0.0000014787793334710982
+        },
+        "area_analytic": {
+          "mean": 1.4112429942019032e-7,
+          "max": 0.0000012074182697257333
+        },
+        "area_sampledSmooth": {
+          "mean": 2.6089894629341195e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_facets": {
+          "mean": 4.867346938775509,
+          "max": 11.250000000000105
+        },
+        "area_analyticEligible": {
+          "mean": 1.4112429942019032e-7,
+          "max": 0.0000012074182697257333
+        },
+        "area_sampledEligible": {
+          "mean": 2.6089894629341195e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_analytic": {
+          "mean": 1.5381106726059551e-7,
+          "max": 0.0000012074182697257333
+        },
+        "angle_sampledSmooth": {
+          "mean": 3.253820604654542e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 4.8673469387755075,
+          "max": 11.250000000000073
+        },
+        "angle_analyticEligible": {
+          "mean": 1.5381106726059551e-7,
+          "max": 0.0000012074182697257333
+        },
+        "angle_sampledEligible": {
+          "mean": 3.253820604654542e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_analytic": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 2.4533907904735983e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardGrad_facets": {
+          "mean": 4.867346938775505,
+          "max": 11.250000000000073
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 1.2199110936299824e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 2.4533907904735983e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardMoment_analytic": {
+          "mean": 2.0903704353674013e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 3.5577109890066594e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_facets": {
+          "mean": 4.8673469387754835,
+          "max": 11.250000483661776
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 2.0903704353674013e-7,
+          "max": 0.0000012074182697257333
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 3.5577109890066594e-7,
+          "max": 0.0000017075472925031877
+        }
+      }
+    },
+    "constant bend45": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 2.396024619712147e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_normalMap": {
+          "mean": 2.396024619712147e-7,
+          "max": 0.0000014787793334710982
+        },
+        "relative_normalMap": {
+          "mean": 2.872293694788981e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_normalMap": {
+          "mean": 2.396024619712147e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_analytic": {
+          "mean": 4.290719871357258e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_sampledSmooth": {
+          "mean": 0.024125078534167285,
+          "max": 0.1718342575667717
+        },
+        "base_facets": {
+          "mean": 4.867346843104916,
+          "max": 12.150373882192302
+        },
+        "base_analyticEligible": {
+          "mean": 4.290719871357258e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_sampledEligible": {
+          "mean": 0.024125078534167285,
+          "max": 0.1718342575667717
+        },
+        "gradient_analytic": {
+          "mean": 4.290719871357258e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.024125078534167285,
+          "max": 0.1718342575667717
+        },
+        "gradient_facets": {
+          "mean": 4.867346843104916,
+          "max": 12.150373882192302
+        },
+        "gradient_analyticEligible": {
+          "mean": 4.290719871357258e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.024125078534167285,
+          "max": 0.1718342575667717
+        },
+        "moment_analytic": {
+          "mean": 2.9251733178688353e-7,
+          "max": 0.0000014787793334710982
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.024125030453537567,
+          "max": 0.17183403645794806
+        },
+        "moment_facets": {
+          "mean": 4.867346843104726,
+          "max": 12.150373882192302
+        },
+        "moment_analyticEligible": {
+          "mean": 2.9251733178688353e-7,
+          "max": 0.0000014787793334710982
+        },
+        "moment_sampledEligible": {
+          "mean": 0.024125030453537567,
+          "max": 0.17183403645794806
+        },
+        "relative_analytic": {
+          "mean": 4.087554526373663e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.02412504563751555,
+          "max": 0.17183403645794806
+        },
+        "relative_facets": {
+          "mean": 4.867346843104717,
+          "max": 12.150373882192302
+        },
+        "relative_analyticEligible": {
+          "mean": 4.087554526373663e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_sampledEligible": {
+          "mean": 0.02412504563751555,
+          "max": 0.17183403645794806
+        },
+        "fit_analytic": {
+          "mean": 4.195881848324e-7,
+          "max": 0.0000017075472925031877
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.02412508522683636,
+          "max": 0.1718342575667717
+        },
+        "fit_facets": {
+          "mean": 4.86734684310492,
+          "max": 12.150373882192333
+        },
+        "fit_analyticEligible": {
+          "mean": 4.195881848324e-7,
+          "max": 0.0000017075472925031877
+        },
+        "fit_sampledEligible": {
+          "mean": 0.02412508522683636,
+          "max": 0.1718342575667717
+        },
+        "area_analytic": {
+          "mean": 3.9030964310531466e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_sampledSmooth": {
+          "mean": 0.024125084705372474,
+          "max": 0.17183425756252962
+        },
+        "area_facets": {
+          "mean": 4.86734684310491,
+          "max": 12.150373882192302
+        },
+        "area_analyticEligible": {
+          "mean": 3.9030964310531466e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_sampledEligible": {
+          "mean": 0.024125084705372474,
+          "max": 0.17183425756252962
+        },
+        "angle_analytic": {
+          "mean": 0.024125066664853614,
+          "max": 0.1718342575667717
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.900715518889546e-7,
+          "max": 0.0000019090959104164224
+        },
+        "angle_facets": {
+          "mean": 4.867346843104787,
+          "max": 12.150373882192333
+        },
+        "angle_analyticEligible": {
+          "mean": 0.024125066664853614,
+          "max": 0.1718342575667717
+        },
+        "angle_sampledEligible": {
+          "mean": 4.900715518889546e-7,
+          "max": 0.0000019090959104164224
+        },
+        "guardGrad_analytic": {
+          "mean": 4.290719871357258e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.024125078534167285,
+          "max": 0.1718342575667717
+        },
+        "guardGrad_facets": {
+          "mean": 4.867346843104916,
+          "max": 12.150373882192302
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 4.290719871357258e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.024125078534167285,
+          "max": 0.1718342575667717
+        },
+        "guardMoment_analytic": {
+          "mean": 4.087554526373663e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.02412504563751555,
+          "max": 0.17183403645794806
+        },
+        "guardMoment_facets": {
+          "mean": 4.867346843104717,
+          "max": 12.150373882192302
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 4.087554526373663e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.02412504563751555,
+          "max": 0.17183403645794806
+        }
+      }
+    },
+    "constant bend90": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 2.1787882952556642e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_normalMap": {
+          "mean": 2.1787882952556642e-7,
+          "max": 0.0000014787793334710982
+        },
+        "relative_normalMap": {
+          "mean": 2.8232700077480977e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_normalMap": {
+          "mean": 2.1787882952556642e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_analytic": {
+          "mean": 3.847861314344961e-7,
+          "max": 0.0000017075472925031877
+        },
+        "base_sampledSmooth": {
+          "mean": 0.10685248635654,
+          "max": 0.8161022763161538
+        },
+        "base_facets": {
+          "mean": 4.867312169158668,
+          "max": 15.711535102958795
+        },
+        "base_analyticEligible": {
+          "mean": 3.847861314344961e-7,
+          "max": 0.0000017075472925031877
+        },
+        "base_sampledEligible": {
+          "mean": 0.10685248635654,
+          "max": 0.8161022763161538
+        },
+        "gradient_analytic": {
+          "mean": 3.847861314344961e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.10685248635654,
+          "max": 0.8161022763161538
+        },
+        "gradient_facets": {
+          "mean": 4.867312169158668,
+          "max": 15.711535102958795
+        },
+        "gradient_analyticEligible": {
+          "mean": 3.847861314344961e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.10685248635654,
+          "max": 0.8161022763161538
+        },
+        "moment_analytic": {
+          "mean": 5.770368931837556e-7,
+          "max": 0.0000017075472925031877
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.10685248994736943,
+          "max": 0.8161016796886428
+        },
+        "moment_facets": {
+          "mean": 4.867312169158546,
+          "max": 15.711535102958795
+        },
+        "moment_analyticEligible": {
+          "mean": 5.770368931837556e-7,
+          "max": 0.0000017075472925031877
+        },
+        "moment_sampledEligible": {
+          "mean": 0.10685248994736943,
+          "max": 0.8161016796886428
+        },
+        "relative_analytic": {
+          "mean": 5.602694126884979e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.10685248994855737,
+          "max": 0.8161016796886428
+        },
+        "relative_facets": {
+          "mean": 4.867312169158522,
+          "max": 15.711535102958795
+        },
+        "relative_analyticEligible": {
+          "mean": 5.602694126884979e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_sampledEligible": {
+          "mean": 0.10685248994855737,
+          "max": 0.8161016796886428
+        },
+        "fit_analytic": {
+          "mean": 3.8855539772591476e-7,
+          "max": 0.0000017075472925031877
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.10685249746296374,
+          "max": 0.8161022763161538
+        },
+        "fit_facets": {
+          "mean": 4.867312169158668,
+          "max": 15.711535102958795
+        },
+        "fit_analyticEligible": {
+          "mean": 3.8855539772591476e-7,
+          "max": 0.0000017075472925031877
+        },
+        "fit_sampledEligible": {
+          "mean": 0.10685249746296374,
+          "max": 0.8161022763161538
+        },
+        "area_analytic": {
+          "mean": 4.4557180378564674e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_sampledSmooth": {
+          "mean": 0.10685249443901029,
+          "max": 0.8161022763152606
+        },
+        "area_facets": {
+          "mean": 4.867312169158674,
+          "max": 15.711535102958795
+        },
+        "area_analyticEligible": {
+          "mean": 4.4557180378564674e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_sampledEligible": {
+          "mean": 0.10685249443901029,
+          "max": 0.8161022763152606
+        },
+        "angle_analytic": {
+          "mean": 0.10685250100121212,
+          "max": 0.8161022763157072
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.090393548274585e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 4.867312169158704,
+          "max": 15.711535102958772
+        },
+        "angle_analyticEligible": {
+          "mean": 0.10685250100121212,
+          "max": 0.8161022763157072
+        },
+        "angle_sampledEligible": {
+          "mean": 4.090393548274585e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_analytic": {
+          "mean": 3.847861314344961e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.10685248635654,
+          "max": 0.8161022763161538
+        },
+        "guardGrad_facets": {
+          "mean": 4.867312169158668,
+          "max": 15.711535102958795
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 3.847861314344961e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.10685248635654,
+          "max": 0.8161022763161538
+        },
+        "guardMoment_analytic": {
+          "mean": 5.602694126884979e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.10685248994855737,
+          "max": 0.8161016796886428
+        },
+        "guardMoment_facets": {
+          "mean": 4.867312169158522,
+          "max": 15.711535102958795
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 5.602694126884979e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.10685248994855737,
+          "max": 0.8161016796886428
+        }
+      }
+    },
+    "constant bend140": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 0,
+      "maxVertexE": 0,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 1.9529807847154493e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_normalMap": {
+          "mean": 1.9529807847154493e-7,
+          "max": 0.0000014787793334710982
+        },
+        "relative_normalMap": {
+          "mean": 3.8545389330880046e-7,
+          "max": 0.0000024148365394514667
+        },
+        "guardGrad_normalMap": {
+          "mean": 1.9529807847154493e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_analytic": {
+          "mean": 4.831120560232362e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_sampledSmooth": {
+          "mean": 0.35477572183440026,
+          "max": 3.9157085188032656
+        },
+        "base_facets": {
+          "mean": 4.864548279054511,
+          "max": 30.181463004036285
+        },
+        "gradient_analytic": {
+          "mean": 4.831120560232362e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.35477572183440026,
+          "max": 3.9157085188032656
+        },
+        "gradient_facets": {
+          "mean": 4.864548279054511,
+          "max": 30.181463004036285
+        },
+        "moment_analytic": {
+          "mean": 7.146246902423762e-7,
+          "max": 0.0000024148365394514667
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.3547759547600068,
+          "max": 3.9157088140952694
+        },
+        "moment_facets": {
+          "mean": 4.8645482790546435,
+          "max": 30.181463004036285
+        },
+        "relative_analytic": {
+          "mean": 6.272370930910226e-7,
+          "max": 0.000002561320938754782
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.3547759710557545,
+          "max": 3.915708814095457
+        },
+        "relative_facets": {
+          "mean": 4.864548279054584,
+          "max": 30.181463004036285
+        },
+        "fit_analytic": {
+          "mean": 4.352062398274385e-7,
+          "max": 0.0000017075472925031877
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.3547757262930765,
+          "max": 3.9157085188032656
+        },
+        "fit_facets": {
+          "mean": 4.8645482790545085,
+          "max": 30.181463004036285
+        },
+        "area_analytic": {
+          "mean": 4.00576706979164e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_sampledSmooth": {
+          "mean": 0.35477573467407475,
+          "max": 3.9157085188033594
+        },
+        "area_facets": {
+          "mean": 4.864548279054483,
+          "max": 30.181463004036285
+        },
+        "angle_analytic": {
+          "mean": 0.35477572096357063,
+          "max": 3.9157085188032656
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.674179354278705e-7,
+          "max": 0.0000019090959104164224
+        },
+        "angle_facets": {
+          "mean": 4.86454827905467,
+          "max": 30.181463004036296
+        },
+        "guardGrad_analytic": {
+          "mean": 4.831120560232362e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.35477572183440026,
+          "max": 3.9157085188032656
+        },
+        "guardGrad_facets": {
+          "mean": 4.864548279054511,
+          "max": 30.181463004036285
+        },
+        "guardMoment_analytic": {
+          "mean": 4.831120560232362e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.35477572183440026,
+          "max": 3.9157085188032656
+        },
+        "guardMoment_facets": {
+          "mean": 4.864548279054511,
+          "max": 30.181463004036285
+        }
+      }
+    },
+    "constant twist90": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 1.9919261286176375e-7,
+          "max": 0.0000012074182697257333
+        },
+        "gradient_normalMap": {
+          "mean": 1.9919261286176375e-7,
+          "max": 0.0000012074182697257333
+        },
+        "relative_normalMap": {
+          "mean": 2.7514521215008155e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardGrad_normalMap": {
+          "mean": 1.9919261286176375e-7,
+          "max": 0.0000012074182697257333
+        },
+        "base_analytic": {
+          "mean": 5.132821523028051e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_sampledSmooth": {
+          "mean": 3.858993178611443e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_facets": {
+          "mean": 4.867346938775514,
+          "max": 11.250000000000137
+        },
+        "base_analyticEligible": {
+          "mean": 5.132821523028051e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_sampledEligible": {
+          "mean": 3.858993178611443e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_analytic": {
+          "mean": 5.132821523028051e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_sampledSmooth": {
+          "mean": 3.858993178611443e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_facets": {
+          "mean": 4.867346938775514,
+          "max": 11.250000000000137
+        },
+        "gradient_analyticEligible": {
+          "mean": 5.132821523028051e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_sampledEligible": {
+          "mean": 3.858993178611443e-7,
+          "max": 0.0000014787793334710982
+        },
+        "moment_analytic": {
+          "mean": 3.4760875297872005e-7,
+          "max": 0.0000012074182697257333
+        },
+        "moment_sampledSmooth": {
+          "mean": 2.3772204449233059e-7,
+          "max": 0.0000014787793334710982
+        },
+        "moment_facets": {
+          "mean": 4.867346938775485,
+          "max": 11.25000048366171
+        },
+        "moment_analyticEligible": {
+          "mean": 3.4760875297872005e-7,
+          "max": 0.0000012074182697257333
+        },
+        "moment_sampledEligible": {
+          "mean": 2.3772204449233059e-7,
+          "max": 0.0000014787793334710982
+        },
+        "relative_analytic": {
+          "mean": 4.5068602937377824e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_sampledSmooth": {
+          "mean": 4.264710517256824e-7,
+          "max": 0.0000014787793334710982
+        },
+        "relative_facets": {
+          "mean": 4.867346938775498,
+          "max": 11.25000048366174
+        },
+        "relative_analyticEligible": {
+          "mean": 4.5068602937377824e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_sampledEligible": {
+          "mean": 4.264710517256824e-7,
+          "max": 0.0000014787793334710982
+        },
+        "fit_analytic": {
+          "mean": 4.243988811263051e-7,
+          "max": 0.0000012074182697257333
+        },
+        "fit_sampledSmooth": {
+          "mean": 3.4652597663454397e-7,
+          "max": 0.0000014787793334710982
+        },
+        "fit_facets": {
+          "mean": 4.867346938775514,
+          "max": 11.250000000000073
+        },
+        "fit_analyticEligible": {
+          "mean": 4.243988811263051e-7,
+          "max": 0.0000012074182697257333
+        },
+        "fit_sampledEligible": {
+          "mean": 3.4652597663454397e-7,
+          "max": 0.0000014787793334710982
+        },
+        "area_analytic": {
+          "mean": 3.9440278370690836e-7,
+          "max": 0.0000014787793334710982
+        },
+        "area_sampledSmooth": {
+          "mean": 2.7791495440938966e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_facets": {
+          "mean": 4.86734693877551,
+          "max": 11.250000000000105
+        },
+        "area_analyticEligible": {
+          "mean": 3.9440278370690836e-7,
+          "max": 0.0000014787793334710982
+        },
+        "area_sampledEligible": {
+          "mean": 2.7791495440938966e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_analytic": {
+          "mean": 2.3194554900917224e-7,
+          "max": 0.0000012074182697257333
+        },
+        "angle_sampledSmooth": {
+          "mean": 2.77888038613893e-7,
+          "max": 0.0000017075472925031877
+        },
+        "angle_facets": {
+          "mean": 4.86734693877551,
+          "max": 11.250000000000073
+        },
+        "angle_analyticEligible": {
+          "mean": 2.3194554900917224e-7,
+          "max": 0.0000012074182697257333
+        },
+        "angle_sampledEligible": {
+          "mean": 2.77888038613893e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_analytic": {
+          "mean": 5.132821523028051e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 3.858993178611443e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardGrad_facets": {
+          "mean": 4.867346938775514,
+          "max": 11.250000000000137
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 5.132821523028051e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 3.858993178611443e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardMoment_analytic": {
+          "mean": 4.5068602937377824e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 4.264710517256824e-7,
+          "max": 0.0000014787793334710982
+        },
+        "guardMoment_facets": {
+          "mean": 4.867346938775498,
+          "max": 11.25000048366174
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 4.5068602937377824e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 4.264710517256824e-7,
+          "max": 0.0000014787793334710982
+        }
+      }
+    },
+    "constant scale": {
+      "sample": 1960,
+      "eligible": 1960,
+      "folds": 0,
+      "maxVertexE": 0,
+      "metrics": {
+        "base_normalMap": {
+          "mean": 2.0584958052512246e-7,
+          "max": 0.0000014787793334710982
+        },
+        "gradient_normalMap": {
+          "mean": 2.0584958052512246e-7,
+          "max": 0.0000014787793334710982
+        },
+        "relative_normalMap": {
+          "mean": 3.3316273025916816e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_normalMap": {
+          "mean": 2.0584958052512246e-7,
+          "max": 0.0000014787793334710982
+        },
+        "base_analytic": {
+          "mean": 3.0596392894549023e-7,
+          "max": 0.0000017075472925031877
+        },
+        "base_sampledSmooth": {
+          "mean": 0.12231756938242701,
+          "max": 0.9598205180260964
+        },
+        "base_facets": {
+          "mean": 4.867306318317664,
+          "max": 16.417889590896515
+        },
+        "base_analyticEligible": {
+          "mean": 3.0596392894549023e-7,
+          "max": 0.0000017075472925031877
+        },
+        "base_sampledEligible": {
+          "mean": 0.12231756938242701,
+          "max": 0.9598205180260964
+        },
+        "gradient_analytic": {
+          "mean": 3.0596392894549023e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_sampledSmooth": {
+          "mean": 0.12231756938242701,
+          "max": 0.9598205180260964
+        },
+        "gradient_facets": {
+          "mean": 4.867306318317664,
+          "max": 16.417889590896515
+        },
+        "gradient_analyticEligible": {
+          "mean": 3.0596392894549023e-7,
+          "max": 0.0000017075472925031877
+        },
+        "gradient_sampledEligible": {
+          "mean": 0.12231756938242701,
+          "max": 0.9598205180260964
+        },
+        "moment_analytic": {
+          "mean": 5.440863634922835e-7,
+          "max": 0.0000019090959104164224
+        },
+        "moment_sampledSmooth": {
+          "mean": 0.12231755159700314,
+          "max": 0.9598196252136795
+        },
+        "moment_facets": {
+          "mean": 4.867306318317697,
+          "max": 16.417889590896515
+        },
+        "moment_analyticEligible": {
+          "mean": 5.440863634922835e-7,
+          "max": 0.0000019090959104164224
+        },
+        "moment_sampledEligible": {
+          "mean": 0.12231755159700314,
+          "max": 0.9598196252136795
+        },
+        "relative_analytic": {
+          "mean": 5.792809719485499e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_sampledSmooth": {
+          "mean": 0.12231755159885983,
+          "max": 0.9598196252136795
+        },
+        "relative_facets": {
+          "mean": 4.867306318317697,
+          "max": 16.417889590896515
+        },
+        "relative_analyticEligible": {
+          "mean": 5.792809719485499e-7,
+          "max": 0.0000017075472925031877
+        },
+        "relative_sampledEligible": {
+          "mean": 0.12231755159885983,
+          "max": 0.9598196252136795
+        },
+        "fit_analytic": {
+          "mean": 3.747310065708362e-7,
+          "max": 0.0000017075472925031877
+        },
+        "fit_sampledSmooth": {
+          "mean": 0.12231756937952618,
+          "max": 0.9598205180257167
+        },
+        "fit_facets": {
+          "mean": 4.867306318317667,
+          "max": 16.41788959089654
+        },
+        "fit_analyticEligible": {
+          "mean": 3.747310065708362e-7,
+          "max": 0.0000017075472925031877
+        },
+        "fit_sampledEligible": {
+          "mean": 0.12231756937952618,
+          "max": 0.9598205180257167
+        },
+        "area_analytic": {
+          "mean": 3.3333632050629e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_sampledSmooth": {
+          "mean": 0.12231756937940033,
+          "max": 0.9598205180253371
+        },
+        "area_facets": {
+          "mean": 4.867306318317653,
+          "max": 16.417889590896515
+        },
+        "area_analyticEligible": {
+          "mean": 3.3333632050629e-7,
+          "max": 0.0000017075472925031877
+        },
+        "area_sampledEligible": {
+          "mean": 0.12231756937940033,
+          "max": 0.9598205180253371
+        },
+        "angle_analytic": {
+          "mean": 0.12231756937621385,
+          "max": 0.9598205180257167
+        },
+        "angle_sampledSmooth": {
+          "mean": 4.0657862528846694e-7,
+          "max": 0.0000019090959104164224
+        },
+        "angle_facets": {
+          "mean": 4.867306318317639,
+          "max": 16.141204836239943
+        },
+        "angle_analyticEligible": {
+          "mean": 0.12231756937621385,
+          "max": 0.9598205180257167
+        },
+        "angle_sampledEligible": {
+          "mean": 4.0657862528846694e-7,
+          "max": 0.0000019090959104164224
+        },
+        "guardGrad_analytic": {
+          "mean": 3.0596392894549023e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_sampledSmooth": {
+          "mean": 0.12231756938242701,
+          "max": 0.9598205180260964
+        },
+        "guardGrad_facets": {
+          "mean": 4.867306318317664,
+          "max": 16.417889590896515
+        },
+        "guardGrad_analyticEligible": {
+          "mean": 3.0596392894549023e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardGrad_sampledEligible": {
+          "mean": 0.12231756938242701,
+          "max": 0.9598205180260964
+        },
+        "guardMoment_analytic": {
+          "mean": 5.792809719485499e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_sampledSmooth": {
+          "mean": 0.12231755159885983,
+          "max": 0.9598196252136795
+        },
+        "guardMoment_facets": {
+          "mean": 4.867306318317697,
+          "max": 16.417889590896515
+        },
+        "guardMoment_analyticEligible": {
+          "mean": 5.792809719485499e-7,
+          "max": 0.0000017075472925031877
+        },
+        "guardMoment_sampledEligible": {
+          "mean": 0.12231755159885983,
+          "max": 0.9598196252136795
+        }
+      }
+    },
+    "constant mirror": {
+      "sample": 1960,
+      "eligible": 0,
+      "folds": 1960,
+      "maxVertexE": 0,
+      "metrics": {}
+    }
+  }
+}
