@@ -1,0 +1,267 @@
+{
+  "archive_status": "Observed results before cloud scratch reset; raw files/source not recovered; not fully reproducible. No reruns or claims of native GPU validation.",
+  "config": {
+    "materials": 8,
+    "objects": 51,
+    "paths": 4,
+    "ticks_per_path": 96,
+    "page_bytes": 36992,
+    "tail_per_material": 43744,
+    "upload_cap": 6,
+    "feedback_delay_ticks": 1,
+    "transfer_latency_ticks": 2
+  },
+  "online_hold_rms_reduction_percent": {
+    "slots24": {
+      "walk": 18.79,
+      "inspect": 13.31,
+      "cut": 14.71,
+      "oscillate": 16.47
+    },
+    "slots48": {
+      "walk": 7.8,
+      "inspect": 7.58,
+      "cut": 9.04,
+      "oscillate": 11.78
+    },
+    "slots80": {
+      "walk": 4.36,
+      "inspect": 5.64,
+      "cut": 2.58,
+      "oscillate": 6.81
+    }
+  },
+  "uploads_demand_quality": {
+    "slots24": [
+      [
+        129,
+        126
+      ],
+      [
+        90,
+        104
+      ],
+      [
+        62,
+        60
+      ],
+      [
+        132,
+        145
+      ]
+    ],
+    "slots48": [
+      [
+        208,
+        186
+      ],
+      [
+        179,
+        170
+      ],
+      [
+        101,
+        102
+      ],
+      [
+        260,
+        235
+      ]
+    ],
+    "slots80": [
+      [
+        213,
+        217
+      ],
+      [
+        230,
+        222
+      ],
+      [
+        109,
+        108
+      ],
+      [
+        278,
+        273
+      ]
+    ]
+  },
+  "path_order": [
+    "walk",
+    "inspect",
+    "cut",
+    "oscillate"
+  ],
+  "direct_checks": {
+    "bc_full_aligned_queries": 32768,
+    "bc_full_aligned_max_error": 0,
+    "isotropic_aggregate_mismatch_max": 2.398081733190338e-13,
+    "aniso_holds": {
+      "walk": [
+        0.0065205894308759905,
+        0.005641341951337795
+      ],
+      "inspect": [
+        0.006361899129755341,
+        0.005852245095212413
+      ],
+      "cut": [
+        0.006489082062031195,
+        0.005878697506544064
+      ],
+      "oscillate": [
+        0.007742525688531355,
+        0.00689960173739902
+      ]
+    },
+    "unseen_light_combined": {
+      "walk": [
+        0.005806437997086367,
+        0.004923436936393524
+      ],
+      "inspect": [
+        0.005681149111657124,
+        0.005283738393215346
+      ],
+      "cut": [
+        0.005886438086690496,
+        0.005633350594416606
+      ],
+      "oscillate": [
+        0.00691536089351578,
+        0.006032717195751229
+      ]
+    }
+  },
+  "planner": {
+    "brute_checks": 300,
+    "cpp_actual_checks": 384,
+    "max_objective_error": 4.440892098500626e-16,
+    "median_ms": 0.14551899994330597,
+    "p95_ms": 0.5044286000611461,
+    "dual_actual_checks": 384,
+    "dual_suboptimal": [
+      0,
+      0.0021718765688696234,
+      0.012403984043950553
+    ],
+    "dual_cert_gap": [
+      0,
+      0.00518499660725486,
+      0.029623927631233386
+    ]
+  },
+  "mixed_ASTC": {
+    "holdout": {
+      "inspect": {
+        "mixed": [
+          0.0036173927432925786,
+          0.023065012656529306,
+          0.01920737471834935,
+          0.005484034364961901
+        ],
+        "bc": [
+          0.0037973813440957604,
+          0.0224418214872593,
+          0.019702213546909497,
+          0.005558125677835745
+        ],
+        "bytes": [
+          6218400,
+          6288640
+        ]
+      },
+      "cut": {
+        "mixed": [
+          0.0028698062210425345,
+          0.016945041960900173,
+          0.01851930436786277,
+          0.004340944052328539
+        ],
+        "bc": [
+          0.0032456696612046506,
+          0.017049835146560353,
+          0.019344769575405752,
+          0.004641550884353404
+        ],
+        "bytes": [
+          3249632,
+          3773184
+        ]
+      },
+      "oscillate": {
+        "mixed": [
+          0.004087214484200136,
+          0.025271208686169982,
+          0.019551318972146927,
+          0.006041002622649702
+        ],
+        "bc": [
+          0.004306721839027597,
+          0.024576433034874248,
+          0.020328840570819184,
+          0.006146584181985681
+        ],
+        "bytes": [
+          6731904,
+          8693120
+        ]
+      }
+    },
+    "astc6_page_bytes": 16928,
+    "astc6_tail_bytes": 21024,
+    "selection": [
+      "wood_floor:ASTC6 heldout pass",
+      "fabric_leather_01:BC",
+      "denim_fabric:BC",
+      "rock_04:BC"
+    ]
+  },
+  "transition_cut": {
+    "common_visible_points": 1214977,
+    "demand_pop_before_after": [
+      0.00111946,
+      0.00082846
+    ],
+    "quality_pop_before_after": [
+      0.00109665,
+      0.00080507
+    ],
+    "extra_lookup_fraction": [
+      0.025393896345362918,
+      0.024980719799634066
+    ]
+  },
+  "transition_oscillation": {
+    "demand_pop_before_after": [
+      0.0021548973662993244,
+      0.0018644083176456278
+    ],
+    "quality_pop_before_after": [
+      0.0018633147184018155,
+      0.0015737292164357984
+    ],
+    "extra_lookup_fraction": [
+      0.03512454651256976,
+      0.044304709448312024
+    ]
+  },
+  "shaderc": {
+    "reported_compiled_variants": 8,
+    "optimized_module_bytes_native_virtual": [
+      1568,
+      6016
+    ],
+    "optimized_module_bytes_native_virtual_aniso": [
+      2648,
+      10900
+    ],
+    "static_texture_instruction_count": [
+      3,
+      21,
+      6,
+      42
+    ]
+  }
+}
