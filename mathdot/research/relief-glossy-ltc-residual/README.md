@@ -16,7 +16,7 @@ Research candidate coordinate: y = sqrt(max(0,1-clamp(NdotV,0,1))) instead of cu
 
 Concrete synthetic visible sharp-light failure: roughness .025, NdotV=.24369. Legacy cosine-axis direction differs from actual mirror by .03758 rad (~2.15°), whereas alpha=r²=.000625. The distant rectangle contains the fitted axis but misses physical mirror. Legacy integrated red ≈.713, independent physical GGX ≈.000714 in this case. LTC actual cosine-distribution probability .9927 matches analytic .9927: this is not integrating the wrong polygon or missing the narrow LTC peak. Primary mapping and table row diagnostic explain it.
 
-Targeted authored horizon-crossing rectangles/carved relief: 96 cases over six roughness values; high mixture reference qualified 81? exact per-cohort counts below, qualification by independent shifts/gap. Legacy vs corrected sqrt coordinate (all use same exact local visibility):
+Targeted authored horizon-crossing rectangles/carved relief: 96 cases over six roughness values; high mixture reference qualified 81, exact per-cohort counts below, qualification by independent shifts/gap. Legacy vs corrected sqrt coordinate (all use same exact local visibility):
 |Roughness|Qualified|Legacy RGB L2 RMS|Corrected RMS|Corrected wins|Axis error native→corrected rad (mean)|
 |---|---:|---:|---:|---:|---:|
 |.025|13|.70043|.01044|13|.03225→.0000218|
