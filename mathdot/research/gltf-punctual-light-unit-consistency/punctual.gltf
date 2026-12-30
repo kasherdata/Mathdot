@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Mathdot synthetic photometry fixture"
+  },
+  "extensionsUsed": [
+    "KHR_lights_punctual",
+    "KHR_animation_pointer"
+  ],
+  "extensionsRequired": [
+    "KHR_lights_punctual",
+    "KHR_animation_pointer"
+  ],
+  "extensions": {
+    "KHR_lights_punctual": {
+      "lights": [
+        {
+          "name": "Directional100",
+          "type": "directional",
+          "intensity": 100
+        },
+        {
+          "name": "Point100",
+          "type": "point",
+          "intensity": 100,
+          "range": 25
+        },
+        {
+          "name": "Spot100",
+          "type": "spot",
+          "intensity": 100,
+          "range": 25,
+          "spot": {
+            "innerConeAngle": 0.2617993877991494,
+            "outerConeAngle": 0.7853981633974483
+          }
+        },
+        {
+          "name": "PointInfinite",
+          "type": "point",
+          "intensity": 100
+        },
+        {
+          "name": "Point10000",
+          "type": "point",
+          "intensity": 100,
+          "range": 10000
+        },
+        {
+          "name": "SpotStatic45",
+          "type": "spot",
+          "intensity": 100,
+          "range": 25,
+          "spot": {
+            "innerConeAngle": 0,
+            "outerConeAngle": 0.7853981633974483
+          }
+        }
+      ]
+    }
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Directional100",
+      "extensions": {
+        "KHR_lights_punctual": {
+          "light": 0
+        }
+      }
+    },
+    {
+      "name": "Point100",
+      "extensions": {
+        "KHR_lights_punctual": {
+          "light": 1
+        }
+      }
+    },
+    {
+      "name": "Spot100",
+      "extensions": {
+        "KHR_lights_punctual": {
+          "light": 2
+        }
+      }
+    },
+    {
+      "name": "PointInfinite",
+      "extensions": {
+        "KHR_lights_punctual": {
+          "light": 3
+        }
+      }
+    },
+    {
+      "name": "Point10000",
+      "extensions": {
+        "KHR_lights_punctual": {
+          "light": 4
+        }
+      }
+    },
+    {
+      "name": "SpotStatic45",
+      "extensions": {
+        "KHR_lights_punctual": {
+          "light": 5
+        }
+      }
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "data:application/octet-stream;base64,AAAAAAAAgD8AAABA2w9JP5IKBj/bD0k/AADIQgAASEIAAMhC",
+      "byteLength": 36
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 12
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 12,
+      "byteLength": 12
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 24,
+      "byteLength": 12
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 3,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        2
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 3,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 3,
+      "type": "SCALAR"
+    }
+  ],
+  "animations": [
+    {
+      "name": "spot_same_first_key",
+      "samplers": [
+        {
+          "input": 0,
+          "output": 1,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 0,
+          "output": 2,
+          "interpolation": "LINEAR"
+        }
+      ],
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "path": "pointer",
+            "extensions": {
+              "KHR_animation_pointer": {
+                "pointer": "/extensions/KHR_lights_punctual/lights/2/spot/outerConeAngle"
+              }
+            }
+          }
+        },
+        {
+          "sampler": 1,
+          "target": {
+            "path": "pointer",
+            "extensions": {
+              "KHR_animation_pointer": {
+                "pointer": "/extensions/KHR_lights_punctual/lights/2/intensity"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
