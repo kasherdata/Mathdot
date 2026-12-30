@@ -1398,6 +1398,18 @@ void GI::SDFGI::update_probes(RID p_env, SkyRD::Sky *p_sky) {
 		}
 	}
 
+	detail_gi_sky = DetailGI::Sky();
+	detail_gi_sky.energy = push_constant.sky_energy;
+	detail_gi_sky.border_size = sky_irradiance_border_size;
+	if (push_constant.sky_flags & SDFGIShader::IntegratePushConstant::SKY_FLAGS_MODE_SKY) {
+		detail_gi_sky.mode = DetailGI::Sky::MODE_SKY;
+		detail_gi_sky.radiance = p_sky->radiance;
+		detail_gi_sky.orientation = RendererSceneRenderRD::get_singleton()->environment_get_sky_orientation(p_env).get_quaternion().inverse();
+	} else if (push_constant.sky_flags & SDFGIShader::IntegratePushConstant::SKY_FLAGS_MODE_COLOR) {
+		detail_gi_sky.mode = DetailGI::Sky::MODE_COLOR;
+		detail_gi_sky.color = Color(push_constant.sky_color_or_orientation[0], push_constant.sky_color_or_orientation[1], push_constant.sky_color_or_orientation[2]);
+	}
+
 	render_pass++;
 
 	RD::ComputeListID compute_list = RD::get_singleton()->compute_list_begin();
@@ -3830,9 +3842,11 @@ void GI::init(SkyRD *p_sky) {
 	}
 	default_voxel_gi_buffer = RD::get_singleton()->uniform_buffer_create(sizeof(VoxelGIData) * MAX_VOXEL_GI_INSTANCES);
 	half_resolution = GLOBAL_GET("rendering/global_illumination/gi/use_half_resolution");
+	detail_gi.init(p_sky->sky_use_octmap_array);
 }
 
 void GI::free() {
+	detail_gi.free();
 	if (default_voxel_gi_buffer.is_valid()) {
 		RD::get_singleton()->free_rid(default_voxel_gi_buffer);
 	}
@@ -3995,7 +4009,7 @@ void GI::RenderBuffersGI::free_data() {
 	}
 }
 
-void GI::process_gi(Ref<RenderSceneBuffersRD> p_render_buffers, const RID *p_normal_roughness_slices, const RID *p_voxel_gi_buffer_slices, RID p_environment, uint32_t p_view_count, const Projection *p_projections, const Vector3 *p_eye_offsets, const Transform3D &p_cam_transform, const PagedArray<RID> &p_voxel_gi_instances) {
+void GI::process_gi(Ref<RenderSceneBuffersRD> p_render_buffers, const RID *p_normal_roughness_slices, const RID *p_voxel_gi_buffer_slices, RID p_environment, uint32_t p_view_count, const Projection *p_projections, const Vector3 *p_eye_offsets, const Transform3D &p_cam_transform, const PagedArray<RID> &p_voxel_gi_instances, const RID *p_last_frame_slices) {
 	RendererRD::TextureStorage *texture_storage = RendererRD::TextureStorage::get_singleton();
 	RendererRD::MaterialStorage *material_storage = RendererRD::MaterialStorage::get_singleton();
 
@@ -4010,7 +4024,10 @@ void GI::process_gi(Ref<RenderSceneBuffersRD> p_render_buffers, const RID *p_nor
 
 	Size2i internal_size = p_render_buffers->get_internal_size();
 
-	if (rbgi->using_half_size_gi != half_resolution) {
+	// Detailed bounced light writes to every pixel, whatever number of rays it sends.
+	const bool use_half_resolution = half_resolution && !(detail_gi.is_enabled() && p_render_buffers->has_custom_data(RB_SCOPE_SDFGI));
+
+	if (rbgi->using_half_size_gi != use_half_resolution) {
 		p_render_buffers->clear_context(RB_SCOPE_GI);
 	}
 
@@ -4018,7 +4035,7 @@ void GI::process_gi(Ref<RenderSceneBuffersRD> p_render_buffers, const RID *p_nor
 		Size2i size = internal_size;
 		uint32_t usage_bits = RD::TEXTURE_USAGE_SAMPLING_BIT | RD::TEXTURE_USAGE_STORAGE_BIT;
 
-		if (half_resolution) {
+		if (use_half_resolution) {
 			size.x >>= 1;
 			size.y >>= 1;
 		}
@@ -4026,7 +4043,7 @@ void GI::process_gi(Ref<RenderSceneBuffersRD> p_render_buffers, const RID *p_nor
 		p_render_buffers->create_texture(RB_SCOPE_GI, RB_TEX_AMBIENT, RD::DATA_FORMAT_R16G16B16A16_SFLOAT, usage_bits, RD::TEXTURE_SAMPLES_1, size);
 		p_render_buffers->create_texture(RB_SCOPE_GI, RB_TEX_REFLECTION, RD::DATA_FORMAT_R16G16B16A16_SFLOAT, usage_bits, RD::TEXTURE_SAMPLES_1, size);
 
-		rbgi->using_half_size_gi = half_resolution;
+		rbgi->using_half_size_gi = use_half_resolution;
 	}
 
 	// Setup our scene data
@@ -4301,6 +4318,28 @@ void GI::process_gi(Ref<RenderSceneBuffersRD> p_render_buffers, const RID *p_nor
 	}
 
 	RD::get_singleton()->compute_list_end();
+
+	if (use_sdfgi && detail_gi.is_enabled()) {
+		DetailGI::Volumes volumes;
+		RID empty = texture_storage->texture_rd_get_default(RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_3D_WHITE);
+		for (uint32_t i = 0; i < SDFGI::MAX_CASCADES; i++) {
+			const bool used = i < sdfgi->cascades.size();
+			volumes.sdf.push_back(used ? sdfgi->cascades[i].sdf_tex : empty);
+			volumes.light.push_back(used ? sdfgi->cascades[i].light_tex : empty);
+			volumes.aniso0.push_back(used ? sdfgi->cascades[i].light_aniso_0_tex : empty);
+			volumes.aniso1.push_back(used ? sdfgi->cascades[i].light_aniso_1_tex : empty);
+		}
+		volumes.sdfgi_ubo = sdfgi_ubo;
+
+		RID ambient[RendererSceneRender::MAX_RENDER_VIEWS];
+		RID reflection[RendererSceneRender::MAX_RENDER_VIEWS];
+		for (uint32_t v = 0; v < p_view_count; v++) {
+			ambient[v] = p_render_buffers->get_texture_slice(RB_SCOPE_GI, RB_TEX_AMBIENT, v, 0);
+			reflection[v] = p_render_buffers->get_texture_slice(RB_SCOPE_GI, RB_TEX_REFLECTION, v, 0);
+		}
+		detail_gi.render(p_render_buffers, volumes, sdfgi->detail_gi_sky, p_normal_roughness_slices, ambient, reflection, p_last_frame_slices, p_view_count, p_projections, p_cam_transform);
+	}
+
 	RD::get_singleton()->draw_command_end_label();
 }
 

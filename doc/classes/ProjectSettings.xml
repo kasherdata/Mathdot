@@ -3140,6 +3140,16 @@
 			If [code]true[/code], disables the threaded optimization feature from the NVIDIA drivers, which are known to cause stuttering in most OpenGL applications.
 			[b]Note:[/b] This setting only works on Windows, as threaded optimization is disabled by default on other platforms.
 		</member>
+		<member name="rendering/global_illumination/gi/mathdot_detailed_bounce" type="int" setter="" getter="" default="0">
+			If greater than [code]0[/code], [member Environment.sdfgi_enabled] lights surfaces with rays that the pixels send themselves, instead of reading the light from probes that stand far apart. Bounced light then has detail: corners, creases and the ground under furniture get darker, and colors show up on what is next to them. It replaces screen-space ambient occlusion and screen-space indirect lighting, so turn both off.
+			The rays follow the depth buffer first and then the voxels of SDFGI. The noise is averaged out over several frames and over neighboring pixels, so changes of the light take a moment to show.
+			[b]Note:[/b] This is only supported in the Forward+ rendering method, and only works together with SDFGI.
+			[b]Note:[/b] This is an addition of Mathdot. Official Godot doesn't have it.
+		</member>
+		<member name="rendering/global_illumination/gi/mathdot_detailed_bounce_frames" type="int" setter="" getter="" default="32">
+			The number of frames over which detailed bounced light is averaged. Higher values are steadier, lower values follow changes of the light faster. See [member rendering/global_illumination/gi/mathdot_detailed_bounce].
+			[b]Note:[/b] This is an addition of Mathdot. Official Godot doesn't have it.
+		</member>
 		<member name="rendering/global_illumination/gi/use_half_resolution" type="bool" setter="" getter="" default="false" keywords="size">
 			If [code]true[/code], renders [VoxelGI] and SDFGI ([member Environment.sdfgi_enabled]) buffers at halved resolution (e.g. 960×540 when the viewport size is 1920×1080). This improves performance significantly when VoxelGI or SDFGI is enabled, at the cost of artifacts that may be visible on polygon edges. The loss in quality becomes less noticeable as the viewport resolution increases. [LightmapGI] rendering is not affected by this setting.
 			[b]Note:[/b] This property is only read when the project starts. To set half-resolution GI at run-time, call [method RenderingServer.gi_set_use_half_resolution] instead.
