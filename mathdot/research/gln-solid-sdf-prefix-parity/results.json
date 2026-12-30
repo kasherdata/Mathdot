@@ -1,0 +1,932 @@
+{
+  "shellControl": [
+    {
+      "p": [
+        -3,
+        13.2,
+        15.1
+      ],
+      "solid": 3,
+      "hollowPrismSourceModel": 3
+    },
+    {
+      "p": [
+        -0.5,
+        13.2,
+        15.1
+      ],
+      "solid": 0.5,
+      "hollowPrismSourceModel": 0.5
+    },
+    {
+      "p": [
+        0.5,
+        13.2,
+        15.1
+      ],
+      "solid": -0.5,
+      "hollowPrismSourceModel": -0.2121320343559635
+    },
+    {
+      "p": [
+        1,
+        13.2,
+        15.1
+      ],
+      "solid": -1,
+      "hollowPrismSourceModel": -0.2121320343559635
+    },
+    {
+      "p": [
+        2.5,
+        13.2,
+        15.1
+      ],
+      "solid": -2.5,
+      "hollowPrismSourceModel": 4.5
+    },
+    {
+      "p": [
+        6,
+        13.2,
+        15.1
+      ],
+      "solid": -6,
+      "hollowPrismSourceModel": 8
+    },
+    {
+      "p": [
+        14,
+        13.2,
+        15.1
+      ],
+      "solid": -12.9,
+      "hollowPrismSourceModel": 14.9
+    },
+    {
+      "p": [
+        21,
+        13.2,
+        15.1
+      ],
+      "solid": -7,
+      "hollowPrismSourceModel": 9
+    },
+    {
+      "p": [
+        25.5,
+        13.2,
+        15.1
+      ],
+      "solid": -2.5,
+      "hollowPrismSourceModel": 4.5
+    },
+    {
+      "p": [
+        27,
+        13.2,
+        15.1
+      ],
+      "solid": -1,
+      "hollowPrismSourceModel": -0.9000000000000004
+    },
+    {
+      "p": [
+        27.5,
+        13.2,
+        15.1
+      ],
+      "solid": -0.5,
+      "hollowPrismSourceModel": -0.5
+    },
+    {
+      "p": [
+        28.5,
+        13.2,
+        15.1
+      ],
+      "solid": 0.5,
+      "hollowPrismSourceModel": 0.5
+    },
+    {
+      "p": [
+        31,
+        13.2,
+        15.1
+      ],
+      "solid": 3,
+      "hollowPrismSourceModel": 3
+    }
+  ],
+  "thin": {
+    "lo": [
+      -0.1,
+      -2,
+      -2
+    ],
+    "hi": [
+      0.1,
+      2,
+      2
+    ],
+    "samples": [
+      0.4,
+      0.4
+    ],
+    "center": -0.1,
+    "interpolatedCenter": 0.4
+  },
+  "gradientAtBoxCenter": [
+    0,
+    0,
+    0
+  ],
+  "total": 210078,
+  "wrong": 0,
+  "refWrong": 0,
+  "windingWrong": 0,
+  "negative": [
+    {
+      "label": "open",
+      "top": {
+        "ok": false,
+        "why": "not closed 2-manifold edge"
+      },
+      "geometricProvenance": false,
+      "eligible": false
+    },
+    {
+      "label": "duplicate",
+      "top": {
+        "ok": false,
+        "why": "duplicate"
+      },
+      "geometricProvenance": false,
+      "eligible": false
+    },
+    {
+      "label": "flipped",
+      "top": {
+        "ok": false,
+        "why": "inconsistent orientation"
+      },
+      "geometricProvenance": false,
+      "eligible": false
+    },
+    {
+      "label": "pinched vertex",
+      "top": {
+        "ok": false,
+        "why": "split vertex link"
+      },
+      "geometricProvenance": false,
+      "eligible": false
+    },
+    {
+      "label": "overlap of two watertight closed shells",
+      "top": {
+        "ok": true,
+        "components": 2
+      },
+      "geometricProvenance": false,
+      "eligible": false
+    }
+  ],
+  "results": [
+    {
+      "label": "box",
+      "transform": "axis",
+      "vertices": 296,
+      "triangles": 588,
+      "top": {
+        "ok": true,
+        "components": 1
+      },
+      "grid": [
+        18,
+        12,
+        18
+      ],
+      "queries": 3888,
+      "actualInside": 1764,
+      "boundary": 196,
+      "boundaryDisagree": 0,
+      "lineCount": 216,
+      "degLines": 14,
+      "rasterDiff": 0,
+      "rasterInitialTris": 868,
+      "bvhInitialTris": 3162,
+      "rasterTotalTris": 1541,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 38,
+      "windErr": 3.3306690738754696e-15,
+      "windLocalWrong": 0,
+      "distCount": 68,
+      "distError": 0,
+      "stat": {
+        "nodes": 12217,
+        "tris": 3835
+      },
+      "base": {
+        "nodes": 110329,
+        "tris": 30569
+      },
+      "dst": {
+        "nodes": 2980,
+        "tris": 1052
+      },
+      "triReduction": 0.8745461088030357,
+      "nodeReduction": 0.8892675543148221,
+      "estimatedCombinedTriReduction": 0.30488190201848964
+    },
+    {
+      "label": "box",
+      "transform": "skew",
+      "vertices": 296,
+      "triangles": 588,
+      "top": {
+        "ok": true,
+        "components": 1
+      },
+      "grid": [
+        32,
+        21,
+        46
+      ],
+      "queries": 30912,
+      "actualInside": 1577,
+      "boundary": 523,
+      "boundaryDisagree": 0,
+      "lineCount": 966,
+      "degLines": 18,
+      "rasterDiff": 0,
+      "rasterInitialTris": 3430,
+      "bvhInitialTris": 7434,
+      "rasterTotalTris": 5504,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 315,
+      "windErr": 1.3322676295501878e-15,
+      "windLocalWrong": 0,
+      "distCount": 575,
+      "distError": 0,
+      "stat": {
+        "nodes": 30071,
+        "tris": 9508
+      },
+      "base": {
+        "nodes": 424673,
+        "tris": 133635
+      },
+      "dst": {
+        "nodes": 37229,
+        "tris": 25436
+      },
+      "triReduction": 0.9288509746698096,
+      "nodeReduction": 0.9291902240076483,
+      "estimatedCombinedTriReduction": 0.08398657091291717
+    },
+    {
+      "label": "box",
+      "transform": "mirror_aniso",
+      "vertices": 296,
+      "triangles": 588,
+      "top": {
+        "ok": true,
+        "components": 1
+      },
+      "grid": [
+        46,
+        12,
+        32
+      ],
+      "queries": 17664,
+      "actualInside": 6916,
+      "boundary": 1064,
+      "boundaryDisagree": 0,
+      "lineCount": 384,
+      "degLines": 28,
+      "rasterDiff": 0,
+      "rasterInitialTris": 1736,
+      "bvhInitialTris": 8952,
+      "rasterTotalTris": 10057,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 172,
+      "windErr": 1.887379141862766e-15,
+      "windLocalWrong": 0,
+      "distCount": 315,
+      "distError": 0,
+      "stat": {
+        "nodes": 54360,
+        "tris": 17273
+      },
+      "base": {
+        "nodes": 736576,
+        "tris": 212921
+      },
+      "dst": {
+        "nodes": 15479,
+        "tris": 7016
+      },
+      "triReduction": 0.9188760150478347,
+      "nodeReduction": 0.9261990616039621,
+      "estimatedCombinedTriReduction": 0.33578815981401755
+    },
+    {
+      "label": "L",
+      "transform": "axis",
+      "vertices": 208,
+      "triangles": 412,
+      "top": {
+        "ok": true,
+        "components": 1
+      },
+      "grid": [
+        18,
+        12,
+        14
+      ],
+      "queries": 3024,
+      "actualInside": 780,
+      "boundary": 220,
+      "boundaryDisagree": 0,
+      "lineCount": 168,
+      "degLines": 20,
+      "rasterDiff": 0,
+      "rasterInitialTris": 700,
+      "bvhInitialTris": 2148,
+      "rasterTotalTris": 2024,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 28,
+      "windErr": 8.881784197001252e-16,
+      "windLocalWrong": 0,
+      "distCount": 51,
+      "distError": 0,
+      "stat": {
+        "nodes": 12835,
+        "tris": 3472
+      },
+      "base": {
+        "nodes": 62231,
+        "tris": 19068
+      },
+      "dst": {
+        "nodes": 1695,
+        "tris": 723
+      },
+      "triReduction": 0.8179148311306902,
+      "nodeReduction": 0.7937523099419903,
+      "estimatedCombinedTriReduction": 0.2651532122569805
+    },
+    {
+      "label": "L",
+      "transform": "skew",
+      "vertices": 208,
+      "triangles": 412,
+      "top": {
+        "ok": true,
+        "components": 1
+      },
+      "grid": [
+        24,
+        19,
+        34
+      ],
+      "queries": 15504,
+      "actualInside": 708,
+      "boundary": 370,
+      "boundaryDisagree": 0,
+      "lineCount": 646,
+      "degLines": 19,
+      "rasterDiff": 0,
+      "rasterInitialTris": 2416,
+      "bvhInitialTris": 5664,
+      "rasterTotalTris": 4836,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 155,
+      "windErr": 6.661338147750939e-16,
+      "windLocalWrong": 0,
+      "distCount": 281,
+      "distError": 0,
+      "stat": {
+        "nodes": 21699,
+        "tris": 8084
+      },
+      "base": {
+        "nodes": 226503,
+        "tris": 89475
+      },
+      "dst": {
+        "nodes": 15193,
+        "tris": 11252
+      },
+      "triReduction": 0.9096507404302878,
+      "nodeReduction": 0.9041999443715978,
+      "estimatedCombinedTriReduction": 0.11702830968695055
+    },
+    {
+      "label": "L",
+      "transform": "mirror_aniso",
+      "vertices": 208,
+      "triangles": 412,
+      "top": {
+        "ok": true,
+        "components": 1
+      },
+      "grid": [
+        46,
+        12,
+        24
+      ],
+      "queries": 13248,
+      "actualInside": 3020,
+      "boundary": 1080,
+      "boundaryDisagree": 0,
+      "lineCount": 288,
+      "degLines": 40,
+      "rasterDiff": 0,
+      "rasterInitialTris": 1400,
+      "bvhInitialTris": 8052,
+      "rasterTotalTris": 20485,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 124,
+      "windErr": 1.5543122344752192e-15,
+      "windLocalWrong": 0,
+      "distCount": 228,
+      "distError": 0,
+      "stat": {
+        "nodes": 64412,
+        "tris": 27137
+      },
+      "base": {
+        "nodes": 404532,
+        "tris": 217917
+      },
+      "dst": {
+        "nodes": 8548,
+        "tris": 5390
+      },
+      "triReduction": 0.8754709361821243,
+      "nodeReduction": 0.8407740302374102,
+      "estimatedCombinedTriReduction": 0.3773541693147835
+    },
+    {
+      "label": "ring",
+      "transform": "axis",
+      "vertices": 240,
+      "triangles": 480,
+      "top": {
+        "ok": true,
+        "components": 1
+      },
+      "grid": [
+        18,
+        12,
+        12
+      ],
+      "queries": 2592,
+      "actualInside": 816,
+      "boundary": 112,
+      "boundaryDisagree": 0,
+      "lineCount": 144,
+      "degLines": 8,
+      "rasterDiff": 0,
+      "rasterInitialTris": 656,
+      "bvhInitialTris": 3992,
+      "rasterTotalTris": 1075,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 24,
+      "windErr": 1.2212453270876722e-15,
+      "windLocalWrong": 0,
+      "distCount": 45,
+      "distError": 0,
+      "stat": {
+        "nodes": 6644,
+        "tris": 4411
+      },
+      "base": {
+        "nodes": 62912,
+        "tris": 40075
+      },
+      "dst": {
+        "nodes": 1575,
+        "tris": 908
+      },
+      "triReduction": 0.8899313786650032,
+      "nodeReduction": 0.8943921668362157,
+      "estimatedCombinedTriReduction": 0.3957570683675218
+    },
+    {
+      "label": "ring",
+      "transform": "skew",
+      "vertices": 240,
+      "triangles": 480,
+      "top": {
+        "ok": true,
+        "components": 1
+      },
+      "grid": [
+        32,
+        17,
+        40
+      ],
+      "queries": 21760,
+      "actualInside": 655,
+      "boundary": 425,
+      "boundaryDisagree": 0,
+      "lineCount": 680,
+      "degLines": 24,
+      "rasterDiff": 0,
+      "rasterInitialTris": 2810,
+      "bvhInitialTris": 6776,
+      "rasterTotalTris": 6744,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 214,
+      "windErr": 1.4432899320127035e-15,
+      "windLocalWrong": 0,
+      "distCount": 402,
+      "distError": 0,
+      "stat": {
+        "nodes": 25430,
+        "tris": 10710
+      },
+      "base": {
+        "nodes": 263196,
+        "tris": 123133
+      },
+      "dst": {
+        "nodes": 22214,
+        "tris": 19401
+      },
+      "triReduction": 0.9130208798616131,
+      "nodeReduction": 0.9033799905773644,
+      "estimatedCombinedTriReduction": 0.09752290666578578
+    },
+    {
+      "label": "ring",
+      "transform": "mirror_aniso",
+      "vertices": 240,
+      "triangles": 480,
+      "top": {
+        "ok": true,
+        "components": 1
+      },
+      "grid": [
+        46,
+        12,
+        20
+      ],
+      "queries": 11040,
+      "actualInside": 3152,
+      "boundary": 672,
+      "boundaryDisagree": 0,
+      "lineCount": 240,
+      "degLines": 16,
+      "rasterDiff": 0,
+      "rasterInitialTris": 1312,
+      "bvhInitialTris": 10584,
+      "rasterTotalTris": 8234,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 108,
+      "windErr": 1.7763568394002505e-15,
+      "windLocalWrong": 0,
+      "distCount": 195,
+      "distError": 0,
+      "stat": {
+        "nodes": 31012,
+        "tris": 17506
+      },
+      "base": {
+        "nodes": 419036,
+        "tris": 267034
+      },
+      "dst": {
+        "nodes": 7291,
+        "tris": 5019
+      },
+      "triReduction": 0.9344428050360628,
+      "nodeReduction": 0.9259920388701687,
+      "estimatedCombinedTriReduction": 0.4673768518422998
+    },
+    {
+      "label": "cavity",
+      "transform": "axis",
+      "vertices": 352,
+      "triangles": 696,
+      "top": {
+        "ok": true,
+        "components": 2
+      },
+      "grid": [
+        18,
+        12,
+        18
+      ],
+      "queries": 3888,
+      "actualInside": 1620,
+      "boundary": 196,
+      "boundaryDisagree": 0,
+      "lineCount": 216,
+      "degLines": 14,
+      "rasterDiff": 0,
+      "rasterInitialTris": 988,
+      "bvhInitialTris": 4024,
+      "rasterTotalTris": 1561,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 38,
+      "windErr": 3.3306690738754696e-15,
+      "windLocalWrong": 0,
+      "distCount": 68,
+      "distError": 0,
+      "stat": {
+        "nodes": 13112,
+        "tris": 4597
+      },
+      "base": {
+        "nodes": 120780,
+        "tris": 41081
+      },
+      "dst": {
+        "nodes": 2556,
+        "tris": 914
+      },
+      "triReduction": 0.8880991212482656,
+      "nodeReduction": 0.8914389799635701,
+      "estimatedCombinedTriReduction": 0.4022233477453617
+    },
+    {
+      "label": "cavity",
+      "transform": "skew",
+      "vertices": 352,
+      "triangles": 696,
+      "top": {
+        "ok": true,
+        "components": 2
+      },
+      "grid": [
+        32,
+        21,
+        46
+      ],
+      "queries": 30912,
+      "actualInside": 1383,
+      "boundary": 619,
+      "boundaryDisagree": 0,
+      "lineCount": 966,
+      "degLines": 26,
+      "rasterDiff": 0,
+      "rasterInitialTris": 4066,
+      "bvhInitialTris": 8440,
+      "rasterTotalTris": 8568,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 313,
+      "windErr": 1.1102230246251565e-15,
+      "windLocalWrong": 0,
+      "distCount": 573,
+      "distError": 0,
+      "stat": {
+        "nodes": 45281,
+        "tris": 12942
+      },
+      "base": {
+        "nodes": 499595,
+        "tris": 154623
+      },
+      "dst": {
+        "nodes": 44093,
+        "tris": 25794
+      },
+      "triReduction": 0.916299644942861,
+      "nodeReduction": 0.9093645853141045,
+      "estimatedCombinedTriReduction": 0.09331654557186086
+    },
+    {
+      "label": "cavity",
+      "transform": "mirror_aniso",
+      "vertices": 352,
+      "triangles": 696,
+      "top": {
+        "ok": true,
+        "components": 2
+      },
+      "grid": [
+        46,
+        12,
+        32
+      ],
+      "queries": 17664,
+      "actualInside": 6316,
+      "boundary": 1112,
+      "boundaryDisagree": 0,
+      "lineCount": 384,
+      "degLines": 28,
+      "rasterDiff": 0,
+      "rasterInitialTris": 1976,
+      "bvhInitialTris": 10324,
+      "rasterTotalTris": 10248,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 171,
+      "windErr": 2.220446049250313e-15,
+      "windLocalWrong": 0,
+      "distCount": 313,
+      "distError": 0,
+      "stat": {
+        "nodes": 62448,
+        "tris": 18596
+      },
+      "base": {
+        "nodes": 845616,
+        "tris": 257776
+      },
+      "dst": {
+        "nodes": 15105,
+        "tris": 6482
+      },
+      "triReduction": 0.9278598473092918,
+      "nodeReduction": 0.9261508769938128,
+      "estimatedCombinedTriReduction": 0.39826443612783113
+    },
+    {
+      "label": "disjoint",
+      "transform": "axis",
+      "vertices": 52,
+      "triangles": 96,
+      "top": {
+        "ok": true,
+        "components": 2
+      },
+      "grid": [
+        18,
+        12,
+        18
+      ],
+      "queries": 3888,
+      "actualInside": 80,
+      "boundary": 16,
+      "boundaryDisagree": 0,
+      "lineCount": 216,
+      "degLines": 4,
+      "rasterDiff": 0,
+      "rasterInitialTris": 128,
+      "bvhInitialTris": 336,
+      "rasterTotalTris": 176,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 40,
+      "windErr": 4.440892098500626e-16,
+      "windLocalWrong": 0,
+      "distCount": 73,
+      "distError": 0,
+      "stat": {
+        "nodes": 1254,
+        "tris": 384
+      },
+      "base": {
+        "nodes": 12390,
+        "tris": 3648
+      },
+      "dst": {
+        "nodes": 847,
+        "tris": 498
+      },
+      "triReduction": 0.8947368421052632,
+      "nodeReduction": 0.8987893462469734,
+      "estimatedCombinedTriReduction": 0.10857392825896761
+    },
+    {
+      "label": "disjoint",
+      "transform": "skew",
+      "vertices": 52,
+      "triangles": 96,
+      "top": {
+        "ok": true,
+        "components": 2
+      },
+      "grid": [
+        32,
+        21,
+        46
+      ],
+      "queries": 30912,
+      "actualInside": 48,
+      "boundary": 85,
+      "boundaryDisagree": 0,
+      "lineCount": 966,
+      "degLines": 10,
+      "rasterDiff": 0,
+      "rasterInitialTris": 564,
+      "bvhInitialTris": 948,
+      "rasterTotalTris": 991,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 318,
+      "windErr": 2.4848083448933725e-17,
+      "windLocalWrong": 0,
+      "distCount": 581,
+      "distError": 0,
+      "stat": {
+        "nodes": 6576,
+        "tris": 1375
+      },
+      "base": {
+        "nodes": 105881,
+        "tris": 17256
+      },
+      "dst": {
+        "nodes": 9845,
+        "tris": 7686
+      },
+      "triReduction": 0.9203175707000464,
+      "nodeReduction": 0.9378925397380078,
+      "estimatedCombinedTriReduction": 0.037361451693118
+    },
+    {
+      "label": "disjoint",
+      "transform": "mirror_aniso",
+      "vertices": 52,
+      "triangles": 96,
+      "top": {
+        "ok": true,
+        "components": 2
+      },
+      "grid": [
+        26,
+        12,
+        32
+      ],
+      "queries": 9984,
+      "actualInside": 296,
+      "boundary": 112,
+      "boundaryDisagree": 0,
+      "lineCount": 384,
+      "degLines": 8,
+      "rasterDiff": 0,
+      "rasterInitialTris": 256,
+      "bvhInitialTris": 1104,
+      "rasterTotalTris": 1080,
+      "unknown": 0,
+      "baseUnknown": 0,
+      "wrongLocal": 0,
+      "baselineWrong": 0,
+      "windCount": 101,
+      "windErr": 4.440892098500626e-16,
+      "windLocalWrong": 0,
+      "distCount": 183,
+      "distError": 0,
+      "stat": {
+        "nodes": 4242,
+        "tris": 1928
+      },
+      "base": {
+        "nodes": 43778,
+        "tris": 17624
+      },
+      "dst": {
+        "nodes": 3193,
+        "tris": 2514
+      },
+      "triReduction": 0.8906037221970041,
+      "nodeReduction": 0.9031020147105853,
+      "estimatedCombinedTriReduction": 0.10242581142086904
+    }
+  ]
+}
