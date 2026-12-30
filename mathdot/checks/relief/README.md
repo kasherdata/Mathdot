@@ -26,10 +26,10 @@ Difference from the same yard built from about 4 million triangles, on average a
 
 | View | Normal maps | Godot's deep parallax | Relief |
 | --- | --- | --- | --- |
-| From above, 14 m away | 5.8, 9.8 % | can't do triplanar | 1.9, 1.0 % |
-| Near, 5 m away | 13.0, 20.2 % | can't do triplanar | 4.5, 3.9 % |
-| Near, plain UVs | 13.0, 20.2 % | 6.3, 9.5 % | 4.5, 3.9 % |
-| Eye height, lamps | 4.3, 7.6 % | not tried | 2.6, 0.9 % |
+| From above, 14 m away | 5.8, 9.8 % | can't do triplanar | 1.8, 0.9 % |
+| Near, 5 m away | 13.0, 20.2 % | can't do triplanar | 4.0, 3.1 % |
+| Near, plain UVs | 13.0, 20.2 % | 6.3, 9.5 % | 4.0, 3.1 % |
+| Eye height, lamps | 4.3, 7.6 % | not tried | 2.7, 1.0 % |
 
 - **Heights from the normal map:** the yard's joints are 5.0 cm deep, and 4.8 cm came back. On two known waves, it's right to 1 % (`heights.gd`).
 - **Moving camera:** the difference stays the same over 28 frames, so nothing swims or trails.
@@ -41,7 +41,7 @@ Difference from the same yard built from about 4 million triangles, on average a
 ## Limits
 
 - The outline of a wall stays straight, also at its corners.
-- Shadow maps don't know about it: a shadow that falls on the stones has a smooth edge. Contact shadows and SSAO do see it.
+- Shadows that fall on the stones bend over them, but stones don't show in shadow maps: they cast none on each other apart from contact shadows. In Compatibility, shadows from the sun keep a smooth edge.
 - The material writes its own depth, so the card can't skip hidden pixels as early. Use it on floors and walls, not on everything.
 - Decals and custom shaders aren't covered.
 

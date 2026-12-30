@@ -270,8 +270,8 @@
 			[b]Note:[/b] Only effective if [member heightmap_deep_parallax] is [code]true[/code].
 		</member>
 		<member name="heightmap_relief" type="bool" setter="set_heightmap_relief" getter="is_heightmap_relief_enabled" default="false">
-			If [code]true[/code], stones, bricks and planks get a depth that is close to real geometry. Unlike the parallax effect, it also works with [member uv1_triplanar], needs no tangents, takes its depth in meters ([member heightmap_relief_depth]), and tells the rest of the renderer about it: things cut into the relief where they touch it, and contact shadows and [member Environment.ssao_enabled] see it. [member heightmap_scale], [member heightmap_deep_parallax] and the flip settings for tangents aren't used then.
-			The highest points lie on the surface of the mesh and everything else is below, so the outline of the mesh stays straight, and shadow maps show the mesh without relief.
+			If [code]true[/code], stones, bricks and planks get a depth that is close to real geometry. Unlike the parallax effect, it also works with [member uv1_triplanar], needs no tangents, takes its depth in meters ([member heightmap_relief_depth]), and tells the rest of the renderer about it: things cut into the relief where they touch it, shadows bend over it, and contact shadows and [member Environment.ssao_enabled] see it. [member heightmap_scale], [member heightmap_deep_parallax] and the flip settings for tangents aren't used then.
+			The highest points lie on the surface of the mesh and everything else is below, so the outline of the mesh stays straight, and stones only cast shadows on each other if contact shadows are on.
 			[b]Note:[/b] The material writes its own depth, so the graphics card can't skip hidden pixels as early. Use it for floors and walls, not for everything.
 			[b]Note:[/b] See [method MathdotTexture.height_from_normal] if you have a normal map but no height map.
 		</member>
