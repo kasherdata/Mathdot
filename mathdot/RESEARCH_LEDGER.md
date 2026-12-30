@@ -15,6 +15,28 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
 
+## 2026-12-30 — Research applied, batch 4: Bosun's cutout fit and tree sway, with discoveries
+
+**REVIEW:** branch `review/claude-applied-research-4`, on top of batch 3. One switch that is off (`rendering/mathdot/match_filtered_cutout_area`), the class `MathdotTreeSway` and the shader piece `swaying_tree`. Graphics card times are pending. Results: [checks/applied-research-4](checks/applied-research-4/README.md). Sources: "Bilinear-filtered alpha-cutout coverage fit" and "3D modal tree sway" in [Bosun's ledger](BOSUN_MATHLAB_LEDGER.md).
+
+**Discoveries made while applying them.** They hold for other engines too.
+
+1. **The vibrations that are left out can be followed together, as one.** Keep the slowest vibrations of a tree. What a steady wind does beyond them is a fixed shape for each wind direction. Let that shape move as a single oscillator whose speed follows from its own energy: `w^2 = trace(R' K R) / trace(R' M R)`, with R the leftover bend for a wind along X, Y and Z. It costs three more numbers per tree. With 12 vibrations the median error over 14 trees falls from 2.0 to 0.28 percent, and the worst from 8.1 to 3.0. Adding the leftover at once, without the oscillator, is about as exact but jumps when the wind does.
+2. **12 vibrations, not fewer.** On Bosun's one tree, 3 with the leftover are within 2.7 percent. On random trees they are off by up to 65 percent. A result from one tree says little about the next.
+3. **The number of vibrations is not what costs time.** 3 take 3.8 microseconds per tree and 20 take 4.4. Turning the branches one after the other takes the rest. So distance should reduce the branches, not the vibrations.
+4. **With one stiffness per joint, no general eigenvalue solver is needed.** The stiffness is diagonal, so `K^-1/2 M K^-1/2` is an ordinary symmetric matrix. Its largest eigenvalues are the slowest vibrations.
+5. **A branch bends smoothly with two transforms and the weight `s (2 - s)`.** At its start it follows its parent, at its end itself. The bend has no kink at either end. Whatever grows from the middle of a branch must use the same mix, or a gap opens.
+6. **An evenly colored mipmap should have its alpha right at the cutoff.** No scale can keep the area of a mipmap that is one color. But mixed with the finer mipmap before it, alpha exactly at the cutoff shows that one's area unchanged: `(1 - t) m + t T >= T` holds where `m >= T`. Closing in on the jump from both sides gives this without a special case.
+7. **OPEN: fitting each mipmap alone isn't enough for the finest patterns.** The graphics card mixes two mipmaps. A wire fence whose bars are less than 3 texels apart kept its area in both, and lost 96 percent of it in the mix. Next step: fit each mipmap to the average area over the whole mix with the one before.
+
+**From Bosun's other work, not built:**
+
+- **OPEN, a real fault:** glTF import normalizes skin weights and then cuts off, instead of rounding, when it stores 16 bits (`rendering_server.cpp`, `gltf_document.cpp`). Sums come out as 65,527 to 65,531 instead of 65,535 and depend on the order of the bones. [Evidence](research/bosun-mathlab/native-skin-weight-packing/README.md). Whether it can be seen is unknown.
+- Pull requests 12 to 15 are networking research, for when online play is built. Known faults: 13 has two in its scheduler, 14 one with damping near 1, and in 15 a sound fade that restarts makes a jump. [Review of 12 to 14](research/bosun-pr12-14-independent-numerical/README.md). They were read, not run.
+- Triangle distance on extremely thin triangles, signs of nearly flat transforms, scene transactions: no change needed now.
+
+**RESEARCH, issue 16 (MrRenter), lightmap light from 5 instead of 9 numbers:** for normals with z = 0 in the world, the light that a dynamic object takes from a lightmap needs only 5 of its 9 numbers. The algebra agrees with the engine's shader. Characters and props have normals in all directions, so almost nothing qualifies, and no gain on a graphics card was measured. **The zip attached to the issue wasn't read;** this rests on the issue's text alone.
+
 ## 2026-12-30 — Research applied, batch 3: engine faults and five more shader pieces, with discoveries
 
 **REVIEW:** branch `review/claude-applied-research-3`, on top of batch 2. Three repairs without a switch (root motion over whole loops, old collision triangles, occluders from lines), three switches that are off (decal colors, flow maps, clearcoat indoors) and the shader pieces wet_ground, thin_film, backlit_leaf, deep_relief and eye_iris. Graphics card times are pending. Results: [checks/applied-research-3](checks/applied-research-3/README.md).

@@ -98,6 +98,83 @@ TEST_CASE("[Mathdot][Fixes] Cutout coverage stays the same in small mipmaps") {
 	CHECK(error[1] < 0.05f);
 }
 
+// Which part of a tiling picture lets the bilinear filter pass a cutoff, with many more samples than the engine's own way.
+static float visible_part(const Ref<Image> &p_image, float p_cutoff) {
+	const int steps = 32;
+	const int w = p_image->get_width();
+	const int h = p_image->get_height();
+	int64_t visible = 0;
+	for (int y = 0; y < h; y++) {
+		for (int x = 0; x < w; x++) {
+			const float a = p_image->get_pixel(x, y).a;
+			const float b = p_image->get_pixel((x + 1) % w, y).a;
+			const float c = p_image->get_pixel(x, (y + 1) % h).a;
+			const float d = p_image->get_pixel((x + 1) % w, (y + 1) % h).a;
+			for (int i = 0; i < steps * steps; i++) {
+				const float fx = (i % steps + 0.5f) / steps;
+				const float fy = (i / steps + 0.5f) / steps;
+				visible += Math::lerp(Math::lerp(a, b, fx), Math::lerp(c, d, fx), fy) >= p_cutoff;
+			}
+		}
+	}
+	return float(visible) / (float(w) * h * steps * steps);
+}
+
+TEST_CASE("[Mathdot][Fixes] Matched cutouts keep their visible area in small mipmaps") {
+	struct Case {
+		int width;
+		int height;
+		Image::Format format;
+		float cutoff;
+		int levels;
+		float allowed;
+	};
+	const Case cases[] = {
+		{ 128, 128, Image::FORMAT_RGBA8, 0.5f, 3, 0.012f },
+		{ 128, 64, Image::FORMAT_LA8, 0.3f, 2, 0.012f },
+		{ 100, 75, Image::FORMAT_RGBA8, 0.7f, 2, 0.02f },
+		{ 128, 128, Image::FORMAT_RGBAF, 0.5f, 3, 0.012f },
+	};
+	float largest[2] = {};
+	for (const bool on : { false, true }) {
+		Switch setting("rendering/mathdot/match_filtered_cutout_area", on);
+		for (const Case &c : cases) {
+			for (const bool linear_light : { false, true }) {
+				// Thin bars of a fence, each a little different, so that small mipmaps aren't one even color.
+				Ref<Image> image = Image::create_empty(c.width, c.height, false, c.format);
+				for (int y = 0; y < c.height; y++) {
+					for (int x = 0; x < c.width; x++) {
+						const float bar = 1.6f + 0.6f * Math::sin(x * 0.11f + y * 0.05f) - Math::abs(Math::fposmod(x + 0.4f * y, 25.0f) - 12.0f);
+						image->set_pixel(x, y, Color(1, 1, 1, CLAMP(bar, 0.0f, 1.0f)));
+					}
+				}
+				const Ref<Image> before = image->duplicate();
+				const float wanted = visible_part(image, c.cutoff);
+				CHECK(image->generate_mipmaps(false, true, c.cutoff, linear_light) == OK);
+				CHECK(image->get_image_from_mipmap(0)->get_data() == before->get_data());
+				for (int i = 1; i <= c.levels; i++) {
+					const float part = visible_part(image->get_image_from_mipmap(i), c.cutoff);
+					largest[on] = MAX(largest[on], Math::abs(part - wanted));
+					if (on) {
+						CHECK_MESSAGE(Math::abs(part - wanted) < c.allowed, vformat("%d by %d, mipmap %d: %f instead of %f", c.width, c.height, i, part, wanted));
+					}
+				}
+			}
+		}
+	}
+	INFO("Largest error without and with the setting: ", largest[0], ", ", largest[1]);
+	CHECK(largest[1] < largest[0] * 0.4f);
+
+	// Nothing to match: pictures that are fully opaque or fully see-through stay as they are.
+	Switch setting("rendering/mathdot/match_filtered_cutout_area", true);
+	for (const float alpha : { 0.0f, 1.0f }) {
+		Ref<Image> image = Image::create_empty(16, 16, false, Image::FORMAT_RGBA8);
+		image->fill(Color(1, 1, 1, alpha));
+		CHECK(image->generate_mipmaps(false, true, 0.5) == OK);
+		CHECK(image->get_image_from_mipmap(4)->get_pixel(0, 0).a == alpha);
+	}
+}
+
 TEST_CASE("[SceneTree][Mathdot][Fixes] Hemisphere has a sharp and closed edge") {
 	for (const int rings : { 1, 2, 7, 8, 32 }) {
 		Switch setting("rendering/mathdot/correct_primitive_normals", true);

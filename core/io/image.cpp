@@ -2271,6 +2271,102 @@ void Image::_scale_alpha_to_coverage(uint8_t *p_dst, uint32_t p_width, uint32_t 
 	_scale_mipmap_alpha_bias(p_dst, p_width, p_height, best_alpha_scale, 0.0f);
 }
 
+// The part of a tiling picture where the bilinear filter gives at least p_threshold.
+// Exact along each line, with 8 lines per texel. Works out the filter as the graphics card sees it:
+// after the alpha was scaled, cut off at 1 and, for 8-bit formats, rounded.
+static double _get_filtered_cutout_area(const LocalVector<float, size_t> &p_alpha, LocalVector<float, size_t> &r_scaled, uint32_t p_width, uint32_t p_height, float p_threshold, float p_scale, bool p_eight_bits) {
+	const int lines = 8;
+	r_scaled.resize(p_alpha.size());
+	for (size_t i = 0; i < p_alpha.size(); i++) {
+		const float alpha = MIN(p_alpha[i] * p_scale, 1.0f);
+		r_scaled[i] = p_eight_bits ? Math::floor(alpha * 255.0f + 0.5f) / 255.0f : alpha;
+	}
+
+	double area = 0.0;
+	for (uint32_t y = 0; y < p_height; y++) {
+		const float *top = &r_scaled[size_t(y) * p_width];
+		const float *bottom = &r_scaled[size_t(y + 1 == p_height ? 0 : y + 1) * p_width];
+		double row = 0.0;
+		for (uint32_t x = 0; x < p_width; x++) {
+			const uint32_t next = x + 1 == p_width ? 0 : x + 1;
+			const float a = top[x];
+			const float b = top[next];
+			const float c = bottom[x];
+			const float d = bottom[next];
+			if (MIN(MIN(a, b), MIN(c, d)) >= p_threshold) {
+				row += lines;
+				continue;
+			}
+			if (MAX(MAX(a, b), MAX(c, d)) < p_threshold) {
+				continue;
+			}
+			for (int i = 0; i < lines; i++) {
+				const float t = (i + 0.5f) / lines;
+				const float left = a + (c - a) * t;
+				const float right = b + (d - b) * t;
+				if (left >= p_threshold && right >= p_threshold) {
+					row += 1.0;
+				} else if (left >= p_threshold) {
+					row += (left - p_threshold) / (left - right);
+				} else if (right >= p_threshold) {
+					row += (right - p_threshold) / (right - left);
+				}
+			}
+		}
+		area += row;
+	}
+	return area / (double(p_width) * p_height * lines);
+}
+
+void Image::_match_filtered_cutout_area(uint8_t *p_dst, uint32_t p_width, uint32_t p_height, float p_alpha_ref, double &r_wanted, bool p_measure) {
+	const size_t count = size_t(p_width) * p_height;
+	const bool eight_bits = format == FORMAT_RGBA8 || format == FORMAT_LA8;
+	LocalVector<float, size_t> alpha;
+	LocalVector<float, size_t> scaled;
+	alpha.resize(count);
+	for (size_t i = 0; i < count; i++) {
+		alpha[i] = _get_color_at_ofs(p_dst, i).a;
+	}
+	if (p_measure) {
+		r_wanted = _get_filtered_cutout_area(alpha, scaled, p_width, p_height, p_alpha_ref, 1.0f, eight_bits);
+		return;
+	}
+
+	if (r_wanted <= 0.0 || r_wanted >= 1.0) {
+		return; // Fully see-through or fully opaque: nothing to keep.
+	}
+	// The area never shrinks when the scale grows, but it can jump. Close in on the place where it passes the wanted one.
+	float lowest = 0.0f;
+	float highest = 16.0f;
+	double lowest_area = 0.0;
+	double highest_area = _get_filtered_cutout_area(alpha, scaled, p_width, p_height, p_alpha_ref, highest, eight_bits);
+	for (int i = 0; i < 20; i++) {
+		const float scale = (lowest + highest) * 0.5f;
+		const double area = _get_filtered_cutout_area(alpha, scaled, p_width, p_height, p_alpha_ref, scale, eight_bits);
+		if (area < r_wanted) {
+			lowest = scale;
+			lowest_area = area;
+		} else {
+			highest = scale;
+			highest_area = area;
+		}
+	}
+	// The smallest mipmaps are one even color, so all of it shows or nothing. Even then, this leaves the alpha right at
+	// the cutoff. A mix with the mipmap before it shows that mipmap's shape then, instead of fading out too early.
+	const float best_scale = Math::abs(highest_area - r_wanted) < Math::abs(lowest_area - r_wanted) ? highest : lowest;
+	for (size_t i = 0; i < count; i++) {
+		const float value = MIN(alpha[i] * best_scale, 1.0f);
+		if (eight_bits) {
+			const int channels = format == FORMAT_RGBA8 ? 4 : 2;
+			p_dst[i * channels + channels - 1] = uint8_t(value * 255.0f + 0.5f);
+		} else {
+			Color color = _get_color_at_ofs(p_dst, i);
+			color.a = value;
+			_set_color_at_ofs(p_dst, i, color);
+		}
+	}
+}
+
 void Image::_scale_mipmap_alpha_bias(uint8_t *p_dst, uint32_t p_width, uint32_t p_height, float p_scale, float p_bias) {
 	for (uint32_t i = 0; i < p_width * p_height; i++) {
 		Color c = _get_color_at_ofs(p_dst, i);
@@ -2398,7 +2494,14 @@ Error Image::generate_mipmaps(bool p_renormalize, bool p_preserve_alpha_test_cov
 
 	float desired_atc = 0.0f;
 	bool correct_rows = false;
+	bool match_area = false;
+	double wanted_area = 0.0;
 	if (p_preserve_alpha_test_coverage) {
+		match_area = ProjectSettings::get_singleton()->get_setting("rendering/mathdot/match_filtered_cutout_area", false);
+	}
+	if (match_area) {
+		_match_filtered_cutout_area(wp, width, height, p_alpha_test_threshold, wanted_area, true);
+	} else if (p_preserve_alpha_test_coverage) {
 		correct_rows = ProjectSettings::get_singleton()->get_setting("rendering/mathdot/correct_cutout_coverage", false);
 		desired_atc = _alpha_test_coverage(wp, width, height, p_alpha_test_threshold, 1.0, correct_rows);
 	}
@@ -2418,13 +2521,21 @@ Error Image::generate_mipmaps(bool p_renormalize, bool p_preserve_alpha_test_cov
 			_generate_mipmap_from_format(format, wp + prev_ofs, wp + ofs, prev_w, prev_h, p_renormalize);
 		}
 
-		if (p_preserve_alpha_test_coverage) {
+		if (p_preserve_alpha_test_coverage && !match_area) {
 			_scale_alpha_to_coverage(wp + ofs, w, h, desired_atc, p_alpha_test_threshold, correct_rows);
 		}
 
 		prev_ofs = ofs;
 		prev_w = w;
 		prev_h = h;
+	}
+
+	// Only now, so that every mipmap is made from the unchanged averages of the one before.
+	for (int i = 1; match_area && i <= gen_mipmap_count; i++) {
+		int64_t ofs;
+		int w, h;
+		_get_mipmap_offset_and_size(i, ofs, w, h);
+		_match_filtered_cutout_area(wp + ofs, w, h, p_alpha_test_threshold, wanted_area, false);
 	}
 
 	mipmaps = true;
