@@ -1,0 +1,325 @@
+{
+  "array_append_cold": {
+    "expected": [
+      0,
+      10
+    ],
+    "actual": [
+      0,
+      10
+    ],
+    "shape": [
+      0,
+      10
+    ],
+    "hit": [
+      0,
+      10
+    ],
+    "ok": true
+  },
+  "array_append_warm": {
+    "expected": [
+      0,
+      10
+    ],
+    "actual": [
+      0,
+      10
+    ],
+    "shape": [
+      0,
+      10
+    ],
+    "hit": [
+      0,
+      10
+    ],
+    "ok": true
+  },
+  "array_clear_cold": {
+    "expected": [],
+    "actual": [],
+    "shape": [],
+    "hit": [],
+    "ok": true
+  },
+  "array_clear_warm": {
+    "expected": [],
+    "actual": [
+      0
+    ],
+    "shape": [
+      0
+    ],
+    "hit": [
+      0
+    ],
+    "ok": false
+  },
+  "array_double_rebuild_cold": {
+    "expected": [
+      20
+    ],
+    "actual": [
+      20
+    ],
+    "shape": [
+      20
+    ],
+    "hit": [
+      20
+    ],
+    "ok": true
+  },
+  "array_double_rebuild_warm": {
+    "expected": [
+      20
+    ],
+    "actual": [
+      20
+    ],
+    "shape": [
+      20
+    ],
+    "hit": [
+      20
+    ],
+    "ok": true
+  },
+  "array_no_change_cold": {
+    "expected": [
+      0
+    ],
+    "actual": [
+      0
+    ],
+    "shape": [
+      0
+    ],
+    "hit": [
+      0
+    ],
+    "ok": true
+  },
+  "array_no_change_warm": {
+    "expected": [
+      0
+    ],
+    "actual": [
+      0
+    ],
+    "shape": [
+      0
+    ],
+    "hit": [
+      0
+    ],
+    "ok": true
+  },
+  "array_rebuild_cold": {
+    "expected": [
+      10
+    ],
+    "actual": [
+      10
+    ],
+    "shape": [
+      10
+    ],
+    "hit": [
+      10
+    ],
+    "ok": true
+  },
+  "array_rebuild_warm": {
+    "expected": [
+      10
+    ],
+    "actual": [
+      10
+    ],
+    "shape": [
+      10
+    ],
+    "hit": [
+      10
+    ],
+    "ok": true
+  },
+  "array_remove_cold": {
+    "expected": [
+      10
+    ],
+    "actual": [
+      10
+    ],
+    "shape": [
+      10
+    ],
+    "hit": [
+      10
+    ],
+    "ok": true
+  },
+  "array_remove_warm": {
+    "expected": [
+      10
+    ],
+    "actual": [
+      10
+    ],
+    "shape": [
+      10
+    ],
+    "hit": [
+      10
+    ],
+    "ok": true
+  },
+  "immediate_append_cold": {
+    "expected": [
+      0,
+      10
+    ],
+    "actual": [
+      0,
+      10
+    ],
+    "shape": [
+      0,
+      10
+    ],
+    "hit": [
+      0,
+      10
+    ],
+    "ok": true
+  },
+  "immediate_append_warm": {
+    "expected": [
+      0,
+      10
+    ],
+    "actual": [
+      0
+    ],
+    "shape": [
+      0
+    ],
+    "hit": [
+      0
+    ],
+    "ok": false
+  },
+  "immediate_clear_cold": {
+    "expected": [],
+    "actual": [],
+    "shape": [],
+    "hit": [],
+    "ok": true
+  },
+  "immediate_clear_warm": {
+    "expected": [],
+    "actual": [
+      0
+    ],
+    "shape": [
+      0
+    ],
+    "hit": [
+      0
+    ],
+    "ok": false
+  },
+  "immediate_double_rebuild_cold": {
+    "expected": [
+      20
+    ],
+    "actual": [
+      20
+    ],
+    "shape": [
+      20
+    ],
+    "hit": [
+      20
+    ],
+    "ok": true
+  },
+  "immediate_double_rebuild_warm": {
+    "expected": [
+      20
+    ],
+    "actual": [
+      0
+    ],
+    "shape": [
+      0
+    ],
+    "hit": [
+      0
+    ],
+    "ok": false
+  },
+  "immediate_no_change_cold": {
+    "expected": [
+      0
+    ],
+    "actual": [
+      0
+    ],
+    "shape": [
+      0
+    ],
+    "hit": [
+      0
+    ],
+    "ok": true
+  },
+  "immediate_no_change_warm": {
+    "expected": [
+      0
+    ],
+    "actual": [
+      0
+    ],
+    "shape": [
+      0
+    ],
+    "hit": [
+      0
+    ],
+    "ok": true
+  },
+  "immediate_rebuild_cold": {
+    "expected": [
+      10
+    ],
+    "actual": [
+      10
+    ],
+    "shape": [
+      10
+    ],
+    "hit": [
+      10
+    ],
+    "ok": true
+  },
+  "immediate_rebuild_warm": {
+    "expected": [
+      10
+    ],
+    "actual": [
+      0
+    ],
+    "shape": [
+      0
+    ],
+    "hit": [
+      0
+    ],
+    "ok": false
+  }
+}
