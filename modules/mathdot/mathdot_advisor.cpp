@@ -67,6 +67,7 @@ enum FeatureId {
 	COLOR_LUT,
 	TAA_OFFSCREEN,
 	CUTOUT_COVERAGE,
+	CUTOUT_AREA,
 	PRIMITIVE_NORMALS,
 	SHADER_TILING,
 	SHADER_HEIGHT_BLEND,
@@ -78,6 +79,7 @@ enum FeatureId {
 	SHADER_LEAF,
 	SHADER_RELIEF,
 	SHADER_EYE,
+	TREE_SWAY,
 	ANISOTROPY_FLOW,
 	CLEARCOAT_PROBES,
 	DECAL_MIPMAPS,
@@ -135,6 +137,10 @@ const Feature FEATURES[] = {
 			"Leaves and fences keep the right thickness far away.",
 			"Textures are imported with Preserve Alpha Test Coverage, for leaves, grass or fences with alpha scissor.",
 			"Nothing in the game. Import those textures again after switching it on." },
+	{ CUTOUT_AREA, "rendering/mathdot/match_filtered_cutout_area", true, true, 1,
+			"Leaves, grass and fences keep their visible area far away, more exactly than with correct_cutout_coverage, which it replaces.",
+			"Textures are imported with Preserve Alpha Test Coverage, for leaves, grass or fences with alpha scissor.",
+			"Nothing in the game. Import those textures again after switching it on. The very smallest mipmaps can still be all or nothing." },
 	{ PRIMITIVE_NORMALS, "rendering/mathdot/correct_primitive_normals", true, true, 1,
 			"Half spheres get a sharp edge at the bottom, and tapered trails are lit by their real shape.",
 			"SphereMesh is used as a hemisphere, or TubeTrailMesh has a curve.",
@@ -211,6 +217,10 @@ const Feature FEATURES[] = {
 			"Eyes whose iris lies behind a clear, bent front, so it stays deep and alive from the side.",
 			"Characters whose faces fill a good part of the screen.",
 			"A little arithmetic. No extra texture read." },
+	{ TREE_SWAY, "MathdotTreeSway", false, true, 0,
+			"Trees sway in the wind by their own natural vibrations: the trunk slowly, twigs fast, and a gust rings out.",
+			"Trees near the camera whose branches are known, for example from a tree generator or a skeleton. Far away, a simple wind shader looks the same.",
+			"A few microseconds of processor time per tree and frame, and four texel reads per vertex with the shader piece \"swaying_tree\"." },
 	{ MULTIMESH_PAGES, "MathdotTerrain.spatial_pages()", false, false, 0,
 			"Splits one large MultiMesh into nearby groups, so groups out of view aren't drawn.",
 			"A MultiMesh with thousands of copies covers more ground than the camera sees.",
@@ -436,6 +446,10 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 				fits = counts.cutouts > 0;
 				found = vformat("%d materials with alpha scissor. Check how their textures are imported", counts.cutouts);
 			} break;
+			case CUTOUT_AREA: {
+				fits = counts.cutouts > 0;
+				found = vformat("%d materials with alpha scissor. Check how their textures are imported", counts.cutouts);
+			} break;
 			case PRIMITIVE_NORMALS: {
 				fits = counts.odd_primitives > 0;
 				found = vformat("%d such meshes", counts.odd_primitives);
@@ -485,7 +499,7 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 				continue;
 			}
 		}
-		const bool any_renderer = feature.id == CUTOUT_COVERAGE || feature.id == PRIMITIVE_NORMALS || ((feature.id == COLOR_LUT || feature.id == DECAL_MIPMAPS) && rendering_method == "mobile");
+		const bool any_renderer = feature.id == CUTOUT_COVERAGE || feature.id == CUTOUT_AREA || feature.id == PRIMITIVE_NORMALS || ((feature.id == COLOR_LUT || feature.id == DECAL_MIPMAPS) && rendering_method == "mobile");
 		if (feature.is_setting && !forward_plus && !any_renderer) {
 			fits = false;
 			found += ", but the project doesn't use Forward+";

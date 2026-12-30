@@ -32,6 +32,11 @@ ResourceSaver.save(MathdotShaders.get_include("random_tiling"), "res://shaders/r
 
 Then `#include` that file in a spatial shader. `MathdotShaders.get_pieces()` says what there is, when it fits and what it costs. The saved file belongs to the game.
 
+## Leaves, fences and trees
+
+- **Cutouts far away:** import leaf, grass and fence textures with `mipmaps/preserve_alpha_test_coverage` on and the material's `alpha_scissor_threshold` as `mipmaps/alpha_test_threshold`. Without it they thin out and vanish. `rendering/mathdot/match_filtered_cutout_area` makes that more exact: switch it on and import them again. Look at thin wire fences from afar, where it can be worse.
+- **Trees near the camera:** if you know the branches, from a tree generator or a skeleton, `MathdotTreeSway` moves them. Its class reference has the code. To switch it off, don't call `advance()`. Use a plain wind shader for trees far away.
+
 ## Three kinds of conditions
 
 | The condition is | Who checks it | Examples |

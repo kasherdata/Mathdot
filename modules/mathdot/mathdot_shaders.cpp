@@ -528,6 +528,36 @@ vec2 mathdot_iris(vec3 position, vec3 normal, vec3 to_eye, float iris_z, float i
 	return (position.xy + inward.xy * way) / iris_radius;
 }
 )SHADER" },
+	{ "swaying_tree",
+			"Trees whose trunk, branches and twigs each sway at their own pace, without stretching.",
+			"Trees near the camera whose branches are known, together with MathdotTreeSway.",
+			"Four texel reads per vertex, and a few microseconds of processor time per tree and frame.",
+			R"SHADER(// Moves the vertices of a tree with its branches. MathdotTreeSway works out how the branches sway.
+//   uniform sampler2D sway : filter_nearest, repeat_disable; // MathdotTreeSway.get_texture()
+//   // vertex(): CUSTOM0 holds what MathdotTreeSway.make_vertex_data() gives, two numbers for each vertex.
+//   mathdot_sway_tree(sway, 0, CUSTOM0.xy, VERTEX, NORMAL, TANGENT);
+//   BINORMAL = cross(NORMAL, TANGENT) * (dot(cross(old_normal, old_tangent), BINORMAL) < 0.0 ? -1.0 : 1.0); // With normal maps only.
+// `tree` is the number of the tree. For many trees in a MultiMesh, use INSTANCE_ID.
+// Work in the space of the mesh, as vertex() does by default. Give the mesh some extra cull margin.
+
+vec3 mathdot_sway_turn(vec4 rotation, vec3 v) {
+	vec3 t = 2.0 * cross(rotation.xyz, v);
+	return v + rotation.w * t + cross(rotation.xyz, t);
+}
+
+void mathdot_sway_tree(sampler2D sway, int tree, vec2 place, inout vec3 vertex, inout vec3 normal, inout vec3 tangent) {
+	ivec2 at = ivec2(int(place.x + 0.5), tree * 4);
+	vec4 socket_turn = texelFetch(sway, at, 0);
+	vec3 socket_move = texelFetch(sway, at + ivec2(0, 1), 0).xyz;
+	vec4 own_turn = texelFetch(sway, at + ivec2(0, 2), 0);
+	vec3 own_move = texelFetch(sway, at + ivec2(0, 3), 0).xyz;
+	// The branch leaves its parent in the parent's direction and bends evenly from there.
+	float weight = place.y * (2.0 - place.y);
+	vertex = mix(mathdot_sway_turn(socket_turn, vertex) + socket_move, mathdot_sway_turn(own_turn, vertex) + own_move, weight);
+	normal = normalize(mix(mathdot_sway_turn(socket_turn, normal), mathdot_sway_turn(own_turn, normal), weight));
+	tangent = normalize(mix(mathdot_sway_turn(socket_turn, tangent), mathdot_sway_turn(own_turn, tangent), weight));
+}
+)SHADER" },
 };
 
 } // namespace
