@@ -1,0 +1,405 @@
+{
+  "layout": "std430 Query vec4 V,vec4 L,uvec4 ctrl; ctrl.x complete period, ctrl.y material identity",
+  "materials": [
+    {
+      "name": "medium",
+      "n": 512,
+      "scale": 0.7979961068327592,
+      "offset": 0.0009765625,
+      "alpha": [
+        0.12,
+        0.31
+      ],
+      "weights": [
+        0.35,
+        0.65
+      ],
+      "minZ": 0.2178853297494613,
+      "conePad": 0.00002,
+      "eligible": 1,
+      "f0": 0.04,
+      "fitExact": {
+        "score": 0.007091603693985743,
+        "alpha": [
+          0.11487050090321595,
+          0.288057980370796
+        ],
+        "weights": [
+          0.23308765371437246,
+          0.7669123462856275
+        ]
+      },
+      "fitNativePhysical": {
+        "score": 0.1133396335746557,
+        "alpha": [
+          0.1002349057629496,
+          0.2900323418701888
+        ],
+        "weights": [
+          0.22326783063014796,
+          0.7767321693698521
+        ]
+      },
+      "fitNativeNative": {
+        "score": 0.008121788896607727,
+        "alpha": [
+          0.11507623282088755,
+          0.28816614486960346
+        ],
+        "weights": [
+          0.23413680407910353,
+          0.7658631959208965
+        ]
+      },
+      "normalQueryCtrl": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "partialFootprintCtrl": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "unknownIdentityCtrl": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "oily",
+      "n": 512,
+      "scale": 0.8146042633058659,
+      "offset": 0.0009765625,
+      "alpha": [
+        0.065,
+        0.21
+      ],
+      "weights": [
+        0.45,
+        0.55
+      ],
+      "minZ": 0.24945173890284297,
+      "conePad": 0.00002,
+      "eligible": 1,
+      "f0": 0.04,
+      "fitExact": {
+        "score": 0.05124288371089427,
+        "alpha": [
+          0.06119149393590504,
+          0.19647503024627064
+        ],
+        "weights": [
+          0.2703402712299247,
+          0.7296597287700752
+        ]
+      },
+      "fitNativePhysical": {
+        "score": 0.09552216533650974,
+        "alpha": [
+          0.05928449991366853,
+          0.2068218703294186
+        ],
+        "weights": [
+          0.3045606330833226,
+          0.6954393669166775
+        ]
+      },
+      "fitNativeNative": {
+        "score": 0.05160671025663169,
+        "alpha": [
+          0.061309728217296945,
+          0.19707630466207568
+        ],
+        "weights": [
+          0.2726385399700954,
+          0.7273614600299045
+        ]
+      },
+      "normalQueryCtrl": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "partialFootprintCtrl": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "unknownIdentityCtrl": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "deep",
+      "n": 512,
+      "scale": 0.9069439612759428,
+      "offset": 0.0009765625,
+      "alpha": [
+        0.09,
+        0.28
+      ],
+      "weights": [
+        0.4,
+        0.6
+      ],
+      "minZ": 0.394504261747769,
+      "conePad": 0.00002,
+      "eligible": 1,
+      "f0": 0.04,
+      "fitExact": {
+        "score": 0.04741800020946653,
+        "alpha": [
+          0.08758625003606504,
+          0.30507670534992376
+        ],
+        "weights": [
+          0.26675516890668055,
+          0.7332448310933194
+        ]
+      },
+      "fitNativePhysical": {
+        "score": 0.08965296265630958,
+        "alpha": [
+          0.08414510339508532,
+          0.28675294246276295
+        ],
+        "weights": [
+          0.25602053425142185,
+          0.7439794657485782
+        ]
+      },
+      "fitNativeNative": {
+        "score": 0.050871240991553594,
+        "alpha": [
+          0.08736251582768763,
+          0.30358548133842034
+        ],
+        "weights": [
+          0.26490872568151513,
+          0.7350912743184849
+        ]
+      },
+      "normalQueryCtrl": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "partialFootprintCtrl": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "unknownIdentityCtrl": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "name": "flat",
+      "rho": 0,
+      "fraction": 0.28,
+      "alpha": [
+        0.12,
+        0.31
+      ],
+      "weights": [
+        0.35,
+        0.65
+      ],
+      "eligible": 0,
+      "minZ": 0,
+      "conePad": 0.00002,
+      "f0": 0.04,
+      "fitAlpha": [
+        0.12,
+        0.31
+      ],
+      "fitWeights": [
+        0.35,
+        0.65
+      ],
+      "controls": [
+        {
+          "V": [
+            0,
+            0,
+            1
+          ],
+          "L": [
+            0,
+            0,
+            1
+          ],
+          "ctrl": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "V": [
+            0.8660254037844386,
+            0,
+            0.5
+          ],
+          "L": [
+            -0.8660254037844386,
+            0,
+            0.5
+          ],
+          "ctrl": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fine",
+      "rho": 0.055,
+      "fraction": 0.2,
+      "alpha": [
+        0.14,
+        0.38
+      ],
+      "weights": [
+        0.28,
+        0.72
+      ],
+      "eligible": 0,
+      "minZ": 0.09403300432840055,
+      "conePad": 0.00002,
+      "f0": 0.04,
+      "fitAlpha": [
+        0.14,
+        0.38
+      ],
+      "fitWeights": [
+        0.28,
+        0.72
+      ],
+      "controls": [
+        {
+          "V": [
+            0,
+            0,
+            1
+          ],
+          "L": [
+            0,
+            0,
+            1
+          ],
+          "ctrl": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "V": [
+            0.8660254037844386,
+            0,
+            0.5
+          ],
+          "L": [
+            -0.8660254037844386,
+            0,
+            0.5
+          ],
+          "ctrl": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "needle",
+      "rho": 0.2,
+      "fraction": 0.34,
+      "alpha": [
+        0.025,
+        0.12
+      ],
+      "weights": [
+        0.6,
+        0.4
+      ],
+      "eligible": 0,
+      "minZ": 0.32483450336224823,
+      "conePad": 0.00002,
+      "f0": 0.04,
+      "fitAlpha": [
+        0.025,
+        0.12
+      ],
+      "fitWeights": [
+        0.6,
+        0.4
+      ],
+      "controls": [
+        {
+          "V": [
+            0,
+            0,
+            1
+          ],
+          "L": [
+            0,
+            0,
+            1
+          ],
+          "ctrl": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "V": [
+            0.8660254037844386,
+            0,
+            0.5
+          ],
+          "L": [
+            -0.8660254037844386,
+            0,
+            0.5
+          ],
+          "ctrl": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "format": "512x1 RG16F weighted chord words little endian from highres-weighted-atlases.json; linear min/mag clamp LOD0; source authored alpha domain, not roughness",
+  "refuse": "For each material duplicate valid query with partialFootprintCtrl and unknownIdentityCtrl, expect selected=0 and fit fallback; actual selected gate based strict cone normalized true inputs. Negative flat/fine/needle authorEligible=0, no LUT read; source physically compare only medium/oily/deep."
+}
