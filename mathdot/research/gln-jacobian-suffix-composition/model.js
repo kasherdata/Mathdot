@@ -33,5 +33,6 @@ function run(name,n,bend,target,stretch=.1){let N=100,ok=0,refuse={},error=0,nai
  }
  return {name,n,N,ok,refuse,error,naiveError,naiveDiff,skips,flips,attempts,rots,comps,saved};
 }
-const result=[run("short",3,.15,.03),run("straight-small",8,.12,.035),run("straight-medium",16,.16,.06),run("long-small",32,.12,.03),run("long-wide-target",32,.12,.5),run("bent",16,1.2,.09),run("tiny-step",16,.1,.0005),run("tiny-length",16,.1,.01,.002),run("wide-near-loop",16,3,.03)];
+const result=[run("short",3,.15,.03),run("straight-small",8,.12,.035),run("straight-medium",16,.16,.06),run("long-small",32,.12,.03),run("long-wide-target",32,.12,.5),run("medium-wide-target",16,.12,.5),run("eight-wide-target",8,.12,.5),run("medium-far-target",16,.1,2.0),run("bent",16,1.2,.09),run("tiny-step",16,.1,.0005),run("tiny-length",16,.1,.01,.002),run("wide-near-loop",16,3,.03)];
+const witness=Array.from({length:33},(_,i)=>[i,0,0]); let W=full(witness,[32,.00012,0]), G=lazy(witness,[32,.00012,0],true), U=lazy(witness,[32,.00012,0],false);result.push({name:"epsilon-skip-witness",skips:W.skips,guard:G.fail,naiveError:Math.max(...W.p.map((x,i)=>len(sub(x,U.p[i]))))});
 if(typeof console!=="undefined")console.log(JSON.stringify(result,null,2));
