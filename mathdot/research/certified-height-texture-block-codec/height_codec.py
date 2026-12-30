@@ -23,16 +23,37 @@ def synthetic(k):
   for i in range(12):
    cx,cy=rng.random(2);w=rng.uniform(.012,.06);z+=rng.uniform(-.25,.15)*np.exp(-((x-cx)**2+(y-cy)**2)/w**2)
  return np.rint(np.clip(z,0,1)*65535).astype(np.uint16)
+def png16_gray(data):
+ # Exact PNG scanline unfilter for noninterlaced 16-bit grayscale or grayscale+alpha.
+ import zlib
+ assert data[:8]==b'\x89PNG\r\n\x1a\n';w,h,depth,typ,comp,filt,inter=struct.unpack('>IIBBBBB',data[16:29]);assert depth==16 and typ in (0,4) and comp==filt==inter==0
+ bpp=2 if typ==0 else 4;stride=w*bpp;pos=8;chunks=[]
+ while pos<len(data):
+  k=struct.unpack_from('>I',data,pos)[0];tag=data[pos+4:pos+8];payload=data[pos+8:pos+8+k]
+  assert zlib.crc32(tag+payload)&0xffffffff==struct.unpack_from('>I',data,pos+8+k)[0]
+  if tag==b'IDAT':chunks.append(payload)
+  pos+=12+k
+  if tag==b'IEND':break
+ raw=zlib.decompress(b''.join(chunks));assert len(raw)==h*(stride+1);out=bytearray(h*stride)
+ def paeth(a,b,c):
+  p=a+b-c;pa=abs(p-a);pb=abs(p-b);pc=abs(p-c);return a if pa<=pb and pa<=pc else b if pb<=pc else c
+ for y in range(h):
+  f=raw[y*(stride+1)];assert f<=4
+  for x in range(stride):
+   a=out[y*stride+x-bpp] if x>=bpp else 0;b=out[(y-1)*stride+x] if y else 0;c=out[(y-1)*stride+x-bpp] if y and x>=bpp else 0
+   v=0 if f==0 else a if f==1 else b if f==2 else (a+b)//2 if f==3 else paeth(a,b,c);out[y*stride+x]=(raw[y*(stride+1)+1+x]+v)&255
+ return np.frombuffer(out,dtype='>u2').reshape(h,w,bpp//2)[:,:,0].astype(np.uint16)
 def public():
  meta=json.loads((P/'public-sources.json').read_text()) if (P/'public-sources.json').exists() else {}
  for k,v in meta.items():
   if 'refused' in v:continue
   b=(P/(k+'-height.png')).read_bytes();assert hashlib.sha256(b).hexdigest()==v['sha256']
-  x=np.asarray(Image.open(io.BytesIO(b)))
-  if x.ndim==3:
-   if not np.array_equal(x[:,:,0],x[:,:,1]):continue
-   x=x[:,:,0]
-  if x.dtype.kind not in 'ui' or x.max()>65535 or x.min()<0 or np.unique(x).size<=256:continue
+  if b[24]!=16 or b[25] not in (0,4) or b[28]!=0:
+   print('PUBLIC REFUSE format',k,b[24],b[25],b[28],flush=True);continue
+  x=png16_gray(b)
+  if b[25]==0:assert np.array_equal(x,np.asarray(Image.open(io.BytesIO(b))))
+  print('PUBLIC 16bit',k,x.shape,int(x.min()),int(x.max()),int(np.unique(x).size),flush=True)
+  if np.unique(x).size<=256:continue
   x=x.astype(np.uint16);assert x.shape[0]>=N and x.shape[1]>=N
   yield k+'-crop',x[256:384,256:384]
   yield k+'-heldout',x[768:896,768:896]
