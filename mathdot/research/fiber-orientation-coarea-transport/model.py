@@ -103,7 +103,7 @@ def refract(d,n,ratio):
     return ratio*d+(ratio*ci-ct)[:,None]*n,ci,ct,t>0
 def reflect(d,n):return d-2*np.sum(d*n,axis=1)[:,None]*n
 
-def mc(D,kappa,sigma,N,seed,eta=1.55,nz=32,np_=64):
+def mc(D,kappa,sigma,N,seed,eta=1.55,nz=32,np_=64,chord=False):
     # Independent explicit entry/exit intersection directions in 3D (not histogram formula).
     rg=np.random.default_rng(seed);T=vMF(N,kappa,rg);incident=np.broadcast_to(D,(N,3))
     mu=T@D;proj=incident-mu[:,None]*T;s=np.linalg.norm(proj,axis=1)
@@ -125,8 +125,14 @@ def mc(D,kappa,sigma,N,seed,eta=1.55,nz=32,np_=64):
     # Circular azimuth roughness, rotate outgoing direction around actual fibre axis.
     p=rg.normal(0,sigma,N);u=np.sum(V*T,axis=1);P=V-u[:,None]*T
     V=u[:,None]*T+np.cos(p)[:,None]*P+np.sin(p)[:,None]*np.cross(T,P)
-    iz=np.clip(((V[:,2]+1)*nz/2).astype(int),0,nz-1)
-    ip=np.floor((np.arctan2(V[:,1],V[:,0])%(2*PI))/(2*PI)*np_).astype(int)%np_
+    if chord:
+        U=unit(np.array([0.,0.,1.])-D*D[2]);W=np.cross(D,U)
+        radius=np.sqrt(np.maximum(0,2*(1-V@D)))
+        iz=np.clip((radius*nz/2).astype(int),0,nz-1)
+        ip=np.floor((np.arctan2(V@W,V@U)%(2*PI))/(2*PI)*np_).astype(int)%np_
+    else:
+        iz=np.clip(((V[:,2]+1)*nz/2).astype(int),0,nz-1)
+        ip=np.floor((np.arctan2(V[:,1],V[:,0])%(2*PI))/(2*PI)*np_).astype(int)%np_
     group=np.minimum(order,3);index=(iz*np_+ip)*4+group
     W=s[:,None]*np.exp(-length[:,None]*PALETTES.ravel())*keep[:,None]
     H=np.stack([np.bincount(index,weights=W[:,i],minlength=nz*np_*4)/N for i in range(W.shape[1])],1)
