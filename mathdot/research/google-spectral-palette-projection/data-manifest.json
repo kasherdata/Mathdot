@@ -1,0 +1,47 @@
+{
+  "mirror": "MatinxHT/ChromaticityDotNet",
+  "commit": "f8f5360f9813525d7e56e364f4a065fdce50ba87",
+  "rights": "CIE (International Commission on Illumination), CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/; external source data not vendored. Metadata: https://cie.co.at/data-tables",
+  "files": [
+    {
+      "path": "reference/test-samples/CIE_srf_cfi.csv",
+      "gitBlob": "e5a9b24700dd898733cf73d89553dcf679c4c2ca",
+      "officialURL": "https://files.cie.co.at/Publications-datasets/CIE_srf_cfi.csv"
+    },
+    {
+      "path": "reference/observers/CIE_xyz_1931_2deg.csv",
+      "gitBlob": "9b4e3f73b4bb412a762a6d03cb8060bfea652a6e",
+      "officialURL": "https://files.cie.co.at/Publications-datasets/CIE_xyz_1931_2deg.csv"
+    },
+    {
+      "path": "reference/illuminants/CIE_std_illum_D65.csv",
+      "gitBlob": "77fad96665b71b67c1254847b6846978c82ad245",
+      "officialURL": "https://files.cie.co.at/Publications-datasets/CIE_std_illum_D65.csv"
+    },
+    {
+      "path": "reference/illuminants/CIE_std_illum_A_1nm.csv",
+      "gitBlob": "3165e648348fc49b4363d4af3c0f734962ef1543",
+      "officialURL": "https://files.cie.co.at/Publications-datasets/CIE_std_illum_A_1nm.csv"
+    },
+    {
+      "path": "reference/illuminants/CIE_illum_FLs.csv",
+      "gitBlob": "eea758b5374849346092b8952347aa3f67f5d67f",
+      "officialURL": "https://files.cie.co.at/Publications-datasets/CIE_illum_FLs.csv"
+    },
+    {
+      "path": "reference/illuminants/CIE_illum_LEDs.csv",
+      "gitBlob": "fc018e8f1253b524d4a49c1c24e2314a68c52352",
+      "officialURL": "https://files.cie.co.at/Publications-datasets/CIE_illum_LEDs.csv"
+    },
+    {
+      "path": "reference/illuminants/CIE_illum_HPs.csv",
+      "gitBlob": "c712ba3fa9396766c759c2e0170e421d0c14cf36",
+      "officialURL": "https://files.cie.co.at/Publications-datasets/CIE_illum_HPs.csv"
+    },
+    {
+      "path": "reference/test-samples/CIE_srf_CQS_5nm.csv",
+      "gitBlob": "3a39f5324668c5dcaca110feaba372151013828e",
+      "officialURL": "https://files.cie.co.at/Publications-datasets/CIE_srf_CQS_5nm.csv"
+    }
+  ]
+}
