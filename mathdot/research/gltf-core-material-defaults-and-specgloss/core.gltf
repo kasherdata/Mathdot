@@ -1,0 +1,712 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Mathdot independent synthetic material fixture"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "PBR_missing",
+      "mesh": 0,
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "PBR_empty",
+      "mesh": 1,
+      "translation": [
+        1.2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "PBR_explicit_default",
+      "mesh": 2,
+      "translation": [
+        2.4,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "PBR_dielectric_control",
+      "mesh": 3,
+      "translation": [
+        3.5999999999999996,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "AO_0",
+      "mesh": 4,
+      "translation": [
+        0,
+        -1.2,
+        0
+      ]
+    },
+    {
+      "name": "AO_0.25",
+      "mesh": 5,
+      "translation": [
+        1.2,
+        -1.2,
+        0
+      ]
+    },
+    {
+      "name": "AO_1",
+      "mesh": 6,
+      "translation": [
+        2.4,
+        -1.2,
+        0
+      ]
+    },
+    {
+      "name": "AO_omitted",
+      "mesh": 7,
+      "translation": [
+        3.5999999999999996,
+        -1.2,
+        0
+      ]
+    },
+    {
+      "name": "Emission_no_factor",
+      "mesh": 8,
+      "translation": [
+        0,
+        -2.4,
+        0
+      ]
+    },
+    {
+      "name": "Emission_zero_factor",
+      "mesh": 9,
+      "translation": [
+        1.2,
+        -2.4,
+        0
+      ]
+    },
+    {
+      "name": "Emission_factor",
+      "mesh": 10,
+      "translation": [
+        2.4,
+        -2.4,
+        0
+      ]
+    },
+    {
+      "name": "Emission_strength_only",
+      "mesh": 11,
+      "translation": [
+        3.5999999999999996,
+        -2.4,
+        0
+      ]
+    },
+    {
+      "name": "Emission_constant_roundtrip",
+      "mesh": 12,
+      "translation": [
+        0,
+        -3.5999999999999996,
+        0
+      ]
+    },
+    {
+      "name": "NoMaterial",
+      "mesh": 13,
+      "translation": [
+        1.2,
+        -3.5999999999999996,
+        0
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "name": "PBR_missing",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "name": "PBR_empty",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 1
+        }
+      ]
+    },
+    {
+      "name": "PBR_explicit_default",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 2
+        }
+      ]
+    },
+    {
+      "name": "PBR_dielectric_control",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 3
+        }
+      ]
+    },
+    {
+      "name": "AO_0",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 4
+        }
+      ]
+    },
+    {
+      "name": "AO_0.25",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 5
+        }
+      ]
+    },
+    {
+      "name": "AO_1",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 6
+        }
+      ]
+    },
+    {
+      "name": "AO_omitted",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 7
+        }
+      ]
+    },
+    {
+      "name": "Emission_no_factor",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 8
+        }
+      ]
+    },
+    {
+      "name": "Emission_zero_factor",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 9
+        }
+      ]
+    },
+    {
+      "name": "Emission_factor",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 10
+        }
+      ]
+    },
+    {
+      "name": "Emission_strength_only",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 11
+        }
+      ]
+    },
+    {
+      "name": "Emission_constant_roundtrip",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 12
+        }
+      ]
+    },
+    {
+      "name": "NoMaterial",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "PBR_missing"
+    },
+    {
+      "name": "PBR_empty",
+      "pbrMetallicRoughness": {}
+    },
+    {
+      "name": "PBR_explicit_default",
+      "pbrMetallicRoughness": {
+        "metallicFactor": 1,
+        "roughnessFactor": 1
+      }
+    },
+    {
+      "name": "PBR_dielectric_control",
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "roughnessFactor": 1
+      }
+    },
+    {
+      "name": "AO_0",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.6,
+          0.6,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "occlusionTexture": {
+        "index": 0,
+        "strength": 0
+      }
+    },
+    {
+      "name": "AO_0.25",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.6,
+          0.6,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "occlusionTexture": {
+        "index": 0,
+        "strength": 0.25
+      }
+    },
+    {
+      "name": "AO_1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.6,
+          0.6,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "occlusionTexture": {
+        "index": 0,
+        "strength": 1
+      }
+    },
+    {
+      "name": "AO_omitted",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.6,
+          0.6,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "occlusionTexture": {
+        "index": 0
+      }
+    },
+    {
+      "name": "Emission_no_factor",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.6,
+          0.6,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "emissiveTexture": {
+        "index": 1
+      }
+    },
+    {
+      "name": "Emission_zero_factor",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.6,
+          0.6,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "emissiveTexture": {
+        "index": 1
+      },
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Emission_factor",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.6,
+          0.6,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "emissiveTexture": {
+        "index": 1
+      },
+      "emissiveFactor": [
+        0.04,
+        0.25,
+        0.5
+      ]
+    },
+    {
+      "name": "Emission_strength_only",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.6,
+          0.6,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "emissiveTexture": {
+        "index": 1
+      },
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 3
+        }
+      }
+    },
+    {
+      "name": "Emission_constant_roundtrip",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.6,
+          0.6,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      },
+      "emissiveFactor": [
+        0.04,
+        0.25,
+        0.5
+      ]
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 156,
+      "uri": "data:application/octet-stream;base64,AAAAvwAAAL8AAAAAAAAAPwAAAL8AAAAAAAAAPwAAAD8AAAAAAAAAvwAAAD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgD8AAIA/AAAAAAAAgD8AAAEAAgAAAAIAAwAAAAAAAACAPwAAAAAAAIA/"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 48,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 48,
+      "byteLength": 48,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 96,
+      "byteLength": 32,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 128,
+      "byteLength": 12,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 140,
+      "byteLength": 8
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 148,
+      "byteLength": 8
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 4,
+      "type": "VEC3",
+      "min": [
+        -0.5,
+        -0.5,
+        0
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 4,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 4,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5123,
+      "count": 6,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        3
+      ]
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 2,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        1
+      ]
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5126,
+      "count": 2,
+      "type": "SCALAR"
+    }
+  ],
+  "images": [
+    {
+      "name": "test_texture_0",
+      "uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAHUlEQVR4AQESAO3/AAAR//9Aiw3/AIDIAP//FoD/Rv4IwrS1/PkAAAAASUVORK5CYII="
+    },
+    {
+      "name": "test_texture_1",
+      "uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAHUlEQVR4AQESAO3/AP9AAP9A/4D/AIAg//8ggED/VPEJelmISGcAAAAASUVORK5CYII="
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9728,
+      "minFilter": 9728,
+      "wrapS": 33071,
+      "wrapT": 33071
+    }
+  ],
+  "extensionsUsed": [
+    "KHR_materials_emissive_strength",
+    "KHR_animation_pointer"
+  ],
+  "animations": [
+    {
+      "name": "AO_strength_0_to_1",
+      "samplers": [
+        {
+          "input": 4,
+          "output": 5,
+          "interpolation": "LINEAR"
+        }
+      ],
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "path": "pointer",
+            "extensions": {
+              "KHR_animation_pointer": {
+                "pointer": "/materials/4/occlusionTexture/strength"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
