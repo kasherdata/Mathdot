@@ -1,0 +1,2410 @@
+[
+  {
+    "seed": 101,
+    "kind": "local",
+    "pattern": "finger",
+    "N": 1024,
+    "B": 48,
+    "G": 16,
+    "F": 36,
+    "updates": 32,
+    "total": 512,
+    "safeSkipped": 326,
+    "fullFallback": 7,
+    "zeroUpdates": 1,
+    "checks": 196608,
+    "viol": 0,
+    "maskViol": 0,
+    "naiveUnsafeGroups": 13,
+    "invWork": 2030,
+    "maskWork": 2528,
+    "chosenWork": 1812,
+    "changedBones": 185,
+    "bytes": {
+      "bitset": 128,
+      "inverted": 452,
+      "boneRevision": 400,
+      "dirtyGroupMask": 4
+    },
+    "costs": {
+      "0": {
+        "groups": 186,
+        "runs": 33,
+        "proxy": 186,
+        "baseline": 512
+      },
+      "1": {
+        "groups": 186,
+        "runs": 33,
+        "proxy": 219,
+        "baseline": 544
+      },
+      "4": {
+        "groups": 186,
+        "runs": 33,
+        "proxy": 318,
+        "baseline": 640
+      },
+      "16": {
+        "groups": 210,
+        "runs": 31,
+        "proxy": 706,
+        "baseline": 1024
+      }
+    },
+    "rows": [
+      {
+        "frame": 0,
+        "cur": 0,
+        "epoch": -1,
+        "previous": -1,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 1,
+        "cur": 1,
+        "epoch": -1,
+        "previous": 0,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 2,
+        "cur": 0,
+        "epoch": 0,
+        "previous": 1,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 3,
+        "cur": 1,
+        "epoch": 1,
+        "previous": 2,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 4,
+        "cur": 0,
+        "epoch": 2,
+        "previous": 3,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 5,
+        "cur": 1,
+        "epoch": 3,
+        "previous": 4,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 6,
+        "cur": 0,
+        "epoch": 4,
+        "previous": 5,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 7,
+        "cur": 1,
+        "epoch": 5,
+        "previous": 6,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 10,
+        "cur": 1,
+        "epoch": 7,
+        "previous": 7,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 11,
+        "cur": 0,
+        "epoch": 6,
+        "previous": 10,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 12,
+        "cur": 1,
+        "epoch": 10,
+        "previous": 11,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 13,
+        "cur": 0,
+        "epoch": 11,
+        "previous": 12,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 14,
+        "cur": 1,
+        "epoch": 12,
+        "previous": 13,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 15,
+        "cur": 0,
+        "epoch": 13,
+        "previous": 14,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 16,
+        "cur": 1,
+        "epoch": 14,
+        "previous": 15,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 17,
+        "cur": 0,
+        "epoch": 15,
+        "previous": 16,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 18,
+        "cur": 1,
+        "epoch": 16,
+        "previous": 17,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 19,
+        "cur": 0,
+        "epoch": 17,
+        "previous": 18,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 20,
+        "cur": 1,
+        "epoch": 18,
+        "previous": 19,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 21,
+        "cur": 0,
+        "epoch": 19,
+        "previous": 20,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 22,
+        "cur": 1,
+        "epoch": 20,
+        "previous": 21,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 23,
+        "cur": 0,
+        "epoch": 21,
+        "previous": 22,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 24,
+        "cur": 1,
+        "epoch": 22,
+        "previous": 23,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 27,
+        "cur": 1,
+        "epoch": 24,
+        "previous": 24,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 28,
+        "cur": 0,
+        "epoch": 23,
+        "previous": 27,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 29,
+        "cur": 1,
+        "epoch": 27,
+        "previous": 28,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 30,
+        "cur": 0,
+        "epoch": 28,
+        "previous": 29,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 31,
+        "cur": 1,
+        "epoch": 29,
+        "previous": 30,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 32,
+        "cur": 0,
+        "epoch": 30,
+        "previous": 31,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 33,
+        "cur": 1,
+        "epoch": 31,
+        "previous": 32,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 34,
+        "cur": 0,
+        "epoch": 32,
+        "previous": 33,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 35,
+        "cur": 1,
+        "epoch": 33,
+        "previous": 34,
+        "changed": 3,
+        "groups": 3,
+        "fallback": false
+      }
+    ]
+  },
+  {
+    "seed": 102,
+    "kind": "local",
+    "pattern": "moving region",
+    "N": 1024,
+    "B": 48,
+    "G": 16,
+    "F": 36,
+    "updates": 32,
+    "total": 512,
+    "safeSkipped": 285,
+    "fullFallback": 7,
+    "zeroUpdates": 0,
+    "checks": 196608,
+    "viol": 0,
+    "maskViol": 0,
+    "naiveUnsafeGroups": 21,
+    "invWork": 2204,
+    "maskWork": 2424,
+    "chosenWork": 1986,
+    "changedBones": 250,
+    "bytes": {
+      "bitset": 128,
+      "inverted": 452,
+      "boneRevision": 400,
+      "dirtyGroupMask": 4
+    },
+    "costs": {
+      "0": {
+        "groups": 227,
+        "runs": 41,
+        "proxy": 227,
+        "baseline": 512
+      },
+      "1": {
+        "groups": 227,
+        "runs": 41,
+        "proxy": 268,
+        "baseline": 544
+      },
+      "4": {
+        "groups": 227,
+        "runs": 41,
+        "proxy": 391,
+        "baseline": 640
+      },
+      "16": {
+        "groups": 325,
+        "runs": 32,
+        "proxy": 837,
+        "baseline": 1024
+      }
+    },
+    "rows": [
+      {
+        "frame": 0,
+        "cur": 0,
+        "epoch": -1,
+        "previous": -1,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 1,
+        "cur": 1,
+        "epoch": -1,
+        "previous": 0,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 2,
+        "cur": 0,
+        "epoch": 0,
+        "previous": 1,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 3,
+        "cur": 1,
+        "epoch": 1,
+        "previous": 2,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 4,
+        "cur": 0,
+        "epoch": 2,
+        "previous": 3,
+        "changed": 8,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 5,
+        "cur": 1,
+        "epoch": 3,
+        "previous": 4,
+        "changed": 5,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 6,
+        "cur": 0,
+        "epoch": 4,
+        "previous": 5,
+        "changed": 5,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 7,
+        "cur": 1,
+        "epoch": 5,
+        "previous": 6,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 10,
+        "cur": 1,
+        "epoch": 7,
+        "previous": 7,
+        "changed": 4,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 11,
+        "cur": 0,
+        "epoch": 6,
+        "previous": 10,
+        "changed": 8,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 12,
+        "cur": 1,
+        "epoch": 10,
+        "previous": 11,
+        "changed": 8,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 13,
+        "cur": 0,
+        "epoch": 11,
+        "previous": 12,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 14,
+        "cur": 1,
+        "epoch": 12,
+        "previous": 13,
+        "changed": 4,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 15,
+        "cur": 0,
+        "epoch": 13,
+        "previous": 14,
+        "changed": 4,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 16,
+        "cur": 1,
+        "epoch": 14,
+        "previous": 15,
+        "changed": 8,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 17,
+        "cur": 0,
+        "epoch": 15,
+        "previous": 16,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 18,
+        "cur": 1,
+        "epoch": 16,
+        "previous": 17,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 19,
+        "cur": 0,
+        "epoch": 17,
+        "previous": 18,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 20,
+        "cur": 1,
+        "epoch": 18,
+        "previous": 19,
+        "changed": 8,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 21,
+        "cur": 0,
+        "epoch": 19,
+        "previous": 20,
+        "changed": 4,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 22,
+        "cur": 1,
+        "epoch": 20,
+        "previous": 21,
+        "changed": 4,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 23,
+        "cur": 0,
+        "epoch": 21,
+        "previous": 22,
+        "changed": 4,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 24,
+        "cur": 1,
+        "epoch": 22,
+        "previous": 23,
+        "changed": 8,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 27,
+        "cur": 1,
+        "epoch": 24,
+        "previous": 24,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 28,
+        "cur": 0,
+        "epoch": 23,
+        "previous": 27,
+        "changed": 8,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 29,
+        "cur": 1,
+        "epoch": 27,
+        "previous": 28,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 30,
+        "cur": 0,
+        "epoch": 28,
+        "previous": 29,
+        "changed": 4,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 31,
+        "cur": 1,
+        "epoch": 29,
+        "previous": 30,
+        "changed": 4,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 32,
+        "cur": 0,
+        "epoch": 30,
+        "previous": 31,
+        "changed": 8,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 33,
+        "cur": 1,
+        "epoch": 31,
+        "previous": 32,
+        "changed": 4,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 34,
+        "cur": 0,
+        "epoch": 32,
+        "previous": 33,
+        "changed": 4,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 35,
+        "cur": 1,
+        "epoch": 33,
+        "previous": 34,
+        "changed": 4,
+        "groups": 3,
+        "fallback": false
+      }
+    ]
+  },
+  {
+    "seed": 103,
+    "kind": "random",
+    "pattern": "sparse scattered",
+    "N": 1024,
+    "B": 48,
+    "G": 16,
+    "F": 36,
+    "updates": 32,
+    "total": 512,
+    "safeSkipped": 16,
+    "fullFallback": 7,
+    "zeroUpdates": 1,
+    "checks": 196608,
+    "viol": 0,
+    "maskViol": 0,
+    "naiveUnsafeGroups": 48,
+    "invWork": 4694,
+    "maskWork": 2065,
+    "chosenWork": 2033,
+    "changedBones": 198,
+    "bytes": {
+      "bitset": 128,
+      "inverted": 1726,
+      "boneRevision": 400,
+      "dirtyGroupMask": 4
+    },
+    "costs": {
+      "0": {
+        "groups": 496,
+        "runs": 31,
+        "proxy": 496,
+        "baseline": 512
+      },
+      "1": {
+        "groups": 496,
+        "runs": 31,
+        "proxy": 527,
+        "baseline": 544
+      },
+      "4": {
+        "groups": 496,
+        "runs": 31,
+        "proxy": 620,
+        "baseline": 640
+      },
+      "16": {
+        "groups": 496,
+        "runs": 31,
+        "proxy": 992,
+        "baseline": 1024
+      }
+    },
+    "rows": [
+      {
+        "frame": 0,
+        "cur": 0,
+        "epoch": -1,
+        "previous": -1,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 1,
+        "cur": 1,
+        "epoch": -1,
+        "previous": 0,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 2,
+        "cur": 0,
+        "epoch": 0,
+        "previous": 1,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 3,
+        "cur": 1,
+        "epoch": 1,
+        "previous": 2,
+        "changed": 2,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 4,
+        "cur": 0,
+        "epoch": 2,
+        "previous": 3,
+        "changed": 2,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 5,
+        "cur": 1,
+        "epoch": 3,
+        "previous": 4,
+        "changed": 5,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 6,
+        "cur": 0,
+        "epoch": 4,
+        "previous": 5,
+        "changed": 5,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 7,
+        "cur": 1,
+        "epoch": 5,
+        "previous": 6,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 10,
+        "cur": 1,
+        "epoch": 7,
+        "previous": 7,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 11,
+        "cur": 0,
+        "epoch": 6,
+        "previous": 10,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 12,
+        "cur": 1,
+        "epoch": 10,
+        "previous": 11,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 13,
+        "cur": 0,
+        "epoch": 11,
+        "previous": 12,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 14,
+        "cur": 1,
+        "epoch": 12,
+        "previous": 13,
+        "changed": 4,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 15,
+        "cur": 0,
+        "epoch": 13,
+        "previous": 14,
+        "changed": 4,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 16,
+        "cur": 1,
+        "epoch": 14,
+        "previous": 15,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 17,
+        "cur": 0,
+        "epoch": 15,
+        "previous": 16,
+        "changed": 2,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 18,
+        "cur": 1,
+        "epoch": 16,
+        "previous": 17,
+        "changed": 2,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 19,
+        "cur": 0,
+        "epoch": 17,
+        "previous": 18,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 20,
+        "cur": 1,
+        "epoch": 18,
+        "previous": 19,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 21,
+        "cur": 0,
+        "epoch": 19,
+        "previous": 20,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 22,
+        "cur": 1,
+        "epoch": 20,
+        "previous": 21,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 23,
+        "cur": 0,
+        "epoch": 21,
+        "previous": 22,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 24,
+        "cur": 1,
+        "epoch": 22,
+        "previous": 23,
+        "changed": 2,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 27,
+        "cur": 1,
+        "epoch": 24,
+        "previous": 24,
+        "changed": 2,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 28,
+        "cur": 0,
+        "epoch": 23,
+        "previous": 27,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 29,
+        "cur": 1,
+        "epoch": 27,
+        "previous": 28,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 30,
+        "cur": 0,
+        "epoch": 28,
+        "previous": 29,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 31,
+        "cur": 1,
+        "epoch": 29,
+        "previous": 30,
+        "changed": 2,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 32,
+        "cur": 0,
+        "epoch": 30,
+        "previous": 31,
+        "changed": 2,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 33,
+        "cur": 1,
+        "epoch": 31,
+        "previous": 32,
+        "changed": 4,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 34,
+        "cur": 0,
+        "epoch": 32,
+        "previous": 33,
+        "changed": 4,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 35,
+        "cur": 1,
+        "epoch": 33,
+        "previous": 34,
+        "changed": 4,
+        "groups": 16,
+        "fallback": false
+      }
+    ]
+  },
+  {
+    "seed": 104,
+    "kind": "eight",
+    "pattern": "finger",
+    "N": 1024,
+    "B": 48,
+    "G": 16,
+    "F": 36,
+    "updates": 32,
+    "total": 512,
+    "safeSkipped": 302,
+    "fullFallback": 7,
+    "zeroUpdates": 1,
+    "checks": 196608,
+    "viol": 0,
+    "maskViol": 0,
+    "naiveUnsafeGroups": 17,
+    "invWork": 2276,
+    "maskWork": 2524,
+    "chosenWork": 1928,
+    "changedBones": 185,
+    "bytes": {
+      "bitset": 128,
+      "inverted": 580,
+      "boneRevision": 400,
+      "dirtyGroupMask": 4
+    },
+    "costs": {
+      "0": {
+        "groups": 210,
+        "runs": 33,
+        "proxy": 210,
+        "baseline": 512
+      },
+      "1": {
+        "groups": 210,
+        "runs": 33,
+        "proxy": 243,
+        "baseline": 544
+      },
+      "4": {
+        "groups": 210,
+        "runs": 33,
+        "proxy": 342,
+        "baseline": 640
+      },
+      "16": {
+        "groups": 232,
+        "runs": 31,
+        "proxy": 728,
+        "baseline": 1024
+      }
+    },
+    "rows": [
+      {
+        "frame": 0,
+        "cur": 0,
+        "epoch": -1,
+        "previous": -1,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 1,
+        "cur": 1,
+        "epoch": -1,
+        "previous": 0,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 2,
+        "cur": 0,
+        "epoch": 0,
+        "previous": 1,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 3,
+        "cur": 1,
+        "epoch": 1,
+        "previous": 2,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 4,
+        "cur": 0,
+        "epoch": 2,
+        "previous": 3,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 5,
+        "cur": 1,
+        "epoch": 3,
+        "previous": 4,
+        "changed": 4,
+        "groups": 5,
+        "fallback": false
+      },
+      {
+        "frame": 6,
+        "cur": 0,
+        "epoch": 4,
+        "previous": 5,
+        "changed": 4,
+        "groups": 5,
+        "fallback": false
+      },
+      {
+        "frame": 7,
+        "cur": 1,
+        "epoch": 5,
+        "previous": 6,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 10,
+        "cur": 1,
+        "epoch": 7,
+        "previous": 7,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 11,
+        "cur": 0,
+        "epoch": 6,
+        "previous": 10,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 12,
+        "cur": 1,
+        "epoch": 10,
+        "previous": 11,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 13,
+        "cur": 0,
+        "epoch": 11,
+        "previous": 12,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 14,
+        "cur": 1,
+        "epoch": 12,
+        "previous": 13,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 15,
+        "cur": 0,
+        "epoch": 13,
+        "previous": 14,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 16,
+        "cur": 1,
+        "epoch": 14,
+        "previous": 15,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 17,
+        "cur": 0,
+        "epoch": 15,
+        "previous": 16,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 18,
+        "cur": 1,
+        "epoch": 16,
+        "previous": 17,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 19,
+        "cur": 0,
+        "epoch": 17,
+        "previous": 18,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 20,
+        "cur": 1,
+        "epoch": 18,
+        "previous": 19,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 21,
+        "cur": 0,
+        "epoch": 19,
+        "previous": 20,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 22,
+        "cur": 1,
+        "epoch": 20,
+        "previous": 21,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 23,
+        "cur": 0,
+        "epoch": 21,
+        "previous": 22,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 24,
+        "cur": 1,
+        "epoch": 22,
+        "previous": 23,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 27,
+        "cur": 1,
+        "epoch": 24,
+        "previous": 24,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 28,
+        "cur": 0,
+        "epoch": 23,
+        "previous": 27,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 29,
+        "cur": 1,
+        "epoch": 27,
+        "previous": 28,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 30,
+        "cur": 0,
+        "epoch": 28,
+        "previous": 29,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 31,
+        "cur": 1,
+        "epoch": 29,
+        "previous": 30,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 32,
+        "cur": 0,
+        "epoch": 30,
+        "previous": 31,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      },
+      {
+        "frame": 33,
+        "cur": 1,
+        "epoch": 31,
+        "previous": 32,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 34,
+        "cur": 0,
+        "epoch": 32,
+        "previous": 33,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 35,
+        "cur": 1,
+        "epoch": 33,
+        "previous": 34,
+        "changed": 3,
+        "groups": 4,
+        "fallback": false
+      }
+    ]
+  },
+  {
+    "seed": 105,
+    "kind": "zero far",
+    "pattern": "finger",
+    "N": 1024,
+    "B": 48,
+    "G": 16,
+    "F": 36,
+    "updates": 32,
+    "total": 512,
+    "safeSkipped": 252,
+    "fullFallback": 7,
+    "zeroUpdates": 1,
+    "checks": 196608,
+    "viol": 0,
+    "maskViol": 0,
+    "naiveUnsafeGroups": 26,
+    "invWork": 2463,
+    "maskWork": 2516,
+    "chosenWork": 2015,
+    "changedBones": 185,
+    "bytes": {
+      "bitset": 128,
+      "inverted": 676,
+      "boneRevision": 400,
+      "dirtyGroupMask": 4
+    },
+    "costs": {
+      "0": {
+        "groups": 260,
+        "runs": 57,
+        "proxy": 260,
+        "baseline": 512
+      },
+      "1": {
+        "groups": 260,
+        "runs": 57,
+        "proxy": 317,
+        "baseline": 544
+      },
+      "4": {
+        "groups": 276,
+        "runs": 53,
+        "proxy": 488,
+        "baseline": 640
+      },
+      "16": {
+        "groups": 386,
+        "runs": 31,
+        "proxy": 882,
+        "baseline": 1024
+      }
+    },
+    "rows": [
+      {
+        "frame": 0,
+        "cur": 0,
+        "epoch": -1,
+        "previous": -1,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 1,
+        "cur": 1,
+        "epoch": -1,
+        "previous": 0,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 2,
+        "cur": 0,
+        "epoch": 0,
+        "previous": 1,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 3,
+        "cur": 1,
+        "epoch": 1,
+        "previous": 2,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 4,
+        "cur": 0,
+        "epoch": 2,
+        "previous": 3,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 5,
+        "cur": 1,
+        "epoch": 3,
+        "previous": 4,
+        "changed": 4,
+        "groups": 8,
+        "fallback": false
+      },
+      {
+        "frame": 6,
+        "cur": 0,
+        "epoch": 4,
+        "previous": 5,
+        "changed": 4,
+        "groups": 8,
+        "fallback": false
+      },
+      {
+        "frame": 7,
+        "cur": 1,
+        "epoch": 5,
+        "previous": 6,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 10,
+        "cur": 1,
+        "epoch": 7,
+        "previous": 7,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 11,
+        "cur": 0,
+        "epoch": 6,
+        "previous": 10,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 12,
+        "cur": 1,
+        "epoch": 10,
+        "previous": 11,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 13,
+        "cur": 0,
+        "epoch": 11,
+        "previous": 12,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 14,
+        "cur": 1,
+        "epoch": 12,
+        "previous": 13,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 15,
+        "cur": 0,
+        "epoch": 13,
+        "previous": 14,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 16,
+        "cur": 1,
+        "epoch": 14,
+        "previous": 15,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 17,
+        "cur": 0,
+        "epoch": 15,
+        "previous": 16,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 18,
+        "cur": 1,
+        "epoch": 16,
+        "previous": 17,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 19,
+        "cur": 0,
+        "epoch": 17,
+        "previous": 18,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 20,
+        "cur": 1,
+        "epoch": 18,
+        "previous": 19,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 21,
+        "cur": 0,
+        "epoch": 19,
+        "previous": 20,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 22,
+        "cur": 1,
+        "epoch": 20,
+        "previous": 21,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 23,
+        "cur": 0,
+        "epoch": 21,
+        "previous": 22,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 24,
+        "cur": 1,
+        "epoch": 22,
+        "previous": 23,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 27,
+        "cur": 1,
+        "epoch": 24,
+        "previous": 24,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 28,
+        "cur": 0,
+        "epoch": 23,
+        "previous": 27,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 29,
+        "cur": 1,
+        "epoch": 27,
+        "previous": 28,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 30,
+        "cur": 0,
+        "epoch": 28,
+        "previous": 29,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 31,
+        "cur": 1,
+        "epoch": 29,
+        "previous": 30,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 32,
+        "cur": 0,
+        "epoch": 30,
+        "previous": 31,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      },
+      {
+        "frame": 33,
+        "cur": 1,
+        "epoch": 31,
+        "previous": 32,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 34,
+        "cur": 0,
+        "epoch": 32,
+        "previous": 33,
+        "changed": 3,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 35,
+        "cur": 1,
+        "epoch": 33,
+        "previous": 34,
+        "changed": 3,
+        "groups": 6,
+        "fallback": false
+      }
+    ]
+  },
+  {
+    "seed": 106,
+    "kind": "local",
+    "pattern": "all",
+    "N": 1024,
+    "B": 48,
+    "G": 16,
+    "F": 36,
+    "updates": 32,
+    "total": 512,
+    "safeSkipped": 0,
+    "fullFallback": 7,
+    "zeroUpdates": 0,
+    "checks": 196608,
+    "viol": 0,
+    "maskViol": 0,
+    "naiveUnsafeGroups": 0,
+    "invWork": 5632,
+    "maskWork": 2144,
+    "chosenWork": 2144,
+    "changedBones": 1536,
+    "bytes": {
+      "bitset": 128,
+      "inverted": 452,
+      "boneRevision": 400,
+      "dirtyGroupMask": 4
+    },
+    "costs": {
+      "0": {
+        "groups": 512,
+        "runs": 32,
+        "proxy": 512,
+        "baseline": 512
+      },
+      "1": {
+        "groups": 512,
+        "runs": 32,
+        "proxy": 544,
+        "baseline": 544
+      },
+      "4": {
+        "groups": 512,
+        "runs": 32,
+        "proxy": 640,
+        "baseline": 640
+      },
+      "16": {
+        "groups": 512,
+        "runs": 32,
+        "proxy": 1024,
+        "baseline": 1024
+      }
+    },
+    "rows": [
+      {
+        "frame": 0,
+        "cur": 0,
+        "epoch": -1,
+        "previous": -1,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 1,
+        "cur": 1,
+        "epoch": -1,
+        "previous": 0,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 2,
+        "cur": 0,
+        "epoch": 0,
+        "previous": 1,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 3,
+        "cur": 1,
+        "epoch": 1,
+        "previous": 2,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 4,
+        "cur": 0,
+        "epoch": 2,
+        "previous": 3,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 5,
+        "cur": 1,
+        "epoch": 3,
+        "previous": 4,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 6,
+        "cur": 0,
+        "epoch": 4,
+        "previous": 5,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 7,
+        "cur": 1,
+        "epoch": 5,
+        "previous": 6,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 10,
+        "cur": 1,
+        "epoch": 7,
+        "previous": 7,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 11,
+        "cur": 0,
+        "epoch": 6,
+        "previous": 10,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 12,
+        "cur": 1,
+        "epoch": 10,
+        "previous": 11,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 13,
+        "cur": 0,
+        "epoch": 11,
+        "previous": 12,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 14,
+        "cur": 1,
+        "epoch": 12,
+        "previous": 13,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 15,
+        "cur": 0,
+        "epoch": 13,
+        "previous": 14,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 16,
+        "cur": 1,
+        "epoch": 14,
+        "previous": 15,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 17,
+        "cur": 0,
+        "epoch": 15,
+        "previous": 16,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 18,
+        "cur": 1,
+        "epoch": 16,
+        "previous": 17,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 19,
+        "cur": 0,
+        "epoch": 17,
+        "previous": 18,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 20,
+        "cur": 1,
+        "epoch": 18,
+        "previous": 19,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 21,
+        "cur": 0,
+        "epoch": 19,
+        "previous": 20,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 22,
+        "cur": 1,
+        "epoch": 20,
+        "previous": 21,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 23,
+        "cur": 0,
+        "epoch": 21,
+        "previous": 22,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 24,
+        "cur": 1,
+        "epoch": 22,
+        "previous": 23,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 27,
+        "cur": 1,
+        "epoch": 24,
+        "previous": 24,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 28,
+        "cur": 0,
+        "epoch": 23,
+        "previous": 27,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 29,
+        "cur": 1,
+        "epoch": 27,
+        "previous": 28,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 30,
+        "cur": 0,
+        "epoch": 28,
+        "previous": 29,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 31,
+        "cur": 1,
+        "epoch": 29,
+        "previous": 30,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 32,
+        "cur": 0,
+        "epoch": 30,
+        "previous": 31,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      },
+      {
+        "frame": 33,
+        "cur": 1,
+        "epoch": 31,
+        "previous": 32,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 34,
+        "cur": 0,
+        "epoch": 32,
+        "previous": 33,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 35,
+        "cur": 1,
+        "epoch": 33,
+        "previous": 34,
+        "changed": 48,
+        "groups": 16,
+        "fallback": false
+      }
+    ]
+  },
+  {
+    "seed": 107,
+    "kind": "local",
+    "pattern": "unchanged",
+    "N": 1024,
+    "B": 48,
+    "G": 16,
+    "F": 36,
+    "updates": 32,
+    "total": 512,
+    "safeSkipped": 394,
+    "fullFallback": 7,
+    "zeroUpdates": 23,
+    "checks": 196608,
+    "viol": 0,
+    "maskViol": 0,
+    "naiveUnsafeGroups": 3,
+    "invWork": 1798,
+    "maskWork": 2528,
+    "chosenWork": 1580,
+    "changedBones": 98,
+    "bytes": {
+      "bitset": 128,
+      "inverted": 452,
+      "boneRevision": 400,
+      "dirtyGroupMask": 4
+    },
+    "costs": {
+      "0": {
+        "groups": 118,
+        "runs": 11,
+        "proxy": 118,
+        "baseline": 512
+      },
+      "1": {
+        "groups": 118,
+        "runs": 11,
+        "proxy": 129,
+        "baseline": 544
+      },
+      "4": {
+        "groups": 118,
+        "runs": 11,
+        "proxy": 162,
+        "baseline": 640
+      },
+      "16": {
+        "groups": 144,
+        "runs": 9,
+        "proxy": 288,
+        "baseline": 1024
+      }
+    },
+    "rows": [
+      {
+        "frame": 0,
+        "cur": 0,
+        "epoch": -1,
+        "previous": -1,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 1,
+        "cur": 1,
+        "epoch": -1,
+        "previous": 0,
+        "changed": 48,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 2,
+        "cur": 0,
+        "epoch": 0,
+        "previous": 1,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 3,
+        "cur": 1,
+        "epoch": 1,
+        "previous": 2,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 4,
+        "cur": 0,
+        "epoch": 2,
+        "previous": 3,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 5,
+        "cur": 1,
+        "epoch": 3,
+        "previous": 4,
+        "changed": 1,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 6,
+        "cur": 0,
+        "epoch": 4,
+        "previous": 5,
+        "changed": 1,
+        "groups": 3,
+        "fallback": false
+      },
+      {
+        "frame": 7,
+        "cur": 1,
+        "epoch": 5,
+        "previous": 6,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 10,
+        "cur": 1,
+        "epoch": 7,
+        "previous": 7,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 11,
+        "cur": 0,
+        "epoch": 6,
+        "previous": 10,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 12,
+        "cur": 1,
+        "epoch": 10,
+        "previous": 11,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 13,
+        "cur": 0,
+        "epoch": 11,
+        "previous": 12,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 14,
+        "cur": 1,
+        "epoch": 12,
+        "previous": 13,
+        "changed": 0,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 15,
+        "cur": 0,
+        "epoch": 13,
+        "previous": 14,
+        "changed": 0,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 16,
+        "cur": 1,
+        "epoch": 14,
+        "previous": 15,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 17,
+        "cur": 0,
+        "epoch": 15,
+        "previous": 16,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 18,
+        "cur": 1,
+        "epoch": 16,
+        "previous": 17,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 19,
+        "cur": 0,
+        "epoch": 17,
+        "previous": 18,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 20,
+        "cur": 1,
+        "epoch": 18,
+        "previous": 19,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 21,
+        "cur": 0,
+        "epoch": 19,
+        "previous": 20,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 22,
+        "cur": 1,
+        "epoch": 20,
+        "previous": 21,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 23,
+        "cur": 0,
+        "epoch": 21,
+        "previous": 22,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 24,
+        "cur": 1,
+        "epoch": 22,
+        "previous": 23,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 27,
+        "cur": 1,
+        "epoch": 24,
+        "previous": 24,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 28,
+        "cur": 0,
+        "epoch": 23,
+        "previous": 27,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 29,
+        "cur": 1,
+        "epoch": 27,
+        "previous": 28,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 30,
+        "cur": 0,
+        "epoch": 28,
+        "previous": 29,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 31,
+        "cur": 1,
+        "epoch": 29,
+        "previous": 30,
+        "changed": 0,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 32,
+        "cur": 0,
+        "epoch": 30,
+        "previous": 31,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      },
+      {
+        "frame": 33,
+        "cur": 1,
+        "epoch": 31,
+        "previous": 32,
+        "changed": 0,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 34,
+        "cur": 0,
+        "epoch": 32,
+        "previous": 33,
+        "changed": 0,
+        "groups": 16,
+        "fallback": true
+      },
+      {
+        "frame": 35,
+        "cur": 1,
+        "epoch": 33,
+        "previous": 34,
+        "changed": 0,
+        "groups": 0,
+        "fallback": false
+      }
+    ]
+  }
+]
