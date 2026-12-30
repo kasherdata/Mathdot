@@ -1,0 +1,16 @@
+sine n 174080 mismatch 0 meanabs [0.010008 0.024274 0.013757 0.003061 0.000981 0.000251] lit-class mismatch [np.int64(7121), np.int64(7121), np.int64(7121), np.int64(2575), np.int64(874), np.int64(240)] native false bright flux 0.010007766645370004
+ribbed n 174080 mismatch 0 meanabs [0.043878 0.039015 0.047789 0.013348 0.003354 0.000901] lit-class mismatch [np.int64(16257), np.int64(16257), np.int64(16257), np.int64(5588), np.int64(1599), np.int64(465)] native false bright flux 0.043878395993553546
+saw n 174080 mismatch 0 meanabs [0.033559 0.034805 0.033938 0.011265 0.003186 0.000879] lit-class mismatch [np.int64(13598), np.int64(13598), np.int64(13598), np.int64(3486), np.int64(917), np.int64(262)] native false bright flux 0.03355905803401998
+double n 174080 mismatch 0 meanabs [0.018853 0.024016 0.021567 0.004607 0.001144 0.000303] lit-class mismatch [np.int64(11306), np.int64(11306), np.int64(11306), np.int64(3109), np.int64(796), np.int64(222)] native false bright flux 0.01885306869494399
+pits n 174080 mismatch 0 meanabs [0.024779 0.023256 0.023087 0.006167 0.001537 0.000436] lit-class mismatch [np.int64(8523), np.int64(8523), np.int64(8523), np.int64(2336), np.int64(610), np.int64(167)] native false bright flux 0.02477944021464033
+ridge n 174080 mismatch 0 meanabs [0.02853  0.031254 0.03507  0.010074 0.002604 0.00068 ] lit-class mismatch [np.int64(20735), np.int64(20735), np.int64(20735), np.int64(6120), np.int64(1515), np.int64(400)] native false bright flux 0.028529536431014
+flat n 174080 mismatch 0 meanabs [0. 0. 0. 0. 0. 0.] lit-class mismatch [np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] native false bright flux 0.0
+interval through sine inside samples 32896 bad 0 same-active 24415 same-active bad 0 bounds false 0 unresolved 4883 endpoint linear wrong 27
+interval through ribbed inside samples 65792 bad 0 same-active 48830 same-active bad 0 bounds false 0 unresolved 32125 endpoint linear wrong 592
+interval through saw inside samples 98688 bad 0 same-active 76843 same-active bad 0 bounds false 0 unresolved 41634 endpoint linear wrong 892
+interval through double inside samples 131584 bad 0 same-active 102029 same-active bad 0 bounds false 0 unresolved 54227 endpoint linear wrong 1391
+interval through pits inside samples 164480 bad 0 same-active 124645 same-active bad 0 bounds false 0 unresolved 68876 endpoint linear wrong 1941
+interval through ridge inside samples 197376 bad 0 same-active 153429 same-active bad 0 bounds false 0 unresolved 86609 endpoint linear wrong 2278
+interval through flat inside samples 230272 bad 0 same-active 186325 same-active bad 0 bounds false 0 unresolved 86609 endpoint linear wrong 2278
+TOTAL [0.         0.02280104 0.02523133 0.02502981 0.00693162 0.00182951
+ 0.00049277]
