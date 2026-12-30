@@ -1,0 +1,135 @@
+=== glosslogA ===
+build 400 2048 miss 0 reciprocity max normalized 0.010409214442106756 precap row max 1.0251178919020287 removed relative mass 0.004154699543768681 postcap rows min,max 0.9773302239362168 0.9998483022557483
+build 400 2048 miss 0 reciprocity max normalized 0.010409214442106756 precap row max 1.0242113148023473 removed relative mass 0.004215882482879962 postcap rows min,max 0.9774400139934708 0.9997029392534827
+anchor training samples 131072 average ray visits 1.651336669921875 cache mean [0.49765219 0.30881008 0.30569272]
+anchor heldout mean [0.49752875 0.30839128 0.30517447] cost 1.6507186889648438 cache-only bias 0.0010240916561016144 exact anchor current rough/view bias 0.0 reference disagreement 0.0015468121556087007 full variance 0.5116338158278289 fixed CV {'full': np.float64(0.32749), 'row': np.float64(0.52261), 'add': np.float64(0.48264), 'r1': np.float64(0.40316), 'r2': np.float64(0.35015), 'r4': np.float64(0.32377), 'r8': np.float64(0.31654)} pilot CV {'full': np.float64(0.32889), 'row': np.float64(0.52573), 'add': np.float64(0.48641), 'r1': np.float64(0.41128), 'r2': np.float64(0.35874), 'r4': np.float64(0.33018), 'r8': np.float64(0.32148)} pilot coeff row/r4 [0.91521666 0.9114145  0.95576135] [0.88047325 0.88101632 0.97339058]
+x .02 mean [0.4986866  0.30869735 0.30525017] cost 1.659576416015625 cache-only bias 0.0017097243842558688 exact anchor current rough/view bias 0.0018149560887874333 reference disagreement 0.0005980676650803871 full variance 0.5110332652330621 fixed CV {'full': np.float64(0.33131), 'row': np.float64(0.52905), 'add': np.float64(0.48804), 'r1': np.float64(0.40774), 'r2': np.float64(0.35397), 'r4': np.float64(0.32733), 'r8': np.float64(0.31986)} pilot CV {'full': np.float64(0.33076), 'row': np.float64(0.53214), 'add': np.float64(0.4914), 'r1': np.float64(0.4122), 'r2': np.float64(0.35941), 'r4': np.float64(0.3316), 'r8': np.float64(0.32254)} pilot coeff row/r4 [0.90968464 0.90015423 0.94686244] [0.89999042 0.89149354 0.96950915]
+x .10 mean [0.50218463 0.30901445 0.30440111] cost 1.6930084228515625 cache-only bias 0.007108921845606861 exact anchor current rough/view bias 0.007174155807238492 reference disagreement 0.0011170032266049862 full variance 0.5080050069098314 fixed CV {'full': np.float64(0.37053), 'row': np.float64(0.56804), 'add': np.float64(0.52358), 'r1': np.float64(0.44464), 'r2': np.float64(0.38982), 'r4': np.float64(0.36368), 'r8': np.float64(0.35704)} pilot CV {'full': np.float64(0.36728), 'row': np.float64(0.56818), 'add': np.float64(0.52416), 'r1': np.float64(0.4446), 'r2': np.float64(0.38905), 'r4': np.float64(0.36278), 'r8': np.float64(0.35608)} pilot coeff row/r4 [0.98926852 1.00848101 1.02610461] [0.96455609 0.97260724 1.01082922]
+x .30 mean [0.50381579 0.30832885 0.30188724] cost 1.7650222778320312 cache-only bias 0.010943477462000048 exact anchor current rough/view bias 0.010695462699818397 reference disagreement 0.0013635179032840006 full variance 0.5096168345338739 fixed CV {'full': np.float64(0.57909), 'row': np.float64(0.73511), 'add': np.float64(0.68354), 'r1': np.float64(0.62232), 'r2': np.float64(0.57632), 'r4': np.float64(0.55847), 'r8': np.float64(0.5587)} pilot CV {'full': np.float64(0.54621), 'row': np.float64(0.71372), 'add': np.float64(0.66607), 'r1': np.float64(0.60281), 'r2': np.float64(0.55589), 'r4': np.float64(0.53664), 'r8': np.float64(0.53398)} pilot coeff row/r4 [0.79797783 0.84186767 0.95186439] [0.8119037  0.84562701 0.95863062]
+x .80 mean [0.27947089 0.15776453 0.11585678] cost 1.870574951171875 cache-only bias 0.9562583738041537 exact anchor current rough/view bias 0.9545688591998942 reference disagreement 0.0009726455361239326 full variance 0.4099252239068484 fixed CV {'full': np.float64(1.24269), 'row': np.float64(0.95586), 'add': np.float64(0.968), 'r1': np.float64(1.0626), 'r2': np.float64(1.1292), 'r4': np.float64(1.16915), 'r8': np.float64(1.19853)} pilot CV {'full': np.float64(0.8641), 'row': np.float64(0.82496), 'add': np.float64(0.81785), 'r1': np.float64(0.83665), 'r2': np.float64(0.8445), 'r4': np.float64(0.85005), 'r8': np.float64(0.85623)} pilot coeff row/r4 [0.62438491 0.63917178 0.38197708] [0.53974901 0.50795728 0.2207631 ]
+view small mean [0.49461559 0.30741486 0.30213616] cost 1.6383056640625 cache-only bias 0.007436870901201648 exact anchor current rough/view bias 0.0 reference disagreement 0.0006563573002095918 full variance 0.5108617477136537 fixed CV {'full': np.float64(0.34307), 'row': np.float64(0.5195), 'add': np.float64(0.48171), 'r1': np.float64(0.40803), 'r2': np.float64(0.35828), 'r4': np.float64(0.33456), 'r8': np.float64(0.32934)} pilot CV {'full': np.float64(0.34191), 'row': np.float64(0.52302), 'add': np.float64(0.48535), 'r1': np.float64(0.41415), 'r2': np.float64(0.36451), 'r4': np.float64(0.33833), 'r8': np.float64(0.33201)} pilot coeff row/r4 [0.91513166 0.90390485 0.95727538] [0.90221294 0.89276473 0.96818666]
+view large mean [0.49436248 0.33818063 0.29117748] cost 1.17864990234375 cache-only bias 0.04944137257945716 exact anchor current rough/view bias 0.0 reference disagreement 0.0009707017670609973 full variance 0.6220512812968633 fixed CV {'full': np.float64(0.89271), 'row': np.float64(0.66361), 'add': np.float64(0.68751), 'r1': np.float64(0.76337), 'r2': np.float64(0.81633), 'r4': np.float64(0.84696), 'r8': np.float64(0.86356)} pilot CV {'full': np.float64(0.77592), 'row': np.float64(0.65846), 'add': np.float64(0.67497), 'r1': np.float64(0.72096), 'r2': np.float64(0.74457), 'r4': np.float64(0.75882), 'r8': np.float64(0.76497)} pilot coeff row/r4 [0.87396483 1.03235049 0.77427674] [0.69575837 0.73481391 0.37652592]
+rough narrow mean [0.54942276 0.32051483 0.33929328] cost 1.908172607421875 cache-only bias 0.08713890085232807 exact anchor current rough/view bias 0.0 reference disagreement 0.0006866608193706135 full variance 0.37985944363090546 fixed CV {'full': np.float64(1.47348), 'row': np.float64(1.5827), 'add': np.float64(1.42152), 'r1': np.float64(1.4069), 'r2': np.float64(1.38608), 'r4': np.float64(1.40336), 'r8': np.float64(1.42614)} pilot CV {'full': np.float64(0.91343), 'row': np.float64(0.99878), 'add': np.float64(0.96747), 'r1': np.float64(0.93497), 'r2': np.float64(0.91039), 'r4': np.float64(0.90752), 'r8': np.float64(0.90842)} pilot coeff row/r4 [0.02414636 0.         0.04124322] [0.17241049 0.17739763 0.51740635]
+rough wider mean [0.47426407 0.31046311 0.29365023] cost 1.3812332153320312 cache-only bias 0.04128798140819624 exact anchor current rough/view bias 0.0 reference disagreement 0.0005952557459844816 full variance 0.7148405145090793 fixed CV {'full': np.float64(1.2855), 'row': np.float64(1.19858), 'add': np.float64(1.20496), 'r1': np.float64(1.22892), 'r2': np.float64(1.23974), 'r4': np.float64(1.24959), 'r8': np.float64(1.26162)} pilot CV {'full': np.float64(0.96403), 'row': np.float64(0.97824), 'add': np.float64(0.97469), 'r1': np.float64(0.96921), 'r2': np.float64(0.96436), 'r4': np.float64(0.96202), 'r8': np.float64(0.96235)} pilot coeff row/r4 [0.116957   0.16233268 0.44670125] [0.14300855 0.20359268 0.45670082]
+occluder .12 mean [0.48667161 0.30003833 0.29333946] cost 1.5958938598632812 cache-only bias 0.029116812206842133 exact anchor current rough/view bias 0.028171909177293373 reference disagreement 0.001675410871478382 full variance 0.49931503225815327 fixed CV {'full': np.float64(0.38564), 'row': np.float64(0.52676), 'add': np.float64(0.49129), 'r1': np.float64(0.43235), 'r2': np.float64(0.38761), 'r4': np.float64(0.36851), 'r8': np.float64(0.36672)} pilot CV {'full': np.float64(0.38074), 'row': np.float64(0.52924), 'add': np.float64(0.49391), 'r1': np.float64(0.43644), 'r2': np.float64(0.39184), 'r4': np.float64(0.37001), 'r8': np.float64(0.36658)} pilot coeff row/r4 [0.90203959 0.9108763  0.95010148] [0.87778549 0.87016431 0.9146817 ]
+combined mean [0.4965358  0.33185401 0.28822318] cost 1.2343597412109375 cache-only bias 0.04364081146735093 exact anchor current rough/view bias 0.06026195398455443 reference disagreement 0.0004702873793671205 full variance 0.7604470629486355 fixed CV {'full': np.float64(1.43646), 'row': np.float64(1.27404), 'add': np.float64(1.29181), 'r1': np.float64(1.34272), 'r2': np.float64(1.37837), 'r4': np.float64(1.40056), 'r8': np.float64(1.41322)} pilot CV {'full': np.float64(0.99806), 'row': np.float64(0.99831), 'add': np.float64(0.99769), 'r1': np.float64(0.99776), 'r2': np.float64(0.99766), 'r4': np.float64(0.99787), 'r8': np.float64(0.99779)} pilot coeff row/r4 [0.09405793 0.00371061 0.02561937] [0.09711864 0.0137048  0.02592348]
+
+=== glosslogB ===
+build 400 2048 miss 0 reciprocity max normalized 0.010409214442106756 precap row max 1.0251178919020287 removed relative mass 0.004154699543768681 postcap rows min,max 0.9773302239362168 0.9998483022557483
+build 400 2048 miss 0 reciprocity max normalized 0.010409214442106756 precap row max 1.0242113148023473 removed relative mass 0.004215882482879962 postcap rows min,max 0.9774400139934708 0.9997029392534827
+anchor training samples 1024 average ray visits 1.654296875 cache mean [0.49382113 0.30771814 0.30528765]
+training 8 4 1 anchor [('row', 0.7946), ('r1', 0.8782), ('r2', 0.8984), ('r4', 1.0237), ('full', 1.1635)]
+training 8 4 1 near .02 [('row', 0.8009), ('r1', 0.8839), ('r2', 0.9044), ('r4', 1.0292), ('full', 1.1698)]
+training 8 4 1 near .10 [('row', 0.8256), ('r1', 0.9043), ('r2', 0.9268), ('r4', 1.0526), ('full', 1.193)]
+training 8 4 1 moving bench [('row', 0.8044), ('r1', 0.9028), ('r2', 0.9387), ('r4', 1.0712), ('full', 1.2223)]
+training 8 4 1 rough negative [('row', 1.1129), ('r1', 1.2266), ('r2', 1.2949), ('r4', 1.3987), ('full', 1.5215)]
+anchor training samples 4096 average ray visits 1.650146484375 cache mean [0.50105802 0.31396252 0.31382973]
+training 8 4 4 anchor [('row', 0.7631), ('r1', 0.6978), ('r2', 0.6896), ('r4', 0.7156), ('full', 0.7542)]
+training 8 4 4 near .02 [('row', 0.77), ('r1', 0.7032), ('r2', 0.6953), ('r4', 0.7212), ('full', 0.759)]
+training 8 4 4 near .10 [('row', 0.7978), ('r1', 0.729), ('r2', 0.7209), ('r4', 0.7464), ('full', 0.7846)]
+training 8 4 4 moving bench [('row', 0.7686), ('r1', 0.7208), ('r2', 0.7196), ('r4', 0.7463), ('full', 0.7891)]
+training 8 4 4 rough negative [('row', 1.139), ('r1', 1.18), ('r2', 1.2026), ('r4', 1.2281), ('full', 1.2693)]
+anchor training samples 4096 average ray visits 1.650390625 cache mean [0.50115262 0.31037674 0.30692192]
+training 16 4 1 anchor [('row', 0.5475), ('r1', 0.5355), ('r2', 0.5545), ('r4', 0.5981), ('full', 0.7326)]
+training 16 4 1 near .02 [('row', 0.5539), ('r1', 0.5405), ('r2', 0.5577), ('r4', 0.6007), ('full', 0.736)]
+training 16 4 1 near .10 [('row', 0.601), ('r1', 0.5842), ('r2', 0.6022), ('r4', 0.6489), ('full', 0.7884)]
+training 16 4 1 moving bench [('row', 0.5562), ('r1', 0.5585), ('r2', 0.5892), ('r4', 0.643), ('full', 0.7862)]
+training 16 4 1 rough negative [('row', 1.1978), ('r1', 1.256), ('r2', 1.3039), ('r4', 1.3646), ('full', 1.4822)]
+anchor training samples 16384 average ray visits 1.6522216796875 cache mean [0.50115513 0.31055697 0.30596429]
+training 16 8 1 anchor [('row', 0.5271), ('r1', 0.4167), ('r2', 0.3788), ('r4', 0.4182), ('full', 0.5921)]
+training 16 8 1 near .02 [('row', 0.5331), ('r1', 0.4209), ('r2', 0.3824), ('r4', 0.4209), ('full', 0.5922)]
+training 16 8 1 near .10 [('row', 0.5782), ('r1', 0.4661), ('r2', 0.4262), ('r4', 0.4641), ('full', 0.6381)]
+training 16 8 1 moving bench [('row', 0.5304), ('r1', 0.4411), ('r2', 0.4111), ('r4', 0.4549), ('full', 0.652)]
+training 16 8 1 rough negative [('row', 1.2017), ('r1', 1.2392), ('r2', 1.2584), ('r4', 1.2962), ('full', 1.4717)]
+anchor training samples 32768 average ray visits 1.650177001953125 cache mean [0.49757047 0.3080395  0.30474826]
+training 16 8 2 anchor [('row', 0.5258), ('r1', 0.4107), ('r2', 0.3609), ('r4', 0.3589), ('full', 0.435)]
+training 16 8 2 near .02 [('row', 0.5318), ('r1', 0.4146), ('r2', 0.3637), ('r4', 0.3607), ('full', 0.4359)]
+training 16 8 2 near .10 [('row', 0.576), ('r1', 0.4574), ('r2', 0.4042), ('r4', 0.4007), ('full', 0.475)]
+training 16 8 2 moving bench [('row', 0.5308), ('r1', 0.4401), ('r2', 0.3995), ('r4', 0.4038), ('full', 0.4998)]
+training 16 8 2 rough negative [('row', 1.1966), ('r1', 1.2291), ('r2', 1.2425), ('r4', 1.262), ('full', 1.3573)]
+anchor training samples 131072 average ray visits 1.651336669921875 cache mean [0.49765219 0.30881008 0.30569272]
+training 16 8 8 anchor [('row', 0.5238), ('r1', 0.4035), ('r2', 0.3504), ('r4', 0.3237), ('full', 0.3298)]
+training 16 8 8 near .02 [('row', 0.5291), ('r1', 0.4065), ('r2', 0.3527), ('r4', 0.3259), ('full', 0.3322)]
+training 16 8 8 near .10 [('row', 0.5724), ('r1', 0.4485), ('r2', 0.3929), ('r4', 0.3667), ('full', 0.3731)]
+training 16 8 8 moving bench [('row', 0.5287), ('r1', 0.4334), ('r2', 0.3893), ('r4', 0.3696), ('full', 0.3894)]
+training 16 8 8 rough negative [('row', 1.1988), ('r1', 1.2295), ('r2', 1.2403), ('r4', 1.2497), ('full', 1.2868)]
+anchor training samples 4096 average ray visits 1.650390625 cache mean [0.50115262 0.31037674 0.30692192]
+QMC anchor spp 4 base MSE 0.12941927104438672 ratio {'row': np.float64(0.5287321199494), 'r1': np.float64(0.5577987950927558), 'r2': np.float64(0.610430147180207), 'r4': np.float64(0.6649121218198633), 'full': np.float64(0.7395658211360977)}
+QMC anchor spp 16 base MSE 0.025534389758747847 ratio {'row': np.float64(0.6814142587029185), 'r1': np.float64(0.7759708663719664), 'r2': np.float64(0.8196533444780261), 'r4': np.float64(0.9225769163849113), 'full': np.float64(1.0495228848374833)}
+QMC anchor spp 64 base MSE 0.003874328407287893 ratio {'row': np.float64(0.8650488901948188), 'r1': np.float64(0.9357999057644839), 'r2': np.float64(1.0387576117063653), 'r4': np.float64(1.1030213000403326), 'full': np.float64(1.3147964570754764)}
+QMC near .02 spp 4 base MSE 0.12874077671383138 ratio {'row': np.float64(0.5297150336460972), 'r1': np.float64(0.5595007411879), 'r2': np.float64(0.6153299031336016), 'r4': np.float64(0.6724816228234837), 'full': np.float64(0.7464398049183901)}
+QMC near .02 spp 16 base MSE 0.02558666371045578 ratio {'row': np.float64(0.676271867477554), 'r1': np.float64(0.7632106699962486), 'r2': np.float64(0.8068282704790287), 'r4': np.float64(0.9055746576031555), 'full': np.float64(1.0311570622861788)}
+QMC near .02 spp 64 base MSE 0.0038638605950511236 ratio {'row': np.float64(0.8575514242022012), 'r1': np.float64(0.9408918401442218), 'r2': np.float64(1.029501108024376), 'r4': np.float64(1.0999628651748057), 'full': np.float64(1.315271084833866)}
+QMC near .10 spp 4 base MSE 0.12813520665616726 ratio {'row': np.float64(0.5465482601968581), 'r1': np.float64(0.572721162213901), 'r2': np.float64(0.6036752557278616), 'r4': np.float64(0.6669851961666131), 'full': np.float64(0.7714883552076007)}
+QMC near .10 spp 16 base MSE 0.024937623385161083 ratio {'row': np.float64(0.6847748099800844), 'r1': np.float64(0.7585735944556954), 'r2': np.float64(0.7818878430803364), 'r4': np.float64(0.8837041789361101), 'full': np.float64(1.0393042369609846)}
+QMC near .10 spp 64 base MSE 0.004050076474471245 ratio {'row': np.float64(0.8285081010477038), 'r1': np.float64(0.9011363509381854), 'r2': np.float64(0.9818077569382543), 'r4': np.float64(1.0445334787092688), 'full': np.float64(1.2342707020469057)}
+QMC moving bench spp 4 base MSE 0.1276696414692664 ratio {'row': np.float64(0.5309428440634258), 'r1': np.float64(0.6070378349556871), 'r2': np.float64(0.6796553046600619), 'r4': np.float64(0.738105732047093), 'full': np.float64(0.7949534047484734)}
+QMC moving bench spp 16 base MSE 0.02417640994581112 ratio {'row': np.float64(0.7120084165255713), 'r1': np.float64(0.8252629326788581), 'r2': np.float64(0.8698463249383772), 'r4': np.float64(0.9741543593605863), 'full': np.float64(1.0643163642245852)}
+QMC moving bench spp 64 base MSE 0.0037919387824202214 ratio {'row': np.float64(0.9078358515338324), 'r1': np.float64(0.9727552831839033), 'r2': np.float64(1.06402863764471), 'r4': np.float64(1.1401149327730034), 'full': np.float64(1.3472961262303034)}
+QMC rough negative spp 4 base MSE 0.15265572322638507 ratio {'row': np.float64(1.240054775069372), 'r1': np.float64(1.4309663087913223), 'r2': np.float64(1.5597128946134875), 'r4': np.float64(1.6663648578810772), 'full': np.float64(1.7580996919489384)}
+QMC rough negative spp 16 base MSE 0.023156041736991102 ratio {'row': np.float64(1.7243668418988927), 'r1': np.float64(1.9238353587314005), 'r2': np.float64(1.96374649988209), 'r4': np.float64(2.077789573505598), 'full': np.float64(2.22842581234748)}
+QMC rough negative spp 64 base MSE 0.0037562750048404075 ratio {'row': np.float64(1.3064305356334784), 'r1': np.float64(1.3603037168249323), 'r2': np.float64(1.4464688353919863), 'r4': np.float64(1.6100076849457035), 'full': np.float64(1.7550827228962267)}
+
+=== glosslogQ ===
+build 400 2048 miss 0 reciprocity max normalized 0.010409214442106756 precap row max 1.0251178919020287 removed relative mass 0.004154699543768681 postcap rows min,max 0.9773302239362168 0.9998483022557483
+build 400 2048 miss 0 reciprocity max normalized 0.010409214442106756 precap row max 1.0242113148023473 removed relative mass 0.004215882482879962 postcap rows min,max 0.9774400139934708 0.9997029392534827
+anchor training samples 16384 average ray visits 1.6522216796875 cache mean [0.50115513 0.31055697 0.30596429]
+QMC anchor spp 4 base MSE 0.12941927104438672 ratio {'row': np.float64(0.5082461980224563), 'r1': np.float64(0.4029433550105099), 'r2': np.float64(0.40373515250168635), 'r4': np.float64(0.447181109042747), 'full': np.float64(0.6163705737978923)}
+QMC anchor spp 16 base MSE 0.025534389758747847 ratio {'row': np.float64(0.6445290737070125), 'r1': np.float64(0.6150869128858337), 'r2': np.float64(0.5964780793185371), 'r4': np.float64(0.6851496409574472), 'full': np.float64(0.9020493992280056)}
+QMC anchor spp 64 base MSE 0.003874328407287893 ratio {'row': np.float64(0.8361818944157539), 'r1': np.float64(0.8031248716831133), 'r2': np.float64(0.7529625671733873), 'r4': np.float64(0.8411687479215263), 'full': np.float64(1.126835752143518)}
+QMC near .02 spp 4 base MSE 0.12874077671383138 ratio {'row': np.float64(0.5102495940234512), 'r1': np.float64(0.40409346555288184), 'r2': np.float64(0.4087466888873446), 'r4': np.float64(0.4531376944183685), 'full': np.float64(0.6209820033630836)}
+QMC near .02 spp 16 base MSE 0.02558666371045578 ratio {'row': np.float64(0.6395573309447515), 'r1': np.float64(0.6081706525717973), 'r2': np.float64(0.5947315716584871), 'r4': np.float64(0.6900757177904345), 'full': np.float64(0.8968280908268268)}
+QMC near .02 spp 64 base MSE 0.0038638605950511236 ratio {'row': np.float64(0.8413906451349381), 'r1': np.float64(0.8032667950595656), 'r2': np.float64(0.7511052577768091), 'r4': np.float64(0.8307645347361746), 'full': np.float64(1.1050730275370926)}
+QMC near .10 spp 4 base MSE 0.12813520665616726 ratio {'row': np.float64(0.5296296101004275), 'r1': np.float64(0.42451924336524827), 'r2': np.float64(0.4372149863125295), 'r4': np.float64(0.46149209065272095), 'full': np.float64(0.6244226631136781)}
+QMC near .10 spp 16 base MSE 0.024937623385161083 ratio {'row': np.float64(0.6522727820476859), 'r1': np.float64(0.6194769373506231), 'r2': np.float64(0.6060378773459772), 'r4': np.float64(0.6825586487685504), 'full': np.float64(0.8723717236114851)}
+QMC near .10 spp 64 base MSE 0.004050076474471245 ratio {'row': np.float64(0.7991383122881384), 'r1': np.float64(0.7716719317083962), 'r2': np.float64(0.7557881058136654), 'r4': np.float64(0.823861317867281), 'full': np.float64(1.0428304569880467)}
+QMC moving bench spp 4 base MSE 0.1276696414692664 ratio {'row': np.float64(0.5083947765702166), 'r1': np.float64(0.4521553418255151), 'r2': np.float64(0.44487239988432115), 'r4': np.float64(0.5062730776750848), 'full': np.float64(0.6533926041854419)}
+QMC moving bench spp 16 base MSE 0.02417640994581112 ratio {'row': np.float64(0.6804318655482473), 'r1': np.float64(0.682267438193561), 'r2': np.float64(0.6561015874454293), 'r4': np.float64(0.7523126398385861), 'full': np.float64(1.0298325672536668)}
+QMC moving bench spp 64 base MSE 0.0037919387824202214 ratio {'row': np.float64(0.8651208338550826), 'r1': np.float64(0.8495144480067426), 'r2': np.float64(0.7709148331843416), 'r4': np.float64(0.8599899762881709), 'full': np.float64(1.1703194830493244)}
+QMC rough negative spp 4 base MSE 0.15265572322638507 ratio {'row': np.float64(1.23578972639292), 'r1': np.float64(1.4056795724372506), 'r2': np.float64(1.45085591976232), 'r4': np.float64(1.4802159218649218), 'full': np.float64(1.7373810515042214)}
+QMC rough negative spp 16 base MSE 0.023156041736991102 ratio {'row': np.float64(1.695928661730147), 'r1': np.float64(1.751677155218862), 'r2': np.float64(1.800120690524969), 'r4': np.float64(1.892063545855169), 'full': np.float64(2.183827595583575)}
+QMC rough negative spp 64 base MSE 0.0037562750048404075 ratio {'row': np.float64(1.334032739526578), 'r1': np.float64(1.2997277949006372), 'r2': np.float64(1.3255053063340847), 'r4': np.float64(1.4638451380311055), 'full': np.float64(1.8694139911298515)}
+
+=== glossprobelog ===
+build 400 2048 miss 0 reciprocity max normalized 0.010409214442106756 precap row max 1.0251178919020287 removed relative mass 0.004154699543768681 postcap rows min,max 0.9773302239362168 0.9998483022557483
+build 400 2048 miss 0 reciprocity max normalized 0.010409214442106756 precap row max 1.0242113148023473 removed relative mass 0.004215882482879962 postcap rows min,max 0.9774400139934708 0.9997029392534827
+probe anchor actual mean [0.49740928 0.30832487 0.30514929] relative mean bias [('ideal anchor', 0.0), ('ideal box reprojection', 0.0), ('SH2', 0.12416), ('box SH2', 0.12416), ('SH4', 0.13922), ('box SH4', 0.13922), ('SH8', 0.01469), ('box SH8', 0.01469)]
+probe near actual mean [0.50241892 0.30948488 0.30511599] relative mean bias [('ideal anchor', 0.00774), ('ideal box reprojection', 0.01636), ('SH2', 0.12864), ('box SH2', 0.14308), ('SH4', 0.14154), ('box SH4', 0.15422), ('SH8', 0.02166), ('box SH8', 0.03008)]
+probe far actual mean [0.27975309 0.15802734 0.11601047] relative mean bias [('ideal anchor', 0.9519), ('ideal box reprojection', 0.86247), ('SH2', 0.71611), ('box SH2', 0.51632), ('SH4', 0.71903), ('box SH4', 0.57013), ('SH8', 0.92451), ('box SH8', 0.84483)]
+probe view large actual mean [0.49435876 0.33807592 0.29097731] relative mean bias [('ideal anchor', 0.0), ('ideal box reprojection', 0.0), ('SH2', 0.23107), ('box SH2', 0.23107), ('SH4', 0.07349), ('box SH4', 0.07349), ('SH8', 0.01073), ('box SH8', 0.01073)]
+probe rough .35 actual mean [0.4745947  0.31060725 0.29366669] relative mean bias [('ideal anchor', 0.0), ('ideal box reprojection', 0.0), ('SH2', 0.04542), ('box SH2', 0.04542), ('SH4', 0.02822), ('box SH4', 0.02822), ('SH8', 0.00202), ('box SH8', 0.00202)]
+probe moved bench actual mean [0.48739254 0.30062153 0.29380878] relative mean bias [('ideal anchor', 0.02638), ('ideal box reprojection', 0.02638), ('SH2', 0.10104), ('box SH2', 0.10104), ('SH4', 0.11819), ('box SH4', 0.11819), ('SH8', 0.01327), ('box SH8', 0.01327)]
+
+=== glosschecklog ===
+GGX check 0.07 0.18 VNDF [0.83074214 0.59048348] NDF [0.83074466 0.59048284] absolute max 2.527716134181901e-06
+GGX check 0.07 0.526 VNDF [0.84227273 0.70352747] NDF [0.84227624 0.70352968] absolute max 3.506550740883796e-06
+GGX check 0.07 0.95 VNDF [0.84506915 0.97666467] NDF [0.84506991 0.97666506] absolute max 7.579010552483112e-07
+GGX check 0.18 0.18 VNDF [0.75699679 0.63529003] NDF [0.75701398 0.63531201] absolute max 2.1985214074371484e-05
+GGX check 0.18 0.526 VNDF [0.78127302 0.69833217] NDF [0.78127194 0.69833137] absolute max 1.0781067729670468e-06
+GGX check 0.18 0.95 VNDF [0.81253335 0.93282327] NDF [0.81253314 0.93282308] absolute max 2.0848001436313268e-07
+GGX check 0.35 0.18 VNDF [0.72174672 0.70675579] NDF [0.7217409 0.706748 ] absolute max 7.792733529909945e-06
+GGX check 0.35 0.526 VNDF [0.67319508 0.66886633] NDF [0.67319577 0.66886695] absolute max 6.887182039116979e-07
+GGX check 0.35 0.95 VNDF [0.70447074 0.80897222] NDF [0.7044708  0.80897228] absolute max 6.103518590538926e-08
+GGX check 0.8 0.18 VNDF [0.61295733 0.69809223] NDF [0.61295832 0.69809333] absolute max 1.10383735485442e-06
+GGX check 0.8 0.526 VNDF [0.45206534 0.51924869] NDF [0.4520657  0.51924907] absolute max 3.870638378700164e-07
+GGX check 0.8 0.95 VNDF [0.36915874 0.43465583] NDF [0.36915877 0.43465588] absolute max 5.404340563952559e-08
+build 400 2048 miss 0 reciprocity max normalized 0.010409214442106756 precap row max 1.0251178919020287 removed relative mass 0.004154699543768681 postcap rows min,max 0.9773302239362168 0.9998483022557483
+multibounce terminal mean [0.18975617 0.14296058 0.1208135 ] two-bounce mean [0.49765963 0.30854489 0.30547261] second fraction [0.6187029  0.53666197 0.60450298]
+
+=== glossvislog ===
+build 400 2048 miss 0 reciprocity max normalized 0.010409214442106756 precap row max 1.0251178919020287 removed relative mass 0.004154699543768681 postcap rows min,max 0.9773302239362168 0.9998483022557483
+build 400 2048 miss 0 reciprocity max normalized 0.010409214442106756 precap row max 1.0242113148023473 removed relative mass 0.004215882482879962 postcap rows min,max 0.9774400139934708 0.9997029392534827
+anchor training samples 4096 average ray visits 1.04052734375 cache mean [0.37129368 0.26021347 0.23845972]
+anchor training samples 4096 average ray visits 1.414794921875 cache mean [0.51831092 0.33127556 0.30905679]
+anchor training samples 4096 average ray visits 1.09765625 cache mean [0.63528068 0.33596824 0.33853242]
+anchor training samples 4096 average ray visits 1.1640625 cache mean [0.32115904 0.21753997 0.2090599 ]
+anchor training samples 4096 average ray visits 1.702880859375 cache mean [0.50591025 0.31154919 0.31048811]
+anchor training samples 4096 average ray visits 1.390869140625 cache mean [0.56370666 0.28215035 0.26838561]
+anchor training samples 4096 average ray visits 1.54345703125 cache mean [0.34968403 0.22136945 0.21657062]
+anchor training samples 4096 average ray visits 1.80419921875 cache mean [0.45613241 0.28462687 0.29150884]
+anchor training samples 4096 average ray visits 1.681396484375 cache mean [0.46794918 0.2294264  0.2010875 ]
+visual Ref 256spp raw relative L2 0.0 negative 0
+visual Old anchor blend raw relative L2 0.06155533613742143 negative 0
+visual Path 4spp raw relative L2 0.5262264746567151 negative 0
+visual Nearest CV raw relative L2 0.42019452055840756 negative 283
+visual Bilinear CV raw relative L2 0.40089921703071935 negative 155
