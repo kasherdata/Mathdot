@@ -1,0 +1,176 @@
+{
+  "fourGeneric": [
+    {
+      "opt": 0,
+      "status": 0,
+      "message": "",
+      "bytes": 19020,
+      "sha256": "1180bb996fbae81655ea80f057851a393f4e5ff8128888428a1a16f6ca19595c",
+      "sourceSHA256": "338fae7a4553d9ea44dda92108bec3964c43bb59a801ad641c902be2412aa9d6"
+    },
+    {
+      "opt": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 14736,
+      "sha256": "d047abd5f49b48921ffec80020fbc09cdcb544988de0f9aa132886d1c919c6b6",
+      "sourceSHA256": "338fae7a4553d9ea44dda92108bec3964c43bb59a801ad641c902be2412aa9d6"
+    }
+  ],
+  "fourLiteral": [
+    {
+      "mode": 0,
+      "opt": 0,
+      "status": 0,
+      "message": "",
+      "bytes": 18924,
+      "sha256": "67057ae80fd269c863caa16750b11391304379895456fa875d1e59e11d9e3531",
+      "instructions": 1184,
+      "explicitLodSites": 1,
+      "counts": {
+        "87": 0,
+        "88": 1,
+        "128": 6,
+        "129": 16,
+        "131": 8,
+        "132": 0,
+        "133": 9,
+        "136": 6,
+        "148": 0,
+        "245": 20,
+        "246": 3,
+        "247": 39,
+        "248": 104,
+        "249": 54,
+        "250": 42
+      }
+    },
+    {
+      "mode": 0,
+      "opt": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 3572,
+      "sha256": "aa1b3b05070c5fdb49eaec417ea0d59d04644dab9829db279e47be66aca8cf7e",
+      "instructions": 214,
+      "explicitLodSites": 1,
+      "counts": {
+        "87": 0,
+        "88": 1,
+        "128": 1,
+        "129": 5,
+        "131": 0,
+        "132": 0,
+        "133": 6,
+        "136": 2,
+        "148": 0,
+        "245": 5,
+        "246": 1,
+        "247": 4,
+        "248": 14,
+        "249": 8,
+        "250": 4
+      }
+    },
+    {
+      "mode": 1,
+      "opt": 0,
+      "status": 0,
+      "message": "",
+      "bytes": 18924,
+      "sha256": "c488eb1d231f7d3d696d3563fb318925976b8a9425efedc1adca9095a2744ad3",
+      "instructions": 1184,
+      "explicitLodSites": 1,
+      "counts": {
+        "87": 0,
+        "88": 1,
+        "128": 6,
+        "129": 16,
+        "131": 8,
+        "132": 0,
+        "133": 9,
+        "136": 6,
+        "148": 0,
+        "245": 20,
+        "246": 3,
+        "247": 39,
+        "248": 104,
+        "249": 54,
+        "250": 42
+      }
+    },
+    {
+      "mode": 1,
+      "opt": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 14328,
+      "sha256": "d0b0f324cea4ae0f874da8bf05bd4fd1191bd8ec2c30789c99abfb4ec1766a3f",
+      "instructions": 860,
+      "explicitLodSites": 2,
+      "counts": {
+        "87": 0,
+        "88": 2,
+        "128": 6,
+        "129": 25,
+        "131": 8,
+        "132": 0,
+        "133": 21,
+        "136": 9,
+        "148": 0,
+        "245": 69,
+        "246": 3,
+        "247": 45,
+        "248": 110,
+        "249": 61,
+        "250": 46
+      }
+    }
+  ],
+  "sixLiteral": [
+    {
+      "mode": 0,
+      "opt": 0,
+      "status": 0,
+      "message": "",
+      "bytes": 19720,
+      "sha256": "a65b3c43c4d664731a3f35f5c9af104adc4ef9d21d2f18a40865052e5738c8f2",
+      "sourceSHA256": "7936ccfe28e8468bc3b6b383ebcb81c4a0c88cf13a8a65157e4718df15f61082",
+      "instructions": 1237,
+      "explicitLodSites": 1
+    },
+    {
+      "mode": 0,
+      "opt": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 3520,
+      "sha256": "9655cc6acbe74ebcab1653d7bc17be03b332b0b823d42cdd31a92553ba146032",
+      "sourceSHA256": "7936ccfe28e8468bc3b6b383ebcb81c4a0c88cf13a8a65157e4718df15f61082",
+      "instructions": 211,
+      "explicitLodSites": 1
+    },
+    {
+      "mode": 1,
+      "opt": 0,
+      "status": 0,
+      "message": "",
+      "bytes": 19720,
+      "sha256": "cb2529cb1b75745717d1d5f0109537a46dcc06158c0abe5c98409660bee74061",
+      "sourceSHA256": "7936ccfe28e8468bc3b6b383ebcb81c4a0c88cf13a8a65157e4718df15f61082",
+      "instructions": 1237,
+      "explicitLodSites": 1
+    },
+    {
+      "mode": 1,
+      "opt": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 13492,
+      "sha256": "99f119155633f50d2acad66c3dc3654bd4916698649f069920f9f36a06323b6d",
+      "sourceSHA256": "7936ccfe28e8468bc3b6b383ebcb81c4a0c88cf13a8a65157e4718df15f61082",
+      "instructions": 809,
+      "explicitLodSites": 2
+    }
+  ]
+}
