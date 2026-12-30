@@ -1,3 +1,33 @@
+/**************************************************************************/
+/*  mathdot_water_body_3d.cpp                                             */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
 #include "mathdot_water_body_3d.h"
 
 #include "core/config/engine.h"
@@ -34,7 +64,7 @@ void MathdotWaterBody3D::_build_rings() {
 	const int side = HALF_RING * 2 + 1;
 	for (int ring = 0; ring < rings; ring++) {
 		const float cell = FIRST_CELL * (1 << ring);
-		const int base = points.size();
+		const int first_point = points.size();
 		// One cell of overlap, because neighboring rings can stand one cell apart.
 		const int hole = ring == 0 ? 0 : HALF_RING / 2 - 1;
 		for (int y = -HALF_RING; y <= HALF_RING; y++) {
@@ -50,7 +80,7 @@ void MathdotWaterBody3D::_build_rings() {
 				if (x >= -hole && x < hole && y >= -hole && y < hole) {
 					continue;
 				}
-				const int i = base + (y + HALF_RING) * side + x + HALF_RING;
+				const int i = first_point + (y + HALF_RING) * side + x + HALF_RING;
 				for (int n : { i, i + 1, i + side, i + 1, i + side + 1, i + side }) {
 					indices.push_back(n);
 				}
@@ -181,8 +211,8 @@ void MathdotWaterBody3D::_collect_ground(Node *p_node, const Transform3D &p_to_l
 	GeometryInstance3D *geometry = Object::cast_to<GeometryInstance3D>(p_node);
 	if (geometry && geometry != this && geometry->is_visible_in_tree() && (geometry->get_layer_mask() & ground_mask)) {
 		const Transform3D xf = p_to_local * geometry->get_global_transform();
-		if (MeshInstance3D *instance = Object::cast_to<MeshInstance3D>(geometry)) {
-			_add_mesh(instance->get_mesh(), xf);
+		if (MeshInstance3D *mesh_node = Object::cast_to<MeshInstance3D>(geometry)) {
+			_add_mesh(mesh_node->get_mesh(), xf);
 		} else if (MultiMeshInstance3D *multi = Object::cast_to<MultiMeshInstance3D>(geometry)) {
 			Ref<MultiMesh> mm = multi->get_multimesh();
 			if (mm.is_valid() && mm->get_transform_format() == MultiMesh::TRANSFORM_3D) {

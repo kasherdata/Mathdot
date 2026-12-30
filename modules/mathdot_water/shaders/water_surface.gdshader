@@ -160,7 +160,12 @@ void vertex() {
 
 vec3 behind_at(vec2 uv, mat4 inv_projection) {
 	float z = textureLod(depth_map, uv, 0.0).r;
-	vec4 v = inv_projection * vec4(uv * 2.0 - 1.0, max(z, 1e-7), 1.0);
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	z = z * 2.0 - 1.0;
+#else
+	z = max(z, 1e-7);
+#endif
+	vec4 v = inv_projection * vec4(uv * 2.0 - 1.0, z, 1.0);
 	return v.xyz / v.w;
 }
 
@@ -216,7 +221,11 @@ float foam_cover(float share, vec2 uv, float soft) {
 }
 
 vec4 slopes_at(float layer, float tile) {
-	return texture(slope_map, vec3(wave_pos / tile, layer));
+	vec4 s = texture(slope_map, vec3(wave_pos / tile, layer));
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	s.w = 0.0; // No waves there, so no foam from them.
+#endif
+	return s;
 }
 
 #ifdef RIVER
@@ -375,7 +384,9 @@ void fragment() {
 	#else
 	float room = 1.0;
 	#endif
-	float from_shore = min(bed.shore, contact * 3.0) + (line_wobble * 0.45 + fine_wobble * 0.16) * room;
+	// The map of the ground knows its own shores. Depth on the screen adds what isn't in it, such as moving boats.
+	float stranger = smoothstep(0.08, 0.3, abs(bed.depth - contact));
+	float from_shore = min(bed.shore, contact * 3.0 + (1.0 - stranger) * 9.0) + (line_wobble * 0.45 + fine_wobble * 0.16) * room;
 	float pixel = max(fwidth(from_shore), 0.002);
 	float band = 1.0 - smoothstep(0.16 - pixel, 0.16 + pixel, from_shore + 0.12 * sin(water_time * 0.9 + line_wobble * 4.0));
 	float roll = fract(water_time * 0.11 + line_wobble * 0.15);

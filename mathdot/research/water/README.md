@@ -26,3 +26,26 @@ Links: [Bruneton 2010](https://hal.archives-ouvertes.fr/inria-00443630v3), [Horv
 **Unreal:** its source was not opened. Only the public pages about its [water system](https://dev.epicgames.com/documentation/en-us/unreal-engine/water-system-in-unreal-engine) were looked up, to know which features people expect: sea, lake and river bodies, shore waves, and water that is one opaque layer over the scene.
 
 The papers were cited from what is generally known about them. Only the four links above were looked up for this note, and none was read in full.
+
+## Would a player notice?
+
+Yes, at first sight, in every view of the check scenes ([pictures](../../checks/water/README.md)). A plain plane shows a flat, tinted sheet with the ground's edge drawn through it. The difference is largest at shores, over clear shallows, and in the river, where foam and flow show what the water does. It is smallest for open sea seen from high above.
+
+Weak spots that show:
+
+- White crests on the open sea are small patches. There is no spray, and breaking waves don't curl over.
+- Large areas seen from above can show the 47 m tile repeating.
+- The light pattern is drawn on what the camera sees through the water. It doesn't light things for other effects, such as bounced light.
+- Shadows on the ground are seen through the water, but light patterns use the shadow at the surface above, so the two can be a little apart in deep water.
+- Fog is added once for the ground and once for the water in front of it, so thick fog makes shallow water look paler than it should.
+
+## What is missing
+
+1. Frame times, and a look at Direct3D 12.
+2. Boats: a way to ask for the height of the water at a place, a mask that keeps water out of a hull, and wakes.
+3. A camera below the surface.
+4. One wave simulation for all water nodes in a scene. Now each has its own.
+5. Movement for TAA and FSR. Water can smear with them.
+6. Handles in the editor, and saving the ground map with the scene, so that large levels don't have to make it when they load.
+7. Wet sand and wet stone at the edge. Dot has a [study](https://github.com/kasherdata/Mathdot/tree/review/smooth-wet-film-separable-transport) for wet film.
+8. The general reflections, once that lane has them. Only `water_reflection()` in the surface shader has to change.

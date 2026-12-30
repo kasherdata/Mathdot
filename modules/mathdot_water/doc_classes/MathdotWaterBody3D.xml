@@ -46,6 +46,7 @@
 		</method>
 	</methods>
 	<members>
+		<member name="cast_shadow" type="int" setter="set_cast_shadows_setting" getter="get_cast_shadows_setting" overrides="GeometryInstance3D" enum="GeometryInstance3D.ShadowCastingSetting" default="0" />
 		<member name="choppiness" type="float" setter="set_choppiness" getter="get_choppiness" default="1.0">
 			How sharp the crests are. Above about [code]1.2[/code], steep waves can fold over themselves.
 		</member>
@@ -76,6 +77,7 @@
 		<member name="whitecaps" type="float" setter="set_whitecaps" getter="get_whitecaps" default="1.0">
 			How many waves break and turn white, compared with a real sea in this wind.
 		</member>
+		<member name="gi_mode" type="int" setter="set_gi_mode" getter="get_gi_mode" overrides="GeometryInstance3D" enum="GeometryInstance3D.GIMode" default="0" />
 		<member name="ground_enabled" type="bool" setter="set_ground_enabled" getter="get_ground_enabled" default="true">
 			If [code]true[/code], the node looks at the meshes under and around the water when it enters the scene. Shore foam lines, calm water behind walls, surf, and the flow of a river need this.
 		</member>

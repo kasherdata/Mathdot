@@ -88,6 +88,11 @@ func _ready() -> void:
 
 	if args.out == "":
 		return
+	if water:
+		await RenderingServer.frame_post_draw
+		var before := Time.get_ticks_usec()
+		water.update_ground()
+		print("Looking at the ground took %.0f ms." % ((Time.get_ticks_usec() - before) / 1000.0))
 	if args.clip != "0":
 		# A series of pictures, 24 for each second of water.
 		for i in int(args.clip) + 6:
