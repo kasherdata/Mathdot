@@ -1,0 +1,116 @@
+Recovered-source verification: full LUT and monotone, one representative independently traced physical comparison (exit code 0).
+lut sparse 35 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.001007 0.006942 0.001307 0.005148 0.004431] worst [0.02203 0.06453 0.11423 0.33526 0.04049] violations 0 1% admits 0.45714 maxwidth 0.39309
+lut sparse 35 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [5.500e-05 1.163e-03 5.200e-05 1.133e-03 9.790e-04] worst [0.0019  0.01083 0.02302 0.07276 0.00868] violations 0 1% admits 0.68148 maxwidth 0.07909
+lut sparse 35 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.10e-05 2.63e-04 3.00e-06 2.79e-04 2.43e-04] worst [0.00151 0.00265 0.00088 0.01281 0.00199] violations 0 1% admits 0.97196 maxwidth 0.01802
+lut sparse 90 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.000648 0.005882 0.000949 0.004491 0.003651] worst [0.03117 0.11124 0.17279 0.25789 0.06598] violations 0 1% admits 0.45926 maxwidth 0.43139
+lut sparse 90 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [4.30e-05 9.69e-04 4.30e-05 9.91e-04 8.11e-04] worst [0.00214 0.01979 0.01967 0.05573 0.01518] violations 0 1% admits 0.68836 maxwidth 0.11402
+lut sparse 90 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [3.70e-05 2.16e-04 2.00e-06 2.43e-04 2.02e-04] worst [0.00166 0.00533 0.00108 0.01192 0.00363] violations 0 1% admits 0.95317 maxwidth 0.03128
+lut sparse 0 65 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.004436 0.011082 0.005928 0.011778 0.008792] worst [0.02476 0.04588 0.06927 0.06022 0.03048] violations 0 1% admits 0.47116 maxwidth 0.29673
+lut sparse 0 65 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.000234 0.002379 0.000287 0.002805 0.00216 ] worst [0.00136 0.0079  0.00309 0.0138  0.00656] violations 0 1% admits 0.64418 maxwidth 0.05847
+lut sparse 0 65 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.00e-05 5.93e-04 1.80e-05 7.28e-04 5.71e-04] worst [0.0005  0.0017  0.0002  0.0033  0.00155] violations 0 1% admits 0.98677 maxwidth 0.01261
+lut sparse 35 80 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.008054 0.010806 0.013978 0.015556 0.01057 ] worst [0.0755  0.07319 0.09495 0.08556 0.05188] violations 0 1% admits 0.46323 maxwidth 0.40207
+lut sparse 35 80 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.000558 0.002897 0.000829 0.004041 0.002871] worst [0.00445 0.0144  0.00515 0.02044 0.01338] violations 0 1% admits 0.65899 maxwidth 0.09817
+lut sparse 35 80 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.500e-05 7.980e-04 5.200e-05 1.101e-03 7.980e-04] worst [0.00063 0.00354 0.00032 0.00451 0.00342] violations 0 1% admits 0.91878 maxwidth 0.02552
+lut medium 0 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.002398 0.01561  0.002901 0.010233 0.008845] worst [0.05993 0.07994 0.11544 0.11014 0.0622 ] violations 0 1% admits 0.41349 maxwidth 0.45932
+lut medium 0 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.00011  0.002455 0.000123 0.002305 0.002009] worst [0.00305 0.01764 0.00788 0.02523 0.01616] violations 0 1% admits 0.61481 maxwidth 0.11065
+lut medium 0 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.30e-05 5.63e-04 6.00e-06 5.83e-04 5.12e-04] worst [0.00073 0.00381 0.00041 0.00609 0.00346] violations 0 1% admits 0.94339 maxwidth 0.0327
+lut medium 35 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.001476 0.009289 0.001778 0.00687  0.005982] worst [0.03728 0.11064 0.12257 0.34376 0.05804] violations 0 1% admits 0.43148 maxwidth 0.52182
+lut medium 35 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [7.300e-05 1.592e-03 7.500e-05 1.539e-03 1.349e-03] worst [0.0024  0.01581 0.02484 0.07566 0.01246] violations 0 1% admits 0.63545 maxwidth 0.10547
+lut medium 35 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.20e-05 3.74e-04 4.00e-06 3.86e-04 3.41e-04] worst [0.0013  0.0036  0.00091 0.01283 0.00281] violations 0 1% admits 0.95952 maxwidth 0.0245
+lut medium 90 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.001043 0.007558 0.001413 0.00582  0.004742] worst [0.03994 0.12985 0.1269  0.30524 0.06968] violations 0 1% admits 0.44206 maxwidth 0.59604
+lut medium 90 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [6.200e-05 1.275e-03 6.400e-05 1.303e-03 1.075e-03] worst [0.00273 0.01851 0.02791 0.06313 0.01494] violations 0 1% admits 0.64762 maxwidth 0.12668
+lut medium 90 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [3.90e-05 2.94e-04 4.00e-06 3.26e-04 2.72e-04] worst [0.00129 0.0039  0.00178 0.01654 0.00337] violations 0 1% admits 0.94921 maxwidth 0.02917
+lut medium 0 65 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.008006 0.01507  0.010225 0.016481 0.013146] worst [0.04934 0.09136 0.07607 0.08116 0.05815] violations 0 1% admits 0.43254 maxwidth 0.55087
+lut medium 0 65 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.000466 0.003624 0.000556 0.004147 0.003408] worst [0.00237 0.0154  0.00367 0.01733 0.01246] violations 0 1% admits 0.59021 maxwidth 0.10853
+lut medium 0 65 16 L2 splitpacked/Hmid/fullH/direct/directsplit [5.00e-05 9.47e-04 3.30e-05 1.11e-03 9.24e-04] worst [0.0005  0.00319 0.00016 0.00408 0.00291] violations 0 1% admits 0.88466 maxwidth 0.02465
+lut medium 35 80 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.01343  0.012513 0.022162 0.020233 0.014554] worst [0.1442  0.11151 0.17653 0.10871 0.09393] violations 0 1% admits 0.43042 maxwidth 0.537
+lut medium 35 80 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.001403 0.004    0.001991 0.005819 0.004399] worst [0.01303 0.0267  0.01687 0.02966 0.02614] violations 0 1% admits 0.61508 maxwidth 0.17158
+lut medium 35 80 16 L2 splitpacked/Hmid/fullH/direct/directsplit [0.000125 0.001215 0.000161 0.001684 0.001298] worst [0.00158 0.0069  0.00189 0.00782 0.00695] violations 0 1% admits 0.83862 maxwidth 0.05024
+lut dense 0 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.002757 0.017738 0.00332  0.012037 0.010247] worst [0.0865  0.1275  0.24324 0.24372 0.15207] violations 0 1% admits 0.40873 maxwidth 0.6671
+lut dense 0 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.000127 0.002896 0.000147 0.002763 0.002387] worst [0.00682 0.04447 0.01522 0.04993 0.03146] violations 0 1% admits 0.59101 maxwidth 0.24781
+lut dense 0 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.70e-05 6.62e-04 7.00e-06 7.07e-04 6.16e-04] worst [0.00132 0.00811 0.00091 0.01152 0.00768] violations 0 1% admits 0.89577 maxwidth 0.05795
+lut dense 35 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.002013 0.011383 0.002404 0.008679 0.007257] worst [0.05459 0.14686 0.13726 0.34729 0.07313] violations 0 1% admits 0.43677 maxwidth 0.64118
+lut dense 35 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [9.200e-05 1.971e-03 1.030e-04 1.971e-03 1.670e-03] worst [0.00377 0.0211  0.02599 0.08287 0.01615] violations 0 1% admits 0.62698 maxwidth 0.12552
+lut dense 35 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.20e-05 4.62e-04 5.00e-06 5.00e-04 4.27e-04] worst [0.0013  0.00412 0.00151 0.01227 0.00352] violations 0 1% admits 0.94577 maxwidth 0.03129
+lut dense 90 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.001714 0.010193 0.002181 0.007888 0.006438] worst [0.06063 0.22398 0.14877 0.33823 0.10851] violations 0 1% admits 0.43386 maxwidth 0.86947
+lut dense 90 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [8.900e-05 1.759e-03 9.600e-05 1.795e-03 1.491e-03] worst [0.00596 0.02838 0.01934 0.07268 0.02315] violations 0 1% admits 0.62778 maxwidth 0.18973
+lut dense 90 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.30e-05 4.11e-04 5.00e-06 4.55e-04 3.83e-04] worst [0.00161 0.00477 0.00122 0.01615 0.00522] violations 0 1% admits 0.93333 maxwidth 0.04401
+lut dense 0 65 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.013392 0.018868 0.017065 0.022453 0.018414] worst [0.1028  0.20703 0.12751 0.148   0.09581] violations 0 1% admits 0.39788 maxwidth 0.97447
+lut dense 0 65 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.001035 0.005134 0.001214 0.006061 0.005133] worst [0.00566 0.02417 0.00733 0.03549 0.02063] violations 0 1% admits 0.54339 maxwidth 0.1814
+lut dense 0 65 16 L2 splitpacked/Hmid/fullH/direct/directsplit [8.300e-05 1.433e-03 8.500e-05 1.685e-03 1.446e-03] worst [0.00052 0.00511 0.00052 0.0082  0.00488] violations 0 1% admits 0.79444 maxwidth 0.03925
+lut dense 35 80 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.020122 0.013962 0.033308 0.026605 0.019762] worst [0.22458 0.16514 0.29684 0.19809 0.16776] violations 0 1% admits 0.4164 maxwidth 0.72809
+lut dense 35 80 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.003336 0.005466 0.004778 0.008785 0.006887] worst [0.04052 0.05205 0.05201 0.06219 0.05674] violations 0 1% admits 0.5791 maxwidth 0.29031
+lut dense 35 80 16 L2 splitpacked/Hmid/fullH/direct/directsplit [0.00036  0.001906 0.00049  0.002777 0.00222 ] worst [0.00443 0.01611 0.00532 0.01915 0.0172 ] violations 0 1% admits 0.77222 maxwidth 0.10733
+lut elliptic 0 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.002309 0.015715 0.002885 0.011817 0.009816] worst [0.03881 0.07842 0.09849 0.1051  0.05231] violations 0 1% admits 0.38995 maxwidth 0.52101
+lut elliptic 0 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.000129 0.002732 0.000148 0.00271  0.002285] worst [0.00165 0.01317 0.0057  0.02308 0.01124] violations 0 1% admits 0.57407 maxwidth 0.09998
+lut elliptic 0 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.60e-05 6.31e-04 9.00e-06 6.92e-04 5.89e-04] worst [0.00102 0.00346 0.00028 0.0053  0.00259] violations 0 1% admits 0.90873 maxwidth 0.02325
+lut elliptic 35 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.002198 0.006908 0.002435 0.005899 0.005052] worst [0.04966 0.11377 0.10107 0.2393  0.0583 ] violations 0 1% admits 0.4037 maxwidth 0.5316
+lut elliptic 35 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.0001   0.001353 0.000111 0.001371 0.001191] worst [0.00283 0.01544 0.01372 0.06198 0.0133 ] violations 0 1% admits 0.60608 maxwidth 0.109
+lut elliptic 35 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.40e-05 3.26e-04 6.00e-06 3.50e-04 3.09e-04] worst [0.00139 0.00347 0.00102 0.00917 0.00296] violations 0 1% admits 0.94921 maxwidth 0.02672
+lut elliptic 90 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.003456 0.008601 0.003822 0.007764 0.006649] worst [0.05689 0.10581 0.12546 0.50112 0.07748] violations 0 1% admits 0.3754 maxwidth 0.58507
+lut elliptic 90 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.000217 0.001774 0.000225 0.001862 0.00163 ] worst [0.00536 0.01953 0.04071 0.09148 0.01736] violations 0 1% admits 0.58016 maxwidth 0.14118
+lut elliptic 90 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.50e-05 4.46e-04 1.60e-05 4.87e-04 4.32e-04] worst [0.00145 0.00462 0.00223 0.01924 0.00385] violations 0 1% admits 0.92619 maxwidth 0.03659
+lut elliptic 0 65 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.025826 0.024543 0.033134 0.035581 0.029831] worst [0.19345 0.16808 0.25736 0.16226 0.13807] violations 0 1% admits 0.35265 maxwidth 0.84555
+lut elliptic 0 65 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.00358  0.008282 0.004203 0.011178 0.009676] worst [0.01808 0.03943 0.02737 0.04372 0.03866] violations 0 1% admits 0.4955 maxwidth 0.2487
+lut elliptic 0 65 16 L2 splitpacked/Hmid/fullH/direct/directsplit [0.000384 0.002682 0.000429 0.003412 0.002993] worst [0.00222 0.01029 0.00246 0.01202 0.01059] violations 0 1% admits 0.71746 maxwidth 0.0759
+lut elliptic 35 80 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.045309 0.035168 0.06922  0.071947 0.054308] worst [0.46532 0.38996 0.54457 0.41195 0.35729] violations 0 1% admits 0.32275 maxwidth 1.42551
+lut elliptic 35 80 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.014708 0.015202 0.021743 0.029859 0.023511] worst [0.17342 0.11587 0.19264 0.15747 0.14953] violations 0 1% admits 0.44577 maxwidth 0.58636
+lut elliptic 35 80 16 L2 splitpacked/Hmid/fullH/direct/directsplit [0.003009 0.006503 0.004244 0.011359 0.009151] worst [0.03832 0.0461  0.04102 0.0616  0.05919] violations 0 1% admits 0.59286 maxwidth 0.26401
+lut gaps 0 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.001392 0.010264 0.001867 0.007275 0.005888] worst [0.05753 0.11052 0.10504 0.16409 0.06014] violations 0 1% admits 0.43836 maxwidth 0.52698
+lut gaps 0 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [6.700e-05 1.601e-03 7.900e-05 1.608e-03 1.317e-03] worst [0.00263 0.01508 0.00735 0.03459 0.01522] violations 0 1% admits 0.65397 maxwidth 0.11258
+lut gaps 0 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.10e-05 3.58e-04 4.00e-06 4.00e-04 3.32e-04] worst [0.00091 0.00386 0.0004  0.00768 0.00336] violations 0 1% admits 0.95714 maxwidth 0.02948
+lut gaps 35 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.00103  0.007074 0.001282 0.005277 0.004503] worst [0.03689 0.11701 0.13366 0.31036 0.06342] violations 0 1% admits 0.45767 maxwidth 0.57948
+lut gaps 35 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [5.400e-05 1.189e-03 5.500e-05 1.165e-03 9.990e-04] worst [0.003   0.016   0.0159  0.09553 0.0136 ] violations 0 1% admits 0.67857 maxwidth 0.11966
+lut gaps 35 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [3.50e-05 2.71e-04 3.00e-06 2.88e-04 2.49e-04] worst [0.00149 0.00322 0.00263 0.01204 0.00313] violations 0 1% admits 0.96958 maxwidth 0.02722
+lut gaps 90 0 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.00068  0.00618  0.000985 0.004654 0.00381 ] worst [0.03036 0.11174 0.12944 0.175   0.06011] violations 0 1% admits 0.45794 maxwidth 0.52527
+lut gaps 90 0 8 L2 splitpacked/Hmid/fullH/direct/directsplit [5.100e-05 9.960e-04 4.400e-05 1.025e-03 8.450e-04] worst [0.00333 0.01627 0.01094 0.04166 0.01291] violations 0 1% admits 0.6791 maxwidth 0.10973
+lut gaps 90 0 16 L2 splitpacked/Hmid/fullH/direct/directsplit [3.30e-05 2.27e-04 2.00e-06 2.52e-04 2.10e-04] worst [0.00107 0.00326 0.00078 0.0099  0.00291] violations 0 1% admits 0.95212 maxwidth 0.02574
+lut gaps 0 65 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.005408 0.012978 0.007043 0.013616 0.01046 ] worst [0.03329 0.06095 0.08222 0.09362 0.04037] violations 0 1% admits 0.45026 maxwidth 0.41958
+lut gaps 0 65 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.000308 0.002856 0.000366 0.003299 0.002615] worst [0.002   0.0105  0.00471 0.02062 0.00834] violations 0 1% admits 0.61693 maxwidth 0.07467
+lut gaps 0 65 16 L2 splitpacked/Hmid/fullH/direct/directsplit [4.40e-05 7.27e-04 2.40e-05 8.66e-04 6.98e-04] worst [0.00061 0.00224 0.00024 0.00492 0.002  ] violations 0 1% admits 0.9373 maxwidth 0.01615
+lut gaps 35 80 4 L2 splitpacked/Hmid/fullH/direct/directsplit [0.010317 0.011755 0.017797 0.01799  0.012411] worst [0.09934 0.10012 0.13676 0.16805 0.07601] violations 0 1% admits 0.44312 maxwidth 0.53814
+lut gaps 35 80 8 L2 splitpacked/Hmid/fullH/direct/directsplit [0.000845 0.003413 0.001247 0.004873 0.003525] worst [0.00693 0.02098 0.01095 0.03491 0.0198 ] violations 0 1% admits 0.63148 maxwidth 0.14466
+lut gaps 35 80 16 L2 splitpacked/Hmid/fullH/direct/directsplit [7.000e-05 9.770e-04 8.800e-05 1.360e-03 1.003e-03] worst [0.00085 0.00509 0.00068 0.00729 0.00515] violations 0 1% admits 0.87937 maxwidth 0.03772
+all 4 mean [0.00718872 0.01260105 0.01044166 0.01451262 0.01140666 0.08417024
+ 0.12422117 0.153291   0.21880648 0.08611032 0.         0.42508995
+ 0.5994672 ] max [0.04530864 0.03516791 0.06921957 0.07194667 0.05430794 0.46532446
+ 0.38995589 0.54457142 0.50111841 0.35728502 0.         0.47116402
+ 1.42550753] min [0.00064821 0.00588227 0.00094862 0.00449086 0.00365098 0.02202775
+ 0.04588127 0.06926839 0.06021614 0.03047985 0.         0.32275132
+ 0.29672566]
+all 8 mean [0.00111211 0.00313917 0.00154603 0.00423596 0.003419   0.01267697
+ 0.02438406 0.02358345 0.05272612 0.02331464 0.         0.61469841
+ 0.15337378] max [0.01470792 0.01520157 0.02174285 0.02985885 0.02351116 0.17341703
+ 0.11586883 0.19264089 0.15746919 0.14953325 0.         0.68835979
+ 0.58635669] min [4.30456817e-05 9.69493655e-04 4.34814470e-05 9.90705048e-04
+ 8.10538065e-04 1.36028237e-03 7.89560250e-03 3.09157817e-03
+ 1.38000542e-02 6.56135786e-03 0.00000000e+00 4.45767196e-01
+ 5.84747389e-02]
+all 16 mean [1.93203408e-04 9.45099823e-04 2.28162074e-04 1.29606619e-03
+ 1.06131041e-03 2.75896398e-03 6.44084515e-03 2.77043698e-03
+ 1.21705105e-02 6.65433964e-03 0.00000000e+00 9.00264550e-01
+ 4.43717393e-02] max [0.00300872 0.00650301 0.00424386 0.01135935 0.0091513  0.0383234
+ 0.04609924 0.04102132 0.06159714 0.05919108 0.         0.98677249
+ 0.26401257] min [3.34130640e-05 2.15979090e-04 2.21091160e-06 2.43104655e-04
+ 2.01550517e-04 4.99151347e-04 1.70362126e-03 1.63274669e-04
+ 3.29830059e-03 1.54962468e-03 0.00000000e+00 5.92857143e-01
+ 1.26081596e-02]
+medium 0 0 L2 0.0003541418174810888 monotone increases 0 max increase -2.9471980312223423e-05 violation 0
+medium 35 80 L2 0.0007371248377115181 monotone increases 0 max increase -3.366961374240418e-05 violation 0
+elliptic 0 0 L2 0.00031765591525930847 monotone increases 0 max increase -7.810181015699413e-06 violation 0
+elliptic 35 80 L2 0.005560132194048848 monotone increases 0 max increase -2.5332896200325195e-05 violation 0
+dense 0 0 L2 0.0003966241994354123 monotone increases 0 max increase -4.13475219041004e-06 violation 0
+dense 35 80 L2 0.0015649950853509078 monotone increases 0 max increase -4.196492369601401e-06 violation 0
+phys medium 35 0 silver L2 single/two/iso-oracle/conv-oracle/lut/MC [0.74273 0.61426 0.34461 0.18633 0.02247 0.02247] RGB energy [0.87574 0.85659 0.82607] multiscatter RGB frac [0.7964 0.7929 0.7872]
+phys medium 35 0 blond L2 single/two/iso-oracle/conv-oracle/lut/MC [0.68723 0.54562 0.33297 0.1804  0.02267 0.02268] RGB energy [0.75926 0.62444 0.39431] multiscatter RGB frac [0.7734 0.7387 0.6411]
+phys medium 35 0 auburn L2 single/two/iso-oracle/conv-oracle/lut/MC [0.58893 0.43338 0.29975 0.16429 0.02852 0.02852] RGB energy [0.48221 0.20587 0.08367] multiscatter RGB frac [0.6866 0.4685 0.2048]
+phys medium 35 0 brown L2 single/two/iso-oracle/conv-oracle/lut/MC [0.38236 0.22133 0.20307 0.12105 0.04949 0.04946] RGB energy [0.20587 0.09743 0.05672] multiscatter RGB frac [0.4685 0.2475 0.1074]
+phys medium 35 0 black L2 single/two/iso-oracle/conv-oracle/lut/MC [0.17137 0.15308 0.15089 0.15359 0.15228 0.15229] RGB energy [0.05356 0.0467  0.04269] multiscatter RGB frac [0.0949 0.0674 0.0514]
+phys summary medium 35 0 mean per pigment [0.51452499 0.3935368  0.26626032 0.16113229 0.05508601 0.05508404] independent ref truncated 0 0
+
+Recovered-source visual (exit code 0):
+near cross section silver single/dual/lut/MC/far avg 0.71631 0.60348 0.04773 0.04773 0.66681 lut versus same paths 6.5e-05
+near cross section blond single/dual/lut/MC/far avg 0.63778 0.5115 0.04459 0.04459 0.71407 lut versus same paths 0.000102
+near cross section auburn single/dual/lut/MC/far avg 0.50936 0.37225 0.04498 0.04497 0.78317 lut versus same paths 0.000166
+near cross section brown single/dual/lut/MC/far avg 0.31236 0.17456 0.05694 0.05693 0.86015 lut versus same paths 0.00023
+near cross section black single/dual/lut/MC/far avg 0.18634 0.17496 0.17453 0.17453 0.84943 lut versus same paths 0.000326
