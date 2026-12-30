@@ -402,7 +402,7 @@ Known limitations: made without a graphics card, so no frame times. Hair wants
   Alpha Hash with TAA.
 ```
 
-**To the lane that puts everything together:** `review/claude-cloud-near-look` (d0f69cc4) joins the five features of the gap lane: lamp shadows, relief, leaves (with the fix 8811336f for suns with one or two shadow maps), hair and skin. Merge that one branch instead of five. It builds; with all five off, five test pictures are the same as 880e4780, and skin and hair look as on their own branches. It is only for joining, so `review/claude-cloud-together-2` stays the one build for the PC. All conflicts were "keep both":
+**To the lane that puts everything together:** `review/claude-cloud-near-look` (9886d282) joins the five features of the gap lane: lamp shadows, relief, leaves (with the fix 8811336f for suns with one or two shadow maps), hair and skin. Merge that one branch instead of five. It builds; with all five off, five test pictures are the same as 880e4780, and skin and hair look as on their own branches. It is only for joining, so `review/claude-cloud-together-2` stays the one build for the PC. All conflicts were "keep both":
 
 - `material.cpp`: the setters of leaves and relief share lines, so git mixes the two blocks. Keep each whole, one after the other. `material.h`: keep all three bits.
 - `render_forward_clustered.h` and `scene_forward_clustered_inc.glsl`: flags 7 (lamp shadows) and 8 (skin). Keep `shadow_taa_frame_count` and `_process_lamp_shadows`.
