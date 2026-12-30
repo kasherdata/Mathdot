@@ -1,0 +1,25 @@
+
+const zeros=(n,m)=>Array.from({length:n},()=>Array(m).fill(0)), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), norm=a=>Math.sqrt(Math.max(0,dot(a,a))), add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mulv=(a,s)=>a.map(v=>v*s), trans=A=>A[0].map((_,j)=>A.map(a=>a[j])), mm=(A,B)=>{const Bt=trans(B);return A.map(a=>Bt.map(b=>dot(a,b)))}, mv=(A,v)=>A.map(a=>dot(a,v)), frob=A=>Math.sqrt(A.flat().reduce((s,x)=>s+x*x,0));
+let seed=912437;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function eig(A){let n=A.length,M=A.map(x=>x.slice()),Q=zeros(n,n);for(let i=0;i<n;i++)Q[i][i]=1;for(let it=0;it<120*n*n;it++){let p=0,q=1,best=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(M[i][j])>best){best=Math.abs(M[i][j]);p=i;q=j}if(best<1e-13)break;let a=M[p][p],b=M[q][q],u=M[p][q],theta=.5*Math.atan2(2*u,b-a),c=Math.cos(theta),s=Math.sin(theta);for(let i=0;i<n;i++)if(i!==p&&i!==q){let x=M[i][p],y=M[i][q];M[i][p]=M[p][i]=c*x-s*y;M[i][q]=M[q][i]=s*x+c*y}M[p][p]=c*c*a-2*c*s*u+s*s*b;M[q][q]=s*s*a+2*c*s*u+c*c*b;M[p][q]=M[q][p]=0;for(let i=0;i<n;i++){let x=Q[i][p],y=Q[i][q];Q[i][p]=c*x-s*y;Q[i][q]=s*x+c*y}}return {λ:M.map((r,i)=>Math.max(0,r[i])),Q,Qt:trans(Q)}}
+function H(l,a,b){if(l===0)return 1;let d=(b-a)*l;return Math.exp(-a*l)*(-Math.expm1(-d))/d}
+function K(l,a,b){if(l===0)return .5*(a+b);if(l*b<1e-3){let s=0,fac=1,power=1;for(let k=0;k<8;k++){fac*=k+1;let av=0;for(let j=0;j<k+2;j++)av+=Math.pow(b,k+1-j)*Math.pow(a,j);av/=k+2;s+=power*av/fac;power*=-l}return s}return (1-H(l,a,b))/l}
+function Kg(l,g,a,b){if(g===0)return K(l,a,b);if(Math.abs(g-l)<1e-8*Math.max(1,g,l)){let N=1000,s=0;for(let j=0;j<=N;j++){let t=a+(b-a)*j/N;s+=(j===0||j===N?1:j%2?4:2)*t*Math.exp(-.5*(g+l)*t)}return s/(3*N)}return (H(l,a,b)-H(g,a,b))/(g-l)}
+function apply(e,x,a,b){return mv(e.Q,mv(e.Qt,x).map((v,i)=>v*H(e.λ[i],a,b)))}
+function graph(k,m,pert){let n=k*m,L=zeros(n,n),R=zeros(n,k);for(let i=0;i<n;i++)R[i][Math.floor(i/m)]=1/Math.sqrt(m);function addEdge(i,j,w){L[i][i]+=w;L[j][j]+=w;L[i][j]-=w;L[j][i]-=w}
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.floor(i/m)===Math.floor(j/m))addEdge(i,j,.2+1.4*rnd());
+for(let A=0;A<k;A++)for(let B=A+1;B<k;B++){let w=.08+.22*rnd();for(let i=0;i<m;i++)for(let j=0;j<m;j++){let w1=w*(1+pert*(2*rnd()-1));addEdge(A*m+i,B*m+j,w1)}}
+let LR=mm(L,R),Lc=mm(trans(R),LR),F=LR.map((r,i)=>sub(r,mm(R,Lc)[i])),ef=eig(L),ec=eig(Lc);let gap=Infinity;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)gap=Math.min(gap,-L[i][j]);return {L,R,Lc,F,ef,ec,gap:n*gap}}
+function run(){let summary=[],fail=0,maxJacobi=0,maxExact=0;
+for(let pert of [0,.002,.015,.06,.2,.7]){let row={pert,n:0,fullAccept:0,gramAccept:0,triangleAccept:0,crudeAccept:0,initialRefuse:0,gapGramAccept:0,gapTriangleAccept:0,gapTightAccept:0,gapFail:0,sumGapTight:0,maxActual:0,maxBound:0,maxRatio:0,gramWins:0,triWins:0,sumActual:0,sumTight:0};
+for(let g=0;g<12;g++){let k=4,m=5,{L,R,Lc,F,ef,ec,gap}=graph(k,m,pert),n=k*m,GM=mm(trans(mm(F,ec.Q)),mm(F,ec.Q)),fN=frob(F);
+let LL=mm(L,ef.Q),err=LL.map((r,i)=>sub(r,ef.Q[i].map((v,j)=>v*ef.λ[j])));maxJacobi=Math.max(maxJacobi,frob(err));
+for(let [a,b] of [[0,.1],[.05,.2],[.1,1],[.5,3],[2,8]]){let KM=GM.map((r,i)=>r.map((v,j)=>v*K(ec.λ[i]+ec.λ[j],a,b))),Ks=ec.λ.map(l=>K(l,a,b)),mean=(a+b)/2,gK=ec.λ.map(l=>Kg(l,gap,a,b)),gKM=GM.map((r,i)=>r.map((v,j)=>v*Kg(ec.λ[i]+ec.λ[j],gap,a,b))),gMean=Kg(0,gap,a,b);
+for(let j=0;j<8;j++){let y=Array.from({length:k},()=>rnd()*2-1),x=mv(R,y);let fineRandom=Array.from({length:n},()=>rnd()*2-1);let fR=sub(fineRandom,mv(R,mv(trans(R),fineRandom)));let initialAmp=j>=6?.02:j>=4?.002:0;x=add(x,mulv(fR,initialAmp));let proj=mv(trans(R),x),ini=norm(sub(x,mv(R,proj))),α=mv(ec.Qt,proj);
+let fine=apply(ef,x,a,b),coarse=mv(R,apply(ec,proj,a,b)),actual=norm(sub(fine,coarse)),squared=dot(α,mv(KM,α));let bg=ini+Math.sqrt(Math.max(0,mean*squared)),bt=ini+α.reduce((s,v,i)=>s+Math.abs(v)*Math.sqrt(Math.max(0,GM[i][i]))*Ks[i],0),bc=ini+mean*fN*norm(proj),tight=Math.min(bg,bt,bc);
+let gIni=ini*H(gap,a,b),gBg=gIni+Math.sqrt(Math.max(0,gMean*dot(α,mv(gKM,α)))),gBt=gIni+α.reduce((s,v,i)=>s+Math.abs(v)*Math.sqrt(Math.max(0,GM[i][i]))*gK[i],0),gT=Math.min(gBg,gBt,tight);
+let tol=.01*norm(x);if(actual>gT+1e-9)row.gapFail++;row.gapGramAccept+=gBg<=tol;row.gapTriangleAccept+=gBt<=tol;row.gapTightAccept+=gT<=tol;row.sumGapTight+=gT;
+if(actual>tight+1e-9)fail++;row.n++;row.fullAccept+=actual<=tol;row.gramAccept+=bg<=tol;row.triangleAccept+=bt<=tol;row.crudeAccept+=bc<=tol;row.initialRefuse+=ini>tol;row.gramWins+=bg<bt;row.triWins+=bt<bg;row.maxActual=Math.max(row.maxActual,actual);row.maxBound=Math.max(row.maxBound,tight);row.sumActual+=actual;row.sumTight+=tight;if(actual>1e-9)row.maxRatio=Math.max(row.maxRatio,tight/actual);if(pert===0)maxExact=Math.max(maxExact,actual)
+}}
+}summary.push(row)}return {summary,fail,maxJacobi,maxExact}}
+console.log(JSON.stringify(run(),null,2));
