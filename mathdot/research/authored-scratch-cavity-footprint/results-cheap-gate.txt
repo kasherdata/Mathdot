@@ -1,0 +1,22 @@
+static gate retro 0.025 0 /120 max admitted error 0.0 all max 0.1936950900000822
+static gate spec 0.025 0 /120 max admitted error 0.0 all max 0.19480335439261953
+static gate ambient 0.025 0 /120 max admitted error 0.0 all max 0.08059714601168305
+static gate retro 0.12 0 /120 max admitted error 0.0 all max 0.11599164758810482
+static gate spec 0.12 0 /120 max admitted error 0.0 all max 0.1078410351736017
+static gate ambient 0.12 0 /120 max admitted error 0.0 all max 0.04826449527858517
+static gate retro 0.5 0 /120 max admitted error 0.0 all max 0.021452765565263973
+static gate spec 0.5 0 /120 max admitted error 0.0 all max 0.01946228616582865
+static gate ambient 0.5 0 /120 max admitted error 0.0 all max 0.014724170765038735
+static gate retro 2.0 0 /120 max admitted error 0.0 all max 0.0018564035221326144
+static gate spec 2.0 0 /120 max admitted error 0.0 all max 0.0016918756505189814
+static gate ambient 2.0 0 /120 max admitted error 0.0 all max 0.001020632318169068
+static gate retro 8.0 96 /120 max admitted error 0.00011016954143085872 all max 0.00011016954143085872
+static gate spec 8.0 96 /120 max admitted error 7.998197821929703e-05 all max 0.0001088553078313903
+static gate ambient 8.0 96 /120 max admitted error 2.2731200247649852e-05 all max 5.364027020460238e-05
+static gate retro 25.0 120 /120 max admitted error 9.159339953157541e-16 all max 9.159339953157541e-16
+static gate spec 25.0 120 /120 max admitted error 1.3322676295501878e-15 all max 1.3322676295501878e-15
+static gate ambient 25.0 120 /120 max admitted error 5.551115123125783e-16 all max 5.551115123125783e-16
+static gate retro 64.0 120 /120 max admitted error 1.7213990855524663e-06 all max 1.7213990855524663e-06
+static gate spec 64.0 120 /120 max admitted error 1.7008641844395989e-06 all max 1.7008641844395989e-06
+static gate ambient 64.0 120 /120 max admitted error 8.381292223580417e-07 all max 8.381292223580417e-07
+actual violations 0 adversarial bounded arbitrary single groove profiles 3000 violations 0 max ratio 0.28877336461385295
