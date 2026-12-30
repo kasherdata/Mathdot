@@ -40,7 +40,9 @@ def transform(P,B,T):
  mid=X.sum(-2)+tr
  # Also include conservative usual separate/FMA FP32 dot error for transformed coefficients, normal range.
  # γ7 overbound, absolute tiny term. Does NOT yet bound GPU Bezier or trig evaluation.
- u=2**-24;gamma=7*u/(1-7*u);err=up(gamma*up(np.sum(abs(X),axis=-2)+abs(tr)))+2**-140
+ u=2**-24;gamma=up(7*u/(1-7*u));mag=np.zeros_like(lo)
+ for i in range(3):mag=up(mag+abs(X[...,i,:]))
+ mag=up(mag+abs(tr));err=up(up(gamma*mag)+2**-140)
  return mid,down(lo-err),up(hi+err)
 def absmax(lo,hi):return np.maximum(abs(lo),abs(hi))
 def radhi(lo,hi):
@@ -87,8 +89,7 @@ def sphere(mid):
  return np.stack([h-span,h+span],1)*F+[W/2,H/2],safe
 def lin_interval(h,L,U,k,A,B):
  # lower/upper of h*coord - k*coord. h integer pixel offset, k focal integer.
- p=h[:,None,:];x=down(np.minimum(p*L[:,:,None] if False else p*L,p*U)-up(k*B))
- y=up(np.maximum(p*L,p*U)-down(k*A))
+ p=h[:,None,:]
  # First multiplication needs directed bound too; do not reuse optimistic rounded p*L.
  x=down(down(np.minimum(p*L,p*U))-up(k*B))
  y=up(up(np.maximum(p*L,p*U))-down(k*A))
@@ -150,11 +151,11 @@ def sampled_meshlet(mid):
  front=V[:,:,2].min(1)>NEAR;behind=V[:,:,2].max(1)<=NEAR
  with np.errstate(all='ignore'):
   p=V[:,:,:2]/V[:,:,2,None]*F+[W/2,H/2]
-  exact=roundbox(np.stack([p.min(1),p.max(1)],1))
+  exact=roundbox(np.stack([p.min(1)-1e-6,p.max(1)+1e-6],1))
   mn=V.min(1);mx=V.max(1);zlo=np.maximum(mn[:,2],NEAR);zhi=np.maximum(mx[:,2],NEAR)
   a=np.stack([mn[:,:2]/zlo[:,None],mn[:,:2]/zhi[:,None],mx[:,:2]/zlo[:,None],mx[:,:2]/zhi[:,None]])
-  aabb=roundbox(np.stack([a.min(0),a.max(0)],1)*F+[W/2,H/2])
- exact[:,0]-=1;exact[:,1]+=1;aabb[:,0]-=1;aabb[:,1]+=1
+  aabb=roundbox(np.stack([a.min(0)-1e-9,a.max(0)+1e-9],1)*F+[W/2,H/2])
+ 
  # Ref triangle clipped near: use safe sampled AABB, including caps contained in sampled ellipse bounds.
  exact[~front]=aabb[~front];exact[behind,0]=1;exact[behind,1]=0;aabb[behind,0]=1;aabb[behind,1]=0
  return exact,aabb
@@ -177,7 +178,7 @@ def run():
  for fr,t in enumerate(np.linspace(0,1,25)):
   P=scene(t);B,T=camera(t);mid,lo,hi=transform(P,B,T)
   methods,timing,guards,nearbox=calc_bounds(mid,lo,hi)
-  t0=time.perf_counter();methods['sampled_vertices'],methods['sampled_aabb']=sampled_meshlet(mid);timing['sampled_refit']=time.perf_counter()-t0
+  t0=time.perf_counter();methods['sampled_vertices'],methods['sampled_aabb']=sampled_meshlet(mid);timing['sampled_refit']=time.perf_counter()-t0;timing['sampled_vertices']=timing['sampled_refit']
   with open('frame.bin','wb')as f:np.array([len(mid)],np.uint32).tofile(f);mid.astype(np.float64).tofile(f)
   subprocess.run(['./raster','frame.bin','frame.out'],check=True)
   ref=np.fromfile('frame.out',np.int32).reshape(len(mid),10)
