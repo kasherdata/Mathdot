@@ -886,6 +886,8 @@ uint32_t RenderForwardClustered::_setup_environment(const RenderDataRD *p_render
 			ss_flags |= environment_get_ssil_enabled(p_render_data->environment) ? SCREEN_SPACE_EFFECTS_FLAGS_USE_SSIL : 0;
 			ss_flags |= environment_get_ssr_enabled(p_render_data->environment) ? SCREEN_SPACE_EFFECTS_FLAGS_USE_SSR : 0;
 			ss_flags |= bool(GLOBAL_GET_CACHED(bool, "rendering/lights_and_shadows/contact_shadow/enabled")) ? SCREEN_SPACE_EFFECTS_FLAGS_USE_SSCS : 0;
+			// Blending the samples would mix up what skin packs into its alpha.
+			ss_flags |= ss_effects->sss_is_real_size() && rd.is_valid() && rd->get_msaa_3d() == RSE::VIEWPORT_MSAA_DISABLED ? SCREEN_SPACE_EFFECTS_FLAGS_REAL_SKIN : 0;
 
 			ss_flags |= p_render_data->lamp_shadows ? SCREEN_SPACE_EFFECTS_FLAGS_USE_LAMP_SHADOWS : 0;
 
@@ -1930,7 +1932,7 @@ void RenderForwardClustered::_process_sss(Ref<RenderSceneBuffersRD> p_render_buf
 	for (uint32_t v = 0; v < p_render_buffers->get_view_count(); v++) {
 		RID internal_texture = p_render_buffers->get_internal_texture(v);
 		RID depth_texture = p_render_buffers->get_depth_texture(v);
-		ss_effects->sub_surface_scattering(p_render_buffers, internal_texture, depth_texture, p_camera, internal_size);
+		ss_effects->sub_surface_scattering(p_render_buffers, internal_texture, depth_texture, p_camera, internal_size, bool(scene_state.ubo.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_REAL_SKIN));
 	}
 }
 

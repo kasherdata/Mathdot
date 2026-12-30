@@ -2818,6 +2818,16 @@ void fragment_shader(in SceneData scene_data) {
 
 					transmittance_z = z - shadow_z;
 				}
+
+#ifdef SSS_MODE_SKIN
+				if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_REAL_SKIN)) {
+					// A coarse shadow map can't tell a nose from an ear. Take the way through
+					// to be longer by what it may be wrong, so that only thin parts glow.
+					mat4 to_shadow = depth_z < directional_lights.data[i].shadow_split_offsets.x ? directional_lights.data[i].shadow_matrix1 : (depth_z < directional_lights.data[i].shadow_split_offsets.y ? directional_lights.data[i].shadow_matrix2 : (depth_z < directional_lights.data[i].shadow_split_offsets.z ? directional_lights.data[i].shadow_matrix3 : directional_lights.data[i].shadow_matrix4));
+					float texel = scene_data.directional_shadow_pixel_size.x / max(length(vec3(to_shadow[0].x, to_shadow[1].x, to_shadow[2].x)), 0.00001);
+					transmittance_z = abs(transmittance_z) + 2.0 * max(texel - 0.0005, 0.0);
+				}
+#endif
 			}
 #endif // !SHADOWS_DISABLED
 #endif // LIGHT_TRANSMITTANCE_USED
@@ -3301,6 +3311,12 @@ void fragment_shader(in SceneData scene_data) {
 #else
 
 #ifdef SSS_MODE_SKIN
+	if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_REAL_SKIN) && sss_strength > 0.0) {
+		// The light spreads under the skin, but its freckles don't. So the blur gets
+		// the brightness of the color too, behind the point of the strength in eighths.
+		float shade = sqrt(clamp(dot(albedo, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0));
+		sss_strength = clamp(round(sss_strength * 8.0), 1.0, 8.0) - 1.0 + clamp(shade, 0.02, 0.98);
+	}
 	sss_strength = -sss_strength;
 #endif
 	diffuse_buffer = vec4(emission + diffuse_light + ambient_light, sss_strength);

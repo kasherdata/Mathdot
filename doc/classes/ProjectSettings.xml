@@ -3353,6 +3353,15 @@
 		<member name="rendering/mathdot/lamp_shadows/thickness" type="float" setter="" getter="" default="0.4">
 			How thick things are taken to be, in meters, because the camera only sees their front. Too low values leave gaps in shadows, too high values make shadows that are too wide.
 		</member>
+		<member name="rendering/mathdot/skin/real_size" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], materials with [member BaseMaterial3D.subsurf_scatter_enabled] spread light as far as real skin does, in millimeters. Otherwise, light spreads over the same part of the screen at any distance, so faces turn waxy a few steps away. Light also stops at gaps, for example between a finger and the face behind it, and with [member BaseMaterial3D.subsurf_scatter_skin_mode], freckles and pores stay sharp. If [member BaseMaterial3D.subsurf_scatter_transmittance_enabled] is on too, the sun glows red through ears and fingers, and [member BaseMaterial3D.subsurf_scatter_transmittance_depth] isn't used.
+			Real skin has a [member BaseMaterial3D.subsurf_scatter_strength] of [code]1.0[/code]. [member rendering/environment/subsurface_scattering/subsurface_scattering_quality] must not be disabled, but its levels and scales aren't used.
+			[b]Note:[/b] With MSAA, freckles are blurred and nothing glows. Use a temporal anti-aliasing instead.
+			[b]Note:[/b] This setting is only effective when using the Forward+ rendering method.
+		</member>
+		<member name="rendering/mathdot/skin/scale" type="float" setter="" getter="" default="1.0">
+			How far light spreads compared to skin of real size. Use this for a world that isn't built in meters, or for a softer look. Only effective if [member rendering/mathdot/skin/real_size] is [code]true[/code].
+		</member>
 		<member name="rendering/mathdot/rd_affine_tangent_frame" type="bool" setter="" getter="" default="false">
 			An opt-in Mathdot correction for ordinary, well-conditioned local affine 3D skinning in the RenderingDevice skeleton shader. When a vertex has a valid normal and tangent, a skeleton and no keep-volume blend, the shader checks its affine determinant and flips tangent handedness for certified reflections. It also applies the CPU-compatible tangent octahedral encoding bias to keep the sign representable at the encoding seam. Singular, ill-conditioned, extreme-scale or inconsistent input frames retain the existing path. Position and normal transforms, tangent XYZ transform, skin weights, the 2D path and the Compatibility renderer are unchanged. The encoding bias may change decoded tangent direction by a small quantization step at the sign seam. This is deliberately not a correction to the complete deformation gradient or a guarantee about skinning, normal-map appearance, or animation quality. The setting selects the 3D RenderingDevice shader variant at startup; restart required. Forward Mobile uses the shared RenderingDevice source but has not been validated by the initial Forward+ readback test.
 		</member>
