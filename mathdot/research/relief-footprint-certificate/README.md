@@ -1,0 +1,31 @@
+# Guarded first-hit relief footprint and Taylor bound
+
+Independent root research, no engine or user PC/GPU changes. Source inspected at `ac0e24adbae937785a19ff09f02256884a2acc6b` (material.cpp unchanged at publication base `80acbce3de5f80060be41e9946275293a84d410a`). F64 witnesses. **HOLD default**; optional specialist quality diagnostic; no native result or throughput claim.
+
+## Motivation and earlier evidence
+[Actual native relief source](https://github.com/kasherdata/Mathdot/blob/ac0e24adbae937785a19ff09f02256884a2acc6b/scene/resources/material.cpp#L1530-L1599) uses sampled view-ray relief and displaced UV. [Separate exact bilinear relief first crossing and UV2 study](https://github.com/kasherdata/Mathdot/tree/f5cc5a439b580bc40fad38c2a4004cce6a9665e3/mathdot/research/gln-bilinear-relief-crossing) obtains exact fixed-mip cell intersections and analytic implicit derivative, but its stable-hit-cell derivative witness uses oracle admission. The companion includes primary POM/min-max/cone references and five selected GLn proof bodies. Do not conflate the separate zero-effect UV2 correction or self shadows with this prototype. The root synthesis combines rank-one inverse/Jacobian with prospective **whole-pixel first-root and cell admission** for continuous decoded bilinear height and an independently derived ideal Taylor remainder. This is finite engineering math, not a claim of global novelty or GLn theorem verification.
+
+## Mathematics: prospective non-oracle regime
+Screen footprint x in [-.5,.5]^2, affine starting UV u(x)=u0+U x and ray direction/offset d(x)=d0+D x in decoded height texel coordinates, fixed chosen mip and explicit wrap. Continuous bilinear H in [0,1]. Intersect F(t,x)=H(u(x)+t d(x))−t, t in [0,1]. Adapt sign to actual source. Metadata G_u,G_v bound absolute piecewise derivatives across *every* cell which could be entered. Let A_i=.5 sum_j |Uij|, B_i=.5 sum_j|Dij|. If κ=1−Σ_i G_i(|d0_i|+B_i)>0, F decreases at rate at least κ everywhere including crossing grid boundaries by Lipschitz/piecewise integral. End signs follow H∈[0,1], so unique first root for **every** ray. This is not true for discontinuous point sampling. A swept bounding rectangle across u and u+d bounds a local cell set rather than whole texture; component interval products can strengthen simple absolute global bound.
+
+Center t0, q0=u0+t0 d0. For any x:
+|F(t0,x)−F(t0,0)|≤Σ_i G_i(A_i+t0 B_i).
+Strict monotonicity implies T=min(1, numerator/κ) bounds |δt|. Q_i=A_i+t0 B_i+(|d0_i|+B_i)T bounds |Δq_i|. If q0±Q strictly inside a single exact decoded cell, **all subpixel first hits lie in that cell**. This rejects folds/edges rather than trying to infer unseen roots.
+
+C=U+t0D, g=∇H(q0), h=∂²H/(∂u∂v) (constant mixed difference), den=1−g·d0≥κ. Linear δt_lin=gᵀ C x/den and hit Jacobian J=C+d0(gᵀC)/den = (I−d0gᵀ)^−1 C (Sherman–Morrison). Exact bilinear identity:
+(1−g·d0)(δt−δt_lin)=g·(Dx)δt+h Δq_uΔq_v.
+Hence E_t=(Σ_i |g_i|B_i T + |h|Q_uQ_v)/den bounds root Taylor remainder, E_i=|d0_i|E_t+B_iT bounds UV-linearization error. For another continuous sampled texture with known derivative bounds, resulting sample error ≤L_u E_u+L_v E_v after proper units scaling. Not automatically a bound on arbitrary shading, decoded normals, lighting or anisotropic hardware.
+Connection to projected footprint/covariance: uniform affine pixel screen box gives cov_uv=(J00 J10+J01 J11)/12. If actual color grid has independent same-cell admission and bilinear color mixed difference h_c, exact affine screen-box average C_color(q0)+h_c cov_uv. This connects first hit certificate to moment filtering without pretending exact arbitrary EWA sampling or a GPU guarantee. Preserve actual hidden relief and distinct UV charts.
+
+## Numerical controls
+Run `node relief_footprint.mjs`. Six families (smooth waves, high frequency, nonlinear structured, blocks, random, broad slope), 32 and 128 grids of quantized normalized16 heights; periodic bilinear only. 1,200 random screen centers per family/grid (14,400 per mode); randomized ray angles, lengths 0.0625–22.6 texels, derivative scales spanning small magnifying footprints. Each accepted input tests 25 independent subpixel rays via 48-step bisection under verified strict monotonicity; compare depth, cell and Taylor UV bound.
+| Mode | admitted of 14,400 | slope refusals | cell refusals | subpixel queries | observed violations | mean UV error J vs naive base U (texels) | mean bound |
+|---|---:|---:|---:|---:|---:|---|---:|
+| global absolute | 6090 | 3834 | 4476 | 152250 | 0 | .00004136 vs .00747075 | .00095178 |
+| global directional | 6094 | 3826 | 4480 | 152350 | 0 | .00004137 vs .00746795 | .00095190 |
+| swept local | 6815 | 2820 | 4765 | 170375 | 0 | .00005444 vs .00828664 | .00074617 |
+
+F64 tolerance1e−10, max numerical bound excess1.42e−14. Max residual .0143 global/.0455 local texels, not zero. Max ratio1.000000000743 due double precision near tiny remainder. Swept local cost average6.11 cells per accept; refused path cost uncounted; local gradient tile/lookup untested. Directional global barely gains. Large, noisy, steep, grazing and near-edge cases frequently reject; no real gameplay pass-rate estimate. No claim bisection works on rejected nonmonotone cases. Shader F32, actual sampler phase, compressed/half formats, root error and perspective curvature need separate outward bounds and margins.
+
+## Integration gates
+Reproduce separate native zero-displacement UV2 and relief-quality issues first. Then optional derivative/first-hit certificate diagnostic in authored relief materials with correct decoded gradient per mip, explicit sample/wrap domain, base charts. Global abs cheap first. Local metadata only if real admission/cost justify it. Actual perspective u(x),d(x) are not necessarily affine: bound projective remainder or refuse. For mip changes, discontinuities, seams, alpha, near tangencies or actual occluded geometry, fall back; no hallucination of hidden geometry. Strong comparisons: hardware textureGrad and current POM, dense independent exact subpixel reference, real character/architectural relief, normal map and source shaders, measured render time and temporal continuity. Do not add this as mandatory global path.
