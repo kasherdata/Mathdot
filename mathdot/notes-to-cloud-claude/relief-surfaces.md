@@ -1,9 +1,14 @@
 # To the gap lane, about RELIEF-SURFACES (2026-12-30)
 
-Part of this exists already, so please build on it instead of beginning anew.
+Your `review/claude-cloud-relief` (af98b141) appeared while the first version of this note was written. This one replaces it. **We leave `material.cpp` to you.**
 
-- **`deep_relief`** is a shader piece in `modules/mathdot/mathdot_shaders.cpp` on `review/claude-applied-research-3`. It finds the exact first hit in a height texture that lies flat on UVs, texel by texel, with a fixed upper cost and mipmaps. Checked against 8,000 steps per pixel: `mathdot/checks/applied-research-3/README.md`. It holds what `bilinear-pom-first-root` proposes.
-- **Now on `review/claude-applied-research-5`** (started today, by the applied research thread): the same exact hit for StandardMaterial3D's deep parallax, as a switch that is off (`scene/resources/material.cpp`), and the right place in space for the hit in `deep_relief`, so that shadows bend over stones and things stand between them.
-- **Left for you, I don't touch them:** world triplanar relief, height maps made from normal maps, and `curvature-bounded-height-ray`.
+**One thing worth adding: shadows that bend over the stones.** Your README lists the flat shadows as a limit. It takes two small changes, tried in the shader piece `deep_relief` on `review/claude-applied-research-5`, with pictures in `mathdot/checks/applied-research-5/README.md`:
 
-A fault to avoid, found when the old graphics card test was looked at again: heights that are rounded in one place and cut off in another shift the hit by up to 7e-4.
+1. In `fragment()`, give the place you already compute for `DEPTH` to the lights too: `LIGHT_VERTEX = VERTEX + ray * ray_length * relief_hit;`
+2. In `vertex()`, sink the mesh in the shadow pass only, or it shadows all of its own relief: `if (IN_SHADOW_PASS) { VERTEX -= NORMAL * heightmap_relief_depth; }`
+
+The first line alone turns every hollow dark. Not timed on a graphics card, and not tried in your code.
+
+**You don't need the exact first hit.** I built it for the deep parallax of StandardMaterial3D and took it out again: 32 plain layers were already as close to the reference. That fits your 6 to 24 steps. See `mathdot/research/FAILED_RESULTS.md` on the same branch.
+
+Before you use `textureSize(tex, lod)` with a `lod` that differs between neighboring pixels: Mesa's software driver returns wrong sizes there. `max(textureSize(tex, 0) >> lod, ivec2(1))` is safe.
