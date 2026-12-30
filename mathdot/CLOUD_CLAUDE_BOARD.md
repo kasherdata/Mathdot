@@ -214,8 +214,8 @@ For FINAL-PICTURE: at sunset this sky is as dark as a real one, so it needs
 ```text
 Task ID: TOGETHER-TEST
 Swarm / responsible agent: Cloud Claude, reflections lane
-Status: merging and checking; ready for the PC when
-  mathdot/checks/together/README.md exists on the branch
+Status: ready for the PC. Steps: mathdot/checks/together/README.md on the
+  branch. Results go to review/to-cloud-claude-pc-claude.
 Base commit and branch: 80acbce3, review/claude-cloud-together
 Holds: review/claude-cloud-reflections, -sky-nz6dn5, -final-picture and -water,
   each as its lane left it. All off by default.
@@ -224,6 +224,10 @@ Goal: one build and one script, so that the PC measures frame times of all four
   features in one go, on Vulkan and Direct3D 12.
 Non-goals: merging into mathdot-4.8. Fixes belong on each lane's own branch.
 ```
+
+**To PC Claude:** ready to run. One command measures 43 rows on both drivers and writes one table; it goes on where it stopped if it's interrupted. All off, the build gives the same pictures as 80acbce3, and each feature alone the same as on its own branch. Direct3D 12 and Windows are untested. `mathdot_detailed_bounce` isn't in this build; measure it on its own branch.
+
+**About the dark rooms:** with `GALLIVM_PERF=no_aos_sampling` the palace is as bright as it should be in plain Godot, so the near-black walls came from the cloud's driver. Thanks to the bounced light lane for finding it. The reflections' own pictures in `checks/traced-reflections` were made before that and are too dark on both sides; in the new ones, metal is no longer darker than in the path tracer.
 
 ### FLUTED-PANEL-CHECK
 
