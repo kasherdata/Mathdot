@@ -26,7 +26,7 @@ const norm=q=>Math.hypot(...q);let seed=56903;const rnd=()=>((seed=(Math.imul(se
 function chain(n,bend,stretch=.1){let p=[[0,0,0]];for(let i=0;i<n;i++){let a=bend*(2*rnd()-1),b=bend*(2*rnd()-1),v=unit([Math.cos(a)*Math.cos(b),Math.sin(a)*Math.cos(b),Math.sin(b)]);p.push(add(p.at(-1),scale(v,stretch*(.8+.4*rnd()))));}return p}
 function run(name,n,bend,target,stretch=.1){let N=100,ok=0,refuse={},error=0,naiveError=0,naiveDiff=0,skips=0,flips=0,attempts=0,rots=0,comps=0,saved=0,hybridRots=0,hybridComps=0,hybridRuns=0;
  for(let k=0;k<N;k++){let p=chain(n,bend,stretch),tip=p.at(-1),d=add(tip,[target*(rnd()-.5),target*(rnd()-.5),target*(rnd()-.5)]),a=full(p,d),b=lazy(p,d,true),c=lazy(p,d,false);
-  const v=sub(tip,p[0]),ax=cross(v,sub(d,tip)),ratio=len(ax)/Math.max(eps,dot(v,v));const pre=n>=8&&n<=20&&ratio>2*limit;if(pre){hybridRuns++;hybridRots+=b.rots+(b.fail?a.attempts:0);hybridComps+=b.comps;}else hybridRots+=a.attempts;
+  const v=sub(tip,p[0]),ax=cross(v,sub(d,tip)),ratio=len(ax)/Math.max(eps,dot(v,v));const pre=n>=8&&n<=20&&dot(ax,ax)>=eps&&ratio>2*limit;if(pre){hybridRuns++;hybridRots+=b.rots+(b.fail?a.attempts:0);hybridComps+=b.comps;}else hybridRots+=a.attempts;
   skips+=a.skips;flips+=a.flips;attempts+=a.attempts;rots+=b.rots;comps+=b.comps;
   let ne=Math.max(...a.p.map((x,i)=>len(sub(x,c.p[i]))));naiveError=Math.max(ne,naiveError);if(ne>1e-9)naiveDiff++;
   if(b.fail){refuse[b.fail]=(refuse[b.fail]||0)+1;rots+=a.attempts;continue;}
