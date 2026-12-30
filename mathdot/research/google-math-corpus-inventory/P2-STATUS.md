@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**871 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**900 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -9,3 +9,7 @@ The 22nd canonical TSV now archives 12 additional unique selected works with met
 ## 23rd batch
 
 At prior checkpoint 6f71d152788da0954f1840292a2d9884c28c1d89, re-fetched TSVs 01–22 plus the same 17 separate IDs, exactly 851 distinct. New 23rd TSV is a verbatim copy of [20-work intake receipt](https://github.com/kasherdata/Mathdot/blob/ad3aba58f106818a9ff963a29e6e83270568eaa5/mathdot/research/public-proof-intake-871/p2-source-statements-23.tsv), blob 6b530bc40b49263282d11e5d19b99355b2c31cd4, checked new IDs and exact P2 metadata source membership. **871/11003 cumulative**. Next de-duplicate TSVs 01–23 and the prior 17 separate IDs as a union. No metadata-only increments; OpenAI deeper body followups don't count here.
+
+## 24th batch
+
+At previous checkpoint 4dffe7afbc85f501137efaa6406393c38d2c0b64, re-fetched TSVs 01–23 and 17 separately tracked IDs, exactly 871 distinct. The 24th canonical TSV is verbatim from [29-work receipt](https://github.com/kasherdata/Mathdot/blob/bd02f118e63c4845c9110a77f9e0a797deeb4975/mathdot/research/public-proof-intake-900/p2-source-statements-24.tsv), blob a4575d31b4d2b7a11bb47a501424167e5f0a350a. Verified membership of all 29 in P2 metadata 25 checkpoint files, all unique and disjoint from prior 871. Actual selected statement+body passages, two anchors each; one candidate lacking actual source excluded. **900/11003 cumulative.** Future deduplicate TSVs 01–24 plus 17 prior IDs as a union. No Lean execution/proof validation. Deeper other-corpus reviews not added to P2 count.
