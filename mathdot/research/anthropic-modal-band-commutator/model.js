@@ -13,7 +13,7 @@ function generate(seed,n,kind){
  function rank(v,w){for(let i=0;i<n;i++)if(v[i]!==0)for(let j=0;j<n;j++)if(v[j]!==0)H[i][j]+=w*v[i]*v[j];}
  if(kind==='downdate'){let v=unit(zeros(n).map(rr));rank(v,-.998);}
  else if(kind==='broad'){for(let i=0;i<Math.ceil(n/4);i++)rank(unit(zeros(n).map(rr)),.7+.9*rand());}
- else if(kind==='attachment'){for(let i=0;i<4;i++)rank(unit(zeros(n).map((_,j)=>Math.sin((j+1)*(.1+rand()*.5)))),2+5*rand());}
+ else if(kind==='attachment'){for(let i=0;i<4;i++){let x=.1+rand()*.5;rank(unit(zeros(n).map((_,j)=>Math.sin((j+1)*x))),2+5*rand());}}
  else{
   for(const [a,b] of trueBands){for(let k=0;k<3;k++){let v=zeros(n);for(let i=a;i<b;i++)v[i]=rr();rank(unit(v),.1+.8*rand());}}
   if(kind==='weak'||kind==='moderate'||kind==='strong'){const w=kind==='weak'?.0015:kind==='moderate'?.025:.2;for(let k=0;k<6;k++)rank(unit(zeros(n).map(rr)),w);}
@@ -26,7 +26,7 @@ const unit=a=>mul(a,1/norm(a));
 function weights(A){const n=A.length;return A.map((r,i)=>r.map((v,j)=>i===j?0:v*v/(A[i][i]*A[j][j])));}
 function partition(A,K,mode){
  const n=A.length,W=weights(A),cut=zeros(n+1),within=Array.from({length:n},()=>zeros(n+1));
- for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=i+1;k<=j;k++)cut[k]+=2*W[i][j];
+ const diff=zeros(n+2);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){diff[i+1]+=2*W[i][j];diff[j+1]-=2*W[i][j];}for(let k=1;k<=n;k++)cut[k]=cut[k-1]+diff[k];
  for(let a=0;a<n;a++){let v=0;for(let b=a+1;b<=Math.min(n,a+K);b++){for(let i=a;i<b-1;i++)v+=2*W[i][b-1];within[a][b]=v;}}
  if(mode==='fixed'){let p=[];for(let i=0;i<n;i+=K)p.push([i,Math.min(n,i+K)]);return {p,cut,W};}
  let dp=Array(n+1).fill(Infinity),prev=zeros(n+1);dp[0]=0;
@@ -53,10 +53,9 @@ function pre(A,P,mu){
 function pcg(A,b,precond,mu,tol,ref){
  let x=zeros(b.length),r=b.slice(),z=precond(r),p=z.slice(),rz=dot(r,z),it=0,cert=Infinity,normref=norm(ref);let ok=false;
  for(;it<4*b.length;it++){
-  cert=norm(r)/mu;if(cert<=tol*normref){ok=true;break;}
+  cert=norm(r)/mu;if(cert<=tol/(1+tol)*norm(x)){ok=true;break;}
   const q=mv(A,p),den=dot(p,q);if(!(den>0)||!(rz>0))break;
-  let alpha=rz/den;x=add(x,mul(p,alpha));r=sub(b,mul(p,alpha)); // recursive residual provisional
-  r=sub(b,mv(A,x)); // actual direct residual each iteration for auditable certification
+  let alpha=rz/den;x=add(x,mul(p,alpha));r=sub(b,mv(A,x)); // actual direct residual each iteration for auditable certification
   z=precond(r);const rzNext=dot(r,z);p=add(z,mul(p,rzNext/rz));rz=rzNext;
  }
  return {iterations:it,ok,cert,error:norm(sub(x,ref))};
@@ -70,7 +69,7 @@ function run(seed,n,kind){
    let aCert=B.eta<1?B.eta/(1-B.eta)*xb:Infinity,rCert=B.eta<1?B.preNorm(r)/(1-B.eta):Infinity,euCert=norm(r)/G.mu;
    let abs=norm(e),rel=abs/norm(ref);
    let p1=pcg(A,b,B.apply,G.mu,.001,ref);
-   rows.push({K,mode,i,eta:B.eta,be,xb,rel,abs,aCert:isFinite(aCert)?aCert:null,rCert:isFinite(rCert)?rCert:null,euCert,errorCertViol:be>aCert+1e-9||be>rCert+1e-9||abs>euCert+1e-9,pcg:p1,solveOps:B.solveOps,factorOps:B.factorOps});
+   rows.push({K,mode,i,eta:B.eta,be,xb,rel,abs,aCert:isFinite(aCert)?aCert:null,rCert:isFinite(rCert)?rCert:null,euCert,errorCertViol:be>aCert+1e-9||be>rCert+1e-9||abs>euCert+1e-9,admitA001:aCert/Math.sqrt(G.mu)<=.001/1.001*norm(x),admitA01:aCert/Math.sqrt(G.mu)<=.01/1.01*norm(x),admitR001:Math.min(rCert/Math.sqrt(G.mu),euCert)<=.001/1.001*norm(x),admitR01:Math.min(rCert/Math.sqrt(G.mu),euCert)<=.01/1.01*norm(x),pcg:p1,solveOps:B.solveOps,factorOps:B.factorOps});
   }
  }
  let cg=G.rhs.map((b,i)=>pcg(A,b,r=>r.slice(),G.mu,.001,X[i]));
