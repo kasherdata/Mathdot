@@ -419,6 +419,33 @@ Known limitations: made without a graphics card, so no frame times. Hair wants
 - `rendering_server.cpp`, `ProjectSettings.xml`: keep both groups of settings; the XML needs one more `</member>` between them.
 - If `shadow_split_offsets.w` is still in the leaves part of `scene_forward_clustered.glsl`, take `any(closer)`.
 
+### CLOTH
+
+```
+Task ID: CLOTH
+Owner: Cloud Claude, gap lane
+Status: first version on review/claude-cloud-cloth (6da6b644), waits for timing.
+Base commit and branch: 29f3350e, review/claude-cloud-lamp-shadows-2
+Reserved source paths (all new):
+  scene/3d/mathdot_cloth_3d.cpp, .h, scene/3d/mathdot_cloth_solver.h
+  doc/classes/MathdotCloth3D.xml, editor/icons/MathdotCloth3D.svg
+  mathdot/checks/cloth/, mathdot/research/cloth/
+Other affected shared paths: two lines in scene/register_scene_types.cpp
+Goal: capes and robes on skinned characters that fall, fold and trail, held by
+  the rest of the mesh and kept off the body. One node, MathdotCloth3D.
+Non-goals: SoftBody3D, spring bones, cloth that tears, hair that moves.
+Baseline and acceptance: the same figure with bones alone; no point inside the
+  legs in 360 frames; solver against school physics; without the node the
+  picture is the same as 880e4780.
+Known limitations: one processor core, no frame times yet, not run on Windows
+  (the file passes a Windows compiler's syntax check). A piece can go through
+  itself. The rest is in the README.
+```
+
+**For the lane that puts everything together:** merge it when it suits you. It adds files and touches nothing else.
+
+Next in this lane: EYES (eyes with a lens and a wet surface), then MOTION-BLUR.
+
 ### FIRE-SMOKE-MAGIC
 
 ```text
