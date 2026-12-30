@@ -15,6 +15,19 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
 
+## 2026-12-30 — Research applied, batch 3: engine faults and five more shader pieces, with discoveries
+
+**REVIEW:** branch `review/claude-applied-research-3`, on top of batch 2. Three repairs without a switch (root motion over whole loops, old collision triangles, occluders from lines), three switches that are off (decal colors, flow maps, clearcoat indoors) and the shader pieces wet_ground, thin_film, backlit_leaf, deep_relief and eye_iris. Graphics card times are pending. Results: [checks/applied-research-3](checks/applied-research-3/README.md).
+
+**Discoveries made while applying them.** They hold for other engines too.
+
+1. **Thin-film colors need no table and no loop over wavelengths.** The reflection of a film is a cosine series in the light's extra path, and the average of a cosine over a color channel is again a damped cosine. Three bell curves per channel, fitted here over up to 6 micrometers of extra path, match the full sum over wavelengths to 0.001 for oil on water. Fine thickness patterns fade the same way: a spread of the thickness only damps each cosine more. The numbers are in the piece `thin_film`.
+2. **A leaf, a sheet of paper and a stack of them follow one formula with two colors.** With P the color of a thick pile and c the share that one layer lets through without scattering, x layers reflect `P (1 - c^2x) / (1 - P^2 c^2x)` and let through `c^x (1 - P^2) / (1 - P^2 c^2x)`. Both colors can be painted by eye, light is never gained, and layers add up exactly. Veins are just more layers.
+3. **Exact relief costs one quadratic equation per texel.** Between four texels, the height above a straight ray is a parabola. Walking texel by texel finds the first hit without a step size. Choosing the mipmap by the number of texels that the ray crosses, not only by the pixel's size, puts a fixed limit on the cost.
+4. **Wet ground:** `0.491 a / (1 - 0.474 a)` is the color of a rough surface of color a under water. Both numbers follow from water's index of 1.333. Darkening by a fixed factor is wrong at both ends: a = 0.05 turns to 0.025, but a = 0.95 to 0.85.
+5. **A long step over a loop is a power.** The turn of one whole loop, taken from the current time, is the same for every loop. So any number of missed loops costs a few multiplications by repeated squaring, and position and scale only one.
+6. **An empty direction must be caught before it is normalized.** The same fault stood in three places: a flow map without a direction, the clearcoat's reflection without a sky, and nearly the same in the research on probes. A search for `normalize` of a value that comes from a texture or is set in only one branch finds them.
+
 ## 2026-12-30 — Research applied, batch 2: picture quality and shader pieces, with discoveries
 
 **REVIEW:** branch `review/claude-applied-research-2`, on top of batch 1. Six settings, all off by default, one repair of `Mesh.create_outline()`, and five shader pieces that ship inside the engine (`MathdotShaders`). Checked against exact references; graphics card times are pending. Results: [checks/applied-research-2](checks/applied-research-2/README.md).

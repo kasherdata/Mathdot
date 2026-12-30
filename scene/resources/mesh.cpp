@@ -2067,6 +2067,7 @@ void ArrayMesh::clear_surfaces() {
 		return;
 	}
 	RS::get_singleton()->mesh_clear(mesh);
+	clear_cache();
 	surfaces.clear();
 	aabb = AABB();
 }

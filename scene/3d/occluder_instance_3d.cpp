@@ -523,7 +523,10 @@ bool OccluderInstance3D::_bake_material_check(Ref<Material> p_material) {
 	return true;
 }
 
-void OccluderInstance3D::_bake_surface(const Transform3D &p_transform, Array p_surface_arrays, Ref<Material> p_material, float p_simplification_dist, PackedVector3Array &r_vertices, PackedInt32Array &r_indices) {
+void OccluderInstance3D::_bake_surface(const Transform3D &p_transform, Mesh::PrimitiveType p_primitive, Array p_surface_arrays, Ref<Material> p_material, float p_simplification_dist, PackedVector3Array &r_vertices, PackedInt32Array &r_indices) {
+	if (p_primitive != Mesh::PRIMITIVE_TRIANGLES) {
+		return; // Points and lines hide nothing, and the code below reads the indices as separate triangles.
+	}
 	if (!_bake_material_check(p_material)) {
 		return;
 	}
@@ -596,7 +599,7 @@ void OccluderInstance3D::_bake_node(Node *p_node, PackedVector3Array &r_vertices
 			Transform3D global_to_local = get_global_transform().affine_inverse() * mi->get_global_transform();
 
 			for (int i = 0; i < mesh->get_surface_count(); i++) {
-				_bake_surface(global_to_local, mesh->surface_get_arrays(i), mi->get_active_material(i), bake_simplification_dist, r_vertices, r_indices);
+				_bake_surface(global_to_local, mesh->surface_get_primitive_type(i), mesh->surface_get_arrays(i), mi->get_active_material(i), bake_simplification_dist, r_vertices, r_indices);
 			}
 		}
 	}
@@ -631,7 +634,7 @@ void OccluderInstance3D::bake_single_node(const Node3D *p_node, float p_simplifi
 
 		if (valid) {
 			for (int i = 0; i < mesh->get_surface_count(); i++) {
-				_bake_surface(xform, mesh->surface_get_arrays(i), mi->get_active_material(i), p_simplification_distance, r_vertices, r_indices);
+				_bake_surface(xform, mesh->surface_get_primitive_type(i), mesh->surface_get_arrays(i), mi->get_active_material(i), p_simplification_distance, r_vertices, r_indices);
 			}
 		}
 	}
@@ -651,7 +654,7 @@ void OccluderInstance3D::bake_single_node(const Node3D *p_node, float p_simplifi
 				if (material.is_null()) {
 					material = mesh->get_surface_material(i);
 				}
-				_bake_surface(xform, mesh->get_surface_arrays(i), material, p_simplification_distance, r_vertices, r_indices);
+				_bake_surface(xform, mesh->get_surface_primitive_type(i), mesh->get_surface_arrays(i), material, p_simplification_distance, r_vertices, r_indices);
 			}
 		}
 	}

@@ -24,7 +24,7 @@ for feature in MathdotAdvisor.scan(get_tree().root):
 
 ## Use a shader piece
 
-Ground without repeats, sand between stones, bumps on cliffs, grass in the wind, velvet: the engine carries tested shader code for these. Its first lines show how to use it.
+Ground without repeats, sand between stones, puddles, deep brick walls, bumps on cliffs, grass in the wind, glowing leaves, velvet, soap bubbles, lively eyes: the engine carries tested shader code for these. Its first lines show how to use it.
 
 ```gdscript
 ResourceSaver.save(MathdotShaders.get_include("random_tiling"), "res://shaders/random_tiling.gdshaderinc")

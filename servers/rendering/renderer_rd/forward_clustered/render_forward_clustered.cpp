@@ -5459,6 +5459,12 @@ RenderForwardClustered::RenderForwardClustered() {
 		if (GLOBAL_GET("rendering/mathdot/exact_bent_normal_occlusion")) {
 			defines += "\n#define MATHDOT_EXACT_BENT_OCCLUSION\n";
 		}
+		if (GLOBAL_GET("rendering/mathdot/correct_anisotropy_flow")) {
+			defines += "\n#define MATHDOT_CORRECT_ANISOTROPY_FLOW\n";
+		}
+		if (GLOBAL_GET("rendering/mathdot/correct_clearcoat_probes")) {
+			defines += "\n#define MATHDOT_CORRECT_CLEARCOAT_PROBES\n";
+		}
 		const float soft_sun_shadow_blend = GLOBAL_GET("rendering/mathdot/soft_sun_shadow_blend");
 		if (soft_sun_shadow_blend < 1.0f) {
 			defines += "\n#define MATHDOT_SOFT_SUN_BLEND " + String::num(CLAMP(soft_sun_shadow_blend, 0.05f, 1.0f), 4) + "\n";

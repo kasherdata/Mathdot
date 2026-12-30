@@ -268,6 +268,266 @@ float mathdot_sheen(vec3 normal, vec3 light, vec3 view, float fuzz) {
 	return fibers * n_l / (4.0 * (n_l + n_v - n_l * n_v));
 }
 )SHADER" },
+	{ "wet_ground",
+			"Makes ground wet: it darkens as real wet stone does, and puddles fill its low places.",
+			"Rain, shores, cellars and caves, on ground with a height texture. One number raises or dries the water.",
+			"A little arithmetic, and one height texture read if the material has none yet.",
+			R"SHADER(// Makes ground wet. Puddles fill the low places of a height texture, and what rises above them darkens.
+//   vec3 bumps = texture(normal_texture, UV).xyz;
+//   vec3 color = texture(albedo_texture, UV).rgb;
+//   float rough = texture(roughness_texture, UV).r;
+//   float shine = 0.5;
+//   // Water up to height 0.4, dirt fully soaked, bumps 0.05 high, clear water.
+//   mathdot_wet(color, rough, shine, bumps, texture(height_texture, UV).r, 0.4, 1.0, 0.05, vec3(3.0, 5.0, 8.0));
+//   ALBEDO = color; ROUGHNESS = rough; SPECULAR = shine; NORMAL_MAP = bumps;
+// Let `level` rise in rain and sink afterwards. Below 0.0 there are no puddles.
+
+// The color of a rough surface under a film of water. Light that the surface scatters is partly thrown back
+// by the water's own surface, again and again, and loses some color each time.
+vec3 mathdot_wet_color(vec3 albedo) {
+	const float enters = 0.9340; // Of light from all sides, for water with an index of 1.333.
+	const float thrown_back = 0.4744;
+	return albedo * enters * (1.0 - thrown_back) / (1.0 - thrown_back * albedo);
+}
+
+// Fragment only. `height` and `level` go from 0.0 to 1.0. `bump_height` is the height of the bumps, and `absorb` how
+// much color the water takes away, both for the same unit of length.
+void mathdot_wet(inout vec3 albedo, inout float roughness, inout float specular, inout vec3 normal_map, float height, float level, float soaked, float bump_height, vec3 absorb) {
+	float depth = level - height;
+	float water = clamp(depth / max(fwidth(depth), 0.0001) + 0.5, 0.0, 1.0) * step(0.0, level);
+	vec3 through = exp(-absorb * (2.0 * bump_height * max(depth, 0.0)));
+	vec3 wet = mathdot_wet_color(albedo);
+	albedo = mix(mix(albedo, wet, soaked), wet * through, water);
+	roughness = mix(mix(roughness, roughness * 0.5, soaked), 0.03, water);
+	specular = mix(specular, 0.354, max(water, soaked)); // Water reflects 2 percent head-on.
+	normal_map = mix(normal_map, vec3(0.5, 0.5, 1.0), water);
+}
+)SHADER" },
+	{ "thin_film",
+			"The shifting colors of soap bubbles, oil on water, beetle shells and heated steel.",
+			"Bubbles, oil puddles, shells, tempered blades, pearls or magic crystals.",
+			"Nine cosines and exponentials of three numbers. No texture.",
+			R"SHADER(// The colors of a film as thin as a wavelength: soap, oil, beetle shells, tempered steel.
+//   // Oil on water, 300 to 500 nanometers thick:
+//   float thick = mix(300.0, 500.0, texture(noise, UV).r);
+//   ALBEDO = mathdot_thin_film(thick, 1.5, vec3(0.02), abs(dot(NORMAL, VIEW)), fwidth(thick));
+//   METALLIC = 1.0; // So that ALBEDO is the reflection's color.
+// `below` is what the surface under the film reflects head-on: 0.0 for air (a bubble), 0.02 for water, 0.56, 0.57 and
+// 0.58 for iron. Films under about 100 nanometers are colorless, and so are films over about 1,500.
+// `spread` is how much the thickness changes within a pixel. It fades colors that are too fine to see.
+
+vec3 mathdot_thin_film(float nanometers, float index, vec3 below, float cos_view, float spread) {
+	cos_view = clamp(cos_view, 0.001, 1.0);
+	float cos_film = sqrt(1.0 - (1.0 - cos_view * cos_view) / (index * index));
+	vec3 root = sqrt(clamp(below, 0.0, 0.98));
+	vec3 base = (1.0 + root) / (1.0 - root);
+	vec3 cos_base = sqrt(max(1.0 - (1.0 - cos_view * cos_view) / (base * base), 0.0));
+
+	// What both sides of the film reflect, for both polarizations.
+	float top_s = (cos_view - index * cos_film) / (cos_view + index * cos_film);
+	float top_p = (index * cos_view - cos_film) / (index * cos_view + cos_film);
+	vec3 low_s = (index * cos_film - base * cos_base) / (index * cos_film + base * cos_base);
+	vec3 low_p = (base * cos_film - index * cos_base) / (base * cos_film + index * cos_base);
+	vec3 q_s = top_s * low_s;
+	vec3 q_p = top_p * low_p;
+	vec3 through_s = (1.0 - top_s * top_s) * (1.0 - low_s * low_s) / (1.0 - q_s * q_s);
+	vec3 through_p = (1.0 - top_p * top_p) * (1.0 - low_p * low_p) / (1.0 - q_p * q_p);
+
+	// The light goes back and forth in the film. Each round trip adds a wave, summed over the colors that red, green
+	// and blue stand for: three bell curves each.
+	float path = 0.002 * index * nanometers * cos_film;
+	float blur = 0.002 * index * spread * cos_film;
+	vec3 wave_s = vec3(1.0);
+	vec3 wave_p = vec3(1.0);
+	vec3 power_s = vec3(2.0);
+	vec3 power_p = vec3(2.0);
+	const vec3 at_a = vec3(10.367, 11.552, 13.888);
+	const vec3 at_b = vec3(14.357, 14.240, 14.589);
+	const vec3 at_c = vec3(12.080, 10.171, 11.274);
+	const vec3 wide_a = vec3(0.2333, 0.5027, 0.4556); // Squares.
+	const vec3 wide_b = vec3(0.1444, 0.2450, 0.0104);
+	const vec3 wide_c = vec3(0.3457, 0.1211, 0.4096);
+	for (float trip = 1.0; trip < 3.5; trip += 1.0) {
+		float d = path * trip;
+		float d2 = -0.5 * d * d;
+		float b2 = -0.5 * blur * blur * trip * trip / 12.0;
+		vec3 wave = vec3(1.389, 1.246, 1.100) * exp(d2 * wide_a + b2 * at_a * at_a) * cos(at_a * d);
+		wave += vec3(0.057, -0.092, 0.042) * exp(d2 * wide_b + b2 * at_b * at_b) * cos(at_b * d);
+		wave += vec3(-0.446, -0.154, -0.142) * exp(d2 * wide_c + b2 * at_c * at_c) * cos(at_c * d);
+		power_s *= -q_s;
+		power_p *= -q_p;
+		wave_s += power_s * wave;
+		wave_p += power_p * wave;
+	}
+	return clamp(1.0 - 0.5 * (through_s * wave_s + through_p * wave_p), 0.0, 1.0);
+}
+)SHADER" },
+	{ "backlit_leaf",
+			"Leaves, petals, paper and sails glow when the light is behind them, by the right amount.",
+			"Foliage, banners, paper lamps and tents with thin surfaces. BACKLIGHT glows the same from every angle; this doesn't.",
+			"A light() function, so the material can't use the engine's own light model as well.",
+			R"SHADER(// Light through leaves, petals, paper and cloth. Thick veins stay dark against the sun, and thin parts glow.
+//   render_mode cull_disabled;
+//   varying vec3 glow;
+//   // fragment():
+//   vec3 front;
+//   glow = mathdot_leaf(texture(leaf_texture, UV).rgb, vec3(0.45, 0.6, 0.15), thickness, front);
+//   ALBEDO = front;
+//   // light():
+//   DIFFUSE_LIGHT += mathdot_leaf_light(NORMAL, LIGHT, glow) * ATTENUATION * LIGHT_COLOR;
+//   SPECULAR_LIGHT += mathdot_leaf_gloss(NORMAL, LIGHT, VIEW, ROUGHNESS) * ATTENUATION * LIGHT_COLOR;
+
+// `pile` is the color of a thick pile of such leaves, and `clear` the color that one layer lets through if nothing were
+// scattered. `thickness` counts layers: 1.0 for the leaf, 2.0 or more for a vein. Light that isn't reflected or let
+// through is absorbed, so a leaf never gives back more than it gets. Returns what it lets through, divided by what it
+// reflects, because the engine multiplies all light by ALBEDO.
+vec3 mathdot_leaf(vec3 pile, vec3 clear, float thickness, out vec3 reflected) {
+	pile = clamp(pile, 0.01, 0.98);
+	vec3 once = pow(clamp(clear, 0.001, 0.999), vec3(thickness));
+	vec3 rest = 1.0 / (1.0 - pile * pile * once * once);
+	reflected = pile * (1.0 - once * once) * rest;
+	return once * (1.0 - pile * pile) * rest / max(reflected, vec3(0.0001));
+}
+
+vec3 mathdot_leaf_light(vec3 normal, vec3 light, vec3 glow) {
+	float facing = dot(normal, light);
+	return (facing > 0.0 ? vec3(facing) : glow * -facing) / PI;
+}
+
+// The waxy shine on the lit side.
+float mathdot_leaf_gloss(vec3 normal, vec3 light, vec3 view, float roughness) {
+	float n_l = dot(normal, light);
+	float n_v = max(dot(normal, view), 0.001);
+	if (n_l <= 0.0) {
+		return 0.0;
+	}
+	vec3 h = normalize(light + view);
+	float n_h = max(dot(normal, h), 0.0);
+	float a2 = max(pow(roughness, 4.0), 0.0001);
+	float d = n_h * n_h * (a2 - 1.0) + 1.0;
+	float shadowed = 0.5 / (n_l * sqrt(n_v * n_v * (1.0 - a2) + a2) + n_v * sqrt(n_l * n_l * (1.0 - a2) + a2));
+	float edge = pow(1.0 - max(dot(light, h), 0.0), 5.0);
+	return a2 / (PI * d * d) * shadowed * mix(0.04, 1.0, edge) * n_l;
+}
+)SHADER" },
+	{ "deep_relief",
+			"Gives flat walls and floors real depth from a height texture, without steps or missed edges.",
+			"Brick, carvings, cobbles and scales seen up close at a slant.",
+			"Four texel reads per texel that the view passes, up to 48. Use it near the camera only.",
+			R"SHADER(// Depth for flat walls and floors. It finds the exact point where the view meets the height texture, where the usual
+// method takes steps and can miss thin edges.
+//   vec3 to_eye = normalize(vec3(dot(VIEW, TANGENT), -dot(VIEW, BINORMAL), dot(VIEW, NORMAL)));
+//   vec3 hit = mathdot_relief(height_texture, UV, to_eye, 0.05);
+//   vec2 uv = hit.xy; // Read all other textures there.
+// `depth` is the deepest point in units of UV: 0.05 on a wall whose texture is 2 meters wide is 10 centimeters.
+// White in the height texture is the wall's surface, black the deepest point. The texture has to repeat or
+// have an even border. hit.z is the height there, from 0.0 to 1.0.
+
+float mathdot_relief_texel(sampler2D tex, ivec2 at, ivec2 size, int lod) {
+	return texelFetch(tex, ((at % size) + size) % size, lod).r;
+}
+
+// Follows a ray from `from` (UV and height) and returns the first point below the surface, or `from + along`.
+vec3 mathdot_relief_ray(sampler2D tex, vec3 from, vec3 along, float lod_wanted) {
+	const float most = 48.0;
+	vec2 size0 = vec2(textureSize(tex, 0));
+	float crossed = dot(abs(along.xy) * size0, vec2(1.0));
+	float last = floor(log2(max(size0.x, size0.y)));
+	int lod = int(clamp(ceil(max(lod_wanted - 0.5, log2(max(crossed, 1.0) / (most - 2.0)))), 0.0, last));
+	ivec2 size = textureSize(tex, lod);
+	vec2 at = from.xy * vec2(size) - 0.5;
+	vec2 go = along.xy * vec2(size);
+	go = mix(go, vec2(1e-6), lessThan(abs(go), vec2(1e-6)));
+	ivec2 cell = ivec2(floor(at));
+	ivec2 step_to = ivec2(sign(go));
+	vec2 every = abs(1.0 / go);
+	vec2 next = (vec2(cell) + max(vec2(step_to), 0.0) - at) / go;
+	float t = 0.0;
+	for (int i = 0; i < int(most) + 2 && t < 1.0; i++) {
+		float end = min(min(next.x, next.y), 1.0);
+		float h00 = mathdot_relief_texel(tex, cell, size, lod);
+		float h10 = mathdot_relief_texel(tex, cell + ivec2(1, 0), size, lod);
+		float h01 = mathdot_relief_texel(tex, cell + ivec2(0, 1), size, lod);
+		float h11 = mathdot_relief_texel(tex, cell + ivec2(1, 1), size, lod);
+		// Within a cell, the height above the ray is a parabola: c + b * s + a * s * s.
+		vec2 f = at + go * t - vec2(cell);
+		float twist = h00 - h10 - h01 + h11;
+		vec2 slope = vec2(h10 - h00, h01 - h00) + twist * f.yx;
+		float c = h00 + (h10 - h00) * f.x + (h01 - h00) * f.y + twist * f.x * f.y - (from.z + along.z * t);
+		float b = dot(slope, go) - along.z;
+		float a = twist * go.x * go.y;
+		if (c > 0.0) {
+			return from + along * t;
+		}
+		float inside = b * b - 4.0 * a * c;
+		if (inside >= 0.0) {
+			float q = -0.5 * (b + (b < 0.0 ? -sqrt(inside) : sqrt(inside)));
+			float s1 = abs(a) > 1e-12 ? q / a : -1.0;
+			float s2 = abs(q) > 1e-12 ? c / q : -1.0;
+			float s = min(s1 < 0.0 ? 2.0 : s1, s2 < 0.0 ? 2.0 : s2);
+			if (s <= end - t) {
+				return from + along * (t + s);
+			}
+		}
+		t = end;
+		if (next.x < next.y) {
+			next.x += every.x;
+			cell.x += step_to.x;
+		} else {
+			next.y += every.y;
+			cell.y += step_to.y;
+		}
+	}
+	return from + along;
+}
+
+// Fragment only.
+vec3 mathdot_relief(sampler2D tex, vec2 uv, vec3 to_eye, float depth) {
+	vec2 size = vec2(textureSize(tex, 0));
+	vec2 a = dFdx(uv) * size;
+	vec2 b = dFdy(uv) * size;
+	float lod = 0.5 * log2(max(max(dot(a, a), dot(b, b)), 1.0));
+	vec2 slide = to_eye.xy / max(to_eye.z, 0.05) * depth;
+	return mathdot_relief_ray(tex, vec3(uv, 1.0), vec3(-slide, -1.0), lod);
+}
+
+// 1.0 where the light reaches the point that mathdot_relief() found, 0.0 in the shadow of the relief.
+// `to_light` is in the same directions as `to_eye`.
+float mathdot_relief_light(sampler2D tex, vec3 hit, vec3 to_light, float depth) {
+	if (to_light.z <= 0.0) {
+		return 0.0;
+	}
+	float up = 1.0 - hit.z;
+	vec3 along = vec3(to_light.xy / max(to_light.z, 0.05) * depth * up, up);
+	vec3 from = vec3(hit.xy, hit.z) + along * 0.02;
+	from.z += 0.01;
+	vec3 end = mathdot_relief_ray(tex, from, along, 0.0);
+	return end.z >= from.z + along.z - 0.0001 ? 1.0 : 0.0;
+}
+)SHADER" },
+	{ "eye_iris",
+			"Eyes whose iris lies behind a clear, bent front, so it stays deep and alive from the side.",
+			"Characters whose faces fill a good part of the screen.",
+			"A little arithmetic. No extra texture read.",
+			R"SHADER(// The iris behind the clear front of the eye. From the side it seems to turn toward the viewer, as in real eyes.
+//   // vertex(): the eye looks along +Z of its mesh, with its center at the origin.
+//   place = VERTEX;
+//   outward = NORMAL;
+//   // fragment():
+//   vec3 eye = (inverse(MODEL_MATRIX) * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz;
+//   vec2 iris = mathdot_iris(place, normalize(outward), normalize(eye - place), 0.0088, 0.006);
+//   if (length(iris) < 1.0 && place.z > 0.0) { ALBEDO = texture(iris_texture, iris * vec2(0.5, -0.5) + 0.5).rgb; }
+// `iris_z` is how far the iris lies in front of the eye's center, and `iris_radius` its size, in the mesh's units.
+// A real eye has a radius of 0.012, its iris 0.0088 in front of the center and 0.006 in radius.
+// Returns where the view meets the iris: (0, 0) is the pupil's center and a length of 1.0 the rim.
+
+vec2 mathdot_iris(vec3 position, vec3 normal, vec3 to_eye, float iris_z, float iris_radius) {
+	const float index = 1.336; // Of the fluid behind the front.
+	vec3 inward = refract(-to_eye, normal, 1.0 / index);
+	float way = (iris_z - position.z) / min(inward.z, -0.01);
+	return (position.xy + inward.xy * way) / iris_radius;
+}
+)SHADER" },
 };
 
 } // namespace

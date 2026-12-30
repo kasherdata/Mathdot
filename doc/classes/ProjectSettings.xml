@@ -3337,8 +3337,17 @@
 			Maximum time (in seconds) before the [code]TIME[/code] shader built-in variable rolls over. The [code]TIME[/code] variable increments by [code]delta[/code] each frame, and when it exceeds this value, it rolls over to [code]0.0[/code]. Since large floating-point values are less precise than small floating-point values, this should be set as low as possible to maximize the precision of the [code]TIME[/code] built-in variable in shaders. This is especially important on mobile platforms where precision in shaders is significantly reduced. However, if this is set too low, shader animations may appear to restart from the beginning while the project is running.
 			On desktop platforms, values below [code]4096[/code] are recommended, ideally below [code]2048[/code]. On mobile platforms, values below [code]64[/code] are recommended, ideally below [code]32[/code].
 		</member>
+		<member name="rendering/mathdot/correct_anisotropy_flow" type="bool" setter="" getter="" default="false">
+			[b]Mathdot:[/b] Lets a material's [member BaseMaterial3D.anisotropy_flowmap] turn the highlight when [member BaseMaterial3D.anisotropy] is negative, too. Godot ignores the flow map then. Where the flow map holds no direction, the mesh's own tangent is used. Only for the Forward+ renderer.
+		</member>
+		<member name="rendering/mathdot/correct_clearcoat_probes" type="bool" setter="" getter="" default="false">
+			[b]Mathdot:[/b] Lets the clearcoat of a material show the surroundings from a [ReflectionProbe] where the [Environment] has no sky reflections, for example indoors. Godot leaves the direction of that reflection empty then, so the whole coat shows one wrong color. Only for the Forward+ renderer.
+		</member>
 		<member name="rendering/mathdot/correct_cutout_coverage" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Makes [b]Preserve Alpha Test Coverage[/b] of imported textures, and of [method Image.generate_mipmaps], read the right texels. Godot steps through the picture one texel too short per row, so the small mipmaps of leaves and fences get too thick or too thin. Those are the ones seen from far away. Works with every renderer. Read when mipmaps are made: import the affected textures again after changing it.
+		</member>
+		<member name="rendering/mathdot/correct_decal_mipmaps" type="bool" setter="" getter="" default="false">
+			[b]Mathdot:[/b] Averages the colors of [Decal] textures and light projectors as light when they are made smaller for the distance. Godot averages the stored numbers, so fine bright and dark detail gets too dark far away. A texture that is also used as a normal or ORM texture of a decal keeps the plain average. For the Forward+ and Mobile renderers.
 		</member>
 		<member name="rendering/mathdot/correct_primitive_normals" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Gives a hemisphere ([member SphereMesh.is_hemisphere]) a sharp edge between its round side and its flat bottom, with one more ring of vertices, and lights a [TubeTrailMesh] by the slope of its [member TubeTrailMesh.curve]. In Godot, the edge of a hemisphere is shaded as if it were rounded, and a tapered tube as if it were straight. Works with every renderer. Read when the mesh is made.

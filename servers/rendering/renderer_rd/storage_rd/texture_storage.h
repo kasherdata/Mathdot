@@ -297,6 +297,7 @@ private:
 		struct Texture {
 			int panorama_to_dp_users;
 			int users;
+			int data_users = 0; // Normal and ORM maps, which hold numbers instead of colors.
 			Rect2 uv_rect;
 			bool drawn = false;
 		};
@@ -321,18 +322,23 @@ private:
 		bool dirty = true;
 		bool draw_dirty = false;
 		int mipmaps = 5;
+		bool linear_color_mipmaps = false;
 
 		RID texture;
 		RID texture_srgb;
 		struct MipMap {
 			RID fb;
 			RID texture;
+			RID texture_srgb;
 			Size2i size;
 		};
 		Vector<MipMap> texture_mipmaps;
 
 		Size2i size;
 	} decal_atlas;
+
+	void _decal_atlas_make_mipmap(int p_mipmap);
+	void _decal_atlas_count_data_user(RID p_texture, RSE::DecalTexture p_type, int p_change);
 
 	struct Decal {
 		Vector3 size = Vector3(2, 2, 2);

@@ -77,6 +77,14 @@ enum FeatureId {
 	SHADER_TRIPLANAR,
 	SHADER_GRASS,
 	SHADER_SHEEN,
+	SHADER_WET,
+	SHADER_FILM,
+	SHADER_LEAF,
+	SHADER_RELIEF,
+	SHADER_EYE,
+	ANISOTROPY_FLOW,
+	CLEARCOAT_PROBES,
+	DECAL_MIPMAPS,
 };
 
 struct Feature {
@@ -151,6 +159,18 @@ const Feature FEATURES[] = {
 			"Half spheres get a sharp edge at the bottom, and tapered trails are lit by their real shape.",
 			"SphereMesh is used as a hemisphere, or TubeTrailMesh has a curve.",
 			"One more ring of vertices for half spheres." },
+	{ ANISOTROPY_FLOW, "rendering/mathdot/correct_anisotropy_flow", true, true, 1,
+			"Brushed metal and hair follow their flow map with negative anisotropy too, and a flow map without a direction doesn't break the light.",
+			"Materials combine anisotropy with a flow map.",
+			"Changes such highlights only. Nothing." },
+	{ CLEARCOAT_PROBES, "rendering/mathdot/correct_clearcoat_probes", true, true, 1,
+			"Clearcoat reflects the room through reflection probes where the environment has no sky.",
+			"Indoor scenes with reflection probes and materials with clearcoat, and an environment without sky reflections.",
+			"Practically nothing." },
+	{ DECAL_MIPMAPS, "rendering/mathdot/correct_decal_mipmaps", true, true, 1,
+			"Decals and lamp pictures keep their brightness far away.",
+			"Decals or light projectors with fine, high-contrast pictures are seen from afar.",
+			"A few more copies whenever the set of decal textures changes. Nothing per frame." },
 	{ BONE_BOUNDS, "rendering/mathdot/rd_static_bone_bounds", true, false, 1,
 			"The processor finds the bounds of animated characters with less work.",
 			"Many characters are animated and only a few of their bones move, such as faces, hands or tails.",
@@ -191,6 +211,26 @@ const Feature FEATURES[] = {
 			"Adds the soft bright edge of velvet, wool and other fuzzy cloth.",
 			"Robes, curtains, carpets and cushions seen up close.",
 			"A light() function, so the material can't use the engine's own light model as well." },
+	{ SHADER_WET, "MathdotShaders.get_include(\"wet_ground\")", false, true, 0,
+			"Makes ground wet: it darkens as real wet stone does, and puddles fill its low places.",
+			"Rain, shores, cellars and caves, on ground with a height texture. One number raises or dries the water.",
+			"A little arithmetic, and one height texture read if the material has none yet." },
+	{ SHADER_FILM, "MathdotShaders.get_include(\"thin_film\")", false, true, 0,
+			"The shifting colors of soap bubbles, oil on water, beetle shells and heated steel.",
+			"Bubbles, oil puddles, shells, tempered blades, pearls or magic crystals.",
+			"Nine cosines and exponentials of three numbers. No texture." },
+	{ SHADER_LEAF, "MathdotShaders.get_include(\"backlit_leaf\")", false, true, 0,
+			"Leaves, petals, paper and sails glow when the light is behind them, by the right amount.",
+			"Foliage, banners, paper lamps and tents with thin surfaces. BACKLIGHT glows the same from every angle; this doesn't.",
+			"A light() function, so the material can't use the engine's own light model as well." },
+	{ SHADER_RELIEF, "MathdotShaders.get_include(\"deep_relief\")", false, true, 0,
+			"Gives flat walls and floors real depth from a height texture, without steps or missed edges.",
+			"Brick, carvings, cobbles and scales seen up close at a slant.",
+			"Four texel reads per texel that the view passes, up to 48. Use it near the camera only." },
+	{ SHADER_EYE, "MathdotShaders.get_include(\"eye_iris\")", false, true, 0,
+			"Eyes whose iris lies behind a clear, bent front, so it stays deep and alive from the side.",
+			"Characters whose faces fill a good part of the screen.",
+			"A little arithmetic. No extra texture read." },
 	{ MULTIMESH_PAGES, "MathdotTerrain.spatial_pages()", false, false, 0,
 			"Splits one large MultiMesh into nearby groups, so groups out of view aren't drawn.",
 			"A MultiMesh with thousands of copies covers more ground than the camera sees.",
@@ -233,6 +273,10 @@ struct Counts {
 	int cutouts = 0;
 	int triplanar_bumps = 0;
 	int odd_primitives = 0;
+	int flow_materials = 0;
+	int clearcoats = 0;
+	int skyless = 0;
+	int projectors = 0;
 };
 
 void count_environment(const Ref<Environment> &p_environment, HashSet<ObjectID> &r_seen, Counts &r_counts) {
@@ -241,6 +285,9 @@ void count_environment(const Ref<Environment> &p_environment, HashSet<ObjectID> 
 	}
 	r_seen.insert(p_environment->get_instance_id());
 	r_counts.ssil += p_environment->is_ssil_enabled();
+	const Environment::ReflectionSource reflections = p_environment->get_reflection_source();
+	const bool sky = reflections == Environment::REFLECTION_SOURCE_SKY || (reflections == Environment::REFLECTION_SOURCE_BG && p_environment->get_background() == Environment::BG_SKY);
+	r_counts.skyless += !sky;
 	r_counts.ssr += p_environment->is_ssr_enabled();
 	r_counts.volumetric_fog += p_environment->is_volumetric_fog_enabled();
 	r_counts.sdfgi += p_environment->is_sdfgi_enabled();
@@ -257,6 +304,8 @@ void count_material(const Ref<Material> &p_material, HashSet<ObjectID> &r_seen, 
 	}
 	r_seen.insert(material->get_instance_id());
 	r_counts.bent_normals += material->get_feature(BaseMaterial3D::FEATURE_BENT_NORMAL_MAPPING) && material->get_texture(BaseMaterial3D::TEXTURE_BENT_NORMAL).is_valid();
+	r_counts.flow_materials += material->get_feature(BaseMaterial3D::FEATURE_ANISOTROPY) && material->get_texture(BaseMaterial3D::TEXTURE_FLOWMAP).is_valid();
+	r_counts.clearcoats += material->get_feature(BaseMaterial3D::FEATURE_CLEARCOAT);
 	r_counts.cutouts += material->get_transparency() == BaseMaterial3D::TRANSPARENCY_ALPHA_SCISSOR;
 	r_counts.triplanar_bumps += material->get_flag(BaseMaterial3D::FLAG_UV1_USE_TRIPLANAR) && material->get_feature(BaseMaterial3D::FEATURE_NORMAL_MAPPING);
 }
@@ -301,6 +350,7 @@ void count_nodes(Node *p_root, Counts &r_counts) {
 			}
 		} else if (Object::cast_to<OmniLight3D>(node) || Object::cast_to<SpotLight3D>(node)) {
 			r_counts.lamps++;
+			r_counts.projectors += Object::cast_to<Light3D>(node)->get_projector().is_valid();
 			r_counts.shadowed_lamps += Object::cast_to<Light3D>(node)->has_shadow();
 		} else if (Decal *decal = Object::cast_to<Decal>(node)) {
 			r_counts.decals++;
@@ -438,6 +488,18 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 				fits = counts.odd_primitives > 0;
 				found = vformat("%d such meshes", counts.odd_primitives);
 			} break;
+			case ANISOTROPY_FLOW: {
+				fits = counts.flow_materials > 0;
+				found = vformat("%d materials with anisotropy and a flow map", counts.flow_materials);
+			} break;
+			case CLEARCOAT_PROBES: {
+				fits = counts.clearcoats > 0 && counts.probes > 0 && counts.skyless > 0;
+				found = vformat("%d materials with clearcoat, %d reflection probes, %d environments without sky reflections", counts.clearcoats, counts.probes, counts.skyless);
+			} break;
+			case DECAL_MIPMAPS: {
+				fits = counts.decals > 0 || counts.projectors > 0;
+				found = vformat("%d decals, %d lamps with a picture", counts.decals, counts.projectors);
+			} break;
 			case SHADER_TRIPLANAR: {
 				fits = counts.triplanar_bumps > 0;
 				found = vformat("%d triplanar materials with a normal map", counts.triplanar_bumps);
@@ -471,7 +533,7 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 				continue;
 			}
 		}
-		const bool any_renderer = feature.id == CUTOUT_COVERAGE || feature.id == PRIMITIVE_NORMALS || (feature.id == COLOR_LUT && rendering_method == "mobile");
+		const bool any_renderer = feature.id == CUTOUT_COVERAGE || feature.id == PRIMITIVE_NORMALS || ((feature.id == COLOR_LUT || feature.id == DECAL_MIPMAPS) && rendering_method == "mobile");
 		if (feature.is_setting && !forward_plus && !any_renderer) {
 			fits = false;
 			found += ", but the project doesn't use Forward+";

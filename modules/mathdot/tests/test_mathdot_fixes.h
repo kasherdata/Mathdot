@@ -34,8 +34,12 @@
 
 #include "core/config/project_settings.h"
 #include "core/io/image.h"
+#include "scene/3d/occluder_instance_3d.h"
+#include "scene/animation/animation_player.h"
+#include "scene/main/window.h"
 #include "scene/resources/3d/primitive_meshes.h"
 #include "scene/resources/curve.h"
+#include "scene/resources/immediate_mesh.h"
 #include "scene/resources/mesh.h"
 #include "tests/test_macros.h"
 
@@ -180,6 +184,118 @@ TEST_CASE("[SceneTree][Mathdot][Fixes] Outline keeps the triangles of mixed surf
 		const PackedInt32Array expected = { 0, 2, 1, 3, 5, 4 };
 		CHECK(PackedInt32Array(arrays[Mesh::ARRAY_INDEX]) == expected);
 		CHECK(PackedVector3Array(arrays[Mesh::ARRAY_VERTEX]).size() == 6);
+	}
+}
+
+// Plays a looping walk that also turns, and adds up the root motion of `p_steps` steps.
+static Transform3D walk(double p_time, int p_steps, double p_speed, double p_begin, bool p_turn, bool p_local) {
+	Ref<Animation> walk;
+	walk.instantiate();
+	walk->set_length(1.0);
+	walk->set_loop_mode(Animation::LOOP_LINEAR);
+	const int position = walk->add_track(Animation::TYPE_POSITION_3D);
+	walk->track_set_path(position, NodePath("Body"));
+	walk->track_set_interpolation_loop_wrap(position, false);
+	walk->position_track_insert_key(position, 0.0, Vector3());
+	walk->position_track_insert_key(position, 1.0, Vector3(0.4, 0, 0.2));
+	const int rotation = walk->add_track(Animation::TYPE_ROTATION_3D);
+	walk->track_set_path(rotation, NodePath("Body"));
+	walk->track_set_interpolation_loop_wrap(rotation, false);
+	walk->rotation_track_insert_key(rotation, 0.0, Quaternion());
+	walk->rotation_track_insert_key(rotation, 1.0, p_turn ? Quaternion(Vector3(0, 1, 0), 0.8) : Quaternion());
+	Ref<AnimationLibrary> library;
+	library.instantiate();
+	library->add_animation("walk", walk);
+
+	Node3D *root = memnew(Node3D);
+	Node3D *body = memnew(Node3D);
+	body->set_name("Body");
+	AnimationPlayer *player = memnew(AnimationPlayer);
+	root->add_child(body);
+	root->add_child(player);
+	SceneTree::get_singleton()->get_root()->add_child(root);
+	player->add_animation_library("", library);
+	player->set_callback_mode_process(AnimationMixer::ANIMATION_CALLBACK_MODE_PROCESS_MANUAL);
+	player->set_root_motion_track(NodePath("Body"));
+	player->set_root_motion_local(p_local);
+	player->play("walk", 0.0, p_speed);
+	player->seek(p_begin, true);
+	player->advance(0.0);
+
+	Vector3 moved;
+	Quaternion turned;
+	for (int i = 0; i < p_steps; i++) {
+		player->advance(p_time / p_steps);
+		moved += player->get_root_motion_position();
+		turned = turned * player->get_root_motion_rotation();
+	}
+	memdelete(root);
+	return Transform3D(Basis(turned), moved);
+}
+
+TEST_CASE("[SceneTree][Mathdot][Fixes] Root motion keeps every loop of a long step") {
+	for (const double speed : { 1.0, -1.0 }) {
+		for (const double begin : { 0.125, 0.75 }) {
+			for (const double time : { 0.25, 1.0, 2.0, 5.5 }) {
+				const Transform3D once = walk(time, 1, speed, begin, true, false);
+				const Transform3D often = walk(time, int(time * 8.0), speed, begin, true, false);
+				CHECK(once.is_equal_approx(often));
+				CHECK(once.origin.x == doctest::Approx(0.4 * time * speed).epsilon(0.001));
+				const Transform3D local = walk(time, 1, speed, begin, false, true);
+				CHECK(local.origin.x == doctest::Approx(0.4 * time * speed).epsilon(0.001));
+			}
+		}
+	}
+	// A step from the start of a loop to its end has no loop to add.
+	CHECK(walk(1.0, 1, 1.0, 0.0, false, false).origin.x == doctest::Approx(0.4).epsilon(0.001));
+	CHECK(walk(3.0, 1, 1.0, 0.0, false, false).origin.x == doctest::Approx(1.2).epsilon(0.001));
+}
+
+static void draw_triangle(const Ref<ImmediateMesh> &p_mesh, float p_x) {
+	p_mesh->surface_begin(Mesh::PRIMITIVE_TRIANGLES);
+	p_mesh->surface_add_vertex(Vector3(p_x, 0, 0));
+	p_mesh->surface_add_vertex(Vector3(p_x + 1, 0, 0));
+	p_mesh->surface_add_vertex(Vector3(p_x, 0, 1));
+	p_mesh->surface_end();
+}
+
+TEST_CASE("[SceneTree][Mathdot][Fixes] Changed meshes give their current triangles") {
+	Ref<ImmediateMesh> mesh;
+	mesh.instantiate();
+	draw_triangle(mesh, 0);
+	CHECK(mesh->get_faces().size() == 1);
+	draw_triangle(mesh, 10);
+	CHECK(mesh->get_faces().size() == 2);
+	mesh->clear_surfaces();
+	CHECK(mesh->get_faces().is_empty());
+	draw_triangle(mesh, 20);
+	REQUIRE(mesh->get_faces().size() == 1);
+	CHECK(mesh->get_faces()[0].vertex[0].x >= 20);
+
+	Ref<ArrayMesh> array_mesh;
+	array_mesh.instantiate();
+	array_mesh->add_surface_from_arrays(Mesh::PRIMITIVE_TRIANGLES, mesh->surface_get_arrays(0));
+	CHECK(array_mesh->get_faces().size() == 1);
+	array_mesh->clear_surfaces();
+	CHECK(array_mesh->get_faces().is_empty());
+}
+
+TEST_CASE("[SceneTree][Mathdot][Fixes] Lines and points hide nothing") {
+	Array arrays;
+	arrays.resize(Mesh::ARRAY_MAX);
+	arrays[Mesh::ARRAY_VERTEX] = PackedVector3Array({ Vector3(-1, -1, 0), Vector3(1, -1, 0), Vector3(1, 1, 0), Vector3(-1, -1, 0), Vector3(1, 1, 0), Vector3(-1, 1, 0) });
+	arrays[Mesh::ARRAY_INDEX] = PackedInt32Array({ 0, 1, 2, 3, 4, 5 });
+	for (const Mesh::PrimitiveType type : { Mesh::PRIMITIVE_POINTS, Mesh::PRIMITIVE_LINES, Mesh::PRIMITIVE_LINE_STRIP, Mesh::PRIMITIVE_TRIANGLES }) {
+		Ref<ArrayMesh> mesh;
+		mesh.instantiate();
+		mesh->add_surface_from_arrays(type, arrays);
+		MeshInstance3D *instance = memnew(MeshInstance3D);
+		instance->set_mesh(mesh);
+		PackedVector3Array vertices;
+		PackedInt32Array indices;
+		OccluderInstance3D::bake_single_node(instance, 0.0, vertices, indices);
+		CHECK(indices.size() == (type == Mesh::PRIMITIVE_TRIANGLES ? 6 : 0));
+		memdelete(instance);
 	}
 }
 

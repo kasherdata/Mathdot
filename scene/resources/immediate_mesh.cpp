@@ -318,11 +318,13 @@ void ImmediateMesh::surface_end() {
 
 	surface_active = false;
 
+	clear_cache();
 	emit_changed();
 }
 
 void ImmediateMesh::clear_surfaces() {
 	RS::get_singleton()->mesh_clear(mesh);
+	clear_cache();
 	surfaces.clear();
 	surface_active = false;
 

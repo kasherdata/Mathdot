@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <class name="MathdotShaders" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
 	<brief_description>
-		Ready-made shader pieces for ground, rocks, grass and cloth.
+		Ready-made shader pieces for ground, walls, rocks, plants, cloth, eyes, water and thin films.
 	</brief_description>
 	<description>
 		Holds tested shader functions for looks that [StandardMaterial3D] doesn't have. Save a piece into the project and include it in your own spatial shaders. The first lines of each piece show how to use it. It's meant for whoever builds the game, above all for AI agents.

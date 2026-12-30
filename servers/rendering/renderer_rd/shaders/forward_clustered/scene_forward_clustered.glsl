@@ -1510,7 +1510,12 @@ void fragment_shader(in SceneData scene_data) {
 
 #ifdef LIGHT_ANISOTROPY_USED
 
+#ifdef MATHDOT_CORRECT_ANISOTROPY_FLOW
+	// A flow of zero length has no direction, so the mesh's own direction stays.
+	if (abs(anisotropy) > 0.01 && dot(anisotropy_flow, anisotropy_flow) > 1e-6) {
+#else
 	if (anisotropy > 0.01) {
+#endif
 		mat3 rot = mat3(normalize(tangent), normalize(binormal), normal);
 		// Make local to space.
 		tangent = normalize(rot * vec3(anisotropy_flow.x, anisotropy_flow.y, 0.0));
@@ -1832,7 +1837,12 @@ void fragment_shader(in SceneData scene_data) {
 
 #ifdef LIGHT_CLEARCOAT_USED
 	vec3 cc_specular_light = vec3(0.0);
+#ifdef MATHDOT_CORRECT_CLEARCOAT_PROBES
+	// Reflection probes need the direction also where there is no sky.
+	vec3 cc_ref_vec = mix(reflect(-view, geo_normal), geo_normal, mix(0.001, 0.1, clearcoat_roughness));
+#else
 	vec3 cc_ref_vec = vec3(0.0);
+#endif
 
 	if (bool(scene_data.flags & SCENE_DATA_FLAGS_USE_REFLECTION_CUBEMAP)) {
 		cc_ref_vec = reflect(-view, geo_normal);
