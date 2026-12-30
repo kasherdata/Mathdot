@@ -1,0 +1,262 @@
+{
+  "cpu": {
+    "translation": {
+      "linear": {
+        "wrong": 2183,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 1547,
+        "contrib": 380139,
+        "collisions": 232737,
+        "maxCt": 8,
+        "fgN": 14220,
+        "rms": 0.028284714933024195,
+        "fgRms": 0.05007963063552428
+      },
+      "half": {
+        "wrong": 2183,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 1547,
+        "contrib": 380139,
+        "collisions": 232737,
+        "maxCt": 8,
+        "fgN": 14220,
+        "rms": 0.028284714933024195,
+        "fgRms": 0.05007963063552428
+      },
+      "exact": {
+        "wrong": 2183,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 1547,
+        "contrib": 380139,
+        "collisions": 232737,
+        "maxCt": 8,
+        "fgN": 14220,
+        "rms": 0.028284714933024195,
+        "fgRms": 0.05007963063552428
+      }
+    },
+    "perspective": {
+      "linear": {
+        "wrong": 2686,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 1285,
+        "contrib": 381103,
+        "collisions": 233715,
+        "maxCt": 13,
+        "fgN": 13928,
+        "rms": 0.03295251333144626,
+        "fgRms": 0.06257502356725246
+      },
+      "half": {
+        "wrong": 2374,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 1115,
+        "contrib": 381106,
+        "collisions": 233729,
+        "maxCt": 13,
+        "fgN": 13928,
+        "rms": 0.029575094240192355,
+        "fgRms": 0.050055495460923055
+      },
+      "exact": {
+        "wrong": 2374,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 1116,
+        "contrib": 381064,
+        "collisions": 233687,
+        "maxCt": 13,
+        "fgN": 13928,
+        "rms": 0.02957525241327661,
+        "fgRms": 0.050056717178714724
+      }
+    },
+    "occlusion": {
+      "linear": {
+        "wrong": 3553,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 1732,
+        "contrib": 418701,
+        "collisions": 271344,
+        "maxCt": 13,
+        "fgN": 20548,
+        "rms": 0.04033837401462116,
+        "fgRms": 0.07231287067093883
+      },
+      "half": {
+        "wrong": 2912,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 1440,
+        "contrib": 418688,
+        "collisions": 271345,
+        "maxCt": 13,
+        "fgN": 20548,
+        "rms": 0.03345712690518792,
+        "fgRms": 0.0502410520569807
+      },
+      "exact": {
+        "wrong": 2912,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 1442,
+        "contrib": 418726,
+        "collisions": 271383,
+        "maxCt": 13,
+        "fgN": 20548,
+        "rms": 0.033465150650141225,
+        "fgRms": 0.05027869971783862
+      }
+    },
+    "thin": {
+      "linear": {
+        "wrong": 1608,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 1032,
+        "contrib": 306120,
+        "collisions": 158666,
+        "maxCt": 13,
+        "fgN": 1832,
+        "rms": 0.02358844106423123,
+        "fgRms": 0.06441119317220385
+      },
+      "half": {
+        "wrong": 1600,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 817,
+        "contrib": 306107,
+        "collisions": 158654,
+        "maxCt": 11,
+        "fgN": 1832,
+        "rms": 0.02325793180845988,
+        "fgRms": 0.05701098531928375
+      },
+      "exact": {
+        "wrong": 1600,
+        "n": 147456,
+        "refused": 0,
+        "eligible": 294912,
+        "holes": 817,
+        "contrib": 306103,
+        "collisions": 158650,
+        "maxCt": 11,
+        "fgN": 1832,
+        "rms": 0.023257786983021174,
+        "fgRms": 0.05701001353066455
+      }
+    },
+    "nonlinear": {
+      "linear": {
+        "wrong": 19645,
+        "n": 147456,
+        "refused": 28779,
+        "eligible": 266133,
+        "holes": 1285,
+        "contrib": 381103,
+        "collisions": 233715,
+        "maxCt": 13,
+        "fgN": 14602,
+        "rms": 0.0860367031433908,
+        "fgRms": 0.2142326482684003
+      },
+      "half": {
+        "wrong": 19645,
+        "n": 147456,
+        "refused": 28779,
+        "eligible": 266133,
+        "holes": 1285,
+        "contrib": 381103,
+        "collisions": 233715,
+        "maxCt": 13,
+        "fgN": 14602,
+        "rms": 0.0860367031433908,
+        "fgRms": 0.2142326482684003
+      },
+      "exact": {
+        "wrong": 19645,
+        "n": 147456,
+        "refused": 28779,
+        "eligible": 266133,
+        "holes": 1285,
+        "contrib": 381103,
+        "collisions": 233715,
+        "maxCt": 13,
+        "fgN": 14602,
+        "rms": 0.0860367031433908,
+        "fgRms": 0.2142326482684003
+      }
+    },
+    "light": {
+      "linear": {
+        "wrong": 2686,
+        "n": 147456,
+        "refused": 28779,
+        "eligible": 266133,
+        "holes": 1285,
+        "contrib": 381103,
+        "collisions": 233715,
+        "maxCt": 13,
+        "fgN": 13928,
+        "rms": 0.041365736973362516,
+        "fgRms": 0.08937482685134727
+      },
+      "half": {
+        "wrong": 2686,
+        "n": 147456,
+        "refused": 28779,
+        "eligible": 266133,
+        "holes": 1285,
+        "contrib": 381103,
+        "collisions": 233715,
+        "maxCt": 13,
+        "fgN": 13928,
+        "rms": 0.041365736973362516,
+        "fgRms": 0.08937482685134727
+      },
+      "exact": {
+        "wrong": 2686,
+        "n": 147456,
+        "refused": 28779,
+        "eligible": 266133,
+        "holes": 1285,
+        "contrib": 381103,
+        "collisions": 233715,
+        "maxCt": 13,
+        "fgN": 13928,
+        "rms": 0.041365736973362516,
+        "fgRms": 0.08937482685134727
+      }
+    }
+  },
+  "offline_shaderc": {
+    "status": 0,
+    "log": "",
+    "optimization": 2,
+    "bytes": 8880,
+    "sha256": "57f3b5dde9a3a7edb6caf0fea9d91009b9dce304a51c7072acfaf6d1f4306589",
+    "instructions": 542,
+    "atomic_ops": {
+      "234": 2,
+      "237": 1
+    }
+  }
+}
