@@ -1,0 +1,2030 @@
+{
+  "coordinateOnly": {
+    "total": 3125,
+    "representable": 917,
+    "hold": {
+      "primary roles require different UV binding/transform": 2100,
+      "more than two UV groups": 108
+    },
+    "nativeMismatch": 138,
+    "fixMismatch": 0,
+    "nativeExportMismatch": 0,
+    "correctExportMismatch": 0,
+    "omittedPairs": 2101,
+    "omittedDiff": 592,
+    "rolesChanged": {
+      "ao": 64,
+      "mr": 24,
+      "normal": 24,
+      "emission": 64
+    },
+    "sampledRoleUVs": 317000,
+    "nativeUVRMSE": 0.13535792020238122,
+    "nativeUVMax": 0.8999999999999999,
+    "exportUVRMSE": 0
+  },
+  "transformCases": {
+    "total": 32768,
+    "representable": 2539,
+    "hold": {
+      "rotation": 15961,
+      "primary roles require different UV binding/transform": 13524,
+      "more than two UV groups": 744
+    },
+    "nativeMismatch": 1938,
+    "fixMismatch": 0,
+    "nativeExportMismatch": 1112,
+    "correctExportMismatch": 0,
+    "omittedPairs": 15961,
+    "omittedDiff": 2382,
+    "rolesChanged": {
+      "base": 351,
+      "mr": 509,
+      "normal": 509,
+      "ao": 1038,
+      "emission": 1038
+    },
+    "sampledRoleUVs": 914400,
+    "nativeUVRMSE": 0.3154044813832556,
+    "nativeUVMax": 1.0398317171542713,
+    "exportUVRMSE": 0.1597703814952872
+  },
+  "named": [
+    {
+      "name": "base1_ao_omitted",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 1,
+        "secondary": 0
+      },
+      "correct": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "base1_ao_explicit0",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 1,
+        "secondary": 0
+      },
+      "correct": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "base1_emission_omitted",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 1,
+        "secondary": 0
+      },
+      "correct": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "base1_emission_explicit0",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 1,
+        "secondary": 0
+      },
+      "correct": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "AO_omitted_emission1",
+      "legacy": {
+        "map": {
+          "ao": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 1,
+        "secondary": 0
+      },
+      "correct": {
+        "map": {
+          "ao": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "AO_explicit0_emission1",
+      "legacy": {
+        "map": {
+          "ao": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 0,
+        "secondary": 1
+      },
+      "correct": {
+        "map": {
+          "ao": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "normal_omitted_AO1",
+      "legacy": {
+        "map": {
+          "normal": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 1,
+        "secondary": 0
+      },
+      "correct": {
+        "map": {
+          "normal": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "normal_explicit0_AO1",
+      "legacy": {
+        "map": {
+          "normal": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 0,
+        "secondary": 1
+      },
+      "correct": {
+        "map": {
+          "normal": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "MR_omitted_emission1",
+      "legacy": {
+        "map": {
+          "mr": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 1,
+        "secondary": 0
+      },
+      "correct": {
+        "map": {
+          "mr": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "MR_explicit0_emission1",
+      "legacy": {
+        "map": {
+          "mr": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 0,
+        "secondary": 1
+      },
+      "correct": {
+        "map": {
+          "mr": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "base_override1",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 0,
+        "secondary": 1
+      },
+      "correct": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "AO_UV2_static_transform",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 0,
+        "secondary": 1
+      },
+      "correct": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 1,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "AO_emission_same_UV2_transform",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 0,
+        "secondary": 1
+      },
+      "correct": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 1,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "base_MR_normal_matching_transform",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          },
+          "mr": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          },
+          "normal": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 0,
+        "secondary": 1
+      },
+      "correct": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          },
+          "mr": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          },
+          "normal": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "base_AO_matching_primary_transform",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 0,
+        "secondary": 1
+      },
+      "correct": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "same_accessor_two_transforms",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 0,
+        "secondary": 1
+      },
+      "correct": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        },
+        "groups": [
+          {
+            "coord": 0,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          {
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "three_groups_hold",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          },
+          "ao": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          },
+          "emission": {
+            "slot": 1,
+            "coord": 1,
+            "offset": [
+              0,
+              0
+            ],
+            "scale": [
+              1,
+              1
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [],
+        "primary": 0,
+        "secondary": 1
+      },
+      "correct": {
+        "hold": "more than two UV groups"
+      }
+    },
+    {
+      "name": "primary_mismatch_hold",
+      "legacy": {
+        "map": {
+          "base": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          },
+          "mr": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          },
+          "normal": {
+            "slot": 0,
+            "coord": 0,
+            "offset": [
+              0.5,
+              0
+            ],
+            "scale": [
+              0.5,
+              0.5
+            ],
+            "rotation": 0
+          }
+        },
+        "warn": [
+          "normal"
+        ],
+        "primary": 0,
+        "secondary": 1
+      },
+      "correct": {
+        "hold": "primary roles require different UV binding/transform"
+      }
+    }
+  ],
+  "independent": {
+    "n": 32768,
+    "bad": 0,
+    "valid": 2539,
+    "omittedRepresentable": 1177,
+    "explicitVsOmittedDifferent": 209,
+    "differencesWithoutWarn": 155
+  },
+  "independentCoordinateOnly": {
+    "n": 3125,
+    "bad": 0,
+    "valid": 917,
+    "omittedRepresentable": 607,
+    "explicitVsOmittedDifferent": 138,
+    "differencesWithoutWarn": 138
+  },
+  "pixelCases": [
+    {
+      "name": "base1_ao_omitted",
+      "roles": {
+        "base": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "ao": {
+          "rmse": 0.3333333333333366,
+          "wrongTexels": 1024,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        }
+      }
+    },
+    {
+      "name": "base1_ao_explicit0",
+      "roles": {
+        "base": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "ao": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        }
+      }
+    },
+    {
+      "name": "base1_emission_omitted",
+      "roles": {
+        "base": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "emission": {
+          "rmse": 0.7334486852684214,
+          "wrongTexels": 1024,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        }
+      }
+    },
+    {
+      "name": "base1_emission_explicit0",
+      "roles": {
+        "base": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "emission": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        }
+      }
+    },
+    {
+      "name": "AO_omitted_emission1",
+      "roles": {
+        "ao": {
+          "rmse": 0.3333333333333366,
+          "wrongTexels": 1024,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "emission": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        }
+      }
+    },
+    {
+      "name": "AO_explicit0_emission1",
+      "roles": {
+        "ao": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "emission": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        }
+      }
+    },
+    {
+      "name": "normal_omitted_AO1",
+      "roles": {
+        "normal": {
+          "rmse": 0.7043338134171854,
+          "wrongTexels": 1024,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "ao": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        }
+      }
+    },
+    {
+      "name": "normal_explicit0_AO1",
+      "roles": {
+        "normal": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "ao": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        }
+      }
+    },
+    {
+      "name": "MR_omitted_emission1",
+      "roles": {
+        "mr": {
+          "rmse": 0.6961115706002623,
+          "wrongTexels": 1024,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "emission": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        }
+      }
+    },
+    {
+      "name": "MR_explicit0_emission1",
+      "roles": {
+        "mr": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "emission": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        }
+      }
+    },
+    {
+      "name": "base_override1",
+      "roles": {
+        "base": {
+          "rmse": 0.7066301716923554,
+          "wrongTexels": 1024,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        }
+      }
+    },
+    {
+      "name": "AO_UV2_static_transform",
+      "roles": {
+        "base": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "ao": {
+          "rmse": 0.4082482904638647,
+          "wrongTexels": 768,
+          "exportRMSE": 0.4082482904638647,
+          "exportWrongTexels": 768
+        }
+      }
+    },
+    {
+      "name": "AO_emission_same_UV2_transform",
+      "roles": {
+        "base": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "ao": {
+          "rmse": 0.4082482904638647,
+          "wrongTexels": 768,
+          "exportRMSE": 0.4082482904638647,
+          "exportWrongTexels": 768
+        },
+        "emission": {
+          "rmse": 0.5451125726855269,
+          "wrongTexels": 768,
+          "exportRMSE": 0.5451125726855269,
+          "exportWrongTexels": 768
+        }
+      }
+    },
+    {
+      "name": "base_MR_normal_matching_transform",
+      "roles": {
+        "base": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "mr": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "normal": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0.49902634919750183,
+          "exportWrongTexels": 768
+        }
+      }
+    },
+    {
+      "name": "base_AO_matching_primary_transform",
+      "roles": {
+        "base": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "ao": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0.4082482904638647,
+          "exportWrongTexels": 768
+        }
+      }
+    },
+    {
+      "name": "same_accessor_two_transforms",
+      "roles": {
+        "base": {
+          "rmse": 0,
+          "wrongTexels": 0,
+          "exportRMSE": 0,
+          "exportWrongTexels": 0
+        },
+        "ao": {
+          "rmse": 0.4082482904638647,
+          "wrongTexels": 768,
+          "exportRMSE": 0.4082482904638647,
+          "exportWrongTexels": 768
+        },
+        "emission": {
+          "rmse": 0.5451125726855269,
+          "wrongTexels": 768,
+          "exportRMSE": 0.5451125726855269,
+          "exportWrongTexels": 768
+        }
+      }
+    }
+  ],
+  "fixtureChecks": {
+    "errors": [],
+    "bufferLength": 228,
+    "pixels": [
+      [
+        230,
+        25,
+        15,
+        255,
+        25,
+        220,
+        35,
+        255,
+        30,
+        45,
+        240,
+        255,
+        235,
+        220,
+        25,
+        255
+      ],
+      [
+        0,
+        4,
+        240,
+        255,
+        85,
+        120,
+        40,
+        255,
+        170,
+        240,
+        10,
+        255,
+        255,
+        31,
+        180,
+        255
+      ],
+      [
+        191,
+        128,
+        238,
+        255,
+        64,
+        128,
+        238,
+        255,
+        128,
+        191,
+        238,
+        255,
+        128,
+        64,
+        238,
+        255
+      ],
+      [
+        255,
+        20,
+        230,
+        255,
+        0,
+        220,
+        70,
+        255,
+        180,
+        100,
+        10,
+        255,
+        110,
+        180,
+        255,
+        255
+      ]
+    ],
+    "accessors": 8,
+    "meshes": 18
+  }
+}
