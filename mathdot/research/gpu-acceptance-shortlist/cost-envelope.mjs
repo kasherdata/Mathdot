@@ -1,0 +1,11 @@
+// Original arithmetic-only cost envelope. No GPU timing, cache or traffic measurement.
+const r=(x,d=3)=>Number(x.toFixed(d)),res=[[1920,1080],[2560,1440],[3840,2160]],hz=[60,80,160],mib=x=>r(x/2**20),gb=x=>r(x/1e9);
+let O={frameBudget:{fps:160,ms:6.25,percentAtPoint1:1.6,percentAtPoint25:4},ratio:[],skin:[],material:[],microtile:[],alpha:[]};
+// Per-source R16F ratio, optional additional R32UI identity. Two source histories; one source write each real frame, two source reads each generated frame.
+// The bandwidth arithmetic is uncompressed logical lower bound if each pixel read once; scatter/gather, cache, depth, identity reads elsewhere, resolves excluded.
+for(let [w,h]of res)for(let b of [2,6])for(let f of hz){let n=w*h;O.ratio.push({w,h,bytesPerSourcePixel:b,realFps:f,generatedFps:f,oneSurfaceMiB:mib(n*b),twoHistoryMiB:mib(n*b*2),writeGBs:gb(n*b*f),twoSourceReadGBs:gb(n*b*2*f),totalGBs:gb(n*b*3*f)});}
+let V=32769,B=192,G=Math.ceil(V/64);for(let stride of [24,32,48])for(let skip of [.04,.55,.80,.833])O.skin.push({vertices:V,bones:B,groups:G,groupBitsetBytes:G*Math.ceil(B/32)*4,epochBytes:B*8,assumedOutputStride:stride,skip,nominalWriteBytesSaved:Math.floor(G*skip)*64*stride});
+for(let p of [.01,.1,.25,.5,1])for(let lights of [1,4,12,32]){let n=3840*2160,eligible=n*p;O.material.push({pixelFraction:p,lightPairsPerEligiblePixel:lights,poreFetchesLogical:r(eligible*lights,0),weaveDirectFetchesLogical:r(5*eligible*lights,0),pore100MaterialKiB:r(700*100/1024),weave100MaterialMiB:mib(24408*100)});}
+for(let n of [32,64,128])for(let block of [4,6,8]){let x=n,bytes=0;while(true){bytes+=Math.ceil(x/block)**2*16;if(x===1)break;x=Math.max(1,x>>1);}O.microtile.push({squareSize:n,blockSide:block,bytesPerBlock:16,fullMipBytes:bytes,rawR8FullMipBytes:(()=>{let z=n,s=0;while(true){s+=z*z;if(z===1)return s;z=Math.max(1,z>>1);}})(),note:"block-storage arithmetic only; actual alignment/format support required"});}
+for(let p of [.05,.15,.3,.6,1])for(let [N,smallSavings] of [[8,.19923],[16,.52736]])O.alpha.push({samples:N,smallFootprintFraction:p,idealAlphaOnlyFetchReduction:r(p*smallSavings*100,3),nativeViewportExposesN:N<=8,note:"assuming all other pixels zero-savings direct fallback; no guard overhead included"});
+console.log(JSON.stringify(O,null,2));
