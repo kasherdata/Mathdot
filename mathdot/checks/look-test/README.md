@@ -46,3 +46,16 @@ Not in this repository; `setup.sh` gets them from [Khronos glTF Sample Assets](h
 | Glam Velvet Sofa (Eric Chadwick), Diffuse Transmission Plant (Eric Chadwick, Rico Cilliers) | CC BY 4.0 |
 
 The building, the cloths, the grass and the textures are made here by script.
+
+## Two traps in the software driver
+
+Without a graphics card these pictures come from Mesa's lavapipe, which gets two things about SDFGI wrong. `shot.sh` works around both.
+
+- **Sunlit walls count as black.** The driver rounds filtered 8 bit textures to 8 bits, so walls shade themselves in SDFGI's voxels and rooms get too dark. `GALLIVM_PERF=no_aos_sampling` cures it, at about half the speed.
+- **No second bounce with SDFGI's occlusion.** The driver lacks a texture format with 4 bits per channel (found by the reflections lane). `occ=0` turns occlusion off.
+
+Pictures made here with SDFGI before 2026-12-30 have the first problem, and the second one where occlusion was on. Both the Godot and the Mathdot side are affected.
+
+## More keys for measuring
+
+`linear=6` replaces the tone mapper by a plain exposure, `clay=1` makes everything the same dull grey, `nosun=1` and `nosky=1` take a light away, `bounce=0.5` sets SDFGI's feedback (Godot's default; here it is 1).
