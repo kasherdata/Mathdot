@@ -74,7 +74,7 @@ Known limitations: made on a computer without a graphics card, so no frame
 ```text
 Task ID: WATER
 Swarm / responsible agent: Cloud Claude, water lane
-Status: claimed, building a first version
+Status: first version is up for review, stopped there. Files stay claimed.
 Base commit and branch: 80acbce3, review/claude-cloud-water
 Reserved source paths (all new):
   modules/mathdot_water/ (node, wave and light pattern compute shaders, surface shader)
