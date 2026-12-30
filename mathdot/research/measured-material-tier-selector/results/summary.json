@@ -1,0 +1,543 @@
+{
+  "config": {
+    "objects": 29,
+    "W": 48,
+    "H": 27,
+    "T": 48,
+    "budgets": [
+      114688,
+      163840,
+      229376,
+      294912
+    ],
+    "temp": 67584,
+    "materialIDs": [
+      "wood_floor-atlas128",
+      "wood_floor-crop256",
+      "fabric_leather_01-atlas128",
+      "denim_fabric-atlas128",
+      "cutout",
+      "ToyCar-atlas128"
+    ],
+    "platforms": [
+      "bcOnly",
+      "dual"
+    ],
+    "provenance": "4b9214f08718974e0aeb0b991d28f9d229bab7a0",
+    "units": "source-quantization measured shade errors weighted by projected scene demand, NOT image rendering"
+  },
+  "demand": [
+    {
+      "D": [
+        [
+          13945,
+          443,
+          3752,
+          458
+        ],
+        [
+          7488,
+          185,
+          0,
+          0
+        ],
+        [
+          8336,
+          1078,
+          0,
+          0
+        ],
+        [
+          6165,
+          1384,
+          0,
+          0
+        ],
+        [
+          6025,
+          554,
+          0,
+          0
+        ],
+        [
+          3983,
+          952,
+          0,
+          0
+        ]
+      ],
+      "vis": 54748
+    },
+    {
+      "D": [
+        [
+          7249,
+          653,
+          5589,
+          708
+        ],
+        [
+          12559,
+          91,
+          0,
+          0
+        ],
+        [
+          3319,
+          1136,
+          156,
+          0
+        ],
+        [
+          5147,
+          938,
+          0,
+          0
+        ],
+        [
+          3359,
+          523,
+          0,
+          0
+        ],
+        [
+          8987,
+          1236,
+          0,
+          0
+        ]
+      ],
+      "vis": 51650
+    }
+  ],
+  "gates": {
+    "bcOnly:strict": [
+      [
+        "wood_floor-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "ASTC base/overlay not supported by BC-only platform"
+          ],
+          "nativeComparator": "BC-half",
+          "profile": "strict"
+        }
+      ],
+      [
+        "wood_floor-crop256",
+        {
+          "ok": false,
+          "reasons": [
+            "ASTC base/overlay not supported by BC-only platform"
+          ],
+          "nativeComparator": "BC-half",
+          "profile": "strict"
+        }
+      ],
+      [
+        "fabric_leather_01-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "ASTC base/overlay not supported by BC-only platform"
+          ],
+          "nativeComparator": "BC-half",
+          "profile": "strict"
+        }
+      ],
+      [
+        "denim_fabric-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "ASTC base/overlay not supported by BC-only platform"
+          ],
+          "nativeComparator": "BC-half",
+          "profile": "strict"
+        }
+      ],
+      [
+        "cutout",
+        {
+          "ok": false,
+          "reasons": [
+            "ASTC base/overlay not supported by BC-only platform"
+          ],
+          "nativeComparator": "BC-half",
+          "profile": "strict"
+        }
+      ],
+      [
+        "ToyCar-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "no matched validated candidate"
+          ]
+        }
+      ]
+    ],
+    "bcOnly:balanced": [
+      [
+        "wood_floor-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "ASTC base/overlay not supported by BC-only platform"
+          ],
+          "nativeComparator": "BC-half",
+          "profile": "balanced"
+        }
+      ],
+      [
+        "wood_floor-crop256",
+        {
+          "ok": false,
+          "reasons": [
+            "ASTC base/overlay not supported by BC-only platform"
+          ],
+          "nativeComparator": "BC-half",
+          "profile": "balanced"
+        }
+      ],
+      [
+        "fabric_leather_01-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "ASTC base/overlay not supported by BC-only platform"
+          ],
+          "nativeComparator": "BC-half",
+          "profile": "balanced"
+        }
+      ],
+      [
+        "denim_fabric-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "ASTC base/overlay not supported by BC-only platform"
+          ],
+          "nativeComparator": "BC-half",
+          "profile": "balanced"
+        }
+      ],
+      [
+        "cutout",
+        {
+          "ok": false,
+          "reasons": [
+            "ASTC base/overlay not supported by BC-only platform"
+          ],
+          "nativeComparator": "BC-half",
+          "profile": "balanced"
+        }
+      ],
+      [
+        "ToyCar-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "no matched validated candidate"
+          ]
+        }
+      ]
+    ],
+    "dual:strict": [
+      [
+        "wood_floor-atlas128",
+        {
+          "ok": true,
+          "reasons": [],
+          "nativeComparator": "ASTC8",
+          "profile": "strict"
+        }
+      ],
+      [
+        "wood_floor-crop256",
+        {
+          "ok": false,
+          "reasons": [
+            "point.rgb",
+            "point.rough",
+            "point.ao",
+            "point.shade",
+            "point.shade_p99",
+            "trilinear.shade",
+            "trilinear.shade_p99",
+            "aniso4.shade",
+            "aniso4.shade_p99",
+            "aniso8.shade",
+            "aniso8.shade_p99",
+            "motion_rmse",
+            "motion_p99"
+          ],
+          "nativeComparator": "ASTC8",
+          "profile": "strict"
+        }
+      ],
+      [
+        "fabric_leather_01-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "point.rough",
+            "point.ao",
+            "point.shade",
+            "aniso4.ao",
+            "aniso8.ao"
+          ],
+          "nativeComparator": "ASTC6",
+          "profile": "strict"
+        }
+      ],
+      [
+        "denim_fabric-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "point.ao"
+          ],
+          "nativeComparator": "ASTC8",
+          "profile": "strict"
+        }
+      ],
+      [
+        "cutout",
+        {
+          "ok": true,
+          "reasons": [],
+          "nativeComparator": "BC-half",
+          "profile": "strict"
+        }
+      ],
+      [
+        "ToyCar-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "no matched validated candidate"
+          ]
+        }
+      ]
+    ],
+    "dual:balanced": [
+      [
+        "wood_floor-atlas128",
+        {
+          "ok": true,
+          "reasons": [],
+          "nativeComparator": "ASTC8",
+          "profile": "balanced"
+        }
+      ],
+      [
+        "wood_floor-crop256",
+        {
+          "ok": false,
+          "reasons": [
+            "point.rgb",
+            "point.ao",
+            "point.shade",
+            "point.shade_p99",
+            "motion_rmse",
+            "motion_p99"
+          ],
+          "nativeComparator": "ASTC8",
+          "profile": "balanced"
+        }
+      ],
+      [
+        "fabric_leather_01-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "point.rough",
+            "point.ao"
+          ],
+          "nativeComparator": "ASTC6",
+          "profile": "balanced"
+        }
+      ],
+      [
+        "denim_fabric-atlas128",
+        {
+          "ok": true,
+          "reasons": [],
+          "nativeComparator": "ASTC8",
+          "profile": "balanced"
+        }
+      ],
+      [
+        "cutout",
+        {
+          "ok": true,
+          "reasons": [],
+          "nativeComparator": "BC-half",
+          "profile": "balanced"
+        }
+      ],
+      [
+        "ToyCar-atlas128",
+        {
+          "ok": false,
+          "reasons": [
+            "no matched validated candidate"
+          ]
+        }
+      ]
+    ]
+  },
+  "checks": {
+    "checks": 40,
+    "maxDP": 2.220446049250313e-16
+  },
+  "appearance": {
+    "requests": [
+      {
+        "asset": "wood_floor",
+        "authoredAppearance": true
+      },
+      {
+        "asset": "fabric_leather_01",
+        "authoredAppearance": true
+      },
+      {
+        "asset": "rock_04",
+        "authoredAppearance": true
+      },
+      {
+        "asset": "denim_fabric",
+        "authoredAppearance": true
+      },
+      {
+        "asset": "ToyCar",
+        "authoredAppearance": false
+      },
+      {
+        "asset": "wood_floor",
+        "authoredAppearance": true,
+        "physical": true
+      },
+      {
+        "asset": "fabric_leather_01",
+        "authoredAppearance": true,
+        "physical": true
+      },
+      {
+        "asset": "wood_floor",
+        "authoredAppearance": true,
+        "displacement": true
+      }
+    ],
+    "bcOnly": [
+      {
+        "asset": "wood_floor",
+        "accepted": false,
+        "why": "recorded ASTC base unavailable"
+      },
+      {
+        "asset": "fabric_leather_01",
+        "accepted": false,
+        "why": "recorded ASTC base unavailable"
+      },
+      {
+        "asset": "rock_04",
+        "accepted": false,
+        "why": "recorded ASTC base unavailable"
+      },
+      {
+        "asset": "denim_fabric",
+        "accepted": false,
+        "why": "recorded ASTC base unavailable"
+      },
+      {
+        "asset": "ToyCar",
+        "accepted": false,
+        "why": "no appearance-only authorization"
+      },
+      {
+        "asset": "wood_floor",
+        "accepted": false,
+        "why": "recorded ASTC base unavailable"
+      },
+      {
+        "asset": "fabric_leather_01",
+        "accepted": false,
+        "why": "recorded ASTC base unavailable"
+      },
+      {
+        "asset": "wood_floor",
+        "accepted": false,
+        "why": "recorded ASTC base unavailable"
+      }
+    ],
+    "dual": [
+      {
+        "asset": "wood_floor",
+        "accepted": true,
+        "kind": "spectral-32-ASTC4-rank1-overlap0.25",
+        "bytes": 3328,
+        "payload": 3128,
+        "logicalDetailSamples": 1.4853515625,
+        "distributionError": 0.001523696355790517,
+        "physical": false
+      },
+      {
+        "asset": "fabric_leather_01",
+        "accepted": true,
+        "kind": "spectral-32-ASTC4-rank1-overlap0.25",
+        "bytes": 3328,
+        "payload": 3128,
+        "logicalDetailSamples": 1.4853515625,
+        "distributionError": 0.0007318368095746725,
+        "physical": false
+      },
+      {
+        "asset": "rock_04",
+        "accepted": true,
+        "kind": "exemplar-32-ASTC6-direct8-overlap0.25",
+        "bytes": 3584,
+        "payload": 3376,
+        "logicalDetailSamples": 2.970703125,
+        "distributionError": 0.004203041446514542,
+        "physical": false
+      },
+      {
+        "asset": "denim_fabric",
+        "accepted": false,
+        "why": "heldout appearance/shader-shaped gate absent"
+      },
+      {
+        "asset": "ToyCar",
+        "accepted": false,
+        "why": "no appearance-only authorization"
+      },
+      {
+        "asset": "wood_floor",
+        "accepted": true,
+        "kind": "R8-gain2",
+        "bytes": 4608,
+        "payload": 4533,
+        "work": "four gathers+one material sample per active slot + native ASTC base",
+        "distributionError": [
+          0.001293129361817706,
+          0.0017707245252732177
+        ],
+        "physicalFD": 0.000007131904809951267
+      },
+      {
+        "asset": "fabric_leather_01",
+        "accepted": false,
+        "why": "no continuously height-derived variant"
+      },
+      {
+        "asset": "wood_floor",
+        "accepted": false,
+        "why": "actual silhouette/displacement cannot be substituted"
+      }
+    ]
+  },
+  "runtime_ms": 3421,
+  "otherCandidate": "No matched elongated motion evidence supplied here; not auto-selected."
+}
