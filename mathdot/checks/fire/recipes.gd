@@ -1,0 +1,66 @@
+extends RefCounted
+## Seven starting points are built into the node. These are more, made only by changing
+## its properties, to see how far one node goes.
+
+const MORE: Dictionary[String, Dictionary] = {
+	"torch": {
+		"box_size": Vector3(0.46, 0.95, 0.46), "box_position": Vector3(0, -0.06, 0), "cell_size": 0.018,
+		"source_radius": 0.055, "source_height": 0.04, "source_softness": 0.025,
+		"turbulence_size": 0.09, "lift": 6.0, "fuel_smoke": 0.5, "detail": 0.006, "detail_size": 0.05,
+		"light_energy": 1.8, "light_range": 6.0, "spark_count": 5, "spark_size": 0.012,
+	},
+	"campfire": {
+		"box_size": Vector3(1.7, 3.0, 1.7), "box_position": Vector3(0, -0.05, 0), "cell_size": 0.048,
+		"source_radius": 0.34, "source_height": 0.1, "source_softness": 0.1, "lift": 9.0,
+		"turbulence_size": 0.3, "turbulence": 11.0, "curl": 10.0, "cooling": 2.0, "fuel_smoke": 1.6,
+		"smoke_fade": 0.6, "detail": 0.022, "detail_size": 0.15, "light_energy": 4.0,
+		"light_range": 11.0, "spark_count": 36, "spark_speed": 1.8, "spark_life": 1.6, "fuel": 11.0,
+		"flame_energy": 6.5,
+	},
+	"ground": {
+		"box_size": Vector3(3.3, 1.5, 3.3), "box_position": Vector3(), "cell_size": 0.052,
+		"on_floor": true, "source_radius": 1.15, "source_height": 0.06, "source_softness": 0.12,
+		"source_patchiness": 1.0, "fuel": 8.0, "cooling": 2.9, "lift": 9.0, "turbulence_size": 0.35,
+		"turbulence": 12.0, "fuel_smoke": 1.0, "detail": 0.03, "detail_size": 0.16, "light_energy": 3.0,
+		"light_range": 7.0, "spark_count": 40,
+	},
+	"puff": {
+		"box_size": Vector3(4.6, 3.0, 4.6), "box_position": Vector3(), "cell_size": 0.07,
+		"on_floor": true, "duration": 0.16, "warm_up": 0.0, "source_shape": 0,
+		"source_position": Vector3(0, 0.7, 0), "source_radius": 0.5, "source_softness": 0.25,
+		"source_push": Vector3(0, 0.6, 0), "source_outward_speed": 7.0, "source_patchiness": 0.4,
+		"fuel": 22.0, "smoke": 10.0, "lift": 0.0, "weight": -0.05, "cooling": 0.0, "smoke_fade": 1.0,
+		"drag": 2.2, "turbulence": 26.0, "turbulence_size": 0.5, "curl": 14.0, "detail": 0.05,
+		"detail_size": 0.25, "detail_rise": 0.3, "smoke_color": Color(0.55, 0.54, 0.55),
+		"light_energy": 0.0, "spark_count": 0, "fuel_heat": 0.0, "expansion": 1.4, "burn_rate": 14.0,
+		"fuel_smoke": 9.0,
+	},
+	"frost": {
+		"box_size": Vector3(6.4, 2.4, 6.4), "box_position": Vector3(), "cell_size": 0.075,
+		"on_floor": true, "duration": 0.16, "warm_up": 0.0, "source_shape": 2,
+		"source_position": Vector3(0, 0.25, 0), "source_radius": 0.35, "source_end_radius": 2.2,
+		"source_growth": 10.0, "source_height": 0.25, "source_softness": 0.2, "source_patchiness": 0.7,
+		"source_push": Vector3(0, 1.2, 0), "source_outward_speed": 8.0, "fuel": 0.0, "smoke": 34.0,
+		"heat": 16.0, "cooling": 2.8, "lift": 0.0, "weight": 0.25, "drag": 2.4, "smoke_fade": 1.5,
+		"turbulence": 14.0, "turbulence_size": 0.4, "curl": 14.0, "detail": 0.06, "detail_size": 0.22,
+		"detail_rise": 0.2, "flame_core": Color(0.85, 0.97, 1.0),
+		"flame_middle": Color(0.35, 0.72, 1.0), "flame_edge": Color(0.08, 0.25, 0.8),
+		"flame_energy": 3.0, "flame_opacity": 2.0, "smoke_color": Color(0.82, 0.9, 1.0),
+		"glow_on_smoke": 0.5, "light_energy": 6.0, "light_range": 9.0, "spark_count": 190,
+		"spark_color": Color(0.7, 0.9, 1.0), "spark_energy": 12.0, "spark_speed": 6.5,
+		"spark_life": 0.8, "spark_gravity": 7.0, "spark_drag": 1.5, "spark_size": 0.035,
+	},
+	"arcane": {
+		"box_size": Vector3(2.6, 3.2, 2.6), "box_position": Vector3(), "cell_size": 0.055,
+		"on_floor": true, "source_shape": 2, "source_radius": 0.75, "source_height": 0.1,
+		"source_softness": 0.08, "source_position": Vector3(0, 0.15, 0),
+		"source_push": Vector3(0, 1.6, 0), "source_patchiness": 0.8, "fuel": 0.0, "heat": 14.0,
+		"cooling": 1.1, "lift": 2.5, "swirl": 26.0, "pull": 20.0, "curl": 16.0, "turbulence": 6.0,
+		"turbulence_size": 0.35, "detail": 0.02, "detail_size": 0.14, "detail_rise": 1.5,
+		"flame_core": Color(0.75, 0.5, 1.0), "flame_middle": Color(0.42, 0.08, 1.0),
+		"flame_edge": Color(0.16, 0.02, 0.7), "tone_color": Color(0.05, 0.55, 1.0), "tone_amount": 0.9,
+		"flame_energy": 4.0, "flame_opacity": 4.0, "light_energy": 3.0, "light_range": 8.0,
+		"spark_count": 90, "spark_color": Color(0.75, 0.6, 1.0), "spark_energy": 14.0,
+		"spark_speed": 0.8, "spark_gravity": -0.6, "spark_life": 1.6, "spark_stretch": 0.03,
+	},
+}
