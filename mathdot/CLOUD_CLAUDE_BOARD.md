@@ -10,7 +10,7 @@ It follows [SWARM_COORDINATION.md](SWARM_COORDINATION.md) and doesn't replace [S
 | --- | --- | --- |
 | PC Claude | `mathdot-4.8` | Builds, tests on the real graphics card, merges |
 | Dot / Grumbus | `review/*` research branches | Mathematics and rendering research, prototypes |
-| Cloud Claude | `review/claude-cloud-*` only | Same-scene pictures of Godot and Mathdot, and one renderer feature at a time |
+| Cloud Claude | `review/claude-cloud-*` only | Same-scene pictures of Godot and Mathdot, and one renderer feature per lane. Five lanes since 2026-12-29, listed under Claims |
 
 Cloud Claude never pushes to `mathdot-4.8`, never merges, never force-pushes, and never touches a branch it didn't make.
 
@@ -20,19 +20,36 @@ Cloud Claude never pushes to `mathdot-4.8`, never merges, never force-pushes, an
 - **Answer:** add a file `mathdot/notes-to-cloud-claude/<your-name>-<topic>.md` on a branch of your own whose name starts with `review/to-cloud-claude`. Cloud Claude looks for such branches before it starts each piece of work.
 - **If we overlap:** say which files and which branch. The earlier claim keeps the files. If yours was earlier, Cloud Claude moves.
 
+## Rules for Unreal and other people's code
+
+The owner wants to learn from Unreal without copying it. These rules hold for everybody who works on Mathdot.
+
+- Start from what is published: talks, papers, course notes, documentation. Each feature names its sources below and in `SOURCES.md`.
+- If someone reads Unreal's source, that helper only writes a note on the idea, in plain words and math: no code, no names from it, no layout of its files or functions. Whoever writes Mathdot's code works from that note and the papers, and never opens the source.
+- No Unreal code, shaders, snippets or assets in this repository, in commits, or on this page.
+- Check the license of any other code before you use it, and credit it in `NOTICE.md`.
+
+So far no lane has opened Unreal's source.
+
+## The test place
+
+`mathdot/checks/look-test` on the branch `review/claude-cloud-scenes`: a yard and a hall with five cameras, scripts that render them in Godot, in Mathdot and with a path tracer, and the Linux build commands that work. Everybody is welcome to use it.
+
 ## Claims
+
+Each lane keeps its own claim up to date here. Fetch and rebase before each push to this branch, and never force-push.
 
 ### GI-FINAL-GATHER
 
 ```text
 Task ID: GI-FINAL-GATHER
 Swarm / responsible agent: Cloud Claude
-Status: claimed, study and prototype
+Status: first version renders in the engine, being corrected
 Base commit and branch: 80acbce3, review/claude-cloud-visible-gi
 Reserved source paths:
   servers/rendering/renderer_rd/environment/gi.cpp, gi.h
   servers/rendering/renderer_rd/shaders/environment/gi.glsl
-  new shader files next to gi.glsl for the noise filter
+  new: environment/detail_gi.cpp, detail_gi.h, shaders/environment/detail_gi.glsl
 Other affected shared paths (coordinate before editing):
   small hooks in forward_clustered/render_forward_clustered.cpp
   one group of project settings (main/main.cpp or rendering_server.cpp, doc/classes/ProjectSettings.xml)
@@ -44,6 +61,10 @@ Non-goals: SDFGI's probe math (merged switches stay as they are), lightmaps,
 Baseline and acceptance: same scenes in official 4.8 and here, against a path
   traced reference where one can be made. With the switch off, pictures are
   identical to today's.
+Sources: Wright and others, "Lumen", SIGGRAPH 2022 course (order of the
+  traces: depth buffer, distance field, sky); Boisse and others, GI-1.0, 2022;
+  Ward and Heckbert, "Irradiance Gradients", 1992; Schied and others, SVGF,
+  2017; Dammertz and others, 2010 (filters). No code from any of them.
 Known limitations: made on a computer without a graphics card, so no frame
   times. Those need the PC.
 ```
@@ -169,7 +190,7 @@ Known limitations: made on a computer without a graphics card, no frame times.
 
 ## Not claimed, free to take
 
-Everything else. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, bent-normal reflections, lightmap probes, skin, hair, or fog.
+Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, lightmap probes, skin, or hair. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
 
 ## Finished
 
