@@ -1,0 +1,39 @@
+#version 450
+// Isolated research fixture, fixed authored polygon inputs. No renderer integration.
+layout(local_size_x=64) in;
+layout(set=0,binding=0) uniform sampler2D lut1;
+layout(set=0,binding=1) uniform sampler2D lut2;
+struct Row { vec4 n_r; vec4 v_count; vec4 f0; vec4 p[8]; };
+layout(std430,set=0,binding=2) readonly buffer Input { Row rows[]; };
+layout(std430,set=0,binding=3) writeonly buffer Output { vec4 values[]; };
+const float PI=3.141592653589793;
+float ac(float x){float y=abs(x);float z=(-0.156583*y+PI*0.5)*sqrt(max(0.0,1.0-y));return x>=0.0?z:PI-z;}
+float hill(float x){float y=abs(x);float a=5.42031+(3.12829+0.0902326*y)*y;float b=3.45068+(4.18814+y)*y;float v=a/b;return x<0.0?PI*inversesqrt(max(1e-30,1.0-x*x))-v:v;}
+vec2 integrate(Row row,mat3 A){
+ vec3 P[10];vec3 Q[10];int n=int(row.v_count.w);int m=0;
+ for(int i=0;i<n;i++)P[i]=A*row.p[i].xyz;
+ for(int i=0;i<n;i++){vec3 a=P[i],b=P[(i+1)%n];bool s=a.y>=0.0,t=b.y>=0.0;if(s)Q[m++]=a;if(s!=t)Q[m++]=mix(a,b,a.y/(a.y-b.y));}
+ if(m<3)return vec2(0.0);
+ for(int i=0;i<m;i++)Q[i]=normalize(Q[i]);
+ vec2 result=vec2(0.0);
+ for(int i=0;i<m;i++){vec3 a=Q[i],b=Q[(i+1)%m],c=cross(a,b);float s=length(c),d=clamp(dot(a,b),-1.0,1.0);if(s<1e-15)continue;float exact=atan(s,d)/s;float h=hill(d);if(d<-0.99999)h=exact; // deliberate stable fallback; native special midpoint split not emulated
+ result+=vec2(exact,h)*c.y;}
+ return abs(result)/(2.0*PI);
+}
+void evaluate(Row row,bool corrected,out vec3 exact,out vec3 approx){
+ vec3 n=row.n_r.xyz,v=row.v_count.xyz;
+ float nd=clamp(dot(n,v),0.0,1.0),r=max(row.n_r.w,0.02);
+ float y=corrected?sqrt(max(0.0,1.0-nd)):ac(nd)/(PI*.5);
+ vec2 uv=(vec2(r,y)*63.0+0.5)/64.0;
+ vec4 a=textureLod(lut1,uv,0.0),b=textureLod(lut2,uv*vec2(.5,.25),0.0);
+ float sc=1.0/(a.x*b.x-a.y*a.w);
+ vec3 z=-normalize(v-n*dot(n,v)),x=cross(n,z);
+ mat3 A=mat3(vec3(0,0,1.0/a.z),vec3(-a.w*sc,a.x*sc,0),vec3(-b.x*sc,a.y*sc,0))*transpose(mat3(x,n,z));
+ vec3 amplitude=row.f0.xyz*b.y+(vec3(1)-row.f0.xyz)*b.z;
+ vec2 q=integrate(row,A);
+ exact=amplitude*q.x;approx=amplitude*q.y;
+}
+void main(){uint i=gl_GlobalInvocationID.x;if(i>=rows.length())return;
+ vec3 a,b,c,d;evaluate(rows[i],false,a,c);evaluate(rows[i],true,b,d);
+ values[i*4+0]=vec4(a,0);values[i*4+1]=vec4(b,0);values[i*4+2]=vec4(c,0);values[i*4+3]=vec4(d,0);
+}
