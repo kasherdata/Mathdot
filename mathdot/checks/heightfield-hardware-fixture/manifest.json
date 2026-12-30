@@ -1,0 +1,156 @@
+{
+  "source_commit": "6e7f8ba316e93608ecd6f7848ad75d9c81ed8400",
+  "cases": {
+    "wave1": {
+      "asset": "wave",
+      "tolerance_mm": 1,
+      "full": "wave-full",
+      "adaptive": "wave-adaptive-1",
+      "native": "wave-native-0",
+      "normal": "wave-plane",
+      "pom": "wave-plane",
+      "native_triangles": 1024,
+      "adaptive_triangles": 696
+    },
+    "wave2": {
+      "asset": "wave",
+      "tolerance_mm": 2,
+      "full": "wave-full",
+      "adaptive": "wave-adaptive-2",
+      "native": "wave-native-1",
+      "normal": "wave-plane",
+      "pom": "wave-plane",
+      "native_triangles": 512,
+      "adaptive_triangles": 556
+    },
+    "wave4": {
+      "asset": "wave",
+      "tolerance_mm": 4,
+      "full": "wave-full",
+      "adaptive": "wave-adaptive-4",
+      "native": "wave-native-1",
+      "normal": "wave-plane",
+      "pom": "wave-plane",
+      "native_triangles": 512,
+      "adaptive_triangles": 280
+    },
+    "pit1": {
+      "asset": "pit",
+      "tolerance_mm": 1,
+      "full": "pit-full",
+      "adaptive": "pit-adaptive-1",
+      "native": "pit-native-1",
+      "normal": "pit-plane",
+      "pom": "pit-plane",
+      "native_triangles": 512,
+      "adaptive_triangles": 562
+    },
+    "pit2": {
+      "asset": "pit",
+      "tolerance_mm": 2,
+      "full": "pit-full",
+      "adaptive": "pit-adaptive-2",
+      "native": "pit-native-1",
+      "normal": "pit-plane",
+      "pom": "pit-plane",
+      "native_triangles": 512,
+      "adaptive_triangles": 448
+    },
+    "pit4": {
+      "asset": "pit",
+      "tolerance_mm": 4,
+      "full": "pit-full",
+      "adaptive": "pit-adaptive-4",
+      "native": "pit-native-2",
+      "normal": "pit-plane",
+      "pom": "pit-plane",
+      "native_triangles": 256,
+      "adaptive_triangles": 346
+    }
+  },
+  "meshes": {
+    "wave-full": {
+      "vertices": 1089,
+      "triangles": 2048,
+      "post_f32_height_mm": 0.00047772192354463586
+    },
+    "wave-plane": {
+      "vertices": 4,
+      "triangles": 2,
+      "post_f32_height_mm": null
+    },
+    "pit-full": {
+      "vertices": 1089,
+      "triangles": 2048,
+      "post_f32_height_mm": 0.7314796883170006
+    },
+    "pit-plane": {
+      "vertices": 4,
+      "triangles": 2,
+      "post_f32_height_mm": null
+    },
+    "wave-adaptive-1": {
+      "vertices": 413,
+      "triangles": 696,
+      "post_f32_height_mm": 0.897421251760476
+    },
+    "wave-native-0": {
+      "vertices": 577,
+      "triangles": 1024,
+      "post_f32_height_mm": 0.5347020840530217
+    },
+    "wave-adaptive-2": {
+      "vertices": 343,
+      "triangles": 556,
+      "post_f32_height_mm": 1.864461787386071
+    },
+    "wave-native-1": {
+      "vertices": 321,
+      "triangles": 512,
+      "post_f32_height_mm": 1.4677273689153933
+    },
+    "wave-adaptive-4": {
+      "vertices": 205,
+      "triangles": 280,
+      "post_f32_height_mm": 2.847715932712443
+    },
+    "pit-adaptive-1": {
+      "vertices": 346,
+      "triangles": 562,
+      "post_f32_height_mm": 0.9946958370722209
+    },
+    "pit-native-1": {
+      "vertices": 321,
+      "triangles": 512,
+      "post_f32_height_mm": 0.7314796883170006
+    },
+    "pit-adaptive-2": {
+      "vertices": 289,
+      "triangles": 448,
+      "post_f32_height_mm": 1.4791718351100416
+    },
+    "pit-adaptive-4": {
+      "vertices": 238,
+      "triangles": 346,
+      "post_f32_height_mm": 2.760929412749871
+    },
+    "pit-native-2": {
+      "vertices": 193,
+      "triangles": 256,
+      "post_f32_height_mm": 3.0069815471002252
+    }
+  },
+  "heightmaps": {
+    "wave": {
+      "size": 33,
+      "min": 0.007000076295109484,
+      "max": 0.05300030518043793
+    },
+    "pit": {
+      "size": 33,
+      "min": 0.010126268406195163,
+      "max": 0.051573586633096816
+    }
+  },
+  "raw_source_sha256": "f8634a1dc9f6ea3f2c1955c574a43796e931e5aeeafc9e0e2fadda4638bcf1d4"
+}
