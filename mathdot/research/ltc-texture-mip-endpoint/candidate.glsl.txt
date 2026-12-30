@@ -1,0 +1,13 @@
+vec3 fetch_ltc_lod(vec2 uv, vec4 texture_rect, float lod, float max_mipmap, texture2D area_light_atlas, sampler texture_sampler) {
+	float low = min(max(floor(lod), 0.0), max_mipmap - 1.0);
+	float high = min(max(floor(lod + 1.0), 1.0), max_mipmap);
+	vec2 sample_pos = texture_rect.xy + clamp(uv, 0.0, 1.0) * texture_rect.zw;
+	float blend = high - clamp(lod, high - 1.0, high);
+	// One unconditional fetch: original high endpoint iff blend==0; otherwise original low.
+	vec4 sample_col = textureLod(sampler2D(area_light_atlas, texture_sampler), sample_pos, blend == 0.0 ? high : low);
+	if (blend != 0.0 && blend != 1.0) {
+		vec4 sample_col_high = textureLod(sampler2D(area_light_atlas, texture_sampler), sample_pos, high);
+		sample_col = mix(sample_col_high, sample_col, blend);
+	}
+	return sample_col.rgb * sample_col.a;
+}

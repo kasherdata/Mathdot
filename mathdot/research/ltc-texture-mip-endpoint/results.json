@@ -1,0 +1,197 @@
+{
+  "stats": {
+    "tests": 200000,
+    "endpoint": 158393,
+    "zero": 118136,
+    "one": 40257,
+    "exactMismatch": 0,
+    "altMixMismatch": 2794,
+    "altMixMax": 5.960464477539063e-8,
+    "invalid": 0
+  },
+  "adverse": {
+    "ideal": {
+      "n": 100000,
+      "mean": 0,
+      "max": 0,
+      "greater1over255": 0,
+      "nonzero": 0
+    },
+    "quantized4": {
+      "n": 100000,
+      "mean": 0.005185130018728668,
+      "max": 0.030155539512634277,
+      "greater1over255": 46207,
+      "nonzero": 99650
+    },
+    "quantized8": {
+      "n": 100000,
+      "mean": 0.00032559877229999985,
+      "max": 0.0018855631351470947,
+      "greater1over255": 0,
+      "nonzero": 99612
+    },
+    "nearest": {
+      "n": 100000,
+      "mean": 0.0834287860026129,
+      "max": 0.49128571106120944,
+      "greater1over255": 92445,
+      "nonzero": 99649
+    },
+    "fractional_bias_linear": {
+      "n": 100000,
+      "mean": 0.06415353426290035,
+      "max": 0.4271543622016907,
+      "greater1over255": 90871,
+      "nonzero": 99855
+    }
+  },
+  "proof": {
+    "cases": 50000,
+    "maxRelative": 4.951699033919151e-16,
+    "maxLODdiff": 1.7763568394002505e-15
+  },
+  "geometry": [
+    {
+      "regime": "close_panel",
+      "M": 3,
+      "pixels": 16384,
+      "endpoint": 15744,
+      "logicalFetchReduction": 0.48046875,
+      "waves": 512,
+      "fullWave": 480
+    },
+    {
+      "regime": "close_panel",
+      "M": 5,
+      "pixels": 16384,
+      "endpoint": 0,
+      "logicalFetchReduction": 0,
+      "waves": 512,
+      "fullWave": 0
+    },
+    {
+      "regime": "close_panel",
+      "M": 7,
+      "pixels": 16384,
+      "endpoint": 0,
+      "logicalFetchReduction": 0,
+      "waves": 512,
+      "fullWave": 0
+    },
+    {
+      "regime": "room_light",
+      "M": 3,
+      "pixels": 16384,
+      "endpoint": 16384,
+      "logicalFetchReduction": 0.5,
+      "waves": 512,
+      "fullWave": 512
+    },
+    {
+      "regime": "room_light",
+      "M": 5,
+      "pixels": 16384,
+      "endpoint": 16384,
+      "logicalFetchReduction": 0.5,
+      "waves": 512,
+      "fullWave": 512
+    },
+    {
+      "regime": "room_light",
+      "M": 7,
+      "pixels": 16384,
+      "endpoint": 10240,
+      "logicalFetchReduction": 0.3125,
+      "waves": 512,
+      "fullWave": 320
+    },
+    {
+      "regime": "distant_wall",
+      "M": 3,
+      "pixels": 16384,
+      "endpoint": 16384,
+      "logicalFetchReduction": 0.5,
+      "waves": 512,
+      "fullWave": 512
+    },
+    {
+      "regime": "distant_wall",
+      "M": 5,
+      "pixels": 16384,
+      "endpoint": 16384,
+      "logicalFetchReduction": 0.5,
+      "waves": 512,
+      "fullWave": 512
+    },
+    {
+      "regime": "distant_wall",
+      "M": 7,
+      "pixels": 16384,
+      "endpoint": 16384,
+      "logicalFetchReduction": 0.5,
+      "waves": 512,
+      "fullWave": 512
+    },
+    {
+      "regime": "mixed_checker",
+      "M": 3,
+      "pixels": 16384,
+      "endpoint": 16384,
+      "logicalFetchReduction": 0.5,
+      "waves": 512,
+      "fullWave": 512
+    },
+    {
+      "regime": "mixed_checker",
+      "M": 5,
+      "pixels": 16384,
+      "endpoint": 8192,
+      "logicalFetchReduction": 0.25,
+      "waves": 512,
+      "fullWave": 0
+    },
+    {
+      "regime": "mixed_checker",
+      "M": 7,
+      "pixels": 16384,
+      "endpoint": 8192,
+      "logicalFetchReduction": 0.25,
+      "waves": 512,
+      "fullWave": 0
+    },
+    {
+      "regime": "oblique_plane",
+      "M": 3,
+      "pixels": 16384,
+      "endpoint": 16384,
+      "logicalFetchReduction": 0.5,
+      "waves": 512,
+      "fullWave": 512
+    },
+    {
+      "regime": "oblique_plane",
+      "M": 5,
+      "pixels": 16384,
+      "endpoint": 16208,
+      "logicalFetchReduction": 0.49462890625,
+      "waves": 512,
+      "fullWave": 492
+    },
+    {
+      "regime": "oblique_plane",
+      "M": 7,
+      "pixels": 16384,
+      "endpoint": 6580,
+      "logicalFetchReduction": 0.2008056640625,
+      "waves": 512,
+      "fullWave": 172
+    }
+  ],
+  "rgba": {
+    "cases": 50000,
+    "endpoint": 34040,
+    "components": 150000,
+    "mismatches": 0
+  }
+}
