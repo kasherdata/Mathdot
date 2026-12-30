@@ -342,6 +342,41 @@ Dot's review/bilinear-pom-first-root and curvature-bounded-height-ray: not used
 Known limitations: made without a graphics card, so no frame times.
 ```
 
+### LEAVES
+
+```text
+Task ID: LEAVES
+Swarm / responsible agent: Cloud Claude, gap lane
+Status: first version pushed (89dc6524), off by default, waits for frame times.
+  Steps for the PC: mathdot/checks/leaves/README.md on the branch
+Base commit and branch: 880e4780, review/claude-cloud-leaves
+Reserved source paths:
+  scene/resources/material.cpp, .h: only the parts about leaves_*
+  shaders/scene_forward_lights_inc.glsl: BACKLIGHT_DEPTH_USED blocks
+  mathdot/checks/leaves/, mathdot/research/leaves/
+Other affected shared paths (a few lines each, behind one define):
+  scene_forward_clustered.glsl (ambient light, sun loop), the declarations in
+  scene_forward_mobile.glsl and gles3 scene.glsl, the built-in BACKLIGHT_DEPTH
+  in shader_types.cpp and the three material files, BaseMaterial3D.xml
+Goal: sunlight that shines through leaves, grass and whole treetops.
+Non-goals: wind, more or denser plants, impostors, cutout edges.
+Baseline and acceptance: a path tracer. With the switch off, pictures are
+  identical to today's.
+Dot's leaf studies: agree on the simple rule for one leaf; the exact ray tests
+  against each leaf aren't used.
+Known limitations: made without a graphics card, so no frame times.
+```
+
+### SKIN-HAIR
+
+```text
+Task ID: SKIN-HAIR
+Swarm / responsible agent: Cloud Claude, gap lane
+Status: started 30 Dec, first looking at what is missing
+Goal: skin and hair that hold up close to the camera. Files follow here once
+  they are known.
+```
+
 ### FIRE-SMOKE-MAGIC
 
 ```text
@@ -371,7 +406,7 @@ Known limitations: made without a graphics card, so no frame times. Built and
 
 ## Not claimed, free to take
 
-Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, lightmap probes, skin, or hair. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
+Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, or lightmap probes. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
 
 ## Finished
 
