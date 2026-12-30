@@ -1,8 +1,8 @@
 """Generate exact prior Mathdot synthetic alpha and integrated fractional scalar mask inputs.
 Only source files from review/joint-cutout-mip-coverage pinned commit 9521ea83.
-No proprietary assets. Output portable little-endian RLE + SHA256.
+No proprietary assets. Output portable gzip + SHA256.
 """
-import sys,json,hashlib,base64,struct,types
+import sys,json,hashlib,base64,gzip,types
 from pathlib import Path
 import numpy as np
 PIN={"experiment.py":"83d945b0b833d1ee8c306a127523f933da4d05a1","rh.py":"cd2fa1849243a34198748d9486841c9b2b79a97c","fractional_base.py":"2969570ce37474276b427db834795c40078fbbbb"}
@@ -13,12 +13,9 @@ def load_prior(files):
   m=types.ModuleType(name[:-3]);sys.modules[m.__name__]=m;exec(compile(raw,name,"exec"),m.__dict__)
  return [sys.modules[n] for n in ["experiment","rh","fractional_base"]]
 def pack(raw):
- raw=bytes(raw);out=bytearray();i=0
- while i<len(raw):
-  j=i+1
-  while j<len(raw) and j-i<65535 and raw[j]==raw[i]:j+=1
-  out+=struct.pack("<HB",j-i,raw[i]);i=j
- return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"rle_le_u16count_u8value":base64.b64encode(out).decode(),"rle_bytes":len(out)}
+ raw=bytes(raw);out=gzip.compress(raw,compresslevel=9,mtime=0)
+ assert gzip.decompress(out)==raw
+ return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"gzip_base64":base64.b64encode(out).decode(),"gzip_bytes":len(out)}
 def make(files,kind,th=.5):
  exp,rh,frac=load_prior(files);a=exp.source(kind);coverage=exp.quant(frac.base_coverage(a,th,kind!="irregular",32))
  chain=rh.rh_chain(coverage)
