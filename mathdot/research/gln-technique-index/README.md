@@ -40,3 +40,15 @@ Current implementation/GPU routing and other-engine-inspired graphics: [separate
 | [gln-skin-differential-covariance](https://github.com/kasherdata/Mathdot/tree/18dea167f411a4eb4b2d4ea50ca7a95396d90b37/mathdot/research/gln-skin-differential-covariance) | Gram equality/linear combination covariance and established differential LBS | Public actual animation source model 4,383 eligible vertex poses mean .873°→.268° normal error, seam/artist normal and GPU cost remain; promising optional author quality. |
 
 19 exact research archive references total, not 19 proofs verified or total corpus coverage. Active source screens continue.
+
+## Further selected source-body entries (20:12 ET)
+
+| Exact research archive | Transfer and validation boundary |
+|---|---|
+| [gln-ltc-stable-view-basis](https://github.com/kasherdata/Mathdot/tree/fb9f1a6d93643c79a729288e0cc9b74ba532c240/mathdot/research/gln-ltc-stable-view-basis) | Orthonormal change of basis & rotation invariance. Actual LTC LUT exact normal row invariant; robust exact-zero tangent, no small-angle snapping. Native test. |
+| [gln-particle-drag-displacement](https://github.com/kasherdata/Mathdot/tree/b5eebc3986d7ee73ec78d5793f86d82c8d3a4558/mathdot/research/gln-particle-drag-displacement) | Nilpotent homogeneous lift of quadratic drag, exact displacement with positive remainder. Specialist only, no native parity claims. |
+| [gln-balanced-spectral-wind](https://github.com/kasherdata/Mathdot/tree/091f8706b86fc6420f8c440bcdd9282c4ef25857/mathdot/research/gln-balanced-spectral-wind) | Finite torus Fourier shifts, balanced covariance and Parseval. Optional authored coherent atmosphere/wind, not replacing turbulent flow. |
+| [gln-luminance-finite-coverage](https://github.com/kasherdata/Mathdot/tree/10565d1cf8682736d88a520a3ccf77dbca9827f1/mathdot/research/gln-luminance-finite-coverage) | Finite conditional expectations, fibre weights and balanced partitions. Practical auto-exposure source reduction coverage; no extra count texture, native verification. |
+| [gln-sdf-physical-gradient](https://github.com/kasherdata/Mathdot/tree/c2e11c147da07c1b58d7084bb7bdc09183d542a0/mathdot/research/gln-sdf-physical-gradient) | Conditional expectation of trilinear corners, physical-coordinate derivative scaling. Native rectangular SDF model normal error lower; optional exact three-tap method HOLD. |
+
+24 independently archived engineering research references in this index; not 24 complete proofs verified. Source screening continues. Further non-GLn methods, including exact polynomial Bernstein gamut-ray prefix bounds, are in the separate graphics handoff. No integration or engine changes made here.

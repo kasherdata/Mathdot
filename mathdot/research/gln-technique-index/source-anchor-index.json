@@ -209,5 +209,57 @@
     "lines": [
       "[ForMathlib/LinearAlgebra/UnitaryFactors/Gram.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/UnitaryFactors/Gram.lean), blob `86035699367cf1e61b6798af4e6c5b66b4bf245f` body lines10–31 expands Gram equality through inner products of arbitrary linear combinations to norm equality and isometric map on their span; 38–49 extends to unitary. Transfer is the finite Gram/linear-combination norm idea to local tangent fit and residual certification; theorem asserts exact Gram equality, not an error bound or least squares algorithm for meshes. Root cross-lane bilinear interpolation identity below also used."
     ]
+  },
+  {
+    "dir": "gln-ltc-stable-view-basis",
+    "ref": "fb9f1a6d93643c79a729288e0cc9b74ba532c240",
+    "sha": "5f5fd12a142bffa47db14c9d87fb5345a678ce16",
+    "err": false,
+    "lines": [
+      "- ForMathlib/Operators/QuantumControl/UnitaryGroups.lean 53c97bc8c66075652f221e13ed4af0069c26d76d lines 12–29 unitary conjugation preserving trace/determinant; analogous rotation invariance of scalar/geometric operations after coordinate change; not a direct proof of renderer correctness.",
+      "- ForMathlib/LinearAlgebra/Congruence/AlmostIsometry.lean bf0cb1a71c79459d9a7f579446a75c918fceddc9 lines 14–22 isometry property under positive Gram form, different discrete domain, not used as numerical bound.",
+      "- ForMathlib/CatZeroCone/Projection.lean b9f4660f532f4c9927be0c3491eba24db89185c7 nearest-point strong convex measure theorem, no direct Euclidean shader formula.",
+      "- ForMathlib/LinearAlgebra/Integral/Projection.lean 64521f3380a77b587d8cc63957f29b71f093a009 lines 11–40 projection existence over Dedekind domain, no finite basis guarantee."
+    ]
+  },
+  {
+    "dir": "gln-particle-drag-displacement",
+    "ref": "b5eebc3986d7ee73ec78d5793f86d82c8d3a4558",
+    "sha": "46d8a99f280b3583ba36554d1f5ae2d6013c6ef1",
+    "err": false,
+    "lines": [
+      "Source [ForMathlib/LinearAlgebra/Nilpotent/MatrixExponential.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/Nilpotent/MatrixExponential.lean) blob df756f084ebe270708157a47b15caa2d1be37187; actual body exp_eq_sum_range_of_pow_eq_zero rewrites exponential series and proves powers k≥m vanish (and exp_mulVec_eq_sum via invariant subspace). Text read only, no proof verification or assertion of novel ODE theory. Lift speed v=x/y with homogeneous state (x,y), N=[[0,0],[k,0]], N²=0. Then exp(hN)=I+hN exactly, yielding familiar speed v/(1+k v h) after projection. More importantly:"
+    ]
+  },
+  {
+    "dir": "gln-balanced-spectral-wind",
+    "ref": "091f8706b86fc6420f8c440bcdd9282c4ef25857",
+    "sha": "13dd7df3fabc05b745d2e99a94ffd40c94350186",
+    "err": false,
+    "lines": [
+      "[ForMathlib/Analysis/Fourier/Torus.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Analysis/Fourier/Torus.lean) `72b008ef26ffc077d0269cdcbd20384350631cb9`, lines116–122 proves spatial shift multiplies Fourier coefficient by a phase, 138–159 builds summable Fourier series with prescribed coefficients, 161–168 integral squared norm equals sum of coefficient squared norms (Parseval). [GaussianModel/Foundations/Zeros/HarmonicAnalysis/FourierTransform.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/Zeros/HarmonicAnalysis/FourierTransform.lean), `5fc88ec3b839378dc017a6303e250fc1906465e7`, 14–20 Frobenius/trace norm identity, 128–133 transform-convolution norm-square relation. Transfer only finite Fourier orthogonality, phase shifts and Gram bounds; no source theorem about Navier–Stokes or GPU. "
+    ]
+  },
+  {
+    "dir": "gln-luminance-finite-coverage",
+    "ref": "10565d1cf8682736d88a520a3ccf77dbca9827f1",
+    "sha": "b348c0b7fa3a67f4c9df8aa9e629ea7906026e8e",
+    "err": false,
+    "lines": [
+      "- ForMathlib/Probability/Uniform.lean 62dd511e204f3695d73c8a00f3614adced6aec59 lines61–72 `expect_expect_fibre`: average conditioned on partition fibre, then average over original elements, equals original expectation. Lines96–101 `expect_comp_eq_sum` explicitly weights discrete outcomes by their fibre probability. This is the exact finite principle needed.",
+      "- ForMathlib/Probability/Balanced.lean 645ea9d2c52714aee6c71724181c0743d7b3d743 lines52–57 equal fibre cardinality for a balanced map: detector for when an unweighted average-of-tile-averages is safe.",
+      "- ForMathlib/Probability/SitePartition.lean b5138c94a3ae758b9832ee8cf8ad5be3e86c0fec lines23–27 site union induces partition intersection; not needed for pixel count proof.",
+      "- ForMathlib/Probability/Independent.lean b32124e18f1a302aeda139cbafdea0327a6b066e lines123 onward independence/uniform pairs; no assumption that scene pixels independent.",
+      "- ForMathlib/Probability/UniformLatticeBox.lean 618dcaecd84d3c153a3ba580ebc64c71bb214891 lines37–40 quotient/remainder decomposition, ordinary 8-block+remainder intuition. No unsupported theorem claim."
+    ]
+  },
+  {
+    "dir": "gln-sdf-physical-gradient",
+    "ref": "c2e11c147da07c1b58d7084bb7bdc09183d542a0",
+    "sha": "da789397ddf16269114d47c724b32e2f9685e0b0",
+    "err": false,
+    "lines": [
+      "Public GLn source [IntegratedBernstein.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/SteinbergForms/Canonical/Atoms/Tubes/IntegratedBernstein.lean) blob bb3ddec015800dc6b78e5c51c566aa0c4d197c5a:20–25 actual mean_comm proof decomposes finite pushforward average into probabilities of preimages and commutes sum/mean. Finite conditional averaging transfer (previous PCF grouping used different application): trilinear F is expectation of 8 corners under three independent Bernoulli fractions. Conditioning on axis i makes it affine in that fraction with derivative the difference of conditional means of remaining two axes. This is established elementary multilinear math, not new theorem or GLn proof validation."
+    ]
   }
 ]
