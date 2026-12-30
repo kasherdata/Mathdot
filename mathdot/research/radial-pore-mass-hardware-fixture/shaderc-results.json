@@ -1,0 +1,528 @@
+{
+  "generic": [
+    {
+      "mode": 0,
+      "vis": 0,
+      "table": 0,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 4232,
+      "sha256": "17a45163d8734282d28263034e106e45ce0ee46cc0b92afb354e0f5c4ee828c7",
+      "instructions": 254,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "43": 2,
+        "46": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 0,
+      "vis": 0,
+      "table": 0,
+      "K": 3,
+      "status": 0,
+      "message": "",
+      "bytes": 4232,
+      "sha256": "eba38341c9b3c467ed8f96f1a4679a524d1bb0ffa2609b58fe54f4769973f05c",
+      "instructions": 254,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "43": 2,
+        "46": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 0,
+      "vis": 0,
+      "table": 0,
+      "K": 4,
+      "status": 0,
+      "message": "",
+      "bytes": 4232,
+      "sha256": "bf59f0f3765431d5cbb9e0dcc8505e74f1bd79893b86cd23641a5d903e3d91d3",
+      "instructions": 254,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "43": 2,
+        "46": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 1,
+      "vis": 0,
+      "table": 0,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 6596,
+      "sha256": "ee9bc4e1b3b29e5047209c449c10d3836547708ed26944be124628e5498c59b8",
+      "instructions": 385,
+      "explicitLodSites": 1,
+      "floatDiv": 6,
+      "ext": {
+        "4": 2,
+        "31": 1,
+        "40": 1,
+        "43": 3,
+        "46": 3,
+        "69": 1
+      }
+    },
+    {
+      "mode": 1,
+      "vis": 0,
+      "table": 1,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 6868,
+      "sha256": "1817091e8051810b14b96d8876d1bbd4b9e77a570ac48dd0e501bfbe143794ea",
+      "instructions": 403,
+      "explicitLodSites": 1,
+      "floatDiv": 6,
+      "ext": {
+        "4": 2,
+        "12": 1,
+        "17": 1,
+        "43": 4,
+        "46": 3,
+        "69": 1
+      }
+    },
+    {
+      "mode": 1,
+      "vis": 0,
+      "table": 2,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 6720,
+      "sha256": "ac2eef41e19a224cc7537cba28c33f0ca3bc0f682bdbd9d38169f04c9a6ca8b3",
+      "instructions": 392,
+      "explicitLodSites": 2,
+      "floatDiv": 6,
+      "ext": {
+        "4": 2,
+        "31": 1,
+        "40": 1,
+        "43": 3,
+        "46": 3,
+        "69": 1
+      }
+    },
+    {
+      "mode": 2,
+      "vis": 0,
+      "table": 0,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 6296,
+      "sha256": "e3a7f013e31eccba90191ea7d977e30b69aabf68a929538f7df942f69a738f23",
+      "instructions": 371,
+      "explicitLodSites": 1,
+      "floatDiv": 5,
+      "ext": {
+        "4": 2,
+        "31": 1,
+        "40": 1,
+        "43": 3,
+        "46": 2,
+        "69": 1
+      }
+    },
+    {
+      "mode": 2,
+      "vis": 0,
+      "table": 1,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 6568,
+      "sha256": "b8a2e7ae102b3c697f3d643e9751426c1413dc7173b01e4900be1daaba36e361",
+      "instructions": 389,
+      "explicitLodSites": 1,
+      "floatDiv": 5,
+      "ext": {
+        "4": 2,
+        "12": 1,
+        "17": 1,
+        "43": 4,
+        "46": 2,
+        "69": 1
+      }
+    },
+    {
+      "mode": 2,
+      "vis": 0,
+      "table": 2,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 6420,
+      "sha256": "06c65422be9b549ba5744cda93c1ccfa6258a0da0262a40c638fadced226f1d2",
+      "instructions": 378,
+      "explicitLodSites": 2,
+      "floatDiv": 5,
+      "ext": {
+        "4": 2,
+        "31": 1,
+        "40": 1,
+        "43": 3,
+        "46": 2,
+        "69": 1
+      }
+    },
+    {
+      "mode": 0,
+      "vis": 1,
+      "table": 0,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 4468,
+      "sha256": "1a4091f9156d8a456a032bdb4f23e6829a6226b24bf26960149d9937eea78e03",
+      "instructions": 265,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "31": 2,
+        "40": 2,
+        "43": 2,
+        "69": 1
+      }
+    },
+    {
+      "mode": 0,
+      "vis": 1,
+      "table": 0,
+      "K": 3,
+      "status": 0,
+      "message": "",
+      "bytes": 4468,
+      "sha256": "b1220fc85b86defa9506afed1eeb9b595564fd86dc81f5ae05da8300d8d4b108",
+      "instructions": 265,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "31": 2,
+        "40": 2,
+        "43": 2,
+        "69": 1
+      }
+    },
+    {
+      "mode": 0,
+      "vis": 1,
+      "table": 0,
+      "K": 4,
+      "status": 0,
+      "message": "",
+      "bytes": 4468,
+      "sha256": "f8007e20cc1dc0c932e23a3ee2c40357fb3c818dbce0ca36eed334b62a0ff8fe",
+      "instructions": 265,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "31": 2,
+        "40": 2,
+        "43": 2,
+        "69": 1
+      }
+    },
+    {
+      "mode": 1,
+      "vis": 1,
+      "table": 0,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 7100,
+      "sha256": "627959b2ee0651c1159ecd525933db7aabea6d9d97c4d9c12be3f84c6f170905",
+      "instructions": 409,
+      "explicitLodSites": 1,
+      "floatDiv": 6,
+      "ext": {
+        "4": 2,
+        "31": 5,
+        "40": 5,
+        "43": 3,
+        "46": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 1,
+      "vis": 1,
+      "table": 1,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 7372,
+      "sha256": "3ab09480f77b35726612f97d5f632e6fbc94d7a63044e8c7064757c9fd5766a0",
+      "instructions": 427,
+      "explicitLodSites": 1,
+      "floatDiv": 6,
+      "ext": {
+        "4": 2,
+        "12": 1,
+        "17": 1,
+        "31": 4,
+        "40": 4,
+        "43": 4,
+        "46": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 1,
+      "vis": 1,
+      "table": 2,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 7224,
+      "sha256": "b27b767b2ca31a4bba36b1e2dc5d3deb8f71d4cab8b680d896ebaf9f2cbec20f",
+      "instructions": 416,
+      "explicitLodSites": 2,
+      "floatDiv": 6,
+      "ext": {
+        "4": 2,
+        "31": 5,
+        "40": 5,
+        "43": 3,
+        "46": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 2,
+      "vis": 1,
+      "table": 0,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 6800,
+      "sha256": "33c2959c85f2724c7a853a916aa4bb4fcddd075874dfaa44ea4c24b001724ad2",
+      "instructions": 395,
+      "explicitLodSites": 1,
+      "floatDiv": 5,
+      "ext": {
+        "4": 2,
+        "31": 5,
+        "40": 5,
+        "43": 3,
+        "69": 1
+      }
+    },
+    {
+      "mode": 2,
+      "vis": 1,
+      "table": 1,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 7072,
+      "sha256": "d4d1677972b05bdf736cb046a4636e63d6adacc86e9a84b0056c2c3f0f13535b",
+      "instructions": 413,
+      "explicitLodSites": 1,
+      "floatDiv": 5,
+      "ext": {
+        "4": 2,
+        "12": 1,
+        "17": 1,
+        "31": 4,
+        "40": 4,
+        "43": 4,
+        "69": 1
+      }
+    },
+    {
+      "mode": 2,
+      "vis": 1,
+      "table": 2,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 6924,
+      "sha256": "54954881e1d79052b79fe358cae0018636a90173e1279707a1ebbad2f12829d1",
+      "instructions": 402,
+      "explicitLodSites": 2,
+      "floatDiv": 5,
+      "ext": {
+        "4": 2,
+        "31": 5,
+        "40": 5,
+        "43": 3,
+        "69": 1
+      }
+    }
+  ],
+  "fast": [
+    {
+      "mode": 0,
+      "vis": 0,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 4112,
+      "sha256": "1aa7c0a5d069a2c61dd55f3f78ddc891604e3fd4de65d86ef52390dfca0393ce",
+      "instructions": 247,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "43": 1,
+        "46": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 0,
+      "vis": 0,
+      "K": 3,
+      "status": 0,
+      "message": "",
+      "bytes": 4312,
+      "sha256": "90001aba6764475a2b759c9fbcbe813cb5e3c534e6a7be3072fdeef7067fd6bb",
+      "instructions": 260,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "43": 1,
+        "46": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 0,
+      "vis": 0,
+      "K": 4,
+      "status": 0,
+      "message": "",
+      "bytes": 4328,
+      "sha256": "728da52e9748ab337a3dda08f1e9dfb717f0074d6faabf2b1688ce3ead753dbd",
+      "instructions": 261,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "43": 1,
+        "46": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 1,
+      "vis": 0,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 5584,
+      "sha256": "a06650b6cd42a92fdc9cad49d25d620d4c07b217c03c6f18369e61c652982fb5",
+      "instructions": 327,
+      "explicitLodSites": 1,
+      "floatDiv": 3,
+      "ext": {
+        "4": 2,
+        "31": 1,
+        "37": 1,
+        "40": 1,
+        "43": 2,
+        "46": 2,
+        "69": 1
+      }
+    },
+    {
+      "mode": 0,
+      "vis": 1,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 4368,
+      "sha256": "91bbbfcbb82ab4f41ebd22b63dd2061fddfbacc5028646825a7a6c885c6ca9e0",
+      "instructions": 259,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "31": 2,
+        "40": 2,
+        "43": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 0,
+      "vis": 1,
+      "K": 3,
+      "status": 0,
+      "message": "",
+      "bytes": 4568,
+      "sha256": "3ae659c2610f5c52cfb1073003fe259e4f40a0d13ad7eb6089a28264370e6d76",
+      "instructions": 272,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "31": 2,
+        "40": 2,
+        "43": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 0,
+      "vis": 1,
+      "K": 4,
+      "status": 0,
+      "message": "",
+      "bytes": 4584,
+      "sha256": "f8fe93583ea84273a7d84d44cad9262d5d21b8c3497f798b10b5916afcc265f6",
+      "instructions": 273,
+      "explicitLodSites": 0,
+      "floatDiv": 2,
+      "ext": {
+        "4": 2,
+        "31": 2,
+        "40": 2,
+        "43": 1,
+        "69": 1
+      }
+    },
+    {
+      "mode": 1,
+      "vis": 1,
+      "K": 2,
+      "status": 0,
+      "message": "",
+      "bytes": 6108,
+      "sha256": "519be1621dbfba18a0430f2e035f538e6225c7ef3d58a664658a5a7108f52afb",
+      "instructions": 352,
+      "explicitLodSites": 1,
+      "floatDiv": 3,
+      "ext": {
+        "4": 2,
+        "31": 5,
+        "37": 1,
+        "40": 5,
+        "43": 2,
+        "69": 1
+      }
+    }
+  ]
+}
