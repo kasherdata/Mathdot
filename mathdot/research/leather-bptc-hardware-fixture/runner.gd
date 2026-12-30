@@ -66,15 +66,15 @@ func shader(defines: String)->RID:
  var err=spirv.get_stage_compile_error(RenderingDevice.SHADER_STAGE_COMPUTE)
  assert(err.is_empty(),err)
  return own(rd.shader_create_from_spirv(spirv))
-func params(seed: int, extent: float, foreshorten: float, angle: float, pan: float, light_angle: float, light_z: float)->PackedByteArray:
+func params(seed: int, extent: float, foreshorten: float, angle: float, pan: float, light_angle: float, light_z: float, derivative_scale: float)->PackedByteArray:
  var a=PackedByteArray()
- a.resize(52)
+ a.resize(56)
  for j in range(3): a.encode_float(j*4,[128.,32.,8.][j])
  a.encode_u32(12,32)
  a.encode_u32(16,seed)
  a.encode_u32(20,SIZE)
  a.encode_u32(24,SIZE)
- for j in range(6): a.encode_float(28+4*j,[extent,foreshorten,angle,pan,light_angle,light_z][j])
+ for j in range(7): a.encode_float(28+4*j,[extent,foreshorten,angle,pan,light_angle,light_z,derivative_scale][j])
  return a
 func descriptor(m: Dictionary, normal: bool)->RID:
  var f=PackedFloat32Array()
@@ -155,7 +155,7 @@ func run()->void:
    var begin_samplers=keep.size()
    var bs=sampler(anis,false)
    var ts=sampler(anis,true)
-   for view in ([[0.65,1.,0.],[0.65,4.,0.4],[0.5,8.,1.25]] if full else [[0.65,1.,0.]]):
+   for view in ([[0.65,1.,0.,1.],[0.65,4.,0.4,8.],[0.5,8.,1.25,16.]] if full else [[0.65,1.,0.,1.]]):
     for illumination in ([[0.3,0.9],[1.4,0.2]] if full else [[0.3,0.9]]):
      for pan in ([0.,0.00390625,0.0078125] if full else [0.,0.00390625]):
       for mode in ["reference","full","half","low","candidate","normal","native05","native10","fallback"]:
@@ -180,7 +180,7 @@ func run()->void:
        var list=rd.compute_list_begin()
        rd.compute_list_bind_compute_pipeline(list,pipe)
        rd.compute_list_bind_uniform_set(list,uniform_set,0)
-       var pc=params(int(crop.seed),view[0],view[1],view[2],pan,illumination[0],illumination[1])
+       var pc=params(int(crop.seed),view[0],view[1],view[2],pan,illumination[0],illumination[1],view[3])
        rd.compute_list_set_push_constant(list,pc,pc.size())
        rd.compute_list_dispatch(list,SIZE/8,SIZE/8,1)
        rd.compute_list_end()
