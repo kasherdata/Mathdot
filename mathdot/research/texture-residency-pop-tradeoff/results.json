@@ -1,0 +1,1038 @@
+{
+  "test": "pop-aware independent reduced continuation",
+  "cfg": {
+    "N": 128,
+    "P": 32,
+    "G": 4,
+    "S": 40,
+    "M": 6,
+    "K": 120,
+    "W": 48,
+    "H": 27,
+    "T": 48,
+    "objects": 29,
+    "payload": 3200,
+    "tail": 2784,
+    "uploadCap": 3,
+    "feedback": 1,
+    "transfer": 2
+  },
+  "solver": {
+    "checks": 258,
+    "max": 4.440892098500626e-16,
+    "refused": 42
+  },
+  "aligned": {
+    "queries": 3072,
+    "max": 0
+  },
+  "paths": {
+    "walk": {
+      "poCorrelation": 0.8487803141383924,
+      "results": {
+        "12": {
+          "demand": {
+            "visible": 54748,
+            "rms": [
+              0.013163734316096956,
+              0.06710143548535265,
+              0.04981273029064392,
+              0.01762560774100418
+            ],
+            "popRms": 0.003659580886362189,
+            "popMaxFrame": 0.010364432535039176,
+            "p95": 0.02860999072849475,
+            "uploads": 56,
+            "evict": 44,
+            "peak": 12,
+            "uploadBytes": 179200,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 4020,
+            "downgradedPixels": 1505
+          },
+          "demandFade": {
+            "visible": 54748,
+            "rms": [
+              0.013251223775712185,
+              0.06778895282233731,
+              0.0503101371957605,
+              0.017770469428782378
+            ],
+            "popRms": 0.0025681667609204423,
+            "popMaxFrame": 0.007257902034363986,
+            "p95": 0.02860999072849475,
+            "uploads": 56,
+            "evict": 44,
+            "peak": 12,
+            "uploadBytes": 179200,
+            "extraMaterialSampleFraction": 0.07342733981149996,
+            "upgradedPixels": 4020,
+            "downgradedPixels": 1505
+          },
+          "quality_0": {
+            "visible": 54748,
+            "rms": [
+              0.012573717557404964,
+              0.06507556620470348,
+              0.053220297195295765,
+              0.017096581718885166
+            ],
+            "popRms": 0.003859228220490769,
+            "popMaxFrame": 0.011948310913936158,
+            "p95": 0.027434923572162255,
+            "uploads": 57,
+            "evict": 45,
+            "peak": 12,
+            "uploadBytes": 182400,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 1210,
+            "downgradedPixels": 609
+          },
+          "fade_0": {
+            "visible": 54748,
+            "rms": [
+              0.012650841444261483,
+              0.06545847754778482,
+              0.05337092900445291,
+              0.017194436802282116
+            ],
+            "popRms": 0.003149948481911251,
+            "popMaxFrame": 0.008405240115345646,
+            "p95": 0.027434923572162255,
+            "uploads": 57,
+            "evict": 45,
+            "peak": 12,
+            "uploadBytes": 182400,
+            "extraMaterialSampleFraction": 0.022101263973113173,
+            "upgradedPixels": 1210,
+            "downgradedPixels": 609
+          },
+          "quality_0.25": {
+            "visible": 54748,
+            "rms": [
+              0.012909304470290792,
+              0.06635298801881924,
+              0.05343079807394044,
+              0.017471880814912025
+            ],
+            "popRms": 0.00354697443189979,
+            "popMaxFrame": 0.011388049473189924,
+            "p95": 0.028509613634987042,
+            "uploads": 58,
+            "evict": 46,
+            "peak": 12,
+            "uploadBytes": 185600,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 1228,
+            "downgradedPixels": 460
+          },
+          "fade_0.25": {
+            "visible": 54748,
+            "rms": [
+              0.012983062432129964,
+              0.06670239926610244,
+              0.05356265361642015,
+              0.01756359133085469
+            ],
+            "popRms": 0.00280909087863737,
+            "popMaxFrame": 0.007372918789982992,
+            "p95": 0.028509613634987042,
+            "uploads": 58,
+            "evict": 46,
+            "peak": 12,
+            "uploadBytes": 185600,
+            "extraMaterialSampleFraction": 0.022430043106597502,
+            "upgradedPixels": 1228,
+            "downgradedPixels": 460
+          },
+          "quality_1": {
+            "visible": 54748,
+            "rms": [
+              0.01318130976553417,
+              0.0676065347421077,
+              0.05282528017662268,
+              0.017774085571084907
+            ],
+            "popRms": 0.0007011340681108173,
+            "popMaxFrame": 0.0034358257183627326,
+            "p95": 0.0288973160740907,
+            "uploads": 7,
+            "evict": 0,
+            "peak": 7,
+            "uploadBytes": 22400,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 121,
+            "downgradedPixels": 0
+          },
+          "fade_1": {
+            "visible": 54748,
+            "rms": [
+              0.013186301761322348,
+              0.06764059301971331,
+              0.05284559435535988,
+              0.01778163007628456
+            ],
+            "popRms": 0.00048448898981349634,
+            "popMaxFrame": 0.001724737474586932,
+            "p95": 0.0288973160740907,
+            "uploads": 7,
+            "evict": 0,
+            "peak": 7,
+            "uploadBytes": 22400,
+            "extraMaterialSampleFraction": 0.0022101263973113173,
+            "upgradedPixels": 121,
+            "downgradedPixels": 0
+          },
+          "quality_4": {
+            "visible": 54748,
+            "rms": [
+              0.01402664271917986,
+              0.07321315049086999,
+              0.05647067432269072,
+              0.019043114547680606
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.02901323520118319,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "fade_4": {
+            "visible": 54748,
+            "rms": [
+              0.01402664271917986,
+              0.07321315049086999,
+              0.05647067432269072,
+              0.019043114547680606
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.02901323520118319,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "quality_16": {
+            "visible": 54748,
+            "rms": [
+              0.01402664271917986,
+              0.07321315049086999,
+              0.05647067432269072,
+              0.019043114547680606
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.02901323520118319,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "fade_16": {
+            "visible": 54748,
+            "rms": [
+              0.01402664271917986,
+              0.07321315049086999,
+              0.05647067432269072,
+              0.019043114547680606
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.02901323520118319,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "exactPrevPop": {
+            "visible": 54748,
+            "rms": [
+              0.01294279012677754,
+              0.06930451471361729,
+              0.05476706575652225,
+              0.017820999555969143
+            ],
+            "popRms": 0.002376024884055193,
+            "popMaxFrame": 0.012981547516810353,
+            "p95": 0.025049276417526488,
+            "uploads": 13,
+            "evict": 1,
+            "peak": 12,
+            "uploadBytes": 41600,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 288,
+            "downgradedPixels": 0
+          }
+        },
+        "24": {
+          "demand": {
+            "visible": 54748,
+            "rms": [
+              0.012666319306149329,
+              0.0640855766779916,
+              0.04736555115842259,
+              0.01689806579418222
+            ],
+            "popRms": 0.0036993070214258136,
+            "popMaxFrame": 0.011523829549449468,
+            "p95": 0.028593674145160786,
+            "uploads": 69,
+            "evict": 45,
+            "peak": 24,
+            "uploadBytes": 220800,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 4012,
+            "downgradedPixels": 354
+          },
+          "demandFade": {
+            "visible": 54748,
+            "rms": [
+              0.012774080668631308,
+              0.06489102293591831,
+              0.04795432383077895,
+              0.017071743616605746
+            ],
+            "popRms": 0.002314141923992114,
+            "popMaxFrame": 0.005906541920440688,
+            "p95": 0.028593674145160786,
+            "uploads": 69,
+            "evict": 45,
+            "peak": 24,
+            "uploadBytes": 220800,
+            "extraMaterialSampleFraction": 0.0732812157521736,
+            "upgradedPixels": 4012,
+            "downgradedPixels": 354
+          },
+          "quality_0": {
+            "visible": 54748,
+            "rms": [
+              0.011067199777093105,
+              0.05722824390546413,
+              0.049806789059159695,
+              0.015138258512210321
+            ],
+            "popRms": 0.0045513379361300345,
+            "popMaxFrame": 0.013110268474670887,
+            "p95": 0.023173714910802997,
+            "uploads": 67,
+            "evict": 43,
+            "peak": 24,
+            "uploadBytes": 214400,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 2065,
+            "downgradedPixels": 196
+          },
+          "fade_0": {
+            "visible": 54748,
+            "rms": [
+              0.011219727166893928,
+              0.057997210236014944,
+              0.05004631476595748,
+              0.015330379114525623
+            ],
+            "popRms": 0.003313288703265288,
+            "popMaxFrame": 0.00811220831024703,
+            "p95": 0.024139476495746406,
+            "uploads": 67,
+            "evict": 43,
+            "peak": 24,
+            "uploadBytes": 214400,
+            "extraMaterialSampleFraction": 0.03771827281361876,
+            "upgradedPixels": 2065,
+            "downgradedPixels": 196
+          },
+          "quality_0.25": {
+            "visible": 54748,
+            "rms": [
+              0.010663141948923554,
+              0.056749720735972696,
+              0.049446575759796677,
+              0.014787342724670261
+            ],
+            "popRms": 0.003815756526989889,
+            "popMaxFrame": 0.011457098898484222,
+            "p95": 0.02100573792172214,
+            "uploads": 62,
+            "evict": 38,
+            "peak": 24,
+            "uploadBytes": 198400,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 1751,
+            "downgradedPixels": 120
+          },
+          "fade_0.25": {
+            "visible": 54748,
+            "rms": [
+              0.010786745647920664,
+              0.05727640374315739,
+              0.04965652718628689,
+              0.01493406338672396
+            ],
+            "popRms": 0.002755845056086421,
+            "popMaxFrame": 0.007768211806172961,
+            "p95": 0.02114998669823973,
+            "uploads": 62,
+            "evict": 38,
+            "peak": 24,
+            "uploadBytes": 198400,
+            "extraMaterialSampleFraction": 0.03198290348505881,
+            "upgradedPixels": 1751,
+            "downgradedPixels": 120
+          },
+          "quality_1": {
+            "visible": 54748,
+            "rms": [
+              0.01318130976553417,
+              0.0676065347421077,
+              0.05282528017662268,
+              0.017774085571084907
+            ],
+            "popRms": 0.0007011340681108173,
+            "popMaxFrame": 0.0034358257183627326,
+            "p95": 0.0288973160740907,
+            "uploads": 7,
+            "evict": 0,
+            "peak": 7,
+            "uploadBytes": 22400,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 121,
+            "downgradedPixels": 0
+          },
+          "fade_1": {
+            "visible": 54748,
+            "rms": [
+              0.013186301761322348,
+              0.06764059301971331,
+              0.05284559435535988,
+              0.01778163007628456
+            ],
+            "popRms": 0.00048448898981349634,
+            "popMaxFrame": 0.001724737474586932,
+            "p95": 0.0288973160740907,
+            "uploads": 7,
+            "evict": 0,
+            "peak": 7,
+            "uploadBytes": 22400,
+            "extraMaterialSampleFraction": 0.0022101263973113173,
+            "upgradedPixels": 121,
+            "downgradedPixels": 0
+          },
+          "quality_4": {
+            "visible": 54748,
+            "rms": [
+              0.01402664271917986,
+              0.07321315049086999,
+              0.05647067432269072,
+              0.019043114547680606
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.02901323520118319,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "fade_4": {
+            "visible": 54748,
+            "rms": [
+              0.01402664271917986,
+              0.07321315049086999,
+              0.05647067432269072,
+              0.019043114547680606
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.02901323520118319,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "quality_16": {
+            "visible": 54748,
+            "rms": [
+              0.01402664271917986,
+              0.07321315049086999,
+              0.05647067432269072,
+              0.019043114547680606
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.02901323520118319,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "fade_16": {
+            "visible": 54748,
+            "rms": [
+              0.01402664271917986,
+              0.07321315049086999,
+              0.05647067432269072,
+              0.019043114547680606
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.02901323520118319,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "exactPrevPop": {
+            "visible": 54748,
+            "rms": [
+              0.012942672385221166,
+              0.06930446983146236,
+              0.05476423423282336,
+              0.017820822664729702
+            ],
+            "popRms": 0.002376024884055193,
+            "popMaxFrame": 0.012981547516810353,
+            "p95": 0.025049276417526488,
+            "uploads": 13,
+            "evict": 0,
+            "peak": 13,
+            "uploadBytes": 41600,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 288,
+            "downgradedPixels": 0
+          }
+        }
+      }
+    },
+    "cut_oscillate": {
+      "poCorrelation": 0.9408351708697787,
+      "results": {
+        "12": {
+          "demand": {
+            "visible": 51650,
+            "rms": [
+              0.01566517887603281,
+              0.07357680770383737,
+              0.050767986932687484,
+              0.020162102568612884
+            ],
+            "popRms": 0.003977944147414212,
+            "popMaxFrame": 0.012657666852514647,
+            "p95": 0.03268732963639492,
+            "uploads": 45,
+            "evict": 33,
+            "peak": 12,
+            "uploadBytes": 144000,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 2690,
+            "downgradedPixels": 1988
+          },
+          "demandFade": {
+            "visible": 51650,
+            "rms": [
+              0.015737847645630815,
+              0.07394076029906499,
+              0.051131162961852876,
+              0.02026091576448354
+            ],
+            "popRms": 0.0031902366603829848,
+            "popMaxFrame": 0.01235680640085458,
+            "p95": 0.03268744172091155,
+            "uploads": 45,
+            "evict": 33,
+            "peak": 12,
+            "uploadBytes": 144000,
+            "extraMaterialSampleFraction": 0.05208131655372701,
+            "upgradedPixels": 2690,
+            "downgradedPixels": 1988
+          },
+          "quality_0": {
+            "visible": 51650,
+            "rms": [
+              0.014137851053664727,
+              0.06825976417319253,
+              0.0557615218221291,
+              0.018640203612066662
+            ],
+            "popRms": 0.005446494509917973,
+            "popMaxFrame": 0.015688280934038085,
+            "p95": 0.033010054309540536,
+            "uploads": 50,
+            "evict": 38,
+            "peak": 12,
+            "uploadBytes": 160000,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 1111,
+            "downgradedPixels": 592
+          },
+          "fade_0": {
+            "visible": 51650,
+            "rms": [
+              0.014291072221226062,
+              0.06870019793766648,
+              0.05586412856803479,
+              0.0187998852059214
+            ],
+            "popRms": 0.004226498619354783,
+            "popMaxFrame": 0.011044932818245128,
+            "p95": 0.033010054309540536,
+            "uploads": 50,
+            "evict": 38,
+            "peak": 12,
+            "uploadBytes": 160000,
+            "extraMaterialSampleFraction": 0.021510164569215878,
+            "upgradedPixels": 1111,
+            "downgradedPixels": 592
+          },
+          "quality_0.25": {
+            "visible": 51650,
+            "rms": [
+              0.014101081025847761,
+              0.06780211631360768,
+              0.0557789339699334,
+              0.018570986922100973
+            ],
+            "popRms": 0.004566118662697447,
+            "popMaxFrame": 0.014564762024496084,
+            "p95": 0.0330124043988021,
+            "uploads": 35,
+            "evict": 23,
+            "peak": 12,
+            "uploadBytes": 112000,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 849,
+            "downgradedPixels": 148
+          },
+          "fade_0.25": {
+            "visible": 51650,
+            "rms": [
+              0.014244533256122724,
+              0.06815551999920183,
+              0.055852085223225316,
+              0.018714450421576656
+            ],
+            "popRms": 0.0033386108396518954,
+            "popMaxFrame": 0.010564023437345298,
+            "p95": 0.0330124043988021,
+            "uploads": 35,
+            "evict": 23,
+            "peak": 12,
+            "uploadBytes": 112000,
+            "extraMaterialSampleFraction": 0.01643756050338819,
+            "upgradedPixels": 849,
+            "downgradedPixels": 148
+          },
+          "quality_1": {
+            "visible": 51650,
+            "rms": [
+              0.017673079602594347,
+              0.08236443106287906,
+              0.05964996811129053,
+              0.02274898716875567
+            ],
+            "popRms": 0.0009910378568878757,
+            "popMaxFrame": 0.006463373705864816,
+            "p95": 0.03476676245236519,
+            "uploads": 4,
+            "evict": 0,
+            "peak": 4,
+            "uploadBytes": 12800,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 384,
+            "downgradedPixels": 0
+          },
+          "fade_1": {
+            "visible": 51650,
+            "rms": [
+              0.017685324310423592,
+              0.08244609068956063,
+              0.0597017943423153,
+              0.02276725027735151
+            ],
+            "popRms": 0.0006278752821414957,
+            "popMaxFrame": 0.0032403075747436732,
+            "p95": 0.03476676245236519,
+            "uploads": 4,
+            "evict": 0,
+            "peak": 4,
+            "uploadBytes": 12800,
+            "extraMaterialSampleFraction": 0.0074346563407550826,
+            "upgradedPixels": 384,
+            "downgradedPixels": 0
+          },
+          "quality_4": {
+            "visible": 51650,
+            "rms": [
+              0.01805631674768465,
+              0.08488018265404329,
+              0.06151002853515576,
+              0.02332341196697575
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.03481796470099138,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "fade_4": {
+            "visible": 51650,
+            "rms": [
+              0.01805631674768465,
+              0.08488018265404329,
+              0.06151002853515576,
+              0.02332341196697575
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.03481796470099138,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "quality_16": {
+            "visible": 51650,
+            "rms": [
+              0.01805631674768465,
+              0.08488018265404329,
+              0.06151002853515576,
+              0.02332341196697575
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.03481796470099138,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "fade_16": {
+            "visible": 51650,
+            "rms": [
+              0.01805631674768465,
+              0.08488018265404329,
+              0.06151002853515576,
+              0.02332341196697575
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.03481796470099138,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "exactPrevPop": {
+            "visible": 51650,
+            "rms": [
+              0.017988511366262054,
+              0.08445091142541254,
+              0.060998131193029964,
+              0.023218380052861823
+            ],
+            "popRms": 0.0003977497524576104,
+            "popMaxFrame": 0.0017209434947361934,
+            "p95": 0.03478225344191635,
+            "uploads": 16,
+            "evict": 4,
+            "peak": 12,
+            "uploadBytes": 51200,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 175,
+            "downgradedPixels": 2
+          }
+        },
+        "24": {
+          "demand": {
+            "visible": 51650,
+            "rms": [
+              0.01417890904741698,
+              0.06613867198493684,
+              0.04488448943715001,
+              0.018180916753385575
+            ],
+            "popRms": 0.0056888386033936795,
+            "popMaxFrame": 0.01916752299727737,
+            "p95": 0.032159537137533244,
+            "uploads": 65,
+            "evict": 41,
+            "peak": 24,
+            "uploadBytes": 208000,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 2638,
+            "downgradedPixels": 1049
+          },
+          "demandFade": {
+            "visible": 51650,
+            "rms": [
+              0.014321325030435381,
+              0.06662682734125405,
+              0.04513534529635119,
+              0.018342592445361027
+            ],
+            "popRms": 0.004567089599730838,
+            "popMaxFrame": 0.019050552087690815,
+            "p95": 0.032159537137533244,
+            "uploads": 65,
+            "evict": 41,
+            "peak": 24,
+            "uploadBytes": 208000,
+            "extraMaterialSampleFraction": 0.051074540174249755,
+            "upgradedPixels": 2638,
+            "downgradedPixels": 1049
+          },
+          "quality_0": {
+            "visible": 51650,
+            "rms": [
+              0.012775305099338125,
+              0.06178370995861833,
+              0.05156455374184308,
+              0.01688869807928947
+            ],
+            "popRms": 0.0059103997209012295,
+            "popMaxFrame": 0.01969780648813118,
+            "p95": 0.0329354637632771,
+            "uploads": 65,
+            "evict": 41,
+            "peak": 24,
+            "uploadBytes": 208000,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 1624,
+            "downgradedPixels": 557
+          },
+          "fade_0": {
+            "visible": 51650,
+            "rms": [
+              0.012981048597774488,
+              0.062448801474431694,
+              0.05176909205106878,
+              0.0171115262836349
+            ],
+            "popRms": 0.004387278388146815,
+            "popMaxFrame": 0.01456328504017286,
+            "p95": 0.0329354637632771,
+            "uploads": 65,
+            "evict": 41,
+            "peak": 24,
+            "uploadBytes": 208000,
+            "extraMaterialSampleFraction": 0.031442400774443366,
+            "upgradedPixels": 1624,
+            "downgradedPixels": 557
+          },
+          "quality_0.25": {
+            "visible": 51650,
+            "rms": [
+              0.012671403258606283,
+              0.06153167008474166,
+              0.05214402176522685,
+              0.016805002564301494
+            ],
+            "popRms": 0.004358358706540019,
+            "popMaxFrame": 0.013597578889235601,
+            "p95": 0.03293558915116525,
+            "uploads": 56,
+            "evict": 32,
+            "peak": 24,
+            "uploadBytes": 179200,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 1461,
+            "downgradedPixels": 350
+          },
+          "fade_0.25": {
+            "visible": 51650,
+            "rms": [
+              0.012806769031417307,
+              0.062061684401692796,
+              0.0523467229995663,
+              0.01696191156330517
+            ],
+            "popRms": 0.003067357119412817,
+            "popMaxFrame": 0.009391192944116568,
+            "p95": 0.03293558915116525,
+            "uploads": 56,
+            "evict": 32,
+            "peak": 24,
+            "uploadBytes": 179200,
+            "extraMaterialSampleFraction": 0.0282865440464666,
+            "upgradedPixels": 1461,
+            "downgradedPixels": 350
+          },
+          "quality_1": {
+            "visible": 51650,
+            "rms": [
+              0.017673079602594347,
+              0.08236443106287906,
+              0.05964996811129053,
+              0.02274898716875567
+            ],
+            "popRms": 0.0009910378568878757,
+            "popMaxFrame": 0.006463373705864816,
+            "p95": 0.03476676245236519,
+            "uploads": 4,
+            "evict": 0,
+            "peak": 4,
+            "uploadBytes": 12800,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 384,
+            "downgradedPixels": 0
+          },
+          "fade_1": {
+            "visible": 51650,
+            "rms": [
+              0.017685324310423592,
+              0.08244609068956063,
+              0.0597017943423153,
+              0.02276725027735151
+            ],
+            "popRms": 0.0006278752821414957,
+            "popMaxFrame": 0.0032403075747436732,
+            "p95": 0.03476676245236519,
+            "uploads": 4,
+            "evict": 0,
+            "peak": 4,
+            "uploadBytes": 12800,
+            "extraMaterialSampleFraction": 0.0074346563407550826,
+            "upgradedPixels": 384,
+            "downgradedPixels": 0
+          },
+          "quality_4": {
+            "visible": 51650,
+            "rms": [
+              0.01805631674768465,
+              0.08488018265404329,
+              0.06151002853515576,
+              0.02332341196697575
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.03481796470099138,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "fade_4": {
+            "visible": 51650,
+            "rms": [
+              0.01805631674768465,
+              0.08488018265404329,
+              0.06151002853515576,
+              0.02332341196697575
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.03481796470099138,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "quality_16": {
+            "visible": 51650,
+            "rms": [
+              0.01805631674768465,
+              0.08488018265404329,
+              0.06151002853515576,
+              0.02332341196697575
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.03481796470099138,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "fade_16": {
+            "visible": 51650,
+            "rms": [
+              0.01805631674768465,
+              0.08488018265404329,
+              0.06151002853515576,
+              0.02332341196697575
+            ],
+            "popRms": 0,
+            "popMaxFrame": 0,
+            "p95": 0.03481796470099138,
+            "uploads": 0,
+            "evict": 0,
+            "peak": 0,
+            "uploadBytes": 0,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 0,
+            "downgradedPixels": 0
+          },
+          "exactPrevPop": {
+            "visible": 51650,
+            "rms": [
+              0.017988104561839094,
+              0.08444766713949134,
+              0.06099734385223503,
+              0.023217749189585378
+            ],
+            "popRms": 0.00041011531156500753,
+            "popMaxFrame": 0.0017209434947361934,
+            "p95": 0.03478225344191635,
+            "uploads": 20,
+            "evict": 0,
+            "peak": 20,
+            "uploadBytes": 64000,
+            "extraMaterialSampleFraction": 0,
+            "upgradedPixels": 178,
+            "downgradedPixels": 0
+          }
+        }
+      }
+    }
+  },
+  "runtime_ms": 57025
+}
