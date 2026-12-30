@@ -1,0 +1,1331 @@
+{
+  "adaptive": [
+    {
+      "kind": "vault",
+      "theta": 0,
+      "rays": 1040,
+      "hits": 436,
+      "brute": 72,
+      "stats": {
+        "aabb": {
+          "nodes": 31688,
+          "slabs": 57336,
+          "tri": 943,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 30092,
+          "slabs": 58122,
+          "tri": 634,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 19168,
+          "slabs": 47653,
+          "tri": 436,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "vault",
+      "theta": 0.65,
+      "rays": 1040,
+      "hits": 384,
+      "brute": 72,
+      "stats": {
+        "aabb": {
+          "nodes": 32128,
+          "slabs": 68134,
+          "tri": 890,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 29184,
+          "slabs": 56545,
+          "tri": 576,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 18812,
+          "slabs": 46932,
+          "tri": 386,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "vault",
+      "theta": 1.2,
+      "rays": 1040,
+      "hits": 412,
+      "brute": 72,
+      "stats": {
+        "aabb": {
+          "nodes": 38844,
+          "slabs": 90365,
+          "tri": 1110,
+          "leaf": 475,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 32760,
+          "slabs": 64287,
+          "tri": 723,
+          "leaf": 474,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 21460,
+          "slabs": 54259,
+          "tri": 474,
+          "leaf": 474,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "garment",
+      "theta": 0,
+      "rays": 1040,
+      "hits": 304,
+      "brute": 72,
+      "stats": {
+        "aabb": {
+          "nodes": 29340,
+          "slabs": 55434,
+          "tri": 751,
+          "leaf": 304,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 25348,
+          "slabs": 50515,
+          "tri": 463,
+          "leaf": 305,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 18360,
+          "slabs": 44732,
+          "tri": 304,
+          "leaf": 304,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "garment",
+      "theta": 0.65,
+      "rays": 1040,
+      "hits": 261,
+      "brute": 72,
+      "stats": {
+        "aabb": {
+          "nodes": 27484,
+          "slabs": 59964,
+          "tri": 701,
+          "leaf": 283,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 23104,
+          "slabs": 46133,
+          "tri": 420,
+          "leaf": 287,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 16892,
+          "slabs": 41445,
+          "tri": 282,
+          "leaf": 282,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "garment",
+      "theta": 1.2,
+      "rays": 1040,
+      "hits": 262,
+      "brute": 72,
+      "stats": {
+        "aabb": {
+          "nodes": 25580,
+          "slabs": 59589,
+          "tri": 689,
+          "leaf": 298,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 23796,
+          "slabs": 48166,
+          "tri": 451,
+          "leaf": 298,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 17608,
+          "slabs": 42842,
+          "tri": 295,
+          "leaf": 295,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "fold",
+      "theta": 0,
+      "rays": 1040,
+      "hits": 315,
+      "brute": 72,
+      "stats": {
+        "aabb": {
+          "nodes": 30468,
+          "slabs": 57935,
+          "tri": 817,
+          "leaf": 315,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 26172,
+          "slabs": 53018,
+          "tri": 461,
+          "leaf": 317,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 19556,
+          "slabs": 47183,
+          "tri": 317,
+          "leaf": 317,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "fold",
+      "theta": 0.65,
+      "rays": 1040,
+      "hits": 270,
+      "brute": 72,
+      "stats": {
+        "aabb": {
+          "nodes": 29156,
+          "slabs": 63946,
+          "tri": 776,
+          "leaf": 295,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 23976,
+          "slabs": 48683,
+          "tri": 457,
+          "leaf": 296,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 17868,
+          "slabs": 43401,
+          "tri": 293,
+          "leaf": 293,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "fold",
+      "theta": 1.2,
+      "rays": 1040,
+      "hits": 267,
+      "brute": 72,
+      "stats": {
+        "aabb": {
+          "nodes": 27664,
+          "slabs": 64485,
+          "tri": 772,
+          "leaf": 312,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 24748,
+          "slabs": 50741,
+          "tri": 470,
+          "leaf": 311,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 18720,
+          "slabs": 45119,
+          "tri": 308,
+          "leaf": 308,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    }
+  ],
+  "shared": [
+    {
+      "kind": "vault",
+      "theta": 0,
+      "rays": 1040,
+      "hits": 436,
+      "brute": 16,
+      "stats": {
+        "aabb": {
+          "nodes": 31688,
+          "slabs": 57336,
+          "tri": 943,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 30092,
+          "slabs": 58122,
+          "tri": 634,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 19168,
+          "slabs": 47653,
+          "tri": 436,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 19240,
+          "slabs": 47963,
+          "tri": 444,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "vault",
+      "theta": 0.65,
+      "rays": 1040,
+      "hits": 384,
+      "brute": 16,
+      "stats": {
+        "aabb": {
+          "nodes": 32128,
+          "slabs": 68134,
+          "tri": 890,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 29184,
+          "slabs": 56545,
+          "tri": 576,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 18812,
+          "slabs": 46932,
+          "tri": 386,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 18944,
+          "slabs": 47452,
+          "tri": 406,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "vault",
+      "theta": 1.2,
+      "rays": 1040,
+      "hits": 412,
+      "brute": 16,
+      "stats": {
+        "aabb": {
+          "nodes": 38844,
+          "slabs": 90365,
+          "tri": 1110,
+          "leaf": 475,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 32760,
+          "slabs": 64287,
+          "tri": 723,
+          "leaf": 474,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 21460,
+          "slabs": 54259,
+          "tri": 474,
+          "leaf": 474,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 21628,
+          "slabs": 54845,
+          "tri": 521,
+          "leaf": 474,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "garment",
+      "theta": 0,
+      "rays": 1040,
+      "hits": 304,
+      "brute": 16,
+      "stats": {
+        "aabb": {
+          "nodes": 29340,
+          "slabs": 55434,
+          "tri": 751,
+          "leaf": 304,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 25348,
+          "slabs": 50515,
+          "tri": 463,
+          "leaf": 305,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 18360,
+          "slabs": 44732,
+          "tri": 304,
+          "leaf": 304,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 19552,
+          "slabs": 47565,
+          "tri": 356,
+          "leaf": 304,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "garment",
+      "theta": 0.65,
+      "rays": 1040,
+      "hits": 261,
+      "brute": 16,
+      "stats": {
+        "aabb": {
+          "nodes": 27484,
+          "slabs": 59964,
+          "tri": 701,
+          "leaf": 283,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 23104,
+          "slabs": 46133,
+          "tri": 420,
+          "leaf": 287,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 16892,
+          "slabs": 41445,
+          "tri": 282,
+          "leaf": 282,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 17848,
+          "slabs": 43746,
+          "tri": 319,
+          "leaf": 283,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "garment",
+      "theta": 1.2,
+      "rays": 1040,
+      "hits": 262,
+      "brute": 16,
+      "stats": {
+        "aabb": {
+          "nodes": 25580,
+          "slabs": 59589,
+          "tri": 689,
+          "leaf": 298,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 23796,
+          "slabs": 48166,
+          "tri": 451,
+          "leaf": 298,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 17608,
+          "slabs": 42842,
+          "tri": 295,
+          "leaf": 295,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 18732,
+          "slabs": 45494,
+          "tri": 349,
+          "leaf": 295,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "fold",
+      "theta": 0,
+      "rays": 1040,
+      "hits": 315,
+      "brute": 16,
+      "stats": {
+        "aabb": {
+          "nodes": 30468,
+          "slabs": 57935,
+          "tri": 817,
+          "leaf": 315,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 26172,
+          "slabs": 53018,
+          "tri": 461,
+          "leaf": 317,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 19556,
+          "slabs": 47183,
+          "tri": 317,
+          "leaf": 317,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 21672,
+          "slabs": 51944,
+          "tri": 415,
+          "leaf": 316,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "fold",
+      "theta": 0.65,
+      "rays": 1040,
+      "hits": 270,
+      "brute": 16,
+      "stats": {
+        "aabb": {
+          "nodes": 29156,
+          "slabs": 63946,
+          "tri": 776,
+          "leaf": 295,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 23976,
+          "slabs": 48683,
+          "tri": 457,
+          "leaf": 296,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 17868,
+          "slabs": 43401,
+          "tri": 293,
+          "leaf": 293,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 19708,
+          "slabs": 47511,
+          "tri": 374,
+          "leaf": 293,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "fold",
+      "theta": 1.2,
+      "rays": 1040,
+      "hits": 267,
+      "brute": 16,
+      "stats": {
+        "aabb": {
+          "nodes": 27664,
+          "slabs": 64485,
+          "tri": 772,
+          "leaf": 312,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 24748,
+          "slabs": 50741,
+          "tri": 470,
+          "leaf": 311,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 18720,
+          "slabs": 45119,
+          "tri": 308,
+          "leaf": 308,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 20752,
+          "slabs": 49733,
+          "tri": 393,
+          "leaf": 308,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    }
+  ],
+  "packed": [
+    {
+      "kind": "vault",
+      "theta": 0,
+      "rays": 1040,
+      "hits": 436,
+      "brute": 1,
+      "stats": {
+        "aabb": {
+          "nodes": 31688,
+          "slabs": 57336,
+          "tri": 943,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 30092,
+          "slabs": 58122,
+          "tri": 634,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 19168,
+          "slabs": 47653,
+          "tri": 436,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 19240,
+          "slabs": 47963,
+          "tri": 444,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "qshared": {
+          "nodes": 19248,
+          "slabs": 48120,
+          "tri": 449,
+          "leaf": 436,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "vault",
+      "theta": 0.65,
+      "rays": 1040,
+      "hits": 384,
+      "brute": 1,
+      "stats": {
+        "aabb": {
+          "nodes": 32128,
+          "slabs": 68134,
+          "tri": 890,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 29184,
+          "slabs": 56545,
+          "tri": 576,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 18812,
+          "slabs": 46932,
+          "tri": 386,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 18944,
+          "slabs": 47452,
+          "tri": 406,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "qshared": {
+          "nodes": 18956,
+          "slabs": 47601,
+          "tri": 413,
+          "leaf": 386,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "vault",
+      "theta": 1.2,
+      "rays": 1040,
+      "hits": 412,
+      "brute": 1,
+      "stats": {
+        "aabb": {
+          "nodes": 38844,
+          "slabs": 90365,
+          "tri": 1110,
+          "leaf": 475,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 32760,
+          "slabs": 64287,
+          "tri": 723,
+          "leaf": 474,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 21460,
+          "slabs": 54259,
+          "tri": 474,
+          "leaf": 474,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 21628,
+          "slabs": 54845,
+          "tri": 521,
+          "leaf": 474,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "qshared": {
+          "nodes": 21632,
+          "slabs": 55067,
+          "tri": 530,
+          "leaf": 474,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "garment",
+      "theta": 0,
+      "rays": 1040,
+      "hits": 304,
+      "brute": 1,
+      "stats": {
+        "aabb": {
+          "nodes": 29340,
+          "slabs": 55434,
+          "tri": 751,
+          "leaf": 304,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 25348,
+          "slabs": 50515,
+          "tri": 463,
+          "leaf": 305,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 18360,
+          "slabs": 44732,
+          "tri": 304,
+          "leaf": 304,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 19552,
+          "slabs": 47565,
+          "tri": 356,
+          "leaf": 304,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "qshared": {
+          "nodes": 19580,
+          "slabs": 47714,
+          "tri": 371,
+          "leaf": 304,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "garment",
+      "theta": 0.65,
+      "rays": 1040,
+      "hits": 261,
+      "brute": 1,
+      "stats": {
+        "aabb": {
+          "nodes": 27484,
+          "slabs": 59964,
+          "tri": 701,
+          "leaf": 283,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 23104,
+          "slabs": 46133,
+          "tri": 420,
+          "leaf": 287,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 16892,
+          "slabs": 41445,
+          "tri": 282,
+          "leaf": 282,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 17848,
+          "slabs": 43746,
+          "tri": 319,
+          "leaf": 283,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "qshared": {
+          "nodes": 17872,
+          "slabs": 43862,
+          "tri": 329,
+          "leaf": 283,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "garment",
+      "theta": 1.2,
+      "rays": 1040,
+      "hits": 262,
+      "brute": 1,
+      "stats": {
+        "aabb": {
+          "nodes": 25580,
+          "slabs": 59589,
+          "tri": 689,
+          "leaf": 298,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 23796,
+          "slabs": 48166,
+          "tri": 451,
+          "leaf": 298,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 17608,
+          "slabs": 42842,
+          "tri": 295,
+          "leaf": 295,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 18732,
+          "slabs": 45494,
+          "tri": 349,
+          "leaf": 295,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "qshared": {
+          "nodes": 18744,
+          "slabs": 45592,
+          "tri": 364,
+          "leaf": 295,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "fold",
+      "theta": 0,
+      "rays": 1040,
+      "hits": 315,
+      "brute": 1,
+      "stats": {
+        "aabb": {
+          "nodes": 30468,
+          "slabs": 57935,
+          "tri": 817,
+          "leaf": 315,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 26172,
+          "slabs": 53018,
+          "tri": 461,
+          "leaf": 317,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 19556,
+          "slabs": 47183,
+          "tri": 317,
+          "leaf": 317,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 21672,
+          "slabs": 51944,
+          "tri": 415,
+          "leaf": 316,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "qshared": {
+          "nodes": 21684,
+          "slabs": 52055,
+          "tri": 428,
+          "leaf": 316,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "fold",
+      "theta": 0.65,
+      "rays": 1040,
+      "hits": 270,
+      "brute": 1,
+      "stats": {
+        "aabb": {
+          "nodes": 29156,
+          "slabs": 63946,
+          "tri": 776,
+          "leaf": 295,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 23976,
+          "slabs": 48683,
+          "tri": 457,
+          "leaf": 296,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 17868,
+          "slabs": 43401,
+          "tri": 293,
+          "leaf": 293,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 19708,
+          "slabs": 47511,
+          "tri": 374,
+          "leaf": 293,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "qshared": {
+          "nodes": 19724,
+          "slabs": 47630,
+          "tri": 394,
+          "leaf": 293,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    },
+    {
+      "kind": "fold",
+      "theta": 1.2,
+      "rays": 1040,
+      "hits": 267,
+      "brute": 1,
+      "stats": {
+        "aabb": {
+          "nodes": 27664,
+          "slabs": 64485,
+          "tri": 772,
+          "leaf": 312,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "obb": {
+          "nodes": 24748,
+          "slabs": 50741,
+          "tri": 470,
+          "leaf": 311,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "prism": {
+          "nodes": 18720,
+          "slabs": 45119,
+          "tri": 308,
+          "leaf": 308,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "shared": {
+          "nodes": 20752,
+          "slabs": 49733,
+          "tri": 393,
+          "leaf": 308,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        },
+        "qshared": {
+          "nodes": 20772,
+          "slabs": 49865,
+          "tri": 411,
+          "leaf": 308,
+          "prismRefuse": 0,
+          "miss": 0,
+          "maxDepthError": 0,
+          "maxNormalErr": 0
+        }
+      }
+    }
+  ]
+}
