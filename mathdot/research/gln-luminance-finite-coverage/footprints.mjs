@@ -1,0 +1,13 @@
+// Original read-only mathematical coverage model. No actual OOB behavior simulated.
+const floorDim=n=>Math.max(Math.floor(n/8),1),ceilDim=n=>Math.max(Math.ceil(n/8),1);
+function levels(w,h,ceil){let out=[[w,h]],f=ceil?ceilDim:floorDim;do {w=f(w);h=f(h);out.push([w,h]);}while(w!==1||h!==1);return out;}
+function axisWeights(dims,kind){let w=[1];for(let l=dims.length-2;l>=0;l--){let n=dims[l],m=dims[l+1],next=new Float64Array(n);for(let i=0;i<m;i++){let lo,hi;if(kind==='raster'){lo=Math.floor((i+.5)*n/m);hi=Math.max(Math.floor((i+1)*n/m),lo+1);}else if(kind==='rasterPartitions'){lo=Math.floor(i*n/m);hi=Math.floor((i+1)*n/m);}else{lo=i*8;hi=Math.min(n,(i+1)*8);}for(let j=lo;j<hi;j++)next[j]+=w[i]/(hi-lo);}w=next;}return w;}
+const mass=(a,l,r)=>a.slice(l,r).reduce((s,x)=>s+x,0),nonzero=a=>Array.from(a).filter(x=>x>0).length;
+function estimate(wx,wy,rect,bg,hi){return bg+(hi-bg)*mass(wx,rect[0],rect[2])*mass(wy,rect[1],rect[3]);}
+function absWeights(w){let ave=1/w.length;return w.reduce((s,v)=>s+Math.abs(v-ave),0)*.5;}
+let sizes=[[1,1],[7,5],[8,8],[9,9],[16,16],[64,64],[65,65],[640,360],[1280,720],[1920,1080],[2560,1440],[3840,2160],[3440,1440],[1921,1081],[1,2048],[2048,1],[800,600],[1024,1024],[2559,1439]],results=[];
+for(let [w,h] of sizes){let fl=levels(w,h,false),ce=levels(w,h,true),modes={};for(let kind of ["compute","raster","rasterPartitions","ceilOnly","sum"]){let dims=kind==="ceilOnly"||kind==="sum"?ce:fl;let wx=kind==="sum"?Float64Array.from({length:w},()=>1/w):axisWeights(dims.map(x=>x[0]),kind),wy=kind==="sum"?Float64Array.from({length:h},()=>1/h):axisWeights(dims.map(x=>x[1]),kind);let qx=nonzero(wx),qy=nonzero(wy),mx=absWeights(wx),my=absWeights(wy);let rects=[[Math.floor(.95*w),0,w,h],[0,Math.floor(.95*h),w,h],[w-1,h-1,w,h],[0,0,Math.max(1,Math.floor(.05*w)),h],[0,0,w,Math.max(1,Math.floor(.05*h))]],values=rects.map(r=>estimate(wx,wy,r,1,20));let move=[],bw=Math.max(1,Math.floor(.05*w));for(let i=0;i<121;i++){let x=Math.round((w-bw)*i/120);move.push(estimate(wx,wy,[x,0,x+bw,h],1,20));}
+let avg=1+19*bw/w,adapt=avg,smooth=[];for(let v of move){adapt=Math.max(.01,Math.min(64,adapt+(v-adapt)*.12));smooth.push(1/adapt);}
+modes[kind]={support:[qx,qy],supportFraction:qx*qy/(w*h),totalVariationAxes:[mx,my],rectValues:values,moveMin:Math.min(...move),moveMax:Math.max(...move),trueMove:avg,exposureEVSpread:Math.log2(Math.max(...smooth)/Math.min(...smooth)),move};
+}results.push({w,h,floor:fl,ceil:ce,modes});}
+console.log(JSON.stringify({cases:results.length,results}));
