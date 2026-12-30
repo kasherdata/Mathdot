@@ -1,0 +1,106 @@
+{
+  "schema": "independent-research-handoff-v1",
+  "base": "80acbce3de5f80060be41e9946275293a84d410a",
+  "boardBlob": "29c6d2f98678e70347893a5b0ad1b0ed63f127c4",
+  "frontierPin": "2ace845e30f08eb28772f6b9e8b9bf17e9662ff2",
+  "hardwareRun": false,
+  "engineEdits": false,
+  "items": [
+    {
+      "id": "skin",
+      "priority": 1,
+      "stage": "first",
+      "pin": "881bd4da4f189a032771c56db4eb13c729a816c9",
+      "goal": "exact GPU work reduction",
+      "native": "mesh_storage.cpp 1321–1395; skeleton.glsl 64 threads",
+      "minimum": "destination epochs + actual packed dependency union + fences",
+      "firstFixture": "native standard LBS, idle/finger/walk, ping-pong/morph/realloc",
+      "pass": "zero actual output/velocity mismatch; measurable full pass/frame savings with fallback",
+      "hold": "dense/all-bone motion or unsupported inputs"
+    },
+    {
+      "id": "micro",
+      "priority": 2,
+      "stage": "first",
+      "pin": "bf4f1b0a855c3276a67b5f48e823ac4fbddbd770",
+      "goal": "plausible authored surface grain",
+      "native": "existing detail texture material or isolated custom shader",
+      "minimum": "actual supported format and re-encode validation; authored stochastic maps",
+      "firstFixture": "wood/leather close and dense repeat, native high-res/strong tiling comparator",
+      "pass": "visible accepted appearance, seam/motion stable, real memory/frame cost",
+      "hold": "ASTC absent and actual supported alternative loses; physical slope mismatches"
+    },
+    {
+      "id": "pore",
+      "priority": 3,
+      "stage": "first",
+      "pin": "8847924e97a66ab4a995943a8ec7c71216a9bd80",
+      "goal": "unresolved authored direct skin microstructure",
+      "native": "scene_forward_lights_inc.glsl isotropic D/V; isolated shader first",
+      "minimum": "radial atlas one fetch + V/L and actual full/partial footprint guard",
+      "firstFixture": "oily/deep authored pore geometry, moving key light; native 2/3/4 GGX and reference",
+      "pass": "ROI quality improvement and physically valid energy/fallback; measured per-light GPU cost",
+      "hold": "fine shallow, needle/grazing, wrong partial covariance or hidden geometry"
+    },
+    {
+      "id": "relief",
+      "priority": 4,
+      "stage": "first",
+      "pin": "d0a2cb64f7cd322ba5157a8792805ec830ae1d66",
+      "goal": "actual closed visible geometry asset authoring",
+      "native": "ImporterMesh.generate_lods; stock ArrayMesh asset",
+      "minimum": "closed authored swept chart, real caps/UV/tangent/normals",
+      "firstFixture": "closed fluted columns/curves, close/grazing shadow and actual native meshoptimizer ties",
+      "pass": "equal/better actual shape, resident geometry/asset costs accurately reported",
+      "hold": "nonfactorable/open/occluder depth mismatch; native ties without material advantage"
+    },
+    {
+      "id": "weave",
+      "priority": 5,
+      "stage": "second",
+      "pin": "332ce8ebb03d98fb7c5d596a2c6321923dc57c9b",
+      "goal": "authored visible fabric reflectance",
+      "native": "ordinary anisotropic GGX direct material only",
+      "minimum": "warped H/D and Dmass table, four array samples plus Dmass, real light count",
+      "firstFixture": "silk linen/key light mode; native normal/aniso and dense/Gram reference",
+      "pass": "targeted quality and energy/angle/motion stability at acceptable real per-light cost",
+      "hold": "many lights, narrow/grazing/flat, native already wins"
+    },
+    {
+      "id": "fg",
+      "priority": 6,
+      "stage": "second-owned-path-only",
+      "pin": "156ea1eff2c73df8823be78567cd595462039bf1",
+      "goal": "closer intermediate-frame projective trajectories",
+      "native": "current motion vectors are backward UV only, no guaranteed paired W/provenance",
+      "minimum": "owned interpolation, actual two-way positive endpoint W ratio+identity/depth, no FSR4 modification",
+      "firstFixture": "dolly/occlusion/translation with exact true intermediate render, strong flow baseline",
+      "pass": "perspective/occlusion ROI improvement at same real source rate; actual scratch, VRAM, latency/pacing",
+      "hold": "no owned FG path, unknown correspondence, metadata/cost outweigh target"
+    },
+    {
+      "id": "alpha",
+      "priority": 7,
+      "stage": "narrow-fixture",
+      "pin": "c5ae8c151e75588e14937c81e34915b0d91687fc",
+      "goal": "preserve actual binary correlated MSAA masks with fewer alpha calls",
+      "native": "Viewport max8; scissor and A2C shader paths separate",
+      "minimum": "actual sample positions and explicit mask, selected fixed LOD, common cells and fallback",
+      "firstFixture": "direct true per-sample8 vs 4 trilinear corner reconstruction, threshold/wrap/LOD/foliage",
+      "pass": "zero actual mask/depth bit disagreements; measured 8x cost savings",
+      "hold": "native MSAA off/16 unavailable, no mask path or low eligible incidence"
+    },
+    {
+      "id": "cubic",
+      "priority": 8,
+      "stage": "hold",
+      "pin": "714c25241fa300ff60e494388d3d819a5bb381ba",
+      "goal": "smooth-chart guarded low-rate area reconstruction",
+      "native": "native VRS cannot emit arbitrary shade layout",
+      "minimum": "actual regular point-shade grid, full radiance derivative bounds and chart visibility",
+      "firstFixture": "same density global Catmull/Lanczos/EWA, realistic low/high frequency and hidden sliver",
+      "pass": "wins actual strong edge allocation, certified guard and real cost",
+      "hold": "general content/guard unverifiable; prior strong baseline often wins"
+    }
+  ]
+}
