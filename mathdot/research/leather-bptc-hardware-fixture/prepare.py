@@ -28,6 +28,14 @@ A=D.R.public("fabric_leather_01")
 summary=get("fabric_leather_01-stage1-summary-summary.json","e743e3147f8b8ff88c37880d03fe65285259430e")
 m=summary["models"]["BC7"]
 manifest={"source":"b491c9af538a862a414a8f55c20d92012b96d674","tile":None,"scale":m["scale"],"center":m["center"],"coefficient":np.array(m["matrix"]).T.tolist(),"crops":[]}
+# Strong normal-only stochastic detail control from the same prior fit, no retraining on heldouts.
+D_train=[D.M.residual(A[y:y+128,x:x+128]) for x,y in [(0,0),(512,0),(0,512),(512,512)]]
+F,_=D.B.spectral_field(D_train,32,count=128)
+normal=D.tile_desktop(F,"normalBC5",True)
+nref=summary["models"]["normalBC5"]
+assert normal["scale"].tolist()==nref["scale"] and normal["center"].tolist()==nref["center"]
+manifest["normal_tile"]=emit("normal_tile",[a[0] for a in normal["raws"]],32,"BC5_UNORM_BLOCK")
+manifest["normal_scale"]=nref["scale"];manifest["normal_center"]=nref["center"]
 for stage, (name,sha) in enumerate(files):
  pack=get(name,sha)
  tilebits=[unpack(x[0]) for x in pack["tile"]]
