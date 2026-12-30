@@ -1,0 +1,292 @@
+{
+  "color": {
+    "pairs": 1027,
+    "queries": 791817,
+    "worst": {
+      "raw": 0.2871359380368864,
+      "endpoints": 0.28713585184106116,
+      "adaptive": 0.0009761109717662531,
+      "alpha": 2.220446049250313e-16
+    },
+    "rms": {
+      "raw": 0.23201574892486027,
+      "endpoints": 0.03948766581854133,
+      "adaptive": 0.0002669164319325312
+    },
+    "meanKeys": 12.33398247322298,
+    "maxKeys": 29,
+    "violations": 0,
+    "rows": [
+      {
+        "A": [
+          0,
+          0,
+          0,
+          0.2
+        ],
+        "B": [
+          1,
+          1,
+          1,
+          0.8
+        ],
+        "keys": 25,
+        "bound": 0.0009210175002019231
+      },
+      {
+        "A": [
+          0.25,
+          0.04,
+          0.5,
+          0.6
+        ],
+        "B": [
+          0.25,
+          0.04,
+          0.5,
+          0.6
+        ],
+        "keys": 2,
+        "bound": 5.551115123125783e-17
+      },
+      {
+        "A": [
+          0.001,
+          0.003,
+          0.004,
+          0
+        ],
+        "B": [
+          0.005,
+          0.004,
+          0.002,
+          1
+        ],
+        "keys": 2,
+        "bound": 0.0001677086247770582
+      }
+    ]
+  },
+  "camera": [
+    {
+      "y": 0.25,
+      "aspect": 1,
+      "staticSize": 0.5,
+      "legacyYKeySize": 0.25,
+      "strictYKeySize": 0.5,
+      "legacyNdcYScale": 8,
+      "referenceNdcYScale": 4,
+      "nativeXmag": 0.25,
+      "nativeExportLegacyXmag": 0.25
+    },
+    {
+      "y": 0.25,
+      "aspect": 1.3333333333333333,
+      "staticSize": 0.5,
+      "legacyYKeySize": 0.25,
+      "strictYKeySize": 0.5,
+      "legacyNdcYScale": 8,
+      "referenceNdcYScale": 4,
+      "nativeXmag": 0.3333333333333333,
+      "nativeExportLegacyXmag": 0.25
+    },
+    {
+      "y": 0.25,
+      "aspect": 1.7777777777777777,
+      "staticSize": 0.5,
+      "legacyYKeySize": 0.25,
+      "strictYKeySize": 0.5,
+      "legacyNdcYScale": 8,
+      "referenceNdcYScale": 4,
+      "nativeXmag": 0.4444444444444444,
+      "nativeExportLegacyXmag": 0.25
+    },
+    {
+      "y": 0.25,
+      "aspect": 2,
+      "staticSize": 0.5,
+      "legacyYKeySize": 0.25,
+      "strictYKeySize": 0.5,
+      "legacyNdcYScale": 8,
+      "referenceNdcYScale": 4,
+      "nativeXmag": 0.5,
+      "nativeExportLegacyXmag": 0.25
+    },
+    {
+      "y": 1,
+      "aspect": 1,
+      "staticSize": 2,
+      "legacyYKeySize": 1,
+      "strictYKeySize": 2,
+      "legacyNdcYScale": 2,
+      "referenceNdcYScale": 1,
+      "nativeXmag": 1,
+      "nativeExportLegacyXmag": 1
+    },
+    {
+      "y": 1,
+      "aspect": 1.3333333333333333,
+      "staticSize": 2,
+      "legacyYKeySize": 1,
+      "strictYKeySize": 2,
+      "legacyNdcYScale": 2,
+      "referenceNdcYScale": 1,
+      "nativeXmag": 1.3333333333333333,
+      "nativeExportLegacyXmag": 1
+    },
+    {
+      "y": 1,
+      "aspect": 1.7777777777777777,
+      "staticSize": 2,
+      "legacyYKeySize": 1,
+      "strictYKeySize": 2,
+      "legacyNdcYScale": 2,
+      "referenceNdcYScale": 1,
+      "nativeXmag": 1.7777777777777777,
+      "nativeExportLegacyXmag": 1
+    },
+    {
+      "y": 1,
+      "aspect": 2,
+      "staticSize": 2,
+      "legacyYKeySize": 1,
+      "strictYKeySize": 2,
+      "legacyNdcYScale": 2,
+      "referenceNdcYScale": 1,
+      "nativeXmag": 2,
+      "nativeExportLegacyXmag": 1
+    },
+    {
+      "y": 2,
+      "aspect": 1,
+      "staticSize": 4,
+      "legacyYKeySize": 2,
+      "strictYKeySize": 4,
+      "legacyNdcYScale": 1,
+      "referenceNdcYScale": 0.5,
+      "nativeXmag": 2,
+      "nativeExportLegacyXmag": 2
+    },
+    {
+      "y": 2,
+      "aspect": 1.3333333333333333,
+      "staticSize": 4,
+      "legacyYKeySize": 2,
+      "strictYKeySize": 4,
+      "legacyNdcYScale": 1,
+      "referenceNdcYScale": 0.5,
+      "nativeXmag": 2.6666666666666665,
+      "nativeExportLegacyXmag": 2
+    },
+    {
+      "y": 2,
+      "aspect": 1.7777777777777777,
+      "staticSize": 4,
+      "legacyYKeySize": 2,
+      "strictYKeySize": 4,
+      "legacyNdcYScale": 1,
+      "referenceNdcYScale": 0.5,
+      "nativeXmag": 3.5555555555555554,
+      "nativeExportLegacyXmag": 2
+    },
+    {
+      "y": 2,
+      "aspect": 2,
+      "staticSize": 4,
+      "legacyYKeySize": 2,
+      "strictYKeySize": 4,
+      "legacyNdcYScale": 1,
+      "referenceNdcYScale": 0.5,
+      "nativeXmag": 4,
+      "nativeExportLegacyXmag": 2
+    },
+    {
+      "y": 10,
+      "aspect": 1,
+      "staticSize": 20,
+      "legacyYKeySize": 10,
+      "strictYKeySize": 20,
+      "legacyNdcYScale": 0.2,
+      "referenceNdcYScale": 0.1,
+      "nativeXmag": 10,
+      "nativeExportLegacyXmag": 10
+    },
+    {
+      "y": 10,
+      "aspect": 1.3333333333333333,
+      "staticSize": 20,
+      "legacyYKeySize": 10,
+      "strictYKeySize": 20,
+      "legacyNdcYScale": 0.2,
+      "referenceNdcYScale": 0.1,
+      "nativeXmag": 13.333333333333332,
+      "nativeExportLegacyXmag": 10
+    },
+    {
+      "y": 10,
+      "aspect": 1.7777777777777777,
+      "staticSize": 20,
+      "legacyYKeySize": 10,
+      "strictYKeySize": 20,
+      "legacyNdcYScale": 0.2,
+      "referenceNdcYScale": 0.1,
+      "nativeXmag": 17.77777777777778,
+      "nativeExportLegacyXmag": 10
+    },
+    {
+      "y": 10,
+      "aspect": 2,
+      "staticSize": 20,
+      "legacyYKeySize": 10,
+      "strictYKeySize": 20,
+      "legacyNdcYScale": 0.2,
+      "referenceNdcYScale": 0.1,
+      "nativeXmag": 20,
+      "nativeExportLegacyXmag": 10
+    },
+    {
+      "y": 100,
+      "aspect": 1,
+      "staticSize": 200,
+      "legacyYKeySize": 100,
+      "strictYKeySize": 200,
+      "legacyNdcYScale": 0.02,
+      "referenceNdcYScale": 0.01,
+      "nativeXmag": 100,
+      "nativeExportLegacyXmag": 100
+    },
+    {
+      "y": 100,
+      "aspect": 1.3333333333333333,
+      "staticSize": 200,
+      "legacyYKeySize": 100,
+      "strictYKeySize": 200,
+      "legacyNdcYScale": 0.02,
+      "referenceNdcYScale": 0.01,
+      "nativeXmag": 133.33333333333331,
+      "nativeExportLegacyXmag": 100
+    },
+    {
+      "y": 100,
+      "aspect": 1.7777777777777777,
+      "staticSize": 200,
+      "legacyYKeySize": 100,
+      "strictYKeySize": 200,
+      "legacyNdcYScale": 0.02,
+      "referenceNdcYScale": 0.01,
+      "nativeXmag": 177.77777777777777,
+      "nativeExportLegacyXmag": 100
+    },
+    {
+      "y": 100,
+      "aspect": 2,
+      "staticSize": 200,
+      "legacyYKeySize": 100,
+      "strictYKeySize": 200,
+      "legacyNdcYScale": 0.02,
+      "referenceNdcYScale": 0.01,
+      "nativeXmag": 200,
+      "nativeExportLegacyXmag": 100
+    }
+  ]
+}
