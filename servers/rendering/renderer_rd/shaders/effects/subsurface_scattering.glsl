@@ -87,6 +87,27 @@ const vec4 skin_kernel[kernel_size] = vec4[](
 
 #endif //USE_11_SAMPLES
 
+#ifdef USE_REAL_SIZE
+const int kernel_size = 13;
+
+// How much red, green and blue light lands on each side, and how far away in
+// millimeters. Made by mathdot/checks/skin/kernel.py.
+const vec4 skin_kernel[kernel_size] = vec4[](
+		vec4(0.059703, 0.127658, 0.211927, 0.0000),
+		vec4(0.070930, 0.127501, 0.173869, 0.2361),
+		vec4(0.087770, 0.123316, 0.125602, 0.9444),
+		vec4(0.081861, 0.085323, 0.061338, 2.1250),
+		vec4(0.067585, 0.050980, 0.023898, 3.7778),
+		vec4(0.051952, 0.027396, 0.007282, 5.9028),
+		vec4(0.038052, 0.013144, 0.001699, 8.5000),
+		vec4(0.026825, 0.005552, 0.000303, 11.5694),
+		vec4(0.018201, 0.002052, 0.000041, 15.1111),
+		vec4(0.011847, 0.000662, 0.000004, 19.1250),
+		vec4(0.007366, 0.000187, 0.000000, 23.6111),
+		vec4(0.004365, 0.000046, 0.000000, 28.5694),
+		vec4(0.003394, 0.000011, 0.000000, 34.0000));
+#endif //USE_REAL_SIZE
+
 layout(push_constant, std430) uniform Params {
 	ivec2 screen_size;
 	float camera_z_far;
@@ -98,7 +119,16 @@ layout(push_constant, std430) uniform Params {
 	float scale;
 
 	float depth_scale;
-	uint pad[3];
+#ifdef USE_REAL_SIZE
+	// Turns the depth buffer into a distance in meters, and meters into a part of the screen.
+	float depth_a;
+	float depth_b;
+	float projection_scale;
+	uint packed_skin; // Skin packs the brightness of its color with its strength.
+#else
+	uint pad[4];
+#endif
+	uint pad2[3];
 }
 params;
 
@@ -106,6 +136,65 @@ layout(set = 0, binding = 0) uniform sampler2D source_image;
 layout(rgba16f, set = 1, binding = 0) uniform restrict writeonly image2D dest_image;
 layout(set = 2, binding = 0) uniform sampler2D source_depth;
 
+#ifdef USE_REAL_SIZE
+float distance_at(vec2 uv) {
+	float depth = textureLod(source_depth, uv, 0.0).r;
+	return params.orthogonal ? (params.depth_b - depth) / params.depth_a : params.depth_b / (depth + params.depth_a);
+}
+
+// The light on skin without the brightness of its color.
+vec4 light_at(vec2 uv) {
+	if (!bool(params.packed_skin)) {
+		return textureLod(source_image, uv, 0.0);
+	}
+	// What is packed can't be mixed between pixels.
+	vec4 color = texelFetch(source_image, clamp(ivec2(uv * vec2(params.screen_size)), ivec2(0), params.screen_size - 1), 0);
+	if (color.a < 0.0) {
+		float shade = fract(-color.a);
+		color.rgb /= shade * shade;
+	}
+	return color;
+}
+
+vec3 scatter(vec4 base_color, vec2 uv, vec2 dir) {
+	float strength = abs(base_color.a);
+	bool skin = base_color.a < 0.0;
+	float shade = 1.0;
+	if (bool(params.packed_skin) && skin) {
+		shade = fract(strength) * fract(strength);
+		strength = (floor(strength) + 1.0) / 8.0;
+		base_color.rgb /= shade;
+	}
+	float here = distance_at(uv);
+	float to_uv = params.projection_scale / (params.orthogonal ? 1.0 : here);
+
+	// On a slope, the same way over the skin covers less of the screen.
+	vec2 pixel = dir / vec2(params.screen_size);
+	float up = distance_at(uv + pixel) - here;
+	float down = here - distance_at(uv - pixel);
+	float slope = (abs(up) < abs(down) ? up : down) / (dot(pixel, dir) / to_uv);
+	slope = clamp(slope, -3.0, 3.0);
+	float millimeter = 0.001 * strength * params.scale / sqrt(1.0 + slope * slope);
+	if (skin_kernel[kernel_size - 1].a * millimeter * to_uv < dot(pixel, dir)) {
+		return base_color.rgb * shade; // Smaller than a pixel.
+	}
+
+	vec3 color = base_color.rgb * (skin ? skin_kernel[0].rgb : skin_kernel[0].ggg);
+	for (int i = 1; i < kernel_size; i++) {
+		vec3 weight = skin ? skin_kernel[i].rgb : skin_kernel[i].ggg;
+		float way = skin_kernel[i].a * millimeter;
+		for (float side = -1.0; side <= 1.0; side += 2.0) {
+			vec2 place = uv + dir * side * way * to_uv;
+			vec4 other = light_at(place);
+			// Light doesn't jump over gaps, from a finger to the face behind it.
+			float gap = abs(distance_at(place) - here - slope * side * way);
+			float reached = abs(other.a) < 0.001 ? 0.0 : exp(-gap / (0.001 + way));
+			color += weight * mix(base_color.rgb, other.rgb, reached);
+		}
+	}
+	return color * shade;
+}
+#else
 void do_filter(inout vec3 color_accum, inout vec3 divisor, vec2 uv, vec2 step, bool p_skin) {
 	// Accumulate the other samples:
 	for (int i = 1; i < kernel_size; i++) {
@@ -129,6 +218,7 @@ void do_filter(inout vec3 color_accum, inout vec3 divisor, vec2 uv, vec2 step, b
 		divisor += w;
 	}
 }
+#endif //USE_REAL_SIZE
 
 void main() {
 	// Pixel being shaded
@@ -146,6 +236,10 @@ void main() {
 
 	if (strength > 0.0) {
 		vec2 dir = params.vertical ? vec2(0.0, 1.0) : vec2(1.0, 0.0);
+
+#ifdef USE_REAL_SIZE
+		base_color.rgb = scatter(base_color, uv, dir);
+#else
 
 		// Fetch linear depth of current pixel:
 		float depth = texture(source_depth, uv).r * 2.0 - 1.0;
@@ -183,6 +277,7 @@ void main() {
 		do_filter(color, divisor, uv, -step, skin);
 
 		base_color.rgb = color / divisor;
+#endif //USE_REAL_SIZE
 	}
 
 	imageStore(dest_image, ssC, base_color);
