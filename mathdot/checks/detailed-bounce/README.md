@@ -65,7 +65,7 @@ A simple figure runs at 4 m/s through the hall, one ray per four pixels, TAA off
 
 ## Off is off
 
-With the setting at 0, a picture differs from the build of 80acbce3 without this change by as much as two pictures of that old build differ from each other (at most 12 of 255 steps, in about 15000 of 57600 pixels, from noise that depends on time).
+Second version, setting 0, against the build of 80acbce3: with SDFGI off no pixel differs. With SDFGI on, old and new pictures differ by 0.06 to 0.09 of 255 on average, two pictures of the old build by 0.08, two of the new build by 0.08. (Before the merge of the applied research, which has its own switches.)
 
 ## Two traps in the software driver
 
