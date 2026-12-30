@@ -1,0 +1,15 @@
+caba7810aa6a5b619db90bcb738104f96e74de1c504384f6954a27462fcbe1d2  conic.jsonl
+{"view": "main", "level": 0, "queries": 1800, "accepted": 1800, "sampled_points": 3916800, "median_vs_parallelogram": 0.8950646152255226, "median_vs_axis_interval": 0.9703702464159623, "median_vs_sampled": 1.0000742001037177, "worst_vs_sampled": 1.30918406044772}
+{"view": "main", "level": 1, "queries": 3600, "accepted": 3600, "sampled_points": 7833600, "median_vs_parallelogram": 0.8573595681015973, "median_vs_axis_interval": 0.955985308114061, "median_vs_sampled": 1.0000807698585523, "worst_vs_sampled": 1.1670306547089728}
+{"view": "main", "level": 2, "queries": 7200, "accepted": 7200, "sampled_points": 15667200, "median_vs_parallelogram": 0.8135965853990272, "median_vs_axis_interval": 0.9367173660161696, "median_vs_sampled": 1.0000984177802301, "worst_vs_sampled": 1.0556355315791108}
+{"view": "near", "level": 0, "queries": 1800, "accepted": 1800, "sampled_points": 3916800, "median_vs_parallelogram": 0.8704676008281047, "median_vs_axis_interval": 0.9331601216808738, "median_vs_sampled": 1.0000774293103973, "worst_vs_sampled": 1.3255983693234275}
+{"view": "near", "level": 1, "queries": 3600, "accepted": 3600, "sampled_points": 7833600, "median_vs_parallelogram": 0.825896507883151, "median_vs_axis_interval": 0.9075218379532699, "median_vs_sampled": 1.0000868306311759, "worst_vs_sampled": 1.1765480855416124}
+{"view": "near", "level": 2, "queries": 7200, "accepted": 7200, "sampled_points": 15667200, "median_vs_parallelogram": 0.7794527269440477, "median_vs_axis_interval": 0.8703234615288269, "median_vs_sampled": 1.0001078341328289, "worst_vs_sampled": 1.0511421625497037}
+    540 study.jsonl
+    720 registered.jsonl
+      7 guard.jsonl
+     30 near.jsonl
+  25200 conic.jsonl
+      4 outward.jsonl
+  26501 total
+  1845 total
