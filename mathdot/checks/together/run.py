@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Measures Mathdot's four new picture features in one go. Needs only Python 3.8 and the built engine.
+
+    python run.py --engine ..\\..\\..\\bin\\godot.windows.editor.x86_64.console.exe
+
+Writes results.md, results.json and pictures to --out. Rows that are done are skipped when it runs again.
+"""
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CHECKS = HERE.parent
+TRACED = "mathdot/traced_reflections/enabled=true"
+HALF = "environment/screen_space_reflection/half_size="
+HAZE = "mathdot/atmosphere/haze_and_cloud_shadows=true"
+LOOK = "mathdot/final_picture/look="
+
+
+def reflections_cfg(name):
+    return (CHECKS / "traced-reflections" / "settings" / (name + ".cfg")).read_text().split()
+
+
+def rows():
+    """name, place, arguments for the scene, extra project settings, size or None"""
+    r = []
+    # One place, one feature at a time, then all. The first row is the one to subtract.
+    r += [
+        ("together-1-all-off", "together", "", [], None),
+        ("together-2-reflections", "together", "", [TRACED], None),
+        ("together-3-sky", "together", "sky=atmo", [HAZE], None),
+        ("together-4-film-look", "together", "", [LOOK + "1"], None),
+        ("together-5-water", "together", "water=new", [], None),
+        ("together-6-all-on", "together", "sky=atmo water=new", [TRACED, HAZE, LOOK + "1"], None),
+        ("together-7-all-on-full-rays", "together", "sky=atmo water=new", [TRACED, HAZE, LOOK + "1", HALF + "false"], None),
+    ]
+    plain, traced = reflections_cfg("godot"), reflections_cfg("traced")
+    r += [
+        ("reflections-palace-1-none", "reflections", "cam=palace_eye ssr=0 occlusion=1", plain, None),
+        ("reflections-palace-2-godot", "reflections", "cam=palace_eye occlusion=1", plain, None),
+        ("reflections-palace-3-traced", "reflections", "cam=palace_eye occlusion=1", traced, None),
+        ("reflections-palace-4-traced-quarter-rays", "reflections", "cam=palace_eye occlusion=1", traced + [HALF + "true"], None),
+        ("reflections-palace-5-traced-rough-0.5", "reflections", "cam=palace_eye occlusion=1", traced + ["mathdot/traced_reflections/max_roughness=0.5"], None),
+        ("reflections-palace-6-traced-rough-0.3", "reflections", "cam=palace_eye occlusion=1", traced + ["mathdot/traced_reflections/max_roughness=0.3"], None),
+        ("reflections-street-1-godot", "reflections", "cam=street_eye occlusion=1", plain, None),
+        ("reflections-street-2-traced", "reflections", "cam=street_eye occlusion=1", traced, None),
+    ]
+    small = "cloud_size=0.05 cloud_height=110 cloud_thickness=130 cloud_density=12 cloud_shadow_distance=250"
+    r += [
+        ("sky-vista-1-godot", "sky", "cam=vista sky=godot sun=8 turn=150", [], None),
+        ("sky-vista-2-new-no-haze", "sky", "cam=vista sky=atmo sun=8 turn=150", [], None),
+        ("sky-vista-3-new", "sky", "cam=vista sky=atmo sun=8 turn=150", [HAZE], None),
+        ("sky-vista-4-new-no-clouds", "sky", "cam=vista sky=atmo sun=8 turn=150 cloud_coverage=0", [HAZE], None),
+        ("sky-vista-5-new-32-steps", "sky", "cam=vista sky=atmo sun=8 turn=150 cloud_steps=32", [HAZE], None),
+        ("sky-vista-6-new-96-steps", "sky", "cam=vista sky=atmo sun=8 turn=150 cloud_steps=96", [HAZE], None),
+        ("sky-game-1-godot", "sky", "cam=game sky=godot", [], None),
+        ("sky-game-2-new", "sky", "cam=game sky=atmo " + small, [HAZE], None),
+    ]
+    r += [
+        ("look-hall-1-godot", "look", "scene=hall look=agx", [], None),
+        ("look-hall-2-godot-auto-exposure", "look", "scene=hall look=agx_auto", [], None),
+        ("look-hall-3-film", "look", "scene=hall look=lit fp.look=1", [], None),
+        ("look-night-1-godot-auto-exposure", "look", "scene=night look=agx_auto", [], None),
+        ("look-night-2-film", "look", "scene=night look=lit fp.look=1", [], None),
+        ("look-toon-1-godot", "look", "scene=toon look=agx", [], None),
+        ("look-toon-2-painted", "look", "scene=toon look=lit fp.look=2", [], None),
+    ]
+    r += [
+        ("water-sea-1-none", "water", "scene=harbor camera=sea water=none", [], None),
+        ("water-sea-2-plain", "water", "scene=harbor camera=sea water=plain", [], None),
+        ("water-sea-3-new", "water", "scene=harbor camera=sea water=new", [], None),
+        ("water-sea-4-new-no-reflections", "water", "scene=harbor camera=sea water=new set=reflections:0.0", [], None),
+        ("water-sea-5-plain-1440p", "water", "scene=harbor camera=sea water=plain", [], (2560, 1440)),
+        ("water-sea-6-new-1440p", "water", "scene=harbor camera=sea water=new", [], (2560, 1440)),
+        ("water-quay-1-plain", "water", "scene=harbor camera=quay water=plain", [], None),
+        ("water-quay-2-new", "water", "scene=harbor camera=quay water=new", [], None),
+        ("water-rapids-1-plain", "water", "scene=river camera=rapids water=plain", [], None),
+        ("water-rapids-2-new", "water", "scene=river camera=rapids water=new", [], None),
+        ("water-rapids-3-new-painted", "water", "scene=river camera=rapids water=new look=1", [], None),
+    ]
+    # Plain Godot light. Are walls that only get bounced light nearly black on a real card too?
+    r += [
+        ("walls-1-occlusion-off", "reflections", "cam=palace_eye occlusion=0", plain, None),
+        ("walls-2-occlusion-on", "reflections", "cam=palace_eye occlusion=1", plain, None),
+    ]
+    return r
+
+
+def clips():
+    traced = reflections_cfg("traced")
+    return [
+        ("moving-palace-traced", "reflections", "cam=palace_eye occlusion=1", traced, None),
+        ("moving-street-traced", "reflections", "cam=street_eye occlusion=1", traced, None),
+        ("moving-sky", "sky", "cam=vista sky=atmo sun=8 turn=150", [HAZE], None),
+        ("moving-together-all-on", "together", "sky=atmo water=new", [TRACED, HAZE, LOOK + "1"], None),
+    ]
+
+
+def make_project(place, extra, target):
+    if place == "reflections":
+        shutil.copytree(CHECKS / "traced-reflections" / "project", target)
+        shutil.copy(CHECKS / "look-test" / "project" / "world.gd", target)
+        shutil.copy(CHECKS / "look-test" / "project" / "project.godot", target)
+        shutil.copytree(HERE / "tex", target / "tex")
+    elif place == "sky":
+        shutil.copytree(CHECKS / "sky-look" / "project", target)
+    elif place == "look":
+        shutil.copytree(CHECKS / "final-picture" / "project", target)
+    elif place == "water":
+        shutil.copytree(CHECKS / "water", target, ignore=shutil.ignore_patterns("pictures", ".godot"))
+    else:
+        shutil.copytree(HERE / "project", target)
+        for f in ("harbor.gd", "kit.gd", "plain.gd"):
+            shutil.copy(CHECKS / "water" / f, target)
+    shutil.copy(HERE / "measure.gd", target / "together_measure.gd")
+    with open(target / "project.godot", "a", encoding="utf-8", newline="\n") as f:
+        f.write('\n[autoload]\n\nTogetherMeasure="*res://together_measure.gd"\n')
+        f.write("\n[display]\n\nwindow/size/borderless=true\nwindow/vsync/vsync_mode=0\n")
+        f.write("\n[rendering]\n\n" + "\n".join(extra) + "\n")
+
+
+def run(options, driver, row, clip):
+    name, place, arguments, extra, size = row
+    folder = options.out / driver
+    folder.mkdir(parents=True, exist_ok=True)
+    report = folder / (name + ".json")
+    if report.exists() and not options.again:
+        return json.loads(report.read_text(encoding="utf-8"))
+    size = size if size and not options.size_given else options.size
+    if clip:
+        size = (1280, 720)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) if sys.version_info >= (3, 10) else tempfile.TemporaryDirectory() as temporary:
+        project = Path(temporary) / "project"
+        make_project(place, extra, project)
+        measured = Path(temporary) / "report.json"
+        orders = {"warm_frames": options.warm, "warm_seconds": options.seconds, "count": options.frames, "clip": clip,
+                  "picture": (folder / name).as_posix(), "report": measured.as_posix()}
+        # Without out= the water scene runs on, the others need a large number of frames.
+        user = arguments.split() + ([] if place in ("water", "together") else ["frames=10000000"])
+        command = [str(options.engine), "--path", str(project), "--rendering-driver", driver, "--audio-driver", "Dummy", "--gpu-profile",
+                   "--disable-vsync", "--position", "0,0", "--resolution", "%dx%d" % size, "--"] + user
+        environment = dict(os.environ, TOGETHER=json.dumps(orders))
+        # A log file and not a pipe: on Windows the console starter leaves the engine running when it is stopped.
+        log_file = Path(temporary) / "log.txt"
+        with open(log_file, "wb") as f:
+            process = subprocess.Popen(command, env=environment, stdout=f, stderr=subprocess.STDOUT)
+            try:
+                code = process.wait(options.timeout)
+            except subprocess.TimeoutExpired:
+                code = "stopped after %d s" % options.timeout
+                if os.name == "nt":
+                    subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                process.kill()
+                process.wait()
+        log = log_file.read_text(encoding="utf-8", errors="replace")
+        errors = [l.strip() for l in log.splitlines() if re.search(r"\b(SCRIPT ERROR|ERROR|Parse Error)\b", l)]
+        result = json.loads(measured.read_text(encoding="utf-8")) if measured.exists() else {"failed": True}
+    result.update(name=name, exit=code, errors=sorted(set(errors))[:5], error_count=len(errors))
+    if result.get("size") and tuple(result["size"]) != tuple(size):
+        result["errors"].insert(0, "Picture is %dx%d, wanted %dx%d" % (*result["size"], *size))
+    if result.get("driver") and result["driver"] != driver:
+        result["errors"].insert(0, "Ran on %s instead" % result["driver"])
+    if result.get("failed") or errors:
+        (folder / (name + ".log")).write_text(log, encoding="utf-8")
+    report.write_text(json.dumps(result, indent="\t"), encoding="utf-8")
+    return result
+
+
+def write_report(options, results, moving, compare):
+    lines = ["# Results", ""]
+    first = next((x for d in results.values() for x in d.values() if x.get("adapter")), {})
+    lines += ["%s, %dx%d unless a row says otherwise, %s. GPU time in milliseconds, middle value of %d frames." % (first.get("adapter", "?"), *options.size, time.strftime("%Y-%m-%d"), options.frames), ""]
+    drivers = list(results)
+    head = ["Row"]
+    for d in drivers:
+        head += [d + " GPU ms", "over first row", "slowest 5 %", "whole frame ms", "memory MB"]
+    lines += ["| " + " | ".join(head + ["Trouble"]) + " |", "|" + " --- |" * (len(head) + 1)]
+    for row in rows():
+        name = row[0]
+        if not any(name in results[d] for d in drivers):
+            continue
+        group = re.match(r"(.*?)-\d", name).group(1)
+        cells, trouble = [name], []
+        for d in drivers:
+            r = results[d].get(name, {})
+            ms = r.get("gpu_ms", -1)
+            base = next((v.get("gpu_ms", -1) for k, v in results[d].items() if k.startswith(group + "-1")), -1)
+            if name.endswith("1440p"):
+                base = results[d].get("water-sea-5-plain-1440p", {}).get("gpu_ms", -1)
+            cells += ["%.2f" % ms if ms >= 0 else "none", "%+.2f" % (ms - base) if ms >= 0 and base >= 0 else "", "%.2f" % r.get("gpu_ms_worst_5_percent", -1), "%.2f" % r.get("frame_ms", -1), "%.0f" % r.get("video_memory_mb", -1)]
+            if r.get("failed"):
+                trouble.append(d + ": no result, exit " + str(r.get("exit")))
+            trouble += [d + ": " + e[:110] for e in r.get("errors", [])[:1]]
+        lines.append("| " + " | ".join(cells + ["; ".join(trouble).replace("|", "/")]) + " |")
+    lines += ["", "## Single passes", "", "GPU milliseconds, for the passes that belong to a feature.", ""]
+    wanted = ["Trace Reflections", "Process SSR", "Mathdot Final Picture", "Glow", "Auto exposure", "Tonemap", "Setup Sky", "Atmosphere", "Render Sky", "Render Opaque Pass", "Render 3D Transparent Pass"]
+    lines += ["| Row | " + " | ".join(d + " " + w for w in wanted for d in drivers) + " |", "|" + " --- |" * (len(wanted) * len(drivers) + 1)]
+    for row in rows():
+        cells = [("%.2f" % results[d].get(row[0], {}).get("passes", {})[w]) if w in results[d].get(row[0], {}).get("passes", {}) else "" for w in wanted for d in drivers]
+        if any(cells):
+            lines.append("| " + row[0] + " | " + " | ".join(cells) + " |")
+    if compare.get("walls"):
+        lines += ["", "## Walls that only get bounced light", "", "Average brightness from 0 to 255 of a wall and of a pillar's shaded side, plain Godot light:", ""]
+        lines += ["- %s: wall %s, pillar %s" % (k, *v) for k, v in sorted(compare["walls"].items())]
+        lines += ["- For comparison: 25 and 19 on the cloud, 32 and 32 in the path tracer."]
+    if compare.get("difference"):
+        lines += ["", "## Vulkan against Direct3D 12", "", "Average difference per color, 0 to 255. Moving water and clouds differ by nature.", ""]
+        lines += ["- %s: %s" % (k, v) for k, v in sorted(compare["difference"].items(), key=lambda p: -p[1])]
+    if moving:
+        lines += ["", "## Moving camera", "", "Twelve pictures per sheet, every eighth frame:", ""] + ["- %s/%s.jpg" % m for m in moving]
+    (options.out / "results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (options.out / "results.json").write_text(json.dumps(results, indent="\t"), encoding="utf-8")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--engine", type=Path, required=True)
+    p.add_argument("--drivers", nargs="+", default=["vulkan", "d3d12"] if os.name == "nt" else ["vulkan"])
+    p.add_argument("--out", type=Path, default=HERE / "results")
+    p.add_argument("--only", default="", help="only rows whose name contains this")
+    p.add_argument("--size", default=None, help="for example 1280x720; the default is 1920x1080")
+    p.add_argument("--frames", type=int, default=300, help="frames that are measured")
+    p.add_argument("--warm", type=int, default=120, help="frames before that")
+    p.add_argument("--seconds", type=float, default=4.0, help="and at least this long")
+    p.add_argument("--timeout", type=int, default=180)
+    p.add_argument("--again", action="store_true", help="measure rows again that are done")
+    p.add_argument("--no-clips", action="store_true")
+    options = p.parse_args()
+    options.engine = options.engine.resolve()
+    options.out = options.out.resolve()
+    options.size_given = options.size is not None
+    options.size = tuple(int(v) for v in (options.size or "1920x1080").split("x"))
+    if not options.engine.exists():
+        sys.exit("There is no engine at %s" % options.engine)
+    options.out.mkdir(parents=True, exist_ok=True)
+    (options.out / ".gdignore").touch()
+
+    results, moving = {}, []
+    todo = [r for r in rows() if options.only in r[0]]
+    for driver in options.drivers:
+        results[driver] = {}
+        for i, row in enumerate(todo):
+            r = results[driver][row[0]] = run(options, driver, row, False)
+            print("%s %d/%d %-44s %s ms%s" % (driver, i + 1, len(todo), row[0], r.get("gpu_ms", "none"), "   " + r["errors"][0][:90] if r.get("errors") else ""), flush=True)
+        if not options.no_clips:
+            for row in clips():
+                if options.only in row[0]:
+                    r = run(options, driver, row, True)
+                    print("%s %s%s" % (driver, row[0], "   " + r["errors"][0][:90] if r.get("errors") else ""), flush=True)
+                    if not r.get("failed"):
+                        moving.append((driver, row[0]))
+        write_report(options, results, moving, {})
+    subprocess.run([str(options.engine), "--headless", "--script", str(HERE / "compare.gd"), "--", options.out.as_posix()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=str(HERE))
+    compare = options.out / "compare.json"
+    write_report(options, results, moving, json.loads(compare.read_text(encoding="utf-8")) if compare.exists() else {})
+    print("\nDone: %s" % (options.out / "results.md"))
+
+
+if __name__ == "__main__":
+    main()
