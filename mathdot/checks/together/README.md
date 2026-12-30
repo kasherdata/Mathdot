@@ -68,7 +68,7 @@ What was timed on 30 December isn't in this run. `--set old` runs it again, `--s
 
 ## Repaired while merging
 
-- `mathdot-4.8` skips lamps behind a surface (`rendering/mathdot/speed/skip_lamps_facing_away`). Hair shines through, so it is left out of that.
+- `rendering/mathdot/speed/skip_lamps_facing_away` from `mathdot-4.8` skips lamps behind a surface. Light passes through hair, so hair now keeps those lamps.
 - Traced reflections and lamp shadows both registered a class called `History`. The engine kept only one and printed an error. The reflections' class has a longer name now.
 - The water filled its textures with `texture_clear()`. The engine remembers that for one frame only, so a mipmap first written later no longer waited for it. That was `VUID-vkCmdPipelineBarrier-srcAccessMask-02815`. The textures now start with zeros as their first data. The message is gone and the pictures are the same.
 - Three files lacked an include and only built when some module brought it in: `lamp_shadows.cpp`, and from `mathdot-4.8` itself `occluder_instance_3d.h` and `texture_storage.cpp`. Please take the last two over.
