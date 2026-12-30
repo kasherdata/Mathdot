@@ -1,0 +1,58 @@
+bricks | dot: strict -  looser(avg) - | godot: strict 4096  looser(avg) 4096 | lock: strict 4096  looser(avg) 3072 | free: strict 3071  looser(avg) 2048 | geo: strict 4095  looser(avg) 767
+    dot      48 tris: max   8.511 avg   5.535 mm, normal p95  46.41
+    free    511 tris: max  17.867 avg   3.618 mm, normal p95  44.58
+    dot      48 tris: max   8.511 avg   5.535 mm, normal p95  46.41
+    free   2048 tris: max   4.247 avg   0.137 mm, normal p95   2.12
+    lock   2048 tris: max   4.115 avg   0.414 mm, normal p95   7.52
+carved_rosette | dot: strict -  looser(avg) - | godot: strict 16384  looser(avg) 8192 | lock: strict 12288  looser(avg) 6144 | free: strict 12288  looser(avg) 6143 | geo: strict 12287  looser(avg) 4096
+    dot     406 tris: max  42.180 avg  10.947 mm, normal p95  69.05
+    free    511 tris: max  26.433 avg   5.597 mm, normal p95  41.69
+    dot    1740 tris: max  41.640 avg  10.640 mm, normal p95  45.64
+    free   2048 tris: max  10.987 avg   1.618 mm, normal p95  17.91
+    lock   2048 tris: max  13.024 avg   2.009 mm, normal p95  22.35
+column_round_ended_flutes | dot: strict -  looser(avg) 2048 | godot: strict 9216  looser(avg) 4608 | lock: strict 8192  looser(avg) 3072 | free: strict 8191  looser(avg) 3072 | geo: strict 6143  looser(avg) 1536
+    dot     512 tris: max   4.381 avg   1.841 mm, normal p95  49.53
+    free    511 tris: max  24.005 avg   2.381 mm, normal p95  14.21
+    dot    2048 tris: max   1.439 avg   0.456 mm, normal p95   4.86
+    free   2047 tris: max   3.438 avg   0.557 mm, normal p95   2.55
+    lock   2048 tris: max   3.635 avg   0.701 mm, normal p95   4.11
+column_straight_flutes | dot: strict 1920  looser(avg) 1920 | godot: strict 4608  looser(avg) 2304 | lock: strict 3072  looser(avg) 1536 | free: strict 3072  looser(avg) 1024 | geo: strict 3071  looser(avg) 768
+    dot     512 tris: max   1.566 avg   0.789 mm, normal p95   5.17
+    free    512 tris: max   5.606 avg   1.253 mm, normal p95   5.01
+    dot    1920 tris: max   0.262 avg   0.142 mm, normal p95   0.79
+    free   2048 tris: max   0.797 avg   0.163 mm, normal p95   0.53
+    lock   2048 tris: max   0.903 avg   0.191 mm, normal p95   0.60
+fluted_panel | dot: strict 128  looser(avg) 128 | godot: strict 256  looser(avg) 256 | lock: strict 256  looser(avg) 256 | free: strict 128  looser(avg) 128 | geo: strict 128  looser(avg) 128
+    dot     128 tris: max   0.008 avg   0.002 mm, normal p95   0.00
+    free    511 tris: max   0.047 avg   0.003 mm, normal p95   0.00
+    lock    512 tris: max   0.049 avg   0.004 mm, normal p95   0.00
+    dot     128 tris: max   0.008 avg   0.002 mm, normal p95   0.00
+    free   2047 tris: max   0.000 avg   0.000 mm, normal p95   0.00
+    lock   2048 tris: max   0.000 avg   0.000 mm, normal p95   0.00
+flutes_with_round_ends | dot: strict -  looser(avg) - | godot: strict 8192  looser(avg) 4096 | lock: strict 6144  looser(avg) 3072 | free: strict 6144  looser(avg) 2047 | geo: strict 12287  looser(avg) 1536
+    dot     120 tris: max  22.231 avg   8.271 mm, normal p95  56.58
+    free    511 tris: max  14.212 avg   2.581 mm, normal p95   9.80
+    dot     120 tris: max  22.231 avg   8.271 mm, normal p95  56.58
+    free   2047 tris: max   4.082 avg   0.478 mm, normal p95   1.69
+    lock   2048 tris: max   5.274 avg   0.785 mm, normal p95   3.04
+jali_screen | dot: strict -  looser(avg) - | godot: strict 4608  looser(avg) 4608 | lock: strict 6144  looser(avg) 6144 | free: strict 6144  looser(avg) 6144 | geo: strict 6144  looser(avg) 4095
+    free   2048 tris: max  30.204 avg   6.066 mm, normal p95  90.00
+    lock   2048 tris: max  72.555 avg   7.071 mm, normal p95  90.00
+roof_staggered_tiles | dot: strict -  looser(avg) - | godot: strict 16384  looser(avg) 8192 | lock: strict 16384  looser(avg) 6144 | free: strict 16383  looser(avg) 6144 | geo: strict 12287  looser(avg) 3072
+    dot      90 tris: max  33.518 avg  16.247 mm, normal p95 102.29
+    free    511 tris: max  45.327 avg  10.978 mm, normal p95  55.93
+    dot      90 tris: max  33.518 avg  16.247 mm, normal p95 102.29
+    free   2047 tris: max  13.239 avg   2.545 mm, normal p95  14.75
+    lock   2048 tris: max  12.360 avg   2.462 mm, normal p95  18.16
+roof_straight_rows | dot: strict -  looser(avg) - | godot: strict 4096  looser(avg) 2048 | lock: strict 4096  looser(avg) 2048 | free: strict 4096  looser(avg) 1535 | geo: strict 1535  looser(avg) 767
+    dot     448 tris: max   1.586 avg   1.017 mm, normal p95  59.33
+    free    512 tris: max  25.822 avg   4.553 mm, normal p95  14.62
+    dot    1792 tris: max   0.010 avg   0.003 mm, normal p95  54.46
+    free   2047 tris: max   1.658 avg   0.196 mm, normal p95   1.06
+    lock   2048 tris: max   2.330 avg   0.307 mm, normal p95   1.16
+stairs | dot: strict -  looser(avg) - | godot: strict 530  looser(avg) 530 | lock: strict 768  looser(avg) 768 | free: strict 64  looser(avg) 64 | geo: strict 63  looser(avg) 63
+    dot      30 tris: max   0.098 avg   0.036 mm, normal p95  78.23
+    free    512 tris: max   0.000 avg   0.000 mm, normal p95   0.00
+    dot      30 tris: max   0.098 avg   0.036 mm, normal p95  78.23
+    free   2048 tris: max   0.000 avg   0.000 mm, normal p95   0.00
+    lock   2048 tris: max   0.000 avg   0.000 mm, normal p95   0.00
