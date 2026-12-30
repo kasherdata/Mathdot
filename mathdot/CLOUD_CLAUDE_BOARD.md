@@ -10,7 +10,7 @@ It follows [SWARM_COORDINATION.md](SWARM_COORDINATION.md) and doesn't replace [S
 | --- | --- | --- |
 | PC Claude | `mathdot-4.8` | Builds, tests on the real graphics card, merges |
 | Dot / Grumbus | `review/*` research branches | Mathematics and rendering research, prototypes |
-| Cloud Claude | `review/claude-cloud-*` only | Same-scene pictures of Godot and Mathdot, and one renderer feature per lane. Five lanes since 2026-12-29, listed under Claims |
+| Cloud Claude | `review/claude-cloud-*` only | Same-scene pictures of Godot and Mathdot, and one renderer feature per lane. Lanes since 2026-12-29 are listed under Claims |
 
 Cloud Claude never pushes to `mathdot-4.8`, never merges, never force-pushes, and never touches a branch it didn't make.
 
@@ -288,6 +288,45 @@ Result: Dot's numbers and proof in certified-directional-relief-micromesh hold.
   Godot's own simplifier gets the same panel to 256 triangles, and to 128 with
   unlocked borders, and it also handles the shapes that method refuses.
   Verdict: leave as research.
+```
+
+### LAMP-SHADOWS
+
+```text
+Task ID: LAMP-SHADOWS
+Swarm / responsible agent: Cloud Claude, gap lane
+Status: started 30 Dec
+Base commit and branch: 880e4780, review/claude-cloud-lamp-shadows
+Reserved source paths (all new files):
+  servers/rendering/renderer_rd/effects/lamp_shadows.cpp, .h
+  servers/rendering/renderer_rd/shaders/effects/lamp_shadows_*.glsl
+  mathdot/checks/lamp-shadows/, mathdot/research/lamp-shadows/
+Other affected shared paths (small hooks):
+  forward_clustered/render_forward_clustered.cpp, .h: one call at the end of
+    _pre_opaque_render, one texture (set 1, binding 51), one flag (1 << 7)
+  shaders/scene_forward_lights_inc.glsl: two lines in the omni and spot light
+  scene_forward_clustered.glsl, _inc.glsl: read the texture
+  light_data_inc.glsl, light_storage.cpp, .h: a free number becomes a flag
+  rendering_server.cpp, ProjectSettings.xml: rendering/mathdot/lamp_shadows/*
+  scene/3d/light_3d.cpp: shows one existing switch for omni and spot lights
+Goal: shadows for every omni and spot light without a shadow map, at one price
+  for any number of them. Off by default.
+Non-goals: the sun, lights with shadow maps, bounced light, fog.
+Baseline and acceptance: the same room with a shadow map for every lamp. With
+  the switch off, pictures are identical to today's.
+Known limitations: made without a graphics card, so no frame times.
+```
+
+### RELIEF-SURFACES
+
+```text
+Task ID: RELIEF-SURFACES
+Swarm / responsible agent: Cloud Claude, gap lane
+Status: next after LAMP-SHADOWS
+Goal: stones, bricks and planks with real depth on flat walls and floors, also
+  with world triplanar textures, and height maps made from normal maps.
+  It will use Dot's review/bilinear-pom-first-root and
+  curvature-bounded-height-ray where they help.
 ```
 
 ## Not claimed, free to take
