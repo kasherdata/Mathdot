@@ -42,7 +42,7 @@ func validate() -> bool:
 		if p.size()!=int(e.vertices) or ids.size()!=int(e.triangles)*3 or n.size()!=p.size() or uv.size()!=p.size():
 			push_error("Mesh sizes differ "+k)
 			return false
-		if not m.surface_get_lods(0).is_empty():
+		if ImporterMesh.from_mesh(m).get_surface_lod_count(0) != 0:
 			push_error("Unexpected auto LOD "+k)
 			return false
 		for i in range(0,ids.size(),3):
