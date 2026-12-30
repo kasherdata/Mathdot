@@ -1,0 +1,1087 @@
+{
+  "pairs": [
+    {
+      "first": [
+        "nearest",
+        "clamp"
+      ],
+      "second": [
+        "nearest",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "clamp"
+      ],
+      "second": [
+        "nearest",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest",
+        "clamp"
+      ],
+      "wrong": true
+    },
+    {
+      "first": [
+        "nearest",
+        "clamp"
+      ],
+      "second": [
+        "linear",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "clamp"
+      ],
+      "second": [
+        "linear",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "clamp"
+      ],
+      "second": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "clamp"
+      ],
+      "second": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "clamp"
+      ],
+      "second": [
+        "linear_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "clamp"
+      ],
+      "second": [
+        "linear_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "repeat"
+      ],
+      "second": [
+        "nearest",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest",
+        "repeat"
+      ],
+      "wrong": true
+    },
+    {
+      "first": [
+        "nearest",
+        "repeat"
+      ],
+      "second": [
+        "nearest",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "repeat"
+      ],
+      "second": [
+        "linear",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "repeat"
+      ],
+      "second": [
+        "linear",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "repeat"
+      ],
+      "second": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "repeat"
+      ],
+      "second": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "repeat"
+      ],
+      "second": [
+        "linear_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest",
+        "repeat"
+      ],
+      "second": [
+        "linear_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "clamp"
+      ],
+      "second": [
+        "nearest",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "clamp"
+      ],
+      "second": [
+        "nearest",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "clamp"
+      ],
+      "second": [
+        "linear",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "clamp"
+      ],
+      "second": [
+        "linear",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear",
+        "clamp"
+      ],
+      "wrong": true
+    },
+    {
+      "first": [
+        "linear",
+        "clamp"
+      ],
+      "second": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "clamp"
+      ],
+      "second": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "clamp"
+      ],
+      "second": [
+        "linear_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "clamp"
+      ],
+      "second": [
+        "linear_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "repeat"
+      ],
+      "second": [
+        "nearest",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "repeat"
+      ],
+      "second": [
+        "nearest",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "repeat"
+      ],
+      "second": [
+        "linear",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear",
+        "repeat"
+      ],
+      "wrong": true
+    },
+    {
+      "first": [
+        "linear",
+        "repeat"
+      ],
+      "second": [
+        "linear",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "repeat"
+      ],
+      "second": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "repeat"
+      ],
+      "second": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "repeat"
+      ],
+      "second": [
+        "linear_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear",
+        "repeat"
+      ],
+      "second": [
+        "linear_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "second": [
+        "nearest",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "second": [
+        "nearest",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "second": [
+        "linear",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "second": [
+        "linear",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "second": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "second": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "wrong": true
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "second": [
+        "linear_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "second": [
+        "linear_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "second": [
+        "nearest",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "second": [
+        "nearest",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "second": [
+        "linear",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "second": [
+        "linear",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "second": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "wrong": true
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "second": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "second": [
+        "linear_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "second": [
+        "linear_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "clamp"
+      ],
+      "second": [
+        "nearest",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "clamp"
+      ],
+      "second": [
+        "nearest",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "clamp"
+      ],
+      "second": [
+        "linear",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "clamp"
+      ],
+      "second": [
+        "linear",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "clamp"
+      ],
+      "second": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "clamp"
+      ],
+      "second": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "clamp"
+      ],
+      "second": [
+        "linear_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "clamp"
+      ],
+      "second": [
+        "linear_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "clamp"
+      ],
+      "wrong": true
+    },
+    {
+      "first": [
+        "linear_mip",
+        "repeat"
+      ],
+      "second": [
+        "nearest",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "repeat"
+      ],
+      "second": [
+        "nearest",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "repeat"
+      ],
+      "second": [
+        "linear",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "repeat"
+      ],
+      "second": [
+        "linear",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "repeat"
+      ],
+      "second": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "clamp"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "repeat"
+      ],
+      "second": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "nearest_mip",
+        "repeat"
+      ],
+      "wrong": false
+    },
+    {
+      "first": [
+        "linear_mip",
+        "repeat"
+      ],
+      "second": [
+        "linear_mip",
+        "clamp"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "repeat"
+      ],
+      "wrong": true
+    },
+    {
+      "first": [
+        "linear_mip",
+        "repeat"
+      ],
+      "second": [
+        "linear_mip",
+        "repeat"
+      ],
+      "legacySecond": [
+        "linear_mip",
+        "repeat"
+      ],
+      "wrong": false
+    }
+  ],
+  "wrongPairs": 8,
+  "cases": [
+    {
+      "name": "edge",
+      "region": "inside",
+      "f": "nearest",
+      "n": 9216,
+      "wrapOnlyRMS": 0,
+      "nonBaseDefaultRMS": 0.2886124812821753,
+      "maxw": 0,
+      "maxr": 0.48958333333333337
+    },
+    {
+      "name": "edge",
+      "region": "inside",
+      "f": "linear",
+      "n": 9216,
+      "wrapOnlyRMS": 0.20407984264969783,
+      "nonBaseDefaultRMS": 0.20407984264969783,
+      "maxw": 0.48958333333333326,
+      "maxr": 0.48958333333333326
+    },
+    {
+      "name": "edge",
+      "region": "outside",
+      "f": "nearest",
+      "n": 9216,
+      "wrapOnlyRMS": 0.5773502691896257,
+      "nonBaseDefaultRMS": 0.4996743731338107,
+      "maxw": 1,
+      "maxr": 0.96875
+    },
+    {
+      "name": "edge",
+      "region": "outside",
+      "f": "linear",
+      "n": 9216,
+      "wrapOnlyRMS": 0.4856334458725017,
+      "nonBaseDefaultRMS": 0.4856334458725017,
+      "maxw": 0.96875,
+      "maxr": 0.96875
+    },
+    {
+      "name": "checker",
+      "region": "inside",
+      "f": "nearest",
+      "n": 9216,
+      "wrapOnlyRMS": 0,
+      "nonBaseDefaultRMS": 0.390837140451413,
+      "maxw": 0,
+      "maxr": 0.49978298611111116
+    },
+    {
+      "name": "checker",
+      "region": "inside",
+      "f": "linear",
+      "n": 9216,
+      "wrapOnlyRMS": 0.22817811631963733,
+      "nonBaseDefaultRMS": 0.22817811631963733,
+      "maxw": 0.49978298611111116,
+      "maxr": 0.49978298611111116
+    },
+    {
+      "name": "checker",
+      "region": "outside",
+      "f": "nearest",
+      "n": 9216,
+      "wrapOnlyRMS": 0.6666666666666666,
+      "nonBaseDefaultRMS": 0.5134903103810741,
+      "maxw": 1,
+      "maxr": 0.939453125
+    },
+    {
+      "name": "checker",
+      "region": "outside",
+      "f": "linear",
+      "n": 9216,
+      "wrapOnlyRMS": 0.4640912287903497,
+      "nonBaseDefaultRMS": 0.4640912287903497,
+      "maxw": 0.939453125,
+      "maxr": 0.939453125
+    },
+    {
+      "name": "gray",
+      "region": "inside",
+      "f": "nearest",
+      "n": 9216,
+      "wrapOnlyRMS": 0,
+      "nonBaseDefaultRMS": 0.23135190612849035,
+      "maxw": 0,
+      "maxr": 0.4097710503472223
+    },
+    {
+      "name": "gray",
+      "region": "inside",
+      "f": "linear",
+      "n": 9216,
+      "wrapOnlyRMS": 0.1368350660467762,
+      "nonBaseDefaultRMS": 0.1368350660467762,
+      "maxw": 0.40977105034722217,
+      "maxr": 0.40977105034722217
+    },
+    {
+      "name": "gray",
+      "region": "outside",
+      "f": "nearest",
+      "n": 9216,
+      "wrapOnlyRMS": 0.39878287046684346,
+      "nonBaseDefaultRMS": 0.31020534115132375,
+      "maxw": 0.75,
+      "maxr": 0.712060546875
+    },
+    {
+      "name": "gray",
+      "region": "outside",
+      "f": "linear",
+      "n": 9216,
+      "wrapOnlyRMS": 0.28241711687693866,
+      "nonBaseDefaultRMS": 0.28241711687693866,
+      "maxw": 0.712060546875,
+      "maxr": 0.712060546875
+    }
+  ]
+}
