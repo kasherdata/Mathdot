@@ -54,7 +54,7 @@ layout(set = 0, binding = 3, std140) uniform SceneData {
 
 	bool has_last_frame;
 	uint pad0;
-	uint pad1;
+	bool has_motion;
 	uint pad2;
 }
 scene;
@@ -95,17 +95,16 @@ ivec2 full_pixel(ivec2 pos) {
 	return min(pos * int(scene.scale) + ivec2(scene.scale >> 1), scene.screen_size - 1);
 }
 
+float decode_roughness(float stored) {
+	return (stored > 0.5 ? 1.0 - stored : stored) / (127.0 / 255.0);
+}
+
 vec3 fetch_normal(ivec2 full) {
 	return normalize(texelFetch(sampler2D(normal_roughness_buffer, linear_sampler), full, 0).xyz * 2.0 - 1.0);
 }
 
-#ifdef MODE_TRACE
+#if defined(MODE_TRACE) || defined(MODE_BOUNCE)
 
-layout(rgba16f, set = 1, binding = 0) uniform restrict writeonly image2D out_light; // Light, and the distance of the hits.
-layout(rgba16f, set = 1, binding = 1) uniform restrict writeonly image2D out_change; // G, and dot(G, n).
-layout(rgba16f, set = 1, binding = 2) uniform restrict writeonly image2D out_guide; // Depth, unused, normal.
-
-layout(set = 1, binding = 3) uniform texture2D last_frame;
 #ifdef USE_RADIANCE_OCTMAP_ARRAY
 layout(set = 1, binding = 4) uniform texture2DArray sky_radiance;
 #else
@@ -184,6 +183,89 @@ vec3 cosine_direction(vec2 r, vec3 n) {
 	return normalize(d);
 }
 
+vec3 sky_light(vec3 world_dir) {
+	if (scene.sky_mode == 0u) {
+		return vec3(0.0);
+	}
+	if (scene.sky_mode == 1u) {
+		return scene.sky_color * scene.sky_energy;
+	}
+	vec3 d = cross(scene.sky_quaternion.xyz, world_dir);
+	d = world_dir + (d * scene.sky_quaternion.w + cross(scene.sky_quaternion.xyz, d)) * 2.0;
+#ifdef USE_RADIANCE_OCTMAP_ARRAY
+	return textureLod(sampler2DArray(sky_radiance, linear_sampler_mipmaps), vec3(vec3_to_oct_with_border(d, scene.sky_border_size), 0.0), 2.0).rgb * scene.sky_energy;
+#else
+	return textureLod(sampler2D(sky_radiance, linear_sampler_mipmaps), vec3_to_oct_with_border(d, scene.sky_border_size), 2.0).rgb * scene.sky_energy;
+#endif
+}
+
+vec3 voxel_light(uint c, vec3 uvw, vec3 ray_dir) {
+	vec2 e = vec2(0.5 / sdfgi.grid_size.x, 0.0);
+	vec3 n = vec3(
+			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.xyy, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.xyy, 0.0).r,
+			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.yxy, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.yxy, 0.0).r,
+			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.yyx, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.yyx, 0.0).r);
+	float slope = dot(n, n);
+	n = slope > 1e-10 ? n * inversesqrt(slope) : -ray_dir;
+	n = dot(n, ray_dir) > 0.0 ? -n : n;
+
+	vec3 light = textureLod(sampler3D(light_cascades[c], linear_sampler), uvw, 0.0).rgb;
+	vec4 aniso0 = textureLod(sampler3D(aniso0_cascades[c], linear_sampler), uvw, 0.0);
+	vec3 aniso1 = vec3(aniso0.a, textureLod(sampler3D(aniso1_cascades[c], linear_sampler), uvw, 0.0).rg);
+	float facing = dot(max(vec3(0.0), n * aniso0.rgb), vec3(1.0)) + dot(max(vec3(0.0), -n * aniso1), vec3(1.0));
+	return light * facing * sdfgi.cascades[c].exposure_normalization * sdfgi.energy;
+}
+
+// Follows the distance fields of SDFGI. Positions are in the world, but relative to the camera, with SDFGI's squeezed height.
+bool trace_voxels(vec3 origin, vec3 dir, float start, float leave, out float hit_distance, out vec3 light) {
+	vec3 inv_dir = 1.0 / mix(dir, vec3(1e-6), lessThan(abs(dir), vec3(1e-6)));
+	float t = start;
+	bool first = true;
+
+	for (uint c = 0u; c < sdfgi.max_cascades; c++) {
+		float to_cell = sdfgi.cascades[c].to_cell;
+		vec3 pos = (origin + dir * t - sdfgi.cascades[c].position) * to_cell;
+		if (any(lessThan(pos, vec3(1.0))) || any(greaterThanEqual(pos, sdfgi.grid_size - 1.0))) {
+			continue;
+		}
+		vec3 t0 = (vec3(1.0) - pos) * inv_dir;
+		vec3 t1 = (sdfgi.grid_size - 1.0 - pos) * inv_dir;
+		vec3 tm = max(t0, t1);
+		float end = min(tm.x, min(tm.y, tm.z));
+
+		float advance = 0.0;
+		// The surface that the ray comes from fills voxels too. Don't count those as a hit.
+		float ignore = first ? leave : 0.0;
+		first = false;
+		for (int i = 0; i < 64 && advance < end; i++) {
+			vec3 uvw = (pos + dir * advance) / sdfgi.grid_size;
+			float d = textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw, 0.0).r * 255.0 - 1.0;
+			if (d < 0.05) {
+				if (advance >= ignore) {
+					hit_distance = t + advance / to_cell;
+					light = voxel_light(c, uvw, dir);
+					return true;
+				}
+				d = 0.5;
+			}
+			advance += max(d, 0.1);
+		}
+		t += min(advance, end) / to_cell;
+	}
+	hit_distance = 1e4;
+	return false;
+}
+
+#endif // MODE_TRACE || MODE_BOUNCE
+
+#ifdef MODE_TRACE
+
+layout(rgba16f, set = 1, binding = 0) uniform restrict writeonly image2D out_light; // Light, and the distance of the hits.
+layout(rgba16f, set = 1, binding = 1) uniform restrict writeonly image2D out_change; // G, and dot(G, n).
+layout(rgba16f, set = 1, binding = 2) uniform restrict writeonly image2D out_guide; // Depth, unused, normal.
+
+layout(set = 1, binding = 3) uniform texture2D last_frame;
+
 // Follows the depth buffer. Returns true for a hit. `reach` becomes the distance up to
 // which the ray is known to be free, or the distance of the hit.
 bool trace_screen(vec3 origin, vec3 dir, float max_distance, float jitter, out float reach, out vec2 hit_uv) {
@@ -234,77 +316,39 @@ bool trace_screen(vec3 origin, vec3 dir, float max_distance, float jitter, out f
 	return false;
 }
 
-vec3 sky_light(vec3 world_dir) {
-	if (scene.sky_mode == 0u) {
-		return vec3(0.0);
-	}
-	if (scene.sky_mode == 1u) {
-		return scene.sky_color * scene.sky_energy;
-	}
-	vec3 d = cross(scene.sky_quaternion.xyz, world_dir);
-	d = world_dir + (d * scene.sky_quaternion.w + cross(scene.sky_quaternion.xyz, d)) * 2.0;
-#ifdef USE_RADIANCE_OCTMAP_ARRAY
-	return textureLod(sampler2DArray(sky_radiance, linear_sampler_mipmaps), vec3(vec3_to_oct_with_border(d, scene.sky_border_size), 0.0), 2.0).rgb * scene.sky_energy;
-#else
-	return textureLod(sampler2D(sky_radiance, linear_sampler_mipmaps), vec3_to_oct_with_border(d, scene.sky_border_size), 2.0).rgb * scene.sky_energy;
-#endif
-}
-
-vec3 voxel_light(uint c, vec3 uvw, vec3 ray_dir) {
-	vec2 e = vec2(0.5 / sdfgi.grid_size.x, 0.0);
-	vec3 n = vec3(
-			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.xyy, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.xyy, 0.0).r,
-			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.yxy, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.yxy, 0.0).r,
-			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.yyx, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.yyx, 0.0).r);
-	float slope = dot(n, n);
-	n = slope > 1e-10 ? n * inversesqrt(slope) : -ray_dir;
-	n = dot(n, ray_dir) > 0.0 ? -n : n;
-
-	vec3 light = textureLod(sampler3D(light_cascades[c], linear_sampler), uvw, 0.0).rgb;
-	vec4 aniso0 = textureLod(sampler3D(aniso0_cascades[c], linear_sampler), uvw, 0.0);
-	vec3 aniso1 = vec3(aniso0.a, textureLod(sampler3D(aniso1_cascades[c], linear_sampler), uvw, 0.0).rg);
-	float facing = dot(max(vec3(0.0), n * aniso0.rgb), vec3(1.0)) + dot(max(vec3(0.0), -n * aniso1), vec3(1.0));
-	return light * facing * sdfgi.cascades[c].exposure_normalization * sdfgi.energy;
-}
-
-// Follows the distance fields of SDFGI. Positions are in the world, but relative to the camera, with SDFGI's squeezed height.
-bool trace_voxels(vec3 origin, vec3 dir, float start, out float hit_distance, out vec3 light) {
-	vec3 inv_dir = 1.0 / mix(dir, vec3(1e-6), lessThan(abs(dir), vec3(1e-6)));
-	float t = start;
-	bool first = true;
-
-	for (uint c = 0u; c < sdfgi.max_cascades; c++) {
-		float to_cell = sdfgi.cascades[c].to_cell;
-		vec3 pos = (origin + dir * t - sdfgi.cascades[c].position) * to_cell;
-		if (any(lessThan(pos, vec3(1.0))) || any(greaterThanEqual(pos, sdfgi.grid_size - 1.0))) {
-			continue;
-		}
-		vec3 t0 = (vec3(1.0) - pos) * inv_dir;
-		vec3 t1 = (sdfgi.grid_size - 1.0 - pos) * inv_dir;
-		vec3 tm = max(t0, t1);
-		float end = min(tm.x, min(tm.y, tm.z));
-
-		float advance = 0.0;
-		// The surface that the ray comes from fills voxels too. Don't count those as a hit.
-		float leave = first ? 1.75 : 0.0;
-		first = false;
-		for (int i = 0; i < 64 && advance < end; i++) {
-			vec3 uvw = (pos + dir * advance) / sdfgi.grid_size;
-			float d = textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw, 0.0).r * 255.0 - 1.0;
-			if (d < 0.05) {
-				if (advance >= leave) {
-					hit_distance = t + advance / to_cell;
-					light = voxel_light(c, uvw, dir);
-					return true;
+// The light that a visible place sends toward the origin of the ray. The last frame knows its color best. But what
+// the camera sees on glossy surfaces is mostly a reflection that nobody else gets, so there the voxels are better.
+bool visible_light(vec3 seen, vec4 surface, out vec3 light) {
+	light = vec3(0.0);
+	float dull = smoothstep(0.5, 0.7, decode_roughness(surface.w));
+	if (dull < 1.0) {
+		vec3 n = normalize(surface.xyz * 2.0 - 1.0);
+		vec3 squeeze = vec3(1.0, sdfgi.y_mult, 1.0);
+		vec3 world_pos = mat3(scene.cam_transform) * seen * squeeze;
+		vec3 world_dir = mat3(scene.cam_transform) * -n;
+		bool known = false;
+		for (uint c = 0u; c < sdfgi.max_cascades; c++) {
+			vec3 p = (world_pos - sdfgi.cascades[c].position) * sdfgi.cascades[c].to_cell;
+			if (all(greaterThan(p, vec3(2.0))) && all(lessThan(p, sdfgi.grid_size - 2.0))) {
+				// Things that move aren't in the voxels.
+				known = textureLod(sampler3D(sdf_cascades[c], linear_sampler), p / sdfgi.grid_size, 0.0).r * 255.0 < 1.5;
+				if (known) {
+					light = voxel_light(c, p / sdfgi.grid_size, world_dir);
 				}
-				d = 0.5;
+				break;
 			}
-			advance += max(d, 0.1);
 		}
-		t += min(advance, end) / to_cell;
+		dull = known ? dull : 1.0;
 	}
-	hit_distance = 1e4;
-	return false;
+	if (dull > 0.0) {
+		vec4 prev = scene.reprojection * vec4(seen, 1.0);
+		vec2 uv = prev.xy / prev.w * 0.5 + 0.5;
+		if (!scene.has_last_frame || prev.w <= 0.0 || any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) {
+			return false;
+		}
+		light = mix(light, textureLod(sampler2D(last_frame, linear_sampler), uv, 0.0).rgb, dull);
+	}
+	return true;
 }
 
 void main() {
@@ -352,31 +396,41 @@ void main() {
 		float hit_distance = 0.0;
 		vec2 hit_uv;
 		float reach = 0.0;
-		bool lit = false;
 
 		if (trace_screen(origin, dir, max(cell * 8.0, -vertex.z * 0.25), r.z, reach, hit_uv)) {
 			hit_distance = reach;
-			if (scene.has_last_frame) {
-				vec4 prev = scene.reprojection * vec4(origin + dir * reach, 1.0);
-				vec2 uv = prev.xy / prev.w * 0.5 + 0.5;
-				if (all(greaterThanEqual(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)))) {
-					light = textureLod(sampler2D(last_frame, linear_sampler), uv, 0.0).rgb;
-					lit = true;
-				}
-			}
-			if (!lit) {
+			ivec2 there = ivec2(hit_uv * vec2(scene.screen_size));
+			if (!visible_light(origin + dir * reach, texelFetch(sampler2D(normal_roughness_buffer, linear_sampler), there, 0), light)) {
 				// Seen, but its color isn't known yet.
 				vec3 world_dir = normalize(to_world * dir * squeeze);
 				float ignored;
-				trace_voxels(world_pos + to_world * normal * squeeze * cell, world_dir, reach, ignored, light);
+				trace_voxels(world_pos + to_world * normal * squeeze * cell, world_dir, reach, 1.75, ignored, light);
 			}
 		} else {
 			vec3 stretched = to_world * dir * squeeze;
 			float stretch = length(stretched);
 			vec3 world_dir = stretched / stretch;
 			vec3 lift = to_world * normal * squeeze * cell * 1.1 * clamp(1.0 - reach / (cell * 3.0), 0.0, 1.0);
-			if (!trace_voxels(world_pos + lift, world_dir, reach * stretch, hit_distance, light)) {
+			if (!trace_voxels(world_pos + lift, world_dir, reach * stretch, 1.75, hit_distance, light)) {
 				light = sky_light(to_world * dir);
+			} else {
+				// The voxels are coarse. Where the same place can be seen, the picture knows its color better.
+				vec3 hit = origin + dir * (hit_distance / stretch);
+				vec4 clip = scene.projection * vec4(hit, 1.0);
+				vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
+				if (clip.w > 0.0 && all(greaterThanEqual(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)))) {
+					ivec2 there = ivec2(uv * vec2(scene.screen_size));
+					float hit_depth = texelFetch(sampler2D(depth_buffer, linear_sampler), there, 0).r;
+					if (hit_depth > 0.0) {
+						vec3 seen = view_position((vec2(there) + 0.5) / vec2(scene.screen_size), hit_depth);
+						vec4 seen_surface = texelFetch(sampler2D(normal_roughness_buffer, linear_sampler), there, 0);
+						vec3 seen_normal = normalize(seen_surface.xyz * 2.0 - 1.0);
+						vec3 found;
+						if (dot(seen_normal, dir) < 0.0 && abs(dot(seen - hit, seen_normal)) < cell * 1.5 && distance(seen, hit) < cell * 3.0 && visible_light(seen, seen_surface, found)) {
+							light = found;
+						}
+					}
+				}
 			}
 		}
 
@@ -402,6 +456,104 @@ void main() {
 
 #endif // MODE_TRACE
 
+#ifdef MODE_BOUNCE
+
+// Finds out how much light arrives at the voxels themselves, so that light can go on from wall to wall as often as it likes.
+// Each frame, some of the voxels send a ray. Blocks of 2x2x2 voxels average theirs over time, separately for the six directions
+// that a voxel can face. SDFGI reads that when it lights its voxels, and the rays above then find it there.
+
+#include "detail_gi_blocks_inc.glsl"
+
+layout(rgba16f, set = 1, binding = 0) uniform restrict image3D blocks;
+
+layout(set = 1, binding = 1, std430) restrict readonly buffer DispatchData {
+	uint x;
+	uint y;
+	uint z;
+	uint total_count;
+}
+dispatch_data;
+
+struct ProcessVoxel {
+	uint position;
+	uint albedo;
+	uint light;
+	uint light_aniso;
+};
+
+layout(set = 1, binding = 2, std430) restrict readonly buffer ProcessVoxels {
+	ProcessVoxel data[];
+}
+process_voxels;
+
+layout(push_constant, std430) uniform Params {
+	uint cascade;
+	uint rays;
+	uint row;
+	uint max_history;
+}
+params;
+
+void main() {
+	uint total = dispatch_data.total_count;
+	uint ray = gl_GlobalInvocationID.y * params.row + gl_GlobalInvocationID.x;
+	if (total == 0u) {
+		return;
+	}
+	uint turn = scene.frame * params.rays + ray;
+	uint voxel_index = turn % total;
+	uint faces = (process_voxels.data[voxel_index].albedo >> 15) & 0x3Fu;
+	if (faces == 0u) {
+		return;
+	}
+	uint packed_position = process_voxels.data[voxel_index].position;
+	ivec3 voxel = ivec3((uvec3(packed_position) >> uvec3(0, 7, 14)) & uvec3(0x7F));
+
+	// Each time that it is a voxel's turn, another one of its faces sends the ray.
+	uint visit = turn / total;
+	uint face = 0u;
+	uint skip = (visit + voxel_index) % uint(bitCount(faces));
+	for (uint i = 0u; i < 6u; i++) {
+		if (bool(faces & (1u << i))) {
+			if (skip == 0u) {
+				face = i;
+				break;
+			}
+			skip--;
+		}
+	}
+	vec3 normal = vec3(0.0);
+	normal[face % 3u] = face < 3u ? 1.0 : -1.0;
+
+	vec3 offset = vec3(vec2(pcg2d(uvec2(packed_position & 0x1FFFFFu, face + params.cascade * 8u)) >> 8u) / 16777216.0, 0.0);
+	vec3 r = fract(offset + float(visit & 0xFFFFu) * vec3(0.7548776662, 0.5698402910, 0.0));
+	vec3 dir = cosine_direction(r.xy, normal);
+
+	float to_cell = sdfgi.cascades[params.cascade].to_cell;
+	vec3 origin = sdfgi.cascades[params.cascade].position + (vec3(voxel) + 0.5 + normal) / to_cell;
+
+	vec3 light;
+	float hit_distance;
+	if (trace_voxels(origin, normalize(dir * vec3(1.0, sdfgi.y_mult, 1.0)), 0.0, 1.0, hit_distance, light)) {
+		light /= sdfgi.energy;
+	} else {
+		light = sky_light(dir);
+	}
+	light /= sdfgi.cascades[params.cascade].exposure_normalization;
+	light = clamp(light, vec3(0.0), vec3(65000.0));
+	light *= min(1.0, scene.max_radiance / max(luminance(light), 1e-6));
+
+	ivec3 block = block_of_voxel(voxel, sdfgi.cascades[params.cascade].probe_world_offset, sdfgi.probe_axis_size);
+	ivec3 texel = block_texel(block, face, params.cascade);
+	float tag = block_tag(block);
+	vec4 old = imageLoad(blocks, texel);
+	float frames = block_frames(old.a, tag);
+	frames = min(frames, float(params.max_history) - 1.0);
+	imageStore(blocks, texel, vec4(mix(frames > 0.0 ? old.rgb : vec3(0.0), light, 1.0 / (frames + 1.0)), tag + frames + 1.0));
+}
+
+#endif // MODE_BOUNCE
+
 #ifdef MODE_TEMPORAL
 
 layout(set = 1, binding = 0) uniform texture2D new_light;
@@ -412,7 +564,54 @@ layout(set = 1, binding = 4) uniform texture2D old_change;
 layout(set = 1, binding = 5) uniform texture2D old_guide;
 layout(rgba16f, set = 1, binding = 6) uniform restrict writeonly image2D out_light;
 layout(rgba16f, set = 1, binding = 7) uniform restrict writeonly image2D out_change;
+layout(set = 1, binding = 9) uniform texture2D last_motion; // How far each pixel had moved in the last frame.
 layout(rgba16f, set = 1, binding = 8) uniform restrict writeonly image2D out_guide; // Now with the number of frames in y.
+
+struct History {
+	vec4 light;
+	vec4 change;
+	float frames;
+	float match; // How well it fits. Above 0.
+};
+
+// Averages the four samples of the last frame around a place, as far as they show the same surface.
+bool find_history(vec2 uv, float depth, float depth_tolerance, vec3 normal, float min_facing, out History history) {
+	history = History(vec4(0.0), vec4(0.0), 0.0, 0.0);
+	vec2 at = (uv * vec2(scene.screen_size) - vec2(scene.scale >> 1) - 0.5) / float(scene.scale);
+	ivec2 base = ivec2(floor(at));
+	vec2 f = at - vec2(base);
+	float sum = 0.0;
+	for (int i = 0; i < 4; i++) {
+		ivec2 o = ivec2(i & 1, i >> 1);
+		ivec2 p = base + o;
+		if (any(lessThan(p, ivec2(0))) || any(greaterThanEqual(p, scene.size))) {
+			continue;
+		}
+		vec4 g = texelFetch(sampler2D(old_guide, linear_sampler), p, 0);
+		if (g.x == 0.0 || abs(g.x - depth) > depth_tolerance) {
+			continue;
+		}
+		float facing = dot(normal, octahedron_decode(g.zw));
+		if (facing < min_facing) {
+			continue;
+		}
+		float w = (o.x == 1 ? f.x : 1.0 - f.x) * (o.y == 1 ? f.y : 1.0 - f.y);
+		if (w > 0.001) {
+			history.light += texelFetch(sampler2D(old_light, linear_sampler), p, 0) * w;
+			history.change += texelFetch(sampler2D(old_change, linear_sampler), p, 0) * w;
+			history.frames += g.y * w;
+			history.match += w * (1.0 + facing);
+			sum += w;
+		}
+	}
+	if (sum <= 0.01) {
+		return false;
+	}
+	history.light /= sum;
+	history.change /= sum;
+	history.frames /= sum;
+	return true;
+}
 
 void main() {
 	ivec2 pos = ivec2(gl_GlobalInvocationID.xy);
@@ -434,48 +633,44 @@ void main() {
 	float depth = texelFetch(sampler2D(depth_buffer, linear_sampler), full, 0).r;
 	vec3 vertex = view_position((vec2(full) + 0.5) / vec2(scene.screen_size), depth);
 	vec4 prev = scene.reprojection * vec4(vertex, 1.0);
-	float prev_depth = prev.w; // The distance along the view, for perspective cameras.
+	vec2 still_uv = prev.xy / prev.w * 0.5 + 0.5; // Where this place was, if it doesn't move by itself.
 	bool perspective = scene.projection[3][3] == 0.0;
 
-	float frames = 0.0;
-	vec4 old_l = vec4(0.0);
-	vec4 old_c = vec4(0.0);
-	float weight_sum = 0.0;
+	History history;
+	bool found = find_history(still_uv, prev.w, perspective ? prev.w * 0.03 + 0.01 : 1e20, normal, -2.0, history);
 
-	vec2 uv = prev.xy / prev.w * 0.5 + 0.5;
-	// Where this pixel's own sample was, in the buffers of the last frame.
-	vec2 at = (uv * vec2(scene.screen_size) - vec2(scene.scale >> 1) - 0.5) / float(scene.scale);
-	ivec2 base = ivec2(floor(at));
-	vec2 f = at - vec2(base);
-	for (int i = 0; i < 4; i++) {
-		ivec2 o = ivec2(i & 1, i >> 1);
-		ivec2 p = base + o;
-		if (any(lessThan(p, ivec2(0))) || any(greaterThanEqual(p, scene.size))) {
-			continue;
+	if (scene.has_motion) {
+		// Things that move by themselves. How they move in this frame isn't known yet, so assume that they go on as in the
+		// last one. Look around for the motion too, because the edge that leads the way wasn't here yet.
+		const ivec2 around[5] = ivec2[](ivec2(0), ivec2(-1, -1), ivec2(1, 1), ivec2(-1, 1), ivec2(1, -1));
+		vec2 uv = (vec2(full) + 0.5) / vec2(scene.screen_size);
+		vec2 still = still_uv - uv;
+		int reach = max(4, scene.screen_size.y / 135);
+		float best = 1.0 / float(scene.screen_size.y); // Less than this isn't worth it.
+		vec2 motion = still;
+		for (int i = 0; i < 5; i++) {
+			ivec2 p = clamp(full + around[i] * reach, ivec2(0), scene.screen_size - 1);
+			vec2 m = texelFetch(sampler2D(last_motion, linear_sampler), p, 0).xy;
+			float d = length(m - still);
+			if (m.x > -0.99 && d > best && (i == 0 || best <= 1.0 / float(scene.screen_size.y))) {
+				motion = m;
+				best = d;
+			}
 		}
-		vec4 g = texelFetch(sampler2D(old_guide, linear_sampler), p, 0);
-		if (g.x == 0.0) {
-			continue;
-		}
-		float w = (o.x == 1 ? f.x : 1.0 - f.x) * (o.y == 1 ? f.y : 1.0 - f.y);
-		if (perspective && abs(g.x - prev_depth) > prev_depth * 0.03 + 0.01) {
-			w = 0.0;
-		}
-		w *= w > 0.0 ? 1.0 : 0.0;
-		if (w > 0.001) {
-			old_l += texelFetch(sampler2D(old_light, linear_sampler), p, 0) * w;
-			old_c += texelFetch(sampler2D(old_change, linear_sampler), p, 0) * w;
-			frames += g.y * w;
-			weight_sum += w;
+		if (motion != still) {
+			History moved;
+			// Turning changes the light, so don't trust it for as long.
+			if (find_history(uv + motion, here.x, here.x * 0.03 + 0.05, normal, 0.8, moved) && (!found || moved.match > history.match)) {
+				history = moved;
+				history.frames = min(history.frames, 12.0);
+				found = true;
+			}
 		}
 	}
-	if (weight_sum > 0.01) {
-		old_l /= weight_sum;
-		old_c /= weight_sum;
-		frames = min(frames / weight_sum, float(scene.max_history) - 1.0);
-	} else {
-		frames = 0.0;
-	}
+
+	float frames = found ? min(history.frames, float(scene.max_history) - 1.0) : 0.0;
+	vec4 old_l = history.light;
+	vec4 old_c = history.change;
 
 	float alpha = 1.0 / (frames + 1.0);
 	imageStore(out_light, pos, mix(old_l, light, alpha));
@@ -616,14 +811,20 @@ void main() {
 
 	float y = max(luminance(light.rgb), 1e-6);
 	float turned = y + dot(change.xyz, normal) - change.w;
+	vec3 flat_light = light.rgb;
 	light.rgb *= clamp(turned / y, 0.25, 2.5);
 
-	// Blurry reflections come from the same directions as the bounced light. Darken them where that light is blocked.
-	float roughness = normal_roughness.w;
-	roughness = (roughness > 0.5 ? 1.0 - roughness : roughness) / (127.0 / 255.0);
+	// Blurry reflections come from the same directions as the bounced light, so make them from it too. Sharper ones only get
+	// darker where that light is blocked.
+	float roughness = decode_roughness(normal_roughness.w);
 	vec4 reflection = imageLoad(reflection_buffer, pos);
 	float blocked = clamp(luminance(light.rgb) / max(luminance(ambient.rgb), 1e-5), 0.0, 1.0);
 	reflection.rgb *= mix(1.0, blocked, smoothstep(0.2, 0.7, roughness));
+	bool perspective = scene.projection[3][3] == 0.0;
+	vec3 view = perspective ? normalize(view_position((vec2(pos) + 0.5) / vec2(scene.screen_size), depth)) : vec3(0.0, 0.0, -1.0);
+	vec3 mirrored = reflect(view, normal);
+	float toward = clamp((y + dot(change.xyz, mirrored) - change.w) / y, 0.25, 2.5);
+	reflection.rgb = mix(reflection.rgb, flat_light * toward, smoothstep(0.35, 0.65, roughness));
 
 	imageStore(ambient_buffer, pos, vec4(light.rgb, ambient.a));
 	imageStore(reflection_buffer, pos, reflection);

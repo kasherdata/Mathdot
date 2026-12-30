@@ -74,6 +74,11 @@ public:
 		Vector<RID> aniso0;
 		Vector<RID> aniso1;
 		RID sdfgi_ubo;
+
+		// For each cascade in use, the voxels that aren't empty and their number.
+		Vector<RID> voxels;
+		Vector<RID> voxel_counts;
+		RID blocks; // See `create_blocks()`.
 	};
 
 	class RenderBuffers : public RenderBufferCustomDataRD {
@@ -97,6 +102,7 @@ private:
 		MODE_TEMPORAL,
 		MODE_FILTER,
 		MODE_RESOLVE,
+		MODE_BOUNCE,
 		MODE_MAX
 	};
 
@@ -124,12 +130,21 @@ private:
 		float max_radiance;
 
 		uint32_t has_last_frame;
-		uint32_t pad[3];
+		uint32_t pad0;
+		uint32_t has_motion;
+		uint32_t pad2;
 	};
 
 	struct FilterPushConstant {
 		int32_t step;
 		uint32_t pad[3];
+	};
+
+	struct BouncePushConstant {
+		uint32_t cascade;
+		uint32_t rays;
+		uint32_t row;
+		uint32_t max_history;
 	};
 
 	Quality quality = QUALITY_DISABLED;
@@ -146,8 +161,14 @@ public:
 	void init(bool p_sky_is_array);
 	void free();
 
-	// `p_last_frame_slices` can be null when the last frame's colors aren't kept.
-	void render(Ref<RenderSceneBuffersRD> p_render_buffers, const Volumes &p_volumes, const Sky &p_sky, const RID *p_normal_roughness_slices, const RID *p_ambient_slices, const RID *p_reflection_slices, const RID *p_last_frame_slices, uint32_t p_view_count, const Projection *p_projections, const Transform3D &p_cam_transform);
+	// Reads the settings. Shaders that depend on them are compiled after this.
+	void read_settings();
+
+	// The texture in which the light that arrives at SDFGI's voxels is kept from frame to frame.
+	static RID create_blocks(uint32_t p_cascade_count);
+
+	// `p_last_frame_slices` can be null when the last frame's colors aren't kept, `p_last_motion_slices` when it has no motion vectors.
+	void render(Ref<RenderSceneBuffersRD> p_render_buffers, const Volumes &p_volumes, const Sky &p_sky, const RID *p_normal_roughness_slices, const RID *p_ambient_slices, const RID *p_reflection_slices, const RID *p_last_frame_slices, const RID *p_last_motion_slices, uint32_t p_view_count, const Projection *p_projections, const Transform3D &p_cam_transform);
 };
 
 } // namespace RendererRD

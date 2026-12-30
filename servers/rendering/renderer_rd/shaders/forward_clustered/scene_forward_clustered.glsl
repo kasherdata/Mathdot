@@ -2372,7 +2372,15 @@ void fragment_shader(in SceneData scene_data) {
 		// 10.0 is a magic number, it gives the intended effect in most scenarios.
 		// Low enough for occlusion, high enough for reaction to lights and shadows.
 		specular_occlusion = max(min(reflective_f * specular_occlusion * 10.0, 1.0), specular_occlusion);
+#ifdef MATHDOT_DETAILED_BOUNCE
+		// This hides reflections wherever it is dark, because it takes darkness for something in the way. The detailed
+		// bounced light has already found out what is in the way.
+		if (sc_use_forward_gi() || !bool(instances.data[instance_index].flags & INSTANCE_FLAGS_USE_GI_BUFFERS)) {
+			indirect_specular_light *= specular_occlusion;
+		}
+#else
 		indirect_specular_light *= specular_occlusion;
+#endif
 #endif // BENT_NORMAL_MAP_USED
 #endif // SPECULAR_OCCLUSION_DISABLED
 		ambient_light *= albedo.rgb;
@@ -3194,6 +3202,10 @@ void fragment_shader(in SceneData scene_data) {
 				facing_bits = (1 << i);
 			}
 		}
+#if defined(MATHDOT_DETAILED_BOUNCE) && defined(DO_SIDE_CHECK)
+		// Cloth, leaves and other thin things catch light on both sides. SDFGI only knew the side that it happened to look at.
+		facing_bits |= facing_bits < 8 ? facing_bits << 3 : facing_bits >> 3;
+#endif
 
 #ifdef NO_IMAGE_ATOMICS
 		imageStore(geom_facing_grid, grid_pos, uvec4(imageLoad(geom_facing_grid, grid_pos).r | facing_bits)); //store facing bits

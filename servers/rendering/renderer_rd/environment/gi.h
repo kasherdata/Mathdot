@@ -686,6 +686,7 @@ public:
 		int32_t cascade_dynamic_light_count[SDFGI::MAX_CASCADES]; //used dynamically
 		RID integrate_sky_uniform_set;
 		DetailGI::Sky detail_gi_sky; // The sky as the probes last read it.
+		RID detail_gi_blocks; // The light that arrives at the voxels, only with detailed bounced light.
 
 		virtual void configure(RenderSceneBuffersRD *p_render_buffers) override {}
 		virtual void free_data() override;

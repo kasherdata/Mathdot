@@ -3143,6 +3143,7 @@
 		<member name="rendering/global_illumination/gi/mathdot_detailed_bounce" type="int" setter="" getter="" default="0">
 			If greater than [code]0[/code], [member Environment.sdfgi_enabled] lights surfaces with rays that the pixels send themselves, instead of reading the light from probes that stand far apart. Bounced light then has detail: corners, creases and the ground under furniture get darker, and colors show up on what is next to them. It replaces screen-space ambient occlusion and screen-space indirect lighting, so turn both off.
 			The rays follow the depth buffer first and then the voxels of SDFGI. The noise is averaged out over several frames and over neighboring pixels, so changes of the light take a moment to show.
+			One ray per four pixels looks nearly the same as more rays and costs much less, so start with that. Set [member Environment.sdfgi_bounce_feedback] to [code]1.0[/code], because lower values take light away at every bounce. While this is on, the voxels of SDFGI are lit in a more exact way too.
 			[b]Note:[/b] This is only supported in the Forward+ rendering method, and only works together with SDFGI.
 			[b]Note:[/b] This is an addition of Mathdot. Official Godot doesn't have it.
 		</member>
