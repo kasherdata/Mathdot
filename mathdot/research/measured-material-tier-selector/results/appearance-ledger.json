@@ -1,0 +1,258 @@
+{
+  "visibleFraction": 0.44006466286960283,
+  "authoredFraction": 0.5599353371303972,
+  "marks": [
+    [
+      "wood_floor-atlas128",
+      {
+        "asset": "wood_floor",
+        "accepted": true,
+        "kind": "spectral-32-ASTC4-rank1-overlap0.25",
+        "bytes": 3328,
+        "payload": 3128,
+        "logicalDetailSamples": 1.4853515625,
+        "distributionError": 0.001523696355790517,
+        "physical": false
+      }
+    ],
+    [
+      "fabric_leather_01-atlas128",
+      {
+        "asset": "fabric_leather_01",
+        "accepted": true,
+        "kind": "spectral-32-ASTC4-rank1-overlap0.25",
+        "bytes": 3328,
+        "payload": 3128,
+        "logicalDetailSamples": 1.4853515625,
+        "distributionError": 0.0007318368095746725,
+        "physical": false
+      }
+    ]
+  ],
+  "budgets": {
+    "114688": {
+      "pinNativeASTC8": {
+        "bytes": 112384,
+        "tiers": [
+          "ASTC8",
+          "ASTC6",
+          "ASTC8",
+          "ASTC8",
+          "VQ-residual",
+          "ASTC4"
+        ],
+        "shadeRms": 0.004056133852892981,
+        "normalizedRms": 0.8069109671093124,
+        "work": 5.328521552302941,
+        "tex": 3.1981670471330736,
+        "buf": 8.521418020679468,
+        "unknownFraction": 0,
+        "motion": 0.0002750217555521556,
+        "cutoutAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "combinedLogicalWork": 5.266809526494859,
+        "meaning": "RMS only over remaining exact-authored materials; appearance metrics intentionally excluded"
+      },
+      "pinAppearanceMicrotile": {
+        "bytes": 106496,
+        "tiers": [
+          "authored appearance spectral-32-ASTC4-rank1-overlap0.25",
+          "ASTC6",
+          "authored appearance spectral-32-ASTC4-rank1-overlap0.25",
+          "ASTC6",
+          "VQ-residual",
+          "ASTC4"
+        ],
+        "shadeRms": 0.003932786349869982,
+        "normalizedRms": 0.6752623585534987,
+        "work": 5.328521552302941,
+        "tex": 3.1981670471330736,
+        "buf": 8.521418020679468,
+        "unknownFraction": 0,
+        "motion": 0.0002524990027259008,
+        "cutoutAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "combinedLogicalWork": 6.962473512997777,
+        "meaning": "RMS only over remaining exact-authored materials; appearance metrics intentionally excluded"
+      }
+    },
+    "163840": {
+      "pinNativeASTC8": {
+        "bytes": 145152,
+        "tiers": [
+          "ASTC8",
+          "ASTC4",
+          "ASTC8",
+          "ASTC6",
+          "VQ-residual",
+          "ASTC4"
+        ],
+        "shadeRms": 0.00381997670782913,
+        "normalizedRms": 0.5735661744664137,
+        "work": 5.328521552302941,
+        "tex": 3.1981670471330736,
+        "buf": 8.521418020679468,
+        "unknownFraction": 0,
+        "motion": 0.00023696193202528125,
+        "cutoutAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "combinedLogicalWork": 5.266809526494859,
+        "meaning": "RMS only over remaining exact-authored materials; appearance metrics intentionally excluded"
+      },
+      "pinAppearanceMicrotile": {
+        "bytes": 152064,
+        "tiers": [
+          "authored appearance spectral-32-ASTC4-rank1-overlap0.25",
+          "ASTC4",
+          "authored appearance spectral-32-ASTC4-rank1-overlap0.25",
+          "ASTC4",
+          "VQ-residual",
+          "ASTC4"
+        ],
+        "shadeRms": 0.0037376932482514574,
+        "normalizedRms": 0.45273079065915284,
+        "work": 5.328521552302941,
+        "tex": 3.1981670471330736,
+        "buf": 8.521418020679468,
+        "unknownFraction": 0,
+        "motion": 0.00022107762191939575,
+        "cutoutAlpha": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "combinedLogicalWork": 6.962473512997777,
+        "meaning": "RMS only over remaining exact-authored materials; appearance metrics intentionally excluded"
+      }
+    },
+    "229376": {
+      "pinNativeASTC8": {
+        "bytes": 220416,
+        "tiers": [
+          "ASTC8",
+          "ASTC4",
+          "ASTC8",
+          "ASTC4",
+          "ASTC4",
+          "ASTC4"
+        ],
+        "shadeRms": 0.0020087944223364245,
+        "normalizedRms": 0.4168612086117247,
+        "work": 2.1755908419497785,
+        "tex": 2.1755908419497785,
+        "buf": 0,
+        "unknownFraction": 0,
+        "motion": 0.00013875283861560956,
+        "cutoutAlpha": [
+          0,
+          12,
+          1,
+          1
+        ],
+        "combinedLogicalWork": 3.5013722062444783,
+        "meaning": "RMS only over remaining exact-authored materials; appearance metrics intentionally excluded"
+      },
+      "pinAppearanceMicrotile": {
+        "bytes": 204544,
+        "tiers": [
+          "authored appearance spectral-32-ASTC4-rank1-overlap0.25",
+          "ASTC4",
+          "authored appearance spectral-32-ASTC4-rank1-overlap0.25",
+          "ASTC4",
+          "ASTC4",
+          "ASTC4"
+        ],
+        "shadeRms": 0.0020087944223364245,
+        "normalizedRms": 0.4168612086117247,
+        "work": 2.1755908419497785,
+        "tex": 2.1755908419497785,
+        "buf": 0,
+        "unknownFraction": 0,
+        "motion": 0.00013875283861560956,
+        "cutoutAlpha": [
+          0,
+          12,
+          1,
+          1
+        ],
+        "combinedLogicalWork": 5.1970361927473965,
+        "meaning": "RMS only over remaining exact-authored materials; appearance metrics intentionally excluded"
+      }
+    },
+    "294912": {
+      "pinNativeASTC8": {
+        "bytes": 220416,
+        "tiers": [
+          "ASTC8",
+          "ASTC4",
+          "ASTC8",
+          "ASTC4",
+          "ASTC4",
+          "ASTC4"
+        ],
+        "shadeRms": 0.0020087944223364245,
+        "normalizedRms": 0.4168612086117247,
+        "work": 2.1755908419497785,
+        "tex": 2.1755908419497785,
+        "buf": 0,
+        "unknownFraction": 0,
+        "motion": 0.00013875283861560956,
+        "cutoutAlpha": [
+          0,
+          12,
+          1,
+          1
+        ],
+        "combinedLogicalWork": 3.5013722062444783,
+        "meaning": "RMS only over remaining exact-authored materials; appearance metrics intentionally excluded"
+      },
+      "pinAppearanceMicrotile": {
+        "bytes": 204544,
+        "tiers": [
+          "authored appearance spectral-32-ASTC4-rank1-overlap0.25",
+          "ASTC4",
+          "authored appearance spectral-32-ASTC4-rank1-overlap0.25",
+          "ASTC4",
+          "ASTC4",
+          "ASTC4"
+        ],
+        "shadeRms": 0.0020087944223364245,
+        "normalizedRms": 0.4168612086117247,
+        "work": 2.1755908419497785,
+        "tex": 2.1755908419497785,
+        "buf": 0,
+        "unknownFraction": 0,
+        "motion": 0.00013875283861560956,
+        "cutoutAlpha": [
+          0,
+          12,
+          1,
+          1
+        ],
+        "combinedLogicalWork": 5.1970361927473965,
+        "meaning": "RMS only over remaining exact-authored materials; appearance metrics intentionally excluded"
+      }
+    }
+  },
+  "pinNativeASTC8": {
+    "fixedBytes": 22528,
+    "visibleWorkPerScenePoint": 2.2831820146995243
+  },
+  "pinAppearanceMicrotile": {
+    "fixedBytes": 6656,
+    "visibleWorkPerScenePoint": 3.978846001202443
+  }
+}
