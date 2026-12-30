@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotWaterBody3D" inherits="GeometryInstance3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A sea, a lake or a river that you can drop into a scene.
+	</brief_description>
+	<description>
+		Draws water with waves, foam on crests and shores, color that deepens with depth, and moving light on the ground. The node looks at the meshes around it once and finds out by itself where the shore is, which places are sheltered from the wind, and how a river flows around rocks.
+		Raise and lower the node to set the water level. For a river, add points to [member curve].
+		[b]Note:[/b] If the ground changes while the game runs, call [method update_ground].
+		[b]Note:[/b] Waves need the Forward+ or Mobile renderer. The camera has to stay above the water.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="get_flow" qualifiers="const">
+			<return type="Vector3" />
+			<param index="0" name="position" type="Vector3" />
+			<description>
+				Returns how fast a river flows at a place in the world, so that things can drift along.
+			</description>
+		</method>
+		<method name="get_surface_shader" qualifiers="const">
+			<return type="RID" />
+			<description>
+				Returns the shader of the surface, for [method RenderingServer.shader_set_code].
+			</description>
+		</method>
+		<method name="get_water_time" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns the time that the waves show, in seconds.
+			</description>
+		</method>
+		<method name="set_water_time">
+			<return type="void" />
+			<param index="0" name="time" type="float" />
+			<description>
+				Moves the waves to a moment. The same time and settings always give the same waves, for example on every player's computer.
+			</description>
+		</method>
+		<method name="update_ground">
+			<return type="void" />
+			<description>
+				Looks at the ground again. This takes a moment, so don't call it in every frame.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="choppiness" type="float" setter="set_choppiness" getter="get_choppiness" default="1.0">
+			How sharp the crests are. Above about [code]1.2[/code], steep waves can fold over themselves.
+		</member>
+		<member name="clarity" type="float" setter="set_clarity" getter="get_clarity" default="4.0">
+			How many meters of water it takes until light has the color of [member clear_color]. Higher is clearer.
+		</member>
+		<member name="clear_color" type="Color" setter="set_clear_color" getter="get_clear_color" default="Color(0.4, 0.74, 0.74, 1)">
+			The tint of what is seen through [member clarity] meters of water.
+		</member>
+		<member name="curve" type="Curve3D" setter="set_curve" getter="get_curve">
+			The middle of a river, from its source to its mouth, in the node's own space. The water slopes with it.
+		</member>
+		<member name="deep_color" type="Color" setter="set_deep_color" getter="get_deep_color" default="Color(0.02, 0.15, 0.18, 1)">
+			The color of water that is too deep to see the ground.
+		</member>
+		<member name="default_depth" type="float" setter="set_default_depth" getter="get_default_depth" default="20.0">
+			The depth where there is no ground, and outside of [member ground_size].
+		</member>
+		<member name="fetch" type="float" setter="set_fetch" getter="get_fetch" default="0.0">
+			How far the wind has blown over open water. More makes longer and higher waves. At [code]0.0[/code], the shape decides: 50 km for a sea, the size of a lake, and eight times the width of a river.
+		</member>
+		<member name="flow_speed" type="float" setter="set_flow_speed" getter="get_flow_speed" default="1.5">
+			The average speed of a river. It is faster where it is deep or narrow.
+		</member>
+		<member name="foam_amount" type="float" setter="set_foam_amount" getter="get_foam_amount" default="1.0">
+			How much foam there is, on crests, shores and rapids alike.
+		</member>
+		<member name="whitecaps" type="float" setter="set_whitecaps" getter="get_whitecaps" default="1.0">
+			How many waves break and turn white, compared with a real sea in this wind.
+		</member>
+		<member name="ground_enabled" type="bool" setter="set_ground_enabled" getter="get_ground_enabled" default="true">
+			If [code]true[/code], the node looks at the meshes under and around the water when it enters the scene. Shore foam lines, calm water behind walls, surf, and the flow of a river need this.
+		</member>
+		<member name="ground_mask" type="int" setter="set_ground_mask" getter="get_ground_mask" default="4294967295">
+			The render layers that count as ground. Leave out what moves, such as boats.
+		</member>
+		<member name="ground_resolution" type="int" setter="set_ground_resolution" getter="get_ground_resolution" default="512">
+			How many points the longer side of the ground map has.
+		</member>
+		<member name="ground_size" type="Vector2" setter="set_ground_size" getter="get_ground_size" default="Vector2(200, 200)">
+			The area of a sea that has ground, around the node.
+		</member>
+		<member name="light_pattern" type="float" setter="set_light_pattern" getter="get_light_pattern" default="1.0">
+			How strong the moving light on the ground is.
+		</member>
+		<member name="light_sharpness" type="float" setter="set_light_sharpness" getter="get_light_sharpness" default="1.6">
+			How much steeper the waves count for the light on the ground. [code]1.0[/code] is what the visible waves do.
+		</member>
+		<member name="look" type="int" setter="set_look" getter="get_look" enum="MathdotWaterBody3D.Look" default="0">
+			Whether the water looks real or drawn.
+		</member>
+		<member name="reflections" type="float" setter="set_reflections" getter="get_reflections" default="1.0">
+			How much the water mirrors what is on the screen. The sky and reflection probes always show.
+		</member>
+		<member name="refraction" type="float" setter="set_refraction" getter="get_refraction" default="1.0">
+			How much the waves bend what is under them.
+		</member>
+		<member name="river_width" type="float" setter="set_river_width" getter="get_river_width" default="10.0">
+			The width of a river's surface. Make it a little wider than its bed, so that the banks cut it off.
+		</member>
+		<member name="shape" type="int" setter="set_shape" getter="get_shape" enum="MathdotWaterBody3D.Shape" default="0">
+			Whether this is a sea that reaches to the horizon, a rectangle, or a river along [member curve].
+		</member>
+		<member name="shore_foam" type="float" setter="set_shore_foam" getter="get_shore_foam" default="0.3">
+			Foam covers the edge until the water is this deep.
+		</member>
+		<member name="size" type="Vector2" setter="set_size" getter="get_size" default="Vector2(100, 100)">
+			The size of a lake.
+		</member>
+		<member name="sun" type="NodePath" setter="set_sun" getter="get_sun" default="NodePath(&quot;&quot;)">
+			The light that draws the pattern on the ground. If empty, the first [DirectionalLight3D] in the scene.
+		</member>
+		<member name="surf_height" type="float" setter="set_surf_height" getter="get_surf_height" default="0.0">
+			The height of long waves that roll onto beaches and break there. Their crests turn toward the shore.
+		</member>
+		<member name="surf_period" type="float" setter="set_surf_period" getter="get_surf_period" default="7.0">
+			Seconds between two of those waves.
+		</member>
+		<member name="swell" type="float" setter="set_swell" getter="get_swell" default="0.3">
+			How much the waves line up instead of running in many directions.
+		</member>
+		<member name="wave_scale" type="float" setter="set_wave_scale" getter="get_wave_scale" default="1.0">
+			Makes all waves higher or lower.
+		</member>
+		<member name="wave_seed" type="int" setter="set_wave_seed" getter="get_wave_seed" default="1">
+			Another number gives other waves of the same kind.
+		</member>
+		<member name="wind_direction" type="float" setter="set_wind_direction" getter="get_wind_direction" default="0.0">
+			Where the wind blows, in degrees. [code]0.0[/code] is toward +X, [code]90.0[/code] toward +Z.
+		</member>
+		<member name="wind_speed" type="float" setter="set_wind_speed" getter="get_wind_speed" default="8.0">
+			How strong the wind is that made the waves.
+		</member>
+	</members>
+	<constants>
+		<constant name="SHAPE_SEA" value="0" enum="Shape">
+			Water up to the horizon.
+		</constant>
+		<constant name="SHAPE_LAKE" value="1" enum="Shape">
+			A rectangle of water. The ground cuts out the shape of the shore.
+		</constant>
+		<constant name="SHAPE_RIVER" value="2" enum="Shape">
+			Water that flows along a curve.
+		</constant>
+		<constant name="LOOK_REALISTIC" value="0" enum="Look">
+			Water that looks real.
+		</constant>
+		<constant name="LOOK_PAINTED" value="1" enum="Look">
+			Water for a drawn style: flat steps of color, clear lines of foam and a net of light.
+		</constant>
+	</constants>
+</class>
