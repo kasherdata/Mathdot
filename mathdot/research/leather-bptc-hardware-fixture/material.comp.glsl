@@ -19,13 +19,13 @@ layout(set=0,binding=4,std140) uniform Decoding {
  vec4 coefficient[5];
 } decode;
 #endif
-layout(push_constant,std430) uniform Params {float fine_resolution;float cell_size;float blend_width;uint tile_size;uint seed;uint width;uint height;float extent;float foreshorten;float angle;float pan;float light_angle;float light_z;} pc;
+layout(push_constant,std430) uniform Params {float fine_resolution;float cell_size;float blend_width;uint tile_size;uint seed;uint width;uint height;float extent;float foreshorten;float angle;float pan;float light_angle;float light_z;float derivative_scale;} pc;
 layout(set=0,binding=5,rgba16f) uniform writeonly image2D material_color;
 layout(set=0,binding=7,rgba16f) uniform writeonly image2D material_normal;
 layout(set=0,binding=8,rgba16f) uniform writeonly image2D shaded;
 vec2 uv_at(vec2 pixel){
  vec2 q=(pixel/vec2(pc.width,pc.height)-.5)*pc.extent;
- q.x*=pc.foreshorten;
+ q.y/=pc.foreshorten;
  float c=cos(pc.angle),s=sin(pc.angle);
  return vec2(.5+pc.pan,.5)+mat2(c,s,-s,c)*q/(1.0+.35*(pixel.y/float(pc.height)-.5));
 }
@@ -53,7 +53,7 @@ uint hash_cell(ivec2 c){
 }
 void main(){
  ivec2 id=ivec2(gl_GlobalInvocationID.xy);if(id.x>=int(pc.width)||id.y>=int(pc.height))return;
- vec2 px=vec2(id)+.5,uv=uv_at(px),du=uv_at(px+vec2(1,0))-uv,dv=uv_at(px+vec2(0,1))-uv;
+ vec2 px=vec2(id)+.5,uv=uv_at(px),du=(uv_at(px+vec2(1,0))-uv)*pc.derivative_scale,dv=(uv_at(px+vec2(0,1))-uv)*pc.derivative_scale;
  vec4 C=textureGrad(base_color_ao,uv,du,dv),N=textureGrad(base_normal_rm,uv,du,dv);
 #ifdef BASE_PLANES
  vec3 orm=textureGrad(base_orm,uv,du,dv).rgb;C.a=orm.r;N.z=orm.g;N.w=orm.b;
