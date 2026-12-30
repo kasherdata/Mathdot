@@ -464,7 +464,29 @@ Known limitations: needs an eyeball of its own. No frame times; not run on
   Windows (passes a Windows compiler's syntax check).
 ```
 
-Next in this lane: MOTION-BLUR.
+### MOTION-BLUR
+
+```
+Task ID: MOTION-BLUR
+Owner: Cloud Claude, gap lane
+Status: first version on review/claude-cloud-motion-blur (8f9ada9b), waits for timing.
+Base commit and branch: review/claude-cloud-eyes
+Reserved source paths (all new):
+  servers/rendering/renderer_rd/effects/motion_blur.cpp, .h
+  servers/rendering/renderer_rd/shaders/effects/motion_blur*.glsl
+  mathdot/checks/motion-blur/, mathdot/research/motion-blur/
+Other affected shared paths: render_forward_clustered.cpp (three conditions
+  that ask for motion vectors), renderer_scene_render_rd.cpp and .h (one block
+  after depth of field), rendering_server.cpp and ProjectSettings.xml (settings)
+Goal: blur along the way of what moves, with the camera's share turned down at
+  will. Setting rendering/mathdot/motion_blur/enabled, off by default.
+Baseline and acceptance: 64 pictures added up. Pixels that are clearly off:
+  0.1 to 0.3 %, without blur 0.8 to 4.5 %. Off is the same as 880e4780.
+Known limitations: Forward+ only; see-through things have no motion of their
+  own. No frame times; not run on Windows or Direct3D 12.
+```
+
+**For the lane that puts everything together:** `review/claude-cloud-motion-blur` holds everything of this lane since `review/claude-cloud-near-look`: lamp shadows 2, relief 2, cloth, eyes and motion blur. One merge is enough. This lane is done with its list and goes on only if asked.
 
 ### FIRE-SMOKE-MAGIC
 
