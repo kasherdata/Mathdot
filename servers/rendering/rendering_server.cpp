@@ -3694,6 +3694,8 @@ void RenderingServer::init() {
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/lamp_shadows/steps", PROPERTY_HINT_RANGE, "8,64,1"), 24);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/lamp_shadows/thickness", PROPERTY_HINT_RANGE, "0.05,2,0.01,or_greater,suffix:m"), 0.4f);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/lamp_shadows/lamp_size", PROPERTY_HINT_RANGE, "0,1,0.01,or_greater,suffix:m"), 0.08f);
+	GLOBAL_DEF_RST("rendering/mathdot/skin/real_size", false);
+	GLOBAL_DEF_RST(PropertyInfo(Variant::FLOAT, "rendering/mathdot/skin/scale", PROPERTY_HINT_RANGE, "0.1,4,0.01,or_greater"), 1.0f);
 
 	GLOBAL_DEF("rendering/lights_and_shadows/contact_shadow/enabled", false);
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/lights_and_shadows/contact_shadow/shadow_length", PROPERTY_HINT_ENUM, "Short (Fast),Medium (Average),Long (Slow)"), 1);

@@ -159,9 +159,10 @@ public:
 	/* subsurface scattering */
 	void sss_set_quality(RSE::SubSurfaceScatteringQuality p_quality);
 	RSE::SubSurfaceScatteringQuality sss_get_quality() const;
+	bool sss_is_real_size() const { return sss_real_size && sss_quality != RSE::SUB_SURFACE_SCATTERING_QUALITY_DISABLED; }
 	void sss_set_scale(float p_scale, float p_depth_scale);
 
-	void sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_diffuse, RID p_depth, const Projection &p_camera, const Size2i &p_screen_size);
+	void sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_diffuse, RID p_depth, const Projection &p_camera, const Size2i &p_screen_size, bool p_packed_skin = false);
 
 	/* Screen Space Shadows */
 	struct SSCSRenderBuffers {
@@ -199,6 +200,8 @@ private:
 	RSE::SubSurfaceScatteringQuality sss_quality = RSE::SUB_SURFACE_SCATTERING_QUALITY_MEDIUM;
 	float sss_scale = 0.05;
 	float sss_depth_scale = 0.01;
+	bool sss_real_size = false;
+	float sss_real_scale = 1.0;
 
 	/* SS Downsampler */
 
@@ -547,6 +550,7 @@ private:
 		SUBSURFACE_SCATTERING_MODE_LOW_QUALITY,
 		SUBSURFACE_SCATTERING_MODE_MEDIUM_QUALITY,
 		SUBSURFACE_SCATTERING_MODE_HIGH_QUALITY,
+		SUBSURFACE_SCATTERING_MODE_REAL_SIZE,
 		SUBSURFACE_SCATTERING_MODE_MAX
 	};
 
@@ -561,6 +565,11 @@ private:
 		float scale;
 
 		float depth_scale;
+		// For real sizes.
+		float depth_a;
+		float depth_b;
+		float projection_scale;
+		uint32_t packed;
 		uint32_t pad[3];
 	};
 

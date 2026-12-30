@@ -377,11 +377,15 @@ SSEffects::SSEffects() {
 	sss_scale = GLOBAL_GET("rendering/environment/subsurface_scattering/subsurface_scattering_scale");
 	sss_depth_scale = GLOBAL_GET("rendering/environment/subsurface_scattering/subsurface_scattering_depth_scale");
 
+	sss_real_size = GLOBAL_GET("rendering/mathdot/skin/real_size");
+	sss_real_scale = GLOBAL_GET("rendering/mathdot/skin/scale");
+
 	{
 		Vector<String> sss_modes;
 		sss_modes.push_back("\n#define USE_11_SAMPLES\n");
 		sss_modes.push_back("\n#define USE_17_SAMPLES\n");
 		sss_modes.push_back("\n#define USE_25_SAMPLES\n");
+		sss_modes.push_back("\n#define USE_REAL_SIZE\n");
 
 		sss.shader.initialize(sss_modes);
 
@@ -1902,7 +1906,7 @@ void SSEffects::sss_set_scale(float p_scale, float p_depth_scale) {
 	sss_depth_scale = p_depth_scale;
 }
 
-void SSEffects::sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_diffuse, RID p_depth, const Projection &p_camera, const Size2i &p_screen_size) {
+void SSEffects::sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_diffuse, RID p_depth, const Projection &p_camera, const Size2i &p_screen_size, bool p_packed_skin) {
 	UniformSetCacheRD *uniform_set_cache = UniformSetCacheRD::get_singleton();
 	ERR_FAIL_NULL(uniform_set_cache);
 	MaterialStorage *material_storage = MaterialStorage::get_singleton();
@@ -1934,8 +1938,22 @@ void SSEffects::sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffer
 		sss.push_constant.scale = sss_scale;
 		sss.push_constant.depth_scale = sss_depth_scale;
 
-		RID shader = sss.shader.version_get_shader(sss.shader_version, sss_quality - 1);
-		RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, sss.pipelines[sss_quality - 1].get_rid());
+		int mode = sss_quality - 1;
+		Projection projection;
+		if (sss_real_size) {
+			mode = SUBSURFACE_SCATTERING_MODE_REAL_SIZE;
+			Projection correction;
+			correction.set_depth_correction(true);
+			projection = correction * p_camera;
+			sss.push_constant.depth_a = projection.columns[2][2];
+			sss.push_constant.depth_b = projection.columns[3][2];
+			sss.push_constant.projection_scale = 0.5f * Math::abs(projection.columns[0][0]);
+			sss.push_constant.scale = sss_real_scale;
+			sss.push_constant.packed = p_packed_skin;
+		}
+
+		RID shader = sss.shader.version_get_shader(sss.shader_version, mode);
+		RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, sss.pipelines[mode].get_rid());
 
 		RD::Uniform u_diffuse_with_sampler(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 0, Vector<RID>({ default_sampler, p_diffuse }));
 		RD::Uniform u_diffuse(RD::UNIFORM_TYPE_IMAGE, 0, Vector<RID>({ p_diffuse }));
@@ -1962,6 +1980,9 @@ void SSEffects::sub_surface_scattering(Ref<RenderSceneBuffersRD> p_render_buffer
 		RD::get_singleton()->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 2, u_depth_with_sampler), 2);
 
 		sss.push_constant.vertical = true;
+		if (sss_real_size) {
+			sss.push_constant.projection_scale = 0.5f * Math::abs(projection.columns[1][1]);
+		}
 		RD::get_singleton()->compute_list_set_push_constant(compute_list, &sss.push_constant, sizeof(SubSurfaceScatteringPushConstant));
 
 		RD::get_singleton()->compute_list_dispatch_threads(compute_list, p_screen_size.width, p_screen_size.height, 1);
