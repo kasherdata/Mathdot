@@ -1,0 +1,278 @@
+{
+  "native": {
+    "constant": {
+      "cases": 12,
+      "radiusError": 8.344650304081824e-8,
+      "bakedError": 8.344650304081824e-8,
+      "models": {
+        "native": {
+          "max": 0.0037088430840596415,
+          "meanRms": 0.0016193683478587996,
+          "gt15": 0,
+          "bandMax": 0.003924955867821515,
+          "meanBandRms": 0.001632679833371982,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {},
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        },
+        "central": {
+          "max": 0.0037115394175196324,
+          "meanRms": 0.0017721065464180181,
+          "gt15": 0,
+          "bandMax": 0.003924955867821515,
+          "meanBandRms": 0.0017855406439565083,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {
+            "V": 0,
+            "UV": 0,
+            "T": 0.00004419684410100766,
+            "weights": 0,
+            "bones": 0
+          },
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        },
+        "bisector": {
+          "max": 0.0037115394175196324,
+          "meanRms": 0.0017809880805303307,
+          "gt15": 0,
+          "bandMax": 0.003924955867821515,
+          "meanBandRms": 0.0017941287069292735,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {
+            "V": 0,
+            "UV": 0,
+            "T": 0.00004419684410100766,
+            "weights": 0,
+            "bones": 0
+          },
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        },
+        "cylinder": {
+          "max": 0.0037088430840596415,
+          "meanRms": 0.0016193683478587996,
+          "gt15": 0,
+          "bandMax": 0.003924955867821515,
+          "meanBandRms": 0.001632679833371982,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {},
+          "maxDiffCylinder": 0.003496683367072624,
+          "sidePosDiff": 5.960464499743523e-8
+        }
+      }
+    },
+    "linear": {
+      "cases": 24,
+      "radiusError": 1.1920928999487046e-7,
+      "bakedError": 1.1920928999487046e-7,
+      "models": {
+        "native": {
+          "max": 75.96499297391772,
+          "meanRms": 41.977832465712126,
+          "gt15": 2992,
+          "bandMax": 75.96500904494836,
+          "meanBandRms": 41.97783805215069,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {},
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        },
+        "central": {
+          "max": 0.0055872315170468435,
+          "meanRms": 0.0025597224256769784,
+          "gt15": 0,
+          "bandMax": 0.005607651465285659,
+          "meanBandRms": 0.0025629068473627045,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {
+            "V": 0,
+            "UV": 0,
+            "T": 0.00004419684410100766,
+            "weights": 0,
+            "bones": 0
+          },
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        },
+        "bisector": {
+          "max": 0.0055872315170468435,
+          "meanRms": 0.0025597224256769784,
+          "gt15": 0,
+          "bandMax": 0.005607651465285659,
+          "meanBandRms": 0.0025629068473627045,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {
+            "V": 0,
+            "UV": 0,
+            "T": 0.00004419684410100766,
+            "weights": 0,
+            "bones": 0
+          },
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        },
+        "cylinder": {
+          "max": 0.0055872315170468435,
+          "meanRms": 0.002516554376526736,
+          "gt15": 0,
+          "bandMax": 0.005607651465285659,
+          "meanBandRms": 0.0025198341674699727,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {},
+          "maxDiffCylinder": 0.003246747790143372,
+          "sidePosDiff": 1.1920929010589276e-7
+        }
+      }
+    },
+    "quadratic": {
+      "cases": 24,
+      "radiusError": 0.000020390748977971995,
+      "bakedError": 0.000020390748977971995,
+      "models": {
+        "native": {
+          "max": 82.87622007960513,
+          "meanRms": 40.54500182873905,
+          "gt15": 3128,
+          "bandMax": 82.64792099812684,
+          "meanBandRms": 42.50947882310093,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {},
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        },
+        "central": {
+          "max": 45.012765121530634,
+          "meanRms": 5.251860196497362,
+          "gt15": 68,
+          "bandMax": 18.432034900290727,
+          "meanBandRms": 3.894932876350803,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {
+            "V": 0,
+            "UV": 0,
+            "T": 0.00004419684410100766,
+            "weights": 0,
+            "bones": 0
+          },
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        },
+        "bisector": {
+          "max": 45.012765121530634,
+          "meanRms": 5.28133854941878,
+          "gt15": 68,
+          "bandMax": 13.283007881495422,
+          "meanBandRms": 3.3598870396555154,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {
+            "V": 0,
+            "UV": 0,
+            "T": 0.00004419684410100766,
+            "weights": 0,
+            "bones": 0
+          },
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        }
+      }
+    },
+    "smoothstep": {
+      "cases": 24,
+      "radiusError": 0.00004298686981196731,
+      "bakedError": 0.00004298686981196731,
+      "models": {
+        "native": {
+          "max": 80.53891422492707,
+          "meanRms": 37.7440942435347,
+          "gt15": 2856,
+          "bandMax": 80.48947112956998,
+          "meanBandRms": 42.30295613644342,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {},
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        },
+        "central": {
+          "max": 68.20597634584958,
+          "meanRms": 13.427657365679353,
+          "gt15": 408,
+          "bandMax": 18.205868551019346,
+          "meanBandRms": 4.382722948947508,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {
+            "V": 0,
+            "UV": 0,
+            "T": 0.00004419684410100766,
+            "weights": 0,
+            "bones": 0
+          },
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        },
+        "bisector": {
+          "max": 68.20597634584958,
+          "meanRms": 13.481633269559715,
+          "gt15": 408,
+          "bandMax": 14.000526419977573,
+          "meanBandRms": 3.74042517425317,
+          "capMax": 0.0008742775539070026,
+          "opposed": 0,
+          "attr": {
+            "V": 0,
+            "UV": 0,
+            "T": 0.00004419684410100766,
+            "weights": 0,
+            "bones": 0
+          },
+          "maxDiffCylinder": 0,
+          "sidePosDiff": 0
+        }
+      }
+    }
+  },
+  "cubic": {
+    "constant": {
+      "cases": 12,
+      "maxAngle": 0.00045534594639663354,
+      "meanRms": 0.00005495940461983207,
+      "maxDerivativeBound": 0.00004450480162176973,
+      "allContained": true
+    },
+    "linear": {
+      "cases": 24,
+      "maxAngle": 0.00007885250386376291,
+      "meanRms": 0.000010575339447311969,
+      "maxDerivativeBound": 0.00006357828799726424,
+      "allContained": true
+    },
+    "quadratic": {
+      "cases": 24,
+      "maxAngle": 0.07066965477463695,
+      "meanRms": 0.006664905207030621,
+      "maxDerivativeBound": 0.010875066121585064,
+      "allContained": true
+    },
+    "smoothstep": {
+      "cases": 24,
+      "maxAngle": 0.20903701207141573,
+      "meanRms": 0.024821791335756765,
+      "maxDerivativeBound": 0.02292633056638256,
+      "allContained": true
+    }
+  }
+}
