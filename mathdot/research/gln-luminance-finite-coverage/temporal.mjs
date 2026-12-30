@@ -1,0 +1,5 @@
+// Separate optional temporal mathematical study, not coverage repair.
+const C=(x,l,h)=>Math.min(h,Math.max(l,x));
+function step(p,t,dt,k,mode,l,h){if(mode==="compute")return C(p+(t-p)*k*dt,l,h);if(mode==="raster")return p+(C(t,l,h)-p)*C(k*dt,0,1);if(mode==="exact")return p+(C(t,l,h)-p)*(-Math.expm1(-k*dt));}
+let rows=[];for(let [prev,target,k,lo,hi] of [[1,4,3,.01,64],[1,100,3,.5,8],[4,.001,3,.5,8],[1,4,5,.5,8]])for(let fps of [1,2,5,15,30,60,144,240]){let row={prev,target,k,lo,hi,fps,results:{}};for(let m of ["compute","raster","exact"]){let p=prev,over=0,min=p,max=p;for(let i=0;i<fps;i++){p=step(p,target,1/fps,k,m,lo,hi);min=Math.min(min,p);max=Math.max(max,p);if(p>Math.max(prev,C(target,lo,hi))||p<Math.min(prev,C(target,lo,hi)))over++;}row.results[m]={p,min,max,over};}rows.push(row);}
+console.log(JSON.stringify({cases:rows.length,rows}));
