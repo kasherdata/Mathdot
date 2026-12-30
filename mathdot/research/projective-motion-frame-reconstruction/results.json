@@ -1,0 +1,859 @@
+{
+  "raster": {
+    "translation": {
+      "n": 116640,
+      "geometryPixels": 35544,
+      "stats": {
+        "nearest": {
+          "wrongID": 11635,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.1295063704818336,
+          "geomRms": 0.18980529302078172,
+          "sourceReadsPerPixel": 0
+        },
+        "crossfade": {
+          "wrongID": 11635,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.11008568476064402,
+          "geomRms": 0.16458746832576598,
+          "sourceReadsPerPixel": 0
+        },
+        "linear-screen": {
+          "wrongID": 525,
+          "holes": 612,
+          "accepted": 116028,
+          "sourceReads": 214357,
+          "rms": 0.024384690212744004,
+          "geomRms": 0.023130772253101877,
+          "sourceReadsPerPixel": 1.8377657750342935
+        },
+        "linear-world": {
+          "wrongID": 525,
+          "holes": 612,
+          "accepted": 116028,
+          "sourceReads": 214357,
+          "rms": 0.024384690234424706,
+          "geomRms": 0.02313077232810505,
+          "sourceReadsPerPixel": 1.8377657750342935
+        },
+        "pose-path": {
+          "wrongID": 525,
+          "holes": 612,
+          "accepted": 116028,
+          "sourceReads": 214357,
+          "rms": 0.024384690234424706,
+          "geomRms": 0.02313077232810505,
+          "sourceReadsPerPixel": 1.8377657750342935
+        }
+      },
+      "trajectory": {
+        "max": 1.5888218580782548e-14,
+        "rms": 4.574133233252156e-15,
+        "n": 1500
+      }
+    },
+    "perspective": {
+      "n": 116640,
+      "geometryPixels": 36896,
+      "stats": {
+        "nearest": {
+          "wrongID": 19777,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.15456542630404793,
+          "geomRms": 0.21763322166631788,
+          "sourceReadsPerPixel": 0
+        },
+        "crossfade": {
+          "wrongID": 19777,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.1314742472228469,
+          "geomRms": 0.1936822584312915,
+          "sourceReadsPerPixel": 0
+        },
+        "linear-screen": {
+          "wrongID": 7138,
+          "holes": 2198,
+          "accepted": 114442,
+          "sourceReads": 200759,
+          "rms": 0.09292288636299573,
+          "geomRms": 0.1166703016435806,
+          "sourceReadsPerPixel": 1.721184842249657
+        },
+        "linear-world": {
+          "wrongID": 1871,
+          "holes": 2188,
+          "accepted": 114452,
+          "sourceReads": 198704,
+          "rms": 0.0415157817010074,
+          "geomRms": 0.03574729884604742,
+          "sourceReadsPerPixel": 1.7035665294924554
+        },
+        "pose-path": {
+          "wrongID": 1871,
+          "holes": 2188,
+          "accepted": 114452,
+          "sourceReads": 198704,
+          "rms": 0.0415157817010074,
+          "geomRms": 0.03574729884604742,
+          "sourceReadsPerPixel": 1.7035665294924554
+        }
+      },
+      "trajectory": {
+        "max": 8.45214887212169,
+        "rms": 1.7774675971440606,
+        "n": 1500
+      }
+    },
+    "rotation": {
+      "n": 116640,
+      "geometryPixels": 35405,
+      "stats": {
+        "nearest": {
+          "wrongID": 13242,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.14488597581591628,
+          "geomRms": 0.21098038670414856,
+          "sourceReadsPerPixel": 0
+        },
+        "crossfade": {
+          "wrongID": 13242,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.12328367674863082,
+          "geomRms": 0.18633455898033705,
+          "sourceReadsPerPixel": 0
+        },
+        "linear-screen": {
+          "wrongID": 3026,
+          "holes": 1411,
+          "accepted": 115229,
+          "sourceReads": 210424,
+          "rms": 0.07104966721872348,
+          "geomRms": 0.10046083199434362,
+          "sourceReadsPerPixel": 1.8040466392318244
+        },
+        "linear-world": {
+          "wrongID": 1461,
+          "holes": 1472,
+          "accepted": 115168,
+          "sourceReads": 209953,
+          "rms": 0.04706151099941801,
+          "geomRms": 0.07266397690739823,
+          "sourceReadsPerPixel": 1.800008573388203
+        },
+        "pose-path": {
+          "wrongID": 910,
+          "holes": 1447,
+          "accepted": 115193,
+          "sourceReads": 210299,
+          "rms": 0.03780962200147852,
+          "geomRms": 0.052196309015869524,
+          "sourceReadsPerPixel": 1.802974965706447
+        }
+      },
+      "trajectory": {
+        "max": 6.2056353708037895,
+        "rms": 0.7899590399260984,
+        "n": 1500
+      }
+    },
+    "occluders": {
+      "n": 116640,
+      "geometryPixels": 38638,
+      "stats": {
+        "nearest": {
+          "wrongID": 19526,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.15317550008138797,
+          "geomRms": 0.21312568480151545,
+          "sourceReadsPerPixel": 0
+        },
+        "crossfade": {
+          "wrongID": 19526,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.13343749991222223,
+          "geomRms": 0.1813830464162644,
+          "sourceReadsPerPixel": 0
+        },
+        "linear-screen": {
+          "wrongID": 7375,
+          "holes": 2951,
+          "accepted": 113689,
+          "sourceReads": 195589,
+          "rms": 0.09220125057538227,
+          "geomRms": 0.10391492296012729,
+          "sourceReadsPerPixel": 1.676860425240055
+        },
+        "linear-world": {
+          "wrongID": 2795,
+          "holes": 3415,
+          "accepted": 113225,
+          "sourceReads": 193406,
+          "rms": 0.05357895823794904,
+          "geomRms": 0.056196257389267326,
+          "sourceReadsPerPixel": 1.6581447187928668
+        },
+        "pose-path": {
+          "wrongID": 2795,
+          "holes": 3415,
+          "accepted": 113225,
+          "sourceReads": 193406,
+          "rms": 0.05357895823794904,
+          "geomRms": 0.056196257389267326,
+          "sourceReadsPerPixel": 1.6581447187928668
+        }
+      },
+      "trajectory": {
+        "max": 5.105984648469009,
+        "rms": 0.9602692969247645,
+        "n": 2100
+      }
+    },
+    "hair": {
+      "n": 116640,
+      "geometryPixels": 7394,
+      "stats": {
+        "nearest": {
+          "wrongID": 12643,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.12077764546699964,
+          "geomRms": 0.3449478163440685,
+          "sourceReadsPerPixel": 0
+        },
+        "crossfade": {
+          "wrongID": 12643,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.10804907656207625,
+          "geomRms": 0.339202065591137,
+          "sourceReadsPerPixel": 0
+        },
+        "linear-screen": {
+          "wrongID": 5191,
+          "holes": 1219,
+          "accepted": 115421,
+          "sourceReads": 216382,
+          "rms": 0.0815398889670193,
+          "geomRms": 0.2412563587330737,
+          "sourceReadsPerPixel": 1.8551268861454047
+        },
+        "linear-world": {
+          "wrongID": 1126,
+          "holes": 1143,
+          "accepted": 115497,
+          "sourceReads": 216446,
+          "rms": 0.046514940202394085,
+          "geomRms": 0.1670150029923137,
+          "sourceReadsPerPixel": 1.8556755829903977
+        },
+        "pose-path": {
+          "wrongID": 1126,
+          "holes": 1143,
+          "accepted": 115497,
+          "sourceReads": 216446,
+          "rms": 0.046514940202394085,
+          "geomRms": 0.1670150029923137,
+          "sourceReadsPerPixel": 1.8556755829903977
+        }
+      },
+      "trajectory": {
+        "max": 3.9517879216342733,
+        "rms": 0.6351699870192721,
+        "n": 3600
+      }
+    },
+    "changing-light": {
+      "n": 116640,
+      "geometryPixels": 31217,
+      "stats": {
+        "nearest": {
+          "wrongID": 10532,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.12702933853980336,
+          "geomRms": 0.2053030579017253,
+          "sourceReadsPerPixel": 0
+        },
+        "crossfade": {
+          "wrongID": 10532,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.10991161372008612,
+          "geomRms": 0.18080708453835762,
+          "sourceReadsPerPixel": 0
+        },
+        "linear-screen": {
+          "wrongID": 2201,
+          "holes": 580,
+          "accepted": 116060,
+          "sourceReads": 215650,
+          "rms": 0.06681644368210136,
+          "geomRms": 0.10795149333212449,
+          "sourceReadsPerPixel": 1.8488511659807956
+        },
+        "linear-world": {
+          "wrongID": 3569,
+          "holes": 14283,
+          "accepted": 102357,
+          "sourceReads": 190528,
+          "rms": 0.08478299954112985,
+          "geomRms": 0.15688127626392323,
+          "sourceReadsPerPixel": 1.6334705075445817
+        },
+        "pose-path": {
+          "wrongID": 3292,
+          "holes": 14379,
+          "accepted": 102261,
+          "sourceReads": 190600,
+          "rms": 0.08340726590315999,
+          "geomRms": 0.15424906147576764,
+          "sourceReadsPerPixel": 1.634087791495199
+        }
+      },
+      "trajectory": {
+        "max": 2.885400631147597,
+        "rms": 0.52783434091132,
+        "n": 1500
+      }
+    }
+  },
+  "deformation": {
+    "deforming": {
+      "n": 116640,
+      "geometryPixels": 22145,
+      "stats": {
+        "nearest": {
+          "wrongID": 13695,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.1415533481403447,
+          "geomRms": 0.25326662241326736,
+          "sourceReadsPerPixel": 0
+        },
+        "crossfade": {
+          "wrongID": 13695,
+          "holes": 0,
+          "accepted": 116640,
+          "sourceReads": 0,
+          "rms": 0.1247835006674129,
+          "geomRms": 0.22718193256839211,
+          "sourceReadsPerPixel": 0
+        },
+        "linear-screen": {
+          "wrongID": 10813,
+          "holes": 611,
+          "accepted": 116029,
+          "sourceReads": 212955,
+          "rms": 0.1271937928006631,
+          "geomRms": 0.21729292570529496,
+          "sourceReadsPerPixel": 1.8257458847736625
+        },
+        "linear-world": {
+          "wrongID": 10927,
+          "holes": 631,
+          "accepted": 116009,
+          "sourceReads": 212662,
+          "rms": 0.12736826938400084,
+          "geomRms": 0.21914527644047932,
+          "sourceReadsPerPixel": 1.8232338820301783
+        },
+        "pose-path": {
+          "wrongID": 1358,
+          "holes": 1435,
+          "accepted": 115205,
+          "sourceReads": 210892,
+          "rms": 0.043372682111366564,
+          "geomRms": 0.04066206117771406,
+          "sourceReadsPerPixel": 1.8080589849108368
+        }
+      },
+      "trajectory": {
+        "max": 7.397297958743665,
+        "rms": 2.509184530954411,
+        "n": 1500
+      }
+    }
+  },
+  "certificates": {
+    "flat": {
+      "n": 1800,
+      "samples": 162000,
+      "violation": 0,
+      "linearViolation": 0,
+      "formulaMax": 1.432144669219779e-14,
+      "accept025": 1800,
+      "accept05": 1800,
+      "ratioAccept025": 1800,
+      "ratioAccept05": 1800,
+      "ratioViolation": 0,
+      "ratioMean": 0,
+      "oracle025": 1800,
+      "oracle05": 1800,
+      "bound": 0,
+      "trueMax": 5.7355182318952905e-15,
+      "rotBound": 0,
+      "rotMax": 3.7066853345777665e-15
+    },
+    "gentle": {
+      "n": 1800,
+      "samples": 162000,
+      "violation": 0,
+      "linearViolation": 0,
+      "formulaMax": 1.372426478019051e-14,
+      "accept025": 1800,
+      "accept05": 1800,
+      "ratioAccept025": 1800,
+      "ratioAccept05": 1800,
+      "ratioViolation": 0,
+      "ratioMean": 0.006896558401337729,
+      "oracle025": 1800,
+      "oracle05": 1800,
+      "bound": 0.007949393162587949,
+      "trueMax": 0.00564123291395384,
+      "rotBound": 0.0009738297219249706,
+      "rotMax": 0.0007262562586290558
+    },
+    "moderate": {
+      "n": 1800,
+      "samples": 162000,
+      "violation": 0,
+      "linearViolation": 0,
+      "formulaMax": 1.3988810110276972e-14,
+      "accept025": 1431,
+      "accept05": 1724,
+      "ratioAccept025": 1523,
+      "ratioAccept05": 1756,
+      "ratioViolation": 0,
+      "ratioMean": 0.14253182703052206,
+      "oracle025": 1654,
+      "oracle05": 1781,
+      "bound": 0.16429284898246768,
+      "trueMax": 0.10181929647010604,
+      "rotBound": 0.03370499747587176,
+      "rotMax": 0.025020876902910962
+    },
+    "hard": {
+      "n": 1800,
+      "samples": 162000,
+      "violation": 0,
+      "linearViolation": 0,
+      "formulaMax": 2.353672812205332e-14,
+      "accept025": 244,
+      "accept05": 540,
+      "ratioAccept025": 291,
+      "ratioAccept05": 617,
+      "ratioViolation": 0,
+      "ratioMean": 1.410954999338414,
+      "oracle025": 491,
+      "oracle05": 925,
+      "bound": 1.6547914318494499,
+      "trueMax": 0.9050939131950735,
+      "rotBound": 0.42395170463246895,
+      "rotMax": 0.28256829154133967
+    },
+    "rotation": {
+      "n": 1800,
+      "samples": 162000,
+      "violation": 0,
+      "linearViolation": 0,
+      "formulaMax": 1.174060848541103e-14,
+      "accept025": 556,
+      "accept05": 753,
+      "ratioAccept025": 566,
+      "ratioAccept05": 775,
+      "ratioViolation": 0,
+      "ratioMean": 1.2437642704053344,
+      "oracle025": 718,
+      "oracle05": 1018,
+      "bound": 1.3391217111577933,
+      "trueMax": 0.6705860056519898,
+      "rotBound": 1.078096425860382,
+      "rotMax": 0.6277853713691002
+    }
+  },
+  "radiance": {
+    "translation": {
+      "n": 25049,
+      "geom": 0,
+      "baseSum": 0.022452551061581467,
+      "lipSum": 0.015554756837841363,
+      "momentSum": 0.01432300362997764,
+      "lipAccept": 17838,
+      "momentAccept": 22237,
+      "fastAccept": 20227,
+      "fastEligible": 21664,
+      "fastViol": 0,
+      "fastResid": 1.2959208739370121e-15,
+      "fastBound": 0.03103666758309381,
+      "fastRms": 0.015150601455076776,
+      "hybridFast": 0.02121585557964432,
+      "lipViol": 0,
+      "momentViol": 0,
+      "momentAny": 22845,
+      "lipBound": 0.03603053384392987,
+      "momentBound": 0.023295094537688837,
+      "taps": 6.691085472473951,
+      "triTests": 38.57060162082319,
+      "missing": 170,
+      "hybridLip": 0.021461117351292292,
+      "hybridMoment": 0.020557368502567966
+    },
+    "perspective": {
+      "n": 27348,
+      "geom": 0,
+      "baseSum": 0.01903230345595249,
+      "lipSum": 0.013891872843667497,
+      "momentSum": 0.012130530224541195,
+      "lipAccept": 20051,
+      "momentAccept": 24009,
+      "fastAccept": 22339,
+      "fastEligible": 23904,
+      "fastViol": 0,
+      "fastResid": 1.7554167342883507e-15,
+      "fastBound": 0.02660586525619654,
+      "fastRms": 0.013073697717577585,
+      "hybridFast": 0.017529688137680403,
+      "lipViol": 0,
+      "momentViol": 0,
+      "momentAny": 25022,
+      "lipBound": 0.03319185100026748,
+      "momentBound": 0.021537689905088454,
+      "taps": 6.361342694164107,
+      "triTests": 34.52299985373702,
+      "missing": 69,
+      "hybridLip": 0.0180594211733957,
+      "hybridMoment": 0.0168085734513287
+    },
+    "rotation": {
+      "n": 26121,
+      "geom": 0,
+      "baseSum": 0.020711288761506484,
+      "lipSum": 0.013814310859606972,
+      "momentSum": 0.01207081320596234,
+      "lipAccept": 18625,
+      "momentAccept": 22827,
+      "fastAccept": 21266,
+      "fastEligible": 22649,
+      "fastViol": 0,
+      "fastResid": 1.8527756293938587e-15,
+      "fastBound": 0.02778237571953701,
+      "fastRms": 0.013140354731254964,
+      "hybridFast": 0.018742228467679294,
+      "lipViol": 0,
+      "momentViol": 0,
+      "momentAny": 23800,
+      "lipBound": 0.033870960338932415,
+      "momentBound": 0.021887090141369147,
+      "taps": 6.830825772367061,
+      "triTests": 40.23712721565024,
+      "missing": 36,
+      "hybridLip": 0.01957809426438587,
+      "hybridMoment": 0.01756027642203605
+    },
+    "occluders": {
+      "n": 31482,
+      "geom": 0,
+      "baseSum": 0.040331669276996246,
+      "lipSum": 0.02637063792102155,
+      "momentSum": 0.025338242380851757,
+      "lipAccept": 19635,
+      "momentAccept": 25866,
+      "fastAccept": 23689,
+      "fastEligible": 25799,
+      "fastViol": 0,
+      "fastResid": 1.4054300946555646e-15,
+      "fastBound": 0.044531464263036766,
+      "fastRms": 0.025875159753791236,
+      "hybridFast": 0.03953335416198742,
+      "lipViol": 0,
+      "momentViol": 0,
+      "momentAny": 27353,
+      "lipBound": 0.050770673307269476,
+      "momentBound": 0.039410386013565925,
+      "taps": 5.589670287783496,
+      "triTests": 26.318626516739723,
+      "missing": 977,
+      "hybridLip": 0.039846942215497366,
+      "hybridMoment": 0.03919687168122035
+    },
+    "hair": {
+      "n": 4990,
+      "geom": 0,
+      "baseSum": 0.16438622587250706,
+      "lipSum": 0.12151565854452043,
+      "momentSum": 0.1215030025810085,
+      "lipAccept": 215,
+      "momentAccept": 235,
+      "fastAccept": 215,
+      "fastEligible": 1023,
+      "fastViol": 0,
+      "fastResid": 6.087272963323595e-15,
+      "fastBound": 0.34323189364674833,
+      "fastRms": 0.12151564464070977,
+      "hybridFast": 0.16368974414718337,
+      "lipViol": 0,
+      "momentViol": 0,
+      "momentAny": 1657,
+      "lipBound": 0.34323852356043744,
+      "momentBound": 0.3428963206348569,
+      "taps": 3.337875751503006,
+      "triTests": 6.056713426853707,
+      "missing": 529,
+      "hybridLip": 0.1636897544687253,
+      "hybridMoment": 0.1636218936886907
+    }
+  },
+  "splat": {
+    "translation": {
+      "n": 116640,
+      "geom": 34883,
+      "stats": {
+        "linear": {
+          "wrong": 2805,
+          "holes": 528,
+          "work": 233280,
+          "fragments": 433100,
+          "rms": 0.05450144564867435,
+          "geomRms": 0.04811147087081537,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.7131344307270235
+        },
+        "ratio": {
+          "wrong": 2805,
+          "holes": 528,
+          "work": 233280,
+          "fragments": 433100,
+          "rms": 0.05450144564867435,
+          "geomRms": 0.04811147087081537,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.7131344307270235
+        },
+        "half-ratio": {
+          "wrong": 2805,
+          "holes": 528,
+          "work": 233280,
+          "fragments": 433100,
+          "rms": 0.05450144564867435,
+          "geomRms": 0.04811147087081537,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.7131344307270235
+        },
+        "pose": {
+          "wrong": 2805,
+          "holes": 528,
+          "work": 233280,
+          "fragments": 433100,
+          "rms": 0.05450144564867435,
+          "geomRms": 0.048111470870815375,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.7131344307270235
+        }
+      }
+    },
+    "perspective": {
+      "n": 116640,
+      "geom": 32509,
+      "stats": {
+        "linear": {
+          "wrong": 5735,
+          "holes": 591,
+          "work": 233280,
+          "fragments": 415875,
+          "rms": 0.08308879839112376,
+          "geomRms": 0.10653367445386398,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.565457818930041
+        },
+        "ratio": {
+          "wrong": 4479,
+          "holes": 625,
+          "work": 233280,
+          "fragments": 417688,
+          "rms": 0.07261129029995184,
+          "geomRms": 0.094434286388177,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.5810013717421123
+        },
+        "half-ratio": {
+          "wrong": 4479,
+          "holes": 625,
+          "work": 233280,
+          "fragments": 417688,
+          "rms": 0.07263124356166493,
+          "geomRms": 0.09441910181082898,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.5810013717421123
+        },
+        "pose": {
+          "wrong": 4479,
+          "holes": 625,
+          "work": 233280,
+          "fragments": 417688,
+          "rms": 0.07261129029995182,
+          "geomRms": 0.09443428638817698,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.5810013717421123
+        }
+      }
+    },
+    "rotation": {
+      "n": 116640,
+      "geom": 27825,
+      "stats": {
+        "linear": {
+          "wrong": 3462,
+          "holes": 524,
+          "work": 233280,
+          "fragments": 390953,
+          "rms": 0.07013351846069445,
+          "geomRms": 0.0883564642865239,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.3517918381344307
+        },
+        "ratio": {
+          "wrong": 2881,
+          "holes": 563,
+          "work": 233280,
+          "fragments": 392280,
+          "rms": 0.06427700362870567,
+          "geomRms": 0.08531626495604629,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.3631687242798356
+        },
+        "half-ratio": {
+          "wrong": 2880,
+          "holes": 563,
+          "work": 233280,
+          "fragments": 392281,
+          "rms": 0.06425938009682625,
+          "geomRms": 0.08530302548728669,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.3631772976680385
+        },
+        "pose": {
+          "wrong": 3029,
+          "holes": 542,
+          "work": 233280,
+          "fragments": 392217,
+          "rms": 0.06547923942056268,
+          "geomRms": 0.08338168914832902,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 3.3626286008230455
+        }
+      }
+    },
+    "occluders": {
+      "n": 116640,
+      "geom": 41131,
+      "stats": {
+        "linear": {
+          "wrong": 9157,
+          "holes": 1916,
+          "work": 233280,
+          "fragments": 494791,
+          "rms": 0.10365899656497718,
+          "geomRms": 0.10639694193120641,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 4.2420353223593965
+        },
+        "ratio": {
+          "wrong": 6457,
+          "holes": 2230,
+          "work": 233280,
+          "fragments": 495405,
+          "rms": 0.08259217546401096,
+          "geomRms": 0.08119424611871477,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 4.247299382716049
+        },
+        "half-ratio": {
+          "wrong": 6459,
+          "holes": 2231,
+          "work": 233280,
+          "fragments": 495404,
+          "rms": 0.0826007246761419,
+          "geomRms": 0.08119427102212971,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 4.247290809327846
+        },
+        "pose": {
+          "wrong": 6457,
+          "holes": 2230,
+          "work": 233280,
+          "fragments": 495405,
+          "rms": 0.08259217546401096,
+          "geomRms": 0.08119424611871474,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 4.247299382716049
+        }
+      }
+    },
+    "hair": {
+      "n": 116640,
+      "geom": 6528,
+      "stats": {
+        "linear": {
+          "wrong": 6490,
+          "holes": 280,
+          "work": 233280,
+          "fragments": 268138,
+          "rms": 0.09200843282594491,
+          "geomRms": 0.2449683933761694,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 2.2988511659807958
+        },
+        "ratio": {
+          "wrong": 4983,
+          "holes": 285,
+          "work": 233280,
+          "fragments": 268359,
+          "rms": 0.08186968539580035,
+          "geomRms": 0.20317849010020417,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 2.3007458847736624
+        },
+        "half-ratio": {
+          "wrong": 4986,
+          "holes": 285,
+          "work": 233280,
+          "fragments": 268359,
+          "rms": 0.08189494597276806,
+          "geomRms": 0.20324171421961157,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 2.3007458847736624
+        },
+        "pose": {
+          "wrong": 4983,
+          "holes": 285,
+          "work": 233280,
+          "fragments": 268359,
+          "rms": 0.08186968539580035,
+          "geomRms": 0.20317849010020417,
+          "workPerPixel": 2,
+          "fragmentsPerPixel": 2.3007458847736624
+        }
+      }
+    }
+  }
+}
