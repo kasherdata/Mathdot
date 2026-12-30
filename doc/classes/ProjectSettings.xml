@@ -3356,6 +3356,21 @@
 		<member name="rendering/mathdot/lamp_shadows/thickness" type="float" setter="" getter="" default="0.4">
 			How thick things are taken to be, in meters, because the camera only sees their front. Too low values leave gaps in shadows, too high values make shadows that are too wide.
 		</member>
+		<member name="rendering/mathdot/motion_blur/camera_motion" type="float" setter="" getter="" default="1.0">
+			How much of the camera's own motion blurs the picture. With [code]0.0[/code], only things that move by themselves are blurred. In a game where the camera follows a character, lower values keep the ground sharp while one walks.
+		</member>
+		<member name="rendering/mathdot/motion_blur/enabled" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], things that move fast are blurred along their way, as by a camera whose shutter stays open for a moment. Only in the Forward+ renderer, not in the editor's own views, and not in viewports with a transparent background or in VR. See-through materials and particles have no motion of their own and are blurred like what is behind them.
+		</member>
+		<member name="rendering/mathdot/motion_blur/longest" type="float" setter="" getter="" default="0.08">
+			The longest blur, as a part of the height of the picture. Longer ones are cut.
+		</member>
+		<member name="rendering/mathdot/motion_blur/samples" type="int" setter="" getter="" default="16">
+			How often the picture is read for each blurred pixel. More are smoother and slower.
+		</member>
+		<member name="rendering/mathdot/motion_blur/shutter" type="float" setter="" getter="" default="0.5">
+			How long the shutter is open, as a part of a sixtieth of a second. [code]0.5[/code] looks like film. The blur stays as long at any frame rate.
+		</member>
 		<member name="rendering/mathdot/skin/real_size" type="bool" setter="" getter="" default="false">
 			If [code]true[/code], materials with [member BaseMaterial3D.subsurf_scatter_enabled] spread light as far as real skin does, in millimeters. Otherwise, light spreads over the same part of the screen at any distance, so faces turn waxy a few steps away. Light also stops at gaps, for example between a finger and the face behind it, and with [member BaseMaterial3D.subsurf_scatter_skin_mode], freckles and pores stay sharp. If [member BaseMaterial3D.subsurf_scatter_transmittance_enabled] is on too, the sun glows red through ears and fingers, and [member BaseMaterial3D.subsurf_scatter_transmittance_depth] isn't used.
 			Real skin has a [member BaseMaterial3D.subsurf_scatter_strength] of [code]1.0[/code]. [member rendering/environment/subsurface_scattering/subsurface_scattering_quality] must not be disabled, but its levels and scales aren't used.
