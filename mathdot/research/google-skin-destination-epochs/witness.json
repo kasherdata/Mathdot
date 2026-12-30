@@ -1,0 +1,34 @@
+{
+  "checks": 6138,
+  "errors": 0,
+  "witness": {
+    "destination0FromFrame0": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "destination1FromFrame1": [
+      0.25,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "referenceFrame2": [
+      0.25,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "naiveWrong": true,
+    "correctDestinationEpoch": 0,
+    "lastBoneChange": 1,
+    "wrongPreviousFrameEpoch": 1
+  }
+}
