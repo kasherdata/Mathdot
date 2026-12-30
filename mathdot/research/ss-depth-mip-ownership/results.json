@@ -1,0 +1,2113 @@
+{
+  "cases": [
+    {
+      "base": [
+        8,
+        8
+      ],
+      "mode": "native",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            4,
+            4
+          ],
+          "lanes": 64,
+          "outOfDestCandidates": 0,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            2,
+            2
+          ],
+          "lanes": 16,
+          "outOfDestCandidates": 0,
+          "validStores": 16,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            1,
+            1
+          ],
+          "lanes": 16,
+          "outOfDestCandidates": 0,
+          "validStores": 16,
+          "missing": 0,
+          "multiple": 4,
+          "maxW": 4,
+          "invalidReadAddresses": 16,
+          "readsNonOwner": 24
+        },
+        {
+          "mip": 4,
+          "dest": [
+            1,
+            1
+          ],
+          "lanes": 16,
+          "outOfDestCandidates": 0,
+          "validStores": 16,
+          "missing": 0,
+          "multiple": 4,
+          "maxW": 4,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        8,
+        8
+      ],
+      "mode": "fixed",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            4,
+            4
+          ],
+          "lanes": 64,
+          "outOfDestCandidates": 0,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            2,
+            2
+          ],
+          "lanes": 16,
+          "outOfDestCandidates": 0,
+          "validStores": 16,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            1,
+            1
+          ],
+          "lanes": 4,
+          "outOfDestCandidates": 0,
+          "validStores": 4,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 4,
+          "dest": [
+            1,
+            1
+          ],
+          "lanes": 4,
+          "outOfDestCandidates": 0,
+          "validStores": 4,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        16,
+        16
+      ],
+      "mode": "native",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            8,
+            8
+          ],
+          "lanes": 256,
+          "outOfDestCandidates": 0,
+          "validStores": 256,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            4,
+            4
+          ],
+          "lanes": 64,
+          "outOfDestCandidates": 0,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            2,
+            2
+          ],
+          "lanes": 64,
+          "outOfDestCandidates": 0,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 16,
+          "maxW": 4,
+          "invalidReadAddresses": 64,
+          "readsNonOwner": 96
+        },
+        {
+          "mip": 4,
+          "dest": [
+            1,
+            1
+          ],
+          "lanes": 64,
+          "outOfDestCandidates": 0,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 4,
+          "maxW": 16,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        16,
+        16
+      ],
+      "mode": "fixed",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            8,
+            8
+          ],
+          "lanes": 256,
+          "outOfDestCandidates": 0,
+          "validStores": 256,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            4,
+            4
+          ],
+          "lanes": 64,
+          "outOfDestCandidates": 0,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            2,
+            2
+          ],
+          "lanes": 16,
+          "outOfDestCandidates": 0,
+          "validStores": 16,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 4,
+          "dest": [
+            1,
+            1
+          ],
+          "lanes": 4,
+          "outOfDestCandidates": 0,
+          "validStores": 4,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        17,
+        13
+      ],
+      "mode": "native",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            8,
+            6
+          ],
+          "lanes": 384,
+          "outOfDestCandidates": 192,
+          "validStores": 192,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            4,
+            3
+          ],
+          "lanes": 96,
+          "outOfDestCandidates": 48,
+          "validStores": 48,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            2,
+            1
+          ],
+          "lanes": 96,
+          "outOfDestCandidates": 64,
+          "validStores": 32,
+          "missing": 0,
+          "multiple": 8,
+          "maxW": 4,
+          "invalidReadAddresses": 96,
+          "readsNonOwner": 144
+        },
+        {
+          "mip": 4,
+          "dest": [
+            1,
+            1
+          ],
+          "lanes": 96,
+          "outOfDestCandidates": 32,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 4,
+          "maxW": 16,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        17,
+        13
+      ],
+      "mode": "fixed",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            8,
+            6
+          ],
+          "lanes": 384,
+          "outOfDestCandidates": 192,
+          "validStores": 192,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            4,
+            3
+          ],
+          "lanes": 96,
+          "outOfDestCandidates": 48,
+          "validStores": 48,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            2,
+            1
+          ],
+          "lanes": 24,
+          "outOfDestCandidates": 16,
+          "validStores": 8,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 4,
+          "dest": [
+            1,
+            1
+          ],
+          "lanes": 8,
+          "outOfDestCandidates": 4,
+          "validStores": 4,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        24,
+        24
+      ],
+      "mode": "native",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            12,
+            12
+          ],
+          "lanes": 576,
+          "outOfDestCandidates": 0,
+          "validStores": 576,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            6,
+            6
+          ],
+          "lanes": 144,
+          "outOfDestCandidates": 0,
+          "validStores": 144,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            3,
+            3
+          ],
+          "lanes": 144,
+          "outOfDestCandidates": 0,
+          "validStores": 144,
+          "missing": 0,
+          "multiple": 36,
+          "maxW": 4,
+          "invalidReadAddresses": 144,
+          "readsNonOwner": 216
+        },
+        {
+          "mip": 4,
+          "dest": [
+            1,
+            1
+          ],
+          "lanes": 144,
+          "outOfDestCandidates": 80,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 4,
+          "maxW": 16,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        24,
+        24
+      ],
+      "mode": "fixed",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            12,
+            12
+          ],
+          "lanes": 576,
+          "outOfDestCandidates": 0,
+          "validStores": 576,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            6,
+            6
+          ],
+          "lanes": 144,
+          "outOfDestCandidates": 0,
+          "validStores": 144,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            3,
+            3
+          ],
+          "lanes": 36,
+          "outOfDestCandidates": 0,
+          "validStores": 36,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 4,
+          "dest": [
+            1,
+            1
+          ],
+          "lanes": 16,
+          "outOfDestCandidates": 12,
+          "validStores": 4,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        960,
+        540
+      ],
+      "mode": "native",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            480,
+            270
+          ],
+          "lanes": 522240,
+          "outOfDestCandidates": 3840,
+          "validStores": 518400,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            240,
+            135
+          ],
+          "lanes": 130560,
+          "outOfDestCandidates": 960,
+          "validStores": 129600,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            120,
+            67
+          ],
+          "lanes": 130560,
+          "outOfDestCandidates": 1920,
+          "validStores": 128640,
+          "missing": 0,
+          "multiple": 32160,
+          "maxW": 4,
+          "invalidReadAddresses": 130560,
+          "readsNonOwner": 195840
+        },
+        {
+          "mip": 4,
+          "dest": [
+            60,
+            33
+          ],
+          "lanes": 130560,
+          "outOfDestCandidates": 3840,
+          "validStores": 126720,
+          "missing": 0,
+          "multiple": 7920,
+          "maxW": 16,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        960,
+        540
+      ],
+      "mode": "fixed",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            480,
+            270
+          ],
+          "lanes": 522240,
+          "outOfDestCandidates": 3840,
+          "validStores": 518400,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            240,
+            135
+          ],
+          "lanes": 130560,
+          "outOfDestCandidates": 960,
+          "validStores": 129600,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            120,
+            67
+          ],
+          "lanes": 32640,
+          "outOfDestCandidates": 480,
+          "validStores": 32160,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 4,
+          "dest": [
+            60,
+            33
+          ],
+          "lanes": 8160,
+          "outOfDestCandidates": 240,
+          "validStores": 7920,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        1920,
+        1080
+      ],
+      "mode": "native",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            960,
+            540
+          ],
+          "lanes": 2073600,
+          "outOfDestCandidates": 0,
+          "validStores": 2073600,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            480,
+            270
+          ],
+          "lanes": 518400,
+          "outOfDestCandidates": 0,
+          "validStores": 518400,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            240,
+            135
+          ],
+          "lanes": 518400,
+          "outOfDestCandidates": 0,
+          "validStores": 518400,
+          "missing": 0,
+          "multiple": 129600,
+          "maxW": 4,
+          "invalidReadAddresses": 518400,
+          "readsNonOwner": 777600
+        },
+        {
+          "mip": 4,
+          "dest": [
+            120,
+            67
+          ],
+          "lanes": 518400,
+          "outOfDestCandidates": 3840,
+          "validStores": 514560,
+          "missing": 0,
+          "multiple": 32160,
+          "maxW": 16,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        1920,
+        1080
+      ],
+      "mode": "fixed",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            960,
+            540
+          ],
+          "lanes": 2073600,
+          "outOfDestCandidates": 0,
+          "validStores": 2073600,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            480,
+            270
+          ],
+          "lanes": 518400,
+          "outOfDestCandidates": 0,
+          "validStores": 518400,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            240,
+            135
+          ],
+          "lanes": 129600,
+          "outOfDestCandidates": 0,
+          "validStores": 129600,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 4,
+          "dest": [
+            120,
+            67
+          ],
+          "lanes": 32640,
+          "outOfDestCandidates": 480,
+          "validStores": 32160,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        959,
+        539
+      ],
+      "mode": "native",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            479,
+            269
+          ],
+          "lanes": 522240,
+          "outOfDestCandidates": 6836,
+          "validStores": 515404,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            239,
+            134
+          ],
+          "lanes": 130560,
+          "outOfDestCandidates": 2456,
+          "validStores": 128104,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            119,
+            67
+          ],
+          "lanes": 130560,
+          "outOfDestCandidates": 2992,
+          "validStores": 127568,
+          "missing": 0,
+          "multiple": 31892,
+          "maxW": 4,
+          "invalidReadAddresses": 130560,
+          "readsNonOwner": 195840
+        },
+        {
+          "mip": 4,
+          "dest": [
+            59,
+            33
+          ],
+          "lanes": 130560,
+          "outOfDestCandidates": 5952,
+          "validStores": 124608,
+          "missing": 0,
+          "multiple": 7788,
+          "maxW": 16,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        959,
+        539
+      ],
+      "mode": "fixed",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            479,
+            269
+          ],
+          "lanes": 522240,
+          "outOfDestCandidates": 6836,
+          "validStores": 515404,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            239,
+            134
+          ],
+          "lanes": 130560,
+          "outOfDestCandidates": 2456,
+          "validStores": 128104,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            119,
+            67
+          ],
+          "lanes": 32640,
+          "outOfDestCandidates": 748,
+          "validStores": 31892,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 4,
+          "dest": [
+            59,
+            33
+          ],
+          "lanes": 8160,
+          "outOfDestCandidates": 372,
+          "validStores": 7788,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        480,
+        270
+      ],
+      "mode": "native",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            240,
+            135
+          ],
+          "lanes": 130560,
+          "outOfDestCandidates": 960,
+          "validStores": 129600,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            120,
+            67
+          ],
+          "lanes": 32640,
+          "outOfDestCandidates": 480,
+          "validStores": 32160,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            60,
+            33
+          ],
+          "lanes": 32640,
+          "outOfDestCandidates": 960,
+          "validStores": 31680,
+          "missing": 0,
+          "multiple": 7920,
+          "maxW": 4,
+          "invalidReadAddresses": 32640,
+          "readsNonOwner": 48960
+        },
+        {
+          "mip": 4,
+          "dest": [
+            30,
+            16
+          ],
+          "lanes": 32640,
+          "outOfDestCandidates": 1920,
+          "validStores": 30720,
+          "missing": 0,
+          "multiple": 1920,
+          "maxW": 16,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        480,
+        270
+      ],
+      "mode": "fixed",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            240,
+            135
+          ],
+          "lanes": 130560,
+          "outOfDestCandidates": 960,
+          "validStores": 129600,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            120,
+            67
+          ],
+          "lanes": 32640,
+          "outOfDestCandidates": 480,
+          "validStores": 32160,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            60,
+            33
+          ],
+          "lanes": 8160,
+          "outOfDestCandidates": 240,
+          "validStores": 7920,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 4,
+          "dest": [
+            30,
+            16
+          ],
+          "lanes": 2040,
+          "outOfDestCandidates": 120,
+          "validStores": 1920,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        32,
+        3
+      ],
+      "mode": "native",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            16,
+            1
+          ],
+          "lanes": 256,
+          "outOfDestCandidates": 192,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            8,
+            1
+          ],
+          "lanes": 64,
+          "outOfDestCandidates": 32,
+          "validStores": 32,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            4,
+            1
+          ],
+          "lanes": 64,
+          "outOfDestCandidates": 0,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 16,
+          "maxW": 4,
+          "invalidReadAddresses": 64,
+          "readsNonOwner": 96
+        },
+        {
+          "mip": 4,
+          "dest": [
+            2,
+            1
+          ],
+          "lanes": 64,
+          "outOfDestCandidates": 0,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 8,
+          "maxW": 8,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    },
+    {
+      "base": [
+        32,
+        3
+      ],
+      "mode": "fixed",
+      "levels": [
+        {
+          "mip": 1,
+          "dest": [
+            16,
+            1
+          ],
+          "lanes": 256,
+          "outOfDestCandidates": 192,
+          "validStores": 64,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 2,
+          "dest": [
+            8,
+            1
+          ],
+          "lanes": 64,
+          "outOfDestCandidates": 32,
+          "validStores": 32,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 3,
+          "dest": [
+            4,
+            1
+          ],
+          "lanes": 16,
+          "outOfDestCandidates": 0,
+          "validStores": 16,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        },
+        {
+          "mip": 4,
+          "dest": [
+            2,
+            1
+          ],
+          "lanes": 8,
+          "outOfDestCandidates": 0,
+          "validStores": 8,
+          "missing": 0,
+          "multiple": 0,
+          "maxW": 1,
+          "invalidReadAddresses": 0,
+          "readsNonOwner": 0
+        }
+      ]
+    }
+  ],
+  "numeric": [
+    {
+      "regime": "flat",
+      "mip3Comparisons": 256,
+      "errors": 0,
+      "mip4Comparisons": 64,
+      "expectedTopLeft": 0,
+      "approxMean": 0,
+      "approxMax": 0
+    },
+    {
+      "regime": "ramp",
+      "mip3Comparisons": 256,
+      "errors": 0,
+      "mip4Comparisons": 64,
+      "expectedTopLeft": 0,
+      "approxMean": 0.11803604662418365,
+      "approxMax": 0.11803650856018066
+    },
+    {
+      "regime": "edge",
+      "mip3Comparisons": 256,
+      "errors": 0,
+      "mip4Comparisons": 64,
+      "expectedTopLeft": 0,
+      "approxMean": 0,
+      "approxMax": 0
+    },
+    {
+      "regime": "checker",
+      "mip3Comparisons": 256,
+      "errors": 0,
+      "mip4Comparisons": 64,
+      "expectedTopLeft": 0,
+      "approxMean": 0,
+      "approxMax": 0
+    },
+    {
+      "regime": "thin_near",
+      "mip3Comparisons": 256,
+      "errors": 0,
+      "mip4Comparisons": 64,
+      "expectedTopLeft": 0,
+      "approxMean": 3,
+      "approxMax": 6
+    },
+    {
+      "regime": "curved",
+      "mip3Comparisons": 256,
+      "errors": 0,
+      "mip4Comparisons": 64,
+      "expectedTopLeft": 0,
+      "approxMean": 0.39710158482193947,
+      "approxMax": 1.4429998397827148
+    }
+  ],
+  "modes": {
+    "0": 8,
+    "1": 8,
+    "2": 34,
+    "3": 16,
+    "4": 1,
+    "5": 1,
+    "6": 32
+  },
+  "qualityRows": [
+    {
+      "ao": 0,
+      "il": 0,
+      "ha": false,
+      "hi": false,
+      "mode": 4,
+      "useMips": false
+    },
+    {
+      "ao": 0,
+      "il": 0,
+      "ha": false,
+      "hi": true,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 0,
+      "ha": true,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 0,
+      "ha": true,
+      "hi": true,
+      "mode": 5,
+      "useMips": false
+    },
+    {
+      "ao": 0,
+      "il": 1,
+      "ha": false,
+      "hi": false,
+      "mode": 0,
+      "useMips": false
+    },
+    {
+      "ao": 0,
+      "il": 1,
+      "ha": false,
+      "hi": true,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 1,
+      "ha": true,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 1,
+      "ha": true,
+      "hi": true,
+      "mode": 1,
+      "useMips": false
+    },
+    {
+      "ao": 0,
+      "il": 2,
+      "ha": false,
+      "hi": false,
+      "mode": 0,
+      "useMips": false
+    },
+    {
+      "ao": 0,
+      "il": 2,
+      "ha": false,
+      "hi": true,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 2,
+      "ha": true,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 2,
+      "ha": true,
+      "hi": true,
+      "mode": 1,
+      "useMips": false
+    },
+    {
+      "ao": 0,
+      "il": 3,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 3,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 3,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 3,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 4,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 4,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 4,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 0,
+      "il": 4,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 0,
+      "ha": false,
+      "hi": false,
+      "mode": 0,
+      "useMips": false
+    },
+    {
+      "ao": 1,
+      "il": 0,
+      "ha": false,
+      "hi": true,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 0,
+      "ha": true,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 0,
+      "ha": true,
+      "hi": true,
+      "mode": 1,
+      "useMips": false
+    },
+    {
+      "ao": 1,
+      "il": 1,
+      "ha": false,
+      "hi": false,
+      "mode": 0,
+      "useMips": false
+    },
+    {
+      "ao": 1,
+      "il": 1,
+      "ha": false,
+      "hi": true,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 1,
+      "ha": true,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 1,
+      "ha": true,
+      "hi": true,
+      "mode": 1,
+      "useMips": false
+    },
+    {
+      "ao": 1,
+      "il": 2,
+      "ha": false,
+      "hi": false,
+      "mode": 0,
+      "useMips": false
+    },
+    {
+      "ao": 1,
+      "il": 2,
+      "ha": false,
+      "hi": true,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 2,
+      "ha": true,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 2,
+      "ha": true,
+      "hi": true,
+      "mode": 1,
+      "useMips": false
+    },
+    {
+      "ao": 1,
+      "il": 3,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 3,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 3,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 3,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 4,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 4,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 4,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 1,
+      "il": 4,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 0,
+      "ha": false,
+      "hi": false,
+      "mode": 0,
+      "useMips": false
+    },
+    {
+      "ao": 2,
+      "il": 0,
+      "ha": false,
+      "hi": true,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 0,
+      "ha": true,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 0,
+      "ha": true,
+      "hi": true,
+      "mode": 1,
+      "useMips": false
+    },
+    {
+      "ao": 2,
+      "il": 1,
+      "ha": false,
+      "hi": false,
+      "mode": 0,
+      "useMips": false
+    },
+    {
+      "ao": 2,
+      "il": 1,
+      "ha": false,
+      "hi": true,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 1,
+      "ha": true,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 1,
+      "ha": true,
+      "hi": true,
+      "mode": 1,
+      "useMips": false
+    },
+    {
+      "ao": 2,
+      "il": 2,
+      "ha": false,
+      "hi": false,
+      "mode": 0,
+      "useMips": false
+    },
+    {
+      "ao": 2,
+      "il": 2,
+      "ha": false,
+      "hi": true,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 2,
+      "ha": true,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 2,
+      "ha": true,
+      "hi": true,
+      "mode": 1,
+      "useMips": false
+    },
+    {
+      "ao": 2,
+      "il": 3,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 3,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 3,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 3,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 4,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 4,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 4,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 2,
+      "il": 4,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 0,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 0,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 0,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 0,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 1,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 1,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 1,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 1,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 2,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 2,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 2,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 2,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 3,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 3,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 3,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 3,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 4,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 4,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 4,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 3,
+      "il": 4,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 0,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 0,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 0,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 0,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 1,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 1,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 1,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 1,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 2,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 2,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 2,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 2,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 3,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 3,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 3,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 3,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 4,
+      "ha": false,
+      "hi": false,
+      "mode": 2,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 4,
+      "ha": false,
+      "hi": true,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 4,
+      "ha": true,
+      "hi": false,
+      "mode": 6,
+      "useMips": true
+    },
+    {
+      "ao": 4,
+      "il": 4,
+      "ha": true,
+      "hi": true,
+      "mode": 3,
+      "useMips": true
+    }
+  ]
+}
