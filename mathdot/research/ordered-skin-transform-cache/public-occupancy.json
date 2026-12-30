@@ -1,0 +1,1324 @@
+{
+  "RiggedSimple": {
+    "gltf": "a8f3cabe330dc4fbd512d826969d5d065c1b9f58",
+    "bin": "dd3200d6ed19b94fab18fadaa622f099afad587b",
+    "surfaces": [
+      {
+        "mesh": 0,
+        "primitive": 0,
+        "slots": 4,
+        "N": 160,
+        "U": 3,
+        "ratio": 0.01875,
+        "rigid": 128,
+        "onehot": 128,
+        "nonzero": 192,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 3,
+        "hybridVertices": 160,
+        "hybridWorkFractionSaved": 0.98125,
+        "distribution": [
+          64,
+          64,
+          32
+        ]
+      }
+    ]
+  },
+  "CesiumMan": {
+    "gltf": "f474e54a73329809726566a139861ac65884b830",
+    "bin": "d78b75cfb0d9a1204316c4301aae66ca1c0839b6",
+    "surfaces": [
+      {
+        "mesh": 0,
+        "primitive": 0,
+        "slots": 4,
+        "N": 3273,
+        "U": 1945,
+        "ratio": 0.5942560342193706,
+        "rigid": 458,
+        "onehot": 458,
+        "nonzero": 7645,
+        "uniqueBones": 19,
+        "wholeCache32KiB": false,
+        "hybridEntries": 59,
+        "hybridVertices": 697,
+        "hybridWorkFractionSaved": 0.19492820042774214,
+        "distribution": [
+          392,
+          18,
+          18,
+          15,
+          15,
+          7,
+          7,
+          6,
+          6,
+          5
+        ]
+      }
+    ]
+  },
+  "Fox": {
+    "gltf": "e35b7d741bf2103de9d4936c1fc765916ab536c5",
+    "bin": "41e41dc2f8550a9d322f615f38c29aac5c58ad25",
+    "surfaces": [
+      {
+        "mesh": 0,
+        "primitive": 0,
+        "slots": 4,
+        "N": 1728,
+        "U": 75,
+        "ratio": 0.043402777777777776,
+        "rigid": 772,
+        "onehot": 772,
+        "nonzero": 2729,
+        "uniqueBones": 22,
+        "wholeCache32KiB": true,
+        "hybridEntries": 75,
+        "hybridVertices": 1728,
+        "hybridWorkFractionSaved": 0.9565972222222222,
+        "distribution": [
+          224,
+          93,
+          72,
+          68,
+          66,
+          58,
+          50,
+          49,
+          49,
+          49
+        ]
+      }
+    ]
+  },
+  "RiggedFigure": {
+    "gltf": "8952a0cc7548b45d851957bfb736d672b27cf50e",
+    "bin": "6590bd1f0f742cd04fe5860da0f093583cff1c5e",
+    "surfaces": [
+      {
+        "mesh": 0,
+        "primitive": 0,
+        "slots": 4,
+        "N": 370,
+        "U": 124,
+        "ratio": 0.33513513513513515,
+        "rigid": 36,
+        "onehot": 36,
+        "nonzero": 1001,
+        "uniqueBones": 19,
+        "wholeCache32KiB": false,
+        "hybridEntries": 34,
+        "hybridVertices": 171,
+        "hybridWorkFractionSaved": 0.37027027027027026,
+        "distribution": [
+          14,
+          14,
+          7,
+          6,
+          6,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  "BrainStem": {
+    "gltf": "b0a768a2c024e83f4ea88f56341622fe424de29d",
+    "bin": "a684a8f3ea96953630e64babe15c93c75c3035cf",
+    "surfaces": [
+      {
+        "mesh": 0,
+        "primitive": 0,
+        "slots": 4,
+        "N": 538,
+        "U": 1,
+        "ratio": 0.0018587360594795538,
+        "rigid": 538,
+        "onehot": 538,
+        "nonzero": 538,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 538,
+        "hybridWorkFractionSaved": 0.9981412639405205,
+        "distribution": [
+          538
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 1,
+        "slots": 4,
+        "N": 1019,
+        "U": 6,
+        "ratio": 0.005888125613346418,
+        "rigid": 1019,
+        "onehot": 1019,
+        "nonzero": 1019,
+        "uniqueBones": 6,
+        "wholeCache32KiB": true,
+        "hybridEntries": 6,
+        "hybridVertices": 1019,
+        "hybridWorkFractionSaved": 0.9941118743866536,
+        "distribution": [
+          233,
+          233,
+          233,
+          144,
+          88,
+          88
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 2,
+        "slots": 4,
+        "N": 195,
+        "U": 3,
+        "ratio": 0.015384615384615385,
+        "rigid": 195,
+        "onehot": 195,
+        "nonzero": 195,
+        "uniqueBones": 3,
+        "wholeCache32KiB": true,
+        "hybridEntries": 3,
+        "hybridVertices": 195,
+        "hybridWorkFractionSaved": 0.9846153846153847,
+        "distribution": [
+          65,
+          65,
+          65
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 3,
+        "slots": 4,
+        "N": 1064,
+        "U": 6,
+        "ratio": 0.005639097744360902,
+        "rigid": 1064,
+        "onehot": 1064,
+        "nonzero": 1064,
+        "uniqueBones": 6,
+        "wholeCache32KiB": true,
+        "hybridEntries": 6,
+        "hybridVertices": 1064,
+        "hybridWorkFractionSaved": 0.9943609022556391,
+        "distribution": [
+          424,
+          424,
+          80,
+          80,
+          28,
+          28
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 4,
+        "slots": 4,
+        "N": 56,
+        "U": 2,
+        "ratio": 0.03571428571428571,
+        "rigid": 56,
+        "onehot": 56,
+        "nonzero": 56,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 56,
+        "hybridWorkFractionSaved": 0.9642857142857143,
+        "distribution": [
+          28,
+          28
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 5,
+        "slots": 4,
+        "N": 256,
+        "U": 2,
+        "ratio": 0.0078125,
+        "rigid": 256,
+        "onehot": 256,
+        "nonzero": 256,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 256,
+        "hybridWorkFractionSaved": 0.9921875,
+        "distribution": [
+          128,
+          128
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 6,
+        "slots": 4,
+        "N": 802,
+        "U": 2,
+        "ratio": 0.0024937655860349127,
+        "rigid": 802,
+        "onehot": 802,
+        "nonzero": 802,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 802,
+        "hybridWorkFractionSaved": 0.9975062344139651,
+        "distribution": [
+          401,
+          401
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 7,
+        "slots": 4,
+        "N": 256,
+        "U": 6,
+        "ratio": 0.0234375,
+        "rigid": 256,
+        "onehot": 256,
+        "nonzero": 256,
+        "uniqueBones": 6,
+        "wholeCache32KiB": true,
+        "hybridEntries": 6,
+        "hybridVertices": 256,
+        "hybridWorkFractionSaved": 0.9765625,
+        "distribution": [
+          80,
+          80,
+          40,
+          40,
+          8,
+          8
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 8,
+        "slots": 4,
+        "N": 40,
+        "U": 2,
+        "ratio": 0.05,
+        "rigid": 40,
+        "onehot": 40,
+        "nonzero": 40,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 40,
+        "hybridWorkFractionSaved": 0.95,
+        "distribution": [
+          20,
+          20
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 9,
+        "slots": 4,
+        "N": 360,
+        "U": 2,
+        "ratio": 0.005555555555555556,
+        "rigid": 360,
+        "onehot": 360,
+        "nonzero": 360,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 360,
+        "hybridWorkFractionSaved": 0.9944444444444445,
+        "distribution": [
+          180,
+          180
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 10,
+        "slots": 4,
+        "N": 752,
+        "U": 2,
+        "ratio": 0.0026595744680851063,
+        "rigid": 752,
+        "onehot": 752,
+        "nonzero": 752,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 752,
+        "hybridWorkFractionSaved": 0.9973404255319149,
+        "distribution": [
+          376,
+          376
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 11,
+        "slots": 4,
+        "N": 845,
+        "U": 7,
+        "ratio": 0.008284023668639054,
+        "rigid": 845,
+        "onehot": 845,
+        "nonzero": 845,
+        "uniqueBones": 7,
+        "wholeCache32KiB": true,
+        "hybridEntries": 7,
+        "hybridVertices": 845,
+        "hybridWorkFractionSaved": 0.991715976331361,
+        "distribution": [
+          320,
+          128,
+          128,
+          80,
+          80,
+          65,
+          44
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 12,
+        "slots": 4,
+        "N": 384,
+        "U": 2,
+        "ratio": 0.005208333333333333,
+        "rigid": 384,
+        "onehot": 384,
+        "nonzero": 384,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 384,
+        "hybridWorkFractionSaved": 0.9947916666666666,
+        "distribution": [
+          192,
+          192
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 13,
+        "slots": 4,
+        "N": 416,
+        "U": 4,
+        "ratio": 0.009615384615384616,
+        "rigid": 416,
+        "onehot": 416,
+        "nonzero": 416,
+        "uniqueBones": 4,
+        "wholeCache32KiB": true,
+        "hybridEntries": 4,
+        "hybridVertices": 416,
+        "hybridWorkFractionSaved": 0.9903846153846154,
+        "distribution": [
+          128,
+          128,
+          80,
+          80
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 14,
+        "slots": 4,
+        "N": 40,
+        "U": 2,
+        "ratio": 0.05,
+        "rigid": 40,
+        "onehot": 40,
+        "nonzero": 40,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 40,
+        "hybridWorkFractionSaved": 0.95,
+        "distribution": [
+          20,
+          20
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 15,
+        "slots": 4,
+        "N": 452,
+        "U": 2,
+        "ratio": 0.004424778761061947,
+        "rigid": 452,
+        "onehot": 452,
+        "nonzero": 452,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 452,
+        "hybridWorkFractionSaved": 0.995575221238938,
+        "distribution": [
+          226,
+          226
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 16,
+        "slots": 4,
+        "N": 56,
+        "U": 2,
+        "ratio": 0.03571428571428571,
+        "rigid": 56,
+        "onehot": 56,
+        "nonzero": 56,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 56,
+        "hybridWorkFractionSaved": 0.9642857142857143,
+        "distribution": [
+          28,
+          28
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 17,
+        "slots": 4,
+        "N": 384,
+        "U": 2,
+        "ratio": 0.005208333333333333,
+        "rigid": 384,
+        "onehot": 384,
+        "nonzero": 384,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 384,
+        "hybridWorkFractionSaved": 0.9947916666666666,
+        "distribution": [
+          192,
+          192
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 18,
+        "slots": 4,
+        "N": 284,
+        "U": 2,
+        "ratio": 0.007042253521126761,
+        "rigid": 284,
+        "onehot": 284,
+        "nonzero": 284,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 284,
+        "hybridWorkFractionSaved": 0.9929577464788732,
+        "distribution": [
+          142,
+          142
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 19,
+        "slots": 4,
+        "N": 184,
+        "U": 2,
+        "ratio": 0.010869565217391304,
+        "rigid": 184,
+        "onehot": 184,
+        "nonzero": 184,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 184,
+        "hybridWorkFractionSaved": 0.9891304347826086,
+        "distribution": [
+          92,
+          92
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 20,
+        "slots": 4,
+        "N": 206,
+        "U": 3,
+        "ratio": 0.014563106796116505,
+        "rigid": 206,
+        "onehot": 206,
+        "nonzero": 206,
+        "uniqueBones": 3,
+        "wholeCache32KiB": true,
+        "hybridEntries": 3,
+        "hybridVertices": 206,
+        "hybridWorkFractionSaved": 0.9854368932038835,
+        "distribution": [
+          100,
+          100,
+          6
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 21,
+        "slots": 4,
+        "N": 606,
+        "U": 2,
+        "ratio": 0.0033003300330033004,
+        "rigid": 606,
+        "onehot": 606,
+        "nonzero": 606,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 606,
+        "hybridWorkFractionSaved": 0.9966996699669967,
+        "distribution": [
+          447,
+          159
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 22,
+        "slots": 4,
+        "N": 1214,
+        "U": 3,
+        "ratio": 0.002471169686985173,
+        "rigid": 1214,
+        "onehot": 1214,
+        "nonzero": 1214,
+        "uniqueBones": 3,
+        "wholeCache32KiB": true,
+        "hybridEntries": 3,
+        "hybridVertices": 1214,
+        "hybridWorkFractionSaved": 0.9975288303130149,
+        "distribution": [
+          958,
+          168,
+          88
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 23,
+        "slots": 4,
+        "N": 1694,
+        "U": 2,
+        "ratio": 0.0011806375442739079,
+        "rigid": 1694,
+        "onehot": 1694,
+        "nonzero": 1694,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 1694,
+        "hybridWorkFractionSaved": 0.9988193624557261,
+        "distribution": [
+          1431,
+          263
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 24,
+        "slots": 4,
+        "N": 1236,
+        "U": 1,
+        "ratio": 0.0008090614886731392,
+        "rigid": 1236,
+        "onehot": 1236,
+        "nonzero": 1236,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 1236,
+        "hybridWorkFractionSaved": 0.9991909385113269,
+        "distribution": [
+          1236
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 25,
+        "slots": 4,
+        "N": 3350,
+        "U": 1,
+        "ratio": 0.00029850746268656717,
+        "rigid": 3350,
+        "onehot": 3350,
+        "nonzero": 3350,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 3350,
+        "hybridWorkFractionSaved": 0.9997014925373134,
+        "distribution": [
+          3350
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 26,
+        "slots": 4,
+        "N": 1354,
+        "U": 1,
+        "ratio": 0.0007385524372230429,
+        "rigid": 1354,
+        "onehot": 1354,
+        "nonzero": 1354,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 1354,
+        "hybridWorkFractionSaved": 0.9992614475627769,
+        "distribution": [
+          1354
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 27,
+        "slots": 4,
+        "N": 1083,
+        "U": 1,
+        "ratio": 0.0009233610341643582,
+        "rigid": 1083,
+        "onehot": 1083,
+        "nonzero": 1083,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 1083,
+        "hybridWorkFractionSaved": 0.9990766389658357,
+        "distribution": [
+          1083
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 28,
+        "slots": 4,
+        "N": 761,
+        "U": 3,
+        "ratio": 0.003942181340341655,
+        "rigid": 761,
+        "onehot": 761,
+        "nonzero": 761,
+        "uniqueBones": 3,
+        "wholeCache32KiB": true,
+        "hybridEntries": 3,
+        "hybridVertices": 761,
+        "hybridWorkFractionSaved": 0.9960578186596584,
+        "distribution": [
+          625,
+          96,
+          40
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 29,
+        "slots": 4,
+        "N": 661,
+        "U": 1,
+        "ratio": 0.0015128593040847202,
+        "rigid": 661,
+        "onehot": 661,
+        "nonzero": 661,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 661,
+        "hybridWorkFractionSaved": 0.9984871406959153,
+        "distribution": [
+          661
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 30,
+        "slots": 4,
+        "N": 440,
+        "U": 2,
+        "ratio": 0.004545454545454545,
+        "rigid": 440,
+        "onehot": 440,
+        "nonzero": 440,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 440,
+        "hybridWorkFractionSaved": 0.9954545454545455,
+        "distribution": [
+          320,
+          120
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 31,
+        "slots": 4,
+        "N": 1263,
+        "U": 2,
+        "ratio": 0.001583531274742676,
+        "rigid": 1263,
+        "onehot": 1263,
+        "nonzero": 1263,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 1263,
+        "hybridWorkFractionSaved": 0.9984164687252574,
+        "distribution": [
+          775,
+          488
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 32,
+        "slots": 4,
+        "N": 598,
+        "U": 1,
+        "ratio": 0.0016722408026755853,
+        "rigid": 598,
+        "onehot": 598,
+        "nonzero": 598,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 598,
+        "hybridWorkFractionSaved": 0.9983277591973244,
+        "distribution": [
+          598
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 33,
+        "slots": 4,
+        "N": 247,
+        "U": 1,
+        "ratio": 0.004048582995951417,
+        "rigid": 247,
+        "onehot": 247,
+        "nonzero": 247,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 247,
+        "hybridWorkFractionSaved": 0.9959514170040485,
+        "distribution": [
+          247
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 34,
+        "slots": 4,
+        "N": 1199,
+        "U": 4,
+        "ratio": 0.003336113427856547,
+        "rigid": 1199,
+        "onehot": 1199,
+        "nonzero": 1199,
+        "uniqueBones": 4,
+        "wholeCache32KiB": true,
+        "hybridEntries": 4,
+        "hybridVertices": 1199,
+        "hybridWorkFractionSaved": 0.9966638865721434,
+        "distribution": [
+          782,
+          289,
+          80,
+          48
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 35,
+        "slots": 4,
+        "N": 287,
+        "U": 1,
+        "ratio": 0.003484320557491289,
+        "rigid": 287,
+        "onehot": 287,
+        "nonzero": 287,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 287,
+        "hybridWorkFractionSaved": 0.9965156794425087,
+        "distribution": [
+          287
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 36,
+        "slots": 4,
+        "N": 246,
+        "U": 2,
+        "ratio": 0.008130081300813009,
+        "rigid": 246,
+        "onehot": 246,
+        "nonzero": 246,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 246,
+        "hybridWorkFractionSaved": 0.991869918699187,
+        "distribution": [
+          240,
+          6
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 37,
+        "slots": 4,
+        "N": 322,
+        "U": 3,
+        "ratio": 0.009316770186335404,
+        "rigid": 322,
+        "onehot": 322,
+        "nonzero": 322,
+        "uniqueBones": 3,
+        "wholeCache32KiB": true,
+        "hybridEntries": 3,
+        "hybridVertices": 322,
+        "hybridWorkFractionSaved": 0.9906832298136646,
+        "distribution": [
+          188,
+          70,
+          64
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 38,
+        "slots": 4,
+        "N": 242,
+        "U": 2,
+        "ratio": 0.008264462809917356,
+        "rigid": 242,
+        "onehot": 242,
+        "nonzero": 242,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 242,
+        "hybridWorkFractionSaved": 0.9917355371900827,
+        "distribution": [
+          124,
+          118
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 39,
+        "slots": 4,
+        "N": 113,
+        "U": 3,
+        "ratio": 0.02654867256637168,
+        "rigid": 113,
+        "onehot": 113,
+        "nonzero": 113,
+        "uniqueBones": 3,
+        "wholeCache32KiB": true,
+        "hybridEntries": 3,
+        "hybridVertices": 113,
+        "hybridWorkFractionSaved": 0.9734513274336283,
+        "distribution": [
+          55,
+          36,
+          22
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 40,
+        "slots": 4,
+        "N": 1040,
+        "U": 3,
+        "ratio": 0.0028846153846153848,
+        "rigid": 1040,
+        "onehot": 1040,
+        "nonzero": 1040,
+        "uniqueBones": 3,
+        "wholeCache32KiB": true,
+        "hybridEntries": 3,
+        "hybridVertices": 1040,
+        "hybridWorkFractionSaved": 0.9971153846153846,
+        "distribution": [
+          404,
+          323,
+          313
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 41,
+        "slots": 4,
+        "N": 326,
+        "U": 3,
+        "ratio": 0.009202453987730062,
+        "rigid": 326,
+        "onehot": 326,
+        "nonzero": 326,
+        "uniqueBones": 3,
+        "wholeCache32KiB": true,
+        "hybridEntries": 3,
+        "hybridVertices": 326,
+        "hybridWorkFractionSaved": 0.99079754601227,
+        "distribution": [
+          200,
+          66,
+          60
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 42,
+        "slots": 4,
+        "N": 1562,
+        "U": 3,
+        "ratio": 0.0019206145966709346,
+        "rigid": 1562,
+        "onehot": 1562,
+        "nonzero": 1562,
+        "uniqueBones": 3,
+        "wholeCache32KiB": true,
+        "hybridEntries": 3,
+        "hybridVertices": 1562,
+        "hybridWorkFractionSaved": 0.9980793854033291,
+        "distribution": [
+          778,
+          778,
+          6
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 43,
+        "slots": 4,
+        "N": 126,
+        "U": 2,
+        "ratio": 0.015873015873015872,
+        "rigid": 126,
+        "onehot": 126,
+        "nonzero": 126,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 126,
+        "hybridWorkFractionSaved": 0.9841269841269841,
+        "distribution": [
+          120,
+          6
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 44,
+        "slots": 4,
+        "N": 77,
+        "U": 1,
+        "ratio": 0.012987012987012988,
+        "rigid": 77,
+        "onehot": 77,
+        "nonzero": 77,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 77,
+        "hybridWorkFractionSaved": 0.987012987012987,
+        "distribution": [
+          77
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 45,
+        "slots": 4,
+        "N": 378,
+        "U": 1,
+        "ratio": 0.0026455026455026454,
+        "rigid": 378,
+        "onehot": 378,
+        "nonzero": 378,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 378,
+        "hybridWorkFractionSaved": 0.9973544973544973,
+        "distribution": [
+          378
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 46,
+        "slots": 4,
+        "N": 47,
+        "U": 1,
+        "ratio": 0.02127659574468085,
+        "rigid": 47,
+        "onehot": 47,
+        "nonzero": 47,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 47,
+        "hybridWorkFractionSaved": 0.9787234042553191,
+        "distribution": [
+          47
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 47,
+        "slots": 4,
+        "N": 68,
+        "U": 1,
+        "ratio": 0.014705882352941176,
+        "rigid": 68,
+        "onehot": 68,
+        "nonzero": 68,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 68,
+        "hybridWorkFractionSaved": 0.9852941176470589,
+        "distribution": [
+          68
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 48,
+        "slots": 4,
+        "N": 46,
+        "U": 1,
+        "ratio": 0.021739130434782608,
+        "rigid": 46,
+        "onehot": 46,
+        "nonzero": 46,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 46,
+        "hybridWorkFractionSaved": 0.9782608695652174,
+        "distribution": [
+          46
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 49,
+        "slots": 4,
+        "N": 163,
+        "U": 1,
+        "ratio": 0.006134969325153374,
+        "rigid": 163,
+        "onehot": 163,
+        "nonzero": 163,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 163,
+        "hybridWorkFractionSaved": 0.9938650306748467,
+        "distribution": [
+          163
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 50,
+        "slots": 4,
+        "N": 774,
+        "U": 1,
+        "ratio": 0.0012919896640826874,
+        "rigid": 774,
+        "onehot": 774,
+        "nonzero": 774,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 774,
+        "hybridWorkFractionSaved": 0.9987080103359173,
+        "distribution": [
+          774
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 51,
+        "slots": 4,
+        "N": 164,
+        "U": 1,
+        "ratio": 0.006097560975609756,
+        "rigid": 164,
+        "onehot": 164,
+        "nonzero": 164,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 164,
+        "hybridWorkFractionSaved": 0.9939024390243902,
+        "distribution": [
+          164
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 52,
+        "slots": 4,
+        "N": 99,
+        "U": 2,
+        "ratio": 0.020202020202020204,
+        "rigid": 99,
+        "onehot": 99,
+        "nonzero": 99,
+        "uniqueBones": 2,
+        "wholeCache32KiB": true,
+        "hybridEntries": 2,
+        "hybridVertices": 99,
+        "hybridWorkFractionSaved": 0.9797979797979798,
+        "distribution": [
+          95,
+          4
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 53,
+        "slots": 4,
+        "N": 588,
+        "U": 1,
+        "ratio": 0.0017006802721088435,
+        "rigid": 588,
+        "onehot": 588,
+        "nonzero": 588,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 588,
+        "hybridWorkFractionSaved": 0.9982993197278912,
+        "distribution": [
+          588
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 54,
+        "slots": 4,
+        "N": 816,
+        "U": 1,
+        "ratio": 0.0012254901960784314,
+        "rigid": 816,
+        "onehot": 816,
+        "nonzero": 816,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 816,
+        "hybridWorkFractionSaved": 0.9987745098039216,
+        "distribution": [
+          816
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 55,
+        "slots": 4,
+        "N": 1595,
+        "U": 1,
+        "ratio": 0.0006269592476489029,
+        "rigid": 1595,
+        "onehot": 1595,
+        "nonzero": 1595,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 1595,
+        "hybridWorkFractionSaved": 0.9993730407523511,
+        "distribution": [
+          1595
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 56,
+        "slots": 4,
+        "N": 527,
+        "U": 1,
+        "ratio": 0.0018975332068311196,
+        "rigid": 527,
+        "onehot": 527,
+        "nonzero": 527,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 527,
+        "hybridWorkFractionSaved": 0.9981024667931688,
+        "distribution": [
+          527
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 57,
+        "slots": 4,
+        "N": 131,
+        "U": 1,
+        "ratio": 0.007633587786259542,
+        "rigid": 131,
+        "onehot": 131,
+        "nonzero": 131,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 131,
+        "hybridWorkFractionSaved": 0.9923664122137404,
+        "distribution": [
+          131
+        ]
+      },
+      {
+        "mesh": 0,
+        "primitive": 58,
+        "slots": 4,
+        "N": 127,
+        "U": 1,
+        "ratio": 0.007874015748031496,
+        "rigid": 127,
+        "onehot": 127,
+        "nonzero": 127,
+        "uniqueBones": 1,
+        "wholeCache32KiB": true,
+        "hybridEntries": 1,
+        "hybridVertices": 127,
+        "hybridWorkFractionSaved": 0.9921259842519685,
+        "distribution": [
+          127
+        ]
+      }
+    ]
+  }
+}
