@@ -11,7 +11,7 @@ function native(inputs,twoNoRest=false){let q=chordal(inputs),calls=0,steps=0;if
 }
 function converged(inputs){let q=chordal(inputs);if(!q)return {q:inputs[0].q,res:Infinity,steps:0};let res=0,steps=0;for(;steps<200;steps++){let s=logstep(q,inputs);res=norm(s);if(res<1e-13)break;q=advance(q,s);}return {q,res,steps};}
 function coeff(k){let a=1;for(let i=1;i<=k;i++)a*=i/(2*i+1);return a;}
-function gate(inputs,tol,degree=2,twoNoRest=false){
+function gate(inputs,tol,degree=2,twoNoRest=false,preferPoly=false){
  const W=inputs.reduce((s,x)=>s+x.w,0);
  if(inputs.some(x=>x.w<0||!Number.isFinite(x.w)||Math.abs(norm(x.q)-1)>1e-12)||!(W>.99&&W<1.01))return {kind:'fallback',why:'input'};
  const q=chordal(inputs);if(q===null)return {kind:'fallback',why:'undefined chordal'};
@@ -20,17 +20,18 @@ function gate(inputs,tol,degree=2,twoNoRest=false){
  const h=Math.sqrt(2*T),den=1-T/2,err=(d)=>h/den*coeff(d+1)*inputs.reduce((s,{w},i)=>s+w*t[i]**(d+1),0);
  const d0=err(0),rbar=h/Math.sqrt(den);
  function contract(d){const R=rbar+2*d,m=1-R*R/2,c=Math.max(Math.abs(1-W),Math.abs(1-W*m));if(!(m>=.5)||!(c<=.5))return null;const rest=twoNoRest?0:d*(c+c*c+c*c*c);return {m,rest,zeroBound:2*(d+rest)};}
- const coarse=contract(d0);if(coarse&&coarse.zeroBound<=tol)return {kind:'zero',q,bound:coarse.zeroBound,m:coarse.m,d0,T,calc:0};
+ const coarse=contract(d0);if(!preferPoly&&coarse&&coarse.zeroBound<=tol)return {kind:'zero',q,bound:coarse.zeroBound,m:coarse.m,d0,T,calc:0};
  // positive series residual with common quaternion coordinate sum, one inverse product only.
  let v=[0,0,0,0];
  for(let i=0;i<inputs.length;i++){let p=0;for(let k=1;k<=degree;k++)p+=coeff(k)*t[i]**k;v=add(v,mul(inputs[i].q,inputs[i].w*p));}
  const s=qm(qc(q),v).slice(0,3),sn=norm(s),e=err(degree);
  if(sn+e<EPS)return {kind:'zero',q,bound:0,m:null,d0,T,calc:degree,provedNativeBreak:true};
  const refined=contract(sn+e);if(!refined)return {kind:'fallback',why:'curvature'};
- if(refined.zeroBound<=tol)return {kind:'zero',q,bound:refined.zeroBound,m:refined.m,d0,T,calc:degree,e};
- if(sn-e<=EPS)return {kind:'fallback',why:'native stop ambiguity'};
+ if(!preferPoly&&refined.zeroBound<=tol)return {kind:'zero',q,bound:refined.zeroBound,m:refined.m,d0,T,calc:degree,e};
+ if(sn-e<=EPS){if(refined.zeroBound<=tol)return {kind:'zero',q,bound:refined.zeroBound,m:refined.m,d0,T,calc:degree,e};return {kind:'fallback',why:'native stop ambiguity'};}
  const bound=2*(e+refined.rest);
  if(bound<=tol)return {kind:'poly',q:advance(q,s),bound,m:refined.m,d0,T,calc:degree,e};
+ if(refined.zeroBound<=tol)return {kind:'zero',q,bound:refined.zeroBound,m:refined.m,d0,T,calc:degree,e};
  return {kind:'fallback',why:'angular budget',bound,m:refined.m,d0,T};
 }
 function generate(seed,kind,N,spread){
