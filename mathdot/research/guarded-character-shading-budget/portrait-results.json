@@ -47,6 +47,18 @@
               "weightedRMS": 0.00020120138223098016,
               "changes": 0
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0.0001764328530071923,
+              "envRMS": 0.00038424979103464607,
+              "allRMS": 0.00035808938855428805,
+              "weightedRMS": 0.00030668256663619463,
+              "changes": 0
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -57,6 +69,30 @@
               "envRMS": 0.00033841144468498127,
               "allRMS": 0.005743298210923736,
               "weightedRMS": 0.01019219515393409,
+              "changes": 0
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0.0001764328530071923,
+              "envRMS": 0.0010985453052606011,
+              "allRMS": 0.0010054134713448984,
+              "weightedRMS": 0.0008070157929502067,
+              "changes": 0
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0.0001764328530071923,
+              "envRMS": 0.00251838031318211,
+              "allRMS": 0.002300084257903624,
+              "weightedRMS": 0.0018311268320053958,
               "changes": 0
             },
             "learned": {
@@ -124,6 +160,18 @@
               "weightedRMS": 0.00023992404794340546,
               "changes": 14
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0009009904944179781,
+              "allRMS": 0.0008224880298174319,
+              "weightedRMS": 0.0006535128619985446,
+              "changes": 10
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -135,6 +183,30 @@
               "allRMS": 0.003974143117452995,
               "weightedRMS": 0.005819309278203123,
               "changes": 6
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0015168467733801198,
+              "allRMS": 0.0013846853234320306,
+              "weightedRMS": 0.0011002101378719275,
+              "changes": 10
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0028674160396718264,
+              "allRMS": 0.002617580744467313,
+              "weightedRMS": 0.0020798146864323638,
+              "changes": 8
             },
             "learned": {
               "use": 2304,
@@ -201,6 +273,18 @@
               "weightedRMS": 0.0002802660072495416,
               "changes": 9
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0007823331721344828,
+              "allRMS": 0.0007141692097710472,
+              "weightedRMS": 0.0005674474853236634,
+              "changes": 2
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -212,6 +296,30 @@
               "allRMS": 0.0038218717148745434,
               "weightedRMS": 0.005625249135155014,
               "changes": 4
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0017300149876224296,
+              "allRMS": 0.0015792803892380424,
+              "weightedRMS": 0.0012548268298788739,
+              "changes": 2
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0023874940142205696,
+              "allRMS": 0.002179473879161943,
+              "weightedRMS": 0.001731714214416406,
+              "changes": 10
             },
             "learned": {
               "use": 2304,
@@ -278,6 +386,18 @@
               "weightedRMS": 0.00026021841727403905,
               "changes": 9
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0007174293503952667,
+              "allRMS": 0.0006549203977129424,
+              "weightedRMS": 0.0005203709816732692,
+              "changes": 2
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -289,6 +409,30 @@
               "allRMS": 0.0025834760088044276,
               "weightedRMS": 0.003905853069790002,
               "changes": 6
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0017292904820667724,
+              "allRMS": 0.0015786190091782572,
+              "weightedRMS": 0.0013400757987684774,
+              "changes": 6
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0023731720086565735,
+              "allRMS": 0.0021663997366350844,
+              "weightedRMS": 0.0017213260750257322,
+              "changes": 2
             },
             "learned": {
               "use": 2304,
@@ -360,6 +504,18 @@
               "weightedRMS": 0.0002024941414130217,
               "changes": 0
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0.0001764328530071923,
+              "envRMS": 0.00038424979103464607,
+              "allRMS": 0.00035808938855428805,
+              "weightedRMS": 0.00030668256663619463,
+              "changes": 0
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -370,6 +526,30 @@
               "envRMS": 0.00033841144468498127,
               "allRMS": 0.005743298210923736,
               "weightedRMS": 0.01019219515393409,
+              "changes": 0
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0.0001764328530071923,
+              "envRMS": 0.0010985453052606011,
+              "allRMS": 0.0010054134713448984,
+              "weightedRMS": 0.0008070157929502067,
+              "changes": 0
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0.0001764328530071923,
+              "envRMS": 0.00251838031318211,
+              "allRMS": 0.002300084257903624,
+              "weightedRMS": 0.0018311268320053958,
               "changes": 0
             },
             "learned": {
@@ -437,6 +617,18 @@
               "weightedRMS": 0.00024137936029296664,
               "changes": 17
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0009009904944179781,
+              "allRMS": 0.0008224880298174319,
+              "weightedRMS": 0.0006535128619985446,
+              "changes": 10
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -448,6 +640,30 @@
               "allRMS": 0.003974143117452995,
               "weightedRMS": 0.005819309278203123,
               "changes": 6
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0015168467733801198,
+              "allRMS": 0.0013846853234320306,
+              "weightedRMS": 0.0011002101378719275,
+              "changes": 10
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0028674160396718264,
+              "allRMS": 0.002617580744467313,
+              "weightedRMS": 0.0020798146864323638,
+              "changes": 8
             },
             "learned": {
               "use": 2302,
@@ -514,6 +730,18 @@
               "weightedRMS": 0.0002818614115825276,
               "changes": 13
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0007823331721344828,
+              "allRMS": 0.0007141692097710472,
+              "weightedRMS": 0.0005674474853236634,
+              "changes": 2
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -525,6 +753,30 @@
               "allRMS": 0.0038218717148745434,
               "weightedRMS": 0.005625249135155014,
               "changes": 4
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0017300149876224296,
+              "allRMS": 0.0015792803892380424,
+              "weightedRMS": 0.0012548268298788739,
+              "changes": 2
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0023874940142205696,
+              "allRMS": 0.002179473879161943,
+              "weightedRMS": 0.001731714214416406,
+              "changes": 10
             },
             "learned": {
               "use": 2304,
@@ -591,6 +843,18 @@
               "weightedRMS": 0.00026699348016425014,
               "changes": 11
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0007174293503952667,
+              "allRMS": 0.0006549203977129424,
+              "weightedRMS": 0.0005203709816732692,
+              "changes": 2
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -602,6 +866,30 @@
               "allRMS": 0.0025834760088044276,
               "weightedRMS": 0.003905853069790002,
               "changes": 6
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0017292904820667724,
+              "allRMS": 0.0015786190091782572,
+              "weightedRMS": 0.0013400757987684774,
+              "changes": 6
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0023731720086565735,
+              "allRMS": 0.0021663997366350844,
+              "weightedRMS": 0.0017213260750257322,
+              "changes": 2
             },
             "learned": {
               "use": 2304,
@@ -673,6 +961,18 @@
               "weightedRMS": 0.00021193188121320072,
               "changes": 0
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0.0001764328530071923,
+              "envRMS": 0.00038424979103464607,
+              "allRMS": 0.00035808938855428805,
+              "weightedRMS": 0.00030668256663619463,
+              "changes": 0
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -683,6 +983,30 @@
               "envRMS": 0.00033841144468498127,
               "allRMS": 0.005743298210923736,
               "weightedRMS": 0.01019219515393409,
+              "changes": 0
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0.0001764328530071923,
+              "envRMS": 0.0010985453052606011,
+              "allRMS": 0.0010054134713448984,
+              "weightedRMS": 0.0008070157929502067,
+              "changes": 0
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0.0001764328530071923,
+              "envRMS": 0.00251838031318211,
+              "allRMS": 0.002300084257903624,
+              "weightedRMS": 0.0018311268320053958,
               "changes": 0
             },
             "learned": {
@@ -750,6 +1074,18 @@
               "weightedRMS": 0.00025227112767197714,
               "changes": 13
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0009009904944179781,
+              "allRMS": 0.0008224880298174319,
+              "weightedRMS": 0.0006535128619985446,
+              "changes": 10
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -761,6 +1097,30 @@
               "allRMS": 0.003974143117452995,
               "weightedRMS": 0.005819309278203123,
               "changes": 6
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0015168467733801198,
+              "allRMS": 0.0013846853234320306,
+              "weightedRMS": 0.0011002101378719275,
+              "changes": 10
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0028674160396718264,
+              "allRMS": 0.002617580744467313,
+              "weightedRMS": 0.0020798146864323638,
+              "changes": 8
             },
             "learned": {
               "use": 2304,
@@ -827,6 +1187,18 @@
               "weightedRMS": 0.0002973796154939546,
               "changes": 11
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0007823331721344828,
+              "allRMS": 0.0007141692097710472,
+              "weightedRMS": 0.0005674474853236634,
+              "changes": 2
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -838,6 +1210,30 @@
               "allRMS": 0.0038218717148745434,
               "weightedRMS": 0.005625249135155014,
               "changes": 4
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0017300149876224296,
+              "allRMS": 0.0015792803892380424,
+              "weightedRMS": 0.0012548268298788739,
+              "changes": 2
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0023874940142205696,
+              "allRMS": 0.002179473879161943,
+              "weightedRMS": 0.001731714214416406,
+              "changes": 10
             },
             "learned": {
               "use": 2304,
@@ -904,6 +1300,18 @@
               "weightedRMS": 0.00027398988699119673,
               "changes": 3
             },
+            "baseOracle": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0007174293503952667,
+              "allRMS": 0.0006549203977129424,
+              "weightedRMS": 0.0005203709816732692,
+              "changes": 2
+            },
             "conventional": {
               "use": 2304,
               "counts": {
@@ -915,6 +1323,30 @@
               "allRMS": 0.0025834760088044276,
               "weightedRMS": 0.003905853069790002,
               "changes": 6
+            },
+            "edgeConventional": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0017292904820667724,
+              "allRMS": 0.0015786190091782572,
+              "weightedRMS": 0.0013400757987684774,
+              "changes": 6
+            },
+            "learnedOrd": {
+              "use": 2304,
+              "counts": {
+                "ordinary": 60,
+                "full": 36
+              },
+              "charRMS": 0,
+              "envRMS": 0.0023731720086565735,
+              "allRMS": 0.0021663997366350844,
+              "weightedRMS": 0.0017213260750257322,
+              "changes": 2
             },
             "learned": {
               "use": 2304,
