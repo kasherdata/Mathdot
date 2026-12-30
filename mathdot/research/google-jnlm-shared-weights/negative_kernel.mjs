@@ -1,0 +1,4 @@
+// Independent finite toy of the positive normalized but non-injective Markov operator.
+const grid=n=>Array.from({length:n*n},(_,i)=>[(i%n+.5)/n,(Math.floor(i/n)+.5)/n]);const K=(x,y)=>Math.exp(-((x[0]-y[0])**2+(x[1]-y[1])**2));
+let rows=[];for(let N of [2,4,8,16])for(let M of [2,4,8,16])for(let lam of [.001,.1,1,10]){let X=grid(N),C=grid(M),bar=X.reduce((s,x)=>s+K(x,[0,0]),0)/X.length,v=C.map(c=>X.reduce((s,x)=>s+K(x,c),0)/X.length),vv=v.reduce((s,x)=>s+x*x,0),coef=v.map(x=>x*X.length*bar/(lam+X.length*vv)),recon=x=>C.reduce((s,c,i)=>s+coef[i]*K(x,c),0),a=recon([0,0]),b=recon([1,1]),gap=Math.max(Math.abs(a-1),Math.abs(b-Math.exp(-2)));rows.push({N,M,lam,a,b,gap});}
+console.log(JSON.stringify({cases:rows.length,maxSymmetryDiff:Math.max(...rows.map(x=>Math.abs(x.a-x.b))),minGap:Math.min(...rows.map(x=>x.gap)),bound:(1-Math.exp(-2))/2,rows}));
