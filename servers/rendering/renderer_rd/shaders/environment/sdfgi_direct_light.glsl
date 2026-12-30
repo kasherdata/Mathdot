@@ -235,6 +235,15 @@ void main() {
 #ifdef MATHDOT_DETAILED_BOUNCE
 		// Take the light that rays found at the voxels. The probes only help out where no rays were sent yet.
 		{
+			// A surface at an angle adds up the light of two or three faces, by how much it leans toward each. That is right for light from
+			// one direction, but light from all around would count too often.
+			float lean = 1.0;
+			uint axes = (valid_aniso | (valid_aniso >> 3)) & 7u;
+			if ((axes & (axes - 1u)) != 0u) {
+				vec3 away = voxel_normal(uint(params.cascade), positioni, params.grid_size);
+				lean = dot(away, away) > 0.5 ? 1.0 / dot(abs(away), vec3(1.0)) : (axes == 7u ? 0.577 : 0.707);
+				lean = min(1.0, lean * 1.2); // What reading the voxels loses at the steps of such a surface, measured under even light.
+			}
 			ivec3 world_voxel = cascades.data[params.cascade].probe_world_offset * (BLOCKS * 2 / (params.probe_axis_size - 1)) + positioni;
 			ivec3 block_base = (world_voxel - 1) >> 1;
 			vec3 block_fraction = mix(vec3(0.25), vec3(0.75), equal(world_voxel & 1, ivec3(0)));
@@ -254,7 +263,7 @@ void main() {
 					sum += weight;
 				}
 				if (sum > 1.0) {
-					light_accum[k] = light_sum / sum;
+					light_accum[k] = light_sum / sum * lean;
 					weight_accum[k] = 1.0;
 					probe_aniso &= ~(1u << k);
 				}

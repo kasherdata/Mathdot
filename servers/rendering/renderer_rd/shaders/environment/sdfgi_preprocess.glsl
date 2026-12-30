@@ -20,12 +20,12 @@ layout(local_size_x = 4, local_size_y = 4, local_size_z = 4) in;
 #endif
 
 #if defined(MODE_INITIALIZE_JUMP_FLOOD) || defined(MODE_INITIALIZE_JUMP_FLOOD_HALF)
-layout(r16ui, set = 0, binding = 1) uniform restrict readonly uimage3D src_color;
+layout(r32ui, set = 0, binding = 1) uniform restrict readonly uimage3D src_color;
 layout(rgba8ui, set = 0, binding = 2) uniform restrict writeonly uimage3D dst_positions;
 #endif
 
 #ifdef MODE_UPSCALE_JUMP_FLOOD
-layout(r16ui, set = 0, binding = 1) uniform restrict readonly uimage3D src_color;
+layout(r32ui, set = 0, binding = 1) uniform restrict readonly uimage3D src_color;
 layout(rgba8ui, set = 0, binding = 2) uniform restrict readonly uimage3D src_positions_half;
 layout(rgba8ui, set = 0, binding = 3) uniform restrict writeonly uimage3D dst_positions;
 #endif
@@ -53,7 +53,7 @@ uvec4 group_load(ivec3 p_pos) {
 
 #ifdef MODE_OCCLUSION
 
-layout(r16ui, set = 0, binding = 1) uniform restrict readonly uimage3D src_color;
+layout(r32ui, set = 0, binding = 1) uniform restrict readonly uimage3D src_color;
 layout(r8, set = 0, binding = 2) uniform restrict image3D dst_occlusion[8];
 layout(r32ui, set = 0, binding = 3) uniform restrict readonly uimage3D src_facing;
 
@@ -83,7 +83,7 @@ uint get_facing(ivec3 p_pos) {
 #ifdef MODE_STORE
 
 layout(rgba8ui, set = 0, binding = 1) uniform restrict readonly uimage3D src_positions;
-layout(r16ui, set = 0, binding = 2) uniform restrict readonly uimage3D src_albedo;
+layout(r32ui, set = 0, binding = 2) uniform restrict readonly uimage3D src_albedo;
 layout(r8, set = 0, binding = 3) uniform restrict readonly image3D src_occlusion[8];
 layout(r32ui, set = 0, binding = 4) uniform restrict readonly uimage3D src_light;
 layout(r32ui, set = 0, binding = 5) uniform restrict readonly uimage3D src_light_aniso;
@@ -120,7 +120,7 @@ shared uint store_from_index;
 
 #ifdef MODE_SCROLL
 
-layout(r16ui, set = 0, binding = 1) uniform restrict writeonly uimage3D dst_albedo;
+layout(r32ui, set = 0, binding = 1) uniform restrict writeonly uimage3D dst_albedo;
 layout(r32ui, set = 0, binding = 2) uniform restrict writeonly uimage3D dst_facing;
 layout(r32ui, set = 0, binding = 3) uniform restrict writeonly uimage3D dst_light;
 layout(r32ui, set = 0, binding = 4) uniform restrict writeonly uimage3D dst_light_aniso;
@@ -517,7 +517,7 @@ void main() {
 			for (int j = 0; j < 4; j++) {
 				ivec3 foffset = region_offset + offset + ivec3(j, 0, 0);
 				if (all(greaterThanEqual(foffset, ivec3(0))) && all(lessThan(foffset, ivec3(params.grid_size)))) {
-					uint f = imageLoad(src_facing, foffset).r;
+					uint f = imageLoad(src_facing, foffset).r & 0x3F;
 					facing_pack |= f << (j * 8);
 				}
 			}
@@ -1018,8 +1018,9 @@ void main() {
 			}
 		}
 
-		uint rgb = imageLoad(src_albedo, pos).r;
+		uint rgb = imageLoad(src_albedo, pos).r & 0xFFFF; // The upper half only ranks surfaces that share a cell.
 		uint facing = imageLoad(src_facing, pos).r;
+		facing |= facing >> 8; // The other directions that surfaces at an angle face, if they were kept.
 
 		store_positions[index].albedo = rgb >> 1; //store as it comes (555) to avoid precision loss (and move away the alpha bit)
 		store_positions[index].albedo |= (facing & 0x3F) << 15; // store facing in bits 15-21

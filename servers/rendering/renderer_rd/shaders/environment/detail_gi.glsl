@@ -524,13 +524,19 @@ void main() {
 	}
 	vec3 normal = vec3(0.0);
 	normal[face % 3u] = face < 3u ? 1.0 : -1.0;
+	uint axes = (faces | (faces >> 3)) & 7u;
+	if ((axes & (axes - 1u)) != 0u) {
+		// At an angle, look where the surface looks and not along the grid, or else half of the rays end in the surface itself.
+		vec3 away = voxel_normal(params.cascade, voxel, sdfgi.grid_size);
+		normal = dot(away, normal) > 0.1 ? away : normal;
+	}
 
 	vec3 offset = vec3(vec2(pcg2d(uvec2(packed_position & 0x1FFFFFu, face + params.cascade * 8u)) >> 8u) / 16777216.0, 0.0);
 	vec3 r = fract(offset + float(visit & 0xFFFFu) * vec3(0.7548776662, 0.5698402910, 0.0));
 	vec3 dir = cosine_direction(r.xy, normal);
 
 	float to_cell = sdfgi.cascades[params.cascade].to_cell;
-	vec3 origin = sdfgi.cascades[params.cascade].position + (vec3(voxel) + 0.5 + normal) / to_cell;
+	vec3 origin = sdfgi.cascades[params.cascade].position + (vec3(voxel) + 0.5 + normal * 1.75) / to_cell;
 
 	vec3 light;
 	float hit_distance;
@@ -723,13 +729,13 @@ void main() {
 	vec3 vertex = view_position(uv, 0.5);
 	vertex *= -center.x / vertex.z;
 
-	const float kernel[3] = float[](0.375, 0.25, 0.0625);
+	const float kernel[2] = float[](0.5, 0.25);
 	float sum = kernel[0] * kernel[0];
 	vec4 light_sum = light * sum;
 	vec4 change_sum = change * sum;
 
-	for (int y = -2; y <= 2; y++) {
-		for (int x = -2; x <= 2; x++) {
+	for (int y = -1; y <= 1; y++) {
+		for (int x = -1; x <= 1; x++) {
 			if (x == 0 && y == 0) {
 				continue;
 			}
@@ -804,7 +810,19 @@ void main() {
 		sum += w;
 	}
 	if (sum == 0.0) {
-		return;
+		// Something so thin that no ray started from it. Take the light of anything close by.
+		for (int y = -2; y <= 3; y++) {
+			for (int x = -2; x <= 3; x++) {
+				ivec2 p = clamp(base + ivec2(x, y), ivec2(0), scene.size - 1);
+				float w = texelFetch(sampler2D(guide, linear_sampler), p, 0).x > 0.0 ? 1.0 : 0.0;
+				light += texelFetch(sampler2D(in_light, linear_sampler), p, 0) * w;
+				change += texelFetch(sampler2D(in_change, linear_sampler), p, 0) * w;
+				sum += w;
+			}
+		}
+		if (sum == 0.0) {
+			return;
+		}
 	}
 	light /= sum;
 	change /= sum;

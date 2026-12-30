@@ -3158,14 +3158,20 @@ void fragment_shader(in SceneData scene_data) {
 
 	{
 		vec3 local_pos = (implementation_data.sdf_to_bounds * vec4(vertex, 1.0)).xyz;
+#ifdef MATHDOT_DETAILED_BOUNCE
+		// Walls and floors often lie exactly on the edge of a cell. Rounding then scatters them over two layers that shade each other,
+		// differently on each driver. Go a little into the surface, so that all of it ends up in the same layer.
+		vec3 in_grid = local_pos * vec3(implementation_data.sdf_size) - mat3(inv_view_matrix) * normalize(normal_interp) * 0.04;
+		ivec3 grid_pos = implementation_data.sdf_offset + ivec3(floor(in_grid));
+#else
 		ivec3 grid_pos = implementation_data.sdf_offset + ivec3(local_pos * vec3(implementation_data.sdf_size));
+#endif
 
 		uint albedo16 = 0x1; //solid flag
 		albedo16 |= clamp(uint(albedo.r * 31.0), 0, 31) << 11;
 		albedo16 |= clamp(uint(albedo.g * 31.0), 0, 31) << 6;
 		albedo16 |= clamp(uint(albedo.b * 31.0), 0, 31) << 1;
 
-		imageStore(albedo_volume_grid, grid_pos, uvec4(albedo16));
 
 		uint facing_bits = 0;
 		const vec3 aniso_dir[6] = vec3[](
@@ -3187,9 +3193,28 @@ void fragment_shader(in SceneData scene_data) {
 				facing_bits = (1 << i);
 			}
 		}
-#if defined(MATHDOT_DETAILED_BOUNCE) && defined(DO_SIDE_CHECK)
+#ifdef MATHDOT_DETAILED_BOUNCE
+		// Surfaces at an angle face two or three ways, but SDFGI only keeps the closest one. The others go into bits of their own,
+		// because its occlusion needs them apart. Only the voxels that get lit use all of them.
+		for (uint i = 0; i < 6; i++) {
+			if (dot(cam_normal, aniso_dir[i]) > 0.3) {
+				facing_bits |= 256u << i;
+			}
+		}
+#ifdef DO_SIDE_CHECK
 		// Cloth, leaves and other thin things catch light on both sides. SDFGI only knew the side that it happened to look at.
-		facing_bits |= facing_bits < 8 ? facing_bits << 3 : facing_bits >> 3;
+		facing_bits |= ((facing_bits & 0x0707u) << 3) | ((facing_bits & 0x3838u) >> 3);
+#endif
+#endif
+
+#if defined(MATHDOT_DETAILED_BOUNCE) && !defined(NO_IMAGE_ATOMICS)
+		// Several surfaces can share a cell, like a carpet and the floor under it. The one that lies on top gives the color,
+		// and equal ones go by the color itself, so that the result never depends on which was drawn last.
+		vec3 in_cell = fract(in_grid);
+		float on_top = clamp(dot(in_cell - 0.5, cam_normal) / 1.7320508 + 0.5, 0.0, 1.0);
+		imageAtomicMax(albedo_volume_grid, grid_pos, (uint(on_top * 1023.0 + 1.0) << 16) | albedo16);
+#else
+		imageStore(albedo_volume_grid, grid_pos, uvec4(albedo16));
 #endif
 
 #ifdef NO_IMAGE_ATOMICS
