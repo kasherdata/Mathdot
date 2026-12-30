@@ -1,6 +1,6 @@
 # Mathdot research ledger — living notes
 
-Last updated: 2026-12-27 UTC. Audience: Mathdot contributors, including independent research and implementation agents. This is a shared record of what we have investigated, what is implementable, why, and which evidence supports each decision. Append new dated entries or update the current status and preserve the previous conclusion. Do not treat a numerical prototype as a native-engine or GPU validation.
+Last updated: 2026-12-30 UTC. Audience: Mathdot contributors, including independent research and implementation agents. This is a shared record of what we have investigated, what is implementable, why, and which evidence supports each decision. Append new dated entries or update the current status and preserve the previous conclusion. Do not treat a numerical prototype as a native-engine or GPU validation.
 
 See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.md](HANDOVER.md) for build/test instructions. Stable code baseline of this entry: [89525fc](https://github.com/kasherdata/Mathdot/commit/89525fc39150aec3bd2a55d16a9c2389a6f561fb). A docs-only ledger commit does not alter the binary.
 
@@ -14,6 +14,49 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 | HOLD/REJECT | Constraints, correctness failures, or no realistic workload justify a change yet. |
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
+
+## 2026-12-30 — Research applied, batch 3: engine faults and five more shader pieces, with discoveries
+
+**MERGED** after tests on Windows with a Radeon RX 9060 XT, Direct3D 12 and Vulkan: branch `review/claude-applied-research-3`, on top of batch 2. Three repairs without a switch (root motion over whole loops, old collision triangles, occluders from lines), three switches that are off (decal colors, flow maps, clearcoat indoors) and the shader pieces wet_ground, thin_film, backlit_leaf, deep_relief and eye_iris. The corrections cost no measurable time; `deep_relief` doubles the time of a scene that it fills. Results: [checks/applied-research-3](checks/applied-research-3/README.md).
+
+**Discoveries made while applying them.** They hold for other engines too.
+
+1. **Thin-film colors need no table and no loop over wavelengths.** The reflection of a film is a cosine series in the light's extra path, and the average of a cosine over a color channel is again a damped cosine. Three bell curves per channel, fitted here over up to 6 micrometers of extra path, match the full sum over wavelengths to 0.001 for oil on water. Fine thickness patterns fade the same way: a spread of the thickness only damps each cosine more. The numbers are in the piece `thin_film`.
+2. **A leaf, a sheet of paper and a stack of them follow one formula with two colors.** With P the color of a thick pile and c the share that one layer lets through without scattering, x layers reflect `P (1 - c^2x) / (1 - P^2 c^2x)` and let through `c^x (1 - P^2) / (1 - P^2 c^2x)`. Both colors can be painted by eye, light is never gained, and layers add up exactly. Veins are just more layers.
+3. **Exact relief costs one quadratic equation per texel.** Between four texels, the height above a straight ray is a parabola. Walking texel by texel finds the first hit without a step size. Choosing the mipmap by the number of texels that the ray crosses, not only by the pixel's size, puts a fixed limit on the cost.
+4. **Wet ground:** `0.491 a / (1 - 0.474 a)` is the color of a rough surface of color a under water. Both numbers follow from water's index of 1.333. Darkening by a fixed factor is wrong at both ends: a = 0.05 turns to 0.025, but a = 0.95 to 0.85.
+5. **A long step over a loop is a power.** The turn of one whole loop, taken from the current time, is the same for every loop. So any number of missed loops costs a few multiplications by repeated squaring, and position and scale only one.
+6. **An empty direction must be caught before it is normalized.** The same fault stood in three places: a flow map without a direction, the clearcoat's reflection without a sky, and nearly the same in the research on probes. A search for `normalize` of a value that comes from a texture or is set in only one branch finds them.
+
+## 2026-12-30 — Research applied, batch 2: picture quality and shader pieces, with discoveries
+
+**MERGED** after tests on Windows with a Radeon RX 9060 XT, Direct3D 12 and Vulkan: branch `review/claude-applied-research-2`, on top of batch 1. Six settings, all off by default, one repair of `Mesh.create_outline()`, and five shader pieces that ship inside the engine (`MathdotShaders`). Checked against exact references. The corrections cost no measurable time. Results: [checks/applied-research-2](checks/applied-research-2/README.md).
+
+**Discoveries made while applying them.** They hold for other engines too.
+
+1. **The exact overlap of two cones costs no more than the usual estimate.** For bent normals, the research proposed a small table, because the exact formula seemed too slow. But both simple cases can be told apart by cosines alone: one cone lies inside the other where `cos b >= cos u cos v + sin u sin v`, and they don't touch where `cos b <= cos u cos v - sin u sin v`. Only the part between needs inverse cosines, and there it needs three, as many as the estimate always needs. So no table and no estimate. With C = cos u, D = cos v, B = cos b, the shared part of a full turn is `1 - (acos((B - CD) / (sin u sin v)) + C acos((D - BC) / (sin b sin u)) + D acos((C - BD) / (sin b sin v))) / pi`.
+2. **The smallest mipmap is the average that random tiling needs.** Mixing random patches loses contrast, unless the texture's average is taken off first and the rest is divided by the root of the squared weights. The research measured that average in advance. The 1 by 1 mipmap holds it already, so no extra data and no import step are needed.
+3. **A height blend has a third slope.** Blending two bump maps leaves out the step along the border itself: `softness * (p - w) * gradient(logit(mask))`, with w the painted and p the height-aware share. It vanishes where the heights are equal. With it, the normal is exactly that of the blended surface.
+4. **Wind on grass: turn the blade by an angle that grows along it, then walk along it.** Three Gauss points give the position. Length and normals then come out right by construction, and nothing has to be corrected afterwards.
+5. **Bug pattern: cells and texels.** A picture of N texels has N - 1 cells. Stepping through rows by cells instead of texels shears the picture by one texel per row. It hides in large pictures and ruins small ones, so test such code with 4 by 4.
+6. **Forward+ doesn't compile its light code with 16-bit numbers; only the Mobile renderer does.** The research on area lights and narrow spot lights that starts from 16-bit rounding therefore says nothing about Forward+. It wasn't built. For Mobile it is open.
+
+## 2026-12-30 — Research applied to the renderer, batch 1, with discoveries
+
+**MERGED** after tests on Windows with a Radeon RX 9060 XT, Direct3D 12 and Vulkan: branch `review/claude-applied-research-1`, parent `880e4780`. Ten ideas and one discovery are built in. Two speedups are on by default now, SSIL (9 to 10 % less) and unused sun shadow reads (2 % less). In a real game all together take 4.6 % off the graphics time. Three gained nothing: [FAILED_RESULTS.md](research/FAILED_RESULTS.md). Settings, results and steps: [checks/applied-research-1](checks/applied-research-1/README.md). How an agent finds what fits its game: [AGENT_GUIDE.md](AGENT_GUIDE.md) and the class `MathdotAdvisor`.
+
+**Discoveries made while applying them.** They hold for other engines too.
+
+1. **Soft sun shadows blend over the whole shadow map (new, from the source).** Godot has two paths for sun shadows. Without a light size, it blends two shadow maps in the last tenth of the first one. With a light size, it blends with `smoothstep(0, split, depth)` over the whole first map, and from split to split after that. So with blending on, every pixel up to the third split pays for two soft shadows, each with its own blocker search. At three quarters of the first split, `smoothstep` gives 0.84, so 84% of the shadow comes from the blurrier second map. The research idea of skipping reads without weight finds nothing here, because the weight is never zero. A narrow band makes it zero almost everywhere: `soft_sun_shadow_blend`. *Rule: keep the band in which two levels of detail are blended narrow, and skip the level without weight.*
+2. **A skipped shadow doesn't need its second level, but the third must stay blocked.** With a narrow band, the test "fewer than two maps read so far" lets the third map in where the second was skipped. Each map after the first therefore needs its own test against the start of its band.
+3. **Lamps can be skipped whole, not just their shadow.** Where `light size + dot(normal, light direction) <= 0`, the standard diffuse and GGX terms are both zero, so the projector and the light math go too. Wrapped, toon, backlit, rim, clearcoat and custom materials are excluded when the shader is compiled, so they pay nothing for the check.
+4. **Range of a group instead of a search per pixel.** For contact shadows, the lowest and highest depth of a group of 64 pixels prove for most lit pixels that no blocker can matter. Subgroup operations fold that range into the barrier that is there anyway: one shared entry per subgroup. Pixels next to the sun's position on the screen always fall back to the search.
+5. **Equal axis lengths don't mean equal scale (confirmed natively).** A turned object below a stretched parent can have axes of equal length that aren't at right angles. Godot then takes the plain matrix for normals. In the check, a ball is lit up to 111 of 255 wrong; with the angles tested as well, it matches exact normals within 1. Exactly equal lengths are rare, so few games will show it. The longest stretch for LODs is bounded by Gershgorin's circles on the matrix of dot products, which affects every sheared object.
+6. **"No difference" needs a counter-test.** Each shortcut was also built broken on purpose. All of them then changed the picture, so the identical pictures show that the shortcuts are right, and not that they never ran.
+
+**Where a check belongs, by cost:** at import or start, practically free; once per frame or object, usually worth it; per pixel only on a value that is already there; per pixel with a new read, almost never.
+
+**Still open:** the skinning idea (skip groups whose bones didn't move) needs a separate record for each of the two output buffers, and saves nothing in whole-body animation. Count moving bones in a real game first.
 
 ## 2026-12-27 — Stable integration snapshot
 

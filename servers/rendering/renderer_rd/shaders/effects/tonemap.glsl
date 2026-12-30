@@ -455,6 +455,11 @@ vec3 apply_glow(vec3 color, vec3 glow, float white) {
 
 #ifdef USE_1D_LUT
 vec3 apply_color_correction(vec3 color) {
+#ifdef MATHDOT_EXACT_COLOR_LUT
+	// The first and last entries stand for 0 and 1, and lie half a texel inside the texture.
+	float entries = float(textureSize(source_color_correction, 0).x);
+	color = (color * (entries - 1.0) + 0.5) / entries;
+#endif
 	color.r = texture(source_color_correction, vec2(color.r, 0.0f)).r;
 	color.g = texture(source_color_correction, vec2(color.g, 0.0f)).g;
 	color.b = texture(source_color_correction, vec2(color.b, 0.0f)).b;
@@ -462,6 +467,10 @@ vec3 apply_color_correction(vec3 color) {
 }
 #else
 vec3 apply_color_correction(vec3 color) {
+#ifdef MATHDOT_EXACT_COLOR_LUT
+	vec3 entries = vec3(textureSize(source_color_correction, 0));
+	color = (color * (entries - 1.0) + 0.5) / entries;
+#endif
 	return textureLod(source_color_correction, color, 0.0).rgb;
 }
 #endif

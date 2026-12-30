@@ -94,9 +94,9 @@ TEST_CASE("[Mathdot][Texture][PeriodicEDT] Validation, degenerate rasters and bo
 	REQUIRE(planar.size() == 8192);
 	REQUIRE(wrap.size() == 8192);
 	for (int i = 0; i < 8192; ++i) {
-		const int64_t near = MIN(i, 8192 - i);
+		const int64_t near_value = MIN(i, 8192 - i);
 		CHECK(planar[i] == int64_t(i) * i);
-		CHECK(wrap[i] == near * near);
+		CHECK(wrap[i] == near_value * near_value);
 	}
 	ERR_PRINT_OFF;
 	CHECK(MathdotTexture::distance_squared(stripe, 0, 1).is_empty());

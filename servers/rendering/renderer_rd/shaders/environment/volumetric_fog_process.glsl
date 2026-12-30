@@ -72,6 +72,11 @@ layout(rgba16f, set = 0, binding = 10) uniform restrict writeonly image3D dest_m
 #ifdef MODE_FILTER
 layout(rgba16f, set = 0, binding = 9) uniform restrict readonly image3D source_map;
 layout(rgba16f, set = 0, binding = 10) uniform restrict writeonly image3D dest_map;
+#ifdef MATHDOT_GROUPED_FOG_FILTER
+// The 8 by 8 cells of the group plus 3 on both sides along the filtered axis.
+#define FILTER_LINE 14
+shared vec4 filter_cells[FILTER_LINE * 8];
+#endif
 #endif
 
 layout(set = 0, binding = 11) uniform sampler shadow_sampler;
@@ -871,9 +876,28 @@ void main() {
 	ivec3 offset = filter_dir[params.filter_axis];
 
 	vec4 accum = vec4(0.0);
+#ifdef MATHDOT_GROUPED_FOG_FILTER
+	// The threads of a group share what they read: 112 reads instead of 448. Only axes 0 and 1 are filtered.
+	ivec3 across = filter_dir[1 - params.filter_axis];
+	ivec3 origin = ivec3(gl_WorkGroupID * gl_WorkGroupSize) - offset * 3;
+	for (uint cell = gl_LocalInvocationIndex; cell < FILTER_LINE * 8; cell += 64) {
+		ivec3 cell_pos = origin + offset * int(cell % FILTER_LINE) + across * int(cell / FILTER_LINE);
+		filter_cells[cell] = imageLoad(source_map, clamp(cell_pos, ivec3(0), params.fog_volume_size - ivec3(1)));
+	}
+
+	memoryBarrierShared();
+	barrier();
+
+	ivec2 local = ivec2(gl_LocalInvocationID.xy);
+	int first_cell = params.filter_axis == 0 ? local.y * FILTER_LINE + local.x : local.x * FILTER_LINE + local.y;
+	for (int i = 0; i < 7; i++) {
+		accum += filter_cells[first_cell + i] * gauss[i];
+	}
+#else
 	for (int i = -3; i <= 3; i++) {
 		accum += imageLoad(source_map, clamp(pos + offset * i, ivec3(0), params.fog_volume_size - ivec3(1))) * gauss[i + 3];
 	}
+#endif
 
 	imageStore(dest_map, pos, accum);
 

@@ -31,9 +31,11 @@
 
 #include "register_types.h"
 
+#include "mathdot_advisor.h"
 #include "mathdot_exact.h"
 #include "mathdot_graphs.h"
 #include "mathdot_scent_tracker.h"
+#include "mathdot_shaders.h"
 #include "mathdot_regex.h"
 #include "mathdot_groom.h"
 #include "mathdot_deadline_walk.h"
@@ -72,6 +74,8 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
 		return;
 	}
+	GDREGISTER_ABSTRACT_CLASS(MathdotAdvisor);
+	GDREGISTER_ABSTRACT_CLASS(MathdotShaders);
 	GDREGISTER_ABSTRACT_CLASS(MathdotGraphs);
 	GDREGISTER_CLASS(MathdotCrowdFlow);
 	GDREGISTER_CLASS(MathdotSpring);

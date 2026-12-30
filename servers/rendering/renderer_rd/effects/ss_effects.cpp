@@ -108,7 +108,7 @@ SSEffects::SSEffects() {
 		ssil_modes.push_back("\n#define SSIL_BASE\n");
 		ssil_modes.push_back("\n#define ADAPTIVE\n");
 
-		ssil.gather_shader.initialize(ssil_modes);
+		ssil.gather_shader.initialize(ssil_modes, GLOBAL_GET("rendering/mathdot/speed/skip_empty_ssil_samples") ? "\n#define MATHDOT_SSIL_SKIP_EMPTY_SAMPLES\n" : "");
 
 		ssil.gather_shader_version = ssil.gather_shader.version_create();
 
@@ -325,7 +325,7 @@ SSEffects::SSEffects() {
 			Vector<String> ssr_filter_modes;
 			ssr_filter_modes.push_back("\n");
 
-			ssr.filter_shader.initialize(ssr_filter_modes);
+			ssr.filter_shader.initialize(ssr_filter_modes, GLOBAL_GET("rendering/mathdot/even_reflection_blur") ? "\n#define MATHDOT_EVEN_REFLECTION_BLUR\n" : "");
 			ssr.filter_shader_version = ssr.filter_shader.version_create();
 
 			ssr.filter_pipeline.create_compute_pipeline(ssr.filter_shader.version_get_shader(ssr.filter_shader_version, 0));
@@ -357,7 +357,11 @@ SSEffects::SSEffects() {
 			sscs_modes.push_back("\n#define READ_COUNT 2\n");
 			sscs_modes.push_back("\n#define READ_COUNT 3\n");
 			sscs_modes.push_back("\n#define READ_COUNT 4\n");
-			sscs.sscs_shader.initialize(sscs_modes);
+			// The shortcut shares the depth range of a group through subgroup operations, so the device has to support them.
+			const bool subgroup_arithmetic = (RD::get_singleton()->limit_get(RD::LIMIT_SUBGROUP_IN_SHADERS) & RD::SHADER_STAGE_COMPUTE_BIT) &&
+					(RD::get_singleton()->limit_get(RD::LIMIT_SUBGROUP_OPERATIONS) & RD::SUBGROUP_ARITHMETIC_BIT);
+			const bool skip_lit_groups = GLOBAL_GET("rendering/mathdot/speed/skip_lit_contact_shadow_groups");
+			sscs.sscs_shader.initialize(sscs_modes, skip_lit_groups && subgroup_arithmetic ? "\n#define MATHDOT_SSCS_SKIP_LIT_GROUPS\n" : "");
 			sscs.sscs_shader_version = sscs.sscs_shader.version_create();
 
 			for (uint32_t i = 0; i < SCREEN_SPACE_CONTACT_SHADOWS_MAX; i++) {

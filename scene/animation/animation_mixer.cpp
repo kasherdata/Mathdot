@@ -1322,6 +1322,28 @@ void AnimationMixer::_blend_calc_total_weight() {
 	}
 }
 
+#ifndef _3D_DISABLED
+// How many whole loops a step of a looping animation passes, besides the part that root motion
+// already reads from the previous to the current time.
+static int64_t _get_skipped_loops(Animation::LoopMode p_loop_mode, double p_time, double p_delta, double p_start, double p_end) {
+	double length = p_end - p_start;
+	double step = Math::abs(p_delta);
+	if (p_loop_mode != Animation::LOOP_LINEAR || length <= 0.0 || Animation::is_less_approx(step, length)) {
+		return 0;
+	}
+	double prev_time = p_time - p_delta;
+	bool backward = p_delta < 0.0;
+	if (backward ? Animation::is_greater_approx(prev_time, p_end) : Animation::is_less_approx(prev_time, p_start)) {
+		prev_time = Math::fposmod(prev_time - p_start, length) + p_start;
+	}
+	double part = backward ? prev_time - p_time : p_time - prev_time;
+	if (Animation::is_less_approx(part, 0.0)) {
+		part += length;
+	}
+	return (int64_t)Math::round((step - part) / length);
+}
+#endif // _3D_DISABLED
+
 void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 	// Apply value/transform/blend/bezier blends to track caches and execute method/audio/animation tracks.
 #ifdef TOOLS_ENABLED
@@ -1341,6 +1363,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 		bool seeked_backward = std::signbit(p_delta);
 #ifndef _3D_DISABLED
 		bool calc_root = !seeked || is_external_seeking;
+		int64_t skipped_loops = seeked ? 0 : _get_skipped_loops(a->get_loop_mode(), time, delta, start, end);
 #endif // _3D_DISABLED
 		LocalVector<TrackCache *> *t_cache = animation_track_num_to_track_cache.getptr(a);
 		ERR_CONTINUE_EDMSG(!t_cache, "No animation in cache.");
@@ -1511,6 +1534,29 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 							root_motion_cache.loc += (loc[1] - loc[0]) * blend;
 							prev_time = !backward ? start : end;
 						}
+						if (skipped_loops > 0) {
+							double far_time = backward ? start : end;
+							double near_time = backward ? end : start;
+							Vector3 loc[3];
+							if (a->try_position_track_interpolate(i, near_time, &loc[0]) == OK) {
+								a->try_position_track_interpolate(i, time, &loc[1]);
+								a->try_position_track_interpolate(i, far_time, &loc[2]);
+								for (Vector3 &l : loc) {
+									l = post_process_key_value(a, i, l, t->object_id, t->bone_idx);
+								}
+								Vector3 loop = loc[2] - loc[0];
+								if (rot_track >= 0) {
+									Quaternion rot[2];
+									a->try_rotation_track_interpolate(rot_track, time, &rot[0]);
+									a->try_rotation_track_interpolate(rot_track, far_time, &rot[1]);
+									for (Quaternion &r : rot) {
+										r = post_process_key_value(a, rot_track, r, t->object_id, t->bone_idx);
+									}
+									loop = rot[0].xform_inv(loc[1] - loc[0]) + rot[1].xform_inv(loc[2] - loc[1]);
+								}
+								root_motion_cache.loc += loop * (blend * skipped_loops);
+							}
+						}
 					}
 					{
 						Vector3 loc;
@@ -1599,6 +1645,23 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 						rot[1] = post_process_key_value(a, i, rot[1], t->object_id, t->bone_idx);
 						root_motion_cache.rot = Animation::interpolate_via_rest(root_motion_cache.rot, rot[1], blend, rot[0]);
 						prev_time = !backward ? start : end;
+						if (skipped_loops > 0) {
+							Quaternion ends[2];
+							a->try_rotation_track_interpolate(i, backward ? end : start, &ends[0]);
+							a->try_rotation_track_interpolate(i, backward ? start : end, &ends[1]);
+							for (Quaternion &r : ends) {
+								r = post_process_key_value(a, i, r, t->object_id, t->bone_idx);
+							}
+							// The turn of one loop, from the current time to the end and on from the start.
+							Quaternion loop = Animation::interpolate_via_rest(Quaternion(), ends[1], blend, rot[1]);
+							loop = Animation::interpolate_via_rest(loop, rot[1], blend, ends[0]);
+							for (int64_t n = skipped_loops; n > 0; n >>= 1) {
+								if (n & 1) {
+									root_motion_cache.rot = (root_motion_cache.rot * loop).normalized();
+								}
+								loop = (loop * loop).normalized();
+							}
+						}
 					}
 					{
 						Quaternion rot;
@@ -1687,6 +1750,14 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 						scale[1] = post_process_key_value(a, i, scale[1], t->object_id, t->bone_idx);
 						root_motion_cache.scale += (scale[1] - scale[0]) * blend;
 						prev_time = !backward ? start : end;
+						if (skipped_loops > 0) {
+							a->try_scale_track_interpolate(i, backward ? end : start, &scale[0]);
+							a->try_scale_track_interpolate(i, backward ? start : end, &scale[1]);
+							for (Vector3 &l : scale) {
+								l = post_process_key_value(a, i, l, t->object_id, t->bone_idx);
+							}
+							root_motion_cache.scale += (scale[1] - scale[0]) * (blend * skipped_loops);
+						}
 					}
 					{
 						Vector3 scale;

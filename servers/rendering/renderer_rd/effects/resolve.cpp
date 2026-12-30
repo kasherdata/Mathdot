@@ -30,6 +30,7 @@
 
 #include "resolve.h"
 
+#include "core/config/project_settings.h"
 #include "servers/rendering/renderer_rd/storage_rd/material_storage.h"
 #include "servers/rendering/renderer_rd/uniform_set_cache_rd.h"
 
@@ -51,7 +52,7 @@ Resolve::Resolve(bool p_prefer_raster_effects) {
 		resolve_modes.push_back("\n#define MODE_RESOLVE_GI\n#define VOXEL_GI_RESOLVE\n");
 		resolve_modes.push_back("\n#define MODE_RESOLVE_DEPTH\n");
 
-		resolve.shader.initialize(resolve_modes);
+		resolve.shader.initialize(resolve_modes, GLOBAL_GET("rendering/mathdot/speed/single_compare_msaa_resolve") ? "\n#define MATHDOT_RING_RESOLVE\n" : "");
 
 		resolve.shader_version = resolve.shader.version_create();
 

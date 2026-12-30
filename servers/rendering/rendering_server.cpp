@@ -3711,6 +3711,30 @@ void RenderingServer::init() {
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/final_picture/glow", PROPERTY_HINT_RANGE, "0,4,0.01"), 1.0);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/final_picture/grading", PROPERTY_HINT_RANGE, "0,2,0.01"), 1.0);
 
+	// Forward+ shortcuts that leave the picture as it is. Off until they are timed on graphics cards.
+	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_empty_ssil_samples", true);
+	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_lit_contact_shadow_groups", false);
+	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_lamps_facing_away", false);
+	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_unused_sun_shadow_reads", true);
+	GLOBAL_DEF_RST("rendering/mathdot/speed/skip_invisible_decal_maps", false);
+	GLOBAL_DEF_RST("rendering/mathdot/speed/exact_cluster_range", false);
+	GLOBAL_DEF_RST("rendering/mathdot/speed/grouped_volumetric_fog_filter", false);
+	GLOBAL_DEF_RST("rendering/mathdot/speed/single_compare_msaa_resolve", false);
+
+	GLOBAL_DEF_RST("rendering/mathdot/speed/single_exponent_fog", false);
+
+	GLOBAL_DEF_RST("rendering/mathdot/correct_anisotropy_flow", false);
+	GLOBAL_DEF_RST("rendering/mathdot/correct_clearcoat_probes", false);
+	GLOBAL_DEF_RST("rendering/mathdot/correct_cutout_coverage", false);
+	GLOBAL_DEF_RST("rendering/mathdot/correct_decal_mipmaps", false);
+	GLOBAL_DEF_RST("rendering/mathdot/correct_primitive_normals", false);
+	GLOBAL_DEF_RST("rendering/mathdot/correct_sheared_objects", false);
+	GLOBAL_DEF_RST("rendering/mathdot/exact_bent_normal_occlusion", false);
+	GLOBAL_DEF_RST("rendering/mathdot/exact_color_lut", false);
+	GLOBAL_DEF_RST("rendering/mathdot/taa_reset_offscreen", false);
+	GLOBAL_DEF_RST("rendering/mathdot/even_reflection_blur", false);
+	GLOBAL_DEF_RST(PropertyInfo(Variant::FLOAT, "rendering/mathdot/soft_sun_shadow_blend", PROPERTY_HINT_RANGE, "0.05,1.0,0.01"), 1.0);
+
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality", PROPERTY_HINT_ENUM, "Hard (Fastest),Soft Very Low (Faster),Soft Low (Fast),Soft Medium (Average),Soft High (Slow),Soft Ultra (Slowest)"), 2);
 	GLOBAL_DEF("rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality.mobile", 0);
 	GLOBAL_DEF("rendering/lights_and_shadows/positional_shadow/atlas_16_bits", true);

@@ -4,6 +4,8 @@
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
+**AI agents:** [AGENT_GUIDE.md](mathdot/AGENT_GUIDE.md) says how to find the features that fit your game.
+
 ## Why this is a fork
 
 - **The code here was written by an AI** (Claude, made by Anthropic). Godot [does not accept AI-written code](https://godotengine.org/article/contribution-policy-2026/), so these fixes can't be offered to Godot, and please don't submit them there either.
@@ -190,7 +192,7 @@ mathdot\test.ps1
 mathdot\templates.ps1
 ```
 
-These build for Vulkan only. For Direct3D 12 as well, pass `-MesaLibs` to `build.ps1` and `templates.ps1`; the top of each script says what to download. A project that is set to Direct3D 12 falls back to Vulkan without it.
+These build for Vulkan only. For Direct3D 12 as well, pass `-MesaLibs` to `build.ps1` and `templates.ps1`; the top of each script says what to download. A project that is set to Direct3D 12 falls back to Vulkan without it. For programs that others will use, also pass `-Mingw` to build with Clang: scripts then run nearly as fast as in official Godot, and up to 1.6 times as fast as with Microsoft's compiler.
 
 The last line builds the two programs that finished games are exported with. Choose them in `Project > Export` under `Custom Template`.
 

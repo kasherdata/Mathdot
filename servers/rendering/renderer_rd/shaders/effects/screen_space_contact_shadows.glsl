@@ -4,6 +4,11 @@
 
 #VERSION_DEFINES
 
+#ifdef MATHDOT_SSCS_SKIP_LIT_GROUPS
+#extension GL_KHR_shader_subgroup_basic : enable
+#extension GL_KHR_shader_subgroup_arithmetic : enable
+#endif
+
 layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
 
 layout(set = 0, binding = 0) uniform sampler2D depth_buffer;
@@ -35,6 +40,11 @@ params;
 #define BILINEAR_THRESHOLD 0.02
 
 shared float DepthData[READ_COUNT * WAVE_SIZE];
+
+#ifdef MATHDOT_SSCS_SKIP_LIT_GROUPS
+// Lowest and highest value of DepthData, one entry per subgroup. A group never has more subgroups than threads.
+shared vec2 DepthRange[WAVE_SIZE];
+#endif
 
 // https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare
 float interleaved_gradient_noise(vec2 screen_pos) {
@@ -131,6 +141,9 @@ void main() {
 	bool is_edge = false;
 	ivec2 write_xy = ivec2(pixel_pos);
 	const float edge_skip = 1e20;
+#ifdef MATHDOT_SSCS_SKIP_LIT_GROUPS
+	vec2 depth_range = vec2(1e30, -1e30);
+#endif
 	for (int i = 0; i < READ_COUNT; i++) {
 		vec2 read_xy = floor(pixel_pos);
 		float minor_axis = x_major_axis ? pixel_pos.y : pixel_pos.x;
@@ -177,8 +190,18 @@ void main() {
 
 		int idx = (i * WAVE_SIZE) + thread_id;
 		DepthData[idx] = stored_depth;
+#ifdef MATHDOT_SSCS_SKIP_LIT_GROUPS
+		depth_range = vec2(min(depth_range.x, stored_depth), max(depth_range.y, stored_depth));
+#endif
 		pixel_pos += group_delta;
 	}
+
+#ifdef MATHDOT_SSCS_SKIP_LIT_GROUPS
+	depth_range = vec2(subgroupMin(depth_range.x), subgroupMax(depth_range.y));
+	if (subgroupElect()) {
+		DepthRange[gl_SubgroupID] = depth_range;
+	}
+#endif
 
 	memoryBarrierShared();
 	barrier();
@@ -202,6 +225,19 @@ void main() {
 	}
 
 	start_depth += params.blur * interleaved_gradient_noise(vec2(write_xy) + vec2(params.taa_frame_count * 5.588238));
+
+#ifdef MATHDOT_SSCS_SKIP_LIT_GROUPS
+	// The signed distance to a blocker changes in one direction with its depth. If the lowest and the highest depth of
+	// the group both lie at least 1 away on the same side, so does every other one, and the pixel is fully lit.
+	for (uint i = 0; i < gl_NumSubgroups; i++) {
+		depth_range = vec2(min(depth_range.x, DepthRange[i].x), max(depth_range.y, DepthRange[i].y));
+	}
+	vec2 range_delta = vec2(start_depth) - depth_range * depth_scale;
+	if (min(range_delta.x, range_delta.y) >= 1.0 || max(range_delta.x, range_delta.y) <= -1.0) {
+		imageStore(output_shadow, write_xy, vec4(1.0, 0.0, 0.0, 0.0));
+		return;
+	}
+#endif
 
 	int sample_index = thread_id + 1;
 	vec4 shadow_value = vec4(1.0);
