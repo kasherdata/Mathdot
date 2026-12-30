@@ -1,0 +1,10 @@
+// CPU source model only. Run node witness.mjs
+const pi=Math.PI, rad=x=>x*pi/180, deg=x=>x*180/pi, clamp=x=>Math.max(0,Math.min(1,x));
+const sourceSpot=(a,b,t)=>{const e=.2/(1-a/b)-.1;const rim=Math.max(.0001,(1-Math.max(Math.cos(t),Math.cos(b)))/(1-Math.cos(b)));return 1-rim**e};
+const specSpot=(a,b,t)=>clamp((Math.cos(t)-Math.cos(b))/Math.max(.001,Math.cos(a)-Math.cos(b)))**2;
+let angular=[];for(const outer of [5,15,30,45,60,90])for(const frac of [0,.2,.5,.8,.95]){let sum=0,sw=0,max=0,innerMin=1;for(let i=0;i<2048;i++){const t=rad(outer)*(i+.5)/2048,w=Math.sin(t),a=sourceSpot(rad(outer*frac),rad(outer),t),b=specSpot(rad(outer*frac),rad(outer),t);sum+=w*(a-b)**2;sw+=w;max=Math.max(max,Math.abs(a-b));if(t<rad(outer*frac))innerMin=Math.min(innerMin,a)}angular.push({outer,frac,rms:Math.sqrt(sum/sw),max,innerMin});}
+let motion=[];for(const outer of [5,15,30,45,60,90])for(const rel of [.5,1,1.5]){const angle=Math.min(90,outer*rel),legacy=rad(angle),desiredAngle=angle;motion.push({outer,angle,legacy,desiredAngle,error:Math.abs(legacy-angle),witnessAreaRatio:(1-Math.cos(rad(legacy)))/(1-Math.cos(rad(angle)))})}
+let units=[];for(const I of [0,.1,1,10,1000])for(const [type,nativeDefault,denom] of [['directional',100000,1],['point',1000,4*pi],['spot',1000,pi]]){const legacy=I*nativeDefault/denom,correct=I*denom/denom;units.push({type,I,legacy,correct,ratio:I===0?null:legacy/I})}
+let range=[];for(const R of [5,100,4096,10000,Infinity])for(const d of [1,4,100,1000,4000,4096,5000,9999,10000]){const nativeR=Math.min(R,4096),legacy=Math.max(1-(d/nativeR)**4,0)**2/d**2,reference=Math.max(1-(d/R)**4,0)/d**2;range.push({R:String(R),d,legacy,reference,legacyzero:legacy===0&&reference>0});}
+let result={angular,motion,units,range,summary:{sourceAngularWeightedRMS:Math.sqrt(angular.reduce((s,r)=>s+r.rms*r.rms,0)/angular.length),maxAngularError:Math.max(...angular.map(r=>r.max)),motionMaxDegrees:Math.max(...motion.map(r=>r.error)),motionMaxAreaLoss:1-Math.min(...motion.map(r=>r.witnessAreaRatio)),finiteRangesZeroBeforeReference:range.filter(r=>r.legacyzero&&r.R!=='Infinity').length}};
+console.log(JSON.stringify(result,null,2));
