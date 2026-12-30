@@ -1,0 +1,2551 @@
+[
+  {
+    "N": 4097,
+    "B": 192,
+    "K": 4,
+    "scatter": false,
+    "groups": 65,
+    "events": [
+      {
+        "epoch": 1,
+        "event": {
+          "f": 1,
+          "mv": 1,
+          "k": "init"
+        },
+        "cur": 0,
+        "prev": 0,
+        "reallocated": true,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "d9db3ba0",
+        "hashPrevious": "d9db3ba0",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 2,
+        "event": {
+          "f": 2,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            0,
+            1
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": true,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "fc64a2da",
+        "hashPrevious": "d9db3ba0",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 3,
+        "event": {
+          "f": 3,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            2
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 6,
+        "intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            63,
+            64
+          ]
+        ],
+        "actualGroups": 6,
+        "naiveBad": 0,
+        "hashCurrent": "c5abe4b3",
+        "hashPrevious": "fc64a2da",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 4,
+        "event": {
+          "f": 4,
+          "mv": 1,
+          "k": "repeat"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 3,
+        "intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            48,
+            49
+          ]
+        ],
+        "actualGroups": 3,
+        "naiveBad": 375,
+        "hashCurrent": "c5abe4b3",
+        "hashPrevious": "c5abe4b3",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 5,
+        "event": {
+          "f": 4,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            8
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 3,
+        "intervals": [
+          [
+            1,
+            2
+          ],
+          [
+            25,
+            26
+          ],
+          [
+            49,
+            50
+          ]
+        ],
+        "actualGroups": 3,
+        "naiveBad": 0,
+        "hashCurrent": "a58e415a",
+        "hashPrevious": "c5abe4b3",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 6,
+        "event": {
+          "f": 6,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            9,
+            10
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 5,
+        "intervals": [
+          [
+            1,
+            2
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            25,
+            26
+          ],
+          [
+            40,
+            41
+          ],
+          [
+            49,
+            50
+          ]
+        ],
+        "actualGroups": 5,
+        "naiveBad": 375,
+        "hashCurrent": "5ac6f05c",
+        "hashPrevious": "a58e415a",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 7,
+        "event": {
+          "f": 10,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            0
+          ]
+        },
+        "cur": 1,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 3,
+        "intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            48,
+            49
+          ]
+        ],
+        "actualGroups": 3,
+        "naiveBad": 0,
+        "hashCurrent": "bf659f05",
+        "hashPrevious": "bf659f05",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 8,
+        "event": {
+          "f": 11,
+          "mv": 0,
+          "k": "local",
+          "ids": [
+            1
+          ]
+        },
+        "cur": 1,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 6,
+        "intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            63,
+            64
+          ]
+        ],
+        "actualGroups": 6,
+        "naiveBad": 0,
+        "hashCurrent": "c506b773",
+        "hashPrevious": "c506b773",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 9,
+        "event": {
+          "f": 12,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            2
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 11,
+        "intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            39,
+            41
+          ],
+          [
+            48,
+            50
+          ],
+          [
+            63,
+            64
+          ]
+        ],
+        "actualGroups": 11,
+        "naiveBad": 615,
+        "hashCurrent": "2124126d",
+        "hashPrevious": "c506b773",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 10,
+        "event": {
+          "f": 13,
+          "mv": 1,
+          "k": "morph",
+          "w": 0.25
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 1,
+        "mw": 0.25,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "c51ba274",
+        "hashPrevious": "2124126d",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 11,
+        "event": {
+          "f": 14,
+          "mv": 1,
+          "k": "morph",
+          "w": 0.65
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 2,
+        "mw": 0.6499999761581421,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "8450bf59",
+        "hashPrevious": "c51ba274",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 12,
+        "event": {
+          "f": 15,
+          "mv": 1,
+          "k": "morph",
+          "w": 0
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "2124126d",
+        "hashPrevious": "8450bf59",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 13,
+        "event": {
+          "f": 16,
+          "mv": 1,
+          "k": "source"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 0,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "cd736fd1",
+        "hashPrevious": "2124126d",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 14,
+        "event": {
+          "f": 17,
+          "mv": 1,
+          "k": "realloc"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": true,
+        "sourceRev": 1,
+        "skinRev": 0,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "cd736fd1",
+        "hashPrevious": "cd736fd1",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 15,
+        "event": {
+          "f": 18,
+          "mv": 1,
+          "k": "remap"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "cd736fd1",
+        "hashPrevious": "cd736fd1",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 16,
+        "event": {
+          "f": 19,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            73
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "40760d4d",
+        "hashPrevious": "cd736fd1",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 17,
+        "event": {
+          "f": 20,
+          "mv": 1,
+          "k": "invalid"
+        },
+        "refused": "nonfinite matrices; no actual native dispatch or stamp",
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3
+      },
+      {
+        "epoch": 18,
+        "event": {
+          "f": 21,
+          "mv": 1,
+          "k": "restore"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "40760d4d",
+        "hashPrevious": "40760d4d",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 19,
+        "event": {
+          "f": 22,
+          "mv": 1,
+          "k": "all"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "268036cd",
+        "hashPrevious": "40760d4d",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 20,
+        "event": {
+          "f": 23,
+          "mv": 1,
+          "k": "repeat"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 20467,
+        "hashCurrent": "268036cd",
+        "hashPrevious": "268036cd",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 21,
+        "event": {
+          "f": 24,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            0,
+            1
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 6,
+        "intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            63,
+            64
+          ]
+        ],
+        "actualGroups": 6,
+        "naiveBad": 0,
+        "hashCurrent": "94c5ffc5",
+        "hashPrevious": "268036cd",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 22,
+        "event": {
+          "f": 25,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 11,
+        "intervals": [
+          [
+            0,
+            3
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            39,
+            42
+          ],
+          [
+            48,
+            51
+          ],
+          [
+            63,
+            64
+          ]
+        ],
+        "actualGroups": 16,
+        "naiveBad": 18867,
+        "hashCurrent": "0445685e",
+        "hashPrevious": "94c5ffc5",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 23,
+        "event": {
+          "f": 27,
+          "mv": 1,
+          "k": "repeat"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 5,
+        "intervals": [
+          [
+            2,
+            3
+          ],
+          [
+            17,
+            18
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            41,
+            42
+          ],
+          [
+            50,
+            51
+          ]
+        ],
+        "actualGroups": 5,
+        "naiveBad": 696,
+        "hashCurrent": "0445685e",
+        "hashPrevious": "0445685e",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 24,
+        "event": {
+          "f": 30,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            40
+          ]
+        },
+        "cur": 1,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 3,
+        "intervals": [
+          [
+            5,
+            6
+          ],
+          [
+            29,
+            30
+          ],
+          [
+            53,
+            54
+          ]
+        ],
+        "actualGroups": 3,
+        "naiveBad": 696,
+        "hashCurrent": "784d4970",
+        "hashPrevious": "784d4970",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      }
+    ],
+    "rawSkips": 653,
+    "baselineGroups": 1495,
+    "dispatchGroups": 847,
+    "launches": 64,
+    "fullEvents": 12,
+    "correctWordMismatch": 0,
+    "naiveWordMismatch": 42091,
+    "zeroWeightOmissionGroups": 23,
+    "dependencyBytes": 1560
+  },
+  {
+    "N": 4097,
+    "B": 192,
+    "K": 8,
+    "scatter": false,
+    "groups": 65,
+    "events": [
+      {
+        "epoch": 1,
+        "event": {
+          "f": 1,
+          "mv": 1,
+          "k": "init"
+        },
+        "cur": 0,
+        "prev": 0,
+        "reallocated": true,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "e63b689f",
+        "hashPrevious": "e63b689f",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 2,
+        "event": {
+          "f": 2,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            0,
+            1
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": true,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "de7f6664",
+        "hashPrevious": "e63b689f",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 3,
+        "event": {
+          "f": 3,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            2
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 6,
+        "intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            63,
+            64
+          ]
+        ],
+        "actualGroups": 6,
+        "naiveBad": 0,
+        "hashCurrent": "96950505",
+        "hashPrevious": "de7f6664",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 4,
+        "event": {
+          "f": 4,
+          "mv": 1,
+          "k": "repeat"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 3,
+        "intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            48,
+            49
+          ]
+        ],
+        "actualGroups": 3,
+        "naiveBad": 530,
+        "hashCurrent": "96950505",
+        "hashPrevious": "96950505",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 5,
+        "event": {
+          "f": 4,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            8
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 3,
+        "intervals": [
+          [
+            1,
+            2
+          ],
+          [
+            25,
+            26
+          ],
+          [
+            49,
+            50
+          ]
+        ],
+        "actualGroups": 3,
+        "naiveBad": 0,
+        "hashCurrent": "7d46edf3",
+        "hashPrevious": "96950505",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 6,
+        "event": {
+          "f": 6,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            9,
+            10
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 5,
+        "intervals": [
+          [
+            1,
+            2
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            25,
+            26
+          ],
+          [
+            40,
+            41
+          ],
+          [
+            49,
+            50
+          ]
+        ],
+        "actualGroups": 5,
+        "naiveBad": 530,
+        "hashCurrent": "6c0aa5a6",
+        "hashPrevious": "7d46edf3",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 7,
+        "event": {
+          "f": 10,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            0
+          ]
+        },
+        "cur": 1,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 3,
+        "intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            48,
+            49
+          ]
+        ],
+        "actualGroups": 3,
+        "naiveBad": 0,
+        "hashCurrent": "4d52f450",
+        "hashPrevious": "4d52f450",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 8,
+        "event": {
+          "f": 11,
+          "mv": 0,
+          "k": "local",
+          "ids": [
+            1
+          ]
+        },
+        "cur": 1,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 6,
+        "intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            63,
+            64
+          ]
+        ],
+        "actualGroups": 6,
+        "naiveBad": 0,
+        "hashCurrent": "8426ffb0",
+        "hashPrevious": "8426ffb0",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 9,
+        "event": {
+          "f": 12,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            2
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 11,
+        "intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            24,
+            26
+          ],
+          [
+            39,
+            41
+          ],
+          [
+            48,
+            50
+          ],
+          [
+            63,
+            64
+          ]
+        ],
+        "actualGroups": 11,
+        "naiveBad": 830,
+        "hashCurrent": "e4ace73b",
+        "hashPrevious": "8426ffb0",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 10,
+        "event": {
+          "f": 13,
+          "mv": 1,
+          "k": "morph",
+          "w": 0.25
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 1,
+        "mw": 0.25,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "f26d54da",
+        "hashPrevious": "e4ace73b",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 11,
+        "event": {
+          "f": 14,
+          "mv": 1,
+          "k": "morph",
+          "w": 0.65
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 2,
+        "mw": 0.6499999761581421,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "60f67b5c",
+        "hashPrevious": "f26d54da",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 12,
+        "event": {
+          "f": 15,
+          "mv": 1,
+          "k": "morph",
+          "w": 0
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "e4ace73b",
+        "hashPrevious": "60f67b5c",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 13,
+        "event": {
+          "f": 16,
+          "mv": 1,
+          "k": "source"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 0,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "8bbf6979",
+        "hashPrevious": "e4ace73b",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 14,
+        "event": {
+          "f": 17,
+          "mv": 1,
+          "k": "realloc"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": true,
+        "sourceRev": 1,
+        "skinRev": 0,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "8bbf6979",
+        "hashPrevious": "8bbf6979",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 15,
+        "event": {
+          "f": 18,
+          "mv": 1,
+          "k": "remap"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "4ff092db",
+        "hashPrevious": "8bbf6979",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 16,
+        "event": {
+          "f": 19,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            73
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "6ac340d7",
+        "hashPrevious": "4ff092db",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 17,
+        "event": {
+          "f": 20,
+          "mv": 1,
+          "k": "invalid"
+        },
+        "refused": "nonfinite matrices; no actual native dispatch or stamp",
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3
+      },
+      {
+        "epoch": 18,
+        "event": {
+          "f": 21,
+          "mv": 1,
+          "k": "restore"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "6ac340d7",
+        "hashPrevious": "6ac340d7",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 19,
+        "event": {
+          "f": 22,
+          "mv": 1,
+          "k": "all"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "5ad6a289",
+        "hashPrevious": "6ac340d7",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 20,
+        "event": {
+          "f": 23,
+          "mv": 1,
+          "k": "repeat"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 20485,
+        "hashCurrent": "5ad6a289",
+        "hashPrevious": "5ad6a289",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 21,
+        "event": {
+          "f": 24,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            0,
+            1
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 6,
+        "intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            63,
+            64
+          ]
+        ],
+        "actualGroups": 6,
+        "naiveBad": 0,
+        "hashCurrent": "9b70e7bf",
+        "hashPrevious": "5ad6a289",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 22,
+        "event": {
+          "f": 25,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 11,
+        "intervals": [
+          [
+            0,
+            3
+          ],
+          [
+            15,
+            18
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            39,
+            42
+          ],
+          [
+            48,
+            51
+          ],
+          [
+            63,
+            64
+          ]
+        ],
+        "actualGroups": 16,
+        "naiveBad": 18885,
+        "hashCurrent": "71403150",
+        "hashPrevious": "9b70e7bf",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 23,
+        "event": {
+          "f": 27,
+          "mv": 1,
+          "k": "repeat"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 5,
+        "intervals": [
+          [
+            2,
+            3
+          ],
+          [
+            17,
+            18
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            41,
+            42
+          ],
+          [
+            50,
+            51
+          ]
+        ],
+        "actualGroups": 5,
+        "naiveBad": 768,
+        "hashCurrent": "71403150",
+        "hashPrevious": "71403150",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 24,
+        "event": {
+          "f": 30,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            40
+          ]
+        },
+        "cur": 1,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 3,
+        "intervals": [
+          [
+            5,
+            6
+          ],
+          [
+            29,
+            30
+          ],
+          [
+            53,
+            54
+          ]
+        ],
+        "actualGroups": 3,
+        "naiveBad": 768,
+        "hashCurrent": "7003d8a6",
+        "hashPrevious": "7003d8a6",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      }
+    ],
+    "rawSkips": 653,
+    "baselineGroups": 1495,
+    "dispatchGroups": 847,
+    "launches": 64,
+    "fullEvents": 12,
+    "correctWordMismatch": 0,
+    "naiveWordMismatch": 42796,
+    "zeroWeightOmissionGroups": 23,
+    "dependencyBytes": 1560
+  },
+  {
+    "N": 4097,
+    "B": 192,
+    "K": 4,
+    "scatter": true,
+    "groups": 65,
+    "events": [
+      {
+        "epoch": 1,
+        "event": {
+          "f": 1,
+          "mv": 1,
+          "k": "init"
+        },
+        "cur": 0,
+        "prev": 0,
+        "reallocated": true,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "3a2f860d",
+        "hashPrevious": "3a2f860d",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 2,
+        "event": {
+          "f": 2,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            0,
+            1
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": true,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "ab59df0d",
+        "hashPrevious": "3a2f860d",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 3,
+        "event": {
+          "f": 3,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            2
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 62,
+        "intervals": [
+          [
+            1,
+            64
+          ]
+        ],
+        "actualGroups": 63,
+        "naiveBad": 215,
+        "hashCurrent": "0b3fa489",
+        "hashPrevious": "ab59df0d",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 4,
+        "event": {
+          "f": 4,
+          "mv": 1,
+          "k": "repeat"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 40,
+        "intervals": [
+          [
+            1,
+            53
+          ],
+          [
+            58,
+            63
+          ]
+        ],
+        "actualGroups": 57,
+        "naiveBad": 380,
+        "hashCurrent": "0b3fa489",
+        "hashPrevious": "0b3fa489",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 5,
+        "event": {
+          "f": 4,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            8
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 44,
+        "intervals": [
+          [
+            1,
+            64
+          ]
+        ],
+        "actualGroups": 63,
+        "naiveBad": 110,
+        "hashCurrent": "5adb4af1",
+        "hashPrevious": "0b3fa489",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 6,
+        "event": {
+          "f": 6,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            9,
+            10
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 64,
+        "intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "actualGroups": 64,
+        "naiveBad": 50,
+        "hashCurrent": "a8f1b1d3",
+        "hashPrevious": "5adb4af1",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 7,
+        "event": {
+          "f": 10,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            0
+          ]
+        },
+        "cur": 1,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 38,
+        "intervals": [
+          [
+            1,
+            64
+          ]
+        ],
+        "actualGroups": 63,
+        "naiveBad": 10,
+        "hashCurrent": "0e2cbb1a",
+        "hashPrevious": "0e2cbb1a",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 8,
+        "event": {
+          "f": 11,
+          "mv": 0,
+          "k": "local",
+          "ids": [
+            1
+          ]
+        },
+        "cur": 1,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 51,
+        "intervals": [
+          [
+            1,
+            64
+          ]
+        ],
+        "actualGroups": 63,
+        "naiveBad": 0,
+        "hashCurrent": "69fb63fc",
+        "hashPrevious": "69fb63fc",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 9,
+        "event": {
+          "f": 12,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            2
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 0,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 64,
+        "intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "actualGroups": 64,
+        "naiveBad": 484,
+        "hashCurrent": "0a5b610c",
+        "hashPrevious": "69fb63fc",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 10,
+        "event": {
+          "f": 13,
+          "mv": 1,
+          "k": "morph",
+          "w": 0.25
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 1,
+        "mw": 0.25,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "78085ebe",
+        "hashPrevious": "0a5b610c",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 11,
+        "event": {
+          "f": 14,
+          "mv": 1,
+          "k": "morph",
+          "w": 0.65
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 2,
+        "mw": 0.6499999761581421,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "5618c547",
+        "hashPrevious": "78085ebe",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 12,
+        "event": {
+          "f": 15,
+          "mv": 1,
+          "k": "morph",
+          "w": 0
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 0,
+        "skinRev": 0,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "0a5b610c",
+        "hashPrevious": "5618c547",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 13,
+        "event": {
+          "f": 16,
+          "mv": 1,
+          "k": "source"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 0,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "b3b9e988",
+        "hashPrevious": "0a5b610c",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 14,
+        "event": {
+          "f": 17,
+          "mv": 1,
+          "k": "realloc"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": true,
+        "sourceRev": 1,
+        "skinRev": 0,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "b3b9e988",
+        "hashPrevious": "b3b9e988",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 15,
+        "event": {
+          "f": 18,
+          "mv": 1,
+          "k": "remap"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "63c23e59",
+        "hashPrevious": "b3b9e988",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 16,
+        "event": {
+          "f": 19,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            73
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "30a916b2",
+        "hashPrevious": "63c23e59",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 17,
+        "event": {
+          "f": 20,
+          "mv": 1,
+          "k": "invalid"
+        },
+        "refused": "nonfinite matrices; no actual native dispatch or stamp",
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3
+      },
+      {
+        "epoch": 18,
+        "event": {
+          "f": 21,
+          "mv": 1,
+          "k": "restore"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "30a916b2",
+        "hashPrevious": "30a916b2",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 19,
+        "event": {
+          "f": 22,
+          "mv": 1,
+          "k": "all"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 0,
+        "hashCurrent": "0751471b",
+        "hashPrevious": "30a916b2",
+        "forceFull": true,
+        "reason": "invalid/revision/morph"
+      },
+      {
+        "epoch": 20,
+        "event": {
+          "f": 23,
+          "mv": 1,
+          "k": "repeat"
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 65,
+        "intervals": [
+          [
+            0,
+            65
+          ]
+        ],
+        "actualGroups": 65,
+        "naiveBad": 20484,
+        "hashCurrent": "0751471b",
+        "hashPrevious": "0751471b",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 21,
+        "event": {
+          "f": 24,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            0,
+            1
+          ]
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 60,
+        "intervals": [
+          [
+            1,
+            64
+          ]
+        ],
+        "actualGroups": 63,
+        "naiveBad": 0,
+        "hashCurrent": "9af91a81",
+        "hashPrevious": "0751471b",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 22,
+        "event": {
+          "f": 25,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        "cur": 0,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 64,
+        "intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "actualGroups": 64,
+        "naiveBad": 325,
+        "hashCurrent": "1979f832",
+        "hashPrevious": "9af91a81",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 23,
+        "event": {
+          "f": 27,
+          "mv": 1,
+          "k": "repeat"
+        },
+        "cur": 1,
+        "prev": 0,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 63,
+        "intervals": [
+          [
+            0,
+            64
+          ]
+        ],
+        "actualGroups": 64,
+        "naiveBad": 1108,
+        "hashCurrent": "1979f832",
+        "hashPrevious": "1979f832",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      },
+      {
+        "epoch": 24,
+        "event": {
+          "f": 30,
+          "mv": 1,
+          "k": "local",
+          "ids": [
+            40
+          ]
+        },
+        "cur": 1,
+        "prev": 1,
+        "reallocated": false,
+        "sourceRev": 1,
+        "skinRev": 1,
+        "morphRev": 3,
+        "mw": 0,
+        "groups": 65,
+        "dirty": 45,
+        "intervals": [
+          [
+            1,
+            63
+          ]
+        ],
+        "actualGroups": 62,
+        "naiveBad": 348,
+        "hashCurrent": "57253739",
+        "hashPrevious": "57253739",
+        "forceFull": false,
+        "reason": "epoch dependencies"
+      }
+    ],
+    "rawSkips": 120,
+    "baselineGroups": 1495,
+    "dispatchGroups": 1470,
+    "launches": 24,
+    "fullEvents": 12,
+    "correctWordMismatch": 0,
+    "naiveWordMismatch": 23514,
+    "zeroWeightOmissionGroups": 25,
+    "dependencyBytes": 1560
+  }
+]
