@@ -33,6 +33,7 @@
 #include "core/math/random_pcg.h"
 #include "core/object/callable_mp.h"
 #include "fire_shaders.gen.h"
+#include "fire_walls.h"
 #include "servers/rendering/rendering_server.h"
 
 Vector4 MathdotFireGas::get_flames() const {
@@ -138,20 +139,25 @@ PackedByteArray MathdotFireGas::_make_noise() {
 	return bytes;
 }
 
+bool MathdotFireGas::_asks_for_walls(int p_pass) {
+	return p_pass == PASS_MOVE || p_pass == PASS_SPREAD || p_pass == PASS_PRESSURE || p_pass == PASS_SETTLE || p_pass == PASS_CARRY_A || p_pass == PASS_CARRY_B || p_pass == PASS_SPARKS || p_pass == PASS_AIR;
+}
+
 bool MathdotFireGas::_start_shared() {
 	if (shared) {
 		return shared->ok;
 	}
 	RenderingDevice *rd = RenderingDevice::get_singleton();
 	shared = memnew(Pipelines);
-	const unsigned char *sources[PASS_MAX] = { fire_curl_glsl, fire_move_glsl, fire_spread_glsl, fire_pressure_glsl, fire_settle_glsl, fire_carry_a_glsl, fire_carry_b_glsl, fire_light_glsl, fire_measure_glsl, fire_total_glsl, fire_sparks_glsl };
-	const char *names[PASS_MAX] = { "curl", "move", "spread", "pressure", "settle", "carry_a", "carry_b", "light", "measure", "total", "sparks" };
+	const unsigned char *sources[PASS_MAX] = { fire_solid_glsl, fire_curl_glsl, fire_move_glsl, fire_spread_glsl, fire_pressure_glsl, fire_settle_glsl, fire_carry_a_glsl, fire_carry_b_glsl, fire_light_glsl, fire_measure_glsl, fire_total_glsl, fire_sparks_glsl, fire_air_glsl };
+	const char *names[PASS_MAX] = { "solid", "curl", "move", "spread", "pressure", "settle", "carry_a", "carry_b", "light", "measure", "total", "sparks", "air" };
 	const String common = String::utf8((const char *)fire_common_glsl);
+	const String walls_part = String::utf8((const char *)fire_walls_part_glsl);
 	for (int i = 0; i < PASS_MAX; i++) {
 		RD::ShaderStageSPIRVData stage;
 		stage.shader_stage = RD::SHADER_STAGE_COMPUTE;
 		String error;
-		stage.spirv = rd->shader_compile_spirv_from_source(RD::SHADER_STAGE_COMPUTE, common + String::utf8((const char *)sources[i]), RD::SHADER_LANGUAGE_GLSL, &error);
+		stage.spirv = rd->shader_compile_spirv_from_source(RD::SHADER_STAGE_COMPUTE, common + (_asks_for_walls(i) ? walls_part : String()) + String::utf8((const char *)sources[i]), RD::SHADER_LANGUAGE_GLSL, &error);
 		ERR_FAIL_COND_V_MSG(stage.spirv.is_empty(), false, vformat("Fire shader %s didn't compile: %s", names[i], error));
 		Vector<RD::ShaderStageSPIRVData> stages;
 		stages.push_back(stage);
@@ -201,7 +207,7 @@ RID MathdotFireGas::_make_texture(int p_format, const Vector3i &p_size) {
 	return texture;
 }
 
-void MathdotFireGas::_start(const Vector3i &p_grid, int p_sparks) {
+void MathdotFireGas::_start(const Vector3i &p_grid, int p_sparks, bool p_walls, bool p_air) {
 	RenderingDevice *rd = RenderingDevice::get_singleton();
 	if (rd == nullptr || !_start_shared()) {
 		return;
@@ -232,6 +238,16 @@ void MathdotFireGas::_start(const Vector3i &p_grid, int p_sparks) {
 	plus = _make_texture(wide, half);
 	minus = _make_texture(wide, half);
 	sparks = _make_texture(RD::DATA_FORMAT_R32G32B32A32_SFLOAT, Vector3i(MAX(p_sparks, 1), 2, 0));
+
+	// Without walls this map is never read, but the steps still want one.
+	solid = _make_texture(wide, p_walls ? p_grid : Vector3i(1, 1, 1));
+	if (p_walls) {
+		walls = rd->storage_buffer_create(MathdotFireWalls::BYTES);
+	}
+	if (p_air) {
+		air[0] = _make_texture(narrow, half);
+		air[1] = _make_texture(narrow, half);
+	}
 
 	enum Look {
 		EDGE,
@@ -264,6 +280,9 @@ void MathdotFireGas::_start(const Vector3i &p_grid, int p_sparks) {
 			}
 			binding++;
 		}
+		if (_asks_for_walls(p_pass)) {
+			u.push_back(RD::Uniform(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 8, Vector<RID>({ shared->clamp_sampler, solid })));
+		}
 		return rd->uniform_set_create(u, shared->shaders[p_pass], 0);
 	};
 	// One step goes: speed 0 -> 1 -> 0, gas 1 (seen) -> 0 (copy) -> once -> 1.
@@ -279,12 +298,21 @@ void MathdotFireGas::_start(const Vector3i &p_grid, int p_sparks) {
 	sets[PASS_MEASURE] = make_set(PASS_MEASURE, { { BORDER, gas[1] }, { BUFFER, sums } });
 	sets[PASS_TOTAL] = make_set(PASS_TOTAL, { { BUFFER, sums } });
 	sets[PASS_SPARKS] = make_set(PASS_SPARKS, { { EDGE, speed[0] }, { IMAGE, sparks } });
+	if (p_walls) {
+		sets[PASS_SOLID] = make_set(PASS_SOLID, { { BUFFER, walls }, { IMAGE, solid } });
+	}
+	if (p_air) {
+		sets[PASS_AIR] = make_set(PASS_AIR, { { EDGE, speed[0] }, { BORDER, gas[1] }, { BORDER, air[0] }, { IMAGE, air[1] } });
+	}
 
 	RenderingServer *rs = RenderingServer::get_singleton();
 	server_gas = rs->texture_rd_create(gas[1]);
 	server_plus = rs->texture_rd_create(plus);
 	server_minus = rs->texture_rd_create(minus);
 	server_sparks = rs->texture_rd_create(sparks);
+	if (p_air) {
+		server_air = rs->texture_rd_create(air[1]);
+	}
 	ready = true;
 }
 
@@ -299,11 +327,14 @@ void MathdotFireGas::_attach(const TypedArray<RID> &p_materials) {
 		rs->material_set_param(material, "plus_map", server_plus);
 		rs->material_set_param(material, "minus_map", server_minus);
 		rs->material_set_param(material, "spark_map", server_sparks);
+		if (server_air.is_valid()) {
+			rs->material_set_param(material, "air_map", server_air);
+		}
 		rs->material_set_param(material, "detail_noise", shared->server_noise);
 	}
 }
 
-void MathdotFireGas::_step(const PackedByteArray &p_params, int p_pressure_rounds) {
+void MathdotFireGas::_step(const PackedByteArray &p_params, int p_pressure_rounds, const PackedByteArray &p_walls) {
 	if (!ready) {
 		return;
 	}
@@ -323,6 +354,10 @@ void MathdotFireGas::_step(const PackedByteArray &p_params, int p_pressure_round
 		rd->compute_list_dispatch(list, p_groups.x, p_groups.y, p_groups.z);
 		rd->compute_list_end();
 	};
+	if (walls.is_valid() && !p_walls.is_empty()) {
+		rd->buffer_update(walls, 0, p_walls.size(), p_walls.ptr());
+		run(PASS_SOLID, sets[PASS_SOLID], groups);
+	}
 	run(PASS_CURL, sets[PASS_CURL], groups);
 	run(PASS_MOVE, sets[PASS_MOVE], groups);
 	run(PASS_SPREAD, sets[PASS_SPREAD], groups);
@@ -340,6 +375,10 @@ void MathdotFireGas::_step(const PackedByteArray &p_params, int p_pressure_round
 	if (spark_count > 0) {
 		run(PASS_SPARKS, sets[PASS_SPARKS], Vector3i((spark_count + 15) / 16, 1, 1));
 	}
+	if (air[0].is_valid()) {
+		rd->texture_copy(air[1], air[0], Vector3(), Vector3(), Vector3(half), 0, 0, 0, 0);
+		run(PASS_AIR, sets[PASS_AIR], (half + Vector3i(3, 3, 3)) / 4);
+	}
 	rd->draw_command_end_label();
 	if (!answer->waiting) {
 		answer->waiting = true;
@@ -347,16 +386,16 @@ void MathdotFireGas::_step(const PackedByteArray &p_params, int p_pressure_round
 	}
 }
 
-void MathdotFireGas::_start_static(const Ref<RefCounted> &p_gas, const Vector3i &p_grid, int p_sparks) {
-	static_cast<MathdotFireGas *>(p_gas.ptr())->_start(p_grid, p_sparks);
+void MathdotFireGas::_start_static(const Ref<RefCounted> &p_gas, const Vector3i &p_grid, int p_sparks, bool p_walls, bool p_air) {
+	static_cast<MathdotFireGas *>(p_gas.ptr())->_start(p_grid, p_sparks, p_walls, p_air);
 }
 
 void MathdotFireGas::_attach_static(const Ref<RefCounted> &p_gas, const TypedArray<RID> &p_materials) {
 	static_cast<MathdotFireGas *>(p_gas.ptr())->_attach(p_materials);
 }
 
-void MathdotFireGas::_step_static(const Ref<RefCounted> &p_gas, const PackedByteArray &p_params, int p_pressure_rounds) {
-	static_cast<MathdotFireGas *>(p_gas.ptr())->_step(p_params, p_pressure_rounds);
+void MathdotFireGas::_step_static(const Ref<RefCounted> &p_gas, const PackedByteArray &p_params, int p_pressure_rounds, const PackedByteArray &p_walls) {
+	static_cast<MathdotFireGas *>(p_gas.ptr())->_step(p_params, p_pressure_rounds, p_walls);
 }
 
 void MathdotFireGas::_free_static(const TypedArray<RID> &p_device, const TypedArray<RID> &p_server, bool p_counted) {
@@ -390,10 +429,12 @@ void MathdotFireGas::_free_static(const TypedArray<RID> &p_device, const TypedAr
 
 #endif // RD_ENABLED
 
-void MathdotFireGas::start(const Vector3i &p_grid, int p_sparks) {
+void MathdotFireGas::start(const Vector3i &p_grid, int p_sparks, bool p_walls, bool p_air) {
 	grid = p_grid;
+	walls_wanted = p_walls;
+	air_wanted = p_air;
 #ifdef RD_ENABLED
-	RenderingServer::get_singleton()->call_on_render_thread(callable_mp_static(&MathdotFireGas::_start_static).bind(Ref<RefCounted>(this), p_grid, p_sparks));
+	RenderingServer::get_singleton()->call_on_render_thread(callable_mp_static(&MathdotFireGas::_start_static).bind(Ref<RefCounted>(this), p_grid, p_sparks, p_walls, p_air));
 #endif
 }
 
@@ -403,12 +444,12 @@ void MathdotFireGas::attach(const TypedArray<RID> &p_materials) {
 #endif
 }
 
-void MathdotFireGas::step(const MathdotGasParams &p_params, int p_pressure_rounds) {
+void MathdotFireGas::step(const MathdotGasParams &p_params, int p_pressure_rounds, const PackedByteArray &p_walls) {
 #ifdef RD_ENABLED
 	PackedByteArray bytes;
 	bytes.resize(sizeof(MathdotGasParams));
 	memcpy(bytes.ptrw(), &p_params, sizeof(MathdotGasParams));
-	RenderingServer::get_singleton()->call_on_render_thread(callable_mp_static(&MathdotFireGas::_step_static).bind(Ref<RefCounted>(this), bytes, p_pressure_rounds));
+	RenderingServer::get_singleton()->call_on_render_thread(callable_mp_static(&MathdotFireGas::_step_static).bind(Ref<RefCounted>(this), bytes, p_pressure_rounds, p_walls));
 #endif
 }
 
@@ -419,11 +460,11 @@ MathdotFireGas::~MathdotFireGas() {
 	}
 	// Freeing a texture also frees the sets made from it.
 	TypedArray<RID> device;
-	for (const RID &rid : { params, sums, speed[0], speed[1], gas[0], gas[1], once, curl, spread, pressure[0], pressure[1], plus, minus, sparks }) {
+	for (const RID &rid : { params, sums, speed[0], speed[1], gas[0], gas[1], once, curl, spread, pressure[0], pressure[1], plus, minus, sparks, walls, solid, air[0], air[1] }) {
 		device.push_back(rid);
 	}
 	TypedArray<RID> server;
-	for (const RID &rid : { server_gas, server_plus, server_minus, server_sparks }) {
+	for (const RID &rid : { server_gas, server_plus, server_minus, server_sparks, server_air }) {
 		if (rid.is_valid()) {
 			server.push_back(rid);
 		}

@@ -3,7 +3,7 @@
 
     python measure.py PATH_TO_ENGINE [vulkan d3d12] > results.md
 
-Takes about two minutes for each driver. Close other programs that use the card.
+Takes about three minutes for each driver. Close other programs that use the card.
 """
 
 import re
@@ -23,6 +23,11 @@ ROWS = [
     ("flying fire", "fx=fireball"),
     ("explosion", "fx=explosion"),
     ("four explosions at once", "fx=explosion many=4"),
+    ("explosion beside a wall, flowing through it", "fx=explosion block=wall"),
+    ("the same, stopped by wall, pillar and people", "fx=explosion block=wall set=collision_mask:1"),
+    ("ring stopped by walls made of triangles", "fx=ring block=wall shapes=mesh set=collision_mask:1"),
+    ("campfire", "fx=campfire"),
+    ("campfire with shimmering air", "fx=campfire set=heat_haze:1"),
     ("explosion as flat cards", "fx=explosion look=cards"),
     ("ring over the ground", "fx=ring"),
     ("smoke in the sun", "fx=smoke day=1"),

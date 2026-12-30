@@ -83,10 +83,11 @@ class MathdotFireGas : public RefCounted {
 public:
 	static constexpr int NOISE_SIZE = 32;
 
-	void start(const Vector3i &p_grid, int p_sparks);
+	void start(const Vector3i &p_grid, int p_sparks, bool p_walls, bool p_air);
 	// Hands the gas to materials: a volume, its shadow or sparks.
 	void attach(const TypedArray<RID> &p_materials);
-	void step(const MathdotGasParams &p_params, int p_pressure_rounds);
+	// Walls are only sent when they changed.
+	void step(const MathdotGasParams &p_params, int p_pressure_rounds, const PackedByteArray &p_walls);
 
 	// Middle of the flames in the box's own space, and how much flame there is in cubic meters.
 	// A few pictures old.
@@ -94,6 +95,8 @@ public:
 	bool has_flames() const;
 
 	Vector3i get_grid() const { return grid; }
+	bool has_walls() const { return walls_wanted; }
+	bool has_air() const { return air_wanted; }
 	uint64_t last_frame = 0; // For gas that several nodes share.
 	double time = 0.0;
 	double waiting = 0.0;
@@ -104,10 +107,13 @@ public:
 
 private:
 	Vector3i grid;
+	bool walls_wanted = false;
+	bool air_wanted = false;
 	Ref<MathdotFireAnswer> answer;
 
 #ifdef RD_ENABLED
 	enum Pass {
+		PASS_SOLID,
 		PASS_CURL,
 		PASS_MOVE,
 		PASS_SPREAD,
@@ -119,6 +125,7 @@ private:
 		PASS_MEASURE,
 		PASS_TOTAL,
 		PASS_SPARKS,
+		PASS_AIR,
 		PASS_MAX,
 	};
 
@@ -146,26 +153,31 @@ private:
 	RID plus;
 	RID minus;
 	RID sparks;
+	RID walls;
+	RID solid;
+	RID air[2];
 	RID sets[PASS_MAX];
 	RID pressure_back;
 	RID server_gas;
 	RID server_plus;
 	RID server_minus;
 	RID server_sparks;
+	RID server_air;
 	int spark_count = 0;
 	bool ready = false;
 	bool counted = false;
 
+	static bool _asks_for_walls(int p_pass);
 	static bool _start_shared();
 	static PackedByteArray _make_noise();
 	RID _make_texture(int p_format, const Vector3i &p_size);
-	void _start(const Vector3i &p_grid, int p_sparks);
+	void _start(const Vector3i &p_grid, int p_sparks, bool p_walls, bool p_air);
 	void _attach(const TypedArray<RID> &p_materials);
-	void _step(const PackedByteArray &p_params, int p_pressure_rounds);
+	void _step(const PackedByteArray &p_params, int p_pressure_rounds, const PackedByteArray &p_walls);
 
-	static void _start_static(const Ref<RefCounted> &p_gas, const Vector3i &p_grid, int p_sparks);
+	static void _start_static(const Ref<RefCounted> &p_gas, const Vector3i &p_grid, int p_sparks, bool p_walls, bool p_air);
 	static void _attach_static(const Ref<RefCounted> &p_gas, const TypedArray<RID> &p_materials);
-	static void _step_static(const Ref<RefCounted> &p_gas, const PackedByteArray &p_params, int p_pressure_rounds);
+	static void _step_static(const Ref<RefCounted> &p_gas, const PackedByteArray &p_params, int p_pressure_rounds, const PackedByteArray &p_walls);
 	static void _free_static(const TypedArray<RID> &p_device, const TypedArray<RID> &p_server, bool p_counted);
 #endif
 };

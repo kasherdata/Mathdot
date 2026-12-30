@@ -54,6 +54,28 @@ static func part(parent: Node3D, mesh: Mesh, material: Material, at: Vector3, tu
 	return node
 
 
+## Gives a mesh a body, so that things, and gas, bump into it. `how`: plain shapes,
+## "mesh" for its triangles or "hull" for a convex body, as imported levels have them.
+static func solid(node: MeshInstance3D, how: String = "plain") -> void:
+	var shape: Shape3D
+	if how == "mesh":
+		shape = node.mesh.create_trimesh_shape()
+	elif how == "hull":
+		shape = node.mesh.create_convex_shape()
+	elif node.mesh is BoxMesh:
+		shape = BoxShape3D.new()
+		(shape as BoxShape3D).size = (node.mesh as BoxMesh).size
+	else:
+		shape = CylinderShape3D.new()
+		(shape as CylinderShape3D).radius = (node.mesh as CylinderMesh).bottom_radius
+		(shape as CylinderShape3D).height = (node.mesh as CylinderMesh).height
+	var body := StaticBody3D.new()
+	var form := CollisionShape3D.new()
+	form.shape = shape
+	body.add_child(form)
+	node.add_child(body)
+
+
 static func box(size: Vector3) -> BoxMesh:
 	var mesh := BoxMesh.new()
 	mesh.size = size
@@ -80,6 +102,16 @@ static func person(parent: Node3D, at: Vector3, color: Color, turn: float = 0.0)
 	var skin := StandardMaterial3D.new()
 	skin.albedo_color = Color(0.62, 0.42, 0.3)
 	skin.roughness = 0.6
+	var solid_body := AnimatableBody3D.new()
+	solid_body.sync_to_physics = false
+	var form := CollisionShape3D.new()
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.28
+	capsule.height = 1.8
+	form.shape = capsule
+	form.position.y = 0.9
+	solid_body.add_child(form)
+	body.add_child(solid_body)
 	part(body, cylinder(0.17, 0.3, 1.0), cloth, Vector3(0, 0.5, 0))
 	part(body, cylinder(0.2, 0.17, 0.5), cloth, Vector3(0, 1.22, 0))
 	var head := SphereMesh.new()
@@ -114,11 +146,33 @@ static func brazier(parent: Node3D, at: Vector3) -> Node3D:
 	return node
 
 
+## Things in the way of the fire: a free wall and a pillar, a roof on two posts, or a shut room.
+static func obstacles(root: Node3D, what: String, how: String) -> void:
+	var wall := stone(Color(0.52, 0.45, 0.37), 0.5, 8)
+	if what == "roof":
+		solid(part(root, box(Vector3(2.6, 0.16, 2.2)), wall, Vector3(0, 2.0, 0)), how)
+		for x: float in [-1.15, 1.15]:
+			solid(part(root, box(Vector3(0.2, 1.92, 0.2)), wall, Vector3(x, 0.96, -0.9)), how)
+		return
+	if what == "room":
+		# Shut on all sides and turned, with walls thinner than a cell. Nothing may get out.
+		var room := Node3D.new()
+		root.add_child(room)
+		room.rotation = Vector3(0, 0.5, 0)
+		for side: float in [-1.0, 1.0]:
+			solid(part(room, box(Vector3(1.64, 1.6, 0.04)), wall, Vector3(0, 0.8, 0.8 * side)), how)
+			solid(part(room, box(Vector3(0.04, 1.6, 1.64)), wall, Vector3(0.8 * side, 0.8, 0)), how)
+		solid(part(room, box(Vector3(1.64, 0.04, 1.64)), wall, Vector3(0, 1.6, 0)), how)
+		return
+	solid(part(root, box(Vector3(3.2, 1.5, 0.3)), wall, Vector3(0.2, 0.75, -1.0), Vector3(0, 0.25, 0)), how)
+	solid(part(root, cylinder(0.3, 0.3, 2.4), wall, Vector3(1.25, 1.2, 0.75)), how)
+
+
 static func build(root: Node3D, day: bool) -> void:
 	var ground := stone(Color(0.46, 0.42, 0.37), 0.75, 3)
 	var wall := stone(Color(0.52, 0.45, 0.37), 0.5, 8)
 	var wood := stone(Color(0.3, 0.19, 0.11), 0.3, 5, false)
-	part(root, box(Vector3(40, 0.4, 40)), ground, Vector3(0, -0.2, 0))
+	solid(part(root, box(Vector3(40, 0.4, 40)), ground, Vector3(0, -0.2, 0)))
 	part(root, box(Vector3(24, 3.4, 0.8)), wall, Vector3(0, 1.7, -7.5))
 	part(root, box(Vector3(0.8, 2.2, 14)), wall, Vector3(-9.5, 1.1, -1.0))
 	for x: float in [-6.0, -2.0, 2.0, 6.0]:

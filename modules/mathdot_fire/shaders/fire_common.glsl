@@ -19,7 +19,7 @@ layout(set = 0, binding = 0, std140) uniform Params {
 	vec4 source_push; // w: patchiness.
 	vec4 source_rate; // Fuel, smoke, heat, 1 while it burns.
 	vec4 sparks; // Speed, gravity, life, share of the gas's speed.
-	ivec4 counts; // Sparks, stirs, 1 if all sparks start now.
+	ivec4 counts; // Sparks, stirs, 1 if all sparks start now, 1 if there are walls.
 	vec4 stir_at[MAX_STIRS]; // Foot of an upright capsule. w: radius.
 	vec4 stir_push[MAX_STIRS]; // Its speed. w: height.
 }

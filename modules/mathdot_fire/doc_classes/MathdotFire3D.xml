@@ -15,7 +15,7 @@
 		[/codeblock]
 		[b]What it costs:[/b] The gas costs by the number of cells, see [method get_grid_size], and the picture costs by how much of the screen the box covers. Fires that burn forever and stand still share their gas with others that have the same settings, so twenty torches cost about as much as three. Nothing is computed while the box is off screen.
 		[b]Note:[/b] It needs the Forward+ or Mobile renderer. In Compatibility the node shows nothing.
-		[b]Note:[/b] Gas flows through walls. Only the bottom of the box can be a floor, see [member on_floor].
+		[b]Note:[/b] Gas flows through walls and people unless [member collision_mask] is set.
 	</description>
 	<tutorials>
 	</tutorials>
@@ -64,6 +64,11 @@
 		</member>
 		<member name="cell_size" type="float" setter="set_cell_size" getter="get_cell_size" default="0.03">
 			Width of a cell. Half the width means eight times the work. Two or three pixels on the screen are fine enough.
+		</member>
+		<member name="collision_mask" type="int" setter="set_collision_mask" getter="get_collision_mask" default="0">
+			The physics layers whose bodies stop the gas. Smoke then spreads under a roof, a ring of fire leaves the far side of a pillar clear, and sparks bounce off. With [code]0[/code] the gas flows through everything, which costs less.
+			All shapes of physics bodies work, also those of a level imported as one mesh. Areas don't count, and neither do bodies that are a parent or a child of this node, so a fireball isn't stopped by its own body. Anything thinner than [member cell_size] counts as one cell thick. At most 64 shapes and 2048 triangles near the box are used.
+			Fires with a mask don't share their gas, see [member share_gas].
 		</member>
 		<member name="cooling" type="float" setter="set_cooling" getter="get_cooling" default="2.6">
 			How fast the gas loses its heat. High values give small flames.
@@ -121,6 +126,12 @@
 		</member>
 		<member name="heat" type="float" setter="set_heat" getter="get_heat" default="0.0">
 			Heat that the source gives off directly, without fuel. For magic without smoke.
+		</member>
+		<member name="heat_haze" type="float" setter="set_heat_haze" getter="get_heat_haze" default="0.0">
+			How strongly hot air makes the things behind it shimmer. [code]1[/code] is about what a real fire does, [code]0[/code] turns it off and costs nothing. Other see-through things behind the hot air, like water, are not drawn through it.
+		</member>
+		<member name="heat_haze_size" type="float" setter="set_heat_haze_size" getter="get_heat_haze_size" default="0.12">
+			Size of the waves in the shimmer.
 		</member>
 		<member name="lift" type="float" setter="set_lift" getter="get_lift" default="7.0">
 			How strongly heat rises.
@@ -231,7 +242,7 @@
 			Speed of time for this node.
 		</member>
 		<member name="stir_group" type="StringName" setter="set_stir_group" getter="get_stir_group" default="&amp;&quot;mathdot_stir&quot;">
-			Nodes in this group push the gas aside when they walk through it. It takes [Node3D]s with their origin at their feet, eight at most, and only works with [member share_gas] off or while the node burns for a set [member duration].
+			Nodes in this group push the gas aside when they walk through it. Bodies on a layer of [member collision_mask] do that without the group. It takes [Node3D]s with their origin at their feet, eight at most, and only works with [member share_gas] off or while the node burns for a set [member duration].
 		</member>
 		<member name="swirl" type="float" setter="set_swirl" getter="get_swirl" default="0.0">
 			How strongly hot gas turns around the middle.

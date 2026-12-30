@@ -9,7 +9,17 @@ void main() {
 	if (any(greaterThanEqual(c, p.grid.xyz))) {
 		return;
 	}
+	const vec4 wall = wall_at(c);
+	if (wall.w < 0.0) {
+		imageStore(result, c, vec4(0.0));
+		return;
+	}
 	vec3 v = texelFetch(speed_map, c, 0).xyz;
+	vec3 way = (p.shift.xyz - v * p.box_size.w) / p.box_min.w;
+	if (wall.w <= length(way) + 3.0) {
+		imageStore(result, c, read_open(gas_map, walk(vec3(c), way, wall.w), 0.0));
+		return;
+	}
 	vec3 from = cell_to_uvw(vec3(c)) + (p.shift.xyz - v * p.box_size.w) / p.box_size.xyz;
 	imageStore(result, c, textureLod(gas_map, from, 0.0));
 }

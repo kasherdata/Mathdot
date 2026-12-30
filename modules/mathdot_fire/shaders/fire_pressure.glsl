@@ -11,7 +11,7 @@ float q(ivec3 c, float own) {
 	if (any(lessThan(c, ivec3(0))) || any(greaterThanEqual(c, p.grid.xyz))) {
 		return 0.0; // Open air.
 	}
-	return texelFetch(pressure_map, c, 0).r;
+	return is_solid(c) ? own : texelFetch(pressure_map, c, 0).r;
 }
 
 void main() {

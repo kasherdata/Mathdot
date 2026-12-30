@@ -16,13 +16,25 @@ void main() {
 	if (any(greaterThanEqual(c, p.grid.xyz))) {
 		return;
 	}
+	const vec4 wall = wall_at(c);
+	if (wall.w < 0.0) {
+		imageStore(result, c, vec4(wall.xyz, 0.0));
+		return;
+	}
 	const float dt = p.box_size.w;
 	const float h = p.box_min.w;
 	vec3 uvw = cell_to_uvw(vec3(c));
 	vec3 place = cell_to_place(vec3(c));
 
 	vec3 here = texelFetch(speed_map, c, 0).xyz;
-	vec3 v = textureLod(speed_map, uvw + (p.shift.xyz - here * dt) / p.box_size.xyz, 0.0).xyz;
+	vec3 v;
+	vec3 way = p.shift.xyz - here * dt;
+	if (wall.w > length(way) / h + 3.0) {
+		v = textureLod(speed_map, uvw + way / p.box_size.xyz, 0.0).xyz;
+	} else {
+		vec3 from = clamp(walk(vec3(c), way / h, wall.w), vec3(0.0), vec3(p.grid.xyz - 1));
+		v = read_open(speed_map, from, 0.0).xyz;
+	}
 	vec4 gas = texelFetch(gas_map, c, 0);
 
 	vec3 push = p.up.xyz * (p.forces.x * gas.r - p.forces.y * gas.g);
@@ -52,6 +64,9 @@ void main() {
 
 	vec3 outward;
 	float share = source_share(place, outward) * p.source_rate.w;
+	if (share > 0.0 && !is_reached(c)) {
+		share = 0.0;
+	}
 	v = mix(v, p.source_push.xyz + outward * p.source_at.w, share * (1.0 - exp(-dt * 30.0)));
 
 	for (int i = 0; i < p.counts.y; i++) {

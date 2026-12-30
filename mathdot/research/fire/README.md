@@ -17,6 +17,13 @@ All of it runs in compute shaders on a grid of 32x58x32 (small fire) to 115x32x1
 5. **Light:** on a grid half as fine, how much light reaches each cell from six sides, and how much of the flames' own glow.
 6. **Measure:** how much flame there is and where its middle is. The answer comes back to the processor a few pictures later and moves the node's lamp, so the light in the room flickers with the flames on the screen.
 7. **Sparks** ride on the same speeds.
+8. **Hot air**, only with `heat_haze`: on a grid half as fine, heat that cools more slowly than the flames, so it goes on rising where nothing burns any more.
+
+## Walls and people
+
+Only with `collision_mask`. In each physics step the node asks the physics world which shapes touch its box: that is where a game already says what is solid, it holds moving bodies too, and it needs no extra data in the level. A compute step then writes for each cell the distance to the closest shape and how fast that shape moves, but only when a shape or the box has moved. Balls, boxes, capsules and cylinders have exact distances. Convex bodies are the largest distance to their planes. Triangles, also those of height maps, count as a layer one cell thick behind the side they show, so that no step between two neighboring cells can jump over them. Thin boxes and bodies are made one cell thick for the same reason.
+
+The other steps then treat a solid cell like the floor: its pressure is that of the cell beside it, as much comes back from it as goes in (apart from its own speed, so a walking person pushes gas), and after the pressure nothing may flow into it. Looking back along the flow stops at the first wall, and reading between cells leaves solid ones out, so walls don't eat smoke and fast gas doesn't tunnel. MacCormack's correction is left out next to walls. The source only fills cells that it can reach in a straight line. The outermost cells of a wall show the gas beside them, so no gap shows between smoke and stone.
 
 The box can move. The gas is then shifted against the motion in each step, and the source is drawn out along the way it flew, so fast fire leaves a line and not beads.
 
@@ -30,12 +37,15 @@ The box is drawn as one see-through object. Each pixel walks through it (4 to 96
 
 **Shadows:** a second box, drawn only into shadow maps, lets through as many texels of a 4 by 4 pattern as the smoke lets light through. The soft edge of Godot's shadows blurs the pattern.
 
+**Hot air** bends light because it is thinner. A third box, drawn before the flames, adds up along each line of sight how much hot air there is, times a rising noise, times how far behind it the solid thing lies. It then reads the finished picture that much to the side. It doesn't take pixels of things that stand in front of the hot air.
+
 **Sharing:** fires that burn forever and stand still find others with the same settings and use their gas, in three variants and four turns.
 
 ## What was left out
 
 - Multiple scattering, except for a softer falloff (0.75 of the depth) in the six sides.
-- Vortex particles, higher grids near the surface, walls inside the box.
+- Vortex particles, higher grids near the surface.
+- Walls that cut through a cell at an angle: a slanted wall is a staircase for the gas. The depth buffer hides that, because the picture still ends at the real wall.
 - Dot's research on [particles' optical variance](https://github.com/kasherdata/Mathdot/tree/review/grumbus-particle-emission-optical-variance) and on [layered fog](https://github.com/kasherdata/Mathdot/tree/review/google-layered-fog-transport) was looked at: the first is for Gaussian particles, the second for flat endless layers, so neither fits a grid of gas. The integral for each step is the same idea in its simplest case.
 
 ## Sources

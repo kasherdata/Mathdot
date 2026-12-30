@@ -11,6 +11,23 @@ void main() {
 	if (any(greaterThanEqual(c, p.grid.xyz))) {
 		return;
 	}
+	const vec4 wall = wall_at(c);
+	if (wall.w < 0.0) {
+		// The outermost cells of a wall show what is next to them, so no gap shows between gas and wall.
+		vec4 sum = vec4(0.0);
+		float open = 0.0;
+		for (int i = 0; i < 6; i++) {
+			ivec3 o = ivec3(0);
+			o[i / 2] = (i & 1) * 2 - 1;
+			ivec3 n = c + o;
+			if (all(greaterThanEqual(n, ivec3(0))) && all(lessThan(n, p.grid.xyz)) && !is_solid(n)) {
+				sum += texelFetch(once_map, n, 0);
+				open += 1.0;
+			}
+		}
+		imageStore(result, c, sum / max(open, 1.0));
+		return;
+	}
 	const float dt = p.box_size.w;
 	vec3 uvw = cell_to_uvw(vec3(c));
 	vec3 place = cell_to_place(vec3(c));
@@ -33,10 +50,13 @@ void main() {
 		high = max(high, s);
 	}
 	gas = clamp(gas, low, high);
+	if (wall.w <= length(step_uvw * vec3(p.grid.xyz)) + 3.0) {
+		gas = once; // What was put back would come out of the wall.
+	}
 
 	vec3 outward;
 	float share = source_share(place, outward);
-	if (share * p.source_rate.w > 0.0) {
+	if (share * p.source_rate.w > 0.0 && is_reached(c)) {
 		float patches = value_noise(place / max(p.source.w * 2.5, 0.03) + vec3(0.0, -p.up.w * 3.0, p.up.w * 1.3));
 		float patches2 = value_noise(place / max(p.source.w * 5.0, 0.08) + vec3(7.0, -p.up.w * 1.1, 3.0));
 		// Lumps, but about the same amount in all, or no two blasts are equally large.

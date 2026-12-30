@@ -40,6 +40,7 @@
 #include "scene/main/viewport.h"
 #include "scene/resources/3d/primitive_meshes.h"
 #include "scene/resources/material.h"
+#include "scene/resources/3d/world_3d.h"
 #include "scene/resources/shader.h"
 #include "servers/rendering/rendering_server.h"
 
@@ -52,10 +53,10 @@ static HashMap<String, ObjectID> shared_gas;
 
 static Ref<Shader> _get_shader(int p_which) {
 	// The nodes' materials keep the shaders alive.
-	static ObjectID kept[3];
+	static ObjectID kept[4];
 	Ref<Shader> shader = Ref<Shader>(ObjectDB::get_instance<Shader>(kept[p_which]));
 	if (shader.is_null()) {
-		const unsigned char *codes[3] = { fire_volume_gdshader, fire_shadow_gdshader, fire_sparks_gdshader };
+		const unsigned char *codes[4] = { fire_volume_gdshader, fire_shadow_gdshader, fire_sparks_gdshader, fire_haze_gdshader };
 		shader.instantiate();
 		shader->set_code(String::utf8((const char *)codes[p_which]));
 		kept[p_which] = shader->get_instance_id();
@@ -74,11 +75,12 @@ int64_t MathdotFire3D::get_memory_size() const {
 	const Vector3i g = get_grid_size();
 	const Vector3i half = (g + Vector3i(1, 1, 1)) / 2;
 	// Six fine maps with four numbers, three with one, two coarse ones with four; two bytes each.
-	return int64_t(g.x) * g.y * g.z * (6 * 8 + 3 * 2) + int64_t(half.x) * half.y * half.z * 16;
+	// Walls take one more fine map with four, hot air two coarse ones with one.
+	return int64_t(g.x) * g.y * g.z * (6 * 8 + 3 * 2 + (collision_mask != 0 ? 8 : 0)) + int64_t(half.x) * half.y * half.z * (16 + (heat_haze > 0.0f ? 4 : 0));
 }
 
 String MathdotFire3D::_get_share_key() const {
-	String key = vformat("%s %s %f %d %d %d %s %s %d %f", box_size, box_position, cell_size, (int)on_floor, (int)source_shape, spark_count, source_position, source_push, pressure_rounds, speed_scale);
+	String key = vformat("%d %s %s %f %d %d %d %s %s %d %f", (int)(heat_haze > 0.0f), box_size, box_position, cell_size, (int)on_floor, (int)source_shape, spark_count, source_position, source_push, pressure_rounds, speed_scale);
 #define X(m_name, m_value, m_hint) key += " " + rtos(m_name);
 	MATHDOT_FIRE_SOURCE(X)
 	MATHDOT_FIRE_GAS(X)
@@ -92,6 +94,8 @@ void MathdotFire3D::_drop() {
 	gas_is_shared = false;
 	has_last_transform = false;
 	stir_places.clear();
+	walls.clear();
+	said_cut = false;
 }
 
 void MathdotFire3D::_build() {
@@ -118,6 +122,10 @@ void MathdotFire3D::_build() {
 		caster->set_cast_shadows_setting(GeometryInstance3D::SHADOW_CASTING_SETTING_SHADOWS_ONLY);
 		caster->set_gi_mode(GeometryInstance3D::GI_MODE_DISABLED);
 		turned->add_child(caster);
+		haze = memnew(MeshInstance3D);
+		haze->set_cast_shadows_setting(GeometryInstance3D::SHADOW_CASTING_SETTING_OFF);
+		haze->set_gi_mode(GeometryInstance3D::GI_MODE_DISABLED);
+		turned->add_child(haze);
 		spark_mesh = memnew(MeshInstance3D);
 		spark_mesh->set_cast_shadows_setting(GeometryInstance3D::SHADOW_CASTING_SETTING_OFF);
 		spark_mesh->set_gi_mode(GeometryInstance3D::GI_MODE_DISABLED);
@@ -133,13 +141,16 @@ void MathdotFire3D::_build() {
 		spark_material.instantiate();
 		spark_material->set_shader(_get_shader(2));
 		spark_material->set_render_priority(1);
+		haze_material.instantiate();
+		haze_material->set_shader(_get_shader(3));
+		haze_material->set_render_priority(-1);
 	}
 
 	// Fires that burn forever and stand still can use the same gas. Turning them hides it.
 	const bool square = Math::is_equal_approx(box_size.x, box_size.z);
 	const bool upright = get_global_basis().get_column(1).normalized().dot(Vector3(0, 1, 0)) > 0.999;
 	turned->set_transform(Transform3D());
-	if (share_gas && duration <= 0.0f && upright && wind == Vector3()) {
+	if (share_gas && collision_mask == 0 && duration <= 0.0f && upright && wind == Vector3()) {
 		const uint32_t own = hash_murmur3_one_64(get_instance_id());
 		share_key = _get_share_key() + itos(own % SHARED_KINDS);
 		if (square && Math::is_zero_approx(source_position.x) && Math::is_zero_approx(source_position.z) && Math::is_zero_approx(source_push.x) && Math::is_zero_approx(source_push.z)) {
@@ -154,7 +165,7 @@ void MathdotFire3D::_build() {
 		gas.instantiate();
 		// Different fires shouldn't move in step.
 		gas->time = Math::fposmod((double)hash_murmur3_one_64(gas->get_instance_id()) * 0.001, 50.0);
-		gas->start(get_grid_size(), MAX(spark_count, 0));
+		gas->start(get_grid_size(), MAX(spark_count, 0), collision_mask != 0, heat_haze > 0.0f);
 		if (gas_is_shared) {
 			shared_gas[share_key] = gas->get_instance_id();
 		}
@@ -163,6 +174,7 @@ void MathdotFire3D::_build() {
 	materials.push_back(volume_material->get_rid());
 	materials.push_back(shadow_material->get_rid());
 	materials.push_back(spark_material->get_rid());
+	materials.push_back(haze_material->get_rid());
 	gas->attach(materials);
 	_update_meshes();
 	look_dirty = true;
@@ -180,7 +192,7 @@ void MathdotFire3D::_update_meshes() {
 	Ref<BoxMesh> box;
 	box.instantiate();
 	box->set_size(size);
-	for (MeshInstance3D *node : { volume, caster }) {
+	for (MeshInstance3D *node : { volume, caster, haze }) {
 		node->set_mesh(box);
 		node->set_position(low + size * 0.5);
 	}
@@ -190,6 +202,9 @@ void MathdotFire3D::_update_meshes() {
 	volume_material->set_shader_parameter("box_size", size);
 	shadow_material->set_shader_parameter("box_min", size * -0.5);
 	shadow_material->set_shader_parameter("box_size", size);
+	haze->set_material_override(haze_material);
+	haze_material->set_shader_parameter("box_min", size * -0.5);
+	haze_material->set_shader_parameter("box_size", size);
 
 	if (spark_count > 0) {
 		PackedVector3Array points;
@@ -243,6 +258,14 @@ void MathdotFire3D::_update_look() {
 	m->set_shader_parameter("max_steps", max_steps);
 	shadow_material->set_shader_parameter("shadow_amount", smoke_shadow);
 	caster->set_visible(smoke_shadow > 0.0f);
+	if ((heat_haze > 0.0f) != gas->has_air()) {
+		rebuild = true;
+	}
+	haze->set_visible(heat_haze > 0.0f);
+	haze_material->set_shader_parameter("haze", heat_haze);
+	haze_material->set_shader_parameter("haze_size", MAX(heat_haze_size, 0.001f));
+	haze_material->set_shader_parameter("detail_rise", detail_rise);
+	haze_material->set_shader_parameter("has_floor", on_floor ? 1.0 : 0.0);
 	spark_material->set_shader_parameter("spark_color", spark_color);
 	spark_material->set_shader_parameter("spark_energy", spark_energy);
 	spark_material->set_shader_parameter("spark_size", spark_size);
@@ -254,6 +277,16 @@ void MathdotFire3D::_update_look() {
 }
 
 // ---------------------------------------------------------------- time
+
+void MathdotFire3D::_find_walls(double p_delta) {
+	const Ref<World3D> world = get_world_3d();
+	if (world.is_null() || !volume || (walls.is_known() && (!volume->is_visible() || !_is_seen()))) {
+		return;
+	}
+	const Transform3D box = volume->get_global_transform();
+	const Vector3 scale = box.basis.get_scale();
+	walls.find(world->get_space(), box.orthonormalized(), Vector3(gas->get_grid()) * cell_size * 0.5 * scale, collision_mask, this, p_delta);
+}
 
 bool MathdotFire3D::_is_seen() const {
 	if (Engine::get_singleton()->is_editor_hint()) {
@@ -348,11 +381,23 @@ void MathdotFire3D::_step(double p_delta, const Vector3 &p_moved, const Vector3 
 		stir_places = places;
 		n.counts[1] = count;
 	}
-	gas->step(n, CLAMP(pressure_rounds, 1, 64));
+	PackedByteArray changed;
+	if (gas->has_walls()) {
+		changed = walls.pack(turned->get_global_transform().affine_inverse(), cell_size);
+		n.counts[3] = walls.get_count() > 0 ? 1 : 0;
+		if (walls.is_cut() && !said_cut) {
+			said_cut = true;
+			WARN_PRINT(vformat("More solid shapes are near %s than the gas can flow around. Some let it through. Put detailed ones on another physics layer.", get_path()));
+		}
+	}
+	gas->step(n, CLAMP(pressure_rounds, 1, 64), changed);
 	gas->time += p_delta;
 }
 
 void MathdotFire3D::_advance(double p_delta) {
+	if (gas->has_walls() && !walls.is_known()) {
+		return; // The first look at the walls comes with the next physics step.
+	}
 	const Transform3D now = get_global_transform();
 	if (!has_last_transform) {
 		last_transform = now;
@@ -370,6 +415,7 @@ void MathdotFire3D::_advance(double p_delta) {
 	volume->set_visible(!over);
 	spark_mesh->set_visible(!over);
 	caster->set_visible(!over && smoke_shadow > 0.0f);
+	haze->set_visible(!over && heat_haze > 0.0f);
 	if (over) {
 		last_transform = now;
 		emit_time += p_delta;
@@ -414,6 +460,7 @@ void MathdotFire3D::_advance(double p_delta) {
 		last_transform = now;
 	}
 	volume_material->set_shader_parameter("gas_time", Math::fposmod(gas->time, 256.0));
+	haze_material->set_shader_parameter("gas_time", Math::fposmod(gas->time, 256.0));
 }
 
 void MathdotFire3D::_update_lamp(double p_delta) {
@@ -450,10 +497,17 @@ void MathdotFire3D::_notification(int p_what) {
 		case NOTIFICATION_ENTER_TREE: {
 			rebuild = true;
 			set_process_internal(true);
+			set_physics_process_internal(collision_mask != 0);
 		} break;
 		case NOTIFICATION_EXIT_TREE: {
 			set_process_internal(false);
+			set_physics_process_internal(false);
 			_drop();
+		} break;
+		case NOTIFICATION_INTERNAL_PHYSICS_PROCESS: {
+			if (gas.is_valid() && gas->has_walls() && !rebuild) {
+				_find_walls(get_physics_process_delta_time());
+			}
 		} break;
 		case NOTIFICATION_INTERNAL_PROCESS: {
 			if (rebuild) {
@@ -530,6 +584,15 @@ PLAIN(bool, on_floor, true)
 PLAIN(bool, share_gas, true)
 PLAIN(bool, light_shadows, false)
 #undef PLAIN
+
+void MathdotFire3D::set_collision_mask(uint32_t p_value) {
+	if (collision_mask == p_value) {
+		return;
+	}
+	_changed((collision_mask == 0) != (p_value == 0));
+	collision_mask = p_value;
+	set_physics_process_internal(is_inside_tree() && collision_mask != 0);
+}
 
 void MathdotFire3D::set_emitting(bool p_value) {
 	if (emitting == p_value) {
@@ -870,6 +933,7 @@ void MathdotFire3D::_bind_methods() {
 	PLAIN(source_push, get_source_push)
 	PLAIN(wind, get_wind)
 	PLAIN(stir_group, get_stir_group)
+	PLAIN(collision_mask, get_collision_mask)
 	PLAIN(max_steps, get_max_steps)
 	PLAIN(spark_count, get_spark_count)
 	PLAIN(on_floor, is_on_floor)
@@ -904,6 +968,7 @@ void MathdotFire3D::_bind_methods() {
 	MATHDOT_FIRE_GAS(X)
 	ADD_PROPERTY(PropertyInfo(Variant::VECTOR3, "wind", PROPERTY_HINT_NONE, "suffix:m/s"), "set_wind", "get_wind");
 	ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "stir_group"), "set_stir_group", "get_stir_group");
+	ADD_PROPERTY(PropertyInfo(Variant::INT, "collision_mask", PROPERTY_HINT_LAYERS_3D_PHYSICS), "set_collision_mask", "get_collision_mask");
 
 	ADD_GROUP("Look", "");
 	COLOR(flame_core)

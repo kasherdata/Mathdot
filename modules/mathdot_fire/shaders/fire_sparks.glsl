@@ -46,7 +46,21 @@ void main() {
 		vec3 jitter = vec3(hash(vec3(i, t * 7.0, 1.0)), hash(vec3(i, t * 7.0, 2.0)), hash(vec3(i, t * 7.0, 3.0))) * 2.0 - 1.0;
 		b.xyz = mix(gas + jitter * 0.6 * p.sparks.w, b.xyz, exp(-dt * p.sparks.w));
 		b.xyz -= p.up.xyz * p.sparks.y * dt;
+		vec3 before = a.xyz;
 		a.xyz += b.xyz * dt;
+		if (p.counts.w > 0 && inside) {
+			ivec3 c = ivec3(floor((a.xyz - p.box_min.xyz) / p.box_min.w));
+			vec4 wall = wall_at(c);
+			if (wall.w < 0.0) {
+				vec3 off = vec3(wall_at(c + ivec3(1, 0, 0)).w - wall_at(c - ivec3(1, 0, 0)).w,
+						wall_at(c + ivec3(0, 1, 0)).w - wall_at(c - ivec3(0, 1, 0)).w,
+						wall_at(c + ivec3(0, 0, 1)).w - wall_at(c - ivec3(0, 0, 1)).w);
+				off /= max(length(off), 1e-3);
+				a.xyz = before;
+				b.xyz -= off * min(dot(b.xyz - wall.xyz, off), 0.0) * 1.35;
+				b.xyz *= 0.7;
+			}
+		}
 		if (p.shift.w > 0.5 && a.y < p.box_min.y + 0.01) {
 			a.y = p.box_min.y + 0.01;
 			b.xyz = vec3(b.x * 0.5, abs(b.y) * 0.35, b.z * 0.5);

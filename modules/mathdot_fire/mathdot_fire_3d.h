@@ -31,6 +31,7 @@
 #pragma once
 
 #include "fire_gas.h"
+#include "fire_walls.h"
 #include "scene/3d/node_3d.h"
 
 class MeshInstance3D;
@@ -80,7 +81,9 @@ class ArrayMesh;
 	X(detail, 0.012, "0,0.5,0.001,or_greater,suffix:m") \
 	X(detail_size, 0.09, "0.01,2,0.01,or_greater,suffix:m") \
 	X(detail_rise, 1.0, "-5,10,0.01,or_greater,suffix:m/s") \
-	X(smoke_shadow, 1.0, "0,2,0.01,or_greater")
+	X(smoke_shadow, 1.0, "0,2,0.01,or_greater") \
+	X(heat_haze, 0.0, "0,4,0.01,or_greater") \
+	X(heat_haze_size, 0.12, "0.01,2,0.01,or_greater,suffix:m")
 
 #define MATHDOT_FIRE_LIGHT(X) \
 	X(light_energy, 3.0, "0,60,0.01,or_greater") \
@@ -151,6 +154,7 @@ private:
 	Vector3 source_push = Vector3(0, 0.5, 0);
 	Vector3 wind;
 	StringName stir_group = "mathdot_stir";
+	uint32_t collision_mask = 0;
 	int max_steps = 64;
 	bool light_shadows = false;
 	int spark_count = 14;
@@ -163,15 +167,19 @@ private:
 #undef X
 
 	Ref<MathdotFireGas> gas;
+	MathdotFireWalls walls;
+	bool said_cut = false;
 	bool gas_is_shared = false;
 	String share_key;
 	Node3D *turned = nullptr;
 	MeshInstance3D *volume = nullptr;
 	MeshInstance3D *caster = nullptr;
+	MeshInstance3D *haze = nullptr;
 	MeshInstance3D *spark_mesh = nullptr;
 	OmniLight3D *lamp = nullptr;
 	Ref<ShaderMaterial> volume_material;
 	Ref<ShaderMaterial> shadow_material;
+	Ref<ShaderMaterial> haze_material;
 	Ref<ShaderMaterial> spark_material;
 	Transform3D last_transform;
 	bool has_last_transform = false;
@@ -193,6 +201,7 @@ private:
 	void _advance(double p_delta);
 	void _step(double p_delta, const Vector3 &p_moved, const Vector3 &p_velocity);
 	void _update_lamp(double p_delta);
+	void _find_walls(double p_delta);
 	bool _is_seen() const;
 	String _get_share_key() const;
 	Vector3 _get_box_min() const { return box_position - Vector3(box_size.x * 0.5, 0, box_size.z * 0.5); }
@@ -232,6 +241,7 @@ public:
 	PLAIN(Vector3, const Vector3 &, source_push)
 	PLAIN(Vector3, const Vector3 &, wind)
 	PLAIN(StringName, const StringName &, stir_group)
+	PLAIN(uint32_t, uint32_t, collision_mask)
 	PLAIN(int, int, max_steps)
 	PLAIN(int, int, spark_count)
 #undef PLAIN

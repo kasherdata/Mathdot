@@ -11,6 +11,7 @@ extends Node3D
 ##   crop=1             a small window shows the middle of a 1920x1080 picture, dot for dot
 ##   clip=a_folder      pictures all the way until at=, 30 for each second
 ##   set=lift:3,smoke_color:445566,wind:1|0|0  changes properties of the node
+##   block=wall         things in the way: wall (and a pillar), roof or room; shapes=mesh or hull instead of plain ones
 ##   many=8   that many of the effect, for frame times; time=1 prints them (bursts start again every 1.2 s)
 
 const Kit := preload("res://kit.gd")
@@ -35,6 +36,8 @@ func _ready() -> void:
 		args[both[0]] = both[1] if both.size() > 1 else "1"
 	Kit.build(self, args.get("day", "0") == "1")
 	var fx: String = args.get("fx", "brazier")
+	if args.has("block"):
+		Kit.obstacles(self, args["block"], args.get("shapes", "plain"))
 	var target := Vector3(0, 0.8, 0)
 	var view := Kit.camera(self, target, float(args.get("near", "17")))
 	if args.has("crop"):
