@@ -1,0 +1,65 @@
+wholegroove certificate retro 0.025 69 120 max accepted error 0.0 max all error/bound 0.1936950900000822 2.285964703694343
+wholegroove certificate spec 0.025 76 120 max accepted error 6.938893903907228e-16 max all error/bound 0.19480335439261953 2.7937271117878097
+wholegroove certificate ambient 0.025 0 120 max accepted error 0.0 max all error/bound 0.08059714601168305 0.9536849901863218
+wholegroove certificate retro 0.12 72 120 max accepted error 0.0 max all error/bound 0.11599164758810482 0.4762426466029882
+wholegroove certificate spec 0.12 76 120 max accepted error 5.412337245047638e-16 max all error/bound 0.1078410351736017 0.5820264816224605
+wholegroove certificate ambient 0.12 0 120 max accepted error 0.0 max all error/bound 0.04826449527858517 0.19868437295548375
+wholegroove certificate retro 0.5 75 120 max accepted error 9.403794399045584e-05 max all error/bound 0.021452765565263973 0.05120850519562241
+wholegroove certificate spec 0.5 79 120 max accepted error 7.556176311596108e-05 max all error/bound 0.01946228616582865 0.06522840703091903
+wholegroove certificate ambient 0.5 13 120 max accepted error 0.0005251968198194401 max all error/bound 0.014724170765038735 0.0267991904953855
+wholegroove certificate retro 2.0 102 120 max accepted error 0.0005369459159473775 max all error/bound 0.0018564035221326144 0.0032005315747264005
+wholegroove certificate spec 2.0 98 120 max accepted error 0.00049701317088853 max all error/bound 0.0016918756505189814 0.00407677543943244
+wholegroove certificate ambient 2.0 113 120 max accepted error 0.0005785922441276514 max all error/bound 0.001020632318169068 0.0016749494059615938
+wholegroove certificate retro 8.0 120 120 max accepted error 0.00011016954143085872 max all error/bound 0.00011016954143085872 0.00020003322342040003
+wholegroove certificate spec 8.0 120 120 max accepted error 0.0001088553078313903 max all error/bound 0.0001088553078313903 0.0002547984649645275
+wholegroove certificate ambient 8.0 120 120 max accepted error 5.364027020460238e-05 max all error/bound 5.364027020460238e-05 0.00010468433787259961
+wholegroove certificate retro 25.0 120 120 max accepted error 9.159339953157541e-16 max all error/bound 9.159339953157541e-16 2.048340207824896e-05
+wholegroove certificate spec 25.0 120 120 max accepted error 1.3322676295501878e-15 max all error/bound 1.3322676295501878e-15 2.609136281236761e-05
+wholegroove certificate ambient 25.0 120 120 max accepted error 5.551115123125783e-16 max all error/bound 5.551115123125783e-16 1.07196761981542e-05
+wholegroove certificate retro 64.0 120 120 max accepted error 1.7213990855524663e-06 max all error/bound 1.7213990855524663e-06 3.1255191159437505e-06
+wholegroove certificate spec 64.0 120 120 max accepted error 1.7008641844395989e-06 max all error/bound 1.7008641844395989e-06 3.981226015070742e-06
+wholegroove certificate ambient 64.0 120 120 max accepted error 8.381292223580417e-07 max all error/bound 8.381292223580417e-07 1.635692779259369e-06
+phase bound violations 0 energy above unit max 0.0
+prefix footprint extreme ratio finite max abs 1.4810109805196703e-09
+extreme depth cap unresolved entry fraction max 1.0
+perspective retro 0.12 0 abs max 9.475123382646222e-06 floor-relative 0.00032238939309931007
+perspective retro 0.12 0.5 abs max 0.005328789810795372 floor-relative 0.18131112852390285
+perspective retro 0.12 2 abs max 0.02307376900011492 floor-relative 0.7850808992757339
+perspective retro 0.12 8 abs max 0.03505824119412683 floor-relative 1.192850440843614
+perspective retro 0.12 15 abs max 0.0075186152322632045 floor-relative 0.2558195502357698
+perspective retro 0.5 0 abs max 1.1980619941379458e-05 floor-relative 0.0013241332794832457
+perspective retro 0.5 0.5 abs max 0.0003634573022757593 floor-relative 0.04017036780765694
+perspective retro 0.5 2 abs max 0.00149679162320758 floor-relative 0.1654298033336788
+perspective retro 0.5 8 abs max 0.0029701468628145957 floor-relative 0.3282693487651985
+perspective retro 0.5 15 abs max 3.36246173899199e-05 floor-relative 0.003716291403383547
+perspective spec 0.12 0 abs max 1.2502492986710655e-05 floor-relative 0.0022656249999818473
+perspective spec 0.12 0.5 abs max 3.2729312308426954e-05 floor-relative 0.005931004982553877
+perspective spec 0.12 2 abs max 0.00033218128560188933 floor-relative 0.06019585261828232
+perspective spec 0.12 8 abs max 0.0034654606981775996 floor-relative 0.627989505983073
+perspective spec 0.12 15 abs max 0.005451218865100158 floor-relative 0.9878364062533128
+perspective spec 0.5 0 abs max 6.052931027761277e-06 floor-relative 4.40809459661531e-05
+perspective spec 0.5 0.5 abs max 0.0002041459816870539 floor-relative 0.0014867091499643837
+perspective spec 0.5 2 abs max 0.002959645327106991 floor-relative 0.021553849613414746
+perspective spec 0.5 8 abs max 0.023392930585740407 floor-relative 0.17036085481054786
+perspective spec 0.5 15 abs max 0.01450121643068146 floor-relative 0.10560624791618135
+perspective ambient 0.12 0 abs max 1.6587639880549787e-05 floor-relative 1.856024678195842e-05
+perspective ambient 0.12 0.5 abs max 0.000637089215503428 floor-relative 0.0006868048732264995
+perspective ambient 0.12 2 abs max 0.002636496996926696 floor-relative 0.0028287505090853747
+perspective ambient 0.12 8 abs max 0.011116809366802927 floor-relative 0.01177937038263897
+perspective ambient 0.12 15 abs max 0.021081257755373617 floor-relative 0.02211382338660784
+perspective ambient 0.5 0 abs max 1.750743648154529e-05 floor-relative 2.304918875430186e-05
+perspective ambient 0.5 0.5 abs max 6.645787578418716e-05 floor-relative 7.553425170070623e-05
+perspective ambient 0.5 2 abs max 0.00021267766667365517 floor-relative 0.00024392905455316037
+perspective ambient 0.5 8 abs max 0.0004168374577421252 floor-relative 0.0004890690249458242
+perspective ambient 0.5 15 abs max 0.0009152915813947504 floor-relative 0.0009065985757945766
+endcap 0.12 0.0 infinite/finite [0.4418 0.3698 0.1922] [0.35434871 0.24826371 0.0670635 ] abs max 0.12513650238277169 relative floor 0.44568795079178797
+endcap 0.12 0.045 infinite/finite [0.4418 0.3698 0.1922] [0.17867543 0.12518354 0.03381584] abs max 0.2631245711961408 relative floor 1.7784523234528757
+endcap 0.12 0.075 infinite/finite [0.4418 0.3698 0.1922] [0.06156785 0.04313565 0.01165224] abs max 0.38023214988266163 relative floor 7.003919813538791
+endcap 0.3 0.0 infinite/finite [0.4418 0.3698 0.1922] [0. 0. 0.] abs max 0.441799999999848 relative floor 350.65658413892106
+endcap 0.3 0.135 infinite/finite [0.4418 0.3698 0.1922] [0.28718079 0.24037903 0.12493469] abs max 0.15461921386704847 relative floor 0.5384037558685127
+endcap 0.3 0.16499999999999998 infinite/finite [0.4418 0.3698 0.1922] [0.15461921 0.12942097 0.06726531] abs max 0.2871807861326524 relative floor 1.857342169514895
+endcap 0.8 0.0 infinite/finite [0.4418 0.3698 0.1922] [0.4418 0.3698 0.1922] abs max 0.0 relative floor 0.0
+endcap 0.8 0.385 infinite/finite [0.4418 0.3698 0.1922] [0.28718079 0.24037903 0.12493469] abs max 0.15461921386704847 relative floor 0.5384037558685127
+endcap 0.8 0.41500000000000004 infinite/finite [0.4418 0.3698 0.1922] [0.15461921 0.12942097 0.06726531] abs max 0.2871807861326524 relative floor 1.857342169514895
+<stdin>:128: RuntimeWarning: invalid value encountered in power
+<stdin>:128: RuntimeWarning: invalid value encountered in cast
