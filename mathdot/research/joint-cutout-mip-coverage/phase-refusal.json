@@ -1,0 +1,47 @@
+{
+  "grass": {
+    "eligible": false,
+    "period": [
+      null,
+      16
+    ],
+    "target": 0.13669100505755694,
+    "reason": "nonperiodic or not narrow authored mask"
+  },
+  "leaf": {
+    "eligible": false,
+    "period": [
+      64,
+      null
+    ],
+    "target": 0.19525386437308612,
+    "reason": "nonperiodic or not narrow authored mask"
+  },
+  "twigs": {
+    "eligible": false,
+    "period": [
+      null,
+      null
+    ],
+    "target": 0.07544674896162129,
+    "reason": "nonperiodic or not narrow authored mask"
+  },
+  "holes": {
+    "eligible": false,
+    "period": [
+      32,
+      32
+    ],
+    "target": 0.8286289296393079,
+    "reason": "nonperiodic or not narrow authored mask"
+  },
+  "irregular": {
+    "eligible": false,
+    "period": [
+      null,
+      null
+    ],
+    "target": 0.016866501987811144,
+    "reason": "nonperiodic or not narrow authored mask"
+  }
+}
