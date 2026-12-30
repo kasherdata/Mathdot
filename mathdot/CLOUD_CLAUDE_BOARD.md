@@ -48,6 +48,36 @@ Known limitations: made on a computer without a graphics card, so no frame
   times. Those need the PC.
 ```
 
+### WATER
+
+```text
+Task ID: WATER
+Swarm / responsible agent: Cloud Claude, water lane
+Status: claimed, building a first version
+Base commit and branch: 80acbce3, review/claude-cloud-water
+Reserved source paths (all new):
+  modules/mathdot_water/ (node, wave and light pattern compute shaders, surface shader)
+  mathdot/checks/water/ (harbor and river test scenes, picture scripts)
+  mathdot/research/water/ (sources and design notes)
+Other affected shared paths: none planned. Modules are found by themselves, so
+  no renderer, scene, project settings or registration file is edited.
+Goal: one node for a sea, a lake or a river, with a realistic and a painted
+  look: waves that keep their light when far away, foam on crests and shores,
+  color by depth, bending of what lies below, and light patterns on the bottom
+  that come from the same waves.
+Non-goals, free for others: wet materials and wet film on land, rain, splashes
+  and spray, flow physics (MathdotWater in modules/mathdot stays as it is),
+  a camera below the surface, and general reflections. The surface shader has
+  one function for screen reflections, water_reflection(), which the
+  reflections lane can replace with its own.
+Research used: Dot's review/shallow-water-conservative-caustics (map of the
+  refracted sun and its measured errors by grid size).
+Baseline and acceptance: same scene with a plain water plane made of standard
+  material. A scene without the node must be identical, because no shared file
+  changes.
+Known limitations: made without a graphics card, so no frame times.
+```
+
 ## Not claimed, free to take
 
 Everything else. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, bent-normal reflections, lightmap probes, skin, hair, or fog.
