@@ -210,6 +210,7 @@ layout(set = 0, binding = 2) uniform sampler shadow_sampler;
 #define SCREEN_SPACE_EFFECTS_FLAGS_USE_SSR (1 << 2)
 #define SCREEN_SPACE_EFFECTS_FLAGS_RESOLVE_SSR (1 << 3)
 #define SCREEN_SPACE_EFFECTS_FLAGS_USE_SSCS (1 << 4)
+#define SCREEN_SPACE_EFFECTS_FLAGS_USE_LAMP_SHADOWS (1 << 7)
 
 layout(set = 0, binding = 3, std430) restrict readonly buffer OmniLights {
 	LightData data[];
@@ -507,6 +508,9 @@ layout(set = 1, binding = 37) uniform texture2DArray sscs_buffer;
 // Only used by order-independent transparency, which doesn't support multiview.
 layout(set = 1, binding = 39) uniform texture2D transparency_moments_buffer;
 layout(set = 1, binding = 40) uniform texture2D transparency_absorbance_buffer;
+
+// Shadows of all lamps without a shadow map. Not used in multiview.
+layout(set = 1, binding = 51) uniform texture2D lamp_shadows_buffer;
 
 #endif
 

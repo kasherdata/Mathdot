@@ -91,6 +91,7 @@ public:
 	LocalVector<int> shadows;
 	LocalVector<int> directional_shadows;
 	LocalVector<int> contact_shadows;
+	bool lamp_shadows = false;
 
 	/* GI info */
 	const RendererSceneRender::RenderSDFGIData *render_sdfgi_regions = nullptr;

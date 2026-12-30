@@ -1254,6 +1254,9 @@ void LightStorage::update_light_buffers(RenderDataRD *p_render_data, const Paged
 			light_data.shadow_opacity = 0.0;
 		}
 
+		light_data.lamp_shadow = p_render_data->lamp_shadows && type != RSE::LIGHT_AREA && light->allow_contact_shadows && !light->negative && light_data.shadow_opacity <= 0.001 ? 1.0 : 0.0;
+		light_data.pad = 0.0;
+
 		light_instance->cull_mask = light->cull_mask;
 
 		// hook for subclass to do further processing.
