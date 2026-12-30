@@ -15,6 +15,28 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
 
+## 2026-12-30 — Skin weights that are cut off: real, but too small to see
+
+**KEEP the engine as it is.** Weights are stored in 16 bits and cut off instead of rounded (`rendering_server.cpp`, `ARRAY_WEIGHTS`), so they add up to slightly less than 1. That pulls a vertex toward the origin of the skeleton, by the missing share of its distance from there.
+
+Measured on 40 character models with 4 weights per vertex, at rest, in their own animations and in random poses, scaled to 1.8 m ([measure.py](checks/skin-weight-size/measure.py)):
+
+| Stored how | Largest move of a vertex | Mean move, worst model |
+| --- | --- | --- |
+| cut off, as now | 0.12 mm | 0.008 mm |
+| rounded | 0.03 mm | |
+| rounded, with an exact sum | 0.006 mm | |
+
+- For comparison, a pixel covers about 0.34 mm when a face half a meter away fills a 1080p screen (40 degrees field of view), and 0.17 mm in 4K. The move hardly changes from pose to pose, so nothing flickers.
+- Vertices that lie on top of each other but list their bones in another order part by up to 0.09 mm.
+- With 8 weights, up to 7 of 65,535 are missing: at most 0.2 mm. This is a limit from random weights, not measured on characters.
+- Saving and loading a mesh again loses nothing more: all 65,536 values survive it.
+- The missing shares of two of the models were read back from the engine and agree.
+
+**The exact repair is already in Mathdot, off by default:** `GLTFDocument.mathdot_exact_skin_weight_packing`. It gave sums of exactly 65,535 for both models it was tried on. Only scripts that import with `GLTFDocument` can switch it on; the editor's own import can't.
+
+**When to look again:** the error grows with the distance from the skeleton's origin. An animation that carries the character 50 meters away inside its own skeleton, without root motion, gives about 3 mm, and neighboring vertices differ. The better cure is root motion.
+
 ## 2026-12-30 — Research applied, batch 4: Bosun's cutout fit and tree sway, with discoveries
 
 **REVIEW:** branch `review/claude-applied-research-4`, on top of batch 3. One switch that is off (`rendering/mathdot/match_filtered_cutout_area`), the class `MathdotTreeSway` and the shader piece `swaying_tree`. Graphics card times are pending. Results: [checks/applied-research-4](checks/applied-research-4/README.md). Sources: "Bilinear-filtered alpha-cutout coverage fit" and "3D modal tree sway" in [Bosun's ledger](BOSUN_MATHLAB_LEDGER.md).
@@ -31,7 +53,7 @@ Do not enable experimental rendering options by default. F82 metal Fresnel remai
 
 **From Bosun's other work, not built:**
 
-- **OPEN, a real fault:** glTF import normalizes skin weights and then cuts off, instead of rounding, when it stores 16 bits (`rendering_server.cpp`, `gltf_document.cpp`). Sums come out as 65,527 to 65,531 instead of 65,535 and depend on the order of the bones. [Evidence](research/bosun-mathlab/native-skin-weight-packing/README.md). Whether it can be seen is unknown.
+- glTF skin weights that are cut off instead of rounded: real, but too small to see. See the entry above.
 - Pull requests 12 to 15 are networking research, for when online play is built. Known faults: 13 has two in its scheduler, 14 one with damping near 1, and in 15 a sound fade that restarts makes a jump. [Review of 12 to 14](research/bosun-pr12-14-independent-numerical/README.md). They were read, not run.
 - Triangle distance on extremely thin triangles, signs of nearly flat transforms, scene transactions: no change needed now.
 
