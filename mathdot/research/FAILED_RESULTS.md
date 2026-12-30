@@ -100,3 +100,19 @@ These four settings give the right picture and stay in the engine, switched off.
 - **standard-fog-max-exponential** (`single_exponent_fog`): no difference on both drivers.
 
 Barely above the noise: **forward-cluster-exact-range** (`exact_cluster_range`, -0.4 % and -0.1 %) and **decal-zero-weight-companion-samples** (`skip_invisible_decal_maps`, -0.5 % and -0.6 %). **local-light-zero-contribution** (`skip_lamps_facing_away`) saves 3 to 4 % in its own scene, and nothing in a real game with 44 lamps.
+
+## Added 2026-12-30: three graphics card tests that failed by mistake, looked at again
+
+All three pass on a Radeon once their tests are repaired (`review/claude-earlier-tests-radeon`). Passing means that the formula is right, not that a game looks better.
+
+### bilinear-pom-first-root, in StandardMaterial3D
+
+Built as a switch and taken out again. Godot's deep parallax with 32 layers is already within 0.26 to 0.33 of 255 of a picture with 800 layers, on average, and 0.35 to 0.58 % of the pixels are off by more than 10. The exact way came out at 0.21 to 0.47 and 0.53 to 1.04 %, so no closer. Its smaller mipmaps for long rays may be the reason, which wasn't looked into. No difference could be seen side by side. One scene of cobbles, four variants. The code is kept in `checks/applied-research-5/exact_deep_parallax.patch`. The same search lives on in the shader piece `deep_relief`, where the place of the hit is what makes the visible difference.
+
+### stable-hg-sky-phase
+
+In PhysicalSkyMaterial, the largest difference is 1 of 255 for the exact formula, with an eccentricity from 0.8 to 0.9999. Averaged over the size of the sun, it is 2 of 255 up to 0.99, the largest setting below 1 that the editor offers, and 29 in a few hundred pixels at 0.9999. Godot's formula is good enough for skies. **When to look again:** a glow much narrower than the sun itself.
+
+### anisotropic-ggx-half-product
+
+This is about right results, not speed. Only the Mobile renderer uses half precision, so Forward+ gains nothing. With the Radeon's order of multiplying forced on the software driver, only highlights on brushed metal with a roughness of 0.05 changed: their soft rim turned hard white. At 0.09 and above nothing could be seen. **When to look again:** a Mobile game with polished, brushed metal. Then compute `D` in full precision and end it with `saturateHalf`, as `D_GGX` does.
