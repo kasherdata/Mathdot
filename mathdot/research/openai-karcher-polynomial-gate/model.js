@@ -12,14 +12,16 @@ function native(inputs,twoNoRest=false){let q=chordal(inputs),calls=0,steps=0;if
 function converged(inputs){let q=chordal(inputs);if(!q)return {q:inputs[0].q,res:Infinity,steps:0};let res=0,steps=0;for(;steps<200;steps++){let s=logstep(q,inputs);res=norm(s);if(res<1e-13)break;q=advance(q,s);}return {q,res,steps};}
 function coeff(k){let a=1;for(let i=1;i<=k;i++)a*=i/(2*i+1);return a;}
 function gate(inputs,tol,degree=2,twoNoRest=false){
- if(inputs.some(x=>x.w<0||!Number.isFinite(x.w)||Math.abs(norm(x.q)-1)>1e-12)||Math.abs(inputs.reduce((s,x)=>s+x.w,0)-1)>1e-12)return {kind:'fallback',why:'input'};
+ const W=inputs.reduce((s,x)=>s+x.w,0);
+ if(inputs.some(x=>x.w<0||!Number.isFinite(x.w)||Math.abs(norm(x.q)-1)>1e-12)||!(W>.99&&W<1.01))return {kind:'fallback',why:'input'};
  const q=chordal(inputs);if(q===null)return {kind:'fallback',why:'undefined chordal'};
  const t=inputs.map(({q:p})=>dot(sub(q,p),sub(q,p))/2),T=Math.max(...t);
  if(!(T<.5))return {kind:'fallback',why:'spread'};
  const h=Math.sqrt(2*T),den=1-T/2,err=(d)=>h/den*coeff(d+1)*inputs.reduce((s,{w},i)=>s+w*t[i]**(d+1),0);
  const d0=err(0),rbar=h/Math.sqrt(den),R=rbar+2*d0,m=1-R*R/2;
- if(!(m>=.5))return {kind:'fallback',why:'curvature'};
- const c=1-m,rest=twoNoRest?0:d0*(c+c*c+c*c*c),zeroBound=2*(d0+rest);
+ const c=Math.max(Math.abs(1-W),Math.abs(1-W*m));
+ if(!(m>=.5)||!(c<=.5))return {kind:'fallback',why:'curvature'};
+ const rest=twoNoRest?0:d0*(c+c*c+c*c*c),zeroBound=2*(d0+rest);
  if(zeroBound<=tol)return {kind:'zero',q,bound:zeroBound,m,d0,T,calc:0};
  // positive series residual with common quaternion coordinate sum, one inverse product only.
  let v=[0,0,0,0];
@@ -53,7 +55,7 @@ function run(seed,count=1000,tol=.0002){
  if(k==='negative'){let a=gate(inputs,tol,2,twoNoRest);rows.push({k,sp,n,kind:a.kind,why:a.why});continue;}
  const base=native(inputs,twoNoRest),trueMean=converged(inputs),q0=chordal(inputs),one=q0?advance(q0,logstep(q0,inputs)):base.q;
  for(const d of [1,2,3]){const a=gate(inputs,tol,d,twoNoRest),q=a.q||base.q,er=angular(q,base.q),erTrue=angular(q,trueMean.q),lever=norm(sub(rot(q,point),rot(base.q,point))),bound=a.bound;
-  const key=k+'|'+sp+'|'+d;let v=S[key];if(!v)v=S[key]={k,sp,d,count:0,zero:0,poly:0,fallback:0,baseCalls:0,savedCalls:0,baseSteps:0,errMax:0,trueMax:0,baseTrueMax:0,zeroNativeMax:0,oneNativeMax:0,pointMax:0,certMax:0,viol:0,pointViol:0,nativeNoConverge:0};
+  const key=k+'|'+sp+'|'+d+'|'+n;let v=S[key];if(!v)v=S[key]={k,sp,d,n,count:0,zero:0,poly:0,fallback:0,baseCalls:0,savedCalls:0,baseSteps:0,errMax:0,trueMax:0,baseTrueMax:0,zeroNativeMax:0,oneNativeMax:0,pointMax:0,certMax:0,viol:0,pointViol:0,nativeNoConverge:0};
   v.count++;v[a.kind]++;v.baseCalls+=base.calls;v.baseSteps+=base.steps;if(a.kind!=='fallback'){v.savedCalls+=base.calls;v.certMax=Math.max(v.certMax,bound);if(er>bound+1e-9)v.viol++;if(lever>bound*norm(point)+1e-9)v.pointViol++;}
   v.errMax=Math.max(v.errMax,er);v.trueMax=Math.max(v.trueMax,erTrue);v.baseTrueMax=Math.max(v.baseTrueMax,angular(base.q,trueMean.q));v.zeroNativeMax=Math.max(v.zeroNativeMax,q0?angular(q0,base.q):0);v.oneNativeMax=Math.max(v.oneNativeMax,angular(one,base.q));v.pointMax=Math.max(v.pointMax,lever);if(trueMean.res>1e-10)v.nativeNoConverge++;
  }
