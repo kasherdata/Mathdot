@@ -18,7 +18,7 @@ def emit(name,levels,n,fmt):
  data=b"".join(levels);sz=n;block=8 if fmt.startswith("BC1") else 16
  assert len(levels)==n.bit_length()
  for b in levels:
-  assert len(b)==((sz+3)//4)**2*block,(name,sz,len(b));sz=max(1,sz//2)
+  assert len(b)==(sz*sz*8 if fmt=="R16G16B16A16_SFLOAT" else ((sz+3)//4)**2*block),(name,sz,len(b));sz=max(1,sz//2)
  (P/(name+".bin")).write_bytes(data)
  return dict(file=name+".bin",width=n,mips=len(levels),format=fmt,bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
 def chain(src,mode):
@@ -50,6 +50,9 @@ for stage, (name,sha) in enumerate(files):
   key=f"s{stage}c{i}";modes={}
   for label,sl in [("full",0),("half",1),("low",2)]:
    modes[label]=[emit(key+"_"+label+str(j),[v[2][j] for v in bc[sl:]],128>>sl,f) for j,f in enumerate(["BC7_SRGB_BLOCK","BC7_UNORM_BLOCK"])]
+  # Actual original uncompressed authored maps, mip chain in linear half (reference, not budget competitor).
+  raw=D.R.chain(src)
+  modes["reference"]=[emit(key+"_reference"+str(j),[np.ascontiguousarray(v[:,:,[0,1,2,7] if j==0 else [3,4,5,6]],dtype="<f2").tobytes() for v in raw],128,"R16G16B16A16_SFLOAT") for j in range(2)]
   # Full ordinary desktop BC1/BC5 fallback, independently encoded by same predecessor.
   plain=chain(src,"BC-planes")
   modes["fallback"]=[emit(key+"_fallback"+str(j),[v[2][j] for v in plain],128,f) for j,f in enumerate(["BC1_RGB_SRGB_BLOCK","BC5_UNORM_BLOCK","BC1_RGB_UNORM_BLOCK"])]
