@@ -79,3 +79,24 @@ On Linux, 3,168 tests of a newer version of the game: the same 9 fail in both en
 
 - `capsule-capsule-missed-contact`: 5 failures before the merge, 0 after.
 - `sphere-small-chord-entry`: 9 failures before the merge, 0 after.
+
+## Added 2026-12-30: built, checked and taken out again
+
+### omni-pcf-exact-chart-crossing
+
+The math is right: the other half of a dual paraboloid map has the inverse radius, `q / dot(q, q)`, where Godot uses `q * (2 / length(q) - 1)`. But both agree up to the square of the distance from the seam, and a shadow blur rarely reaches 2 % past it. With a shadow blur of 10 and pillars all around the lamp, 1 of 518,400 pixels changed, by 2 of 255. It saves one square root for the few samples that cross. Not worth a setting.
+
+### ss-depth-mip-ownership
+
+The fault is real in the code: in `ss_effects_downsample.glsl`, four threads per layer write each pixel of the fourth depth mipmap, because the second half of the condition compares a value with itself. The repair was built with the ownership from the research. With SSAO at Ultra quality, full size and a wide radius, 11,676 of 518,400 pixels changed, by 1 of 255 at most, on the software driver. A graphics card may order those writes differently, so it could matter more there. It was taken out because it showed no gain. Worth another look only if SSAO or SSIL flickers in large dark areas.
+
+## Added 2026-12-30: built in, but no gain on a Radeon RX 9060 XT
+
+These four settings give the right picture and stay in the engine, switched off. `MathdotAdvisor` doesn't suggest them. Another graphics card may differ, so they can be timed again there. All numbers: [batch 1](../checks/applied-research-1/README.md) and [batch 2](../checks/applied-research-2/README.md).
+
+- **sscs-exact-lit-range** (`skip_lit_contact_shadow_groups`): +0.1 % with Direct3D 12, **+1.8 % with Vulkan** in a scene made for it, +0.2 % in a real game. Finding the depth range costs as much as the search it saves.
+- **volumetric-fog-tiled-filter** (`grouped_volumetric_fog_filter`): +0.2 % on both drivers, although it needs a quarter of the texture reads. A likely reason, not checked: the reads come from the cache anyway.
+- **msaa-gi-cyclic-frequency** (`single_compare_msaa_resolve`): no difference on both drivers.
+- **standard-fog-max-exponential** (`single_exponent_fog`): no difference on both drivers.
+
+Barely above the noise: **forward-cluster-exact-range** (`exact_cluster_range`, -0.4 % and -0.1 %) and **decal-zero-weight-companion-samples** (`skip_invisible_decal_maps`, -0.5 % and -0.6 %). **local-light-zero-contribution** (`skip_lamps_facing_away`) saves 3 to 4 % in its own scene, and nothing in a real game with 44 lamps.

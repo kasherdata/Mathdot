@@ -30,6 +30,7 @@
 
 #include "tone_mapper.h"
 
+#include "core/config/project_settings.h"
 #include "servers/rendering/renderer_rd/renderer_compositor_rd.h"
 #include "servers/rendering/renderer_rd/storage_rd/material_storage.h"
 #include "servers/rendering/renderer_rd/uniform_set_cache_rd.h"
@@ -38,6 +39,7 @@ using namespace RendererRD;
 
 ToneMapper::ToneMapper(bool p_use_mobile_version) {
 	using_mobile_version = p_use_mobile_version;
+	const String defines = GLOBAL_GET("rendering/mathdot/exact_color_lut") ? "\n#define MATHDOT_EXACT_COLOR_LUT\n" : "";
 	if (using_mobile_version) {
 		// Initialize tonemapper
 		Vector<String> tonemap_modes;
@@ -52,7 +54,7 @@ ToneMapper::ToneMapper(bool p_use_mobile_version) {
 		tonemap_modes.push_back("\n#define USE_MULTIVIEW\n#define SUBPASS\n");
 		tonemap_modes.push_back("\n#define USE_MULTIVIEW\n#define SUBPASS\n#define USE_1D_LUT\n");
 
-		tonemap_mobile.shader.initialize(tonemap_modes);
+		tonemap_mobile.shader.initialize(tonemap_modes, defines);
 
 		if (!RendererCompositorRD::get_singleton()->is_xr_enabled()) {
 			tonemap_mobile.shader.set_variant_enabled(TONEMAP_MOBILE_MODE_NORMAL_MULTIVIEW, false);
@@ -85,7 +87,7 @@ ToneMapper::ToneMapper(bool p_use_mobile_version) {
 		tonemap_modes.push_back("\n#define USE_MULTIVIEW\n#define USE_1D_LUT\n");
 		tonemap_modes.push_back("\n#define USE_MULTIVIEW\n#define USE_GLOW_FILTER_BICUBIC\n#define USE_1D_LUT\n");
 
-		tonemap.shader.initialize(tonemap_modes);
+		tonemap.shader.initialize(tonemap_modes, defines);
 
 		if (!RendererCompositorRD::get_singleton()->is_xr_enabled()) {
 			tonemap.shader.set_variant_enabled(TONEMAP_MODE_NORMAL_MULTIVIEW, false);

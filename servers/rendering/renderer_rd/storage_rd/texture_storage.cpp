@@ -82,6 +82,7 @@ TextureStorage *TextureStorage::get_singleton() {
 
 TextureStorage::TextureStorage() {
 	singleton = this;
+	decal_atlas.linear_color_mipmaps = GLOBAL_GET("rendering/mathdot/correct_decal_mipmaps");
 
 	{ //create default textures
 
@@ -3774,6 +3775,7 @@ void TextureStorage::decal_free(RID p_rid) {
 	Decal *decal = decal_owner.get_or_null(p_rid);
 	for (int i = 0; i < RSE::DECAL_TEXTURE_MAX; i++) {
 		if (decal->textures[i].is_valid() && owns_texture(decal->textures[i])) {
+			_decal_atlas_count_data_user(decal->textures[i], RSE::DecalTexture(i), -1);
 			texture_remove_from_decal_atlas(decal->textures[i]);
 		}
 	}
@@ -3800,6 +3802,7 @@ void TextureStorage::decal_set_texture(RID p_decal, RSE::DecalTexture p_type, RI
 	ERR_FAIL_COND(p_texture.is_valid() && !owns_texture(p_texture));
 
 	if (decal->textures[p_type].is_valid() && owns_texture(decal->textures[p_type])) {
+		_decal_atlas_count_data_user(decal->textures[p_type], p_type, -1);
 		texture_remove_from_decal_atlas(decal->textures[p_type]);
 	}
 
@@ -3807,6 +3810,7 @@ void TextureStorage::decal_set_texture(RID p_decal, RSE::DecalTexture p_type, RI
 
 	if (decal->textures[p_type].is_valid()) {
 		texture_add_to_decal_atlas(decal->textures[p_type]);
+		_decal_atlas_count_data_user(decal->textures[p_type], p_type, 1);
 	}
 
 	decal->dependency.changed_notify(Dependency::DEPENDENCY_CHANGED_DECAL);
@@ -3902,7 +3906,6 @@ void TextureStorage::decal_atlas_redraw_textures() {
 	ERR_FAIL_NULL(copy_effects);
 	ERR_FAIL_COND(decal_atlas.texture.is_null());
 
-	RID prev_texture;
 	for (int i = 0; i < decal_atlas.texture_mipmaps.size(); i++) {
 		const DecalAtlas::MipMap &mm = decal_atlas.texture_mipmaps[i];
 
@@ -3919,11 +3922,8 @@ void TextureStorage::decal_atlas_redraw_textures() {
 				}
 
 				RD::get_singleton()->draw_list_end();
-
-				prev_texture = mm.texture;
 			} else {
-				copy_effects->copy_to_fb_rect(prev_texture, mm.fb, Rect2i(Point2i(), mm.size));
-				prev_texture = mm.texture;
+				_decal_atlas_make_mipmap(i);
 			}
 		}
 	}
@@ -4102,6 +4102,11 @@ void TextureStorage::update_decal_atlas() {
 			fb.push_back(mm.texture);
 			mm.fb = RD::get_singleton()->framebuffer_create(fb);
 			mm.size = s;
+			if (decal_atlas.linear_color_mipmaps) {
+				RD::TextureView srgb_view;
+				srgb_view.format_override = RD::DATA_FORMAT_R8G8B8A8_SRGB;
+				mm.texture_srgb = RD::get_singleton()->texture_create_shared_from_slice(srgb_view, decal_atlas.texture, 0, i);
+			}
 			decal_atlas.texture_mipmaps.push_back(mm);
 
 			s = Vector2i(s.width >> 1, s.height >> 1).maxi(1);
@@ -4114,7 +4119,6 @@ void TextureStorage::update_decal_atlas() {
 		}
 	}
 
-	RID prev_texture;
 	for (int i = 0; i < decal_atlas.texture_mipmaps.size(); i++) {
 		const DecalAtlas::MipMap &mm = decal_atlas.texture_mipmaps[i];
 
@@ -4136,15 +4140,44 @@ void TextureStorage::update_decal_atlas() {
 				}
 
 				RD::get_singleton()->draw_list_end();
-
-				prev_texture = mm.texture;
 			} else {
-				copy_effects->copy_to_fb_rect(prev_texture, mm.fb, Rect2i(Point2i(), mm.size));
-				prev_texture = mm.texture;
+				_decal_atlas_make_mipmap(i);
 			}
 		} else {
 			RD::get_singleton()->texture_clear(mm.texture, clear_color, 0, 1, 0, 1);
 		}
+	}
+}
+
+void TextureStorage::_decal_atlas_make_mipmap(int p_mipmap) {
+	CopyEffects *copy_effects = CopyEffects::get_singleton();
+	const DecalAtlas::MipMap &from = decal_atlas.texture_mipmaps[p_mipmap - 1];
+	const DecalAtlas::MipMap &to = decal_atlas.texture_mipmaps[p_mipmap];
+	copy_effects->copy_to_fb_rect(from.texture, to.fb, Rect2i(Point2i(), to.size));
+
+	if (!decal_atlas.linear_color_mipmaps) {
+		return;
+	}
+	// Colors have to be averaged as light, or every mipmap gets darker. Normal and ORM maps keep
+	// the plain average from above.
+	RD::DrawListID draw_list = RD::get_singleton()->draw_list_begin(to.fb);
+	for (const KeyValue<RID, DecalAtlas::Texture> &E : decal_atlas.textures) {
+		if (E.value.data_users == 0) {
+			copy_effects->copy_to_atlas_fb(from.texture_srgb, to.fb, E.value.uv_rect, draw_list, false, false, true);
+		}
+	}
+	RD::get_singleton()->draw_list_end();
+}
+
+void TextureStorage::_decal_atlas_count_data_user(RID p_texture, RSE::DecalTexture p_type, int p_change) {
+	if (p_type != RSE::DECAL_TEXTURE_NORMAL && p_type != RSE::DECAL_TEXTURE_ORM) {
+		return;
+	}
+	DecalAtlas::Texture *t = decal_atlas.textures.getptr(p_texture);
+	ERR_FAIL_NULL(t);
+	t->data_users += p_change;
+	if (decal_atlas.linear_color_mipmaps && t->data_users == MAX(p_change, 0)) {
+		decal_atlas.dirty = true; // It changed between color and data.
 	}
 }
 

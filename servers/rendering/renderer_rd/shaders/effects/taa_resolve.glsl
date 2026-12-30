@@ -321,6 +321,13 @@ vec3 temporal_antialiasing(uvec2 pos_group_top_left, uvec2 pos_group, uvec2 pos_
 	// Get input color
 	vec3 color_input = load_color(pos_group);
 
+#ifdef MATHDOT_RESET_OFFSCREEN
+	// What just came into view has no history. The flicker filter below would mix some in all the same.
+	if (any(lessThan(uv_reprojected, vec2(0.0))) || any(greaterThanEqual(uv_reprojected, vec2(1.0)))) {
+		return color_input;
+	}
+#endif
+
 	// Get history color (catmull-rom reduces a lot of the blurring that you get under motion)
 	vec3 color_history = sample_catmull_rom_9(tex_history, uv_reprojected, params.resolution).rgb;
 

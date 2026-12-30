@@ -30,8 +30,9 @@
 
 #include "image.h"
 #include "image.compat.inc"
-#include "image_roughness_integral.h"
+
 #include "image_alpha_edge_math.h"
+#include "image_roughness_integral.h"
 
 #include "core/config/project_settings.h"
 #include "core/error/error_macros.h"
@@ -2197,7 +2198,7 @@ void Image::normalize() {
 	}
 }
 
-float Image::_alpha_test_coverage(const uint8_t *p_dst, uint32_t p_width, uint32_t p_height, float p_alpha_ref, float p_alpha_scale) const {
+float Image::_alpha_test_coverage(const uint8_t *p_dst, uint32_t p_width, uint32_t p_height, float p_alpha_ref, float p_alpha_scale, bool p_correct_rows) const {
 	int right_step = (p_width == 1) ? 0 : 1;
 	int down_step = (p_height == 1) ? 0 : p_width;
 
@@ -2209,9 +2210,13 @@ float Image::_alpha_test_coverage(const uint8_t *p_dst, uint32_t p_width, uint32
 	uint32_t cell_w = MAX(1u, p_width - 1);
 	uint32_t cell_h = MAX(1u, p_height - 1);
 
+	// There is one cell less than there are texels in a row, so stepping by cells drifts
+	// one texel to the side per row and never reaches the last texels.
+	const uint32_t row_step = p_correct_rows ? p_width : cell_w;
+
 	for (uint32_t y = 0; y < cell_h; y++) {
 		for (uint32_t x = 0; x < cell_w; x++) {
-			uint32_t i = y * cell_w + x;
+			uint32_t i = y * row_step + x;
 
 			float alpha00 = CLAMP(_get_color_at_ofs(p_dst, i).a * p_alpha_scale, 0.0, 1.0);
 			float alpha10 = CLAMP(_get_color_at_ofs(p_dst, i + right_step).a * p_alpha_scale, 0.0, 1.0);
@@ -2235,7 +2240,7 @@ float Image::_alpha_test_coverage(const uint8_t *p_dst, uint32_t p_width, uint32
 	return coverage / float(cell_w * cell_h);
 }
 
-void Image::_scale_alpha_to_coverage(uint8_t *p_dst, uint32_t p_width, uint32_t p_height, float p_desired_coverage, float p_alpha_ref) {
+void Image::_scale_alpha_to_coverage(uint8_t *p_dst, uint32_t p_width, uint32_t p_height, float p_desired_coverage, float p_alpha_ref, bool p_correct_rows) {
 	float min_alpha_scale = 0.0f;
 	float max_alpha_scale = 4.0f;
 	float alpha_scale = 1.0f;
@@ -2244,7 +2249,7 @@ void Image::_scale_alpha_to_coverage(uint8_t *p_dst, uint32_t p_width, uint32_t 
 
 	// Determine desired scale using a binary search. Hardcoded to 10 steps max.
 	for (int i = 0; i < 10; i++) {
-		float current_coverage = _alpha_test_coverage(p_dst, p_width, p_height, p_alpha_ref, alpha_scale);
+		float current_coverage = _alpha_test_coverage(p_dst, p_width, p_height, p_alpha_ref, alpha_scale, p_correct_rows);
 
 		float error = Math::abs(current_coverage - p_desired_coverage);
 		if (error < best_error) {
@@ -2392,8 +2397,10 @@ Error Image::generate_mipmaps(bool p_renormalize, bool p_preserve_alpha_test_cov
 	int prev_w = width;
 
 	float desired_atc = 0.0f;
+	bool correct_rows = false;
 	if (p_preserve_alpha_test_coverage) {
-		desired_atc = _alpha_test_coverage(wp, width, height, p_alpha_test_threshold, 1.0);
+		correct_rows = ProjectSettings::get_singleton()->get_setting("rendering/mathdot/correct_cutout_coverage", false);
+		desired_atc = _alpha_test_coverage(wp, width, height, p_alpha_test_threshold, 1.0, correct_rows);
 	}
 
 	// Floating-point formats store light already.
@@ -2412,7 +2419,7 @@ Error Image::generate_mipmaps(bool p_renormalize, bool p_preserve_alpha_test_cov
 		}
 
 		if (p_preserve_alpha_test_coverage) {
-			_scale_alpha_to_coverage(wp + ofs, w, h, desired_atc, p_alpha_test_threshold);
+			_scale_alpha_to_coverage(wp + ofs, w, h, desired_atc, p_alpha_test_threshold, correct_rows);
 		}
 
 		prev_ofs = ofs;

@@ -610,7 +610,21 @@ Ref<Mesh> Mesh::create_outline(float p_margin) const {
 		Array a = surface_get_arrays(i);
 		ERR_FAIL_COND_V(a.is_empty(), Ref<ArrayMesh>());
 
-		if (i == 0) {
+		Vector<int> own_indices = a[ARRAY_INDEX];
+		if (get_surface_count() > 1 && own_indices.is_empty()) {
+			// Write out the implied indices, because another surface can have real ones.
+			Vector<Vector3> own_vertices = a[ARRAY_VERTEX];
+			Vector<int> implied;
+			implied.resize(own_vertices.size());
+			ERR_FAIL_COND_V(implied.size() % 3 != 0, Ref<ArrayMesh>());
+			int *w = implied.ptrw();
+			for (int j = 0; j < implied.size(); j++) {
+				w[j] = j;
+			}
+			a[ARRAY_INDEX] = implied;
+		}
+
+		if (arrays.is_empty()) {
 			arrays = a;
 			Vector<Vector3> v = a[ARRAY_VERTEX];
 			index_accum += v.size();
@@ -692,6 +706,10 @@ Ref<Mesh> Mesh::create_outline(float p_margin) const {
 						arrays[j] = dst;
 						index_accum += vcount;
 
+					} break;
+					default: {
+						// Custom arrays aren't merged, and would have the wrong size.
+						arrays[j] = Variant();
 					} break;
 				}
 			}
@@ -2049,6 +2067,7 @@ void ArrayMesh::clear_surfaces() {
 		return;
 	}
 	RS::get_singleton()->mesh_clear(mesh);
+	clear_cache();
 	surfaces.clear();
 	aabb = AABB();
 }

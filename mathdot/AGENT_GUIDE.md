@@ -1,0 +1,45 @@
+# For agents that build a game with Mathdot
+
+Many of Mathdot's features only help under certain conditions, or change how a game looks. They start switched off, so that a project keeps its look. Speedups that never lost in a measurement and keep the picture are on already. You decide which ones fit. This page says how.
+
+## Find what fits
+
+Run this in the game, once a level has built its lights and enemies:
+
+```gdscript
+for feature in MathdotAdvisor.scan(get_tree().root):
+    if feature.fits:
+        print(feature.name, " | ", feature.found, " | ", feature.effect, " | ", feature.cost)
+```
+
+`MathdotAdvisor.get_features()` lists everything it knows, with `fits_when`, `effect`, `cost`, `current` and `suggested`. That includes classes whose use can't be seen in a scene, such as `MathdotLootTable`. It is the list to trust; this page doesn't repeat it. The scan changes nothing.
+
+## Switch it on
+
+1. Set the project setting to its `suggested` value. Most are read when the game starts, so restart it.
+2. If `changes_picture` is `true`, compare pictures of the same view, before and after.
+3. Measure a busy scene of the real game, before and after, more than once: off, on, on, off. Look at the graphics time if the graphics card is the limit, at the processor time otherwise.
+4. Keep it only if it helps there. A feature can fit and still not pay off.
+5. Write down what you kept, where, and the numbers.
+
+## Use a shader piece
+
+Ground without repeats, sand between stones, puddles, deep brick walls, bumps on cliffs, grass in the wind, glowing leaves, velvet, soap bubbles, lively eyes: the engine carries tested shader code for these. Its first lines show how to use it.
+
+```gdscript
+ResourceSaver.save(MathdotShaders.get_include("random_tiling"), "res://shaders/random_tiling.gdshaderinc")
+```
+
+Then `#include` that file in a spatial shader. `MathdotShaders.get_pieces()` says what there is, when it fits and what it costs. The saved file belongs to the game.
+
+## Three kinds of conditions
+
+| The condition is | Who checks it | Examples |
+| --- | --- | --- |
+| visible to the engine while it draws | the engine, once the setting is on | samples that add no light, lamps behind a surface |
+| visible in the scene | `MathdotAdvisor.scan()`, then you | sun with a light size, more than 32 lamps |
+| a choice of the game | you | long loot tables, many enemies that think at once |
+
+## Add a feature
+
+Give it a setting that is off, or a class. Add a line to the table in `modules/mathdot/mathdot_advisor.cpp`, and a condition in `scan()` if a scene can show it. Without that line, no agent will find it. Add a case to a check project that proves the shortcut runs, and an entry in [RESEARCH_LEDGER.md](RESEARCH_LEDGER.md), or in [research/FAILED_RESULTS.md](research/FAILED_RESULTS.md) if it didn't work.

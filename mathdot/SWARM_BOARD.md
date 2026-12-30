@@ -22,6 +22,7 @@ Snapshot 2026-12-29; statuses are working assignments, not access permissions. E
 | MCP-GAME-TEST | Claude | merged | tools/agent/game-test. |
 | CONTACT-FIXES | Grumbus | merged | Missed capsule contacts (Godot Physics) and wrong entry points on tiny spheres. Their regression programs fail on be48cb01 (5 and 9 failures) and pass now. |
 | D3D12-BUILD | Claude | merged 2026-12-29 | `-MesaLibs` in mathdot/build.ps1 and templates.ps1. All unit tests pass, and two 3D games run in it. |
+| CLANG-BUILD | Claude | merged 2026-12-30 | `-Mingw` in mathdot/build.ps1 and templates.ps1 builds with llvm-mingw. Microsoft's compiler can't use the script engine's computed jumps, so scripts took up to 1.9 times as long as in official 4.8. A game's cloth script: 2.8 ms official (GCC), 3.3 ms Clang, 5.3 ms Microsoft. All 1,671 unit tests pass. New code: `near`, `far`, `NEAR` and `FAR` are macros on Windows and don't compile as names. |
 | SDFGI-SWITCHES | Claude | merged 2026-12-29, off by default | `mathdot_correct_directions` (brief 138) and `mathdot_correct_sky_energy`. Checks in checks/picture-quality-138 and checks/sdfgi-sky-energy. |
 | ROUGH-REFLECTIONS | Claude | HOLD, built, no visible gain | Brief 139 ported by hand for sky reflections and tried in a real game outdoors: no difference to see. Not merged. The scene shaders are free again. |
 | BOSUN-MATHLAB | Brother research / Grumbus review | ongoing | Separate new research notes and exact reproducible contributions; validated ledger integration by coordinator. |
