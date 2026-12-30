@@ -171,9 +171,15 @@ void cluster_get_item_range(uint p_offset, out uint item_min, out uint item_max,
 }
 
 uint cluster_get_range_clip_mask(uint i, uint z_min, uint z_max) {
+#ifdef MATHDOT_EXACT_CLUSTER_RANGE
+	int exact_min = clamp(int(z_min) - int(i) * 32, 0, 32);
+	int exact_max = clamp(int(z_max) - int(i) * 32, 0, 32);
+	return exact_min >= exact_max ? 0u : bitfieldInsert(uint(0), uint(0xFFFFFFFF), exact_min, exact_max - exact_min);
+#else
 	int local_min = clamp(int(z_min) - int(i) * 32, 0, 31);
 	int mask_width = min(int(z_max) - int(z_min), 32 - local_min);
 	return bitfieldInsert(uint(0), uint(0xFFFFFFFF), local_min, mask_width);
+#endif
 }
 #endif // !defined(MODE_RENDER_DEPTH) && !defined(MODE_UNSHADED) && defined(USE_VERTEX_LIGHTING)
 
@@ -1139,9 +1145,15 @@ void cluster_get_item_range(uint p_offset, out uint item_min, out uint item_max,
 }
 
 uint cluster_get_range_clip_mask(uint i, uint z_min, uint z_max) {
+#ifdef MATHDOT_EXACT_CLUSTER_RANGE
+	int exact_min = clamp(int(z_min) - int(i) * 32, 0, 32);
+	int exact_max = clamp(int(z_max) - int(i) * 32, 0, 32);
+	return exact_min >= exact_max ? 0u : bitfieldInsert(uint(0), uint(0xFFFFFFFF), exact_min, exact_max - exact_min);
+#else
 	int local_min = clamp(int(z_min) - int(i) * 32, 0, 31);
 	int mask_width = min(int(z_max) - int(z_min), 32 - local_min);
 	return bitfieldInsert(uint(0), uint(0xFFFFFFFF), local_min, mask_width);
+#endif
 }
 
 #endif //!MODE_RENDER DEPTH
@@ -1579,6 +1591,13 @@ void fragment_shader(in SceneData scene_data) {
 	vec3 vertex_ddx = dFdx(vertex);
 	vec3 vertex_ddy = dFdy(vertex);
 
+#ifdef MATHDOT_SKIP_INVISIBLE_DECALS
+// Where a decal's color is fully see-through, its normal, occlusion, roughness and metal have no weight either.
+#define MATHDOT_DECAL_VISIBLE decal_albedo.a != 0.0 &&
+#else
+#define MATHDOT_DECAL_VISIBLE
+#endif
+
 	{ // process decals
 
 		uint cluster_decal_offset = cluster_offset + implementation_data.cluster_type_size * 3;
@@ -1639,7 +1658,7 @@ void fragment_shader(in SceneData scene_data) {
 					decal_albedo.a *= fade;
 					albedo = mix(albedo, decal_albedo.rgb, decal_albedo.a * decals.data[decal_index].albedo_mix);
 
-					if (decals.data[decal_index].normal_rect != vec4(0.0)) {
+					if (MATHDOT_DECAL_VISIBLE decals.data[decal_index].normal_rect != vec4(0.0)) {
 						vec3 decal_normal;
 						if (sc_decal_use_mipmaps()) {
 							decal_normal = textureGrad(sampler2D(decal_atlas, decal_sampler), uv_local.xz * decals.data[decal_index].normal_rect.zw + decals.data[decal_index].normal_rect.xy, ddx * decals.data[decal_index].normal_rect.zw, ddy * decals.data[decal_index].normal_rect.zw).xyz;
@@ -1654,7 +1673,7 @@ void fragment_shader(in SceneData scene_data) {
 						normal = normalize(mix(normal, decal_normal, decal_albedo.a));
 					}
 
-					if (decals.data[decal_index].orm_rect != vec4(0.0)) {
+					if (MATHDOT_DECAL_VISIBLE decals.data[decal_index].orm_rect != vec4(0.0)) {
 						vec3 decal_orm;
 						if (sc_decal_use_mipmaps()) {
 							decal_orm = textureGrad(sampler2D(decal_atlas, decal_sampler), uv_local.xz * decals.data[decal_index].orm_rect.zw + decals.data[decal_index].orm_rect.xy, ddx * decals.data[decal_index].orm_rect.zw, ddy * decals.data[decal_index].orm_rect.zw).xyz;
@@ -2476,6 +2495,10 @@ void fragment_shader(in SceneData scene_data) {
 
 				if (directional_lights.data[i].shadow_opacity > 0.001) {
 					float depth_z = -vertex.z;
+#ifdef MATHDOT_SKIP_UNUSED_SUN_SHADOWS
+					// Where the shadow has faded out completely, its value is replaced below, so it isn't read.
+					if (depth_z < -directional_lights.data[i].fade_to) {
+#endif
 					vec3 light_dir = directional_lights.data[i].direction;
 					vec3 base_normal_bias = geo_normal * (1.0 - max(0.0, dot(light_dir, -geo_normal)));
 
@@ -2485,6 +2508,18 @@ void fragment_shader(in SceneData scene_data) {
 	normal_bias -= light_dir * dot(light_dir, normal_bias); \
 	m_var.xyz += normal_bias;
 
+#ifdef MATHDOT_SOFT_SUN_BLEND
+// Blend two shadow maps only in the last part of the first one, instead of over its whole length.
+#define SOFT_BLEND_START(m_from, m_to) mix(m_to, m_from, float(MATHDOT_SOFT_SUN_BLEND))
+#define SOFT_BLEND(m_from, m_to) smoothstep(SOFT_BLEND_START(m_from, m_to), m_to, depth_z)
+#define SOFT_BLEND_FROM_x 0.0
+#define SOFT_BLEND_FROM_y directional_lights.data[i].shadow_split_offsets.x
+#define SOFT_BLEND_FROM_z directional_lights.data[i].shadow_split_offsets.y
+#define SOFT_BLEND_REACHED(m_split) (blend_count == 0 || depth_z > SOFT_BLEND_START(SOFT_BLEND_FROM_##m_split, directional_lights.data[i].shadow_split_offsets.m_split))
+#else
+#define SOFT_BLEND(m_from, m_to) smoothstep(m_from, m_to, depth_z)
+#define SOFT_BLEND_REACHED(m_split) true
+#endif
 					//version with soft shadows, more expensive
 					if (sc_use_directional_soft_shadows() && directional_lights.data[i].softshadow_angle > 0) {
 						uint blend_count = 0;
@@ -2506,7 +2541,7 @@ void fragment_shader(in SceneData scene_data) {
 							blend_count++;
 						}
 
-						if (blend_count < blend_max && depth_z < directional_lights.data[i].shadow_split_offsets.y) {
+						if (blend_count < blend_max && depth_z < directional_lights.data[i].shadow_split_offsets.y && SOFT_BLEND_REACHED(x)) {
 							vec4 v = vec4(vertex, 1.0);
 
 							BIAS_FUNC(v, 1)
@@ -2524,14 +2559,14 @@ void fragment_shader(in SceneData scene_data) {
 								shadow = s;
 							} else {
 								//blend
-								float blend = smoothstep(0.0, directional_lights.data[i].shadow_split_offsets.x, depth_z);
+								float blend = SOFT_BLEND(0.0, directional_lights.data[i].shadow_split_offsets.x);
 								shadow = mix(shadow, s, blend);
 							}
 
 							blend_count++;
 						}
 
-						if (blend_count < blend_max && depth_z < directional_lights.data[i].shadow_split_offsets.z) {
+						if (blend_count < blend_max && depth_z < directional_lights.data[i].shadow_split_offsets.z && SOFT_BLEND_REACHED(y)) {
 							vec4 v = vec4(vertex, 1.0);
 
 							BIAS_FUNC(v, 2)
@@ -2549,14 +2584,14 @@ void fragment_shader(in SceneData scene_data) {
 								shadow = s;
 							} else {
 								//blend
-								float blend = smoothstep(directional_lights.data[i].shadow_split_offsets.x, directional_lights.data[i].shadow_split_offsets.y, depth_z);
+								float blend = SOFT_BLEND(directional_lights.data[i].shadow_split_offsets.x, directional_lights.data[i].shadow_split_offsets.y);
 								shadow = mix(shadow, s, blend);
 							}
 
 							blend_count++;
 						}
 
-						if (blend_count < blend_max && depth_z < directional_lights.data[i].shadow_split_offsets.w) {
+						if (blend_count < blend_max && depth_z < directional_lights.data[i].shadow_split_offsets.w && SOFT_BLEND_REACHED(z)) {
 							vec4 v = vec4(vertex, 1.0);
 
 							BIAS_FUNC(v, 3)
@@ -2574,7 +2609,7 @@ void fragment_shader(in SceneData scene_data) {
 								shadow = s;
 							} else {
 								//blend
-								float blend = smoothstep(directional_lights.data[i].shadow_split_offsets.y, directional_lights.data[i].shadow_split_offsets.z, depth_z);
+								float blend = SOFT_BLEND(directional_lights.data[i].shadow_split_offsets.y, directional_lights.data[i].shadow_split_offsets.z);
 								shadow = mix(shadow, s, blend);
 							}
 						}
@@ -2651,12 +2686,22 @@ void fragment_shader(in SceneData scene_data) {
 								blur_factor2 = 1.0;
 							}
 
+#ifdef MATHDOT_SKIP_UNUSED_SUN_SHADOWS
+							// Outside the blend band the second shadow map has no weight.
+							if (pssm_blend > 0.0) {
+#endif
 							pssm_coord /= pssm_coord.w;
 
 							float shadow2 = sample_directional_pcf_shadow(directional_shadow_atlas, scene_data.directional_shadow_pixel_size * directional_lights.data[i].soft_shadow_scale * (blur_factor2 + (1.0 - blur_factor2) * float(directional_lights.data[i].blend_splits)), pssm_coord, scene_data.taa_frame_count);
 							shadow = mix(shadow, shadow2, pssm_blend);
+#ifdef MATHDOT_SKIP_UNUSED_SUN_SHADOWS
+							}
+#endif
 						}
 					}
+#ifdef MATHDOT_SKIP_UNUSED_SUN_SHADOWS
+					} // Not faded out.
+#endif
 
 #ifdef USE_LIGHTMAP
 					if (shadowmask_mode == LIGHTMAP_SHADOWMASK_MODE_REPLACE) {
@@ -2676,6 +2721,14 @@ void fragment_shader(in SceneData scene_data) {
 #endif
 
 #undef BIAS_FUNC
+#undef SOFT_BLEND
+#undef SOFT_BLEND_REACHED
+#ifdef MATHDOT_SOFT_SUN_BLEND
+#undef SOFT_BLEND_START
+#undef SOFT_BLEND_FROM_x
+#undef SOFT_BLEND_FROM_y
+#undef SOFT_BLEND_FROM_z
+#endif
 
 					//process sscs
 					if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_USE_SSCS) && directional_lights.data[i].sscs_index != 0xFFFFFFFF) {

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotAdvisor" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Finds out which of Mathdot's optional features fit a scene.
+	</brief_description>
+	<description>
+		Many of Mathdot's features only help under certain conditions, so they start switched off. This class looks at a scene and says which conditions it meets. It's meant for whoever builds the game, above all for AI agents. It changes nothing by itself.
+		[codeblock]
+		# Run this in the game, after the level has built its lights and enemies.
+		for feature in MathdotAdvisor.scan(get_tree().root):
+		    if feature.fits:
+		        print(feature.name, ": ", feature.found, ". ", feature.effect)
+		[/codeblock]
+		To use a setting, change it in the project settings and restart. Then measure the frame time in a busy scene, before and after, and keep it only if it helps. If [code]changes_picture[/code] is [code]true[/code], compare pictures too.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="get_features" qualifiers="static">
+			<return type="Dictionary[]" />
+			<description>
+				Returns every feature this class knows, whether it fits or not. Each entry has these keys:
+				- [code]name[/code]: the project setting, or the class or method to call.
+				- [code]kind[/code]: [code]"setting"[/code] or [code]"class"[/code].
+				- [code]changes_picture[/code]: [code]true[/code] if the game can look different.
+				- [code]effect[/code], [code]fits_when[/code] and [code]cost[/code]: what it does, when to use it and what speaks against it, in words.
+				- [code]current[/code] and [code]suggested[/code]: for settings only, the value now and the value to try.
+			</description>
+		</method>
+		<method name="scan" qualifiers="static">
+			<return type="Dictionary[]" />
+			<param index="0" name="root" type="Node" />
+			<description>
+				Looks at [param root] and all nodes below it. Returns the entries of [method get_features] whose condition can be seen in a scene, with two more keys:
+				- [code]fits[/code]: [code]true[/code] if the condition is met.
+				- [code]found[/code]: what was counted, in words.
+				Nodes that scripts add later aren't counted, so scan a running level where possible. Lamps, decals and probes are counted in the whole scene, not only those in view. Features that depend on what scripts do are left out; find them with [method get_features].
+			</description>
+		</method>
+	</methods>
+</class>

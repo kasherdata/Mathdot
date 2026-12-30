@@ -1,6 +1,6 @@
 # Mathdot research ledger — living notes
 
-Last updated: 2026-12-27 UTC. Audience: Mathdot contributors, including independent research and implementation agents. This is a shared record of what we have investigated, what is implementable, why, and which evidence supports each decision. Append new dated entries or update the current status and preserve the previous conclusion. Do not treat a numerical prototype as a native-engine or GPU validation.
+Last updated: 2026-12-30 UTC. Audience: Mathdot contributors, including independent research and implementation agents. This is a shared record of what we have investigated, what is implementable, why, and which evidence supports each decision. Append new dated entries or update the current status and preserve the previous conclusion. Do not treat a numerical prototype as a native-engine or GPU validation.
 
 See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.md](HANDOVER.md) for build/test instructions. Stable code baseline of this entry: [89525fc](https://github.com/kasherdata/Mathdot/commit/89525fc39150aec3bd2a55d16a9c2389a6f561fb). A docs-only ledger commit does not alter the binary.
 
@@ -14,6 +14,23 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 | HOLD/REJECT | Constraints, correctness failures, or no realistic workload justify a change yet. |
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
+
+## 2026-12-30 — Research applied to the renderer, batch 1, with discoveries
+
+**REVIEW:** branch `review/claude-applied-research-1`, parent `880e4780`. Ten ideas and one discovery are built in, all off by default. Native pictures are compared; graphics card times are pending. Settings, results and steps: [checks/applied-research-1](checks/applied-research-1/README.md). How an agent finds what fits its game: [AGENT_GUIDE.md](AGENT_GUIDE.md) and the class `MathdotAdvisor`.
+
+**Discoveries made while applying them.** They hold for other engines too.
+
+1. **Soft sun shadows blend over the whole shadow map (new, from the source).** Godot has two paths for sun shadows. Without a light size, it blends two shadow maps in the last tenth of the first one. With a light size, it blends with `smoothstep(0, split, depth)` over the whole first map, and from split to split after that. So with blending on, every pixel up to the third split pays for two soft shadows, each with its own blocker search. At three quarters of the first split, `smoothstep` gives 0.84, so 84% of the shadow comes from the blurrier second map. The research idea of skipping reads without weight finds nothing here, because the weight is never zero. A narrow band makes it zero almost everywhere: `soft_sun_shadow_blend`. *Rule: keep the band in which two levels of detail are blended narrow, and skip the level without weight.*
+2. **A skipped shadow doesn't need its second level, but the third must stay blocked.** With a narrow band, the test "fewer than two maps read so far" lets the third map in where the second was skipped. Each map after the first therefore needs its own test against the start of its band.
+3. **Lamps can be skipped whole, not just their shadow.** Where `light size + dot(normal, light direction) <= 0`, the standard diffuse and GGX terms are both zero, so the projector and the light math go too. Wrapped, toon, backlit, rim, clearcoat and custom materials are excluded when the shader is compiled, so they pay nothing for the check.
+4. **Range of a group instead of a search per pixel.** For contact shadows, the lowest and highest depth of a group of 64 pixels prove for most lit pixels that no blocker can matter. Subgroup operations fold that range into the barrier that is there anyway: one shared entry per subgroup. Pixels next to the sun's position on the screen always fall back to the search.
+5. **Equal axis lengths don't mean equal scale (confirmed natively).** A turned object below a stretched parent can have axes of equal length that aren't at right angles. Godot then takes the plain matrix for normals. In the check, a ball is lit up to 111 of 255 wrong; with the angles tested as well, it matches exact normals within 1. Exactly equal lengths are rare, so few games will show it. The longest stretch for LODs is bounded by Gershgorin's circles on the matrix of dot products, which affects every sheared object.
+6. **"No difference" needs a counter-test.** Each shortcut was also built broken on purpose. All of them then changed the picture, so the identical pictures show that the shortcuts are right, and not that they never ran.
+
+**Where a check belongs, by cost:** at import or start, practically free; once per frame or object, usually worth it; per pixel only on a value that is already there; per pixel with a new read, almost never.
+
+**Still open:** the skinning idea (skip groups whose bones didn't move) needs a separate record for each of the two output buffers, and saves nothing in whole-body animation. Count moving bones in a real game first.
 
 ## 2026-12-27 — Stable integration snapshot
 

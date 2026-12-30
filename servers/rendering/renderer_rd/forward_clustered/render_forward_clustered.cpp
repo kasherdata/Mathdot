@@ -5441,6 +5441,22 @@ RenderForwardClustered::RenderForwardClustered() {
 		if (dfg_lut.texture.is_valid()) {
 			defines += "\n#define MATHDOT_WARPED_DFG\n";
 		}
+		if (GLOBAL_GET("rendering/mathdot/speed/skip_lamps_facing_away")) {
+			defines += "\n#define MATHDOT_SKIP_LAMPS_FACING_AWAY\n";
+		}
+		if (GLOBAL_GET("rendering/mathdot/speed/skip_unused_sun_shadow_reads")) {
+			defines += "\n#define MATHDOT_SKIP_UNUSED_SUN_SHADOWS\n";
+		}
+		if (GLOBAL_GET("rendering/mathdot/speed/skip_invisible_decal_maps")) {
+			defines += "\n#define MATHDOT_SKIP_INVISIBLE_DECALS\n";
+		}
+		if (GLOBAL_GET("rendering/mathdot/speed/exact_cluster_range")) {
+			defines += "\n#define MATHDOT_EXACT_CLUSTER_RANGE\n";
+		}
+		const float soft_sun_shadow_blend = GLOBAL_GET("rendering/mathdot/soft_sun_shadow_blend");
+		if (soft_sun_shadow_blend < 1.0f) {
+			defines += "\n#define MATHDOT_SOFT_SUN_BLEND " + String::num(CLAMP(soft_sun_shadow_blend, 0.05f, 1.0f), 4) + "\n";
+		}
 		defines += "\n#define MAX_ROUGHNESS_LOD " + itos(get_roughness_layers() - 1) + ".0\n";
 		if (is_using_radiance_octmap_array()) {
 			defines += "\n#define USE_RADIANCE_OCTMAP_ARRAY \n";
