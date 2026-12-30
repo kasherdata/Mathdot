@@ -1,0 +1,1951 @@
+{
+  "VirtualCity": {
+    "gltf": "f22bcd136646433d8ab49555770c58b9fb6cc2c0",
+    "bin": "a4b159ddde26c19b4a0f61faa7a7254066968f08",
+    "meshCount": 135,
+    "single": 115,
+    "out": [
+      {
+        "mi": 6,
+        "primitives": 8,
+        "vertices": 104,
+        "worldReceipt": [
+          {
+            "node": 19,
+            "maxWorldSeam": 0.0010553665905745297,
+            "maxWorldError": 0.0015546982381918202
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 14,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.880001424153646,
+              "meanVolumeExpansion": 5.759999991862848,
+              "geometry": {
+                "maxError": 0.007534165200042147,
+                "maxArea": 0.00008171941385759496,
+                "flips": 0,
+                "triangles": 112
+              }
+            },
+            "surfaceCount": 8,
+            "seamEdges": 32,
+            "seamVertices": 33,
+            "ambiguous": 0,
+            "maxSeam": 0.0027419156594584468,
+            "maxFused": 0.0027523827227633074,
+            "maxNearestSeam": 0.0019961039063256876,
+            "crtAxes": 68,
+            "crtWithin": 16,
+            "axisTotal": 99,
+            "directAxes": 17,
+            "allVertex": 0,
+            "failedVertices": 33,
+            "base": {
+              "maxError": 0.004039213940541705,
+              "maxArea": 0.00009274070171194637,
+              "flips": 0,
+              "triangles": 112
+            },
+            "candidate": {
+              "maxError": 0.004039213940541705,
+              "maxArea": 0.00009274070171194637,
+              "flips": 0,
+              "triangles": 112
+            },
+            "shared": {
+              "maxError": 0.007534165200042147,
+              "maxArea": 0.00008171941385759496,
+              "flips": 0,
+              "triangles": 112
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 14,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.880001424153646,
+              "meanVolumeExpansion": 5.759999991862848,
+              "geometry": {
+                "maxError": 0.007534165200042147,
+                "maxArea": 0.00008171941385759496,
+                "flips": 0,
+                "triangles": 112
+              }
+            },
+            "surfaceCount": 8,
+            "seamEdges": 32,
+            "seamVertices": 33,
+            "ambiguous": 0,
+            "maxSeam": 0.0027419156594584468,
+            "maxFused": 0.0027523827227633074,
+            "maxNearestSeam": 0.0019961039063256876,
+            "crtAxes": 68,
+            "crtWithin": 26,
+            "axisTotal": 99,
+            "directAxes": 27,
+            "allVertex": 0,
+            "failedVertices": 33,
+            "base": {
+              "maxError": 0.004039213940541705,
+              "maxArea": 0.00009274070171194637,
+              "flips": 0,
+              "triangles": 112
+            },
+            "candidate": {
+              "maxError": 0.004039213940541705,
+              "maxArea": 0.00009274070171194637,
+              "flips": 0,
+              "triangles": 112
+            },
+            "shared": {
+              "maxError": 0.007534165200042147,
+              "maxArea": 0.00008171941385759496,
+              "flips": 0,
+              "triangles": 112
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 22,
+        "primitives": 4,
+        "vertices": 1272,
+        "worldReceipt": [
+          {
+            "node": 41,
+            "maxWorldSeam": 0.000011942929649230381,
+            "maxWorldError": 0.00001908414079616044
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 2,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 1.0498955879641472,
+              "meanVolumeExpansion": 1.0176514585243817,
+              "geometry": {
+                "maxError": 0.07966755075010719,
+                "maxArea": 0.0012718809520948504,
+                "flips": 0,
+                "triangles": 1048
+              }
+            },
+            "surfaceCount": 4,
+            "seamEdges": 108,
+            "seamVertices": 96,
+            "ambiguous": 0,
+            "maxSeam": 0.0498301870853021,
+            "maxFused": 0.0498301870853021,
+            "maxNearestSeam": 0.04540346978294462,
+            "crtAxes": 192,
+            "crtWithin": 3,
+            "axisTotal": 288,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 96,
+            "base": {
+              "maxError": 0.07966755075010719,
+              "maxArea": 0.0012626175219256908,
+              "flips": 0,
+              "triangles": 1048
+            },
+            "candidate": {
+              "maxError": 0.07966755075010719,
+              "maxArea": 0.0012626175219256908,
+              "flips": 0,
+              "triangles": 1048
+            },
+            "shared": {
+              "maxError": 0.08818775523094387,
+              "maxArea": 0.0012749989542841789,
+              "flips": 0,
+              "triangles": 1048
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 2,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 1.0498955879641472,
+              "meanVolumeExpansion": 1.0176514585243817,
+              "geometry": {
+                "maxError": 0.07966755075010719,
+                "maxArea": 0.0012718809520948504,
+                "flips": 0,
+                "triangles": 1048
+              }
+            },
+            "surfaceCount": 4,
+            "seamEdges": 108,
+            "seamVertices": 96,
+            "ambiguous": 0,
+            "maxSeam": 0.0498301870853021,
+            "maxFused": 0.0498301870853021,
+            "maxNearestSeam": 0.04540346978294462,
+            "crtAxes": 192,
+            "crtWithin": 7,
+            "axisTotal": 288,
+            "directAxes": 7,
+            "allVertex": 0,
+            "failedVertices": 96,
+            "base": {
+              "maxError": 0.07966755075010719,
+              "maxArea": 0.0012626175219256908,
+              "flips": 0,
+              "triangles": 1048
+            },
+            "candidate": {
+              "maxError": 0.07966755075010719,
+              "maxArea": 0.0012626175219256908,
+              "flips": 0,
+              "triangles": 1048
+            },
+            "shared": {
+              "maxError": 0.08818775523094387,
+              "maxArea": 0.0012749989542841789,
+              "flips": 0,
+              "triangles": 1048
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 72,
+        "primitives": 2,
+        "vertices": 461,
+        "worldReceipt": [
+          {
+            "node": 120,
+            "maxWorldSeam": 0.000014480250301659138,
+            "maxWorldError": 0.00001820649498855506
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 12.659681836970934,
+              "meanVolumeExpansion": 243.1436717043062,
+              "geometry": {
+                "maxError": 0.009699088912738948,
+                "maxArea": 0.0008839858757135888,
+                "flips": 0,
+                "triangles": 896
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 10,
+            "seamVertices": 10,
+            "ambiguous": 0,
+            "maxSeam": 0.007714018252828091,
+            "maxFused": 0.007725503982319238,
+            "maxNearestSeam": 0.004287721105317406,
+            "crtAxes": 0,
+            "crtWithin": 0,
+            "axisTotal": 30,
+            "directAxes": 0,
+            "allVertex": 0,
+            "failedVertices": 10,
+            "base": {
+              "maxError": 0.009699088912738948,
+              "maxArea": 0.0008839858757135888,
+              "flips": 0,
+              "triangles": 896
+            },
+            "candidate": {
+              "maxError": 0.009699088912738948,
+              "maxArea": 0.0008839858757135888,
+              "flips": 0,
+              "triangles": 896
+            },
+            "shared": {
+              "maxError": 0.009699088912738948,
+              "maxArea": 0.0008839858757135888,
+              "flips": 0,
+              "triangles": 896
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 12.659681836970934,
+              "meanVolumeExpansion": 243.1436717043062,
+              "geometry": {
+                "maxError": 0.009699088912738948,
+                "maxArea": 0.0008839858757135888,
+                "flips": 0,
+                "triangles": 896
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 10,
+            "seamVertices": 10,
+            "ambiguous": 0,
+            "maxSeam": 0.007714018252828091,
+            "maxFused": 0.007725503982319238,
+            "maxNearestSeam": 0.004287721105317406,
+            "crtAxes": 0,
+            "crtWithin": 0,
+            "axisTotal": 30,
+            "directAxes": 0,
+            "allVertex": 0,
+            "failedVertices": 10,
+            "base": {
+              "maxError": 0.009699088912738948,
+              "maxArea": 0.0008839858757135888,
+              "flips": 0,
+              "triangles": 896
+            },
+            "candidate": {
+              "maxError": 0.009699088912738948,
+              "maxArea": 0.0008839858757135888,
+              "flips": 0,
+              "triangles": 896
+            },
+            "shared": {
+              "maxError": 0.009699088912738948,
+              "maxArea": 0.0008839858757135888,
+              "flips": 0,
+              "triangles": 896
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 73,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 123,
+            "maxWorldSeam": 0.000003434444693607382,
+            "maxWorldError": 0.000004400195971193569
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 74,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 126,
+            "maxWorldSeam": 0.0000034344448310841254,
+            "maxWorldError": 0.000004400196147328188
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 75,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 129,
+            "maxWorldSeam": 0.0000034344447723009397,
+            "maxWorldError": 0.00000440019607201542
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 76,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 132,
+            "maxWorldSeam": 0.000003434444965054034,
+            "maxWorldError": 0.000004400196318969867
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 77,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 135,
+            "maxWorldSeam": 0.0000034344450047427224,
+            "maxWorldError": 0.000004400196369818847
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 78,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 138,
+            "maxWorldSeam": 0.000003434444869826434,
+            "maxWorldError": 0.00000440019619696467
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 79,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 141,
+            "maxWorldSeam": 0.0000034344447000820263,
+            "maxWorldError": 0.000004400195979488855
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 80,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 144,
+            "maxWorldSeam": 0.000003434444842535447,
+            "maxWorldError": 0.000004400196161999574
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 81,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 147,
+            "maxWorldSeam": 0.0000034344446817872996,
+            "maxWorldError": 0.0000044001959560497284
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 82,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 150,
+            "maxWorldSeam": 0.00000343444495196646,
+            "maxWorldError": 0.0000044001963022021226
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 83,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 153,
+            "maxWorldSeam": 0.000003434444964493118,
+            "maxWorldError": 0.000004400196318251223
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 84,
+        "primitives": 2,
+        "vertices": 22,
+        "worldReceipt": [
+          {
+            "node": 156,
+            "maxWorldSeam": 0.0000034344449001434433,
+            "maxWorldError": 0.000004400196235806694
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 3,
+            "allVertex": 0,
+            "failedVertices": 4,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 3,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 2.325013220745146,
+              "meanVolumeExpansion": 2.6626967572920486,
+              "geometry": {
+                "maxError": 0.0001607641469366889,
+                "maxArea": 0.000053009104106549465,
+                "flips": 0,
+                "triangles": 20
+              }
+            },
+            "surfaceCount": 2,
+            "seamEdges": 3,
+            "seamVertices": 4,
+            "ambiguous": 0,
+            "maxSeam": 0.00012547976839751075,
+            "maxFused": 0.00012368387479304104,
+            "maxNearestSeam": 0.000043494240764585034,
+            "crtAxes": 8,
+            "crtWithin": 3,
+            "axisTotal": 12,
+            "directAxes": 7,
+            "allVertex": 1,
+            "failedVertices": 3,
+            "base": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "candidate": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "shared": {
+              "maxError": 0.0001607641469366889,
+              "maxArea": 0.000053009104106549465,
+              "flips": 0,
+              "triangles": 20
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 101,
+        "primitives": 2,
+        "vertices": 240,
+        "seamEdges": 0,
+        "ambiguous": 0,
+        "status": "no exact oppositely directed cross-primitive boundary edge"
+      },
+      {
+        "mi": 106,
+        "primitives": 2,
+        "vertices": 240,
+        "seamEdges": 0,
+        "ambiguous": 0,
+        "status": "no exact oppositely directed cross-primitive boundary edge"
+      },
+      {
+        "mi": 114,
+        "primitives": 4,
+        "vertices": 2902,
+        "worldReceipt": [
+          {
+            "node": 206,
+            "maxWorldSeam": 0.000013555847700737565,
+            "maxWorldError": 0.000015330888923180226
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 6,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 1.5992146856976823,
+              "meanVolumeExpansion": 1.687620834290049,
+              "geometry": {
+                "maxError": 0.012207890122716563,
+                "maxArea": 0.0016762150087881178,
+                "flips": 0,
+                "triangles": 2452
+              }
+            },
+            "surfaceCount": 4,
+            "seamEdges": 283,
+            "seamVertices": 282,
+            "ambiguous": 10,
+            "maxSeam": 0.010794436659035775,
+            "maxFused": 0.010766284943648102,
+            "maxNearestSeam": 0.008271164510728173,
+            "crtAxes": 86,
+            "crtWithin": 5,
+            "axisTotal": 846,
+            "directAxes": 5,
+            "allVertex": 0,
+            "failedVertices": 282,
+            "base": {
+              "maxError": 0.012207890122716563,
+              "maxArea": 0.0016762150087881178,
+              "flips": 0,
+              "triangles": 2452
+            },
+            "candidate": {
+              "maxError": 0.012207890122716563,
+              "maxArea": 0.0016762150087881178,
+              "flips": 0,
+              "triangles": 2452
+            },
+            "shared": {
+              "maxError": 0.012207890122716563,
+              "maxArea": 0.0016762150087881178,
+              "flips": 0,
+              "triangles": 2452
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 6,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 1.5992146856976823,
+              "meanVolumeExpansion": 1.687620834290049,
+              "geometry": {
+                "maxError": 0.012207890122716563,
+                "maxArea": 0.0016762150087881178,
+                "flips": 0,
+                "triangles": 2452
+              }
+            },
+            "surfaceCount": 4,
+            "seamEdges": 283,
+            "seamVertices": 282,
+            "ambiguous": 10,
+            "maxSeam": 0.010794436659035775,
+            "maxFused": 0.010766284943648102,
+            "maxNearestSeam": 0.008271164510728173,
+            "crtAxes": 86,
+            "crtWithin": 23,
+            "axisTotal": 846,
+            "directAxes": 23,
+            "allVertex": 0,
+            "failedVertices": 282,
+            "base": {
+              "maxError": 0.012207890122716563,
+              "maxArea": 0.0016762150087881178,
+              "flips": 0,
+              "triangles": 2452
+            },
+            "candidate": {
+              "maxError": 0.012207890122716563,
+              "maxArea": 0.0016762150087881178,
+              "flips": 0,
+              "triangles": 2452
+            },
+            "shared": {
+              "maxError": 0.012207890122716563,
+              "maxArea": 0.0016762150087881178,
+              "flips": 0,
+              "triangles": 2452
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 116,
+        "primitives": 4,
+        "vertices": 2709,
+        "worldReceipt": [
+          {
+            "node": 213,
+            "maxWorldSeam": 0.0000103096980063693,
+            "maxWorldError": 0.000011746889739961948
+          }
+        ],
+        "quant": [
+          {
+            "axisShared": {
+              "merges": 9,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 7.499173038070755,
+              "meanVolumeExpansion": 63.48906449471142,
+              "geometry": {
+                "maxError": 0.0004640772322250444,
+                "maxArea": 0.0014769821038300712,
+                "flips": 0,
+                "triangles": 2372
+              }
+            },
+            "surfaceCount": 4,
+            "seamEdges": 260,
+            "seamVertices": 258,
+            "ambiguous": 12,
+            "maxSeam": 0.0004058936966732381,
+            "maxFused": 0.0004056343903843015,
+            "maxNearestSeam": 0.0003193246402377168,
+            "crtAxes": 360,
+            "crtWithin": 4,
+            "axisTotal": 774,
+            "directAxes": 4,
+            "allVertex": 0,
+            "failedVertices": 258,
+            "base": {
+              "maxError": 0.0004626484114960943,
+              "maxArea": 0.0014769821038300712,
+              "flips": 0,
+              "triangles": 2372
+            },
+            "candidate": {
+              "maxError": 0.0004626484114960943,
+              "maxArea": 0.0014769821038300712,
+              "flips": 0,
+              "triangles": 2372
+            },
+            "shared": {
+              "maxError": 0.0004640772322250444,
+              "maxArea": 0.0014769821038300712,
+              "flips": 0,
+              "triangles": 2372
+            },
+            "actualModelDelta": 0,
+            "budget": 0.0001,
+            "eligible": false
+          },
+          {
+            "axisShared": {
+              "merges": 9,
+              "iterations": 2,
+              "bad": 0,
+              "maxExtentExpansion": 7.499173038070755,
+              "meanVolumeExpansion": 63.48906449471142,
+              "geometry": {
+                "maxError": 0.0004640772322250444,
+                "maxArea": 0.0014769821038300712,
+                "flips": 0,
+                "triangles": 2372
+              }
+            },
+            "surfaceCount": 4,
+            "seamEdges": 260,
+            "seamVertices": 258,
+            "ambiguous": 12,
+            "maxSeam": 0.0004058936966732381,
+            "maxFused": 0.0004056343903843015,
+            "maxNearestSeam": 0.0003193246402377168,
+            "crtAxes": 360,
+            "crtWithin": 4,
+            "axisTotal": 774,
+            "directAxes": 4,
+            "allVertex": 0,
+            "failedVertices": 258,
+            "base": {
+              "maxError": 0.0004626484114960943,
+              "maxArea": 0.0014769821038300712,
+              "flips": 0,
+              "triangles": 2372
+            },
+            "candidate": {
+              "maxError": 0.0004626484114960943,
+              "maxArea": 0.0014769821038300712,
+              "flips": 0,
+              "triangles": 2372
+            },
+            "shared": {
+              "maxError": 0.0004640772322250444,
+              "maxArea": 0.0014769821038300712,
+              "flips": 0,
+              "triangles": 2372
+            },
+            "actualModelDelta": 0,
+            "budget": 0.001,
+            "eligible": false
+          }
+        ]
+      },
+      {
+        "mi": 127,
+        "primitives": 2,
+        "vertices": 240,
+        "seamEdges": 0,
+        "ambiguous": 0,
+        "status": "no exact oppositely directed cross-primitive boundary edge"
+      }
+    ]
+  },
+  "MorphStressTest": {
+    "gltf": "560cb2b1d7feb345e9884f2cd28d2b4ba77cbf59",
+    "bin": "53ebd67241d1b379763630e6e77c2af3f3fcdc07",
+    "meshCount": 1,
+    "single": 0,
+    "out": [
+      {
+        "mi": 0,
+        "status": "refuse deform/unsupported",
+        "primitives": 2
+      }
+    ]
+  }
+}
