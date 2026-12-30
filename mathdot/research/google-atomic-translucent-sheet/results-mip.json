@@ -1,0 +1,42 @@
+{
+  "metrics": {
+    "raw": {
+      "ok": 360,
+      "refuse": 0,
+      "admit": 4857,
+      "boundViol": 0,
+      "rmse": 0.03308612406390473,
+      "n": 21600,
+      "max": 0.9069076141651142,
+      "admitAll": 4718
+    },
+    "bern": {
+      "ok": 360,
+      "refuse": 0,
+      "admit": 4790,
+      "boundViol": 0,
+      "rmse": 0.03305495758601842,
+      "n": 21600,
+      "max": 0.9082895602083978,
+      "admitAll": 4660
+    },
+    "directAtoms": {
+      "ok": 0,
+      "refuse": 0,
+      "rmse": 0.012720487941605884,
+      "n": 21600,
+      "max": 0.2989039070553392
+    },
+    "wrongInterp": {
+      "ok": 0,
+      "refuse": 0,
+      "rmse": 0.05955630922418474,
+      "n": 21600,
+      "max": 1.6657620649312677
+    }
+  },
+  "mixtures": 360,
+  "rawIntervalDeficit": 0,
+  "bernIntervalDeficit": 0,
+  "correl": 0.20337389289406968
+}
