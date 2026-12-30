@@ -1,0 +1,283 @@
+{
+  "rows": [
+    {
+      "rms_shift": 0.1631908047423321,
+      "peak": 0.12703637780454094,
+      "old_pass": true,
+      "distance": [
+        0.2780045334977357,
+        0.24006843263180058,
+        2.1675286479463085,
+        0.35177114122005565
+      ],
+      "limits": [
+        0.26795013177532284,
+        0.25769991059681235,
+        0.6128233878901453,
+        0.5649459120166553
+      ],
+      "new_screen": false,
+      "combined": false,
+      "failed": [
+        "cov",
+        "local"
+      ],
+      "seconds": 0.09059285200009981
+    },
+    {
+      "rms_shift": 0.1460055870393073,
+      "peak": 0.12703637780454094,
+      "old_pass": true,
+      "distance": [
+        0.21612173173263255,
+        0.1214623346432088,
+        0.4675221661008033,
+        0.17456917127234187
+      ],
+      "limits": [
+        0.26795013177532284,
+        0.25769991059681235,
+        0.6128233878901453,
+        0.5649459120166553
+      ],
+      "new_screen": true,
+      "combined": true,
+      "failed": [],
+      "seconds": 0.09491220900008557
+    },
+    {
+      "rms_shift": 0.09704590862705338,
+      "peak": 0.12703637780454094,
+      "old_pass": true,
+      "distance": [
+        0.17398969855097424,
+        0.10423051521794906,
+        0.3622139801464399,
+        0.26247979976673547
+      ],
+      "limits": [
+        0.26795013177532284,
+        0.25769991059681235,
+        0.6128233878901453,
+        0.5649459120166553
+      ],
+      "new_screen": true,
+      "combined": true,
+      "failed": [],
+      "seconds": 0.10144708899997568
+    },
+    {
+      "rms_shift": 0.13997401219926528,
+      "peak": 0.12703637780454094,
+      "old_pass": true,
+      "distance": [
+        0.20681775954809783,
+        0.18864098781241906,
+        0.5825157337853759,
+        0.3600443615673931
+      ],
+      "limits": [
+        0.26795013177532284,
+        0.25769991059681235,
+        0.6128233878901453,
+        0.5649459120166553
+      ],
+      "new_screen": true,
+      "combined": true,
+      "failed": [],
+      "seconds": 0.0890277700000297
+    }
+  ],
+  "train_loo": [
+    [
+      0.139079023746061,
+      0.13145767640297065,
+      0.18425171875447655,
+      0.3766306080111036
+    ],
+    [
+      0.11006554288714945,
+      0.11634020644616326,
+      0.4085489252600969,
+      0.2712374911102841
+    ],
+    [
+      0.10356730659220612,
+      0.13769147158763392,
+      0.1083744564134912,
+      0.26069003923141404
+    ],
+    [
+      0.17863342118354855,
+      0.1717999403978749,
+      0.16036125882990704,
+      0.3422840839307291
+    ]
+  ],
+  "prior_decoder_labels": [
+    {
+      "candidates": [
+        {
+          "name": "BC-planes:BC7",
+          "desktop_gate": true,
+          "gate_failed": [],
+          "shader_gate": null
+        },
+        {
+          "name": "BC3-pair:BC7",
+          "desktop_gate": true,
+          "gate_failed": [],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:raw",
+          "desktop_gate": true,
+          "gate_failed": [],
+          "shader_gate": true
+        },
+        {
+          "name": "BC7-pair:BC5x2",
+          "desktop_gate": false,
+          "gate_failed": [
+            "rms"
+          ],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:normalBC5",
+          "desktop_gate": false,
+          "gate_failed": [
+            "rms",
+            "corr",
+            "spectrum",
+            "shade",
+            "aniso",
+            "motion"
+          ],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:BC7",
+          "desktop_gate": true,
+          "gate_failed": [],
+          "shader_gate": true
+        },
+        {
+          "name": "BC7-pair:BC3-3",
+          "desktop_gate": false,
+          "gate_failed": [
+            "spectrum"
+          ],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:BC3-1",
+          "desktop_gate": false,
+          "gate_failed": [
+            "spectrum"
+          ],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:BC3-2",
+          "desktop_gate": false,
+          "gate_failed": [
+            "spectrum"
+          ],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:BC3-0",
+          "desktop_gate": false,
+          "gate_failed": [
+            "spectrum"
+          ],
+          "shader_gate": null
+        }
+      ]
+    },
+    {
+      "candidates": [
+        {
+          "name": "BC-planes:BC7",
+          "desktop_gate": true,
+          "gate_failed": [],
+          "shader_gate": null
+        },
+        {
+          "name": "BC3-pair:BC7",
+          "desktop_gate": true,
+          "gate_failed": [],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:raw",
+          "desktop_gate": true,
+          "gate_failed": [],
+          "shader_gate": false
+        },
+        {
+          "name": "BC7-pair:BC5x2",
+          "desktop_gate": false,
+          "gate_failed": [
+            "rms"
+          ],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:normalBC5",
+          "desktop_gate": false,
+          "gate_failed": [
+            "rms",
+            "corr",
+            "spectrum",
+            "shade",
+            "aniso",
+            "motion"
+          ],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:BC7",
+          "desktop_gate": true,
+          "gate_failed": [],
+          "shader_gate": false
+        },
+        {
+          "name": "BC7-pair:BC3-3",
+          "desktop_gate": false,
+          "gate_failed": [
+            "spectrum"
+          ],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:BC3-1",
+          "desktop_gate": false,
+          "gate_failed": [
+            "spectrum"
+          ],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:BC3-2",
+          "desktop_gate": false,
+          "gate_failed": [
+            "spectrum"
+          ],
+          "shader_gate": null
+        },
+        {
+          "name": "BC7-pair:BC3-0",
+          "desktop_gate": false,
+          "gate_failed": [
+            "spectrum"
+          ],
+          "shader_gate": null
+        }
+      ]
+    },
+    null,
+    null
+  ]
+}
