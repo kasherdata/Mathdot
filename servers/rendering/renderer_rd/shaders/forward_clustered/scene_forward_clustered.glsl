@@ -1048,6 +1048,12 @@ layout(location = 2) out vec2 motion_vector;
 #endif
 
 #include "../scene_forward_gi_inc.glsl"
+#ifndef USE_MULTIVIEW
+#define LAMP_SHADOWS_USED
+// The part of the light of all lamps without a shadow map that arrives here.
+vec3 lamp_shadows = vec3(1.0);
+#endif
+
 #include "../scene_forward_lights_inc.glsl"
 
 #endif //!defined(MODE_RENDER_DEPTH) && !defined(MODE_UNSHADED)
@@ -2863,6 +2869,12 @@ void fragment_shader(in SceneData scene_data) {
 	}
 
 #ifndef USE_VERTEX_LIGHTING
+#ifdef LAMP_SHADOWS_USED
+	if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_USE_LAMP_SHADOWS)) {
+		lamp_shadows = clamp(textureLod(sampler2D(lamp_shadows_buffer, SAMPLER_NEAREST_CLAMP), screen_uv, 0.0).rgb, vec3(0.0), vec3(1.0));
+	}
+#endif
+
 	{ //omni lights
 
 		uint cluster_omni_offset = cluster_offset;

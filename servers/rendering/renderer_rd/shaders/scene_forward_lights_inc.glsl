@@ -633,6 +633,11 @@ void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 #endif
 
 	vec3 color = omni_lights.data[idx].color;
+#ifdef LAMP_SHADOWS_USED
+	if (omni_lights.data[idx].lamp_shadow > 0.5) {
+		color *= lamp_shadows;
+	}
+#endif
 
 #ifdef LIGHT_TRANSMITTANCE_USED
 	half transmittance_z = transmittance_depth; //no transmittance by default
@@ -887,6 +892,11 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 #endif // SHADOWS_DISABLED
 
 	vec3 color = spot_lights.data[idx].color;
+#ifdef LAMP_SHADOWS_USED
+	if (spot_lights.data[idx].lamp_shadow > 0.5) {
+		color *= lamp_shadows;
+	}
+#endif
 
 #ifdef LIGHT_TRANSMITTANCE_USED
 	half transmittance_z = transmittance_depth;

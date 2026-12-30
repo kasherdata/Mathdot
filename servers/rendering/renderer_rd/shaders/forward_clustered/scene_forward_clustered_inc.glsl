@@ -211,6 +211,7 @@ layout(set = 0, binding = 2) uniform sampler shadow_sampler;
 #define SCREEN_SPACE_EFFECTS_FLAGS_RESOLVE_SSR (1 << 3)
 #define SCREEN_SPACE_EFFECTS_FLAGS_USE_SSCS (1 << 4)
 #define SCREEN_SPACE_EFFECTS_FLAGS_TRACED_REFLECTIONS (1 << 5)
+#define SCREEN_SPACE_EFFECTS_FLAGS_USE_LAMP_SHADOWS (1 << 7)
 
 layout(set = 0, binding = 3, std430) restrict readonly buffer OmniLights {
 	LightData data[];
@@ -512,6 +513,8 @@ layout(set = 1, binding = 40) uniform texture2D transparency_absorbance_buffer;
 #ifdef MATHDOT_ATMOSPHERE
 #include "../environment/atmosphere_scene_inc.glsl"
 #endif
+// Shadows of all lamps without a shadow map. Not used in multiview.
+layout(set = 1, binding = 51) uniform texture2D lamp_shadows_buffer;
 
 #endif
 

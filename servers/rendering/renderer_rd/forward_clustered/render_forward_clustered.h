@@ -35,10 +35,11 @@
 #include "servers/rendering/multi_uma_buffer.h"
 #include "servers/rendering/renderer_rd/cluster_builder_rd.h"
 #include "servers/rendering/renderer_rd/effects/fsr2.h"
+#include "servers/rendering/renderer_rd/effects/lamp_shadows.h"
 #include "servers/rendering/renderer_rd/effects/motion_vectors_store.h"
 #include "servers/rendering/renderer_rd/effects/ss_effects.h"
-#include "servers/rendering/renderer_rd/effects/traced_reflections.h"
 #include "servers/rendering/renderer_rd/effects/taa.h"
+#include "servers/rendering/renderer_rd/effects/traced_reflections.h"
 #include "servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.h"
 #include "servers/rendering/renderer_rd/renderer_scene_render_rd.h"
 #include "servers/rendering/renderer_rd/shaders/forward_clustered/best_fit_normal.glsl.gen.h"
@@ -316,6 +317,7 @@ private:
 		SCREEN_SPACE_EFFECTS_FLAGS_RESOLVE_SSR = (1 << 3),
 		SCREEN_SPACE_EFFECTS_FLAGS_USE_SSCS = (1 << 4),
 		SCREEN_SPACE_EFFECTS_FLAGS_TRACED_REFLECTIONS = (1 << 5),
+		SCREEN_SPACE_EFFECTS_FLAGS_USE_LAMP_SHADOWS = (1 << 7),
 	};
 
 	struct SceneState {
@@ -795,6 +797,7 @@ private:
 	RendererRD::FSR2Effect *fsr2_effect = nullptr;
 	RendererRD::SSEffects *ss_effects = nullptr;
 	RendererRD::TracedReflections *traced_reflections = nullptr;
+	RendererRD::LampShadows *lamp_shadows = nullptr;
 
 #ifdef METAL_MFXTEMPORAL_ENABLED
 	RendererRD::MFXTemporalEffect *mfx_temporal_effect = nullptr;
@@ -827,6 +830,7 @@ private:
 	void _process_ssil(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_environment, const RID *p_normal_buffers, const Projection *p_projections, const Transform3D &p_transform);
 	bool _use_traced_reflections() const;
 	void _process_ssr(RenderDataRD *p_render_data, const RID *p_normal_slices);
+	void _process_lamp_shadows(RenderDataRD *p_render_data, RID p_normal_roughness);
 	void _process_sscs(Ref<RenderSceneBuffersRD> p_render_buffers, const Projection *p_projections, const Transform3D &p_transform, const LocalVector<int> &p_contact_shadows, const RenderShadowData *p_render_shadows, float p_taa_frame_count);
 	_FORCE_INLINE_ bool _uses_detail_gi(const Ref<RenderSceneBuffersRD> &p_render_buffers) const {
 		return gi.detail_gi.is_enabled() && p_render_buffers.is_valid() && p_render_buffers->has_custom_data(RB_SCOPE_SDFGI);
