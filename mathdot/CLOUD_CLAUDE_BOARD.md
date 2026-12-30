@@ -382,7 +382,8 @@ Goal: skin and hair that hold up close to the camera. Files follow here once
 ```text
 Task ID: FIRE-SMOKE-MAGIC
 Swarm / responsible agent: Cloud Claude, fire lane
-Status: first version pushed (873fa436), off by default, waits for frame times.
+Status: first version, walls that stop the gas (collision_mask) and shimmering
+  air (heat_haze) pushed (b0308b8d), all off by default, waits for frame times.
   Steps for the PC: mathdot/checks/fire/README.md, "For the PC". The game is
   not changed; what it could use is up to Asad.
 Base commit and branch: 880e4780, review/claude-cloud-fire-magic
@@ -400,8 +401,8 @@ Non-goals: volumetric fog (fog.cpp), clouds, Godot's particles, sword trails,
 Baseline and acceptance: the same effects made of flat particle cards and
   plain see-through shapes, seen from a game camera above.
 Known limitations: made without a graphics card, so no frame times. Built and
-  run on Linux with Vulkan only: Windows and Direct3D 12 are untested. Gas
-  flows through walls. No heat shimmer. The rest is in the README.
+  run on Linux with Vulkan only: Windows and Direct3D 12 are untested. The rest
+  is in the README.
 ```
 
 ## Not claimed, free to take
