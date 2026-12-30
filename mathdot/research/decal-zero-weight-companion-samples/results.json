@@ -1,0 +1,972 @@
+{
+  "results": [
+    {
+      "mode": 0,
+      "tests": 200000,
+      "zeroAlpha": 80000,
+      "normalSkip": 72727,
+      "ormSkip": 80000,
+      "emissionSkip": 57778,
+      "normalMismatch": 0,
+      "ormMismatch": 0,
+      "emissionMismatch": 0,
+      "wrongSkipNormalize": 74285,
+      "unguardedNormalSignDiff": 0,
+      "alphaNonzero": 120000
+    },
+    {
+      "mode": 1,
+      "tests": 200000,
+      "zeroAlpha": 80000,
+      "normalSkip": 72727,
+      "ormSkip": 80000,
+      "emissionSkip": 57778,
+      "normalMismatch": 0,
+      "ormMismatch": 0,
+      "emissionMismatch": 0,
+      "wrongSkipNormalize": 74285,
+      "unguardedNormalSignDiff": 0,
+      "alphaNonzero": 120000
+    }
+  ],
+  "spatial": [
+    {
+      "regime": "opaque",
+      "mip": 0,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 0,
+      "normalSkip": 0,
+      "ormSkip": 0,
+      "emissionSkip": 0,
+      "logicalReduction": 0,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "opaque",
+      "mip": 0,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 0,
+      "normalSkip": 0,
+      "ormSkip": 0,
+      "emissionSkip": 0,
+      "logicalReduction": 0,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "opaque",
+      "mip": 2,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 0,
+      "normalSkip": 0,
+      "ormSkip": 0,
+      "emissionSkip": 0,
+      "logicalReduction": 0,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "opaque",
+      "mip": 2,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 0,
+      "normalSkip": 0,
+      "ormSkip": 0,
+      "emissionSkip": 0,
+      "logicalReduction": 0,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "opaque",
+      "mip": 4,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 0,
+      "normalSkip": 0,
+      "ormSkip": 0,
+      "emissionSkip": 0,
+      "logicalReduction": 0,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "opaque",
+      "mip": 4,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 0,
+      "normalSkip": 0,
+      "ormSkip": 0,
+      "emissionSkip": 0,
+      "logicalReduction": 0,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "transparent_disc",
+      "mip": 0,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 11747,
+      "normalSkip": 11747,
+      "ormSkip": 11747,
+      "emissionSkip": 0,
+      "logicalReduction": 0.358489990234375,
+      "waves": 512,
+      "normalAll": 342,
+      "ormAll": 342,
+      "emissionAll": 0,
+      "waveReduction": 0.333984375
+    },
+    {
+      "regime": "transparent_disc",
+      "mip": 0,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 11747,
+      "normalSkip": 0,
+      "ormSkip": 11747,
+      "emissionSkip": 0,
+      "logicalReduction": 0.1792449951171875,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 342,
+      "emissionAll": 0,
+      "waveReduction": 0.1669921875
+    },
+    {
+      "regime": "transparent_disc",
+      "mip": 2,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 11291,
+      "normalSkip": 11291,
+      "ormSkip": 11291,
+      "emissionSkip": 0,
+      "logicalReduction": 0.344573974609375,
+      "waves": 512,
+      "normalAll": 335,
+      "ormAll": 335,
+      "emissionAll": 0,
+      "waveReduction": 0.3271484375
+    },
+    {
+      "regime": "transparent_disc",
+      "mip": 2,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 11291,
+      "normalSkip": 0,
+      "ormSkip": 11291,
+      "emissionSkip": 0,
+      "logicalReduction": 0.1722869873046875,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 335,
+      "emissionAll": 0,
+      "waveReduction": 0.16357421875
+    },
+    {
+      "regime": "transparent_disc",
+      "mip": 4,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 9251,
+      "normalSkip": 9251,
+      "ormSkip": 9251,
+      "emissionSkip": 0,
+      "logicalReduction": 0.282318115234375,
+      "waves": 512,
+      "normalAll": 259,
+      "ormAll": 259,
+      "emissionAll": 0,
+      "waveReduction": 0.2529296875
+    },
+    {
+      "regime": "transparent_disc",
+      "mip": 4,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 9251,
+      "normalSkip": 0,
+      "ormSkip": 9251,
+      "emissionSkip": 0,
+      "logicalReduction": 0.1411590576171875,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 259,
+      "emissionAll": 0,
+      "waveReduction": 0.12646484375
+    },
+    {
+      "regime": "soft_disc",
+      "mip": 0,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 9719,
+      "normalSkip": 9719,
+      "ormSkip": 9719,
+      "emissionSkip": 0,
+      "logicalReduction": 0.296600341796875,
+      "waves": 512,
+      "normalAll": 273,
+      "ormAll": 273,
+      "emissionAll": 0,
+      "waveReduction": 0.2666015625
+    },
+    {
+      "regime": "soft_disc",
+      "mip": 0,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 9719,
+      "normalSkip": 0,
+      "ormSkip": 9719,
+      "emissionSkip": 0,
+      "logicalReduction": 0.1483001708984375,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 273,
+      "emissionAll": 0,
+      "waveReduction": 0.13330078125
+    },
+    {
+      "regime": "soft_disc",
+      "mip": 2,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 9147,
+      "normalSkip": 9147,
+      "ormSkip": 9147,
+      "emissionSkip": 0,
+      "logicalReduction": 0.279144287109375,
+      "waves": 512,
+      "normalAll": 260,
+      "ormAll": 260,
+      "emissionAll": 0,
+      "waveReduction": 0.25390625
+    },
+    {
+      "regime": "soft_disc",
+      "mip": 2,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 9147,
+      "normalSkip": 0,
+      "ormSkip": 9147,
+      "emissionSkip": 0,
+      "logicalReduction": 0.1395721435546875,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 260,
+      "emissionAll": 0,
+      "waveReduction": 0.126953125
+    },
+    {
+      "regime": "soft_disc",
+      "mip": 4,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 6723,
+      "normalSkip": 6723,
+      "ormSkip": 6723,
+      "emissionSkip": 0,
+      "logicalReduction": 0.205169677734375,
+      "waves": 512,
+      "normalAll": 175,
+      "ormAll": 175,
+      "emissionAll": 0,
+      "waveReduction": 0.1708984375
+    },
+    {
+      "regime": "soft_disc",
+      "mip": 4,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 6723,
+      "normalSkip": 0,
+      "ormSkip": 6723,
+      "emissionSkip": 0,
+      "logicalReduction": 0.1025848388671875,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 175,
+      "emissionAll": 0,
+      "waveReduction": 0.08544921875
+    },
+    {
+      "regime": "checker",
+      "mip": 0,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 8065,
+      "normalSkip": 8065,
+      "ormSkip": 8065,
+      "emissionSkip": 0,
+      "logicalReduction": 0.246124267578125,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "checker",
+      "mip": 0,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 8065,
+      "normalSkip": 0,
+      "ormSkip": 8065,
+      "emissionSkip": 0,
+      "logicalReduction": 0.1230621337890625,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "checker",
+      "mip": 2,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 0,
+      "normalSkip": 0,
+      "ormSkip": 0,
+      "emissionSkip": 0,
+      "logicalReduction": 0,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "checker",
+      "mip": 2,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 0,
+      "normalSkip": 0,
+      "ormSkip": 0,
+      "emissionSkip": 0,
+      "logicalReduction": 0,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "checker",
+      "mip": 4,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 0,
+      "normalSkip": 0,
+      "ormSkip": 0,
+      "emissionSkip": 0,
+      "logicalReduction": 0,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "checker",
+      "mip": 4,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 0,
+      "normalSkip": 0,
+      "ormSkip": 0,
+      "emissionSkip": 0,
+      "logicalReduction": 0,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 0,
+      "emissionAll": 0,
+      "waveReduction": 0
+    },
+    {
+      "regime": "normal_fade",
+      "mip": 0,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 8192,
+      "normalSkip": 8192,
+      "ormSkip": 8192,
+      "emissionSkip": 8192,
+      "logicalReduction": 0.375,
+      "waves": 512,
+      "normalAll": 256,
+      "ormAll": 256,
+      "emissionAll": 256,
+      "waveReduction": 0.375
+    },
+    {
+      "regime": "normal_fade",
+      "mip": 0,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 8192,
+      "normalSkip": 0,
+      "ormSkip": 8192,
+      "emissionSkip": 8192,
+      "logicalReduction": 0.25,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 256,
+      "emissionAll": 256,
+      "waveReduction": 0.25
+    },
+    {
+      "regime": "normal_fade",
+      "mip": 2,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 8192,
+      "normalSkip": 8192,
+      "ormSkip": 8192,
+      "emissionSkip": 8192,
+      "logicalReduction": 0.375,
+      "waves": 512,
+      "normalAll": 256,
+      "ormAll": 256,
+      "emissionAll": 256,
+      "waveReduction": 0.375
+    },
+    {
+      "regime": "normal_fade",
+      "mip": 2,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 8192,
+      "normalSkip": 0,
+      "ormSkip": 8192,
+      "emissionSkip": 8192,
+      "logicalReduction": 0.25,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 256,
+      "emissionAll": 256,
+      "waveReduction": 0.25
+    },
+    {
+      "regime": "normal_fade",
+      "mip": 4,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 8192,
+      "normalSkip": 8192,
+      "ormSkip": 8192,
+      "emissionSkip": 8192,
+      "logicalReduction": 0.375,
+      "waves": 512,
+      "normalAll": 256,
+      "ormAll": 256,
+      "emissionAll": 256,
+      "waveReduction": 0.375
+    },
+    {
+      "regime": "normal_fade",
+      "mip": 4,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 8192,
+      "normalSkip": 0,
+      "ormSkip": 8192,
+      "emissionSkip": 8192,
+      "logicalReduction": 0.25,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 256,
+      "emissionAll": 256,
+      "waveReduction": 0.25
+    },
+    {
+      "regime": "depth_fade",
+      "mip": 0,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 5504,
+      "normalSkip": 5504,
+      "ormSkip": 5504,
+      "emissionSkip": 5504,
+      "logicalReduction": 0.251953125,
+      "waves": 512,
+      "normalAll": 160,
+      "ormAll": 160,
+      "emissionAll": 160,
+      "waveReduction": 0.234375
+    },
+    {
+      "regime": "depth_fade",
+      "mip": 0,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 5504,
+      "normalSkip": 0,
+      "ormSkip": 5504,
+      "emissionSkip": 5504,
+      "logicalReduction": 0.16796875,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 160,
+      "emissionAll": 160,
+      "waveReduction": 0.15625
+    },
+    {
+      "regime": "depth_fade",
+      "mip": 2,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 5504,
+      "normalSkip": 5504,
+      "ormSkip": 5504,
+      "emissionSkip": 5504,
+      "logicalReduction": 0.251953125,
+      "waves": 512,
+      "normalAll": 160,
+      "ormAll": 160,
+      "emissionAll": 160,
+      "waveReduction": 0.234375
+    },
+    {
+      "regime": "depth_fade",
+      "mip": 2,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 5504,
+      "normalSkip": 0,
+      "ormSkip": 5504,
+      "emissionSkip": 5504,
+      "logicalReduction": 0.16796875,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 160,
+      "emissionAll": 160,
+      "waveReduction": 0.15625
+    },
+    {
+      "regime": "depth_fade",
+      "mip": 4,
+      "axis": false,
+      "pixels": 16384,
+      "zero": 5504,
+      "normalSkip": 5504,
+      "ormSkip": 5504,
+      "emissionSkip": 5504,
+      "logicalReduction": 0.251953125,
+      "waves": 512,
+      "normalAll": 160,
+      "ormAll": 160,
+      "emissionAll": 160,
+      "waveReduction": 0.234375
+    },
+    {
+      "regime": "depth_fade",
+      "mip": 4,
+      "axis": true,
+      "pixels": 16384,
+      "zero": 5504,
+      "normalSkip": 0,
+      "ormSkip": 5504,
+      "emissionSkip": 5504,
+      "logicalReduction": 0.16796875,
+      "waves": 512,
+      "normalAll": 0,
+      "ormAll": 160,
+      "emissionAll": 160,
+      "waveReduction": 0.15625
+    }
+  ],
+  "signedZeroControl": [
+    {
+      "mode": 0,
+      "old": [
+        "1",
+        "-0",
+        "-0"
+      ],
+      "alpha": "0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 0,
+      "old": [
+        "1",
+        "-0",
+        "-0"
+      ],
+      "alpha": "0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    },
+    {
+      "mode": 0,
+      "old": [
+        "1",
+        "-0",
+        "-0"
+      ],
+      "alpha": "-0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 0,
+      "old": [
+        "1",
+        "-0",
+        "-0"
+      ],
+      "alpha": "-0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    },
+    {
+      "mode": 0,
+      "old": [
+        "-0",
+        "1",
+        "-0"
+      ],
+      "alpha": "0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 0,
+      "old": [
+        "-0",
+        "1",
+        "-0"
+      ],
+      "alpha": "0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    },
+    {
+      "mode": 0,
+      "old": [
+        "-0",
+        "1",
+        "-0"
+      ],
+      "alpha": "-0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 0,
+      "old": [
+        "-0",
+        "1",
+        "-0"
+      ],
+      "alpha": "-0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    },
+    {
+      "mode": 0,
+      "old": [
+        "-0",
+        "-0",
+        "1"
+      ],
+      "alpha": "0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 0,
+      "old": [
+        "-0",
+        "-0",
+        "1"
+      ],
+      "alpha": "0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    },
+    {
+      "mode": 0,
+      "old": [
+        "-0",
+        "-0",
+        "1"
+      ],
+      "alpha": "-0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 0,
+      "old": [
+        "-0",
+        "-0",
+        "1"
+      ],
+      "alpha": "-0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    },
+    {
+      "mode": 1,
+      "old": [
+        "1",
+        "-0",
+        "-0"
+      ],
+      "alpha": "0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 1,
+      "old": [
+        "1",
+        "-0",
+        "-0"
+      ],
+      "alpha": "0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    },
+    {
+      "mode": 1,
+      "old": [
+        "1",
+        "-0",
+        "-0"
+      ],
+      "alpha": "-0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 1,
+      "old": [
+        "1",
+        "-0",
+        "-0"
+      ],
+      "alpha": "-0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    },
+    {
+      "mode": 1,
+      "old": [
+        "-0",
+        "1",
+        "-0"
+      ],
+      "alpha": "0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 1,
+      "old": [
+        "-0",
+        "1",
+        "-0"
+      ],
+      "alpha": "0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    },
+    {
+      "mode": 1,
+      "old": [
+        "-0",
+        "1",
+        "-0"
+      ],
+      "alpha": "-0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 1,
+      "old": [
+        "-0",
+        "1",
+        "-0"
+      ],
+      "alpha": "-0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    },
+    {
+      "mode": 1,
+      "old": [
+        "-0",
+        "-0",
+        "1"
+      ],
+      "alpha": "0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 1,
+      "old": [
+        "-0",
+        "-0",
+        "1"
+      ],
+      "alpha": "0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    },
+    {
+      "mode": 1,
+      "old": [
+        "-0",
+        "-0",
+        "1"
+      ],
+      "alpha": "-0",
+      "decal": [
+        -1,
+        -1,
+        -1
+      ],
+      "componentBitDiff": 2
+    },
+    {
+      "mode": 1,
+      "old": [
+        "-0",
+        "-0",
+        "1"
+      ],
+      "alpha": "-0",
+      "decal": [
+        1,
+        1,
+        1
+      ],
+      "componentBitDiff": 0
+    }
+  ]
+}
