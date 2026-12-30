@@ -1,0 +1,428 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Mathdot independent synthetic material fixture"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Dielectric_gloss_factor_03",
+      "mesh": 0,
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dielectric_gloss_factor_1",
+      "mesh": 1,
+      "translation": [
+        1.2,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dielectric_varying_gloss",
+      "mesh": 2,
+      "translation": [
+        2.4,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Factors_only_metal",
+      "mesh": 3,
+      "translation": [
+        3.5999999999999996,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Spec_texture_only",
+      "mesh": 4,
+      "translation": [
+        0,
+        -1.2,
+        0
+      ]
+    },
+    {
+      "name": "Diffuse_texture_only",
+      "mesh": 5,
+      "translation": [
+        1.2,
+        -1.2,
+        0
+      ]
+    },
+    {
+      "name": "Mixed_diffuse_factor",
+      "mesh": 6,
+      "translation": [
+        2.4,
+        -1.2,
+        0
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Dielectric_gloss_factor_03",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "name": "Dielectric_gloss_factor_1",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 1
+        }
+      ]
+    },
+    {
+      "name": "Dielectric_varying_gloss",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 2
+        }
+      ]
+    },
+    {
+      "name": "Factors_only_metal",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 3
+        }
+      ]
+    },
+    {
+      "name": "Spec_texture_only",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 4
+        }
+      ]
+    },
+    {
+      "name": "Diffuse_texture_only",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 5
+        }
+      ]
+    },
+    {
+      "name": "Mixed_diffuse_factor",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "mode": 4,
+          "material": 6
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "Dielectric_gloss_factor_03",
+      "extensions": {
+        "KHR_materials_pbrSpecularGlossiness": {
+          "diffuseTexture": {
+            "index": 0
+          },
+          "specularGlossinessTexture": {
+            "index": 1
+          },
+          "glossinessFactor": 0.3
+        }
+      }
+    },
+    {
+      "name": "Dielectric_gloss_factor_1",
+      "extensions": {
+        "KHR_materials_pbrSpecularGlossiness": {
+          "diffuseTexture": {
+            "index": 0
+          },
+          "specularGlossinessTexture": {
+            "index": 1
+          },
+          "glossinessFactor": 1
+        }
+      }
+    },
+    {
+      "name": "Dielectric_varying_gloss",
+      "extensions": {
+        "KHR_materials_pbrSpecularGlossiness": {
+          "diffuseTexture": {
+            "index": 0
+          },
+          "specularGlossinessTexture": {
+            "index": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "Factors_only_metal",
+      "extensions": {
+        "KHR_materials_pbrSpecularGlossiness": {
+          "diffuseFactor": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "specularFactor": [
+            0.8,
+            0.6,
+            0.2
+          ],
+          "glossinessFactor": 0.9
+        }
+      }
+    },
+    {
+      "name": "Spec_texture_only",
+      "extensions": {
+        "KHR_materials_pbrSpecularGlossiness": {
+          "diffuseFactor": [
+            0.5,
+            0.3,
+            0.2,
+            1
+          ],
+          "specularGlossinessTexture": {
+            "index": 3
+          },
+          "glossinessFactor": 0.3
+        }
+      }
+    },
+    {
+      "name": "Diffuse_texture_only",
+      "extensions": {
+        "KHR_materials_pbrSpecularGlossiness": {
+          "diffuseTexture": {
+            "index": 0
+          },
+          "specularFactor": [
+            0.8,
+            0.6,
+            0.2
+          ],
+          "glossinessFactor": 0.3
+        }
+      }
+    },
+    {
+      "name": "Mixed_diffuse_factor",
+      "extensions": {
+        "KHR_materials_pbrSpecularGlossiness": {
+          "diffuseTexture": {
+            "index": 0
+          },
+          "specularGlossinessTexture": {
+            "index": 3
+          },
+          "diffuseFactor": [
+            0.1,
+            0.2,
+            0.3,
+            0.5
+          ],
+          "glossinessFactor": 0.7
+        }
+      }
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 140,
+      "uri": "data:application/octet-stream;base64,AAAAvwAAAL8AAAAAAAAAPwAAAL8AAAAAAAAAPwAAAD8AAAAAAAAAvwAAAD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgD8AAIA/AAAAAAAAgD8AAAEAAgAAAAIAAwA="
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 48,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 48,
+      "byteLength": 48,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 96,
+      "byteLength": 32,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 128,
+      "byteLength": 12,
+      "target": 34963
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 4,
+      "type": "VEC3",
+      "min": [
+        -0.5,
+        -0.5,
+        0
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 4,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 4,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5123,
+      "count": 6,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        3
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "test_texture_0",
+      "uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAHUlEQVR4AQESAO3/ALyJOP+8iTj/ALyJOP+8iTj/WJIJ8bdA4cIAAAAASUVORK5CYII="
+    },
+    {
+      "name": "test_texture_1",
+      "uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAHUlEQVR4AQESAO3/ADg4OP84ODj/ADg4OP84ODj/NuQGnU0BsrkAAAAASUVORK5CYII="
+    },
+    {
+      "name": "test_texture_2",
+      "uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAHUlEQVR4AQESAO3/ADg4OAA4ODhAADg4OIA4ODj/HwEEYA5/aWAAAAAASUVORK5CYII="
+    },
+    {
+      "name": "test_texture_3",
+      "uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAHUlEQVR4AQESAO3/ALSMWsi0jFrIALSMWsi0jFrIVcYJiXTZOCQAAAAASUVORK5CYII="
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 3
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9728,
+      "minFilter": 9728,
+      "wrapS": 33071,
+      "wrapT": 33071
+    }
+  ],
+  "extensionsUsed": [
+    "KHR_materials_pbrSpecularGlossiness"
+  ]
+}
