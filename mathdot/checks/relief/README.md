@@ -22,12 +22,12 @@ For a DirectX normal map, pass `true` as the second argument.
 
 ## How good it is
 
-Difference from the same yard built from about 2.5 million triangles, on average and as the share of pixels that are off by more than 20, on a scale from 0 to 255:
+Difference from the same yard built from about 4 million triangles, on average and as the share of pixels that are off by more than 20, on a scale from 0 to 255:
 
 | View | Normal maps | Godot's deep parallax | Relief |
 | --- | --- | --- | --- |
 | From above, 14 m away | 5.8, 9.8 % | can't do triplanar | 1.9, 1.0 % |
-| Near, 4 m away | 13.0, 20.2 % | can't do triplanar | 4.5, 3.9 % |
+| Near, 5 m away | 13.0, 20.2 % | can't do triplanar | 4.5, 3.9 % |
 | Near, plain UVs | 13.0, 20.2 % | 6.3, 9.5 % | 4.5, 3.9 % |
 | Eye height, lamps | 4.3, 7.6 % | not tried | 2.6, 0.9 % |
 
