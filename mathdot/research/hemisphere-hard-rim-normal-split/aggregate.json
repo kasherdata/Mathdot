@@ -1,0 +1,97 @@
+{
+  "original": {
+    "cylinder": {
+      "cases": 2,
+      "maxCap": 0.0008742775539070026,
+      "maxSide": 0.005142930972448576,
+      "maxCapRms": 0.0008742775539070029,
+      "maxSideRms": 0.0031822447251693455,
+      "minRadius": 1,
+      "sideTriangles": 192,
+      "capTriangles": 64,
+      "badCap": 0,
+      "badSide": 0,
+      "bad45Cap": 0,
+      "bad45Side": 0,
+      "maxTangent": 0.00006216005649059553,
+      "zeroUV": 0,
+      "shared": 0,
+      "opp": 0
+    },
+    "full": {
+      "cases": 18,
+      "maxCap": 0,
+      "maxSide": 0.00579838312966351,
+      "maxCapRms": 0,
+      "maxSideRms": 0.0024083432630844946,
+      "minRadius": 0.866025447845459,
+      "sideTriangles": 1968,
+      "capTriangles": 0,
+      "badCap": 0,
+      "badSide": 0,
+      "bad45Cap": 0,
+      "bad45Side": 0,
+      "maxTangent": 0.00006472783676739583,
+      "zeroUV": 0,
+      "shared": 0,
+      "opp": 0
+    },
+    "odd": {
+      "cases": 36,
+      "maxCap": 63.237699629612386,
+      "maxSide": 0.006427582776040568,
+      "maxCapRms": 63.237113337890875,
+      "maxSideRms": 0.002680985114990981,
+      "minRadius": 1,
+      "sideTriangles": 5952,
+      "capTriangles": 5952,
+      "badCap": 1056,
+      "badSide": 0,
+      "bad45Cap": 576,
+      "bad45Side": 0,
+      "maxTangent": 0.0000648890746833275,
+      "zeroUV": 0,
+      "shared": 612,
+      "opp": 0
+    },
+    "even": {
+      "cases": 36,
+      "maxCap": 0.0008742775539070026,
+      "maxSide": 93.24986764950758,
+      "maxCapRms": 0.0008742775539070036,
+      "maxSideRms": 40.67501953466494,
+      "minRadius": 0.866025447845459,
+      "sideTriangles": 7104,
+      "capTriangles": 5952,
+      "badCap": 0,
+      "badSide": 1088,
+      "bad45Cap": 0,
+      "bad45Side": 576,
+      "maxTangent": 0.00006490600118871925,
+      "zeroUV": 0,
+      "shared": 612,
+      "opp": 0
+    }
+  },
+  "roundtrip": {
+    "n": 24,
+    "badCap": 288,
+    "badSide": 352,
+    "newBadCap": 0,
+    "newBadSide": 0,
+    "newMaxCap": 0.0008742775539070026,
+    "newMaxSide": 0.006234992173159528,
+    "newShared": 0,
+    "newV": [
+      9,
+      25
+    ],
+    "diff": {
+      "V": 0,
+      "UV": 0,
+      "UV2": 0,
+      "T": 0.00004419684410100766
+    },
+    "indexCount": true
+  }
+}
