@@ -253,6 +253,10 @@ public:
 	virtual void environment_set_sdfgi_frames_to_converge(RSE::EnvironmentSDFGIFramesToConverge p_frames) = 0;
 	virtual void environment_set_sdfgi_frames_to_update_light(RSE::EnvironmentSDFGIFramesToUpdateLight p_update) = 0;
 
+	// Mathdot look
+	void environment_set_mathdot_look(RID p_env, int p_look, float p_metering, float p_local_exposure, float p_glow, float p_grading, float p_contrast, float p_warmth);
+	const RendererEnvironmentStorage::MathdotLook &environment_get_mathdot_look(RID p_env) const;
+
 	// Adjustment
 	void environment_set_adjustment(RID p_env, bool p_enable, float p_brightness, float p_contrast, float p_saturation, bool p_use_1d_color_correction, RID p_color_correction);
 	bool environment_get_adjustments_enabled(RID p_env) const;

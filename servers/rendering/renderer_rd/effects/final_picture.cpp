@@ -36,14 +36,18 @@
 
 using namespace RendererRD;
 
-FinalPicture::Settings FinalPicture::get_settings() {
+FinalPicture::Settings FinalPicture::get_settings(const RendererEnvironmentStorage::MathdotLook &p_environment, RID p_place) {
 	Settings settings;
-	settings.look = Look(CLAMP(GLOBAL_GET_CACHED(int, "rendering/mathdot/final_picture/look"), 0, 2));
+	const int look = p_environment.look > 0 ? p_environment.look - 1 : GLOBAL_GET_CACHED(int, "rendering/mathdot/final_picture/look");
+	settings.look = Look(CLAMP(look, 0, 2));
 	if (settings.look != LOOK_OFF) {
-		settings.metering = MAX(0.0f, GLOBAL_GET_CACHED(float, "rendering/mathdot/final_picture/metering"));
-		settings.local_exposure = CLAMP(GLOBAL_GET_CACHED(float, "rendering/mathdot/final_picture/local_exposure"), 0.0f, 2.0f);
-		settings.glow = MAX(0.0f, GLOBAL_GET_CACHED(float, "rendering/mathdot/final_picture/glow"));
-		settings.grading = CLAMP(GLOBAL_GET_CACHED(float, "rendering/mathdot/final_picture/grading"), 0.0f, 2.0f);
+		settings.metering = MAX(0.0f, p_environment.metering * GLOBAL_GET_CACHED(float, "rendering/mathdot/final_picture/metering"));
+		settings.local_exposure = CLAMP(p_environment.local_exposure * GLOBAL_GET_CACHED(float, "rendering/mathdot/final_picture/local_exposure"), 0.0f, 2.0f);
+		settings.glow = MAX(0.0f, p_environment.glow * GLOBAL_GET_CACHED(float, "rendering/mathdot/final_picture/glow"));
+		settings.grading = CLAMP(p_environment.grading * GLOBAL_GET_CACHED(float, "rendering/mathdot/final_picture/grading"), 0.0f, 2.0f);
+		settings.contrast = CLAMP(p_environment.contrast, 0.5f, 2.0f);
+		settings.warmth = CLAMP(p_environment.warmth, -1.0f, 1.0f);
+		settings.place = p_place.get_id();
 	}
 	return settings;
 }
@@ -167,8 +171,9 @@ RID FinalPicture::process(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_colo
 		buffers->free_data();
 		buffers->create(p_size);
 	}
-	if (buffers->look != p_settings.look) {
+	if (buffers->look != p_settings.look || buffers->place != p_settings.place) {
 		buffers->look = p_settings.look;
+		buffers->place = p_settings.place;
 		buffers->adapted = false;
 	}
 
@@ -190,15 +195,15 @@ RID FinalPicture::process(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_colo
 	ubo.adapt_up = buffers->adapted ? 1.0 - Math::exp(-p_time_step * 1.2) : 1.0;
 	ubo.adapt_down = buffers->adapted ? 1.0 - Math::exp(-p_time_step * 3.0) : 1.0;
 	ubo.meter_key_log = Math::log2(0.17f);
-	ubo.local_shadows = painted ? 1.0 : CLAMP(1.0f - 0.32f * p_settings.local_exposure, 0.0f, 1.0f);
+	ubo.local_shadows = painted ? 1.0 : CLAMP(1.0f - 0.36f * p_settings.local_exposure, 0.0f, 1.0f);
 	ubo.local_highlights = painted ? 1.0 : CLAMP(1.0f - 0.55f * p_settings.local_exposure, 0.0f, 1.0f);
 	ubo.local_coarse = 0.4;
 	ubo.local_max_lift = 3.0;
-	ubo.glow_amount = painted ? 0.8f * p_settings.glow : MIN(0.14f * p_settings.glow, 1.0f);
+	ubo.glow_amount = painted ? 0.8f * p_settings.glow : MIN(0.18f * p_settings.glow, 1.0f);
 	ubo.glow_threshold = painted ? 1.0 : 0.0;
 
 	// f(x) = scale * x^n / (x^n + knee), with 0.18 staying 0.18 and 16 reaching white.
-	const float power = 1.4;
+	const float power = 1.4f * p_settings.contrast;
 	const float white = Math::pow(16.0f, power);
 	const float middle = Math::pow(0.18f, power);
 	ubo.curve_power = power;
@@ -207,10 +212,13 @@ RID FinalPicture::process(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_colo
 	ubo.hue_keep = 0.6;
 	ubo.color_keep = 0.4;
 
+	// From candle to moon: red against blue, brightness kept.
+	float balance[3] = { Math::pow(2.0f, 0.35f * p_settings.warmth), 1.0f, Math::pow(2.0f, -0.55f * p_settings.warmth) };
+	const float balance_luminance = balance[0] * 0.2126f + 0.7152f + balance[2] * 0.0722f;
 	const float shadow_tint[3] = { 0.97, 1.0, 1.05 };
 	const float highlight_tint[3] = { 1.02, 1.0, 0.97 };
 	for (int i = 0; i < 3; i++) {
-		ubo.white_balance[i] = 1.0;
+		ubo.white_balance[i] = balance[i] / balance_luminance;
 		ubo.shadow_tint[i] = Math::lerp(1.0f, shadow_tint[i], grading);
 		ubo.highlight_tint[i] = Math::lerp(1.0f, highlight_tint[i], grading);
 	}
@@ -244,7 +252,7 @@ RID FinalPicture::process(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_colo
 
 	// Glow: smaller and smaller copies, then back up. Each wider copy gets a fixed part of
 	// the share before it, and all shares together are 1.
-	const float scatter = 0.8;
+	const float scatter = 0.6;
 	float shares[GLOW_LEVELS];
 	float total = 0.0;
 	for (int i = 0; i < GLOW_LEVELS; i++) {

@@ -894,6 +894,27 @@ RSE::EnvironmentSDFGIYScale RendererEnvironmentStorage::environment_get_sdfgi_y_
 	return env->sdfgi_y_scale;
 }
 
+// Mathdot look
+
+void RendererEnvironmentStorage::environment_set_mathdot_look(RID p_env, int p_look, float p_metering, float p_local_exposure, float p_glow, float p_grading, float p_contrast, float p_warmth) {
+	Environment *env = environment_owner.get_or_null(p_env);
+	ERR_FAIL_NULL(env);
+	env->mathdot_look.look = p_look;
+	env->mathdot_look.metering = p_metering;
+	env->mathdot_look.local_exposure = p_local_exposure;
+	env->mathdot_look.glow = p_glow;
+	env->mathdot_look.grading = p_grading;
+	env->mathdot_look.contrast = p_contrast;
+	env->mathdot_look.warmth = p_warmth;
+}
+
+const RendererEnvironmentStorage::MathdotLook &RendererEnvironmentStorage::environment_get_mathdot_look(RID p_env) const {
+	static const MathdotLook none;
+	Environment *env = environment_owner.get_or_null(p_env);
+	ERR_FAIL_NULL_V(env, none);
+	return env->mathdot_look;
+}
+
 // Adjustments
 
 void RendererEnvironmentStorage::environment_set_adjustment(RID p_env, bool p_enable, float p_brightness, float p_contrast, float p_saturation, bool p_use_1d_color_correction, RID p_color_correction) {

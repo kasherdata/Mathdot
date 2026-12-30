@@ -1,7 +1,9 @@
 # Final picture: metering, local exposure, glow, tone curve
 
 Everything that happens between the lit scene and the screen, as one optional chain.
-Off by default. The project setting is `rendering/mathdot/final_picture/look`:
+Off by default. It is set per level, in the group **Mathdot Look** of an Environment, or for
+the whole project with `rendering/mathdot/final_picture/look`. See `mathdot/looks/README.md`
+for what to set where.
 
 | Look | For | What it does |
 | --- | --- | --- |
@@ -10,8 +12,16 @@ Off by default. The project setting is `rendering/mathdot/final_picture/look`:
 | Painted | Toon shaded games | Colors come out exactly as painted. Only what is brighter than paint glows and turns white. |
 
 `metering`, `local_exposure`, `glow` and `grading` next to it are strengths; 1 is what the
-look was made with. They can be changed while a game runs, for example with
-`ProjectSettings.set_setting("rendering/mathdot/final_picture/look", 1)`.
+look was made with. An Environment has the same four, multiplied with the project's, and also
+`contrast` and `warmth`. All of it can be changed while a game runs:
+
+```gdscript
+environment.mathdot_look = Environment.MATHDOT_LOOK_FILM
+environment.mathdot_look_metering = 0.5 # A darker night.
+```
+
+When another Environment becomes active, the exposure is right in the first picture. Within
+one it adapts over a second or two.
 
 While a look is on, it takes the place of the Environment's tone mapper and glow and of the
 camera's auto exposure. `tonemap_exposure`, brightness, contrast, saturation and color
@@ -68,45 +78,66 @@ Published work only. Unreal's source was not opened for this.
 `./shot.sh ENGINE OUT.png scene=hall look=lit fp.look=1 frames=20`. The keys are explained at
 the top of `project/main.gd`. The scenes are made by script, without assets.
 
+`levels=1` checks the looks set in an Environment, `switch=1` changing everything while running.
+
 ## What was checked
 
-Made on a computer without a graphics card (Mesa's software Vulkan), so there are no frame
-times here.
+Made on a computer without a graphics card (Mesa's software Vulkan). Frame times are from the
+owner's PC, below.
 
-- **Off is off.** With the look on Off, pictures are identical to a build of 80acbce3 without
-  this change, every pixel, in a realistic and a toon scene (AgX with glow, AgX with glow and
-  auto exposure).
+- **Off is off.** With no look set, pictures are identical to a build of 80acbce3 without this
+  change, every pixel, in a night and a toon scene (AgX with glow; the toon one also with auto
+  exposure). In a hall with SDFGI both builds differ from each other by up to 3 of 255 steps in
+  some pixels, and so does either build from itself: SDFGI isn't the same in each run.
+- **Per level** (`levels=1`): Film in an Environment gives the same picture as Film in the
+  project settings; Off in an Environment wins over the project; the values are saved in the
+  .tres file; after a change to another level's Environment and back, the exposure is right in
+  the first picture (0.7 of 255 on average from the settled one).
 - **Painted keeps paint.** In the toon scene, 98.5 % of the painted pixels away from the glowing
   spells differ from the painted color by at most 2 of 255 steps; the median is 0. With AgX,
   99 % differ by more than that (median 16), with ACES all of them (median 28).
-- **Dark halls.** In the shared test place (`checks/look-test`) and in the hall here, the shaded
-  parts are readable and the windows keep their sky. With Godot's own best settings on the same
-  light, either the room is black or the windows are white.
+- **Dark halls.** The shaded parts are readable and the windows keep their sky. With Godot's own
+  best settings on the same light, either the room is black (fixed exposure) or the windows and
+  the sunny floor are white (auto exposure). The PC's pictures show the same on a real card.
 - **Sunny places** look about the same as a hand-set AgX exposure. The gain there is only that
   nobody has to set it by hand.
-- **Night street:** clearly brighter and more readable. Whether that is wanted is taste; set
-  `metering` or `tonemap_exposure` lower for a darker night.
+- **Night street:** clearly brighter and more readable at 1. For a darker night use
+  `looks/realistic_night.tres` or its numbers.
 - **Godot's auto exposure misses the right and bottom edge.** `metering/` shows a gray picture
   with one bright strip per edge. At 1920x1080 a strip on the left makes the picture four times
   darker, the same strip on the right does nothing. At 1280x720 the bottom is missed as well.
   The film look meters the whole picture. Godot's own code was left as it is.
 - Switching looks, window sizes, 3D scaling, FXAA, SMAA, FSR 2 and see-through viewports while
-  running gives no errors, and going back to Off gives the first picture again
-  (`scene=toon switch=1`).
+  running gives no errors, and going back to Off gives the first picture again.
+- The files in `looks/` load without errors in official Godot 4.8, which skips the new values.
+
+## Frame times of the first version
+
+Radeon RX 9060 XT, 1920x1080, compared with everything off (AgX and Godot's glow):
+
+| | Vulkan | Direct3D 12 |
+| --- | --- | --- |
+| Film, harbor | +0.26 ms | +0.35 ms |
+| Film, dark hall | +0.39 ms | +0.22 ms |
+| Painted | +0.22 ms | +0.17 ms |
+
+The settings per Environment add no work for the graphics card, but that hasn't been measured.
 
 ## Known limits
 
 - Lifted shadows also show flaws of the bounced light underneath: SDFGI's color stains on walls
   become visible.
-- One look for the whole project. For different looks per level the settings have to move into
-  the Environment.
-- Not tried in Direct3D 12, on a real graphics card, or in HDR output.
-- No depth of field work in this version.
+- Going from one Environment to another is a cut. Nothing blends two looks.
+- The per level version hasn't run on a real graphics card or in Direct3D 12 yet. HDR output
+  hasn't been tried at all.
+- No depth of field work.
 - The painted look has no metering and no local exposure, on purpose.
+- Pictures from Mesa's software driver come out too dark with SDFGI unless
+  `GALLIVM_PERF=no_aos_sampling` is set, and wrong with `sdfgi_use_occlusion`. `shot.sh` takes
+  care of the first, and the scenes leave occlusion off unless `occlusion=1` is given.
 
 ## To measure on the PC
 
 Debugger > Visual Profiler shows a line "Mathdot Final Picture" (GPU). Compare Off and Film at
 the game's real resolution in one bright and one dark place, on Vulkan and on Direct3D 12. With
 Off, look at "Glow", "Auto exposure" and "Tonemap" together, because the look replaces them.
-

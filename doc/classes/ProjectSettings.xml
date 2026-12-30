@@ -3349,6 +3349,7 @@
 		<member name="rendering/mathdot/final_picture/look" type="int" setter="" getter="" default="0">
 			Replaces auto exposure, glow and the tone curve of the [Environment] with one finished look. [b]Off[/b] leaves the picture exactly as it is without this setting. [b]Film[/b] is made for realistic games. [b]Painted[/b] is made for toon shaded games and shows colors exactly as they were painted.
 			[member Environment.tonemap_exposure] still applies, and so do the [Environment] adjustments and color correction. [member Environment.tonemap_mode], [member Environment.glow_enabled] and [member CameraAttributes.auto_exposure_enabled] are ignored while a look is on. Can be changed while the game runs.
+			An [Environment] can ask for its own look, see [member Environment.mathdot_look]; this setting is for all that don't. The strengths next to this setting are multiplied with those of the [Environment].
 			[b]Note:[/b] Only available in the Forward+ renderer, and not in XR.
 		</member>
 		<member name="rendering/mathdot/final_picture/metering" type="float" setter="" getter="" default="1.0">

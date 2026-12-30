@@ -1,0 +1,19 @@
+[gd_resource type="Environment" load_steps=3 format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.25, 0.25, 0.6, 1)
+sky_horizon_color = Color(1, 0.6, 0.4, 1)
+ground_bottom_color = Color(0.16, 0.13, 0.1, 1)
+ground_horizon_color = Color(0.6, 0.4, 0.35, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[resource]
+background_mode = 2
+sky = SubResource("sky")
+glow_enabled = true
+glow_hdr_threshold = 1.0
+mathdot_look = 3
+mathdot_look_glow = 1.4
+mathdot_look_warmth = 0.3

@@ -1428,6 +1428,7 @@ public:
 	PASS1(environment_set_sdfgi_frames_to_update_light, RSE::EnvironmentSDFGIFramesToUpdateLight)
 
 	// Adjustment
+	PASS8(environment_set_mathdot_look, RID, int, float, float, float, float, float, float)
 	PASS7(environment_set_adjustment, RID, bool, float, float, float, bool, RID)
 
 	PASS1RC(bool, environment_get_adjustments_enabled, RID)

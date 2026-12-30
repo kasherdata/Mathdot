@@ -5,7 +5,8 @@ extends Node3D
 # look:  default (a new Environment), lit (Godot's better light, plain picture),
 #        agx, aces, filmic (lit, plus that tone curve and glow), agx_auto, aces_auto (plus auto exposure)
 # fp.look=1 turns on Mathdot's film look, fp.look=2 the painted one; also fp.glow, fp.metering,
-# fp.local_exposure and fp.grading. env.NAME=VALUE sets any Environment property.
+# fp.local_exposure and fp.grading. env.NAME=VALUE sets any Environment property, for example
+# env.mathdot_look=2 (film, for this Environment only). levels=1 and switch=1 run checks.
 
 var args := {}
 var cam := Camera3D.new()
@@ -34,6 +35,8 @@ func _ready() -> void:
 		await RenderingServer.frame_post_draw
 	if args.has("switch"):
 		await _switching()
+	if args.has("levels"):
+		await _levels(we)
 	get_viewport().get_texture().get_image().save_png(str(args.get("out", "/tmp/out.png")))
 	get_tree().quit()
 
@@ -72,6 +75,50 @@ func _switching() -> void:
 		print("SWITCH ", step, " middle ", img.get_pixel(640, 360).to_html(false), " corner alpha ", snappedf(s.get_pixel(2, 2).a, 0.01), " ball ", s.get_pixel(s.get_width() / 2, 60).to_html())
 	var after := v.get_texture().get_image()
 	print("SWITCH back to off, same as before: ", before.get_data() == after.get_data())
+
+# levels=1: a look set in one level's Environment wins over the project's, survives saving,
+# and the exposure is right in the first picture after another level's Environment comes on.
+func _levels(we: WorldEnvironment) -> void:
+	const LOOK := "rendering/mathdot/final_picture/look"
+	ProjectSettings.set_setting(LOOK, 0)
+	env.set("mathdot_look", 0)
+	var off := await _picture(3)
+	env.set("mathdot_look", 2)
+	var film := await _picture(60)
+	print("LEVELS film in the Environment changes the picture: ", film != off)
+	ProjectSettings.set_setting(LOOK, 1)
+	env.set("mathdot_look", 0)
+	print("LEVELS same as film in the project: ", await _picture(60) == film)
+	env.set("mathdot_look", 1)
+	print("LEVELS off in the Environment wins: ", await _picture(3) == off)
+	ProjectSettings.set_setting(LOOK, 0)
+	env.set("mathdot_look", 2)
+	env.set("mathdot_look_metering", 0.5)
+	env.set("mathdot_look_warmth", 0.25)
+	var here := await _picture(60)
+	ResourceSaver.save(env, "user://level.tres")
+	var again: Environment = ResourceLoader.load("user://level.tres", "", ResourceLoader.CACHE_MODE_IGNORE)
+	print("LEVELS saved and loaded: ", again.get("mathdot_look"), " ", again.get("mathdot_look_metering"), " ", again.get("mathdot_look_warmth"))
+	var elsewhere := Environment.new()
+	elsewhere.background_mode = Environment.BG_COLOR
+	elsewhere.background_color = Color.BLACK
+	elsewhere.set("mathdot_look", 2)
+	we.environment = elsewhere
+	var there := await _picture(30)
+	we.environment = again
+	var first := await _picture(1)
+	print("LEVELS the other level looks different: ", there != here, ", exposure right in the first picture back: ", _difference(first, here) < 2.0, " (", snappedf(_difference(first, here), 0.01), " of 255)")
+
+func _picture(wait: int) -> PackedByteArray:
+	for i in wait:
+		await RenderingServer.frame_post_draw
+	return get_viewport().get_texture().get_image().get_data()
+
+func _difference(a: PackedByteArray, b: PackedByteArray) -> float:
+	var sum := 0
+	for i in range(0, a.size(), 97):
+		sum += absi(a[i] - b[i])
+	return sum / (a.size() / 97.0)
 
 # ---- materials -------------------------------------------------------------
 
@@ -368,7 +415,7 @@ func _look(l: String) -> void:
 	env.ssao_enabled = true
 	env.ssil_enabled = true
 	env.sdfgi_enabled = args.get("scene", "hall") == "hall"
-	env.sdfgi_use_occlusion = true
+	env.sdfgi_use_occlusion = args.has("occlusion") # the software driver gets it wrong
 	env.sdfgi_min_cell_size = 0.2
 	if str(args.get("scene", "hall")).begins_with("toon"):
 		env.ssao_enabled = false

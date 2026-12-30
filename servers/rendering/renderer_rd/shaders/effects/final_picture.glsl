@@ -276,7 +276,7 @@ vec3 take(vec2 uv) {
 	float e = exposure_log();
 	// Lights spread with more of their real strength than the held back picture shows.
 	float g = local_gain(c, uv, e);
-	c *= exp2(e) * (g < 1.0 ? sqrt(g) : g);
+	c *= exp2(e) * (g < 1.0 ? sqrt(sqrt(g)) : g);
 	if (s.glow_threshold > 0.0) {
 		// Painted look: only what is brighter than paint spreads.
 		float peak = max(c.r, max(c.g, c.b));

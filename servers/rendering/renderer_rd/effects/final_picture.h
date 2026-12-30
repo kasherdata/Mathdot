@@ -33,6 +33,7 @@
 #include "servers/rendering/renderer_rd/pipeline_deferred_rd.h"
 #include "servers/rendering/renderer_rd/shaders/effects/final_picture.glsl.gen.h"
 #include "servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd.h"
+#include "servers/rendering/storage/environment_storage.h"
 
 #define RB_SCOPE_FINAL_PICTURE SNAME("mathdot_final_picture")
 
@@ -48,16 +49,19 @@ public:
 		LOOK_PAINTED,
 	};
 
-	// All of these are read from the project settings, 1 is what the look was made with.
+	// The project settings times those of the Environment. 1 is what the look was made with.
 	struct Settings {
 		Look look = LOOK_OFF;
 		float metering = 1.0;
 		float local_exposure = 1.0;
 		float glow = 1.0;
 		float grading = 1.0;
+		float contrast = 1.0;
+		float warmth = 0.0; // 0 is neutral, -1 to 1.
+		uint64_t place = 0; // Another place: the exposure is there at once.
 	};
 
-	static Settings get_settings();
+	static Settings get_settings(const RendererEnvironmentStorage::MathdotLook &p_environment, RID p_place);
 
 	FinalPicture();
 	~FinalPicture();
@@ -138,6 +142,7 @@ private:
 		Size2i grid_tiles;
 		Look look = LOOK_OFF;
 		bool adapted = false;
+		uint64_t place = 0;
 		RID settings;
 		RID grid;
 		RID grid_smooth;

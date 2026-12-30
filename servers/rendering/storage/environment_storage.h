@@ -58,6 +58,16 @@ public:
 		};
 	};
 
+	struct MathdotLook {
+		int look = 0; // As in Environment: 0 = the project's, 1 = off, 2 = film, 3 = painted.
+		float metering = 1.0;
+		float local_exposure = 1.0;
+		float glow = 1.0;
+		float grading = 1.0;
+		float contrast = 1.0;
+		float warmth = 0.0;
+	};
+
 private:
 	static RendererEnvironmentStorage *singleton;
 
@@ -171,6 +181,9 @@ private:
 		float sdfgi_normal_bias = 1.1;
 		float sdfgi_probe_bias = 1.1;
 		RSE::EnvironmentSDFGIYScale sdfgi_y_scale = RSE::ENV_SDFGI_Y_SCALE_75_PERCENT;
+
+		// Mathdot look
+		MathdotLook mathdot_look;
 
 		// Adjustments
 		bool adjustments_enabled = false;
@@ -323,6 +336,10 @@ public:
 	float environment_get_sdfgi_normal_bias(RID p_env) const;
 	float environment_get_sdfgi_probe_bias(RID p_env) const;
 	RSE::EnvironmentSDFGIYScale environment_get_sdfgi_y_scale(RID p_env) const;
+
+	// Mathdot look
+	void environment_set_mathdot_look(RID p_env, int p_look, float p_metering, float p_local_exposure, float p_glow, float p_grading, float p_contrast, float p_warmth);
+	const MathdotLook &environment_get_mathdot_look(RID p_env) const;
 
 	// Adjustment
 	void environment_set_adjustment(RID p_env, bool p_enable, float p_brightness, float p_contrast, float p_saturation, bool p_use_1d_color_correction, RID p_color_correction);

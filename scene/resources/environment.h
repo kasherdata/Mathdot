@@ -89,6 +89,13 @@ public:
 		GLOW_BLEND_MODE_MIX,
 	};
 
+	enum MathdotLook {
+		MATHDOT_LOOK_PROJECT,
+		MATHDOT_LOOK_OFF,
+		MATHDOT_LOOK_FILM,
+		MATHDOT_LOOK_PAINTED,
+	};
+
 private:
 	RID environment;
 
@@ -214,6 +221,16 @@ private:
 	bool volumetric_fog_temporal_reproject = true;
 	float volumetric_fog_temporal_reproject_amount = 0.9;
 	void _update_volumetric_fog();
+
+	// Mathdot look
+	MathdotLook mathdot_look = MATHDOT_LOOK_PROJECT;
+	float mathdot_look_metering = 1.0;
+	float mathdot_look_local_exposure = 1.0;
+	float mathdot_look_glow = 1.0;
+	float mathdot_look_grading = 1.0;
+	float mathdot_look_contrast = 1.0;
+	float mathdot_look_warmth = 0.0;
+	void _update_mathdot_look();
 
 	// Adjustment
 	bool adjustment_enabled = false;
@@ -437,6 +454,22 @@ public:
 	void set_volumetric_fog_temporal_reprojection_amount(float p_amount);
 	float get_volumetric_fog_temporal_reprojection_amount() const;
 
+	// Mathdot look
+	void set_mathdot_look(MathdotLook p_look);
+	MathdotLook get_mathdot_look() const;
+	void set_mathdot_look_metering(float p_metering);
+	float get_mathdot_look_metering() const;
+	void set_mathdot_look_local_exposure(float p_local_exposure);
+	float get_mathdot_look_local_exposure() const;
+	void set_mathdot_look_glow(float p_glow);
+	float get_mathdot_look_glow() const;
+	void set_mathdot_look_grading(float p_grading);
+	float get_mathdot_look_grading() const;
+	void set_mathdot_look_contrast(float p_contrast);
+	float get_mathdot_look_contrast() const;
+	void set_mathdot_look_warmth(float p_warmth);
+	float get_mathdot_look_warmth() const;
+
 	// Adjustment
 	void set_adjustment_enabled(bool p_enabled);
 	bool is_adjustment_enabled() const;
@@ -460,3 +493,4 @@ VARIANT_ENUM_CAST(Environment::ToneMapper)
 VARIANT_ENUM_CAST(Environment::SDFGIYScale)
 VARIANT_ENUM_CAST(Environment::GlowBlendMode)
 VARIANT_ENUM_CAST(Environment::FogMode)
+VARIANT_ENUM_CAST(Environment::MathdotLook)
