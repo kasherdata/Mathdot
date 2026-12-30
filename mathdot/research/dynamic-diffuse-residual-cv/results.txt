@@ -1,0 +1,140 @@
+=== dynout1 ===
+SCENARIO furnished 0 0.12 False changed hits 0.0 mean worst source delta 0.1103420382285993 normalizer 1.21271209207159
+full cost variance / full 1.0 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.31365575757904646
+uncoupled residual cost variance / full 0.8216955773444841 p,k (0.72, 0) step ray visits 3.571428571428571 avg normalized variance 0.3298938224785102
+paired shared cost variance / full 0.022582961633482283 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.012592490559161645
+paired independent cost variance / full 0.022582961633482255 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.01259249055916163
+oracle residual cost variance / full 0.022582961633482255 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.01259249055916163
+guided oracle cost variance / full 0.07495897487536018 p,k (0.72, 4) step ray visits 6.571428571428571 avg normalized variance 0.016355696731742475
+budget 16 best finite cache MSE 0.009498028412761915 k 1 paired RR MSE 0.002098748426526941 full RR MSE 0.10455191919301547
+budget 64 best finite cache MSE 0.002487820280379982 k 1 paired RR MSE 0.0005246871066317353 full RR MSE 0.022403982684217602
+budget 256 best finite cache MSE 0.0007352682472844988 k 1 paired RR MSE 0.00012719687433496613 full RR MSE 0.0056009956710544005
+SCENARIO furnished 0 0.6 False changed hits 0.0 mean worst source delta 0.4474284316227145 normalizer 1.1726086810878111
+
+=== dynout2 ===
+full cost variance / full 1.0 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.2970378193300652
+uncoupled residual cost variance / full 0.9674375408206835 p,k (0.72, 0) step ray visits 3.571428571428571 avg normalized variance 0.3678278879531734
+paired shared cost variance / full 0.38503980489875494 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.20332690489315544
+paired independent cost variance / full 0.38503980489875494 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.20332690489315544
+oracle residual cost variance / full 0.38503980489875494 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.20332690489315544
+guided oracle cost variance / full 0.21558710603413964 p,k (0.72, 4) step ray visits 6.571428571428571 avg normalized variance 0.04454784267969417
+budget 16 best finite cache MSE 0.013017102718340416 k 1 paired RR MSE 0.03388781748219257 full RR MSE 0.09901260644335506
+budget 64 best finite cache MSE 0.005767144307499058 k 1 paired RR MSE 0.008471954370548143 full RR MSE 0.021216987095004657
+budget 256 best finite cache MSE 0.0021782994652848634 k 2 paired RR MSE 0.002053807120132883 full RR MSE 0.005304246773751164
+SCENARIO furnished 0 2.0 False changed hits 0.0 mean worst source delta 0.8773163778309261 normalizer 1.1424824111728884
+full cost variance / full 1.0 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.2888725800856931
+uncoupled residual cost variance / full 1.1952999574210568 p,k (0.72, 2) step ray visits 5.571428571428571 avg normalized variance 0.2833143652730583
+paired shared cost variance / full 1.4208404864619542 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.7296744128257352
+paired independent cost variance / full 1.4208404864619542 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.7296744128257352
+oracle residual cost variance / full 1.4208404864619542 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.7296744128257352
+guided oracle cost variance / full 0.7935713184012697 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.22924099422857983
+budget 16 best finite cache MSE 0.03264070373498197 k 2 paired RR MSE 0.12161240213762252 full RR MSE 0.09629086002856437
+budget 64 best finite cache MSE 0.013501324688052582 k 2 paired RR MSE 0.03040310053440563 full RR MSE 0.02063375572040665
+budget 256 best finite cache MSE 0.004232887913945624 k 4 paired RR MSE 0.007370448614401366 full RR MSE 0.005158438930101663
+SCENARIO furnished 0.12 0 False changed hits 0.0433770751953125 mean worst source delta 0.01151666925638449 normalizer 1.241783962152024
+
+=== dynout3 ===
+full cost variance / full 1.0 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.32345455603987894
+uncoupled residual cost variance / full 0.8151188757110669 p,k (0.72, 0) step ray visits 3.571428571428571 avg normalized variance 0.33747701000044594
+paired shared cost variance / full 0.016080393680964058 p,k (0.72, 0) step ray visits 7.142857142857142 avg normalized variance 0.0033288170233745306
+paired independent cost variance / full 0.02173403459335818 p,k (0.72, 0) step ray visits 9.714285714285714 avg normalized variance 0.0033082223578117837
+oracle residual cost variance / full 0.00024637470613342235 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.00014167292656327423
+guided oracle cost variance / full 0.0710629590031036 p,k (0.72, 4) step ray visits 6.571428571428571 avg normalized variance 0.015990008942767992
+budget 16 best finite cache MSE 0.009113755404225843 k 1 paired RR MSE 0.0016644085116872653 full RR MSE 0.10781818534662631
+budget 64 best finite cache MSE 0.002282965868064384 k 1 paired RR MSE 0.0004161021279218163 full RR MSE 0.02310389685999135
+budget 256 best finite cache MSE 0.0005752684840240192 k 1 paired RR MSE 9.510905781070087e-05 full RR MSE 0.005775974214997838
+SCENARIO furnished 0.45 0 False changed hits 0.14735107421875 mean worst source delta 0.03392216555466082 normalizer 1.2534769618874093
+full cost variance / full 1.0 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.3243238942995709
+uncoupled residual cost variance / full 0.8126709664189631 p,k (0.72, 0) step ray visits 3.571428571428571 avg normalized variance 0.33736782414488825
+paired shared cost variance / full 0.05433101024781107 p,k (0.72, 0) step ray visits 7.142857142857142 avg normalized variance 0.011277340687871987
+paired independent cost variance / full 0.07578399640727687 p,k (0.72, 0) step ray visits 9.714285714285714 avg normalized variance 0.01156638157194952
+oracle residual cost variance / full 0.00209596239066133 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.0012084812175017264
+guided oracle cost variance / full 0.07412575993889858 p,k (0.72, 4) step ray visits 6.571428571428571 avg normalized variance 0.016724003569599105
+budget 16 best finite cache MSE 0.009075954544505193 k 1 paired RR MSE 0.0056386703439359935 full RR MSE 0.10810796476652364
+budget 64 best finite cache MSE 0.0023204666599991627 k 1 paired RR MSE 0.0014096675859839984 full RR MSE 0.02316599244996935
+budget 256 best finite cache MSE 0.000631594688872655 k 1 paired RR MSE 0.0003222097339391996 full RR MSE 0.0057914981124923375
+SCENARIO furnished 1.0 0 False changed hits 0.21046142578125 mean worst source delta 0.06477225267157906 normalizer 1.2736944300132496
+
+=== dynout4 ===
+full cost variance / full 1.0 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.32580899558918314
+uncoupled residual cost variance / full 0.8102199615233201 p,k (0.72, 0) step ray visits 3.571428571428571 avg normalized variance 0.337890498393881
+paired shared cost variance / full 0.10681650662480499 p,k (0.72, 0) step ray visits 7.142857142857142 avg normalized variance 0.02227313839089475
+paired independent cost variance / full 0.16052817119531076 p,k (0.72, 0) step ray visits 9.714285714285714 avg normalized variance 0.024612481045135363
+oracle residual cost variance / full 0.008473298988305828 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.00490787028036758
+guided oracle cost variance / full 0.0870679151817165 p,k (0.72, 4) step ray visits 6.571428571428571 avg normalized variance 0.019733919995408165
+budget 16 best finite cache MSE 0.009191903897827394 k 1 paired RR MSE 0.011136569195447374 full RR MSE 0.1086029985297277
+budget 64 best finite cache MSE 0.002527227047363675 k 1 paired RR MSE 0.0027841422988618436 full RR MSE 0.02327207111351308
+budget 256 best finite cache MSE 0.0008610578347477452 k 1 paired RR MSE 0.0006363753825969927 full RR MSE 0.00581801777837827
+SCENARIO furnished 1.0 2.0 False changed hits 0.21046142578125 mean worst source delta 0.8610194840808831 normalizer 1.164614163661697
+full cost variance / full 1.0 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.289631715477607
+uncoupled residual cost variance / full 1.1817047233079307 p,k (0.72, 2) step ray visits 5.571428571428571 avg normalized variance 0.2808280338048549
+paired shared cost variance / full 3.684369161659702 p,k (0.72, 2) step ray visits 11.142857142857142 avg normalized variance 0.43778878389509424
+paired independent cost variance / full 5.359821302375517 p,k (0.72, 2) step ray visits 15.714285714285714 avg normalized variance 0.4515997784612196
+oracle residual cost variance / full 1.4326767760595032 p,k (0.72, 0) step ray visits 2.571428571428571 avg normalized variance 0.7376864575556289
+guided oracle cost variance / full 0.8697124106380834 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.2518962974652731
+budget 16 best finite cache MSE 0.030156774703083627 k 2 paired RR MSE 0.43778878389509424 full RR MSE 0.09654390515920233
+budget 64 best finite cache MSE 0.011465904424983285 k 2 paired RR MSE 0.08755775677901885 full RR MSE 0.020687979676971932
+budget 256 best finite cache MSE 0.00399814799489412 k 4 paired RR MSE 0.01989949017704974 full RR MSE 0.005171994919242983
+SCENARIO furnished 0 0 True changed hits 0.0 mean worst source delta 0.11602586621753765 normalizer 1.2805575448921103
+
+=== dynrepaint ===
+SCENARIO furnished 0 0 True changed hits 0.0 mean worst source delta 0.11602586621753765 normalizer 1.2805575448921103
+full cost variance / full 1.0 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.3481549676234478
+uncoupled residual cost variance / full 0.8087589069977896 p,k (0.72, 0) step ray visits 3.571428571428571 avg normalized variance 0.3604139917836678
+paired shared cost variance / full 0.018401366499275925 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.006406527157782605
+paired independent cost variance / full 0.018401366499275925 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.006406527157782605
+oracle residual cost variance / full 0.018401366499275925 p,k (0.72, 2) step ray visits 4.571428571428571 avg normalized variance 0.006406527157782605
+guided oracle cost variance / full 0.17221687286952952 p,k (0.82, 4) step ray visits 8.555555555555554 avg normalized variance 0.03203701302755755
+budget 16 best finite cache MSE 0.012248271405585428 k 1 paired RR MSE 0.002135509052594202 full RR MSE 0.11605165587448259
+budget 64 best finite cache MSE 0.005412311668937153 k 1 paired RR MSE 0.00045760908269875755 full RR MSE 0.02486821197310341
+budget 256 best finite cache MSE 0.0026798122993446265 k 2 paired RR MSE 0.00011440227067468939 full RR MSE 0.006217052993275853
+
+=== dynalphalog ===
+alpha 0 0.12 False p,k (0.72, 0) oracle perRGB [0.95955131 0.99930998 1.00357341] direct LS [0.96811096 0.98368021 0.98824802] cost variance alpha1/LS/oracle vs full [0.02258296 0.02118092 0.02103781]
+alpha 0 0.6 False p,k (0.72, 0) oracle perRGB [0.76065343 0.8963122  0.94097038] direct LS [0.74661371 0.79596224 0.83945179] cost variance alpha1/LS/oracle vs full [0.3850398  0.32691539 0.32330505]
+alpha 0 2.0 False p,k (0.72, 2) oracle perRGB [0.2358563  0.39539802 0.62988678] direct LS [0.24057751 0.32372351 0.47993302] cost variance alpha1/LS/oracle vs full [1.48394685 0.87621311 0.87252646]
+alpha 0.12 0 False p,k (0.72, 0) oracle perRGB [0.99963167 0.99559033 0.99787526] direct LS [1.00010997 0.99993635 0.99993723] cost variance alpha1/LS/oracle vs full [0.01608039 0.01608026 0.01606877]
+alpha 0.45 0 False p,k (0.72, 0) oracle perRGB [0.99857688 0.98544171 0.99176426] direct LS [1.00012668 0.99967367 0.99975274] cost variance alpha1/LS/oracle vs full [0.05433101 0.05432601 0.05419857]
+alpha 1.0 0 False p,k (0.72, 0) oracle perRGB [0.99869168 0.97370048 0.98222585] direct LS [1.00009682 0.99934949 0.99943867] cost variance alpha1/LS/oracle vs full [0.10681651 0.10679464 0.10637595]
+alpha 1.0 2.0 False p,k (0.72, 2) oracle perRGB [0.23063695 0.3810595  0.60883791] direct LS [0.24222497 0.32410489 0.47956051] cost variance alpha1/LS/oracle vs full [3.68436916 2.15271924 2.14617244]
+alpha 0 0 True p,k (0.72, 2) oracle perRGB [0.98026586 1.00353886 0.99721921] direct LS [1.00025812 0.99982397 0.99694513] cost variance alpha1/LS/oracle vs full [0.01840137 0.01840918 0.01808835]
+
+=== dynmclog ===
+MC 0 0.12 full 0.72 2 ray cost 4.5723876953125 var*cost normalized 1.4345314998030456 mean MSE/expected MC var 0.8947699664560252 variance ratio empirical/model 1.0036908576530972 negative sample fraction 0.0
+MC 0 0.12 paired 0.72 0 ray cost 2.574361572265625 var*cost normalized 0.03221468692449383 mean MSE/expected MC var 1.0755369172978355 variance ratio empirical/model 1.000187802827859 negative sample fraction 0.003180338541666667
+MC 0 0.12 uncoupled 0.72 0 ray cost 3.5746923828125 var*cost normalized 1.1920549084228935 mean MSE/expected MC var 1.117126973624954 variance ratio empirical/model 1.0145074017353424 negative sample fraction 0.029041748046875
+MC 0 0.12 whole correlated 0.72 0 ray cost 5.14872314453125 var*cost normalized 0.06442937384898755 mean MSE/expected MC var 1.0755369172978382 variance ratio empirical/model nan negative sample fraction 0.003180338541666667
+MC 0 0.12 whole correlated 0.72 2 ray cost 9.144775390625 var*cost normalized 0.06878976709438533 mean MSE/expected MC var 0.8183786286240141 variance ratio empirical/model nan negative sample fraction 0.0017940266927083334
+MC 0.45 0 full 0.72 2 ray cost 4.5723876953125 var*cost normalized 1.4812637054745073 mean MSE/expected MC var 0.9358612974888212 variance ratio empirical/model 1.0009082264027798 negative sample fraction 0.0
+MC 0.45 0 paired 0.72 0 ray cost 7.149384765625 var*cost normalized 0.0806523214287623 mean MSE/expected MC var 0.9926942225912637 variance ratio empirical/model 0.999831500607986 negative sample fraction 0.011812744140625
+MC 0.45 0 uncoupled 0.72 0 ray cost 3.5746923828125 var*cost normalized 1.2188095583581293 mean MSE/expected MC var 1.1403532568895516 variance ratio empirical/model 1.012795978172001 negative sample fraction 0.037209879557291665
+MC 0.45 0 whole correlated 0.72 0 ray cost 5.14872314453125 var*cost normalized 0.19042260305641343 mean MSE/expected MC var 0.9337395149320254 variance ratio empirical/model nan negative sample fraction 0.011042887369791667
+MC 0.45 0 whole correlated 0.72 2 ray cost 9.144775390625 var*cost normalized 0.18329507676508375 mean MSE/expected MC var 0.8914736343907316 variance ratio empirical/model nan negative sample fraction 0.011253662109375
+approx cache correction True observed mean error relative L2 0.002584600121891719 predicted deterministic omitted-R0 bias 0 MSE vs theoretical mean / expected MC variance 0.9005017958756097
+approx cache correction False observed mean error relative L2 0.05681235935829086 predicted deterministic omitted-R0 bias 0.05683301678905881 MSE vs theoretical mean / expected MC variance 0.9092121818174129
+MC 1.0 2.0 full 0.72 2 ray cost 4.5723876953125 var*cost normalized 1.307336153981806 mean MSE/expected MC var 0.9371089043344316 variance ratio empirical/model 0.9925298492683763 negative sample fraction 0.0
+MC 1.0 2.0 paired 0.72 0 ray cost 7.149384765625 var*cost normalized 5.328009410137385 mean MSE/expected MC var 1.0822182567496712 variance ratio empirical/model 1.0091665691840637 negative sample fraction 0.06658121744791666
+MC 1.0 2.0 uncoupled 0.72 0 ray cost 3.5746923828125 var*cost normalized 1.8914856513491047 mean MSE/expected MC var 1.1518504196911117 variance ratio empirical/model 1.002771783339462 negative sample fraction 0.058862711588541665
+MC 1.0 2.0 whole correlated 0.72 0 ray cost 5.14872314453125 var*cost normalized 3.8022894361649504 mean MSE/expected MC var 0.867418388465897 variance ratio empirical/model nan negative sample fraction 0.058985595703125
+MC 1.0 2.0 whole correlated 0.72 2 ray cost 9.144775390625 var*cost normalized 3.9687165204892527 mean MSE/expected MC var 0.9795698172135278 variance ratio empirical/model nan negative sample fraction 0.062305094401041664
+
+=== dynbasislog ===
+basis 0 0.3 False stale nearest lerp NNLS cache-only relative RMS [0.265186 0.265186 0.102929 0.101567] variance-cost ratios vs full [0.13235072 0.13235072 0.01918487 0.01702795] NNLS nonnegative weights [1.0506 1.0525 1.0419]
+basis 0 0.9 False stale nearest lerp NNLS cache-only relative RMS [0.611252 0.220909 0.103906 0.10276 ] variance-cost ratios vs full [0.71659254 0.0881878  0.01966632 0.01756383] NNLS nonnegative weights [1.0545 1.0506 1.0394]
+basis 0 1.5 False stale nearest lerp NNLS cache-only relative RMS [0.794671 0.263392 0.104397 0.102914] variance-cost ratios vs full [1.1894166  0.12435138 0.01940347 0.0171953 ] NNLS nonnegative weights [1.0549 1.0491 1.0374]
+basis 0 2.1 False stale nearest lerp NNLS cache-only relative RMS [0.891178 0.221913 0.104524 0.102528] variance-cost ratios vs full [1.4494069  0.08213257 0.01866862 0.01641579] NNLS nonnegative weights [1.0548 1.0485 1.0366]
+basis 0.45 1.5 False stale nearest lerp NNLS cache-only relative RMS [0.786775 0.262775 0.115125 0.112602] variance-cost ratios vs full [3.09372645 0.42446929 0.15877086 0.15899727] NNLS nonnegative weights [1.0544 1.0473 1.0368]
+basis 1.0 2.1 False stale nearest lerp NNLS cache-only relative RMS [0.874881 0.2486   0.141361 0.13921 ] variance-cost ratios vs full [3.75439067 0.49154366 0.28720288 0.2920385 ] NNLS nonnegative weights [1.0525 1.0447 1.035 ]
+basis 0 1.5 True stale nearest lerp NNLS cache-only relative RMS [0.788328 0.299574 0.186532 0.180715] variance-cost ratios vs full [1.23888406 0.16760871 0.05786273 0.05712241] NNLS nonnegative weights [1.056  1.0486 1.0305]
+
+=== dynskiplog ===
+0.12 changed 0.0437115478515625 swept old-only skip uniform 0.8150128173828125 0.8150128173828125 area 0.8322089494617031 0.8322089494617031 false skip 0 0 pair ray costs before swept oldonly 7.142857142857142 4.170491008379341 4.170491008379341 variance cost vs full [0.01583131 0.00924341 0.00924341]
+0.45 changed 0.14737274169921874 swept old-only skip uniform 0.8042477416992188 0.8042477416992188 area 0.8209266027501152 0.8209266027501152 false skip 0 0 pair ray costs before swept oldonly 7.142857142857142 4.210538592502631 4.210538592502631 variance cost vs full [0.05439957 0.03206721 0.03206721]
+1.0 changed 0.21042236328125 swept old-only skip uniform 0.785726318359375 0.785726318359375 area 0.8018851727207088 0.8018851727207088 false skip 0 0 pair ray costs before swept oldonly 7.142857142857142 4.278801275152725 4.278801275152725 variance cost vs full [0.1071565  0.06419019 0.06419019]
+
+=== dynvisualout ===
+Current dense reference patch total L2 0.0 negative patch values 0
+Stale cached diffuse patch total L2 0.03441359390419232 negative patch values 0
+Full diffuse path, ~27 rays/patch patch total L2 0.23542106513154148 negative patch values 0
+Paired correction, ~29 rays/patch patch total L2 0.06315317134767508 negative patch values 7
+actual mean physical ray counts per patch 27.052500000000002 28.14
