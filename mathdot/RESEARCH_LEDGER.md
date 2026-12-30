@@ -52,6 +52,15 @@ Measured on 40 character models with 4 weights per vertex, at rest, in their own
 
 **When to look again:** the error grows with the distance from the skeleton's origin. An animation that carries the character 50 meters away inside its own skeleton, without root motion, gives about 3 mm, and neighboring vertices differ. The better cure is root motion.
 
+## 2026-12-30 — Shading rates on Direct3D 12, and very small numbers in shaders
+
+**STABLE: shading rates work on Direct3D 12.** Before, `Viewport.vrs_mode` did nothing there and adaptive shading only cost time. Three faults in the driver, with numbers before and after: [checks/adaptive-shading](checks/adaptive-shading/README.md).
+
+**For other engines too:**
+
+1. A picture that looks right proves nothing about a setting that saves time. Test it once at its extreme: the coarsest rate everywhere must cut the time and change the picture. Here both stayed the same, bit for bit.
+2. `x / (w * sqrt(w))` can become infinite in a shader on a Radeon when `w` is below about 2e-13, although the result fits in 32 bits. Three multiplications by `inversesqrt(w)`, each marked `precise`, are safe. [checks/earlier-tests](checks/earlier-tests/README.md) has the failing rows. That the driver takes the root of `w * w * w` is a guess from which rows failed.
+
 ## 2026-12-30 — Research applied, batch 4: Bosun's cutout fit and tree sway, with discoveries
 
 **MERGED on 2026-12-30.** One switch that is off (`rendering/mathdot/match_filtered_cutout_area`), the class `MathdotTreeSway` and the shader piece `swaying_tree`. On a Radeon, 200 swaying trees take 0.03 ms more. Results: [checks/applied-research-4](checks/applied-research-4/README.md). Sources: "Bilinear-filtered alpha-cutout coverage fit" and "3D modal tree sway" in [Bosun's ledger](BOSUN_MATHLAB_LEDGER.md).
