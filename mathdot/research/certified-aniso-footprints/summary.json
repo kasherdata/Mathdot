@@ -1,0 +1,86 @@
+{
+  "cfg": {
+    "N": 256,
+    "C": 9,
+    "TILE": 16,
+    "SC": 16,
+    "tol": [
+      0.008,
+      0.008,
+      0.008,
+      0.003,
+      0.003,
+      0.008,
+      0.008,
+      0.0008,
+      0.01
+    ],
+    "materials": 6,
+    "queriesPerMaterial": 160,
+    "trainPerMaterial": 40,
+    "metadataBytes": [
+      2760,
+      2760,
+      2760,
+      2760,
+      2760,
+      2760
+    ],
+    "saturated": 0,
+    "formatBytesPerTexel": 10
+  },
+  "train": [
+    {
+      "m": 0,
+      "base": 444,
+      "work": 545,
+      "hits": 8,
+      "enabled": false
+    },
+    {
+      "m": 1,
+      "base": 416,
+      "work": 571,
+      "hits": 0,
+      "enabled": false
+    },
+    {
+      "m": 2,
+      "base": 423,
+      "work": 546,
+      "hits": 0,
+      "enabled": false
+    },
+    {
+      "m": 3,
+      "base": 405,
+      "work": 546,
+      "hits": 0,
+      "enabled": false
+    },
+    {
+      "m": 4,
+      "base": 428,
+      "work": 566,
+      "hits": 0,
+      "enabled": false
+    },
+    {
+      "m": 5,
+      "base": 428,
+      "work": 599,
+      "hits": 0,
+      "enabled": false
+    }
+  ],
+  "guard": {
+    "certs": 560,
+    "violations": 0,
+    "maxBoundRatio": 0.2933053843808676,
+    "maxExactDiff": 0.003563473001677586,
+    "maxClass": 0,
+    "maxNormal": 0.07770691055997153,
+    "ewaConvergence": 1.9287004097410612
+  },
+  "runtime_ms": 28413
+}
