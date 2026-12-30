@@ -33,7 +33,7 @@ void evaluate(Row row,bool corrected,out vec3 exact,out vec3 approx){
  vec2 q=integrate(row,A);
  exact=amplitude*q.x;approx=amplitude*q.y;
 }
-void main(){uint i=gl_GlobalInvocationID.x;if(i>=rows.length())return;
+void main(){uint i=gl_GlobalInvocationID.x;if(i>=uint(rows.length()))return;
  vec3 a,b,c,d;evaluate(rows[i],false,a,c);evaluate(rows[i],true,b,d);
  values[i*4+0]=vec4(a,0);values[i*4+1]=vec4(b,0);values[i*4+2]=vec4(c,0);values[i*4+3]=vec4(d,0);
 }
