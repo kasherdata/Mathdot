@@ -1,0 +1,912 @@
+{
+  "portrait": [
+    {
+      "none": {
+        "linear_rms": 0.03880998044684021,
+        "display_rms": 0.02090123229178821,
+        "edge_rms": 0.0894521846536029,
+        "char_rms": 0.03541477827669355,
+        "disocclusion_rms": 0.021765381052048925,
+        "temporal_rms": 0.031168978388629275,
+        "temporal_char": 0.05146158291915246,
+        "highband_rms": 0.014269746187714321,
+        "peak": 0.313491798919481,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0.3115395132678518,
+            "16": 0.2047718487339632,
+            "64": 0.15599234898328387
+          },
+          "temporal": {
+            "1": 0.44022848841239964,
+            "16": 0.2595296260312969,
+            "64": 0.16678633581483954
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0.3115395132678518,
+            "16": 0.2047718487339632,
+            "64": 0.15599234898328387
+          },
+          "temporal": {
+            "1": 0.44022848841239964,
+            "16": 0.2595296260312969,
+            "64": 0.16678633581483954
+          }
+        }
+      },
+      "native": {
+        "linear_rms": 0.032470886760182484,
+        "display_rms": 0.017513719966562192,
+        "edge_rms": 0.057747177786099745,
+        "char_rms": 0.02604006411553034,
+        "disocclusion_rms": 0.11531937718517588,
+        "temporal_rms": 0.015343339161241499,
+        "temporal_char": 0.02424835508162028,
+        "highband_rms": 0.011158715087425929,
+        "peak": 0.20658852787334633,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0.19474688680973729,
+            "16": 0.17110245423921935,
+            "64": 0.14021599686983877
+          },
+          "temporal": {
+            "1": 0.16157231789038837,
+            "16": 0.14834049137970198,
+            "64": 0.12650440707442182
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0.19474688680973729,
+            "16": 0.17110245423921935,
+            "64": 0.14021599686983877
+          },
+          "temporal": {
+            "1": 0.16157231789038837,
+            "16": 0.14834049137970198,
+            "64": 0.12650440707442182
+          }
+        }
+      },
+      "variance": {
+        "linear_rms": 0.03501568230443431,
+        "display_rms": 0.018641236106390003,
+        "edge_rms": 0.06644200363934713,
+        "char_rms": 0.02714806196797412,
+        "disocclusion_rms": 0.13283505850418809,
+        "temporal_rms": 0.015722119456862912,
+        "temporal_char": 0.024415473632189467,
+        "highband_rms": 0.011388017141868802,
+        "peak": 0.21269976409686434,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0.21261730299026194,
+            "16": 0.18782609118968718,
+            "64": 0.15655266043896246
+          },
+          "temporal": {
+            "1": 0.17593295459926758,
+            "16": 0.16320380738995474,
+            "64": 0.13940684085482044
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0.21261730299026194,
+            "16": 0.18782609118968718,
+            "64": 0.15655266043896246
+          },
+          "temporal": {
+            "1": 0.17593295459926758,
+            "16": 0.16320380738995474,
+            "64": 0.13940684085482044
+          }
+        }
+      },
+      "geometry": {
+        "linear_rms": 0.03283576164280817,
+        "display_rms": 0.01713268807733157,
+        "edge_rms": 0.08441172519016515,
+        "char_rms": 0.0313724478209413,
+        "disocclusion_rms": 0.020645151023372915,
+        "temporal_rms": 0.022636680814021138,
+        "temporal_char": 0.041460214658923744,
+        "highband_rms": 0.011663054271867465,
+        "peak": 0.2065548866518043,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0.04726027597700835,
+            "16": 0.03815534117679339,
+            "64": 0.0292084963903014
+          },
+          "temporal": {
+            "1": 0.0816590618346399,
+            "16": 0.04123868233622927,
+            "64": 0.02733205261087644
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0.04726027597700835,
+            "16": 0.03815534117679339,
+            "64": 0.0292084963903014
+          },
+          "temporal": {
+            "1": 0.0816590618346399,
+            "16": 0.04123868233622927,
+            "64": 0.02733205261087644
+          }
+        }
+      },
+      "bilinear": {
+        "linear_rms": 0.03333226484115292,
+        "display_rms": 0.01749317175752096,
+        "edge_rms": 0.08440438228545429,
+        "char_rms": 0.032055554290005804,
+        "disocclusion_rms": 0.020643484964042027,
+        "temporal_rms": 0.022761670138753135,
+        "temporal_char": 0.0416996652254335,
+        "highband_rms": 0.01168499068205651,
+        "peak": 0.20644762200979386,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        }
+      },
+      "uncorrected": {
+        "linear_rms": 0.03333226484115292,
+        "display_rms": 0.01749317175752096,
+        "edge_rms": 0.08440438228545429,
+        "char_rms": 0.032055554290005804,
+        "disocclusion_rms": 0.020643484964042027,
+        "temporal_rms": 0.022761670138753135,
+        "temporal_char": 0.0416996652254335,
+        "highband_rms": 0.01168499068205651,
+        "peak": 0.20644762200979386,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        }
+      },
+      "candidate": {
+        "linear_rms": 0.03333226484115292,
+        "display_rms": 0.01749317175752096,
+        "edge_rms": 0.08440438228545429,
+        "char_rms": 0.032055554290005804,
+        "disocclusion_rms": 0.020643484964042027,
+        "temporal_rms": 0.022761670138753135,
+        "temporal_char": 0.0416996652254335,
+        "highband_rms": 0.01168499068205651,
+        "peak": 0.20644762200979386,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "bit_equal_bilinear": true
+      },
+      "direct": {
+        "linear_rms": 0.03333226484115292,
+        "display_rms": 0.01749317175752096,
+        "edge_rms": 0.08440438228545429,
+        "char_rms": 0.032055554290005804,
+        "disocclusion_rms": 0.020643484964042027,
+        "temporal_rms": 0.022761670138753135,
+        "temporal_char": 0.0416996652254335,
+        "highband_rms": 0.01168499068205651,
+        "peak": 0.20644762200979386,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        }
+      },
+      "direct_temporal_uncorrected": {
+        "linear_rms": 0.03333226484115292,
+        "display_rms": 0.01749317175752096,
+        "edge_rms": 0.08440438228545429,
+        "char_rms": 0.032055554290005804,
+        "disocclusion_rms": 0.020643484964042027,
+        "temporal_rms": 0.022761670138753135,
+        "temporal_char": 0.0416996652254335,
+        "highband_rms": 0.01168499068205651,
+        "peak": 0.20644762200979386,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        }
+      },
+      "direct_temporal": {
+        "linear_rms": 0.03333226484115292,
+        "display_rms": 0.01749317175752096,
+        "edge_rms": 0.08440438228545429,
+        "char_rms": 0.032055554290005804,
+        "disocclusion_rms": 0.020643484964042027,
+        "temporal_rms": 0.022761670138753135,
+        "temporal_char": 0.0416996652254335,
+        "highband_rms": 0.01168499068205651,
+        "peak": 0.20644762200979386,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "bit_equal_bilinear": true
+      }
+    },
+    {
+      "none": {
+        "linear_rms": 0.0337590530250523,
+        "display_rms": 0.018389249894718362,
+        "edge_rms": 0.06540882508814425,
+        "char_rms": 0.030924369807266615,
+        "disocclusion_rms": 0.019139639226349214,
+        "temporal_rms": 0.02808991398287255,
+        "temporal_char": 0.04564558617976565,
+        "highband_rms": 0.013052594072395996,
+        "peak": 0.33476505907879434,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0.32617742331340105,
+            "16": 0.1853134195594997,
+            "64": 0.1356761538838891
+          },
+          "temporal": {
+            "1": 0.4371002207917362,
+            "16": 0.288388411372353,
+            "64": 0.1798527081607254
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0.32617742331340105,
+            "16": 0.1853134195594997,
+            "64": 0.1356761538838891
+          },
+          "temporal": {
+            "1": 0.4371002207917362,
+            "16": 0.288388411372353,
+            "64": 0.1798527081607254
+          }
+        }
+      },
+      "native": {
+        "linear_rms": 0.02906497918294354,
+        "display_rms": 0.015509334388624913,
+        "edge_rms": 0.049881255509843535,
+        "char_rms": 0.02317613601193483,
+        "disocclusion_rms": 0.11663154965830723,
+        "temporal_rms": 0.014654070204708975,
+        "temporal_char": 0.023239227620733674,
+        "highband_rms": 0.010767226624136024,
+        "peak": 0.22589485816102342,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0.19092526332971124,
+            "16": 0.16243531983947682,
+            "64": 0.12912178599661187
+          },
+          "temporal": {
+            "1": 0.1557613705319172,
+            "16": 0.13801559756579668,
+            "64": 0.11625459224628577
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0.19092526332971124,
+            "16": 0.16243531983947682,
+            "64": 0.12912178599661187
+          },
+          "temporal": {
+            "1": 0.1557613705319172,
+            "16": 0.13801559756579668,
+            "64": 0.11625459224628577
+          }
+        }
+      },
+      "variance": {
+        "linear_rms": 0.030505682581890296,
+        "display_rms": 0.01624458309855012,
+        "edge_rms": 0.05475962962564386,
+        "char_rms": 0.023788359267361465,
+        "disocclusion_rms": 0.13407520332537004,
+        "temporal_rms": 0.014871598915634967,
+        "temporal_char": 0.023269413230527957,
+        "highband_rms": 0.01093417190666132,
+        "peak": 0.22589485816102342,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0.20521626283790906,
+            "16": 0.17459401125599958,
+            "64": 0.14001333608576727
+          },
+          "temporal": {
+            "1": 0.16887604269310186,
+            "16": 0.1493353841623434,
+            "64": 0.12457153345056403
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0.20521626283790906,
+            "16": 0.17459401125599958,
+            "64": 0.14001333608576727
+          },
+          "temporal": {
+            "1": 0.16887604269310186,
+            "16": 0.1493353841623434,
+            "64": 0.12457153345056403
+          }
+        }
+      },
+      "geometry": {
+        "linear_rms": 0.03027973949082922,
+        "display_rms": 0.015593599817043429,
+        "edge_rms": 0.06622246155303856,
+        "char_rms": 0.02746374628472312,
+        "disocclusion_rms": 0.019432881837613988,
+        "temporal_rms": 0.0164650452564093,
+        "temporal_char": 0.029583743567031664,
+        "highband_rms": 0.010788854778700244,
+        "peak": 0.22680512649759035,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0.06486097760511593,
+            "16": 0.04429179084207428,
+            "64": 0.03464580775867446
+          },
+          "temporal": {
+            "1": 0.09587807323000991,
+            "16": 0.04753971420190528,
+            "64": 0.03196074938790317
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0.06486097760511593,
+            "16": 0.04429179084207428,
+            "64": 0.03464580775867446
+          },
+          "temporal": {
+            "1": 0.09587807323000991,
+            "16": 0.04753971420190528,
+            "64": 0.03196074938790317
+          }
+        }
+      },
+      "bilinear": {
+        "linear_rms": 0.030740389481540314,
+        "display_rms": 0.015851203839361193,
+        "edge_rms": 0.06606410379954235,
+        "char_rms": 0.027971109370980598,
+        "disocclusion_rms": 0.019430790128922768,
+        "temporal_rms": 0.016571367963035096,
+        "temporal_char": 0.029809896927242376,
+        "highband_rms": 0.010763840479741951,
+        "peak": 0.22680512649759035,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        }
+      },
+      "uncorrected": {
+        "linear_rms": 0.030740389481540314,
+        "display_rms": 0.015851203839361193,
+        "edge_rms": 0.06606410379954235,
+        "char_rms": 0.027971109370980598,
+        "disocclusion_rms": 0.019430790128922768,
+        "temporal_rms": 0.016571367963035096,
+        "temporal_char": 0.029809896927242376,
+        "highband_rms": 0.010763840479741951,
+        "peak": 0.22680512649759035,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        }
+      },
+      "candidate": {
+        "linear_rms": 0.030740389481540314,
+        "display_rms": 0.015851203839361193,
+        "edge_rms": 0.06606410379954235,
+        "char_rms": 0.027971109370980598,
+        "disocclusion_rms": 0.019430790128922768,
+        "temporal_rms": 0.016571367963035096,
+        "temporal_char": 0.029809896927242376,
+        "highband_rms": 0.010763840479741951,
+        "peak": 0.22680512649759035,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "bit_equal_bilinear": true
+      },
+      "direct": {
+        "linear_rms": 0.030740389481540314,
+        "display_rms": 0.015851203839361193,
+        "edge_rms": 0.06606410379954235,
+        "char_rms": 0.027971109370980598,
+        "disocclusion_rms": 0.019430790128922768,
+        "temporal_rms": 0.016571367963035096,
+        "temporal_char": 0.029809896927242376,
+        "highband_rms": 0.010763840479741951,
+        "peak": 0.22680512649759035,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        }
+      },
+      "direct_temporal_uncorrected": {
+        "linear_rms": 0.030740389481540314,
+        "display_rms": 0.015851203839361193,
+        "edge_rms": 0.06606410379954235,
+        "char_rms": 0.027971109370980598,
+        "disocclusion_rms": 0.019430790128922768,
+        "temporal_rms": 0.016571367963035096,
+        "temporal_char": 0.029809896927242376,
+        "highband_rms": 0.010763840479741951,
+        "peak": 0.22680512649759035,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        }
+      },
+      "direct_temporal": {
+        "linear_rms": 0.030740389481540314,
+        "display_rms": 0.015851203839361193,
+        "edge_rms": 0.06606410379954235,
+        "char_rms": 0.027971109370980598,
+        "disocclusion_rms": 0.019430790128922768,
+        "temporal_rms": 0.016571367963035096,
+        "temporal_char": 0.029809896927242376,
+        "highband_rms": 0.010763840479741951,
+        "peak": 0.22680512649759035,
+        "stats": {
+          "eligible": 0,
+          "corrected": 0,
+          "reset": 0,
+          "bad_revision": 0,
+          "support_refused": 0,
+          "coverage_identity_max": 0,
+          "state_color_residual_max": 0,
+          "risk_limited": 0
+        },
+        "excess_vs_bilinear": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "excess_vs_direct": {
+          "spatial": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          },
+          "temporal": {
+            "1": 0,
+            "16": 0,
+            "64": 0
+          }
+        },
+        "bit_equal_bilinear": true
+      }
+    }
+  ]
+}
