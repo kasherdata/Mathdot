@@ -2837,7 +2837,7 @@ void fragment_shader(in SceneData scene_data) {
 					leaf_coord = directional_lights.data[i].shadow_matrix4 * vec4(vertex, 1.0);
 					leaf_range = directional_lights.data[i].shadow_z_range.w;
 				}
-				if (split.x < directional_lights.data[i].shadow_split_offsets.w) {
+				if (any(closer)) { // A sun with fewer splits leaves the others at zero.
 					leaf_light_from_shadow_map(directional_shadow_atlas, scene_data.directional_shadow_pixel_size, leaf_coord.xyz / leaf_coord.w, leaf_range, backlight_depth, scene_data.taa_frame_count);
 				}
 				leaf_light_direct = mix(half(1.0), leaf_light_direct, half(directional_lights.data[i].shadow_opacity));
