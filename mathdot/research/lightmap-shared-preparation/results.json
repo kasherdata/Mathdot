@@ -1,0 +1,66 @@
+{
+  "bic": [
+    {
+      "mode": 0,
+      "queries": 100000,
+      "coordinates": 3200000,
+      "weights": 1600000,
+      "output": 1600000,
+      "mismatch": 0
+    },
+    {
+      "mode": 1,
+      "queries": 100000,
+      "coordinates": 3200000,
+      "weights": 1600000,
+      "output": 1600000,
+      "mismatch": 0
+    }
+  ],
+  "moments": [
+    {
+      "mode": 0,
+      "halfInput": false,
+      "queries": 100000,
+      "components": 200000,
+      "halfOutputs": 200000,
+      "mismatch": 0,
+      "halfMismatch": 0,
+      "nonfiniteRefused": 0,
+      "normalEqualsSurface": 33334
+    },
+    {
+      "mode": 0,
+      "halfInput": true,
+      "queries": 100000,
+      "components": 200000,
+      "halfOutputs": 200000,
+      "mismatch": 0,
+      "halfMismatch": 0,
+      "nonfiniteRefused": 0,
+      "normalEqualsSurface": 33334
+    },
+    {
+      "mode": 1,
+      "halfInput": false,
+      "queries": 100000,
+      "components": 200000,
+      "halfOutputs": 200000,
+      "mismatch": 0,
+      "halfMismatch": 0,
+      "nonfiniteRefused": 0,
+      "normalEqualsSurface": 33334
+    },
+    {
+      "mode": 1,
+      "halfInput": true,
+      "queries": 100000,
+      "components": 200000,
+      "halfOutputs": 200000,
+      "mismatch": 0,
+      "halfMismatch": 0,
+      "nonfiniteRefused": 0,
+      "normalEqualsSurface": 33334
+    }
+  ]
+}
