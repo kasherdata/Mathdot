@@ -1,0 +1,28 @@
+{
+  "native_model": {
+    "cases": 224,
+    "eqMatch": 0,
+    "maxMatch": 0.000010181898316054126,
+    "angleMatch": 0.00001025705046407819,
+    "hard": 0.0000029575586933731166,
+    "sphere": {
+      "max": 0.00007522689877040844,
+      "angle": 9.648726748833045,
+      "equal": 10.09763187490639
+    },
+    "wedge": {
+      "maxDrift": 59.99950950008686,
+      "angleDrift": 0,
+      "equalDrift": 30.000002524510588
+    }
+  },
+  "hybrid": {
+    "sphereMax": 0.00007785827777355809,
+    "sphereMerged": 128,
+    "sphereRefused": 0,
+    "wedgeMaxDrift": 0,
+    "wedgeMerged": 540,
+    "wedgeRefused": 180
+  },
+  "relative_wedge_area_error": 2.9802319986838015e-8
+}
