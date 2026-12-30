@@ -1,0 +1,21 @@
+// Original isolated CPU/GPU-shaped fixture, not engine or proprietary code.
+const W=96,H=64,N=W*H,F=Math.fround,T=[.25,.5,.75], K=4096;
+const half=x=>{if(!Number.isFinite(x)||x===0)return x;let a=Math.abs(x),e=Math.floor(Math.log2(a)),h=2**Math.max(-24,e-10),r=a/h,i=Math.floor(r),v=r-i;return Math.sign(x)*(i+(v>.5||v===.5&&i%2?1:0))*h};
+function scene(kind,seed){
+ let rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ let a=[{id:1,x:0,y:0,z:14,sx:20,sy:20,dx:0,dy:0,dz:0}];
+ for(let i=0;i<5;i++){let z=2.8+i*1.1+rand(),p={id:i+2,x:(rand()-.5)*2.5,y:(rand()-.5)*1.6,z,sx:.30+rand()*.45,sy:.3+rand()*.5,dx:(rand()-.5)*1.4,dy:(rand()-.5)*.7,dz:kind==='translation'?0:(rand()-.5)*2.2};
+ if(kind==='thin')p.sx=.025+rand()*.05;
+ if(kind==='occlusion'){p.x=(i-2)*.27;p.dx=(i%2?1:-1)*.7;p.z=3+i*.45;p.dz=(i%2?-.6:.6)}
+ a.push(p)}return a}
+function pose(p,t,kind){return [p.x+p.dx*t+(kind==='nonlinear'&&p.id>1?.9*4*t*(1-t):0),p.y+p.dy*t,p.z+p.dz*t]}
+function project(x,y,z){return [W/2+55*x/z,H/2+55*y/z]}
+function render(a,t,kind){let q=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){let best=null;for(let p of a){let [X,Y,z]=pose(p,t,kind),u=(x+.5-W/2)*z/55-X,v=(y+.5-H/2)*z/55-Y;if(Math.abs(u)>p.sx||Math.abs(v)>p.sy||best&&best.z<z)continue;let c=[.42+.22*Math.sin(18*u+3*v+p.id)+.12*Math.cos(12*v),.45+.18*Math.sin(12*v+5*u+p.id),.5+.24*Math.cos(10*u-7*v+p.id)];if(kind==='light'&&p.id>1)c=c.map(v=>v*(.35+.65*t));best={p,id:p.id,z,u,v,c}}q.push(best)}return q}
+function encode(a,e,other,kind){return e.map((s,i)=>{let [X,Y,z2]=pose(s.p,other,kind),[x,y]=project(X+s.u,Y+s.v,z2),x0=i%W+.5,y0=(i/W|0)+.5;return {id:s.id,valid:!(kind==='nonlinear'||kind==='light')||s.id===1,z:F(s.z),rho:half(z2/s.z),rhoExact:z2/s.z,flow:[half((x-x0)/W),half((y-y0)/H)],color:s.c.map(half)}})}
+function scatter(S,t,mode,near){let key=new Uint32Array(N).fill(0xffffffff),sum=new Uint32Array(N*4),ct=new Uint32Array(N),cand=[],stats={refused:0,eligible:0,contrib:0,collisions:0};
+ for(let j=0;j<2;j++)for(let i=0;i<N;i++){let s=S[j][i],f=j===0?t:1-t,ratio=s.rho,dx=F(s.flow[0]*W),dy=F(s.flow[1]*H),good=s.valid&&Number.isFinite(ratio)&&ratio>=2**-14&&ratio<=65504&&Math.hypot(dx,dy)*.000123<.125,a=mode==='linear'||!good?f:mode==='exact'?f*s.rhoExact/(1-f+f*s.rhoExact):F(F(f*ratio)/F(F(1-f)+F(f*ratio)));if(!good)stats.refused++;else stats.eligible++;let z=F(s.z*F(1-f+f*ratio)),d=Math.max(0,Math.min(1048574,Math.round(z*32768))),k=(d*4096+s.id)>>>0,x=F(i%W+F(a*dx)),y=F((i/W|0)+F(a*dy)),ix=Math.floor(x),iy=Math.floor(y);
+ for(let v=0;v<2;v++)for(let u=0;u<2;u++){let px=ix+u,py=iy+v;if(px<0||py<0||px>=W||py>=H)continue;let w=Math.round(K*Math.max(0,1-Math.abs(x-px))*Math.max(0,1-Math.abs(y-py)));if(!w)continue;let b=py*W+px;if(key[b]!==0xffffffff)stats.collisions++;key[b]=Math.min(key[b],k);cand.push([b,k,w,s.color]);stats.contrib++}}
+ for(let [b,k,w,c] of cand){if((key[b]&4095)!==(k&4095))continue;ct[b]++;sum[b*4]+=w;for(let j=0;j<3;j++)sum[b*4+j+1]+=Math.round(w*c[j])}
+ let out=[],holes=0;for(let b=0;b<N;b++){let w=sum[b*4];if(w<K/4){holes++;out.push({id:near[b].id,c:near[b].c});continue}out.push({id:key[b]&4095,c:[sum[b*4+1]/w,sum[b*4+2]/w,sum[b*4+3]/w]})}return {out,stats:{...stats,holes,maxCt:Math.max(...ct)}}}
+function run(){let report={};for(let kind of ['translation','perspective','occlusion','thin','nonlinear','light']){let m={};for(let mode of ['linear','half','exact'])m[mode]={ss:0,wrong:0,n:0,refused:0,eligible:0,holes:0,contrib:0,collisions:0,maxCt:0,fgSS:0,fgN:0};for(let seed=1;seed<=8;seed++){let a=scene(kind,seed*38217),e=[render(a,0,kind),render(a,1,kind)],S=[encode(a,e[0],1,kind),encode(a,e[1],0,kind)];for(let t of T){let gt=render(a,t,kind);for(let mode of Object.keys(m)){let q=scatter(S,t,mode,e[t<.5?0:1]),r=m[mode];for(let j=0;j<N;j++){let err=q.out[j].c.reduce((v,x,i)=>v+(x-gt[j].c[i])**2/3,0);r.ss+=err;r.n++;if(q.out[j].id!==gt[j].id)r.wrong++;if(gt[j].id>1){r.fgSS+=err;r.fgN++}}for(let k of Object.keys(q.stats)){if(k==='maxCt')r[k]=Math.max(r[k],q.stats[k]);else r[k]+=q.stats[k]}}}}for(let r of Object.values(m)){r.rms=Math.sqrt(r.ss/r.n);r.fgRms=Math.sqrt(r.fgSS/r.fgN);delete r.ss;delete r.fgSS}report[kind]=m}return report}
+console.log(JSON.stringify(run(),null,2));
