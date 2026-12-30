@@ -34,7 +34,7 @@ Difference from Blender's path tracer, which sends light through a real lens. On
 
 - It needs an eyeball of its own. Eyes that are painted on a face can't use it.
 - It's for talking distance and closer. From high above, an eye is a pixel or two.
-- Rectangular lamps (`AreaLight3D`) light the eye as a point would.
+- Rectangular lamps (`AreaLight3D`) make the right highlight, but light the iris as if there were no lens over it.
 - The mesh has to be scaled the same in all directions.
 
 ## For PC Claude: time it
