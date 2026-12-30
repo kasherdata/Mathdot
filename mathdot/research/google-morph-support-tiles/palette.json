@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "localized",
+    "N": 512,
+    "patterns": 375,
+    "records": 5362,
+    "indexBytes": 2,
+    "compactBytes": 113312,
+    "alignedBytes": 114336,
+    "bad": 0
+  },
+  {
+    "kind": "shuffled",
+    "N": 512,
+    "patterns": 375,
+    "records": 5362,
+    "indexBytes": 2,
+    "compactBytes": 113312,
+    "alignedBytes": 114336,
+    "bad": 0
+  },
+  {
+    "kind": "coherent groups",
+    "N": 512,
+    "patterns": 8,
+    "records": 4096,
+    "indexBytes": 1,
+    "compactBytes": 84544,
+    "alignedBytes": 86080,
+    "bad": 0
+  },
+  {
+    "kind": "random",
+    "N": 512,
+    "patterns": 512,
+    "records": 3956,
+    "indexBytes": 2,
+    "compactBytes": 86288,
+    "alignedBytes": 87312,
+    "bad": 0
+  },
+  {
+    "kind": "dense",
+    "N": 512,
+    "patterns": 510,
+    "records": 30138,
+    "indexBytes": 2,
+    "compactBytes": 609912,
+    "alignedBytes": 610936,
+    "bad": 0
+  },
+  {
+    "kind": "empty",
+    "N": 512,
+    "patterns": 1,
+    "records": 0,
+    "indexBytes": 1,
+    "compactBytes": 2568,
+    "alignedBytes": 4104,
+    "bad": 0
+  }
+]
