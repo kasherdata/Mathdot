@@ -1,0 +1,124 @@
+{
+  "counts": {
+    "sky/false": {
+      "cases": 1600,
+      "legacyInvalid": 0,
+      "correctedInvalid": 0,
+      "skyUnchanged": 1600,
+      "baseUnchanged": 1600,
+      "offUnchanged": 1600,
+      "noProbeUnchanged": 1600,
+      "oracleMax": 0
+    },
+    "sky/true": {
+      "cases": 1600,
+      "legacyInvalid": 0,
+      "correctedInvalid": 0,
+      "skyUnchanged": 1600,
+      "baseUnchanged": 1600,
+      "offUnchanged": 1600,
+      "noProbeUnchanged": 1600,
+      "oracleMax": 3.3306690738754696e-16
+    },
+    "background_color/false": {
+      "cases": 1600,
+      "legacyInvalid": 1600,
+      "correctedInvalid": 0,
+      "skyUnchanged": 0,
+      "baseUnchanged": 1600,
+      "offUnchanged": 1600,
+      "noProbeUnchanged": 1600,
+      "oracleMax": 0
+    },
+    "background_color/true": {
+      "cases": 1600,
+      "legacyInvalid": 1600,
+      "correctedInvalid": 0,
+      "skyUnchanged": 0,
+      "baseUnchanged": 1600,
+      "offUnchanged": 1600,
+      "noProbeUnchanged": 1600,
+      "oracleMax": 2.2887833992611187e-16
+    },
+    "clear_color/false": {
+      "cases": 1600,
+      "legacyInvalid": 1600,
+      "correctedInvalid": 0,
+      "skyUnchanged": 0,
+      "baseUnchanged": 1600,
+      "offUnchanged": 1600,
+      "noProbeUnchanged": 1600,
+      "oracleMax": 0
+    },
+    "clear_color/true": {
+      "cases": 1600,
+      "legacyInvalid": 1600,
+      "correctedInvalid": 0,
+      "skyUnchanged": 0,
+      "baseUnchanged": 1600,
+      "offUnchanged": 1600,
+      "noProbeUnchanged": 1600,
+      "oracleMax": 1.5700924586837752e-16
+    },
+    "disabled/false": {
+      "cases": 1600,
+      "legacyInvalid": 1600,
+      "correctedInvalid": 0,
+      "skyUnchanged": 0,
+      "baseUnchanged": 1600,
+      "offUnchanged": 1600,
+      "noProbeUnchanged": 1600,
+      "oracleMax": 0
+    },
+    "disabled/true": {
+      "cases": 1600,
+      "legacyInvalid": 1600,
+      "correctedInvalid": 0,
+      "skyUnchanged": 0,
+      "baseUnchanged": 1600,
+      "offUnchanged": 1600,
+      "noProbeUnchanged": 1600,
+      "oracleMax": 2.7755575615628914e-16
+    },
+    "no_environment/false": {
+      "cases": 1600,
+      "legacyInvalid": 1600,
+      "correctedInvalid": 0,
+      "skyUnchanged": 0,
+      "baseUnchanged": 1600,
+      "offUnchanged": 1600,
+      "noProbeUnchanged": 1600,
+      "oracleMax": 0
+    },
+    "no_environment/true": {
+      "cases": 1600,
+      "legacyInvalid": 1600,
+      "correctedInvalid": 0,
+      "skyUnchanged": 0,
+      "baseUnchanged": 1600,
+      "offUnchanged": 1600,
+      "noProbeUnchanged": 1600,
+      "oracleMax": 2.7755575615628914e-16
+    }
+  },
+  "minLength": 0.8022859611198442,
+  "maxOct": 3.3306690738754696e-16,
+  "edge": {
+    "0,0,0": {
+      "nativeBoxFinite": false,
+      "oracleFinite": true
+    },
+    "1,0,0": {
+      "nativeBoxFinite": false,
+      "oracleFinite": true
+    },
+    "0.5,0,0.5": {
+      "nativeBoxFinite": false,
+      "oracleFinite": true
+    },
+    "1,1,1": {
+      "nativeBoxFinite": false,
+      "oracleFinite": true
+    }
+  }
+}
