@@ -1,0 +1,7 @@
+// Bilinear center grouping algebra; model only, no GPU sampling.
+let seed=0x7b4a7711;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+let cases=0,maxError=0,maxRel=0,fetches=[];for(let w=1;w<=8;w++)for(let h=1;h<=8;h++){let count=0;for(let rep=0;rep<100;rep++){let a=Array.from({length:w*h},()=>Array.from({length:3},()=>Math.fround(Math.pow(2,-16+32*rand())))),sum=[0,0,0],sg=[0,0,0],tap=0;for(let p of a)for(let k=0;k<3;k++)sum[k]+=p[k];for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){let nx=Math.min(2,w-x),ny=Math.min(2,h-y),n=nx*ny,g=[0,0,0];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)for(let k=0;k<3;k++)g[k]+=a[(y+j)*w+x+i][k];for(let k=0;k<3;k++)sg[k]+=Math.fround(g[k]/n)*n;tap++;}count=tap;let v=Math.max(...sum),q=Math.max(...sg);maxError=Math.max(maxError,Math.abs(v-q));maxRel=Math.max(maxRel,Math.abs(v-q)/v);cases++;}
+fetches.push({w,h,scalar:w*h,bilinear:count});}
+let sizes=[[1920,1080],[1921,1081],[2560,1440],[3440,1440],[3840,2160],[9,9],[1,8193]];const counts=sizes.map(([w,h])=>({w,h,scalar:w*h,bilinear:Math.ceil(w/2)*Math.ceil(h/2)}));
+let rgb=Array.from({length:64},(_,i)=>i%2?[1,0,0]:[0,0,1]);let maxMean=Math.max(...[0,1,2].map(k=>rgb.reduce((s,p)=>s+p[k],0)/rgb.length)),meanMax=rgb.reduce((s,p)=>s+Math.max(...p),0)/rgb.length;
+console.log(JSON.stringify({cases,maxError,maxRel,fetches,counts,metric:{maxMean,meanMax}}));
