@@ -740,6 +740,9 @@ void GI::SDFGI::create(RID p_env, const Vector3 &p_world_position, uint32_t p_re
 	}
 
 	//direct light
+	if (gi->detail_gi.is_enabled()) {
+		detail_gi_blocks = DetailGI::create_blocks(cascades.size());
+	}
 	for (SDFGI::Cascade &cascade : cascades) {
 		Vector<RD::Uniform> uniforms;
 		{
@@ -834,6 +837,9 @@ void GI::SDFGI::create(RID p_env, const Vector3 &p_world_position, uint32_t p_re
 		}
 
 		cascade.sdf_direct_light_static_uniform_set = RD::get_singleton()->uniform_set_create(uniforms, gi->sdfgi_shader.direct_light.version_get_shader(gi->sdfgi_shader.direct_light_shader, SDFGIShader::DIRECT_LIGHT_MODE_STATIC), 0);
+		if (detail_gi_blocks.is_valid()) {
+			uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 13, detail_gi_blocks));
+		}
 		cascade.sdf_direct_light_dynamic_uniform_set = RD::get_singleton()->uniform_set_create(uniforms, gi->sdfgi_shader.direct_light.version_get_shader(gi->sdfgi_shader.direct_light_shader, SDFGIShader::DIRECT_LIGHT_MODE_DYNAMIC), 0);
 	}
 
@@ -1147,6 +1153,10 @@ GI::SDFGI::~SDFGI() {
 		RD::get_singleton()->free_rid(c.lightprobe_history_tex);
 		RD::get_singleton()->free_rid(c.lightprobe_average_tex);
 		RD::get_singleton()->free_rid(c.lights_buffer);
+	}
+
+	if (detail_gi_blocks.is_valid()) {
+		RD::get_singleton()->free_rid(detail_gi_blocks);
 	}
 
 	RD::get_singleton()->free_rid(render_albedo);
@@ -3683,6 +3693,11 @@ void GI::init(SkyRD *p_sky) {
 		//calculate tables
 		String defines = "\n#define OCT_SIZE " + itos(SDFGI::LIGHTPROBE_OCT_SIZE) + "\n";
 
+		detail_gi.read_settings();
+		if (detail_gi.is_enabled()) {
+			defines += "\n#define MATHDOT_DETAILED_BOUNCE\n";
+		}
+
 		Vector<String> direct_light_modes;
 		direct_light_modes.push_back("\n#define MODE_PROCESS_STATIC\n");
 		direct_light_modes.push_back("\n#define MODE_PROCESS_DYNAMIC\n");
@@ -4330,14 +4345,25 @@ void GI::process_gi(Ref<RenderSceneBuffersRD> p_render_buffers, const RID *p_nor
 			volumes.aniso1.push_back(used ? sdfgi->cascades[i].light_aniso_1_tex : empty);
 		}
 		volumes.sdfgi_ubo = sdfgi_ubo;
+		for (const SDFGI::Cascade &cascade : sdfgi->cascades) {
+			volumes.voxels.push_back(cascade.solid_cell_buffer);
+			volumes.voxel_counts.push_back(cascade.solid_cell_dispatch_buffer_storage);
+		}
+		volumes.blocks = sdfgi->detail_gi_blocks;
 
 		RID ambient[RendererSceneRender::MAX_RENDER_VIEWS];
 		RID reflection[RendererSceneRender::MAX_RENDER_VIEWS];
+		// Drawn after this, so what is in it now belongs to the last frame.
+		const bool has_motion = p_render_buffers->has_velocity_buffer(false);
+		RID motion[RendererSceneRender::MAX_RENDER_VIEWS];
 		for (uint32_t v = 0; v < p_view_count; v++) {
 			ambient[v] = p_render_buffers->get_texture_slice(RB_SCOPE_GI, RB_TEX_AMBIENT, v, 0);
 			reflection[v] = p_render_buffers->get_texture_slice(RB_SCOPE_GI, RB_TEX_REFLECTION, v, 0);
+			if (has_motion) {
+				motion[v] = p_render_buffers->get_velocity_buffer(false, v);
+			}
 		}
-		detail_gi.render(p_render_buffers, volumes, sdfgi->detail_gi_sky, p_normal_roughness_slices, ambient, reflection, p_last_frame_slices, p_view_count, p_projections, p_cam_transform);
+		detail_gi.render(p_render_buffers, volumes, sdfgi->detail_gi_sky, p_normal_roughness_slices, ambient, reflection, p_last_frame_slices, has_motion ? motion : nullptr, p_view_count, p_projections, p_cam_transform);
 	}
 
 	RD::get_singleton()->draw_command_end_label();

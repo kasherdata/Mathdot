@@ -90,6 +90,11 @@ lights;
 layout(set = 0, binding = 11) uniform texture2DArray lightprobe_texture;
 layout(set = 0, binding = 12) uniform texture3D occlusion_texture;
 
+#if defined(MATHDOT_DETAILED_BOUNCE) && defined(MODE_PROCESS_DYNAMIC)
+#include "detail_gi_blocks_inc.glsl"
+layout(set = 0, binding = 13) uniform texture3D detail_blocks;
+#endif
+
 layout(set = 1, binding = 0) uniform texture2D area_light_atlas;
 
 layout(push_constant, std430) uniform Params {
@@ -202,6 +207,10 @@ void main() {
 	uint voxel_albedo = process_voxels.data[voxel_index].albedo;
 
 	vec3 albedo = vec3(uvec3(voxel_albedo >> 10, voxel_albedo >> 5, voxel_albedo) & uvec3(0x1F)) / float(0x1F);
+#ifdef MATHDOT_DETAILED_BOUNCE
+	// The colors were rounded down. Take the middle of the step, or else each bounce loses a little.
+	albedo = mix(min(albedo + 0.5 / float(0x1F), vec3(1.0)), vec3(0.0), equal(albedo, vec3(0.0)));
+#endif
 	vec3 light_accum[6] = vec3[](vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0));
 	uint valid_aniso = (voxel_albedo >> 15) & 0x3F;
 
@@ -221,6 +230,38 @@ void main() {
 		ivec3 probe_base_pos = ivec3(pos);
 
 		float weight_accum[6] = float[](0, 0, 0, 0, 0, 0);
+		uint probe_aniso = valid_aniso;
+
+#ifdef MATHDOT_DETAILED_BOUNCE
+		// Take the light that rays found at the voxels. The probes only help out where no rays were sent yet.
+		{
+			ivec3 world_voxel = cascades.data[params.cascade].probe_world_offset * (BLOCKS * 2 / (params.probe_axis_size - 1)) + positioni;
+			ivec3 block_base = (world_voxel - 1) >> 1;
+			vec3 block_fraction = mix(vec3(0.25), vec3(0.75), equal(world_voxel & 1, ivec3(0)));
+			for (uint k = 0; k < 6; k++) {
+				if (!bool(valid_aniso & (1 << k))) {
+					continue;
+				}
+				vec3 light_sum = vec3(0.0);
+				float sum = 0.0;
+				for (uint j = 0; j < 8; j++) {
+					ivec3 offset = (ivec3(j) >> ivec3(0, 1, 2)) & ivec3(1, 1, 1);
+					ivec3 block = block_base + offset;
+					vec4 stored = texelFetch(sampler3D(detail_blocks, linear_sampler), block_texel(block, k, params.cascade), 0);
+					vec3 part = mix(vec3(1.0) - block_fraction, block_fraction, vec3(offset));
+					float weight = part.x * part.y * part.z * block_frames(stored.a, block_tag(block));
+					light_sum += stored.rgb * weight;
+					sum += weight;
+				}
+				if (sum > 1.0) {
+					light_accum[k] = light_sum / sum;
+					weight_accum[k] = 1.0;
+					probe_aniso &= ~(1u << k);
+				}
+			}
+		}
+#endif
+
 
 		ivec3 tex_pos = ivec3(probe_base_pos.xy, int(params.cascade));
 		tex_pos.x += probe_base_pos.z * int(params.probe_axis_size);
@@ -231,7 +272,7 @@ void main() {
 		vec2 tex_pixel_size = 1.0 / vec2(ivec2((OCT_SIZE + 2) * params.probe_axis_size * params.probe_axis_size, (OCT_SIZE + 2) * params.probe_axis_size));
 		vec3 probe_uv_offset = vec3(ivec3(OCT_SIZE + 2, OCT_SIZE + 2, (OCT_SIZE + 2) * params.probe_axis_size)) * tex_pixel_size.xyx;
 
-		for (uint j = 0; j < 8; j++) {
+		for (uint j = 0; j < 8 && probe_aniso != 0; j++) {
 			ivec3 offset = (ivec3(j) >> ivec3(0, 1, 2)) & ivec3(1, 1, 1);
 			ivec3 probe_posi = probe_base_pos;
 			probe_posi += offset;
@@ -247,7 +288,7 @@ void main() {
 			vec3 trilinear = vec3(1.0) - abs(probe_to_pos);
 
 			for (uint k = 0; k < 6; k++) {
-				if (bool(valid_aniso & (1 << k))) {
+				if (bool(probe_aniso & (1 << k))) {
 					vec3 n = aniso_dir[k];
 					float weight = trilinear.x * trilinear.y * trilinear.z * max(0, dot(n, probe_dir));
 
@@ -331,7 +372,11 @@ void main() {
 				direction = normalize(rel_vec);
 				light_distance = length(rel_vec);
 				rel_vec.y /= params.y_mult;
+#ifdef MATHDOT_DETAILED_BOUNCE
+				attenuation = get_omni_attenuation(length(rel_vec), 1.0 / lights.data[i].radius, lights.data[i].attenuation);
+#else
 				attenuation = get_omni_attenuation(light_distance, 1.0 / lights.data[i].radius, lights.data[i].attenuation);
+#endif
 
 			} break;
 			case LIGHT_TYPE_SPOT: {
@@ -339,10 +384,18 @@ void main() {
 				direction = normalize(rel_vec);
 				light_distance = length(rel_vec);
 				rel_vec.y /= params.y_mult;
+#ifdef MATHDOT_DETAILED_BOUNCE
+				attenuation = get_omni_attenuation(length(rel_vec), 1.0 / lights.data[i].radius, lights.data[i].attenuation);
+#else
 				attenuation = get_omni_attenuation(light_distance, 1.0 / lights.data[i].radius, lights.data[i].attenuation);
+#endif
 
 				float cos_spot_angle = lights.data[i].cos_spot_angle;
+#ifdef MATHDOT_DETAILED_BOUNCE
+				float cos_angle = dot(-normalize(rel_vec), lights.data[i].direction);
+#else
 				float cos_angle = dot(-direction, lights.data[i].direction);
+#endif
 
 				if (cos_angle < cos_spot_angle) {
 					continue;
@@ -436,6 +489,10 @@ void main() {
 
 		if (!hit) {
 			vec3 light = albedo * lights.data[i].color.rgb * texture_color * lights.data[i].energy * attenuation;
+#ifdef MATHDOT_DETAILED_BOUNCE
+			// The angle between the light and the surface counts without SDFGI's squeezed height.
+			direction = normalize(direction / vec3(1.0, params.y_mult, 1.0));
+#endif
 
 			for (int j = 0; j < 6; j++) {
 				if (bool(valid_aniso & (1 << j))) {
@@ -456,6 +513,9 @@ void main() {
 	}
 
 	float luma_total = max(light_total.r, max(light_total.g, light_total.b));
+#ifdef MATHDOT_DETAILED_BOUNCE
+	luma_total = max(luma_total, 1e-20); // Never divide by the zero of a dark voxel.
+#endif
 
 	uint light_total_rgbe;
 
