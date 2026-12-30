@@ -1,0 +1,118 @@
+[
+  {
+    "family": "opposing",
+    "count": 384,
+    "refusals": 0,
+    "fullColumns": 12288,
+    "singleOmitted": 611,
+    "pairedOmitted": 6682,
+    "uncertifiedWeightThresholdOmitted": 1404,
+    "maxerr": [
+      [
+        0.0000959831897868958,
+        0.0006376820067323027,
+        0.0006376820067323026
+      ],
+      [
+        0.0000389840824527305,
+        0.00030385949266798396,
+        0.0003038594926679838
+      ],
+      [
+        0.00010882943446462425,
+        0.00057121813962908,
+        0.0005712181396290797
+      ]
+    ],
+    "violations": 0,
+    "metadataBytesPerTile": 584,
+    "fullBytesPerTile": 40960
+  },
+  {
+    "family": "random",
+    "count": 384,
+    "refusals": 0,
+    "fullColumns": 12288,
+    "singleOmitted": 564,
+    "pairedOmitted": 566,
+    "uncertifiedWeightThresholdOmitted": 1102,
+    "maxerr": [
+      [
+        0.00008701305095187935,
+        0.0005626885046029398,
+        0.0005626885046029261
+      ],
+      [
+        0.00008701305095187935,
+        0.0005626885046029398,
+        0.0005626885046029261
+      ],
+      [
+        0.0001942161433573943,
+        0.0021854864320188824,
+        0.0021854864320188824
+      ]
+    ],
+    "violations": 0,
+    "metadataBytesPerTile": 584,
+    "fullBytesPerTile": 40960
+  },
+  {
+    "family": "local",
+    "count": 384,
+    "refusals": 0,
+    "fullColumns": 12288,
+    "singleOmitted": 11336,
+    "pairedOmitted": 12164,
+    "uncertifiedWeightThresholdOmitted": 1471,
+    "maxerr": [
+      [
+        0.00009552298606798369,
+        0.0005550372974670595,
+        0.0005550372974670595
+      ],
+      [
+        0.0000663032471976499,
+        0.0004788681611239804,
+        0.00047886816112398045
+      ],
+      [
+        0.00010911429519777932,
+        0.0005636866586687405,
+        0.0005636866586687403
+      ]
+    ],
+    "violations": 0,
+    "metadataBytesPerTile": 584,
+    "fullBytesPerTile": 40960
+  },
+  {
+    "family": "wide",
+    "count": 0,
+    "refusals": 384,
+    "fullColumns": 0,
+    "singleOmitted": 0,
+    "pairedOmitted": 0,
+    "uncertifiedWeightThresholdOmitted": 0,
+    "maxerr": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "violations": 0,
+    "metadataBytesPerTile": 584,
+    "fullBytesPerTile": 40960
+  }
+]
