@@ -99,6 +99,13 @@ hvec3 f0_Clear_Coat_To_Surface(hvec3 f0) {
 	return clamp(f0 * (f0 * (half(0.941892) - half(0.263008) * f0) + half(0.346479)) - half(0.0285998), half(0.0), half(1.0));
 }
 
+#ifdef BACKLIGHT_DEPTH_USED
+// Light on leaves. The sun sets these from its shadow map before light_compute().
+// Below zero they aren't set, and the light's own attenuation is used.
+half leaf_light_direct = half(-1.0); // The part that nothing but the leaf itself is in the way of.
+half leaf_light_filtered = half(0.0); // The part that has come through other leaves.
+#endif
+
 void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is_directional, half attenuation, hvec3 f0, half roughness, half metallic, half specular_amount, hvec3 albedo MATHDOT_F82_PARAM, inout half alpha, vec2 screen_uv, hvec3 energy_compensation,
 #ifdef LIGHT_BACKLIGHT_USED
 		hvec3 backlight,
@@ -245,7 +252,17 @@ void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is
 			diffuse_light += light_color * diffuse_brdf_NL * attenuation * cc_attenuation;
 
 #if defined(LIGHT_BACKLIGHT_USED)
+#if defined(BACKLIGHT_DEPTH_USED)
+			// A leaf shows light from its other side only. Light that has come through
+			// other leaves has their color, and can shine on either side.
+			half direct = leaf_light_direct < half(0.0) ? attenuation : leaf_light_direct;
+			hvec3 filtered = backlight * albedo * leaf_light_filtered;
+			diffuse_light += light_color * (backlight * max(-NdotL, half(0.0)) * (direct + filtered) + filtered * cNdotL * (half(1.0) - attenuation)) * half(1.0 / M_PI);
+			leaf_light_direct = half(-1.0);
+			leaf_light_filtered = half(0.0);
+#else
 			diffuse_light += light_color * (hvec3(1.0 / M_PI) - diffuse_brdf_NL) * backlight * attenuation;
+#endif
 #endif
 		}
 
@@ -312,6 +329,29 @@ float quick_hash(vec2 pos) {
 	const vec3 magic = vec3(0.06711056f, 0.00583715f, 52.9829189f);
 	return fract(magic.z * fract(dot(pos, magic.xy)));
 }
+
+#ifdef BACKLIGHT_DEPTH_USED
+// How far the light has gone through leaves before it gets here, from the
+// distance to the first thing that the shadow map saw.
+void leaf_light_from_shadow_map(texture2D shadow, vec2 shadow_pixel_size, vec3 coord, float z_range, float depth, float taa_frame_count) {
+	const int count = 6;
+	float turn = quick_hash(gl_FragCoord.xy + vec2(taa_frame_count * 5.588238)) * 2.0 * M_PI;
+	float direct = 0.0;
+	float filtered = 0.0;
+	for (int i = 0; i < count; i++) {
+		float angle = turn + float(i) * 2.399963;
+		vec2 offset = vec2(cos(angle), sin(angle)) * sqrt((float(i) + 0.5) / float(count)) * 2.5;
+		float first = textureLod(sampler2D(shadow, SAMPLER_LINEAR_CLAMP), coord.xy + offset * shadow_pixel_size, 0.0).r;
+		float way = max((first - coord.z) * z_range, 0.0);
+		// A leaf is thinner than this, also one that is modeled with two sides.
+		float open = 1.0 - smoothstep(0.02, 0.06, way);
+		direct += open;
+		filtered += (1.0 - open) * exp(-way / depth);
+	}
+	leaf_light_direct = half(direct / float(count));
+	leaf_light_filtered = half(filtered / float(count));
+}
+#endif
 
 half sample_directional_pcf_shadow(texture2D shadow, vec2 shadow_pixel_size, vec4 coord, float taa_frame_count) {
 	vec2 pos = coord.xy;

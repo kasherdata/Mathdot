@@ -293,6 +293,23 @@
 			For best results, the texture should be normalized (with [member heightmap_scale] reduced to compensate). In [url=https://gimp.org]GIMP[/url], this can be done using [b]Colors &gt; Auto &gt; Equalize[/b]. If the texture only uses a small part of its available range, the parallax effect may look strange, especially when the camera moves.
 			[b]Note:[/b] To reduce memory usage and improve loading times, you may be able to use a lower-resolution heightmap texture as most heightmaps are only comprised of low-frequency data.
 		</member>
+		<member name="leaves_depth" type="float" setter="set_leaves_depth" getter="get_leaves_depth" default="0.4">
+			How far sunlight gets into a treetop or bush, in meters. Higher values make the shaded inside greener and brighter. Needs a [DirectionalLight3D] with shadows. Only effective if [member leaves_enabled] is [code]true[/code].
+		</member>
+		<member name="leaves_enabled" type="bool" setter="set_leaves_enabled" getter="is_leaves_enabled" default="false">
+			If [code]true[/code], light shines through leaves and grass, and further leaves get what is left of it. Unlike [member backlight_enabled], this doesn't brighten the side that the light falls on, needs no texture, leaves bark alone ([member leaves_only_green]), and also works for leaves that are modeled with two sides, up to a few centimeters thick.
+			For leaves that are single sheets, also set [member cull_mode] to [constant CULL_DISABLED]. Shaders can do the same with [code]BACKLIGHT[/code] (what comes through, divided by the color of the leaf) and [code]BACKLIGHT_DEPTH[/code] ([member leaves_depth]).
+			[b]Note:[/b] Fully supported in Forward+ only. In Mobile, light that has come through other leaves is missing. In Compatibility, it looks like [member backlight_enabled].
+		</member>
+		<member name="leaves_light" type="float" setter="set_leaves_light" getter="get_leaves_light" default="1.3">
+			How bright the light is that comes through a leaf, compared to the light that a leaf sends back. Thin young leaves have more than [code]1.0[/code], thick waxy ones less. Only effective if [member leaves_enabled] is [code]true[/code].
+		</member>
+		<member name="leaves_only_green" type="bool" setter="set_leaves_only_green" getter="is_leaves_only_green" default="true">
+			If [code]true[/code], only the green parts of the texture let light through, so a trunk can share the material with its leaves. Turn it off for red or brown leaves. Only effective if [member leaves_enabled] is [code]true[/code].
+		</member>
+		<member name="leaves_tint" type="Color" setter="set_leaves_tint" getter="get_leaves_tint" default="Color(1, 0.93, 0.65, 1)">
+			Changes the color of the light that comes through. Real leaves are more yellow against the light. Only effective if [member leaves_enabled] is [code]true[/code].
+		</member>
 		<member name="metallic" type="float" setter="set_metallic" getter="get_metallic" default="0.0">
 			A high value makes the material appear more like a metal. Non-metals use their albedo as the diffuse color and add diffuse to the specular reflection. With non-metals, the reflection appears on top of the albedo color. Metals use their albedo as a multiplier to the specular reflection and set the diffuse color to black resulting in a tinted reflection. Materials work better when fully metal or fully non-metal, values between [code]0[/code] and [code]1[/code] should only be used for blending between metal and non-metal sections. To alter the amount of reflection use [member roughness].
 		</member>

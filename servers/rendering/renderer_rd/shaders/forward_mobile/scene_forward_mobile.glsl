@@ -1119,6 +1119,9 @@ void main() {
 	vec3 metal_f82_highp = vec3(-1.0);
 #endif
 	vec3 backlight_highp = vec3(0.0);
+#ifdef BACKLIGHT_DEPTH_USED
+	float backlight_depth_highp = 0.0;
+#endif
 	vec4 transmittance_color_highp = vec4(0.0);
 	float transmittance_depth_highp = 0.0;
 	float transmittance_boost_highp = 0.0;

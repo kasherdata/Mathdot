@@ -1212,6 +1212,9 @@ void fragment_shader(in SceneData scene_data) {
 	vec3 metal_f82_highp = vec3(-1.0);
 #endif
 	vec3 backlight = vec3(0.0);
+#ifdef BACKLIGHT_DEPTH_USED
+	float backlight_depth = 0.0;
+#endif
 	vec4 transmittance_color = vec4(0.0, 0.0, 0.0, 1.0);
 	float transmittance_depth = 0.0;
 	float transmittance_boost = 0.0;
@@ -2274,6 +2277,11 @@ void fragment_shader(in SceneData scene_data) {
 #else // MULTI_BOUNCE_OCCLUSION_ENABLED
 		ambient_light *= ao;
 #endif // MULTI_BOUNCE_OCCLUSION_ENABLED
+#ifdef BACKLIGHT_DEPTH_USED
+		// The light from all around also comes through from the other side, where
+		// there usually is much less of it.
+		ambient_light += ambient_light * backlight * 0.2;
+#endif
 #ifndef SPECULAR_OCCLUSION_DISABLED
 #ifdef BENT_NORMAL_MAP_USED
 		// Apply cone to cone intersection with cosine weighted assumption:
@@ -2835,6 +2843,36 @@ void fragment_shader(in SceneData scene_data) {
 #endif
 
 			float size_A = sc_use_directional_soft_shadows() ? directional_lights.data[i].size : 0.0;
+
+#ifdef BACKLIGHT_DEPTH_USED
+			leaf_light_direct = half(shadow);
+			leaf_light_filtered = half(0.0);
+#ifndef SHADOWS_DISABLED
+			if (backlight_depth > 0.0 && directional_lights.data[i].shadow_opacity > 0.001) {
+				vec4 split = vec4(-vertex.z);
+				bvec4 closer = lessThan(split, directional_lights.data[i].shadow_split_offsets);
+				vec4 leaf_coord;
+				float leaf_range;
+				if (closer.x) {
+					leaf_coord = directional_lights.data[i].shadow_matrix1 * vec4(vertex, 1.0);
+					leaf_range = directional_lights.data[i].shadow_z_range.x;
+				} else if (closer.y) {
+					leaf_coord = directional_lights.data[i].shadow_matrix2 * vec4(vertex, 1.0);
+					leaf_range = directional_lights.data[i].shadow_z_range.y;
+				} else if (closer.z) {
+					leaf_coord = directional_lights.data[i].shadow_matrix3 * vec4(vertex, 1.0);
+					leaf_range = directional_lights.data[i].shadow_z_range.z;
+				} else {
+					leaf_coord = directional_lights.data[i].shadow_matrix4 * vec4(vertex, 1.0);
+					leaf_range = directional_lights.data[i].shadow_z_range.w;
+				}
+				if (split.x < directional_lights.data[i].shadow_split_offsets.w) {
+					leaf_light_from_shadow_map(directional_shadow_atlas, scene_data.directional_shadow_pixel_size, leaf_coord.xyz / leaf_coord.w, leaf_range, backlight_depth, scene_data.taa_frame_count);
+				}
+				leaf_light_direct = mix(half(1.0), leaf_light_direct, half(directional_lights.data[i].shadow_opacity));
+			}
+#endif // !SHADOWS_DISABLED
+#endif // BACKLIGHT_DEPTH_USED
 
 			light_compute(normal, directional_lights.data[i].direction, normalize(view), size_A,
 #ifndef DEBUG_DRAW_PSSM_SPLITS

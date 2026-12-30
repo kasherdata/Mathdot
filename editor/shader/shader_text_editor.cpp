@@ -185,6 +185,7 @@ HashMap<String, String> TextShaderPreview::builtin_spatial_types = {
 	{ "BINORMAL", "vec3" },
 	{ "ALBEDO", "vec3" },
 	{ "BACKLIGHT", "vec3" },
+	{ "BACKLIGHT_DEPTH", "float" },
 	{ "EMISSION", "vec3" },
 	{ "BENT_NORMAL_MAP", "vec3" },
 
