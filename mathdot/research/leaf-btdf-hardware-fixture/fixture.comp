@@ -1,0 +1,11 @@
+#version 450
+layout(local_size_x=64) in;
+layout(set=0,binding=0) uniform sampler2D table33;
+layout(set=0,binding=1) uniform sampler2D table9;
+struct Row { vec4 n; vec4 l; vec4 v; vec4 upstream; vec4 fallback; };
+layout(std430,set=0,binding=2) readonly buffer Input { Row rows[]; };
+layout(std430,set=0,binding=3) writeonly buffer Output { vec4 outv[]; };
+layout(std430,set=0,binding=4) readonly buffer Params { vec4 gain33; vec4 gain9; vec4 fixed_value; vec4 coef[64]; };
+bool good(vec3 x){return !any(isnan(x))&&!any(isinf(x));}
+vec3 cheb8(float u,float v){float x=2.0*u-1.0,y=2.0*v-1.0;float tx[8],ty[8];tx[0]=1;tx[1]=x;ty[0]=1;ty[1]=y;for(int i=2;i<8;i++){tx[i]=2*x*tx[i-1]-tx[i-2];ty[i]=2*y*ty[i-1]-ty[i-2];}vec3 z=vec3(0);for(int j=0;j<8;j++)for(int i=0;i<8;i++)z+=coef[j*8+i].rgb*tx[i]*ty[j];return max(z,vec3(0));}
+void main(){uint i=gl_GlobalInvocationID.x;if(i>=uint(rows.length()))return;Row r=rows[i];float a=dot(r.n.xyz,r.l.xyz),b=dot(r.n.xyz,r.v.xyz);float mi=abs(a),mo=abs(b);bool accept=good(r.n.xyz)&&good(r.l.xyz)&&good(r.v.xyz)&&good(r.upstream.rgb)&&a*b<0.0&&mi>=.05&&mo>=.05&&mi<=1.000001&&mo<=1.000001&&all(greaterThanEqual(r.upstream.rgb,vec3(0)))&&all(lessThanEqual(r.upstream.rgb,vec3(1)));vec3 base=r.fallback.rgb,small=base,large=base,poly=base;if(accept){mi=clamp(mi,0.0,1.0);mo=clamp(mo,0.0,1.0);vec2 q=sqrt(vec2(mi,mo));vec3 E=r.upstream.rgb;vec2 uv33=(q*32.0+.5)/33.0,uv9=(q*8.0+.5)/9.0;large=E*mi*textureLod(table33,uv33,0.0).rgb*gain33.rgb;small=E*mi*textureLod(table9,uv9,0.0).rgb*gain9.rgb;base=E*fixed_value.rgb;poly=E*mi*cheb8(q.x,q.y);}float pass=accept?1.0:0.0;outv[i*4+0]=vec4(base,pass);outv[i*4+1]=vec4(small,pass);outv[i*4+2]=vec4(poly,pass);outv[i*4+3]=vec4(large,pass);}
