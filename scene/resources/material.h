@@ -385,6 +385,8 @@ private:
 		// booleans
 		uint64_t invalid_key : 1;
 		uint64_t deep_parallax : 1;
+		uint64_t leaves : 1;
+		uint64_t leaves_only_green : 1;
 		uint64_t grow : 1;
 		uint64_t proximity_fade : 1;
 		uint64_t orm : 1;
@@ -436,6 +438,8 @@ private:
 		mk.specular_mode = specular_mode;
 		mk.billboard_mode = billboard_mode;
 		mk.deep_parallax = deep_parallax;
+		mk.leaves = leaves;
+		mk.leaves_only_green = leaves && leaves_only_green;
 		mk.grow = grow_enabled;
 		mk.proximity_fade = proximity_fade_enabled;
 		mk.distance_fade = distance_fade;
@@ -494,6 +498,9 @@ private:
 		StringName particles_anim_loop;
 		StringName heightmap_min_layers;
 		StringName heightmap_max_layers;
+		StringName leaves_light;
+		StringName leaves_tint;
+		StringName leaves_depth;
 		StringName heightmap_flip;
 		StringName uv1_blend_sharpness;
 		StringName uv2_blend_sharpness;
@@ -585,6 +592,11 @@ private:
 
 	DetailUV detail_uv = DETAIL_UV_1;
 
+	bool leaves = false;
+	bool leaves_only_green = true;
+	float leaves_light = 0.0f;
+	Color leaves_tint;
+	float leaves_depth = 0.0f;
 	bool deep_parallax = false;
 	int deep_parallax_min_layers = 0;
 	int deep_parallax_max_layers = 0;
@@ -693,6 +705,21 @@ public:
 
 	void set_heightmap_scale(float p_heightmap_scale);
 	float get_heightmap_scale() const;
+
+	void set_leaves_enabled(bool p_enable);
+	bool is_leaves_enabled() const;
+
+	void set_leaves_only_green(bool p_enable);
+	bool is_leaves_only_green() const;
+
+	void set_leaves_light(float p_light);
+	float get_leaves_light() const;
+
+	void set_leaves_tint(const Color &p_tint);
+	Color get_leaves_tint() const;
+
+	void set_leaves_depth(float p_depth);
+	float get_leaves_depth() const;
 
 	void set_heightmap_deep_parallax(bool p_enable);
 	bool is_heightmap_deep_parallax_enabled() const;

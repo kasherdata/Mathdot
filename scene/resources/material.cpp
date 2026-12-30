@@ -593,6 +593,9 @@ void BaseMaterial3D::init_shaders() {
 	shader_names->particles_anim_loop = "particles_anim_loop";
 	shader_names->heightmap_min_layers = "heightmap_min_layers";
 	shader_names->heightmap_max_layers = "heightmap_max_layers";
+	shader_names->leaves_light = "leaves_light";
+	shader_names->leaves_tint = "leaves_tint";
+	shader_names->leaves_depth = "leaves_depth";
 	shader_names->heightmap_flip = "heightmap_flip";
 
 	shader_names->grow = "grow";
@@ -1144,6 +1147,13 @@ uniform float transmittance_boost : hint_range(0.0, 1.0, 0.01);
 				texfilter_str);
 	}
 
+	if (leaves) {
+		code += R"(
+uniform float leaves_light : hint_range(0.0, 2.0, 0.01);
+uniform vec3 leaves_tint : source_color;
+uniform float leaves_depth : hint_range(0.0, 4.0, 0.01);
+)";
+	}
 	if (features[FEATURE_BACKLIGHT]) {
 		code += vformat(R"(
 uniform vec4 backlight : source_color;
@@ -1993,6 +2003,23 @@ void fragment() {)";
 			code += "	vec3 backlight_tex = texture(texture_backlight, base_uv).rgb;\n";
 		}
 		code += "	BACKLIGHT = (backlight.rgb + backlight_tex);\n";
+	}
+
+	if (leaves) {
+		code += R"(
+	// Leaves: Enabled
+	{
+		vec3 leaf = leaves_tint * leaves_light;
+)";
+		if (leaves_only_green) {
+			code += R"(		// Bark, earth and flowers let no light through.
+		leaf *= smoothstep(0.75, 1.0, ALBEDO.g / max(max(ALBEDO.r, ALBEDO.b), 0.0001));
+)";
+		}
+		code += R"(		BACKLIGHT += leaf;
+		BACKLIGHT_DEPTH = leaves_depth;
+	}
+)";
 	}
 
 	if (features[FEATURE_DETAIL]) {
@@ -2922,6 +2949,58 @@ void BaseMaterial3D::set_heightmap_deep_parallax_min_layers(int p_layer) {
 	_material_set_param(shader_names->heightmap_min_layers, p_layer);
 }
 
+void BaseMaterial3D::set_leaves_enabled(bool p_enable) {
+	if (leaves == p_enable) {
+		return;
+	}
+	leaves = p_enable;
+	_queue_shader_change();
+	notify_property_list_changed();
+}
+
+bool BaseMaterial3D::is_leaves_enabled() const {
+	return leaves;
+}
+
+void BaseMaterial3D::set_leaves_only_green(bool p_enable) {
+	if (leaves_only_green == p_enable) {
+		return;
+	}
+	leaves_only_green = p_enable;
+	_queue_shader_change();
+}
+
+bool BaseMaterial3D::is_leaves_only_green() const {
+	return leaves_only_green;
+}
+
+void BaseMaterial3D::set_leaves_light(float p_light) {
+	leaves_light = p_light;
+	_material_set_param(shader_names->leaves_light, p_light);
+}
+
+float BaseMaterial3D::get_leaves_light() const {
+	return leaves_light;
+}
+
+void BaseMaterial3D::set_leaves_tint(const Color &p_tint) {
+	leaves_tint = p_tint;
+	_material_set_param(shader_names->leaves_tint, p_tint);
+}
+
+Color BaseMaterial3D::get_leaves_tint() const {
+	return leaves_tint;
+}
+
+void BaseMaterial3D::set_leaves_depth(float p_depth) {
+	leaves_depth = p_depth;
+	_material_set_param(shader_names->leaves_depth, p_depth);
+}
+
+float BaseMaterial3D::get_leaves_depth() const {
+	return leaves_depth;
+}
+
 int BaseMaterial3D::get_heightmap_deep_parallax_min_layers() const {
 	return deep_parallax_min_layers;
 }
@@ -3472,6 +3551,21 @@ void BaseMaterial3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_transmittance_boost", "boost"), &BaseMaterial3D::set_transmittance_boost);
 	ClassDB::bind_method(D_METHOD("get_transmittance_boost"), &BaseMaterial3D::get_transmittance_boost);
 
+	ClassDB::bind_method(D_METHOD("set_leaves_enabled", "enable"), &BaseMaterial3D::set_leaves_enabled);
+	ClassDB::bind_method(D_METHOD("is_leaves_enabled"), &BaseMaterial3D::is_leaves_enabled);
+
+	ClassDB::bind_method(D_METHOD("set_leaves_only_green", "enable"), &BaseMaterial3D::set_leaves_only_green);
+	ClassDB::bind_method(D_METHOD("is_leaves_only_green"), &BaseMaterial3D::is_leaves_only_green);
+
+	ClassDB::bind_method(D_METHOD("set_leaves_light", "light"), &BaseMaterial3D::set_leaves_light);
+	ClassDB::bind_method(D_METHOD("get_leaves_light"), &BaseMaterial3D::get_leaves_light);
+
+	ClassDB::bind_method(D_METHOD("set_leaves_tint", "tint"), &BaseMaterial3D::set_leaves_tint);
+	ClassDB::bind_method(D_METHOD("get_leaves_tint"), &BaseMaterial3D::get_leaves_tint);
+
+	ClassDB::bind_method(D_METHOD("set_leaves_depth", "depth"), &BaseMaterial3D::set_leaves_depth);
+	ClassDB::bind_method(D_METHOD("get_leaves_depth"), &BaseMaterial3D::get_leaves_depth);
+
 	ClassDB::bind_method(D_METHOD("set_backlight", "backlight"), &BaseMaterial3D::set_backlight);
 	ClassDB::bind_method(D_METHOD("get_backlight"), &BaseMaterial3D::get_backlight);
 
@@ -3749,6 +3843,13 @@ void BaseMaterial3D::_bind_methods() {
 	ADD_PROPERTYI(PropertyInfo(Variant::OBJECT, "subsurf_scatter_transmittance_texture", PROPERTY_HINT_RESOURCE_TYPE, Texture2D::get_class_static()), "set_texture", "get_texture", TEXTURE_SUBSURFACE_TRANSMITTANCE);
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "subsurf_scatter_transmittance_depth", PROPERTY_HINT_RANGE, "0.001,8,0.001,or_greater"), "set_transmittance_depth", "get_transmittance_depth");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "subsurf_scatter_transmittance_boost", PROPERTY_HINT_RANGE, "0.00,1.0,0.01"), "set_transmittance_boost", "get_transmittance_boost");
+
+	ADD_GROUP("Leaves", "leaves_");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "leaves_enabled", PROPERTY_HINT_GROUP_ENABLE), "set_leaves_enabled", "is_leaves_enabled");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "leaves_light", PROPERTY_HINT_RANGE, "0,2,0.01"), "set_leaves_light", "get_leaves_light");
+	ADD_PROPERTY(PropertyInfo(Variant::COLOR, "leaves_tint", PROPERTY_HINT_COLOR_NO_ALPHA), "set_leaves_tint", "get_leaves_tint");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "leaves_depth", PROPERTY_HINT_RANGE, "0,4,0.01,or_greater,suffix:m"), "set_leaves_depth", "get_leaves_depth");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "leaves_only_green"), "set_leaves_only_green", "is_leaves_only_green");
 
 	ADD_GROUP("Back Lighting", "backlight_");
 	ADD_PROPERTYI(PropertyInfo(Variant::BOOL, "backlight_enabled", PROPERTY_HINT_GROUP_ENABLE), "set_feature", "get_feature", FEATURE_BACKLIGHT);
@@ -4054,6 +4155,9 @@ BaseMaterial3D::BaseMaterial3D(bool p_orm) :
 
 	set_heightmap_deep_parallax_min_layers(8);
 	set_heightmap_deep_parallax_max_layers(32);
+	set_leaves_light(1.3);
+	set_leaves_tint(Color(1.0, 0.93, 0.65));
+	set_leaves_depth(0.4);
 	set_heightmap_deep_parallax_flip_tangent(false); //also sets binormal
 
 	set_z_clip_scale(1.0);
