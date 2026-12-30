@@ -1,0 +1,666 @@
+[
+  {
+    "name": "smooth",
+    "phase": 1,
+    "BC4": {
+      "mse": 0.000024861037642228887,
+      "rmse": 0.00498608439983008,
+      "max": 0.019022788487228715,
+      "labelChanges": 28,
+      "criticalChanges": 28,
+      "edgeChanges": 204,
+      "critical": 16
+    },
+    "R8": {
+      "mse": 0.0000013378558762211526,
+      "rmse": 0.0011566571990962373,
+      "max": 0.0019486672738019406,
+      "labelChanges": 18,
+      "criticalChanges": 18,
+      "edgeChanges": 61,
+      "critical": 16
+    },
+    "R16": {
+      "mse": 1.909994585708368e-11,
+      "rmse": 0.000004370348482339101,
+      "max": 0.000007619539551029231,
+      "labelChanges": 2,
+      "criticalChanges": 2,
+      "edgeChanges": 2,
+      "critical": 16
+    },
+    "endpointsCheck": [
+      {
+        "optimal": 43593.61193168818,
+        "decodedSSE": 43593.61193168818
+      }
+    ],
+    "intervalBC4": {
+      "easy": 392,
+      "independent": 940,
+      "exact": 962,
+      "wrong": 0,
+      "total": 1024
+    },
+    "intervalR16": {
+      "easy": 1016,
+      "independent": 1020,
+      "exact": 1020,
+      "wrong": 0,
+      "total": 1024
+    },
+    "paletteFeas": {
+      "ok": false,
+      "placed": 6
+    },
+    "patchLargest": {
+      "used": 32,
+      "metric": {
+        "mse": 0.000018737292084625536,
+        "rmse": 0.004328659386533611,
+        "max": 0.011304930612152708,
+        "labelChanges": 28,
+        "criticalChanges": 28,
+        "edgeChanges": 186,
+        "critical": 16
+      },
+      "positiveChoices": 0
+    },
+    "patchTopology": {
+      "used": 32,
+      "metric": {
+        "mse": 0.0000197562588184311,
+        "rmse": 0.004444801324967304,
+        "max": 0.011990007616224763,
+        "labelChanges": 8,
+        "criticalChanges": 8,
+        "edgeChanges": 176,
+        "critical": 16
+      },
+      "positiveChoices": 8
+    },
+    "overrideBytes": 192,
+    "BC4bytes": 512
+  },
+  {
+    "name": "smooth",
+    "phase": 2,
+    "BC4": {
+      "mse": 0.00002566962528324578,
+      "rmse": 0.005066520036795056,
+      "max": 0.01936798691749575,
+      "labelChanges": 23,
+      "criticalChanges": 23,
+      "edgeChanges": 199,
+      "critical": 12
+    },
+    "R8": {
+      "mse": 0.0000013829457228971394,
+      "rmse": 0.0011759871270116606,
+      "max": 0.0019511979000241264,
+      "labelChanges": 16,
+      "criticalChanges": 16,
+      "edgeChanges": 62,
+      "critical": 12
+    },
+    "R16": {
+      "mse": 1.960924525784798e-11,
+      "rmse": 0.0000044282327465759945,
+      "max": 0.000007612715508142909,
+      "labelChanges": 0,
+      "criticalChanges": 0,
+      "edgeChanges": 0,
+      "critical": 12
+    },
+    "endpointsCheck": [
+      {
+        "optimal": 67589.97906731586,
+        "decodedSSE": 67589.97906731586
+      }
+    ],
+    "intervalBC4": {
+      "easy": 392,
+      "independent": 938,
+      "exact": 962,
+      "wrong": 0,
+      "total": 1024
+    },
+    "intervalR16": {
+      "easy": 1024,
+      "independent": 1024,
+      "exact": 1024,
+      "wrong": 0,
+      "total": 1024
+    },
+    "paletteFeas": {
+      "ok": false,
+      "placed": 8
+    },
+    "patchLargest": {
+      "used": 32,
+      "metric": {
+        "mse": 0.000020191084290034666,
+        "rmse": 0.004493449041664394,
+        "max": 0.010308592693478502,
+        "labelChanges": 23,
+        "criticalChanges": 23,
+        "edgeChanges": 194,
+        "critical": 12
+      },
+      "positiveChoices": 0
+    },
+    "patchTopology": {
+      "used": 32,
+      "metric": {
+        "mse": 0.000021203498749898166,
+        "rmse": 0.004604725697573979,
+        "max": 0.011249346893374645,
+        "labelChanges": 2,
+        "criticalChanges": 2,
+        "edgeChanges": 183,
+        "critical": 12
+      },
+      "positiveChoices": 10
+    },
+    "overrideBytes": 192,
+    "BC4bytes": 512
+  },
+  {
+    "name": "shallow",
+    "phase": 1,
+    "BC4": {
+      "mse": 3.2321224188649974e-8,
+      "rmse": 0.00017978104513171006,
+      "max": 0.0008650721288194774,
+      "labelChanges": 131,
+      "criticalChanges": 131,
+      "edgeChanges": 789,
+      "critical": 16
+    },
+    "R8": {
+      "mse": 0.0000014262857130603017,
+      "rmse": 0.001194272043154449,
+      "max": 0.0019570292211046336,
+      "labelChanges": 74,
+      "criticalChanges": 74,
+      "edgeChanges": 1445,
+      "critical": 16
+    },
+    "R16": {
+      "mse": 1.8966479042678998e-11,
+      "rmse": 0.000004355052128583422,
+      "max": 0.000007617171190688055,
+      "labelChanges": 10,
+      "criticalChanges": 10,
+      "edgeChanges": 26,
+      "critical": 16
+    },
+    "endpointsCheck": [
+      {
+        "optimal": 45.5927742795799,
+        "decodedSSE": 45.5927742795799
+      }
+    ],
+    "intervalBC4": {
+      "easy": 12,
+      "independent": 242,
+      "exact": 340,
+      "wrong": 0,
+      "total": 1024
+    },
+    "intervalR16": {
+      "easy": 922,
+      "independent": 994,
+      "exact": 994,
+      "wrong": 0,
+      "total": 1024
+    },
+    "paletteFeas": {
+      "ok": false,
+      "placed": 22
+    },
+    "patchLargest": {
+      "used": 32,
+      "metric": {
+        "mse": 2.533276366002541e-8,
+        "rmse": 0.00015916269556659756,
+        "max": 0.0002756714653902037,
+        "labelChanges": 115,
+        "criticalChanges": 115,
+        "edgeChanges": 752,
+        "critical": 16
+      },
+      "positiveChoices": 0
+    },
+    "patchTopology": {
+      "used": 32,
+      "metric": {
+        "mse": 2.9143564169589922e-8,
+        "rmse": 0.00017071486218132832,
+        "max": 0.0008650721288194774,
+        "labelChanges": 45,
+        "criticalChanges": 45,
+        "edgeChanges": 701,
+        "critical": 16
+      },
+      "positiveChoices": 32
+    },
+    "overrideBytes": 192,
+    "BC4bytes": 512
+  },
+  {
+    "name": "shallow",
+    "phase": 2,
+    "BC4": {
+      "mse": 3.184179488423542e-8,
+      "rmse": 0.00017844269355800314,
+      "max": 0.0008492172933092235,
+      "labelChanges": 110,
+      "criticalChanges": 110,
+      "edgeChanges": 797,
+      "critical": 12
+    },
+    "R8": {
+      "mse": 0.0000014242649462036578,
+      "rmse": 0.0011934257187624447,
+      "max": 0.0019520226646871919,
+      "labelChanges": 72,
+      "criticalChanges": 72,
+      "edgeChanges": 1458,
+      "critical": 12
+    },
+    "R16": {
+      "mse": 1.967104497239246e-11,
+      "rmse": 0.0000044352051781617116,
+      "max": 0.000007618102527473525,
+      "labelChanges": 6,
+      "criticalChanges": 6,
+      "edgeChanges": 26,
+      "critical": 12
+    },
+    "endpointsCheck": [
+      {
+        "optimal": 51.198102543135676,
+        "decodedSSE": 51.198102543135676
+      }
+    ],
+    "intervalBC4": {
+      "easy": 4,
+      "independent": 224,
+      "exact": 362,
+      "wrong": 0,
+      "total": 1024
+    },
+    "intervalR16": {
+      "easy": 906,
+      "independent": 1010,
+      "exact": 1010,
+      "wrong": 0,
+      "total": 1024
+    },
+    "paletteFeas": {
+      "ok": false,
+      "placed": 8
+    },
+    "patchLargest": {
+      "used": 32,
+      "metric": {
+        "mse": 2.49408029354214e-8,
+        "rmse": 0.0001579265745067036,
+        "max": 0.00031626239544202406,
+        "labelChanges": 100,
+        "criticalChanges": 100,
+        "edgeChanges": 760,
+        "critical": 12
+      },
+      "positiveChoices": 0
+    },
+    "patchTopology": {
+      "used": 32,
+      "metric": {
+        "mse": 2.9579741679973027e-8,
+        "rmse": 0.00017198762071722785,
+        "max": 0.0008491874909868358,
+        "labelChanges": 37,
+        "criticalChanges": 37,
+        "edgeChanges": 707,
+        "critical": 12
+      },
+      "positiveChoices": 32
+    },
+    "overrideBytes": 192,
+    "BC4bytes": 512
+  },
+  {
+    "name": "ridge",
+    "phase": 1,
+    "BC4": {
+      "mse": 0.00028237254706999594,
+      "rmse": 0.016803944390231595,
+      "max": 0.039377533220777305,
+      "labelChanges": 253,
+      "criticalChanges": 253,
+      "edgeChanges": 189,
+      "critical": 256
+    },
+    "R8": {
+      "mse": 0.000001198378452397464,
+      "rmse": 0.0010947047329748164,
+      "max": 0.001960675155415259,
+      "labelChanges": 0,
+      "criticalChanges": 0,
+      "edgeChanges": 0,
+      "critical": 256
+    },
+    "R16": {
+      "mse": 1.8444436215139817e-11,
+      "rmse": 0.000004294698617498068,
+      "max": 0.0000075994444137528205,
+      "labelChanges": 0,
+      "criticalChanges": 0,
+      "edgeChanges": 0,
+      "critical": 256
+    },
+    "endpointsCheck": [
+      {
+        "optimal": 520379.0769399958,
+        "decodedSSE": 520379.0769399958
+      }
+    ],
+    "intervalBC4": {
+      "easy": 638,
+      "independent": 644,
+      "exact": 644,
+      "wrong": 0,
+      "total": 1024
+    },
+    "intervalR16": {
+      "easy": 1024,
+      "independent": 1024,
+      "exact": 1024,
+      "wrong": 0,
+      "total": 1024
+    },
+    "paletteFeas": {
+      "ok": false,
+      "placed": 24
+    },
+    "patchLargest": {
+      "used": 32,
+      "metric": {
+        "mse": 0.00024581449794432614,
+        "rmse": 0.015678472436571306,
+        "max": 0.031667339801788374,
+        "labelChanges": 250,
+        "criticalChanges": 250,
+        "edgeChanges": 186,
+        "critical": 256
+      },
+      "positiveChoices": 0
+    },
+    "patchTopology": {
+      "used": 32,
+      "metric": {
+        "mse": 0.00026632052939880687,
+        "rmse": 0.016319329931060493,
+        "max": 0.039377533220777305,
+        "labelChanges": 164,
+        "criticalChanges": 164,
+        "edgeChanges": 114,
+        "critical": 256
+      },
+      "positiveChoices": 32
+    },
+    "overrideBytes": 192,
+    "BC4bytes": 512
+  },
+  {
+    "name": "ridge",
+    "phase": 2,
+    "BC4": {
+      "mse": 0.0002749289705362698,
+      "rmse": 0.016580982194558613,
+      "max": 0.040539258251003185,
+      "labelChanges": 260,
+      "criticalChanges": 260,
+      "edgeChanges": 190,
+      "critical": 256
+    },
+    "R8": {
+      "mse": 0.0000012948368889841069,
+      "rmse": 0.001137908998551337,
+      "max": 0.001960355861514218,
+      "labelChanges": 102,
+      "criticalChanges": 102,
+      "edgeChanges": 51,
+      "critical": 256
+    },
+    "R16": {
+      "mse": 1.955266861489745e-11,
+      "rmse": 0.000004421839958082772,
+      "max": 0.000007616519527797738,
+      "labelChanges": 0,
+      "criticalChanges": 0,
+      "edgeChanges": 0,
+      "critical": 256
+    },
+    "endpointsCheck": [
+      {
+        "optimal": 524967.5701814714,
+        "decodedSSE": 524967.5701814714
+      }
+    ],
+    "intervalBC4": {
+      "easy": 644,
+      "independent": 650,
+      "exact": 650,
+      "wrong": 0,
+      "total": 1024
+    },
+    "intervalR16": {
+      "easy": 1024,
+      "independent": 1024,
+      "exact": 1024,
+      "wrong": 0,
+      "total": 1024
+    },
+    "paletteFeas": {
+      "ok": false,
+      "placed": 30
+    },
+    "patchLargest": {
+      "used": 32,
+      "metric": {
+        "mse": 0.00023486475584681577,
+        "rmse": 0.0153252979040153,
+        "max": 0.03214135797751716,
+        "labelChanges": 251,
+        "criticalChanges": 251,
+        "edgeChanges": 181,
+        "critical": 256
+      },
+      "positiveChoices": 0
+    },
+    "patchTopology": {
+      "used": 32,
+      "metric": {
+        "mse": 0.0002613419796417813,
+        "rmse": 0.016166074960910617,
+        "max": 0.040539258251003185,
+        "labelChanges": 167,
+        "criticalChanges": 167,
+        "edgeChanges": 114,
+        "critical": 256
+      },
+      "positiveChoices": 32
+    },
+    "overrideBytes": 192,
+    "BC4bytes": 512
+  },
+  {
+    "name": "pits",
+    "phase": 1,
+    "BC4": {
+      "mse": 0.000019830237722852394,
+      "rmse": 0.004453115507468046,
+      "max": 0.0259605972038931,
+      "labelChanges": 88,
+      "criticalChanges": 88,
+      "edgeChanges": 480,
+      "critical": 54
+    },
+    "R8": {
+      "mse": 0.0000014857769762184745,
+      "rmse": 0.0012189245162102839,
+      "max": 0.001960170502756209,
+      "labelChanges": 114,
+      "criticalChanges": 114,
+      "edgeChanges": 518,
+      "critical": 54
+    },
+    "R16": {
+      "mse": 1.933905298326914e-11,
+      "rmse": 0.000004397619012973855,
+      "max": 0.0000076213667537516905,
+      "labelChanges": 12,
+      "criticalChanges": 12,
+      "edgeChanges": 6,
+      "critical": 54
+    },
+    "endpointsCheck": [
+      {
+        "optimal": 151176.34747048706,
+        "decodedSSE": 151176.34747048706
+      }
+    ],
+    "intervalBC4": {
+      "easy": 202,
+      "independent": 673,
+      "exact": 709,
+      "wrong": 0,
+      "total": 1024
+    },
+    "intervalR16": {
+      "easy": 991,
+      "independent": 997,
+      "exact": 997,
+      "wrong": 0,
+      "total": 1024
+    },
+    "paletteFeas": {
+      "ok": false,
+      "placed": 3
+    },
+    "patchLargest": {
+      "used": 32,
+      "metric": {
+        "mse": 0.000009673306076276158,
+        "rmse": 0.0031101938968939153,
+        "max": 0.013004756708439036,
+        "labelChanges": 86,
+        "criticalChanges": 86,
+        "edgeChanges": 473,
+        "critical": 54
+      },
+      "positiveChoices": 0
+    },
+    "patchTopology": {
+      "used": 32,
+      "metric": {
+        "mse": 0.000016400692797875297,
+        "rmse": 0.0040497768824807245,
+        "max": 0.01942344830483611,
+        "labelChanges": 33,
+        "criticalChanges": 33,
+        "edgeChanges": 415,
+        "critical": 54
+      },
+      "positiveChoices": 26
+    },
+    "overrideBytes": 192,
+    "BC4bytes": 512
+  },
+  {
+    "name": "pits",
+    "phase": 2,
+    "BC4": {
+      "mse": 0.000018373739673625008,
+      "rmse": 0.004286460039895975,
+      "max": 0.02396016202720941,
+      "labelChanges": 88,
+      "criticalChanges": 88,
+      "edgeChanges": 451,
+      "critical": 52
+    },
+    "R8": {
+      "mse": 0.0000015347965694535597,
+      "rmse": 0.0012388690687290403,
+      "max": 0.001960530468061883,
+      "labelChanges": 97,
+      "criticalChanges": 97,
+      "edgeChanges": 502,
+      "critical": 52
+    },
+    "R16": {
+      "mse": 1.988796859045478e-11,
+      "rmse": 0.000004459592872724458,
+      "max": 0.000007614540437073103,
+      "labelChanges": 8,
+      "criticalChanges": 8,
+      "edgeChanges": 6,
+      "critical": 52
+    },
+    "endpointsCheck": [
+      {
+        "optimal": 170283.77358417673,
+        "decodedSSE": 170283.77358417673
+      }
+    ],
+    "intervalBC4": {
+      "easy": 233,
+      "independent": 678,
+      "exact": 735,
+      "wrong": 0,
+      "total": 1024
+    },
+    "intervalR16": {
+      "easy": 998,
+      "independent": 1006,
+      "exact": 1006,
+      "wrong": 0,
+      "total": 1024
+    },
+    "paletteFeas": {
+      "ok": false,
+      "placed": 1
+    },
+    "patchLargest": {
+      "used": 32,
+      "metric": {
+        "mse": 0.00000867570965983284,
+        "rmse": 0.002945455764365311,
+        "max": 0.013285176777372176,
+        "labelChanges": 88,
+        "criticalChanges": 88,
+        "edgeChanges": 436,
+        "critical": 52
+      },
+      "positiveChoices": 0
+    },
+    "patchTopology": {
+      "used": 32,
+      "metric": {
+        "mse": 0.000014337108151226805,
+        "rmse": 0.003786437395656609,
+        "max": 0.019394053815125767,
+        "labelChanges": 39,
+        "criticalChanges": 39,
+        "edgeChanges": 398,
+        "critical": 52
+      },
+      "positiveChoices": 24
+    },
+    "overrideBytes": 192,
+    "BC4bytes": 512
+  }
+]
