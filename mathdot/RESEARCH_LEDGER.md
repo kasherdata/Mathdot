@@ -54,7 +54,7 @@ Measured on 40 character models with 4 weights per vertex, at rest, in their own
 
 ## 2026-12-30 — Research applied, batch 4: Bosun's cutout fit and tree sway, with discoveries
 
-**REVIEW:** branch `review/claude-applied-research-4`, on top of batch 3. One switch that is off (`rendering/mathdot/match_filtered_cutout_area`), the class `MathdotTreeSway` and the shader piece `swaying_tree`. Graphics card times are pending. Results: [checks/applied-research-4](checks/applied-research-4/README.md). Sources: "Bilinear-filtered alpha-cutout coverage fit" and "3D modal tree sway" in [Bosun's ledger](BOSUN_MATHLAB_LEDGER.md).
+**MERGED on 2026-12-30.** One switch that is off (`rendering/mathdot/match_filtered_cutout_area`), the class `MathdotTreeSway` and the shader piece `swaying_tree`. On a Radeon, 200 swaying trees take 0.03 ms more. Results: [checks/applied-research-4](checks/applied-research-4/README.md). Sources: "Bilinear-filtered alpha-cutout coverage fit" and "3D modal tree sway" in [Bosun's ledger](BOSUN_MATHLAB_LEDGER.md).
 
 **Discoveries made while applying them.** They hold for other engines too.
 

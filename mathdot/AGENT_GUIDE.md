@@ -34,7 +34,7 @@ Then `#include` that file in a spatial shader. `MathdotShaders.get_pieces()` say
 
 ## Leaves, fences and trees
 
-- **Cutouts far away:** import leaf, grass and fence textures with `mipmaps/preserve_alpha_test_coverage` on and the material's `alpha_scissor_threshold` as `mipmaps/alpha_test_threshold`. Without it they thin out and vanish. `rendering/mathdot/match_filtered_cutout_area` makes that more exact: switch it on and import them again. Look at thin wire fences from afar, where it can be worse.
+- **Cutouts far away:** import leaf, grass and fence textures with `mipmaps/preserve_alpha_test_coverage` on and the material's `alpha_scissor_threshold` as `mipmaps/alpha_test_threshold`. **This import option is the big step.** Without it they swell, thin out or vanish. `rendering/mathdot/match_filtered_cutout_area` adds only a little on top: with palm, ivy and hair textures of a real game, 97 to 104 % of the true area stayed visible, against 88 to 100 % with the import option alone. To use it, switch it on and import them again. Look at thin wire fences from afar, where it can be worse.
 - **Trees near the camera:** if you know the branches, from a tree generator or a skeleton, `MathdotTreeSway` moves them. Its class reference has the code. To switch it off, don't call `advance()`. Use a plain wind shader for trees far away.
 
 ## Older repairs that the advisor doesn't list

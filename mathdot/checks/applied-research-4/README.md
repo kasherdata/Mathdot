@@ -55,7 +55,31 @@ Error of all branch ends in percent of their real motion, for Bosun's tree under
 
 Engine tests: `modules/mathdot/tests/test_mathdot_tree_sway.h` and `test_mathdot_fixes.h`. Ignoring the switch, leaving out the rest of the vibrations, or a wrong step each make a test fail.
 
-Made on 2026-12-30 with the software driver llvmpipe (Vulkan), 960 by 540. **Not known yet:** any time on a graphics card, Direct3D 12, other compression than BC3, and real textures and trees. Vertices moved by a shader have no motion vectors, so TAA may smear them a little, as with every wind shader.
+## On a graphics card
+
+2026-12-30, Radeon RX 9060 XT, Windows, Direct3D 12. `run.sh` passed; the sway differs from the processor's in 11 pixels, by 1 of 255.
+
+**Trees.** 200 trees, whole frame on the graphics card, three runs each:
+
+| | ms |
+| --- | --- |
+| at rest | 0.932, 0.924, 0.917 |
+| swaying | 0.963, 0.955, 0.949 |
+
+That is 0.03 ms for 200 trees. The processor needs 0.57 ms per frame for all 200. Coconut palms in a private copy of a real game sway without shader errors and without a measurable cost.
+
+**Real textures.** Four cutout textures of a real game, uncompressed, on a plane that shrinks from 160 to 18 pixels, cutoff 0.3. Visible area in percent of a picture without mipmaps and many times as fine; lowest and highest of the eight sizes:
+
+| | No option | Godot's option | New |
+| --- | --- | --- | --- |
+| palm frond | 125 to 151 | 94 to 100 | 100 to 103 |
+| fan palm | 115 to 147 | 93 to 100 | 99 to 101 |
+| ivy | 108 to 116 | 88 to 99 | 97 to 100 |
+| hair card | 117 to 133 | 95 to 99 | 99 to 104 |
+
+With the low cutoff of 0.3, leaves without an option get too large far away, not too thin. **Godot's option is the big step.** The new switch is more exact, but beside Godot's option the difference is hard to see. The game has no fence texture, so the wire's weak spot wasn't looked at with a real one.
+
+Otherwise made with the software driver llvmpipe (Vulkan), 960 by 540. **Not known yet:** other compression than BC3. Vertices moved by a shader have no motion vectors, so TAA may smear them a little, as with every wind shader.
 
 ## Run it
 
