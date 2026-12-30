@@ -1,0 +1,484 @@
+{
+  "signedAndGrazing": {
+    "res": {
+      "0": {
+        "n": 400,
+        "nativeDiff": 0,
+        "fixedDiff": 0,
+        "nativeRMSE": 0,
+        "fixedRMSE": 0,
+        "skyRMSE": 0,
+        "probeRMSE": 0
+      },
+      "1": {
+        "n": 400,
+        "nativeDiff": 0,
+        "fixedDiff": 0,
+        "nativeRMSE": 0,
+        "fixedRMSE": 0,
+        "skyRMSE": 0,
+        "probeRMSE": 0
+      },
+      "-1": {
+        "n": 400,
+        "nativeDiff": 400,
+        "fixedDiff": 0,
+        "nativeRMSE": 0.017138612723051,
+        "fixedRMSE": 0,
+        "skyRMSE": 1.0753347779576545,
+        "probeRMSE": 1.1393301805332143
+      },
+      "-0.8": {
+        "n": 400,
+        "nativeDiff": 400,
+        "fixedDiff": 0,
+        "nativeRMSE": 0.07255659235187,
+        "fixedRMSE": 0,
+        "skyRMSE": 0.9014517099837688,
+        "probeRMSE": 0.9530152463161465
+      },
+      "-0.2": {
+        "n": 400,
+        "nativeDiff": 400,
+        "fixedDiff": 0,
+        "nativeRMSE": 0.003622508399800595,
+        "fixedRMSE": 0,
+        "skyRMSE": 0.18536372156906522,
+        "probeRMSE": 0.19717220702680469
+      },
+      "-0.011": {
+        "n": 400,
+        "nativeDiff": 400,
+        "fixedDiff": 0,
+        "nativeRMSE": 0.00020275904398566488,
+        "fixedRMSE": 0,
+        "skyRMSE": 0.0091500096422395,
+        "probeRMSE": 0.009738275113848158
+      },
+      "-0.01": {
+        "n": 400,
+        "nativeDiff": 0,
+        "fixedDiff": 0,
+        "nativeRMSE": 0,
+        "fixedRMSE": 0,
+        "skyRMSE": 0,
+        "probeRMSE": 0
+      },
+      "-0.001": {
+        "n": 400,
+        "nativeDiff": 0,
+        "fixedDiff": 0,
+        "nativeRMSE": 0,
+        "fixedRMSE": 0,
+        "skyRMSE": 0,
+        "probeRMSE": 0
+      },
+      "0.001": {
+        "n": 400,
+        "nativeDiff": 0,
+        "fixedDiff": 0,
+        "nativeRMSE": 0,
+        "fixedRMSE": 0,
+        "skyRMSE": 0,
+        "probeRMSE": 0
+      },
+      "0.01": {
+        "n": 400,
+        "nativeDiff": 0,
+        "fixedDiff": 0,
+        "nativeRMSE": 0,
+        "fixedRMSE": 0,
+        "skyRMSE": 0,
+        "probeRMSE": 0
+      },
+      "0.011": {
+        "n": 400,
+        "nativeDiff": 0,
+        "fixedDiff": 0,
+        "nativeRMSE": 0,
+        "fixedRMSE": 0,
+        "skyRMSE": 0,
+        "probeRMSE": 0
+      },
+      "0.2": {
+        "n": 400,
+        "nativeDiff": 0,
+        "fixedDiff": 0,
+        "nativeRMSE": 0,
+        "fixedRMSE": 0,
+        "skyRMSE": 0,
+        "probeRMSE": 0
+      },
+      "0.8": {
+        "n": 400,
+        "nativeDiff": 0,
+        "fixedDiff": 0,
+        "nativeRMSE": 0,
+        "fixedRMSE": 0,
+        "skyRMSE": 0,
+        "probeRMSE": 0
+      }
+    },
+    "grazing": [
+      {
+        "a": -1,
+        "r": 0,
+        "probe": false,
+        "nativeFinite": true,
+        "correctedFinite": true
+      },
+      {
+        "a": -1,
+        "r": 0,
+        "probe": true,
+        "nativeFinite": true,
+        "correctedFinite": true
+      },
+      {
+        "a": -1,
+        "r": 0.199,
+        "probe": false,
+        "nativeFinite": true,
+        "correctedFinite": true
+      },
+      {
+        "a": -1,
+        "r": 0.199,
+        "probe": true,
+        "nativeFinite": true,
+        "correctedFinite": true
+      },
+      {
+        "a": -1,
+        "r": 0.2,
+        "probe": false,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": -1,
+        "r": 0.2,
+        "probe": true,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": -1,
+        "r": 0.35,
+        "probe": false,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": -1,
+        "r": 0.35,
+        "probe": true,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": -1,
+        "r": 0.7,
+        "probe": false,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": -1,
+        "r": 0.7,
+        "probe": true,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": -1,
+        "r": 1,
+        "probe": false,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": -1,
+        "r": 1,
+        "probe": true,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 0,
+        "probe": false,
+        "nativeFinite": true,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 0,
+        "probe": true,
+        "nativeFinite": true,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 0.199,
+        "probe": false,
+        "nativeFinite": true,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 0.199,
+        "probe": true,
+        "nativeFinite": true,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 0.2,
+        "probe": false,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 0.2,
+        "probe": true,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 0.35,
+        "probe": false,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 0.35,
+        "probe": true,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 0.7,
+        "probe": false,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 0.7,
+        "probe": true,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 1,
+        "probe": false,
+        "nativeFinite": false,
+        "correctedFinite": true
+      },
+      {
+        "a": 1,
+        "r": 1,
+        "probe": true,
+        "nativeFinite": false,
+        "correctedFinite": true
+      }
+    ],
+    "near": {
+      "oldInvalid": 16,
+      "newInvalid": 0,
+      "unchangedOutside": 604,
+      "outside": 604,
+      "maxStepOld": 1.2679778112110762,
+      "maxStepNew": 0.019957054885104512
+    }
+  },
+  "axial": {
+    "result": {
+      "sign_checker": {
+        "n": 1600,
+        "rawInvalid": 0,
+        "canonInvalid": 0,
+        "axialRefuse": 0,
+        "rawAxis": 2.454599232973332e-7,
+        "canonAxis": 2.251296849769369e-7,
+        "axialAxis": 2.5746265916076234e-7,
+        "brdfRMSE": [
+          6.027955828651029e-17,
+          1.7806035267628654e-17,
+          2.6217774472948095e-17,
+          1.1682744093331627e-17
+        ],
+        "accepted": 1600,
+        "dirErrorMax": [
+          7.393896667355491e-7,
+          7.393896667355491e-7,
+          7.393896667355491e-7
+        ]
+      },
+      "rotating_seam": {
+        "n": 1600,
+        "rawInvalid": 0,
+        "canonInvalid": 0,
+        "axialRefuse": 0,
+        "rawAxis": 0.070689188382474,
+        "canonAxis": 21.877458793586758,
+        "axialAxis": 2.6637703557352836e-7,
+        "brdfRMSE": [
+          0.0020965744679622713,
+          0.00902388521388556,
+          0.0015044425465678038,
+          0.002091793486592246
+        ],
+        "accepted": 1600,
+        "dirErrorMax": [
+          0.18369560552963116,
+          89.96235571317072,
+          7.393896667355491e-7
+        ]
+      },
+      "orthogonal_cross": {
+        "n": 1600,
+        "rawInvalid": 0,
+        "canonInvalid": 0,
+        "axialRefuse": 363,
+        "rawAxis": 17.85378026941331,
+        "canonAxis": 17.853780269413313,
+        "axialAxis": 2.6144894273793227e-7,
+        "brdfRMSE": [
+          0.0945203790827204,
+          0.09407308155405042,
+          0.041514843234911246,
+          0.011878542192357944
+        ],
+        "accepted": 1237,
+        "dirErrorMax": [
+          33.67623766629263,
+          33.67623766629271,
+          7.393896667355491e-7
+        ]
+      },
+      "alpha_variation": {
+        "n": 1600,
+        "rawInvalid": 0,
+        "canonInvalid": 0,
+        "axialRefuse": 0,
+        "rawAxis": 21.664399678561598,
+        "canonAxis": 33.2740624352353,
+        "axialAxis": 2.674438281306673e-7,
+        "brdfRMSE": [
+          0.004462098893410141,
+          0.0074477188839280955,
+          0.0022826426079033415,
+          0.0019093750446019459
+        ],
+        "accepted": 1600,
+        "dirErrorMax": [
+          40.40895893937468,
+          89.53989237638604,
+          7.393896667355491e-7
+        ]
+      },
+      "coherent_control": {
+        "n": 1600,
+        "rawInvalid": 0,
+        "canonInvalid": 0,
+        "axialRefuse": 0,
+        "rawAxis": 0.005713081942148782,
+        "canonAxis": 6.14898842494741,
+        "axialAxis": 2.511930623372355e-7,
+        "brdfRMSE": [
+          0.00045952359309545495,
+          0.0021343184080281096,
+          0.0006642651319273779,
+          0.00045882350099224413
+        ],
+        "accepted": 1600,
+        "dirErrorMax": [
+          0.009649984477054641,
+          88.84067823772413,
+          8.537736462515939e-7
+        ]
+      }
+    },
+    "exact": {
+      "raw": [
+        0,
+        0
+      ],
+      "axial": [
+        1,
+        0
+      ]
+    }
+  },
+  "quant": {
+    "n": 5000,
+    "rawInvalid": 0,
+    "rawRMSE": 0.13287760911288815,
+    "canonRMSE": 0.1328776079542569,
+    "axialRMSE": 0.06504786647208145,
+    "rawMax": 0.3051045832927993,
+    "axialMax": 0.14511590590690135,
+    "boundViol": 0,
+    "exactComplementaryUNORM8": {
+      "pair": [
+        [
+          1,
+          0.0039215686274509665
+        ],
+        [
+          -1,
+          -0.0039215686274509665
+        ]
+      ],
+      "mid": [
+        0,
+        0
+      ],
+      "axmid": [
+        1,
+        0.0039215686274509665
+      ],
+      "legacyFrameFinite": false,
+      "fallbackFrameFinite": true
+    }
+  },
+  "ambiguous": {
+    "encodedPair": [
+      [
+        255,
+        128
+      ],
+      [
+        0,
+        128
+      ]
+    ],
+    "raw": [
+      0,
+      0.0039215686274509665
+    ],
+    "axial": [
+      0.9999692430720021,
+      0
+    ],
+    "rawAxisError": 90,
+    "axialAxisError": 0
+  },
+  "publicControl": {
+    "n": 12,
+    "bad": 12,
+    "ordinary": 12
+  },
+  "independent": {
+    "n": 5000,
+    "max": 2.6645352591003757e-15,
+    "maxRelative": 2.8416181903964757e-15
+  }
+}
