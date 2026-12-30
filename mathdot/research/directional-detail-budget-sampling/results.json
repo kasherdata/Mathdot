@@ -1,0 +1,7179 @@
+{
+  "ordinary": {
+    "portrait": {
+      "n": 331776,
+      "stats": {
+        "lanczos": [
+          {
+            "rms": 0.04581478830951693,
+            "characterRms": 0.05865584661910736,
+            "edgeRms": 0.10524967848321083,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.04639039942570274,
+            "characterRms": 0.05901870242158091,
+            "edgeRms": 0.10664673624864048,
+            "characterN": 29865,
+            "edgeN": 7841,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.046478167799522435,
+            "characterRms": 0.05939162791867039,
+            "edgeRms": 0.10932450147901698,
+            "characterN": 29854,
+            "edgeN": 7817,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.04667474023559614,
+            "characterRms": 0.059883068722673655,
+            "edgeRms": 0.11078755877728338,
+            "characterN": 29814,
+            "edgeN": 7798,
+            "reads": 1327104
+          }
+        ],
+        "ewa": [
+          {
+            "rms": 0.046409916616775446,
+            "characterRms": 0.05879132235490574,
+            "edgeRms": 0.10408848574670532,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.04690687764783383,
+            "characterRms": 0.059079205333264585,
+            "edgeRms": 0.10544385555599724,
+            "characterN": 29865,
+            "edgeN": 7841,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.04708315095929999,
+            "characterRms": 0.059669077451213005,
+            "edgeRms": 0.10843708823568167,
+            "characterN": 29854,
+            "edgeN": 7817,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.04725180738263592,
+            "characterRms": 0.060029196392890755,
+            "edgeRms": 0.10980287608277056,
+            "characterN": 29814,
+            "edgeN": 7798,
+            "reads": 1327104
+          }
+        ],
+        "guide-lanczos": [
+          {
+            "rms": 0.02019138777210906,
+            "characterRms": 0.029766494487747878,
+            "edgeRms": 0.05034121446170657,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "reads": 1135426
+          },
+          {
+            "rms": 0.020790838322092317,
+            "characterRms": 0.0306816321914483,
+            "edgeRms": 0.05246643499396442,
+            "characterN": 29865,
+            "edgeN": 7841,
+            "reads": 1131490
+          },
+          {
+            "rms": 0.02136168556984027,
+            "characterRms": 0.03187403444965662,
+            "edgeRms": 0.05496148222122432,
+            "characterN": 29854,
+            "edgeN": 7817,
+            "reads": 1131854
+          },
+          {
+            "rms": 0.021633693609860307,
+            "characterRms": 0.032364466023850604,
+            "edgeRms": 0.05609995311361018,
+            "characterN": 29814,
+            "edgeN": 7798,
+            "reads": 1133022
+          }
+        ],
+        "guide-ewa": [
+          {
+            "rms": 0.022572616438922572,
+            "characterRms": 0.03166450119623301,
+            "edgeRms": 0.05112270623682101,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "reads": 1135426
+          },
+          {
+            "rms": 0.023253734851472183,
+            "characterRms": 0.03287097841612834,
+            "edgeRms": 0.05371743208903003,
+            "characterN": 29865,
+            "edgeN": 7841,
+            "reads": 1131490
+          },
+          {
+            "rms": 0.0238372299061604,
+            "characterRms": 0.03412207486966252,
+            "edgeRms": 0.05659031113649748,
+            "characterN": 29854,
+            "edgeN": 7817,
+            "reads": 1131854
+          },
+          {
+            "rms": 0.023982731581385506,
+            "characterRms": 0.034340657916670014,
+            "edgeRms": 0.05712064761123025,
+            "characterN": 29814,
+            "edgeN": 7798,
+            "reads": 1133022
+          }
+        ],
+        "tile-uniform": [
+          {
+            "rms": 0.028465074720791173,
+            "characterRms": 0.03362121528371951,
+            "edgeRms": 0.04280660564675424,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "valid": 82934,
+            "viol": 0,
+            "accepted": 56438,
+            "sumBound": 2770.038154689357,
+            "missing": 10,
+            "reads": 488770,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.028487356222383877,
+            "characterRms": 0.033524315158620574,
+            "edgeRms": 0.0480009612713106,
+            "characterN": 29865,
+            "edgeN": 7841,
+            "valid": 82929,
+            "viol": 0,
+            "accepted": 56155,
+            "sumBound": 2779.82943364062,
+            "missing": 15,
+            "reads": 498452,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.028303163164339812,
+            "characterRms": 0.03318507419774451,
+            "edgeRms": 0.04781243350565681,
+            "characterN": 29854,
+            "edgeN": 7817,
+            "valid": 82930,
+            "viol": 0,
+            "accepted": 56161,
+            "sumBound": 2777.998676806954,
+            "missing": 14,
+            "reads": 498008,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.02834324160634296,
+            "characterRms": 0.033444549548160084,
+            "edgeRms": 0.047824857856831146,
+            "characterN": 29814,
+            "edgeN": 7798,
+            "valid": 82932,
+            "viol": 0,
+            "accepted": 56142,
+            "sumBound": 2775.159797329744,
+            "missing": 12,
+            "reads": 498709,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          }
+        ],
+        "anisotropic": [
+          {
+            "rms": 0.028465074720791173,
+            "characterRms": 0.03362121528371951,
+            "edgeRms": 0.04280660564675424,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "valid": 82934,
+            "viol": 0,
+            "accepted": 56438,
+            "sumBound": 2770.038154689357,
+            "missing": 10,
+            "reads": 488770,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.028487356222383877,
+            "characterRms": 0.033524315158620574,
+            "edgeRms": 0.0480009612713106,
+            "characterN": 29865,
+            "edgeN": 7841,
+            "valid": 82929,
+            "viol": 0,
+            "accepted": 56155,
+            "sumBound": 2779.82943364062,
+            "missing": 15,
+            "reads": 498452,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.028303163164339812,
+            "characterRms": 0.03318507419774451,
+            "edgeRms": 0.04781243350565681,
+            "characterN": 29854,
+            "edgeN": 7817,
+            "valid": 82930,
+            "viol": 0,
+            "accepted": 56161,
+            "sumBound": 2777.998676806954,
+            "missing": 14,
+            "reads": 498008,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.02834324160634296,
+            "characterRms": 0.033444549548160084,
+            "edgeRms": 0.047824857856831146,
+            "characterN": 29814,
+            "edgeN": 7798,
+            "valid": 82932,
+            "viol": 0,
+            "accepted": 56142,
+            "sumBound": 2775.159797329744,
+            "missing": 12,
+            "reads": 498709,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          }
+        ],
+        "anisotropic-cover": [
+          {
+            "rms": 0.028333129338842584,
+            "characterRms": 0.0336482502958231,
+            "edgeRms": 0.04143997727415476,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 56445,
+            "sumBound": 2760.606229509267,
+            "missing": 0,
+            "reads": 493839,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 28,
+            "missingClasses": 28,
+            "allClasses": 1983
+          },
+          {
+            "rms": 0.028323857384167293,
+            "characterRms": 0.033597423594606525,
+            "edgeRms": 0.046839364736256925,
+            "characterN": 29865,
+            "edgeN": 7841,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 56154,
+            "sumBound": 2773.5786140998107,
+            "missing": 0,
+            "reads": 502331,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 22,
+            "missingClasses": 22,
+            "allClasses": 2003
+          },
+          {
+            "rms": 0.028162639571781112,
+            "characterRms": 0.03333782117369144,
+            "edgeRms": 0.04655759565646978,
+            "characterN": 29854,
+            "edgeN": 7817,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 56160,
+            "sumBound": 2771.185350908112,
+            "missing": 0,
+            "reads": 502065,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 25,
+            "missingClasses": 25,
+            "allClasses": 2005
+          },
+          {
+            "rms": 0.028192069888458973,
+            "characterRms": 0.033528652068551185,
+            "edgeRms": 0.046514211509444944,
+            "characterN": 29814,
+            "edgeN": 7798,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 56144,
+            "sumBound": 2767.792350910064,
+            "missing": 0,
+            "reads": 502600,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 21,
+            "missingClasses": 21,
+            "allClasses": 2002
+          }
+        ]
+      }
+    },
+    "close": {
+      "n": 331776,
+      "stats": {
+        "lanczos": [
+          {
+            "rms": 0.046412953726528615,
+            "characterRms": 0.05994956911353916,
+            "edgeRms": 0.10503664467217175,
+            "characterN": 29821,
+            "edgeN": 7829,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.047014776984275385,
+            "characterRms": 0.06037532204640038,
+            "edgeRms": 0.10667207584377417,
+            "characterN": 29865,
+            "edgeN": 8075,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.0471207274849964,
+            "characterRms": 0.060782083659657704,
+            "edgeRms": 0.10931894164283733,
+            "characterN": 29854,
+            "edgeN": 8051,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.04731944127547867,
+            "characterRms": 0.06127453724534399,
+            "edgeRms": 0.11058840357944305,
+            "characterN": 29814,
+            "edgeN": 8030,
+            "reads": 1327104
+          }
+        ],
+        "ewa": [
+          {
+            "rms": 0.04696891204889675,
+            "characterRms": 0.060013363652984056,
+            "edgeRms": 0.10386582617743825,
+            "characterN": 29821,
+            "edgeN": 7829,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.04747662256709714,
+            "characterRms": 0.060329929224739405,
+            "edgeRms": 0.10541394168951772,
+            "characterN": 29865,
+            "edgeN": 8075,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.04766345712801935,
+            "characterRms": 0.06093567569460419,
+            "edgeRms": 0.10832648240177484,
+            "characterN": 29854,
+            "edgeN": 8051,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.04782760500347906,
+            "characterRms": 0.06128467873203161,
+            "edgeRms": 0.10948083146242026,
+            "characterN": 29814,
+            "edgeN": 8030,
+            "reads": 1327104
+          }
+        ],
+        "guide-lanczos": [
+          {
+            "rms": 0.020635658888727183,
+            "characterRms": 0.03060218816886978,
+            "edgeRms": 0.05131993261806293,
+            "characterN": 29821,
+            "edgeN": 7829,
+            "reads": 1129542
+          },
+          {
+            "rms": 0.021217840882577273,
+            "characterRms": 0.031483030426799265,
+            "edgeRms": 0.05333173833814779,
+            "characterN": 29865,
+            "edgeN": 8075,
+            "reads": 1125541
+          },
+          {
+            "rms": 0.021730970041412997,
+            "characterRms": 0.03256020182673113,
+            "edgeRms": 0.05553559928764211,
+            "characterN": 29854,
+            "edgeN": 8051,
+            "reads": 1125886
+          },
+          {
+            "rms": 0.021961758336095715,
+            "characterRms": 0.032973442089539555,
+            "edgeRms": 0.05649103208802607,
+            "characterN": 29814,
+            "edgeN": 8030,
+            "reads": 1127018
+          }
+        ],
+        "guide-ewa": [
+          {
+            "rms": 0.023003849836572214,
+            "characterRms": 0.0325162489980073,
+            "edgeRms": 0.052112484718052354,
+            "characterN": 29821,
+            "edgeN": 7829,
+            "reads": 1129542
+          },
+          {
+            "rms": 0.023666683242029377,
+            "characterRms": 0.033679568624393974,
+            "edgeRms": 0.05457546039077651,
+            "characterN": 29865,
+            "edgeN": 8075,
+            "reads": 1125541
+          },
+          {
+            "rms": 0.02421462980842978,
+            "characterRms": 0.03485254941604429,
+            "edgeRms": 0.0572165153123675,
+            "characterN": 29854,
+            "edgeN": 8051,
+            "reads": 1125886
+          },
+          {
+            "rms": 0.02432510730455657,
+            "characterRms": 0.035004203882604314,
+            "edgeRms": 0.05757301630127332,
+            "characterN": 29814,
+            "edgeN": 8030,
+            "reads": 1127018
+          }
+        ],
+        "tile-uniform": [
+          {
+            "rms": 0.028949836045666942,
+            "characterRms": 0.034753408327066915,
+            "edgeRms": 0.042540272589688136,
+            "characterN": 29821,
+            "edgeN": 7829,
+            "valid": 82934,
+            "viol": 0,
+            "accepted": 55689,
+            "sumBound": 2849.7855289620115,
+            "missing": 10,
+            "reads": 496002,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.028995982183047966,
+            "characterRms": 0.03471427664604418,
+            "edgeRms": 0.04760891777343567,
+            "characterN": 29865,
+            "edgeN": 8075,
+            "valid": 82928,
+            "viol": 0,
+            "accepted": 55404,
+            "sumBound": 2862.7012327291663,
+            "missing": 16,
+            "reads": 505295,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.02881333210408956,
+            "characterRms": 0.03438323460163153,
+            "edgeRms": 0.04741703459928802,
+            "characterN": 29854,
+            "edgeN": 8051,
+            "valid": 82929,
+            "viol": 0,
+            "accepted": 55419,
+            "sumBound": 2861.02089510737,
+            "missing": 15,
+            "reads": 504564,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.028854302983970306,
+            "characterRms": 0.03463901309968092,
+            "edgeRms": 0.04757565000588109,
+            "characterN": 29814,
+            "edgeN": 8030,
+            "valid": 82932,
+            "viol": 0,
+            "accepted": 55413,
+            "sumBound": 2857.421776946662,
+            "missing": 12,
+            "reads": 504113,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          }
+        ],
+        "anisotropic": [
+          {
+            "rms": 0.028949836045666942,
+            "characterRms": 0.034753408327066915,
+            "edgeRms": 0.042540272589688136,
+            "characterN": 29821,
+            "edgeN": 7829,
+            "valid": 82934,
+            "viol": 0,
+            "accepted": 55689,
+            "sumBound": 2849.7855289620115,
+            "missing": 10,
+            "reads": 496002,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.028995982183047966,
+            "characterRms": 0.03471427664604418,
+            "edgeRms": 0.04760891777343567,
+            "characterN": 29865,
+            "edgeN": 8075,
+            "valid": 82928,
+            "viol": 0,
+            "accepted": 55404,
+            "sumBound": 2862.7012327291663,
+            "missing": 16,
+            "reads": 505295,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.02881333210408956,
+            "characterRms": 0.03438323460163153,
+            "edgeRms": 0.04741703459928802,
+            "characterN": 29854,
+            "edgeN": 8051,
+            "valid": 82929,
+            "viol": 0,
+            "accepted": 55419,
+            "sumBound": 2861.02089510737,
+            "missing": 15,
+            "reads": 504564,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.028854302983970306,
+            "characterRms": 0.03463901309968092,
+            "edgeRms": 0.04757565000588109,
+            "characterN": 29814,
+            "edgeN": 8030,
+            "valid": 82932,
+            "viol": 0,
+            "accepted": 55413,
+            "sumBound": 2857.421776946662,
+            "missing": 12,
+            "reads": 504113,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          }
+        ],
+        "anisotropic-cover": [
+          {
+            "rms": 0.028820110102883965,
+            "characterRms": 0.034779563268735686,
+            "edgeRms": 0.0412064016175586,
+            "characterN": 29821,
+            "edgeN": 7829,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 55696,
+            "sumBound": 2840.353603781926,
+            "missing": 0,
+            "reads": 501071,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 28,
+            "missingClasses": 28,
+            "allClasses": 2013
+          },
+          {
+            "rms": 0.02882951704406897,
+            "characterRms": 0.03477141372869843,
+            "edgeRms": 0.04643195713645816,
+            "characterN": 29865,
+            "edgeN": 8075,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 55402,
+            "sumBound": 2855.1339530153386,
+            "missing": 0,
+            "reads": 509187,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 23,
+            "missingClasses": 23,
+            "allClasses": 2033
+          },
+          {
+            "rms": 0.028669606191267513,
+            "characterRms": 0.034517523854915966,
+            "edgeRms": 0.0461487501645893,
+            "characterN": 29854,
+            "edgeN": 8051,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 55416,
+            "sumBound": 2851.5027609632148,
+            "missing": 0,
+            "reads": 508635,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 27,
+            "missingClasses": 27,
+            "allClasses": 2035
+          },
+          {
+            "rms": 0.02869550367470424,
+            "characterRms": 0.03469648331423503,
+            "edgeRms": 0.046227547847421835,
+            "characterN": 29814,
+            "edgeN": 8030,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 55413,
+            "sumBound": 2847.3604732545423,
+            "missing": 0,
+            "reads": 508034,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 23,
+            "missingClasses": 23,
+            "allClasses": 2032
+          }
+        ]
+      }
+    },
+    "dense": {
+      "n": 331776,
+      "stats": {
+        "lanczos": [
+          {
+            "rms": 0.08301616434291834,
+            "characterRms": 0.0862742468863469,
+            "edgeRms": 0.1389912734276874,
+            "characterN": 67453,
+            "edgeN": 17796,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.0837222126157307,
+            "characterRms": 0.08695831595272643,
+            "edgeRms": 0.1401207076291923,
+            "characterN": 67472,
+            "edgeN": 18018,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.08409123713029168,
+            "characterRms": 0.08743869696647498,
+            "edgeRms": 0.1423637309471213,
+            "characterN": 67468,
+            "edgeN": 17966,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.08422684952935561,
+            "characterRms": 0.08765363672759077,
+            "edgeRms": 0.14230528816946925,
+            "characterN": 67457,
+            "edgeN": 17983,
+            "reads": 1327104
+          }
+        ],
+        "ewa": [
+          {
+            "rms": 0.08229461529934186,
+            "characterRms": 0.08551197757312727,
+            "edgeRms": 0.1371972289791324,
+            "characterN": 67453,
+            "edgeN": 17796,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.08278205645975345,
+            "characterRms": 0.0859354228236084,
+            "edgeRms": 0.13804631526592911,
+            "characterN": 67472,
+            "edgeN": 18018,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.08328678184827007,
+            "characterRms": 0.08653198781104307,
+            "edgeRms": 0.14052929490964622,
+            "characterN": 67468,
+            "edgeN": 17966,
+            "reads": 1327104
+          },
+          {
+            "rms": 0.08339613736806313,
+            "characterRms": 0.0867152193113795,
+            "edgeRms": 0.14058353798111498,
+            "characterN": 67457,
+            "edgeN": 17983,
+            "reads": 1327104
+          }
+        ],
+        "guide-lanczos": [
+          {
+            "rms": 0.037929624149641544,
+            "characterRms": 0.03961275611803221,
+            "edgeRms": 0.06973676875752274,
+            "characterN": 67453,
+            "edgeN": 17796,
+            "reads": 925569
+          },
+          {
+            "rms": 0.039322182272301276,
+            "characterRms": 0.04109863248927843,
+            "edgeRms": 0.07259172410604431,
+            "characterN": 67472,
+            "edgeN": 18018,
+            "reads": 923201
+          },
+          {
+            "rms": 0.03975528997357968,
+            "characterRms": 0.04171345292543192,
+            "edgeRms": 0.07396915653477208,
+            "characterN": 67468,
+            "edgeN": 17966,
+            "reads": 923737
+          },
+          {
+            "rms": 0.039544901265110885,
+            "characterRms": 0.04160474334130595,
+            "edgeRms": 0.07343589468948518,
+            "characterN": 67457,
+            "edgeN": 17983,
+            "reads": 922946
+          }
+        ],
+        "guide-ewa": [
+          {
+            "rms": 0.03991087943478487,
+            "characterRms": 0.04138207526377619,
+            "edgeRms": 0.07116082169234156,
+            "characterN": 67453,
+            "edgeN": 17796,
+            "reads": 925569
+          },
+          {
+            "rms": 0.041323607875809354,
+            "characterRms": 0.042901726432399534,
+            "edgeRms": 0.07417195856737438,
+            "characterN": 67472,
+            "edgeN": 18018,
+            "reads": 923201
+          },
+          {
+            "rms": 0.04194885743056558,
+            "characterRms": 0.0437147151476806,
+            "edgeRms": 0.07611128651717808,
+            "characterN": 67468,
+            "edgeN": 17966,
+            "reads": 923737
+          },
+          {
+            "rms": 0.04147205600154819,
+            "characterRms": 0.043277746837406386,
+            "edgeRms": 0.07487267836179975,
+            "characterN": 67457,
+            "edgeN": 17983,
+            "reads": 922946
+          }
+        ],
+        "tile-uniform": [
+          {
+            "rms": 0.03925957031836969,
+            "characterRms": 0.03804600013025624,
+            "edgeRms": 0.04856446515868448,
+            "characterN": 67453,
+            "edgeN": 17796,
+            "valid": 82924,
+            "viol": 0,
+            "accepted": 47109,
+            "sumBound": 4140.813635595965,
+            "missing": 20,
+            "reads": 739807,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.03937650579064132,
+            "characterRms": 0.03808081918742152,
+            "edgeRms": 0.04821378529652954,
+            "characterN": 67472,
+            "edgeN": 18018,
+            "valid": 82921,
+            "viol": 0,
+            "accepted": 47011,
+            "sumBound": 4147.180048632914,
+            "missing": 23,
+            "reads": 742148,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.039309504841418666,
+            "characterRms": 0.0380051274052536,
+            "edgeRms": 0.048498708366327165,
+            "characterN": 67468,
+            "edgeN": 17966,
+            "valid": 82920,
+            "viol": 0,
+            "accepted": 46966,
+            "sumBound": 4145.650428044037,
+            "missing": 24,
+            "reads": 750009,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.03926168290670016,
+            "characterRms": 0.03793001164102265,
+            "edgeRms": 0.04814900859184092,
+            "characterN": 67457,
+            "edgeN": 17983,
+            "valid": 82925,
+            "viol": 0,
+            "accepted": 46971,
+            "sumBound": 4163.396124978344,
+            "missing": 19,
+            "reads": 741501,
+            "counts": [
+              1296,
+              0,
+              0
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          }
+        ],
+        "anisotropic": [
+          {
+            "rms": 0.038762458612733086,
+            "characterRms": 0.03804600013025624,
+            "edgeRms": 0.04856504820800469,
+            "characterN": 67453,
+            "edgeN": 17796,
+            "valid": 82924,
+            "viol": 0,
+            "accepted": 47113,
+            "sumBound": 4104.839625498924,
+            "missing": 20,
+            "reads": 739796,
+            "counts": [
+              1251,
+              0,
+              45
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.03887604359026396,
+            "characterRms": 0.03808081918742152,
+            "edgeRms": 0.04820981523935361,
+            "characterN": 67472,
+            "edgeN": 18018,
+            "valid": 82921,
+            "viol": 0,
+            "accepted": 47015,
+            "sumBound": 4109.956983562171,
+            "missing": 23,
+            "reads": 742046,
+            "counts": [
+              1251,
+              0,
+              45
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.03880502315880836,
+            "characterRms": 0.0380051274052536,
+            "edgeRms": 0.048493329459065024,
+            "characterN": 67468,
+            "edgeN": 17966,
+            "valid": 82920,
+            "viol": 0,
+            "accepted": 46970,
+            "sumBound": 4108.112741261942,
+            "missing": 24,
+            "reads": 749900,
+            "counts": [
+              1251,
+              0,
+              45
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          },
+          {
+            "rms": 0.03875697088494261,
+            "characterRms": 0.03793001164102265,
+            "edgeRms": 0.048139141851279904,
+            "characterN": 67457,
+            "edgeN": 17983,
+            "valid": 82925,
+            "viol": 0,
+            "accepted": 46975,
+            "sumBound": 4126.832526825438,
+            "missing": 19,
+            "reads": 741431,
+            "counts": [
+              1251,
+              0,
+              45
+            ],
+            "moved": 0,
+            "missingClasses": 0,
+            "allClasses": 0
+          }
+        ],
+        "anisotropic-cover": [
+          {
+            "rms": 0.03861975139600241,
+            "characterRms": 0.037854884027735416,
+            "edgeRms": 0.04790271465124923,
+            "characterN": 67453,
+            "edgeN": 17796,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 47105,
+            "sumBound": 4089.255208916927,
+            "missing": 0,
+            "reads": 745386,
+            "counts": [
+              1251,
+              0,
+              45
+            ],
+            "moved": 61,
+            "missingClasses": 61,
+            "allClasses": 3309
+          },
+          {
+            "rms": 0.038723362906706055,
+            "characterRms": 0.03794420923439825,
+            "edgeRms": 0.04752588719884693,
+            "characterN": 67472,
+            "edgeN": 18018,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 46998,
+            "sumBound": 4098.279521263598,
+            "missing": 0,
+            "reads": 748205,
+            "counts": [
+              1251,
+              0,
+              45
+            ],
+            "moved": 55,
+            "missingClasses": 55,
+            "allClasses": 3345
+          },
+          {
+            "rms": 0.03862378100406762,
+            "characterRms": 0.037774434604690925,
+            "edgeRms": 0.04773030608675412,
+            "characterN": 67468,
+            "edgeN": 17966,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 46962,
+            "sumBound": 4096.756309448373,
+            "missing": 0,
+            "reads": 756747,
+            "counts": [
+              1251,
+              0,
+              45
+            ],
+            "moved": 66,
+            "missingClasses": 66,
+            "allClasses": 3345
+          },
+          {
+            "rms": 0.03866106504443848,
+            "characterRms": 0.037811650103487374,
+            "edgeRms": 0.04768314229322524,
+            "characterN": 67457,
+            "edgeN": 17983,
+            "valid": 82944,
+            "viol": 0,
+            "accepted": 46962,
+            "sumBound": 4115.547038998635,
+            "missing": 0,
+            "reads": 747754,
+            "counts": [
+              1251,
+              0,
+              45
+            ],
+            "moved": 59,
+            "missingClasses": 59,
+            "allClasses": 3343
+          }
+        ]
+      }
+    }
+  },
+  "axis": {
+    "ordinary": {
+      "n": 248832,
+      "frames": [
+        {
+          "counts": [
+            1296,
+            0,
+            0,
+            0,
+            0
+          ],
+          "flips": 0,
+          "baseline": {
+            "rms": 0.01688154266560772,
+            "characterRms": 0.023531114896459784,
+            "edgeRms": 0.034579333270119784,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1136515,
+            "held": 3,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.020080343991705375,
+            "characterRms": 0.02611977093122277,
+            "edgeRms": 0.032081143222106846,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1136515,
+            "held": 3,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.01688154266560772,
+            "characterRms": 0.023531114896459784,
+            "edgeRms": 0.034579333270119784,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1136515,
+            "held": 3,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.01688154266560772,
+            "characterRms": 0.023531114896459784,
+            "edgeRms": 0.034579333270119784,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1136515,
+            "held": 3,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          }
+        },
+        {
+          "counts": [
+            1296,
+            0,
+            0,
+            0,
+            0
+          ],
+          "flips": 0,
+          "baseline": {
+            "rms": 0.017414638869662182,
+            "characterRms": 0.024063147483242724,
+            "edgeRms": 0.037130401602139956,
+            "characterN": 29873,
+            "edgeN": 7839,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1131922,
+            "held": 15,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.020543538478493394,
+            "characterRms": 0.02669994485987681,
+            "edgeRms": 0.0348282682560072,
+            "characterN": 29873,
+            "edgeN": 7839,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1131922,
+            "held": 15,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.017414638869662182,
+            "characterRms": 0.024063147483242724,
+            "edgeRms": 0.037130401602139956,
+            "characterN": 29873,
+            "edgeN": 7839,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1131922,
+            "held": 15,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.017414638869662182,
+            "characterRms": 0.024063147483242724,
+            "edgeRms": 0.037130401602139956,
+            "characterN": 29873,
+            "edgeN": 7839,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1131922,
+            "held": 15,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          }
+        },
+        {
+          "counts": [
+            1296,
+            0,
+            0,
+            0,
+            0
+          ],
+          "flips": 0,
+          "baseline": {
+            "rms": 0.017558319226826526,
+            "characterRms": 0.024656507697781088,
+            "edgeRms": 0.03810231020960345,
+            "characterN": 29856,
+            "edgeN": 7815,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1132668,
+            "held": 12,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.020668594249614935,
+            "characterRms": 0.02723046152219857,
+            "edgeRms": 0.03592174193283985,
+            "characterN": 29856,
+            "edgeN": 7815,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1132668,
+            "held": 12,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.017558319226826526,
+            "characterRms": 0.024656507697781088,
+            "edgeRms": 0.03810231020960345,
+            "characterN": 29856,
+            "edgeN": 7815,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1132668,
+            "held": 12,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.017558319226826526,
+            "characterRms": 0.024656507697781088,
+            "edgeRms": 0.03810231020960345,
+            "characterN": 29856,
+            "edgeN": 7815,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 1132668,
+            "held": 12,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.014891469529827369,
+        "hybrid": 0.014891469529827369,
+        "fade": 0.014891469529827369,
+        "n": 165888
+      }
+    },
+    "high": {
+      "n": 414720,
+      "frames": [
+        {
+          "counts": [
+            1091,
+            54,
+            151,
+            0,
+            0
+          ],
+          "flips": 0,
+          "baseline": {
+            "rms": 0.04445260424143403,
+            "characterRms": 0.07250645254859538,
+            "edgeRms": 0.056982017357262736,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "selectedRms": 0.06615091432411604,
+            "selectedN": 13120,
+            "seamRms": 0.0568846940255192,
+            "seamN": 842,
+            "reads": 1136515,
+            "held": 3,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.038998311481448895,
+            "characterRms": 0.06156999239434905,
+            "edgeRms": 0.05044150788579681,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "selectedRms": 0.05219015518952612,
+            "selectedN": 13120,
+            "seamRms": 0.05301082246917055,
+            "seamN": 842,
+            "reads": 1136515,
+            "held": 3,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.03588501021798313,
+            "characterRms": 0.05781652744402636,
+            "edgeRms": 0.056973033556819576,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "selectedRms": 0.00020168178018636278,
+            "selectedN": 13120,
+            "seamRms": 0.06907339306666267,
+            "seamN": 842,
+            "reads": 969907,
+            "held": 3,
+            "viol": 0,
+            "bound": 0.000336398146341461,
+            "missing": 9272,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.03611075399938968,
+            "characterRms": 0.05820614869446871,
+            "edgeRms": 0.056973033556819576,
+            "characterN": 29821,
+            "edgeN": 7596,
+            "selectedRms": 0.010138480902989053,
+            "selectedN": 13120,
+            "seamRms": 0.056117286580219757,
+            "seamN": 842,
+            "reads": 995106,
+            "held": 3,
+            "viol": 0,
+            "bound": 0.000336398146341461,
+            "missing": 22044,
+            "seams": 1588
+          }
+        },
+        {
+          "counts": [
+            1090,
+            55,
+            151,
+            0,
+            0
+          ],
+          "flips": 1,
+          "baseline": {
+            "rms": 0.04474087886774568,
+            "characterRms": 0.07276638773731459,
+            "edgeRms": 0.058680036706118203,
+            "characterN": 29873,
+            "edgeN": 7839,
+            "selectedRms": 0.06613051000376452,
+            "selectedN": 13184,
+            "seamRms": 0.05750805376478383,
+            "seamN": 857,
+            "reads": 1131922,
+            "held": 15,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.03929389381850549,
+            "characterRms": 0.06187169056458739,
+            "edgeRms": 0.05217180955269453,
+            "characterN": 29873,
+            "edgeN": 7839,
+            "selectedRms": 0.05214902656268623,
+            "selectedN": 13184,
+            "seamRms": 0.05426476730912123,
+            "seamN": 857,
+            "reads": 1131922,
+            "held": 15,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.03620857992719702,
+            "characterRms": 0.058113879423556274,
+            "edgeRms": 0.0586696703288846,
+            "characterN": 29873,
+            "edgeN": 7839,
+            "selectedRms": 0.0002012741442433825,
+            "selectedN": 13184,
+            "seamRms": 0.0693642466821033,
+            "seamN": 857,
+            "reads": 964448,
+            "held": 15,
+            "viol": 0,
+            "bound": 0.00033583723300970616,
+            "missing": 9384,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.036449452943695664,
+            "characterRms": 0.058530474565839534,
+            "edgeRms": 0.0586696703288846,
+            "characterN": 29873,
+            "edgeN": 7839,
+            "selectedRms": 0.010495053689630482,
+            "selectedN": 13184,
+            "seamRms": 0.0569043215286553,
+            "seamN": 857,
+            "reads": 989987,
+            "held": 15,
+            "viol": 0,
+            "bound": 0.00033583723300970616,
+            "missing": 22376,
+            "seams": 1616
+          }
+        },
+        {
+          "counts": [
+            1089,
+            56,
+            151,
+            0,
+            0
+          ],
+          "flips": 3,
+          "baseline": {
+            "rms": 0.044671493058461284,
+            "characterRms": 0.07276912389384606,
+            "edgeRms": 0.059055808546747,
+            "characterN": 29856,
+            "edgeN": 7815,
+            "selectedRms": 0.06609705869914224,
+            "selectedN": 13248,
+            "seamRms": 0.05964781365992166,
+            "seamN": 858,
+            "reads": 1132668,
+            "held": 12,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.039199131007009946,
+            "characterRms": 0.06183452518203434,
+            "edgeRms": 0.052470169942881444,
+            "characterN": 29856,
+            "edgeN": 7815,
+            "selectedRms": 0.052128453303146326,
+            "selectedN": 13248,
+            "seamRms": 0.05453579323576191,
+            "seamN": 858,
+            "reads": 1132668,
+            "held": 12,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.036091441225746944,
+            "characterRms": 0.058053735966406755,
+            "edgeRms": 0.05904727479423515,
+            "characterN": 29856,
+            "edgeN": 7815,
+            "selectedRms": 0.00020103115531366886,
+            "selectedN": 13248,
+            "seamRms": 0.06961503204985048,
+            "seamN": 858,
+            "reads": 964436,
+            "held": 12,
+            "viol": 0,
+            "bound": 0.0003352817391304319,
+            "missing": 9384,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.036337793178516126,
+            "characterRms": 0.05847911383420047,
+            "edgeRms": 0.05904727479423515,
+            "characterN": 29856,
+            "edgeN": 7815,
+            "selectedRms": 0.010571358990929184,
+            "selectedN": 13248,
+            "seamRms": 0.057360094630852766,
+            "seamN": 858,
+            "reads": 990010,
+            "held": 12,
+            "viol": 0,
+            "bound": 0.0003352817391304319,
+            "missing": 22376,
+            "seams": 1616
+          }
+        },
+        {
+          "counts": [
+            1089,
+            57,
+            150,
+            0,
+            0
+          ],
+          "flips": 2,
+          "baseline": {
+            "rms": 0.044808297135886646,
+            "characterRms": 0.07309557074812328,
+            "edgeRms": 0.060383073358477216,
+            "characterN": 29819,
+            "edgeN": 7801,
+            "selectedRms": 0.06589265672426461,
+            "selectedN": 13248,
+            "seamRms": 0.05640260684996528,
+            "seamN": 858,
+            "reads": 1133962,
+            "held": 35,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.03939543423088618,
+            "characterRms": 0.06226185407966653,
+            "edgeRms": 0.05395792077492032,
+            "characterN": 29819,
+            "edgeN": 7801,
+            "selectedRms": 0.052016802810257695,
+            "selectedN": 13248,
+            "seamRms": 0.05157219666616679,
+            "seamN": 858,
+            "reads": 1133962,
+            "held": 35,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.0363168232356862,
+            "characterRms": 0.058538951132329486,
+            "edgeRms": 0.06037512928215753,
+            "characterN": 29819,
+            "edgeN": 7801,
+            "selectedRms": 0.00020027182932549561,
+            "selectedN": 13248,
+            "seamRms": 0.06871431557316357,
+            "seamN": 858,
+            "reads": 965749,
+            "held": 35,
+            "viol": 0,
+            "bound": 0.0003345239130434756,
+            "missing": 9384,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.03654395366558016,
+            "characterRms": 0.05893081472696984,
+            "edgeRms": 0.06037512928215753,
+            "characterN": 29819,
+            "edgeN": 7801,
+            "selectedRms": 0.01018089438722882,
+            "selectedN": 13248,
+            "seamRms": 0.055225493243266914,
+            "seamN": 858,
+            "reads": 991306,
+            "held": 35,
+            "viol": 0,
+            "bound": 0.0003345239130434756,
+            "missing": 22376,
+            "seams": 1616
+          }
+        },
+        {
+          "counts": [
+            1091,
+            56,
+            149,
+            0,
+            0
+          ],
+          "flips": 4,
+          "baseline": {
+            "rms": 0.04469234318448598,
+            "characterRms": 0.07284591556249995,
+            "edgeRms": 0.05864213290013834,
+            "characterN": 29863,
+            "edgeN": 7836,
+            "selectedRms": 0.06587313938763503,
+            "selectedN": 13120,
+            "seamRms": 0.0547611308228083,
+            "seamN": 858,
+            "reads": 1132979,
+            "held": 16,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.039217334290977984,
+            "characterRms": 0.06190408544352422,
+            "edgeRms": 0.05224004845367798,
+            "characterN": 29863,
+            "edgeN": 7836,
+            "selectedRms": 0.05198674020294093,
+            "selectedN": 13120,
+            "seamRms": 0.05150758039830935,
+            "seamN": 858,
+            "reads": 1132979,
+            "held": 16,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.03625917879317427,
+            "characterRms": 0.05839864475004029,
+            "edgeRms": 0.05863506723117882,
+            "characterN": 29863,
+            "edgeN": 7836,
+            "selectedRms": 0.0002000593237861274,
+            "selectedN": 13120,
+            "seamRms": 0.06929180324678126,
+            "seamN": 858,
+            "reads": 966364,
+            "held": 16,
+            "viol": 0,
+            "bound": 0.0003348677073170711,
+            "missing": 9320,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.03647835893088147,
+            "characterRms": 0.058776543688129436,
+            "edgeRms": 0.05863506723117882,
+            "characterN": 29863,
+            "edgeN": 7836,
+            "selectedRms": 0.010041340151165725,
+            "selectedN": 13120,
+            "seamRms": 0.05550735430684267,
+            "seamN": 858,
+            "reads": 991660,
+            "held": 16,
+            "viol": 0,
+            "bound": 0.0003348677073170711,
+            "missing": 22260,
+            "seams": 1612
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.030266619774122136,
+        "hybrid": 0.02946326729409869,
+        "fade": 0.029519351494119536,
+        "n": 331776
+      }
+    },
+    "high-dense": {
+      "n": 414720,
+      "frames": [
+        {
+          "counts": [
+            1126,
+            24,
+            146,
+            0,
+            0
+          ],
+          "flips": 0,
+          "baseline": {
+            "rms": 0.07189760925094356,
+            "characterRms": 0.07192861899023749,
+            "edgeRms": 0.0700286481584413,
+            "characterN": 67453,
+            "edgeN": 17796,
+            "selectedRms": 0.07434145766920293,
+            "selectedN": 10880,
+            "seamRms": 0.07861002748440647,
+            "seamN": 1108,
+            "reads": 930278,
+            "held": 29,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.06276541647169465,
+            "characterRms": 0.06288005779019876,
+            "edgeRms": 0.06402393188111774,
+            "characterN": 67453,
+            "edgeN": 17796,
+            "selectedRms": 0.05834777530825903,
+            "selectedN": 10880,
+            "seamRms": 0.07525812083446912,
+            "seamN": 1108,
+            "reads": 930278,
+            "held": 29,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.06664467279240893,
+            "characterRms": 0.06744845111284478,
+            "edgeRms": 0.07002770870104102,
+            "characterN": 67453,
+            "edgeN": 17796,
+            "selectedRms": 0.00021505969105001753,
+            "selectedN": 10880,
+            "seamRms": 0.07858692741726825,
+            "seamN": 1108,
+            "reads": 788069,
+            "held": 29,
+            "viol": 0,
+            "bound": 0.00036117694117647725,
+            "missing": 11696,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.06694857209632539,
+            "characterRms": 0.06755556987145185,
+            "edgeRms": 0.07002770870104102,
+            "characterN": 67453,
+            "edgeN": 17796,
+            "selectedRms": 0.01759412157946348,
+            "selectedN": 10880,
+            "seamRms": 0.0694222713856795,
+            "seamN": 1108,
+            "reads": 820736,
+            "held": 29,
+            "viol": 0,
+            "bound": 0.00036117694117647725,
+            "missing": 27680,
+            "seams": 2060
+          }
+        },
+        {
+          "counts": [
+            1125,
+            25,
+            146,
+            0,
+            0
+          ],
+          "flips": 1,
+          "baseline": {
+            "rms": 0.07211343952474299,
+            "characterRms": 0.07216818816007298,
+            "edgeRms": 0.07091038665470693,
+            "characterN": 67472,
+            "edgeN": 18007,
+            "selectedRms": 0.07427705786216302,
+            "selectedN": 10944,
+            "seamRms": 0.07748480970828855,
+            "seamN": 1123,
+            "reads": 927581,
+            "held": 31,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.06293000294814541,
+            "characterRms": 0.06304512984733232,
+            "edgeRms": 0.06469563627968747,
+            "characterN": 67472,
+            "edgeN": 18007,
+            "selectedRms": 0.058267755374617425,
+            "selectedN": 10944,
+            "seamRms": 0.07484230172831009,
+            "seamN": 1123,
+            "reads": 927581,
+            "held": 31,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.06686099886509646,
+            "characterRms": 0.06768519286759019,
+            "edgeRms": 0.0709085492696884,
+            "characterN": 67472,
+            "edgeN": 18007,
+            "selectedRms": 0.00021449827924170634,
+            "selectedN": 10944,
+            "seamRms": 0.07825789532268547,
+            "seamN": 1123,
+            "reads": 784502,
+            "held": 31,
+            "viol": 0,
+            "bound": 0.0003603563157894804,
+            "missing": 11808,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.06717248686530501,
+            "characterRms": 0.06780241028918085,
+            "edgeRms": 0.0709085492696884,
+            "characterN": 67472,
+            "edgeN": 18007,
+            "selectedRms": 0.01778948330779436,
+            "selectedN": 10944,
+            "seamRms": 0.06902405625006182,
+            "seamN": 1123,
+            "reads": 817502,
+            "held": 31,
+            "viol": 0,
+            "bound": 0.0003603563157894804,
+            "missing": 28012,
+            "seams": 2088
+          }
+        },
+        {
+          "counts": [
+            1125,
+            26,
+            145,
+            0,
+            0
+          ],
+          "flips": 4,
+          "baseline": {
+            "rms": 0.07213299017829393,
+            "characterRms": 0.07223067740102783,
+            "edgeRms": 0.07166112722103662,
+            "characterN": 67475,
+            "edgeN": 17956,
+            "selectedRms": 0.07417370117196066,
+            "selectedN": 10944,
+            "seamRms": 0.07761967701032894,
+            "seamN": 1153,
+            "reads": 928829,
+            "held": 38,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.06297800409361916,
+            "characterRms": 0.06315124762088384,
+            "edgeRms": 0.06552140478290981,
+            "characterN": 67475,
+            "edgeN": 17956,
+            "selectedRms": 0.058208352118289064,
+            "selectedN": 10944,
+            "seamRms": 0.07538370464744815,
+            "seamN": 1153,
+            "reads": 928829,
+            "held": 38,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.06688445083652557,
+            "characterRms": 0.06775489919465688,
+            "edgeRms": 0.0716590441592209,
+            "characterN": 67475,
+            "edgeN": 17956,
+            "selectedRms": 0.00021508055955787557,
+            "selectedN": 10944,
+            "seamRms": 0.0765978071653886,
+            "seamN": 1153,
+            "reads": 785526,
+            "held": 38,
+            "viol": 0,
+            "bound": 0.00035920888888889545,
+            "missing": 12064,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.06720557709591703,
+            "characterRms": 0.06788392128175084,
+            "edgeRms": 0.0716590441592209,
+            "characterN": 67475,
+            "edgeN": 17956,
+            "selectedRms": 0.018066389734139435,
+            "selectedN": 10944,
+            "seamRms": 0.06802018976559077,
+            "seamN": 1153,
+            "reads": 819245,
+            "held": 38,
+            "viol": 0,
+            "bound": 0.00035920888888889545,
+            "missing": 28516,
+            "seams": 2128
+          }
+        },
+        {
+          "counts": [
+            1125,
+            27,
+            144,
+            0,
+            0
+          ],
+          "flips": 2,
+          "baseline": {
+            "rms": 0.07201121964903227,
+            "characterRms": 0.07203352189448949,
+            "edgeRms": 0.07111542733947342,
+            "characterN": 67459,
+            "edgeN": 17974,
+            "selectedRms": 0.07398620933919815,
+            "selectedN": 10944,
+            "seamRms": 0.0772492098789373,
+            "seamN": 1169,
+            "reads": 927599,
+            "held": 39,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.06287675515977992,
+            "characterRms": 0.06297457221454607,
+            "edgeRms": 0.06511853637666655,
+            "characterN": 67459,
+            "edgeN": 17974,
+            "selectedRms": 0.0580809482013412,
+            "selectedN": 10944,
+            "seamRms": 0.07490395722166089,
+            "seamN": 1169,
+            "reads": 927599,
+            "held": 39,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.06677605140906545,
+            "characterRms": 0.06757147980112152,
+            "edgeRms": 0.07111419031018092,
+            "characterN": 67459,
+            "edgeN": 17974,
+            "selectedRms": 0.0002142192314023361,
+            "selectedN": 10944,
+            "seamRms": 0.07638308633372931,
+            "seamN": 1169,
+            "reads": 784175,
+            "held": 39,
+            "viol": 0,
+            "bound": 0.00035829152046784276,
+            "missing": 12192,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.06709234148526674,
+            "characterRms": 0.06769442500152324,
+            "edgeRms": 0.07111419031018092,
+            "characterN": 67459,
+            "edgeN": 17974,
+            "selectedRms": 0.017915020265259606,
+            "selectedN": 10944,
+            "seamRms": 0.06765640284507095,
+            "seamN": 1169,
+            "reads": 818286,
+            "held": 39,
+            "viol": 0,
+            "bound": 0.00035829152046784276,
+            "missing": 28900,
+            "seams": 2160
+          }
+        },
+        {
+          "counts": [
+            1128,
+            27,
+            141,
+            0,
+            0
+          ],
+          "flips": 5,
+          "baseline": {
+            "rms": 0.0719940842932339,
+            "characterRms": 0.07203172471720402,
+            "edgeRms": 0.07069069612433644,
+            "characterN": 67489,
+            "edgeN": 18042,
+            "selectedRms": 0.07363467313428394,
+            "selectedN": 10752,
+            "seamRms": 0.07643544259939808,
+            "seamN": 1137,
+            "reads": 927912,
+            "held": 28,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.06277749964736333,
+            "characterRms": 0.06287284746338621,
+            "edgeRms": 0.06452641720132343,
+            "characterN": 67489,
+            "edgeN": 18042,
+            "selectedRms": 0.057802968040785184,
+            "selectedN": 10752,
+            "seamRms": 0.07385966856062601,
+            "seamN": 1137,
+            "reads": 927912,
+            "held": 28,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.06690104033682658,
+            "characterRms": 0.06762199154821642,
+            "edgeRms": 0.07068964450641796,
+            "characterN": 67489,
+            "edgeN": 18042,
+            "selectedRms": 0.00021390701119929014,
+            "selectedN": 10752,
+            "seamRms": 0.07611042214741108,
+            "seamN": 1137,
+            "reads": 787167,
+            "held": 28,
+            "viol": 0,
+            "bound": 0.0003575395833333396,
+            "missing": 11824,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.0671966753839732,
+            "characterRms": 0.06773704951144695,
+            "edgeRms": 0.07068964450641796,
+            "characterN": 67489,
+            "edgeN": 18042,
+            "selectedRms": 0.017489161774287342,
+            "selectedN": 10752,
+            "seamRms": 0.06726034383185565,
+            "seamN": 1137,
+            "reads": 820088,
+            "held": 28,
+            "viol": 0,
+            "bound": 0.0003575395833333396,
+            "missing": 28012,
+            "seams": 2096
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.04707015762979432,
+        "hybrid": 0.046911332118815735,
+        "fade": 0.04692740650441011,
+        "n": 331776
+      }
+    },
+    "isotropic": {
+      "n": 248832,
+      "frames": [
+        {
+          "counts": [
+            1145,
+            0,
+            151,
+            0,
+            0
+          ],
+          "flips": 0,
+          "baseline": {
+            "rms": 0.044104168639943285,
+            "characterRms": 0.07191218250107101,
+            "edgeRms": 0.05691350388945667,
+            "characterN": 29821,
+            "edgeN": 7829,
+            "selectedRms": 0.07198721821534067,
+            "selectedN": 9664,
+            "seamRms": 0.06906373331594139,
+            "seamN": 354,
+            "reads": 1130655,
+            "held": 24,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.038825439494420744,
+            "characterRms": 0.061265359932581163,
+            "edgeRms": 0.05049459707366907,
+            "characterN": 29821,
+            "edgeN": 7829,
+            "selectedRms": 0.056353237680501794,
+            "selectedN": 9664,
+            "seamRms": 0.06007192564791282,
+            "seamN": 354,
+            "reads": 1130655,
+            "held": 24,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.03668580615679627,
+            "characterRms": 0.05919788870793297,
+            "edgeRms": 0.05690795237615711,
+            "characterN": 29821,
+            "edgeN": 7829,
+            "selectedRms": 0.00022515299216234913,
+            "selectedN": 9664,
+            "seamRms": 0.09061458595913495,
+            "seamN": 354,
+            "reads": 1010131,
+            "held": 24,
+            "viol": 0,
+            "bound": 0.0003777200000000033,
+            "missing": 4600,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.036814795067409235,
+            "characterRms": 0.059420196727233886,
+            "edgeRms": 0.05690795237615711,
+            "characterN": 29821,
+            "edgeN": 7829,
+            "selectedRms": 0.009023414336727747,
+            "selectedN": 9664,
+            "seamRms": 0.07127267769088366,
+            "seamN": 354,
+            "reads": 1021133,
+            "held": 24,
+            "viol": 0,
+            "bound": 0.0003777200000000033,
+            "missing": 10308,
+            "seams": 668
+          }
+        },
+        {
+          "counts": [
+            1145,
+            0,
+            151,
+            0,
+            0
+          ],
+          "flips": 0,
+          "baseline": {
+            "rms": 0.04437998929096851,
+            "characterRms": 0.07215015905687117,
+            "edgeRms": 0.058434482568873646,
+            "characterN": 29873,
+            "edgeN": 8073,
+            "selectedRms": 0.07198819490237715,
+            "selectedN": 9664,
+            "seamRms": 0.06888229561290543,
+            "seamN": 354,
+            "reads": 1125993,
+            "held": 38,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.039106821599723875,
+            "characterRms": 0.06154172159569911,
+            "edgeRms": 0.052006039437281694,
+            "characterN": 29873,
+            "edgeN": 8073,
+            "selectedRms": 0.05635463543493079,
+            "selectedN": 9664,
+            "seamRms": 0.05996960857261558,
+            "seamN": 354,
+            "reads": 1125993,
+            "held": 38,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.03701656702494261,
+            "characterRms": 0.05951048421459967,
+            "edgeRms": 0.05842910380054778,
+            "characterN": 29873,
+            "edgeN": 8073,
+            "selectedRms": 0.00022516970591133036,
+            "selectedN": 9664,
+            "seamRms": 0.09052111091198498,
+            "seamN": 354,
+            "reads": 1005464,
+            "held": 38,
+            "viol": 0,
+            "bound": 0.0003777200000000033,
+            "missing": 4600,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.03714453251829125,
+            "characterRms": 0.05973146073010212,
+            "edgeRms": 0.05842910380054778,
+            "characterN": 29873,
+            "edgeN": 8073,
+            "selectedRms": 0.009027836224566184,
+            "selectedN": 9664,
+            "seamRms": 0.071144652416405,
+            "seamN": 354,
+            "reads": 1016480,
+            "held": 38,
+            "viol": 0,
+            "bound": 0.0003777200000000033,
+            "missing": 10308,
+            "seams": 668
+          }
+        },
+        {
+          "counts": [
+            1145,
+            0,
+            151,
+            0,
+            0
+          ],
+          "flips": 0,
+          "baseline": {
+            "rms": 0.04435264063251141,
+            "characterRms": 0.07222524815057912,
+            "edgeRms": 0.05898081859241053,
+            "characterN": 29856,
+            "edgeN": 8049,
+            "selectedRms": 0.07198933839567109,
+            "selectedN": 9664,
+            "seamRms": 0.06877521779269631,
+            "seamN": 354,
+            "reads": 1126716,
+            "held": 33,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.03903991932893405,
+            "characterRms": 0.061554061355969934,
+            "edgeRms": 0.05247682348699292,
+            "characterN": 29856,
+            "edgeN": 8049,
+            "selectedRms": 0.056356176047920106,
+            "selectedN": 9664,
+            "seamRms": 0.059986085534804015,
+            "seamN": 354,
+            "reads": 1126716,
+            "held": 33,
+            "viol": 0,
+            "bound": 0,
+            "missing": 0,
+            "seams": 0
+          },
+          "hybrid": {
+            "rms": 0.03698351310349455,
+            "characterRms": 0.0595931005869638,
+            "edgeRms": 0.058976186104159126,
+            "characterN": 29856,
+            "edgeN": 8049,
+            "selectedRms": 0.0002251851489300885,
+            "selectedN": 9664,
+            "seamRms": 0.09046366695939248,
+            "seamN": 354,
+            "reads": 1006186,
+            "held": 33,
+            "viol": 0,
+            "bound": 0.0003777200000000033,
+            "missing": 4600,
+            "seams": 0
+          },
+          "fade": {
+            "rms": 0.03711174463960097,
+            "characterRms": 0.05981415942273696,
+            "edgeRms": 0.058976186104159126,
+            "characterN": 29856,
+            "edgeN": 8049,
+            "selectedRms": 0.009033200316020843,
+            "selectedN": 9664,
+            "seamRms": 0.07106786750936885,
+            "seamN": 354,
+            "reads": 1017208,
+            "held": 33,
+            "viol": 0,
+            "bound": 0.0003777200000000033,
+            "missing": 10308,
+            "seams": 668
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.030089340283571592,
+        "hybrid": 0.030088806009741585,
+        "fade": 0.030088813023695673,
+        "n": 165888
+      }
+    }
+  },
+  "directional": {
+    "diag-exact": {
+      "n": 110592,
+      "frames": [
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            497,
+            0,
+            0,
+            0,
+            0,
+            79
+          ],
+          "dpN": [
+            497,
+            0,
+            0,
+            0,
+            0,
+            79
+          ],
+          "flips": 0,
+          "chosenIds": [
+            0,
+            0,
+            16,
+            0,
+            0,
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              15,
+              0.00007199999999999997,
+              0.00007199999999999997,
+              0.000029249999999871132
+            ],
+            [
+              3,
+              15,
+              0.00026999999999999995,
+              0.00026999999999999995,
+              0.00010968749999985433
+            ],
+            [
+              4,
+              15,
+              0.00007799999999999997,
+              0.00007799999999999997,
+              0.00003168749999969547
+            ],
+            [
+              5,
+              15,
+              0.00047999999999999996,
+              0.00047999999999999996,
+              0.0001949999999998336
+            ],
+            [
+              7,
+              15,
+              0.00030000000000000003,
+              0.00030000000000000003,
+              0.0001218749999997712
+            ],
+            [
+              9,
+              15,
+              0.00005999999999999999,
+              0.00005999999999999999,
+              0.00002437499999983602
+            ],
+            [
+              11,
+              15,
+              0.00033,
+              0.00033,
+              0.00013406249999977114
+            ],
+            [
+              14,
+              15,
+              0.00005999999999999999,
+              0.00005999999999999999,
+              0.000024374999999765758
+            ]
+          ],
+          "base": {
+            "rms": 0.03444645980877374,
+            "characterRms": 0.05558896238380597,
+            "edgeRms": 0.05408520668253414,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.048799484033559985,
+            "selectedN": 5056,
+            "seamRms": 0.05715428567863268,
+            "seamN": 478,
+            "reads": 501355,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.03444645980877374,
+            "characterRms": 0.05558896238380597,
+            "edgeRms": 0.05408520668253414,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.048799484033559985,
+            "selectedN": 5056,
+            "seamRms": 0.05715428567863268,
+            "seamN": 478,
+            "reads": 501355,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.02947540383498895,
+            "characterRms": 0.04696807499070324,
+            "edgeRms": 0.05406268398757099,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.00007688147890380254,
+            "selectedN": 5056,
+            "seamRms": 0.050896670544760166,
+            "seamN": 478,
+            "reads": 424816,
+            "viol": 0,
+            "held": 7,
+            "bound": 0.0001614303797466791
+          },
+          "dp": {
+            "rms": 0.02947540383498895,
+            "characterRms": 0.04696807499070324,
+            "edgeRms": 0.05406268398757099,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.00007688147890380254,
+            "selectedN": 5056,
+            "seamRms": 0.050896670544760166,
+            "seamN": 478,
+            "reads": 424816,
+            "viol": 0,
+            "held": 7,
+            "bound": 0.0001614303797466791
+          },
+          "fade": {
+            "rms": 0.03001953127424737,
+            "characterRms": 0.04791736823230488,
+            "edgeRms": 0.05406268398757099,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.01536361603812668,
+            "selectedN": 5056,
+            "seamRms": 0.059826424979408994,
+            "seamN": 478,
+            "reads": 439713,
+            "viol": 0,
+            "held": 7,
+            "bound": 0.0001614303797466791
+          },
+          "prefilterOracle": {
+            "rms": 0.03635066409239325,
+            "characterRms": 0.0570660072515449,
+            "edgeRms": 0.05054682427997869,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.051084446664216035,
+            "selectedN": 5056,
+            "seamRms": 0.0646524492454253,
+            "seamN": 478,
+            "reads": 501355,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          }
+        },
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            500,
+            0,
+            0,
+            0,
+            0,
+            76
+          ],
+          "dpN": [
+            500,
+            0,
+            0,
+            0,
+            0,
+            76
+          ],
+          "flips": 3,
+          "chosenIds": [
+            0,
+            0,
+            14,
+            0,
+            0,
+            62,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              15,
+              0.00007199999999999997,
+              0.00007199999999999997,
+              0.000029249999999871132
+            ],
+            [
+              3,
+              15,
+              0.00026999999999999995,
+              0.00026999999999999995,
+              0.00010968749999985433
+            ],
+            [
+              4,
+              15,
+              0.00007799999999999997,
+              0.00007799999999999997,
+              0.00003168749999969547
+            ],
+            [
+              5,
+              15,
+              0.00047999999999999996,
+              0.00047999999999999996,
+              0.0001949999999998336
+            ],
+            [
+              7,
+              15,
+              0.00030000000000000003,
+              0.00030000000000000003,
+              0.0001218749999997712
+            ],
+            [
+              9,
+              15,
+              0.00005999999999999999,
+              0.00005999999999999999,
+              0.00002437499999983602
+            ],
+            [
+              11,
+              15,
+              0.00033,
+              0.00033,
+              0.00013406249999977114
+            ],
+            [
+              14,
+              15,
+              0.00005999999999999999,
+              0.00005999999999999999,
+              0.000024374999999765758
+            ]
+          ],
+          "base": {
+            "rms": 0.03471517007646111,
+            "characterRms": 0.0557251757863816,
+            "edgeRms": 0.04668356552628781,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.04941801465647064,
+            "selectedN": 4864,
+            "seamRms": 0.05969851505046987,
+            "seamN": 462,
+            "reads": 498006,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.03471517007646111,
+            "characterRms": 0.0557251757863816,
+            "edgeRms": 0.04668356552628781,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.04941801465647064,
+            "selectedN": 4864,
+            "seamRms": 0.05969851505046987,
+            "seamN": 462,
+            "reads": 498006,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.029787419740523464,
+            "characterRms": 0.04711794408833214,
+            "edgeRms": 0.04668091491228298,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.0000768590334771285,
+            "selectedN": 4864,
+            "seamRms": 0.04896526410465749,
+            "seamN": 462,
+            "reads": 424194,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.00016446710526300088
+          },
+          "dp": {
+            "rms": 0.029787419740523464,
+            "characterRms": 0.04711794408833214,
+            "edgeRms": 0.04668091491228298,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.0000768590334771285,
+            "selectedN": 4864,
+            "seamRms": 0.04896526410465749,
+            "seamN": 462,
+            "reads": 424194,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.00016446710526300088
+          },
+          "fade": {
+            "rms": 0.030257434349031807,
+            "characterRms": 0.04794472423307156,
+            "edgeRms": 0.04668091491228298,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.01462527422247486,
+            "selectedN": 4864,
+            "seamRms": 0.060223042002441204,
+            "seamN": 462,
+            "reads": 438793,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.00016446710526300088
+          },
+          "prefilterOracle": {
+            "rms": 0.03639302581862661,
+            "characterRms": 0.05691290741376817,
+            "edgeRms": 0.045797691812365926,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.05154468347251729,
+            "selectedN": 4864,
+            "seamRms": 0.06532743268906577,
+            "seamN": 462,
+            "reads": 498006,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          }
+        },
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            501,
+            0,
+            0,
+            0,
+            0,
+            75
+          ],
+          "dpN": [
+            501,
+            0,
+            0,
+            0,
+            0,
+            75
+          ],
+          "flips": 3,
+          "chosenIds": [
+            0,
+            0,
+            12,
+            0,
+            0,
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              15,
+              0.00007199999999999997,
+              0.00007199999999999997,
+              0.000029249999999871132
+            ],
+            [
+              3,
+              15,
+              0.00026999999999999995,
+              0.00026999999999999995,
+              0.00010968749999985433
+            ],
+            [
+              4,
+              15,
+              0.00007799999999999997,
+              0.00007799999999999997,
+              0.00003168749999969547
+            ],
+            [
+              5,
+              15,
+              0.00047999999999999996,
+              0.00047999999999999996,
+              0.0001949999999998336
+            ],
+            [
+              7,
+              15,
+              0.00030000000000000003,
+              0.00030000000000000003,
+              0.0001218749999997712
+            ],
+            [
+              9,
+              15,
+              0.00005999999999999999,
+              0.00005999999999999999,
+              0.00002437499999983602
+            ],
+            [
+              11,
+              15,
+              0.00033,
+              0.00033,
+              0.00013406249999977114
+            ],
+            [
+              14,
+              15,
+              0.00005999999999999999,
+              0.00005999999999999999,
+              0.000024374999999765758
+            ]
+          ],
+          "base": {
+            "rms": 0.03425630845590666,
+            "characterRms": 0.05500451948071942,
+            "edgeRms": 0.044644023176950764,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.04984524105156229,
+            "selectedN": 4800,
+            "seamRms": 0.06538932787577452,
+            "seamN": 462,
+            "reads": 498485,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.03425630845590666,
+            "characterRms": 0.05500451948071942,
+            "edgeRms": 0.044644023176950764,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.04984524105156229,
+            "selectedN": 4800,
+            "seamRms": 0.06538932787577452,
+            "seamN": 462,
+            "reads": 498485,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.029262170742187003,
+            "characterRms": 0.04628172070275707,
+            "edgeRms": 0.04462891869249029,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.00007774418322412857,
+            "selectedN": 4800,
+            "seamRms": 0.05028580500767348,
+            "seamN": 462,
+            "reads": 425552,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.0001684799999998421
+          },
+          "dp": {
+            "rms": 0.029262170742187003,
+            "characterRms": 0.04628172070275707,
+            "edgeRms": 0.04462891869249029,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.00007774418322412857,
+            "selectedN": 4800,
+            "seamRms": 0.05028580500767348,
+            "seamN": 462,
+            "reads": 425552,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.0001684799999998421
+          },
+          "fade": {
+            "rms": 0.029681500073226282,
+            "characterRms": 0.04701954100654706,
+            "edgeRms": 0.04462891869249029,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.01377792238902223,
+            "selectedN": 4800,
+            "seamRms": 0.06266222673903032,
+            "seamN": 462,
+            "reads": 440092,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.0001684799999998421
+          },
+          "prefilterOracle": {
+            "rms": 0.035910841928206066,
+            "characterRms": 0.05613018636463095,
+            "edgeRms": 0.042567725908707436,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.05194869718151693,
+            "selectedN": 4800,
+            "seamRms": 0.06672841568042832,
+            "seamN": 462,
+            "reads": 498485,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.027110638101337656,
+        "axis": 0.027110638101337656,
+        "quantile": 0.024883592430295965,
+        "dp": 0.024883592430295965,
+        "fade": 0.025090819602550687,
+        "n": 73728
+      }
+    },
+    "diag-offset": {
+      "n": 110592,
+      "frames": [
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            497,
+            0,
+            0,
+            0,
+            0,
+            79
+          ],
+          "dpN": [
+            497,
+            0,
+            0,
+            0,
+            0,
+            79
+          ],
+          "flips": 0,
+          "chosenIds": [
+            0,
+            0,
+            16,
+            0,
+            0,
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01328244856997164,
+              0.01971640723885211,
+              0.0075260740896223805
+            ],
+            [
+              3,
+              64,
+              0.02507361278122429,
+              0.029096057153016126,
+              0.01179949818718109
+            ],
+            [
+              4,
+              64,
+              0.03124254525912938,
+              0.046471836022357695,
+              0.017713327464697313
+            ],
+            [
+              5,
+              64,
+              0.02876481375642799,
+              0.0333508673324122,
+              0.01357525976128788
+            ],
+            [
+              7,
+              64,
+              0.03931652413484804,
+              0.04564458411202897,
+              0.018474084221598706
+            ],
+            [
+              9,
+              64,
+              0.016852298700482653,
+              0.02504826421134398,
+              0.009552500953398952
+            ],
+            [
+              11,
+              64,
+              0.03933688419578491,
+              0.04566321587533396,
+              0.018490435642007065
+            ],
+            [
+              14,
+              64,
+              0.02403266625893988,
+              0.03574747548054835,
+              0.013564587354823066
+            ]
+          ],
+          "base": {
+            "rms": 0.03503004201978723,
+            "characterRms": 0.05659457385809854,
+            "edgeRms": 0.05212118348405462,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.05078848295407149,
+            "selectedN": 5056,
+            "seamRms": 0.0624379748956778,
+            "seamN": 478,
+            "reads": 501355,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.03503004201978723,
+            "characterRms": 0.05659457385809854,
+            "edgeRms": 0.05212118348405462,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.05078848295407149,
+            "selectedN": 5056,
+            "seamRms": 0.0624379748956778,
+            "seamN": 478,
+            "reads": 501355,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.029937707503180592,
+            "characterRms": 0.0477747206426841,
+            "edgeRms": 0.05208714869716773,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.010549823208823292,
+            "selectedN": 5056,
+            "seamRms": 0.04823813422567486,
+            "seamN": 478,
+            "reads": 425458,
+            "viol": 0,
+            "held": 7,
+            "bound": 0.012973198198426511
+          },
+          "dp": {
+            "rms": 0.02989310973409221,
+            "characterRms": 0.047696955875191335,
+            "edgeRms": 0.05209606347419761,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.010003418163063653,
+            "selectedN": 5056,
+            "seamRms": 0.04760511634329661,
+            "seamN": 478,
+            "reads": 425867,
+            "viol": 0,
+            "held": 7,
+            "bound": 0.01235010823284883
+          },
+          "fade": {
+            "rms": 0.030392514803898405,
+            "characterRms": 0.04856716100198813,
+            "edgeRms": 0.05209606347419761,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.017876865335048262,
+            "selectedN": 5056,
+            "seamRms": 0.05741975612636543,
+            "seamN": 478,
+            "reads": 438261,
+            "viol": 0,
+            "held": 7,
+            "bound": 0.01235010823284883
+          },
+          "prefilterOracle": {
+            "rms": 0.03615981543703079,
+            "characterRms": 0.05672763773550569,
+            "edgeRms": 0.0483768800456008,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.05134782455728394,
+            "selectedN": 5056,
+            "seamRms": 0.06527851458742324,
+            "seamN": 478,
+            "reads": 501355,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          }
+        },
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            500,
+            0,
+            0,
+            0,
+            0,
+            76
+          ],
+          "dpN": [
+            500,
+            0,
+            0,
+            0,
+            0,
+            76
+          ],
+          "flips": 3,
+          "chosenIds": [
+            0,
+            0,
+            14,
+            0,
+            0,
+            62,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01328244856997164,
+              0.01971640723885211,
+              0.0075260740896223805
+            ],
+            [
+              3,
+              64,
+              0.02507361278122429,
+              0.029096057153016126,
+              0.01179949818718109
+            ],
+            [
+              4,
+              64,
+              0.03124254525912938,
+              0.046471836022357695,
+              0.017713327464697313
+            ],
+            [
+              5,
+              64,
+              0.02876481375642799,
+              0.0333508673324122,
+              0.01357525976128788
+            ],
+            [
+              7,
+              64,
+              0.03931652413484804,
+              0.04564458411202897,
+              0.018474084221598706
+            ],
+            [
+              9,
+              64,
+              0.016852298700482653,
+              0.02504826421134398,
+              0.009552500953398952
+            ],
+            [
+              11,
+              64,
+              0.03933688419578491,
+              0.04566321587533396,
+              0.018490435642007065
+            ],
+            [
+              14,
+              64,
+              0.02403266625893988,
+              0.03574747548054835,
+              0.013564587354823066
+            ]
+          ],
+          "base": {
+            "rms": 0.035089605071072574,
+            "characterRms": 0.05637451263149311,
+            "edgeRms": 0.05110693961200071,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.051252639442572225,
+            "selectedN": 4864,
+            "seamRms": 0.06208868337932838,
+            "seamN": 462,
+            "reads": 498006,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.035089605071072574,
+            "characterRms": 0.05637451263149311,
+            "edgeRms": 0.05110693961200071,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.051252639442572225,
+            "selectedN": 4864,
+            "seamRms": 0.06208868337932838,
+            "seamN": 462,
+            "reads": 498006,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.030123986020071394,
+            "characterRms": 0.047710127288555386,
+            "edgeRms": 0.05109878878073834,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.010622137873753877,
+            "selectedN": 4864,
+            "seamRms": 0.04835558627414895,
+            "seamN": 462,
+            "reads": 424838,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.013083489422234352
+          },
+          "dp": {
+            "rms": 0.030083645641459895,
+            "characterRms": 0.04763918800078507,
+            "edgeRms": 0.05110296316798425,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.010081278733300907,
+            "selectedN": 4864,
+            "seamRms": 0.04765985172480107,
+            "seamN": 462,
+            "reads": 425230,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.012460936084927996
+          },
+          "fade": {
+            "rms": 0.030563277832405488,
+            "characterRms": 0.04848196180772741,
+            "edgeRms": 0.05110296316798425,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.017946872845008174,
+            "selectedN": 4864,
+            "seamRms": 0.05632529892877671,
+            "seamN": 462,
+            "reads": 437340,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.012460936084927996
+          },
+          "prefilterOracle": {
+            "rms": 0.036115603097627125,
+            "characterRms": 0.05641860363630462,
+            "edgeRms": 0.04684183888261645,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.05168545190133252,
+            "selectedN": 4864,
+            "seamRms": 0.06525741300420011,
+            "seamN": 462,
+            "reads": 498006,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          }
+        },
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            501,
+            0,
+            0,
+            0,
+            0,
+            75
+          ],
+          "dpN": [
+            501,
+            0,
+            0,
+            0,
+            0,
+            75
+          ],
+          "flips": 3,
+          "chosenIds": [
+            0,
+            0,
+            12,
+            0,
+            0,
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01328244856997164,
+              0.01971640723885211,
+              0.0075260740896223805
+            ],
+            [
+              3,
+              64,
+              0.02507361278122429,
+              0.029096057153016126,
+              0.01179949818718109
+            ],
+            [
+              4,
+              64,
+              0.03124254525912938,
+              0.046471836022357695,
+              0.017713327464697313
+            ],
+            [
+              5,
+              64,
+              0.02876481375642799,
+              0.0333508673324122,
+              0.01357525976128788
+            ],
+            [
+              7,
+              64,
+              0.03931652413484804,
+              0.04564458411202897,
+              0.018474084221598706
+            ],
+            [
+              9,
+              64,
+              0.016852298700482653,
+              0.02504826421134398,
+              0.009552500953398952
+            ],
+            [
+              11,
+              64,
+              0.03933688419578491,
+              0.04566321587533396,
+              0.018490435642007065
+            ],
+            [
+              14,
+              64,
+              0.02403266625893988,
+              0.03574747548054835,
+              0.013564587354823066
+            ]
+          ],
+          "base": {
+            "rms": 0.03521141715119968,
+            "characterRms": 0.056659407759655174,
+            "edgeRms": 0.051483313316120716,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.051766823838918646,
+            "selectedN": 4800,
+            "seamRms": 0.06293379660731847,
+            "seamN": 462,
+            "reads": 498485,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.03521141715119968,
+            "characterRms": 0.056659407759655174,
+            "edgeRms": 0.051483313316120716,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.051766823838918646,
+            "selectedN": 4800,
+            "seamRms": 0.06293379660731847,
+            "seamN": 462,
+            "reads": 498485,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.03024889395549832,
+            "characterRms": 0.048016072658749895,
+            "edgeRms": 0.05146972061932796,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.01072039434338385,
+            "selectedN": 4800,
+            "seamRms": 0.04912516743567188,
+            "seamN": 462,
+            "reads": 426201,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.013229234261258946
+          },
+          "dp": {
+            "rms": 0.03020358808166843,
+            "characterRms": 0.047936574442097195,
+            "edgeRms": 0.05146792060092299,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.010177989308328436,
+            "selectedN": 4800,
+            "seamRms": 0.048246822562999024,
+            "seamN": 462,
+            "reads": 426595,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.012607390053820942
+          },
+          "fade": {
+            "rms": 0.030675900589298255,
+            "characterRms": 0.04876473357021543,
+            "edgeRms": 0.05146792060092299,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.018011754271966406,
+            "selectedN": 4800,
+            "seamRms": 0.05729937864835778,
+            "seamN": 462,
+            "reads": 438680,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.012607390053820942
+          },
+          "prefilterOracle": {
+            "rms": 0.036248207751324264,
+            "characterRms": 0.0567309355974093,
+            "edgeRms": 0.04753163205334053,
+            "characterN": 13236,
+            "edgeN": 3685,
+            "selectedRms": 0.05209618445614029,
+            "selectedN": 4800,
+            "seamRms": 0.06556007648272792,
+            "seamN": 462,
+            "reads": 498485,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.02869328730541294,
+        "axis": 0.02869328730541294,
+        "quantile": 0.025856516932705676,
+        "dp": 0.02582917669731952,
+        "fade": 0.026110448664137708,
+        "n": 73728
+      }
+    },
+    "diag-rotated": {
+      "n": 110592,
+      "frames": [
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            529,
+            0,
+            0,
+            0,
+            0,
+            47
+          ],
+          "dpN": [
+            529,
+            0,
+            0,
+            0,
+            0,
+            47
+          ],
+          "flips": 0,
+          "chosenIds": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            31,
+            0,
+            0,
+            0,
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01784449116384267,
+              0.02437206672318889,
+              0.009232555758799128
+            ],
+            [
+              3,
+              64,
+              0.01912380405343223,
+              0.019123804053432242,
+              0.008754885435241772
+            ],
+            [
+              4,
+              64,
+              0.04216098192208958,
+              0.05758868070282467,
+              0.021933415565000086
+            ],
+            [
+              5,
+              64,
+              0.021895439508224736,
+              0.021895439508224746,
+              0.010062052206915712
+            ],
+            [
+              7,
+              64,
+              0.030018606162490993,
+              0.030018606162491007,
+              0.013714768660950274
+            ],
+            [
+              9,
+              64,
+              0.02270488642429837,
+              0.031012150375442683,
+              0.011813697431949485
+            ],
+            [
+              11,
+              64,
+              0.03002649660699318,
+              0.030026496606993195,
+              0.013725082313739222
+            ],
+            [
+              14,
+              64,
+              0.03243144210954816,
+              0.044298872532817814,
+              0.016871815252434304
+            ]
+          ],
+          "base": {
+            "rms": 0.0669395989632907,
+            "characterRms": 0.06570359584923864,
+            "edgeRms": 0.06703327943208544,
+            "characterN": 28891,
+            "edgeN": 8225,
+            "selectedRms": 0.07731065460430599,
+            "selectedN": 3008,
+            "seamRms": 0.09557286697904663,
+            "seamN": 450,
+            "reads": 406283,
+            "viol": 0,
+            "held": 14,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.0669395989632907,
+            "characterRms": 0.06570359584923864,
+            "edgeRms": 0.06703327943208544,
+            "characterN": 28891,
+            "edgeN": 8225,
+            "selectedRms": 0.07731065460430599,
+            "selectedN": 3008,
+            "seamRms": 0.09557286697904663,
+            "seamN": 450,
+            "reads": 406283,
+            "viol": 0,
+            "held": 14,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.06318318724770146,
+            "characterRms": 0.06309517591662778,
+            "edgeRms": 0.06703327236344783,
+            "characterN": 28891,
+            "edgeN": 8225,
+            "selectedRms": 0.010428834537943271,
+            "selectedN": 3008,
+            "seamRms": 0.08371058568787657,
+            "seamN": 450,
+            "reads": 360241,
+            "viol": 0,
+            "held": 14,
+            "bound": 0.01128284117059943
+          },
+          "dp": {
+            "rms": 0.06327619421086571,
+            "characterRms": 0.06315154701270656,
+            "edgeRms": 0.06703327236344783,
+            "characterN": 28891,
+            "edgeN": 8225,
+            "selectedRms": 0.01038037401992275,
+            "selectedN": 3008,
+            "seamRms": 0.09152618171353816,
+            "seamN": 450,
+            "reads": 360137,
+            "viol": 0,
+            "held": 14,
+            "bound": 0.011117869836687834
+          },
+          "fade": {
+            "rms": 0.06372956350559746,
+            "characterRms": 0.06330087619208029,
+            "edgeRms": 0.06703327236344783,
+            "characterN": 28891,
+            "edgeN": 8225,
+            "selectedRms": 0.028520513695242302,
+            "selectedN": 3008,
+            "seamRms": 0.09007776959648055,
+            "seamN": 450,
+            "reads": 373005,
+            "viol": 0,
+            "held": 14,
+            "bound": 0.011117869836687834
+          },
+          "prefilterOracle": {
+            "rms": 0.060240212898304675,
+            "characterRms": 0.059555603412928995,
+            "edgeRms": 0.06023635587843895,
+            "characterN": 28891,
+            "edgeN": 8225,
+            "selectedRms": 0.06245325340407584,
+            "selectedN": 3008,
+            "seamRms": 0.09210966055450978,
+            "seamN": 450,
+            "reads": 406283,
+            "viol": 0,
+            "held": 14,
+            "bound": 0
+          }
+        },
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            530,
+            0,
+            0,
+            0,
+            0,
+            46
+          ],
+          "dpN": [
+            530,
+            0,
+            0,
+            0,
+            0,
+            46
+          ],
+          "flips": 1,
+          "chosenIds": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01784449116384267,
+              0.02437206672318889,
+              0.009232555758799128
+            ],
+            [
+              3,
+              64,
+              0.01912380405343223,
+              0.019123804053432242,
+              0.008754885435241772
+            ],
+            [
+              4,
+              64,
+              0.04216098192208958,
+              0.05758868070282467,
+              0.021933415565000086
+            ],
+            [
+              5,
+              64,
+              0.021895439508224736,
+              0.021895439508224746,
+              0.010062052206915712
+            ],
+            [
+              7,
+              64,
+              0.030018606162490993,
+              0.030018606162491007,
+              0.013714768660950274
+            ],
+            [
+              9,
+              64,
+              0.02270488642429837,
+              0.031012150375442683,
+              0.011813697431949485
+            ],
+            [
+              11,
+              64,
+              0.03002649660699318,
+              0.030026496606993195,
+              0.013725082313739222
+            ],
+            [
+              14,
+              64,
+              0.03243144210954816,
+              0.044298872532817814,
+              0.016871815252434304
+            ]
+          ],
+          "base": {
+            "rms": 0.0671329121907918,
+            "characterRms": 0.06586451152332433,
+            "edgeRms": 0.06755223939422153,
+            "characterN": 28841,
+            "edgeN": 8311,
+            "selectedRms": 0.0774883168197201,
+            "selectedN": 2944,
+            "seamRms": 0.09570531529808209,
+            "seamN": 434,
+            "reads": 404229,
+            "viol": 0,
+            "held": 23,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.0671329121907918,
+            "characterRms": 0.06586451152332433,
+            "edgeRms": 0.06755223939422153,
+            "characterN": 28841,
+            "edgeN": 8311,
+            "selectedRms": 0.0774883168197201,
+            "selectedN": 2944,
+            "seamRms": 0.09570531529808209,
+            "seamN": 434,
+            "reads": 404229,
+            "viol": 0,
+            "held": 23,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.06345400346938036,
+            "characterRms": 0.06334216034325477,
+            "edgeRms": 0.06755224203707812,
+            "characterN": 28841,
+            "edgeN": 8311,
+            "selectedRms": 0.010447237920513493,
+            "selectedN": 2944,
+            "seamRms": 0.08414737604352265,
+            "seamN": 434,
+            "reads": 359080,
+            "viol": 0,
+            "held": 23,
+            "bound": 0.011305530637987431
+          },
+          "dp": {
+            "rms": 0.06354326131807071,
+            "characterRms": 0.06339534753139073,
+            "edgeRms": 0.06755224203707812,
+            "characterN": 28841,
+            "edgeN": 8311,
+            "selectedRms": 0.010406922602342602,
+            "selectedN": 2944,
+            "seamRms": 0.09184951254200624,
+            "seamN": 434,
+            "reads": 358995,
+            "viol": 0,
+            "held": 23,
+            "bound": 0.011140822393856812
+          },
+          "fade": {
+            "rms": 0.06398244124239663,
+            "characterRms": 0.06352950853788,
+            "edgeRms": 0.06755224203707812,
+            "characterN": 28841,
+            "edgeN": 8311,
+            "selectedRms": 0.028453570612959025,
+            "selectedN": 2944,
+            "seamRms": 0.09072776829566274,
+            "seamN": 434,
+            "reads": 371533,
+            "viol": 0,
+            "held": 23,
+            "bound": 0.011140822393856812
+          },
+          "prefilterOracle": {
+            "rms": 0.06045352148660418,
+            "characterRms": 0.059731033834410995,
+            "edgeRms": 0.06097971118175551,
+            "characterN": 28841,
+            "edgeN": 8311,
+            "selectedRms": 0.06259481342472237,
+            "selectedN": 2944,
+            "seamRms": 0.09222981735952172,
+            "seamN": 434,
+            "reads": 404229,
+            "viol": 0,
+            "held": 23,
+            "bound": 0
+          }
+        },
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            530,
+            0,
+            0,
+            0,
+            0,
+            46
+          ],
+          "dpN": [
+            530,
+            0,
+            0,
+            0,
+            0,
+            46
+          ],
+          "flips": 0,
+          "chosenIds": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01784449116384267,
+              0.02437206672318889,
+              0.009232555758799128
+            ],
+            [
+              3,
+              64,
+              0.01912380405343223,
+              0.019123804053432242,
+              0.008754885435241772
+            ],
+            [
+              4,
+              64,
+              0.04216098192208958,
+              0.05758868070282467,
+              0.021933415565000086
+            ],
+            [
+              5,
+              64,
+              0.021895439508224736,
+              0.021895439508224746,
+              0.010062052206915712
+            ],
+            [
+              7,
+              64,
+              0.030018606162490993,
+              0.030018606162491007,
+              0.013714768660950274
+            ],
+            [
+              9,
+              64,
+              0.02270488642429837,
+              0.031012150375442683,
+              0.011813697431949485
+            ],
+            [
+              11,
+              64,
+              0.03002649660699318,
+              0.030026496606993195,
+              0.013725082313739222
+            ],
+            [
+              14,
+              64,
+              0.03243144210954816,
+              0.044298872532817814,
+              0.016871815252434304
+            ]
+          ],
+          "base": {
+            "rms": 0.06697725755628392,
+            "characterRms": 0.06581608974845987,
+            "edgeRms": 0.06734241309739669,
+            "characterN": 28832,
+            "edgeN": 8307,
+            "selectedRms": 0.0774937954592168,
+            "selectedN": 2944,
+            "seamRms": 0.09573874131519476,
+            "seamN": 434,
+            "reads": 404998,
+            "viol": 0,
+            "held": 20,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.06697725755628392,
+            "characterRms": 0.06581608974845987,
+            "edgeRms": 0.06734241309739669,
+            "characterN": 28832,
+            "edgeN": 8307,
+            "selectedRms": 0.0774937954592168,
+            "selectedN": 2944,
+            "seamRms": 0.09573874131519476,
+            "seamN": 434,
+            "reads": 404998,
+            "viol": 0,
+            "held": 20,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.06329042798218458,
+            "characterRms": 0.06329171506401009,
+            "edgeRms": 0.06734186570966395,
+            "characterN": 28832,
+            "edgeN": 8307,
+            "selectedRms": 0.010445011180683866,
+            "selectedN": 2944,
+            "seamRms": 0.08419709287943496,
+            "seamN": 434,
+            "reads": 359818,
+            "viol": 0,
+            "held": 20,
+            "bound": 0.011305530637987431
+          },
+          "dp": {
+            "rms": 0.06337428632927296,
+            "characterRms": 0.06333908898434672,
+            "edgeRms": 0.06734186570966395,
+            "characterN": 28832,
+            "edgeN": 8307,
+            "selectedRms": 0.010368355388858552,
+            "selectedN": 2944,
+            "seamRms": 0.09172852800979263,
+            "seamN": 434,
+            "reads": 359733,
+            "viol": 0,
+            "held": 20,
+            "bound": 0.011140822393856812
+          },
+          "fade": {
+            "rms": 0.06380919476041891,
+            "characterRms": 0.06346719165107322,
+            "edgeRms": 0.06734186570966395,
+            "characterN": 28832,
+            "edgeN": 8307,
+            "selectedRms": 0.028286389951770814,
+            "selectedN": 2944,
+            "seamRms": 0.09091749112041057,
+            "seamN": 434,
+            "reads": 372309,
+            "viol": 0,
+            "held": 20,
+            "bound": 0.011140822393856812
+          },
+          "prefilterOracle": {
+            "rms": 0.0603144453820867,
+            "characterRms": 0.05969398864329407,
+            "edgeRms": 0.06072160695578383,
+            "characterN": 28832,
+            "edgeN": 8307,
+            "selectedRms": 0.06259832558078586,
+            "selectedN": 2944,
+            "seamRms": 0.09228901133468524,
+            "seamN": 434,
+            "reads": 404998,
+            "viol": 0,
+            "held": 20,
+            "bound": 0
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.045805292136712035,
+        "axis": 0.045805292136712035,
+        "quantile": 0.04559195158383424,
+        "dp": 0.04559843465876744,
+        "fade": 0.04560975626088248,
+        "n": 73728
+      }
+    },
+    "isotropic": {
+      "n": 73728,
+      "frames": [
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            576,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dpN": [
+            576,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "flips": 0,
+          "chosenIds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              15,
+              0.4200934280248093,
+              0.4200934280248093,
+              0.1655001889594432
+            ],
+            [
+              3,
+              15,
+              0.3734063804664972,
+              0.3734063804664972,
+              0.14948115833448175
+            ],
+            [
+              4,
+              15,
+              0.3734303804664972,
+              0.3734303804664972,
+              0.15124648225618212
+            ],
+            [
+              5,
+              15,
+              0.42011742802480934,
+              0.42011742802480934,
+              0.16822743237433896
+            ],
+            [
+              7,
+              15,
+              0.37341238046649716,
+              0.37341238046649716,
+              0.15086118479524474
+            ],
+            [
+              9,
+              15,
+              0.2800742853498729,
+              0.2800742853498729,
+              0.11278025673914253
+            ],
+            [
+              11,
+              15,
+              0.4200874280248093,
+              0.4200874280248093,
+              0.16935000854621374
+            ],
+            [
+              14,
+              15,
+              0.2800742853498729,
+              0.2800742853498729,
+              0.1134827250222147
+            ]
+          ],
+          "base": {
+            "rms": 0.03681879983937763,
+            "characterRms": 0.05967026195599588,
+            "edgeRms": 0.05474942104270104,
+            "characterN": 13249,
+            "edgeN": 3695,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 497821,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.03681879983937763,
+            "characterRms": 0.05967026195599588,
+            "edgeRms": 0.05474942104270104,
+            "characterN": 13249,
+            "edgeN": 3695,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 497821,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.03681879983937763,
+            "characterRms": 0.05967026195599588,
+            "edgeRms": 0.05474942104270104,
+            "characterN": 13249,
+            "edgeN": 3695,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 497821,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.03681879983937763,
+            "characterRms": 0.05967026195599588,
+            "edgeRms": 0.05474942104270104,
+            "characterN": 13249,
+            "edgeN": 3695,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 497821,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          },
+          "fade": {
+            "rms": 0.03681879983937763,
+            "characterRms": 0.05967026195599588,
+            "edgeRms": 0.05474942104270104,
+            "characterN": 13249,
+            "edgeN": 3695,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 497821,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.03950986465083451,
+            "characterRms": 0.06263669070783007,
+            "edgeRms": 0.05326256948160368,
+            "characterN": 13249,
+            "edgeN": 3695,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 497821,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          }
+        },
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            576,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dpN": [
+            576,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "flips": 0,
+          "chosenIds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              15,
+              0.4200934280248093,
+              0.4200934280248093,
+              0.1655001889594432
+            ],
+            [
+              3,
+              15,
+              0.3734063804664972,
+              0.3734063804664972,
+              0.14948115833448175
+            ],
+            [
+              4,
+              15,
+              0.3734303804664972,
+              0.3734303804664972,
+              0.15124648225618212
+            ],
+            [
+              5,
+              15,
+              0.42011742802480934,
+              0.42011742802480934,
+              0.16822743237433896
+            ],
+            [
+              7,
+              15,
+              0.37341238046649716,
+              0.37341238046649716,
+              0.15086118479524474
+            ],
+            [
+              9,
+              15,
+              0.2800742853498729,
+              0.2800742853498729,
+              0.11278025673914253
+            ],
+            [
+              11,
+              15,
+              0.4200874280248093,
+              0.4200874280248093,
+              0.16935000854621374
+            ],
+            [
+              14,
+              15,
+              0.2800742853498729,
+              0.2800742853498729,
+              0.1134827250222147
+            ]
+          ],
+          "base": {
+            "rms": 0.03445390974033111,
+            "characterRms": 0.05527176970562751,
+            "edgeRms": 0.04957084161439284,
+            "characterN": 13237,
+            "edgeN": 3813,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 494427,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.03445390974033111,
+            "characterRms": 0.05527176970562751,
+            "edgeRms": 0.04957084161439284,
+            "characterN": 13237,
+            "edgeN": 3813,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 494427,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.03445390974033111,
+            "characterRms": 0.05527176970562751,
+            "edgeRms": 0.04957084161439284,
+            "characterN": 13237,
+            "edgeN": 3813,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 494427,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.03445390974033111,
+            "characterRms": 0.05527176970562751,
+            "edgeRms": 0.04957084161439284,
+            "characterN": 13237,
+            "edgeN": 3813,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 494427,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "fade": {
+            "rms": 0.03445390974033111,
+            "characterRms": 0.05527176970562751,
+            "edgeRms": 0.04957084161439284,
+            "characterN": 13237,
+            "edgeN": 3813,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 494427,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.03860925905058019,
+            "characterRms": 0.06084402786470565,
+            "edgeRms": 0.0493247462554368,
+            "characterN": 13237,
+            "edgeN": 3813,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 494427,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.028995048202086735,
+        "axis": 0.028995048202086735,
+        "quantile": 0.028995048202086735,
+        "dp": 0.028995048202086735,
+        "fade": 0.028995048202086735,
+        "n": 36864
+      }
+    },
+    "4k-face": {
+      "n": 73728,
+      "frames": [
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            413,
+            0,
+            0,
+            0,
+            0,
+            163
+          ],
+          "dpN": [
+            413,
+            0,
+            0,
+            0,
+            0,
+            163
+          ],
+          "flips": 0,
+          "chosenIds": [
+            0,
+            0,
+            163,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01328244856997164,
+              0.01971640723885211,
+              0.0075260740896223805
+            ],
+            [
+              3,
+              64,
+              0.02507361278122429,
+              0.029096057153016126,
+              0.01179949818718109
+            ],
+            [
+              4,
+              64,
+              0.03124254525912938,
+              0.046471836022357695,
+              0.017713327464697313
+            ],
+            [
+              5,
+              64,
+              0.02876481375642799,
+              0.0333508673324122,
+              0.01357525976128788
+            ],
+            [
+              7,
+              64,
+              0.03931652413484804,
+              0.04564458411202897,
+              0.018474084221598706
+            ],
+            [
+              9,
+              64,
+              0.016852298700482653,
+              0.02504826421134398,
+              0.009552500953398952
+            ],
+            [
+              11,
+              64,
+              0.03933688419578491,
+              0.04566321587533396,
+              0.018490435642007065
+            ],
+            [
+              14,
+              64,
+              0.02403266625893988,
+              0.03574747548054835,
+              0.013564587354823066
+            ]
+          ],
+          "base": {
+            "rms": 0.021276864866739752,
+            "characterRms": 0.021276864866739752,
+            "edgeRms": 0.03480493884055556,
+            "characterN": 36864,
+            "edgeN": 675,
+            "selectedRms": 0.03395700746542023,
+            "selectedN": 10432,
+            "seamRms": 0.04763197651502564,
+            "seamN": 547,
+            "reads": 569757,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.021276864866739752,
+            "characterRms": 0.021276864866739752,
+            "edgeRms": 0.03480493884055556,
+            "characterN": 36864,
+            "edgeN": 675,
+            "selectedRms": 0.03395700746542023,
+            "selectedN": 10432,
+            "seamRms": 0.04763197651502564,
+            "seamN": 547,
+            "reads": 569757,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.011887501585093318,
+            "characterRms": 0.011887501585093318,
+            "edgeRms": 0.034792576273014825,
+            "characterN": 36864,
+            "edgeN": 675,
+            "selectedRms": 0.006651229053643076,
+            "selectedN": 10432,
+            "seamRms": 0.0329048458642526,
+            "seamN": 547,
+            "reads": 419837,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.008172522020318523
+          },
+          "dp": {
+            "rms": 0.011848475867060967,
+            "characterRms": 0.011848475867060967,
+            "edgeRms": 0.034754376394151826,
+            "characterN": 36864,
+            "edgeN": 675,
+            "selectedRms": 0.006057453794607287,
+            "selectedN": 10432,
+            "seamRms": 0.033829409831271896,
+            "seamN": 547,
+            "reads": 419841,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.007526074089621719
+          },
+          "fade": {
+            "rms": 0.01255737065099116,
+            "characterRms": 0.01255737065099116,
+            "edgeRms": 0.034754376394151826,
+            "characterN": 36864,
+            "edgeN": 675,
+            "selectedRms": 0.009890937723942278,
+            "selectedN": 10432,
+            "seamRms": 0.04187155421677777,
+            "seamN": 547,
+            "reads": 434209,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.007526074089621719
+          },
+          "prefilterOracle": {
+            "rms": 0.024194680696677413,
+            "characterRms": 0.024194680696677413,
+            "edgeRms": 0.03321313045553317,
+            "characterN": 36864,
+            "edgeN": 675,
+            "selectedRms": 0.0365761282809896,
+            "selectedN": 10432,
+            "seamRms": 0.05230018950460388,
+            "seamN": 547,
+            "reads": 569757,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          }
+        },
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            414,
+            0,
+            0,
+            0,
+            0,
+            162
+          ],
+          "dpN": [
+            414,
+            0,
+            0,
+            0,
+            0,
+            162
+          ],
+          "flips": 1,
+          "chosenIds": [
+            0,
+            0,
+            162,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01328244856997164,
+              0.01971640723885211,
+              0.0075260740896223805
+            ],
+            [
+              3,
+              64,
+              0.02507361278122429,
+              0.029096057153016126,
+              0.01179949818718109
+            ],
+            [
+              4,
+              64,
+              0.03124254525912938,
+              0.046471836022357695,
+              0.017713327464697313
+            ],
+            [
+              5,
+              64,
+              0.02876481375642799,
+              0.0333508673324122,
+              0.01357525976128788
+            ],
+            [
+              7,
+              64,
+              0.03931652413484804,
+              0.04564458411202897,
+              0.018474084221598706
+            ],
+            [
+              9,
+              64,
+              0.016852298700482653,
+              0.02504826421134398,
+              0.009552500953398952
+            ],
+            [
+              11,
+              64,
+              0.03933688419578491,
+              0.04566321587533396,
+              0.018490435642007065
+            ],
+            [
+              14,
+              64,
+              0.02403266625893988,
+              0.03574747548054835,
+              0.013564587354823066
+            ]
+          ],
+          "base": {
+            "rms": 0.021257438807541842,
+            "characterRms": 0.021257438807541842,
+            "edgeRms": 0.03574356196393688,
+            "characterN": 36864,
+            "edgeN": 677,
+            "selectedRms": 0.033911133538086745,
+            "selectedN": 10368,
+            "seamRms": 0.04759535153390715,
+            "seamN": 539,
+            "reads": 569856,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.021257438807541842,
+            "characterRms": 0.021257438807541842,
+            "edgeRms": 0.03574356196393688,
+            "characterN": 36864,
+            "edgeN": 677,
+            "selectedRms": 0.033911133538086745,
+            "selectedN": 10368,
+            "seamRms": 0.04759535153390715,
+            "seamN": 539,
+            "reads": 569856,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.011997459790656981,
+            "characterRms": 0.011997459790656981,
+            "edgeRms": 0.03574387282851778,
+            "characterN": 36864,
+            "edgeN": 677,
+            "selectedRms": 0.0066481482332537605,
+            "selectedN": 10368,
+            "seamRms": 0.03366762365413788,
+            "seamN": 539,
+            "reads": 420827,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.008172522020318538
+          },
+          "dp": {
+            "rms": 0.011949772901214122,
+            "characterRms": 0.011949772901214122,
+            "edgeRms": 0.035702458604925304,
+            "characterN": 36864,
+            "edgeN": 677,
+            "selectedRms": 0.006055301353268585,
+            "selectedN": 10368,
+            "seamRms": 0.03444023537555167,
+            "seamN": 539,
+            "reads": 420813,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.007526074089621724
+          },
+          "fade": {
+            "rms": 0.012649489077672584,
+            "characterRms": 0.012649489077672584,
+            "edgeRms": 0.035702458604925304,
+            "characterN": 36864,
+            "edgeN": 677,
+            "selectedRms": 0.009892758964954555,
+            "selectedN": 10368,
+            "seamRms": 0.042657539903162345,
+            "seamN": 539,
+            "reads": 435024,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.007526074089621724
+          },
+          "prefilterOracle": {
+            "rms": 0.02417446522098155,
+            "characterRms": 0.02417446522098155,
+            "edgeRms": 0.033636950306310115,
+            "characterN": 36864,
+            "edgeN": 677,
+            "selectedRms": 0.03656187828397306,
+            "selectedN": 10368,
+            "seamRms": 0.05238240417845034,
+            "seamN": 539,
+            "reads": 569856,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.011950759173945913,
+        "axis": 0.011950759173945913,
+        "quantile": 0.006948245778668582,
+        "dp": 0.006924628197632504,
+        "fade": 0.007250275720082386,
+        "n": 36864
+      }
+    },
+    "4k-hairline": {
+      "n": 73728,
+      "frames": [
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            576,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dpN": [
+            576,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "flips": 0,
+          "chosenIds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              15,
+              0.00007199999999999997,
+              0.00007199999999999997,
+              0.000029249999999871132
+            ],
+            [
+              3,
+              15,
+              0.00026999999999999995,
+              0.00026999999999999995,
+              0.00010968749999985433
+            ],
+            [
+              4,
+              15,
+              0.00007799999999999997,
+              0.00007799999999999997,
+              0.00003168749999969547
+            ],
+            [
+              5,
+              15,
+              0.00047999999999999996,
+              0.00047999999999999996,
+              0.0001949999999998336
+            ],
+            [
+              7,
+              15,
+              0.00030000000000000003,
+              0.00030000000000000003,
+              0.0001218749999997712
+            ],
+            [
+              9,
+              15,
+              0.00005999999999999999,
+              0.00005999999999999999,
+              0.00002437499999983602
+            ],
+            [
+              11,
+              15,
+              0.00033,
+              0.00033,
+              0.00013406249999977114
+            ],
+            [
+              14,
+              15,
+              0.00005999999999999999,
+              0.00005999999999999999,
+              0.000024374999999765758
+            ]
+          ],
+          "base": {
+            "rms": 0.07812974259643404,
+            "characterRms": 0.07812974259643404,
+            "edgeRms": 0.07610011387396885,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 404769,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.07812974259643404,
+            "characterRms": 0.07812974259643404,
+            "edgeRms": 0.07610011387396885,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 404769,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.07812974259643404,
+            "characterRms": 0.07812974259643404,
+            "edgeRms": 0.07610011387396885,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 404769,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.07812974259643404,
+            "characterRms": 0.07812974259643404,
+            "edgeRms": 0.07610011387396885,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 404769,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "fade": {
+            "rms": 0.07812974259643404,
+            "characterRms": 0.07812974259643404,
+            "edgeRms": 0.07610011387396885,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 404769,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.07893406066664962,
+            "characterRms": 0.07893406066664962,
+            "edgeRms": 0.06625109609306523,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 404769,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          }
+        },
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            576,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dpN": [
+            576,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "flips": 0,
+          "chosenIds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              15,
+              0.00007199999999999997,
+              0.00007199999999999997,
+              0.000029249999999871132
+            ],
+            [
+              3,
+              15,
+              0.00026999999999999995,
+              0.00026999999999999995,
+              0.00010968749999985433
+            ],
+            [
+              4,
+              15,
+              0.00007799999999999997,
+              0.00007799999999999997,
+              0.00003168749999969547
+            ],
+            [
+              5,
+              15,
+              0.00047999999999999996,
+              0.00047999999999999996,
+              0.0001949999999998336
+            ],
+            [
+              7,
+              15,
+              0.00030000000000000003,
+              0.00030000000000000003,
+              0.0001218749999997712
+            ],
+            [
+              9,
+              15,
+              0.00005999999999999999,
+              0.00005999999999999999,
+              0.00002437499999983602
+            ],
+            [
+              11,
+              15,
+              0.00033,
+              0.00033,
+              0.00013406249999977114
+            ],
+            [
+              14,
+              15,
+              0.00005999999999999999,
+              0.00005999999999999999,
+              0.000024374999999765758
+            ]
+          ],
+          "base": {
+            "rms": 0.07863490228926946,
+            "characterRms": 0.07863490228926946,
+            "edgeRms": 0.07498439977238791,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 405566,
+            "viol": 0,
+            "held": 5,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.07863490228926946,
+            "characterRms": 0.07863490228926946,
+            "edgeRms": 0.07498439977238791,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 405566,
+            "viol": 0,
+            "held": 5,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.07863490228926946,
+            "characterRms": 0.07863490228926946,
+            "edgeRms": 0.07498439977238791,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 405566,
+            "viol": 0,
+            "held": 5,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.07863490228926946,
+            "characterRms": 0.07863490228926946,
+            "edgeRms": 0.07498439977238791,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 405566,
+            "viol": 0,
+            "held": 5,
+            "bound": 0
+          },
+          "fade": {
+            "rms": 0.07863490228926946,
+            "characterRms": 0.07863490228926946,
+            "edgeRms": 0.07498439977238791,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 405566,
+            "viol": 0,
+            "held": 5,
+            "bound": 0
+          },
+          "prefilterOracle": {
+            "rms": 0.07935420846447894,
+            "characterRms": 0.07935420846447894,
+            "edgeRms": 0.06611114962396213,
+            "characterN": 36864,
+            "edgeN": 10491,
+            "selectedRms": 0,
+            "selectedN": 0,
+            "seamRms": 0,
+            "seamN": 0,
+            "reads": 405566,
+            "viol": 0,
+            "held": 5,
+            "bound": 0
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.07370378436761918,
+        "axis": 0.07370378436761918,
+        "quantile": 0.07370378436761918,
+        "dp": 0.07370378436761918,
+        "fade": 0.07370378436761918,
+        "n": 36864
+      }
+    },
+    "4k-silhouette": {
+      "n": 73728,
+      "frames": [
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            63,
+            0,
+            0,
+            0,
+            0,
+            513
+          ],
+          "dpN": [
+            63,
+            0,
+            0,
+            0,
+            0,
+            513
+          ],
+          "flips": 0,
+          "chosenIds": [
+            0,
+            0,
+            324,
+            189,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01328244856997164,
+              0.01971640723885211,
+              0.0075260740896223805
+            ],
+            [
+              3,
+              64,
+              0.02507361278122429,
+              0.029096057153016126,
+              0.01179949818718109
+            ],
+            [
+              4,
+              64,
+              0.03124254525912938,
+              0.046471836022357695,
+              0.017713327464697313
+            ],
+            [
+              5,
+              64,
+              0.02876481375642799,
+              0.0333508673324122,
+              0.01357525976128788
+            ],
+            [
+              7,
+              64,
+              0.03931652413484804,
+              0.04564458411202897,
+              0.018474084221598706
+            ],
+            [
+              9,
+              64,
+              0.016852298700482653,
+              0.02504826421134398,
+              0.009552500953398952
+            ],
+            [
+              11,
+              64,
+              0.03933688419578491,
+              0.04566321587533396,
+              0.018490435642007065
+            ],
+            [
+              14,
+              64,
+              0.02403266625893988,
+              0.03574747548054835,
+              0.013564587354823066
+            ]
+          ],
+          "base": {
+            "rms": 0.03981339345449776,
+            "characterRms": 0.03981339345449776,
+            "edgeRms": 0.04577081912004488,
+            "characterN": 36864,
+            "edgeN": 1175,
+            "selectedRms": 0.03944290438387283,
+            "selectedN": 32832,
+            "seamRms": 0.059586535590050664,
+            "seamN": 316,
+            "reads": 569863,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.03981339345449776,
+            "characterRms": 0.03981339345449776,
+            "edgeRms": 0.04577081912004488,
+            "characterN": 36864,
+            "edgeN": 1175,
+            "selectedRms": 0.03944290438387283,
+            "selectedN": 32832,
+            "seamRms": 0.059586535590050664,
+            "seamN": 316,
+            "reads": 569863,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.016065931020368865,
+            "characterRms": 0.016065931020368865,
+            "edgeRms": 0.04571633866260581,
+            "characterN": 36864,
+            "edgeN": 1175,
+            "selectedRms": 0.008008796790979053,
+            "selectedN": 32832,
+            "seamRms": 0.03749225795469427,
+            "seamN": 316,
+            "reads": 107929,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.009706159831638323
+          },
+          "dp": {
+            "rms": 0.01584424052717532,
+            "characterRms": 0.01584424052717532,
+            "edgeRms": 0.04571633866260581,
+            "characterN": 36864,
+            "edgeN": 1175,
+            "selectedRms": 0.007479279804679267,
+            "selectedN": 32832,
+            "seamRms": 0.03815519072485643,
+            "seamN": 316,
+            "reads": 107897,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.009100493493985779
+          },
+          "fade": {
+            "rms": 0.016362119286685295,
+            "characterRms": 0.016362119286685295,
+            "edgeRms": 0.04571633866260581,
+            "characterN": 36864,
+            "edgeN": 1175,
+            "selectedRms": 0.008641001854083749,
+            "selectedN": 32832,
+            "seamRms": 0.05344083397394877,
+            "seamN": 316,
+            "reads": 116815,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.009100493493985779
+          },
+          "prefilterOracle": {
+            "rms": 0.0412344998891755,
+            "characterRms": 0.0412344998891755,
+            "edgeRms": 0.045171224880472385,
+            "characterN": 36864,
+            "edgeN": 1175,
+            "selectedRms": 0.04100596854644702,
+            "selectedN": 32832,
+            "seamRms": 0.06281910678637082,
+            "seamN": 316,
+            "reads": 569863,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          }
+        },
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            63,
+            0,
+            0,
+            0,
+            0,
+            513
+          ],
+          "dpN": [
+            63,
+            0,
+            0,
+            0,
+            0,
+            513
+          ],
+          "flips": 2,
+          "chosenIds": [
+            0,
+            0,
+            324,
+            189,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01328244856997164,
+              0.01971640723885211,
+              0.0075260740896223805
+            ],
+            [
+              3,
+              64,
+              0.02507361278122429,
+              0.029096057153016126,
+              0.01179949818718109
+            ],
+            [
+              4,
+              64,
+              0.03124254525912938,
+              0.046471836022357695,
+              0.017713327464697313
+            ],
+            [
+              5,
+              64,
+              0.02876481375642799,
+              0.0333508673324122,
+              0.01357525976128788
+            ],
+            [
+              7,
+              64,
+              0.03931652413484804,
+              0.04564458411202897,
+              0.018474084221598706
+            ],
+            [
+              9,
+              64,
+              0.016852298700482653,
+              0.02504826421134398,
+              0.009552500953398952
+            ],
+            [
+              11,
+              64,
+              0.03933688419578491,
+              0.04566321587533396,
+              0.018490435642007065
+            ],
+            [
+              14,
+              64,
+              0.02403266625893988,
+              0.03574747548054835,
+              0.013564587354823066
+            ]
+          ],
+          "base": {
+            "rms": 0.04010254584847257,
+            "characterRms": 0.04010254584847257,
+            "edgeRms": 0.05276029474145292,
+            "characterN": 36864,
+            "edgeN": 1207,
+            "selectedRms": 0.03944466499325543,
+            "selectedN": 32832,
+            "seamRms": 0.06002488569262588,
+            "seamN": 316,
+            "reads": 569870,
+            "viol": 0,
+            "held": 6,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.04010254584847257,
+            "characterRms": 0.04010254584847257,
+            "edgeRms": 0.05276029474145292,
+            "characterN": 36864,
+            "edgeN": 1207,
+            "selectedRms": 0.03944466499325543,
+            "selectedN": 32832,
+            "seamRms": 0.06002488569262588,
+            "seamN": 316,
+            "reads": 569870,
+            "viol": 0,
+            "held": 6,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.01677761335237815,
+            "characterRms": 0.01677761335237815,
+            "edgeRms": 0.052723168205632664,
+            "characterN": 36864,
+            "edgeN": 1207,
+            "selectedRms": 0.008007869896272965,
+            "selectedN": 32832,
+            "seamRms": 0.037821445318296454,
+            "seamN": 316,
+            "reads": 107982,
+            "viol": 0,
+            "held": 6,
+            "bound": 0.009706159831638316
+          },
+          "dp": {
+            "rms": 0.016565725846698395,
+            "characterRms": 0.016565725846698395,
+            "edgeRms": 0.052723168205632664,
+            "characterN": 36864,
+            "edgeN": 1207,
+            "selectedRms": 0.00747878018698014,
+            "selectedN": 32832,
+            "seamRms": 0.038558999291278734,
+            "seamN": 316,
+            "reads": 107950,
+            "viol": 0,
+            "held": 6,
+            "bound": 0.009100493493985777
+          },
+          "fade": {
+            "rms": 0.017058328035487385,
+            "characterRms": 0.017058328035487385,
+            "edgeRms": 0.052723168205632664,
+            "characterN": 36864,
+            "edgeN": 1207,
+            "selectedRms": 0.00863304830015197,
+            "selectedN": 32832,
+            "seamRms": 0.054067617583631655,
+            "seamN": 316,
+            "reads": 116903,
+            "viol": 0,
+            "held": 6,
+            "bound": 0.009100493493985777
+          },
+          "prefilterOracle": {
+            "rms": 0.04152410747948401,
+            "characterRms": 0.04152410747948401,
+            "edgeRms": 0.052484481873483584,
+            "characterN": 36864,
+            "edgeN": 1207,
+            "selectedRms": 0.04100445176006487,
+            "selectedN": 32832,
+            "seamRms": 0.0623090654889169,
+            "seamN": 316,
+            "reads": 569870,
+            "viol": 0,
+            "held": 6,
+            "bound": 0
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.02763869667985646,
+        "axis": 0.02763869667985646,
+        "quantile": 0.014792273294743174,
+        "dp": 0.014698842609212514,
+        "fade": 0.014947392378436305,
+        "n": 36864
+      }
+    },
+    "4k-dense": {
+      "n": 73728,
+      "frames": [
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            507,
+            0,
+            0,
+            0,
+            0,
+            69
+          ],
+          "dpN": [
+            507,
+            0,
+            0,
+            0,
+            0,
+            69
+          ],
+          "flips": 0,
+          "chosenIds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            69,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01784449116384267,
+              0.02437206672318889,
+              0.009232555758799128
+            ],
+            [
+              3,
+              64,
+              0.01912380405343223,
+              0.019123804053432242,
+              0.008754885435241772
+            ],
+            [
+              4,
+              64,
+              0.04216098192208958,
+              0.05758868070282467,
+              0.021933415565000086
+            ],
+            [
+              5,
+              64,
+              0.021895439508224736,
+              0.021895439508224746,
+              0.010062052206915712
+            ],
+            [
+              7,
+              64,
+              0.030018606162490993,
+              0.030018606162491007,
+              0.013714768660950274
+            ],
+            [
+              9,
+              64,
+              0.02270488642429837,
+              0.031012150375442683,
+              0.011813697431949485
+            ],
+            [
+              11,
+              64,
+              0.03002649660699318,
+              0.030026496606993195,
+              0.013725082313739222
+            ],
+            [
+              14,
+              64,
+              0.03243144210954816,
+              0.044298872532817814,
+              0.016871815252434304
+            ]
+          ],
+          "base": {
+            "rms": 0.07180900663006384,
+            "characterRms": 0.07034619616795645,
+            "edgeRms": 0.07566691441538678,
+            "characterN": 33290,
+            "edgeN": 8565,
+            "selectedRms": 0.06951764732924522,
+            "selectedN": 4416,
+            "seamRms": 0.09164745511760375,
+            "seamN": 877,
+            "reads": 428708,
+            "viol": 0,
+            "held": 22,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.07180900663006384,
+            "characterRms": 0.07034619616795645,
+            "edgeRms": 0.07566691441538678,
+            "characterN": 33290,
+            "edgeN": 8565,
+            "selectedRms": 0.06951764732924522,
+            "selectedN": 4416,
+            "seamRms": 0.09164745511760375,
+            "seamN": 877,
+            "reads": 428708,
+            "viol": 0,
+            "held": 22,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.06756116824577725,
+            "characterRms": 0.06552103565510067,
+            "edgeRms": 0.07566730978526555,
+            "characterN": 33290,
+            "edgeN": 8565,
+            "selectedRms": 0.009326767420747601,
+            "selectedN": 4416,
+            "seamRms": 0.07281138937300786,
+            "seamN": 877,
+            "reads": 359870,
+            "viol": 0,
+            "held": 22,
+            "bound": 0.010239125670752022
+          },
+          "dp": {
+            "rms": 0.06773164145821509,
+            "characterRms": 0.06571564526645556,
+            "edgeRms": 0.07565761359454122,
+            "characterN": 33290,
+            "edgeN": 8565,
+            "selectedRms": 0.009268580271518764,
+            "selectedN": 4416,
+            "seamRms": 0.08147271273381905,
+            "seamN": 877,
+            "reads": 358966,
+            "viol": 0,
+            "held": 22,
+            "bound": 0.010062052206915658
+          },
+          "fade": {
+            "rms": 0.06839199836675562,
+            "characterRms": 0.06646869030034974,
+            "edgeRms": 0.07565761359454122,
+            "characterN": 33290,
+            "edgeN": 8565,
+            "selectedRms": 0.028918752042333157,
+            "selectedN": 4416,
+            "seamRms": 0.08492965950767471,
+            "seamN": 877,
+            "reads": 385321,
+            "viol": 0,
+            "held": 22,
+            "bound": 0.010062052206915658
+          },
+          "prefilterOracle": {
+            "rms": 0.06391300987709046,
+            "characterRms": 0.06144701680692483,
+            "edgeRms": 0.07262913488389162,
+            "characterN": 33290,
+            "edgeN": 8565,
+            "selectedRms": 0.056077360708089975,
+            "selectedN": 4416,
+            "seamRms": 0.09222402249192899,
+            "seamN": 877,
+            "reads": 428708,
+            "viol": 0,
+            "held": 22,
+            "bound": 0
+          }
+        },
+        {
+          "axisN": [
+            576,
+            0,
+            0,
+            0,
+            0
+          ],
+          "quantileN": [
+            508,
+            0,
+            0,
+            0,
+            0,
+            68
+          ],
+          "dpN": [
+            508,
+            0,
+            0,
+            0,
+            0,
+            68
+          ],
+          "flips": 1,
+          "chosenIds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            68,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dir": [
+            [
+              2,
+              64,
+              0.01784449116384267,
+              0.02437206672318889,
+              0.009232555758799128
+            ],
+            [
+              3,
+              64,
+              0.01912380405343223,
+              0.019123804053432242,
+              0.008754885435241772
+            ],
+            [
+              4,
+              64,
+              0.04216098192208958,
+              0.05758868070282467,
+              0.021933415565000086
+            ],
+            [
+              5,
+              64,
+              0.021895439508224736,
+              0.021895439508224746,
+              0.010062052206915712
+            ],
+            [
+              7,
+              64,
+              0.030018606162490993,
+              0.030018606162491007,
+              0.013714768660950274
+            ],
+            [
+              9,
+              64,
+              0.02270488642429837,
+              0.031012150375442683,
+              0.011813697431949485
+            ],
+            [
+              11,
+              64,
+              0.03002649660699318,
+              0.030026496606993195,
+              0.013725082313739222
+            ],
+            [
+              14,
+              64,
+              0.03243144210954816,
+              0.044298872532817814,
+              0.016871815252434304
+            ]
+          ],
+          "base": {
+            "rms": 0.07159071340280633,
+            "characterRms": 0.07006365567952924,
+            "edgeRms": 0.07588276064133832,
+            "characterN": 33315,
+            "edgeN": 8564,
+            "selectedRms": 0.06951226410716686,
+            "selectedN": 4352,
+            "seamRms": 0.09222086435812286,
+            "seamN": 846,
+            "reads": 427828,
+            "viol": 0,
+            "held": 11,
+            "bound": 0
+          },
+          "axis": {
+            "rms": 0.07159071340280633,
+            "characterRms": 0.07006365567952924,
+            "edgeRms": 0.07588276064133832,
+            "characterN": 33315,
+            "edgeN": 8564,
+            "selectedRms": 0.06951226410716686,
+            "selectedN": 4352,
+            "seamRms": 0.09222086435812286,
+            "seamN": 846,
+            "reads": 427828,
+            "viol": 0,
+            "held": 11,
+            "bound": 0
+          },
+          "quantile": {
+            "rms": 0.0673937713426196,
+            "characterRms": 0.06529522833500026,
+            "edgeRms": 0.07588276064133832,
+            "characterN": 33315,
+            "edgeN": 8564,
+            "selectedRms": 0.009324370010171043,
+            "selectedN": 4352,
+            "seamRms": 0.07312992630251151,
+            "seamN": 846,
+            "reads": 360160,
+            "viol": 0,
+            "held": 11,
+            "bound": 0.010239125670752011
+          },
+          "dp": {
+            "rms": 0.0675599137378495,
+            "characterRms": 0.06548493647882336,
+            "edgeRms": 0.07587749320792704,
+            "characterN": 33315,
+            "edgeN": 8564,
+            "selectedRms": 0.009271717609608867,
+            "selectedN": 4352,
+            "seamRms": 0.08185496907849758,
+            "seamN": 846,
+            "reads": 359255,
+            "viol": 0,
+            "held": 11,
+            "bound": 0.010062052206915658
+          },
+          "fade": {
+            "rms": 0.0681957096836244,
+            "characterRms": 0.06621015458037298,
+            "edgeRms": 0.07587749320792704,
+            "characterN": 33315,
+            "edgeN": 8564,
+            "selectedRms": 0.028584708689371706,
+            "selectedN": 4352,
+            "seamRms": 0.08507442251427445,
+            "seamN": 846,
+            "reads": 384730,
+            "viol": 0,
+            "held": 11,
+            "bound": 0.010062052206915658
+          },
+          "prefilterOracle": {
+            "rms": 0.06372207176018897,
+            "characterRms": 0.061189962129297615,
+            "edgeRms": 0.07276917727574536,
+            "characterN": 33315,
+            "edgeN": 8564,
+            "selectedRms": 0.056076739841088734,
+            "selectedN": 4352,
+            "seamRms": 0.09282321033531997,
+            "seamN": 846,
+            "reads": 427828,
+            "viol": 0,
+            "held": 11,
+            "bound": 0
+          }
+        }
+      ],
+      "motion": {
+        "base": 0.042129576287438714,
+        "axis": 0.042129576287438714,
+        "quantile": 0.04165453524062947,
+        "dp": 0.04168666598855258,
+        "fade": 0.041733129151807366,
+        "n": 36864
+      }
+    }
+  },
+  "filtered-and-orientation": {
+    "diag-native-filtered": {
+      "n": 73728,
+      "frames": [
+        {
+          "dpN": [
+            497,
+            0,
+            0,
+            0,
+            0,
+            79
+          ],
+          "chosenIds": [
+            0,
+            0,
+            16,
+            0,
+            0,
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "base": {
+            "rms": 0.03026383620204515,
+            "characterRms": 0.04846415157912804,
+            "edgeRms": 0.04498210705848526,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.04294710388141125,
+            "selectedN": 5056,
+            "seamRms": 0.057964648769098306,
+            "seamN": 478,
+            "reads": 501355,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.025842969834413903,
+            "characterRms": 0.040726231066882265,
+            "edgeRms": 0.044969758113124994,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.00007688124926420579,
+            "selectedN": 5056,
+            "seamRms": 0.04387086042987512,
+            "seamN": 478,
+            "reads": 424816,
+            "viol": 0,
+            "held": 7,
+            "bound": 0.00016143037974663418
+          },
+          "prefilterOracle": {
+            "rms": 0.029879931256770773,
+            "characterRms": 0.045693620571913195,
+            "edgeRms": 0.04081693044870039,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.03970149572522567,
+            "selectedN": 5056,
+            "seamRms": 0.05619413342664862,
+            "seamN": 478,
+            "reads": 501355,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          }
+        },
+        {
+          "dpN": [
+            500,
+            0,
+            0,
+            0,
+            0,
+            76
+          ],
+          "chosenIds": [
+            0,
+            0,
+            14,
+            0,
+            0,
+            62,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "base": {
+            "rms": 0.030176688344976915,
+            "characterRms": 0.0479484071599608,
+            "edgeRms": 0.04298000485913639,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.04305077946720223,
+            "selectedN": 4864,
+            "seamRms": 0.057156149431577714,
+            "seamN": 462,
+            "reads": 498006,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.02586072778240007,
+            "characterRms": 0.040317513479978216,
+            "edgeRms": 0.042964530200200295,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.00007685897081748631,
+            "selectedN": 4864,
+            "seamRms": 0.04178347746062302,
+            "seamN": 462,
+            "reads": 424194,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.0001644671052629557
+          },
+          "prefilterOracle": {
+            "rms": 0.029780667542403796,
+            "characterRms": 0.045232651880352574,
+            "edgeRms": 0.038896543250172604,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.03988452787143134,
+            "selectedN": 4864,
+            "seamRms": 0.056561249627432766,
+            "seamN": 462,
+            "reads": 498006,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          }
+        }
+      ]
+    },
+    "offset-native-filtered": {
+      "n": 73728,
+      "frames": [
+        {
+          "dpN": [
+            497,
+            0,
+            0,
+            0,
+            0,
+            79
+          ],
+          "chosenIds": [
+            0,
+            0,
+            16,
+            0,
+            0,
+            63,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "base": {
+            "rms": 0.030778089005904227,
+            "characterRms": 0.04935702799653899,
+            "edgeRms": 0.04543257974934439,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.04398444973460707,
+            "selectedN": 5056,
+            "seamRms": 0.05570084374760109,
+            "seamN": 478,
+            "reads": 501355,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.026429766530595544,
+            "characterRms": 0.04176088739850004,
+            "edgeRms": 0.04541670378850158,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.009487024326080456,
+            "selectedN": 5056,
+            "seamRms": 0.039265230538328026,
+            "seamN": 478,
+            "reads": 425883,
+            "viol": 0,
+            "held": 7,
+            "bound": 0.01577173484964409
+          },
+          "prefilterOracle": {
+            "rms": 0.03004253778389725,
+            "characterRms": 0.04598932543822232,
+            "edgeRms": 0.041687014012964596,
+            "characterN": 13249,
+            "edgeN": 3557,
+            "selectedRms": 0.03975858368828079,
+            "selectedN": 5056,
+            "seamRms": 0.055596847111740545,
+            "seamN": 478,
+            "reads": 501355,
+            "viol": 0,
+            "held": 7,
+            "bound": 0
+          }
+        },
+        {
+          "dpN": [
+            500,
+            0,
+            0,
+            0,
+            0,
+            76
+          ],
+          "chosenIds": [
+            0,
+            0,
+            14,
+            0,
+            0,
+            62,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "base": {
+            "rms": 0.030695407326040307,
+            "characterRms": 0.04885678106262945,
+            "edgeRms": 0.043610413635804965,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.04409723054617983,
+            "selectedN": 4864,
+            "seamRms": 0.05690810177046441,
+            "seamN": 462,
+            "reads": 498006,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.026443560896908993,
+            "characterRms": 0.04135697397824118,
+            "edgeRms": 0.0436051832928651,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.009506447078108245,
+            "selectedN": 4864,
+            "seamRms": 0.038808871526757965,
+            "seamN": 462,
+            "reads": 425230,
+            "viol": 0,
+            "held": 4,
+            "bound": 0.015912188243462237
+          },
+          "prefilterOracle": {
+            "rms": 0.029925333728446645,
+            "characterRms": 0.04549777338745887,
+            "edgeRms": 0.03956672649554922,
+            "characterN": 13237,
+            "edgeN": 3676,
+            "selectedRms": 0.039937684959557816,
+            "selectedN": 4864,
+            "seamRms": 0.0558994790938031,
+            "seamN": 462,
+            "reads": 498006,
+            "viol": 0,
+            "held": 4,
+            "bound": 0
+          }
+        }
+      ]
+    },
+    "4k-face-filtered": {
+      "n": 73728,
+      "frames": [
+        {
+          "dpN": [
+            413,
+            0,
+            0,
+            0,
+            0,
+            163
+          ],
+          "chosenIds": [
+            0,
+            0,
+            163,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "base": {
+            "rms": 0.019311374892471516,
+            "characterRms": 0.019311374892471516,
+            "edgeRms": 0.031372428612990104,
+            "characterN": 36864,
+            "edgeN": 675,
+            "selectedRms": 0.03078267118615846,
+            "selectedN": 10432,
+            "seamRms": 0.04637849070764156,
+            "seamN": 547,
+            "reads": 569757,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.01084008678170151,
+            "characterRms": 0.01084008678170151,
+            "edgeRms": 0.03136531023764162,
+            "characterN": 36864,
+            "edgeN": 675,
+            "selectedRms": 0.005880397887377575,
+            "selectedN": 10432,
+            "seamRms": 0.03245095350902903,
+            "seamN": 547,
+            "reads": 419841,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.009658181671452585
+          },
+          "prefilterOracle": {
+            "rms": 0.020211302427126765,
+            "characterRms": 0.020211302427126765,
+            "edgeRms": 0.02991127503256069,
+            "characterN": 36864,
+            "edgeN": 675,
+            "selectedRms": 0.029269349412774915,
+            "selectedN": 10432,
+            "seamRms": 0.04621932188314493,
+            "seamN": 547,
+            "reads": 569757,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          }
+        },
+        {
+          "dpN": [
+            414,
+            0,
+            0,
+            0,
+            0,
+            162
+          ],
+          "chosenIds": [
+            0,
+            0,
+            162,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "base": {
+            "rms": 0.019311805648347145,
+            "characterRms": 0.019311805648347145,
+            "edgeRms": 0.03232837267381753,
+            "characterN": 36864,
+            "edgeN": 677,
+            "selectedRms": 0.030807714549356633,
+            "selectedN": 10368,
+            "seamRms": 0.04516621543109338,
+            "seamN": 539,
+            "reads": 569856,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.010859422751650308,
+            "characterRms": 0.010859422751650308,
+            "edgeRms": 0.03231489018804743,
+            "characterN": 36864,
+            "edgeN": 677,
+            "selectedRms": 0.0058778155712328,
+            "selectedN": 10368,
+            "seamRms": 0.03121908181796466,
+            "seamN": 539,
+            "reads": 420813,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.009658181671452593
+          },
+          "prefilterOracle": {
+            "rms": 0.020214454075426044,
+            "characterRms": 0.020214454075426044,
+            "edgeRms": 0.031057228583050163,
+            "characterN": 36864,
+            "edgeN": 677,
+            "selectedRms": 0.029277305333246968,
+            "selectedN": 10368,
+            "seamRms": 0.045867337345354,
+            "seamN": 539,
+            "reads": 569856,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          }
+        }
+      ]
+    },
+    "4k-silhouette-filtered": {
+      "n": 73728,
+      "frames": [
+        {
+          "dpN": [
+            63,
+            0,
+            0,
+            0,
+            0,
+            513
+          ],
+          "chosenIds": [
+            0,
+            0,
+            324,
+            189,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "base": {
+            "rms": 0.03481563820828559,
+            "characterRms": 0.03481563820828559,
+            "edgeRms": 0.03711447554888723,
+            "characterN": 36864,
+            "edgeN": 1175,
+            "selectedRms": 0.03470905775233695,
+            "selectedN": 32832,
+            "seamRms": 0.05535432655238729,
+            "seamN": 316,
+            "reads": 569863,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.013625143440628448,
+            "characterRms": 0.013625143440628448,
+            "edgeRms": 0.03706943673120085,
+            "characterN": 36864,
+            "edgeN": 1175,
+            "selectedRms": 0.007145322777696043,
+            "selectedN": 32832,
+            "seamRms": 0.03543197267540217,
+            "seamN": 316,
+            "reads": 107961,
+            "viol": 0,
+            "held": 0,
+            "bound": 0.011655421739553947
+          },
+          "prefilterOracle": {
+            "rms": 0.03246568513917155,
+            "characterRms": 0.03246568513917155,
+            "edgeRms": 0.03630117435614034,
+            "characterN": 36864,
+            "edgeN": 1175,
+            "selectedRms": 0.03221818198987298,
+            "selectedN": 32832,
+            "seamRms": 0.05360094759635873,
+            "seamN": 316,
+            "reads": 569863,
+            "viol": 0,
+            "held": 0,
+            "bound": 0
+          }
+        },
+        {
+          "dpN": [
+            63,
+            0,
+            0,
+            0,
+            0,
+            513
+          ],
+          "chosenIds": [
+            0,
+            0,
+            324,
+            189,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "base": {
+            "rms": 0.03525219443054495,
+            "characterRms": 0.03525219443054495,
+            "edgeRms": 0.04812271083595858,
+            "characterN": 36864,
+            "edgeN": 1207,
+            "selectedRms": 0.034658041943687955,
+            "selectedN": 32832,
+            "seamRms": 0.053488204290648274,
+            "seamN": 316,
+            "reads": 569870,
+            "viol": 0,
+            "held": 6,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.014808172912027231,
+            "characterRms": 0.014808172912027231,
+            "edgeRms": 0.04809757340692631,
+            "characterN": 36864,
+            "edgeN": 1207,
+            "selectedRms": 0.007135451723318407,
+            "selectedN": 32832,
+            "seamRms": 0.03450814804929772,
+            "seamN": 316,
+            "reads": 108014,
+            "viol": 0,
+            "held": 6,
+            "bound": 0.01165542173955395
+          },
+          "prefilterOracle": {
+            "rms": 0.03293289082884693,
+            "characterRms": 0.03293289082884693,
+            "edgeRms": 0.04743426488786648,
+            "characterN": 36864,
+            "edgeN": 1207,
+            "selectedRms": 0.03220142040363962,
+            "selectedN": 32832,
+            "seamRms": 0.05316811316362421,
+            "seamN": 316,
+            "reads": 569870,
+            "viol": 0,
+            "held": 6,
+            "bound": 0
+          }
+        }
+      ]
+    },
+    "4k-dense-filtered": {
+      "n": 73728,
+      "frames": [
+        {
+          "dpN": [
+            507,
+            0,
+            0,
+            0,
+            0,
+            69
+          ],
+          "chosenIds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            69,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "base": {
+            "rms": 0.057784931647619976,
+            "characterRms": 0.05648315965202937,
+            "edgeRms": 0.061452473008552375,
+            "characterN": 33290,
+            "edgeN": 8565,
+            "selectedRms": 0.05564332953485682,
+            "selectedN": 4416,
+            "seamRms": 0.07457770219750356,
+            "seamN": 877,
+            "reads": 428708,
+            "viol": 0,
+            "held": 22,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.05453063241042282,
+            "characterRms": 0.0527787650506693,
+            "edgeRms": 0.061443064994806916,
+            "characterN": 33290,
+            "edgeN": 8565,
+            "selectedRms": 0.008705468149520619,
+            "selectedN": 4416,
+            "seamRms": 0.0653790311911404,
+            "seamN": 877,
+            "reads": 358966,
+            "viol": 0,
+            "held": 22,
+            "bound": 0.012813086707843532
+          },
+          "prefilterOracle": {
+            "rms": 0.05000050111241046,
+            "characterRms": 0.047661597866324894,
+            "edgeRms": 0.058843185859769914,
+            "characterN": 33290,
+            "edgeN": 8565,
+            "selectedRms": 0.04207671270390351,
+            "selectedN": 4416,
+            "seamRms": 0.07488330446316585,
+            "seamN": 877,
+            "reads": 428708,
+            "viol": 0,
+            "held": 22,
+            "bound": 0
+          }
+        },
+        {
+          "dpN": [
+            508,
+            0,
+            0,
+            0,
+            0,
+            68
+          ],
+          "chosenIds": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            68,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "base": {
+            "rms": 0.05750906133089056,
+            "characterRms": 0.05611552178946678,
+            "edgeRms": 0.06066149411859286,
+            "characterN": 33315,
+            "edgeN": 8564,
+            "selectedRms": 0.05565044176465286,
+            "selectedN": 4352,
+            "seamRms": 0.07506884915214025,
+            "seamN": 846,
+            "reads": 427828,
+            "viol": 0,
+            "held": 11,
+            "bound": 0
+          },
+          "dp": {
+            "rms": 0.054288905602340384,
+            "characterRms": 0.05244610470003268,
+            "edgeRms": 0.06065656472983964,
+            "characterN": 33315,
+            "edgeN": 8564,
+            "selectedRms": 0.008697493421449693,
+            "selectedN": 4352,
+            "seamRms": 0.06554283492304488,
+            "seamN": 846,
+            "reads": 359255,
+            "viol": 0,
+            "held": 11,
+            "bound": 0.012813086707843552
+          },
+          "prefilterOracle": {
+            "rms": 0.04971675793635133,
+            "characterRms": 0.04726924356701495,
+            "edgeRms": 0.05800211930114994,
+            "characterN": 33315,
+            "edgeN": 8564,
+            "selectedRms": 0.04207447827011886,
+            "selectedN": 4352,
+            "seamRms": 0.0752031872974774,
+            "seamN": 846,
+            "reads": 427828,
+            "viol": 0,
+            "held": 11,
+            "bound": 0
+          }
+        }
+      ]
+    },
+    "orientation": {
+      "0": {
+        "n": 360,
+        "accepted": 320,
+        "samples": 69120,
+        "viol": 0,
+        "maxBound": 0.09852110143935645,
+        "boundSum": 0.03797376404535867,
+        "rms": 0.014085205747768646,
+        "baseRms": 0.10655178984452418,
+        "acceptedRms": 0.012402464154614207,
+        "acceptedBaseRms": 0.10339576344931156
+      },
+      "16": {
+        "n": 360,
+        "accepted": 106,
+        "samples": 69120,
+        "viol": 0,
+        "maxBound": 0.33397959146438155,
+        "boundSum": 0.09662165541955267,
+        "rms": 0.030378262222564772,
+        "baseRms": 0.10655178984452418,
+        "acceptedRms": 0.012514230250967985,
+        "acceptedBaseRms": 0.10036194600825911
+      },
+      "32": {
+        "n": 360,
+        "accepted": 187,
+        "samples": 69120,
+        "viol": 0,
+        "maxBound": 0.17361358744429625,
+        "boundSum": 0.06239604754568492,
+        "rms": 0.019380823118606595,
+        "baseRms": 0.10655178984452418,
+        "acceptedRms": 0.012147445914459966,
+        "acceptedBaseRms": 0.10004777529785325
+      },
+      "64": {
+        "n": 360,
+        "accepted": 255,
+        "samples": 69120,
+        "viol": 0,
+        "maxBound": 0.12047135278623912,
+        "boundSum": 0.04969468868965264,
+        "rms": 0.015588547684230632,
+        "baseRms": 0.10655178984452418,
+        "acceptedRms": 0.011965831662015545,
+        "acceptedBaseRms": 0.10079332463829534
+      },
+      "128": {
+        "n": 360,
+        "accepted": 296,
+        "samples": 69120,
+        "viol": 0,
+        "maxBound": 0.11794123977749219,
+        "boundSum": 0.043611186218873145,
+        "rms": 0.014606752733743067,
+        "baseRms": 0.10655178984452418,
+        "acceptedRms": 0.012203727028372644,
+        "acceptedBaseRms": 0.10208696398085097
+      }
+    }
+  },
+  "4k-layout": {
+    "portrait": {
+      "W": 3840,
+      "H": 2160,
+      "pixels": 8294400,
+      "tiles": 129600,
+      "patterns": [
+        97254,
+        0,
+        0,
+        0,
+        0,
+        32346
+      ],
+      "actualSamplePositions": 2073600,
+      "required": 2073600,
+      "selectedIds": [
+        0,
+        0,
+        11041,
+        2787,
+        0,
+        18227,
+        0,
+        291,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "guideBytes": 8294400,
+      "layoutBytes": 129600
+    },
+    "dense": {
+      "W": 3840,
+      "H": 2160,
+      "pixels": 8294400,
+      "tiles": 129600,
+      "patterns": [
+        105989,
+        0,
+        0,
+        0,
+        0,
+        23611
+      ],
+      "actualSamplePositions": 2073600,
+      "required": 2073600,
+      "selectedIds": [
+        0,
+        0,
+        6943,
+        1732,
+        0,
+        11790,
+        0,
+        48,
+        0,
+        0,
+        0,
+        3098,
+        0,
+        0,
+        0,
+        0
+      ],
+      "guideBytes": 8294400,
+      "layoutBytes": 129600
+    }
+  },
+  "rotation": {
+    "n": 983040,
+    "stats": {
+      "base": {
+        "motion": 0.09885288833671342,
+        "frames": 60,
+        "switches": 0,
+        "rejects": 0,
+        "viol": 0,
+        "rms": 0.08236900536625079
+      },
+      "exact": {
+        "motion": 0.08821856147236959,
+        "frames": 60,
+        "switches": 5,
+        "rejects": 45,
+        "viol": 0,
+        "rms": 0.07283173444235837
+      },
+      "bin64": {
+        "motion": 0.09422703895744353,
+        "frames": 60,
+        "switches": 7,
+        "rejects": 52,
+        "viol": 0,
+        "rms": 0.07740441182393465
+      },
+      "hysteresis": {
+        "motion": 0.09319332759039732,
+        "frames": 60,
+        "switches": 6,
+        "rejects": 51,
+        "viol": 0,
+        "rms": 0.0767704933961726
+      }
+    }
+  }
+}
