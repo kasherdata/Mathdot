@@ -141,8 +141,8 @@ TEST_CASE("[Mathdot][Texture][Parabolic] Full-axis and signed-range guards") {
 	const PackedInt64Array e = MathdotTexture::parabolic_erode(a, 8192, 1, ax, 1, true, false);
 	REQUIRE(e.size() == a.size());
 	for (int i = 0; i < e.size(); ++i) {
-		const int64_t near = std::min(int64_t(i), int64_t(a.size() - i));
-		CHECK(e[i] == std::min(top, bottom + ax * near * near));
+		const int64_t near_value = std::min(int64_t(i), int64_t(a.size() - i));
+		CHECK(e[i] == std::min(top, bottom + ax * near_value * near_value));
 	}
 	CHECK(MathdotTexture::parabolic_dilate(PackedInt64Array{ -1 }, 1, 1, 1, 1, true, true)[0] == -1);
 	CHECK(MathdotTexture::parabolic_open(PackedInt64Array{ bottom }, 1, 1, 1, 1)[0] == bottom);

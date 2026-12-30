@@ -190,7 +190,7 @@ mathdot\test.ps1
 mathdot\templates.ps1
 ```
 
-These build for Vulkan only. For Direct3D 12 as well, pass `-MesaLibs` to `build.ps1` and `templates.ps1`; the top of each script says what to download. A project that is set to Direct3D 12 falls back to Vulkan without it.
+These build for Vulkan only. For Direct3D 12 as well, pass `-MesaLibs` to `build.ps1` and `templates.ps1`; the top of each script says what to download. A project that is set to Direct3D 12 falls back to Vulkan without it. For programs that others will use, also pass `-Mingw` to build with Clang: scripts then run nearly as fast as in official Godot, and up to 1.6 times as fast as with Microsoft's compiler.
 
 The last line builds the two programs that finished games are exported with. Choose them in `Project > Export` under `Custom Template`.
 
