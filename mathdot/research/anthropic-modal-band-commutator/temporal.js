@@ -18,4 +18,10 @@ function run(seed,n,kind,tol=.01,steps=240,forced=false,passiveGate=false){
  }
  return {seed,n,kind,tol,steps,forced,passiveGate,passiveRefused,workViol,eta:B.etaCheap,admitted,maxX,maxV,maxRelative,refRise,appRise,maxRise,viol};
 }
-if(typeof module!=='undefined')module.exports={run};
+function witness(eps=.001){
+ const n=3,K=Array.from({length:n},()=>Array(n).fill(eps)),A=K.map((r,i)=>r.map((v,j)=>v+(i===j?1:0))),x=Array(n).fill(-1/3),v=Array(n).fill(1),b=sub(v,mv(K,x)),y=b.map(z=>z/(1+eps)),truth=solve(chol(A),b),B=pre(A,partition(A,1,'fixed'),1,[1,1,1],1);
+ const energy=(x,v)=>(dot(v,v)+dot(x,mv(K,x)))/2;
+ let cert=B.etaCheap/(1-B.etaCheap)*B.BE(y),ben=B.BE(y)**2,passive=B.etaCheap*ben<=dot(sub(y,v),sub(y,v))+ben-dot(y,y);
+ return {eps,relativeError:norm(sub(y,truth))/norm(truth),relativeBound:cert/norm(y),accuracyGate:cert<=.01/1.01*norm(y),passiveGate:passive,approxEnergyRise:energy(add(x,y),y)-energy(x,v),exactEnergyRise:energy(add(x,truth),truth)-energy(x,v)};
+}
+if(typeof module!=='undefined')module.exports={run,witness};
