@@ -13,10 +13,12 @@ bool bad(vec4 x) { return any(isnan(x)) || any(isinf(x)); }
 
 // These are independently expressed scalar models. Native-shaped is a proxy, not the native shader.
 float base_brdf(float mi,float mo,float phi,float a,float kd,float ks,int kind) {
-    float dp=mi*mo+sqrt(max(0.0,1.0-mi*mi))*sqrt(max(0.0,1.0-mo*mo))*cos(phi);
-    float nh2=clamp((mi+mo)*(mi+mo)/max(2.0*(1.0+dp),1e-30),0.0,1.0);
+    // Construct sum of outward directions directly: avoid cancellation of 1+dot near grazing.
+    float si=sqrt(max(0.0,1.0-mi*mi)),so=sqrt(max(0.0,1.0-mo*mo));
+    float hx=si+so*cos(phi),hy=so*sin(phi),hz=mi+mo;
+    float ht2=hx*hx+hy*hy,hz2=hz*hz,h2=ht2+hz2;
     float a2=a*a;
-    float den=1.0+(a2-1.0)*nh2;
+    float den=(ht2+a2*hz2)/max(h2,1e-30);
     float D=a2/(PI*den*den);
     if (kind==0) {
         float gi=2.0*mi/(mi+sqrt(a2+(1.0-a2)*mi*mi));
@@ -24,7 +26,7 @@ float base_brdf(float mi,float mo,float phi,float a,float kd,float ks,int kind) 
         return kd/PI+ks*D*gi*go/(4.0*mi*mo);
     }
     float vis=0.5/mix(2.0*mi*mo,mi+mo,a);
-    float vh=sqrt(clamp((1.0+dp)*0.5,0.0,1.0));
+    float vh=clamp(0.5*sqrt(h2),0.0,1.0);
     float r=1.0-vh;float r2=r*r;
     float f=ks+(clamp(16.5*ks,0.0,1.0)-ks)*r2*r2*r;
     return kd/PI+D*vis*f;
