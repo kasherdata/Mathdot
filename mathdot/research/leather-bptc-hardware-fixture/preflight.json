@@ -3,49 +3,49 @@
     "candidate": {
       "status": 0,
       "log": "",
-      "bytes": 12828,
-      "sha256": "61e2209cc98aa69df1e6225aba9fbecbbd2797093aa3dde49fa3b0b0d4372041",
-      "instructions": 690,
+      "bytes": 12944,
+      "sha256": "1ea0579ed19f599292e95d5ff351b0780bec5a797d0f50397cdbdbdef55ffa34",
+      "instructions": 696,
       "texture_sample_sites": 3
     },
     "normal": {
       "status": 0,
       "log": "",
-      "bytes": 12896,
-      "sha256": "7910ed0d7873b5ad66eaf687044aff8346e1331667719a76b628a600ac55d585",
-      "instructions": 693,
+      "bytes": 13012,
+      "sha256": "d82d80ecc2318dd5a5fd48f4213045422cf555d2128a7f6173986d2c0a222f02",
+      "instructions": 699,
       "texture_sample_sites": 3
     },
     "base": {
       "status": 0,
       "log": "",
-      "bytes": 5764,
-      "sha256": "1d3c0d470291f3e52f83c6f41a080a767c5e1ba40c452644b4b18b39550da77e",
-      "instructions": 302,
+      "bytes": 5880,
+      "sha256": "f696c9348ff2882304194e2e3ba065ae0aaea53a702b6db5cce71b24674b6457",
+      "instructions": 308,
       "texture_sample_sites": 2
     },
     "fallback": {
       "status": 0,
       "log": "",
-      "bytes": 5932,
-      "sha256": "c93f482b6862a0cec5907a4a284271bc5c973aa25e2d26513c80a331ec4841ca",
-      "instructions": 310,
+      "bytes": 6048,
+      "sha256": "ae853981f9595050ce4867c245b3b6c8351104506e824c38215a290532183dd2",
+      "instructions": 316,
       "texture_sample_sites": 3
     },
     "native05": {
       "status": 0,
       "log": "",
-      "bytes": 6112,
-      "sha256": "cc5106e8f5105a413e8c8d82da5ecb8cec4ae084c40e002a2f9986dfa66635eb",
-      "instructions": 318,
+      "bytes": 6228,
+      "sha256": "d85034423cb56d48f6024b6964204f0aee8e39fe9293819079c2af448aeb214f",
+      "instructions": 324,
       "texture_sample_sites": 3
     },
     "native10": {
       "status": 0,
       "log": "",
-      "bytes": 6024,
-      "sha256": "690ed008e4726f495b4025dcc2614d3f08c96ea5750c6042639f2bf038378993",
-      "instructions": 315,
+      "bytes": 6140,
+      "sha256": "5ffb7cb8b2c63bcb630d6a50ff8ae8dacc3bf95e20a658f5e179c4453852fead",
+      "instructions": 321,
       "texture_sample_sites": 3
     }
   },
@@ -116,8 +116,96 @@
       "6ace22b9783b3b988cd76dd2bb5b7fffdf849c3b685310f38077974868752100"
     ]
   },
-  "python_syntax": [
-    "prepare.py",
-    "score.py"
+  "sweep": [
+    {
+      "extent": 0.65,
+      "fs": 1,
+      "angle": 0,
+      "mult": 1,
+      "uvMin": [
+        0.10792430514488466,
+        0.10792430514488466
+      ],
+      "uvMax": [
+        0.8998881948551154,
+        0.7756756756756757
+      ],
+      "slots": [
+        0,
+        101042,
+        79274,
+        0,
+        16292
+      ],
+      "mean": 1.6518046061197917,
+      "major_proxy": [
+        0.27675675675675393,
+        0.4831005681340088
+      ],
+      "minor_proxy": [
+        0.23540071344706348,
+        0.39361315463185764
+      ]
+    },
+    {
+      "extent": 0.65,
+      "fs": 4,
+      "angle": 0.4,
+      "mult": 8,
+      "uvMin": [
+        0.1770447375598735,
+        0.2570371255431026
+      ],
+      "uvMax": [
+        0.9071084960151222,
+        0.6708316926015025
+      ],
+      "slots": [
+        0,
+        100156,
+        85809,
+        0,
+        10643
+      ],
+      "mean": 1.598846435546875,
+      "major_proxy": [
+        2.2140540540539457,
+        3.1489059727973014
+      ],
+      "minor_proxy": [
+        0.47080142689400867,
+        0.9518478321362348
+      ]
+    },
+    {
+      "extent": 0.5,
+      "fs": 8,
+      "angle": 1.25,
+      "mult": 16,
+      "uvMin": [
+        0.4079783059020766,
+        0.20190185897454327
+      ],
+      "uvMax": [
+        0.6386890075727414,
+        0.7743230959601718
+      ],
+      "slots": [
+        0,
+        98720,
+        75081,
+        0,
+        22807
+      ],
+      "mean": 1.729888916015625,
+      "major_proxy": [
+        3.406237006236785,
+        4.844470727380472
+      ],
+      "minor_proxy": [
+        0.36215494376450824,
+        0.7321906401049335
+      ]
+    }
   ]
 }
