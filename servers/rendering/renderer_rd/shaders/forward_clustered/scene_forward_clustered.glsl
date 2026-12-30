@@ -1108,13 +1108,21 @@ vec4 fog_process(vec3 vertex) {
 	}
 
 	float fog_amount = 0.0;
+#ifdef MATHDOT_SINGLE_EXPONENT_FOG
+	float fog_exponent = 0.0;
+#endif
 
 	if (sc_use_depth_fog()) {
 		float fog_z = smoothstep(scene_data_block.data.fog_depth_begin, scene_data_block.data.fog_depth_end, length(vertex));
 		float fog_quad_amount = pow(fog_z, scene_data_block.data.fog_depth_curve) * scene_data_block.data.fog_density;
 		fog_amount = fog_quad_amount;
 	} else {
+#ifdef MATHDOT_SINGLE_EXPONENT_FOG
+		// Added below, because the larger of two such amounts has the smaller exponent.
+		fog_exponent = -length(vertex) * scene_data_block.data.fog_density;
+#else
 		fog_amount = 1 - exp(min(0.0, -length(vertex) * scene_data_block.data.fog_density));
+#endif
 	}
 
 	if (abs(scene_data_block.data.fog_height_density) >= 0.0001) {
@@ -1127,10 +1135,17 @@ vec4 fog_process(vec3 vertex) {
 
 		float y_dist = y - scene_data_block.data.fog_height;
 
+#ifdef MATHDOT_SINGLE_EXPONENT_FOG
+		fog_exponent = min(fog_exponent, y_dist * scene_data_block.data.fog_height_density);
+#else
 		float vfog_amount = 1.0 - exp(min(0.0, y_dist * scene_data_block.data.fog_height_density));
 
 		fog_amount = max(vfog_amount, fog_amount);
+#endif
 	}
+#ifdef MATHDOT_SINGLE_EXPONENT_FOG
+	fog_amount = max(fog_amount, 1.0 - exp(min(0.0, fog_exponent)));
+#endif
 
 	return vec4(fog_color, fog_amount);
 }
@@ -2290,6 +2305,25 @@ void fragment_shader(in SceneData scene_data) {
 		float cos_a_s = exp2((-log(10.0) / log(2.0)) * limited_roughness * limited_roughness);
 		float cos_b = dot(bent_normal_vector, reflect(-view, normal));
 
+#ifdef MATHDOT_EXACT_BENT_OCCLUSION
+		// The exact area that both caps share, in units of a full turn. It needs the inverse cosines
+		// only where the caps cross, so it isn't more work than the approximation below.
+		cos_b = clamp(cos_b, -1.0, 1.0);
+		float sin_a_v = sqrt(max(1.0 - cos_a_v * cos_a_v, 0.0));
+		float sin_a_s = sqrt(max(1.0 - cos_a_s * cos_a_s, 0.0));
+		float cos_cos = cos_a_v * cos_a_s;
+		float sin_sin = sin_a_v * sin_a_s;
+		float area = 0.0;
+		if (cos_b >= cos_cos + sin_sin) {
+			// One cap is enclosed in the other.
+			area = 1.0 - max(cos_a_v, cos_a_s);
+		} else if (cos_b > cos_cos - sin_sin) {
+			float sin_b = sqrt(1.0 - cos_b * cos_b);
+			vec3 corners = acos(clamp(vec3(cos_b - cos_cos, cos_a_s - cos_b * cos_a_v, cos_a_v - cos_b * cos_a_s) / vec3(sin_sin, sin_b * sin_a_v, sin_b * sin_a_s), -1.0, 1.0));
+			area = max(1.0 - dot(corners, vec3(1.0, cos_a_v, cos_a_s)) / M_PI, 0.0);
+		}
+		area *= M_TAU;
+#else // MATHDOT_EXACT_BENT_OCCLUSION
 		// Intersection between the spherical caps of the visibility and specular cone.
 		// Based on Christopher Oat and Pedro V. Sander's "Ambient aperture lighting":
 		// https://advances.realtimerendering.com/s2006/Chapter8-Ambient_Aperture_Lighting.pdf
@@ -2310,6 +2344,7 @@ void fragment_shader(in SceneData scene_data) {
 			area = smoothstep(0.0, 1.0, x);
 			area *= M_TAU - M_TAU * max(cos_a_v, cos_a_s);
 		}
+#endif // MATHDOT_EXACT_BENT_OCCLUSION
 
 		float specular_occlusion = area / (M_TAU * (1.0 - cos_a_s));
 		indirect_specular_light *= specular_occlusion;

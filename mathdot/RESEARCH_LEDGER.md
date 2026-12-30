@@ -15,6 +15,19 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
 
+## 2026-12-30 — Research applied, batch 2: picture quality and shader pieces, with discoveries
+
+**REVIEW:** branch `review/claude-applied-research-2`, on top of batch 1. Six settings, all off by default, one repair of `Mesh.create_outline()`, and five shader pieces that ship inside the engine (`MathdotShaders`). Checked against exact references; graphics card times are pending. Results: [checks/applied-research-2](checks/applied-research-2/README.md).
+
+**Discoveries made while applying them.** They hold for other engines too.
+
+1. **The exact overlap of two cones costs no more than the usual estimate.** For bent normals, the research proposed a small table, because the exact formula seemed too slow. But both simple cases can be told apart by cosines alone: one cone lies inside the other where `cos b >= cos u cos v + sin u sin v`, and they don't touch where `cos b <= cos u cos v - sin u sin v`. Only the part between needs inverse cosines, and there it needs three, as many as the estimate always needs. So no table and no estimate. With C = cos u, D = cos v, B = cos b, the shared part of a full turn is `1 - (acos((B - CD) / (sin u sin v)) + C acos((D - BC) / (sin b sin u)) + D acos((C - BD) / (sin b sin v))) / pi`.
+2. **The smallest mipmap is the average that random tiling needs.** Mixing random patches loses contrast, unless the texture's average is taken off first and the rest is divided by the root of the squared weights. The research measured that average in advance. The 1 by 1 mipmap holds it already, so no extra data and no import step are needed.
+3. **A height blend has a third slope.** Blending two bump maps leaves out the step along the border itself: `softness * (p - w) * gradient(logit(mask))`, with w the painted and p the height-aware share. It vanishes where the heights are equal. With it, the normal is exactly that of the blended surface.
+4. **Wind on grass: turn the blade by an angle that grows along it, then walk along it.** Three Gauss points give the position. Length and normals then come out right by construction, and nothing has to be corrected afterwards.
+5. **Bug pattern: cells and texels.** A picture of N texels has N - 1 cells. Stepping through rows by cells instead of texels shears the picture by one texel per row. It hides in large pictures and ruins small ones, so test such code with 4 by 4.
+6. **Forward+ doesn't compile its light code with 16-bit numbers; only the Mobile renderer does.** The research on area lights and narrow spot lights that starts from 16-bit rounding therefore says nothing about Forward+. It wasn't built. For Mobile it is open.
+
 ## 2026-12-30 — Research applied to the renderer, batch 1, with discoveries
 
 **REVIEW:** branch `review/claude-applied-research-1`, parent `880e4780`. Ten ideas and one discovery are built in, all off by default. Native pictures are compared; graphics card times are pending. Settings, results and steps: [checks/applied-research-1](checks/applied-research-1/README.md). How an agent finds what fits its game: [AGENT_GUIDE.md](AGENT_GUIDE.md) and the class `MathdotAdvisor`.

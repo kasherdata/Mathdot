@@ -34,6 +34,7 @@
 #include "core/object/class_db.h"
 #include "scene/3d/camera_3d.h"
 #include "scene/3d/decal.h"
+#include "scene/3d/gpu_particles_3d.h"
 #include "scene/3d/light_3d.h"
 #include "scene/3d/mesh_instance_3d.h"
 #include "scene/3d/multimesh_instance_3d.h"
@@ -41,6 +42,8 @@
 #include "scene/3d/world_environment.h"
 #include "scene/main/node.h"
 #include "scene/main/viewport.h"
+#include "scene/resources/3d/primitive_meshes.h"
+#include "scene/resources/material.h"
 
 namespace {
 
@@ -63,6 +66,17 @@ enum FeatureId {
 	LOOT_TABLE,
 	SCHEDULE,
 	CROWD_FLOW,
+	FOG_EXPONENT,
+	BENT_NORMALS,
+	COLOR_LUT,
+	TAA_OFFSCREEN,
+	CUTOUT_COVERAGE,
+	PRIMITIVE_NORMALS,
+	SHADER_TILING,
+	SHADER_HEIGHT_BLEND,
+	SHADER_TRIPLANAR,
+	SHADER_GRASS,
+	SHADER_SHEEN,
 };
 
 struct Feature {
@@ -113,6 +127,30 @@ const Feature FEATURES[] = {
 			"Fewer comparisons when MSAA is combined with screen-space effects or bounced light.",
 			"MSAA 4x or 8x together with SSAO, SSIL, SSR or SDFGI.",
 			"Nothing. The gain is expected to be very small." },
+	{ FOG_EXPONENT, "rendering/mathdot/speed/single_exponent_fog", true, false, 1,
+			"Fog by distance and fog by height share one exponential function.",
+			"An environment has normal fog that also depends on the height, and doesn't use the depth curve.",
+			"Nothing. The gain is expected to be very small." },
+	{ BENT_NORMALS, "rendering/mathdot/exact_bent_normal_occlusion", true, true, 1,
+			"Reflections in creases darken by the exact amount instead of an estimate.",
+			"Materials use bent normal maps, for example on armor, skin and carved walls.",
+			"Changes such reflections by up to 15 percent. About the same work." },
+	{ COLOR_LUT, "rendering/mathdot/exact_color_lut", true, true, 1,
+			"Color grading reads its table at the right place, so a neutral table changes nothing.",
+			"An environment uses a color correction texture. Matters most with 3D tables of 17 or 33 steps.",
+			"Changes the picture a little: today's darkest and brightest tones are cut off. A look that was tuned with that needs another check." },
+	{ TAA_OFFSCREEN, "rendering/mathdot/taa_reset_offscreen", true, true, 1,
+			"TAA leaves no ghosts at the edge of the screen when the camera turns.",
+			"The project or a viewport uses TAA.",
+			"The newest pixels at the edge aren't smoothed for one frame. Nothing else." },
+	{ CUTOUT_COVERAGE, "rendering/mathdot/correct_cutout_coverage", true, true, 1,
+			"Leaves and fences keep the right thickness far away.",
+			"Textures are imported with Preserve Alpha Test Coverage, for leaves, grass or fences with alpha scissor.",
+			"Nothing in the game. Import those textures again after switching it on." },
+	{ PRIMITIVE_NORMALS, "rendering/mathdot/correct_primitive_normals", true, true, 1,
+			"Half spheres get a sharp edge at the bottom, and tapered trails are lit by their real shape.",
+			"SphereMesh is used as a hemisphere, or TubeTrailMesh has a curve.",
+			"One more ring of vertices for half spheres." },
 	{ BONE_BOUNDS, "rendering/mathdot/rd_static_bone_bounds", true, false, 1,
 			"The processor finds the bounds of animated characters with less work.",
 			"Many characters are animated and only a few of their bones move, such as faces, hands or tails.",
@@ -133,6 +171,26 @@ const Feature FEATURES[] = {
 			"Bounced light (SDFGI) takes the right amount of light from the sky.",
 			"An environment uses SDFGI and reads light from the sky.",
 			"Changes the picture. No extra time measured." },
+	{ SHADER_TILING, "MathdotShaders.get_include(\"random_tiling\")", false, true, 0,
+			"Hides the repeats of a tiled texture, and keeps its contrast.",
+			"Ground, rock, sand, moss, plaster or leather covers a large area. Not for bricks, planks, patterns or writing.",
+			"Four texture reads instead of one, for each texture." },
+	{ SHADER_HEIGHT_BLEND, "MathdotShaders.get_include(\"height_blend\")", false, true, 0,
+			"Blends two ground materials by their height, with bumps along the border.",
+			"Sand, snow, moss or mud lies on stone or dirt, and both materials have a height texture.",
+			"The reads of both materials and a little arithmetic." },
+	{ SHADER_TRIPLANAR, "MathdotShaders.get_include(\"triplanar_normal\")", false, true, 0,
+			"Puts a normal map on objects without UVs, with the bumps facing the right way on slanted sides.",
+			"Rocks, cliffs and caves use a triplanar material and their bumps are strong.",
+			"Three texture reads, as in StandardMaterial3D, and a little more arithmetic." },
+	{ SHADER_GRASS, "MathdotShaders.get_include(\"bending_grass\")", false, true, 0,
+			"Bends grass and reeds in the wind without stretching them, and lights them to match.",
+			"Grass, reeds, stalks or ribbons that stand on their own and have 4 or more segments.",
+			"Four sine and cosine pairs per vertex." },
+	{ SHADER_SHEEN, "MathdotShaders.get_include(\"cloth_sheen\")", false, true, 0,
+			"Adds the soft bright edge of velvet, wool and other fuzzy cloth.",
+			"Robes, curtains, carpets and cushions seen up close.",
+			"A light() function, so the material can't use the engine's own light model as well." },
 	{ MULTIMESH_PAGES, "MathdotTerrain.spatial_pages()", false, false, 0,
 			"Splits one large MultiMesh into nearby groups, so groups out of view aren't drawn.",
 			"A MultiMesh with thousands of copies covers more ground than the camera sees.",
@@ -169,6 +227,12 @@ struct Counts {
 	int volumetric_fog = 0;
 	int sdfgi = 0;
 	int sdfgi_with_sky = 0;
+	int height_fog = 0;
+	int color_tables = 0;
+	int bent_normals = 0;
+	int cutouts = 0;
+	int triplanar_bumps = 0;
+	int odd_primitives = 0;
 };
 
 void count_environment(const Ref<Environment> &p_environment, HashSet<ObjectID> &r_seen, Counts &r_counts) {
@@ -181,7 +245,32 @@ void count_environment(const Ref<Environment> &p_environment, HashSet<ObjectID> 
 	r_counts.volumetric_fog += p_environment->is_volumetric_fog_enabled();
 	r_counts.sdfgi += p_environment->is_sdfgi_enabled();
 	r_counts.sdfgi_with_sky += p_environment->is_sdfgi_enabled() && p_environment->is_sdfgi_reading_sky_light();
+	r_counts.height_fog += p_environment->is_fog_enabled() && p_environment->get_fog_mode() == Environment::FOG_MODE_EXPONENTIAL && Math::abs(p_environment->get_fog_height_density()) >= 0.0001;
+	r_counts.color_tables += p_environment->is_adjustment_enabled() && p_environment->get_adjustment_color_correction().is_valid();
 	r_counts.screen_effects += p_environment->is_ssao_enabled() || p_environment->is_ssil_enabled() || p_environment->is_ssr_enabled() || p_environment->is_sdfgi_enabled();
+}
+
+void count_material(const Ref<Material> &p_material, HashSet<ObjectID> &r_seen, Counts &r_counts) {
+	const Ref<BaseMaterial3D> material = p_material;
+	if (material.is_null() || r_seen.has(material->get_instance_id())) {
+		return;
+	}
+	r_seen.insert(material->get_instance_id());
+	r_counts.bent_normals += material->get_feature(BaseMaterial3D::FEATURE_BENT_NORMAL_MAPPING) && material->get_texture(BaseMaterial3D::TEXTURE_BENT_NORMAL).is_valid();
+	r_counts.cutouts += material->get_transparency() == BaseMaterial3D::TRANSPARENCY_ALPHA_SCISSOR;
+	r_counts.triplanar_bumps += material->get_flag(BaseMaterial3D::FLAG_UV1_USE_TRIPLANAR) && material->get_feature(BaseMaterial3D::FEATURE_NORMAL_MAPPING);
+}
+
+void count_primitive(const Ref<Mesh> &p_mesh, HashSet<ObjectID> &r_seen, Counts &r_counts) {
+	const Ref<SphereMesh> sphere = p_mesh;
+	const Ref<TubeTrailMesh> tube = p_mesh;
+	if ((sphere.is_null() || !sphere->get_is_hemisphere()) && (tube.is_null() || tube->get_curve().is_null())) {
+		return;
+	}
+	if (!r_seen.has(p_mesh->get_instance_id())) {
+		r_seen.insert(p_mesh->get_instance_id());
+		r_counts.odd_primitives++;
+	}
 }
 
 bool is_sheared(const Basis &p_basis) {
@@ -221,6 +310,14 @@ void count_nodes(Node *p_root, Counts &r_counts) {
 		} else if (MeshInstance3D *mesh_instance = Object::cast_to<MeshInstance3D>(node)) {
 			r_counts.skinned_meshes += mesh_instance->get_skin().is_valid();
 			r_counts.sheared += mesh_instance->is_inside_tree() && is_sheared(mesh_instance->get_global_basis());
+			for (int i = 0; i < mesh_instance->get_surface_override_material_count(); i++) {
+				count_material(mesh_instance->get_active_material(i), seen, r_counts);
+			}
+			count_primitive(mesh_instance->get_mesh(), seen, r_counts);
+		} else if (GPUParticles3D *particles = Object::cast_to<GPUParticles3D>(node)) {
+			for (int i = 0; i < particles->get_draw_passes(); i++) {
+				count_primitive(particles->get_draw_pass_mesh(i), seen, r_counts);
+			}
 		} else if (MultiMeshInstance3D *copies = Object::cast_to<MultiMeshInstance3D>(node)) {
 			const Ref<MultiMesh> multimesh = copies->get_multimesh();
 			r_counts.big_multimeshes += multimesh.is_valid() && multimesh->get_instance_count() >= 2000;
@@ -266,12 +363,15 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 	count_nodes(p_root, counts);
 
 	const ProjectSettings *settings = ProjectSettings::get_singleton();
-	const bool forward_plus = String(settings->get_setting_with_override("rendering/renderer/rendering_method")) == "forward_plus";
+	const String rendering_method = settings->get_setting_with_override("rendering/renderer/rendering_method");
+	const bool forward_plus = rendering_method == "forward_plus";
 	const bool contact_shadows = settings->get_setting_with_override("rendering/lights_and_shadows/contact_shadow/enabled");
 	const bool fog_filter = int(settings->get_setting_with_override("rendering/environment/volumetric_fog/use_filter")) != 0;
 	int msaa = settings->get_setting_with_override("rendering/anti_aliasing/quality/msaa_3d");
+	bool taa = settings->get_setting_with_override("rendering/anti_aliasing/quality/use_taa");
 	if (p_root->is_inside_tree()) {
 		msaa = p_root->get_viewport()->get_msaa_3d();
+		taa = p_root->get_viewport()->is_using_taa();
 	}
 
 	for (const Feature &feature : FEATURES) {
@@ -314,6 +414,34 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 				fits = msaa >= Viewport::MSAA_4X && counts.screen_effects > 0;
 				found = vformat("%d environments with such effects, MSAA %dx", counts.screen_effects, 1 << msaa);
 			} break;
+			case FOG_EXPONENT: {
+				fits = counts.height_fog > 0;
+				found = vformat("%d environments with fog by distance and height", counts.height_fog);
+			} break;
+			case BENT_NORMALS: {
+				fits = counts.bent_normals > 0;
+				found = vformat("%d materials with a bent normal map", counts.bent_normals);
+			} break;
+			case COLOR_LUT: {
+				fits = counts.color_tables > 0;
+				found = vformat("%d environments with a color correction texture", counts.color_tables);
+			} break;
+			case TAA_OFFSCREEN: {
+				fits = taa;
+				found = vformat("TAA is %s", taa ? "on" : "off");
+			} break;
+			case CUTOUT_COVERAGE: {
+				fits = counts.cutouts > 0;
+				found = vformat("%d materials with alpha scissor. Check how their textures are imported", counts.cutouts);
+			} break;
+			case PRIMITIVE_NORMALS: {
+				fits = counts.odd_primitives > 0;
+				found = vformat("%d such meshes", counts.odd_primitives);
+			} break;
+			case SHADER_TRIPLANAR: {
+				fits = counts.triplanar_bumps > 0;
+				found = vformat("%d triplanar materials with a normal map", counts.triplanar_bumps);
+			} break;
 			case BONE_BOUNDS: {
 				fits = counts.skinned_meshes > 0;
 				found = vformat("%d skinned meshes", counts.skinned_meshes);
@@ -343,7 +471,8 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 				continue;
 			}
 		}
-		if (feature.is_setting && !forward_plus) {
+		const bool any_renderer = feature.id == CUTOUT_COVERAGE || feature.id == PRIMITIVE_NORMALS || (feature.id == COLOR_LUT && rendering_method == "mobile");
+		if (feature.is_setting && !forward_plus && !any_renderer) {
 			fits = false;
 			found += ", but the project doesn't use Forward+";
 		}

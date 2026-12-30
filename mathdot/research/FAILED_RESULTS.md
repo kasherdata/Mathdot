@@ -79,3 +79,9 @@ On Linux, 3,168 tests of a newer version of the game: the same 9 fail in both en
 
 - `capsule-capsule-missed-contact`: 5 failures before the merge, 0 after.
 - `sphere-small-chord-entry`: 9 failures before the merge, 0 after.
+
+## Added 2026-12-30: built, checked and taken out again
+
+### omni-pcf-exact-chart-crossing
+
+The math is right: the other half of a dual paraboloid map has the inverse radius, `q / dot(q, q)`, where Godot uses `q * (2 / length(q) - 1)`. But both agree up to the square of the distance from the seam, and a shadow blur rarely reaches 2 % past it. With a shadow blur of 10 and pillars all around the lamp, 1 of 518,400 pixels changed, by 2 of 255. It saves one square root for the few samples that cross. Not worth a setting.

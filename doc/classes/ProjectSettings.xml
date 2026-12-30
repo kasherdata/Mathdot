@@ -3337,11 +3337,23 @@
 			Maximum time (in seconds) before the [code]TIME[/code] shader built-in variable rolls over. The [code]TIME[/code] variable increments by [code]delta[/code] each frame, and when it exceeds this value, it rolls over to [code]0.0[/code]. Since large floating-point values are less precise than small floating-point values, this should be set as low as possible to maximize the precision of the [code]TIME[/code] built-in variable in shaders. This is especially important on mobile platforms where precision in shaders is significantly reduced. However, if this is set too low, shader animations may appear to restart from the beginning while the project is running.
 			On desktop platforms, values below [code]4096[/code] are recommended, ideally below [code]2048[/code]. On mobile platforms, values below [code]64[/code] are recommended, ideally below [code]32[/code].
 		</member>
+		<member name="rendering/mathdot/correct_cutout_coverage" type="bool" setter="" getter="" default="false">
+			[b]Mathdot:[/b] Makes [b]Preserve Alpha Test Coverage[/b] of imported textures, and of [method Image.generate_mipmaps], read the right texels. Godot steps through the picture one texel too short per row, so the small mipmaps of leaves and fences get too thick or too thin. Those are the ones seen from far away. Works with every renderer. Read when mipmaps are made: import the affected textures again after changing it.
+		</member>
+		<member name="rendering/mathdot/correct_primitive_normals" type="bool" setter="" getter="" default="false">
+			[b]Mathdot:[/b] Gives a hemisphere ([member SphereMesh.is_hemisphere]) a sharp edge between its round side and its flat bottom, with one more ring of vertices, and lights a [TubeTrailMesh] by the slope of its [member TubeTrailMesh.curve]. In Godot, the edge of a hemisphere is shaded as if it were rounded, and a tapered tube as if it were straight. Works with every renderer. Read when the mesh is made.
+		</member>
 		<member name="rendering/mathdot/correct_sheared_objects" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Lights objects correctly when their axes aren't at right angles, which happens when a turned object sits below a parent that is stretched in one direction. If such axes also have the same length, Godot doesn't notice, and the light comes from the wrong side by up to 78° in tests. It also picks mesh LODs by the longest stretch in any direction. Other objects don't change. Costs a few multiplications when an object moves, and a slightly longer vertex shader for the affected objects. Read at startup; restart required.
 		</member>
 		<member name="rendering/mathdot/even_reflection_blur" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Blurs rough screen-space reflections (SSR) the same way across and down. Godot weighs each sample by its coverage twice in one direction, so the edges of reflections differ when the picture is turned. This does less arithmetic with the same texture reads. Reflections change slightly at their edges. Read at startup; restart required.
+		</member>
+		<member name="rendering/mathdot/exact_bent_normal_occlusion" type="bool" setter="" getter="" default="false">
+			[b]Mathdot:[/b] Darkens reflections on materials with a bent normal map by the exact overlap of what a point sees and what it reflects. Godot's estimate is up to 0.15 off, on a scale from 0 to 1, and mostly too bright. Needs about the same work. Only used by the Forward+ renderer. Read at startup; restart required.
+		</member>
+		<member name="rendering/mathdot/exact_color_lut" type="bool" setter="" getter="" default="false">
+			[b]Mathdot:[/b] Reads the texture in [member Environment.adjustment_color_correction] so that its first entry stands for 0 and its last for 1, as in [GradientTexture1D] and in the neutral table of Godot's manual. Without it, the darkest and brightest tones are cut off: with a 3D texture of 33 steps, a neutral table changes colors by up to 4 of 255, and with 17 steps by up to 8. A look that was tuned without this setting changes slightly. Not used by the Compatibility renderer. Read at startup; restart required.
 		</member>
 		<member name="rendering/mathdot/rd_affine_tangent_frame" type="bool" setter="" getter="" default="false">
 			An opt-in Mathdot correction for ordinary, well-conditioned local affine 3D skinning in the RenderingDevice skeleton shader. When a vertex has a valid normal and tangent, a skeleton and no keep-volume blend, the shader checks its affine determinant and flips tangent handedness for certified reflections. It also applies the CPU-compatible tangent octahedral encoding bias to keep the sign representable at the encoding seam. Singular, ill-conditioned, extreme-scale or inconsistent input frames retain the existing path. Position and normal transforms, tangent XYZ transform, skin weights, the 2D path and the Compatibility renderer are unchanged. The encoding bias may change decoded tangent direction by a small quantization step at the sign seam. This is deliberately not a correction to the complete deformation gradient or a guarantee about skinning, normal-map appearance, or animation quality. The setting selects the 3D RenderingDevice shader variant at startup; restart required. Forward Mobile uses the shared RenderingDevice source but has not been validated by the initial Forward+ readback test.
@@ -3361,6 +3373,9 @@
 		<member name="rendering/mathdot/speed/single_compare_msaa_resolve" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Compares each pair of depth samples once instead of twice when 4× or 8× MSAA is combined with SSAO, SSIL, SSR, SDFGI or VoxelGI. The picture stays the same. The gain is expected to be very small. Not yet timed on a graphics card. Only used by the Forward+ renderer. Read at startup; restart required.
 		</member>
+		<member name="rendering/mathdot/speed/single_exponent_fog" type="bool" setter="" getter="" default="false">
+			[b]Mathdot:[/b] Computes one exponential function instead of two where an [Environment]'s fog depends on both distance and height. The picture stays the same. The gain is expected to be very small. Not yet timed on a graphics card. Only used by the Forward+ renderer. Read at startup; restart required.
+		</member>
 		<member name="rendering/mathdot/speed/skip_empty_ssil_samples" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Makes screen-space indirect lighting (SSIL) skip the color and normal reads of samples that add no light. The picture stays the same. It fits every scene with SSIL, most of all smooth walls and floors. Dense foliage gains least and might lose. Not yet timed on a graphics card. Only used by the Forward+ renderer. Read at startup; restart required.
 		</member>
@@ -3375,6 +3390,9 @@
 		</member>
 		<member name="rendering/mathdot/speed/skip_unused_sun_shadow_reads" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Skips [DirectionalLight3D] shadow reads that have no weight: the second shadow map outside its blend band, and everything beyond [member DirectionalLight3D.directional_shadow_max_distance]. The picture stays the same. The first part only matters with [member DirectionalLight3D.directional_shadow_blend_splits] on and [member Light3D.light_angular_distance] at 0. For soft sun shadows, see [member rendering/mathdot/soft_sun_shadow_blend]. Not yet timed on a graphics card. Only used by the Forward+ renderer. Read at startup; restart required.
+		</member>
+		<member name="rendering/mathdot/taa_reset_offscreen" type="bool" setter="" getter="" default="false">
+			[b]Mathdot:[/b] Makes TAA show the new picture alone where the old one has nothing, because the pixel was outside the screen. Godot intends this, but its filter against flicker still mixes in the wrong color, which leaves ghosts at the edge of the screen when the camera turns past bright and dark things. Only used by the Forward+ renderer. Read at startup; restart required.
 		</member>
 		<member name="rendering/mesh_lod/lod_change/threshold_pixels" type="float" setter="" getter="" default="1.0">
 			The automatic LOD bias to use for meshes rendered within the [ReflectionProbe]. Higher values will use less detailed versions of meshes that have LOD variations generated. If set to [code]0.0[/code], automatic LOD is disabled. Increase [member rendering/mesh_lod/lod_change/threshold_pixels] to improve performance at the cost of geometry detail.

@@ -22,6 +22,16 @@ for feature in MathdotAdvisor.scan(get_tree().root):
 4. Keep it only if it helps there. A feature can fit and still not pay off.
 5. Write down what you kept, where, and the numbers.
 
+## Use a shader piece
+
+Ground without repeats, sand between stones, bumps on cliffs, grass in the wind, velvet: the engine carries tested shader code for these. Its first lines show how to use it.
+
+```gdscript
+ResourceSaver.save(MathdotShaders.get_include("random_tiling"), "res://shaders/random_tiling.gdshaderinc")
+```
+
+Then `#include` that file in a spatial shader. `MathdotShaders.get_pieces()` says what there is, when it fits and what it costs. The saved file belongs to the game.
+
 ## Three kinds of conditions
 
 | The condition is | Who checks it | Examples |
