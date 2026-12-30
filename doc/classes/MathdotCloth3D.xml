@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotCloth3D" inherits="SkeletonModifier3D" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
+	<brief_description>
+		Lets a part of a skinned mesh move as cloth.
+	</brief_description>
+	<description>
+		Lets a part of a skinned mesh move as cloth, for example a cape or the skirt of a robe. The other parts, which follow the bones as usual, hold it.
+		Add it as the last child of a [Skeleton3D] and choose the [MeshInstance3D] in [member mesh_instance]. The mesh doesn't need special bones. Which parts are loose can be painted (red in the vertex colors or in a texture), taken from bones, or simply be everything below some height; see [member loose_from].
+		The character starts with a copy of its mesh that this node writes in every frame, so the cost grows with the number of loose points. It is meant for the characters that one looks at, not for crowds. Pieces of cloth that aren't connected in the mesh, for example a cape over a robe, keep off each other if they lie close together in the mesh.
+		[b]Note:[/b] It moves only while the project runs, not in the editor.
+		[b]Note:[/b] One piece of cloth can go through itself. The mesh should be modeled so that the cloth lies around the body and doesn't cut into it.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="get_animated_points" qualifiers="const">
+			<return type="PackedVector3Array" />
+			<description>
+				Returns where the animation has the points of the cloth, in the space of the world.
+			</description>
+		</method>
+		<method name="get_point_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns how many points the cloth has. It is [code]0[/code] if nothing is loose or the node hasn't run yet.
+			</description>
+		</method>
+		<method name="get_points" qualifiers="const">
+			<return type="PackedVector3Array" />
+			<description>
+				Returns where the points of the cloth are, in the space of the world.
+			</description>
+		</method>
+		<method name="reset">
+			<return type="void" />
+			<description>
+				Puts the cloth back to where the animation has it in the next frame.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="body_motion" type="float" setter="set_body_motion" getter="get_body_motion" default="0.5">
+			How much of the way and the turns of the whole character the cloth feels. With [code]1.0[/code] it stays behind as in the real world, which can be a lot in a game where characters turn around in an instant. With [code]0.0[/code] only the animation moves it. The air still pushes against cloth that is carried along.
+		</member>
+		<member name="collide_with_body" type="bool" setter="set_collide_with_body" getter="is_colliding_with_body" default="true">
+			If [code]true[/code], one capsule for each larger bone keeps the cloth out of the body. Their size is measured from the parts of the mesh that aren't loose. [SpringBoneCollisionSphere3D] and [SpringBoneCollisionCapsule3D] nodes that are children of this node are used in any case.
+		</member>
+		<member name="damping" type="float" setter="set_damping" getter="get_damping" default="0.5">
+			How fast the cloth loses its speed, per second.
+		</member>
+		<member name="follow" type="float" setter="set_follow" getter="get_follow" default="10.0">
+			How strongly the cloth is drawn to the shape it has in the animation. This keeps a cape in the shape it was modeled in, and helps it to get untangled.
+		</member>
+		<member name="friction" type="float" setter="set_friction" getter="get_friction" default="0.3">
+			How much the cloth holds on to the body it slides over.
+		</member>
+		<member name="gravity_scale" type="float" setter="set_gravity_scale" getter="get_gravity_scale" default="1.0">
+			Multiplies the gravity of the project settings.
+		</member>
+		<member name="loose_bones" type="PackedStringArray" setter="set_loose_bones" getter="get_loose_bones" default="PackedStringArray()">
+			The bones whose parts of the mesh are loose, for example the bones of a cape. Used if [member loose_from] is [constant LOOSE_FROM_BONES].
+		</member>
+		<member name="loose_fade" type="float" setter="set_loose_fade" getter="get_loose_fade" default="0.3">
+			Over how many meters below [member loose_height] the cloth gets loose.
+		</member>
+		<member name="loose_from" type="int" setter="set_loose_from" getter="get_loose_from" enum="MathdotCloth3D.LooseFrom" default="0">
+			Where the node reads which parts of the mesh are loose.
+		</member>
+		<member name="loose_height" type="float" setter="set_loose_height" getter="get_loose_height" default="1.0">
+			Everything of the surface that is below this height is loose, in the space of the mesh and as it was modeled. Used if [member loose_from] is [constant LOOSE_FROM_HEIGHT].
+		</member>
+		<member name="loose_texture" type="Texture2D" setter="set_loose_texture" getter="get_loose_texture">
+			Red says how loose the cloth is, from black for held to full red for loose. It uses the UVs of the mesh. Used if [member loose_from] is [constant LOOSE_FROM_TEXTURE].
+		</member>
+		<member name="mesh_instance" type="NodePath" setter="set_mesh_instance" getter="get_mesh_instance" default="NodePath(&quot;&quot;)">
+			The [MeshInstance3D] with the cloth on it. It has to be moved by the same [Skeleton3D].
+		</member>
+		<member name="reach" type="float" setter="set_reach" getter="get_reach" default="0.35">
+			How far fully loose cloth may get away from where the animation has it, in meters.
+		</member>
+		<member name="stiffness" type="float" setter="set_stiffness" getter="get_stiffness" default="0.1">
+			How much the cloth resists folds, from [code]0.0[/code] for silk to [code]1.0[/code] for leather.
+		</member>
+		<member name="stretch" type="float" setter="set_stretch" getter="get_stretch" default="0.0">
+			How much the cloth stretches, from [code]0.0[/code] for woven cloth to [code]1.0[/code] for elastic.
+		</member>
+		<member name="substeps" type="int" setter="set_substeps" getter="get_substeps" default="5">
+			How often the cloth is moved in one frame. More make it stretch less and cost more time.
+		</member>
+		<member name="surface" type="int" setter="set_surface" getter="get_surface" default="-1">
+			The surface of the mesh to use, or [code]-1[/code] for all of them. If the mesh has clothes as a surface of its own, choosing it saves time at the start.
+		</member>
+		<member name="teleport_distance" type="float" setter="set_teleport_distance" getter="get_teleport_distance" default="1.0">
+			If the character moves farther than this in one frame, in meters, the cloth starts anew.
+		</member>
+		<member name="thickness" type="float" setter="set_thickness" getter="get_thickness" default="0.015">
+			How far the cloth stays away from the body and from other pieces of cloth, in meters.
+		</member>
+		<member name="wind" type="Vector3" setter="set_wind" getter="get_wind" default="Vector3(0, 0, 0)">
+			The speed of the air in meters per second, in the space of the world.
+		</member>
+		<member name="wind_grip" type="float" setter="set_wind_grip" getter="get_wind_grip" default="2.0">
+			How much the air moves the cloth. Higher is lighter cloth.
+		</member>
+		<member name="wind_gusts" type="float" setter="set_wind_gusts" getter="get_wind_gusts" default="0.5">
+			How much the wind comes and goes.
+		</member>
+	</members>
+	<constants>
+		<constant name="LOOSE_FROM_VERTEX_COLOR" value="0" enum="LooseFrom">
+			The red of the vertex colors says how loose each part is.
+		</constant>
+		<constant name="LOOSE_FROM_TEXTURE" value="1" enum="LooseFrom">
+			The red of [member loose_texture] says how loose each part is.
+		</constant>
+		<constant name="LOOSE_FROM_BONES" value="2" enum="LooseFrom">
+			Parts are as loose as they belong to [member loose_bones].
+		</constant>
+		<constant name="LOOSE_FROM_HEIGHT" value="3" enum="LooseFrom">
+			Everything below [member loose_height] is loose.
+		</constant>
+	</constants>
+</class>
