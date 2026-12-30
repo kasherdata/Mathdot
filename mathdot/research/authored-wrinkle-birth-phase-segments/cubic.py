@@ -29,7 +29,7 @@ def run(families=None):
        f.write(f'{lab} {s.size} {len(F)}\n');np.savetxt(f,np.concatenate([Q.reshape(-1,3),N.reshape(-1,3)],1),fmt='%.10g');np.savetxt(f,F,fmt='%d')
 def temporal():
  rng=np.random.default_rng(655);s=rng.uniform(0,1,4096);v=rng.uniform(0,2*PI,4096)
- events={'handoff':[.22,.68,.25,.5,.75],'pulse_reset':[.12,.34,.5,.65,.87,.25,.75],'local_overlap':[.04,.27,.25,.49,.78,.5,.75],'stationary_birth':[.22,.68,.25,.5,.75],'jump':[.5]}
+ events={'handoff':[.22,.68,.25,.5,.75],'pulse_reset':[.12,.34,.5,.65,.87,.25,.75],'local_overlap':[.04,.27,.25,.49,.78,.5,.75],'stationary_birth':[.22,.68,.25,.5,.75],'contact':[.04,.27,.25,.49,.78,.5,.75],'jump':[.5]}
  for k,ek in events.items():
   C=banks(k);Q=C.astype(np.float16).astype(float);macro='twist'if k=='pulse_reset'else'bend'
   for t0 in ek:
