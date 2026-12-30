@@ -5,6 +5,11 @@ const qc=q=>[-q[0],-q[1],-q[2],q[3]], rot=(q,v)=>qm(qm(q,[...v,0]),qc(q)).slice(
 const sphere=(a,b)=>2*Math.asin(clamp(norm(sub(a,b))/2,0,1)), dist=(a,b)=>2*sphere(a,dot(a,b)<0?neg(b):b);
 function slerp(a,b,t){if(dot(a,b)<0)b=neg(b);const h=sphere(a,b);if(h<1e-9)return unit(add(mul(a,1-t),mul(b,t)));return unit(add(mul(a,Math.sin((1-t)*h)/Math.sin(h)),mul(b,Math.sin(t*h)/Math.sin(h))));}
 function clockRange(v){const lo=Math.fround(Math.min(...v)),hi=Math.fround(Math.max(...v));return {lo,hi,codes:v.map(x=>hi===lo?0:clamp(Math.round((x-lo)/(hi-lo)*65535),0,65535)), values:v.map(x=>hi===lo?lo:lo+clamp(Math.round((x-lo)/(hi-lo)*65535),0,65535)*(hi-lo)/65535)};}
+function reducedClock(v,tol){
+ const full=clockRange(v),keys=[0,v.length-1], stack=[[0,v.length-1]];
+ while(stack.length){let [a,b]=stack.pop(),max=0,which=-1;for(let i=a+1;i<b;++i){let e=Math.abs(v[i]-(full.values[a]+(full.values[b]-full.values[a])*(i-a)/(b-a)));if(e>max){max=e;which=i;}}if(max>tol&&which>=0){keys.push(which);stack.push([a,which],[which,b]);}}
+ keys.sort((a,b)=>a-b);let values=[];for(let j=0;j<keys.length-1;++j){const a=keys[j],b=keys[j+1];for(let i=a;i<b;++i)values[i]=full.values[a]+(full.values[b]-full.values[a])*(i-a)/(b-a);}values[v.length-1]=full.values[v.length-1];return {values,keys,bytes:8+4*keys.length};
+}
 function basisPack(a,b){const aa=unit(a.map(Math.fround));return [aa,unit(sub(b.map(Math.fround),mul(aa,dot(aa,b.map(Math.fround)))))];}
 const fromPhase=(B,p)=>unit(add(mul(B[0],Math.cos(p)),mul(B[1],Math.sin(p))));
 function sm3(q){let k=0;for(let i=1;i<4;++i)if(Math.abs(q[i])>Math.abs(q[k]))k=i;if(q[k]<0)q=neg(q);const v=q.map((x,i)=>i===k?0:Math.round(clamp(x*Math.SQRT2,-1,1)*32767)/32767/Math.SQRT2);v[k]=Math.sqrt(Math.max(0,1-dot(v,v)));return unit(v);}
@@ -42,23 +47,25 @@ function pose(M,qs){
 function run(seed,kind,N=24,F=120){
  const M=make(seed,kind,N,F),B=M.bases.map(b=>basisPack(...b)),Cg=M.phases.map(clockRange),Cj=M.refs.map((v,j)=>{let p=M.phases[M.group[j]][0];return clockRange(v.map(q=>p=phaseOf(B[j],q,p)));});
  const shared=B.map((b,j)=>Cg[M.group[j]].values.map(p=>fromPhase(b,p))),independent=B.map((b,j)=>Cj[j].values.map(p=>fromPhase(b,p))),compressed=M.refs.map(v=>v.map(sm3)),whole=M.refs.map(v=>v.map(q=>unit(q.map(Math.fround))));
- const R={kind,N,F,seed,models:{}};for(const [name,seq] of Object.entries({shared,independent,compressed,whole})){
- let maxSkin=0,maxNormalRaw=0,maxNormalAngle=0,maxLocal=0,cert=0,violations=0,refused=0,unsafeBaselineIntervals=0;
- const phases=name==='shared'?B.map((b,j)=>Cg[M.group[j]].values):name==='independent'?Cj.map(c=>c.values):null;
+ const CGR=M.phases.map(v=>reducedClock(v,2e-5)),CJR=M.refs.map((v,j)=>{let p=M.phases[M.group[j]][0];return reducedClock(v.map(q=>p=phaseOf(B[j],q,p)),2e-5);});
+ const sharedReduced=B.map((b,j)=>CGR[M.group[j]].values.map(p=>fromPhase(b,p))),independentReduced=B.map((b,j)=>CJR[j].values.map(p=>fromPhase(b,p)));
+ const R={kind,N,F,seed,models:{}};for(const [name,seq] of Object.entries({shared,independent,sharedReduced,independentReduced,compressed,whole})){
+ let maxSkin=0,maxNormalRaw=0,maxNormalAngle=0,maxLocal=0,cert=0,normalCert=0,violations=0,refused=0,unsafeBaselineIntervals=0;
+ const phases=name==='shared'?B.map((b,j)=>Cg[M.group[j]].values):name==='independent'?Cj.map(c=>c.values):name==='sharedReduced'?B.map((b,j)=>CGR[M.group[j]].values):name==='independentReduced'?CJR.map(c=>c.values):null;
  for(let k=0;k<F-1;++k){let lim=M.refs.map((v,j)=>phases?edgeCert(v[k],v[k+1],seq[j][k],seq[j][k+1],phases[j][k+1]-phases[j][k]):Infinity);
- let bound=lim.reduce((s,a,j)=>s+a*M.lever[j],0);if(!isFinite(bound))++refused;else cert=Math.max(cert,bound);
+ let bound=lim.reduce((s,a,j)=>s+a*M.lever[j],0);if(!isFinite(bound))++refused;else {cert=Math.max(cert,bound);normalCert=Math.max(normalCert,lim.reduce((a,b)=>a+b,0));}
  if(!phases)for(let j=0;j<N;++j){let r0=M.refs[j][k],r1=M.refs[j][k+1];let c0=seq[j][k],c1=seq[j][k+1];if(dot(r0,c0)<0)r0=neg(r0);if(dot(r1,c1)<0)r1=neg(r1);if(dot(r0,r1)*dot(c0,c1)<=0)++unsafeBaselineIntervals;}
  for(const t of [0,.125,.25,.5,.75,.875,1]){
  const q0=M.refs.map(v=>slerp(v[k],v[k+1],t));
- const q1=seq.map(v=>slerp(v[k],v[k+1],t));
+ const q1=seq.map((v,j)=>phases?fromPhase(B[j],phases[j][k]*(1-t)+phases[j][k+1]*t):slerp(v[k],v[k+1],t));
  const p0=pose(M,q0),p1=pose(M,q1);
  let skin=0;
  for(let j=0;j<N;++j){maxLocal=Math.max(maxLocal,dist(q0[j],q1[j]));skin=Math.max(skin,norm(sub(p0[j].p,p1[j].p)));maxNormalRaw=Math.max(maxNormalRaw,norm(sub(p0[j].n,p1[j].n)));if(norm(p0[j].n)>.1&&norm(p1[j].n)>.1)maxNormalAngle=Math.max(maxNormalAngle,Math.acos(clamp(dot(unit(p0[j].n),unit(p1[j].n)),-1,1)));}
  if(skin>bound+1e-9)++violations;maxSkin=Math.max(maxSkin,skin);
  }
  }
- R.models[name]={maxSkin,maxNormalRaw,maxNormalAngle,maxLocal,cert:phases?cert:null,refused:phases?refused:null,violations,unsafeBaselineIntervals};
+ R.models[name]={maxSkin,maxNormalRaw,maxNormalAngle,maxLocal,cert:phases?cert:null,normalCert:phases?normalCert:null,refused:phases?refused:null,violations,unsafeBaselineIntervals};
  }
- R.bytes={shared:32*N+N+5*(8+2*F),independent:32*N+N*(8+2*F),smallestThree:7*N*F,full:16*N*F};return R;
+ R.bytes={shared:32*N+N+5*(8+2*F),independent:32*N+N*(8+2*F),sharedReduced:32*N+N+CGR.reduce((s,c)=>s+c.bytes,0),independentReduced:32*N+CJR.reduce((s,c)=>s+c.bytes,0),smallestThree:7*N*F,full:16*N*F};return R;
 }
 if(typeof module!=='undefined')module.exports={run,edgeCert,make,pose,fromPhase,slerp,sphere};
