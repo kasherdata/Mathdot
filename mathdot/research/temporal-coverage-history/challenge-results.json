@@ -1,0 +1,568 @@
+{
+  "light37": {
+    "known_revision": {
+      "candidate": {
+        "linear_rms": 3.372703399711254e-17,
+        "display_rms": 1.5207614791012947e-17,
+        "edge_rms": 2.886608333201322e-17,
+        "char_rms": 2.82565464437976e-17,
+        "disocclusion_rms": 0,
+        "temporal_rms": 7.620314546129587e-18,
+        "temporal_char": 1.6148201157836168e-17,
+        "highband_rms": 5.7951995464504536e-18,
+        "peak": 1.0538593840087519e-16
+      },
+      "direct": {
+        "linear_rms": 2.9671476328601314e-17,
+        "display_rms": 1.0078329493593744e-17,
+        "edge_rms": 1.9454566466845372e-17,
+        "char_rms": 2.1935470354266882e-17,
+        "disocclusion_rms": 0,
+        "temporal_rms": 5.276385998086975e-18,
+        "temporal_char": 1.1298538846344858e-17,
+        "highband_rms": 1.9993428090975114e-18,
+        "peak": 6.607148558400768e-17
+      },
+      "candidate_stats": {
+        "eligible": 141312,
+        "corrected": 139635,
+        "reset": 1677,
+        "bad_revision": 1380,
+        "support_refused": 297,
+        "coverage_identity_max": 0,
+        "state_color_residual_max": 2.220446049250313e-16,
+        "risk_limited": 0
+      },
+      "post_transition_char_rms": 1.8013859493706372e-17,
+      "excess": {
+        "spatial": {
+          "1": 1.0538593840087519e-16,
+          "16": 1.0538593840087519e-16,
+          "64": 9.354648141330332e-17
+        },
+        "temporal": {
+          "1": 7.166458808248763e-17,
+          "16": 6.459758674160368e-17,
+          "64": 6.41925822052558e-17
+        }
+      }
+    },
+    "unknown_refusal": {
+      "candidate": {
+        "linear_rms": 0.019296772994289658,
+        "display_rms": 0.010082894920801297,
+        "edge_rms": 0.06469536209014934,
+        "char_rms": 0.021910905605347142,
+        "disocclusion_rms": 0,
+        "temporal_rms": 0.014819167163251249,
+        "temporal_char": 0.03149039043428401,
+        "highband_rms": 0.00597587663582717,
+        "peak": 0.17669482154212232
+      },
+      "direct": {
+        "linear_rms": 0.019296772994289658,
+        "display_rms": 0.010082894920801297,
+        "edge_rms": 0.06469536209014934,
+        "char_rms": 0.021910905605347142,
+        "disocclusion_rms": 0,
+        "temporal_rms": 0.014819167163251249,
+        "temporal_char": 0.03149039043428401,
+        "highband_rms": 0.00597587663582717,
+        "peak": 0.17669482154212232
+      },
+      "candidate_stats": {
+        "eligible": 0,
+        "corrected": 0,
+        "reset": 0,
+        "bad_revision": 0,
+        "support_refused": 0,
+        "coverage_identity_max": 0,
+        "state_color_residual_max": 0,
+        "risk_limited": 0
+      },
+      "post_transition_char_rms": 0.001780900326707932,
+      "excess": {
+        "spatial": {
+          "1": 0,
+          "16": 0,
+          "64": 0
+        },
+        "temporal": {
+          "1": 0,
+          "16": 0,
+          "64": 0
+        }
+      }
+    },
+    "unsafe_missing_revision": {
+      "candidate": {
+        "linear_rms": 0.07951339098391512,
+        "display_rms": 0.04458006296849944,
+        "edge_rms": 0.057211762954254224,
+        "char_rms": 0.09545028687285598,
+        "disocclusion_rms": 0,
+        "temporal_rms": 0.017228760842550272,
+        "temporal_char": 0.03749051651936841,
+        "highband_rms": 0.0037831388018894204,
+        "peak": 0.18098155425704512
+      },
+      "direct": {
+        "linear_rms": 2.9671476328601314e-17,
+        "display_rms": 1.0078329493593744e-17,
+        "edge_rms": 1.9454566466845372e-17,
+        "char_rms": 2.1935470354266882e-17,
+        "disocclusion_rms": 0,
+        "temporal_rms": 5.276385998086975e-18,
+        "temporal_char": 1.1298538846344858e-17,
+        "highband_rms": 1.9993428090975114e-18,
+        "peak": 6.607148558400768e-17
+      },
+      "candidate_stats": {
+        "eligible": 141312,
+        "corrected": 141015,
+        "reset": 297,
+        "bad_revision": 0,
+        "support_refused": 297,
+        "coverage_identity_max": 0,
+        "state_color_residual_max": 0.5550000000000002,
+        "risk_limited": 0
+      },
+      "post_transition_char_rms": 0.1398052868701292,
+      "excess": {
+        "spatial": {
+          "1": 0.18098155425704512,
+          "16": 0.18098155425704512,
+          "64": 0.18098155425704512
+        },
+        "temporal": {
+          "1": 0.18098155425704512,
+          "16": 0.18098155425704512,
+          "64": 0.18098155425704512
+        }
+      }
+    }
+  },
+  "noise37exact": {
+    "candidate": {
+      "linear_rms": 0.007272090352870985,
+      "display_rms": 0.004651207681457426,
+      "edge_rms": 0.009782005580141657,
+      "char_rms": 0.004253307481142174,
+      "disocclusion_rms": 0.010404606333739852,
+      "temporal_rms": 0.0026511131124450625,
+      "temporal_char": 0.004644124310086384,
+      "highband_rms": 0.002300903607840868,
+      "peak": 0.14507591734953948
+    },
+    "direct": {
+      "linear_rms": 0.0113258809695236,
+      "display_rms": 0.007228758203954535,
+      "edge_rms": 0.010711631489792373,
+      "char_rms": 0.006377711428977955,
+      "disocclusion_rms": 0.00856242340377064,
+      "temporal_rms": 0.010210730742580975,
+      "temporal_char": 0.009027655851005206,
+      "highband_rms": 0.0031945268862576845,
+      "peak": 0.14797146677578618
+    },
+    "candidate_stats": {
+      "eligible": 141194,
+      "corrected": 140422,
+      "reset": 772,
+      "bad_revision": 0,
+      "support_refused": 772,
+      "coverage_identity_max": 0,
+      "state_color_residual_max": 0.06336060621241296,
+      "risk_limited": 0
+    },
+    "cov_max_error": 0,
+    "excess": {
+      "spatial": {
+        "1": 0.038652711036978385,
+        "16": 0.023528758426482065,
+        "64": 0.014733922467654372
+      },
+      "temporal": {
+        "1": 0.03857137575017035,
+        "16": 0.02382961566819252,
+        "64": 0.012947123731222388
+      }
+    }
+  },
+  "noise37r8_renormalized": {
+    "candidate": {
+      "linear_rms": 0.0072732678036573,
+      "display_rms": 0.0046518558370031255,
+      "edge_rms": 0.009786746092722674,
+      "char_rms": 0.00425429838335152,
+      "disocclusion_rms": 0.010419611694101747,
+      "temporal_rms": 0.0026508567333595233,
+      "temporal_char": 0.004643213465527411,
+      "highband_rms": 0.0023014200315170526,
+      "peak": 0.14504421012276975
+    },
+    "direct": {
+      "linear_rms": 0.011326075368676773,
+      "display_rms": 0.007228887317048195,
+      "edge_rms": 0.010714082490608606,
+      "char_rms": 0.0063780742833203855,
+      "disocclusion_rms": 0.008583858744174597,
+      "temporal_rms": 0.010210603214484018,
+      "temporal_char": 0.009027101470695227,
+      "highband_rms": 0.0031947752922120644,
+      "peak": 0.1479495552386583
+    },
+    "candidate_stats": {
+      "eligible": 141194,
+      "corrected": 140422,
+      "reset": 772,
+      "bad_revision": 0,
+      "support_refused": 772,
+      "coverage_identity_max": 0,
+      "state_color_residual_max": 0.06343056513399814,
+      "risk_limited": 0
+    },
+    "cov_max_error": 0.001959432097844882,
+    "excess": {
+      "spatial": {
+        "1": 0.038652711036978385,
+        "16": 0.02353152849284973,
+        "64": 0.014739313177789152
+      },
+      "temporal": {
+        "1": 0.03849672014454371,
+        "16": 0.023775493726588444,
+        "64": 0.012918366834845079
+      }
+    }
+  },
+  "persistent37": {
+    "candidate": {
+      "linear_rms": 0.02524035886095872,
+      "display_rms": 0.01730014013931268,
+      "edge_rms": 0.012782233784040782,
+      "char_rms": 0.007431854092902011,
+      "disocclusion_rms": 0.0250774547528039,
+      "temporal_rms": 0.0016750371399293017,
+      "temporal_char": 0.0034076362283252826,
+      "highband_rms": 0.005017383006849291,
+      "peak": 0.04695836599236271
+    },
+    "direct": {
+      "linear_rms": 0.027093375674968567,
+      "display_rms": 0.01800261009018048,
+      "edge_rms": 0.01600606023447876,
+      "char_rms": 0.013964933476948767,
+      "disocclusion_rms": 0.020527920067514017,
+      "temporal_rms": 0.0013958673198388085,
+      "temporal_char": 0.002473098690063124,
+      "highband_rms": 0.005117393916128561,
+      "peak": 0.03181309275970859
+    },
+    "candidate_stats": {
+      "eligible": 141312,
+      "corrected": 141013,
+      "reset": 299,
+      "bad_revision": 0,
+      "support_refused": 299,
+      "coverage_identity_max": 0,
+      "state_color_residual_max": 0.05606610988693493,
+      "risk_limited": 0
+    },
+    "excess": {
+      "spatial": {
+        "1": 0.04100202497984822,
+        "16": 0.03766041614681937,
+        "64": 0.02963513057688406
+      },
+      "temporal": {
+        "1": 0.04420859688754645,
+        "16": 0.03983895063926377,
+        "64": 0.026321262606512564
+      }
+    }
+  },
+  "light93": {
+    "known_revision": {
+      "candidate": {
+        "linear_rms": 3.452048563781027e-17,
+        "display_rms": 1.6350790194823242e-17,
+        "edge_rms": 3.450576022729687e-17,
+        "char_rms": 2.796472160478653e-17,
+        "disocclusion_rms": 0,
+        "temporal_rms": 7.628060768550777e-18,
+        "temporal_char": 1.5217317707844544e-17,
+        "highband_rms": 5.296696931906809e-18,
+        "peak": 1.1471931522915447e-16
+      },
+      "direct": {
+        "linear_rms": 2.9745511738756354e-17,
+        "display_rms": 1.0040438014674428e-17,
+        "edge_rms": 1.859984092950508e-17,
+        "char_rms": 2.188103389636484e-17,
+        "disocclusion_rms": 0,
+        "temporal_rms": 4.711365802205768e-18,
+        "temporal_char": 9.912376924513444e-18,
+        "highband_rms": 1.7829569107352562e-18,
+        "peak": 6.409875621278546e-17
+      },
+      "candidate_stats": {
+        "eligible": 141312,
+        "corrected": 139503,
+        "reset": 1809,
+        "bad_revision": 1380,
+        "support_refused": 471,
+        "coverage_identity_max": 0,
+        "state_color_residual_max": 2.7755575615628914e-16,
+        "risk_limited": 0
+      },
+      "post_transition_char_rms": 1.8848632941246805e-17,
+      "excess": {
+        "spatial": {
+          "1": 1.1471931522915447e-16,
+          "16": 1.1471931522915447e-16,
+          "64": 1.0869395798571532e-16
+        },
+        "temporal": {
+          "1": 1.1331166295920987e-16,
+          "16": 1.1331166295920987e-16,
+          "64": 9.918816528486719e-17
+        }
+      }
+    },
+    "unknown_refusal": {
+      "candidate": {
+        "linear_rms": 0.014979536491460747,
+        "display_rms": 0.007862221508436518,
+        "edge_rms": 0.050406183553943246,
+        "char_rms": 0.01706937956619721,
+        "disocclusion_rms": 0,
+        "temporal_rms": 0.011375905922462232,
+        "temporal_char": 0.023937626915005963,
+        "highband_rms": 0.004609616475774689,
+        "peak": 0.1766023660721984
+      },
+      "direct": {
+        "linear_rms": 0.014979536491460747,
+        "display_rms": 0.007862221508436518,
+        "edge_rms": 0.050406183553943246,
+        "char_rms": 0.01706937956619721,
+        "disocclusion_rms": 0,
+        "temporal_rms": 0.011375905922462232,
+        "temporal_char": 0.023937626915005963,
+        "highband_rms": 0.004609616475774689,
+        "peak": 0.1766023660721984
+      },
+      "candidate_stats": {
+        "eligible": 0,
+        "corrected": 0,
+        "reset": 0,
+        "bad_revision": 0,
+        "support_refused": 0,
+        "coverage_identity_max": 0,
+        "state_color_residual_max": 0,
+        "risk_limited": 0
+      },
+      "post_transition_char_rms": 0.001792349080892401,
+      "excess": {
+        "spatial": {
+          "1": 0,
+          "16": 0,
+          "64": 0
+        },
+        "temporal": {
+          "1": 0,
+          "16": 0,
+          "64": 0
+        }
+      }
+    },
+    "unsafe_missing_revision": {
+      "candidate": {
+        "linear_rms": 0.07687760120029768,
+        "display_rms": 0.04301386950889284,
+        "edge_rms": 0.05351214170027389,
+        "char_rms": 0.09314667849549067,
+        "disocclusion_rms": 0,
+        "temporal_rms": 0.017414821681250775,
+        "temporal_char": 0.037819487187993314,
+        "highband_rms": 0.005142875852613114,
+        "peak": 0.18134583656895523
+      },
+      "direct": {
+        "linear_rms": 2.9745511738756354e-17,
+        "display_rms": 1.0040438014674428e-17,
+        "edge_rms": 1.859984092950508e-17,
+        "char_rms": 2.188103389636484e-17,
+        "disocclusion_rms": 0,
+        "temporal_rms": 4.711365802205768e-18,
+        "temporal_char": 9.912376924513444e-18,
+        "highband_rms": 1.7829569107352562e-18,
+        "peak": 6.409875621278546e-17
+      },
+      "candidate_stats": {
+        "eligible": 141312,
+        "corrected": 140841,
+        "reset": 471,
+        "bad_revision": 0,
+        "support_refused": 471,
+        "coverage_identity_max": 0,
+        "state_color_residual_max": 0.5550000000000002,
+        "risk_limited": 0
+      },
+      "post_transition_char_rms": 0.13661337474479074,
+      "excess": {
+        "spatial": {
+          "1": 0.18134583656895523,
+          "16": 0.18134583656895523,
+          "64": 0.18122638715006012
+        },
+        "temporal": {
+          "1": 0.18134583656895523,
+          "16": 0.1813458365689552,
+          "64": 0.18122638715006012
+        }
+      }
+    }
+  },
+  "noise93exact": {
+    "candidate": {
+      "linear_rms": 0.007192258877640136,
+      "display_rms": 0.0046313115403472955,
+      "edge_rms": 0.007995082377851088,
+      "char_rms": 0.00375923603695082,
+      "disocclusion_rms": 0.0110754618764427,
+      "temporal_rms": 0.0020162630029043815,
+      "temporal_char": 0.003350425737602828,
+      "highband_rms": 0.002233572769916287,
+      "peak": 0.14605300365617727
+    },
+    "direct": {
+      "linear_rms": 0.011210475175458146,
+      "display_rms": 0.007179839446268713,
+      "edge_rms": 0.008813936587511943,
+      "char_rms": 0.006009153364903449,
+      "disocclusion_rms": 0.008435793185143774,
+      "temporal_rms": 0.01013490332056469,
+      "temporal_char": 0.008451118907139545,
+      "highband_rms": 0.0031141835780321607,
+      "peak": 0.14605300365617727
+    },
+    "candidate_stats": {
+      "eligible": 141193,
+      "corrected": 140648,
+      "reset": 545,
+      "bad_revision": 0,
+      "support_refused": 545,
+      "coverage_identity_max": 0,
+      "state_color_residual_max": 0.0687214518000187,
+      "risk_limited": 0
+    },
+    "cov_max_error": 0,
+    "excess": {
+      "spatial": {
+        "1": 0.02571002826067882,
+        "16": 0.017705587360696263,
+        "64": 0.01379741360968203
+      },
+      "temporal": {
+        "1": 0.04246584626499413,
+        "16": 0.017207011957582025,
+        "64": 0.00944507987986972
+      }
+    }
+  },
+  "noise93r8_renormalized": {
+    "candidate": {
+      "linear_rms": 0.00719267588133394,
+      "display_rms": 0.004631419930525287,
+      "edge_rms": 0.007999609655049852,
+      "char_rms": 0.0037605109007336373,
+      "disocclusion_rms": 0.01107101447099831,
+      "temporal_rms": 0.0020174839942389586,
+      "temporal_char": 0.0033521665437653988,
+      "highband_rms": 0.00223386439598532,
+      "peak": 0.14605300365617727
+    },
+    "direct": {
+      "linear_rms": 0.011210916336573921,
+      "display_rms": 0.007180055281913726,
+      "edge_rms": 0.008818516771271153,
+      "char_rms": 0.006010059554095961,
+      "disocclusion_rms": 0.00842283548369723,
+      "temporal_rms": 0.01013522226459527,
+      "temporal_char": 0.008452374744167546,
+      "highband_rms": 0.003114418018554676,
+      "peak": 0.14605300365617727
+    },
+    "candidate_stats": {
+      "eligible": 141193,
+      "corrected": 140648,
+      "reset": 545,
+      "bad_revision": 0,
+      "support_refused": 545,
+      "coverage_identity_max": 0,
+      "state_color_residual_max": 0.06864022253712138,
+      "risk_limited": 0
+    },
+    "cov_max_error": 0.0019498765640255655,
+    "excess": {
+      "spatial": {
+        "1": 0.02554522013421207,
+        "16": 0.01771451384338297,
+        "64": 0.013778842880280848
+      },
+      "temporal": {
+        "1": 0.04246584626499413,
+        "16": 0.017238622439889065,
+        "64": 0.009468459836496988
+      }
+    }
+  },
+  "persistent93": {
+    "candidate": {
+      "linear_rms": 0.02519759389171858,
+      "display_rms": 0.017289049552141875,
+      "edge_rms": 0.013475134201691578,
+      "char_rms": 0.007415687062810301,
+      "disocclusion_rms": 0.020896830262565946,
+      "temporal_rms": 0.0015742600386553886,
+      "temporal_char": 0.003163999493148961,
+      "highband_rms": 0.0049744464069909995,
+      "peak": 0.04052388525734302
+    },
+    "direct": {
+      "linear_rms": 0.027101661258268708,
+      "display_rms": 0.018010310747707262,
+      "edge_rms": 0.016403659225081295,
+      "char_rms": 0.014030467478092553,
+      "disocclusion_rms": 0.020206416672614642,
+      "temporal_rms": 0.001210972537340284,
+      "temporal_char": 0.0021327534062510907,
+      "highband_rms": 0.005130453293966262,
+      "peak": 0.03181309275970859
+    },
+    "candidate_stats": {
+      "eligible": 141312,
+      "corrected": 141121,
+      "reset": 191,
+      "bad_revision": 0,
+      "support_refused": 191,
+      "coverage_identity_max": 0,
+      "state_color_residual_max": 0.06333784179987359,
+      "risk_limited": 0
+    },
+    "excess": {
+      "spatial": {
+        "1": 0.037245478010558095,
+        "16": 0.033631212418390954,
+        "64": 0.027650762575565608
+      },
+      "temporal": {
+        "1": 0.03736695122774218,
+        "16": 0.03482432365631482,
+        "64": 0.02301575090909131
+      }
+    }
+  }
+}
