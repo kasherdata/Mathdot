@@ -1,0 +1,400 @@
+{
+  "nrows": 2880,
+  "raw_violations": 0,
+  "coeff_violations": 0,
+  "angle_violations": 0,
+  "cohorts": {
+    "0": {
+      "dict": {
+        "fine": {
+          "poses": 60,
+          "admitted": 36,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 12,
+            "16": 12,
+            "24": 12
+          },
+          "byte_proxy_reduction": 0.6111111111111112,
+          "max_accepted_pos_error": 3.263091160321484e-7,
+          "max_accepted_angle_error": 0.00004357592441570217,
+          "mean_bound_vs_l1": 0.9989546317987398
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 36,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 12,
+            "16": 12,
+            "24": 12
+          },
+          "byte_proxy_reduction": 0.6111111111111112,
+          "max_accepted_pos_error": 3.263091160321484e-7,
+          "max_accepted_angle_error": 0.00004357592441570217,
+          "mean_bound_vs_l1": 0.9989546317987398
+        }
+      },
+      "svd": {
+        "fine": {
+          "poses": 60,
+          "admitted": 24,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 12,
+            "24": 12
+          },
+          "byte_proxy_reduction": 0.40740740740740744,
+          "max_accepted_pos_error": 3.392797274302833e-7,
+          "max_accepted_angle_error": 0.00003431065496372123,
+          "mean_bound_vs_l1": 0.9991126002100499
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 24,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 12,
+            "24": 12
+          },
+          "byte_proxy_reduction": 0.40740740740740744,
+          "max_accepted_pos_error": 3.392797274302833e-7,
+          "max_accepted_angle_error": 0.00003431065496372123,
+          "mean_bound_vs_l1": 0.9991126002100499
+        }
+      },
+      "svd16": {
+        "fine": {
+          "poses": 60,
+          "admitted": 33,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 11,
+            "16": 11,
+            "24": 11
+          },
+          "byte_proxy_reduction": 0.5601851851851851,
+          "max_accepted_pos_error": 0.00005206945125749986,
+          "max_accepted_angle_error": 0.011308707732737362,
+          "mean_bound_vs_l1": 0.9943697821817602
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 36,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 12,
+            "16": 12,
+            "24": 12
+          },
+          "byte_proxy_reduction": 0.6111111111111112,
+          "max_accepted_pos_error": 0.0004078435597868186,
+          "max_accepted_angle_error": 0.08858752517093996,
+          "mean_bound_vs_l1": 0.9947932036519018
+        }
+      }
+    },
+    "1": {
+      "dict": {
+        "fine": {
+          "poses": 60,
+          "admitted": 36,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 12,
+            "16": 12,
+            "24": 12
+          },
+          "byte_proxy_reduction": 0.6111111111111112,
+          "max_accepted_pos_error": 6.550252201996048e-7,
+          "max_accepted_angle_error": 0.01257661199848746,
+          "mean_bound_vs_l1": 0.9933022987787766
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 36,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 12,
+            "16": 12,
+            "24": 12
+          },
+          "byte_proxy_reduction": 0.6111111111111112,
+          "max_accepted_pos_error": 6.550252201996048e-7,
+          "max_accepted_angle_error": 0.01257661199848746,
+          "mean_bound_vs_l1": 0.9933022987787766
+        }
+      },
+      "svd": {
+        "fine": {
+          "poses": 60,
+          "admitted": 24,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 12,
+            "24": 12
+          },
+          "byte_proxy_reduction": 0.40740740740740744,
+          "max_accepted_pos_error": 3.393418442008494e-7,
+          "max_accepted_angle_error": 0.002504504063269814,
+          "mean_bound_vs_l1": 0.9869766268850313
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 24,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 12,
+            "24": 12
+          },
+          "byte_proxy_reduction": 0.40740740740740744,
+          "max_accepted_pos_error": 3.393418442008494e-7,
+          "max_accepted_angle_error": 0.002504504063269814,
+          "mean_bound_vs_l1": 0.9869766268850313
+        }
+      },
+      "svd16": {
+        "fine": {
+          "poses": 60,
+          "admitted": 33,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 11,
+            "16": 11,
+            "24": 11
+          },
+          "byte_proxy_reduction": 0.5601851851851851,
+          "max_accepted_pos_error": 0.00005123244870003921,
+          "max_accepted_angle_error": 0.011546957234101683,
+          "mean_bound_vs_l1": 0.9969889744151704
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 36,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 12,
+            "16": 12,
+            "24": 12
+          },
+          "byte_proxy_reduction": 0.6111111111111112,
+          "max_accepted_pos_error": 0.0003700879889377205,
+          "max_accepted_angle_error": 0.08356274869966912,
+          "mean_bound_vs_l1": 0.997239893213906
+        }
+      }
+    },
+    "2": {
+      "dict": {
+        "fine": {
+          "poses": 60,
+          "admitted": 3,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 2,
+            "24": 1
+          },
+          "byte_proxy_reduction": 0.030864197530864224,
+          "max_accepted_pos_error": 0.00006307537506750715,
+          "max_accepted_angle_error": 0.002791213522048367,
+          "mean_bound_vs_l1": 0.9468231384970904
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 22,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 11,
+            "24": 11
+          },
+          "byte_proxy_reduction": 0.308641975308642,
+          "max_accepted_pos_error": 0.0003140721276049911,
+          "max_accepted_angle_error": 0.16053422391341066,
+          "mean_bound_vs_l1": 0.903561906590676
+        }
+      },
+      "svd": {
+        "fine": {
+          "poses": 60,
+          "admitted": 1,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "24": 1
+          },
+          "byte_proxy_reduction": 0.0037037037037036535,
+          "max_accepted_pos_error": 0.000037220848612872,
+          "max_accepted_angle_error": 0.0014059451254203788,
+          "mean_bound_vs_l1": 0.9255559108959122
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 13,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 2,
+            "24": 11
+          },
+          "byte_proxy_reduction": 0.0679012345679012,
+          "max_accepted_pos_error": 0.00024946627747194397,
+          "max_accepted_angle_error": 0.14101568372167098,
+          "mean_bound_vs_l1": 0.8941256018493863
+        }
+      },
+      "svd16": {
+        "fine": {
+          "poses": 60,
+          "admitted": 1,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 1,
+            "24": 0
+          },
+          "byte_proxy_reduction": 0.006172839506172867,
+          "max_accepted_pos_error": 0.00002680986151734275,
+          "max_accepted_angle_error": 0.0035875899807602087,
+          "mean_bound_vs_l1": 0.9349027390289326
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 22,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 11,
+            "24": 11
+          },
+          "byte_proxy_reduction": 0.2962962962962963,
+          "max_accepted_pos_error": 0.00025700327898900617,
+          "max_accepted_angle_error": 0.14068211873392433,
+          "mean_bound_vs_l1": 0.909771159725495
+        }
+      }
+    },
+    "3": {
+      "dict": {
+        "fine": {
+          "poses": 60,
+          "admitted": 0,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "24": 0
+          },
+          "byte_proxy_reduction": 0,
+          "max_accepted_pos_error": 0,
+          "max_accepted_angle_error": 0,
+          "mean_bound_vs_l1": null
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 6,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 1,
+            "24": 5
+          },
+          "byte_proxy_reduction": 0.1049382716049383,
+          "max_accepted_pos_error": 0.0005711179621767507,
+          "max_accepted_angle_error": 0.1660859404736586,
+          "mean_bound_vs_l1": 0.7543820133592819
+        }
+      },
+      "svd": {
+        "fine": {
+          "poses": 60,
+          "admitted": 0,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "24": 0
+          },
+          "byte_proxy_reduction": 0,
+          "max_accepted_pos_error": 0,
+          "max_accepted_angle_error": 0,
+          "mean_bound_vs_l1": null
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 5,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "24": 5
+          },
+          "byte_proxy_reduction": 0.040740740740740744,
+          "max_accepted_pos_error": 0.0003714382760922934,
+          "max_accepted_angle_error": 0.13603942693846074,
+          "mean_bound_vs_l1": 0.736005676400394
+        }
+      },
+      "svd16": {
+        "fine": {
+          "poses": 60,
+          "admitted": 0,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 0,
+            "24": 0
+          },
+          "byte_proxy_reduction": 0,
+          "max_accepted_pos_error": 0,
+          "max_accepted_angle_error": 0,
+          "mean_bound_vs_l1": null
+        },
+        "relaxed": {
+          "poses": 60,
+          "admitted": 7,
+          "accepted_by_K": {
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "16": 2,
+            "24": 5
+          },
+          "byte_proxy_reduction": 0.11728395061728392,
+          "max_accepted_pos_error": 0.00037146408894860836,
+          "max_accepted_angle_error": 0.13603880424676512,
+          "mean_bound_vs_l1": 0.7364308964975853
+        }
+      }
+    }
+  }
+}
