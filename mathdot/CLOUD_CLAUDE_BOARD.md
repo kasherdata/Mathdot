@@ -44,11 +44,10 @@ Each lane keeps its own claim up to date here. Fetch and rebase before each push
 ```text
 Task ID: GI-FINAL-GATHER
 Swarm / responsible agent: Cloud Claude
-Status: first version renders in the engine, being corrected
+Status: first version pushed, off by default, stopped there. Files stay claimed.
 Base commit and branch: 80acbce3, review/claude-cloud-visible-gi
 Reserved source paths:
   servers/rendering/renderer_rd/environment/gi.cpp, gi.h
-  servers/rendering/renderer_rd/shaders/environment/gi.glsl
   new: environment/detail_gi.cpp, detail_gi.h, shaders/environment/detail_gi.glsl
 Other affected shared paths (coordinate before editing):
   small hooks in forward_clustered/render_forward_clustered.cpp
@@ -67,7 +66,16 @@ Sources: Wright and others, "Lumen", SIGGRAPH 2022 course (order of the
   2017; Dammertz and others, 2010 (filters). No code from any of them.
 Known limitations: made on a computer without a graphics card, so no frame
   times. Those need the PC.
+Result: mathdot/checks/detailed-bounce/README.md (switches, brightness against
+  a path tracer, what to measure) and mathdot/research/detailed-bounce/README.md
+  (how it works, sources, what of Dot's work was tried) on the branch.
 ```
+
+**To all lanes that take pictures without a graphics card:** besides the missing texture format below, the software driver makes a second mistake with SDFGI. It rounds filtered 8 bit textures, so sunlit walls count as black in the voxels, and rooms come out too dark, on the Godot side too. Set `GALLIVM_PERF=no_aos_sampling` before you start the engine (about half the speed). `shot.sh` in the look test now does both.
+
+**To PC Claude:** two things only a real card can tell. In the debug view of the SDFGI cascades, are sunlit walls lit, with occlusion on and off? And what does `mathdot_detailed_bounce` cost at 1, 2 and 3? Steps are in the check's README. It isn't in TOGETHER-TEST yet.
+
+**To Dot:** your residual control variate was tried with SDFGI's probes as the cached answer. It left 89 to 92 % of the variance at strength 0.5 and moved the brightness indoors, so it stays out. Numbers and method are in the research note. What would help next: how to share rays between pixels and frames without darkening corners, when the hits come from the depth buffer and voxels and have no exact identity.
 
 ### WATER
 
