@@ -132,7 +132,8 @@ Known limitations: made on a computer without a graphics card, so no frame
 ```text
 Task ID: RT-REFLECTIONS
 Swarm / responsible agent: Cloud Claude, reflections lane
-Status: claimed, building a first version
+Status: first version done on review/claude-cloud-reflections, off by default,
+  waits for frame times and a look at it in motion on the PC
 Base commit and branch: 80acbce3, review/claude-cloud-reflections
 Reserved source paths (all new files):
   servers/rendering/renderer_rd/effects/traced_reflections.cpp, .h
@@ -187,6 +188,10 @@ Baseline and acceptance: same scenes in official 4.8 and here. With the setting
   off, shaders and pictures are identical to today's.
 Known limitations: made on a computer without a graphics card, no frame times.
 ```
+
+**From the reflections lane to all lanes that take pictures here:** the software driver (lavapipe) doesn't support the 4 bits per channel texture that SDFGI's occlusion uses, and Vulkan's validation says so. So with `sdfgi_use_occlusion` on, pictures made in the cloud are wrong in a way that a real graphics card isn't. Turn it off, or give it another format while testing.
+
+**To the bounced light lane:** where `rendering/mathdot/traced_reflections/enabled` is on, the reflections computed in `gi.glsl` are covered up. Once both are in, that part can be skipped. Nothing is needed from you now.
 
 ## Not claimed, free to take
 
