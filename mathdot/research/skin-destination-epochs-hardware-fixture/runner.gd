@@ -45,14 +45,14 @@ func uniform(binding: int, buf: RID) -> RDUniform:
 	return u
 func create_set(shader: RID, index: int, bindings: Array[RDUniform]) -> RID:
 	return rd.uniform_set_create(bindings,shader,index)
-func push(morph: float, first: int, offset: bool) -> PackedByteArray:
+func push(has_morph: bool, first: int, offset: bool) -> PackedByteArray:
 	var p = PackedByteArray()
 	p.resize(100 if offset else 96)
 	p.fill(0)
 	p.encode_u32(0,1) # has_normal
 	p.encode_u32(4,1) # has_tangent
 	p.encode_u32(8,1) # has_skeleton
-	p.encode_u32(12,1 if morph > .0001 else 0)
+	p.encode_u32(12,1 if has_morph else 0)
 	p.encode_u32(16,n)
 	p.encode_u32(20,3)
 	p.encode_u32(24,k)
@@ -73,7 +73,7 @@ func zero_dst() -> RID:
 	# Poison uninitialized allocation. Every selected new destination must receive full native dispatch.
 	b.fill(165)
 	return buffer(b)
-func dispatch_surface(shader: RID, pipe: RID, dst: RID, source: RID, skin: RID, shapes: RID, matrix: RID, weight: RID, intervals: Array, morph: float, is_offset: bool) -> Array[RID]:
+func dispatch_surface(shader: RID, pipe: RID, dst: RID, source: RID, skin: RID, shapes: RID, matrix: RID, weight: RID, intervals: Array, has_morph: bool, is_offset: bool) -> Array[RID]:
 	var s0 = create_set(shader,0,[uniform(1,dst),uniform(2,weight)])
 	var s1 = create_set(shader,1,[uniform(0,source),uniform(1,skin),uniform(2,shapes)])
 	var s2 = create_set(shader,2,[uniform(0,matrix)])
@@ -89,7 +89,7 @@ func dispatch_surface(shader: RID, pipe: RID, dst: RID, source: RID, skin: RID, 
 			continue
 		if not is_offset and a != 0:
 			fail("native full dispatch offset must be zero")
-		var pc = push(morph,a,is_offset)
+		var pc = push(has_morph,a,is_offset)
 		rd.compute_list_set_push_constant(l,pc,pc.size())
 		rd.compute_list_dispatch(l,b-a,1,1)
 		dispatches += 1
@@ -144,12 +144,12 @@ func run() -> void:
 		var shapes=buffer(checked(dir,row["morph"]))
 		var matrix=buffer(checked(dir,row["matrix"]))
 		var weight=buffer(checked(dir,row["weight"]))
-		var morph: float=float(row["mw"])
+		var has_morph: bool=bool(row["hasMorph"])
 		var sets: Array[RID]=[]
-		sets.append_array(dispatch_surface(native_shader,native_pipe,base_dst[d],source,skin,shapes,matrix,weight,[[0,groups]],morph,false))
+		sets.append_array(dispatch_surface(native_shader,native_pipe,base_dst[d],source,skin,shapes,matrix,weight,[[0,groups]],has_morph,false))
 		# Same offset pipeline for full baseline and selective; exact native comparator separately.
-		sets.append_array(dispatch_surface(offset_shader,offset_pipe,same_pipe_dst[d],source,skin,shapes,matrix,weight,[[0,groups]],morph,true))
-		sets.append_array(dispatch_surface(offset_shader,offset_pipe,test_dst[d],source,skin,shapes,matrix,weight,row["intervals"],morph,true))
+		sets.append_array(dispatch_surface(offset_shader,offset_pipe,same_pipe_dst[d],source,skin,shapes,matrix,weight,[[0,groups]],has_morph,true))
+		sets.append_array(dispatch_surface(offset_shader,offset_pipe,test_dst[d],source,skin,shapes,matrix,weight,row["intervals"],has_morph,true))
 		rd.submit()
 		rd.sync()
 		for j in range(2):
