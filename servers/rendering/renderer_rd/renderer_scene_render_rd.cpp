@@ -554,7 +554,7 @@ void RendererSceneRenderRD::_render_buffers_post_process_and_tonemap(const Rende
 	// Mathdot: with a look selected, one chain replaces auto exposure, glow and tone curve.
 	RendererRD::FinalPicture::Settings final_picture_settings;
 	if (can_use_effects && can_use_storage && rb->get_view_count() == 1 && p_render_data->environment.is_valid()) {
-		final_picture_settings = RendererRD::FinalPicture::get_settings();
+		final_picture_settings = RendererRD::FinalPicture::get_settings(environment_get_mathdot_look(p_render_data->environment), p_render_data->environment);
 	}
 	const bool use_final_picture = final_picture_settings.look != RendererRD::FinalPicture::LOOK_OFF;
 	if (use_final_picture) {

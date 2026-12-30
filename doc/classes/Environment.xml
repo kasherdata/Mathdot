@@ -200,6 +200,28 @@
 			The strength that is used when blurring across the screen to generate the glow effect. This affects the distance and intensity of the blur. When using the Mobile rendering method, this should be increased to compensate for the lower dynamic range.
 			[b]Note:[/b] [member glow_strength] has no effect when using the Compatibility rendering method, due to this rendering method using a simpler glow implementation optimized for low-end devices.
 		</member>
+		<member name="mathdot_look" type="int" setter="set_mathdot_look" getter="get_mathdot_look" enum="Environment.MathdotLook" default="0">
+			The finished look used where this [Environment] is active. It replaces this resource's tone curve and glow and the camera's auto exposure; [member tonemap_exposure], the adjustments and color correction still apply. The strengths below are multiplied with those in the project settings, see [member ProjectSettings.rendering/mathdot/final_picture/look].
+			[b]Note:[/b] Only available in the Forward+ renderer, and not in XR.
+		</member>
+		<member name="mathdot_look_contrast" type="float" setter="set_mathdot_look_contrast" getter="get_mathdot_look_contrast" default="1.0">
+			Contrast of the [constant MATHDOT_LOOK_FILM] tone curve. Middle gray stays where it is.
+		</member>
+		<member name="mathdot_look_glow" type="float" setter="set_mathdot_look_glow" getter="get_mathdot_look_glow" default="1.0">
+			How strongly lights spread. [code]0.0[/code] turns the glow off.
+		</member>
+		<member name="mathdot_look_grading" type="float" setter="set_mathdot_look_grading" getter="get_mathdot_look_grading" default="1.0">
+			Strength of the color grading in [constant MATHDOT_LOOK_FILM]: slightly cool shadows, slightly warm highlights and darker corners.
+		</member>
+		<member name="mathdot_look_local_exposure" type="float" setter="set_mathdot_look_local_exposure" getter="get_mathdot_look_local_exposure" default="1.0">
+			How far [constant MATHDOT_LOOK_FILM] lifts large dark areas and holds back large bright ones. Lower it for a place that should stay gloomy.
+		</member>
+		<member name="mathdot_look_metering" type="float" setter="set_mathdot_look_metering" getter="get_mathdot_look_metering" default="1.0">
+			How far [constant MATHDOT_LOOK_FILM] adapts to dark and bright places. [code]0.0[/code] keeps the exposure fixed. When another [Environment] becomes active, the exposure is right at once; inside one it adapts over a second or two.
+		</member>
+		<member name="mathdot_look_warmth" type="float" setter="set_mathdot_look_warmth" getter="get_mathdot_look_warmth" default="0.0">
+			Shifts all colors toward warm ([code]1.0[/code]) or cool ([code]-1.0[/code]) light. Works in both looks. At [code]0.0[/code], [constant MATHDOT_LOOK_PAINTED] shows paint exactly as it is.
+		</member>
 		<member name="reflected_light_source" type="int" setter="set_reflection_source" getter="get_reflection_source" enum="Environment.ReflectionSource" default="0">
 			The reflected (specular) light source.
 		</member>
@@ -383,6 +405,18 @@
 		</member>
 	</members>
 	<constants>
+		<constant name="MATHDOT_LOOK_PROJECT" value="0" enum="MathdotLook">
+			Use the look chosen in the project settings.
+		</constant>
+		<constant name="MATHDOT_LOOK_OFF" value="1" enum="MathdotLook">
+			No look: the picture is exactly what the rest of this [Environment] says.
+		</constant>
+		<constant name="MATHDOT_LOOK_FILM" value="2" enum="MathdotLook">
+			For realistic places.
+		</constant>
+		<constant name="MATHDOT_LOOK_PAINTED" value="3" enum="MathdotLook">
+			For toon shaded places. Colors are shown exactly as painted.
+		</constant>
 		<constant name="BG_CLEAR_COLOR" value="0" enum="BGMode">
 			Clears the background using the clear color defined in [member ProjectSettings.rendering/environment/defaults/default_clear_color].
 		</constant>
