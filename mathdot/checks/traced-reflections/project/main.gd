@@ -180,7 +180,7 @@ func _ready() -> void:
 	env.tonemap_exposure = c[4] * float(a.get("exposure", "1"))
 	env.ssao_enabled = true
 	env.sdfgi_enabled = a.get("sdfgi", "1") == "1"
-	env.sdfgi_use_occlusion = true
+	env.sdfgi_use_occlusion = a.get("occlusion", "0") == "1"
 	env.sdfgi_bounce_feedback = 1.0
 	env.sdfgi_min_cell_size = float(a.get("cell", "0.1"))
 	env.ssr_enabled = a.get("ssr", "1") == "1"
