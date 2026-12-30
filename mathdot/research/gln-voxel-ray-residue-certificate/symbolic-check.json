@@ -1,0 +1,173 @@
+[
+  {
+    "name": "axis-box",
+    "o": [
+      4,
+      4,
+      4
+    ],
+    "certUnresolved": 2,
+    "faceMin": 0.1543033499620919,
+    "edgeMin": 0.6246950475544243,
+    "queries": 1331,
+    "boundary": 0,
+    "axisTies": 160,
+    "chosenTies": 36,
+    "axisChosenMismatch": 0,
+    "windingMismatch": 0,
+    "analyticMismatch": 0,
+    "maxWindingIntegerError": 4.440892098500626e-16
+  },
+  {
+    "name": "axis-box",
+    "o": [
+      3,
+      5,
+      1
+    ],
+    "certUnresolved": 0,
+    "faceMin": 0.3015113445777636,
+    "edgeMin": 0.2773500981126145,
+    "queries": 1331,
+    "boundary": 0,
+    "axisTies": 0,
+    "chosenTies": 0,
+    "axisChosenMismatch": 0,
+    "windingMismatch": 0,
+    "analyticMismatch": 0,
+    "maxWindingIntegerError": 5.124226986802333e-16
+  },
+  {
+    "name": "axis-box",
+    "o": [
+      0,
+      0,
+      0
+    ],
+    "certUnresolved": 18,
+    "faceMin": 0.1309931266798717,
+    "edgeMin": 0,
+    "queries": 945,
+    "boundary": 386,
+    "axisTies": 194,
+    "chosenTies": 0,
+    "axisChosenMismatch": 0,
+    "windingMismatch": 0,
+    "analyticMismatch": 0,
+    "maxWindingIntegerError": 6.661338147750939e-16
+  },
+  {
+    "name": "octa",
+    "o": [
+      4,
+      4,
+      4
+    ],
+    "certUnresolved": 0,
+    "faceMin": 0.10540925533894595,
+    "edgeMin": 0.29897403710077436,
+    "queries": 1331,
+    "boundary": 0,
+    "axisTies": 120,
+    "chosenTies": 0,
+    "axisChosenMismatch": 0,
+    "windingMismatch": 0,
+    "analyticMismatch": 0,
+    "maxWindingIntegerError": 2.220446049250313e-16
+  },
+  {
+    "name": "octa",
+    "o": [
+      3,
+      5,
+      1
+    ],
+    "certUnresolved": 0,
+    "faceMin": 0.2132007163556104,
+    "edgeMin": 0.457495710997814,
+    "queries": 1331,
+    "boundary": 0,
+    "axisTies": 0,
+    "chosenTies": 0,
+    "axisChosenMismatch": 0,
+    "windingMismatch": 0,
+    "analyticMismatch": 0,
+    "maxWindingIntegerError": 3.5339496460705744e-16
+  },
+  {
+    "name": "octa",
+    "o": [
+      0,
+      0,
+      0
+    ],
+    "certUnresolved": 12,
+    "faceMin": 0.07718844013680477,
+    "edgeMin": 0,
+    "queries": 1293,
+    "boundary": 38,
+    "axisTies": 340,
+    "chosenTies": 0,
+    "axisChosenMismatch": 0,
+    "windingMismatch": 0,
+    "analyticMismatch": 0,
+    "maxWindingIntegerError": 3.3306690738754696e-16
+  },
+  {
+    "name": "torus-12x8-20-8",
+    "o": [
+      4,
+      4,
+      4
+    ],
+    "certUnresolved": 44,
+    "faceMin": 0.005296434840202031,
+    "edgeMin": 0.00871304621603548,
+    "queries": 1331,
+    "boundary": 0,
+    "axisTies": 40,
+    "chosenTies": 6,
+    "axisChosenMismatch": 0,
+    "windingMismatch": 0,
+    "analyticMismatch": 0,
+    "maxWindingIntegerError": 1.3322676295501878e-15
+  },
+  {
+    "name": "torus-12x8-20-8",
+    "o": [
+      3,
+      5,
+      1
+    ],
+    "certUnresolved": 3,
+    "faceMin": 0.008656236128952952,
+    "edgeMin": 0.0025284066166616718,
+    "queries": 1331,
+    "boundary": 0,
+    "axisTies": 62,
+    "chosenTies": 0,
+    "axisChosenMismatch": 0,
+    "windingMismatch": 0,
+    "analyticMismatch": 0,
+    "maxWindingIntegerError": 1.2212453270876722e-15
+  },
+  {
+    "name": "torus-12x8-20-8",
+    "o": [
+      0,
+      0,
+      0
+    ],
+    "certUnresolved": 40,
+    "faceMin": 0.0039900532252709914,
+    "edgeMin": 0.004861850315797672,
+    "queries": 1327,
+    "boundary": 4,
+    "axisTies": 688,
+    "chosenTies": 2,
+    "axisChosenMismatch": 0,
+    "windingMismatch": 0,
+    "analyticMismatch": 0,
+    "maxWindingIntegerError": 8.881784197001252e-16
+  }
+]
