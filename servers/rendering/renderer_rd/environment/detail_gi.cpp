@@ -38,6 +38,13 @@
 
 using namespace RendererRD;
 
+// Along each side of a cascade of SDFGI. The same as in detail_gi_blocks_inc.glsl.
+static const uint32_t VOXEL_BLOCKS = 64;
+// Rays for the light that arrives at the voxels, in each frame. The first cascade is what the camera sees most of.
+static const uint32_t BOUNCE_ROW = 128;
+static const uint32_t BOUNCE_RAYS[3] = { BOUNCE_ROW * 128, BOUNCE_ROW * 64, BOUNCE_ROW * 32 }; // The last one is for all that follow too.
+static const uint32_t BOUNCE_HISTORY = 40; // At most 63.
+
 // The names of the textures. Those with two entries swap their roles in every frame.
 static const char *const NEW_LIGHT = "new_light";
 static const char *const NEW_CHANGE = "new_change";
@@ -58,9 +65,26 @@ void DetailGI::RenderBuffers::free_data() {
 	size = Size2i();
 }
 
-void DetailGI::init(bool p_sky_is_array) {
+void DetailGI::read_settings() {
 	quality = Quality(CLAMP(int(GLOBAL_GET("rendering/global_illumination/gi/mathdot_detailed_bounce")), int(QUALITY_DISABLED), int(QUALITY_ULTRA)));
 	max_history = CLAMP(int(GLOBAL_GET("rendering/global_illumination/gi/mathdot_detailed_bounce_frames")), 1, 128);
+}
+
+RID DetailGI::create_blocks(uint32_t p_cascade_count) {
+	RD::TextureFormat format;
+	format.format = RD::DATA_FORMAT_R16G16B16A16_SFLOAT;
+	format.texture_type = RD::TEXTURE_TYPE_3D;
+	format.width = VOXEL_BLOCKS * 6; // For the six directions that a voxel can face.
+	format.height = VOXEL_BLOCKS;
+	format.depth = VOXEL_BLOCKS * p_cascade_count;
+	format.usage_bits = RD::TEXTURE_USAGE_SAMPLING_BIT | RD::TEXTURE_USAGE_STORAGE_BIT | RD::TEXTURE_USAGE_CAN_COPY_TO_BIT;
+	RID texture = RD::get_singleton()->texture_create(format, RD::TextureView());
+	RD::get_singleton()->set_resource_name(texture, "Detailed Bounced Light Voxel Blocks");
+	RD::get_singleton()->texture_clear(texture, Color(0, 0, 0, 0), 0, 1, 0, 1);
+	return texture;
+}
+
+void DetailGI::init(bool p_sky_is_array) {
 	sky_is_array = p_sky_is_array;
 	if (!is_enabled()) {
 		return;
@@ -71,6 +95,7 @@ void DetailGI::init(bool p_sky_is_array) {
 	modes.push_back("\n#define MODE_TEMPORAL\n");
 	modes.push_back("\n#define MODE_FILTER\n");
 	modes.push_back("\n#define MODE_RESOLVE\n");
+	modes.push_back("\n#define MODE_BOUNCE\n");
 	String defines;
 	if (sky_is_array) {
 		defines += "\n#define USE_RADIANCE_OCTMAP_ARRAY\n";
@@ -92,7 +117,7 @@ void DetailGI::free() {
 	}
 }
 
-void DetailGI::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Volumes &p_volumes, const Sky &p_sky, const RID *p_normal_roughness_slices, const RID *p_ambient_slices, const RID *p_reflection_slices, const RID *p_last_frame_slices, uint32_t p_view_count, const Projection *p_projections, const Transform3D &p_cam_transform) {
+void DetailGI::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Volumes &p_volumes, const Sky &p_sky, const RID *p_normal_roughness_slices, const RID *p_ambient_slices, const RID *p_reflection_slices, const RID *p_last_frame_slices, const RID *p_last_motion_slices, uint32_t p_view_count, const Projection *p_projections, const Transform3D &p_cam_transform) {
 	ERR_FAIL_COND(!is_enabled() || p_render_buffers.is_null());
 	TextureStorage *texture_storage = TextureStorage::get_singleton();
 	MaterialStorage *material_storage = MaterialStorage::get_singleton();
@@ -174,7 +199,8 @@ void DetailGI::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Volumes 
 		scene.sky_color[2] = p_sky.color.b;
 		scene.max_radiance = 64.0f;
 		scene.has_last_frame = p_last_frame_slices != nullptr && data->frame > 0;
-		scene.pad[0] = scene.pad[1] = scene.pad[2] = 0;
+		scene.has_motion = p_last_motion_slices != nullptr && data->frame > 0;
+		scene.pad0 = scene.pad2 = 0;
 
 		if (data->scene_ubo[v].is_null()) {
 			data->scene_ubo[v] = rd->uniform_buffer_create(sizeof(SceneData));
@@ -207,6 +233,38 @@ void DetailGI::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Volumes 
 			return mode_shader;
 		};
 
+		// What rays need to find light in the distance.
+		auto add_volumes = [&](LocalVector<RD::Uniform> &r_uniforms) {
+			r_uniforms.push_back(texture(4, sky_radiance));
+			r_uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_SAMPLER, 5, linear_mipmaps));
+			r_uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 6, p_volumes.sdf));
+			r_uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 7, p_volumes.light));
+			r_uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 8, p_volumes.aniso0));
+			r_uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 9, p_volumes.aniso1));
+			r_uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_UNIFORM_BUFFER, 10, p_volumes.sdfgi_ubo));
+		};
+
+		// Find out how much light arrives at the voxels. SDFGI uses that in the next frame.
+		if (v == 0) {
+			RID mode_shader = begin(MODE_BOUNCE);
+			for (uint32_t i = 0; i < p_volumes.voxels.size(); i++) {
+				LocalVector<RD::Uniform> uniforms;
+				uniforms.push_back(image(0, p_volumes.blocks));
+				uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 1, p_volumes.voxel_counts[i]));
+				uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, 2, p_volumes.voxels[i]));
+				add_volumes(uniforms);
+				rd->compute_list_bind_uniform_set(list, cache->get_cache_vec(mode_shader, 1, uniforms), 1);
+				BouncePushConstant push_constant = {};
+				push_constant.cascade = i;
+				const uint32_t rays = BOUNCE_RAYS[MIN(i, 2u)];
+				push_constant.rays = rays;
+				push_constant.row = BOUNCE_ROW;
+				push_constant.max_history = BOUNCE_HISTORY;
+				rd->compute_list_set_push_constant(list, &push_constant, sizeof(BouncePushConstant));
+				rd->compute_list_dispatch_threads(list, BOUNCE_ROW, rays / BOUNCE_ROW, 1);
+			}
+		}
+
 		// Send the rays.
 		{
 			RID mode_shader = begin(MODE_TRACE);
@@ -215,13 +273,7 @@ void DetailGI::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Volumes 
 			uniforms.push_back(image(1, slice(NEW_CHANGE)));
 			uniforms.push_back(image(2, slice(NEW_GUIDE)));
 			uniforms.push_back(texture(3, last_frame));
-			uniforms.push_back(texture(4, sky_radiance));
-			uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_SAMPLER, 5, linear_mipmaps));
-			uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 6, p_volumes.sdf));
-			uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 7, p_volumes.light));
-			uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 8, p_volumes.aniso0));
-			uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_TEXTURE, 9, p_volumes.aniso1));
-			uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_UNIFORM_BUFFER, 10, p_volumes.sdfgi_ubo));
+			add_volumes(uniforms);
 			rd->compute_list_bind_uniform_set(list, cache->get_cache_vec(mode_shader, 1, uniforms), 1);
 			rd->compute_list_dispatch_threads(list, size.x, size.y, 1);
 			rd->compute_list_add_barrier(list);
@@ -240,6 +292,7 @@ void DetailGI::render(Ref<RenderSceneBuffersRD> p_render_buffers, const Volumes 
 			uniforms.push_back(image(6, slice(HISTORY_LIGHT[now])));
 			uniforms.push_back(image(7, slice(HISTORY_CHANGE[now])));
 			uniforms.push_back(image(8, slice(HISTORY_GUIDE[now])));
+			uniforms.push_back(texture(9, scene.has_motion ? p_last_motion_slices[v] : texture_storage->texture_rd_get_default(TextureStorage::DEFAULT_RD_TEXTURE_BLACK)));
 			rd->compute_list_bind_uniform_set(list, cache->get_cache_vec(mode_shader, 1, uniforms), 1);
 			rd->compute_list_dispatch_threads(list, size.x, size.y, 1);
 			rd->compute_list_add_barrier(list);
