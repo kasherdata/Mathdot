@@ -1,0 +1,490 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Mathdot synthetic morph binding fixture"
+  },
+  "extensionsUsed": [
+    "KHR_animation_pointer"
+  ],
+  "extensionsRequired": [
+    "KHR_animation_pointer"
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "NamedIndex0",
+      "mesh": 0
+    },
+    {
+      "name": "ReversedIndex0",
+      "mesh": 1
+    },
+    {
+      "name": "UnnamedControl",
+      "mesh": 2
+    },
+    {
+      "name": "SharedMeshDefault",
+      "mesh": 3
+    },
+    {
+      "name": "SharedNodeOverride",
+      "mesh": 3,
+      "weights": [
+        0.9,
+        0.1
+      ]
+    },
+    {
+      "name": "StandardTRSAndWeights",
+      "mesh": 0
+    },
+    {
+      "name": "PartialMixedExport",
+      "mesh": 2,
+      "weights": [
+        0,
+        0.8
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Named",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          },
+          "targets": [
+            {
+              "POSITION": 2
+            },
+            {
+              "POSITION": 3
+            }
+          ]
+        }
+      ],
+      "weights": [
+        0,
+        0
+      ],
+      "extras": {
+        "targetNames": [
+          "Smile",
+          "Blink"
+        ]
+      }
+    },
+    {
+      "name": "Reversed",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          },
+          "targets": [
+            {
+              "POSITION": 2
+            },
+            {
+              "POSITION": 3
+            }
+          ]
+        }
+      ],
+      "weights": [
+        0,
+        0
+      ],
+      "extras": {
+        "targetNames": [
+          "morph_1",
+          "morph_0"
+        ]
+      }
+    },
+    {
+      "name": "Unnamed",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          },
+          "targets": [
+            {
+              "POSITION": 2
+            },
+            {
+              "POSITION": 3
+            }
+          ]
+        }
+      ],
+      "weights": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "SharedDefaults",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          },
+          "targets": [
+            {
+              "POSITION": 2
+            },
+            {
+              "POSITION": 3
+            }
+          ]
+        }
+      ],
+      "weights": [
+        0.4,
+        0.8
+      ],
+      "extras": {
+        "targetNames": [
+          "Smile",
+          "Blink"
+        ]
+      }
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "data:application/octet-stream;base64,AAAAvwAAAL8AAAAAAAAAPwAAAL8AAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAj8L1PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAArXozwAAAAAAAAAAAAAAD8AAIA/AAAAAAAAAD8AAIA/AAAAAAAAAAAAAAA/AAAAAAAAgD8AAAAAAAAAAAAAAAAAAAAAzcxMPgAAAAAAAAAAzczMPgAAAAAAAAAAAAAAAAAAgD8AAIA/",
+      "byteLength": 240
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 36
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 36,
+      "byteLength": 36
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 72,
+      "byteLength": 36
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 108,
+      "byteLength": 36
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 144,
+      "byteLength": 12
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 156,
+      "byteLength": 12
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 168,
+      "byteLength": 24
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 192,
+      "byteLength": 36
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 228,
+      "byteLength": 12
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 3,
+      "type": "VEC3",
+      "min": [
+        -0.5,
+        -0.5,
+        0
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 3,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 3,
+      "type": "VEC3",
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        0.03,
+        0,
+        0
+      ]
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 3,
+      "type": "VEC3",
+      "min": [
+        0,
+        0,
+        0
+      ],
+      "max": [
+        0,
+        0.02,
+        0
+      ]
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 3,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        1
+      ]
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5126,
+      "count": 3,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "componentType": 5126,
+      "count": 6,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 3,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 3,
+      "type": "SCALAR"
+    }
+  ],
+  "animations": [
+    {
+      "name": "individual_bindings",
+      "samplers": [
+        {
+          "input": 4,
+          "output": 5,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 4,
+          "output": 5,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 4,
+          "output": 5,
+          "interpolation": "LINEAR"
+        }
+      ],
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "path": "pointer",
+            "extensions": {
+              "KHR_animation_pointer": {
+                "pointer": "/nodes/0/weights/0"
+              }
+            }
+          }
+        },
+        {
+          "sampler": 1,
+          "target": {
+            "path": "pointer",
+            "extensions": {
+              "KHR_animation_pointer": {
+                "pointer": "/nodes/1/weights/0"
+              }
+            }
+          }
+        },
+        {
+          "sampler": 2,
+          "target": {
+            "path": "pointer",
+            "extensions": {
+              "KHR_animation_pointer": {
+                "pointer": "/nodes/2/weights/0"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "standard_full_array_control",
+      "samplers": [
+        {
+          "input": 4,
+          "output": 6,
+          "interpolation": "LINEAR"
+        }
+      ],
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "node": 0,
+            "path": "weights"
+          }
+        }
+      ]
+    },
+    {
+      "name": "trs_and_weights_export",
+      "samplers": [
+        {
+          "input": 4,
+          "output": 7,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 4,
+          "output": 6,
+          "interpolation": "LINEAR"
+        }
+      ],
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "node": 5,
+            "path": "translation"
+          }
+        },
+        {
+          "sampler": 1,
+          "target": {
+            "node": 5,
+            "path": "weights"
+          }
+        }
+      ]
+    },
+    {
+      "name": "partial_export",
+      "samplers": [
+        {
+          "input": 4,
+          "output": 5,
+          "interpolation": "LINEAR"
+        }
+      ],
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "path": "pointer",
+            "extensions": {
+              "KHR_animation_pointer": {
+                "pointer": "/nodes/6/weights/0"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "mixed_export",
+      "samplers": [
+        {
+          "input": 4,
+          "output": 5,
+          "interpolation": "LINEAR"
+        },
+        {
+          "input": 4,
+          "output": 8,
+          "interpolation": "STEP"
+        }
+      ],
+      "channels": [
+        {
+          "sampler": 0,
+          "target": {
+            "path": "pointer",
+            "extensions": {
+              "KHR_animation_pointer": {
+                "pointer": "/nodes/6/weights/0"
+              }
+            }
+          }
+        },
+        {
+          "sampler": 1,
+          "target": {
+            "path": "pointer",
+            "extensions": {
+              "KHR_animation_pointer": {
+                "pointer": "/nodes/6/weights/1"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
