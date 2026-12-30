@@ -1,0 +1,57 @@
+# Smooth wet film over an authored diffuse substrate: separable transport (research-only)
+
+## Why this is worth testing
+A smooth wet surface can have stronger environment highlights while the underlying body color darkens and becomes view/light dependent. Ordinary "darken albedo + add clearcoat" is useful art direction, but cannot express a two-way refractive/absorbing path and trapped internally reflected light at once. This note isolates a **non-coherent, plane-parallel, non-scattering dielectric film above a Lambertian substrate**. It is neither thin-film interference, a porous-wet-material model, nor a full skin/subsurface appearance model. The surface is locally parallel and sufficiently smooth; rough, curved-within-footprint, normal-mapped substrate, translucent, metallic, porous, mixed microgeometry and non-Lambertian materials need different methods.
+
+Primary references (public):
+- Jensen, Legakis, Dorsey, *Rendering of Wet Materials*, 1999: https://graphics.ucsd.edu/~henrik/papers/egwr99/ (surface liquid and liquid *inside* material are distinct).
+- Burley, *Physically Based Shading at Disney*, 2012: https://www.disneyanimation.com/publications/physically-based-shading-at-disney/ (author-friendly BRDF design).
+- Jakob et al., *A Comprehensive Framework for Rendering Layered Materials*, 2014: https://research.cs.cornell.edu/layered-sg14/ (general multiple-return layered transport, including rough and scattering boundaries).
+- Pharr et al., *PBRT*, 4th ed., layered scattering: https://pbr-book.org/4ed/Light_Transport_II_Volume_Rendering/Scattering_from_Layered_Materials
+- Epic public documentation: https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine (vertical layering for wet coatings, higher-cost rough refraction). No engine implementation copied.
+
+Current source examined at main ac0e24adbae937785a19ff09f02256884a2acc6b:
+- `servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl` blob 2449897c99e8b445f24aef0a15e0639c1e0cc0d0, lines 197–219, 233–245, 269–296: clearcoat layer geometric normal, fixed 0.04 Fresnel, GGX/Kelemen lobe; base direct diffuse/specular reduced by one half-angle Fresnel.
+- `servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl` blob d001bd4c55423da97066524ae892c890f3f6e7e7, lines 1799–1829, 2359–2367,2395–2409: separate clearcoat environment reflection, transformed base F0, one outgoing Fresnel attenuation of ambient/base reflection. Existing full native clearcoat is not represented in its entirety by these numerical tests. We compare its isolated direct diffuse attenuation law with fitted tint; comparison of top reflection is controlled by sharing the exact smooth reflection for all wet alternatives.
+- Claude's shared lighting/shader/material paths remain reserved: none modified.
+
+## Derivation (per wavelength, or independently per declared RGB band)
+Let exterior IOR=1, film IOR n>1, optical depth tau>=0 (normal-incidence, natural log attenuation), externally measured cosines mu_i and mu_o in [0,1], and underlying **immersed** substrate diffuse reflectance rho in [0,1]. Snell gives internal c(mu)=sqrt(1-(1-mu^2)/n^2). F(mu;1,n) is exact unpolarized dielectric power reflectance. One-way substrate transport T(mu)=(1-F(mu;1,n))*exp(-tau/c(mu)).
+Let B=integral_0^1 2c F(c;n,1) exp(-2tau/c) dc, the cosine-weighted fraction of Lambertian upwelling flux returning to the substrate. Includes total internal reflection below ccrit=sqrt(1-1/n^2). B<1 for finite n and finite nonnegative tau, with a positive escape cone. A Lambertian return erases incident angular memory: each extra cycle contributes a factor rho*B. Radiance conversion from internal medium to air supplies n^-2; entrance flux uses power transmission (not another radiance factor). Therefore
+`pi*f_diffuse(mu_i,mu_o) = rho*T(mu_i)*T(mu_o)/(n^2*(1-rho*B))`.
+Top interface adds exact specular delta with energy F(mu_i). BRDF reciprocal, nonnegative, and physically energy-conserving under these assumptions. Exact white no-absorption case recovers total scattered fraction one; rho<1 or tau>0 only reduce it. Angular diffuse rank one; the dot product of an environment with cosine-weighted T is separable from T(view), but this changes the irradiance convolution, so ordinary native diffuse irradiance times the view factor alone is not an exact solution. Do not claim native environment/indirect parity.
+
+## Reproduction
+`python study.py` emits one JSON line; numpy/scipy. Separate `python negatives.py`, `python white_limit.py` use the same helpers. `python visual.py > preview.b64` emits base64 PNG, PIL dependency. Included SVG embeds that exact output. The material scenes are synthetic, not actual assets. Python scripts use no engine, GPU or proprietary implementation. Material constants are synthetic, not measured skin/stone/clothing parameters.
+
+252 combinations n=1.29..1.65, tau=0..1.5, rho=.035..995; 1024 training and 4096 held-out random external angle/azimuth pairs per material, same seeded angle pairs. 1,032,192 held-out evaluations. Baseline oracle fits scalar tint separately for each material to ground truth (unrealistically favorable). Metrics are relative L2 per material, plus max absolute error in pi*f_diffuse; includes very grazing cases uniformly, rather than weighting only the most likely light angles. Exact-tau reference uses 512-point critical-split Gauss quadrature; independent adaptive split quadrature max B difference 1.191e-12; summing 150 actual transport terms max absolute difference 1.627e-12 (remaining ratio tail <=1.008e-26). Energy integration including exact top specular maximum .9999241 over the sampled rho<=.995 cases.
+
+| Approximation | Mean relative L2 | Worst relative L2 | Worst absolute scaled BRDF error |
+|---|---:|---:|---:|
+| Stock direct clearcoat half-angle + fitted scalar tint | 38.968% | 54.148% | .757979 |
+| Correct F0, same half-angle, fitted tint | 38.968% | 54.148% | .757979 |
+| Two-sided Schlick + fitted tint | 7.800% | 31.029% | .077635 |
+| Two-sided exact Fresnel + fitted tint (no directional film attenuation) | 6.773% | 33.317% | .053086 |
+| 17-node packed FP16 T table | .5717% | .6940% | .018303 |
+| 33-node packed FP16 T table | .1451% | .1787% | .005070 |
+| 65-node packed FP16 T table | .04262% | .05063% | .001376 |
+| 129-node packed FP16 T table | .02326% | .02866% | .000485 |
+
+The two half-angle columns are identical because free fitting absorbs the (1-F0) factor in the Schlick complement. Material-specific T table evaluates two linear lookups, one can be reused per view; precompute spectral factor g=rho/(n^2*(1-rho*B)) as FP32, multiply RGB factors. 65*RGBA16F=520 bytes per authored profile including padding, plus RGB g. If rho textured, supply B and compute denominator per texel (not per light); if tau/n textured arbitrarily, this per-profile LUT scheme is no longer sufficient. Preserve exact Fresnel top reflection; default stock fallback always available. No GPU timing, no automatic selector, no claim of cheaper native shader.
+
+## Precision and strict energy guard at white limit
+Separate rho=1 test 6 IOR x4 tau x4 table sizes, each 8193 cosines. The uncapped LUT exceeds energy 1 in 18/96 combinations (maximum excess .0002391254). Never conflate ideal algebra with quantized table. Let p be the nonnegative piecewise-linear reconstructed table, I=integral 2mu*p(mu) dmu computed exactly from each linear segment. Define p_c(mu)=min(p(mu),1-F(mu;1,n)) and g_c=min(g,1/I) (I=0 special-case zero). Then f= g_c*p_c(mu_i)*p_c(mu_o)/pi is reciprocal; directional integrated diffuse energy <=g_c*p_c(mu)*I<=1-F(mu). With exact smooth top specular it cannot exceed one mathematically; all 96 sampled capped tests pass. This conservative option may need exact Fresnel per light if not shared, extra cost; packed I/g and floating arithmetic need conservative rounding for machine-level guarantees. Not a rough-lobe bound. Candidate high tier can instead use exact Fresnel/exp and offline B with accurate arithmetic.
+
+## Refusals / negative controls
+- Substrate reciprocal energy-preserving rank-two f*pi=rho(1+a p(mu_i)p(mu_o)), p=2mu^2-1, has same hemispherical albedo and positive BRDF for |a|<=1, yet Lambert-only rank one incurs 10.62% mean-direction relative L2 at a=.9. Exact 2x2 return system validates a=0 to 1.2e-14. Thus dry normal map/cloth sheen/metallic/skin parameters do not in themselves prove the assumption. Use only explicitly authored diffuse-under-film.
+- A 50:50 unresolved mix tau=0 and 1.5 substituted by mean tau=.75 causes 79.88% relative L2. Use area-weighted blend of separately evaluated profiles (not optical depth interpolation), or finer authored resolution. Wet coverage blend can mix a dry BSDF with the wet BSDF if both individually conserve energy; it is not a change of physical thickness.
+- The true immersed rho may differ greatly from dry albedo due to changed internal microstructure; no inference from ordinary base-color or roughness map. Porous and fibrous materials normally change *inside* too. Do not automatically apply to real skin, stone, textiles or other assets.
+- Rough top coats disrupt separability because refraction spreads directions and may mask/shadow; rough microfacet BSDF and environment prefiltering require general layered transport. No to arbitrary top normal maps, bright metallic substrates, or rough refraction.
+- Top smooth delta reflection and BRDF diffuse benchmark are intentionally separate; stock direct numerical fit is not rendered stock Godot nor a complete scene comparison.
+
+## Claude implementation / PC test (not performed here)
+1. Author an isolated smooth nonmetal slab with explicitly given immersed rho, n, tau and planar independent coat. Use a path/reference renderer with exact smooth dielectric interface + Lambertian substrate and no volumetric scatter. Compare reference, stock tuned clearcoat, exact formula, 33/65/129 table; keep top reflection identical for diffuse comparison, then separately measure native rough coat approximation. Check normal and grazing moving light/view, high-rho white, color bands, dry fallback, partial coverage and mixed-thickness negatives.
+2. Use direct-only candidate first with a bounded reflection path; do not double-count existing base Fresnel/clearcoat/ambient/SSS. Fully test environment direct/indirect against weighted convolution, not ordinary irradiance. Native environment convolution and area light integration are HOLD.
+3. Shader cost: 1 reusable view lookup/profile if possible, 1 extra angle lookup/light, RGB multiplications, denominator baked for uniform rho or evaluated once/material pixel. Strict capped tier needs directional exact Fresnel; alternative exact evaluation uses sqrt, Fresnel divides and exp per direction. Existing native clearcoat already costs a lobe + environment sample, cannot promise same budget.
+4. Compare measured GPU timestamps and actual captured differences with normal mapping disabled first, then rough/heterogeneous controls and a real stylized scene with many coated objects. Keep optional per-material quality tiers (off/native, smooth analytic, tabulated; capped when necessary). Compare equal-frame-budget tiers near 6.25 ms and offer higher cost only when visibly justified.
+5. Keep main/engine/ledger untouched in this research branch until ownership transfer and real validation.
