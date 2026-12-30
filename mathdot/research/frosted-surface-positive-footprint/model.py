@@ -28,7 +28,7 @@ def snell(d,m,ratio):
     f=.5*((ratio*c-ct)/np.maximum(ratio*c+ct,1e-30))**2+.5*((c-ratio*ct)/np.maximum(c+ratio*ct,1e-30))**2
     return refr,np.where(t<=0,1,f),(t>0)&(c>0)
 
-def trace(cfg,n=16,seed=123,vndf=True):
+def trace(cfg,n=16,seed=123,vndf=True,components=False):
     # cfg=(incident cosine, ax, ay, IOR, plate thickness, receiver gap, absorption)
     mu,ax,ay,eta,t,gap,sigma=cfg
     wi=np.array([np.sqrt(1-mu*mu),0,mu])
@@ -49,6 +49,12 @@ def trace(cfg,n=16,seed=123,vndf=True):
     cen=t*c[:2]/(-c[2])+gap*c2[:2]/(-c2[2])
     pos=t*di[keep,:2]/(-di[keep,2,None])+gap*d2[keep,:2]/(-d2[keep,2,None])-cen
     W=weight[keep]/len(uv)
+    if components:
+        # Caller uses sigma=0, then exact per-ray absorption after changing thickness.
+        A=di[keep,:2]/(-di[keep,2,None])-c[:2]/(-c[2])
+        B=d2[keep,:2]/(-d2[keep,2,None])-c2[:2]/(-c2[2])
+        L=1/(-di[keep,2])
+        return np.column_stack([A,B,L]),W
     return pos,W,cen,{'transmitted':W.sum(),'accepted fraction':keep.mean(),
         'tir fraction':np.mean(ok & ~ok2 & (di[:,2]<0))}
     
