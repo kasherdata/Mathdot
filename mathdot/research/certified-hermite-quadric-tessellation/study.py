@@ -77,7 +77,7 @@ def ref(k,params,g,B):
  if k in ('sphere','ellipsoid','lobed','hidden'):return source_sphere(params,B,k)
  if k=='torus':return torus_uv(B@params)
  if g==0:
-  q=B@params;a,z=q[:,0],q[:,1];return np.stack([.2*np.cos(a),.2*np.sin(a),z],1),np.stack([np.cos(a),np.sin(a),np.zeros_like(a)],1)
+  z=B@params[:,1];q=unit(B@np.stack([np.cos(params[:,0]),np.sin(params[:,0])],1));return np.c_[.2*q,z],np.c_[q,np.zeros_like(z)]
  # radial cap sector exactly circular rim (center and two original endpoints).
  C=params[0];a=B[:,1]+B[:,2];q=B[:,1,None]*(params[1]-C)+B[:,2,None]*(params[2]-C);P=C+unit(q)*(.2*a[:,None]);N=np.tile([0,0,-1 if g==1 else 1],(len(B),1));return P,N
 def fit(P,N,rank=3):
@@ -152,13 +152,17 @@ def evalpatch(k,p,n,hard,B,fit,g,allow,method):
  if method=='nagata':return nagata(p,n,hard,B)
  if method=='candidate':return candidate(p,n,hard,B,fit,g,k,allow)
  raise ValueError(method)
+def geomnormal(k,p,n,H,B,fit,g,allow,method):
+ e=1e-5;dx=np.array([-e,e,0]);dy=np.array([-e,0,e]);X=evalpatch(k,p,n,H,B+dx,fit,g,allow,method)[0]-evalpatch(k,p,n,H,B-dx,fit,g,allow,method)[0];Y=evalpatch(k,p,n,H,B+dy,fit,g,allow,method)[0]-evalpatch(k,p,n,H,B-dy,fit,g,allow,method)[0];return unit(np.cross(X,Y))
 def mesh(k,P,F,N,G,params,hard,fit,allow,n,method):
  B,T=bary(n);ps=[];ns=[];fs=[];off=0
  for i,f in enumerate(F):
   H=np.zeros((3,3),bool)
   for a,b in [(0,1),(0,2),(1,2)]:H[a,b]=hard[tuple(sorted([f[a],f[b]]))]
   if method=='ref':p,z=ref(k,params[i],G[i],B)
-  else:p,z=evalpatch(k,P[f],unit(N[i]),H,B,fit,G[i],allow,method)
+  else:
+   m=method.replace('_geom','');p,z=evalpatch(k,P[f],unit(N[i]),H,B,fit,G[i],allow,m)
+   if method.endswith('_geom'):z=geomnormal(k,P[f],unit(N[i]),H,B,fit,G[i],allow,m)
   ps.append(p);ns.append(z);fs.append(T+off);off+=len(B)
  return np.concatenate(ps),np.concatenate(ns),np.concatenate(fs)
 def weld(M):
@@ -183,10 +187,18 @@ def run():
   print(json.dumps(dict(kind='fit',k=k,coarse_tri=len(F),coarse_v=len(P),hard_edges=sum(hard.values()),accepted=allow,numerical_fit=Q is not None,**st)),flush=True)
   # dense reference at n=24, equal real triangulation n=8.
   R=mesh(k,P,F,N,G,param,hard,Q,allow,24,'ref');U=mesh(k,P,F,N,G,param,hard,Q,allow,8,'ref');models=[('ref',R)]
-  for name in ['linear','pn','phong','phong1','nagata','candidate']:
+  for name in ['linear','pn','pn_geom','phong','phong1','nagata_geom','candidate']:
    M=mesh(k,P,F,N,G,param,hard,Q,allow,8,name);print(json.dumps(dict(kind='metric',k=k,method=name,tri=len(M[2]),**fields_error(U,M))),flush=True);models.append((name,M))
   # True native simplification at equal coarse stored-byte budget and dense submitted triangle oracle.
   M=native(R,len(F),k+'.native.low',locked=True);models.append(('native_low',M))
+  p0,n0,f0=M;N0=n0[f0];H0=incidence(p0,f0,N0);G0=np.zeros(len(f0),int)
+  for method in ['pn','linear']:
+   V=mesh(k,p0,f0,N0,G0,[None]*len(f0),H0,None,False,8,method)
+   if method=='linear':
+    from scipy.spatial import cKDTree
+    ids=cKDTree(R[0]).query(V[0])[1];V=(V[0],R[1][ids],V[2]);name='native_normal_oracle'
+   else:name='native_pn'
+   models.append((name,V))
   # Normal-only oracle: exact reference shading at corresponding patch param but linear geometry.
   M=mesh(k,P,F,N,G,param,hard,Q,allow,8,'linear');models.append(('normal_oracle',(M[0],U[1],M[2])))
   V=native(R,len(U[2]),k+'.native.dense',locked=True);models.append(('native_dense',V))
