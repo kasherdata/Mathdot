@@ -95,7 +95,7 @@ def quantile_cut(a,target):
  v=hi;inc=np.mean(z>=v);exc=np.mean(z>v)
  return (v if abs(inc-target)<=abs(exc-target) else np.nextafter(v,np.inf)),True
 def fit_lut(base,area,th,repeat,steps=16):
- u,v=grid(512);target=float(np.mean(sample(base,u,v,repeat)>=th));curves=[]
+ u,v=grid(512);tu,tv=grid(1536,(.319,.577));target=area8(base,th) if repeat else float(np.mean(sample(base,tu,tv,repeat)>=th));curves=[]
  values=[sample(a,u,v,repeat) for a in area]
  for l in range(len(area)-1):
   A,B=values[l:l+2];qs=[];ties=0
@@ -105,12 +105,12 @@ def fit_lut(base,area,th,repeat,steps=16):
    if i in [0,steps]:q=th # never change MIP endpoint threshold
    qs.append(float(q))
   # Uniform endpoint or unachievable area at a sampled node: refuse interval.
-  q=np.round(np.clip(qs,0,1)*65535)/65535
+  q=np.array(np.clip(qs,0,1),dtype=np.float32).astype(float);q[0]=q[-1]=th
   e=[float(np.mean((A+(B-A)*i/steps)>=q[i])-target) for i in range(steps+1)]
   ok=np.ptp(A)>1/255 and np.ptp(B)>1/255 and max(map(abs,e))<=max(.006,.08*target)
   curves.append(dict(q=q.tolist(),eligible=bool(ok),fit_max_err=max(map(abs,e)),ties=ties,L=float(np.max(abs(A-B)))))
  # Independent phase and intermediate t values, not retuned.
- uu,vv=grid(768,(.219,.673));target2=float(np.mean(sample(base,uu,vv,repeat)>=th));vals=[sample(a,uu,vv,repeat) for a in area]
+ uu,vv=grid(768,(.219,.673));target2=target;vals=[sample(a,uu,vv,repeat) for a in area]
  for l,c in enumerate(curves):
   A,B=vals[l:l+2];a=[];b=[]
   for t in np.linspace(0,1,33):
