@@ -31,7 +31,11 @@ float get_weight(vec4 c) {
 	return mix(clamp(params.mip_level * 0.2, 0.0, 1.0), 1.0, c.a);
 }
 
+#ifdef MATHDOT_EVEN_REFLECTION_BLUR
+vec4 apply_gaus_horz(ivec2 local, out float r_weight) {
+#else
 vec4 apply_gaus_horz(ivec2 local) {
+#endif
 	vec4 c0 = cache[local.x - 3][local.y];
 	float w0 = WEIGHTS[0] * get_weight(c0);
 
@@ -56,16 +60,35 @@ vec4 apply_gaus_horz(ivec2 local) {
 	vec4 c = c0 * w0 + c1 * w1 + c2 * w2 + c3 * w3 + c4 * w4 + c5 * w5 + c6 * w6;
 	float w = w0 + w1 + w2 + w3 + w4 + w5 + w6;
 
+#ifdef MATHDOT_EVEN_REFLECTION_BLUR
+	// Keep the sum and its weight apart, so that each sample is weighted by its own coverage once, along both axes alike.
+	r_weight = w;
+#else
 	if (w > 0.0) {
 		c /= w;
 	} else {
 		c = vec4(0.0);
 	}
+#endif
 
 	return c;
 }
 
 shared vec4 temp_cache[8][16];
+
+#ifdef MATHDOT_EVEN_REFLECTION_BLUR
+shared float temp_weight[8][16];
+
+vec4 apply_gaus_vert(ivec2 local) {
+	vec4 c = vec4(0.0);
+	float w = 0.0;
+	for (int i = 0; i < 7; i++) {
+		c += temp_cache[local.x][local.y + i - 3] * WEIGHTS[i];
+		w += temp_weight[local.x][local.y + i - 3] * WEIGHTS[i];
+	}
+	return w > 0.0 ? c / w : vec4(0.0);
+}
+#else
 
 vec4 apply_gaus_vert(ivec2 local) {
 	vec4 c0 = temp_cache[local.x][local.y - 3];
@@ -101,6 +124,8 @@ vec4 apply_gaus_vert(ivec2 local) {
 	return c;
 }
 
+#endif // MATHDOT_EVEN_REFLECTION_BLUR
+
 vec4 get_sample(ivec2 pixel_pos) {
 	return textureLod(source, (vec2(pixel_pos) + 0.5) / params.screen_size, 0);
 }
@@ -117,8 +142,16 @@ void main() {
 	memoryBarrierShared();
 	barrier();
 
+#ifdef MATHDOT_EVEN_REFLECTION_BLUR
+	temp_cache[local.x][local.y * 2 + 0] = apply_gaus_horz(ivec2(local.x + 4, local.y * 2 + 0), temp_weight[local.x][local.y * 2 + 0]);
+#else
 	temp_cache[local.x][local.y * 2 + 0] = apply_gaus_horz(ivec2(local.x + 4, local.y * 2 + 0));
+#endif
+#ifdef MATHDOT_EVEN_REFLECTION_BLUR
+	temp_cache[local.x][local.y * 2 + 1] = apply_gaus_horz(ivec2(local.x + 4, local.y * 2 + 1), temp_weight[local.x][local.y * 2 + 1]);
+#else
 	temp_cache[local.x][local.y * 2 + 1] = apply_gaus_horz(ivec2(local.x + 4, local.y * 2 + 1));
+#endif
 
 	memoryBarrierShared();
 	barrier();

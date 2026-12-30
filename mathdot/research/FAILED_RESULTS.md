@@ -79,3 +79,40 @@ On Linux, 3,168 tests of a newer version of the game: the same 9 fail in both en
 
 - `capsule-capsule-missed-contact`: 5 failures before the merge, 0 after.
 - `sphere-small-chord-entry`: 9 failures before the merge, 0 after.
+
+## Added 2026-12-30: built, checked and taken out again
+
+### omni-pcf-exact-chart-crossing
+
+The math is right: the other half of a dual paraboloid map has the inverse radius, `q / dot(q, q)`, where Godot uses `q * (2 / length(q) - 1)`. But both agree up to the square of the distance from the seam, and a shadow blur rarely reaches 2 % past it. With a shadow blur of 10 and pillars all around the lamp, 1 of 518,400 pixels changed, by 2 of 255. It saves one square root for the few samples that cross. Not worth a setting.
+
+### ss-depth-mip-ownership
+
+The fault is real in the code: in `ss_effects_downsample.glsl`, four threads per layer write each pixel of the fourth depth mipmap, because the second half of the condition compares a value with itself. The repair was built with the ownership from the research. With SSAO at Ultra quality, full size and a wide radius, 11,676 of 518,400 pixels changed, by 1 of 255 at most, on the software driver. A graphics card may order those writes differently, so it could matter more there. It was taken out because it showed no gain. Worth another look only if SSAO or SSIL flickers in large dark areas.
+
+## Added 2026-12-30: built in, but no gain on a Radeon RX 9060 XT
+
+These four settings give the right picture and stay in the engine, switched off. `MathdotAdvisor` doesn't suggest them. Another graphics card may differ, so they can be timed again there. All numbers: [batch 1](../checks/applied-research-1/README.md) and [batch 2](../checks/applied-research-2/README.md).
+
+- **sscs-exact-lit-range** (`skip_lit_contact_shadow_groups`): +0.1 % with Direct3D 12, **+1.8 % with Vulkan** in a scene made for it, +0.2 % in a real game. Finding the depth range costs as much as the search it saves.
+- **volumetric-fog-tiled-filter** (`grouped_volumetric_fog_filter`): +0.2 % on both drivers, although it needs a quarter of the texture reads. A likely reason, not checked: the reads come from the cache anyway.
+- **msaa-gi-cyclic-frequency** (`single_compare_msaa_resolve`): no difference on both drivers.
+- **standard-fog-max-exponential** (`single_exponent_fog`): no difference on both drivers.
+
+Barely above the noise: **forward-cluster-exact-range** (`exact_cluster_range`, -0.4 % and -0.1 %) and **decal-zero-weight-companion-samples** (`skip_invisible_decal_maps`, -0.5 % and -0.6 %). **local-light-zero-contribution** (`skip_lamps_facing_away`) saves 3 to 4 % in its own scene, and nothing in a real game with 44 lamps.
+
+## Added 2026-12-30: three graphics card tests that failed by mistake, looked at again
+
+All three pass on a Radeon once their tests are repaired (`review/claude-earlier-tests-radeon`). Passing means that the formula is right, not that a game looks better.
+
+### bilinear-pom-first-root, in StandardMaterial3D
+
+Built as a switch and taken out again. Godot's deep parallax with 32 layers is already within 0.26 to 0.33 of 255 of a picture with 800 layers, on average, and 0.35 to 0.58 % of the pixels are off by more than 10. The exact way came out at 0.21 to 0.47 and 0.53 to 1.04 %, so no closer. Its smaller mipmaps for long rays may be the reason, which wasn't looked into. No difference could be seen side by side. One scene of cobbles, four variants. The code is kept in `checks/applied-research-5/exact_deep_parallax.patch`. The same search lives on in the shader piece `deep_relief`, where the place of the hit is what makes the visible difference.
+
+### stable-hg-sky-phase
+
+In PhysicalSkyMaterial, the largest difference is 1 of 255 for the exact formula, with an eccentricity from 0.8 to 0.9999. Averaged over the size of the sun, it is 2 of 255 up to 0.99, the largest setting below 1 that the editor offers, and 29 in a few hundred pixels at 0.9999. Godot's formula is good enough for skies. **When to look again:** a glow much narrower than the sun itself.
+
+### anisotropic-ggx-half-product
+
+This is about right results, not speed. Only the Mobile renderer uses half precision, so Forward+ gains nothing. With the Radeon's order of multiplying forced on the software driver, only highlights on brushed metal with a roughness of 0.05 changed: their soft rim turned hard white. At 0.09 and above nothing could be seen. **When to look again:** a Mobile game with polished, brushed metal. Then compute `D` in full precision and end it with `saturateHalf`, as `D_GGX` does.

@@ -4,6 +4,8 @@
 
 Mathdot is an unofficial fork of [Godot Engine](https://github.com/godotengine/godot). It is not affiliated with or endorsed by the Godot Foundation or the Godot project. Godot's own introduction is in [README.godot.md](README.godot.md).
 
+**AI agents:** [AGENT_GUIDE.md](mathdot/AGENT_GUIDE.md) says how to find the features that fit your game.
+
 ## Why this is a fork
 
 - **The code here was written by an AI** (Claude, made by Anthropic). Godot [does not accept AI-written code](https://godotengine.org/article/contribution-policy-2026/), so these fixes can't be offered to Godot, and please don't submit them there either.

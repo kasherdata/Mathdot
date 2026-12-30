@@ -106,6 +106,11 @@ half leaf_light_direct = half(-1.0); // The part that nothing but the leaf itsel
 half leaf_light_filtered = half(0.0); // The part that has come through other leaves.
 #endif
 
+// Materials that can still be lit by a light behind the surface, or that run their own code, keep every light.
+#if defined(MATHDOT_SKIP_LAMPS_FACING_AWAY) && !defined(LIGHT_CODE_USED) && !defined(LIGHT_BACKLIGHT_USED) && !defined(LIGHT_TRANSMITTANCE_USED) && !defined(LIGHT_RIM_USED) && !defined(LIGHT_CLEARCOAT_USED) && !defined(DIFFUSE_LAMBERT_WRAP) && !defined(DIFFUSE_TOON) && !defined(SPECULAR_TOON) && !defined(USE_SHADOW_TO_OPACITY)
+#define MATHDOT_LAMP_SKIP_FACING_AWAY
+#endif
+
 void light_compute(hvec3 N, hvec3 L, hvec3 V, half A, hvec3 light_color, bool is_directional, half attenuation, hvec3 f0, half roughness, half metallic, half specular_amount, hvec3 albedo MATHDOT_F82_PARAM, inout half alpha, vec2 screen_uv, hvec3 energy_compensation,
 #ifdef LIGHT_BACKLIGHT_USED
 		hvec3 backlight,
@@ -540,6 +545,13 @@ void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 		size = max(half(1.0) - size, half(0.0));
 	}
 
+#ifdef MATHDOT_LAMP_SKIP_FACING_AWAY
+	// The standard material gets nothing from a light behind the surface, with or without a shadow.
+	if (size + dot(normal, hvec3(light_rel_vec / light_length)) <= half(0.0)) {
+		return;
+	}
+#endif
+
 	half shadow = half(1.0);
 #ifndef SHADOWS_DISABLED
 	// Omni light shadow.
@@ -854,6 +866,13 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 		size = half(1.0) / sqrt(half(1.0) + t * t);
 		size = max(half(1.0) - size, half(0.0));
 	}
+
+#ifdef MATHDOT_LAMP_SKIP_FACING_AWAY
+	// The standard material gets nothing from a light behind the surface, with or without a shadow.
+	if (size + dot(normal, light_rel_vec_norm) <= half(0.0)) {
+		return;
+	}
+#endif
 
 	half shadow = half(1.0);
 #ifndef SHADOWS_DISABLED

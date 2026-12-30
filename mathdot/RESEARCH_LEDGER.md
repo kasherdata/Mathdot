@@ -1,6 +1,6 @@
 # Mathdot research ledger — living notes
 
-Last updated: 2026-12-27 UTC. Audience: Mathdot contributors, including independent research and implementation agents. This is a shared record of what we have investigated, what is implementable, why, and which evidence supports each decision. Append new dated entries or update the current status and preserve the previous conclusion. Do not treat a numerical prototype as a native-engine or GPU validation.
+Last updated: 2026-12-30 UTC. Audience: Mathdot contributors, including independent research and implementation agents. This is a shared record of what we have investigated, what is implementable, why, and which evidence supports each decision. Append new dated entries or update the current status and preserve the previous conclusion. Do not treat a numerical prototype as a native-engine or GPU validation.
 
 See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.md](HANDOVER.md) for build/test instructions. Stable code baseline of this entry: [89525fc](https://github.com/kasherdata/Mathdot/commit/89525fc39150aec3bd2a55d16a9c2389a6f561fb). A docs-only ledger commit does not alter the binary.
 
@@ -14,6 +14,117 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 | HOLD/REJECT | Constraints, correctness failures, or no realistic workload justify a change yet. |
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
+
+## 2026-12-30 — Research applied, batch 5: shadows that bend over relief, with discoveries
+
+**STABLE, merged on 2026-12-30.** The shader piece `deep_relief` gains `mathdot_relief_place()`, and reads two texels per step instead of four. Pictures and numbers: [checks/applied-research-5](checks/applied-research-5/README.md). The time on a graphics card is still to come. Nothing changes without the piece.
+
+**Discoveries made while applying it.** They hold for other engines too.
+
+- **Relief mapping gets most of its missing realism from one more value: the place of the hit, given to the shadow lookup.** The search already knows how far the ray went, so the place costs a few multiplications. Shadows then bend over every stone. Written to the depth buffer too, things stand between the stones. Against real geometry the error falls from 2.78 to 1.51 of 255.
+- **The surface must not shadow its own relief.** The relief lies below the mesh, so the mesh would put all of it in shadow. Lifting the relief above the mesh instead avoids that, but no longer agrees with the depth buffer or with things that touch it. What works: in the shadow pass only, sink the mesh by the depth of the relief.
+- **Marching from texel to texel shares half of its reads.** Neighboring cells share two corners, so each step needs two new texels, not four.
+- **The size of the picture and its mipmap can disagree.** Asking for the size of a mipmap whose number differs between neighboring pixels gave wrong sizes in Mesa's software driver, seen as dark specks along mipmap borders. Shifting the size of the full picture by the mipmap's number always agrees. Not seen on a graphics card so far.
+- **`x / (w * sqrt(w))` can turn into infinity for small w.** On a Radeon RX 9060 XT it did so for w below about 2e-13. Three `precise` multiplications by `inversesqrt(w)` pass all checks there. **That fix is tested on this card. The explanation isn't confirmed:** the driver may compute the root of `w * w * w`, which gets too small for a 32-bit number. It fits the rows that failed, but the driver's code wasn't read. Outputs: branch `review/claude-earlier-tests-radeon` (3d596028).
+- **Nothing else in Mathdot is at risk from that.** The shaders of the engine, the lightmapper and all pieces were searched for it. `lightmap_moments_inc.glsl` keeps w above 1e-6, `octmap_downsampler_raster.glsl` above 1, and the fog's glow stays at 0.9 or less.
+
+**Not built:** exact hits for StandardMaterial3D's deep parallax, the sun glow and the half precision highlights. Reasons in [FAILED_RESULTS.md](research/FAILED_RESULTS.md).
+
+## 2026-12-30 — Skin weights that are cut off: real, but too small to see
+
+**KEEP the engine as it is.** Weights are stored in 16 bits and cut off instead of rounded (`rendering_server.cpp`, `ARRAY_WEIGHTS`), so they add up to slightly less than 1. That pulls a vertex toward the origin of the skeleton, by the missing share of its distance from there.
+
+Measured on 40 character models with 4 weights per vertex, at rest, in their own animations and in random poses, scaled to 1.8 m ([measure.py](checks/skin-weight-size/measure.py)):
+
+| Stored how | Largest move of a vertex | Mean move, worst model |
+| --- | --- | --- |
+| cut off, as now | 0.12 mm | 0.008 mm |
+| rounded | 0.03 mm | |
+| rounded, with an exact sum | 0.006 mm | |
+
+- For comparison, a pixel covers about 0.34 mm when a face half a meter away fills a 1080p screen (40 degrees field of view), and 0.17 mm in 4K. The move hardly changes from pose to pose, so nothing flickers.
+- Vertices that lie on top of each other but list their bones in another order part by up to 0.09 mm.
+- With 8 weights, up to 7 of 65,535 are missing: at most 0.2 mm. This is a limit from random weights, not measured on characters.
+- Saving and loading a mesh again loses nothing more: all 65,536 values survive it.
+- The missing shares of two of the models were read back from the engine and agree.
+
+**The exact repair is already in Mathdot, off by default:** `GLTFDocument.mathdot_exact_skin_weight_packing`. It gave sums of exactly 65,535 for both models it was tried on. Only scripts that import with `GLTFDocument` can switch it on; the editor's own import can't.
+
+**When to look again:** the error grows with the distance from the skeleton's origin. An animation that carries the character 50 meters away inside its own skeleton, without root motion, gives about 3 mm, and neighboring vertices differ. The better cure is root motion.
+
+## 2026-12-30 — Shading rates on Direct3D 12, and very small numbers in shaders
+
+**STABLE: shading rates work on Direct3D 12.** Before, `Viewport.vrs_mode` did nothing there and adaptive shading only cost time. Three faults in the driver, with numbers before and after: [checks/adaptive-shading](checks/adaptive-shading/README.md).
+
+**For other engines too:**
+
+1. A picture that looks right proves nothing about a setting that saves time. Test it once at its extreme: the coarsest rate everywhere must cut the time and change the picture. Here both stayed the same, bit for bit.
+2. `x / (w * sqrt(w))` can become infinite in a shader on a Radeon when `w` is below about 2e-13, although the result fits in 32 bits. Three multiplications by `inversesqrt(w)`, each marked `precise`, are safe. [checks/earlier-tests](checks/earlier-tests/README.md) has the failing rows. That the driver takes the root of `w * w * w` is a guess from which rows failed.
+
+## 2026-12-30 — Research applied, batch 4: Bosun's cutout fit and tree sway, with discoveries
+
+**MERGED on 2026-12-30.** One switch that is off (`rendering/mathdot/match_filtered_cutout_area`), the class `MathdotTreeSway` and the shader piece `swaying_tree`. On a Radeon, 200 swaying trees take 0.03 ms more. Results: [checks/applied-research-4](checks/applied-research-4/README.md). Sources: "Bilinear-filtered alpha-cutout coverage fit" and "3D modal tree sway" in [Bosun's ledger](BOSUN_MATHLAB_LEDGER.md).
+
+**Discoveries made while applying them.** They hold for other engines too.
+
+1. **The vibrations that are left out can be followed together, as one.** Keep the slowest vibrations of a tree. What a steady wind does beyond them is a fixed shape for each wind direction. Let that shape move as a single oscillator whose speed follows from its own energy: `w^2 = trace(R' K R) / trace(R' M R)`, with R the leftover bend for a wind along X, Y and Z. It costs three more numbers per tree. With 12 vibrations the median error over 14 trees falls from 2.0 to 0.28 percent, and the worst from 8.1 to 3.0. Adding the leftover at once, without the oscillator, is about as exact but jumps when the wind does.
+2. **12 vibrations, not fewer.** On Bosun's one tree, 3 with the leftover are within 2.7 percent. On random trees they are off by up to 65 percent. A result from one tree says little about the next.
+3. **The number of vibrations is not what costs time.** 3 take 3.8 microseconds per tree and 20 take 4.4. Turning the branches one after the other takes the rest. So distance should reduce the branches, not the vibrations.
+4. **With one stiffness per joint, no general eigenvalue solver is needed.** The stiffness is diagonal, so `K^-1/2 M K^-1/2` is an ordinary symmetric matrix. Its largest eigenvalues are the slowest vibrations.
+5. **A branch bends smoothly with two transforms and the weight `s (2 - s)`.** At its start it follows its parent, at its end itself. The bend has no kink at either end. Whatever grows from the middle of a branch must use the same mix, or a gap opens.
+6. **An evenly colored mipmap should have its alpha right at the cutoff.** No scale can keep the area of a mipmap that is one color. But mixed with the finer mipmap before it, alpha exactly at the cutoff shows that one's area unchanged: `(1 - t) m + t T >= T` holds where `m >= T`. Closing in on the jump from both sides gives this without a special case.
+7. **OPEN: fitting each mipmap alone isn't enough for the finest patterns.** The graphics card mixes two mipmaps. A wire fence whose bars are less than 3 texels apart kept its area in both, and lost 96 percent of it in the mix. Next step: fit each mipmap to the average area over the whole mix with the one before.
+
+**From Bosun's other work, not built:**
+
+- glTF skin weights that are cut off instead of rounded: real, but too small to see. See the entry above.
+- Pull requests 12 to 15 are networking research, for when online play is built. Known faults: 13 has two in its scheduler, 14 one with damping near 1, and in 15 a sound fade that restarts makes a jump. [Review of 12 to 14](research/bosun-pr12-14-independent-numerical/README.md). They were read, not run.
+- Triangle distance on extremely thin triangles, signs of nearly flat transforms, scene transactions: no change needed now.
+
+**RESEARCH, issue 16 (MrRenter), lightmap light from 5 instead of 9 numbers:** for normals with z = 0 in the world, the light that a dynamic object takes from a lightmap needs only 5 of its 9 numbers. The algebra agrees with the engine's shader. Characters and props have normals in all directions, so almost nothing qualifies, and no gain on a graphics card was measured. **The zip attached to the issue wasn't read;** this rests on the issue's text alone.
+
+## 2026-12-30 — Research applied, batch 3: engine faults and five more shader pieces, with discoveries
+
+**MERGED** after tests on Windows with a Radeon RX 9060 XT, Direct3D 12 and Vulkan: branch `review/claude-applied-research-3`, on top of batch 2. Three repairs without a switch (root motion over whole loops, old collision triangles, occluders from lines), three switches that are off (decal colors, flow maps, clearcoat indoors) and the shader pieces wet_ground, thin_film, backlit_leaf, deep_relief and eye_iris. The corrections cost no measurable time; `deep_relief` doubles the time of a scene that it fills. Results: [checks/applied-research-3](checks/applied-research-3/README.md).
+
+**Discoveries made while applying them.** They hold for other engines too.
+
+1. **Thin-film colors need no table and no loop over wavelengths.** The reflection of a film is a cosine series in the light's extra path, and the average of a cosine over a color channel is again a damped cosine. Three bell curves per channel, fitted here over up to 6 micrometers of extra path, match the full sum over wavelengths to 0.001 for oil on water. Fine thickness patterns fade the same way: a spread of the thickness only damps each cosine more. The numbers are in the piece `thin_film`.
+2. **A leaf, a sheet of paper and a stack of them follow one formula with two colors.** With P the color of a thick pile and c the share that one layer lets through without scattering, x layers reflect `P (1 - c^2x) / (1 - P^2 c^2x)` and let through `c^x (1 - P^2) / (1 - P^2 c^2x)`. Both colors can be painted by eye, light is never gained, and layers add up exactly. Veins are just more layers.
+3. **Exact relief costs one quadratic equation per texel.** Between four texels, the height above a straight ray is a parabola. Walking texel by texel finds the first hit without a step size. Choosing the mipmap by the number of texels that the ray crosses, not only by the pixel's size, puts a fixed limit on the cost.
+4. **Wet ground:** `0.491 a / (1 - 0.474 a)` is the color of a rough surface of color a under water. Both numbers follow from water's index of 1.333. Darkening by a fixed factor is wrong at both ends: a = 0.05 turns to 0.025, but a = 0.95 to 0.85.
+5. **A long step over a loop is a power.** The turn of one whole loop, taken from the current time, is the same for every loop. So any number of missed loops costs a few multiplications by repeated squaring, and position and scale only one.
+6. **An empty direction must be caught before it is normalized.** The same fault stood in three places: a flow map without a direction, the clearcoat's reflection without a sky, and nearly the same in the research on probes. A search for `normalize` of a value that comes from a texture or is set in only one branch finds them.
+
+## 2026-12-30 — Research applied, batch 2: picture quality and shader pieces, with discoveries
+
+**MERGED** after tests on Windows with a Radeon RX 9060 XT, Direct3D 12 and Vulkan: branch `review/claude-applied-research-2`, on top of batch 1. Six settings, all off by default, one repair of `Mesh.create_outline()`, and five shader pieces that ship inside the engine (`MathdotShaders`). Checked against exact references. The corrections cost no measurable time. Results: [checks/applied-research-2](checks/applied-research-2/README.md).
+
+**Discoveries made while applying them.** They hold for other engines too.
+
+1. **The exact overlap of two cones costs no more than the usual estimate.** For bent normals, the research proposed a small table, because the exact formula seemed too slow. But both simple cases can be told apart by cosines alone: one cone lies inside the other where `cos b >= cos u cos v + sin u sin v`, and they don't touch where `cos b <= cos u cos v - sin u sin v`. Only the part between needs inverse cosines, and there it needs three, as many as the estimate always needs. So no table and no estimate. With C = cos u, D = cos v, B = cos b, the shared part of a full turn is `1 - (acos((B - CD) / (sin u sin v)) + C acos((D - BC) / (sin b sin u)) + D acos((C - BD) / (sin b sin v))) / pi`.
+2. **The smallest mipmap is the average that random tiling needs.** Mixing random patches loses contrast, unless the texture's average is taken off first and the rest is divided by the root of the squared weights. The research measured that average in advance. The 1 by 1 mipmap holds it already, so no extra data and no import step are needed.
+3. **A height blend has a third slope.** Blending two bump maps leaves out the step along the border itself: `softness * (p - w) * gradient(logit(mask))`, with w the painted and p the height-aware share. It vanishes where the heights are equal. With it, the normal is exactly that of the blended surface.
+4. **Wind on grass: turn the blade by an angle that grows along it, then walk along it.** Three Gauss points give the position. Length and normals then come out right by construction, and nothing has to be corrected afterwards.
+5. **Bug pattern: cells and texels.** A picture of N texels has N - 1 cells. Stepping through rows by cells instead of texels shears the picture by one texel per row. It hides in large pictures and ruins small ones, so test such code with 4 by 4.
+6. **Forward+ doesn't compile its light code with 16-bit numbers; only the Mobile renderer does.** The research on area lights and narrow spot lights that starts from 16-bit rounding therefore says nothing about Forward+. It wasn't built. For Mobile it is open.
+
+## 2026-12-30 — Research applied to the renderer, batch 1, with discoveries
+
+**MERGED** after tests on Windows with a Radeon RX 9060 XT, Direct3D 12 and Vulkan: branch `review/claude-applied-research-1`, parent `880e4780`. Ten ideas and one discovery are built in. Two speedups are on by default now, SSIL (9 to 10 % less) and unused sun shadow reads (2 % less). In a real game all together take 4.6 % off the graphics time. Three gained nothing: [FAILED_RESULTS.md](research/FAILED_RESULTS.md). Settings, results and steps: [checks/applied-research-1](checks/applied-research-1/README.md). How an agent finds what fits its game: [AGENT_GUIDE.md](AGENT_GUIDE.md) and the class `MathdotAdvisor`.
+
+**Discoveries made while applying them.** They hold for other engines too.
+
+1. **Soft sun shadows blend over the whole shadow map (new, from the source).** Godot has two paths for sun shadows. Without a light size, it blends two shadow maps in the last tenth of the first one. With a light size, it blends with `smoothstep(0, split, depth)` over the whole first map, and from split to split after that. So with blending on, every pixel up to the third split pays for two soft shadows, each with its own blocker search. At three quarters of the first split, `smoothstep` gives 0.84, so 84% of the shadow comes from the blurrier second map. The research idea of skipping reads without weight finds nothing here, because the weight is never zero. A narrow band makes it zero almost everywhere: `soft_sun_shadow_blend`. *Rule: keep the band in which two levels of detail are blended narrow, and skip the level without weight.*
+2. **A skipped shadow doesn't need its second level, but the third must stay blocked.** With a narrow band, the test "fewer than two maps read so far" lets the third map in where the second was skipped. Each map after the first therefore needs its own test against the start of its band.
+3. **Lamps can be skipped whole, not just their shadow.** Where `light size + dot(normal, light direction) <= 0`, the standard diffuse and GGX terms are both zero, so the projector and the light math go too. Wrapped, toon, backlit, rim, clearcoat and custom materials are excluded when the shader is compiled, so they pay nothing for the check.
+4. **Range of a group instead of a search per pixel.** For contact shadows, the lowest and highest depth of a group of 64 pixels prove for most lit pixels that no blocker can matter. Subgroup operations fold that range into the barrier that is there anyway: one shared entry per subgroup. Pixels next to the sun's position on the screen always fall back to the search.
+5. **Equal axis lengths don't mean equal scale (confirmed natively).** A turned object below a stretched parent can have axes of equal length that aren't at right angles. Godot then takes the plain matrix for normals. In the check, a ball is lit up to 111 of 255 wrong; with the angles tested as well, it matches exact normals within 1. Exactly equal lengths are rare, so few games will show it. The longest stretch for LODs is bounded by Gershgorin's circles on the matrix of dot products, which affects every sheared object.
+6. **"No difference" needs a counter-test.** Each shortcut was also built broken on purpose. All of them then changed the picture, so the identical pictures show that the shortcuts are right, and not that they never ran.
+
+**Where a check belongs, by cost:** at import or start, practically free; once per frame or object, usually worth it; per pixel only on a value that is already there; per pixel with a new read, almost never.
+
+**Still open:** the skinning idea (skip groups whose bones didn't move) needs a separate record for each of the two output buffers, and saves nothing in whole-body animation. Count moving bones in a real game first.
 
 ## 2026-12-27 — Stable integration snapshot
 

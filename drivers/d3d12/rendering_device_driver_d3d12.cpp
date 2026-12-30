@@ -3337,7 +3337,7 @@ RDD::FramebufferID RenderingDeviceDriverD3D12::_framebuffer_create(RenderPassID 
 	fb_info->dsv_alloc = dsv_alloc;
 
 	fb_info->attachments_handle_inds.resize(p_attachments.size());
-	fb_info->attachments.reserve(num_color + num_depth_stencil);
+	fb_info->attachments.reserve(p_attachments.size());
 
 	uint32_t color_idx = 0;
 	uint32_t depth_stencil_idx = 0;
@@ -3346,6 +3346,11 @@ RDD::FramebufferID RenderingDeviceDriverD3D12::_framebuffer_create(RenderPassID 
 
 		if (fb_info->size.x == 0) {
 			fb_info->size = Size2i(tex_info->desc.Width, tex_info->desc.Height);
+		}
+
+		if (i == vrs_index) {
+			// The shading rates are usually drawn as well, so this texture can also be a render target.
+			fb_info->vrs_attachment = p_attachments[i];
 		}
 
 		if ((tex_info->desc.Flags & D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET)) {
@@ -3362,14 +3367,14 @@ RDD::FramebufferID RenderingDeviceDriverD3D12::_framebuffer_create(RenderPassID 
 			fb_info->attachments_handle_inds[i] = depth_stencil_idx;
 			fb_info->attachments.push_back(p_attachments[i]);
 			depth_stencil_idx++;
-		} else if (i == vrs_index) {
-			fb_info->vrs_attachment = p_attachments[i];
 		} else {
-			DEV_ASSERT(false);
+			DEV_ASSERT(i == vrs_index);
+			fb_info->attachments_handle_inds[i] = UINT32_MAX;
+			fb_info->attachments.push_back(p_attachments[i]); // Keeps the indices equal to those of the render pass.
 		}
 	}
 
-	DEV_ASSERT(fb_info->attachments.size() == color_idx + depth_stencil_idx);
+	DEV_ASSERT(fb_info->attachments.size() == p_attachments.size());
 	DEV_ASSERT((fb_info->vrs_attachment.id != 0) == (vrs_index != UINT32_MAX));
 
 	return FramebufferID(fb_info);
@@ -4536,6 +4541,9 @@ void RenderingDeviceDriverD3D12::command_begin_render_pass(CommandBufferID p_cmd
 		// Screen framebuffers must perform this transition even if enhanced barriers are supported.
 		for (uint32_t i = 0; i < fb_info->attachments.size(); i++) {
 			TextureInfo *tex_info = (TextureInfo *)fb_info->attachments[i].id;
+			if (fb_info->attachments[i] == fb_info->vrs_attachment) {
+				continue;
+			}
 			if ((tex_info->desc.Flags & D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET)) {
 				_transition_subresources(tex_info, D3D12_RESOURCE_STATE_RENDER_TARGET);
 			} else if ((tex_info->desc.Flags & D3D12_RESOURCE_FLAG_ALLOW_DEPTH_STENCIL)) {
@@ -4584,6 +4592,7 @@ void RenderingDeviceDriverD3D12::command_begin_render_pass(CommandBufferID p_cmd
 			D3D12_SHADING_RATE_COMBINER_OVERRIDE,
 		};
 		cmd_buf_info->cmd_list_5->RSSetShadingRate(D3D12_SHADING_RATE_1X1, COMBINERS);
+		cmd_buf_info->cmd_list_5->RSSetShadingRateImage(((const TextureInfo *)fb_info->vrs_attachment.id)->resource);
 	}
 
 	cmd_buf_info->render_pass_state.current_subpass = UINT32_MAX;
@@ -4829,7 +4838,7 @@ void RenderingDeviceDriverD3D12::command_end_render_pass(CommandBufferID p_cmd_b
 
 	if (!barrier_capabilities.enhanced_barriers_supported) {
 		for (uint32_t i = 0; i < pass_info->attachments.size(); i++) {
-			if (pass_info->attachments[i].store_op == ATTACHMENT_STORE_OP_DONT_CARE) {
+			if (pass_info->attachments[i].store_op == ATTACHMENT_STORE_OP_DONT_CARE && fb_info->attachments[i] != fb_info->vrs_attachment) {
 				TextureInfo *tex_info = (TextureInfo *)fb_info->attachments[i].id;
 				if ((tex_info->desc.Flags & D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET)) {
 					_transition_subresources(tex_info, D3D12_RESOURCE_STATE_RENDER_TARGET);
@@ -4855,7 +4864,8 @@ void RenderingDeviceDriverD3D12::command_end_render_pass(CommandBufferID p_cmd_b
 	_render_pass_enhanced_barriers_flush(p_cmd_buffer);
 
 	for (uint32_t i = 0; i < pass_info->attachments.size(); i++) {
-		if (pass_info->attachments[i].store_op == ATTACHMENT_STORE_OP_DONT_CARE) {
+		// The shading rates are only read here, and later passes read them again.
+		if (pass_info->attachments[i].store_op == ATTACHMENT_STORE_OP_DONT_CARE && fb_info->attachments[i] != fb_info->vrs_attachment) {
 			const TextureInfo *tex_info = (const TextureInfo *)fb_info->attachments[i].id;
 			_discard_texture_subresources(tex_info, cmd_buf_info);
 		}

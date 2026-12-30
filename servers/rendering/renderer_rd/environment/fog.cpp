@@ -30,6 +30,7 @@
 
 #include "fog.h"
 
+#include "core/config/project_settings.h"
 #include "servers/rendering/renderer_rd/cluster_builder_rd.h"
 #include "servers/rendering/renderer_rd/renderer_scene_render_rd.h"
 #include "servers/rendering/renderer_rd/storage_rd/material_storage.h"
@@ -321,6 +322,9 @@ ALBEDO = vec3(1.0);
 			}
 		}
 
+		if (GLOBAL_GET("rendering/mathdot/speed/grouped_volumetric_fog_filter")) {
+			defines += "\n#define MATHDOT_GROUPED_FOG_FILTER\n";
+		}
 		volumetric_fog.process_shader.initialize(volumetric_fog_modes, defines);
 		volumetric_fog.process_shader.enable_group(_get_fog_shader_group());
 

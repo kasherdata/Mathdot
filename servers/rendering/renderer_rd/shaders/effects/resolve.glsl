@@ -114,10 +114,18 @@ void main() {
 	if (params.sample_count == 2) {
 		best_index = (group1.x < group1.y) ? 1 : 0; // Not much can be done here. Pick the sample closer to the camera.
 	} else if (params.sample_count == 4) {
+#ifdef MATHDOT_RING_RESOLVE
+		// Each pair of samples is compared once and counted for both.
+		vec4 self1 = vec4(equal(group1, group1));
+		vec4 shift1 = vec4(equal(group1, group1.yzwx));
+		vec2 shift2 = vec2(equal(group1.xy, group1.zw));
+		vec4 freq = self1 + shift1 + shift1.wxyz + vec4(shift2, shift2);
+#else
 		vec4 freq = vec4(equal(group1, vec4(group1.x)));
 		freq += vec4(equal(group1, vec4(group1.y)));
 		freq += vec4(equal(group1, vec4(group1.z)));
 		freq += vec4(equal(group1, vec4(group1.w)));
+#endif
 
 		float min_f = freq.x;
 		best_index = 0;
@@ -133,6 +141,26 @@ void main() {
 			best_index = 3;
 		}
 	} else if (params.sample_count == 8) {
+#ifdef MATHDOT_RING_RESOLVE
+		// Each pair of samples is compared once and counted for both.
+		vec4 freq0 = vec4(equal(group1, group1));
+		vec4 freq1 = vec4(equal(group2, group2));
+		vec4 d1a = vec4(equal(group1, vec4(group1.yzw, group2.x)));
+		vec4 d1b = vec4(equal(group2, vec4(group2.yzw, group1.x)));
+		freq0 += d1a + vec4(d1b.w, d1a.xyz);
+		freq1 += d1b + vec4(d1a.w, d1b.xyz);
+		vec4 d2a = vec4(equal(group1, vec4(group1.zw, group2.xy)));
+		vec4 d2b = vec4(equal(group2, vec4(group2.zw, group1.xy)));
+		freq0 += d2a + vec4(d2b.zw, d2a.xy);
+		freq1 += d2b + vec4(d2a.zw, d2b.xy);
+		vec4 d3a = vec4(equal(group1, vec4(group1.w, group2.xyz)));
+		vec4 d3b = vec4(equal(group2, vec4(group2.w, group1.xyz)));
+		freq0 += d3a + vec4(d3b.yzw, d3a.x);
+		freq1 += d3b + vec4(d3a.yzw, d3b.x);
+		vec4 d4 = vec4(equal(group1, group2));
+		freq0 += d4;
+		freq1 += d4;
+#else
 		vec4 freq0 = vec4(equal(group1, vec4(group1.x)));
 		vec4 freq1 = vec4(equal(group2, vec4(group1.x)));
 		freq0 += vec4(equal(group1, vec4(group1.y)));
@@ -149,6 +177,7 @@ void main() {
 		freq1 += vec4(equal(group2, vec4(group2.z)));
 		freq0 += vec4(equal(group1, vec4(group2.w)));
 		freq1 += vec4(equal(group2, vec4(group2.w)));
+#endif
 
 		float min_f0 = freq0.x;
 		int best_index0 = 0;

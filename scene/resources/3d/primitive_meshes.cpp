@@ -1985,6 +1985,11 @@ void SphereMesh::_create_mesh_array(Array &p_arr) const {
 	create_mesh_array(p_arr, radius, height, radial_segments, rings, is_hemisphere, _add_uv2, _uv2_padding);
 }
 
+// Project setting: exact normals for the edge of domes and for tubes that change their width.
+static bool correct_primitive_normals() {
+	return ProjectSettings::get_singleton()->get_setting("rendering/mathdot/correct_primitive_normals", false);
+}
+
 void SphereMesh::create_mesh_array(Array &p_arr, float radius, float height, int radial_segments, int rings, bool is_hemisphere, bool p_add_uv2, const float p_uv2_padding) {
 	int i, j, prevrow, thisrow, point;
 	float x, y, z;
@@ -2000,7 +2005,9 @@ void SphereMesh::create_mesh_array(Array &p_arr, float radius, float height, int
 
 	// Use LocalVector for operations and copy to Vector at the end to save the cost of CoW semantics which aren't
 	// needed here and are very expensive in such a hot loop. Use reserve to avoid repeated memory allocations.
-	int num_points = (rings + 2) * (radial_segments + 1);
+	// The round side and the flat bottom of a dome meet at a sharp edge, which needs its own normals for both.
+	const bool sharp_rim = is_hemisphere && correct_primitive_normals();
+	int num_points = (rings + 2 + sharp_rim) * (radial_segments + 1);
 	LocalVector<Vector3> points;
 	points.reserve(num_points);
 	LocalVector<Vector3> normals;
@@ -2025,6 +2032,9 @@ void SphereMesh::create_mesh_array(Array &p_arr, float radius, float height, int
 
 	thisrow = 0;
 	prevrow = 0;
+	bool bottom = false; // Only used with sharp_rim.
+	float prev_w = 0.0;
+	float prev_y = 1.0;
 	for (j = 0; j <= (rings + 1); j++) {
 		float v = j;
 		float w;
@@ -2036,6 +2046,48 @@ void SphereMesh::create_mesh_array(Array &p_arr, float radius, float height, int
 		} else {
 			w = Math::sin(Math::PI * v);
 			y = Math::cos(Math::PI * v);
+		}
+
+		bool connect = j > 0;
+		if (sharp_rim) {
+			if (Math::abs(y) < CMP_EPSILON) {
+				y = 0.0;
+			}
+			if (y < 0.0 && !bottom) {
+				bottom = true;
+				// Add the edge once more. If the last row was the edge, this one starts the bottom.
+				// Otherwise this row is the edge: end the side here, and start the bottom with it.
+				const bool had_edge = prev_y == 0.0;
+				const float edge_w = had_edge ? prev_w : w;
+				const float edge_v = had_edge ? float(j - 1) / (rings + 1) : v;
+				for (i = 0; i <= radial_segments; i++) {
+					const float u = float(i) / radial_segments;
+					x = i == radial_segments ? 0.0 : Math::sin(u * Math::TAU);
+					z = i == radial_segments ? 1.0 : Math::cos(u * Math::TAU);
+					points.push_back(Vector3(x * radius * edge_w, 0.0, z * radius * edge_w));
+					normals.push_back(had_edge ? Vector3(0.0, -1.0, 0.0) : Vector3(x, 0.0, z));
+					ADD_TANGENT(z, 0.0, -x, 1.0)
+					uvs.push_back(Vector2(u, edge_v));
+					if (p_add_uv2) {
+						uv2s.push_back(Vector2(center_h + ((u - 0.5) * edge_w * 2.0 * center_h), edge_v * height_v));
+					}
+					point++;
+					if (!had_edge && i > 0) {
+						indices.push_back(prevrow + i - 1);
+						indices.push_back(prevrow + i);
+						indices.push_back(thisrow + i - 1);
+
+						indices.push_back(prevrow + i);
+						indices.push_back(thisrow + i);
+						indices.push_back(thisrow + i - 1);
+					}
+				}
+				prevrow = thisrow;
+				thisrow = point;
+				connect = had_edge;
+			}
+			prev_w = w;
+			prev_y = y;
 		}
 
 		for (i = 0; i <= radial_segments; i++) {
@@ -2067,7 +2119,7 @@ void SphereMesh::create_mesh_array(Array &p_arr, float radius, float height, int
 			}
 			point++;
 
-			if (i > 0 && j > 0) {
+			if (i > 0 && connect) {
 				indices.push_back(prevrow + i - 1);
 				indices.push_back(prevrow + i);
 				indices.push_back(thisrow + i - 1);
@@ -2540,6 +2592,8 @@ void TubeTrailMesh::_create_mesh_array(Array &p_arr) const {
 	int thisrow = 0;
 	int prevrow = 0;
 
+	const bool sloped_normals = correct_primitive_normals() && curve.is_valid() && curve->get_point_count() > 0 && depth > 0.0 && total_rings > 0;
+
 	for (int j = 0; j <= total_rings; j++) {
 		float v = j;
 		v /= total_rings;
@@ -2549,6 +2603,14 @@ void TubeTrailMesh::_create_mesh_array(Array &p_arr) const {
 
 		int bone = j / section_rings;
 		float blend = 1.0 - float(j % section_rings) / float(section_rings);
+
+		// How much the side faces up, because the tube gets wider downwards.
+		float slope = 0.0;
+		if (sloped_normals) {
+			const float above = float(MAX(j - 1, 0)) / total_rings;
+			const float below = float(MIN(j + 1, total_rings)) / total_rings;
+			slope = radius * (curve->sample_baked(below) - curve->sample_baked(above)) / (depth * (below - above));
+		}
 
 		for (int i = 0; i <= radial_steps; i++) {
 			float u = i;
@@ -2567,7 +2629,7 @@ void TubeTrailMesh::_create_mesh_array(Array &p_arr) const {
 
 			Vector3 p = Vector3(x * r, y, z * r);
 			points.push_back(p);
-			normals.push_back(Vector3(x, 0, z));
+			normals.push_back(sloped_normals ? Vector3(x, slope, z).normalized() : Vector3(x, 0, z));
 			ADD_TANGENT(z, 0.0, -x, 1.0)
 			uvs.push_back(Vector2(u, v * 0.5));
 			point++;

@@ -173,7 +173,7 @@ private:
 	void _occluder_changed();
 
 	static bool _bake_material_check(Ref<Material> p_material);
-	static void _bake_surface(const Transform3D &p_transform, Array p_surface_arrays, Ref<Material> p_material, float p_simplification_dist, PackedVector3Array &r_vertices, PackedInt32Array &r_indices);
+	static void _bake_surface(const Transform3D &p_transform, Mesh::PrimitiveType p_primitive, Array p_surface_arrays, Ref<Material> p_material, float p_simplification_dist, PackedVector3Array &r_vertices, PackedInt32Array &r_indices);
 	void _bake_node(Node *p_node, PackedVector3Array &r_vertices, PackedInt32Array &r_indices);
 
 	bool _is_editable_3d_polygon() const;

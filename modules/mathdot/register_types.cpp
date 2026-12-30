@@ -31,9 +31,11 @@
 
 #include "register_types.h"
 
+#include "mathdot_advisor.h"
 #include "mathdot_exact.h"
 #include "mathdot_graphs.h"
 #include "mathdot_scent_tracker.h"
+#include "mathdot_shaders.h"
 #include "mathdot_regex.h"
 #include "mathdot_groom.h"
 #include "mathdot_deadline_walk.h"
@@ -58,6 +60,7 @@
 #include "mathdot_shapes.h"
 #include "mathdot_statistics.h"
 #include "mathdot_terrain.h"
+#include "mathdot_tree_sway.h"
 
 #include "core/object/class_db.h"
 
@@ -72,11 +75,14 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
 		return;
 	}
+	GDREGISTER_ABSTRACT_CLASS(MathdotAdvisor);
+	GDREGISTER_ABSTRACT_CLASS(MathdotShaders);
 	GDREGISTER_ABSTRACT_CLASS(MathdotGraphs);
 	GDREGISTER_CLASS(MathdotCrowdFlow);
 	GDREGISTER_CLASS(MathdotSpring);
 	GDREGISTER_CLASS(MathdotMove);
 	GDREGISTER_CLASS(MathdotSway);
+	GDREGISTER_CLASS(MathdotTreeSway);
 	GDREGISTER_CLASS(MathdotTracker);
 	GDREGISTER_CLASS(MathdotGait);
 	GDREGISTER_CLASS(MathdotSpin);

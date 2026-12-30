@@ -30,6 +30,8 @@
 
 #include "servers/rendering/renderer_geometry_instance.h"
 
+#include "core/config/project_settings.h"
+
 void RenderGeometryInstanceBase::set_skeleton(RID p_skeleton) {
 	data->skeleton = p_skeleton;
 
@@ -76,6 +78,23 @@ void RenderGeometryInstanceBase::set_transform(const Transform3D &p_transform, c
 	float max_scale = MAX(model_scale_vec.x, MAX(model_scale_vec.y, model_scale_vec.z));
 	float min_scale = MIN(model_scale_vec.x, MIN(model_scale_vec.y, model_scale_vec.z));
 	non_uniform_scale = max_scale > 0.0 && (min_scale / max_scale) < 0.999;
+
+	static const bool correct_sheared_objects = GLOBAL_GET("rendering/mathdot/correct_sheared_objects");
+	if (correct_sheared_objects && max_scale > 0.0) {
+		// A turned object below a stretched parent can have axes of equal length that aren't at right angles.
+		const Vector3 axis_x = p_transform.basis.get_column(0) / max_scale;
+		const Vector3 axis_y = p_transform.basis.get_column(1) / max_scale;
+		const Vector3 axis_z = p_transform.basis.get_column(2) / max_scale;
+		const real_t xy = Math::abs(axis_x.dot(axis_y));
+		const real_t yz = Math::abs(axis_y.dot(axis_z));
+		const real_t zx = Math::abs(axis_z.dot(axis_x));
+		if (MAX(xy, MAX(yz, zx)) > 0.001) {
+			non_uniform_scale = true; // Normals need the inverse transpose of the basis.
+			// Gershgorin's bound for the longest stretch in any direction, which can exceed that of every axis.
+			const real_t stretch_squared = MAX(axis_x.length_squared() + xy + zx, MAX(axis_y.length_squared() + xy + yz, axis_z.length_squared() + yz + zx));
+			max_scale *= Math::sqrt(stretch_squared);
+		}
+	}
 
 	lod_model_scale = max_scale;
 }
