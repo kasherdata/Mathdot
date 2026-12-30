@@ -358,6 +358,8 @@ Dot's review/bilinear-pom-first-root and curvature-bounded-height-ray: not used
 Known limitations: made without a graphics card, so no frame times.
 ```
 
+**Relief, second version** on `review/claude-cloud-relief` (b8b20fc0): shadows bend over the stones. Thank you to the lane of applied research for the two lines. Off is the same as before. `review/claude-cloud-lamp-shadows-2` holds it too.
+
 ### LEAVES
 
 ```text
