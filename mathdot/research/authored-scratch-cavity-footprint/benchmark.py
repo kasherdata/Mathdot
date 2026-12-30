@@ -2,7 +2,8 @@
 from model import *
 from PIL import Image
 import io,base64
-def norm(a,b):return np.linalg.norm(a-b)/max(np.linalg.norm(b),1e-30)
+def norm(a,b):return np.linalg.norm(a-b)/max(np.linalg.norm(b),np.sqrt(b.size)*.001)
+def rms(a,b):return np.sqrt(np.mean((a-b)**2))
 def get_angles(scene,i,N=48):
     t=2*PI*i/N
     # local coordinate cross, normal, groove-axial. Smooth motion, no artificial random flicker.
@@ -18,10 +19,10 @@ def get_angles(scene,i,N=48):
         L=unit(np.array([.5*np.sin(t),1.,.5*np.cos(.8*t)]))
         sig=.35;ambient=.72
     return V,L,sig,ambient
-def ggx_samples(N,V,n,at,ab,uv):
+def ggx_samples(V,n,at,ab,uv):
     # Strong normalized anisotropic specular microfacet approximation under same light.
     T=np.array([0.,0.,1.]);B=unit(np.cross(T,n))
-    v=N if False else V
+    v=V
     r=np.sqrt(uv[:,0]/np.maximum(1e-20,1-uv[:,0]));phi=2*PI*uv[:,1]
     H=unit(n[None,:]+(at*r*np.cos(phi))[:,None]*T+(ab*r*np.sin(phi))[:,None]*B)
     vh=H@v;nh=H@n;L=2*vh[:,None]*H-v
@@ -37,7 +38,7 @@ def ggx_oracle(g,V,L,sigma,ambient,moment,uv):
     for at in [.025,.08,.2]:
         for s in [.45,1.,2.]:
             ab=np.clip(np.sqrt(.025**2+(s*std)**2),.025,1.)
-            LL,w=ggx_samples(n,V,n,at,ab,uv)
+            LL,w=ggx_samples(V,n,at,ab,uv)
             # Optimistic energy compensation: normalize angular scattering to constant reflectance.
             cand.append(np.array(g.rho)*np.sum(w*light(LL,L,sigma,False,ambient))/max(w.sum(),1e-30))
     return np.array(cand)
@@ -81,17 +82,17 @@ def run():
                 for j,k in enumerate(keys):
                     # Full sequence error for nonfitted; heldout odd sequence for all on apples metric.
                     e=norm(P[test,j],R[test]);delta=np.diff(P[:,j],axis=0);dr=np.diff(R,axis=0);de=norm(delta,dr)
-                    records[(g.name,scene,width,k)]=(e,de)
-                print(g.name,scene,width,'heldout relative',
+                    records[(g.name,scene,width,k)]=(e,de,rms(P[test,j],R[test]))
+                print(g.name,scene,width,'heldout L2 (denominator floor .001 RMS)',
                       ' '.join('%s=%.6g'%(k,records[(g.name,scene,width,k)][0]) for k in keys),
                       'temporal', ' '.join('%s=%.6g'%(k,records[(g.name,scene,width,k)][1]) for k in keys),
-                      'fitted choice',pick,'max',R.max(),flush=True)
+                      'absolute RMS', ' '.join('%s=%.6g'%(k,records[(g.name,scene,width,k)][2]) for k in keys),'fitted choice',pick,'max',R.max(),flush=True)
                 dat[width]=(R,P)
     print('max prefix vs exact CDF',maxerr,'independent 32768 subpixel controls',len(dense),'max/mean',max(dense),np.mean(dense),flush=True)
     # Summary across materials, avoid averaging relative metrics as absolute errors: report medians only.
     for scene in ['retro','spec','ambient']:
         for width in widths:
             print('MEDIAN',scene,width,
-                  ' '.join(k+'=%.5g/%.5g'%tuple(np.median([records[(g.name,scene,width,k)] for g in catalog()],axis=0))
+                  ' '.join(k+'=%.5g/%.5g/%.5g'%tuple(np.median([records[(g.name,scene,width,k)] for g in catalog()],axis=0))
                            for k in ['prefix','wholegroove','singleescape','normalsequence','sobol16','sobol64','sobol256','nativefit']),flush=True)
 if __name__=='__main__':run()
