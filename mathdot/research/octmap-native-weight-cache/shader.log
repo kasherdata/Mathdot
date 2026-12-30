@@ -1,0 +1,52 @@
+filter_0_0_base opt 0 status 0 bytes 14232 
+Normalize 3 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 8
+filter_0_0_base opt 2 status 0 bytes 7372 
+Normalize 3 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 4
+filter_0_0_no_l2 opt 0 status 0 bytes 14208 
+Normalize 2 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 8
+filter_0_0_no_l2 opt 2 status 0 bytes 7348 
+Normalize 2 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 4
+filter_0_1_base opt 0 status 0 bytes 15768 
+Normalize 3 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 7
+filter_0_1_base opt 2 status 0 bytes 8072 
+Normalize 3 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 3
+filter_0_1_no_l2 opt 0 status 0 bytes 15744 
+Normalize 2 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 7
+filter_0_1_no_l2 opt 2 status 0 bytes 8048 
+Normalize 2 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 3
+filter_1_0_base opt 0 status 0 bytes 16432 
+Normalize 3 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 9
+filter_1_0_base opt 2 status 0 bytes 9688 
+Normalize 3 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 7
+filter_1_0_no_l2 opt 0 status 0 bytes 16408 
+Normalize 2 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 9
+filter_1_0_no_l2 opt 2 status 0 bytes 9664 
+Normalize 2 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 7
+filter_1_1_base opt 0 status 0 bytes 17968 
+Normalize 3 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 8
+filter_1_1_base opt 2 status 0 bytes 10388 
+Normalize 3 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 6
+filter_1_1_no_l2 opt 0 status 0 bytes 17944 
+Normalize 2 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 8
+filter_1_1_no_l2 opt 2 status 0 bytes 10364 
+Normalize 2 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 1 fetch 0 FDiv 6
+downsample_base opt 0 status 0 bytes 7648 
+Normalize 1 Pow 1 Sqrt 0 InverseSqrt 0 explicitLod 4 fetch 0 FDiv 4
+downsample_base opt 2 status 0 bytes 6044 
+Normalize 4 Pow 4 Sqrt 0 InverseSqrt 0 explicitLod 4 fetch 0 FDiv 7
+weight_cache_generate opt 0 status 0 bytes 6752 
+Normalize 1 Pow 1 Sqrt 0 InverseSqrt 0 explicitLod 0 fetch 0 FDiv 4
+weight_cache_generate opt 2 status 0 bytes 5592 
+Normalize 4 Pow 4 Sqrt 0 InverseSqrt 0 explicitLod 0 fetch 0 FDiv 7
+weight_cache_rgba32 opt 0 status 0 bytes 4368 
+Normalize 0 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 4 fetch 1 FDiv 1
+weight_cache_rgba32 opt 2 status 0 bytes 2372 
+Normalize 0 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 4 fetch 1 FDiv 1
+weight_cache_residual_4 opt 0 status 0 bytes 7468 
+Normalize 0 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 4 fetch 1 FDiv 1
+weight_cache_residual_4 opt 2 status 0 bytes 4308 
+Normalize 0 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 4 fetch 1 FDiv 1
+weight_cache_residual_8 opt 0 status 0 bytes 7484 
+Normalize 0 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 4 fetch 1 FDiv 1
+weight_cache_residual_8 opt 2 status 0 bytes 4324 
+Normalize 0 Pow 0 Sqrt 0 InverseSqrt 0 explicitLod 4 fetch 1 FDiv 1
