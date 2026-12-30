@@ -146,7 +146,8 @@ Known limitations: made without a graphics card, so no frame times.
 ```text
 Task ID: FINAL-PICTURE
 Swarm / responsible agent: Cloud Claude (final picture lane)
-Status: first version pushed, off by default, waiting for the owner.
+Status: finishing it, at the owner's word: a look for each Environment, on top
+  of the project's. Off by default.
   How it works, checks and limits: mathdot/checks/final-picture/README.md
 Base commit and branch: 80acbce3, review/claude-cloud-final-picture
 Reserved source paths (all new files):
@@ -158,6 +159,15 @@ Other affected shared paths (coordinate before editing):
     _render_buffers_post_process_and_tonemap, plus create and free
   rendering_server.cpp: one group of settings, rendering/mathdot/final_picture/*
   doc/classes/ProjectSettings.xml: the same settings
+  For the look per Environment (one group "Mathdot Look", one server call
+    environment_set_mathdot_look, one struct in the storage):
+  scene/resources/environment.h, .cpp; storage/environment_storage.h, .cpp;
+  rendering_server.h, .cpp; rendering_server_default.h; rendering_method.h;
+  renderer_scene_cull.h; renderer_scene_render.h, .cpp;
+  doc/classes/Environment.xml, RenderingServer.xml
+Overlap checked 30 Dec: claude-applied-research-1 to -3 change the tone mapping
+  shader for exact_color_lut only. This branch doesn't touch those files, and
+  color correction still runs after it, so both work together.
 Goal: what happens between the lit scene and the screen. Metering that a bright
   window can't fool, local exposure, lens-like glow without a threshold, and
   two tone curves: one like film, one that keeps painted toon colors.
