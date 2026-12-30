@@ -1,0 +1,167 @@
+{"kind": "fit", "k": "sphere", "coarse_tri": 80, "coarse_v": 42, "hard_edges": 0, "accepted": true, "numerical_fit": true, "gauge_error": 2.8913152427811895e-08, "normal_error": 1.2074182697257333e-06, "sratio": 2.9432710640125694e-08, "eigs": [16.00000007349163, 16.00000007349164, 16.000000073491645], "center": [-1.7622118543725603e-18, -3.523138987308152e-18, -7.739801079158414e-18]}
+{"kind": "metric", "k": "sphere", "method": "linear", "tri": 5120, "rms": 0.010299294662951798, "max": 0.01619086153543123, "normal95": 0.0}
+{"kind": "metric", "k": "sphere", "method": "pn", "tri": 5120, "rms": 0.0007386392425862893, "max": 0.0015389081414329067, "normal95": 0.17178421518361517}
+{"kind": "metric", "k": "sphere", "method": "pn_geom", "tri": 5120, "rms": 0.0007386392425862893, "max": 0.0015389081414329067, "normal95": 1.5025325255159063}
+{"kind": "metric", "k": "sphere", "method": "phong", "tri": 5120, "rms": 0.004127774629768621, "max": 0.0057830791226707885, "normal95": 0.0}
+{"kind": "metric", "k": "sphere", "method": "phong1", "tri": 5120, "rms": 0.008830682468284624, "max": 0.013098151557131699, "normal95": 0.0}
+{"kind": "metric", "k": "sphere", "method": "nagata_geom", "tri": 5120, "rms": 0.0009437658311229642, "max": 0.0016103201819333305, "normal95": 0.9612947514290843}
+{"kind": "metric", "k": "sphere", "method": "candidate", "tri": 5120, "rms": 3.139745465769456e-09, "max": 8.236722400898019e-09, "normal95": 0.0}
+{"kind": "fit", "k": "ellipsoid", "coarse_tri": 80, "coarse_v": 42, "hard_edges": 0, "accepted": true, "numerical_fit": true, "gauge_error": 4.19742698376524e-08, "normal_error": 3.4150945850063763e-06, "sratio": 3.7394602252324746e-08, "eigs": [9.898022589688773, 15.525564770931396, 32.49620602669766], "center": [0.022999998946576856, -0.011999999988158294, 0.01799999958618192]}
+{"kind": "metric", "k": "ellipsoid", "method": "linear", "tri": 5120, "rms": 0.010535878302693973, "max": 0.02039671182981158, "normal95": 2.334103768399407}
+{"kind": "metric", "k": "ellipsoid", "method": "pn", "tri": 5120, "rms": 0.0035670055737686865, "max": 0.008180775351251411, "normal95": 0.5201583977416163}
+{"kind": "metric", "k": "ellipsoid", "method": "pn_geom", "tri": 5120, "rms": 0.0035670055737686865, "max": 0.008180775351251411, "normal95": 3.39595892619396}
+{"kind": "metric", "k": "ellipsoid", "method": "phong", "tri": 5120, "rms": 0.004991634940184231, "max": 0.009226671635920121, "normal95": 2.334103768399407}
+{"kind": "metric", "k": "ellipsoid", "method": "phong1", "tri": 5120, "rms": 0.008768873625457774, "max": 0.014571974651161706, "normal95": 2.334103768399407}
+{"kind": "metric", "k": "ellipsoid", "method": "nagata_geom", "tri": 5120, "rms": 0.0023536486803588602, "max": 0.006652136480872966, "normal95": 1.9599806858092603}
+{"kind": "metric", "k": "ellipsoid", "method": "candidate", "tri": 5120, "rms": 4.9579120678408214e-09, "max": 1.500208910599672e-08, "normal95": 1.4787793334710982e-06}
+{"kind": "fit", "k": "lobed", "coarse_tri": 80, "coarse_v": 42, "hard_edges": 0, "accepted": false, "numerical_fit": false, "gauge_error": 0.19183797714335993, "normal_error": 31.147952486528347, "sratio": 0.3482877653336758, "eigs": [12.291669948940545, 14.759857050356452, 14.946781771455639], "center": [0.00035195626957802256, -1.6637930099336534e-17, -0.003242574140599744]}
+{"kind": "metric", "k": "lobed", "method": "linear", "tri": 5120, "rms": 0.014143790717227418, "max": 0.03600164815328589, "normal95": 13.28658642320532}
+{"kind": "metric", "k": "lobed", "method": "pn", "tri": 5120, "rms": 0.004860111166093383, "max": 0.01470065738241134, "normal95": 7.918270668687109}
+{"kind": "metric", "k": "lobed", "method": "pn_geom", "tri": 5120, "rms": 0.004860111166093383, "max": 0.01470065738241134, "normal95": 8.787910067463905}
+{"kind": "metric", "k": "lobed", "method": "phong", "tri": 5120, "rms": 0.004964050065879593, "max": 0.01100350338246952, "normal95": 13.28658642320532}
+{"kind": "metric", "k": "lobed", "method": "phong1", "tri": 5120, "rms": 0.009015519387238517, "max": 0.016928097957098796, "normal95": 13.28658642320532}
+{"kind": "metric", "k": "lobed", "method": "nagata_geom", "tri": 5120, "rms": 0.014918075077593863, "max": 0.06953369236423833, "normal95": 27.74590347022631}
+{"kind": "metric", "k": "lobed", "method": "candidate", "tri": 5120, "rms": 0.004860111166093383, "max": 0.01470065738241134, "normal95": 7.918270668687109}
+{"kind": "fit", "k": "hidden", "coarse_tri": 80, "coarse_v": 42, "hard_edges": 0, "accepted": false, "numerical_fit": true, "gauge_error": 2.8913152427811895e-08, "normal_error": 1.2074182697257333e-06, "sratio": 2.9432710640125694e-08, "eigs": [16.00000007349163, 16.00000007349164, 16.000000073491645], "center": [-1.7622118543725603e-18, -3.523138987308152e-18, -7.739801079158414e-18]}
+{"kind": "metric", "k": "hidden", "method": "linear", "tri": 5120, "rms": 0.014014382316169855, "max": 0.027904072595001533, "normal95": 24.021143147952973}
+{"kind": "metric", "k": "hidden", "method": "pn", "tri": 5120, "rms": 0.005137825073492949, "max": 0.013252119201003165, "normal95": 24.07879939870261}
+{"kind": "metric", "k": "hidden", "method": "pn_geom", "tri": 5120, "rms": 0.005137825073492949, "max": 0.013252119201003165, "normal95": 25.077449836574875}
+{"kind": "metric", "k": "hidden", "method": "phong", "tri": 5120, "rms": 0.003349087460218374, "max": 0.00660557951164764, "normal95": 24.021143147952973}
+{"kind": "metric", "k": "hidden", "method": "phong1", "tri": 5120, "rms": 0.006333163272427221, "max": 0.010468585775470296, "normal95": 24.021143147952973}
+{"kind": "metric", "k": "hidden", "method": "nagata_geom", "tri": 5120, "rms": 0.004588605887730364, "max": 0.011725726144219585, "normal95": 24.414109701291054}
+{"kind": "metric", "k": "hidden", "method": "candidate", "tri": 5120, "rms": 0.005137825073492949, "max": 0.013252119201003165, "normal95": 24.07879939870261}
+{"kind": "fit", "k": "torus", "coarse_tri": 144, "coarse_v": 72, "hard_edges": 0, "accepted": false, "numerical_fit": false, "gauge_error": 0.6333142332070635, "normal_error": 180.0, "sratio": 0.23175530339111663, "eigs": [6.222335909085804, 6.222335909085987, 253.04288145483528], "center": [5.79965461896115e-17, 2.119058467214068e-16, 2.0144822642548323e-18]}
+{"kind": "metric", "k": "torus", "method": "linear", "tri": 9216, "rms": 0.009408465852867236, "max": 0.019083881170537175, "normal95": 6.2938802310175905}
+{"kind": "metric", "k": "torus", "method": "pn", "tri": 9216, "rms": 0.004928002162879958, "max": 0.012237289973526999, "normal95": 3.1572155506976167}
+{"kind": "metric", "k": "torus", "method": "pn_geom", "tri": 9216, "rms": 0.004928002162879958, "max": 0.012237289973526999, "normal95": 7.674405852300766}
+{"kind": "metric", "k": "torus", "method": "phong", "tri": 9216, "rms": 0.004844820692466883, "max": 0.01217124220324055, "normal95": 6.2938802310175905}
+{"kind": "metric", "k": "torus", "method": "phong1", "tri": 9216, "rms": 0.006677350159382502, "max": 0.01326267153080461, "normal95": 6.2938802310175905}
+{"kind": "metric", "k": "torus", "method": "nagata_geom", "tri": 9216, "rms": 0.004160696862439692, "max": 0.010885862005542986, "normal95": 5.255617209742692}
+{"kind": "metric", "k": "torus", "method": "candidate", "tri": 9216, "rms": 0.004928002162879958, "max": 0.012237289973526999, "normal95": 3.1572155506976167}
+{"kind": "fit", "k": "cylinder", "coarse_tri": 120, "coarse_v": 62, "hard_edges": 24, "accepted": true, "numerical_fit": true, "gauge_error": 1.642469649176803e-08, "normal_error": 1.2074182697257333e-06, "sratio": 1.869450192771108e-08, "eigs": [0.0, 25.00000007617677, 25.00000007617677], "center": [-9.00555425045929e-18, 1.3834887929530488e-18, -3.0719622244946812e-34]}
+{"kind": "metric", "k": "cylinder", "method": "linear", "tri": 7680, "rms": 0.004442514340481028, "max": 0.006814835886715831, "normal95": 8.537736462515939e-07}
+{"kind": "metric", "k": "cylinder", "method": "pn", "tri": 7680, "rms": 0.001995932511540856, "max": 0.006814835886715831, "normal95": 0.09847571877818291}
+{"kind": "metric", "k": "cylinder", "method": "pn_geom", "tri": 7680, "rms": 0.001995932511540856, "max": 0.006814835886715831, "normal95": 11.408671698699349}
+{"kind": "metric", "k": "cylinder", "method": "phong", "tri": 7680, "rms": 0.002515790735304582, "max": 0.006814835886715831, "normal95": 8.537736462515939e-07}
+{"kind": "metric", "k": "cylinder", "method": "phong1", "tri": 7680, "rms": 0.00390667551032074, "max": 0.006814835886715831, "normal95": 8.537736462515939e-07}
+{"kind": "metric", "k": "cylinder", "method": "nagata_geom", "tri": 7680, "rms": 0.002001420330777017, "max": 0.006814835886715831, "normal95": 11.172722672315427}
+{"kind": "metric", "k": "cylinder", "method": "candidate", "tri": 7680, "rms": 2.574243976824077e-09, "max": 3.883562754017658e-09, "normal95": 8.537736462515939e-07}
+{"kind": "packing", "k": "sphere", "variant": "f32", "accepted": true, "numeric_fit": true, "gauge_error": 2.8913152427811895e-08, "normal_error": 1.2074182697257333e-06, "sratio": 2.9432710640125694e-08, "eigs": [16.00000007349163, 16.00000007349164, 16.000000073491645], "center": [-1.7622118543725603e-18, -3.523138987308152e-18, -7.739801079158414e-18], "rms": 3.139745465769456e-09, "max": 8.236722400898019e-09, "normal95": 0.0}
+{"kind": "packing", "k": "sphere", "variant": "oct16", "accepted": true, "numeric_fit": true, "gauge_error": 1.130287174300193e-05, "normal_error": 0.004836119184286666, "sratio": 3.859109697874337e-05, "eigs": [15.999762446532072, 16.000094174872885, 16.000143572728994], "center": [1.246309961439647e-06, 1.2218582779336e-06, 4.7486070934312435e-07], "rms": 1.3195307460538948e-07, "max": 3.4884315044405574e-07, "normal95": 0.0009349082623066504}
+{"kind": "packing", "k": "sphere", "variant": "oct8", "accepted": false, "numeric_fit": false, "gauge_error": 0.002314588754132152, "normal_error": 1.3984605626539184, "sratio": 0.009834182487189671, "eigs": [15.967400082331354, 15.996364408159895, 16.034534572579723], "center": [0.0003126122262927722, 0.0003188683973570929, 5.7008025742402696e-05]}
+{"kind": "packing", "k": "sphere", "variant": "q14_oct16", "accepted": false, "numeric_fit": false, "gauge_error": 4.417514156385138e-05, "normal_error": 0.006829906675859234, "sratio": 7.029435284554601e-05, "eigs": [15.998776780049111, 15.999108498180984, 15.999157900137014], "center": [2.645175458182384e-06, 2.620722340947348e-06, 1.8737328089681444e-06]}
+{"kind": "tuned_phong", "k": "sphere", "alpha": 0.5387525932415562, "rms": 0.0009286722502684381, "max": 0.0015864292564738702, "normal95": 0.0}
+{"kind": "stored", "k": "sphere", "vertex": 42, "tri": 80, "bytes_pos_oct16_index": 1152}
+{"kind": "contact_plane", "k": "sphere", "queries": 480, "guard_accept": 240, "guard_refuse": 240, "actual_cross": 240, "false_accept": 0, "conservative_refuse": 0}
+{"kind": "packing", "k": "ellipsoid", "variant": "f32", "accepted": true, "numeric_fit": true, "gauge_error": 4.19742698376524e-08, "normal_error": 3.4150945850063763e-06, "sratio": 3.7394602252324746e-08, "eigs": [9.898022589688773, 15.525564770931396, 32.49620602669766], "center": [0.022999998946576856, -0.011999999988158294, 0.01799999958618192], "rms": 4.9579120678408214e-09, "max": 1.500208910599672e-08, "normal95": 1.4787793334710982e-06}
+{"kind": "packing", "k": "ellipsoid", "variant": "oct16", "accepted": true, "numeric_fit": true, "gauge_error": 1.9111967754503745e-05, "normal_error": 0.005291261606260473, "sratio": 4.248630388692144e-05, "eigs": [9.898128391136433, 15.525461854160167, 32.49607403450472], "center": [0.023002752919363233, -0.011997976057704455, 0.017999162673217457], "rms": 2.1340357410704555e-07, "max": 6.344894421035501e-07, "normal95": 0.001573851420164819}
+{"kind": "packing", "k": "ellipsoid", "variant": "oct8", "accepted": false, "numeric_fit": false, "gauge_error": 0.003799297315488781, "normal_error": 1.4846691614699385, "sratio": 0.011021429793229584, "eigs": [9.913065220339645, 15.501599447445296, 32.494472900438424], "center": [0.02367204554435305, -0.011613765641625107, 0.018221252387562385]}
+{"kind": "packing", "k": "ellipsoid", "variant": "q14_oct16", "accepted": false, "numeric_fit": false, "gauge_error": 6.41879019166458e-05, "normal_error": 0.00905100572097532, "sratio": 7.749933589153466e-05, "eigs": [9.89815518876158, 15.525185887706973, 32.49587138901706], "center": [0.023002755919830843, -0.01199797801560228, 0.017999162297801546]}
+{"kind": "tuned_phong", "k": "ellipsoid", "alpha": 0.5528548261232615, "rms": 0.003517758913685767, "max": 0.007797499148364456, "normal95": 2.334103768399407}
+{"kind": "stored", "k": "ellipsoid", "vertex": 42, "tri": 80, "bytes_pos_oct16_index": 1152}
+{"kind": "contact_plane", "k": "ellipsoid", "queries": 480, "guard_accept": 224, "guard_refuse": 256, "actual_cross": 240, "false_accept": 0, "conservative_refuse": 16}
+{"kind": "packing", "k": "cylinder", "variant": "f32", "accepted": true, "numeric_fit": true, "gauge_error": 1.642469649176803e-08, "normal_error": 1.2074182697257333e-06, "sratio": 1.869450192771108e-08, "eigs": [0.0, 25.00000007617677, 25.00000007617677], "center": [-9.00555425045929e-18, 1.3834887929530488e-18, -3.0719622244946812e-34], "rms": 2.574243976824077e-09, "max": 3.883562754017658e-09, "normal95": 8.537736462515939e-07}
+{"kind": "packing", "k": "cylinder", "variant": "oct16", "accepted": false, "numeric_fit": false, "gauge_error": 2.0106200985470224e-05, "normal_error": 0.0030007035675003405, "sratio": 3.144576433048754e-05, "eigs": [0.0, 24.999955048365305, 25.000040537259853], "center": [8.472699769337489e-07, 9.334582441494846e-07, 1.658144519972164e-11]}
+{"kind": "packing", "k": "cylinder", "variant": "oct8", "accepted": false, "numeric_fit": false, "reason": "rank", "eigs": [4.245243573953192e-05, 0.6681738101017473, 0.6687835903124182], "sratio": 0.008071084397007999}
+{"kind": "packing", "k": "cylinder", "variant": "q14_oct16", "accepted": false, "numeric_fit": false, "gauge_error": 4.230451959541526e-05, "normal_error": 0.004535603531549719, "sratio": 6.804143029081025e-05, "eigs": [0.0, 24.998524885844667, 24.999294115562748], "center": [8.472981210399712e-07, 2.312593502183863e-06, 3.1282535240715524e-06]}
+{"kind": "tuned_phong", "k": "cylinder", "alpha": 0.5417277268849328, "rms": 0.002000965191880771, "max": 0.006814835886715831, "normal95": 8.537736462515939e-07}
+{"kind": "stored", "k": "cylinder", "vertex": 86, "tri": 120, "bytes_pos_oct16_index": 2096}
+{"kind": "packing", "k": "lobed", "variant": "f32", "accepted": false, "numeric_fit": false, "gauge_error": 0.19183797714335993, "normal_error": 31.147952486528347, "sratio": 0.3482877653336758, "eigs": [12.291669948940545, 14.759857050356452, 14.946781771455639], "center": [0.00035195626957802256, -1.6637930099336534e-17, -0.003242574140599744]}
+{"kind": "packing", "k": "lobed", "variant": "oct16", "accepted": false, "numeric_fit": false, "gauge_error": 0.19184738685743719, "normal_error": 31.147898245054122, "sratio": 0.34828815748846753, "eigs": [12.291783647364028, 14.759773830698043, 14.94673798133843], "center": [0.00035388643415165737, 1.3062846289260866e-06, -0.003243071247939107]}
+{"kind": "packing", "k": "lobed", "variant": "oct8", "accepted": false, "numeric_fit": false, "gauge_error": 0.19230948385541402, "normal_error": 31.098427019822342, "sratio": 0.3486124377921444, "eigs": [12.237636184767666, 14.820638296396053, 14.947046565842529], "center": [0.0007150087847914294, 0.00033661164561296414, -0.003325056141742776]}
+{"kind": "packing", "k": "lobed", "variant": "q14_oct16", "accepted": false, "numeric_fit": false, "gauge_error": 0.19185134515715496, "normal_error": 31.150289143688713, "sratio": 0.3482961263687718, "eigs": [12.291995089502013, 14.76004287404642, 14.947086693048117], "center": [0.00035847072473587185, 3.260715152684139e-06, -0.003242647506018234]}
+{"kind": "tuned_phong", "k": "lobed", "alpha": 0.6289757744538305, "rms": 0.004230604881277144, "max": 0.010577506261337771, "normal95": 13.28658642320532}
+{"kind": "stored", "k": "lobed", "vertex": 42, "tri": 80, "bytes_pos_oct16_index": 1152}
+{"kind": "packing", "k": "hidden", "variant": "f32", "accepted": false, "numeric_fit": true, "gauge_error": 2.8913152427811895e-08, "normal_error": 1.2074182697257333e-06, "sratio": 2.9432710640125694e-08, "eigs": [16.00000007349163, 16.00000007349164, 16.000000073491645], "center": [-1.7622118543725603e-18, -3.523138987308152e-18, -7.739801079158414e-18]}
+{"kind": "packing", "k": "hidden", "variant": "oct16", "accepted": false, "numeric_fit": true, "gauge_error": 1.130287174300193e-05, "normal_error": 0.004836119184286666, "sratio": 3.859109697874337e-05, "eigs": [15.999762446532072, 16.000094174872885, 16.000143572728994], "center": [1.246309961439647e-06, 1.2218582779336e-06, 4.7486070934312435e-07]}
+{"kind": "packing", "k": "hidden", "variant": "oct8", "accepted": false, "numeric_fit": false, "gauge_error": 0.002314588754132152, "normal_error": 1.3984605626539184, "sratio": 0.009834182487189671, "eigs": [15.967400082331354, 15.996364408159895, 16.034534572579723], "center": [0.0003126122262927722, 0.0003188683973570929, 5.7008025742402696e-05]}
+{"kind": "packing", "k": "hidden", "variant": "q14_oct16", "accepted": false, "numeric_fit": false, "gauge_error": 4.417514156385138e-05, "normal_error": 0.006829906675859234, "sratio": 7.029435284554601e-05, "eigs": [15.998776780049111, 15.999108498180984, 15.999157900137014], "center": [2.645175458182384e-06, 2.620722340947348e-06, 1.8737328089681444e-06]}
+{"kind": "tuned_phong", "k": "hidden", "alpha": 0.7155864043068559, "rms": 0.003284371579210915, "max": 0.007460619713541767, "normal95": 24.021143147952973}
+{"kind": "stored", "k": "hidden", "vertex": 42, "tri": 80, "bytes_pos_oct16_index": 1152}
+{"kind": "forced_hidden", "rms": 0.004508417377733729, "max": 0.011713213411962327, "normal95": 24.021143259880766}
+{"kind": "packing", "k": "torus", "variant": "f32", "accepted": false, "numeric_fit": false, "gauge_error": 0.6333142332070635, "normal_error": 180.0, "sratio": 0.23175530339111663, "eigs": [6.222335909085804, 6.222335909085987, 253.04288145483528], "center": [5.79965461896115e-17, 2.119058467214068e-16, 2.0144822642548323e-18]}
+{"kind": "packing", "k": "torus", "variant": "oct16", "accepted": false, "numeric_fit": false, "gauge_error": 0.6333406520195546, "normal_error": 179.9939480656893, "sratio": 0.2317559337330208, "eigs": [6.222347518840044, 6.222417132776216, 253.04197963015136], "center": [8.851053681253399e-06, 7.311182729825263e-06, 4.848302957382874e-07]}
+{"kind": "packing", "k": "torus", "variant": "oct8", "accepted": false, "numeric_fit": false, "gauge_error": 0.6390222450467581, "normal_error": 175.09530786943222, "sratio": 0.2335196411630673, "eigs": [6.255236478751101, 6.273275046064299, 252.17290327614032], "center": [0.002219563701174036, 0.0018305977275700745, 0.00034870662055639046]}
+{"kind": "packing", "k": "torus", "variant": "q14_oct16", "accepted": false, "numeric_fit": false, "gauge_error": 0.633356462275317, "normal_error": 179.9801126570865, "sratio": 0.23174723566589014, "eigs": [6.222235427943281, 6.222519803996076, 253.03692995082636], "center": [8.280152702725416e-06, 8.841733986556576e-06, 2.4294330343854438e-06]}
+{"kind": "tuned_phong", "k": "torus", "alpha": 0.6283156297483271, "rms": 0.00457575023737981, "max": 0.01205217708612933, "normal95": 6.2938802310175905}
+{"kind": "stored", "k": "torus", "vertex": 72, "tri": 144, "bytes_pos_oct16_index": 2016}
+{"k": "sphere", "variant": "f32pos_oct16", "metadata_bytes": 36, "eigs": [15.999999999999996, 16.0, 16.000000000000004], "source_gauge_error": 3.120976599380043e-08, "rms": 3.1397454624865083e-09, "max": 8.236722400898019e-09, "normal95": 0.0}
+{"k": "sphere", "variant": "q14pos_oct16", "metadata_bytes": 36, "eigs": [15.999999999999996, 16.0, 16.000000000000004], "source_gauge_error": 3.921269822759754e-05, "rms": 1.464560754028883e-05, "max": 2.1580503606982444e-05, "normal95": 0.004163441073234689}
+{"k": "ellipsoid", "variant": "f32pos_oct16", "metadata_bytes": 36, "eigs": [9.898022937675051, 15.525565012349318, 32.49620613261721], "source_gauge_error": 5.121614576886202e-08, "rms": 4.986464871510941e-09, "max": 1.500208910599672e-08, "normal95": 2.091309789151873e-06}
+{"k": "ellipsoid", "variant": "q14pos_oct16", "metadata_bytes": 36, "eigs": [9.898022937675051, 15.525565012349318, 32.49620613261721], "source_gauge_error": 5.677997781372568e-05, "rms": 1.1565333417521638e-05, "max": 1.983410975639608e-05, "normal95": 0.004818115956586955}
+{"k": "cylinder", "variant": "f32pos_oct16", "metadata_bytes": 48, "eigs": [-6.661338147750939e-16, 25.0, 25.000000000000014], "source_gauge_error": 1.490116141589226e-08, "rms": 2.5742439810589677e-09, "max": 3.883562754017658e-09, "normal95": 0.0012364529046591769}
+{"k": "cylinder", "variant": "q14pos_oct16", "metadata_bytes": 48, "eigs": [-6.661338147750939e-16, 25.0, 25.000000000000014], "source_gauge_error": 3.2638856344746614e-05, "rms": 1.1731517724384958e-05, "max": 1.778056408516684e-05, "normal95": 0.0034972702924876272}
+{"kind": "exact_cage", "k": "sphere", "faces": 80, "vertex_plane_checks": 3360, "lambda_lower": 15.999999999999995, "exact_spd": true, "closed_oriented": true}
+{"kind": "interval_cone", "k": "sphere", "n": 6, "tri": 2880, "max_world_bound": 0.0007132632700626606, "max_screen_bound": 0.951198674881097, "queries": 17280, "viol": 0}
+{"kind": "interval_cone", "k": "sphere", "n": 8, "tri": 5120, "max_world_bound": 0.000402204841235571, "max_screen_bound": 0.5304077312373211, "queries": 30720, "viol": 0}
+{"kind": "near_plane_control", "k": "sphere", "faces": 80, "refused": 58}
+{"kind": "exact_cage", "k": "ellipsoid", "faces": 80, "vertex_plane_checks": 3360, "lambda_lower": 5.985083580017089, "exact_spd": true, "closed_oriented": true}
+{"kind": "interval_cone", "k": "ellipsoid", "n": 6, "tri": 2880, "max_world_bound": 0.0011662047562268987, "max_screen_bound": 1.7770596354586012, "queries": 17280, "viol": 0}
+{"kind": "interval_cone", "k": "ellipsoid", "n": 8, "tri": 5120, "max_world_bound": 0.00065761580454795, "max_screen_bound": 0.9929932302707347, "queries": 30720, "viol": 0}
+{"kind": "near_plane_control", "k": "ellipsoid", "faces": 80, "refused": 58}
+{"kind": "edge", "k": "sphere", "method": "pn", "edges": 120, "max": 0.0}
+{"kind": "edge", "k": "sphere", "method": "phong1", "edges": 120, "max": 0.0}
+{"kind": "edge", "k": "sphere", "method": "nagata", "edges": 120, "max": 3.925231146709438e-17}
+{"kind": "edge", "k": "sphere", "method": "candidate", "edges": 120, "max": 7.88106850030428e-17}
+{"kind": "orientation", "k": "sphere", "method": "linear", "tri": 5120, "nonpositive": 0, "min_dot": 0.0002597887339871131}
+{"kind": "orientation", "k": "sphere", "method": "pn", "tri": 5120, "nonpositive": 0, "min_dot": 0.00026545726180710364}
+{"kind": "orientation", "k": "sphere", "method": "phong1", "tri": 5120, "nonpositive": 0, "min_dot": 0.00029884968081306067}
+{"kind": "orientation", "k": "sphere", "method": "nagata", "tri": 5120, "nonpositive": 0, "min_dot": 0.0002861907024541138}
+{"kind": "orientation", "k": "sphere", "method": "candidate", "tri": 5120, "nonpositive": 0, "min_dot": 0.0002655974888357295}
+{"kind": "convex", "k": "sphere", "faces": 80, "min_center_margin": 0.23354309101856482, "min_gauge": 0.9341723618539124}
+{"kind": "adaptive", "k": "sphere", "budget": 1280, "tri": 1280, "levels": {"4": 80}, "shared_edges": 120, "threshold": 5.984972406807244, "screen_bound": 5.984972406807244, "screen_observed": 0.5935529190741182, "queries": 15360, "viol": 0}
+{"kind": "adaptive", "k": "sphere", "budget": 5120, "tri": 5120, "levels": {"8": 80}, "shared_edges": 120, "threshold": 1.496243101701811, "screen_bound": 1.496243101701811, "screen_observed": 0.15580236609837916, "queries": 61440, "viol": 0}
+{"kind": "edge", "k": "ellipsoid", "method": "pn", "edges": 120, "max": 0.0}
+{"kind": "edge", "k": "ellipsoid", "method": "phong1", "edges": 120, "max": 0.0}
+{"kind": "edge", "k": "ellipsoid", "method": "nagata", "edges": 120, "max": 6.019265493296078e-17}
+{"kind": "edge", "k": "ellipsoid", "method": "candidate", "edges": 120, "max": 1.7197401463156138e-16}
+{"kind": "orientation", "k": "ellipsoid", "method": "linear", "tri": 5120, "nonpositive": 0, "min_dot": 0.00017045016931856657}
+{"kind": "orientation", "k": "ellipsoid", "method": "pn", "tri": 5120, "nonpositive": 0, "min_dot": 0.00017813966884399707}
+{"kind": "orientation", "k": "ellipsoid", "method": "phong1", "tri": 5120, "nonpositive": 0, "min_dot": 0.00023112463497981507}
+{"kind": "orientation", "k": "ellipsoid", "method": "nagata", "tri": 5120, "nonpositive": 0, "min_dot": 0.0002159962362021445}
+{"kind": "orientation", "k": "ellipsoid", "method": "candidate", "tri": 5120, "nonpositive": 0, "min_dot": 0.00019922915403731197}
+{"kind": "convex", "k": "ellipsoid", "faces": 80, "min_center_margin": 0.16661500883993632, "min_gauge": 0.9341723235338468}
+{"kind": "adaptive", "k": "ellipsoid", "budget": 1280, "tri": 1280, "levels": {"4": 80}, "shared_edges": 120, "threshold": 15.56039738833254, "screen_bound": 15.56039738833254, "screen_observed": 0.8443898440351446, "queries": 15360, "viol": 0}
+{"kind": "adaptive", "k": "ellipsoid", "budget": 5120, "tri": 5120, "levels": {"8": 80}, "shared_edges": 120, "threshold": 3.890099347083135, "screen_bound": 3.890099347083135, "screen_observed": 0.21335190026215434, "queries": 61440, "viol": 0}
+{"kind": "edge", "k": "lobed", "method": "pn", "edges": 120, "max": 0.0}
+{"kind": "edge", "k": "lobed", "method": "phong1", "edges": 120, "max": 0.0}
+{"kind": "edge", "k": "lobed", "method": "nagata", "edges": 120, "max": 2.044325800678625e-16}
+{"kind": "edge", "k": "lobed", "method": "candidate", "edges": 120, "max": 0.0}
+{"kind": "orientation", "k": "lobed", "method": "linear", "tri": 5120, "nonpositive": 0, "min_dot": 0.00021386502519410707}
+{"kind": "orientation", "k": "lobed", "method": "pn", "tri": 5120, "nonpositive": 0, "min_dot": 0.0002183118003042787}
+{"kind": "orientation", "k": "lobed", "method": "phong1", "tri": 5120, "nonpositive": 0, "min_dot": 0.00022355415023792613}
+{"kind": "orientation", "k": "lobed", "method": "nagata", "tri": 5120, "nonpositive": 78, "min_dot": -0.00020353306326892503}
+{"kind": "orientation", "k": "lobed", "method": "candidate", "tri": 5120, "nonpositive": 0, "min_dot": 0.0002183118003042787}
+{"kind": "edge", "k": "hidden", "method": "pn", "edges": 120, "max": 0.0}
+{"kind": "edge", "k": "hidden", "method": "phong1", "edges": 120, "max": 0.0}
+{"kind": "edge", "k": "hidden", "method": "nagata", "edges": 120, "max": 3.925231146709438e-17}
+{"kind": "edge", "k": "hidden", "method": "candidate", "edges": 120, "max": 0.0}
+{"kind": "orientation", "k": "hidden", "method": "linear", "tri": 5120, "nonpositive": 0, "min_dot": 0.0002597887339871131}
+{"kind": "orientation", "k": "hidden", "method": "pn", "tri": 5120, "nonpositive": 0, "min_dot": 0.00026545726180710364}
+{"kind": "orientation", "k": "hidden", "method": "phong1", "tri": 5120, "nonpositive": 0, "min_dot": 0.00029884968081306067}
+{"kind": "orientation", "k": "hidden", "method": "nagata", "tri": 5120, "nonpositive": 0, "min_dot": 0.0002861907024541138}
+{"kind": "orientation", "k": "hidden", "method": "candidate", "tri": 5120, "nonpositive": 0, "min_dot": 0.00026545726180710364}
+{"kind": "edge", "k": "torus", "method": "pn", "edges": 216, "max": 0.0}
+{"kind": "edge", "k": "torus", "method": "phong1", "edges": 216, "max": 0.0}
+{"kind": "edge", "k": "torus", "method": "nagata", "edges": 216, "max": 3.1031676915590914e-17}
+{"kind": "edge", "k": "torus", "method": "candidate", "edges": 216, "max": 0.0}
+{"kind": "orientation", "k": "torus", "method": "linear", "tri": 9216, "nonpositive": 0, "min_dot": 7.455244759310119e-05}
+{"kind": "orientation", "k": "torus", "method": "pn", "tri": 9216, "nonpositive": 0, "min_dot": 7.488509334594442e-05}
+{"kind": "orientation", "k": "torus", "method": "phong1", "tri": 9216, "nonpositive": 0, "min_dot": 7.115323812203145e-05}
+{"kind": "orientation", "k": "torus", "method": "nagata", "tri": 9216, "nonpositive": 0, "min_dot": 8.39801594131145e-05}
+{"kind": "orientation", "k": "torus", "method": "candidate", "tri": 9216, "nonpositive": 0, "min_dot": 7.488509334594442e-05}
+{"kind": "edge", "k": "cylinder", "method": "pn", "edges": 180, "max": 0.0}
+{"kind": "edge", "k": "cylinder", "method": "phong1", "edges": 180, "max": 0.0}
+{"kind": "edge", "k": "cylinder", "method": "nagata", "edges": 180, "max": 1.3877787807814457e-17}
+{"kind": "edge", "k": "cylinder", "method": "candidate", "edges": 180, "max": 8.777083671441753e-17}
+{"kind": "orientation", "k": "cylinder", "method": "linear", "tri": 7680, "nonpositive": 0, "min_dot": 0.0001610282357300206}
+{"kind": "orientation", "k": "cylinder", "method": "pn", "tri": 7680, "nonpositive": 0, "min_dot": 0.00016104769630704137}
+{"kind": "orientation", "k": "cylinder", "method": "phong1", "tri": 7680, "nonpositive": 0, "min_dot": 0.0001610282357300206}
+{"kind": "orientation", "k": "cylinder", "method": "nagata", "tri": 7680, "nonpositive": 0, "min_dot": 0.0001610282357300206}
+{"kind": "orientation", "k": "cylinder", "method": "candidate", "tri": 7680, "nonpositive": 0, "min_dot": 0.00016262876699496784}
+{"k": "sphere", "budget": 2880, "nlevels": {"4": 48, "8": 32}, "tris": 2874, "shared_edges": 120, "threshold": 1.0676763908846971, "screen_bound": 1.0266368944756876, "screen_observed": 0.47724628064942803, "world_observed": 0.001127030852656873, "queries": 68976, "viol": 0, "ratio_to_hessian_median": 0.23906483080234936, "ratio_to_hessian_max": 0.27045363453867105}
+{"k": "sphere", "budget": 5120, "nlevels": {"8": 80}, "tris": 5120, "shared_edges": 120, "threshold": 0.31987289905231897, "screen_bound": 0.31987289905231897, "screen_observed": 0.15665635097298355, "world_observed": 0.0002841800158144345, "queries": 122880, "viol": 0, "ratio_to_hessian_median": 0.2390648308023493, "ratio_to_hessian_max": 0.27045363453867105}
+{"k": "ellipsoid", "budget": 2880, "nlevels": {"4": 48, "8": 32}, "tris": 2874, "shared_edges": 120, "threshold": 1.290465341551978, "screen_bound": 1.275992979760733, "screen_observed": 0.4773941659554337, "world_observed": 0.0014117893819777928, "queries": 68976, "viol": 0, "ratio_to_hessian_median": 0.13410923262655397, "ratio_to_hessian_max": 0.276766264093101}
+{"k": "ellipsoid", "budget": 5120, "nlevels": {"8": 80}, "tris": 5120, "shared_edges": 120, "threshold": 0.4650762910952907, "screen_bound": 0.4650762910952907, "screen_observed": 0.21307519204313485, "world_observed": 0.0003536353100496534, "queries": 122880, "viol": 0, "ratio_to_hessian_median": 0.134307390439185, "ratio_to_hessian_max": 0.19018651959033173}
+{"k": "sphere", "budget": 2880, "tri": 2838, "levels": {"4": 1, "5": 27, "6": 49, "7": 3}, "screen_bound_max": 0.5601406092326673, "screen_bound95": 0.5027199895786771, "uniform_bound_max": 0.5725155381876719, "uniform_bound95": 0.508928251264218, "observed": 0.2668804912608813, "queries": 51084, "viol": 0, "shared_edges": 120}
+{"k": "ellipsoid", "budget": 2880, "tri": 2864, "levels": {"4": 1, "5": 36, "6": 36, "7": 7}, "screen_bound_max": 0.742761081169924, "screen_bound95": 0.6499983054484123, "uniform_bound_max": 0.8298480579130992, "uniform_bound95": 0.6802768794443321, "observed": 0.3022230133811967, "queries": 51552, "viol": 0, "shared_edges": 120}
