@@ -1,0 +1,529 @@
+{
+  "rows": 600,
+  "groups": {
+    "full_unit native": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0.08701344497972006,
+      "worstDerivative": 0.0007855906834023243,
+      "orientationChanges": 0
+    },
+    "full_unit nearest": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0.04334202292483377,
+      "worstDerivative": 0.0009393942594801165,
+      "orientationChanges": 0
+    },
+    "full_unit local": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0.04334202292483377,
+      "worstDerivative": 0.0009393942594801165,
+      "orientationChanges": 0
+    },
+    "full_unit local-fma": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0.04334202292483377,
+      "worstDerivative": 0.0009393942594801165,
+      "orientationChanges": 0
+    },
+    "full_unit f32": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "small_unit native": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 0,
+      "relaxed": 6,
+      "worstTexels": 0.08701344497972006,
+      "worstDerivative": 0.06499539845016074,
+      "orientationChanges": 0
+    },
+    "small_unit nearest": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 0,
+      "relaxed": 7,
+      "worstTexels": 0.04333960279936683,
+      "worstDerivative": 0.06311361049996331,
+      "orientationChanges": 0
+    },
+    "small_unit local": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0.0006905339660024879,
+      "worstDerivative": 0.001014024226703316,
+      "orientationChanges": 0
+    },
+    "small_unit local-fma": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0.0006905339660024879,
+      "worstDerivative": 0.001014024226703316,
+      "orientationChanges": 0
+    },
+    "small_unit f32": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_near8 native": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 1.730093956308804,
+      "worstDerivative": 1.0556900687552642,
+      "orientationChanges": 0
+    },
+    "tile_near8 nearest": {
+      "validBase": 12,
+      "validDecoded": 10,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 0.8461788680638465,
+      "worstDerivative": 1.52882982094655,
+      "orientationChanges": 2
+    },
+    "tile_near8 local": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_near8 local-fma": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_near8 f32": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_near64 native": {
+      "validBase": 12,
+      "validDecoded": 6,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 11.159575834793184,
+      "worstDerivative": 2.8655106657031073,
+      "orientationChanges": 2332
+    },
+    "tile_near64 nearest": {
+      "validBase": 12,
+      "validDecoded": 6,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 5.613356003764593,
+      "worstDerivative": 3.2044745555834533,
+      "orientationChanges": 2614
+    },
+    "tile_near64 local": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_near64 local-fma": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_near64 f32": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_near256 native": {
+      "validBase": 12,
+      "validDecoded": 1,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 44.19417382415922,
+      "worstDerivative": 6.0517061228542905,
+      "orientationChanges": 5878
+    },
+    "tile_near256 nearest": {
+      "validBase": 12,
+      "validDecoded": 6,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 22.53920196014047,
+      "worstDerivative": 6.564099527069935,
+      "orientationChanges": 5951
+    },
+    "tile_near256 local": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_near256 local-fma": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_near256 f32": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_large native": {
+      "validBase": 12,
+      "validDecoded": 0,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 177.14753738056876,
+      "worstDerivative": 15.573479356621894,
+      "orientationChanges": 7200
+    },
+    "tile_large nearest": {
+      "validBase": 12,
+      "validDecoded": 0,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 89.80534505250787,
+      "worstDerivative": 12.89690545736893,
+      "orientationChanges": 7199
+    },
+    "tile_large local": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_large local-fma": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tile_large f32": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "wide_tiled native": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 0,
+      "relaxed": 12,
+      "worstTexels": 0.6124497139977316,
+      "worstDerivative": 0.0007872040600668588,
+      "orientationChanges": 0
+    },
+    "wide_tiled nearest": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 0,
+      "relaxed": 12,
+      "worstTexels": 0.3082304155574317,
+      "worstDerivative": 0.0008638615927862683,
+      "orientationChanges": 0
+    },
+    "wide_tiled local": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 0,
+      "relaxed": 12,
+      "worstTexels": 0.3082304155574317,
+      "worstDerivative": 0.0008632566271238743,
+      "orientationChanges": 0
+    },
+    "wide_tiled local-fma": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 0,
+      "relaxed": 12,
+      "worstTexels": 0.3082304155574317,
+      "worstDerivative": 0.0008638615927862683,
+      "orientationChanges": 0
+    },
+    "wide_tiled f32": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "anisotropic native": {
+      "validBase": 12,
+      "validDecoded": 6,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 8.003646638792045,
+      "worstDerivative": 1.8237138808969848,
+      "orientationChanges": 2247
+    },
+    "anisotropic nearest": {
+      "validBase": 12,
+      "validDecoded": 6,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 4.033119088214136,
+      "worstDerivative": 1.8419205310106173,
+      "orientationChanges": 2529
+    },
+    "anisotropic local": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 0,
+      "relaxed": 8,
+      "worstTexels": 0.09423828125,
+      "worstDerivative": 0.06907395647657602,
+      "orientationChanges": 0
+    },
+    "anisotropic local-fma": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 0,
+      "relaxed": 8,
+      "worstTexels": 0.094482421875,
+      "worstDerivative": 0.06915537073166304,
+      "orientationChanges": 0
+    },
+    "anisotropic f32": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "subpixel native": {
+      "validBase": 12,
+      "validDecoded": 0,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 0.08735527603994026,
+      "worstDerivative": 6.695389879111993,
+      "orientationChanges": 6167
+    },
+    "subpixel nearest": {
+      "validBase": 12,
+      "validDecoded": 0,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 0.04410794153698338,
+      "worstDerivative": 8.470775151327524,
+      "orientationChanges": 5915
+    },
+    "subpixel local": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "subpixel local-fma": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "subpixel f32": {
+      "validBase": 12,
+      "validDecoded": 12,
+      "fine": 12,
+      "relaxed": 12,
+      "worstTexels": 0,
+      "worstDerivative": 0,
+      "orientationChanges": 0
+    },
+    "tiny_large native": {
+      "validBase": 0,
+      "validDecoded": 0,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 180.31222920256963,
+      "worstDerivative": null,
+      "orientationChanges": 0
+    },
+    "tiny_large nearest": {
+      "validBase": 0,
+      "validDecoded": 0,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 0.7071067811865476,
+      "worstDerivative": null,
+      "orientationChanges": 24
+    },
+    "tiny_large local": {
+      "validBase": 0,
+      "validDecoded": 0,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 0,
+      "worstDerivative": null,
+      "orientationChanges": 0
+    },
+    "tiny_large local-fma": {
+      "validBase": 0,
+      "validDecoded": 0,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 0,
+      "worstDerivative": null,
+      "orientationChanges": 0
+    },
+    "tiny_large f32": {
+      "validBase": 0,
+      "validDecoded": 0,
+      "fine": 0,
+      "relaxed": 0,
+      "worstTexels": 0,
+      "worstDerivative": null,
+      "orientationChanges": 0
+    }
+  },
+  "negative": [
+    {
+      "label": "duplicate face",
+      "ok": false,
+      "why": "duplicate face"
+    },
+    {
+      "label": "disconnected",
+      "ok": false,
+      "why": "Euler/boundary"
+    },
+    {
+      "label": "same direction shared edge",
+      "ok": false,
+      "why": "orientation seam"
+    },
+    {
+      "label": "pinched vertex",
+      "ok": false,
+      "why": "boundary degree"
+    },
+    {
+      "label": "bowtie",
+      "ok": false,
+      "why": "orientation"
+    },
+    {
+      "label": "twice wound fan",
+      "ok": false,
+      "why": "boundary contact"
+    }
+  ],
+  "joint": {
+    "full_unit": {
+      "fine": 12,
+      "relaxed": 12
+    },
+    "small_unit": {
+      "fine": 12,
+      "relaxed": 12
+    },
+    "tile_near8": {
+      "fine": 12,
+      "relaxed": 12
+    },
+    "tile_near64": {
+      "fine": 12,
+      "relaxed": 12
+    },
+    "tile_near256": {
+      "fine": 12,
+      "relaxed": 12
+    },
+    "tile_large": {
+      "fine": 12,
+      "relaxed": 12
+    },
+    "wide_tiled": {
+      "fine": 0,
+      "relaxed": 12
+    },
+    "anisotropic": {
+      "fine": 0,
+      "relaxed": 8
+    },
+    "subpixel": {
+      "fine": 12,
+      "relaxed": 12
+    },
+    "tiny_large": {
+      "fine": 0,
+      "relaxed": 0
+    }
+  }
+}
