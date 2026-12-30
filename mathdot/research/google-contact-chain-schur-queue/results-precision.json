@@ -1,0 +1,103 @@
+{
+  "groups": {
+    "1_hard": {
+      "n": 36,
+      "referenceRefused": 0,
+      "castMatrixRefused": 0,
+      "castMatrixBad": 27,
+      "castStoredBad": 28,
+      "seqMax": 0.0015290098526747897,
+      "netMax": 1.1906979580089683e-7,
+      "netPackedMax": 0.0008638936960778665,
+      "floatMatrixVelMax": 0.00411806093143241,
+      "storedCertRefuse": 28,
+      "referenceCertRefuse": 0,
+      "netWinner": 30,
+      "seqRMSE": 0.0003283909330641254,
+      "netRMSE": 2.9242751531305727e-8,
+      "netPackedRMSE": 0.00019632963740777941
+    },
+    "1_soft": {
+      "n": 36,
+      "referenceRefused": 0,
+      "castMatrixRefused": 0,
+      "castMatrixBad": 23,
+      "castStoredBad": 26,
+      "seqMax": 0.0000033135460100197633,
+      "netMax": 2.3684112626654041e-7,
+      "netPackedMax": 0.0000032688425264382204,
+      "floatMatrixVelMax": 0.000002852669048536427,
+      "storedCertRefuse": 26,
+      "referenceCertRefuse": 0,
+      "netWinner": 30,
+      "seqRMSE": 0.0000013243553814110674,
+      "netRMSE": 8.09050888070495e-8,
+      "netPackedRMSE": 9.846993735866387e-7
+    },
+    "4_hard": {
+      "n": 36,
+      "referenceRefused": 0,
+      "castMatrixRefused": 16,
+      "castMatrixBad": 14,
+      "castStoredBad": 30,
+      "seqMax": 32.04446929693222,
+      "netMax": 3.130408003926277e-7,
+      "netPackedMax": 23.229325622320175,
+      "floatMatrixVelMax": 0.49954260396937245,
+      "storedCertRefuse": 30,
+      "referenceCertRefuse": 23,
+      "netWinner": 30,
+      "seqRMSE": 7.120290036891408,
+      "netRMSE": 6.865984539711828e-8,
+      "netPackedRMSE": 6.096562553796794
+    },
+    "4_soft": {
+      "n": 36,
+      "referenceRefused": 0,
+      "castMatrixRefused": 0,
+      "castMatrixBad": 29,
+      "castStoredBad": 29,
+      "seqMax": 0.006234561937162653,
+      "netMax": 2.3781418789781128e-7,
+      "netPackedMax": 0.00392002646549372,
+      "floatMatrixVelMax": 0.0056882465611138855,
+      "storedCertRefuse": 29,
+      "referenceCertRefuse": 0,
+      "netWinner": 30,
+      "seqRMSE": 0.0019698267807606255,
+      "netRMSE": 8.08611616990958e-8,
+      "netPackedRMSE": 0.0013942634060113291
+    }
+  },
+  "geometryControls": {
+    "angularA": [
+      [
+        7.4,
+        5.4
+      ],
+      [
+        5.4,
+        8.4
+      ]
+    ],
+    "angular": "positive offdiagonal",
+    "branchA": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        -1
+      ],
+      [
+        1,
+        -1,
+        2
+      ]
+    ],
+    "branch": "nontridiagonal"
+  }
+}
