@@ -1,13 +1,17 @@
 #version 450
 #define MODE 2
 layout(local_size_x=64) in;
+ #if MODE == 0
 layout(set=0,binding=0) uniform sampler2D atlas0;
 layout(set=0,binding=1) uniform sampler2D atlas1;
+ #else
 struct Leaf { vec4 p4[4]; vec4 z; vec4 col; vec4 normal; };
 layout(std430,set=0,binding=2) readonly buffer Leaves { Leaf leaves[]; };
 layout(std430,set=0,binding=3) readonly buffer Ids { uint ids[]; };
+ #endif
 layout(std430,set=0,binding=4) readonly buffer Rows { uvec4 rows[]; };
 layout(std430,set=0,binding=5) writeonly buffer Output { vec4 outv[]; };
+ #if MODE != 0
 const vec3 BG=vec3(.06,.05,.04);
 struct Poly { int n; vec2 q[32]; };
 struct Mom { float a; float z; vec3 c; vec3 n; };
@@ -22,6 +26,7 @@ Mom zero(){return Mom(0,0,vec3(0),vec3(0));}
 Mom raster(uvec4 r){Mom s=zero();vec2 xy=vec2(r.xy);for(int y=0;y<8;y++)for(int x=0;x<8;x++){vec2 p=xy+(vec2(x,y)+.5)/8.0;int best=-1;float z=-1e30;for(uint j=0;j<r.w;j++){uint id=ids[r.z+j];Leaf l=leaves[id];bool inside=true;for(int k=0;k<8;k++){vec2 a=point(l,k),b=point(l,(k+1)%8),d=b-a,v=p-a;if(d.x*v.y-d.y*v.x<0.0){inside=false;break;}}if(inside){float d=dot(l.z.xyz,vec3(p,1));if(d>z){z=d;best=int(id);}}}if(best>=0){s.a+=1.0;s.z+=z;s.c+=leaves[best].col.xyz;s.n+=leaves[best].normal.xyz;}}return Mom(s.a/64.0,s.z/64.0,s.c/64.0,s.n/64.0);}
 Mom analytic(uvec4 r,out bool accept){accept=r.w<=3u;if(!accept)return raster(r);Mom s=zero();vec2 xy=vec2(r.xy);Poly P[3];vec3 Z[3];for(uint i=0;i<r.w;i++){Leaf l=leaves[ids[r.z+i]];P[i]=base(l,xy);if(P[i].n<0){accept=false;return raster(r);}Z[i]=vec3(l.z.xy,l.z.z+dot(l.z.xy,xy));}
 for(uint i=0;i<r.w;i++){if(P[i].n<3)continue;Poly O[2];int nO=0;vec2 m=mass(P[i],Z[i]);for(uint j=0;j<r.w;j++){if(i==j||P[j].n<3)continue;vec3 d=Z[j]-Z[i];if(length(d)<1e-7){accept=false;return raster(r);}Poly Q=clip(inter(P[i],P[j]),d);if(Q.n<0){accept=false;return raster(r);}if(Q.n>=3&&moment(Q).x>1e-8){O[nO++]=Q;m-=mass(Q,Z[i]);}}if(nO==2){Poly C=inter(O[0],O[1]);if(C.n<0){accept=false;return raster(r);}m+=mass(C,Z[i]);}m=max(m,vec2(0));Leaf l=leaves[ids[r.z+i]];s.a+=m.x;s.z+=m.y;s.c+=l.col.xyz*m.x;s.n+=l.normal.xyz*m.x;}if(s.a>1.002||s.a<0){accept=false;return raster(r);}return s;}
+ #endif
 void main(){uint i=gl_GlobalInvocationID.x;if(i>=uint(rows.length()))return;uvec4 r=rows[i];bool accept=true;
 #if MODE == 0
  ivec2 p=ivec2(int(i%20u),int(i/20u));outv[i*3]=texelFetch(atlas0,p,0);outv[i*3+1]=texelFetch(atlas1,p,0);outv[i*3+2]=vec4(1,0,0,0);
