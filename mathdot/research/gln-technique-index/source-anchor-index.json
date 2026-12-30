@@ -1,0 +1,182 @@
+[
+  {
+    "dir": "gln-corpus-heat-transfer",
+    "ref": "6df060f10300954612808f72e595843c60e33d15",
+    "sha": "ad7975c079bb896bca687af0e04fa9e558b5080c",
+    "err": false,
+    "lines": [
+      "GitHub root recursive tree response truncated at 49,765 entries, so it is **not** a coverage denominator. Queried untruncated nonrecursive root, then all 15 top-level tree references independently; AnabelianGeometry recursive response truncated, so enumerated its immediate children and their recursive trees, all untruncated. Other trees' recursive responses untruncated. Counts are unique repository blob paths by tree, not unique theorem bodies or verified mathematical results. Root `Challenge.lean` adds one Lean file. Raw source byte count from Git blob sizes, not compressed storage.",
+      "| Challenge.lean | 1 | 5fce885445240d6c0f0cdb621c71ea8cbc56a400 (blob) |",
+      "[README](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/README.md) claims multiple major results; anonymous, not independently verified here. [Challenge.lean lines 1–20](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Challenge.lean#L1-L20) uses a custom Lean elaborator manipulating module/cache metadata. Text about 37,779 lines; raw lexical counts 516 `sorry`, 438 `theorem`, 10 `lemma`, no lexical `admit`, `axiom`, `unsafe`, `native_decide`, `sorryAx`, `run_tac`, `implemented_by` matches in this file. Several headline declarations near 37730–37755 are explicit challenge stubs. This is not evidence that the separate solution modules contain those stubs, nor sufficient to verify proof integrity. The [comparator config](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/comparator.json) names Challenge and Results.All, 3,858 theorem names incl generated proof declarations, permitted axioms propext/Quot.sound/Classical.choice, enable_nanoda=false. Config is not a comparator result. [Results/All.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/All.lean) imports Main, Definitions, Beyond and related statements. [Results/Main.lean:132–137](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Main.lean#L132-L137) is an actual theorem body combining arithmetic results and `GaussianFoundations.Main.riemann`; [GaussianModel/Foundations/RiemannHypothesisAndCodes.lean:9–15](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/RiemannHypothesisAndCodes.lean#L9-L15) points to Join.weilBound. No claim imported results close desired theorem. Toolchain Lean 4.34.1; manifest pins mathlib d13f23b723b8a846827a245b89c10fc7d3f11612, other dependencies; lakefile has 53 lean_lib entries. We read public text only, did NOT build, install, import or execute any external code, and did not trace all transitive axioms."
+    ]
+  },
+  {
+    "dir": "gln-nearest-pcf-pushforward",
+    "ref": "160e2f4a15f1f13b2aa82fd27ec75c71857115bd",
+    "sha": "9df5f0da4d0b340dd40172f7573c3a5d478eb33e",
+    "err": false,
+    "lines": [
+      "- [GaussianModel/SteinbergForms/Canonical/Atoms/Tubes/Bernstein.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/SteinbergForms/Canonical/Atoms/Tubes/Bernstein.lean), blob fc210dd8530c38e11ef337d7b75f33d0d4e20172, lines 101–140 and 173–203. Read actual proof body: defines finite smear average, uses lower bound of finite expectation, chooses index via high sum of two smears, obtains a finite sample permutation π for nearby transformed points, and rewrites expectation by `Fintype.expect_equiv` at lines200–202. This pairs samples before applying pointwise near-bound rather than requiring fixed index identity.",
+      "- [GaussianModel/SteinbergForms/Canonical/Atoms/Tubes/IntegratedBernstein.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/SteinbergForms/Canonical/Atoms/Tubes/IntegratedBernstein.lean), blob bb3ddec015800dc6b78e5c51c566aa0c4d197c5a, lines20–26 and183. Actual `mean_comm` proof rewrites a finite-selector empirical mean as sum over preimage probabilities and uses linearity of Weight map_sum/const_mul. Both files have no local literal sorry token in fetched text, but imported assumptions/proofs and corpus-wide sorry placeholders unverified. The transfer is this elementary finite pushforward/smearing technique, not application of p-adic Bernstein or claimed grand theorem. Similar finite regrouping is standard mathematics."
+    ]
+  },
+  {
+    "dir": "gln-periodic-gaussian-microtexture",
+    "ref": "54ff6e798abe362f96dc0796edaf7e48fc0d4321",
+    "sha": "a0c51a121666efce85416616fec7a3c577882b5a",
+    "err": false,
+    "lines": [
+      "- [ForMathlib/Analysis/Fourier/Poisson.lean:12–33,80–109](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Analysis/Fourier/Poisson.lean#L12-L33) blob e5d7c9168d8549d0ca67aa2fb5b6d12b926db275. Periodization equals absolutely summable Fourier series under integrability/majorant hypotheses; lattice Gaussian theorem bounds deviation from constant by nonzero dual Gaussian mass.",
+      "- [LatticePoissonSummation.lean:208–214](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Analysis/Fourier/LatticePoissonSummation.lean#L208-L214) blob 3d32da0de8ca19065244cb67e0c635b4781610ef. General Euclidean dual lattice and covolume identity, not finite GPU cost.",
+      "- [GaussianSum.lean:10–44](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Analysis/Fourier/GaussianSum.lean#L10-L44) blob 58511afb0d2a3b07ac6665fcda3671a1f121a71f. Summable translates and positive-definite density via determinant.",
+      "- [Torus.lean:128–168](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Analysis/Fourier/Torus.lean#L128-L168) blob 72b008ef26ffc077d0269cdcbd20384350631cb9. Fourier reconstruction with summability and squared norm identity.",
+      "- [GaussianMoments.lean:73–98](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Analysis/SpecialFunctions/GaussianMoments.lean#L73-L98) blob 20fd66c96750bad2eabd370a57000ae0f78da0f9. Gaussian exponential integral plus first moment via differentiation; potential derivative of authored texture, not evaluated.",
+      "- [CubeUnfolding.lean:19–34,115–136](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Analysis/Fourier/CubeUnfolding.lean#L19-L34) blob d14f4d7b69f12462f4c863670bfd34e7b35630b2. Unit-cell unfolding/integrable lattice sums. "
+    ]
+  },
+  {
+    "dir": "gln-maxvol-probe-compression",
+    "ref": "017e575e5189a7de677738bbc5df090acce9ab25",
+    "sha": "8a5fdfbdfe4132a1e36d4e3f02496545b8b6eda7",
+    "err": false,
+    "lines": [
+      "- [ForMathlib/LinearAlgebra/Determinant/MaximalDeterminantBasis.lean:84–122,142–148](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/Determinant/MaximalDeterminantBasis.lean#L84-L122), blob b0bb7ff8997c1b30a843ebac8a27b72ce23b7b43: choose largest weighted absolute determinant, one-column replacement scales determinant by basis coordinate. Weighted coordinate bound and exact expansion. Matrix special case bounds coordinates by one. Main useful primitive.",
+      "- [Rank/Factorisation.lean:12–43](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/Rank/Factorisation.lean#L12-L43), blob 78437c086af695668f915d108c6f9e42f5a3e9a0: exact low rank factorization and idempotent range, no finite approximate numerical error or conditioning claim.",
+      "- [UnitaryFactors/Gram.lean:10–50](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/UnitaryFactors/Gram.lean#L10-L50), blob 86035699367cf1e61b6798af4e6c5b66b4bf245f: exact Gram equality implies isometry/unitary factors; near equality not same as approximate orientation guarantee.",
+      "- [BlockMatrix/TensorPower.lean:18–44](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/BlockMatrix/TensorPower.lean#L18-L44), blob 8c6bde2c4570d530d4deb04e931408c1673c88fe: exact tensor multiplication/kronecker conjugation; practical cost requires real structured inputs, no universal rank claim.",
+      "- [Analysis/TensorPowerTrick.lean:20–62](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Analysis/TensorPowerTrick.lean#L20-L62), blob 7327a50d92aab6adf1a49cf70a1b2f57f2493566: asymptotic growth inequalities remove constants using arbitrarily high powers; not finite GPU shortcut or finite norm certificate.",
+      "- [Determinant/Pivoting.lean:6–45](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/Determinant/Pivoting.lean#L6-L45), blob a9a59c259bb607808fc6322e2e7a76742673bc05: algebraic basis pivots and triangular determinant, not stability of floating pivoting.",
+      "- [Determinant/Bounds.lean:9–38](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/Determinant/Bounds.lean#L9-L38), blob 2b6fea81b29fcfebf2f77047ced06575d62e5e7e: multiplicative entry/determinant bound and non-Archimedean special cases, not tight numerical singular value.",
+      "- [SmallEntries/Span.lean:12–32,123–152](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/SmallEntries/Span.lean#L123-L152), blob 36f6277c4c4cc58fa965722c4232f96bd65ffac3: rational subspace spanned by bounded integer entries, exact arithmetic, not arbitrary quantized real low-rank.",
+      "- [GaussianModel/FormsAsCovers/MainTheorem/Diagonal/GenericFiniteRank.lean:14–60](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/FormsAsCovers/MainTheorem/Diagonal/GenericFiniteRank.lean#L14-L60), blob 4c61ee851a95edc94d46a598e885cf0156212a8f: abstract contacts/rules/finite-rank degree transfer, no engineering rank model.",
+      "- [GaussianModel/Foundations/Lines/Calculus/FiniteRank.lean:105–111](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/Lines/Calculus/FiniteRank.lean#L105-L111), blob 416d7ecd37879a25740370625b308aad1a7ad466: modular lattice real rank identities requiring its specific hypotheses, no approximate GPU compression."
+    ]
+  },
+  {
+    "dir": "gln-bilinear-cutout-area",
+    "ref": "03998847778128d1d6d0939b5396be66cd8a8647",
+    "sha": "ffb36296754fc489d2e7f0b377dc6057964aef52",
+    "err": false,
+    "lines": [
+      "- ForMathlib/Analysis/Integral/LayerCake.lean, f6a604a02d1507b4ae2d9536f2c9dcaf9e8ec855, lines 157–194 (integral over nested superlevel sets by exchanging integrals).",
+      "- ForMathlib/Analysis/Integral/StepApproximation.lean, a22cb28fd7b2b2a08686b0b028bf5fc3795d1ffe, lines 11–40 (indicator threshold sum plus bounded remainder).",
+      "- ForMathlib/Analysis/Fourier/MellinExp.lean, 624581036e1aa05ebb1b4719314e71e9194bc277, lines 36–65 change of variable; not needed.",
+      "- ForMathlib/Analysis/RealVariable/FilterMean.lean, 8b36b07f2f453fb460fd278ab0a53d6127dd2df0, lines 19–27 interval preservation; not needed.",
+      "- ForMathlib/Analysis/Complex/ExpLowerBound.lean, b36b75f70a7580202f2fae2b22439fb0e8c1854e, lines 31–37 multiplicative bound; not needed."
+    ]
+  },
+  {
+    "dir": "gln-oct-spherical-energy",
+    "ref": "391dd3338a941344fcd78cf070642b02c43dfe93",
+    "sha": "f2850a36d96efb8d70d24ff33f374aa37d3cda9e",
+    "err": false,
+    "lines": [
+      "Public GLn source commit 9924a353b78b2920c20fdf585ae0e302d6206451, tree 67b01c7c25b2ab0d38bded4db7c131a31dd541ce. Textual proof-body inspection only; no execution, no assertion of proof validity or transitive axioms. Earlier LayerCake.lean f6a604a02d1507b4ae2d9536f2c9dcaf9e8ec855 lines 13–22 and MellinExp.lean 624581036e1aa05ebb1b4719314e71e9194bc277 lines 14–24 show measure transformation with determinant/derivative and substitution. This is a finite surface-chart change-of-variables analogue of those familiar methods (not a new theorem from the GLn claim). Five new selected proof bodies read, none essential to this result:",
+      "- ForMathlib/Convex/SecondOrder.lean 8c1a0ea699732bb3712e6ece802a9ab6bd392404, lines 6–22 local quadratic existence and remainder integration, not uniform approximation.",
+      "- ForMathlib/Convex/Bounded.lean 747a20fae9002a596eb0e33fa3cb18d6731979c4, lines 7–22 global affine direction from convexity; no rendering guarantee.",
+      "- ForMathlib/Probability/FibreResampling.lean e636a9f84d9cc3124dd8ee1e22e5a251dd94f48e, lines 21–45 finite balanced reindexing; not used.",
+      "- ForMathlib/Analysis/Integral/Tonelli.lean 047a0df3d9d9f727b7bd91e39c11a56bdd551e77, lines 6–14 and 20–43 positive product factorization/geometric tail, not used.",
+      "- ForMathlib/Derivation/Taylor.lean 2455ac4281b8b647f64378db86c78ff5b7d525c6, lines 16–22, 51–60 commuting derivatives/formal coefficients; not enough to certify physical mip footprint."
+    ]
+  },
+  {
+    "dir": "gln-planar-division-screen",
+    "ref": "4d8db6902c6fd03e9ded024fcd8c8744d8e53673",
+    "sha": "2af95d4d6cc62e0887c9492d43c2bc485eb67882",
+    "err": false,
+    "lines": [
+      "- [Division/Stage.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/Division/Stage.lean), blob d992474cbdb1f6a5d077ceabce87c20116d47e0a. Lines13–32 express `min(m_A,m_B)` as sum over integer threshold level sets (layer cake); a hereditary sparse quotient graph gives cumulative bound. Lines34–42 rank-directed kernel; 48–70 define multiplicity of links, boundary-penalized mass m(A)=|A|+g×external directed incidence, injective rank m(A)N+A, connected classes and admissible star move. 116–143 construct rank-maximal center assignments; 145–162 prove mass growth ≤13×; 164–210 state/prove cut-shrink inequality 24 g cut(after) ≤ 23 g cut(before)+|G|+γQ under bounded mass and hereditary quotient sparsity.",
+      "- [Division/Euler.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/Division/Euler.lean), blob5f6bb6f272d15f409fd2e17478691e9f202596d4, body excerpt lines143–224: mod2 cycle/boundary linear map, rank-nullity and handle conditions bound distinct class-pair links; supports sparse quotient structure under source hypotheses.",
+      "- [Division/Ranks.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/Division/Ranks.lean), blob754028ccff7baac8635c86a39af99a4d538de107, lines96–179: iterated deterministic moves with connected classes, bounded part size and weighted cut guarantee.",
+      "- [Division/Defs.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/Division/Defs.lean), blob b3cf40853c97b6fdc9b352ebf804d6552429ef1a, lines36–38 explicitly use s=17(k+2), Q=2^(69(k+2)). These enormous asymptotic constants **cannot** be interpreted as usable 64-vertex GPU clusters. Source theorem assumes a cubic graph, surface/handle facts, no GPU capacity or geometry/camera constraints. A mesh triangle dual graph has degree≤3 when manifold; self-neighbor boundary convention is compatible with cut counts; arbitrary nonmanifold geometry not admitted.",
+      "- `PlanarityCertificate/Soundness.lean` f86d2f8… lines78–97,169–213 constructs local port marks, globally unique tour times, connected tree/nesting and bounded disc. `SimpleGraphs.lean` e182dba… declares local Step, tree, tour, nesting and certificate existence; Nested.lean299258fd… uses opening/closing chord labels. Practical idea: compact local half-edge topology labels with local-consistency and global boundary identity before any exact planar mesh retriangulation; **abstract topological disk ≠ nonoverlapping geometric embedding**, so still require actual finite-coordinate orientation/coverage proof (existing shadow/UV research). Do not replace that proof with abstract planarity.",
+      "- `PlaneGraphs.lean` e1c25649… and `Surface/FillingIncidence/Fillings/Main` source define paired ports, linked networks and mod2 cycles/handles, local-to-global counting. Transfer only for mesh connectivity/boundary validation, not direct FPS. `Drawing/Contraction` faa8b49… contracts connected pieces preserving source disc under hypotheses; `Cut/Main`2f96d332… lines90–121 uses labels/division/cut family, exact contraction equality. Not a geometric surface simplifier.",
+      "- `ApproximateSpans.lean`76e8dad… source near-span of integer-valued function family with sup error. Body excerpts nearSpan_map lines~182–197 show row-sum absolute operator bound propagates error; nearSpan_tensor207–235 bounds products with linear + cross residual terms; Near.add/smul declarations explicit. Practical candidate: compressed *linear morph/attribute basis* with per-vector residual certificate and cumulative absolute active coefficient error; strong sparse-active baseline, nonlinear normalization safety and precision mandatory. This is independent finite numerical transfer, not the source abstract nearSpan theorem automatically giving efficient algorithms. Pursue separately.",
+      "- `Packing/Value.lean`1549b538… lines95–113: bound truncating weighted counter tails by number of discarded runs × maximum magnitude, actual result is absolute error≤1/10 within source system. Packing/Bounds/Words/RoutingMachine/Main are combinatorial packed state/counter routing and matching words; no practical mesh packing guarantee. Apply generic omitted-term budget only where contributions can be conservatively bounded (e.g. morph residual or weak-light contributions with actual BRDF bounds); no blanket omitted-light rule.",
+      "- `Compression/Main.lean`26b15d34… lines23–69 iterated round agreement with accumulated error; `Compression/Diagonal.lean`bbacc9ed… lines58–89 diagonal contradiction using integer-valued residual shifts and asymptotic system agreement. `PlaneGraphs.lean` defines `Agree` modulo an integer, **not** absolute image/color/deformation equality. No claim its final compression theorem can directly compress textures or GPU data, and don't discard integer shifts in graphics where observable. `Compression/InductionStep`, Trees, Circuit, UniversalSystem, RibbonCutting declared asymptotic word/grid machinery; conditions include huge powers and existential parameters, not finite meshlet constraints. RibbonCutting/Main lines145–179 explicitly scales huge Q, practical HOLD.",
+      "- SortingNetworks/BatcherBitonic.lean00bec53… and RoutingMachine screen: known sorting network, layer compare/exchange and permutation/multiset proof; already used in GPU algorithm literature, no novel faster sorter from this source.",
+      "- Main.lean4b8d13d2… assembles a claim from imported modules; this screen does not execute or verify its top-level theorem."
+    ]
+  },
+  {
+    "dir": "gln-morph-dictionary-certificate",
+    "ref": "4047e3b81574fb4e48fbfca999c67339592f578c",
+    "sha": "b68599da70e10458b20d9204ade8a1c51ab6281b",
+    "err": false,
+    "lines": [
+      "[ApproximateSpans.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/ApproximateSpans.lean), blob76e8dad71963a7ee5aba8762a097d3b6b7a137f0: `Near.add`/smul and nearSpan_map body (~182–197) bound propagated absolute linear operator error by row absolute sums; nearSpan_tensor207–235 explicitly composes product residual terms. Source abstract near-span is defined over integer generators and is not a practical compression algorithm. We transfer the elementary finite inequality and independent signed interval refinement. [Packing/Value.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/Packing/Value.lean)1549b538…95–113 bounds omitted weighted terms by count times max magnitude; we retain full componentwise residual budget rather than silently discard small terms. Compression/Diagonal's `Agree` is modulo integer, not graphic equality, no direct use. Not claiming new theorem/novelty."
+    ]
+  },
+  {
+    "dir": "gln-uv-chart-quantization-certificate",
+    "ref": "24bcc740dc08df794b8aa147243ab63d171d3370",
+    "sha": "aa83f04259c4e07abe4eea8bd1fd9ddc8b7f89b8",
+    "err": false,
+    "lines": [
+      "- [PlanarityCertificate/Soundness.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/PlanarityCertificate/Soundness.lean) blob `f86d2f835895b562f08c27c78bf10a23f6b49969`, body 78–97,149–167 glues compatible local port marks and unique boundary labels; 169–213 establishes globally unique traversal times and disc using connectedness and nested chords. ",
+      "- [Nested.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/PlanarityCertificate/Nested.lean), blob `299258fde053122bb461d66b451646cae86d4e89`, body 11–34,67–90,130–149 encodes chord openings/closings and mod2 cycle-boundary relation. This is abstract port topology, not proof of embedding at finite coordinates."
+    ]
+  },
+  {
+    "dir": "gln-alpha-order-diameter",
+    "ref": "09281eca4b95234586b9043c65888405f626e085",
+    "sha": "0347ba515b8eccd6df99126483aff7611a25d897",
+    "err": false,
+    "lines": [
+      "- [SortingNetworks/BatcherBitonic.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/SortingNetworks/BatcherBitonic.lean) `00bec53a0387993f7abcfd1a1144d402f12b1d77`, bodies 9–40 comparator layers, 54–76 multiset conservation, 77–99 threshold bitonic halve, 108–169 merge/sorter, 191–225 monotonicity and same-bag equivalence. It describes the known sorting network; no new faster network derived.",
+      "- [Division/Stage.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/Division/Stage.lean) `d992474cbdb1f6a5d077ceabce87c20116d47e0a`, lines13–32 converts a weighted minimum into the sum of threshold-level sets. The useful general layer-cake idea inspired a scalar color threshold decomposition below, not a theorem from this source about transparency."
+    ]
+  },
+  {
+    "dir": "gln-solid-sdf-prefix-parity",
+    "ref": "668058e58d230a87ea986aea3dbac4995cd7d22b",
+    "sha": "ad53b317d24e91fe739458f39f09c1ccdea7f2f5",
+    "err": false,
+    "lines": [
+      "[Surface/Main.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/Surface/Main.lean) blob `2d2aeb421f9a0454424f21c8152646e54e95bfc2` body 20–24 decomposes a paired-port sum into g(d)+g(mate d), cancels in ZMod 2; lines26–68 solves local port color states and global ordered boundary prefix parity as cumulative sum. [PlaneGraphs.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/PlaneGraphs.lean) `e1c2564993a841e2ea64efd48d1e922f837b3a70` defines mating, paired multiset, cycles/boundaries lines13–59; [Surface/FillingIncidence.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/PlanarCrossing/Surface/FillingIncidence.lean) `8e31b7ea690d3688dba70fc63196778e3c36d035` body11–53 relates local paired port counts to full rim incidence. Transfer is the familiar mod2 crossing-prefix idea applied to an optional solid signed-distance bake, not a novel faster general winding algorithm or an embedding theorem."
+    ]
+  },
+  {
+    "dir": "gln-stable-spring-coefficients",
+    "ref": "c65bb1c22ce83c2858a05205616b056fa3b7a7ce",
+    "sha": "169d252906867e158ccc08daeadac1327ee0125f",
+    "err": false,
+    "lines": [
+      "Pinned anonymous GLₙ corpus [9924a353b78b2920c20fdf585ae0e302d6206451](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451), [AutomorphicForms/GeneralLinear/Proofs/EigenvectorFromZeros/JacobiTrudi/OperatorNorm.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AutomorphicForms/GeneralLinear/Proofs/EigenvectorFromZeros/JacobiTrudi/OperatorNorm.lean), blob 42ec3815adadd19a835c5c2e23b329022cbc8bf4. Actual `seq_bd` lines40–53 expands a matrix sequence in finite basis coordinates, bounds each term by geometric growth then sums operator norms; `exists_operatorNorm_hz_le_mul_zpow` lines55–100 derives an endomorphism recurrence from alternating sum identity and uses commuting left multiplication, scalar/common eigenvector root bounds and sequence growth hypothesis. No local literal sorry token, imported hypotheses/dependencies/theorem validity **not checked** or Lean executed. The engineering analogue is explicit scalar recurrence coefficients and stable positive divided differences; combine root's GLₙ heat positive time integration. This is standard recurrence/Taylor calculus, not claimed proof of GLₙ or new fundamental math. Spectral radius alone does not bound nonnormal finite transient; unnecessary here because scalar decay recurrence exactly solved."
+    ]
+  },
+  {
+    "dir": "gln-gram-shear-lod-normals",
+    "ref": "430016e07d2dce49a3a0d4332e9b0dc48468c5a6",
+    "sha": "893b9b6ebe084432eec8445bfa47408d23b3a2d7",
+    "err": false,
+    "lines": [
+      "Anonymous GLₙ repo [9924a353b78b2920c20fdf585ae0e302d6206451](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451), [AutomorphicForms/GeneralLinear/NumberFields/HarmonicAnalysis/KunzeStein/SelfAdjointOperatorNorm.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AutomorphicForms/GeneralLinear/NumberFields/HarmonicAnalysis/KunzeStein/SelfAdjointOperatorNorm.lean), blob ed1801deea8852b5e071a473e604ba46246ff044. Actual `sq_pow` lines9–13 rewrites squared power norm as inner product of doubled self-adjoint power. `one_vec` lines15–39 uses iterative squared-power inequality + Cauchy and all-power growth hypothesis; `gauge` lines57–end constructs self-adjoint A* A and propagates bounds for A and adjoint to powers. No local literal sorry; dependencies/axioms and proof status **unverified**, no Lean execution. Engineering analogue converts general transform to symmetric positive Gram G=MᵀM for finite spectral bounds and condition-number angular certificate. Trace powers, Gershgorin, Collatz-Wielandt and Kantorovich are established mathematics; no claim of new theorem or literal transfer of global result."
+    ]
+  },
+  {
+    "dir": "gln-ssil-signed-gauge",
+    "ref": "f126a9f8d556134623459504e23935b5966ff541",
+    "sha": "a19d71b251684001e0b7e6e4495d25c015384466",
+    "err": false,
+    "lines": [
+      "Anonymous GLₙ corpus [9924a353b78b2920c20fdf585ae0e302d6206451](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451), [GaussianModel/SteinbergForms/HodgeMetric/GaussUnits/Potential/Bernstein.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/SteinbergForms/HodgeMetric/GaussUnits/Potential/Bernstein.lean), blob 2babe27b48da09a384aa54c20df17dae5505f034. Actual `defect_spec` lines53–58 inducts over span generation, establishes bounded/nonnegative generator, then closure under zero, add and **nonnegative** scalar multiplication; this is the transferable proof pattern. Related `jensen_along` lines79+ reasons along averages under explicit geometric limits. No local literal sorry, imported proof status/claims unverified; no Lean run. Engineering analogue: use convex homogeneous gauge and prove positive-cone closure across weighted attenuation/mix, not literal p-adic theorem or novel global math."
+    ]
+  },
+  {
+    "dir": "gln-heat-coarse-residual",
+    "ref": "5318823b543e5c433f055597142e8472aad036a2",
+    "sha": "fb955d15eeeab599dcf781cf734f54d362551ce1",
+    "err": false,
+    "lines": [
+      "Research-only root synthesis. 2026-12-30. No PC, engine, main, shared board or ledger changes. The new anonymous Lean corpus is **not independently verified**; the separate review [GLn corpus heat transfer](https://github.com/kasherdata/Mathdot/tree/review/gln-corpus-heat-transfer) at 6df060f10300954612808f72e595843c60e33d15 identifies an actual time-integrated Gaussian/cosine transform in pinned public source constantterm/gln 9924a353b78b2920c20fdf585ae0e302d6206451, GaussianModel/AllRanks/Ball/Gap/HeatKernel.lean blob533a633d... lines48–94. We do not use any claimed theorem as a premise. Combine its elementary time averaging with our earlier finite residual/coarse diffusion technique (Mathdot prior research weighted coarse filter and cross-lane synthesis). This is an independently proved finite-dimensional engineering analogue, not a claim of global mathematical novelty or of solving number theory."
+    ]
+  },
+  {
+    "dir": "gln-heat-sparse-challenge",
+    "ref": "cfafe2432a38ce27200608d60c3eb541e0815800",
+    "sha": "48bf7983d77c59d110c95d73b6ee29f988c8067a",
+    "err": false,
+    "lines": []
+  }
+]
