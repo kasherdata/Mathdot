@@ -1,0 +1,3627 @@
+{
+  "roundingAttack": [
+    {
+      "a": 0.00025,
+      "ideal": 0.6158875094795726,
+      "ha": 0.68359375,
+      "hb": 0.7001953125,
+      "halfError": 0.0166015625,
+      "fa": 0.6158869862556458,
+      "fb": 0.6158871650695801,
+      "float32Error": 1.7881393432617188e-7
+    },
+    {
+      "a": 0.0003,
+      "ideal": 0.6003166646653112,
+      "ha": 0.5693359375,
+      "hb": 0.7001953125,
+      "halfError": 0.130859375,
+      "fa": 0.6003164649009705,
+      "fb": 0.6003171801567078,
+      "float32Error": 7.152557373046875e-7
+    },
+    {
+      "a": 0.00035,
+      "ideal": 0.5851387319354456,
+      "ha": 0.52490234375,
+      "hb": 0.697265625,
+      "halfError": 0.17236328125,
+      "fa": 0.5851387977600098,
+      "fb": 0.5851386189460754,
+      "float32Error": 1.7881393432617188e-7
+    },
+    {
+      "a": 0.0004,
+      "ideal": 0.5703438155251938,
+      "ha": 0.52490234375,
+      "hb": 0.6103515625,
+      "halfError": 0.08544921875,
+      "fa": 0.5703439116477966,
+      "fb": 0.5703437328338623,
+      "float32Error": 1.7881393432617188e-7
+    },
+    {
+      "a": 0.00045,
+      "ideal": 0.5559222684251294,
+      "ha": 0.52490234375,
+      "hb": 0.54248046875,
+      "halfError": 0.017578125,
+      "fa": 0.5559222102165222,
+      "fb": 0.5559223294258118,
+      "float32Error": 1.1920928955078125e-7
+    }
+  ],
+  "permCases": 96,
+  "permOrders": 16570,
+  "diamErr": 1.942890293094024e-16,
+  "capViolation": 0,
+  "meanExactOverPair": 0.7046892842571296,
+  "images": 84,
+  "pixels": 48384,
+  "violations": 0,
+  "naiveViol": 20478,
+  "wrongLighting": 1143,
+  "halfExceededMath": 9983,
+  "halfExceededBudget": 0,
+  "full32ExceededMath": 10883,
+  "groups": {
+    "mono 512": {
+      "modes": [
+        "index",
+        "index",
+        "index",
+        "index",
+        "index",
+        "index"
+      ],
+      "skip": 1,
+      "bound": 0,
+      "comparisonReduction": 1,
+      "binnedComparatorReduction": 1,
+      "histBytes": 0,
+      "maxOverlap": 38,
+      "halfMax": 0.00146484375,
+      "full32Max": 2.980232238769531e-7,
+      "worst": {
+        "index": 3.3306690738754696e-16,
+        "hybrid": 3.3306690738754696e-16,
+        "wb": 4.440892098500626e-16,
+        "average": 3.885780586188048e-16,
+        "moment": 3.885780586188048e-16
+      },
+      "mean": {
+        "index": 1.0895027164398782e-16,
+        "hybrid": 1.0895027164398782e-16,
+        "wb": 1.1232736063310007e-16,
+        "average": 1.1001841156206613e-16,
+        "moment": 1.1237554739632164e-16
+      }
+    },
+    "mono 2048": {
+      "modes": [
+        "index",
+        "index",
+        "index",
+        "index",
+        "index",
+        "index"
+      ],
+      "skip": 1,
+      "bound": 0,
+      "comparisonReduction": 1,
+      "binnedComparatorReduction": 1,
+      "histBytes": 0,
+      "maxOverlap": 108,
+      "halfMax": 0.0009765625,
+      "full32Max": 1.4901161193847656e-7,
+      "worst": {
+        "index": 7.771561172376096e-16,
+        "hybrid": 7.771561172376096e-16,
+        "wb": 8.326672684688674e-16,
+        "average": 8.326672684688674e-16,
+        "moment": 7.771561172376096e-16
+      },
+      "mean": {
+        "index": 2.4531881156105345e-16,
+        "hybrid": 2.4531881156105345e-16,
+        "wb": 2.3643638487387594e-16,
+        "average": 2.4247579253098036e-16,
+        "moment": 2.4147993275773446e-16
+      }
+    },
+    "near_hue 512": {
+      "modes": [
+        "index",
+        "index",
+        "index",
+        "index",
+        "index",
+        "index"
+      ],
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "comparisonReduction": 1,
+      "binnedComparatorReduction": 1,
+      "histBytes": 0,
+      "maxOverlap": 37,
+      "halfMax": 0.001953125,
+      "full32Max": 0.0009590983390808105,
+      "worst": {
+        "index": 0.0009590703972163217,
+        "hybrid": 0.0009590703972163217,
+        "wb": 0.0007358746311908471,
+        "average": 0.000735585598184485,
+        "moment": 0.00021230505299218994
+      },
+      "mean": {
+        "index": 0.0002142756195722355,
+        "hybrid": 0.0002142756195722355,
+        "wb": 0.00015195554815095126,
+        "average": 0.0001519254219283788,
+        "moment": 0.000031486760896208646
+      }
+    },
+    "near_hue 2048": {
+      "modes": [
+        "index",
+        "index",
+        "index",
+        "index",
+        "index",
+        "index"
+      ],
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "comparisonReduction": 1,
+      "binnedComparatorReduction": 1,
+      "histBytes": 0,
+      "maxOverlap": 102,
+      "halfMax": 0.00244140625,
+      "full32Max": 0.0018822252750396729,
+      "worst": {
+        "index": 0.001882233503712416,
+        "hybrid": 0.001882233503712416,
+        "wb": 0.0013733482644023853,
+        "average": 0.0013814976550042268,
+        "moment": 0.00039265516393871547
+      },
+      "mean": {
+        "index": 0.0005440985034487923,
+        "hybrid": 0.0005440985034487923,
+        "wb": 0.00038909588669695707,
+        "average": 0.0003890004137311444,
+        "moment": 0.00006258782118712034
+      }
+    },
+    "mid_hue 512": {
+      "modes": [
+        "exact",
+        "bins",
+        "exact",
+        "exact",
+        "exact",
+        "exact"
+      ],
+      "skip": 0.005208333333333333,
+      "bound": 0.0037177526832734564,
+      "comparisonReduction": 0.13078703703703698,
+      "binnedComparatorReduction": -2.9114583333333335,
+      "histBytes": 2730.6666666666665,
+      "maxOverlap": 38,
+      "halfMax": 0.000732421875,
+      "full32Max": 0.00006757676601409912,
+      "worst": {
+        "index": 0.00175982882071557,
+        "hybrid": 0.00006759843119030773,
+        "wb": 0.0012964156673626603,
+        "average": 0.001326223836797591,
+        "moment": 0.00025339439240490425
+      },
+      "mean": {
+        "index": 0.00036136019239671723,
+        "hybrid": 1.9037563766235188e-7,
+        "wb": 0.0002553772644830526,
+        "average": 0.00025579170817245043,
+        "moment": 0.00004574065982254142
+      }
+    },
+    "mid_hue 2048": {
+      "modes": [
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact"
+      ],
+      "skip": 0,
+      "bound": 0,
+      "comparisonReduction": 0,
+      "binnedComparatorReduction": -2.142857142857143,
+      "histBytes": 0,
+      "maxOverlap": 104,
+      "halfMax": 0,
+      "full32Max": 0,
+      "worst": {
+        "index": 0.0038369608916473674,
+        "hybrid": 0,
+        "wb": 0.002309059955670212,
+        "average": 0.00230776792551185,
+        "moment": 0.0005206265058594339
+      },
+      "mean": {
+        "index": 0.0009851291404550531,
+        "hybrid": 0,
+        "wb": 0.000720904415326114,
+        "average": 0.000721810788989548,
+        "moment": 0.00010692009807407198
+      }
+    },
+    "low_alpha_color 512": {
+      "modes": [
+        "bins",
+        "bins",
+        "bins",
+        "bins",
+        "bins",
+        "bins"
+      ],
+      "skip": 0.22916666666666666,
+      "bound": 0.003811358770241524,
+      "comparisonReduction": 0.8287037037037037,
+      "binnedComparatorReduction": 0.22916666666666674,
+      "histBytes": 16384,
+      "maxOverlap": 35,
+      "halfMax": 0.00048828125,
+      "full32Max": 0.000012814998626708984,
+      "worst": {
+        "index": 0.0001856624712772703,
+        "hybrid": 0.000012870447776813787,
+        "wb": 0.012248580873784456,
+        "average": 0.00014095691918994402,
+        "moment": 0.0000155967171420468
+      },
+      "mean": {
+        "index": 0.0000227307912598576,
+        "hybrid": 3.2244237982828506e-7,
+        "wb": 0.002598846537225087,
+        "average": 0.000015774678465521284,
+        "moment": 0.0000028976519079083432
+      }
+    },
+    "low_alpha_color 2048": {
+      "modes": [
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact"
+      ],
+      "skip": 0,
+      "bound": 0,
+      "comparisonReduction": 0,
+      "binnedComparatorReduction": -2.142857142857143,
+      "histBytes": 0,
+      "maxOverlap": 110,
+      "halfMax": 0,
+      "full32Max": 0,
+      "worst": {
+        "index": 0.0008675208516679966,
+        "hybrid": 0,
+        "wb": 0.019419951045339168,
+        "average": 0.000560676604163618,
+        "moment": 0.00006699651763403258
+      },
+      "mean": {
+        "index": 0.00017706068783049985,
+        "hybrid": 0,
+        "wb": 0.005236799659118791,
+        "average": 0.00012688397587993494,
+        "moment": 0.000016212010889983034
+      }
+    },
+    "layered 512": {
+      "modes": [
+        "bins",
+        "bins",
+        "bins",
+        "bins",
+        "bins",
+        "bins"
+      ],
+      "skip": 1,
+      "bound": 0,
+      "comparisonReduction": 1,
+      "binnedComparatorReduction": 1,
+      "histBytes": 16384,
+      "maxOverlap": 37,
+      "halfMax": 0.0009765625,
+      "full32Max": 1.7881393432617188e-7,
+      "worst": {
+        "index": 0.4135627511650206,
+        "hybrid": 4.440892098500626e-16,
+        "wb": 0.2837732682640975,
+        "average": 0.28410308189518035,
+        "moment": 0.05340197801260688
+      },
+      "mean": {
+        "index": 0.12602783518371088,
+        "hybrid": 7.384621463706824e-17,
+        "wb": 0.1182094659372105,
+        "average": 0.11844874566883913,
+        "moment": 0.010093518502348478
+      }
+    },
+    "layered 2048": {
+      "modes": [
+        "bins",
+        "bins",
+        "bins",
+        "bins",
+        "bins",
+        "bins"
+      ],
+      "skip": 1,
+      "bound": 0,
+      "comparisonReduction": 1,
+      "binnedComparatorReduction": 1,
+      "histBytes": 65536,
+      "maxOverlap": 108,
+      "halfMax": 0.00146484375,
+      "full32Max": 1.7881393432617188e-7,
+      "worst": {
+        "index": 0.564872896825812,
+        "hybrid": 1.3322676295501878e-15,
+        "wb": 0.44809549107955443,
+        "average": 0.4482883033916261,
+        "moment": 0.10223421765519997
+      },
+      "mean": {
+        "index": 0.3709611076690114,
+        "hybrid": 3.3410292279681085e-16,
+        "wb": 0.3682919890810983,
+        "average": 0.3685263975788242,
+        "moment": 0.012198797197088156
+      }
+    },
+    "mixed_hair 512": {
+      "modes": [
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact"
+      ],
+      "skip": 0,
+      "bound": 0,
+      "comparisonReduction": 0,
+      "binnedComparatorReduction": -3.5,
+      "histBytes": 0,
+      "maxOverlap": 34,
+      "halfMax": 0,
+      "full32Max": 0,
+      "worst": {
+        "index": 0.1950646314090449,
+        "hybrid": 0,
+        "wb": 0.1448835484894972,
+        "average": 0.14384748820598142,
+        "moment": 0.034235936790839805
+      },
+      "mean": {
+        "index": 0.042429257609393006,
+        "hybrid": 0,
+        "wb": 0.03209097885998095,
+        "average": 0.03208788807765064,
+        "moment": 0.006613997913167265
+      }
+    },
+    "mixed_hair 2048": {
+      "modes": [
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact"
+      ],
+      "skip": 0,
+      "bound": 0,
+      "comparisonReduction": 0,
+      "binnedComparatorReduction": -2.142857142857143,
+      "histBytes": 0,
+      "maxOverlap": 106,
+      "halfMax": 0,
+      "full32Max": 0,
+      "worst": {
+        "index": 0.36376128469919167,
+        "hybrid": 0,
+        "wb": 0.20488602823464408,
+        "average": 0.20507998431231106,
+        "moment": 0.07761154626916417
+      },
+      "mean": {
+        "index": 0.08057997232051567,
+        "hybrid": 0,
+        "wb": 0.052732169985663484,
+        "average": 0.05274331899903861,
+        "moment": 0.011325116448672193
+      }
+    },
+    "saturated 512": {
+      "modes": [
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact"
+      ],
+      "skip": 0,
+      "bound": 0,
+      "comparisonReduction": 0,
+      "binnedComparatorReduction": -3.5,
+      "histBytes": 0,
+      "maxOverlap": 37,
+      "halfMax": 0,
+      "full32Max": 0,
+      "worst": {
+        "index": 0.8314044954906596,
+        "hybrid": 0,
+        "wb": 0.6205561296325761,
+        "average": 0.6205560777686551,
+        "moment": 0.2303275067604049
+      },
+      "mean": {
+        "index": 0.2783283866475343,
+        "hybrid": 0,
+        "wb": 0.2124760385880755,
+        "average": 0.21252045516580634,
+        "moment": 0.04360414086416694
+      }
+    },
+    "saturated 2048": {
+      "modes": [
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact"
+      ],
+      "skip": 0,
+      "bound": 0,
+      "comparisonReduction": 0,
+      "binnedComparatorReduction": -2.142857142857143,
+      "histBytes": 0,
+      "maxOverlap": 103,
+      "halfMax": 0,
+      "full32Max": 0,
+      "worst": {
+        "index": 0.935931226737957,
+        "hybrid": 0,
+        "wb": 0.6942135900752582,
+        "average": 0.6941935422417381,
+        "moment": 0.3495618494786676
+      },
+      "mean": {
+        "index": 0.3623817729381618,
+        "hybrid": 0,
+        "wb": 0.2789517049178288,
+        "average": 0.2789541391174101,
+        "moment": 0.07483743851476181
+      }
+    }
+  },
+  "rows": [
+    {
+      "label": "mono",
+      "N": 512,
+      "seed": 0,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 30,
+      "halfMax": 0.00146484375,
+      "full32Max": 1.7881393432617188e-7,
+      "err": {
+        "index": 3.3306690738754696e-16,
+        "hybrid": 3.3306690738754696e-16,
+        "wb": 3.885780586188048e-16,
+        "average": 3.3306690738754696e-16,
+        "moment": 3.3306690738754696e-16
+      },
+      "mean": {
+        "index": 1.0991400690841937e-16,
+        "hybrid": 1.0991400690841937e-16,
+        "wb": 1.1791300960320132e-16,
+        "average": 1.0880571135432307e-16,
+        "moment": 1.133593604787622e-16
+      }
+    },
+    {
+      "label": "mono",
+      "N": 512,
+      "seed": 1,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 32,
+      "halfMax": 0.00146484375,
+      "full32Max": 2.980232238769531e-7,
+      "err": {
+        "index": 3.3306690738754696e-16,
+        "hybrid": 3.3306690738754696e-16,
+        "wb": 3.885780586188048e-16,
+        "average": 3.3306690738754696e-16,
+        "moment": 3.3306690738754696e-16
+      },
+      "mean": {
+        "index": 1.0789016285311308e-16,
+        "hybrid": 1.0789016285311308e-16,
+        "wb": 1.0962488632908989e-16,
+        "average": 1.0914301869687411e-16,
+        "moment": 1.109259289360725e-16
+      }
+    },
+    {
+      "label": "mono",
+      "N": 512,
+      "seed": 2,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 38,
+      "halfMax": 0.00146484375,
+      "full32Max": 1.7881393432617188e-7,
+      "err": {
+        "index": 2.7755575615628914e-16,
+        "hybrid": 2.7755575615628914e-16,
+        "wb": 3.3306690738754696e-16,
+        "average": 3.3306690738754696e-16,
+        "moment": 3.3306690738754696e-16
+      },
+      "mean": {
+        "index": 1.0075852189631955e-16,
+        "hybrid": 1.0075852189631955e-16,
+        "wb": 1.0904664517043096e-16,
+        "average": 1.09383952512982e-16,
+        "moment": 1.0658912024613048e-16
+      }
+    },
+    {
+      "label": "mono",
+      "N": 512,
+      "seed": 3,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 33,
+      "halfMax": 0.00146484375,
+      "full32Max": 1.4901161193847656e-7,
+      "err": {
+        "index": 3.3306690738754696e-16,
+        "hybrid": 3.3306690738754696e-16,
+        "wb": 4.440892098500626e-16,
+        "average": 3.885780586188048e-16,
+        "moment": 3.3306690738754696e-16
+      },
+      "mean": {
+        "index": 1.0967307309231147e-16,
+        "hybrid": 1.0967307309231147e-16,
+        "wb": 1.159855390743382e-16,
+        "average": 1.127088391752709e-16,
+        "moment": 1.155036714421224e-16
+      }
+    },
+    {
+      "label": "mono",
+      "N": 512,
+      "seed": 4,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 35,
+      "halfMax": 0.00146484375,
+      "full32Max": 1.7881393432617188e-7,
+      "err": {
+        "index": 3.3306690738754696e-16,
+        "hybrid": 3.3306690738754696e-16,
+        "wb": 4.440892098500626e-16,
+        "average": 3.3306690738754696e-16,
+        "moment": 3.885780586188048e-16
+      },
+      "mean": {
+        "index": 1.1237153183271983e-16,
+        "hybrid": 1.1237153183271983e-16,
+        "wb": 1.0690233420707074e-16,
+        "average": 1.078419760898915e-16,
+        "moment": 1.133352670971514e-16
+      }
+    },
+    {
+      "label": "mono",
+      "N": 512,
+      "seed": 5,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 37,
+      "halfMax": 0.00146484375,
+      "full32Max": 1.7881393432617188e-7,
+      "err": {
+        "index": 3.3306690738754696e-16,
+        "hybrid": 3.3306690738754696e-16,
+        "wb": 3.885780586188048e-16,
+        "average": 3.3306690738754696e-16,
+        "moment": 3.885780586188048e-16
+      },
+      "mean": {
+        "index": 1.130943332810435e-16,
+        "hybrid": 1.130943332810435e-16,
+        "wb": 1.1449174941446927e-16,
+        "average": 1.122269715430551e-16,
+        "moment": 1.1453993617769084e-16
+      }
+    },
+    {
+      "label": "mono",
+      "N": 2048,
+      "seed": 0,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 102,
+      "halfMax": 0.0009765625,
+      "full32Max": 1.4901161193847656e-7,
+      "err": {
+        "index": 6.106226635438361e-16,
+        "hybrid": 6.106226635438361e-16,
+        "wb": 6.661338147750939e-16,
+        "average": 7.216449660063518e-16,
+        "moment": 7.216449660063518e-16
+      },
+      "mean": {
+        "index": 2.430540336896393e-16,
+        "hybrid": 2.430540336896393e-16,
+        "wb": 2.3592239273284576e-16,
+        "average": 2.444032630598435e-16,
+        "moment": 2.4536699832427507e-16
+      }
+    },
+    {
+      "label": "mono",
+      "N": 2048,
+      "seed": 1,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 108,
+      "halfMax": 0.000732421875,
+      "full32Max": 1.1920928955078125e-7,
+      "err": {
+        "index": 7.216449660063518e-16,
+        "hybrid": 7.216449660063518e-16,
+        "wb": 6.106226635438361e-16,
+        "average": 8.326672684688674e-16,
+        "moment": 7.771561172376096e-16
+      },
+      "mean": {
+        "index": 2.4989655406710336e-16,
+        "hybrid": 2.4989655406710336e-16,
+        "wb": 2.338985486775395e-16,
+        "average": 2.4170480431943514e-16,
+        "moment": 2.3486228394197104e-16
+      }
+    },
+    {
+      "label": "mono",
+      "N": 2048,
+      "seed": 2,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 106,
+      "halfMax": 0.000732421875,
+      "full32Max": 1.1920928955078125e-7,
+      "err": {
+        "index": 7.771561172376096e-16,
+        "hybrid": 7.771561172376096e-16,
+        "wb": 6.106226635438361e-16,
+        "average": 8.326672684688674e-16,
+        "moment": 6.106226635438361e-16
+      },
+      "mean": {
+        "index": 2.412229366872193e-16,
+        "hybrid": 2.412229366872193e-16,
+        "wb": 2.3351305457176687e-16,
+        "average": 2.393918396847994e-16,
+        "moment": 2.356332721535163e-16
+      }
+    },
+    {
+      "label": "mono",
+      "N": 2048,
+      "seed": 3,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 99,
+      "halfMax": 0.0009765625,
+      "full32Max": 1.1920928955078125e-7,
+      "err": {
+        "index": 6.661338147750939e-16,
+        "hybrid": 6.661338147750939e-16,
+        "wb": 8.326672684688674e-16,
+        "average": 7.216449660063518e-16,
+        "moment": 7.216449660063518e-16
+      },
+      "mean": {
+        "index": 2.523058922281823e-16,
+        "hybrid": 2.523058922281823e-16,
+        "wb": 2.4257216605742354e-16,
+        "average": 2.461379865358203e-16,
+        "moment": 2.480654570646834e-16
+      }
+    },
+    {
+      "label": "mono",
+      "N": 2048,
+      "seed": 4,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 100,
+      "halfMax": 0.000732421875,
+      "full32Max": 1.1920928955078125e-7,
+      "err": {
+        "index": 7.216449660063518e-16,
+        "hybrid": 7.216449660063518e-16,
+        "wb": 6.661338147750939e-16,
+        "average": 7.216449660063518e-16,
+        "moment": 7.771561172376096e-16
+      },
+      "mean": {
+        "index": 2.4295766016319613e-16,
+        "hybrid": 2.4295766016319613e-16,
+        "wb": 2.3659700741794785e-16,
+        "average": 2.4652348064159292e-16,
+        "moment": 2.4498150421850244e-16
+      }
+    },
+    {
+      "label": "mono",
+      "N": 2048,
+      "seed": 5,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 99,
+      "halfMax": 0.000732421875,
+      "full32Max": 1.1920928955078125e-7,
+      "err": {
+        "index": 7.216449660063518e-16,
+        "hybrid": 7.216449660063518e-16,
+        "wb": 7.771561172376096e-16,
+        "average": 8.326672684688674e-16,
+        "moment": 6.106226635438361e-16
+      },
+      "mean": {
+        "index": 2.4247579253098036e-16,
+        "hybrid": 2.4247579253098036e-16,
+        "wb": 2.361151397857321e-16,
+        "average": 2.3669338094439103e-16,
+        "moment": 2.3997008084345833e-16
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 512,
+      "seed": 0,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 33,
+      "halfMax": 0.00146484375,
+      "full32Max": 0.000728994607925415,
+      "err": {
+        "index": 0.0007289831245419487,
+        "hybrid": 0.0007289831245419487,
+        "wb": 0.000532496530571025,
+        "average": 0.0005346232660888295,
+        "moment": 0.00021230505299218994
+      },
+      "mean": {
+        "index": 0.00020267765961451788,
+        "hybrid": 0.00020267765961451788,
+        "wb": 0.00016882163895454844,
+        "average": 0.0001691729839062301,
+        "moment": 0.00003369855058820815
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 512,
+      "seed": 1,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 30,
+      "halfMax": 0.00146484375,
+      "full32Max": 0.0008101761341094971,
+      "err": {
+        "index": 0.0008101633844571632,
+        "hybrid": 0.0008101633844571632,
+        "wb": 0.0006905773597895015,
+        "average": 0.0006894829863564045,
+        "moment": 0.0001850078041901182
+      },
+      "mean": {
+        "index": 0.00020448903573435024,
+        "hybrid": 0.00020448903573435024,
+        "wb": 0.00014791005801074796,
+        "average": 0.0001479034904069396,
+        "moment": 0.00002999151137404279
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 512,
+      "seed": 2,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 37,
+      "halfMax": 0.001953125,
+      "full32Max": 0.0008189380168914795,
+      "err": {
+        "index": 0.0008189717913022476,
+        "hybrid": 0.0008189717913022476,
+        "wb": 0.0007358746311908471,
+        "average": 0.000735585598184485,
+        "moment": 0.00013553942163496702
+      },
+      "mean": {
+        "index": 0.00022169857928123666,
+        "hybrid": 0.00022169857928123666,
+        "wb": 0.00014862624507846377,
+        "average": 0.00014829378262405237,
+        "moment": 0.00003306942958752442
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 512,
+      "seed": 3,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 33,
+      "halfMax": 0.00146484375,
+      "full32Max": 0.0008646845817565918,
+      "err": {
+        "index": 0.0008646802626648409,
+        "hybrid": 0.0008646802626648409,
+        "wb": 0.0005262823705701192,
+        "average": 0.0005272379928699666,
+        "moment": 0.000163208686259686
+      },
+      "mean": {
+        "index": 0.00022667681118341429,
+        "hybrid": 0.00022667681118341429,
+        "wb": 0.0001564148057579626,
+        "average": 0.00015622266101018986,
+        "moment": 0.000031249100805774195
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 512,
+      "seed": 4,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 30,
+      "halfMax": 0.00146484375,
+      "full32Max": 0.000911027193069458,
+      "err": {
+        "index": 0.0009110630778048634,
+        "hybrid": 0.0009110630778048634,
+        "wb": 0.00043731884157460765,
+        "average": 0.00044459124218537704,
+        "moment": 0.00013856292844532936
+      },
+      "mean": {
+        "index": 0.0002383102329241629,
+        "hybrid": 0.0002383102329241629,
+        "wb": 0.00014516828928674418,
+        "average": 0.00014506485395803239,
+        "moment": 0.00003287289527125581
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 512,
+      "seed": 5,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 30,
+      "halfMax": 0.00146484375,
+      "full32Max": 0.0009590983390808105,
+      "err": {
+        "index": 0.0009590703972163217,
+        "hybrid": 0.0009590703972163217,
+        "wb": 0.0005551517431269803,
+        "average": 0.0005701561363569696,
+        "moment": 0.0001306111511438779
+      },
+      "mean": {
+        "index": 0.00019180139869573096,
+        "hybrid": 0.00019180139869573096,
+        "wb": 0.00014479225181724068,
+        "average": 0.00014489475966482856,
+        "moment": 0.00002803907775044652
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 2048,
+      "seed": 0,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 101,
+      "halfMax": 0.001953125,
+      "full32Max": 0.0016585290431976318,
+      "err": {
+        "index": 0.0016584845018924321,
+        "hybrid": 0.0016584845018924321,
+        "wb": 0.0013026928151269046,
+        "average": 0.0013049241482001595,
+        "moment": 0.0002625116329818544
+      },
+      "mean": {
+        "index": 0.0004980238721722921,
+        "hybrid": 0.0004980238721722921,
+        "wb": 0.00036985237709397513,
+        "average": 0.0003699992101889364,
+        "moment": 0.00006460747930929104
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 2048,
+      "seed": 1,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 101,
+      "halfMax": 0.001708984375,
+      "full32Max": 0.00148773193359375,
+      "err": {
+        "index": 0.0014877677098332764,
+        "hybrid": 0.0014877677098332764,
+        "wb": 0.0012659937162049495,
+        "average": 0.0012706757437773164,
+        "moment": 0.00018315172829463933
+      },
+      "mean": {
+        "index": 0.0005519764775727349,
+        "hybrid": 0.0005519764775727349,
+        "wb": 0.000410862445167515,
+        "average": 0.0004109440379475495,
+        "moment": 0.0000620625205742966
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 2048,
+      "seed": 2,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 100,
+      "halfMax": 0.001708984375,
+      "full32Max": 0.0016938745975494385,
+      "err": {
+        "index": 0.0016938802786602425,
+        "hybrid": 0.0016938802786602425,
+        "wb": 0.0011337265996131385,
+        "average": 0.0011387869152529873,
+        "moment": 0.00030322177625929925
+      },
+      "mean": {
+        "index": 0.0005626119224401845,
+        "hybrid": 0.0005626119224401845,
+        "wb": 0.0003610353391847496,
+        "average": 0.0003609778572582146,
+        "moment": 0.00006041923730318455
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 2048,
+      "seed": 3,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 100,
+      "halfMax": 0.001953125,
+      "full32Max": 0.0018732845783233643,
+      "err": {
+        "index": 0.0018732797744284158,
+        "hybrid": 0.0018732797744284158,
+        "wb": 0.0010074270790885187,
+        "average": 0.001007543840407077,
+        "moment": 0.00018488605400662772
+      },
+      "mean": {
+        "index": 0.0005451132483900693,
+        "hybrid": 0.0005451132483900693,
+        "wb": 0.00038320564115250117,
+        "average": 0.0003830926725592899,
+        "moment": 0.00006005697447585406
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 2048,
+      "seed": 4,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 102,
+      "halfMax": 0.00244140625,
+      "full32Max": 0.0018822252750396729,
+      "err": {
+        "index": 0.001882233503712416,
+        "hybrid": 0.001882233503712416,
+        "wb": 0.0013733482644023853,
+        "average": 0.0013814976550042268,
+        "moment": 0.00039265516393871547
+      },
+      "mean": {
+        "index": 0.0005960485921885669,
+        "hybrid": 0.0005960485921885669,
+        "wb": 0.0004174604552716219,
+        "average": 0.00041706541125198005,
+        "moment": 0.00006852083288095485
+      }
+    },
+    {
+      "label": "near_hue",
+      "N": 2048,
+      "seed": 5,
+      "mode": "index",
+      "skip": 1,
+      "bound": 0.003906249999999778,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 99,
+      "halfMax": 0.001708984375,
+      "full32Max": 0.0014681518077850342,
+      "err": {
+        "index": 0.0014681054017871564,
+        "hybrid": 0.0014681054017871564,
+        "wb": 0.0012099013214794119,
+        "average": 0.001213013503196636,
+        "moment": 0.00020671637469021897
+      },
+      "mean": {
+        "index": 0.0005108169079289059,
+        "hybrid": 0.0005108169079289059,
+        "wb": 0.0003921590623113797,
+        "average": 0.0003919232931808962,
+        "moment": 0.00005985988257914092
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 512,
+      "seed": 0,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 29,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0014658049080576996,
+        "hybrid": 0,
+        "wb": 0.0008283267354027846,
+        "average": 0.0008176110908144629,
+        "moment": 0.0001889279904579988
+      },
+      "mean": {
+        "index": 0.00036372851712302464,
+        "hybrid": 0,
+        "wb": 0.0002528965727268977,
+        "average": 0.00025299306058163993,
+        "moment": 0.000044211938427194284
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 512,
+      "seed": 1,
+      "mode": "bins",
+      "skip": 0.03125,
+      "bound": 0.0037177526832734564,
+      "rawComparisons": 11520,
+      "candidateComparisons": 2480,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 30,
+      "halfMax": 0.000732421875,
+      "full32Max": 0.00006757676601409912,
+      "err": {
+        "index": 0.00175982882071557,
+        "hybrid": 0.00006759843119030773,
+        "wb": 0.0012964156673626603,
+        "average": 0.001326223836797591,
+        "moment": 0.00021544860227862284
+      },
+      "mean": {
+        "index": 0.0004255973878091069,
+        "hybrid": 0.0000011422538259741113,
+        "wb": 0.00027074377916504975,
+        "average": 0.0002719019275628967,
+        "moment": 0.000044462796142838466
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 512,
+      "seed": 2,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 38,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0015473980972267598,
+        "hybrid": 0,
+        "wb": 0.0011127910559651233,
+        "average": 0.0010899376517743975,
+        "moment": 0.00025339439240490425
+      },
+      "mean": {
+        "index": 0.00036017483148253533,
+        "hybrid": 0,
+        "wb": 0.0002579572031138482,
+        "average": 0.0002588423395462442,
+        "moment": 0.00004581357130487991
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 512,
+      "seed": 3,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 31,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0015035850345787027,
+        "hybrid": 0,
+        "wb": 0.0009690194940829011,
+        "average": 0.0009540648204219848,
+        "moment": 0.0001820493971419479
+      },
+      "mean": {
+        "index": 0.000342356719039907,
+        "hybrid": 0,
+        "wb": 0.0002496621933166712,
+        "average": 0.00024984348263497205,
+        "moment": 0.00004511693576506357
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 512,
+      "seed": 4,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 33,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0014446317868540004,
+        "hybrid": 0,
+        "wb": 0.001106399664376423,
+        "average": 0.001105674990799832,
+        "moment": 0.00019813768609028282
+      },
+      "mean": {
+        "index": 0.00035212894696617003,
+        "hybrid": 0,
+        "wb": 0.00026032098233303856,
+        "average": 0.00026079103326489086,
+        "moment": 0.00004849379916442123
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 512,
+      "seed": 5,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 29,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.001306865402033508,
+        "hybrid": 0,
+        "wb": 0.0011627453424295497,
+        "average": 0.0011601458433818657,
+        "moment": 0.0001880191368209827
+      },
+      "mean": {
+        "index": 0.00032417475195955933,
+        "hybrid": 0,
+        "wb": 0.00024068285624281023,
+        "average": 0.00024037840544405896,
+        "moment": 0.00004634491813085106
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 2048,
+      "seed": 0,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 104,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0034618415882176623,
+        "hybrid": 0,
+        "wb": 0.002309059955670212,
+        "average": 0.00230776792551185,
+        "moment": 0.0004937032336994607
+      },
+      "mean": {
+        "index": 0.0009981406446580186,
+        "hybrid": 0,
+        "wb": 0.0006695485891298882,
+        "average": 0.0006701258998310702,
+        "moment": 0.00010857352763204533
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 2048,
+      "seed": 1,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 103,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0029075517858367927,
+        "hybrid": 0,
+        "wb": 0.002057540453955675,
+        "average": 0.0020609485175130393,
+        "moment": 0.0004262702941190133
+      },
+      "mean": {
+        "index": 0.0009913358560492613,
+        "hybrid": 0,
+        "wb": 0.0007256649302430011,
+        "average": 0.000725400636989568,
+        "moment": 0.00011408865771951642
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 2048,
+      "seed": 2,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 96,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0027502624223853522,
+        "hybrid": 0,
+        "wb": 0.0022407909929089698,
+        "average": 0.002235213999704777,
+        "moment": 0.0004115247445511949
+      },
+      "mean": {
+        "index": 0.0009378253776077762,
+        "hybrid": 0,
+        "wb": 0.000719063924334715,
+        "average": 0.0007202712784792645,
+        "moment": 0.00010229066558091422
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 2048,
+      "seed": 3,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 94,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0036798932168704,
+        "hybrid": 0,
+        "wb": 0.0021615385271170906,
+        "average": 0.0021478386282509643,
+        "moment": 0.00036095600722013677
+      },
+      "mean": {
+        "index": 0.0009602907323140604,
+        "hybrid": 0,
+        "wb": 0.0007153299372232807,
+        "average": 0.0007162621876492533,
+        "moment": 0.00010364632074940192
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 2048,
+      "seed": 4,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 104,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0028498987362562955,
+        "hybrid": 0,
+        "wb": 0.002220360791068632,
+        "average": 0.0022192705080423814,
+        "moment": 0.0003707576203816343
+      },
+      "mean": {
+        "index": 0.0009918788752010077,
+        "hybrid": 0,
+        "wb": 0.0007375184478508269,
+        "average": 0.0007390983401832532,
+        "moment": 0.00010360798171533939
+      }
+    },
+    {
+      "label": "mid_hue",
+      "N": 2048,
+      "seed": 5,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 102,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0038369608916473674,
+        "hybrid": 0,
+        "wb": 0.0022987282849147306,
+        "average": 0.002295659790770843,
+        "moment": 0.0005206265058594339
+      },
+      "mean": {
+        "index": 0.001031303356900195,
+        "hybrid": 0,
+        "wb": 0.0007583006631749726,
+        "average": 0.0007597063908048782,
+        "moment": 0.00010931343504721455
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 512,
+      "seed": 0,
+      "mode": "bins",
+      "skip": 0.25,
+      "bound": 0.0037810859148055265,
+      "rawComparisons": 11520,
+      "candidateComparisons": 1920,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 29,
+      "halfMax": 0.00048828125,
+      "full32Max": 0.000005364418029785156,
+      "err": {
+        "index": 0.00011820096797678092,
+        "hybrid": 0.000005355528634412576,
+        "wb": 0.008982096080096535,
+        "average": 0.00006203809887038447,
+        "moment": 0.0000155967171420468
+      },
+      "mean": {
+        "index": 0.000022550759056246066,
+        "hybrid": 2.3129203406310326e-7,
+        "wb": 0.0026040352561182175,
+        "average": 0.00001526275035281843,
+        "moment": 0.000002659910841657672
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 512,
+      "seed": 1,
+      "mode": "bins",
+      "skip": 0.21875,
+      "bound": 0.0034519932433263456,
+      "rawComparisons": 11520,
+      "candidateComparisons": 2000,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 35,
+      "halfMax": 0.000244140625,
+      "full32Max": 0.000007927417755126953,
+      "err": {
+        "index": 0.0001856624712772703,
+        "hybrid": 0.000007924162477523922,
+        "wb": 0.012248580873784456,
+        "average": 0.00014095691918994402,
+        "moment": 0.000014325339287926675
+      },
+      "mean": {
+        "index": 0.000025120739037849198,
+        "hybrid": 3.032557358681378e-7,
+        "wb": 0.0026138853277997707,
+        "average": 0.000017347045372694773,
+        "moment": 0.0000032290433166500757
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 512,
+      "seed": 2,
+      "mode": "bins",
+      "skip": 0.21875,
+      "bound": 0.0035674066026452067,
+      "rawComparisons": 11520,
+      "candidateComparisons": 2000,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 33,
+      "halfMax": 0.00048828125,
+      "full32Max": 0.000005632638931274414,
+      "err": {
+        "index": 0.00011867511991009438,
+        "hybrid": 0.0000056067830359607385,
+        "wb": 0.008442358508542566,
+        "average": 0.00006789423685082951,
+        "moment": 0.000012574737631734778
+      },
+      "mean": {
+        "index": 0.000020419440661533412,
+        "hybrid": 1.3076727626270657e-7,
+        "wb": 0.0024816379402042045,
+        "average": 0.000014513244442411308,
+        "moment": 0.0000025223523930203667
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 512,
+      "seed": 3,
+      "mode": "bins",
+      "skip": 0.21875,
+      "bound": 0.0034541994173249435,
+      "rawComparisons": 11520,
+      "candidateComparisons": 2000,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 28,
+      "halfMax": 0.000244140625,
+      "full32Max": 0.000011086463928222656,
+      "err": {
+        "index": 0.00009593625053955224,
+        "hybrid": 0.000011018891100555983,
+        "wb": 0.007282412534087859,
+        "average": 0.0000791218183256448,
+        "moment": 0.000012139468520355745
+      },
+      "mean": {
+        "index": 0.000023094162388342264,
+        "hybrid": 4.281848630646879e-7,
+        "wb": 0.002632960988327963,
+        "average": 0.00001519869751409678,
+        "moment": 0.0000030239566156508923
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 512,
+      "seed": 4,
+      "mode": "bins",
+      "skip": 0.25,
+      "bound": 0.003811358770241524,
+      "rawComparisons": 11520,
+      "candidateComparisons": 1920,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 30,
+      "halfMax": 0.00048828125,
+      "full32Max": 0.000010922551155090332,
+      "err": {
+        "index": 0.00012148164095593383,
+        "hybrid": 0.000010925822223506465,
+        "wb": 0.007383812346960145,
+        "average": 0.00005304072351430822,
+        "moment": 0.000014620733141956777
+      },
+      "mean": {
+        "index": 0.000021839361758308482,
+        "hybrid": 5.481009719606133e-7,
+        "wb": 0.0025977357179388233,
+        "average": 0.00001589022395788576,
+        "moment": 0.0000028656159375243107
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 512,
+      "seed": 5,
+      "mode": "bins",
+      "skip": 0.21875,
+      "bound": 0.0035863075015765133,
+      "rawComparisons": 11520,
+      "candidateComparisons": 2000,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 31,
+      "halfMax": 0.000244140625,
+      "full32Max": 0.000012814998626708984,
+      "err": {
+        "index": 0.00015892574883491495,
+        "hybrid": 0.000012870447776813787,
+        "wb": 0.008837890127922493,
+        "average": 0.00006789616748380245,
+        "moment": 0.000012436012875885472
+      },
+      "mean": {
+        "index": 0.000023360284656866197,
+        "hybrid": 2.930533977504617e-7,
+        "wb": 0.002662823992961543,
+        "average": 0.000016436109153220655,
+        "moment": 0.000003085032342946742
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 2048,
+      "seed": 0,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 108,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0005936147401680858,
+        "hybrid": 0,
+        "wb": 0.018715571157428723,
+        "average": 0.00042787430235047275,
+        "moment": 0.00006699651763403258
+      },
+      "mean": {
+        "index": 0.00018814816961426495,
+        "hybrid": 0,
+        "wb": 0.005477411846622125,
+        "average": 0.0001335926245468224,
+        "moment": 0.00001535083195347646
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 2048,
+      "seed": 1,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 110,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0008675208516679966,
+        "hybrid": 0,
+        "wb": 0.016318064993491144,
+        "average": 0.0004113597967617677,
+        "moment": 0.000060590420299100334
+      },
+      "mean": {
+        "index": 0.00018921113641675677,
+        "hybrid": 0,
+        "wb": 0.00539121265729579,
+        "average": 0.00013625793313111159,
+        "moment": 0.000017181271411021394
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 2048,
+      "seed": 2,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 99,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0005971183964279814,
+        "hybrid": 0,
+        "wb": 0.019419951045339168,
+        "average": 0.0004378702785045874,
+        "moment": 0.00006185474662739887
+      },
+      "mean": {
+        "index": 0.0001803003071289033,
+        "hybrid": 0,
+        "wb": 0.005297883974720665,
+        "average": 0.00012843113105152538,
+        "moment": 0.000016617962144588943
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 2048,
+      "seed": 3,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 99,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0006091239857284048,
+        "hybrid": 0,
+        "wb": 0.01744705110313441,
+        "average": 0.000560676604163618,
+        "moment": 0.00006483429633774573
+      },
+      "mean": {
+        "index": 0.00016142115710700468,
+        "hybrid": 0,
+        "wb": 0.005186295777604621,
+        "average": 0.00012615313563266292,
+        "moment": 0.00001620410819282908
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 2048,
+      "seed": 4,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 102,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0004951734544836606,
+        "hybrid": 0,
+        "wb": 0.014740031234872497,
+        "average": 0.00038348395704124183,
+        "moment": 0.00006382628180309768
+      },
+      "mean": {
+        "index": 0.0001790937449977801,
+        "hybrid": 0,
+        "wb": 0.005214472622580761,
+        "average": 0.00012559201603296635,
+        "moment": 0.000016931933824750865
+      }
+    },
+    {
+      "label": "low_alpha_color",
+      "N": 2048,
+      "seed": 5,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 99,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.0007191926570481733,
+        "hybrid": 0,
+        "wb": 0.013871920558871986,
+        "average": 0.00036262416021301536,
+        "moment": 0.000059230641100416204
+      },
+      "mean": {
+        "index": 0.0001641896117182894,
+        "hybrid": 0,
+        "wb": 0.0048535210758887904,
+        "average": 0.00011127701488452104,
+        "moment": 0.000014985957813231465
+      }
+    },
+    {
+      "label": "layered",
+      "N": 512,
+      "seed": 0,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 36,
+      "halfMax": 0.0009765625,
+      "full32Max": 1.1920928955078125e-7,
+      "err": {
+        "index": 0.36492811898683825,
+        "hybrid": 4.440892098500626e-16,
+        "wb": 0.2765512964957294,
+        "average": 0.27743958617867215,
+        "moment": 0.048828670946135855
+      },
+      "mean": {
+        "index": 0.12170021285431955,
+        "hybrid": 7.19910242530375e-17,
+        "wb": 0.11891111637388045,
+        "average": 0.11912854623050143,
+        "moment": 0.010072083783451027
+      }
+    },
+    {
+      "label": "layered",
+      "N": 512,
+      "seed": 1,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 29,
+      "halfMax": 0.0009765625,
+      "full32Max": 1.7881393432617188e-7,
+      "err": {
+        "index": 0.34967993812059966,
+        "hybrid": 3.3306690738754696e-16,
+        "wb": 0.26879683534450377,
+        "average": 0.2687956367847982,
+        "moment": 0.036452954594227815
+      },
+      "mean": {
+        "index": 0.1366285950822299,
+        "hybrid": 7.878535786727998e-17,
+        "wb": 0.12418245357039183,
+        "average": 0.12441898566457607,
+        "moment": 0.009396994926078655
+      }
+    },
+    {
+      "label": "layered",
+      "N": 512,
+      "seed": 2,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 31,
+      "halfMax": 0.0009765625,
+      "full32Max": 1.4901161193847656e-7,
+      "err": {
+        "index": 0.32324766371023567,
+        "hybrid": 4.440892098500626e-16,
+        "wb": 0.2787551999958765,
+        "average": 0.2789214946432397,
+        "moment": 0.05340197801260688
+      },
+      "mean": {
+        "index": 0.11458153961719275,
+        "hybrid": 7.19910242530375e-17,
+        "wb": 0.111907538824403,
+        "average": 0.11213022902760672,
+        "moment": 0.01045638897788655
+      }
+    },
+    {
+      "label": "layered",
+      "N": 512,
+      "seed": 3,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 35,
+      "halfMax": 0.0009765625,
+      "full32Max": 1.1920928955078125e-7,
+      "err": {
+        "index": 0.38354738695109997,
+        "hybrid": 4.440892098500626e-16,
+        "wb": 0.27963587329147754,
+        "average": 0.2804511635086516,
+        "moment": 0.04437776907142271
+      },
+      "mean": {
+        "index": 0.128227124201458,
+        "hybrid": 7.464129623022428e-17,
+        "wb": 0.11975394158629864,
+        "average": 0.11998931802426036,
+        "moment": 0.00964152740688632
+      }
+    },
+    {
+      "label": "layered",
+      "N": 512,
+      "seed": 4,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 37,
+      "halfMax": 0.0009765625,
+      "full32Max": 1.1920928955078125e-7,
+      "err": {
+        "index": 0.3717843228728128,
+        "hybrid": 3.3306690738754696e-16,
+        "wb": 0.2837732682640975,
+        "average": 0.28410308189518035,
+        "moment": 0.043213053863505824
+      },
+      "mean": {
+        "index": 0.1273993398881449,
+        "hybrid": 6.84733905378623e-17,
+        "wb": 0.11792721025486065,
+        "average": 0.11815241119690671,
+        "moment": 0.009518637218227268
+      }
+    },
+    {
+      "label": "layered",
+      "N": 512,
+      "seed": 5,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 16384,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 31,
+      "halfMax": 0.0009765625,
+      "full32Max": 1.1920928955078125e-7,
+      "err": {
+        "index": 0.4135627511650206,
+        "hybrid": 3.3306690738754696e-16,
+        "wb": 0.2809269484302287,
+        "average": 0.2809269484302286,
+        "moment": 0.047626594638581654
+      },
+      "mean": {
+        "index": 0.1276301994589202,
+        "hybrid": 7.719519468096792e-17,
+        "wb": 0.1165745350134284,
+        "average": 0.11687298386918352,
+        "moment": 0.01147547870156105
+      }
+    },
+    {
+      "label": "layered",
+      "N": 2048,
+      "seed": 0,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 65536,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 100,
+      "halfMax": 0.00146484375,
+      "full32Max": 1.7881393432617188e-7,
+      "err": {
+        "index": 0.5444539358697559,
+        "hybrid": 1.2212453270876722e-15,
+        "wb": 0.42765657297918747,
+        "average": 0.427851233350359,
+        "moment": 0.060231738384324496
+      },
+      "mean": {
+        "index": 0.35094118481074693,
+        "hybrid": 3.3484981762674534e-16,
+        "wb": 0.3681229787130469,
+        "average": 0.3683725556258331,
+        "moment": 0.01204117131910251
+      }
+    },
+    {
+      "label": "layered",
+      "N": 2048,
+      "seed": 1,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 65536,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 100,
+      "halfMax": 0.0009765625,
+      "full32Max": 1.7881393432617188e-7,
+      "err": {
+        "index": 0.5381907393074374,
+        "hybrid": 1.1102230246251565e-15,
+        "wb": 0.42323869987998153,
+        "average": 0.4233986522078309,
+        "moment": 0.05633396891278841
+      },
+      "mean": {
+        "index": 0.3773817110220727,
+        "hybrid": 3.335969617829843e-16,
+        "wb": 0.3674048047260554,
+        "average": 0.36764269746119793,
+        "moment": 0.011498385349778272
+      }
+    },
+    {
+      "label": "layered",
+      "N": 2048,
+      "seed": 2,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 65536,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 106,
+      "halfMax": 0.00146484375,
+      "full32Max": 1.7881393432617188e-7,
+      "err": {
+        "index": 0.5503686311402647,
+        "hybrid": 1.1102230246251565e-15,
+        "wb": 0.44809549107955443,
+        "average": 0.4482883033916261,
+        "moment": 0.08463901102951954
+      },
+      "mean": {
+        "index": 0.3743517709409516,
+        "hybrid": 3.3287416033466064e-16,
+        "wb": 0.3698609387212149,
+        "average": 0.37009738306758666,
+        "moment": 0.012363151334310008
+      }
+    },
+    {
+      "label": "layered",
+      "N": 2048,
+      "seed": 3,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 65536,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 108,
+      "halfMax": 0.00146484375,
+      "full32Max": 1.1920928955078125e-7,
+      "err": {
+        "index": 0.5442305511876402,
+        "hybrid": 9.992007221626409e-16,
+        "wb": 0.4403462647878013,
+        "average": 0.44043378609359046,
+        "moment": 0.10223421765519997
+      },
+      "mean": {
+        "index": 0.3735777388446288,
+        "hybrid": 3.1586423291744364e-16,
+        "wb": 0.35849909343056413,
+        "average": 0.35871681794398286,
+        "moment": 0.014174183165142509
+      }
+    },
+    {
+      "label": "layered",
+      "N": 2048,
+      "seed": 4,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 65536,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 100,
+      "halfMax": 0.00146484375,
+      "full32Max": 1.1920928955078125e-7,
+      "err": {
+        "index": 0.564872896825812,
+        "hybrid": 1.3322676295501878e-15,
+        "wb": 0.435699074578877,
+        "average": 0.435714496409099,
+        "moment": 0.055467147760864144
+      },
+      "mean": {
+        "index": 0.3881575687957369,
+        "hybrid": 3.406322292133347e-16,
+        "wb": 0.3713707726283675,
+        "average": 0.3716021545122841,
+        "moment": 0.011577605010162362
+      }
+    },
+    {
+      "label": "layered",
+      "N": 2048,
+      "seed": 5,
+      "mode": "bins",
+      "skip": 1,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 0,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 65536,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 101,
+      "halfMax": 0.00146484375,
+      "full32Max": 1.7881393432617188e-7,
+      "err": {
+        "index": 0.5505580892787653,
+        "hybrid": 1.1102230246251565e-15,
+        "wb": 0.43266347529599264,
+        "average": 0.43270682491319706,
+        "moment": 0.07145031631585275
+      },
+      "mean": {
+        "index": 0.3613566715999317,
+        "hybrid": 3.4680013490569667e-16,
+        "wb": 0.3744933462673408,
+        "average": 0.3747267768620606,
+        "moment": 0.011538287004033273
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 512,
+      "seed": 0,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 30,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.18737048095255693,
+        "hybrid": 0,
+        "wb": 0.13065670796104556,
+        "average": 0.1301543276767539,
+        "moment": 0.02983695027674793
+      },
+      "mean": {
+        "index": 0.041255466169389084,
+        "hybrid": 0,
+        "wb": 0.031139110979154148,
+        "average": 0.0311593396891303,
+        "moment": 0.005890757132291243
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 512,
+      "seed": 1,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 30,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.18223448657771635,
+        "hybrid": 0,
+        "wb": 0.12902804302914012,
+        "average": 0.1292188721969713,
+        "moment": 0.034235936790839805
+      },
+      "mean": {
+        "index": 0.04101963471438977,
+        "hybrid": 0,
+        "wb": 0.02853145531190221,
+        "average": 0.02850551913265241,
+        "moment": 0.006155453647444535
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 512,
+      "seed": 2,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 34,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.18921436536955627,
+        "hybrid": 0,
+        "wb": 0.13978507328916992,
+        "average": 0.1397899722763644,
+        "moment": 0.029746683034228005
+      },
+      "mean": {
+        "index": 0.042731047012275786,
+        "hybrid": 0,
+        "wb": 0.034050858044400986,
+        "average": 0.03405553545289402,
+        "moment": 0.006450643482101243
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 512,
+      "seed": 3,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 33,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.1950646314090449,
+        "hybrid": 0,
+        "wb": 0.13297425379847438,
+        "average": 0.13264658283674147,
+        "moment": 0.03278810664549603
+      },
+      "mean": {
+        "index": 0.045880885222650214,
+        "hybrid": 0,
+        "wb": 0.03747617317919063,
+        "average": 0.0374403638389081,
+        "moment": 0.007512911143977039
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 512,
+      "seed": 4,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 26,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.16903923050070147,
+        "hybrid": 0,
+        "wb": 0.11125130757497109,
+        "average": 0.11132941430349119,
+        "moment": 0.03321198151780447
+      },
+      "mean": {
+        "index": 0.04268613430129363,
+        "hybrid": 0,
+        "wb": 0.02949771113765419,
+        "average": 0.029501516664754576,
+        "moment": 0.006787153839633882
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 512,
+      "seed": 5,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 34,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.1670478466760939,
+        "hybrid": 0,
+        "wb": 0.1448835484894972,
+        "average": 0.14384748820598142,
+        "moment": 0.033689669046437054
+      },
+      "mean": {
+        "index": 0.041002378236359556,
+        "hybrid": 0,
+        "wb": 0.03185056450758353,
+        "average": 0.03186505368756436,
+        "moment": 0.006887068233555653
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 2048,
+      "seed": 0,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 100,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.23855781233364876,
+        "hybrid": 0,
+        "wb": 0.18661899875358262,
+        "average": 0.18635078324497745,
+        "moment": 0.05707689422992468
+      },
+      "mean": {
+        "index": 0.06925824151757759,
+        "hybrid": 0,
+        "wb": 0.05080137732725466,
+        "average": 0.05079268200615373,
+        "moment": 0.010831648737373205
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 2048,
+      "seed": 1,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 103,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.27467200796416547,
+        "hybrid": 0,
+        "wb": 0.19636001231532002,
+        "average": 0.19621343947361503,
+        "moment": 0.04250236119036743
+      },
+      "mean": {
+        "index": 0.0704631657416436,
+        "hybrid": 0,
+        "wb": 0.049724330656908705,
+        "average": 0.0497434879578873,
+        "moment": 0.010807004148697459
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 2048,
+      "seed": 2,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 95,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.36376128469919167,
+        "hybrid": 0,
+        "wb": 0.1702143885585058,
+        "average": 0.17049627216127156,
+        "moment": 0.05548706904987666
+      },
+      "mean": {
+        "index": 0.0924707756704188,
+        "hybrid": 0,
+        "wb": 0.048780168654579244,
+        "average": 0.0487732344547879,
+        "moment": 0.012355349575037367
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 2048,
+      "seed": 3,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 97,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.33157032912131446,
+        "hybrid": 0,
+        "wb": 0.20488602823464408,
+        "average": 0.20507998431231106,
+        "moment": 0.07761154626916417
+      },
+      "mean": {
+        "index": 0.09196413592824147,
+        "hybrid": 0,
+        "wb": 0.058872552617810915,
+        "average": 0.05887350456731452,
+        "moment": 0.011033837938152876
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 2048,
+      "seed": 4,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 106,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.28808350744129013,
+        "hybrid": 0,
+        "wb": 0.20424220773727747,
+        "average": 0.20424220773727753,
+        "moment": 0.05767098659496056
+      },
+      "mean": {
+        "index": 0.0794194958691412,
+        "hybrid": 0,
+        "wb": 0.05450905447313889,
+        "average": 0.05450790284205023,
+        "moment": 0.011198378597684923
+      }
+    },
+    {
+      "label": "mixed_hair",
+      "N": 2048,
+      "seed": 5,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 103,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.3061941845564849,
+        "hybrid": 0,
+        "wb": 0.19628381279260812,
+        "average": 0.19653922233781193,
+        "moment": 0.07300064426186659
+      },
+      "mean": {
+        "index": 0.07990401919607135,
+        "hybrid": 0,
+        "wb": 0.053705536184288465,
+        "average": 0.05376910216603806,
+        "moment": 0.011724479695087338
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 512,
+      "seed": 0,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 34,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.8314044954906596,
+        "hybrid": 0,
+        "wb": 0.5106839315993935,
+        "average": 0.5104031651305772,
+        "moment": 0.19585027033333519
+      },
+      "mean": {
+        "index": 0.2589399282402198,
+        "hybrid": 0,
+        "wb": 0.19373069422020106,
+        "average": 0.19384785063995064,
+        "moment": 0.03880544891976361
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 512,
+      "seed": 1,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 37,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.796469136029266,
+        "hybrid": 0,
+        "wb": 0.6083418366117154,
+        "average": 0.6083796230870778,
+        "moment": 0.21199448484458006
+      },
+      "mean": {
+        "index": 0.27655521760626217,
+        "hybrid": 0,
+        "wb": 0.22069994261221992,
+        "average": 0.22071317305804683,
+        "moment": 0.04724407042193515
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 512,
+      "seed": 2,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 27,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.831203177124868,
+        "hybrid": 0,
+        "wb": 0.5122376267096242,
+        "average": 0.5120474752361281,
+        "moment": 0.2028286973376074
+      },
+      "mean": {
+        "index": 0.28869070886248716,
+        "hybrid": 0,
+        "wb": 0.21539041106586984,
+        "average": 0.21543190845721735,
+        "moment": 0.04665546895821187
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 512,
+      "seed": 3,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 32,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.7923679803758281,
+        "hybrid": 0,
+        "wb": 0.6205561296325761,
+        "average": 0.6205560777686551,
+        "moment": 0.22686211745065404
+      },
+      "mean": {
+        "index": 0.28888930009669367,
+        "hybrid": 0,
+        "wb": 0.2183677258502236,
+        "average": 0.21835989652701598,
+        "moment": 0.04125647737274336
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 512,
+      "seed": 4,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 32,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.7992504533780194,
+        "hybrid": 0,
+        "wb": 0.5483008211541694,
+        "average": 0.5483781938612664,
+        "moment": 0.2303275067604049
+      },
+      "mean": {
+        "index": 0.3246023383414312,
+        "hybrid": 0,
+        "wb": 0.21887656765016328,
+        "average": 0.21892686825950103,
+        "moment": 0.046274068942853526
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 512,
+      "seed": 5,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 11520,
+      "candidateComparisons": 11520,
+      "exactBinnedComparisons": 2560,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 32768,
+      "source": {
+        "sortDispatch": 1,
+        "globalMergePass": 0,
+        "sharedInner": 0,
+        "fillSort": 1,
+        "compareSlots": 11520
+      },
+      "maxOverlap": 28,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.8225492995442824,
+        "hybrid": 0,
+        "wb": 0.5240333888612885,
+        "average": 0.5240333888612885,
+        "moment": 0.20952778024790886
+      },
+      "mean": {
+        "index": 0.2322928267381116,
+        "hybrid": 0,
+        "wb": 0.20779089012977545,
+        "average": 0.20784303405310608,
+        "moment": 0.04138931056949413
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 2048,
+      "seed": 0,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 101,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.9131209565128284,
+        "hybrid": 0,
+        "wb": 0.5595877307746445,
+        "average": 0.5585589898210768,
+        "moment": 0.3495618494786676
+      },
+      "mean": {
+        "index": 0.3290536767432979,
+        "hybrid": 0,
+        "wb": 0.2645527303977885,
+        "average": 0.2645210819443098,
+        "moment": 0.07793382565865693
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 2048,
+      "seed": 1,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 102,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.9257670516519451,
+        "hybrid": 0,
+        "wb": 0.6942135900752582,
+        "average": 0.6941935422417381,
+        "moment": 0.25270611293564893
+      },
+      "mean": {
+        "index": 0.3690731207508695,
+        "hybrid": 0,
+        "wb": 0.28691554241312667,
+        "average": 0.2869144255386444,
+        "moment": 0.07731836612728123
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 2048,
+      "seed": 2,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 101,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.935931226737957,
+        "hybrid": 0,
+        "wb": 0.6175095234394812,
+        "average": 0.6174805119851163,
+        "moment": 0.2946810785706569
+      },
+      "mean": {
+        "index": 0.3657680886035213,
+        "hybrid": 0,
+        "wb": 0.27759831751812236,
+        "average": 0.2776177004105408,
+        "moment": 0.07524478499742805
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 2048,
+      "seed": 3,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 103,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.8664522949489304,
+        "hybrid": 0,
+        "wb": 0.5904119677762414,
+        "average": 0.5905825215796975,
+        "moment": 0.3313730607869512
+      },
+      "mean": {
+        "index": 0.363336175361028,
+        "hybrid": 0,
+        "wb": 0.2824021401712922,
+        "average": 0.2824493096831252,
+        "moment": 0.07456420725369761
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 2048,
+      "seed": 4,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 94,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.871361966242707,
+        "hybrid": 0,
+        "wb": 0.6180035521878017,
+        "average": 0.618277905589392,
+        "moment": 0.31832067009519294
+      },
+      "mean": {
+        "index": 0.36311026379471856,
+        "hybrid": 0,
+        "wb": 0.28305859724853943,
+        "average": 0.2830772022715901,
+        "moment": 0.07652964396145273
+      }
+    },
+    {
+      "label": "saturated",
+      "N": 2048,
+      "seed": 5,
+      "mode": "exact",
+      "skip": 0,
+      "bound": 0,
+      "rawComparisons": 67584,
+      "candidateComparisons": 67584,
+      "exactBinnedComparisons": 21504,
+      "histRecordBytes": 0,
+      "radixRecordBytes": 131072,
+      "source": {
+        "sortDispatch": 6,
+        "globalMergePass": 3,
+        "sharedInner": 2,
+        "fillSort": 1,
+        "compareSlots": 67584
+      },
+      "maxOverlap": 95,
+      "halfMax": 0,
+      "full32Max": 0,
+      "err": {
+        "index": 0.9099409685214376,
+        "hybrid": 0,
+        "wb": 0.5684624709845467,
+        "average": 0.5684365281336127,
+        "moment": 0.2348083585524341
+      },
+      "mean": {
+        "index": 0.3839493123755357,
+        "hybrid": 0,
+        "wb": 0.2791829017581038,
+        "average": 0.2791451148562503,
+        "moment": 0.06743380309005427
+      }
+    }
+  ]
+}
