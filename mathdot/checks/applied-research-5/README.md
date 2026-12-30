@@ -19,19 +19,7 @@ Part of what is left is the outline: the edge of the ground stays straight.
 - **A fault fixed:** dark specks along mipmap borders, seen with the software driver only.
 - **Which to choose:** `heightmap_relief` on `review/claude-cloud-relief` does triplanar walls and ordinary materials, but its shadows stay flat. This piece is for shaders of your own.
 
-## Time on a graphics card
-
-Radeon RX 9060 XT, Direct3D 12, quiet PC, whole frame in ms.
-
-| | relief as before | bent shadows | its own depth too |
-| --- | --- | --- | --- |
-| this test scene, 960 by 540 | 0.405 | 0.406 | 0.518 |
-| a quay in a real game, game camera, 1080p, FSR 4 | 3.86 | 4.11 | **11.65** |
-| the same quay at eye level | 3.37 | 3.72 | **7.79** |
-
-- **Bent shadows are cheap:** nothing here, 0.25 to 0.35 ms on the quay.
-- **Measure before you write `DEPTH`.** On the quay, one very large floor that also lies under other things, it doubled or tripled the frame. On a city's paving it added nothing. The likely reason is that a shader that writes depth turns off the early depth test, so hidden stones are worked out as well. That wasn't tested.
-- Use `DEPTH` for small pieces of floor that things really stand in, not for the ground of a whole place.
+**Bent shadows are cheap:** nothing in this scene, 0.25 to 0.35 ms on a harbor quay in a game at 1080p.
 
 `exact_deep_parallax.patch` is an idea that was built and dropped. That one, the glow of the sun and brushed metal are in [FAILED_RESULTS.md](../../research/FAILED_RESULTS.md).
 
@@ -41,29 +29,24 @@ Otherwise made on 2026-12-30 with the software driver llvmpipe (Vulkan). **Not k
 
 ## The cost of writing DEPTH
 
-Whole frames on the Radeon in ms, with Direct3D 12 and the lines as they were first written:
+**The first lines for `DEPTH` had a mistake.** They kept the shadow maps at the mesh's own depth, but still ran the whole search there. Without `DEPTH`, the graphics card drops that work, because nothing uses it. With `DEPTH` it can't. The lines in the piece now skip the search in shadow maps. The picture is the same.
 
-| Scene | relief as before | bent shadows | `DEPTH` too |
-| --- | --- | --- | --- |
-| this one, 960 by 540 | 0.405 | 0.406 | 0.518 |
-| a harbor quay in a game, 1080p with FSR 4 | 3.86 | 4.11 | 11.65 |
+Radeon RX 9060 XT, quiet PC, whole frame in ms:
 
-**Those first lines had a mistake.** They kept the shadow maps at the mesh's own depth, but still ran the whole search there. Without `DEPTH`, the graphics card drops that work, because nothing uses it. With `DEPTH` it can't. The lines in the piece now skip the search in shadow maps. The picture is the same to the last bit.
+| Scene | bent shadows | `DEPTH`, first lines | `DEPTH`, new lines | with `depth_only_behind` |
+| --- | --- | --- | --- | --- |
+| harbor quay in a game, game camera, 1080p, FSR 4, Direct3D 12 | 4.12 | 11.62 | 6.82 | not measured |
+| the same at eye level | 3.73 | 7.82 | 5.90 | not measured |
+| floor of 64 m (`big=1`), Vulkan | 0.30 | 2.07 | 0.47 | 0.48 |
+| floor of 64 m, Direct3D 12 | 0.28 | 1.68 | 0.44 | 0.44 |
+| four such floors, three of them hidden, Vulkan | 0.31 | 7.09 | 1.39 | **1.14** |
+| four such floors, Direct3D 12 | 0.28 | 5.71 | 1.28 | 1.29 |
 
-On a floor of 64 m with sun shadows in four parts (`big=1`), the software driver took this many ms:
-
-| Floors on top of each other | bent shadows | `DEPTH`, first lines | `DEPTH`, new lines |
-| --- | --- | --- | --- |
-| 1 | 139 | 428 | 148 |
-| 4, three of them hidden | 155 | 1202 | 262 |
-
-These are times of a processor. They show where the work is, not what a graphics card needs. Whether this explains the quay **isn't known until it is timed again**.
-
-**What is left with hidden floors** comes from pixels that something else covers. A shader that writes its own depth makes the graphics card draw them first. `render_mode depth_only_behind` promises that `DEPTH` is never in front of the mesh, so it can skip some of them again. The engine holds the shader to that promise. The pictures are the same with and without it.
-
-- **Vulkan**, Forward+ and Mobile: passed on to the driver. The software driver gets no faster from it (264 against 262 ms).
-- **Direct3D 12:** has no effect. SPIR-V says it, and Mesa's reader keeps it, but its DXIL writer always writes the plain `SV_Depth` (`dxil_signature.c`, read in 25.2.8 and 26.3.2; Godot ships 25.3.1). It would need a changed copy of that file in the engine, about 900 lines for a change of a few, kept in step with each new version of the library.
-- **Compatibility:** has no effect.
+- **`DEPTH` still costs 2 to 3 ms on the quay.** Use it for small pieces of floor that things really stand in, not for the ground of a whole place, and measure it.
+- **`render_mode depth_only_behind`** promises that `DEPTH` is never in front of the mesh. The graphics card may then skip pixels that something else covers. The engine holds the shader to that promise. It saves 18 % with Vulkan where floors are hidden, and nothing where none is.
+- **Direct3D 12:** the render mode has no effect. SPIR-V says it, and Mesa's reader keeps it, but its DXIL writer always writes the plain `SV_Depth` (`dxil_signature.c`, read in 25.2.8 and 26.3.2; Godot ships 25.3.1). It would need a changed copy of that file in the engine, about 900 lines for a change of a few, kept in step with each new version of the library.
+- **Compatibility:** no effect.
+- On the Radeon, the rows of `run.py` that "have to be 0" show about 280 pixels that differ. Two runs of the same setting differ by as many.
 
 ## Run it
 

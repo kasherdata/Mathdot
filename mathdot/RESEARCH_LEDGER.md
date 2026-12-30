@@ -17,15 +17,15 @@ Do not enable experimental rendering options by default. F82 metal Fresnel remai
 
 ## 2026-12-30 — Relief that writes depth: where its cost comes from
 
-**REVIEW:** branch `review/claude-conservative-depth`. Two separate commits: better lines in the shader piece `deep_relief`, and `render_mode depth_only_behind`. Numbers: [checks/applied-research-5](checks/applied-research-5/README.md).
+**STABLE, merged on 2026-12-30.** Better lines in the shader piece `deep_relief`, and `render_mode depth_only_behind`. Numbers: [checks/applied-research-5](checks/applied-research-5/README.md).
 
-- **A shader that writes depth must skip its work in shadow maps by itself.** As long as it writes no depth, the compiler removes everything that a shadow map doesn't use, so a costly search is free there. One written depth value keeps all of it, in every part of the sun's shadow. Choosing the result with `IN_SHADOW_PASS ? a : b` isn't enough: the search has to be inside an `if`. On the software driver a big floor went from 428 to 148 ms, with the same picture. **Not confirmed on a graphics card yet.**
-- **Depth that only moves away from the camera can be promised to the graphics card** (`depth_less` with reversed depth, `SV_DepthLessEqual` in Direct3D). It may then skip pixels that something nearer than the mesh already hides. The value has to be limited to the mesh's own depth, because breaking the promise is undefined.
+- **A shader that writes depth must skip its work in shadow maps by itself.** As long as it writes no depth, the compiler removes everything that a shadow map doesn't use, so a costly search is free there. One written depth value keeps all of it, in every part of the sun's shadow. Choosing the result with `IN_SHADOW_PASS ? a : b` isn't enough: the search has to be inside an `if`. On a Radeon, a harbor quay went from 11.6 to 6.8 ms and a test floor from 1.7 to 0.4 ms, with the same picture.
+- **Depth that only moves away from the camera can be promised to the graphics card** (`depth_less` with reversed depth, `SV_DepthLessEqual` in Direct3D). It may then skip pixels that something nearer than the mesh already hides. The value has to be limited to the mesh's own depth, because breaking the promise is undefined. With Vulkan it saves 18 % where three of four floors are hidden, and nothing where none is.
 - **Godot's Direct3D 12 path loses that promise.** Mesa's SPIR-V reader stores it, and its DXIL writer ignores it.
 
 ## 2026-12-30 — Research applied, batch 5: shadows that bend over relief, with discoveries
 
-**STABLE, merged on 2026-12-30.** The shader piece `deep_relief` gains `mathdot_relief_place()`, and reads two texels per step instead of four. Pictures and numbers: [checks/applied-research-5](checks/applied-research-5/README.md). Bent shadows are cheap; writing `DEPTH` can triple a frame on a large floor, so measure it. Nothing changes without the piece.
+**STABLE, merged on 2026-12-30.** The shader piece `deep_relief` gains `mathdot_relief_place()`, and reads two texels per step instead of four. Pictures and numbers: [checks/applied-research-5](checks/applied-research-5/README.md). Bent shadows are cheap; writing `DEPTH` is not, see the entry on relief that writes depth. Nothing changes without the piece.
 
 **Discoveries made while applying it.** They hold for other engines too.
 
