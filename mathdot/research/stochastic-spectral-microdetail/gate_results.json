@@ -1,0 +1,447 @@
+{
+  "wood_floor": {
+    "wave64-r2-full-overlap": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "spectrum"
+        ],
+        "aniso_ratio": 0.7789100854624329
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 1.0287510340421357
+      }
+    },
+    "wave128-r3-full-discrete-quintic": {
+      "0": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.8564629276916743
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 1.014191889582574
+      }
+    },
+    "wave128-r3-height-discrete-quintic": {
+      "0": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.8554678102298706
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.9115490642825691
+      }
+    },
+    "exemplar16-overlap": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "spectrum"
+        ],
+        "aniso_ratio": 1.0482050511849654
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "spectrum"
+        ],
+        "aniso_ratio": 1.0760686674339872
+      }
+    },
+    "RPN-train-exemplar": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "spectrum"
+        ],
+        "aniso_ratio": 0.8078155989449055
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.7873606637255723
+      }
+    }
+  },
+  "fabric_leather_01": {
+    "wave64-r2-full-overlap": {
+      "0": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.6923769010898106
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.5177391621895494
+      }
+    },
+    "wave128-r3-full-discrete-quintic": {
+      "0": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.7090020418809536
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.5693037891003337
+      }
+    },
+    "wave128-r3-height-discrete-quintic": {
+      "0": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.7376316038880492
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.5785456269135931
+      }
+    },
+    "exemplar16-overlap": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "rms",
+          "corr"
+        ],
+        "aniso_ratio": 0.7242905251135485
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.5252041176130642
+      }
+    },
+    "RPN-train-exemplar": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "rms"
+        ],
+        "aniso_ratio": 0.7755494835284167
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.4901058572591483
+      }
+    }
+  },
+  "denim_fabric": {
+    "wave64-r2-full-overlap": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "peak",
+          "spectrum"
+        ],
+        "aniso_ratio": 0.9476379358195497
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "peak"
+        ],
+        "aniso_ratio": 0.6534264321723385
+      }
+    },
+    "wave128-r3-full-discrete-quintic": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "peak",
+          "spectrum"
+        ],
+        "aniso_ratio": 1.0817608451875664
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "peak"
+        ],
+        "aniso_ratio": 0.5314308595388237
+      }
+    },
+    "wave128-r3-height-discrete-quintic": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "peak",
+          "spectrum"
+        ],
+        "aniso_ratio": 0.8140825852552107
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "peak"
+        ],
+        "aniso_ratio": 0.4662217128754523
+      }
+    },
+    "exemplar16-overlap": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "peak",
+          "spectrum"
+        ],
+        "aniso_ratio": 0.9527306179092179
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "peak",
+          "spectrum"
+        ],
+        "aniso_ratio": 0.48842062810605413
+      }
+    },
+    "RPN-train-exemplar": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "peak"
+        ],
+        "aniso_ratio": 1.0130873604087358
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "peak"
+        ],
+        "aniso_ratio": 0.4245625634112641
+      }
+    }
+  },
+  "rock_04": {
+    "wave64-r2-full-overlap": {
+      "0": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.905391268690129
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.963334103978834
+      }
+    },
+    "wave128-r3-full-discrete-quintic": {
+      "0": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.9510659323763417
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 1.0098941731586828
+      }
+    },
+    "wave128-r3-height-discrete-quintic": {
+      "0": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.9026447311524317
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.9477423829436149
+      }
+    },
+    "exemplar16-overlap": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "spectrum"
+        ],
+        "aniso_ratio": 0.9602578442507789
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "spectrum"
+        ],
+        "aniso_ratio": 0.9963357810730924
+      }
+    },
+    "RPN-train-exemplar": {
+      "0": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.775140300823034
+      },
+      "1": {
+        "pass": true,
+        "failed": [],
+        "aniso_ratio": 0.9415420715139126
+      }
+    }
+  },
+  "ToyCar": {
+    "wave64-r2-full-overlap": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "authored_stochastic",
+          "stationarity",
+          "peak",
+          "rms",
+          "corr",
+          "spectrum",
+          "shade",
+          "motion"
+        ],
+        "aniso_ratio": 1.0906664788431355
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "authored_stochastic",
+          "stationarity",
+          "rms",
+          "corr",
+          "spectrum",
+          "shade",
+          "aniso",
+          "motion"
+        ],
+        "aniso_ratio": 2.291546418930958
+      }
+    },
+    "wave128-r3-full-discrete-quintic": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "authored_stochastic",
+          "stationarity",
+          "peak",
+          "rms",
+          "corr",
+          "spectrum",
+          "shade",
+          "motion"
+        ],
+        "aniso_ratio": 1.0994459550144968
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "authored_stochastic",
+          "stationarity",
+          "rms",
+          "corr",
+          "spectrum",
+          "shade",
+          "aniso",
+          "motion"
+        ],
+        "aniso_ratio": 2.3339271995491284
+      }
+    },
+    "wave128-r3-height-discrete-quintic": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "authored_stochastic",
+          "stationarity",
+          "peak",
+          "rms",
+          "corr",
+          "spectrum",
+          "shade",
+          "motion",
+          "physical"
+        ],
+        "aniso_ratio": 1.09300083262383
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "authored_stochastic",
+          "stationarity",
+          "rms",
+          "corr",
+          "spectrum",
+          "shade",
+          "aniso",
+          "motion",
+          "physical"
+        ],
+        "aniso_ratio": 2.264567847542987
+      }
+    },
+    "exemplar16-overlap": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "authored_stochastic",
+          "stationarity",
+          "peak",
+          "rms",
+          "corr",
+          "spectrum",
+          "shade",
+          "aniso",
+          "motion"
+        ],
+        "aniso_ratio": 1.1338954136519275
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "authored_stochastic",
+          "stationarity",
+          "rms",
+          "corr",
+          "spectrum",
+          "shade",
+          "aniso",
+          "motion"
+        ],
+        "aniso_ratio": 1.5569240598566307
+      }
+    },
+    "RPN-train-exemplar": {
+      "0": {
+        "pass": false,
+        "failed": [
+          "authored_stochastic",
+          "stationarity",
+          "peak",
+          "rms",
+          "corr",
+          "spectrum",
+          "shade",
+          "motion"
+        ],
+        "aniso_ratio": 0.9854440756850942
+      },
+      "1": {
+        "pass": false,
+        "failed": [
+          "authored_stochastic",
+          "stationarity",
+          "rms",
+          "corr",
+          "spectrum",
+          "shade",
+          "aniso",
+          "motion"
+        ],
+        "aniso_ratio": 3.0668020494077486
+      }
+    }
+  }
+}
