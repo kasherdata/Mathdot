@@ -54,6 +54,7 @@ public:
 		uint32_t max_cluster_elements = 512;
 		RID omni_light_buffer;
 		RID spot_light_buffer;
+		RID shadow_atlas; // Optional, for small shadow maps.
 
 		int rays = 1;
 		int steps = 24;

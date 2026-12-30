@@ -3338,7 +3338,7 @@
 			On desktop platforms, values below [code]4096[/code] are recommended, ideally below [code]2048[/code]. On mobile platforms, values below [code]64[/code] are recommended, ideally below [code]32[/code].
 		</member>
 		<member name="rendering/mathdot/lamp_shadows/enabled" type="bool" setter="" getter="" default="false">
-			If [code]true[/code], every [OmniLight3D] and [SpotLight3D] without a shadow map casts shadows too, at one price for any number of lights. Only things that the camera sees cast these shadows, so they work best with a camera that looks down on the scene. Lights with [member Light3D.shadow_enabled] keep their shadow map. To leave a light out, for example a soft light that follows the player, turn off [member Light3D.shadow_contact_shadows_allow]. Use [member rendering/anti_aliasing/quality/use_taa] or another temporal anti-aliasing with it.
+			If [code]true[/code], every [OmniLight3D] and [SpotLight3D] without a shadow map casts shadows too, at one price for any number of lights. What the camera sees casts fine shadows, and [member rendering/mathdot/lamp_shadows/small_maps_per_frame] adds what it doesn't see. Lights with [member Light3D.shadow_enabled] keep their shadow map. To leave a light out, for example a soft light that follows the player, turn off [member Light3D.shadow_contact_shadows_allow]. Use [member rendering/anti_aliasing/quality/use_taa] or another temporal anti-aliasing with it.
 			[b]Note:[/b] This setting is only effective when using the Forward+ rendering method, and not in XR.
 		</member>
 		<member name="rendering/mathdot/lamp_shadows/lamp_size" type="float" setter="" getter="" default="0.08">
@@ -3346,6 +3346,9 @@
 		</member>
 		<member name="rendering/mathdot/lamp_shadows/rays_per_pixel" type="int" setter="" getter="" default="0">
 			How many lamps each pixel looks at in every frame. More makes lamp shadows calmer while things move, and slower.
+		</member>
+		<member name="rendering/mathdot/lamp_shadows/small_maps_per_frame" type="int" setter="" getter="" default="2">
+			How many lamps without a shadow map get a small one drawn in each frame, for shadows from things outside the picture or hidden in it, and for shadows in volumetric fog. A small map is only drawn again after something moved in the light of its lamp, and lamps wait for their turn. The maps take the smallest places in the shadow atlas, see [member rendering/lights_and_shadows/positional_shadow/atlas_quadrant_3_subdiv]. With [code]0[/code], only things that the camera sees cast lamp shadows, and fog gets none.
 		</member>
 		<member name="rendering/mathdot/lamp_shadows/steps" type="int" setter="" getter="" default="24">
 			How many places are checked on the way to a lamp. With fewer, thin things can lose their shadow.

@@ -156,7 +156,7 @@ private:
 		float shadow_opacity;
 
 		float lamp_shadow; // 1 if the light has no shadow map and may take part in the lamp shadows.
-		float pad;
+		float small_shadow; // 1 if it has a small one for what the camera doesn't see.
 		float atlas_rect[4]; // in omni, used for atlas uv, in spot, used for projector uv
 		float shadow_matrix[16];
 		float shadow_bias;
@@ -594,6 +594,9 @@ public:
 		return light->shadow;
 	}
 
+	virtual bool light_wants_small_shadow(RID p_light) const override;
+	virtual bool light_instance_has_shadow_map(RID p_light_instance, RID p_shadow_atlas) override { return shadow_atlas_owns_light_instance(p_shadow_atlas, p_light_instance); }
+
 	virtual bool light_has_projector(RID p_light) const override {
 		const Light *light = light_owner.get_or_null(p_light);
 		ERR_FAIL_NULL_V(light, RSE::LIGHT_DIRECTIONAL);
@@ -646,7 +649,7 @@ public:
 		const Light *light = light_owner.get_or_null(light_instance->light);
 		ERR_FAIL_NULL_V(light, false);
 
-		if (!light->shadow) {
+		if (!light->shadow && !light_wants_small_shadow(light_instance->light)) {
 			return false;
 		}
 

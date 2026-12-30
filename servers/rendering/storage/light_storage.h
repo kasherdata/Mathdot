@@ -87,6 +87,9 @@ public:
 	virtual RID light_area_get_texture(RID p_light) const = 0;
 
 	virtual bool light_has_shadow(RID p_light) const = 0;
+	// Whether the light has no shadow map of its own but gets a small one for Mathdot's lamp shadows.
+	virtual bool light_wants_small_shadow(RID p_light) const { return false; }
+	virtual bool light_instance_has_shadow_map(RID p_light_instance, RID p_shadow_atlas) { return true; }
 
 	virtual bool light_has_projector(RID p_light) const = 0;
 

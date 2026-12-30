@@ -1713,6 +1713,9 @@ void RenderForwardClustered::_process_lamp_shadows(RenderDataRD *p_render_data, 
 	settings.max_cluster_elements = p_render_data->cluster_max_elements;
 	settings.omni_light_buffer = light_storage->get_omni_light_buffer();
 	settings.spot_light_buffer = light_storage->get_spot_light_buffer();
+	if (light_storage->owns_shadow_atlas(p_render_data->shadow_atlas)) {
+		settings.shadow_atlas = light_storage->shadow_atlas_get_texture(p_render_data->shadow_atlas);
+	}
 	settings.rays = 1 << CLAMP(GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/rays_per_pixel"), 0, 2);
 	settings.steps = GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/steps");
 	settings.thickness = GLOBAL_GET_CACHED(float, "rendering/mathdot/lamp_shadows/thickness");

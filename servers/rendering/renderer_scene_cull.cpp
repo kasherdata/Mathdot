@@ -2959,7 +2959,7 @@ void RendererSceneCull::_scene_cull(CullData &cull_data, InstanceCullResult &cul
 				if (base_type == RSE::INSTANCE_LIGHT) {
 					cull_result.lights.push_back(idata.instance);
 					cull_result.light_instances.push_back(RID::from_uint64(idata.instance_data_rid));
-					if (cull_data.shadow_atlas.is_valid() && RSG::light_storage->light_has_shadow(idata.base_rid)) {
+					if (cull_data.shadow_atlas.is_valid() && (RSG::light_storage->light_has_shadow(idata.base_rid) || (cull_data.small_shadows && RSG::light_storage->light_wants_small_shadow(idata.base_rid)))) {
 						RSG::light_storage->light_instance_mark_visible(RID::from_uint64(idata.instance_data_rid)); //mark it visible for shadow allocation later
 					}
 
@@ -3324,6 +3324,7 @@ void RendererSceneCull::_scene_particles_set_view_axis(RID p_particles, const Ve
 
 void RendererSceneCull::_render_scene(const RendererSceneRender::CameraData *p_camera_data, const Ref<RenderSceneBuffers> &p_render_buffers, RID p_environment, RID p_force_camera_attributes, RID p_compositor, uint32_t p_visible_layers, RID p_scenario, RID p_viewport, RID p_shadow_atlas, RID p_reflection_probe, int p_reflection_probe_pass, float p_screen_mesh_lod_threshold, float p_window_output_max_value, bool p_using_shadows, RenderingServerTypes::RenderInfo *r_render_info) {
 	Instance *render_reflection_probe = instance_owner.get_or_null(p_reflection_probe); //if null, not rendering to it
+	const bool use_small_shadows = p_using_shadows && p_reflection_probe.is_null();
 
 	// Prepare the light - camera volume culling system.
 	light_culler->prepare_camera(p_camera_data->main_transform, p_camera_data->main_projection);
@@ -3453,6 +3454,7 @@ void RendererSceneCull::_render_scene(const RendererSceneRender::CameraData *p_c
 		cull_data.cull = &cull;
 		cull_data.scenario = scenario;
 		cull_data.shadow_atlas = p_shadow_atlas;
+		cull_data.small_shadows = use_small_shadows;
 		cull_data.cam_transform = p_camera_data->main_transform;
 		cull_data.visible_layers = p_visible_layers;
 		cull_data.render_reflection_probe = render_reflection_probe;
@@ -3520,6 +3522,26 @@ void RendererSceneCull::_render_scene(const RendererSceneRender::CameraData *p_c
 			}
 		}
 
+		// Small maps for Mathdot's lamp shadows: only a few in each frame, the ones that have waited longest first.
+		LocalVector<InstanceLightData *> small_shadows;
+		if (use_small_shadows && p_shadow_atlas.is_valid()) {
+			const uint32_t most = MAX(int(GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/small_maps_per_frame")), 0);
+			for (uint32_t i = 0; i < (uint32_t)scene_cull_result.lights.size(); i++) {
+				InstanceLightData *light = static_cast<InstanceLightData *>(scene_cull_result.lights[i]->base_data);
+				if (!RSG::light_storage->light_wants_small_shadow(scene_cull_result.lights[i]->base) || !(light->is_shadow_dirty() || !RSG::light_storage->light_instance_has_shadow_map(light->instance, p_shadow_atlas))) {
+					continue;
+				}
+				uint32_t at = small_shadows.size();
+				while (at > 0 && small_shadows[at - 1]->small_shadow_frame > light->small_shadow_frame) {
+					at--;
+				}
+				small_shadows.insert(at, light);
+				if (small_shadows.size() > most) {
+					small_shadows.resize(most);
+				}
+			}
+		}
+
 		// Positional Shadows
 		for (uint32_t i = 0; i < (uint32_t)scene_cull_result.lights.size(); i++) {
 			Instance *ins = scene_cull_result.lights[i];
@@ -3534,9 +3556,17 @@ void RendererSceneCull::_render_scene(const RendererSceneRender::CameraData *p_c
 				continue;
 			}
 
+			const bool small_shadow = use_small_shadows && RSG::light_storage->light_wants_small_shadow(ins->base);
+			if (small_shadow) {
+				if (!small_shadows.has(light)) {
+					continue; // Keeps the map that it has, if any, for a few more frames.
+				}
+				light->small_shadow_frame = RSG::rasterizer->get_frame_number();
+			}
+
 			float coverage = 0.f;
 
-			{ //compute coverage
+			if (!small_shadow) { //compute coverage
 
 				Transform3D cam_xf = p_camera_data->main_transform;
 				float zn = p_camera_data->main_projection.get_z_near();

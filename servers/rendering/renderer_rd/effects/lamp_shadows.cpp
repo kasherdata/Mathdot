@@ -32,6 +32,7 @@
 
 #include "core/config/project_settings.h"
 #include "servers/rendering/renderer_rd/storage_rd/material_storage.h"
+#include "servers/rendering/renderer_rd/storage_rd/texture_storage.h"
 #include "servers/rendering/renderer_rd/uniform_set_cache_rd.h"
 #include "servers/rendering/rendering_server_globals.h"
 
@@ -201,10 +202,13 @@ void LampShadows::process(Ref<RenderSceneBuffersRD> p_render_buffers, const Sett
 		RD::Uniform u_spot(RD::UNIFORM_TYPE_STORAGE_BUFFER, 1, p_settings.spot_light_buffer);
 		RD::Uniform u_cluster(RD::UNIFORM_TYPE_STORAGE_BUFFER, 2, p_settings.cluster_buffer);
 
+		const RID shadow_atlas = p_settings.shadow_atlas.is_valid() ? p_settings.shadow_atlas : TextureStorage::get_singleton()->texture_rd_get_default(TextureStorage::DEFAULT_RD_TEXTURE_BLACK);
+		RD::Uniform u_shadow_atlas(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 3, Vector<RID>{ sampler, shadow_atlas });
+
 		RD::ComputeListID compute_list = rd->compute_list_begin();
 		rd->compute_list_bind_compute_pipeline(compute_list, trace_pipeline.get_rid());
 		rd->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 0, u_scene_data, u_depth, u_normal_roughness, u_ratio), 0);
-		rd->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 1, u_omni, u_spot, u_cluster), 1);
+		rd->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 1, u_omni, u_spot, u_cluster, u_shadow_atlas), 1);
 		rd->compute_list_set_push_constant(compute_list, &push_constant, sizeof(PushConstant));
 		rd->compute_list_dispatch_threads(compute_list, size.x, size.y, 1);
 		rd->compute_list_end();
