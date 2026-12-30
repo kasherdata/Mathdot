@@ -44,20 +44,42 @@ The first two columns are from an earlier run with 24 frames. SDFGI's occlusion 
 | Sofa | 69.8 | 8.5 | 5.0 | 3.2 |
 | Plants | 15.9 | 9.4 | 7.9 | 8.1 |
 
+## Third version: both drivers, and places at an angle
+
+The hall and the face without furniture, as the card rendered them, against a path tracer's picture of exactly that. Red light, 1.00 is right. The card's pictures were turned back to linear light.
+
+| Place | Second version, card, Vulkan | Second version, card, Direct3D 12 | Third version, cloud | Third, all turned by 45° | Second, turned by 45° |
+| --- | --- | --- | --- | --- | --- |
+| Left wall | 0.81 | 1.08 | 1.04 | 0.78 | 0.56 |
+| Far wall | 0.75 | 0.92 | 1.08 | 0.69 | 0.45 |
+| Ceiling | 1.15 | 1.25 | 1.12 | 0.97 | 0.81 |
+| Wall with the arches | 1.08 | 1.26 | 1.14 | 0.95 | 0.85 |
+| Floor | 0.63 | 1.04 | 1.06 | 0.82 | 0.53 |
+| Face in the shade | 0.41 | 1.04 | 0.77 | 0.56 | 0.19 |
+| Shirt in the shade | 0.43 | 1.06 | 0.87 | 0.66 | 0.26 |
+
+(The columns for the cloud are from 320x180 pictures after 150 frames. The columns for 45° start the rays of the voxels in a slightly different way, which changes them by 0.03 at most.)
+
+Average difference from the path tracer's picture, 0 to 255, 480x270, Godot's best settings and the third version: face 14.9 and 6.0, hall 11.9 and 5.3, hall turned by 45° 12.9 and 6.4.
+
+**The cheaper filter** (45 samples in place of 100): a still picture flickers by 0.31 of 255 with both, and the pictures differ by 0.5 to 0.8.
+
+**Off is off:** against the second version with setting 0, no pixel differs without SDFGI. With it, the difference is 0.005 of 255, the same as between two runs of one engine.
+
 ## Light that leaks into a closed room
 
 A white room without any opening stands in the sun, so everything inside should be black. Average brightness inside, 1 is white:
 
-| Turned by, walls | Plain SDFGI (4.8) | First version | Now |
-| --- | --- | --- | --- |
-| 0°, 10 cm | 0.247 | 0.041 | 0.007 |
-| 0°, 4 cm | 0.301 | 0.075 | 0.014 |
-| 27°, 10 cm | 0.315 | 0.065 | 0.018 |
-| 27°, 4 cm | 0.647 | 0.182 | 0.103 |
-| 45°, 10 cm | 0.358 | 0.083 | 0.031 |
-| 45°, 4 cm | 0.381 | 0.100 | 0.038 |
+| Turned by, walls | Plain SDFGI (4.8) | First version | Second | Third |
+| --- | --- | --- | --- | --- |
+| 0°, 10 cm | 0.247 | 0.041 | 0.007 | 0.009 |
+| 0°, 4 cm | 0.301 | 0.075 | 0.014 | 0.016 |
+| 27°, 10 cm | 0.315 | 0.065 | 0.018 | 0.036 |
+| 27°, 4 cm | 0.647 | 0.182 | 0.103 | 0.134 |
+| 45°, 10 cm | 0.358 | 0.083 | 0.031 | 0.056 |
+| 45°, 4 cm | 0.381 | 0.100 | 0.038 | 0.066 |
 
-SDFGI's occlusion was off for this, because the software driver can't do it. With it, SDFGI may leak less.
+The third version leaks more than the second at an angle, because walls at an angle now pass on all of the light they get. SDFGI's occlusion was off for this, because the software driver can't do it. With it, SDFGI may leak less.
 
 ## Things that move
 
@@ -84,4 +106,4 @@ Any game or scene with SDFGI on, at its real resolution, Vulkan and Direct3D 12.
 2. With 0, leave SSAO and SSIL on; with 1 to 3, turn them off. The honest price is the difference of the whole frame.
 3. Look at a face in shade, a dark room with one window, and a moving character. Is anything crawling, smearing or too dark?
 
-A script does most of this: branch `review/claude-cloud-together-light`, `mathdot/checks/together`.
+A script does most of this: `python mathdot/checks/together/run.py --engine ... --set light3`.

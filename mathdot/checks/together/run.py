@@ -101,15 +101,34 @@ def more_rows():
     ]
 
 
+def light3_rows():
+    """Third version of the bounced light, 2026-12-30: is it as bright on both drivers now, and cheaper than Godot's best settings?"""
+    best = settings_cfg("best")
+    quarter = best + LIGHT + [RAYS + "1"]
+    night = "cam=hall lamps=1 nosun=1 nosky=1 expo=6 walk=0"
+    return [
+        ("light3-face-1-godot-best", "light", "cam=face walk=0 expo=3 preset=best occ=1", best, None),
+        ("light3-face-2-new", "light", "cam=face walk=0 expo=3 preset=best+noss occ=1", quarter, None),
+        ("light3-hall-1-godot-best", "light", "cam=hall preset=best occ=1", best, None),
+        ("light3-hall-2-new", "light", "cam=hall preset=best+noss occ=1", quarter, None),
+        ("light3-hall-turned-1-godot-best", "light", "cam=hall turn=45 preset=best occ=1", best, None),
+        ("light3-hall-turned-2-new", "light", "cam=hall turn=45 preset=best+noss occ=1", quarter, None),
+        ("light3-night-1-godot-best", "light", night + " preset=best occ=1 bounce=0.5", best, None),
+        ("light3-night-2-new", "light", night + " preset=best+noss occ=1", quarter, None),
+        ("light3-above-1-godot-best", "light", "cam=top walk=0 preset=best occ=1", best, None),
+        ("light3-above-2-new", "light", "cam=top walk=0 preset=best+noss occ=1", quarter, None),
+    ]
+
+
 def chosen_rows(options):
-    sets = {"short": short_rows(), "more": more_rows(), "old": rows()}
+    sets = {"short": short_rows(), "more": more_rows(), "old": rows(), "light3": light3_rows()}
     return sum(sets.values(), []) if options.set == "all" else sets[options.set]
 
 
 def chosen_clips(options):
     short = [("moving-running-all-on", "square", "cam=game walk=1 " + SQUARE_ON, SQUARE, None)]
     more = [("moving-square-all-on", "square", SQUARE_ON, SQUARE, None)]
-    return {"short": short, "more": more, "old": clips(), "all": short + more + clips()}[options.set]
+    return {"short": short, "more": more, "old": clips(), "light3": [c for c in clips() if "light2-walk" in c[0]], "all": short + more + clips()}[options.set]
 
 
 def reflections_cfg(name):
@@ -117,7 +136,7 @@ def reflections_cfg(name):
 
 
 # The hall of the look test, 480x270, with the software driver (--cloud), and with the path tracer (with furniture).
-HALL = ["| cloud, plain Godot | 145 | 145 | 83 | 145 | 96 |", "| cloud, Godot's best | 57 | 65 | 36 | 72 | 22 |", "| cloud, new light, first version | 49 | 31 | 28 | 60 | 8 |", "| path tracer, how it should be | 53 | 37 | 31 | 60 | 14 |"]
+HALL = ["| cloud, plain Godot | 145 | 145 | 83 | 145 | 96 |", "| cloud, Godot's best | 57 | 65 | 36 | 72 | 22 |", "| cloud, new light, first version | 49 | 31 | 28 | 60 | 8 |", "| path tracer with furniture | 53 | 37 | 31 | 60 | 14 |", "| path tracer without, as in these rows | 57 | 41 | 32 | 61 | 15 |"]
 
 
 def settings_cfg(name):
@@ -386,6 +405,9 @@ def write_report(options, results, moving, compare):
         lines += ["| Picture | Left wall | Far wall | Ceiling | Wall with arches | Floor |", "| --- | --- | --- | --- | --- | --- |"]
         lines += ["| %s | %s |" % (k, " | ".join("%d" % round(x) for x in v)) for k, v in sorted(compare["light"].items(), key=lambda p: p[0].split("/")[::-1])]
         lines += HALL
+    if compare.get("truth"):
+        lines += ["", "## Against a path tracer", "", "Average difference per color, 0 to 255, from a perfect render of the same room (`truth`).", ""]
+        lines += ["- %s: %s" % (k, v) for k, v in sorted(compare["truth"].items(), key=lambda p: p[0].split("/")[::-1])]
     if compare.get("difference"):
         lines += ["", "## Vulkan against Direct3D 12", "", "Average difference per color, 0 to 255. Moving water and clouds differ by nature.", ""]
         lines += ["- %s: %s" % (k, v) for k, v in sorted(compare["difference"].items(), key=lambda p: -p[1])]
@@ -400,7 +422,7 @@ def main():
     p.add_argument("--engine", type=Path, required=True)
     p.add_argument("--drivers", nargs="+", default=["d3d12", "vulkan"] if os.name == "nt" else ["vulkan"])
     p.add_argument("--out", type=Path, default=HERE / "results")
-    p.add_argument("--set", choices=("short", "more", "old", "all"), default="short")
+    p.add_argument("--set", choices=("short", "more", "old", "light3", "all"), default="short")
     p.add_argument("--only", default="", help="only rows whose name contains this")
     p.add_argument("--size", default=None, help="for example 1280x720; the default is 1920x1080")
     p.add_argument("--frames", type=int, default=300, help="frames that are measured")
@@ -438,7 +460,7 @@ def main():
                     if not r.get("failed"):
                         moving.append((driver, row[0]))
         write_report(options, results, moving, {})
-    subprocess.run([str(options.engine), "--headless", "--script", str(HERE / "compare.gd"), "--", options.out.as_posix()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=str(HERE))
+    subprocess.run([str(options.engine), "--headless", "--script", str(HERE / "compare.gd"), "--", options.out.as_posix(), (HERE / "truth").as_posix()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=str(HERE))
     compare = options.out / "compare.json"
     write_report(options, results, moving, json.loads(compare.read_text(encoding="utf-8")) if compare.exists() else {})
     print("\nDone: %s" % (options.out / "results.md"))

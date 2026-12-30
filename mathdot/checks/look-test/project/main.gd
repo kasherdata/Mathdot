@@ -2,7 +2,7 @@ extends Node3D
 ## Usage: godot --path proj -- cam=hall preset=best frames=90 out=/tmp/x.png [export=/tmp/x.glb]
 ## More: walk=1.4 puts a person in who arrives there at that speed (0: stands), stroll=1 keeps them walking back and forth,
 ## lamps=1 nosun=1 nosky=1 is night, pan=6 lets the camera glide there, room=27 thick=0.04 is a closed room that should be dark,
-## series=10 saves every sixth frame at the end, switch=60 turns the lamps on that many frames before the end.
+## turn=45 turns everything against the voxels, series=10 saves every sixth frame at the end, switch=60 turns the lamps on that many frames before the end.
 const World := preload("res://world.gd")
 const CAMS := {
 	"yard": [Vector3(4.9, 1.7, 5.6), Vector3(-1.6, 1.5, -5.0), 62.0, 0.55],
@@ -113,6 +113,7 @@ func _ready() -> void:
 	var total := int(a.get("frames", "60"))
 	if a.has("debug"): get_viewport().debug_draw = int(a.debug) as Viewport.DebugDraw
 	var t := Time.get_ticks_msec()
+	if a.has("turn"): rotation_degrees = Vector3(0, float(a.turn), 0) # The whole place turns, camera and sun included. The picture should stay the same.
 	var goal := figure.position if figure else Vector3.ZERO
 	var pan := float(a.get("pan", "0")) / 60.0 # Meters per frame, sideways.
 	var cam_goal := cam.position

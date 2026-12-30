@@ -1,11 +1,24 @@
 # All new picture features in one build, third round
 
+> **This branch, `review/claude-cloud-visible-gi-3`,** is `review/claude-cloud-together-3` (7aa5a6e2) plus the third version of the bounced light, which should be as bright on Vulkan as on Direct3D 12 and cheaper. Everything below also works here.
+>
+> **Only the bounced light, ten rows and two sheets for each driver:**
+>
+> ```
+> python mathdot\checks\together\run.py --engine bin\godot.windows.editor.x86_64.console.exe --set light3
+> ```
+>
+> 1. Is `new` cheaper than `godot-best` now, on both drivers? Under "Single passes": what does "Mathdot Detailed Bounced Light" take (1.88 ms Vulkan and 1.48 ms Direct3D 12 before)?
+> 2. Under "Against a path tracer": do both drivers have about the same number for `face` and `hall`? On the cloud it is 6.0 and 5.3, and 14.9 and 11.9 with Godot's best settings. In your last pictures the face was 9.6 apart between the drivers.
+> 3. `hall-turned` shows the same hall with everything at 45° to SDFGI's grid. It should look like `hall`, a little darker (6.4 on the cloud).
+> 4. The two `moving-` sheets: trails, flicker, crawling?
+
 Branch `review/claude-cloud-together-3`. It holds today's `mathdot-4.8` (ab4874fe) and everything the cloud has published for Mathdot's picture, each off until switched on. It replaces `review/claude-cloud-together-2`.
 
 | Feature | Switch | Details |
 | --- | --- | --- |
 | Traced reflections | project setting `rendering/mathdot/traced_reflections/enabled`, plus SSR and SDFGI in the Environment | [traced-reflections](../traced-reflections/README.md) |
-| Bounced light with detail (second version) | `rendering/global_illumination/gi/mathdot_detailed_bounce` 1 to 3, plus SDFGI, without SSAO and SSIL | [detailed-bounce](../detailed-bounce/README.md) |
+| Bounced light with detail (third version on this branch) | `rendering/global_illumination/gi/mathdot_detailed_bounce` 1 to 3, plus SDFGI, without SSAO and SSIL | [detailed-bounce](../detailed-bounce/README.md) |
 | Sky, haze, cloud shadows | `AtmosphereSkyMaterial`; `rendering/mathdot/atmosphere/haze_and_cloud_shadows` | [sky-look](../sky-look/README.md) |
 | Film and painted look (per level) | `Environment > Mathdot Look`, or `rendering/mathdot/final_picture/look` for all | [final-picture](../final-picture/README.md) |
 | Water | node `MathdotWaterBody3D` | [water](../water/README.md) |
