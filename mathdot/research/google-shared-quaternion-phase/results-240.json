@@ -1,0 +1,166 @@
+[
+  {
+    "kind": "exact",
+    "N": 24,
+    "F": 240,
+    "seed": 200,
+    "models": {
+      "shared": {
+        "maxSkin": 0.000009500706118083056,
+        "maxNormalRaw": 0.0000520388950636942,
+        "maxNormalAngle": 0.00006010241088100157,
+        "maxLocal": 0.00002227351892610832,
+        "cert": 0.00008132660218130031,
+        "normalCert": 0.0003230134505957371,
+        "refused": 0,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      },
+      "independent": {
+        "maxSkin": 0.00000934116914027029,
+        "maxNormalRaw": 0.000052039440458655295,
+        "maxNormalAngle": 0.000060189569660119744,
+        "maxLocal": 0.000022232287925005716,
+        "cert": 0.00008133664241366688,
+        "normalCert": 0.00032301496499709443,
+        "refused": 0,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      },
+      "sharedReduced": {
+        "maxSkin": 0.00001487530890751093,
+        "maxNormalRaw": 0.00008595656325135603,
+        "maxNormalAngle": 0.00009301065496517051,
+        "maxLocal": 0.000038850354216668044,
+        "cert": 0.0001481932518384737,
+        "normalCert": 0.0004788430845660138,
+        "refused": 0,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      },
+      "independentReduced": {
+        "maxSkin": 0.000014874811665287155,
+        "maxNormalRaw": 0.0000859464991979413,
+        "maxNormalAngle": 0.00009299976345169777,
+        "maxLocal": 0.00003998739397914683,
+        "cert": 0.00013727263731519307,
+        "normalCert": 0.0004489831602606433,
+        "refused": 0,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      },
+      "compressed": {
+        "maxSkin": 0.000040209117620732734,
+        "maxNormalRaw": 0.0001520218272667361,
+        "maxNormalAngle": 0.0002026674195380667,
+        "maxLocal": 0.000054671807815810255,
+        "cert": null,
+        "normalCert": null,
+        "refused": null,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      },
+      "whole": {
+        "maxSkin": 5.866892983968185e-8,
+        "maxNormalRaw": 2.14777536437061e-7,
+        "maxNormalAngle": 3.3386582884800705e-7,
+        "maxLocal": 9.108279006567712e-8,
+        "cert": null,
+        "normalCert": null,
+        "refused": null,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      }
+    },
+    "bytes": {
+      "shared": 3232,
+      "independent": 12480,
+      "sharedReduced": 5432,
+      "independentReduced": 23012,
+      "smallestThree": 40320,
+      "full": 92160
+    }
+  },
+  {
+    "kind": "phase drift",
+    "N": 24,
+    "F": 240,
+    "seed": 201,
+    "models": {
+      "shared": {
+        "maxSkin": 0.01711686335218384,
+        "maxNormalRaw": 0.07072784106714236,
+        "maxNormalAngle": 0.09024278682570774,
+        "maxLocal": 0.04001654781177773,
+        "cert": 0.07612163339055639,
+        "normalCert": 0.1898204145894546,
+        "refused": 0,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      },
+      "independent": {
+        "maxSkin": 0.000012651365493531883,
+        "maxNormalRaw": 0.00004962025531178543,
+        "maxNormalAngle": 0.00005580696145972666,
+        "maxLocal": 0.000022541981865592808,
+        "cert": 0.00006736889537469912,
+        "normalCert": 0.00028767216358374355,
+        "refused": 0,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      },
+      "sharedReduced": {
+        "maxSkin": 0.01711686335218384,
+        "maxNormalRaw": 0.07073326021583515,
+        "maxNormalAngle": 0.09022932225535257,
+        "maxLocal": 0.04001654781177773,
+        "cert": 0.07611380000979698,
+        "normalCert": 0.18987383088309193,
+        "refused": 0,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      },
+      "independentReduced": {
+        "maxSkin": 0.000016092683844454938,
+        "maxNormalRaw": 0.00009698592325645856,
+        "maxNormalAngle": 0.00009974695284462519,
+        "maxLocal": 0.0000399919919031334,
+        "cert": 0.00010463653345214581,
+        "normalCert": 0.0004123117997423771,
+        "refused": 0,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      },
+      "compressed": {
+        "maxSkin": 0.00003712530455807336,
+        "maxNormalRaw": 0.00013763020293763438,
+        "maxNormalAngle": 0.00014983414651431406,
+        "maxLocal": 0.000050925925319146986,
+        "cert": null,
+        "normalCert": null,
+        "refused": null,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      },
+      "whole": {
+        "maxSkin": 4.774212857568732e-8,
+        "maxNormalRaw": 1.9159344545615457e-7,
+        "maxNormalAngle": 2.702825836422609e-7,
+        "maxLocal": 8.617797601061127e-8,
+        "cert": null,
+        "normalCert": null,
+        "refused": null,
+        "violations": 0,
+        "unsafeBaselineIntervals": 0
+      }
+    },
+    "bytes": {
+      "shared": 3232,
+      "independent": 12480,
+      "sharedReduced": 5432,
+      "independentReduced": 23036,
+      "smallestThree": 40320,
+      "full": 92160
+    }
+  }
+]
