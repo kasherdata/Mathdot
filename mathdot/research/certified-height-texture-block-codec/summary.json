@@ -1,0 +1,586 @@
+{
+  "random_access_points": 2097120,
+  "raw_points": 379888,
+  "filter_queries": 1572864,
+  "max_ideal_filter_error_counts": 1.4551915228366852e-11,
+  "max_normalized_f32_input_error_counts": 0.0012315710227994714,
+  "bound_violations": [],
+  "assets": {
+    "brick": {
+      "fine": {
+        "prior_hybrid_bytes": 38294,
+        "strong_hybrid_bytes": 38270,
+        "strong_routes": [
+          "local8",
+          "R16",
+          "R16",
+          "affine-R8-16",
+          "local8",
+          "BC4-opt-SSE-ideal",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": false,
+        "R8_16_base_height": 0.0011291676203555353,
+        "R8_16_base_slope_bound_deg": 1.4017059917789725,
+        "R8_16_pom_p99": 0.07722623884620393,
+        "R8_16_pom_max": 8.21488527369165,
+        "R8_16_tri_max_normal": 0.6524323952360503,
+        "hybrid_pom_max": 0.001457832346706593,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 21078,
+        "strong_hybrid_bytes": 20950,
+        "strong_routes": [
+          "local8",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "BC4-opt-SSE-ideal",
+          "BC4-opt-SSE-ideal",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.0011291676203555353,
+        "R8_16_base_slope_bound_deg": 0.28034119835579446,
+        "R8_16_pom_p99": 0.013001920756160372,
+        "R8_16_pom_max": 0.029836968695927914,
+        "R8_16_tri_max_normal": 0.19948555002301882,
+        "hybrid_pom_max": 0.029836968695927914,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    },
+    "fabric_leather_01-crop": {
+      "fine": {
+        "prior_hybrid_bytes": 23130,
+        "strong_hybrid_bytes": 22682,
+        "strong_routes": [
+          "affine-R8-16",
+          "affine-R8-8",
+          "affine-R8-8",
+          "local8",
+          "R16",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": false,
+        "R8_16_base_height": 0.0003356984817273213,
+        "R8_16_base_slope_bound_deg": 0.6730286510450794,
+        "R8_16_pom_p99": 0.008261049964672461,
+        "R8_16_pom_max": 0.013120491120359335,
+        "R8_16_tri_max_normal": 0.3295772952014001,
+        "hybrid_pom_max": 0.008746994080239559,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 15066,
+        "strong_hybrid_bytes": 15058,
+        "strong_routes": [
+          "local8",
+          "anchor8",
+          "anchor8",
+          "affine-R8-16",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.0003356984817273213,
+        "R8_16_base_slope_bound_deg": 0.13460573020901587,
+        "R8_16_pom_p99": 0.0013606435235926431,
+        "R8_16_pom_max": 0.002429720577844498,
+        "R8_16_tri_max_normal": 0.0663476039986618,
+        "hybrid_pom_max": 0.008455427610898238,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    },
+    "fabric_leather_01-heldout": {
+      "fine": {
+        "prior_hybrid_bytes": 22650,
+        "strong_hybrid_bytes": 22306,
+        "strong_routes": [
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.00009155413138017853,
+        "R8_16_base_slope_bound_deg": 0.18991337078745457,
+        "R8_16_pom_p99": 0.002915664693413186,
+        "R8_16_pom_max": 0.005345385271259275,
+        "R8_16_tri_max_normal": 0.08641744711686439,
+        "hybrid_pom_max": 0.005345385271259275,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 12210,
+        "strong_hybrid_bytes": 11278,
+        "strong_routes": [
+          "BC4-opt-minimax-ideal",
+          "BC4-opt-minimax-ideal",
+          "local8",
+          "local8",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.00009155413138017853,
+        "R8_16_base_slope_bound_deg": 0.03798267415749091,
+        "R8_16_pom_p99": 0.0005831329386826371,
+        "R8_16_pom_max": 0.0006803217617960565,
+        "R8_16_tri_max_normal": 0.017285568673993078,
+        "hybrid_pom_max": 0.011954225242994061,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    },
+    "pits": {
+      "fine": {
+        "prior_hybrid_bytes": 9554,
+        "strong_hybrid_bytes": 9550,
+        "strong_routes": [
+          "local8",
+          "local8",
+          "local8",
+          "local8",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.0004730296787975891,
+        "R8_16_base_slope_bound_deg": 0.9258614984546809,
+        "R8_16_pom_p99": 0.008261049964672461,
+        "R8_16_pom_max": 0.013120491120359335,
+        "R8_16_tri_max_normal": 0.3834290465301127,
+        "hybrid_pom_max": 0.011662658773652744,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 7122,
+        "strong_hybrid_bytes": 7094,
+        "strong_routes": [
+          "local8",
+          "local8",
+          "local8",
+          "local8",
+          "affine-R8-8",
+          "BC4-opt-SSE-ideal",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.0004730296787975891,
+        "R8_16_base_slope_bound_deg": 0.18517229969093615,
+        "R8_16_pom_p99": 0.0016522099929344922,
+        "R8_16_pom_max": 0.002818475870298706,
+        "R8_16_tri_max_normal": 0.07670165416831921,
+        "hybrid_pom_max": 0.01001044878071931,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    },
+    "plane": {
+      "fine": {
+        "prior_hybrid_bytes": 5826,
+        "strong_hybrid_bytes": 5826,
+        "strong_routes": [
+          "anchor8",
+          "anchor8",
+          "anchor8",
+          "anchor8",
+          "R16",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": false,
+        "R8_16_base_height": 0.00007629510948348211,
+        "R8_16_base_slope_bound_deg": 0.1347545069664585,
+        "R8_16_pom_p99": 0.0038875529245526825,
+        "R8_16_pom_max": 0.004859441155692179,
+        "R8_16_tri_max_normal": 0.10949665475643704,
+        "hybrid_pom_max": 0.008261049964672461,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 5530,
+        "strong_hybrid_bytes": 5526,
+        "strong_routes": [
+          "anchor8",
+          "anchor8",
+          "anchor8",
+          "anchor8",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.00007629510948348211,
+        "R8_16_base_slope_bound_deg": 0.0269509013932917,
+        "R8_16_pom_p99": 0.0006803217617971171,
+        "R8_16_pom_max": 0.0007775105849105365,
+        "R8_16_tri_max_normal": 0.02191154180432796,
+        "hybrid_pom_max": 0.0018465876391618613,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    },
+    "rock_04-crop": {
+      "fine": {
+        "prior_hybrid_bytes": 22650,
+        "strong_hybrid_bytes": 22306,
+        "strong_routes": [
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.00030518043793392844,
+        "R8_16_base_slope_bound_deg": 0.593532035080502,
+        "R8_16_pom_p99": 0.006749763765253481,
+        "R8_16_pom_max": 0.011176714658085646,
+        "R8_16_tri_max_normal": 0.2406517241718108,
+        "hybrid_pom_max": 0.011176714658085646,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 15786,
+        "strong_hybrid_bytes": 15778,
+        "strong_routes": [
+          "local8",
+          "local8",
+          "local8",
+          "affine-R8-16",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.00030518043793392844,
+        "R8_16_base_slope_bound_deg": 0.11870640701610043,
+        "R8_16_pom_p99": 0.0013499527530505795,
+        "R8_16_pom_max": 0.0018465876391613309,
+        "R8_16_tri_max_normal": 0.048177044901361314,
+        "hybrid_pom_max": 0.014772701113292767,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    },
+    "rock_04-heldout": {
+      "fine": {
+        "prior_hybrid_bytes": 22650,
+        "strong_hybrid_bytes": 22306,
+        "strong_routes": [
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.000289921416037232,
+        "R8_16_base_slope_bound_deg": 0.5618827782372069,
+        "R8_16_pom_p99": 0.005291931418542168,
+        "R8_16_pom_max": 0.012148602889225145,
+        "R8_16_tri_max_normal": 0.17876272898414577,
+        "hybrid_pom_max": 0.012148602889225145,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 14890,
+        "strong_hybrid_bytes": 14882,
+        "strong_routes": [
+          "local8",
+          "local8",
+          "local8",
+          "affine-R8-16",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.000289921416037232,
+        "R8_16_base_slope_bound_deg": 0.11237655564744137,
+        "R8_16_pom_p99": 0.0008746994080239557,
+        "R8_16_pom_max": 0.001360643523592113,
+        "R8_16_tri_max_normal": 0.0377515483066549,
+        "hybrid_pom_max": 0.010690770542515368,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    },
+    "rough": {
+      "fine": {
+        "prior_hybrid_bytes": 42458,
+        "strong_hybrid_bytes": 42434,
+        "strong_routes": [
+          "R16",
+          "R16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": false,
+        "R8_16_base_height": 0.000976577401388571,
+        "R8_16_base_slope_bound_deg": 2.025742621732849,
+        "R8_16_pom_p99": 0.013067037267646657,
+        "R8_16_pom_max": 0.028184758702997668,
+        "R8_16_tri_max_normal": 0.7201498578467573,
+        "hybrid_pom_max": 0.0004859441155697482,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 22618,
+        "strong_hybrid_bytes": 22254,
+        "strong_routes": [
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "local8",
+          "BC4-opt-minimax-ideal",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.000976577401388571,
+        "R8_16_base_slope_bound_deg": 0.4051485243465698,
+        "R8_16_pom_p99": 0.008403917534648222,
+        "R8_16_pom_max": 0.011954225242993,
+        "R8_16_tri_max_normal": 0.23003612115418304,
+        "hybrid_pom_max": 0.011954225242993,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    },
+    "smooth": {
+      "fine": {
+        "prior_hybrid_bytes": 16170,
+        "strong_hybrid_bytes": 16106,
+        "strong_routes": [
+          "anchor8",
+          "anchor8",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": false,
+        "R8_16_base_height": 0.0002746623941405356,
+        "R8_16_base_slope_bound_deg": 0.5697401123623638,
+        "R8_16_pom_p99": 0.01020482642694615,
+        "R8_16_pom_max": 0.015550211698202773,
+        "R8_16_tri_max_normal": 0.2863547284168705,
+        "hybrid_pom_max": 0.013606435235929084,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 9082,
+        "strong_hybrid_bytes": 9058,
+        "strong_routes": [
+          "anchor8",
+          "anchor8",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.0002746623941405356,
+        "R8_16_base_slope_bound_deg": 0.11394802247247272,
+        "R8_16_pom_p99": 0.0019437764622757525,
+        "R8_16_pom_max": 0.002624098224071867,
+        "R8_16_tri_max_normal": 0.05751017869146989,
+        "hybrid_pom_max": 0.0123429805354488,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    },
+    "weave": {
+      "fine": {
+        "prior_hybrid_bytes": 38314,
+        "strong_hybrid_bytes": 38194,
+        "strong_routes": [
+          "R16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "BC4-opt-SSE-ideal",
+          "BC4-opt-SSE-ideal",
+          "BC4-opt-SSE-ideal",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": false,
+        "R8_16_base_height": 0.000579842832074464,
+        "R8_16_base_slope_bound_deg": 1.1557398497936444,
+        "R8_16_pom_p99": 0.009558520753238948,
+        "R8_16_pom_max": 3.2830384447832475,
+        "R8_16_tri_max_normal": 0.8213094728019553,
+        "hybrid_pom_max": 0.009718882311379054,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 21858,
+        "strong_hybrid_bytes": 21490,
+        "strong_routes": [
+          "affine-R8-16",
+          "affine-R8-16",
+          "BC4-opt-minimax-ideal",
+          "local16",
+          "local8",
+          "BC4",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.000579842832074464,
+        "R8_16_base_slope_bound_deg": 0.23114796995872883,
+        "R8_16_pom_p99": 0.004751561562032511,
+        "R8_16_pom_max": 0.007872294672215601,
+        "R8_16_tri_max_normal": 0.19874110109212068,
+        "hybrid_pom_max": 0.007872294672215601,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    },
+    "wood_floor-crop": {
+      "fine": {
+        "prior_hybrid_bytes": 29146,
+        "strong_hybrid_bytes": 29138,
+        "strong_routes": [
+          "local8",
+          "local8",
+          "local8",
+          "affine-R8-16",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": false,
+        "R8_16_base_height": 0.0009002822919050889,
+        "R8_16_base_slope_bound_deg": 1.780455435616919,
+        "R8_16_pom_p99": 0.02122117952689376,
+        "R8_16_pom_max": 0.03547392043652533,
+        "R8_16_tri_max_normal": 0.5872802508983757,
+        "hybrid_pom_max": 0.020895596969462048,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 22650,
+        "strong_hybrid_bytes": 22306,
+        "strong_routes": [
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.0009002822919050889,
+        "R8_16_base_slope_bound_deg": 0.3560910871233838,
+        "R8_16_pom_p99": 0.0041684286233498735,
+        "R8_16_pom_max": 0.009718882311377464,
+        "R8_16_tri_max_normal": 0.14544768093315272,
+        "hybrid_pom_max": 0.009718882311377464,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    },
+    "wood_floor-heldout": {
+      "fine": {
+        "prior_hybrid_bytes": 29594,
+        "strong_hybrid_bytes": 29586,
+        "strong_routes": [
+          "local8",
+          "local8",
+          "local8",
+          "affine-R8-16",
+          "affine-R8-8",
+          "R16",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": false,
+        "R8_16_base_height": 0.0007629510948348211,
+        "R8_16_base_slope_bound_deg": 1.5358671062200262,
+        "R8_16_pom_p99": 0.018684551243622897,
+        "R8_16_pom_max": 0.5301650300856326,
+        "R8_16_tri_max_normal": 0.6485147782163103,
+        "hybrid_pom_max": 0.04908035567245441,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      },
+      "material": {
+        "prior_hybrid_bytes": 22618,
+        "strong_hybrid_bytes": 22254,
+        "strong_routes": [
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "affine-R8-16",
+          "local8",
+          "BC4-opt-SSE-ideal",
+          "R16",
+          "R16"
+        ],
+        "R8_16_qualifies": true,
+        "R8_16_base_height": 0.0007629510948348211,
+        "R8_16_base_slope_bound_deg": 0.3071734212440052,
+        "R8_16_pom_p99": 0.0033044199858683954,
+        "R8_16_pom_max": 0.005442574094371103,
+        "R8_16_tri_max_normal": 0.13817628645835953,
+        "hybrid_pom_max": 0.005442574094371103,
+        "R8_16_filter_mean": 1.34423828125,
+        "BC4_opt_ideal_qualifies": false
+      }
+    }
+  }
+}
