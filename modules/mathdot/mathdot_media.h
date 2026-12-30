@@ -59,6 +59,7 @@ public:
 
 	static Dictionary prepare(const Ref<Image> &p_image, bool p_color);
 	static String get_shader_code();
+	static Dictionary height_from_normal(const Ref<Image> &p_normal, bool p_flip_y = false);
 	static PackedInt64Array parabolic_erode(const PackedInt64Array &p_values, int64_t p_width, int64_t p_height, int64_t p_curvature_x, int64_t p_curvature_y, bool p_wrap_x = false, bool p_wrap_y = false);
 	static PackedInt64Array parabolic_dilate(const PackedInt64Array &p_values, int64_t p_width, int64_t p_height, int64_t p_curvature_x, int64_t p_curvature_y, bool p_wrap_x = false, bool p_wrap_y = false);
 	static PackedInt64Array parabolic_open(const PackedInt64Array &p_values, int64_t p_width, int64_t p_height, int64_t p_curvature_x, int64_t p_curvature_y, bool p_wrap_x = false, bool p_wrap_y = false);

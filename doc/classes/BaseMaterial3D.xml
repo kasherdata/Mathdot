@@ -269,6 +269,21 @@
 			The number of layers to use for parallax occlusion mapping when the camera is far away from the material. Higher values result in a more convincing depth effect, especially in materials that have steep height changes. Higher values have a significant cost on the GPU, so it should only be increased on materials where it makes a significant visual difference.
 			[b]Note:[/b] Only effective if [member heightmap_deep_parallax] is [code]true[/code].
 		</member>
+		<member name="heightmap_relief" type="bool" setter="set_heightmap_relief" getter="is_heightmap_relief_enabled" default="false">
+			If [code]true[/code], stones, bricks and planks get a depth that is close to real geometry. Unlike the parallax effect, it also works with [member uv1_triplanar], needs no tangents, takes its depth in meters ([member heightmap_relief_depth]), and tells the rest of the renderer about it: things cut into the relief where they touch it, and contact shadows and [member Environment.ssao_enabled] see it. [member heightmap_scale], [member heightmap_deep_parallax] and the flip settings for tangents aren't used then.
+			The highest points lie on the surface of the mesh and everything else is below, so the outline of the mesh stays straight, and shadow maps show the mesh without relief.
+			[b]Note:[/b] The material writes its own depth, so the graphics card can't skip hidden pixels as early. Use it for floors and walls, not for everything.
+			[b]Note:[/b] See [method MathdotTexture.height_from_normal] if you have a normal map but no height map.
+		</member>
+		<member name="heightmap_relief_depth" type="float" setter="set_heightmap_relief_depth" getter="get_heightmap_relief_depth" default="0.03">
+			How far the lowest points are below the surface, in meters. Only effective if [member heightmap_relief] is [code]true[/code].
+		</member>
+		<member name="heightmap_relief_shade" type="float" setter="set_heightmap_relief_shade" getter="get_heightmap_relief_shade" default="0.25">
+			How much darker hollows get, because less light from around reaches them. With [code]0.0[/code], this is left to [member Environment.ssao_enabled]. Only effective if [member heightmap_relief] is [code]true[/code].
+		</member>
+		<member name="heightmap_relief_steps" type="int" setter="set_heightmap_relief_steps" getter="get_heightmap_relief_steps" default="8">
+			The number of steps to look for the relief along the view. If narrow parts break up when you look along the surface, try more. Only effective if [member heightmap_relief] is [code]true[/code].
+		</member>
 		<member name="heightmap_scale" type="float" setter="set_heightmap_scale" getter="get_heightmap_scale" default="5.0">
 			The heightmap scale to use for the parallax effect (see [member heightmap_enabled]). The default value is tuned so that the highest point (value = 255) appears to be 5 cm higher than the lowest point (value = 0). Higher values result in a deeper appearance, but may result in artifacts appearing when looking at the material from oblique angles, especially when the camera moves. Negative values can be used to invert the parallax effect, but this is different from inverting the texture using [member heightmap_flip_texture] as the material will also appear to be "closer" to the camera. In most cases, [member heightmap_scale] should be kept to a positive value.
 			[b]Note:[/b] If the height map effect looks strange regardless of this value, try adjusting [member heightmap_flip_binormal] and [member heightmap_flip_tangent]. See also [member heightmap_texture] for recommendations on authoring heightmap textures, as the way the heightmap texture is authored affects how [member heightmap_scale] behaves.
