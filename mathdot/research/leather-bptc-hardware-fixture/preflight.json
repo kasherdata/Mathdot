@@ -31,6 +31,22 @@
       "sha256": "c93f482b6862a0cec5907a4a284271bc5c973aa25e2d26513c80a331ec4841ca",
       "instructions": 310,
       "texture_sample_sites": 3
+    },
+    "native05": {
+      "status": 0,
+      "log": "",
+      "bytes": 6112,
+      "sha256": "cc5106e8f5105a413e8c8d82da5ecb8cec4ae084c40e002a2f9986dfa66635eb",
+      "instructions": 318,
+      "texture_sample_sites": 3
+    },
+    "native10": {
+      "status": 0,
+      "log": "",
+      "bytes": 6024,
+      "sha256": "690ed008e4726f495b4025dcc2614d3f08c96ea5750c6042639f2bf038378993",
+      "instructions": 315,
+      "texture_sample_sites": 3
     }
   },
   "payload": {
@@ -99,5 +115,9 @@
       "b9ae64a7c65c973cf13e8013068b5c48222d70d4d9d5f7c29a67801137eab297",
       "6ace22b9783b3b988cd76dd2bb5b7fffdf849c3b685310f38077974868752100"
     ]
-  }
+  },
+  "python_syntax": [
+    "prepare.py",
+    "score.py"
+  ]
 }
