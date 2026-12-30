@@ -1,0 +1,489 @@
+{
+  "temporal": {
+    "oracleCDF": 1.1102230246251565e-16,
+    "missing": 0,
+    "stats": {
+      "MS8": {
+        "max": 0.21421618553542687,
+        "n": 2092,
+        "motionN": 1772,
+        "accepted": 0,
+        "violations": 0,
+        "rms": 0.06114433731599347,
+        "motionRMS": 0.06801763787511862,
+        "meanWork": 0,
+        "width": 0
+      },
+      "MS16": {
+        "max": 0.15758641317557842,
+        "n": 2092,
+        "motionN": 1772,
+        "accepted": 0,
+        "violations": 0,
+        "rms": 0.04572267178249903,
+        "motionRMS": 0.04306467535097796,
+        "meanWork": 0,
+        "width": 0
+      },
+      "current": {
+        "max": 0.4186954492076953,
+        "n": 2092,
+        "motionN": 1772,
+        "accepted": 113,
+        "violations": 0,
+        "rms": 0.1367301270120557,
+        "motionRMS": 0.1488494893016593,
+        "meanWork": 126.76434034416826,
+        "width": 0.5075469699278888
+      },
+      "two": {
+        "max": 0.3792764340861177,
+        "n": 2092,
+        "motionN": 1772,
+        "accepted": 331,
+        "violations": 0,
+        "rms": 0.0907412144752872,
+        "motionRMS": 0.08661382112531495,
+        "meanWork": 172.315965583174,
+        "width": 0.3422442946988511
+      },
+      "four": {
+        "max": 0.3792764340861177,
+        "n": 2092,
+        "motionN": 1772,
+        "accepted": 619,
+        "violations": 0,
+        "rms": 0.07124878681922196,
+        "motionRMS": 0.05570502368088871,
+        "meanWork": 236.44120458891013,
+        "width": 0.2564532093308789
+      },
+      "eight": {
+        "max": 0.3792764340861177,
+        "n": 2092,
+        "motionN": 1772,
+        "accepted": 1009,
+        "violations": 0,
+        "rms": 0.06629314551281501,
+        "motionRMS": 0.04968544218036151,
+        "meanWork": 315.73757170172087,
+        "width": 0.22094494513869786
+      },
+      "oracleFour": {
+        "max": 0.3695037686844022,
+        "n": 2092,
+        "motionN": 1772,
+        "accepted": 0,
+        "violations": 0,
+        "rms": 0.06156800943643011,
+        "motionRMS": 0.04943270222677226,
+        "meanWork": 0,
+        "width": 0
+      },
+      "hybridFour": {
+        "max": 0.21421618553542687,
+        "n": 2092,
+        "motionN": 1772,
+        "accepted": 619,
+        "violations": 0,
+        "rms": 0.056100752644148134,
+        "motionRMS": 0.06501205533625833,
+        "meanWork": 236.44120458891013,
+        "width": 0.2564532093308789
+      },
+      "hybridEight": {
+        "max": 0.1880919913676799,
+        "n": 2092,
+        "motionN": 1772,
+        "accepted": 1009,
+        "violations": 0,
+        "rms": 0.048141030177149706,
+        "motionRMS": 0.05873146127987336,
+        "meanWork": 315.73757170172087,
+        "width": 0.22094494513869786
+      },
+      "holdFour": {
+        "max": 0.06930774719739843,
+        "n": 619,
+        "motionN": 323,
+        "accepted": 619,
+        "violations": 0,
+        "rms": 0.02542936118332019,
+        "motionRMS": 0.0166568052690433,
+        "meanWork": 268.31017770597737,
+        "width": 0.08315918153753564
+      },
+      "holdEight": {
+        "max": 0.06716008384400951,
+        "n": 1009,
+        "motionN": 740,
+        "accepted": 1009,
+        "violations": 0,
+        "rms": 0.022874940670175554,
+        "motionRMS": 0.011867608829940464,
+        "meanWork": 401.3567888999009,
+        "width": 0.07884102815008942
+      }
+    }
+  },
+  "all_colors_certified": {
+    "MS4": {
+      "positive": {
+        "n": 11638,
+        "accepted": 4885,
+        "miss": 0,
+        "violations": 0,
+        "base": 0.09770238190568734,
+        "ideal16": 0.044260389624867155,
+        "hybrid": 0.08411355838099019,
+        "baseSub": 0.0799817839957512,
+        "newSub": 0.022605005309115418,
+        "max": 0.07237308997077407,
+        "motionBase": 0.10781308839593458,
+        "motionHybrid": 0.08793560303329745,
+        "motionN": 10238
+      },
+      "negative": {
+        "circle": {
+          "n": 180,
+          "hit": 19,
+          "accepted": 19,
+          "falseBound": 17,
+          "worst": 0.0911251829890517
+        },
+        "corner": {
+          "n": 180,
+          "hit": 1,
+          "accepted": 1,
+          "falseBound": 1,
+          "worst": 0.008587232132639053
+        },
+        "stripe": {
+          "n": 180,
+          "hit": 0,
+          "accepted": 0,
+          "falseBound": 0,
+          "worst": 0
+        },
+        "occluder": {
+          "n": 180,
+          "hit": 105,
+          "accepted": 48,
+          "falseBound": 27,
+          "worst": 0.09425018298905163
+        }
+      }
+    },
+    "MS8": {
+      "positive": {
+        "n": 11568,
+        "accepted": 9750,
+        "miss": 0,
+        "violations": 0,
+        "base": 0.05871811971875199,
+        "ideal16": 0.04573314238983514,
+        "hybrid": 0.031584657163621556,
+        "baseSub": 0.057547857085964466,
+        "newSub": 0.02011605680040857,
+        "max": 0.07298049141802332,
+        "motionBase": 0.06950330839838335,
+        "motionHybrid": 0.039706079412845104,
+        "motionN": 10168
+      },
+      "negative": {
+        "circle": {
+          "n": 180,
+          "hit": 1,
+          "accepted": 1,
+          "falseBound": 1,
+          "worst": 0.1639350603446631
+        },
+        "corner": {
+          "n": 180,
+          "hit": 0,
+          "accepted": 0,
+          "falseBound": 0,
+          "worst": 0
+        },
+        "stripe": {
+          "n": 180,
+          "hit": 0,
+          "accepted": 0,
+          "falseBound": 0,
+          "worst": 0
+        },
+        "occluder": {
+          "n": 180,
+          "hit": 57,
+          "accepted": 45,
+          "falseBound": 24,
+          "worst": 0.09514862048905165
+        }
+      }
+    }
+  },
+  "central_two_colors": {
+    "MS4": {
+      "positive": {
+        "n": 11638,
+        "accepted": 1669,
+        "miss": 0,
+        "violations": 0,
+        "base": 0.09770238190568734,
+        "ideal16": 0.044260389624867155,
+        "hybrid": 0.08935530523930771,
+        "baseSub": 0.10739781960003539,
+        "newSub": 0.025430220578376066,
+        "max": 0.07237308997077407,
+        "motionBase": 0.10781308839593458,
+        "motionHybrid": 0.09678676209121242,
+        "motionN": 10238
+      },
+      "negative": {
+        "circle": {
+          "n": 180,
+          "hit": 19,
+          "accepted": 19,
+          "falseBound": 17,
+          "worst": 0.0911251829890517
+        },
+        "corner": {
+          "n": 180,
+          "hit": 1,
+          "accepted": 1,
+          "falseBound": 1,
+          "worst": 0.008587232132639053
+        },
+        "stripe": {
+          "n": 180,
+          "hit": 0,
+          "accepted": 0,
+          "falseBound": 0,
+          "worst": 0
+        },
+        "occluder": {
+          "n": 180,
+          "hit": 105,
+          "accepted": 48,
+          "falseBound": 27,
+          "worst": 0.09425018298905163
+        }
+      }
+    },
+    "MS8": {
+      "positive": {
+        "n": 11568,
+        "accepted": 7324,
+        "miss": 0,
+        "violations": 0,
+        "base": 0.05871811971875199,
+        "ideal16": 0.04573314238983514,
+        "hybrid": 0.03710274715208086,
+        "baseSub": 0.061253327133135714,
+        "newSub": 0.02192206066370924,
+        "max": 0.07298049141802332,
+        "motionBase": 0.06950330839838335,
+        "motionHybrid": 0.045693920230801204,
+        "motionN": 10168
+      },
+      "negative": {
+        "circle": {
+          "n": 180,
+          "hit": 1,
+          "accepted": 1,
+          "falseBound": 1,
+          "worst": 0.1639350603446631
+        },
+        "corner": {
+          "n": 180,
+          "hit": 0,
+          "accepted": 0,
+          "falseBound": 0,
+          "worst": 0
+        },
+        "stripe": {
+          "n": 180,
+          "hit": 0,
+          "accepted": 0,
+          "falseBound": 0,
+          "worst": 0
+        },
+        "occluder": {
+          "n": 180,
+          "hit": 57,
+          "accepted": 45,
+          "falseBound": 24,
+          "worst": 0.09514862048905165
+        }
+      }
+    }
+  },
+  "cross_central": {
+    "MS4": {
+      "positive": {
+        "n": 11638,
+        "accepted": 679,
+        "miss": 0,
+        "violations": 0,
+        "base": 0.09770238190568734,
+        "ideal16": 0.044260389624867155,
+        "hybrid": 0.09549945357644515,
+        "baseSub": 0.08903123112492692,
+        "newSub": 0.02513256473651492,
+        "max": 0.06402197828393669,
+        "motionBase": 0.10781308839593458,
+        "motionHybrid": 0.10494465140798478,
+        "motionN": 10238
+      },
+      "negative": {
+        "circle": {
+          "n": 180,
+          "hit": 80,
+          "accepted": 40,
+          "falseBound": 16,
+          "worst": 0.0911251829890517
+        },
+        "corner": {
+          "n": 180,
+          "hit": 28,
+          "accepted": 13,
+          "falseBound": 6,
+          "worst": 0.23393863667792014
+        },
+        "stripe": {
+          "n": 180,
+          "hit": 0,
+          "accepted": 0,
+          "falseBound": 0,
+          "worst": 0
+        },
+        "occluder": {
+          "n": 180,
+          "hit": 111,
+          "accepted": 43,
+          "falseBound": 25,
+          "worst": 0.20589653012226294
+        }
+      }
+    },
+    "MS8": {
+      "positive": {
+        "n": 11568,
+        "accepted": 4645,
+        "miss": 0,
+        "violations": 0,
+        "base": 0.05871811971875199,
+        "ideal16": 0.04573314238983514,
+        "hybrid": 0.04780057437200644,
+        "baseSub": 0.058615253592532855,
+        "newSub": 0.023228910773399992,
+        "max": 0.07142224883709661,
+        "motionBase": 0.06950330839838335,
+        "motionHybrid": 0.05761157130352559,
+        "motionN": 10168
+      },
+      "negative": {
+        "circle": {
+          "n": 180,
+          "hit": 26,
+          "accepted": 22,
+          "falseBound": 14,
+          "worst": 0.22413934050030515
+        },
+        "corner": {
+          "n": 180,
+          "hit": 2,
+          "accepted": 2,
+          "falseBound": 2,
+          "worst": 0.16620807643339436
+        },
+        "stripe": {
+          "n": 180,
+          "hit": 0,
+          "accepted": 0,
+          "falseBound": 0,
+          "worst": 0
+        },
+        "occluder": {
+          "n": 180,
+          "hit": 63,
+          "accepted": 35,
+          "falseBound": 17,
+          "worst": 0.09514862048905165
+        }
+      }
+    }
+  },
+  "hierarchy": {
+    "MS4": {
+      "n": 16000,
+      "eligible": 9057,
+      "crossAccept": 252,
+      "fullAccept": 2026,
+      "base": 0.09073824531774081,
+      "ref16": 0.04370093168951311,
+      "hier": 0.08275578516538698,
+      "full": 0.08275045163233767,
+      "fetch": 71448,
+      "fullFetch": 72456,
+      "violations": 0,
+      "fetchSaving": 0.013911891354753236
+    },
+    "MS8": {
+      "n": 16000,
+      "eligible": 11403,
+      "crossAccept": 3769,
+      "fullAccept": 9244,
+      "base": 0.05640817430129456,
+      "ref16": 0.04388418459877532,
+      "hier": 0.0362086661007406,
+      "full": 0.036087909544028504,
+      "fetch": 76148,
+      "fullFetch": 91224,
+      "violations": 0,
+      "fetchSaving": 0.16526352714198023
+    }
+  },
+  "near_line_curves": {
+    "MS4": {
+      "n": 2400,
+      "strictAccepted": 1168,
+      "tolAccepted": 10,
+      "strictViol": 0,
+      "tolViol": 0,
+      "tolMiss": 0,
+      "base": 0.08850953615853246,
+      "hybrid": 0.08827903747245873,
+      "worstMargin": 0.024535335366787394
+    },
+    "MS8": {
+      "n": 2400,
+      "strictAccepted": 2091,
+      "tolAccepted": 240,
+      "strictViol": 2,
+      "tolViol": 0,
+      "tolMiss": 1,
+      "base": 0.05544736696462385,
+      "hybrid": 0.05082938963107191,
+      "worstMargin": 0.023359802498958773
+    }
+  },
+  "hash": {
+    "MS4": {
+      "slots": 1024,
+      "used": 454,
+      "bytes": 12288,
+      "maxSuccessfulProbe": 18,
+      "meanSuccessfulProbe": 1.5088105726872247,
+      "maxMissProbe": 20
+    },
+    "MS8": {
+      "slots": 4096,
+      "used": 1822,
+      "bytes": 65536,
+      "maxSuccessfulProbe": 12,
+      "meanSuccessfulProbe": 1.4270032930845225,
+      "maxMissProbe": 18
+    }
+  }
+}
