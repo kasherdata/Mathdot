@@ -21,7 +21,7 @@ struct Renderer{
  void finish(const char*path){
   for(int y=0;y<H;y++)for(int x=0;x<W;x++){int id=owner[y*W+x];if(id>=0)vis[size_t(id)*NT+y/TILE*NX+x/TILE]=1;}
   for(int id=0;id<n;id++){auto&s=stat[id];for(int j=0;j<NT;j++){int x=j%NX,y=j/NX;if(touch[size_t(id)*NT+j]){s.touch++;s.lx=min(s.lx,x);s.ly=min(s.ly,y);s.hx=max(s.hx,x);s.hy=max(s.hy,y);}if(vis[size_t(id)*NT+j]){s.vis++;s.vlx=min(s.vlx,x);s.vly=min(s.vly,y);s.vhx=max(s.vhx,x);s.vhy=max(s.vhy,y);}}}
-  static_assert(sizeof(Stat)==10*sizeof(int));ofstream f(path,ios::binary);f.write((char*)stat.data(),n*sizeof(Stat));
+  static_assert(sizeof(Stat)==10*sizeof(int));ofstream f(path,ios::binary);f.write((char*)stat.data(),n*sizeof(Stat)); ofstream a(string(path)+".touch",ios::binary);a.write((char*)touch.data(),touch.size()); ofstream b(string(path)+".vis",ios::binary);b.write((char*)vis.data(),vis.size());
  }
 };
 int main(int argc,char**argv){
