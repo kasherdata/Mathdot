@@ -1,0 +1,3919 @@
+{
+  "refBad": 0,
+  "stats": {
+    "false_8_pgs": {
+      "n": 8,
+      "work": 8,
+      "passes": 8,
+      "rmse": 1.0195221985737346,
+      "maxV": 0.3972366779775983,
+      "meanCertificate": 4.153440253165907,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "false_8_sor": {
+      "n": 8,
+      "work": 8,
+      "passes": 8,
+      "rmse": 1.1028507962709129,
+      "maxV": 0.4575807145034001,
+      "meanCertificate": 7.771366770450675,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "false_8_path": {
+      "n": 8,
+      "work": 9.384221929758118,
+      "passes": 2.5,
+      "rmse": 0.21717612126204586,
+      "maxV": 0.13291224273483354,
+      "meanCertificate": 1.3260841972187702,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "false_16_pgs": {
+      "n": 8,
+      "work": 16,
+      "passes": 16,
+      "rmse": 0.7435724875423565,
+      "maxV": 0.30390363336021664,
+      "meanCertificate": 2.8735722004788298,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "false_16_sor": {
+      "n": 8,
+      "work": 16,
+      "passes": 16,
+      "rmse": 0.824437297952068,
+      "maxV": 0.38966207333670566,
+      "meanCertificate": 5.6032225035038365,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "false_16_path": {
+      "n": 8,
+      "work": 17.125385200474675,
+      "passes": 4.5,
+      "rmse": 0.102197415726452,
+      "maxV": 0.07937693261690272,
+      "meanCertificate": 0.5713126669535069,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "false_32_pgs": {
+      "n": 8,
+      "work": 32,
+      "passes": 32,
+      "rmse": 0.4677416383148546,
+      "maxV": 0.22159095562233855,
+      "meanCertificate": 1.6960197715995342,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "false_32_sor": {
+      "n": 8,
+      "work": 32,
+      "passes": 32,
+      "rmse": 0.5441823616953361,
+      "maxV": 0.2932753683297614,
+      "meanCertificate": 3.471627274524715,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "false_32_path": {
+      "n": 8,
+      "work": 33.07087957001465,
+      "passes": 8.75,
+      "rmse": 0.03244071497368817,
+      "maxV": 0.025781873477436885,
+      "meanCertificate": 0.15602250498495304,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "false_64_pgs": {
+      "n": 8,
+      "work": 64,
+      "passes": 64,
+      "rmse": 0.2238743983712884,
+      "maxV": 0.12096784238409425,
+      "meanCertificate": 0.7708280747791577,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "false_64_sor": {
+      "n": 8,
+      "work": 64,
+      "passes": 64,
+      "rmse": 0.2859445496302816,
+      "maxV": 0.1794117282591768,
+      "meanCertificate": 1.6778393587664993,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "false_64_path": {
+      "n": 8,
+      "work": 65.57969404888149,
+      "passes": 17.375,
+      "rmse": 0.0056666982953760365,
+      "maxV": 0.00500112024976951,
+      "meanCertificate": 0.023962310045093506,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_8_pgs": {
+      "n": 8,
+      "work": 8,
+      "passes": 8,
+      "rmse": 0.005682664691516869,
+      "maxV": 0.0023709692532041834,
+      "meanCertificate": 0.03110288214851837,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_8_sor": {
+      "n": 8,
+      "work": 8,
+      "passes": 8,
+      "rmse": 0.009813218413049787,
+      "maxV": 0.004915918302418093,
+      "meanCertificate": 0.07528254162712107,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_8_path": {
+      "n": 8,
+      "work": 9.37489221961319,
+      "passes": 2.5,
+      "rmse": 0.0031015637566698738,
+      "maxV": 0.0024332629656340287,
+      "meanCertificate": 0.016478639307207978,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_16_pgs": {
+      "n": 8,
+      "work": 16,
+      "passes": 16,
+      "rmse": 0.0025339458513806384,
+      "maxV": 0.001173099101209385,
+      "meanCertificate": 0.012463997300071335,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_16_sor": {
+      "n": 8,
+      "work": 16,
+      "passes": 16,
+      "rmse": 0.004817396586907243,
+      "maxV": 0.0024545928144911245,
+      "meanCertificate": 0.039439481043281883,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_16_path": {
+      "n": 8,
+      "work": 17.109159439226378,
+      "passes": 4.5,
+      "rmse": 0.0013282297257289357,
+      "maxV": 0.0010346174207120087,
+      "meanCertificate": 0.006833122640732863,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_32_pgs": {
+      "n": 8,
+      "work": 32,
+      "passes": 32,
+      "rmse": 0.0010807809782077697,
+      "maxV": 0.0006025390777235166,
+      "meanCertificate": 0.004444489795311013,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_32_sor": {
+      "n": 8,
+      "work": 32,
+      "passes": 32,
+      "rmse": 0.001909513144836709,
+      "maxV": 0.0011762166411387828,
+      "meanCertificate": 0.015385831863279568,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_32_path": {
+      "n": 8,
+      "work": 33.05046173559562,
+      "passes": 8.75,
+      "rmse": 0.0005069462261402379,
+      "maxV": 0.0006349939815360153,
+      "meanCertificate": 0.002366343463559041,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_64_pgs": {
+      "n": 8,
+      "work": 64,
+      "passes": 64,
+      "rmse": 0.000423308062553175,
+      "maxV": 0.00028049383284782373,
+      "meanCertificate": 0.0014061357406081015,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_64_sor": {
+      "n": 8,
+      "work": 64,
+      "passes": 64,
+      "rmse": 0.0006535735132144967,
+      "maxV": 0.0004060345484993013,
+      "meanCertificate": 0.004533867148398673,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    },
+    "true_64_path": {
+      "n": 8,
+      "work": 65.5585321668434,
+      "passes": 17.375,
+      "rmse": 0.0001359260462647136,
+      "maxV": 0.00025280656203568373,
+      "meanCertificate": 0.0004902631859872888,
+      "certMiss": 0,
+      "monofail": 0,
+      "falls": 0
+    }
+  },
+  "rows": [
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 8,
+      "kind": "pgs",
+      "work": 280,
+      "passes": 8,
+      "errors": {
+        "norm": 1.6604260413432907,
+        "max": 0.3972366779775983
+      },
+      "certificate": 6.677704210895432,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 8,
+      "kind": "sor",
+      "work": 280,
+      "passes": 8,
+      "errors": {
+        "norm": 1.6307152446543147,
+        "max": 0.4575807145034001
+      },
+      "certificate": 11.523830579490838,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 8,
+      "kind": "path",
+      "work": 326,
+      "passes": 2,
+      "errors": {
+        "norm": 0.07576216678253507,
+        "max": 0.03960786437848568
+      },
+      "certificate": 0.6569599172993634,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 16,
+      "kind": "pgs",
+      "work": 560,
+      "passes": 16,
+      "errors": {
+        "norm": 1.2017123718909928,
+        "max": 0.30390363336021664
+      },
+      "certificate": 4.881574376677861,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 16,
+      "kind": "sor",
+      "work": 560,
+      "passes": 16,
+      "errors": {
+        "norm": 1.2488856945022886,
+        "max": 0.38966207333670566
+      },
+      "certificate": 8.595608309419667,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 16,
+      "kind": "path",
+      "work": 652,
+      "passes": 4,
+      "errors": {
+        "norm": 0.014836662887087387,
+        "max": 0.007813276824905478
+      },
+      "certificate": 0.12881981799519426,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 32,
+      "kind": "pgs",
+      "work": 1120,
+      "passes": 32,
+      "errors": {
+        "norm": 0.7471586404375196,
+        "max": 0.22159095562233855
+      },
+      "certificate": 3.077495221304143,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 32,
+      "kind": "sor",
+      "work": 1120,
+      "passes": 32,
+      "errors": {
+        "norm": 0.8917749756801656,
+        "max": 0.2932753683297614
+      },
+      "certificate": 5.884319893527451,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 32,
+      "kind": "path",
+      "work": 1141,
+      "passes": 7,
+      "errors": {
+        "norm": 0.0012862324275603623,
+        "max": 0.0006861330887853169
+      },
+      "certificate": 0.011193221160722579,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 64,
+      "kind": "pgs",
+      "work": 2240,
+      "passes": 64,
+      "errors": {
+        "norm": 0.3776549967174471,
+        "max": 0.12096784238409425
+      },
+      "certificate": 1.5641175568486705,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 64,
+      "kind": "sor",
+      "work": 2240,
+      "passes": 64,
+      "errors": {
+        "norm": 0.5557875371582451,
+        "max": 0.1794117282591768
+      },
+      "certificate": 3.6593601710796833,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": false,
+      "B": 64,
+      "kind": "path",
+      "work": 2282,
+      "passes": 14,
+      "errors": {
+        "norm": 0.000004299124584293135,
+        "max": 0.000002385017803131608
+      },
+      "certificate": 0.00003761946854628129,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 8,
+      "kind": "pgs",
+      "work": 280,
+      "passes": 8,
+      "errors": {
+        "norm": 0.006768309987778605,
+        "max": 0.002140004229211845
+      },
+      "certificate": 0.04149864889128528,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 8,
+      "kind": "sor",
+      "work": 280,
+      "passes": 8,
+      "errors": {
+        "norm": 0.010906145646483791,
+        "max": 0.003615327241362265
+      },
+      "certificate": 0.09440212454475763,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 8,
+      "kind": "path",
+      "work": 326,
+      "passes": 2,
+      "errors": {
+        "norm": 0.005289216287708138,
+        "max": 0.0024332629656340287
+      },
+      "certificate": 0.03813815428712851,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 16,
+      "kind": "pgs",
+      "work": 560,
+      "passes": 16,
+      "errors": {
+        "norm": 0.0029906953472732937,
+        "max": 0.001173099101209385
+      },
+      "certificate": 0.017465835662350007,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 16,
+      "kind": "sor",
+      "work": 560,
+      "passes": 16,
+      "errors": {
+        "norm": 0.00552870865892185,
+        "max": 0.0023318461662699685
+      },
+      "certificate": 0.048797107221124326,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 16,
+      "kind": "path",
+      "work": 652,
+      "passes": 4,
+      "errors": {
+        "norm": 0.0011792631089432638,
+        "max": 0.0005317915487946604
+      },
+      "certificate": 0.008534295943465336,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 32,
+      "kind": "pgs",
+      "work": 1120,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0011104888503272697,
+        "max": 0.000434542885890038
+      },
+      "certificate": 0.0054790391877211535,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 32,
+      "kind": "sor",
+      "work": 1120,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0022006791420144394,
+        "max": 0.0009678735768658964
+      },
+      "certificate": 0.018480611513544878,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 32,
+      "kind": "path",
+      "work": 1141,
+      "passes": 7,
+      "errors": {
+        "norm": 0.00012521397016490148,
+        "max": 0.000054764474935929525
+      },
+      "certificate": 0.0009123194111665474,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 64,
+      "kind": "pgs",
+      "work": 2240,
+      "passes": 64,
+      "errors": {
+        "norm": 0.0004696173427584258,
+        "max": 0.0001451961487315967
+      },
+      "certificate": 0.0019655827661268876,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 64,
+      "kind": "sor",
+      "work": 2240,
+      "passes": 64,
+      "errors": {
+        "norm": 0.0009189630813444489,
+        "max": 0.0003519503738896035
+      },
+      "certificate": 0.006382317494333693,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 35,
+      "warm": true,
+      "B": 64,
+      "kind": "path",
+      "work": 2282,
+      "passes": 14,
+      "errors": {
+        "norm": 7.294255240385756e-7,
+        "max": 2.8085014759597474e-7
+      },
+      "certificate": 0.000005073990661345089,
+      "refCertificate": 0.0000016723357061809358,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 8,
+      "kind": "pgs",
+      "work": 280,
+      "passes": 8,
+      "errors": {
+        "norm": 0.3043676945902064,
+        "max": 0.08828282701312962
+      },
+      "certificate": 1.2252688705785562,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 8,
+      "kind": "sor",
+      "work": 280,
+      "passes": 8,
+      "errors": {
+        "norm": 0.41697538835139053,
+        "max": 0.18412968650883427
+      },
+      "certificate": 2.1523278682471942,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 8,
+      "kind": "path",
+      "work": 328,
+      "passes": 2,
+      "errors": {
+        "norm": 0.12135644572144136,
+        "max": 0.077137403596574
+      },
+      "certificate": 0.645612245712916,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 16,
+      "kind": "pgs",
+      "work": 560,
+      "passes": 16,
+      "errors": {
+        "norm": 0.12344767534427009,
+        "max": 0.03980118586831238
+      },
+      "certificate": 0.49203760451485534,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 16,
+      "kind": "sor",
+      "work": 560,
+      "passes": 16,
+      "errors": {
+        "norm": 0.20244309986493775,
+        "max": 0.10488827555418245
+      },
+      "certificate": 1.0323801642955193,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 16,
+      "kind": "path",
+      "work": 656,
+      "passes": 4,
+      "errors": {
+        "norm": 0.061277594387063955,
+        "max": 0.028588088317641452
+      },
+      "certificate": 0.2983144223656952,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 32,
+      "kind": "pgs",
+      "work": 1120,
+      "passes": 32,
+      "errors": {
+        "norm": 0.02601715115632251,
+        "max": 0.009067606688236307
+      },
+      "certificate": 0.10012718901003578,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 32,
+      "kind": "sor",
+      "work": 1120,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0612847011230771,
+        "max": 0.03534835746138676
+      },
+      "certificate": 0.3125621440117153,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 32,
+      "kind": "path",
+      "work": 1148,
+      "passes": 7,
+      "errors": {
+        "norm": 0.025883261473545485,
+        "max": 0.010464717906950326
+      },
+      "certificate": 0.11890607739848566,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 64,
+      "kind": "pgs",
+      "work": 2240,
+      "passes": 64,
+      "errors": {
+        "norm": 0.0014161840755197194,
+        "max": 0.0005039197417517349
+      },
+      "certificate": 0.005363231135051383,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 64,
+      "kind": "sor",
+      "work": 2240,
+      "passes": 64,
+      "errors": {
+        "norm": 0.006783884952948252,
+        "max": 0.004049594526157163
+      },
+      "certificate": 0.03429797713522375,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": false,
+      "B": 64,
+      "kind": "path",
+      "work": 2296,
+      "passes": 14,
+      "errors": {
+        "norm": 0.0038793764119585527,
+        "max": 0.0015965286985231203
+      },
+      "certificate": 0.01767443130698989,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 8,
+      "kind": "pgs",
+      "work": 280,
+      "passes": 8,
+      "errors": {
+        "norm": 0.002886661384893742,
+        "max": 0.0017244736549617613
+      },
+      "certificate": 0.013048890371698105,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 8,
+      "kind": "sor",
+      "work": 280,
+      "passes": 8,
+      "errors": {
+        "norm": 0.006516373651083335,
+        "max": 0.004548986717672065
+      },
+      "certificate": 0.03593194073997827,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 8,
+      "kind": "path",
+      "work": 328,
+      "passes": 2,
+      "errors": {
+        "norm": 0.002903986065305949,
+        "max": 0.0015023797224091146
+      },
+      "certificate": 0.010418910396486672,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 16,
+      "kind": "pgs",
+      "work": 560,
+      "passes": 16,
+      "errors": {
+        "norm": 0.0007880378443078075,
+        "max": 0.00036011605020338995
+      },
+      "certificate": 0.00338842374410466,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 16,
+      "kind": "sor",
+      "work": 560,
+      "passes": 16,
+      "errors": {
+        "norm": 0.003067494057708576,
+        "max": 0.0022820427853826927
+      },
+      "certificate": 0.018205436947887864,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 16,
+      "kind": "path",
+      "work": 656,
+      "passes": 4,
+      "errors": {
+        "norm": 0.0015749125697961108,
+        "max": 0.0006182602034194795
+      },
+      "certificate": 0.0065590725490517685,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 32,
+      "kind": "pgs",
+      "work": 1120,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0001305167582336401,
+        "max": 0.00004513538048850352
+      },
+      "certificate": 0.0005152955872031155,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 32,
+      "kind": "sor",
+      "work": 1120,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0008625411867753846,
+        "max": 0.0006386444730907177
+      },
+      "certificate": 0.005241228219487449,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 32,
+      "kind": "path",
+      "work": 1148,
+      "passes": 7,
+      "errors": {
+        "norm": 0.00070722732739524,
+        "max": 0.00029661403398005434
+      },
+      "certificate": 0.0033140272122130984,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 64,
+      "kind": "pgs",
+      "work": 2240,
+      "passes": 64,
+      "errors": {
+        "norm": 0.000007136204657191289,
+        "max": 0.00000254791073694971
+      },
+      "certificate": 0.00002567197590561849,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 64,
+      "kind": "sor",
+      "work": 2240,
+      "passes": 64,
+      "errors": {
+        "norm": 0.00008132276360336955,
+        "max": 0.00005419843159992597
+      },
+      "certificate": 0.0004798042435701078,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 35,
+      "warm": true,
+      "B": 64,
+      "kind": "path",
+      "work": 2296,
+      "passes": 14,
+      "errors": {
+        "norm": 0.00010497134948674215,
+        "max": 0.00004317446904217587
+      },
+      "certificate": 0.00047822582991774464,
+      "refCertificate": 0.0000019185985826307535,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 8,
+      "kind": "pgs",
+      "work": 448,
+      "passes": 8,
+      "errors": {
+        "norm": 1.4321915569805737,
+        "max": 0.28720732927179726
+      },
+      "certificate": 6.6739540232464085,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 8,
+      "kind": "sor",
+      "work": 448,
+      "passes": 8,
+      "errors": {
+        "norm": 1.4569970539828714,
+        "max": 0.34623235728130647
+      },
+      "certificate": 12.468640589969457,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 8,
+      "kind": "path",
+      "work": 552,
+      "passes": 3,
+      "errors": {
+        "norm": 0.20992550994082249,
+        "max": 0.10549235943493994
+      },
+      "certificate": 1.5491250496523319,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 16,
+      "kind": "pgs",
+      "work": 896,
+      "passes": 16,
+      "errors": {
+        "norm": 1.067119624543246,
+        "max": 0.22003359745880954
+      },
+      "certificate": 5.058355376134328,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 16,
+      "kind": "sor",
+      "work": 896,
+      "passes": 16,
+      "errors": {
+        "norm": 1.1060451009721495,
+        "max": 0.3151545432004837
+      },
+      "certificate": 9.671508463383915,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 16,
+      "kind": "path",
+      "work": 920,
+      "passes": 5,
+      "errors": {
+        "norm": 0.12060316135197416,
+        "max": 0.06753256864803255
+      },
+      "certificate": 0.8944975928866756,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 32,
+      "kind": "pgs",
+      "work": 1792,
+      "passes": 32,
+      "errors": {
+        "norm": 0.6459622806876053,
+        "max": 0.14132687593065957
+      },
+      "certificate": 3.0710629293401523,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 32,
+      "kind": "sor",
+      "work": 1792,
+      "passes": 32,
+      "errors": {
+        "norm": 0.7125946014538348,
+        "max": 0.22892758516746703
+      },
+      "certificate": 6.392170076339155,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 32,
+      "kind": "path",
+      "work": 1840,
+      "passes": 10,
+      "errors": {
+        "norm": 0.03950133130661482,
+        "max": 0.0216145935260066
+      },
+      "certificate": 0.29242882457916275,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 64,
+      "kind": "pgs",
+      "work": 3584,
+      "passes": 64,
+      "errors": {
+        "norm": 0.27160052564405074,
+        "max": 0.0644850381856109
+      },
+      "certificate": 1.3199775340885769,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 64,
+      "kind": "sor",
+      "work": 3584,
+      "passes": 64,
+      "errors": {
+        "norm": 0.34735711614566633,
+        "max": 0.10583045854255964
+      },
+      "certificate": 3.180050022742432,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": false,
+      "B": 64,
+      "kind": "path",
+      "work": 3680,
+      "passes": 20,
+      "errors": {
+        "norm": 0.004753186437193774,
+        "max": 0.002616007631372953
+      },
+      "certificate": 0.03508687512438674,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 8,
+      "kind": "pgs",
+      "work": 448,
+      "passes": 8,
+      "errors": {
+        "norm": 0.008258974855225518,
+        "max": 0.0023709692532041834
+      },
+      "certificate": 0.05412291928323466,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 8,
+      "kind": "sor",
+      "work": 448,
+      "passes": 8,
+      "errors": {
+        "norm": 0.013908574800789138,
+        "max": 0.004915918302418093
+      },
+      "certificate": 0.13490624640913346,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 8,
+      "kind": "path",
+      "work": 552,
+      "passes": 3,
+      "errors": {
+        "norm": 0.004811487332317429,
+        "max": 0.0017925689832913577
+      },
+      "certificate": 0.03251651206093108,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 16,
+      "kind": "pgs",
+      "work": 896,
+      "passes": 16,
+      "errors": {
+        "norm": 0.003956199668010596,
+        "max": 0.0011232027894226256
+      },
+      "certificate": 0.021363874685224958,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 16,
+      "kind": "sor",
+      "work": 896,
+      "passes": 16,
+      "errors": {
+        "norm": 0.007205672646500053,
+        "max": 0.0019212303310848554
+      },
+      "certificate": 0.07364523345552432,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 16,
+      "kind": "path",
+      "work": 920,
+      "passes": 5,
+      "errors": {
+        "norm": 0.002283003636611359,
+        "max": 0.0010346174207120087
+      },
+      "certificate": 0.013486229077901628,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 32,
+      "kind": "pgs",
+      "work": 1792,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0021663999466000304,
+        "max": 0.0006025390777235166
+      },
+      "certificate": 0.010849678879429817,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 32,
+      "kind": "sor",
+      "work": 1792,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0032536364477367278,
+        "max": 0.0008964591261342063
+      },
+      "certificate": 0.032235139691970255,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 32,
+      "kind": "path",
+      "work": 1840,
+      "passes": 10,
+      "errors": {
+        "norm": 0.0006802734108038022,
+        "max": 0.0003140868724680922
+      },
+      "certificate": 0.004228054457431209,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 64,
+      "kind": "pgs",
+      "work": 3584,
+      "passes": 64,
+      "errors": {
+        "norm": 0.0009819196801724983,
+        "max": 0.00028049383284782373
+      },
+      "certificate": 0.005098646388230297,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 64,
+      "kind": "sor",
+      "work": 3584,
+      "passes": 64,
+      "errors": {
+        "norm": 0.0013154180303598362,
+        "max": 0.0004060345484993013
+      },
+      "certificate": 0.01297162248966971,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 56,
+      "warm": true,
+      "B": 64,
+      "kind": "path",
+      "work": 3680,
+      "passes": 20,
+      "errors": {
+        "norm": 0.00007231355800184929,
+        "max": 0.000031838933104181395
+      },
+      "certificate": 0.00045582683934835595,
+      "refCertificate": 0.0000016566219987342125,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 8,
+      "kind": "pgs",
+      "work": 448,
+      "passes": 8,
+      "errors": {
+        "norm": 0.2908622115780601,
+        "max": 0.0988593486929489
+      },
+      "certificate": 1.445188565733361,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 8,
+      "kind": "sor",
+      "work": 448,
+      "passes": 8,
+      "errors": {
+        "norm": 0.4032208941196833,
+        "max": 0.19334399080015063
+      },
+      "certificate": 2.7210071817495813,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 8,
+      "kind": "path",
+      "work": 552,
+      "passes": 3,
+      "errors": {
+        "norm": 0.22623463564708618,
+        "max": 0.13291224273483354
+      },
+      "certificate": 1.082609188136763,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 16,
+      "kind": "pgs",
+      "work": 896,
+      "passes": 16,
+      "errors": {
+        "norm": 0.1252165213855464,
+        "max": 0.051857926381788405
+      },
+      "certificate": 0.6261882280653868,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 16,
+      "kind": "sor",
+      "work": 896,
+      "passes": 16,
+      "errors": {
+        "norm": 0.20916417495529663,
+        "max": 0.11268069913040435
+      },
+      "certificate": 1.465568565349827,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 16,
+      "kind": "path",
+      "work": 919,
+      "passes": 5,
+      "errors": {
+        "norm": 0.12560784468464584,
+        "max": 0.07937693261690272
+      },
+      "certificate": 0.592595831006363,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 32,
+      "kind": "pgs",
+      "work": 1792,
+      "passes": 32,
+      "errors": {
+        "norm": 0.032429235739551115,
+        "max": 0.014949794345658587
+      },
+      "certificate": 0.15793208317777047,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 32,
+      "kind": "sor",
+      "work": 1792,
+      "passes": 32,
+      "errors": {
+        "norm": 0.06998968101788623,
+        "max": 0.0479589354742207
+      },
+      "certificate": 0.49177385862141154,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 32,
+      "kind": "path",
+      "work": 1834,
+      "passes": 10,
+      "errors": {
+        "norm": 0.03422893950482967,
+        "max": 0.02128194807911696
+      },
+      "certificate": 0.1494949871489581,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 64,
+      "kind": "pgs",
+      "work": 3584,
+      "passes": 64,
+      "errors": {
+        "norm": 0.002806044679257564,
+        "max": 0.0013473407422954543
+      },
+      "certificate": 0.014221728580513694,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 64,
+      "kind": "sor",
+      "work": 3584,
+      "passes": 64,
+      "errors": {
+        "norm": 0.009499345740164106,
+        "max": 0.008157295774529453
+      },
+      "certificate": 0.06863795056293882,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": false,
+      "B": 64,
+      "kind": "path",
+      "work": 3664,
+      "passes": 20,
+      "errors": {
+        "norm": 0.002963850110397184,
+        "max": 0.0019901024048561092
+      },
+      "certificate": 0.012453339281697434,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 8,
+      "kind": "pgs",
+      "work": 448,
+      "passes": 8,
+      "errors": {
+        "norm": 0.005058740217265964,
+        "max": 0.0020092931148964674
+      },
+      "certificate": 0.022407612947588425,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 8,
+      "kind": "sor",
+      "work": 448,
+      "passes": 8,
+      "errors": {
+        "norm": 0.010436966497410455,
+        "max": 0.004762292818494812
+      },
+      "certificate": 0.05869061716109726,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 8,
+      "kind": "path",
+      "work": 549,
+      "passes": 3,
+      "errors": {
+        "norm": 0.0024500806770739927,
+        "max": 0.0013080032208412683
+      },
+      "certificate": 0.011881995584233005,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 16,
+      "kind": "pgs",
+      "work": 896,
+      "passes": 16,
+      "errors": {
+        "norm": 0.0019143689933479847,
+        "max": 0.0007983613709408845
+      },
+      "certificate": 0.00880140782831039,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 16,
+      "kind": "sor",
+      "work": 896,
+      "passes": 16,
+      "errors": {
+        "norm": 0.004890868756222639,
+        "max": 0.0024545928144911245
+      },
+      "certificate": 0.030565116683205464,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 16,
+      "kind": "path",
+      "work": 915,
+      "passes": 5,
+      "errors": {
+        "norm": 0.0007542441132600994,
+        "max": 0.0003419013471375107
+      },
+      "certificate": 0.0033803295212557244,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 32,
+      "kind": "pgs",
+      "work": 1792,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0004853599831068875,
+        "max": 0.00023043675344958187
+      },
+      "certificate": 0.0024244608032046467,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 32,
+      "kind": "sor",
+      "work": 1792,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0015659117618997639,
+        "max": 0.0011762166411387828
+      },
+      "certificate": 0.010657995650092362,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 32,
+      "kind": "path",
+      "work": 1830,
+      "passes": 10,
+      "errors": {
+        "norm": 0.0001582169926376791,
+        "max": 0.00009955714862819446
+      },
+      "certificate": 0.0006577725060067595,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 64,
+      "kind": "pgs",
+      "work": 3584,
+      "passes": 64,
+      "errors": {
+        "norm": 0.00004709896884894643,
+        "max": 0.000022921922875495167
+      },
+      "certificate": 0.0002457264741974956,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 64,
+      "kind": "sor",
+      "work": 3584,
+      "passes": 64,
+      "errors": {
+        "norm": 0.0002454001244713979,
+        "max": 0.00022155683352893555
+      },
+      "certificate": 0.0017916575159278737,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 8,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 56,
+      "warm": true,
+      "B": 64,
+      "kind": "path",
+      "work": 3660,
+      "passes": 20,
+      "errors": {
+        "norm": 0.000014365058679174318,
+        "max": 0.000009816926237068869
+      },
+      "certificate": 0.00006056111358807927,
+      "refCertificate": 8.656311444870951e-7,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 8,
+      "kind": "pgs",
+      "work": 984,
+      "passes": 8,
+      "errors": {
+        "norm": 1.0412699212550567,
+        "max": 0.19870302861981545
+      },
+      "certificate": 5.655702695655347,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 8,
+      "kind": "sor",
+      "work": 984,
+      "passes": 8,
+      "errors": {
+        "norm": 1.1874498633892394,
+        "max": 0.27402378287634505
+      },
+      "certificate": 10.638287242867527,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 8,
+      "kind": "path",
+      "work": 1016,
+      "passes": 2,
+      "errors": {
+        "norm": 0.29682840092344626,
+        "max": 0.11757843168355862
+      },
+      "certificate": 2.4238963344545628,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 16,
+      "kind": "pgs",
+      "work": 1968,
+      "passes": 16,
+      "errors": {
+        "norm": 0.7329369419741556,
+        "max": 0.1701749194242154
+      },
+      "certificate": 4.052574954931403,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 16,
+      "kind": "sor",
+      "work": 1968,
+      "passes": 16,
+      "errors": {
+        "norm": 0.8358022973506899,
+        "max": 0.20755150870121922
+      },
+      "certificate": 7.700692536232353,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 16,
+      "kind": "path",
+      "work": 2030,
+      "passes": 4,
+      "errors": {
+        "norm": 0.10711044161408245,
+        "max": 0.04237576016884151
+      },
+      "certificate": 0.8637118445710527,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 32,
+      "kind": "pgs",
+      "work": 3936,
+      "passes": 32,
+      "errors": {
+        "norm": 0.48820056959934455,
+        "max": 0.13067657974300112
+      },
+      "certificate": 2.6748009534107475,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 32,
+      "kind": "sor",
+      "work": 3936,
+      "passes": 32,
+      "errors": {
+        "norm": 0.5194429933831779,
+        "max": 0.1623583066204744
+      },
+      "certificate": 4.85732227824002,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 32,
+      "kind": "path",
+      "work": 4061,
+      "passes": 8,
+      "errors": {
+        "norm": 0.02836177465123266,
+        "max": 0.011880160241364719
+      },
+      "certificate": 0.2017369849822839,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 64,
+      "kind": "pgs",
+      "work": 7872,
+      "passes": 64,
+      "errors": {
+        "norm": 0.25211418759849424,
+        "max": 0.07568324743033673
+      },
+      "certificate": 1.3430067135747612,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 64,
+      "kind": "sor",
+      "work": 7872,
+      "passes": 64,
+      "errors": {
+        "norm": 0.23941278630393198,
+        "max": 0.0892897848757652
+      },
+      "certificate": 2.266834204925926,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": false,
+      "B": 64,
+      "kind": "path",
+      "work": 8125,
+      "passes": 16,
+      "errors": {
+        "norm": 0.006144228228360832,
+        "max": 0.0037538414611260145
+      },
+      "certificate": 0.04164954259599794,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 8,
+      "kind": "pgs",
+      "work": 984,
+      "passes": 8,
+      "errors": {
+        "norm": 0.006454915734865847,
+        "max": 0.001064727391099654
+      },
+      "certificate": 0.04138975402951941,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 8,
+      "kind": "sor",
+      "work": 984,
+      "passes": 8,
+      "errors": {
+        "norm": 0.010681993135782511,
+        "max": 0.0022513406538031988
+      },
+      "certificate": 0.0996267924373763,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 8,
+      "kind": "path",
+      "work": 1016,
+      "passes": 2,
+      "errors": {
+        "norm": 0.0020383116598992053,
+        "max": 0.0012382673025572557
+      },
+      "certificate": 0.01456641887703843,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 16,
+      "kind": "pgs",
+      "work": 1968,
+      "passes": 16,
+      "errors": {
+        "norm": 0.002856095601077906,
+        "max": 0.0005239349912431468
+      },
+      "certificate": 0.01490789249883106,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 16,
+      "kind": "sor",
+      "work": 1968,
+      "passes": 16,
+      "errors": {
+        "norm": 0.00477021198910386,
+        "max": 0.0011711801438214276
+      },
+      "certificate": 0.045850148687406375,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 16,
+      "kind": "path",
+      "work": 2032,
+      "passes": 4,
+      "errors": {
+        "norm": 0.0014596094499279794,
+        "max": 0.0009969691040073642
+      },
+      "certificate": 0.009975276745597658,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 32,
+      "kind": "pgs",
+      "work": 3936,
+      "passes": 32,
+      "errors": {
+        "norm": 0.001108082962668944,
+        "max": 0.00025002193551482144
+      },
+      "certificate": 0.005333723237819607,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 32,
+      "kind": "sor",
+      "work": 3936,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0017449254849566367,
+        "max": 0.0005560806105355809
+      },
+      "certificate": 0.015725507443515065,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 32,
+      "kind": "path",
+      "work": 4064,
+      "passes": 8,
+      "errors": {
+        "norm": 0.0008924854443432184,
+        "max": 0.0006349939815360153
+      },
+      "certificate": 0.00597923197463839,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 64,
+      "kind": "pgs",
+      "work": 7872,
+      "passes": 64,
+      "errors": {
+        "norm": 0.0003189457390558848,
+        "max": 0.00008329341461526822
+      },
+      "certificate": 0.0016065664653374366,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 64,
+      "kind": "sor",
+      "work": 7872,
+      "passes": 64,
+      "errors": {
+        "norm": 0.0004990384421418099,
+        "max": 0.00015732762549725
+      },
+      "certificate": 0.004487924401203785,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.02,
+      "R": 123,
+      "warm": true,
+      "B": 64,
+      "kind": "path",
+      "work": 8128,
+      "passes": 16,
+      "errors": {
+        "norm": 0.00035340123774591257,
+        "max": 0.00025280656203568373
+      },
+      "certificate": 0.002359242126689462,
+      "refCertificate": 0.0000016619542247581124,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 8,
+      "kind": "pgs",
+      "work": 920,
+      "passes": 8,
+      "errors": {
+        "norm": 0.3135075709265804,
+        "max": 0.09949140821377588
+      },
+      "certificate": 1.7729632897045917,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 8,
+      "kind": "sor",
+      "work": 920,
+      "passes": 8,
+      "errors": {
+        "norm": 0.5037963195946786,
+        "max": 0.24503421804320055
+      },
+      "certificate": 3.4119328826673545,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 8,
+      "kind": "path",
+      "work": 997,
+      "passes": 2,
+      "errors": {
+        "norm": 0.16719834716795468,
+        "max": 0.059783718879467235
+      },
+      "certificate": 0.786398106165191,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 16,
+      "kind": "pgs",
+      "work": 1840,
+      "passes": 16,
+      "errors": {
+        "norm": 0.14882766884419438,
+        "max": 0.05792976729491818
+      },
+      "certificate": 0.8395886792551018,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 16,
+      "kind": "sor",
+      "work": 1840,
+      "passes": 16,
+      "errors": {
+        "norm": 0.2717159218068476,
+        "max": 0.16486916921138736
+      },
+      "certificate": 1.8956363351776304,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 16,
+      "kind": "path",
+      "work": 1995,
+      "passes": 4,
+      "errors": {
+        "norm": 0.03523618349375329,
+        "max": 0.014621081678335547
+      },
+      "certificate": 0.1714837302434769,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 32,
+      "kind": "pgs",
+      "work": 3680,
+      "passes": 32,
+      "errors": {
+        "norm": 0.03781932363709579,
+        "max": 0.01720544382174822
+      },
+      "certificate": 0.2157107967240054,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 32,
+      "kind": "sor",
+      "work": 3680,
+      "passes": 32,
+      "errors": {
+        "norm": 0.09832261993052832,
+        "max": 0.07410308498977719
+      },
+      "certificate": 0.7105676195879088,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 32,
+      "kind": "path",
+      "work": 3991,
+      "passes": 8,
+      "errors": {
+        "norm": 0.003510148633473293,
+        "max": 0.0017891781053930242
+      },
+      "certificate": 0.015927677843963896,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 64,
+      "kind": "pgs",
+      "work": 7360,
+      "passes": 64,
+      "errors": {
+        "norm": 0.0029800903588511575,
+        "max": 0.0013095553290159152
+      },
+      "certificate": 0.016986170148481677,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 64,
+      "kind": "sor",
+      "work": 7360,
+      "passes": 64,
+      "errors": {
+        "norm": 0.017521458733264557,
+        "max": 0.014788219204478238
+      },
+      "certificate": 0.12905525469854845,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": false,
+      "B": 64,
+      "kind": "path",
+      "work": 7484,
+      "passes": 15,
+      "errors": {
+        "norm": 0.00008815914987466366,
+        "max": 0.000046482832955958304
+      },
+      "certificate": 0.00039291772056944066,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 8,
+      "kind": "pgs",
+      "work": 920,
+      "passes": 8,
+      "errors": {
+        "norm": 0.003605086274121177,
+        "max": 0.000968380686206638
+      },
+      "certificate": 0.015955711861819485,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 8,
+      "kind": "sor",
+      "work": 920,
+      "passes": 8,
+      "errors": {
+        "norm": 0.00710922107210128,
+        "max": 0.002682504569024302
+      },
+      "certificate": 0.04094265755874464,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 8,
+      "kind": "path",
+      "work": 998,
+      "passes": 2,
+      "errors": {
+        "norm": 0.0005247273368739594,
+        "max": 0.00023997257683379717
+      },
+      "certificate": 0.0027491410679097946,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 16,
+      "kind": "pgs",
+      "work": 1840,
+      "passes": 16,
+      "errors": {
+        "norm": 0.0014572651925590199,
+        "max": 0.0004925689184929194
+      },
+      "certificate": 0.00684180863329485,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 16,
+      "kind": "sor",
+      "work": 1840,
+      "passes": 16,
+      "errors": {
+        "norm": 0.003339754843376649,
+        "max": 0.0017398726532373843
+      },
+      "certificate": 0.02129524272032281,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 16,
+      "kind": "path",
+      "work": 1996,
+      "passes": 4,
+      "errors": {
+        "norm": 0.00008721103744053635,
+        "max": 0.00004677624044890862
+      },
+      "certificate": 0.0004775975404073364,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 32,
+      "kind": "pgs",
+      "work": 3680,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0003834706082664927,
+        "max": 0.00014771236897537232
+      },
+      "certificate": 0.001878001226666086,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 32,
+      "kind": "sor",
+      "work": 3680,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0011487964076790519,
+        "max": 0.0007372019371775229
+      },
+      "certificate": 0.0077283075684755126,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 32,
+      "kind": "path",
+      "work": 3992,
+      "passes": 8,
+      "errors": {
+        "norm": 0.0000032231659625828077,
+        "max": 0.0000018169019067468756
+      },
+      "certificate": 0.000017963875906212352,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 64,
+      "kind": "pgs",
+      "work": 7360,
+      "passes": 64,
+      "errors": {
+        "norm": 0.00003314008218240194,
+        "max": 0.000013653188647211323
+      },
+      "certificate": 0.0001661140589623463,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 64,
+      "kind": "sor",
+      "work": 7360,
+      "passes": 64,
+      "errors": {
+        "norm": 0.00018999652000243022,
+        "max": 0.0001325356560241131
+      },
+      "certificate": 0.0013183872216770737,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 0.25,
+      "cf": 0.1,
+      "R": 115,
+      "warm": true,
+      "B": 64,
+      "kind": "path",
+      "work": 7485,
+      "passes": 15,
+      "errors": {
+        "norm": 1.9423832899816448e-7,
+        "max": 1.616141574880306e-7
+      },
+      "certificate": 2.0340421009101417e-7,
+      "refCertificate": 0.0000014008046976536346,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 8,
+      "kind": "pgs",
+      "work": 1344,
+      "passes": 8,
+      "errors": {
+        "norm": 1.3814072820131493,
+        "max": 0.2294672561146022
+      },
+      "certificate": 7.3184305799904035,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 8,
+      "kind": "sor",
+      "work": 1344,
+      "passes": 8,
+      "errors": {
+        "norm": 1.5603693881310647,
+        "max": 0.3494092439358727
+      },
+      "certificate": 14.664954205722644,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 8,
+      "kind": "path",
+      "work": 1657,
+      "passes": 3,
+      "errors": {
+        "norm": 0.329910280710075,
+        "max": 0.09724239175536356
+      },
+      "certificate": 2.4949911186865332,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 16,
+      "kind": "pgs",
+      "work": 2688,
+      "passes": 16,
+      "errors": {
+        "norm": 1.0895675124915538,
+        "max": 0.192959741109507
+      },
+      "certificate": 5.756232141735872,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 16,
+      "kind": "sor",
+      "work": 2688,
+      "passes": 16,
+      "errors": {
+        "norm": 1.2601811476402789,
+        "max": 0.31436986596591554
+      },
+      "certificate": 11.506518357720148,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 16,
+      "kind": "path",
+      "work": 2763,
+      "passes": 5,
+      "errors": {
+        "norm": 0.15716269294916374,
+        "max": 0.05497286589341302
+      },
+      "certificate": 1.0951943369962298,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 32,
+      "kind": "pgs",
+      "work": 5376,
+      "passes": 32,
+      "errors": {
+        "norm": 0.7265628245259076,
+        "max": 0.13398836421648092
+      },
+      "certificate": 3.8935136965883856,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 32,
+      "kind": "sor",
+      "work": 5376,
+      "passes": 32,
+      "errors": {
+        "norm": 0.8597870387526034,
+        "max": 0.2256075144066281
+      },
+      "certificate": 7.851740374940199,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 32,
+      "kind": "path",
+      "work": 5523,
+      "passes": 10,
+      "errors": {
+        "norm": 0.043980360737500585,
+        "max": 0.019173359902495538
+      },
+      "certificate": 0.2558110933198198,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 64,
+      "kind": "pgs",
+      "work": 10752,
+      "passes": 64,
+      "errors": {
+        "norm": 0.34775748708089316,
+        "max": 0.07209697284073578
+      },
+      "certificate": 1.8653019209566029,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 64,
+      "kind": "sor",
+      "work": 10752,
+      "passes": 64,
+      "errors": {
+        "norm": 0.4066765684562333,
+        "max": 0.11889931657775996
+      },
+      "certificate": 3.835806413935095,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": false,
+      "B": 64,
+      "kind": "path",
+      "work": 11043,
+      "passes": 20,
+      "errors": {
+        "norm": 0.006283237988535503,
+        "max": 0.0031390467634950427
+      },
+      "certificate": 0.03504020771499891,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 8,
+      "kind": "pgs",
+      "work": 1344,
+      "passes": 8,
+      "errors": {
+        "norm": 0.005638870221038094,
+        "max": 0.0012549380380342363
+      },
+      "certificate": 0.03636165448642741,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 8,
+      "kind": "sor",
+      "work": 1344,
+      "passes": 8,
+      "errors": {
+        "norm": 0.008837105110994566,
+        "max": 0.0023329842490692593
+      },
+      "certificate": 0.08467908664765435,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 8,
+      "kind": "path",
+      "work": 1656,
+      "passes": 3,
+      "errors": {
+        "norm": 0.002147855481440792,
+        "max": 0.0009083512891300424
+      },
+      "certificate": 0.014989416047678554,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 16,
+      "kind": "pgs",
+      "work": 2688,
+      "passes": 16,
+      "errors": {
+        "norm": 0.0028219933128675358,
+        "max": 0.0006625033794525981
+      },
+      "certificate": 0.01641141309068131,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 16,
+      "kind": "sor",
+      "work": 2688,
+      "passes": 16,
+      "errors": {
+        "norm": 0.004504216256893075,
+        "max": 0.0013791158754668151
+      },
+      "certificate": 0.04692394295753843,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 16,
+      "kind": "path",
+      "work": 2760,
+      "passes": 5,
+      "errors": {
+        "norm": 0.0012552945471309032,
+        "max": 0.0005299148804194832
+      },
+      "certificate": 0.008437098972205277,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 32,
+      "kind": "pgs",
+      "work": 5376,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0012104060546595902,
+        "max": 0.0002685252161219731
+      },
+      "certificate": 0.006139925890573135,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 32,
+      "kind": "sor",
+      "work": 5376,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0019159772122719681,
+        "max": 0.0006226092357771167
+      },
+      "certificate": 0.020227023927608077,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 32,
+      "kind": "path",
+      "work": 5520,
+      "passes": 10,
+      "errors": {
+        "norm": 0.00043216195972906664,
+        "max": 0.00020506355763116752
+      },
+      "certificate": 0.002666959640331132,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 64,
+      "kind": "pgs",
+      "work": 10752,
+      "passes": 64,
+      "errors": {
+        "norm": 0.00037487606481236105,
+        "max": 0.00007444269628864575
+      },
+      "certificate": 0.001847628036885975,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 64,
+      "kind": "sor",
+      "work": 10752,
+      "passes": 64,
+      "errors": {
+        "norm": 0.0006138595316795881,
+        "max": 0.0001677207120632101
+      },
+      "certificate": 0.0060694661799949,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.02,
+      "R": 168,
+      "warm": true,
+      "B": 64,
+      "kind": "path",
+      "work": 11040,
+      "passes": 20,
+      "errors": {
+        "norm": 0.0000700965674257814,
+        "max": 0.00003545754403363134
+      },
+      "certificate": 0.0004017371906903019,
+      "refCertificate": 0.0000019045549900197868,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 8,
+      "kind": "pgs",
+      "work": 1344,
+      "passes": 8,
+      "errors": {
+        "norm": 0.48904004748853896,
+        "max": 0.16657759383698817
+      },
+      "certificate": 2.4583097895231543,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 8,
+      "kind": "sor",
+      "work": 1344,
+      "passes": 8,
+      "errors": {
+        "norm": 0.7163171819509109,
+        "max": 0.33584911924034494
+      },
+      "certificate": 4.589953612890811,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 8,
+      "kind": "path",
+      "work": 1660,
+      "passes": 3,
+      "errors": {
+        "norm": 0.19157880373031416,
+        "max": 0.10263231736177733
+      },
+      "certificate": 0.9690816176425012,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 16,
+      "kind": "pgs",
+      "work": 2688,
+      "passes": 16,
+      "errors": {
+        "norm": 0.2508412446575945,
+        "max": 0.08552185669500745
+      },
+      "certificate": 1.2820262425158293,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 16,
+      "kind": "sor",
+      "work": 2688,
+      "passes": 16,
+      "errors": {
+        "norm": 0.4575360255361739,
+        "max": 0.22341267294760556
+      },
+      "certificate": 2.9578672964516337,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 16,
+      "kind": "path",
+      "work": 2771,
+      "passes": 5,
+      "errors": {
+        "norm": 0.10882381885606059,
+        "max": 0.06697347365944914
+      },
+      "certificate": 0.5258837595633673,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 32,
+      "kind": "pgs",
+      "work": 5376,
+      "passes": 32,
+      "errors": {
+        "norm": 0.07316034985318082,
+        "max": 0.024814037784306187
+      },
+      "certificate": 0.3775153032410336,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 32,
+      "kind": "sor",
+      "work": 5376,
+      "passes": 32,
+      "errors": {
+        "norm": 0.19658429733683855,
+        "max": 0.09280987734340627
+      },
+      "certificate": 1.2725619509298625,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 32,
+      "kind": "path",
+      "work": 5538,
+      "passes": 10,
+      "errors": {
+        "norm": 0.047588268256469224,
+        "max": 0.025781873477436885
+      },
+      "certificate": 0.20268117344622766,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 64,
+      "kind": "pgs",
+      "work": 10752,
+      "passes": 64,
+      "errors": {
+        "norm": 0.007227314935712516,
+        "max": 0.002156781701944166
+      },
+      "certificate": 0.03764974290060357,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 64,
+      "kind": "sor",
+      "work": 10752,
+      "passes": 64,
+      "errors": {
+        "norm": 0.0375493988076757,
+        "max": 0.015649174903556485
+      },
+      "certificate": 0.24867287505214775,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": false,
+      "B": 64,
+      "kind": "path",
+      "work": 11059,
+      "passes": 20,
+      "errors": {
+        "norm": 0.011542382586637657,
+        "max": 0.00500112024976951
+      },
+      "certificate": 0.049363547147561415,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 8,
+      "kind": "pgs",
+      "work": 1344,
+      "passes": 8,
+      "errors": {
+        "norm": 0.004892609745849609,
+        "max": 0.001545329108237958
+      },
+      "certificate": 0.02403786531657419,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 8,
+      "kind": "sor",
+      "work": 1344,
+      "passes": 8,
+      "errors": {
+        "norm": 0.00799173044778225,
+        "max": 0.0030032702594212242
+      },
+      "certificate": 0.05308086751822657,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 8,
+      "kind": "path",
+      "work": 1656,
+      "passes": 3,
+      "errors": {
+        "norm": 0.0015336218062271248,
+        "max": 0.0006442752993881144
+      },
+      "certificate": 0.006568566136257795,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 16,
+      "kind": "pgs",
+      "work": 2688,
+      "passes": 16,
+      "errors": {
+        "norm": 0.0020593483629295717,
+        "max": 0.0007792654940277241
+      },
+      "certificate": 0.010531322257773434,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 16,
+      "kind": "sor",
+      "work": 2688,
+      "passes": 16,
+      "errors": {
+        "norm": 0.0039551454299719315,
+        "max": 0.0022791884466496844
+      },
+      "certificate": 0.03023361967324552,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 16,
+      "kind": "path",
+      "work": 2760,
+      "passes": 5,
+      "errors": {
+        "norm": 0.0008647096930577883,
+        "max": 0.00038832035425106137
+      },
+      "certificate": 0.0038150807759781747,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 32,
+      "kind": "pgs",
+      "work": 5376,
+      "passes": 32,
+      "errors": {
+        "norm": 0.000570645821343469,
+        "max": 0.00022837912167590467
+      },
+      "certificate": 0.0029357935498705396,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 32,
+      "kind": "sor",
+      "work": 5376,
+      "passes": 32,
+      "errors": {
+        "norm": 0.0015840647161850189,
+        "max": 0.0011288820767975025
+      },
+      "certificate": 0.012790840891542943,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 32,
+      "kind": "path",
+      "work": 5520,
+      "passes": 10,
+      "errors": {
+        "norm": 0.00026267400297214706,
+        "max": 0.00014877082560482924
+      },
+      "certificate": 0.0011544186307789767,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 64,
+      "kind": "pgs",
+      "work": 10752,
+      "passes": 64,
+      "errors": {
+        "norm": 0.00005643640570526964,
+        "max": 0.000024287043613560175
+      },
+      "certificate": 0.00029314975921875566,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 64,
+      "kind": "sor",
+      "work": 10752,
+      "passes": 64,
+      "errors": {
+        "norm": 0.00033712427379465763,
+        "max": 0.00027865881652545276
+      },
+      "certificate": 0.002769757640812238,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    },
+    {
+      "h": 24,
+      "cross": 1,
+      "cf": 0.1,
+      "R": 168,
+      "warm": true,
+      "B": 64,
+      "kind": "path",
+      "work": 11040,
+      "passes": 20,
+      "errors": {
+        "norm": 0.000039319171343024236,
+        "max": 0.00002783748322341216
+      },
+      "certificate": 0.00016123499279293123,
+      "refCertificate": 0.0000018991050531959424,
+      "monofail": 0,
+      "falls": 0
+    }
+  ]
+}
