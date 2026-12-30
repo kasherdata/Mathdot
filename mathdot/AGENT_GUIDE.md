@@ -32,6 +32,8 @@ ResourceSaver.save(MathdotShaders.get_include("random_tiling"), "res://shaders/r
 
 Then `#include` that file in a spatial shader. `MathdotShaders.get_pieces()` says what there is, when it fits and what it costs. The saved file belongs to the game.
 
+A shader that writes `DEPTH` should put its costly work inside `if (!IN_SHADOW_PASS)`, or it runs in every shadow map too. If `DEPTH` never lies in front of the mesh, add `render_mode depth_only_behind`. It never changes the picture then, and saves time with Vulkan where other things hide much of the mesh (18 % in a test). It has no effect with Direct3D 12.
+
 ## Leaves, fences and trees
 
 - **Cutouts far away:** import leaf, grass and fence textures with `mipmaps/preserve_alpha_test_coverage` on and the material's `alpha_scissor_threshold` as `mipmaps/alpha_test_threshold`. **This import option is the big step.** Without it they swell, thin out or vanish. `rendering/mathdot/match_filtered_cutout_area` adds only a little on top: with palm, ivy and hair textures of a real game, 97 to 104 % of the true area stayed visible, against 88 to 100 % with the import option alone. To use it, switch it on and import them again. Look at thin wire fences from afar, where it can be worse.

@@ -872,6 +872,11 @@ layout(early_fragment_tests) in;
 
 #endif // TEXTURE_STREAMING
 
+#if defined(DEPTH_USED) && defined(DEPTH_ONLY_BEHIND_USED)
+// Depth is reversed, so behind means less. The graphics card may skip what the mesh itself already hides.
+layout(depth_less) out float gl_FragDepth;
+#endif
+
 // All interpolators are intentionally kept at full precision as storageInputOutput16 is not
 // checked for support. Devices with Adreno GPUs don't usually support this capability.
 
@@ -1251,6 +1256,10 @@ void main() {
 	{
 #CODE : FRAGMENT
 	}
+
+#if defined(DEPTH_USED) && defined(DEPTH_ONLY_BEHIND_USED)
+	gl_FragDepth = min(gl_FragDepth, gl_FragCoord.z); // Anything else would be undefined.
+#endif
 
 	// Store variables in half precision after user shader code is run.
 	hvec3 view = hvec3(view_highp);

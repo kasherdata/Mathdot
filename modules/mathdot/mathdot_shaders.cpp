@@ -523,9 +523,16 @@ vec3 mathdot_relief(sampler2D tex, vec2 uv, vec3 to_eye, float depth) {
 
 // Fragment only. Where the point that mathdot_relief() found lies in space, for VERTEX, `uv`, `to_eye` and `depth` as above.
 // With it, shadows bend over the stones, and things stand between them:
-//   LIGHT_VERTEX = mathdot_relief_place(VERTEX, UV, VIEW, to_eye, hit, 0.05);
+//   vec3 hit = vec3(UV, 1.0);
+//   if (!IN_SHADOW_PASS) { // Never leave this out if you write DEPTH: the search would run in every shadow map too.
+//     hit = mathdot_relief(height_texture, UV, to_eye, 0.05);
+//     LIGHT_VERTEX = mathdot_relief_place(VERTEX, UV, VIEW, to_eye, hit, 0.05);
+//   }
 //   vec4 screen = PROJECTION_MATRIX * vec4(LIGHT_VERTEX, 1.0);
-//   DEPTH = IN_SHADOW_PASS ? FRAGCOORD.z : screen.z / screen.w; // Costs more, so only where things touch the surface.
+//   DEPTH = IN_SHADOW_PASS ? FRAGCOORD.z : screen.z / screen.w;
+// LIGHT_VERTEX is cheap. DEPTH can be expensive on big floors, because the graphics card then draws pixels that something
+// else hides. Without the `if`, a harbor quay took 11.7 instead of 4.1 ms per frame on a Radeon RX 9060 XT. So write
+// DEPTH only where things touch the surface, on a small mesh of its own if possible, and measure it.
 // The relief lies below the mesh, which would shadow all of it. So turn off cast_shadow on floors. On walls, put this
 // in vertex(), with the relief's depth in meters (0.05 times the size that the texture covers):
 //   if (IN_SHADOW_PASS) { VERTEX -= NORMAL * depth_in_meters; }
