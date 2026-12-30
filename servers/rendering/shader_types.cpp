@@ -509,6 +509,7 @@ ShaderTypes::ShaderTypes() {
 		shader_modes[RSE::SHADER_SKY].modes.push_back({ PNAME("use_quarter_res_pass") });
 		shader_modes[RSE::SHADER_SKY].modes.push_back({ PNAME("disable_fog") });
 		shader_modes[RSE::SHADER_SKY].modes.push_back({ PNAME("use_debanding") });
+		shader_modes[RSE::SHADER_SKY].modes.push_back({ PNAME("use_atmosphere") });
 	}
 
 	/************ FOG **************************/

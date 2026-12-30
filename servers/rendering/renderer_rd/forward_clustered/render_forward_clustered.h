@@ -93,6 +93,7 @@ class RenderForwardClustered : public RendererSceneRenderRD {
 
 	/* Scene Shader */
 
+	bool use_atmosphere_haze = false;
 	SceneShaderForwardClustered scene_shader;
 
 public:

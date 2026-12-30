@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="AtmosphereSkyMaterial" inherits="Material" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
+	<brief_description>
+		A [Material] that gives a [Sky] real air: a sky, clouds with depth and haze that agree with the sun.
+	</brief_description>
+	<description>
+		The [AtmosphereSkyMaterial] computes how the Earth's air scatters the light of the first [DirectionalLight3D]. The sky, the haze over distance, the light on the clouds, the shadows that they cast and the color of the sunlight all come from the same model, so they agree at any hour.
+		Haze on objects and cloud shadows also need [member ProjectSettings.rendering/mathdot/atmosphere/haze_and_cloud_shadows]. Turn off [member Environment.fog_enabled], or both kinds of fog add up.
+		[b]Note:[/b] This is part of Mathdot and not of Godot. It needs the Forward+ renderer. In Mobile, only the sky and the clouds show. In Compatibility, only the stars show.
+		[b]Note:[/b] Leave [member Environment.sky_rotation] and [member Environment.sky_custom_fov] at zero, because haze and shadows don't follow them.
+	</description>
+	<tutorials>
+	</tutorials>
+	<members>
+		<member name="air_density" type="float" setter="set_air_density" getter="get_air_density" default="1.0">
+			How much clean air there is, compared with the Earth. More air makes the sky bluer and sunsets redder.
+		</member>
+		<member name="cloud_coverage" type="float" setter="set_cloud_coverage" getter="get_cloud_coverage" default="0.45">
+			Share of the sky that clouds cover. [code]0[/code] turns the clouds off.
+		</member>
+		<member name="cloud_density" type="float" setter="set_cloud_density" getter="get_cloud_density" default="1.0">
+			How much light the clouds hold back.
+		</member>
+		<member name="cloud_detail" type="float" setter="set_cloud_detail" getter="get_cloud_detail" default="0.5">
+			How deeply small wisps and bumps cut into the clouds.
+		</member>
+		<member name="cloud_growth" type="float" setter="set_cloud_growth" getter="get_cloud_growth" default="0.6">
+			How tall the clouds are, from flat sheets to towers.
+		</member>
+		<member name="cloud_height" type="float" setter="set_cloud_height" getter="get_cloud_height" default="1400.0">
+			Height of the flat bottoms of the clouds over the ground.
+		</member>
+		<member name="cloud_offset" type="Vector2" setter="set_cloud_offset" getter="get_cloud_offset" default="Vector2(0, 0)">
+			Moves the clouds along the X and Z axes. Use it to choose which clouds a scene starts with.
+		</member>
+		<member name="cloud_shadow_distance" type="float" setter="set_cloud_shadow_distance" getter="get_cloud_shadow_distance" default="6000.0">
+			Distance from the camera up to which clouds cast shadows. Lower values give sharper shadows.
+		</member>
+		<member name="cloud_shadow_strength" type="float" setter="set_cloud_shadow_strength" getter="get_cloud_shadow_strength" default="1.0">
+			How dark the shadows of the clouds on the ground are. Needs [member ProjectSettings.rendering/mathdot/atmosphere/haze_and_cloud_shadows].
+		</member>
+		<member name="cloud_size" type="float" setter="set_cloud_size" getter="get_cloud_size" default="1.0">
+			Width of the clouds. Lower it together with [member cloud_height] and [member cloud_thickness] for small worlds.
+		</member>
+		<member name="cloud_steps" type="float" setter="set_cloud_steps" getter="get_cloud_steps" default="64.0">
+			Samples along each ray through the clouds. More of them look smoother and cost more.
+		</member>
+		<member name="cloud_thickness" type="float" setter="set_cloud_thickness" getter="get_cloud_thickness" default="2200.0">
+			Greatest height that a cloud can grow to over its bottom.
+		</member>
+		<member name="cloud_wind" type="Vector2" setter="set_cloud_wind" getter="get_cloud_wind" default="Vector2(12, 5)">
+			Speed at which the wind moves the clouds along the X and Z axes, in meters per second.
+		</member>
+		<member name="color_sun_light" type="bool" setter="set_color_sun_light" getter="is_color_sun_light" default="true">
+			If [code]true[/code], every [DirectionalLight3D] takes the color that the air gives it, so sunlight turns golden and dim near the horizon and stops below it. Leave the light's own color white then.
+		</member>
+		<member name="dust_density" type="float" setter="set_dust_density" getter="get_dust_density" default="1.0">
+			How much dust and moisture floats in the lower kilometers of the air, compared with a clear day. More of it whitens the horizon and widens the glow around the sun.
+		</member>
+		<member name="ground_color" type="Color" setter="set_ground_color" getter="get_ground_color" default="Color(0.42, 0.4, 0.36, 1)">
+			Average color of the land. It lights the clouds from below and shows where the scene ends below the horizon.
+		</member>
+		<member name="ground_level" type="float" setter="set_ground_level" getter="get_ground_level" default="0.0">
+			World height of the ground. Haze and clouds are measured from here.
+		</member>
+		<member name="haze_color" type="Color" setter="set_haze_color" getter="get_haze_color" default="Color(0.97, 0.98, 1, 1)">
+			Color of the haze.
+		</member>
+		<member name="haze_density" type="float" setter="set_haze_density" getter="get_haze_density" default="0.03">
+			How thick the haze near the ground is, as the share of light lost per kilometer. [code]0.03[/code] is a clear day, [code]0.5[/code] a misty one, and values above [code]4[/code] show within a few dozen meters.
+		</member>
+		<member name="haze_height" type="float" setter="set_haze_height" getter="get_haze_height" default="300.0">
+			Height at which the haze has thinned out to about a third.
+		</member>
+		<member name="meters_per_unit" type="float" setter="set_meters_per_unit" getter="get_meters_per_unit" default="1.0">
+			How many meters one unit of the scene stands for.
+		</member>
+		<member name="night_glow" type="float" setter="set_night_glow" getter="get_night_glow" default="1.0">
+			Brightness of the faint blue light that fills the night sky, so that nights aren't black. Add a second [DirectionalLight3D] for moonlight.
+		</member>
+		<member name="ozone_density" type="float" setter="set_ozone_density" getter="get_ozone_density" default="1.0">
+			How much ozone there is, compared with the Earth. It keeps the sky blue after sunset.
+		</member>
+		<member name="star_brightness" type="float" setter="set_star_brightness" getter="get_star_brightness" default="1.0">
+			Brightness of the stars, which show when the sky is dark enough.
+		</member>
+		<member name="sun_disk_brightness" type="float" setter="set_sun_disk_brightness" getter="get_sun_disk_brightness" default="60.0">
+			Brightness of the sun's disk. The real sun is far brighter than a screen can show.
+		</member>
+		<member name="sun_disk_scale" type="float" setter="set_sun_disk_scale" getter="get_sun_disk_scale" default="1.0">
+			Size of the sun's disk in the sky, compared with the real one. [code]0[/code] hides it.
+		</member>
+	</members>
+</class>

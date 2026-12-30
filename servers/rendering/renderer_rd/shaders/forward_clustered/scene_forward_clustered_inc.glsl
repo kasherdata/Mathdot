@@ -509,6 +509,10 @@ layout(set = 1, binding = 37) uniform texture2DArray sscs_buffer;
 layout(set = 1, binding = 39) uniform texture2D transparency_moments_buffer;
 layout(set = 1, binding = 40) uniform texture2D transparency_absorbance_buffer;
 
+#ifdef MATHDOT_ATMOSPHERE
+#include "../environment/atmosphere_scene_inc.glsl"
+#endif
+
 #endif
 
 vec4 normal_roughness_compatibility(vec4 p_normal_roughness) {

@@ -3731,6 +3731,7 @@ void RenderingServer::init() {
 	GLOBAL_DEF_RST(PropertyInfo(Variant::INT, "rendering/reflections/sky_reflections/roughness_layers", PROPERTY_HINT_RANGE, "1,32,1"), 8);
 	GLOBAL_DEF_RST("rendering/reflections/sky_reflections/texture_array_reflections", true);
 	GLOBAL_DEF("rendering/reflections/sky_reflections/texture_array_reflections.mobile", false);
+	GLOBAL_DEF_RST("rendering/mathdot/atmosphere/haze_and_cloud_shadows", false);
 	GLOBAL_DEF_RST("rendering/reflections/sky_reflections/mathdot_warped_dfg", false);
 	GLOBAL_DEF_RST("rendering/reflections/sky_reflections/mathdot_safe_dfg_radial", false);
 	GLOBAL_DEF_RST(PropertyInfo(Variant::INT, "rendering/reflections/sky_reflections/ggx_samples", PROPERTY_HINT_RANGE, "0,256,1"), 32);

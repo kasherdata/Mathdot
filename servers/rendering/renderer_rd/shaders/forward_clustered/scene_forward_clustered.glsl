@@ -1556,6 +1556,12 @@ void fragment_shader(in SceneData scene_data) {
 	fog.a = 1.0 - fog.a;
 #endif //!CUSTOM_FOG_USED
 
+#ifdef MATHDOT_ATMOSPHERE
+	if (atmosphere.aerial.w > 0.5) {
+		fog = atmosphere_apply_haze(fog, screen_uv, length(vertex));
+	}
+#endif
+
 	uint fog_rg = packHalf2x16(fog.rg);
 	uint fog_ba = packHalf2x16(fog.ba);
 
@@ -2788,6 +2794,13 @@ void fragment_shader(in SceneData scene_data) {
 			}
 
 			shadow = mix(1.0, shadow, directional_lights.data[i].shadow_opacity);
+#endif
+
+#ifdef MATHDOT_ATMOSPHERE
+			if (atmosphere.aerial.w > 0.5) {
+				mat4 atmosphere_to_world = transpose(mat4(scene_data.inv_view_matrix[0], scene_data.inv_view_matrix[1], scene_data.inv_view_matrix[2], vec4(0.0, 0.0, 0.0, 1.0)));
+				shadow *= atmosphere_cloud_shadow((atmosphere_to_world * vec4(vertex, 1.0)).xyz, mat3(atmosphere_to_world) * directional_lights.data[i].direction);
+			}
 #endif
 
 			blur_shadow(shadow);

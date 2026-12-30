@@ -116,6 +116,41 @@ layout(set = 2, binding = 2) uniform texture2D quarter_res;
 
 layout(set = 3, binding = 0) uniform texture3D volumetric_fog_texture;
 
+#ifdef USE_ATMOSPHERE
+#define ATMOSPHERE_SET 4
+#include "atmosphere_inc.glsl"
+
+// "behind" is what the sky shader drew: the stars, or anything else outside the air.
+vec3 atmosphere_color(vec3 dir, vec2 screen_uv, vec3 behind) {
+	vec4 air = atm_sky_full(dir);
+	vec3 result = air.rgb + atmosphere.night.rgb * (1.0 - air.a);
+	if (atm_distance_to_ground(max(atmosphere.camera.y, 0.0005), dir.y) < 0.0) {
+		result += behind * air.a;
+#ifndef USE_CUBEMAP_PASS
+		// The disk stays out of the light on the scene, because the directional light is that light already.
+		float radius = max(1.0 - atmosphere.sun_direction.w, 1e-7);
+		float off = (1.0 - dot(dir, atmosphere.sun_direction.xyz)) / radius;
+		if (off < 1.0) {
+			float limb = pow(max(1.0 - off, 0.0), 0.3) * smoothstep(1.0, 0.8, off);
+			result += atmosphere.sun_illuminance.rgb * atmosphere.sun_illuminance.w * limb * atm_transmittance_to_top(max(atmosphere.camera.y, 0.0005), dir.y);
+		}
+#endif
+	}
+	if (atmosphere.cloud_layer.z > 0.0) {
+#ifndef USE_CUBEMAP_PASS
+		if (atmosphere.aerial.z > 0.5) {
+			vec4 clouds = textureLod(sampler2D(atmosphere_cloud_buffer, atmosphere_sampler_clamp), screen_uv, 0.0);
+			return result * clouds.a + clouds.rgb;
+		}
+#endif
+		AtmosphereClouds clouds = atm_march_clouds(dir, 28, 4, 0.5);
+		float clear = exp(-clouds.dist * 0.03);
+		result = mix(result, clouds.light + result * clouds.transmittance, clear);
+	}
+	return result;
+}
+#endif
+
 #ifdef USE_CUBEMAP_PASS
 #define AT_CUBEMAP_PASS true
 #else
@@ -269,6 +304,12 @@ void main() {
 	{
 #CODE : SKY
 	}
+
+#ifdef USE_ATMOSPHERE
+	if (!AT_HALF_RES_PASS && !AT_QUARTER_RES_PASS) {
+		color = atmosphere_color(cube_normal, uv, color);
+	}
+#endif
 
 	frag_color.rgb = color;
 	frag_color.a = alpha;
