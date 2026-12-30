@@ -49,7 +49,7 @@ Read actual `servers/rendering/renderer_rd/shaders/effects/vrs_adaptive.glsl` bl
 |registered|perDraw|0.585|0.003516|0.000514|0|
 |unregistered|perDraw|0.259|0.056143|0.060463|38499|
 
-City 8 tiles guard .58733 vs native .02 .59076 nearly same work, RMS .00457 vs .0126 and temporal .00102 vs .0076, no threshold violations vs 43,360. Palace guard .5393 work straddles native .04/.08 work .562/.501, RMS .00272 vs .0060/.0076. At16 tile, palace .60883/city .64674 work with RMS .00238/.00413, more protected tiles. Strong static calibrated guard is more conservative, fixed max mask unsafe on high gradient known materials; dynamic bounds save work over static. Unregistered transient breaks every coarse guarantee: guard .05382 RGB RMS,35,119 violations, worse than native. Registered exact same scene protects affected region at work .65734, RMS .00267, zero violations. Thus no history-free default.
+City 8 tiles guard .58733 vs native .02 .59057 nearly same work, RMS .00457 vs .0126 and temporal .00102 vs .0076, no threshold violations vs 43,360. Palace guard .5393 work straddles native .04/.08 work .562/.501, RMS .00272 vs .0060/.0076. At16 tile, palace .60883/city .64674 work with RMS .00238/.00413, more protected tiles. Strong static calibrated guard is more conservative, fixed max mask unsafe on high gradient known materials; dynamic bounds save work over static. Unregistered transient breaks every coarse guarantee: guard .05382 RGB RMS,35,119 violations, worse than native. Registered exact same scene protects affected region at work .65734, RMS .00267, zero violations. Thus no history-free default.
 
 ## Stronger conventional option and costs
 
