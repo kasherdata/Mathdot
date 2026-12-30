@@ -122,7 +122,7 @@ def visual():
         for j,c in enumerate(np.linspace(.24,.76,N)):
             R=filter_prefix(B,C,c,.035,.012)
             for k,p in enumerate([R[:3],coverage_only(B,C,g,R),R[6:9]]):img[k][i,j]=p
-    A=np.concatenate(img,axis=1);im=Image.fromarray(np.uint8(np.clip(A**.42,0,1)*255))
+    A=np.concatenate(img,axis=1);im=Image.fromarray(np.uint8(np.clip(A,0,1)**.42*255))
     buf=io.BytesIO();im.save(buf,format='PNG');b64=base64.b64encode(buf.getvalue()).decode()
     print('SVG_BEGIN')
     print('<svg xmlns="http://www.w3.org/2000/svg" width="792" height="190"><rect width="792" height="190" fill="#20242b"/><image href="data:image/png;base64,'+b64+'" x="0" y="22" width="792" height="152"/>'+''.join('<text x="'+str(i*264+132)+'" y="16" text-anchor="middle" fill="white" font-size="13">'+l+'</text>' for i,l in enumerate(['phase-resolved multibounce','whole-groove exact average','first-wall normal only']))+'<text x="8" y="186" fill="#ccc" font-size="10">X: scratch phase 0.24–0.76 period; Y: view cross tilt −50° to +50°. Directional retro light, same display mapping.</text></svg>')
