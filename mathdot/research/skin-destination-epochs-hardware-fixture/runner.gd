@@ -56,7 +56,7 @@ func push(morph: float, first: int, offset: bool) -> PackedByteArray:
 	p.encode_u32(16,n)
 	p.encode_u32(20,3)
 	p.encode_u32(24,k)
-	p.encode_u32(28,k/2)
+	p.encode_u32(28,int(k/2.0))
 	p.encode_u32(32,1) # one blend shape, only active when requested
 	p.encode_u32(36,1) # normalized shape
 	p.encode_u32(40,2)
@@ -130,7 +130,6 @@ func run() -> void:
 		return
 	native_pipe=rd.compute_pipeline_create(native_shader);offset_pipe=rd.compute_pipeline_create(offset_shader)
 	var groups: int=int(manifest["groups"])
-	var first_event: bool=true
 	for row in manifest["events"]:
 		var d: int=int(row["cur"])
 		var prev: int=int(row["prev"])
@@ -158,7 +157,7 @@ func run() -> void:
 				var native=rd.buffer_get_data(base_dst[j])
 				compare_bytes(native,rd.buffer_get_data(same_pipe_dst[j]),"epoch "+str(epoch)+" offset full buffer "+str(j))
 				compare_bytes(native,rd.buffer_get_data(test_dst[j]),"epoch "+str(epoch)+" selective buffer "+str(j))
-		for set in sets:rd.free_rid(set)
+		for handle in sets:rd.free_rid(handle)
 		for v in [source,skin,shapes,matrix,weight]:rd.free_rid(v)
 		print(JSON.stringify({"epoch":epoch,"current":d,"previous":prev,"intervals":row["intervals"],"dirty":row["dirty"],"actualGroups":row["actualGroups"],"bad":bad}))
 		if bad>0:
