@@ -122,10 +122,14 @@ func run()->void:
  variants["base"]=shader("#define BASE_ONLY")
  if bptc:
   variants["candidate"]=shader("#define RANK1")
-  if supported("BC5_UNORM_BLOCK"): variants["normal"]=shader("#define RANK1\n#define NORMALBC5")
+  if supported("BC5_UNORM_BLOCK"):
+   variants["normal"]=shader("#define RANK1\n#define NORMALBC5")
+   variants["native05"]=shader("#define BASE_ONLY\n#define NATIVE_DETAIL 0.5")
+   variants["native10"]=shader("#define BASE_ONLY\n#define NATIVE_DETAIL 1.0")
  if bc1: variants["fallback"]=shader("#define BASE_ONLY\n#define BASE_PLANES")
  var tile=RID()
  var ntile=RID()
+ var native_tile=RID()
  var desc=RID()
  var ndesc=RID()
  if bptc:
@@ -133,6 +137,7 @@ func run()->void:
   desc=descriptor(m,false)
   if variants.has("normal"):
    ntile=texture(m.normal_tile,root)
+   native_tile=texture(m.native_detail,root)
    ndesc=descriptor(m,true)
  var index=0
  for crop in m.crops:
@@ -153,10 +158,10 @@ func run()->void:
    for view in ([[0.65,1.,0.],[0.65,4.,0.4],[0.5,8.,1.25]] if full else [[0.65,1.,0.]]):
     for illumination in ([[0.3,0.9],[1.4,0.2]] if full else [[0.3,0.9]]):
      for pan in ([0.,0.00390625,0.0078125] if full else [0.,0.00390625]):
-      for mode in ["reference","full","half","low","candidate","normal","fallback"]:
+      for mode in ["reference","full","half","low","candidate","normal","native05","native10","fallback"]:
        var variant="base" if mode in ["reference","full","half","low"] else mode
-       if not variants.has(variant) or (mode not in ["candidate","normal"] and not tex.has(mode)): continue
-       var tx=tex["low"] if mode in ["candidate","normal"] else tex[mode]
+       if not variants.has(variant) or (mode not in ["candidate","normal","native05","native10"] and not tex.has(mode)): continue
+       var tx=tex["low"] if mode in ["candidate","normal","native05","native10"] else tex[mode]
        var bs0=keep.size()
        var sh=variants[variant]
        var u:Array[RDUniform]=[
@@ -168,6 +173,7 @@ func run()->void:
        if mode in ["candidate","normal"]:
         u.append(uniform(2,RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,[ts,tile if mode=="candidate" else ntile]))
         u.append(uniform(4,RenderingDevice.UNIFORM_TYPE_UNIFORM_BUFFER,[desc if mode=="candidate" else ndesc]))
+       if mode in ["native05","native10"]: u.append(uniform(2,RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,[ts,native_tile]))
        if mode=="fallback": u.append(uniform(6,RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,[bs,tx[2]]))
        var uniform_set=own(rd.uniform_set_create(u,sh,0))
        var pipe=own(rd.compute_pipeline_create(sh))
