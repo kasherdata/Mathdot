@@ -1,0 +1,152 @@
+{
+  "singular_0.0_0.0": {
+    "kind": "singular",
+    "depth": 1,
+    "a": 0,
+    "b": 0,
+    "radial": 8,
+    "rings": 8,
+    "radius_error_max": 0,
+    "baked_profile_error_max": 0,
+    "radius_range": [
+      0,
+      0
+    ],
+    "vertex_count": 81,
+    "side_vertex_count": 81,
+    "singular_refusal": true,
+    "models": {
+      "native": {
+        "side_max_angle": 0.0037088430840596415,
+        "side_rms_angle": 0.0015419630192412526,
+        "side_gt_5": 0,
+        "side_gt_15": 0,
+        "band_max_angle": 0.0037088430840596415,
+        "band_rms_angle": 0.0015419630192412526,
+        "cap_vertices": 0,
+        "cap_max_angle": 0,
+        "max_normal_tangent_dot": 0.00007628579694196613,
+        "degenerate_triangles": 128,
+        "opposed_triangles": 0,
+        "min_area": null
+      },
+      "cylinder": {
+        "side_max_angle": 0.0037088430840596415,
+        "side_rms_angle": 0.0015419630192412526,
+        "side_gt_5": 0,
+        "side_gt_15": 0,
+        "band_max_angle": 0.0037088430840596415,
+        "band_rms_angle": 0.0015419630192412526,
+        "cap_vertices": 0,
+        "cap_max_angle": 0,
+        "max_normal_tangent_dot": 0.00007628579694196613,
+        "degenerate_triangles": 128,
+        "opposed_triangles": 0,
+        "min_area": null,
+        "side_position_diff": 0,
+        "side_native_normal_diff_max": 0,
+        "side_candidate_normal_diff_max": {}
+      }
+    }
+  },
+  "singular_0.0_1.0": {
+    "kind": "singular",
+    "depth": 1,
+    "a": 0,
+    "b": 1,
+    "radial": 8,
+    "rings": 8,
+    "radius_error_max": 5.960464499743523e-8,
+    "baked_profile_error_max": 5.960464499743523e-8,
+    "radius_range": [
+      0,
+      1
+    ],
+    "vertex_count": 91,
+    "side_vertex_count": 81,
+    "singular_refusal": true,
+    "models": {
+      "native": {
+        "side_max_angle": 45.00123652186621,
+        "side_rms_angle": 45.00046906531154,
+        "side_gt_5": 81,
+        "side_gt_15": 81,
+        "band_max_angle": 45.00125018224129,
+        "band_rms_angle": 45.000473618770414,
+        "cap_vertices": 10,
+        "cap_max_angle": 0.0008742775539070026,
+        "max_normal_tangent_dot": 0.00007628579694196613,
+        "degenerate_triangles": 8,
+        "opposed_triangles": 0,
+        "min_area": 0.008140709012009984
+      },
+      "cylinder": {
+        "side_max_angle": 0.004319260024513351,
+        "side_rms_angle": 0.0023201960855872596,
+        "side_gt_5": 0,
+        "side_gt_15": 0,
+        "band_max_angle": 0.004322049833625048,
+        "band_rms_angle": 0.0023219489355005224,
+        "cap_vertices": 10,
+        "cap_max_angle": 0.0008742775539070026,
+        "max_normal_tangent_dot": 0.00006589527112210725,
+        "degenerate_triangles": 8,
+        "opposed_triangles": 0,
+        "min_area": 0.008140709012009984,
+        "side_position_diff": 5.960464499743523e-8,
+        "side_native_normal_diff_max": 45.00092678296209,
+        "side_candidate_normal_diff_max": {}
+      }
+    }
+  },
+  "singular_1.0_0.0": {
+    "kind": "singular",
+    "depth": 1,
+    "a": 1,
+    "b": 0,
+    "radial": 8,
+    "rings": 8,
+    "radius_error_max": 0,
+    "baked_profile_error_max": 0,
+    "radius_range": [
+      0,
+      1
+    ],
+    "vertex_count": 91,
+    "side_vertex_count": 81,
+    "singular_refusal": true,
+    "models": {
+      "native": {
+        "side_max_angle": 45.00000000667032,
+        "side_rms_angle": 44.99953097372746,
+        "side_gt_5": 81,
+        "side_gt_15": 81,
+        "band_max_angle": 45.00000000667032,
+        "band_rms_angle": 44.99953097372746,
+        "cap_vertices": 10,
+        "cap_max_angle": 0.0008742775539070026,
+        "max_normal_tangent_dot": 0.00007628579694196613,
+        "degenerate_triangles": 8,
+        "opposed_triangles": 0,
+        "min_area": 0.008140709012009984
+      },
+      "cylinder": {
+        "side_max_angle": 0.00414486966516375,
+        "side_rms_angle": 0.0031551949473808843,
+        "side_gt_5": 0,
+        "side_gt_15": 0,
+        "band_max_angle": 0.00414486966516375,
+        "band_rms_angle": 0.0031551949473808843,
+        "cap_vertices": 10,
+        "cap_max_angle": 0.0008742775539070026,
+        "max_normal_tangent_dot": 0.00004316068100191533,
+        "degenerate_triangles": 8,
+        "opposed_triangles": 0,
+        "min_area": 0.008140709012009984,
+        "side_position_diff": 0,
+        "side_native_normal_diff_max": 45.0026223857994,
+        "side_candidate_normal_diff_max": {}
+      }
+    }
+  }
+}
