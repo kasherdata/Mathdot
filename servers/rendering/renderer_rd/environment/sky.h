@@ -31,6 +31,7 @@
 #pragma once
 
 #include "core/templates/rid_owner.h"
+#include "servers/rendering/renderer_rd/environment/atmosphere.h"
 #include "servers/rendering/renderer_rd/pipeline_cache_rd.h"
 #include "servers/rendering/renderer_rd/shaders/environment/sky.glsl.gen.h"
 #include "servers/rendering/renderer_rd/storage_rd/material_storage.h"
@@ -53,6 +54,7 @@ public:
 		SKY_SET_MATERIAL,
 		SKY_SET_TEXTURES,
 		SKY_SET_FOG,
+		SKY_SET_ATMOSPHERE, // Only in shaders with the render mode use_atmosphere.
 	};
 
 	const int SAMPLERS_BINDING_FIRST_INDEX = 4;
@@ -68,6 +70,8 @@ public:
 	};
 
 private:
+	AtmosphereRD *atmosphere = nullptr;
+	Ref<RenderSceneBuffersRD> atmosphere_render_buffers; // Those of the view being drawn, if its sky uses the atmosphere.
 	RD::DataFormat texture_format = RD::DATA_FORMAT_R16G16B16A16_SFLOAT;
 
 	enum SkyTextureSetVersion {
@@ -123,6 +127,7 @@ private:
 		bool uses_half_res = false;
 		bool uses_quarter_res = false;
 		bool uses_light = false;
+		bool uses_atmosphere = false;
 
 		virtual void set_code(const String &p_Code);
 		virtual bool is_animated() const;
@@ -133,6 +138,8 @@ private:
 		SkyShaderData() {}
 		virtual ~SkyShaderData();
 	};
+
+	SkyShaderData *atmosphere_shader_data = nullptr;
 
 	void _render_sky(RD::DrawListID p_list, float p_time, RID p_fb, PipelineCacheRD *p_pipeline, RID p_uniform_set, RID p_texture_set, const Projection &p_projection, const Basis &p_orientation, const Vector3 &p_position, float p_luminance_multiplier, float p_brightness_modifier, float p_border_size = 0.0);
 

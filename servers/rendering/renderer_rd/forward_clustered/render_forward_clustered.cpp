@@ -4059,6 +4059,9 @@ RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_rend
 		uniforms.push_back(u);
 	}
 #endif // MODULE_TEXTURE_STREAMING_ENABLED
+	if (use_atmosphere_haze) {
+		RendererRD::AtmosphereRD::get_singleton()->append_scene_uniforms(uniforms, rb);
+	}
 
 	return UniformSetCacheRD::get_singleton()->get_cache_vec(scene_shader.get_default_shader_rd(is_multiview), RENDER_PASS_UNIFORM_SET, uniforms);
 }
@@ -5440,6 +5443,10 @@ RenderForwardClustered::RenderForwardClustered() {
 		String defines;
 		if (dfg_lut.texture.is_valid()) {
 			defines += "\n#define MATHDOT_WARPED_DFG\n";
+		}
+		use_atmosphere_haze = GLOBAL_GET("rendering/mathdot/atmosphere/haze_and_cloud_shadows");
+		if (use_atmosphere_haze) {
+			defines += "\n#define MATHDOT_ATMOSPHERE\n";
 		}
 		defines += "\n#define MAX_ROUGHNESS_LOD " + itos(get_roughness_layers() - 1) + ".0\n";
 		if (is_using_radiance_octmap_array()) {

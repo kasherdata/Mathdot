@@ -62,6 +62,7 @@ private:
 		RSE::LightType type;
 		float param[RSE::LIGHT_PARAM_MAX];
 		Color color = Color(1, 1, 1, 1);
+		Color atmosphere_tint = Color(1, 1, 1, 1); // Linear. Set by the atmosphere for the next view only.
 		RID projector;
 		bool shadow = false;
 		bool negative = false;
@@ -557,6 +558,12 @@ public:
 		ERR_FAIL_NULL_V(light, RID());
 
 		return light->projector;
+	}
+
+	void light_set_atmosphere_tint(RID p_light, const Color &p_tint) {
+		Light *light = light_owner.get_or_null(p_light);
+		ERR_FAIL_NULL(light);
+		light->atmosphere_tint = p_tint;
 	}
 
 	virtual Color light_get_color(RID p_light) override {

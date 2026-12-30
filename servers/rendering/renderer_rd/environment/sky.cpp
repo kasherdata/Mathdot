@@ -74,9 +74,11 @@ void SkyRD::SkyShaderData::set_code(const String &p_code) {
 	uses_quarter_res = false;
 	uses_position = false;
 	uses_light = false;
+	uses_atmosphere = false;
 
 	actions.render_mode_flags["use_half_res_pass"] = &uses_half_res;
 	actions.render_mode_flags["use_quarter_res_pass"] = &uses_quarter_res;
+	actions.render_mode_flags["use_atmosphere"] = &uses_atmosphere;
 
 	actions.usage_flag_pointers["TIME"] = &uses_time;
 	actions.usage_flag_pointers["POSITION"] = &uses_position;
@@ -133,6 +135,9 @@ void SkyRD::SkyShaderData::set_code(const String &p_code) {
 
 	scene_singleton->sky.sky_shader.shader.version_set_code(version, gen_code.code, gen_code.uniforms, gen_code.stage_globals[ShaderCompiler::STAGE_VERTEX], gen_code.stage_globals[ShaderCompiler::STAGE_FRAGMENT], gen_code.defines);
 	ERR_FAIL_COND(!scene_singleton->sky.sky_shader.shader.version_is_valid(version));
+
+	// The atmosphere reads the scene's lights without naming them in the shader.
+	uses_light = uses_light || uses_atmosphere;
 
 	ubo_size = gen_code.uniform_total_size;
 	ubo_offsets = gen_code.uniform_offsets;
@@ -256,6 +261,14 @@ void SkyRD::_render_sky(RD::DrawListID p_list, float p_time, RID p_fb, PipelineC
 			RD::get_singleton()->draw_list_bind_uniform_set(draw_list, sky_scene_state.fog_uniform_set, SKY_SET_FOG);
 		} else {
 			RD::get_singleton()->draw_list_bind_uniform_set(draw_list, sky_scene_state.default_fog_uniform_set, SKY_SET_FOG);
+		}
+		if (atmosphere_shader_data) {
+			for (int i = 0; i < SKY_VERSION_MAX; i++) {
+				if (p_pipeline == &atmosphere_shader_data->pipelines[i]) {
+					RID shader_rd = sky_shader.shader.version_get_shader(atmosphere_shader_data->version, i);
+					RD::get_singleton()->draw_list_bind_uniform_set(draw_list, atmosphere->get_sky_uniform_set(atmosphere_render_buffers, shader_rd, SKY_SET_ATMOSPHERE), SKY_SET_ATMOSPHERE);
+				}
+			}
 		}
 	}
 
@@ -721,6 +734,7 @@ SkyRD::SkyRD() {
 }
 
 void SkyRD::init() {
+	atmosphere = memnew(AtmosphereRD);
 	RendererRD::TextureStorage *texture_storage = RendererRD::TextureStorage::get_singleton();
 	RendererRD::MaterialStorage *material_storage = RendererRD::MaterialStorage::get_singleton();
 
@@ -808,6 +822,7 @@ void SkyRD::init() {
 		actions.usage_defines["QUARTER_RES_COLOR"] = "\n#define USES_QUARTER_RES_COLOR\n";
 		actions.render_mode_defines["disable_fog"] = "#define DISABLE_FOG\n";
 		actions.render_mode_defines["use_debanding"] = "#define USE_DEBANDING\n";
+		actions.render_mode_defines["use_atmosphere"] = "#define USE_ATMOSPHERE\n";
 
 		actions.base_texture_binding_index = 1;
 		actions.texture_layout_set = 1;
@@ -955,6 +970,7 @@ void SkyRD::set_texture_format(RD::DataFormat p_texture_format) {
 
 SkyRD::~SkyRD() {
 	// cleanup anything created in init...
+	memdelete(atmosphere);
 	RendererRD::MaterialStorage *material_storage = RendererRD::MaterialStorage::get_singleton();
 
 	SkyMaterialData *md = static_cast<SkyMaterialData *>(material_storage->material_get_data(sky_shader.default_material, RendererRD::MaterialStorage::SHADER_TYPE_SKY));
@@ -1278,6 +1294,28 @@ void SkyRD::setup_sky(const RenderDataRD *p_render_data, const Size2i p_screen_s
 	sky_scene_state.ubo.fog_use_legacy_blending = RendererSceneRenderRD::get_singleton()->fog_use_legacy_blending_get();
 
 	RD::get_singleton()->buffer_update(sky_scene_state.uniform_buffer, 0, sizeof(SkySceneState::UBO), &sky_scene_state.ubo);
+
+	if (sky && shader_data->uses_atmosphere) {
+		atmosphere_shader_data = shader_data;
+		atmosphere_render_buffers = p_render_data->render_buffers;
+
+		// The same projection as the sky's, without the jitter of TAA.
+		Projection still_correction;
+		still_correction.set_depth_correction(p_render_data->scene_data->flip_y, true);
+
+		RendererSceneRenderRD *scene_render = RendererSceneRenderRD::get_singleton();
+		float brightness = scene_render->environment_get_bg_energy_multiplier(p_render_data->environment) * scene_render->environment_get_bg_intensity(p_render_data->environment);
+		if (p_render_data->camera_attributes.is_valid()) {
+			brightness *= RSG::camera_attributes->camera_attributes_get_exposure_normalization_factor(p_render_data->camera_attributes);
+		}
+		if (atmosphere->update(p_render_data, sky->material, still_correction * projection, brightness)) {
+			sky->reflection.dirty = true;
+		}
+	} else {
+		atmosphere_shader_data = nullptr;
+		atmosphere_render_buffers.unref();
+		atmosphere->deactivate(p_render_data->render_buffers);
+	}
 }
 
 void SkyRD::update_radiance_buffers(Ref<RenderSceneBuffersRD> p_render_buffers, RID p_env, const Vector3 &p_global_pos, double p_time, float p_luminance_multiplier, float p_brightness_multiplier) {
