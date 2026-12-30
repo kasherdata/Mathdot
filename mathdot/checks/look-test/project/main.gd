@@ -17,6 +17,12 @@ func _ready() -> void:
 		show_raw()
 		return
 	World.build(self)
+	if a.has("clay"): # For measuring: one grey, dull material everywhere.
+		var clay := StandardMaterial3D.new()
+		clay.albedo_color = Color(0.735, 0.735, 0.735) # 0.5 linear
+		clay.roughness = 1.0
+		clay.metallic_specular = 0.0
+		for n: Node in find_children("*", "MeshInstance3D", true, false): (n as MeshInstance3D).material_override = clay
 	if a.has("export"):
 		var d := GLTFDocument.new()
 		var s := GLTFState.new()
@@ -25,7 +31,7 @@ func _ready() -> void:
 		get_tree().quit()
 		return
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-38, 28, 0)
+	sun.rotation_degrees = Vector3(float(a.get("pitch", "-38")), float(a.get("yaw", "28")), 0)
 	sun.light_color = Color(1.0, 0.93, 0.82)
 	sun.light_energy = 6.0
 	sun.light_angular_distance = 0.53
@@ -51,8 +57,9 @@ func _ready() -> void:
 	var on := p.split("+")
 	if on.has("best") or on.has("sdfgi"):
 		env.sdfgi_enabled = true
-		env.sdfgi_use_occlusion = true
-		env.sdfgi_min_cell_size = 0.1
+		env.sdfgi_use_occlusion = a.get("occ", "1") == "1"
+		env.sdfgi_min_cell_size = float(a.get("cell", "0.1"))
+		env.sdfgi_y_scale = int(a.get("yscale", "1")) as Environment.SDFGIYScale
 	if on.has("best"):
 		env.ssao_enabled = true
 		env.ssil_enabled = true
@@ -63,6 +70,11 @@ func _ready() -> void:
 	if on.has("noss"):
 		env.ssao_enabled = false
 		env.ssil_enabled = false
+	env.sdfgi_bounce_feedback = float(a.get("bounce", "1.0")) # Godot's default of 0.5 loses half of the light at each bounce.
+	if a.has("linear"): # For measuring: no tonemapping, only this exposure.
+		env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+		env.tonemap_exposure = float(a.linear)
+	if on.has("nossr"): env.ssr_enabled = false
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
