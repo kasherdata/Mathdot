@@ -1,0 +1,37 @@
+void SMAADetectHorizontalCornerPattern(inout vec2 weights, vec4 coord, vec2 d) {
+	vec2 left_right = step(d.xy, d.yx);
+	vec2 rounding = (1.0 - SMAA_CORNER_ROUNDING_NORM) * left_right;
+
+	rounding /= left_right.x + left_right.y;
+
+	vec2 factor = vec2(1.0, 1.0);
+	if (rounding.x != 0.0) {
+		factor.x -= rounding.x * textureLodOffset(edges_tex, coord.xy, 0.0, ivec2(0, 1)).r;
+		factor.y -= rounding.x * textureLodOffset(edges_tex, coord.xy, 0.0, ivec2(0, -2)).r;
+	}
+	if (rounding.y != 0.0) {
+		factor.x -= rounding.y * textureLodOffset(edges_tex, coord.zw, 0.0, ivec2(1, 1)).r;
+		factor.y -= rounding.y * textureLodOffset(edges_tex, coord.zw, 0.0, ivec2(1, -2)).r;
+	}
+
+	weights *= clamp(factor, 0.0, 1.0);
+}
+
+void SMAADetectVerticalCornerPattern(inout vec2 weights, vec4 coord, vec2 d) {
+	vec2 left_right = step(d.xy, d.yx);
+	vec2 rounding = (1.0 - SMAA_CORNER_ROUNDING_NORM) * left_right;
+
+	rounding /= left_right.x + left_right.y;
+
+	vec2 factor = vec2(1.0, 1.0);
+	if (rounding.x != 0.0) {
+		factor.x -= rounding.x * textureLodOffset(edges_tex, coord.xy, 0.0, ivec2(1, 0)).g;
+		factor.y -= rounding.x * textureLodOffset(edges_tex, coord.xy, 0.0, ivec2(-2, 0)).g;
+	}
+	if (rounding.y != 0.0) {
+		factor.x -= rounding.y * textureLodOffset(edges_tex, coord.zw, 0.0, ivec2(1, 1)).g;
+		factor.y -= rounding.y * textureLodOffset(edges_tex, coord.zw, 0.0, ivec2(-2, 1)).g;
+	}
+
+	weights *= clamp(factor, 0.0, 1.0);
+}

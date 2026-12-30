@@ -1,0 +1,106 @@
+{
+  "results": [
+    {
+      "mode": 0,
+      "cases": 2640625,
+      "mismatch": 0,
+      "components": 5281250,
+      "edgeEndpoints": 2600000,
+      "edgeTie": 40625
+    },
+    {
+      "mode": 1,
+      "cases": 2640625,
+      "mismatch": 0,
+      "components": 5281250,
+      "edgeEndpoints": 2600000,
+      "edgeTie": 40625
+    }
+  ],
+  "random": {
+    "cases": 200000,
+    "components": 400000,
+    "mismatch": 0,
+    "mode0": 0,
+    "mode1": 0
+  },
+  "spatial": [
+    {
+      "regime": "tiny_lines",
+      "active": 12288,
+      "unequal": 8192,
+      "tie": 4096,
+      "logicalReduction": 0.3333333333333333,
+      "waves": 1024,
+      "waveBase": 4096,
+      "waveCand": 4096,
+      "waveReduction": 0
+    },
+    {
+      "regime": "medium_lines",
+      "active": 27008,
+      "unequal": 25856,
+      "tie": 1152,
+      "logicalReduction": 0.4786729857819905,
+      "waves": 1024,
+      "waveBase": 4096,
+      "waveCand": 2624,
+      "waveReduction": 0.359375
+    },
+    {
+      "regime": "long_lines",
+      "active": 31168,
+      "unequal": 30784,
+      "tie": 384,
+      "logicalReduction": 0.4938398357289528,
+      "waves": 1024,
+      "waveBase": 4096,
+      "waveCand": 2240,
+      "waveReduction": 0.453125
+    },
+    {
+      "regime": "very_long_cap",
+      "active": 32768,
+      "unequal": 8192,
+      "tie": 24576,
+      "logicalReduction": 0.125,
+      "waves": 1024,
+      "waveBase": 4096,
+      "waveCand": 3584,
+      "waveReduction": 0.125
+    },
+    {
+      "regime": "mixed",
+      "active": 29880,
+      "unequal": 29592,
+      "tie": 288,
+      "logicalReduction": 0.4951807228915663,
+      "waves": 1024,
+      "waveBase": 4096,
+      "waveCand": 3960,
+      "waveReduction": 0.033203125
+    },
+    {
+      "regime": "checker_tie",
+      "active": 5504,
+      "unequal": 0,
+      "tie": 5504,
+      "logicalReduction": 0,
+      "waves": 1024,
+      "waveBase": 4096,
+      "waveCand": 4096,
+      "waveReduction": 0
+    },
+    {
+      "regime": "single_edge",
+      "active": 86,
+      "unequal": 0,
+      "tie": 86,
+      "logicalReduction": 0,
+      "waves": 64,
+      "waveBase": 256,
+      "waveCand": 256,
+      "waveReduction": 0
+    }
+  ]
+}
