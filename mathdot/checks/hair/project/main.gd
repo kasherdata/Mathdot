@@ -114,7 +114,7 @@ func standard(picture: Image) -> StandardMaterial3D:
 	m.albedo_texture = ImageTexture.create_from_image(white)
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_HASH
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.specular_mode = BaseMaterial3D.SPECULAR_HAIR
+	m.set("specular_mode", 3) # SPECULAR_HAIR, as a number so that other engines can read this script.
 	m.roughness = 0.3
 	return m
 
