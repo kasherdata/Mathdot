@@ -1,0 +1,84 @@
+{
+  "summary": {
+    "n": 36,
+    "models": {
+      "native": {
+        "min": 0.23999976396561495,
+        "max": 98.24563833705156,
+        "aniso": 409.35721679783927,
+        "overlapCases": 12,
+        "overlapPairs": 32,
+        "overlapArea": 520.0000020265566,
+        "outCases": 4,
+        "outCount": 32,
+        "minClear": 1.4736840128898718,
+        "bottomAniso": 409.35721679783927,
+        "frontAniso": 4.093567568656304,
+        "backAniso": 4.093568264043828
+      },
+      "front": {
+        "min": 0.23999976396561495,
+        "max": 98.24563833705156,
+        "aniso": 409.35721679783927,
+        "overlapCases": 0,
+        "overlapPairs": 0,
+        "overlapArea": 0,
+        "outCases": 0,
+        "outCount": 0,
+        "minClear": 1.9199995994567765,
+        "bottomAniso": 409.35721679783927,
+        "frontAniso": 1.0233921270098827,
+        "backAniso": 1.023392142259654
+      },
+      "bottom": {
+        "min": 1.2280701845884303,
+        "max": 20.000003814697287,
+        "aniso": 4.093568264043828,
+        "overlapCases": 12,
+        "overlapPairs": 32,
+        "overlapArea": 520.0000020265566,
+        "outCases": 4,
+        "outCount": 32,
+        "minClear": 1.4736840128898718,
+        "bottomAniso": 1.0233931716174232,
+        "frontAniso": 4.093567568656304,
+        "backAniso": 4.093568264043828
+      },
+      "both": {
+        "min": 4.799995172024074,
+        "max": 5.000009119736428,
+        "aniso": 1.0233949085601484,
+        "overlapCases": 0,
+        "overlapPairs": 0,
+        "overlapArea": 0,
+        "outCases": 0,
+        "outCount": 0,
+        "minClear": 1.9199995994567765,
+        "bottomAniso": 1.0233931716174232,
+        "frontAniso": 1.0233921270098827,
+        "backAniso": 1.023392142259654
+      }
+    },
+    "sameHint": true,
+    "sameSign": true,
+    "attrs": {
+      "V": 0,
+      "UV": 0,
+      "N": 0,
+      "T": 0
+    },
+    "sameIndex": true
+  },
+  "overlap": {
+    "maxAreaDelta": 1.7053025658242404e-13,
+    "maxInsideOverlap": 520.0000020265566,
+    "cases": 12,
+    "pairs": 32,
+    "maxPair": [
+      "4_1",
+      "back",
+      "front"
+    ],
+    "signUniform": true
+  }
+}
