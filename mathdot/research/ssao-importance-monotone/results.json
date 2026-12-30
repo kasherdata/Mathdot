@@ -1,0 +1,92 @@
+{
+  "modes": [
+    {
+      "mode": "separate_F32",
+      "pairs": 8421376,
+      "faults": 0,
+      "reversals": 0,
+      "checks": 51200,
+      "floatMismatch": 0,
+      "mismatch": 0,
+      "max": 0
+    },
+    {
+      "mode": "fused_affine_F32",
+      "pairs": 8421376,
+      "faults": 0,
+      "reversals": 0,
+      "checks": 51200,
+      "floatMismatch": 0,
+      "mismatch": 0,
+      "max": 0
+    }
+  ],
+  "random": [],
+  "adverse": [
+    {
+      "a": "-1",
+      "p": "1",
+      "ts": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "guard": false
+    },
+    {
+      "a": "1",
+      "p": "-1",
+      "ts": [
+        "1",
+        "1.003937005996704",
+        "1.10869562625885",
+        "1.6451612710952759",
+        "4.636363983154297",
+        "Infinity"
+      ],
+      "guard": false
+    },
+    {
+      "a": "1",
+      "p": "0",
+      "ts": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "guard": false
+    },
+    {
+      "a": "Infinity",
+      "p": "1",
+      "ts": [
+        "NaN",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "guard": false
+    },
+    {
+      "a": "1",
+      "p": "NaN",
+      "ts": [
+        "NaN",
+        "NaN",
+        "NaN",
+        "NaN",
+        "NaN",
+        "NaN"
+      ],
+      "guard": false
+    }
+  ]
+}
