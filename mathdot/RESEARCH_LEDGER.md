@@ -1270,3 +1270,21 @@ The following are **CPU/offline research only**; no rendered game improvement ha
 **Spatial SH correction:** Independent review confirmed native center-capture temporal smoothing and bake BSP near-plane tolerances. The affine proof alone is not sufficient for engine use: diagnose actual leaf and full animated bounds, match smoothing/normal/exposure; compare multiple mesh captures or even three vertical taps. More complicated two-tetra hinges are HOLD, not a suggested first implementation.
 
 Separate lower-priority [Bosun numerical review](research/bosun-pr12-14-independent-numerical/README.md) reproduced all three PR #12–14 witness outputs byte-identically but identified scheduler tiny-value/tie and damping stability caveats. No private game code or production changes.
+
+### 2026-12-30: SDFGI read the wrong cascade on Direct3D 12
+
+**REPAIRED, always on.** In `sdfgi_integrate.glsl`, each ray reads distance, light and direction textures of the cascade it hit. Neighboring rays hit different cascades, so the index into the texture array varies within a group of invocations. On Direct3D 12 (Radeon RX 9060 XT) some rays then read another cascade, and light got lost.
+
+Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far apart the two are per color (0 to 255):
+
+| How the hit is read | Vulkan | Direct3D 12 | Apart | A face in the shade |
+| --- | --- | --- | --- | --- |
+| Index as it was | 80.95 | 77.76 | 3.34 | 31.4, 22.3 |
+| `nonuniformEXT(index)` at the hit | 80.94 | 77.88 | 3.21 | 31.4, 22.3 |
+| `nonuniformEXT(index)` at the hit and while marching | 80.98 | 77.83 | 3.28 | 31.4, 22.3 |
+| `switch` with constant indices while marching only | 81.07 | 77.80 | 3.36 | 31.4, 22.3 |
+| **`switch` with constant indices at the hit** | 81.10 | 81.06 | **0.22** | 31.4, 31.5 |
+
+- `nonuniformEXT()` was enough for another shader with the same fault, but not here. Test both drivers after such a change, instead of trusting the qualifier.
+- A real game's hall with SDFGI: 10.4 ms per frame with and without. The floor got at most 4 of 255 brighter.
+- For other engines: never index an array of textures by a per-ray result without checking it on each driver.
