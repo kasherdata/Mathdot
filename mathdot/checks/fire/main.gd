@@ -11,7 +11,7 @@ extends Node3D
 ##   crop=1             a small window shows the middle of a 1920x1080 picture, dot for dot
 ##   clip=a_folder      pictures all the way until at=, 30 for each second
 ##   set=lift:3,smoke_color:445566,wind:1|0|0  changes properties of the node
-##   many=8   that many of the effect, for frame times; time=1 prints them
+##   many=8   that many of the effect, for frame times; time=1 prints them (bursts start again every 1.2 s)
 
 const Kit := preload("res://kit.gd")
 const Cards := preload("res://cards.gd")
@@ -23,6 +23,7 @@ var spots: Array[Node3D] = []
 var frame := 0
 var walker: Node3D
 var time := 0.0
+var again := 0.0
 var gpu := 0.0
 var counted := 0
 var times: Array[float] = []
@@ -104,6 +105,13 @@ func _process(delta: float) -> void:
 			spot.rotation.y = -PI / 2.0
 			spot.position.x = -5.5 + time * 18.0 if args.has("out") or args.has("clip") else fmod(time * 18.0, 16.0) - 8.0
 	if args.has("time"):
+		again += delta
+		if again > 1.2:
+			again = 0.0
+			for spot in spots:
+				for node: Node in spot.get_children():
+					if node.has_method(&"restart") and float(node.get(&"duration") if node.get(&"duration") != null else 0.0) > 0.0:
+						node.call(&"restart")
 		if time > 2.0:
 			gpu += RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
 			counted += 1

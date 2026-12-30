@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotFire3D" inherits="Node3D" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Fire, smoke and spells made of gas that really moves.
+	</brief_description>
+	<description>
+		A box of gas on the graphics card. Heat rises, smoke curls, fuel burns, and all of it is drawn as a volume, not as flat pictures. Every lamp and the sun light the smoke through the engine's usual lights, the smoke casts shadows, and the flames light the room and carry sparks.
+		To begin, add the node and pick one of the entries of [code]Preset[/code] in the inspector, or call [method apply_preset]. A preset only fills in the properties below, so everything can be changed afterwards.
+		[codeblock]
+		var blast := MathdotFire3D.new()
+		blast.apply_preset(MathdotFire3D.PRESET_EXPLOSION)
+		add_child(blast)
+		blast.position = Vector3(2, 0, 1)
+		blast.finished.connect(blast.queue_free)
+		[/codeblock]
+		[b]What it costs:[/b] The gas costs by the number of cells, see [method get_grid_size], and the picture costs by how much of the screen the box covers. Fires that burn forever and stand still share their gas with others that have the same settings, so twenty torches cost about as much as three. Nothing is computed while the box is off screen.
+		[b]Note:[/b] It needs the Forward+ or Mobile renderer. In Compatibility the node shows nothing.
+		[b]Note:[/b] Gas flows through walls. Only the bottom of the box can be a floor, see [member on_floor].
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="apply_preset">
+			<return type="void" />
+			<param index="0" name="preset" type="int" enum="MathdotFire3D.Preset" />
+			<description>
+				Sets all properties to those of a [param preset].
+			</description>
+		</method>
+		<method name="get_grid_size" qualifiers="const">
+			<return type="Vector3i" />
+			<description>
+				Returns how many cells the box has along each side.
+			</description>
+		</method>
+		<method name="get_light" qualifiers="const">
+			<return type="OmniLight3D" />
+			<description>
+				Returns the light that follows the flames, or [code]null[/code] before the first picture.
+			</description>
+		</method>
+		<method name="get_memory_size" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns about how many bytes of video memory the gas uses. Fires that share their gas use it once.
+			</description>
+		</method>
+		<method name="restart">
+			<return type="void" />
+			<description>
+				Starts burning again from the beginning, for example to use the same node for the next blast.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="box_position" type="Vector3" setter="set_box_position" getter="get_box_position" default="Vector3(0, -0.08, 0)">
+			Middle of the box's bottom, seen from the node.
+		</member>
+		<member name="box_size" type="Vector3" setter="set_box_size" getter="get_box_size" default="Vector3(0.95, 1.75, 0.95)">
+			Size of the box. Gas that leaves it is gone, and it fades out near the sides.
+		</member>
+		<member name="burn_rate" type="float" setter="set_burn_rate" getter="get_burn_rate" default="7.0">
+			How fast fuel turns into heat and smoke. High values give short flames.
+		</member>
+		<member name="cell_size" type="float" setter="set_cell_size" getter="get_cell_size" default="0.03">
+			Width of a cell. Half the width means eight times the work. Two or three pixels on the screen are fine enough.
+		</member>
+		<member name="cooling" type="float" setter="set_cooling" getter="get_cooling" default="2.6">
+			How fast the gas loses its heat. High values give small flames.
+		</member>
+		<member name="curl" type="float" setter="set_curl" getter="get_curl" default="9.0">
+			Gives back small curls that a coarse grid loses.
+		</member>
+		<member name="detail" type="float" setter="set_detail" getter="get_detail" default="0.012">
+			How far the picture is shaken to add curls smaller than a cell.
+		</member>
+		<member name="detail_rise" type="float" setter="set_detail_rise" getter="get_detail_rise" default="1.0">
+			How fast this added detail moves up.
+		</member>
+		<member name="detail_size" type="float" setter="set_detail_size" getter="get_detail_size" default="0.09">
+			Size of this added detail.
+		</member>
+		<member name="drag" type="float" setter="set_drag" getter="get_drag" default="0.4">
+			How fast the gas takes on the speed of the [member wind], or comes to rest without wind.
+		</member>
+		<member name="duration" type="float" setter="set_duration" getter="get_duration" default="0.0">
+			How long the source burns. [code]0[/code] means forever. After that and once the smoke is gone, [signal finished] is sent.
+		</member>
+		<member name="emitting" type="bool" setter="set_emitting" getter="is_emitting" default="true">
+			If [code]false[/code], nothing new burns. What is there goes on moving until it's gone.
+		</member>
+		<member name="expansion" type="float" setter="set_expansion" getter="get_expansion" default="0.4">
+			How much burning fuel swells. This is what makes a blast.
+		</member>
+		<member name="flame_core" type="Color" setter="set_flame_core" getter="get_flame_core" default="Color(1, 0.745, 0.31, 1)">
+			Color of the hottest flames.
+		</member>
+		<member name="flame_edge" type="Color" setter="set_flame_edge" getter="get_flame_edge" default="Color(0.69, 0.06, 0, 1)">
+			Color of flames that are nearly out.
+		</member>
+		<member name="flame_energy" type="float" setter="set_flame_energy" getter="get_flame_energy" default="8.0">
+			Brightness of the flames.
+		</member>
+		<member name="flame_middle" type="Color" setter="set_flame_middle" getter="get_flame_middle" default="Color(1, 0.35, 0.03, 1)">
+			Color of most of the flames, and of the light they give.
+		</member>
+		<member name="flame_opacity" type="float" setter="set_flame_opacity" getter="get_flame_opacity" default="5.0">
+			How much the flames hide what is behind them. Real flames hide little, but against a bright wall they would hardly show.
+		</member>
+		<member name="fuel" type="float" setter="set_fuel" getter="get_fuel" default="10.0">
+			How much fuel the source gives off.
+		</member>
+		<member name="fuel_heat" type="float" setter="set_fuel_heat" getter="get_fuel_heat" default="1.6">
+			How much heat burning fuel gives.
+		</member>
+		<member name="fuel_smoke" type="float" setter="set_fuel_smoke" getter="get_fuel_smoke" default="0.8">
+			How much smoke burning fuel gives.
+		</member>
+		<member name="glow_on_smoke" type="float" setter="set_glow_on_smoke" getter="get_glow_on_smoke" default="0.6">
+			How strongly the flames light the smoke around them.
+		</member>
+		<member name="heat" type="float" setter="set_heat" getter="get_heat" default="0.0">
+			Heat that the source gives off directly, without fuel. For magic without smoke.
+		</member>
+		<member name="lift" type="float" setter="set_lift" getter="get_lift" default="7.0">
+			How strongly heat rises.
+		</member>
+		<member name="light_energy" type="float" setter="set_light_energy" getter="get_light_energy" default="3.0">
+			Strength of the light that the flames cast on the room. [code]0[/code] turns it off.
+		</member>
+		<member name="light_flicker" type="float" setter="set_light_flicker" getter="get_light_flicker" default="1.0">
+			How much this light changes with the flames. [code]0[/code] is steady.
+		</member>
+		<member name="light_range" type="float" setter="set_light_range" getter="get_light_range" default="7.0">
+			How far this light reaches.
+		</member>
+		<member name="light_shadows" type="bool" setter="set_light_shadows" getter="has_light_shadows" default="false">
+			If [code]true[/code], this light casts shadows with a shadow map, which costs extra.
+		</member>
+		<member name="max_steps" type="int" setter="set_max_steps" getter="get_max_steps" default="64">
+			Most places to look at along one line of sight. Lower is faster and coarser.
+		</member>
+		<member name="on_floor" type="bool" setter="set_on_floor" getter="is_on_floor" default="false">
+			If [code]true[/code], the bottom of the box is a floor and gas spreads out on it.
+		</member>
+		<member name="preset" type="int" setter="_set_preset" getter="_get_preset" default="7">
+			Pick one to fill in all other properties. Only in the editor.
+		</member>
+		<member name="pressure_rounds" type="int" setter="set_pressure_rounds" getter="get_pressure_rounds" default="6">
+			How often the pressure is evened out in each step. More makes the gas swirl better and costs more.
+		</member>
+		<member name="pull" type="float" setter="set_pull" getter="get_pull" default="0.0">
+			How strongly hot gas is pulled to the middle.
+		</member>
+		<member name="share_gas" type="bool" setter="set_share_gas" getter="is_sharing_gas" default="true">
+			If [code]true[/code], fires that burn forever and stand upright use the same gas as others with the same settings. Turn it off for a fire that moves or that people walk through.
+		</member>
+		<member name="smoke" type="float" setter="set_smoke" getter="get_smoke" default="0.0">
+			How much smoke the source gives off directly.
+		</member>
+		<member name="smoke_color" type="Color" setter="set_smoke_color" getter="get_smoke_color" default="Color(0.33, 0.31, 0.3, 1)">
+			Color of the smoke in white light.
+		</member>
+		<member name="smoke_fade" type="float" setter="set_smoke_fade" getter="get_smoke_fade" default="0.9">
+			How fast smoke disappears.
+		</member>
+		<member name="smoke_shadow" type="float" setter="set_smoke_shadow" getter="get_smoke_shadow" default="1.0">
+			How dark the shadow of the smoke is, for lights with shadows. [code]0[/code] turns it off.
+		</member>
+		<member name="source_end_radius" type="float" setter="set_source_end_radius" getter="get_source_end_radius" default="0.0">
+			Where [member source_growth] stops. [code]0[/code] means nowhere.
+		</member>
+		<member name="source_follow" type="float" setter="set_source_follow" getter="get_source_follow" default="0.3">
+			How much of the node's own speed the gas takes along, for things that fly.
+		</member>
+		<member name="source_growth" type="float" setter="set_source_growth" getter="get_source_growth" default="0.0">
+			How fast the source gets wider, for rings that run out over the ground.
+		</member>
+		<member name="source_height" type="float" setter="set_source_height" getter="get_source_height" default="0.05">
+			Half the height of a disc or wall, or the thickness of a ring.
+		</member>
+		<member name="source_outward_speed" type="float" setter="set_source_outward_speed" getter="get_source_outward_speed" default="0.0">
+			How fast gas leaves the source to the sides.
+		</member>
+		<member name="source_patchiness" type="float" setter="set_source_patchiness" getter="get_source_patchiness" default="0.8">
+			[code]0[/code] burns evenly, [code]1[/code] in patches that come and go.
+		</member>
+		<member name="source_position" type="Vector3" setter="set_source_position" getter="get_source_position" default="Vector3(0, 0, 0)">
+			Where the source is, seen from the node.
+		</member>
+		<member name="source_push" type="Vector3" setter="set_source_push" getter="get_source_push" default="Vector3(0, 0.5, 0)">
+			Speed of the gas as it leaves the source.
+		</member>
+		<member name="source_radius" type="float" setter="set_source_radius" getter="get_source_radius" default="0.19">
+			Radius of the source, or half the width of a wall.
+		</member>
+		<member name="source_shape" type="int" setter="set_source_shape" getter="get_source_shape" enum="MathdotFire3D.SourceShape" default="1">
+			Shape of the source.
+		</member>
+		<member name="source_softness" type="float" setter="set_source_softness" getter="get_source_softness" default="0.05">
+			How soft the edge of the source is.
+		</member>
+		<member name="spark_color" type="Color" setter="set_spark_color" getter="get_spark_color" default="Color(1, 0.58, 0.2, 1)">
+			Color of the sparks.
+		</member>
+		<member name="spark_count" type="int" setter="set_spark_count" getter="get_spark_count" default="14">
+			How many sparks there are.
+		</member>
+		<member name="spark_drag" type="float" setter="set_spark_drag" getter="get_spark_drag" default="3.0">
+			How fast sparks take on the speed of the gas.
+		</member>
+		<member name="spark_energy" type="float" setter="set_spark_energy" getter="get_spark_energy" default="14.0">
+			Brightness of the sparks.
+		</member>
+		<member name="spark_gravity" type="float" setter="set_spark_gravity" getter="get_spark_gravity" default="0.2">
+			How strongly sparks fall.
+		</member>
+		<member name="spark_life" type="float" setter="set_spark_life" getter="get_spark_life" default="1.1">
+			How long a spark lives.
+		</member>
+		<member name="spark_size" type="float" setter="set_spark_size" getter="get_spark_size" default="0.018">
+			Width of a spark.
+		</member>
+		<member name="spark_speed" type="float" setter="set_spark_speed" getter="get_spark_speed" default="1.2">
+			How fast sparks fly off.
+		</member>
+		<member name="spark_stretch" type="float" setter="set_spark_stretch" getter="get_spark_stretch" default="0.02">
+			How long a spark's streak is, as the time it takes to fly that far.
+		</member>
+		<member name="speed_scale" type="float" setter="set_speed_scale" getter="get_speed_scale" default="1.0">
+			Speed of time for this node.
+		</member>
+		<member name="stir_group" type="StringName" setter="set_stir_group" getter="get_stir_group" default="&amp;&quot;mathdot_stir&quot;">
+			Nodes in this group push the gas aside when they walk through it. It takes [Node3D]s with their origin at their feet, eight at most, and only works with [member share_gas] off or while the node burns for a set [member duration].
+		</member>
+		<member name="swirl" type="float" setter="set_swirl" getter="get_swirl" default="0.0">
+			How strongly hot gas turns around the middle.
+		</member>
+		<member name="tone_amount" type="float" setter="set_tone_amount" getter="get_tone_amount" default="0.0">
+			How much of the [member tone_color] is mixed in.
+		</member>
+		<member name="tone_color" type="Color" setter="set_tone_color" getter="get_tone_color" default="Color(0.4, 0.5, 1, 1)">
+			A second color that is mixed into parts of the flames, for magic.
+		</member>
+		<member name="turbulence" type="float" setter="set_turbulence" getter="get_turbulence" default="9.0">
+			How strongly the gas is shaken.
+		</member>
+		<member name="turbulence_size" type="float" setter="set_turbulence_size" getter="get_turbulence_size" default="0.16">
+			Size of this shaking.
+		</member>
+		<member name="turbulence_speed" type="float" setter="set_turbulence_speed" getter="get_turbulence_speed" default="1.2">
+			How fast this shaking moves up.
+		</member>
+		<member name="warm_up" type="float" setter="set_warm_up" getter="get_warm_up" default="1.5">
+			Seconds that are computed at once when a lasting fire appears, so that it already burns.
+		</member>
+		<member name="weight" type="float" setter="set_weight" getter="get_weight" default="0.0">
+			How strongly smoke sinks. Negative values make it rise.
+		</member>
+		<member name="wind" type="Vector3" setter="set_wind" getter="get_wind" default="Vector3(0, 0, 0)">
+			Speed of the air around the gas.
+		</member>
+	</members>
+	<signals>
+		<signal name="finished">
+			<description>
+				Sent when a fire with a [member duration] is over and its smoke is gone.
+			</description>
+		</signal>
+	</signals>
+	<constants>
+		<constant name="PRESET_FIRE" value="0" enum="Preset">
+			A small fire, as in a bowl.
+		</constant>
+		<constant name="PRESET_FIRE_WHIRL" value="1" enum="Preset">
+			A tall fire that turns.
+		</constant>
+		<constant name="PRESET_FLYING_FIRE" value="2" enum="Preset">
+			A ball of fire that leaves a trail. It flies along the node's forward direction. Move the node.
+		</constant>
+		<constant name="PRESET_EXPLOSION" value="3" enum="Preset">
+			A blast with smoke.
+		</constant>
+		<constant name="PRESET_RING" value="4" enum="Preset">
+			Fire that runs out over the ground in a ring.
+		</constant>
+		<constant name="PRESET_SMOKE" value="5" enum="Preset">
+			A column of smoke.
+		</constant>
+		<constant name="PRESET_MIST" value="6" enum="Preset">
+			Colored mist that stays near the ground.
+		</constant>
+		<constant name="PRESET_MAX" value="7" enum="Preset">
+			How many presets there are.
+		</constant>
+		<constant name="SOURCE_BALL" value="0" enum="SourceShape">
+			A ball.
+		</constant>
+		<constant name="SOURCE_DISC" value="1" enum="SourceShape">
+			A flat disc.
+		</constant>
+		<constant name="SOURCE_RING" value="2" enum="SourceShape">
+			A flat ring.
+		</constant>
+		<constant name="SOURCE_WALL" value="3" enum="SourceShape">
+			A wall across the node's X axis.
+		</constant>
+	</constants>
+</class>

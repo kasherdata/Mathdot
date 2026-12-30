@@ -73,7 +73,7 @@ class ArrayMesh;
 	X(drag, 0.4, "0,20,0.01,or_greater")
 
 #define MATHDOT_FIRE_LOOK(X) \
-	X(flame_energy, 6.0, "0,60,0.1,or_greater") \
+	X(flame_energy, 8.0, "0,60,0.1,or_greater") \
 	X(flame_opacity, 5.0, "0,60,0.1,or_greater") \
 	X(tone_amount, 0.0, "0,1,0.01") \
 	X(glow_on_smoke, 0.6, "0,4,0.01,or_greater") \
@@ -104,9 +104,9 @@ class ArrayMesh;
 	MATHDOT_FIRE_SPARKS(X)
 
 #define MATHDOT_FIRE_COLORS(X) \
-	X(flame_core, Color(1.0, 0.82, 0.42)) \
-	X(flame_middle, Color(1.0, 0.41, 0.05)) \
-	X(flame_edge, Color(0.78, 0.09, 0.005)) \
+	X(flame_core, Color(1.0, 0.745, 0.31)) \
+	X(flame_middle, Color(1.0, 0.35, 0.03)) \
+	X(flame_edge, Color(0.69, 0.06, 0.0)) \
 	X(tone_color, Color(0.4, 0.5, 1.0)) \
 	X(smoke_color, Color(0.33, 0.31, 0.3)) \
 	X(spark_color, Color(1.0, 0.58, 0.2))

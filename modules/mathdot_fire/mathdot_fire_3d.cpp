@@ -620,7 +620,7 @@ void MathdotFire3D::apply_preset(Preset p_preset) {
 			spark_speed = 4.0;
 			spark_life = 1.3;
 			spark_size = 0.026;
-			flame_energy = 6.0;
+			flame_energy = 9.0;
 			max_steps = 96;
 			break;
 		case PRESET_FLYING_FIRE:
@@ -643,7 +643,7 @@ void MathdotFire3D::apply_preset(Preset p_preset) {
 			turbulence_size = 0.16;
 			fuel_smoke = 1.6;
 			smoke_fade = 3.0;
-			flame_energy = 7.0;
+			flame_energy = 9.0;
 			flame_opacity = 5.0;
 			detail = 0.02;
 			detail_size = 0.1;
@@ -672,9 +672,9 @@ void MathdotFire3D::apply_preset(Preset p_preset) {
 			burn_rate = 9.0;
 			expansion = 1.2;
 			fuel_heat = 1.0;
-			fuel_smoke = 4.5;
+			fuel_smoke = 3.0;
 			cooling = 1.7;
-			smoke_fade = 0.75;
+			smoke_fade = 1.3;
 			lift = 7.0;
 			drag = 1.6;
 			curl = 26.0;
@@ -682,8 +682,8 @@ void MathdotFire3D::apply_preset(Preset p_preset) {
 			turbulence_size = 0.4;
 			detail = 0.1;
 			detail_size = 0.28;
-			flame_energy = 6.5;
-			flame_opacity = 4.0;
+			flame_energy = 9.0;
+			flame_opacity = 4.5;
 			glow_on_smoke = 1.0;
 			light_energy = 14.0;
 			light_range = 13.0;
@@ -725,7 +725,7 @@ void MathdotFire3D::apply_preset(Preset p_preset) {
 			turbulence_size = 0.5;
 			detail = 0.06;
 			detail_size = 0.28;
-			flame_energy = 6.0;
+			flame_energy = 8.0;
 			light_energy = 10.0;
 			light_range = 13.0;
 			spark_count = 200;
@@ -805,6 +805,7 @@ void MathdotFire3D::apply_preset(Preset p_preset) {
 			spark_gravity = -0.3;
 			spark_stretch = 0.0;
 			spark_size = 0.03;
+			smoke_shadow = 0.0;
 			break;
 	}
 	_changed(true);
