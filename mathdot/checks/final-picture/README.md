@@ -68,4 +68,45 @@ Published work only. Unreal's source was not opened for this.
 `./shot.sh ENGINE OUT.png scene=hall look=lit fp.look=1 frames=20`. The keys are explained at
 the top of `project/main.gd`. The scenes are made by script, without assets.
 
-@@RESULTS@@
+## What was checked
+
+Made on a computer without a graphics card (Mesa's software Vulkan), so there are no frame
+times here.
+
+- **Off is off.** With the look on Off, pictures are identical to a build of 80acbce3 without
+  this change, every pixel, in a realistic and a toon scene (AgX with glow, AgX with glow and
+  auto exposure).
+- **Painted keeps paint.** In the toon scene, 98.5 % of the painted pixels away from the glowing
+  spells differ from the painted color by at most 2 of 255 steps; the median is 0. With AgX,
+  99 % differ by more than that (median 16), with ACES all of them (median 28).
+- **Dark halls.** In the shared test place (`checks/look-test`) and in the hall here, the shaded
+  parts are readable and the windows keep their sky. With Godot's own best settings on the same
+  light, either the room is black or the windows are white.
+- **Sunny places** look about the same as a hand-set AgX exposure. The gain there is only that
+  nobody has to set it by hand.
+- **Night street:** clearly brighter and more readable. Whether that is wanted is taste; set
+  `metering` or `tonemap_exposure` lower for a darker night.
+- **Godot's auto exposure misses the right and bottom edge.** `metering/` shows a gray picture
+  with one bright strip per edge. At 1920x1080 a strip on the left makes the picture four times
+  darker, the same strip on the right does nothing. At 1280x720 the bottom is missed as well.
+  The film look meters the whole picture. Godot's own code was left as it is.
+- Switching looks, window sizes, 3D scaling, FXAA, SMAA, FSR 2 and see-through viewports while
+  running gives no errors, and going back to Off gives the first picture again
+  (`scene=toon switch=1`).
+
+## Known limits
+
+- Lifted shadows also show flaws of the bounced light underneath: SDFGI's color stains on walls
+  become visible.
+- One look for the whole project. For different looks per level the settings have to move into
+  the Environment.
+- Not tried in Direct3D 12, on a real graphics card, or in HDR output.
+- No depth of field work in this version.
+- The painted look has no metering and no local exposure, on purpose.
+
+## To measure on the PC
+
+Debugger > Visual Profiler shows a line "Mathdot Final Picture" (GPU). Compare Off and Film at
+the game's real resolution in one bright and one dark place, on Vulkan and on Direct3D 12. With
+Off, look at "Glow", "Auto exposure" and "Tonemap" together, because the look replaces them.
+
