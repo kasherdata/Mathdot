@@ -4,7 +4,8 @@ def shell_ports(S,R,mu,N=100000,seed=84,cap=1500,mode='full'):
  # concentric spherical enamel shell, Lambertian core. Source injected at north pole under directional illumination.
  assert 0<S.T<R
  rng=np.random.default_rng(seed);Ri=R-S.T;p=np.zeros((N,3));p[:,2]=R;d=np.zeros_like(p);F0,cz=fres(mu,1/S.eta)
- d[:]=[np.sqrt(1-mu*mu)/S.eta,0,-cz];if mode=='bottom':
+ d[:]=[np.sqrt(1-mu*mu)/S.eta,0,-cz]
+ if mode=='bottom':
   p[:,2]=Ri;d=lambert(rng,N,1.);F0=0.
  w=np.full(N,1-F0);m=np.zeros(N,int);s=np.zeros(N,int);esc=np.zeros(N,bool);bottom=np.zeros(N,bool);exitmu=np.zeros(N);alive=np.arange(N);bad=0
  for event in range(cap):
