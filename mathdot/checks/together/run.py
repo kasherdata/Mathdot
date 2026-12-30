@@ -139,6 +139,8 @@ def run(options, driver, row, clip):
         command = [str(options.engine), "--path", str(project), "--rendering-driver", driver, "--audio-driver", "Dummy", "--gpu-profile",
                    "--disable-vsync", "--position", "0,0", "--resolution", "%dx%d" % size, "--"] + user
         environment = dict(os.environ, TOGETHER=json.dumps(orders))
+        # Only matters for the software driver on the cloud, which otherwise makes bounced light too dark.
+        environment.setdefault("GALLIVM_PERF", "no_aos_sampling")
         # A log file and not a pipe: on Windows the console starter leaves the engine running when it is stopped.
         log_file = Path(temporary) / "log.txt"
         with open(log_file, "wb") as f:
@@ -201,7 +203,7 @@ def write_report(options, results, moving, compare):
     if compare.get("walls"):
         lines += ["", "## Walls that only get bounced light", "", "Average brightness from 0 to 255 of a wall and of a pillar's shaded side, plain Godot light:", ""]
         lines += ["- %s: wall %s, pillar %s" % (k, *v) for k, v in sorted(compare["walls"].items())]
-        lines += ["- For comparison: 25 and 19 on the cloud, 32 and 32 in the path tracer."]
+        lines += ["- For comparison: 47 and 34 on the cloud, 32 and 32 in the path tracer."]
     if compare.get("difference"):
         lines += ["", "## Vulkan against Direct3D 12", "", "Average difference per color, 0 to 255. Moving water and clouds differ by nature.", ""]
         lines += ["- %s: %s" % (k, v) for k, v in sorted(compare["difference"].items(), key=lambda p: -p[1])]

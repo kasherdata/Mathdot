@@ -46,15 +46,15 @@ GPU time per frame from the card's own time stamps, middle of 300 frames after a
 
 ## Questions
 
-1. **Are walls that only get bounced light nearly black on a real card, too?** The cloud's software driver can't use the texture format of SDFGI's occlusion, so its pictures might be wrong. `walls-1-occlusion-off` doesn't use it, `walls-2-occlusion-on` does. Brightness from 0 to 255 of a wall and of a pillar's shaded side:
+1. **Is bounced light on walls right on a real card?** On the cloud they were nearly black, because its software driver makes two mistakes with SDFGI: it lacks the texture format for occlusion (`walls-2` uses it, `walls-1` doesn't), and it rounds filtered 8 bit textures (`GALLIVM_PERF=no_aos_sampling` avoids that, and the script sets it). Brightness from 0 to 255 of a wall and of a pillar's shaded side:
 
    | | Wall | Pillar |
    | --- | --- | --- |
-   | Godot 4.8 on the cloud | 24 | 19 |
-   | This build on the cloud, occlusion off | 25 | 19 |
+   | Cloud, driver as it is | 25 | 19 |
+   | Cloud, rounding avoided | 47 | 34 |
    | Path tracer (how it should be) | 32 | 32 |
 
-   About the same on the card: it's Godot's light, not our driver. Much brighter: the cloud's pictures are too dark. The numbers are in `results.md`.
+   We expect the card to be near the second row in `walls-1`. If it's near the first, plain Godot really is that dark. The numbers are in `results.md`.
 2. **Do Vulkan and Direct3D 12 show the same?** `results.md` lists how much each pair of pictures differs. Look at the largest ones. In Direct3D 12, does the water have waves and a light pattern on the ground?
 3. **Is it steady in motion?** On the four `moving-` sheets: trails behind edges, smears in the clouds, flicker in reflections. Better still, watch it: open the places as their READMEs say.
 4. **Does anything flicker or crash** that the script couldn't notice?
