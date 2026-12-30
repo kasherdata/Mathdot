@@ -1,0 +1,449 @@
+=== cert.log ===
+carved 0 204 0.0
+carved 50 204 0.0
+carved 100 204 0.0
+carved 150 204 0.0
+carved 200 204 18.8
+DONE carved 204 3 0 6.01337782901723e-08 76.17352938652039
+torus 0 130 0.0
+torus 50 130 0.0
+torus 100 130 0.0
+DONE torus 130 3 0 3.141425247710217e-08 41.97924613952637
+lobes 0 190 0.0
+lobes 50 190 0.0
+lobes 100 190 0.0
+lobes 150 190 0.0
+DONE lobes 190 3 0 2.864622028475594e-08 68.94125461578369
+
+=== adaptive_cover.jsonl ===
+{"kind": "carved", "node": 174, "source_tris": 769, "target_tris": 383, "bound": 0.008670665564964795, "normal_bound": null, "cover": 0.08232261261212115, "sample": 0.005174613773063459, "splits": 1467, "initial": 0.03228166183411907, "adaptive_cover": 0.0372312798635609, "hybrid": 0.008670665564964795}
+{"kind": "carved", "node": 175, "source_tris": 293, "target_tris": 145, "bound": 0.0076875368186737365, "normal_bound": 0.0076875368186737365, "cover": 0.0719453760936678, "sample": 0.0066915203351827325, "splits": 680, "initial": 0.03385776147585683, "adaptive_cover": 0.03260568915444432, "hybrid": 0.007676680016860697}
+{"kind": "carved", "node": 179, "source_tris": 576, "target_tris": 288, "bound": 0.013926733285188675, "normal_bound": null, "cover": 0.11596207320690155, "sample": 0.006344914502528149, "splits": 881, "initial": 0.04566878982227626, "adaptive_cover": 0.03933024432850292, "hybrid": 0.013926733285188675}
+{"kind": "carved", "node": 188, "source_tris": 682, "target_tris": 340, "bound": 0.011008095168542478, "normal_bound": null, "cover": 0.11222269796087989, "sample": 0.004801822394496586, "splits": 1233, "initial": 0.04197183263283923, "adaptive_cover": 0.03855097530593735, "hybrid": 0.010751938027046921}
+{"kind": "carved", "node": 203, "source_tris": 16556, "target_tris": 2064, "bound": 0.09798114059464037, "normal_bound": null, "cover": 0.6759620904922485, "sample": 0.08473518761011604, "splits": 9005, "initial": 0.42447269492815576, "adaptive_cover": 0.1030206031514461, "hybrid": 0.09798114059464037}
+{"kind": "torus", "node": 117, "source_tris": 588, "target_tris": 294, "bound": 0.010985378509710916, "normal_bound": null, "cover": 0.10518832363681264, "sample": 0.005434695248154797, "splits": 992, "initial": 0.03897574100995149, "adaptive_cover": 0.03744012802001405, "hybrid": 0.010985378509710916}
+{"kind": "torus", "node": 122, "source_tris": 474, "target_tris": 236, "bound": 0.011695316725935103, "normal_bound": 0.012132047198657856, "cover": 0.1011790445027365, "sample": 0.005743736126376197, "splits": 821, "initial": 0.04061612853211309, "adaptive_cover": 0.03917011695289522, "hybrid": 0.011695316725935103}
+{"kind": "torus", "node": 123, "source_tris": 775, "target_tris": 387, "bound": 0.0101023318603, "normal_bound": 0.0101023318603, "cover": 0.08164436705013475, "sample": 0.005633356502743456, "splits": 1524, "initial": 0.04055466513963079, "adaptive_cover": 0.03487946783628345, "hybrid": 0.0101023318603}
+{"kind": "torus", "node": 125, "source_tris": 717, "target_tris": 357, "bound": 0.008445918604521567, "normal_bound": null, "cover": 0.07572391333318937, "sample": 0.005649044989926712, "splits": 1266, "initial": 0.036503973744940854, "adaptive_cover": 0.03422178805616963, "hybrid": 0.008445918604521567}
+{"kind": "torus", "node": 129, "source_tris": 10496, "target_tris": 1308, "bound": 0.028962605138781933, "normal_bound": null, "cover": 0.18063574680434843, "sample": 0.022487954909963827, "splits": 6449, "initial": 0.08887081957523256, "adaptive_cover": 0.05491485828712486, "hybrid": 0.028962605138781933}
+{"kind": "lobes", "node": 162, "source_tris": 687, "target_tris": 343, "bound": 0.008755202309636471, "normal_bound": 0.008755202309636471, "cover": 0.07157387086623117, "sample": 0.003993397414645106, "splits": 1886, "initial": 0.034404288672096765, "adaptive_cover": 0.02517304952888965, "hybrid": 0.008755202309636471}
+{"kind": "lobes", "node": 164, "source_tris": 575, "target_tris": 287, "bound": 0.011369256740127637, "normal_bound": 0.011369256740127637, "cover": 0.0924846278781402, "sample": 0.006244302787379129, "splits": 1222, "initial": 0.04547706922851131, "adaptive_cover": 0.03701397130569499, "hybrid": 0.011369256740127637}
+{"kind": "lobes", "node": 177, "source_tris": 777, "target_tris": 387, "bound": 0.021161705255508423, "normal_bound": null, "cover": 0.1995033584535122, "sample": 0.0070558456748474226, "splits": 1849, "initial": 0.08330145331471311, "adaptive_cover": 0.035137665321850316, "hybrid": 0.021161705255508423}
+{"kind": "lobes", "node": 183, "source_tris": 387, "target_tris": 193, "bound": 0.008643458354443256, "normal_bound": null, "cover": 0.060037765819035596, "sample": 0.006003495233434946, "splits": 926, "initial": 0.02737670042287645, "adaptive_cover": 0.03337860303732915, "hybrid": 0.0076756472367757525}
+{"kind": "lobes", "node": 189, "source_tris": 15460, "target_tris": 1924, "bound": 0.1379372375574349, "normal_bound": null, "cover": 0.9195160386630922, "sample": 0.08989142646738199, "splits": 8625, "initial": 0.5958612274946553, "adaptive_cover": 0.13372717187518723, "hybrid": 0.13337971604375262}
+
+=== scene.jsonl ===
+{"scene": true, "objects": [{"kind": "carved", "nodes": 204, "source_tris": 16556, "tree_disk": 315688, "lod_disk": 310936, "tree_meta": 13868, "lod_meta": 768}, {"kind": "torus", "nodes": 130, "source_tris": 10496, "tree_disk": 199716, "lod_disk": 197184, "tree_meta": 8836, "lod_meta": 640}, {"kind": "lobes", "nodes": 190, "source_tris": 15460, "tree_disk": 294008, "lod_disk": 289540, "tree_meta": 12916, "lod_meta": 704}]}
+{"frame": 0, "method": "tree_heuristic", "budget": 163840, "bytes": 161056, "tris": 16815, "active": 44, "maxerr": 3.6459516398437235, "above": 12, "culls": {"occluded": 4631}, "new_vertex_bytes": 60348, "new_geometry_bytes": 65088}
+{"frame": 0, "method": "tree_heuristic", "budget": 327680, "bytes": 327000, "tris": 37691, "active": 215, "maxerr": 1.4416635883790756, "above": 23, "culls": {"occluded": 8393}, "new_vertex_bytes": 136764, "new_geometry_bytes": 154616}
+{"frame": 0, "method": "tree_cert", "budget": 163840, "bytes": 161964, "tris": 18188, "active": 57, "maxerr": 10.609645287587057, "above": 17, "culls": {"occluded": 3138}, "new_vertex_bytes": 60888, "new_geometry_bytes": 65456}
+{"frame": 0, "method": "tree_cert", "budget": 327680, "bytes": 324716, "tris": 37968, "active": 233, "maxerr": 1.3973061533019768, "above": 25, "culls": {"occluded": 7678}, "new_vertex_bytes": 133380, "new_geometry_bytes": 155716}
+{"frame": 0, "method": "tree_normal", "budget": 163840, "bytes": 163448, "tris": 17442, "active": 34, "maxerr": null, "above": 25, "culls": {"occluded": 5334}, "new_vertex_bytes": 61068, "new_geometry_bytes": 66760}
+{"frame": 0, "method": "tree_normal", "budget": 327680, "bytes": 327572, "tris": 39082, "active": 230, "maxerr": null, "above": 60, "culls": {"occluded": 11726}, "new_vertex_bytes": 140004, "new_geometry_bytes": 151948}
+{"frame": 0, "method": "lod_heuristic", "budget": 163840, "bytes": 158640, "tris": 20012, "active": 6, "maxerr": 1.099212747015388, "above": 3, "culls": {}, "new_vertex_bytes": 67908, "new_geometry_bytes": 88620}
+{"frame": 0, "method": "lod_heuristic", "budget": 327680, "bytes": 260048, "tris": 28016, "active": 6, "maxerr": 0.6398389022539325, "above": 0, "culls": {}, "new_vertex_bytes": 104340, "new_geometry_bytes": 153596}
+{"frame": 0, "method": "lod_cert", "budget": 163840, "bytes": 163764, "tris": 13604, "active": 6, "maxerr": 10.180443770550253, "above": 6, "culls": {}, "new_vertex_bytes": 74820, "new_geometry_bytes": 86832}
+{"frame": 0, "method": "lod_cert", "budget": 327680, "bytes": 281096, "tris": 39888, "active": 6, "maxerr": 3.1735975466159507, "above": 5, "culls": {}, "new_vertex_bytes": 127536, "new_geometry_bytes": 151448}
+{"frame": 0, "method": "tree_cert_no_occ", "budget": 327680, "bytes": 324796, "tris": 42090, "active": 234, "maxerr": 1.4443237618789244, "above": 27, "culls": {}, "full_cull": {"occluded": 24317}, "full_unculled": 85024}
+{"frame": 1, "method": "tree_heuristic", "budget": 163840, "bytes": 161776, "tris": 17245, "active": 46, "maxerr": 3.745525715776472, "above": 17, "culls": {"occluded": 4131}, "new_vertex_bytes": 7464, "new_geometry_bytes": 17440}
+{"frame": 1, "method": "tree_heuristic", "budget": 327680, "bytes": 325068, "tris": 39167, "active": 216, "maxerr": 1.5482908348424491, "above": 22, "culls": {"occluded": 5655}, "new_vertex_bytes": 11664, "new_geometry_bytes": 25092}
+{"frame": 1, "method": "tree_cert", "budget": 163840, "bytes": 163596, "tris": 17027, "active": 51, "maxerr": 10.913441834950811, "above": 14, "culls": {"occluded": 4329}, "new_vertex_bytes": 10884, "new_geometry_bytes": 23524}
+{"frame": 1, "method": "tree_cert", "budget": 327680, "bytes": 325448, "tris": 38211, "active": 234, "maxerr": 1.3042861802008765, "above": 29, "culls": {"occluded": 6719}, "new_vertex_bytes": 14772, "new_geometry_bytes": 30432}
+{"frame": 1, "method": "tree_normal", "budget": 163840, "bytes": 162840, "tris": 17260, "active": 46, "maxerr": null, "above": 22, "culls": {"occluded": 5368}, "new_vertex_bytes": 8388, "new_geometry_bytes": 14880}
+{"frame": 1, "method": "tree_normal", "budget": 327680, "bytes": 326952, "tris": 40686, "active": 247, "maxerr": null, "above": 61, "culls": {"occluded": 8188}, "new_vertex_bytes": 16116, "new_geometry_bytes": 34552}
+{"frame": 1, "method": "lod_heuristic", "budget": 163840, "bytes": 141984, "tris": 17388, "active": 5, "maxerr": 1.2110812156599804, "above": 3, "culls": {"occluded": 18}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 1, "method": "lod_heuristic", "budget": 327680, "bytes": 243392, "tris": 25392, "active": 5, "maxerr": 0.6708868396504263, "above": 0, "culls": {"occluded": 18}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 1, "method": "lod_cert", "budget": 163840, "bytes": 162264, "tris": 13678, "active": 5, "maxerr": 10.781684353177031, "above": 5, "culls": {"occluded": 18}, "new_vertex_bytes": 23196, "new_geometry_bytes": 78516}
+{"frame": 1, "method": "lod_cert", "budget": 327680, "bytes": 264440, "tris": 37264, "active": 5, "maxerr": 3.2644703280568157, "above": 5, "culls": {"occluded": 18}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 1, "method": "tree_cert_no_occ", "budget": 327680, "bytes": 325464, "tris": 42508, "active": 242, "maxerr": 1.511915920116969, "above": 27, "culls": {}, "full_cull": {"occluded": 21756}, "full_unculled": 85024}
+{"frame": 2, "method": "tree_heuristic", "budget": 163840, "bytes": 160732, "tris": 16155, "active": 25, "maxerr": 3.7171527942853295, "above": 14, "culls": {"occluded": 5125}, "new_vertex_bytes": 9888, "new_geometry_bytes": 25188}
+{"frame": 2, "method": "tree_heuristic", "budget": 327680, "bytes": 327632, "tris": 37367, "active": 179, "maxerr": 1.7234783056655034, "above": 33, "culls": {"occluded": 7701}, "new_vertex_bytes": 22500, "new_geometry_bytes": 48576}
+{"frame": 2, "method": "tree_cert", "budget": 163840, "bytes": 159412, "tris": 18725, "active": 58, "maxerr": 10.796285766715865, "above": 15, "culls": {"occluded": 481}, "new_vertex_bytes": 4524, "new_geometry_bytes": 14500}
+{"frame": 2, "method": "tree_cert", "budget": 327680, "bytes": 326996, "tris": 34689, "active": 198, "maxerr": 1.4160048391698639, "above": 29, "culls": {"occluded": 8889}, "new_vertex_bytes": 9840, "new_geometry_bytes": 20808}
+{"frame": 2, "method": "tree_normal", "budget": 163840, "bytes": 163104, "tris": 18808, "active": 35, "maxerr": null, "above": 22, "culls": {"occluded": 2150}, "new_vertex_bytes": 10032, "new_geometry_bytes": 19180}
+{"frame": 2, "method": "tree_normal", "budget": 327680, "bytes": 327388, "tris": 37922, "active": 149, "maxerr": null, "above": 82, "culls": {"occluded": 7554}, "new_vertex_bytes": 18000, "new_geometry_bytes": 41060}
+{"frame": 2, "method": "lod_heuristic", "budget": 163840, "bytes": 158640, "tris": 20012, "active": 6, "maxerr": 1.3138189715657302, "above": 3, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 16656}
+{"frame": 2, "method": "lod_heuristic", "budget": 327680, "bytes": 260048, "tris": 28016, "active": 6, "maxerr": 0.7042399449252426, "above": 0, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 16656}
+{"frame": 2, "method": "lod_cert", "budget": 163840, "bytes": 162264, "tris": 14006, "active": 6, "maxerr": 10.665942704770275, "above": 6, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 2, "method": "lod_cert", "budget": 327680, "bytes": 281096, "tris": 39888, "active": 6, "maxerr": 3.2294261582807917, "above": 5, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 16656}
+{"frame": 2, "method": "tree_cert_no_occ", "budget": 327680, "bytes": 327676, "tris": 41780, "active": 229, "maxerr": 1.5508557274877937, "above": 29, "culls": {}, "full_cull": {"occluded": 21059}, "full_unculled": 85024}
+{"frame": 3, "method": "tree_heuristic", "budget": 163840, "bytes": 162268, "tris": 15703, "active": 22, "maxerr": 3.7770815539641815, "above": 15, "culls": {"occluded": 5125}, "new_vertex_bytes": 7320, "new_geometry_bytes": 15376}
+{"frame": 3, "method": "tree_heuristic", "budget": 327680, "bytes": 325252, "tris": 35697, "active": 152, "maxerr": 1.8275505653102788, "above": 36, "culls": {"occluded": 7033}, "new_vertex_bytes": 8448, "new_geometry_bytes": 27084}
+{"frame": 3, "method": "tree_cert", "budget": 163840, "bytes": 163316, "tris": 17776, "active": 47, "maxerr": 10.274628149642744, "above": 17, "culls": {"occluded": 1974}, "new_vertex_bytes": 2928, "new_geometry_bytes": 8120}
+{"frame": 3, "method": "tree_cert", "budget": 327680, "bytes": 326144, "tris": 33730, "active": 206, "maxerr": 1.5015103095873983, "above": 23, "culls": {"occluded": 8844}, "new_vertex_bytes": 11484, "new_geometry_bytes": 19080}
+{"frame": 3, "method": "tree_normal", "budget": 163840, "bytes": 163712, "tris": 16460, "active": 26, "maxerr": null, "above": 22, "culls": {"occluded": 4416}, "new_vertex_bytes": 1260, "new_geometry_bytes": 3884}
+{"frame": 3, "method": "tree_normal", "budget": 327680, "bytes": 327504, "tris": 36445, "active": 139, "maxerr": null, "above": 81, "culls": {"occluded": 6189}, "new_vertex_bytes": 1476, "new_geometry_bytes": 4116}
+{"frame": 3, "method": "lod_heuristic", "budget": 163840, "bytes": 158640, "tris": 20012, "active": 6, "maxerr": 1.3899091682758025, "above": 3, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 3, "method": "lod_heuristic", "budget": 327680, "bytes": 260048, "tris": 28016, "active": 6, "maxerr": 0.7392781708815657, "above": 0, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 3, "method": "lod_cert", "budget": 163840, "bytes": 162264, "tris": 14006, "active": 6, "maxerr": 10.150583036136624, "above": 6, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 3, "method": "lod_cert", "budget": 327680, "bytes": 264440, "tris": 42512, "active": 6, "maxerr": 3.073385943095304, "above": 5, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 3, "method": "tree_cert_no_occ", "budget": 327680, "bytes": 327676, "tris": 41780, "active": 229, "maxerr": 1.5593291146801926, "above": 26, "culls": {}, "full_cull": {"occluded": 20359}, "full_unculled": 85024}
+{"frame": 4, "method": "tree_heuristic", "budget": 163840, "bytes": 161928, "tris": 16110, "active": 47, "maxerr": 5.24394180192269, "above": 16, "culls": {"occluded": 4476}, "new_vertex_bytes": 14796, "new_geometry_bytes": 46364}
+{"frame": 4, "method": "tree_heuristic", "budget": 327680, "bytes": 326392, "tris": 38571, "active": 171, "maxerr": 1.9921585260693946, "above": 38, "culls": {"occluded": 6457}, "new_vertex_bytes": 13668, "new_geometry_bytes": 44944}
+{"frame": 4, "method": "tree_cert", "budget": 163840, "bytes": 163796, "tris": 18348, "active": 57, "maxerr": 9.475295335323198, "above": 14, "culls": {"occluded": 1248}, "new_vertex_bytes": 3612, "new_geometry_bytes": 7916}
+{"frame": 4, "method": "tree_cert", "budget": 327680, "bytes": 327252, "tris": 38293, "active": 212, "maxerr": 1.4960330436486906, "above": 24, "culls": {"occluded": 6065}, "new_vertex_bytes": 18012, "new_geometry_bytes": 53188}
+{"frame": 4, "method": "tree_normal", "budget": 163840, "bytes": 160216, "tris": 18774, "active": 33, "maxerr": null, "above": 23, "culls": {"occluded": 1924}, "new_vertex_bytes": 1464, "new_geometry_bytes": 3072}
+{"frame": 4, "method": "tree_normal", "budget": 327680, "bytes": 326984, "tris": 39837, "active": 166, "maxerr": null, "above": 81, "culls": {"occluded": 6947}, "new_vertex_bytes": 4524, "new_geometry_bytes": 14960}
+{"frame": 4, "method": "lod_heuristic", "budget": 163840, "bytes": 145828, "tris": 19320, "active": 6, "maxerr": 1.517650166648587, "above": 3, "culls": {}, "new_vertex_bytes": 11592, "new_geometry_bytes": 24600}
+{"frame": 4, "method": "lod_heuristic", "budget": 327680, "bytes": 255736, "tris": 28708, "active": 6, "maxerr": 0.7294591746249703, "above": 0, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 12344}
+{"frame": 4, "method": "lod_cert", "budget": 163840, "bytes": 162264, "tris": 14006, "active": 6, "maxerr": 9.36090053015304, "above": 6, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 4, "method": "lod_cert", "budget": 327680, "bytes": 264440, "tris": 42512, "active": 6, "maxerr": 2.834286464301035, "above": 5, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 4, "method": "tree_cert_no_occ", "budget": 327680, "bytes": 327136, "tris": 41752, "active": 229, "maxerr": 1.543066346791834, "above": 29, "culls": {}, "full_cull": {"occluded": 16341}, "full_unculled": 85024}
+{"frame": 5, "method": "tree_heuristic", "budget": 163840, "bytes": 162944, "tris": 17399, "active": 54, "maxerr": 4.737650378790951, "above": 20, "culls": {"occluded": 3009}, "new_vertex_bytes": 1212, "new_geometry_bytes": 2448}
+{"frame": 5, "method": "tree_heuristic", "budget": 327680, "bytes": 324992, "tris": 40285, "active": 189, "maxerr": 1.970250373688857, "above": 39, "culls": {"occluded": 4489}, "new_vertex_bytes": 5772, "new_geometry_bytes": 14192}
+{"frame": 5, "method": "tree_cert", "budget": 163840, "bytes": 163796, "tris": 16338, "active": 48, "maxerr": 8.560475731841823, "above": 12, "culls": {"occluded": 2970}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 5, "method": "tree_cert", "budget": 327680, "bytes": 327668, "tris": 35920, "active": 182, "maxerr": 1.4131767578439463, "above": 28, "culls": {"occluded": 5184}, "new_vertex_bytes": 6732, "new_geometry_bytes": 22936}
+{"frame": 5, "method": "tree_normal", "budget": 163840, "bytes": 160500, "tris": 18577, "active": 28, "maxerr": null, "above": 25, "culls": {"occluded": 1973}, "new_vertex_bytes": 1332, "new_geometry_bytes": 3488}
+{"frame": 5, "method": "tree_normal", "budget": 327680, "bytes": 326988, "tris": 40158, "active": 164, "maxerr": null, "above": 82, "culls": {"occluded": 4588}, "new_vertex_bytes": 1896, "new_geometry_bytes": 6272}
+{"frame": 5, "method": "lod_heuristic", "budget": 163840, "bytes": 145828, "tris": 19320, "active": 6, "maxerr": 1.4556015944170901, "above": 3, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 5, "method": "lod_heuristic", "budget": 327680, "bytes": 255736, "tris": 28708, "active": 6, "maxerr": 0.7208109649606333, "above": 0, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 5, "method": "lod_cert", "budget": 163840, "bytes": 162264, "tris": 14006, "active": 6, "maxerr": 8.45712550170628, "above": 6, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 5, "method": "lod_cert", "budget": 327680, "bytes": 264440, "tris": 42512, "active": 6, "maxerr": 2.6555179801472004, "above": 5, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 5, "method": "tree_cert_no_occ", "budget": 327680, "bytes": 325920, "tris": 39864, "active": 208, "maxerr": 1.4589769736903193, "above": 26, "culls": {}, "full_cull": {"occluded": 14265}, "full_unculled": 85024}
+{"frame": 6, "method": "tree_heuristic", "budget": 163840, "bytes": 163824, "tris": 17220, "active": 27, "maxerr": 2.718619437689181, "above": 13, "culls": {"occluded": 3968}, "new_vertex_bytes": 15012, "new_geometry_bytes": 45112}
+{"frame": 6, "method": "tree_heuristic", "budget": 327680, "bytes": 325768, "tris": 37654, "active": 150, "maxerr": 1.0467953929389628, "above": 9, "culls": {"occluded": 4162}, "new_vertex_bytes": 8544, "new_geometry_bytes": 41260}
+{"frame": 6, "method": "tree_cert", "budget": 163840, "bytes": 158688, "tris": 19607, "active": 71, "maxerr": 5.255585154866068, "above": 8, "culls": {"occluded": 97}, "new_vertex_bytes": 1020, "new_geometry_bytes": 1836}
+{"frame": 6, "method": "tree_cert", "budget": 327680, "bytes": 320392, "tris": 35140, "active": 165, "maxerr": 0.860044096377487, "above": 3, "culls": {"occluded": 2428}, "new_vertex_bytes": 8964, "new_geometry_bytes": 39348}
+{"frame": 6, "method": "tree_normal", "budget": 163840, "bytes": 160784, "tris": 18623, "active": 26, "maxerr": null, "above": 25, "culls": {"occluded": 1587}, "new_vertex_bytes": 816, "new_geometry_bytes": 2256}
+{"frame": 6, "method": "tree_normal", "budget": 327680, "bytes": 327376, "tris": 41377, "active": 166, "maxerr": null, "above": 77, "culls": {"occluded": 4933}, "new_vertex_bytes": 1944, "new_geometry_bytes": 7264}
+{"frame": 6, "method": "lod_heuristic", "budget": 163840, "bytes": 159068, "tris": 17250, "active": 6, "maxerr": 0.9019438060303689, "above": 1, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 13240}
+{"frame": 6, "method": "lod_heuristic", "budget": 327680, "bytes": 208072, "tris": 19874, "active": 6, "maxerr": 0.7224709833758741, "above": 0, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 29896}
+{"frame": 6, "method": "lod_cert", "budget": 163840, "bytes": 162264, "tris": 14006, "active": 6, "maxerr": 5.217230615196477, "above": 6, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 6, "method": "lod_cert", "budget": 327680, "bytes": 281096, "tris": 39888, "active": 6, "maxerr": 1.5720706679070777, "above": 4, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 16656}
+{"frame": 6, "method": "tree_cert_no_occ", "budget": 327680, "bytes": 326348, "tris": 36732, "active": 169, "maxerr": 0.8640938304310838, "above": 4, "culls": {}, "full_cull": {"occluded": 8827}, "full_unculled": 85024}
+{"frame": 7, "method": "tree_heuristic", "budget": 163840, "bytes": 161792, "tris": 17793, "active": 24, "maxerr": 1.3365608573077539, "above": 14, "culls": {"occluded": 2999}, "new_vertex_bytes": 5016, "new_geometry_bytes": 16740}
+{"frame": 7, "method": "tree_heuristic", "budget": 327680, "bytes": 290208, "tris": 33251, "active": 101, "maxerr": 0.7005491446735672, "above": 0, "culls": {"occluded": 3283}, "new_vertex_bytes": 0, "new_geometry_bytes": 14400}
+{"frame": 7, "method": "tree_cert", "budget": 163840, "bytes": 156680, "tris": 18256, "active": 48, "maxerr": 3.418966323754706, "above": 4, "culls": {"occluded": 286}, "new_vertex_bytes": 0, "new_geometry_bytes": 5232}
+{"frame": 7, "method": "tree_cert", "budget": 327680, "bytes": 249396, "tris": 27486, "active": 89, "maxerr": 0.7316514273647584, "above": 0, "culls": {"occluded": 286}, "new_vertex_bytes": 0, "new_geometry_bytes": 24588}
+{"frame": 7, "method": "tree_normal", "budget": 163840, "bytes": 159932, "tris": 17702, "active": 25, "maxerr": null, "above": 24, "culls": {"occluded": 3664}, "new_vertex_bytes": 984, "new_geometry_bytes": 1620}
+{"frame": 7, "method": "tree_normal", "budget": 327680, "bytes": 327588, "tris": 41199, "active": 170, "maxerr": null, "above": 69, "culls": {"occluded": 5303}, "new_vertex_bytes": 3732, "new_geometry_bytes": 7948}
+{"frame": 7, "method": "lod_heuristic", "budget": 163840, "bytes": 98756, "tris": 10970, "active": 6, "maxerr": 0.7378716725434876, "above": 0, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 14660}
+{"frame": 7, "method": "lod_heuristic", "budget": 327680, "bytes": 98756, "tris": 10970, "active": 6, "maxerr": 0.7378716725434876, "above": 0, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 14660}
+{"frame": 7, "method": "lod_cert", "budget": 163840, "bytes": 159248, "tris": 21288, "active": 6, "maxerr": 3.3776893004379542, "above": 5, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 6600}
+{"frame": 7, "method": "lod_cert", "budget": 327680, "bytes": 240480, "tris": 35952, "active": 6, "maxerr": 1.022694241222667, "above": 3, "culls": {}, "new_vertex_bytes": 0, "new_geometry_bytes": 8388}
+{"frame": 7, "method": "tree_cert_no_occ", "budget": 327680, "bytes": 249396, "tris": 27772, "active": 92, "maxerr": 0.7316514273647584, "above": 0, "culls": {}, "full_cull": {"occluded": 10832}, "full_unculled": 85024}
+
+=== threshold.jsonl ===
+{"frame": 0, "method": "tree_cert", "budget": 163840, "bytes": 155556, "tris": 13842, "threshold": 10.609645287587057, "maxerr": 10.609645287587057, "above": 14, "checked": 132, "new_vertex_bytes": 51276, "new_geometry_bytes": 68660}
+{"frame": 0, "method": "tree_cert", "budget": 327680, "bytes": 315960, "tris": 30114, "threshold": 1.4443237618789244, "maxerr": 1.4443237618789244, "above": 46, "checked": 112, "new_vertex_bytes": 113988, "new_geometry_bytes": 166352}
+{"frame": 0, "method": "lod_cert", "budget": 163840, "bytes": 155656, "tris": 12530, "threshold": 10.180443770550253, "maxerr": 10.180443770550253, "above": 6, "checked": 32, "new_vertex_bytes": 73836, "new_geometry_bytes": 79708}
+{"frame": 0, "method": "lod_cert", "budget": 327680, "bytes": 218140, "tris": 33656, "threshold": 3.1735975466159507, "maxerr": 3.1735975466159507, "above": 6, "checked": 13, "new_vertex_bytes": 103920, "new_geometry_bytes": 112108}
+{"frame": 0, "heuristic": "tree_heuristic", "budget": 163840, "claimed_max": 3.6459516398437235, "actual_bound": 10.944884166736605, "actual_above": 11}
+{"frame": 0, "heuristic": "tree_heuristic", "budget": 327680, "claimed_max": 1.4416635883790756, "actual_bound": 2.9661163044862167, "actual_above": 38}
+{"frame": 0, "heuristic": "lod_heuristic", "budget": 163840, "claimed_max": 1.099212747015388, "actual_bound": 10.944884166736605, "actual_above": 5}
+{"frame": 0, "heuristic": "lod_heuristic", "budget": 327680, "claimed_max": 0.6398389022539325, "actual_bound": 10.180443770550253, "actual_above": 5}
+{"frame": 1, "method": "tree_cert", "budget": 163840, "bytes": 155556, "tris": 12534, "threshold": 10.913441834950811, "maxerr": 10.913441834950811, "above": 13, "checked": 131, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 1, "method": "tree_cert", "budget": 327680, "bytes": 324104, "tris": 29517, "threshold": 1.4790342988555851, "maxerr": 1.4790342988555851, "above": 48, "checked": 109, "new_vertex_bytes": 6300, "new_geometry_bytes": 17832}
+{"frame": 1, "method": "lod_cert", "budget": 163840, "bytes": 106852, "tris": 8594, "threshold": 10.78168269343971, "maxerr": 10.78168269343971, "above": 5, "checked": 24, "new_vertex_bytes": 23196, "new_geometry_bytes": 52156}
+{"frame": 1, "method": "lod_cert", "budget": 327680, "bytes": 215952, "tris": 33328, "threshold": 3.2644703280568157, "maxerr": 3.2644703280568157, "above": 5, "checked": 8, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 1, "heuristic": "tree_heuristic", "budget": 163840, "claimed_max": 3.745525715776472, "actual_bound": 12.058760833969366, "actual_above": 16}
+{"frame": 1, "heuristic": "tree_heuristic", "budget": 327680, "claimed_max": 1.5482908348424491, "actual_bound": 3.016765541254491, "actual_above": 39}
+{"frame": 1, "heuristic": "lod_heuristic", "budget": 163840, "claimed_max": 1.2110812156599804, "actual_bound": 12.058760833969366, "actual_above": 5}
+{"frame": 1, "heuristic": "lod_heuristic", "budget": 327680, "claimed_max": 0.6708868396504263, "actual_bound": 11.216522234729393, "actual_above": 5}
+{"frame": 2, "method": "tree_cert", "budget": 163840, "bytes": 155556, "tris": 13842, "threshold": 10.796285766715865, "maxerr": 10.796285766715865, "above": 16, "checked": 141, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 2, "method": "tree_cert", "budget": 327680, "bytes": 326844, "tris": 29821, "threshold": 1.42024076347027, "maxerr": 1.42024076347027, "above": 46, "checked": 116, "new_vertex_bytes": 5856, "new_geometry_bytes": 18928}
+{"frame": 2, "method": "lod_cert", "budget": 163840, "bytes": 107116, "tris": 8634, "threshold": 10.665941062850274, "maxerr": 10.665941062850274, "above": 6, "checked": 32, "new_vertex_bytes": 0, "new_geometry_bytes": 264}
+{"frame": 2, "method": "lod_cert", "budget": 327680, "bytes": 218140, "tris": 33656, "threshold": 3.2294261582807917, "maxerr": 3.2294261582807917, "above": 6, "checked": 13, "new_vertex_bytes": 0, "new_geometry_bytes": 2188}
+{"frame": 2, "heuristic": "tree_heuristic", "budget": 163840, "claimed_max": 3.7171527942853295, "actual_bound": 13.081722804699812, "actual_above": 11}
+{"frame": 2, "heuristic": "tree_heuristic", "budget": 327680, "claimed_max": 1.7234783056655034, "actual_bound": 3.16868665212336, "actual_above": 42}
+{"frame": 2, "heuristic": "lod_heuristic", "budget": 163840, "claimed_max": 1.3138189715657302, "actual_bound": 13.081722804699812, "actual_above": 5}
+{"frame": 2, "heuristic": "lod_heuristic", "budget": 327680, "claimed_max": 0.7042399449252426, "actual_bound": 12.168035897531157, "actual_above": 5}
+{"frame": 3, "method": "tree_cert", "budget": 163840, "bytes": 155556, "tris": 13842, "threshold": 10.274628149642744, "maxerr": 10.274628149642744, "above": 16, "checked": 134, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 3, "method": "tree_cert", "budget": 327680, "bytes": 310844, "tris": 28565, "threshold": 1.5015103095873983, "maxerr": 1.5015103095873983, "above": 41, "checked": 113, "new_vertex_bytes": 2928, "new_geometry_bytes": 8188}
+{"frame": 3, "method": "lod_cert", "budget": 163840, "bytes": 109212, "tris": 8798, "threshold": 10.150581473551322, "maxerr": 10.150581473551322, "above": 6, "checked": 31, "new_vertex_bytes": 984, "new_geometry_bytes": 2188}
+{"frame": 3, "method": "lod_cert", "budget": 327680, "bytes": 220320, "tris": 33984, "threshold": 3.073385943095304, "maxerr": 3.073385943095304, "above": 6, "checked": 12, "new_vertex_bytes": 0, "new_geometry_bytes": 4368}
+{"frame": 3, "heuristic": "tree_heuristic", "budget": 163840, "claimed_max": 3.7770815539641815, "actual_bound": 13.839354474708351, "actual_above": 12}
+{"frame": 3, "heuristic": "tree_heuristic", "budget": 327680, "claimed_max": 1.8275505653102788, "actual_bound": 3.2864507376906817, "actual_above": 42}
+{"frame": 3, "heuristic": "lod_heuristic", "budget": 163840, "claimed_max": 1.3899091682758025, "actual_bound": 13.839354474708351, "actual_above": 6}
+{"frame": 3, "heuristic": "lod_heuristic", "budget": 327680, "claimed_max": 0.7392781708815657, "actual_bound": 12.872751132321055, "actual_above": 6}
+{"frame": 4, "method": "tree_cert", "budget": 163840, "bytes": 155556, "tris": 13842, "threshold": 9.475295335323198, "maxerr": 9.475295335323198, "above": 16, "checked": 146, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 4, "method": "tree_cert", "budget": 327680, "bytes": 320152, "tris": 30371, "threshold": 1.4960330436486906, "maxerr": 1.4960330436486906, "above": 43, "checked": 125, "new_vertex_bytes": 8208, "new_geometry_bytes": 19824}
+{"frame": 4, "method": "lod_cert", "budget": 163840, "bytes": 109828, "tris": 8904, "threshold": 9.360899089131818, "maxerr": 9.360899089131818, "above": 6, "checked": 29, "new_vertex_bytes": 0, "new_geometry_bytes": 1264}
+{"frame": 4, "method": "lod_cert", "budget": 327680, "bytes": 220320, "tris": 33984, "threshold": 2.834286464301035, "maxerr": 2.834286464301035, "above": 6, "checked": 12, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 4, "heuristic": "tree_heuristic", "budget": 163840, "claimed_max": 5.24394180192269, "actual_bound": 14.168397186405866, "actual_above": 7}
+{"frame": 4, "heuristic": "tree_heuristic", "budget": 327680, "claimed_max": 1.9921585260693946, "actual_bound": 13.983032179089532, "actual_above": 35}
+{"frame": 4, "heuristic": "lod_heuristic", "budget": 163840, "claimed_max": 1.517650166648587, "actual_bound": 13.178812007293725, "actual_above": 6}
+{"frame": 4, "heuristic": "lod_heuristic", "budget": 327680, "claimed_max": 0.7294591746249703, "actual_bound": 13.178812007293725, "actual_above": 5}
+{"frame": 5, "method": "tree_cert", "budget": 163840, "bytes": 155556, "tris": 13842, "threshold": 8.560475731841823, "maxerr": 8.560475731841823, "above": 16, "checked": 143, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 5, "method": "tree_cert", "budget": 327680, "bytes": 324040, "tris": 28890, "threshold": 1.4484651841014262, "maxerr": 1.4484651841014262, "above": 38, "checked": 123, "new_vertex_bytes": 1632, "new_geometry_bytes": 2256}
+{"frame": 5, "method": "lod_cert", "budget": 163840, "bytes": 109828, "tris": 8904, "threshold": 8.45712419981259, "maxerr": 8.45712419981259, "above": 6, "checked": 29, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 5, "method": "lod_cert", "budget": 327680, "bytes": 220320, "tris": 33984, "threshold": 2.6555179801472004, "maxerr": 2.6555179801472004, "above": 6, "checked": 12, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 5, "heuristic": "tree_heuristic", "budget": 163840, "claimed_max": 4.737650378790951, "actual_bound": 14.000421686558823, "actual_above": 10}
+{"frame": 5, "heuristic": "tree_heuristic", "budget": 327680, "claimed_max": 1.970250373688857, "actual_bound": 13.829258071400483, "actual_above": 34}
+{"frame": 5, "heuristic": "lod_heuristic", "budget": 163840, "claimed_max": 1.4556015944170901, "actual_bound": 13.022568678906561, "actual_above": 6}
+{"frame": 5, "heuristic": "lod_heuristic", "budget": 327680, "claimed_max": 0.7208109649606333, "actual_bound": 13.022568678906561, "actual_above": 5}
+{"frame": 6, "method": "tree_cert", "budget": 163840, "bytes": 155556, "tris": 13842, "threshold": 5.255585154866068, "maxerr": 5.255585154866068, "above": 12, "checked": 152, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 6, "method": "tree_cert", "budget": 327680, "bytes": 321004, "tris": 33608, "threshold": 0.860044096377487, "maxerr": 0.860044096377487, "above": 7, "checked": 126, "new_vertex_bytes": 10068, "new_geometry_bytes": 23700}
+{"frame": 6, "method": "lod_cert", "budget": 163840, "bytes": 110688, "tris": 9034, "threshold": 5.192133917518931, "maxerr": 5.192133917518931, "above": 6, "checked": 25, "new_vertex_bytes": 0, "new_geometry_bytes": 1648}
+{"frame": 6, "method": "lod_cert", "budget": 327680, "bytes": 220320, "tris": 33984, "threshold": 1.5720706679070777, "maxerr": 1.5720706679070777, "above": 6, "checked": 12, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 6, "heuristic": "tree_heuristic", "budget": 163840, "claimed_max": 2.718619437689181, "actual_bound": 7.785168306400937, "actual_above": 8}
+{"frame": 6, "heuristic": "tree_heuristic", "budget": 327680, "claimed_max": 1.0467953929389628, "actual_bound": 5.136593152769783, "actual_above": 14}
+{"frame": 6, "heuristic": "lod_heuristic", "budget": 163840, "claimed_max": 0.9019438060303689, "actual_bound": 7.241416809915522, "actual_above": 5}
+{"frame": 6, "heuristic": "lod_heuristic", "budget": 327680, "claimed_max": 0.7224709833758741, "actual_bound": 7.241416809915522, "actual_above": 4}
+{"frame": 7, "method": "tree_cert", "budget": 163840, "bytes": 143208, "tris": 17092, "threshold": 3.418966323754706, "maxerr": 3.418966323754706, "above": 9, "checked": 148, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 7, "method": "tree_cert", "budget": 327680, "bytes": 325200, "tris": 34855, "threshold": 0.5437929539343574, "maxerr": 0.5437929539343574, "above": 0, "checked": 120, "new_vertex_bytes": 5736, "new_geometry_bytes": 12988}
+{"frame": 7, "method": "lod_cert", "budget": 163840, "bytes": 110024, "tris": 16644, "threshold": 3.377688780474949, "maxerr": 3.377688780474949, "above": 5, "checked": 23, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 7, "method": "lod_cert", "budget": 327680, "bytes": 220320, "tris": 33984, "threshold": 1.022694241222667, "maxerr": 1.022694241222667, "above": 5, "checked": 12, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 7, "heuristic": "tree_heuristic", "budget": 163840, "claimed_max": 1.3365608573077539, "actual_bound": 4.897204155385178, "actual_above": 4}
+{"frame": 7, "heuristic": "tree_heuristic", "budget": 327680, "claimed_max": 0.7005491446735672, "actual_bound": 4.845762885026115, "actual_above": 5}
+{"frame": 7, "heuristic": "lod_heuristic", "budget": 163840, "claimed_max": 0.7378716725434876, "actual_bound": 4.897204155385178, "actual_above": 4}
+{"frame": 7, "heuristic": "lod_heuristic", "budget": 327680, "claimed_max": 0.7378716725434876, "actual_bound": 4.897204155385178, "actual_above": 4}
+
+=== meshlet_scene.jsonl ===
+{"bounds_max": 5.992566909363006e-08, "meshlets": 1807}
+{"frame": 0, "method": "tree_heuristic", "budget": 163840, "bytes": 162544, "tris": 16727, "logical_tris": 18138, "active": 42, "maxerr": 3.6459516398437235, "actual_bound": 10.944884166736605, "above": 19, "meshlet_culled": 1411, "new_vertex_bytes": 60288, "new_geometry_bytes": 66636}
+{"frame": 0, "method": "tree_heuristic", "budget": 327680, "bytes": 326708, "tris": 37312, "logical_tris": 39052, "active": 220, "maxerr": 1.4097197958210586, "actual_bound": 2.9661163044862167, "above": 38, "meshlet_culled": 1740, "new_vertex_bytes": 138108, "new_geometry_bytes": 152980}
+{"frame": 0, "method": "tree_cert", "budget": 163840, "bytes": 160124, "tris": 15771, "logical_tris": 17243, "active": 62, "maxerr": 10.609645287587057, "actual_bound": 10.609645287587057, "above": 10, "meshlet_culled": 1472, "new_vertex_bytes": 60432, "new_geometry_bytes": 64072}
+{"frame": 0, "method": "tree_cert", "budget": 327680, "bytes": 327664, "tris": 36055, "logical_tris": 38232, "active": 217, "maxerr": 1.1844666746829138, "actual_bound": 1.1844666746829138, "above": 34, "meshlet_culled": 2177, "new_vertex_bytes": 132372, "new_geometry_bytes": 159672}
+{"frame": 0, "method": "lod_heuristic", "budget": 163840, "bytes": 143140, "tris": 18111, "logical_tris": 23876, "active": 6, "maxerr": 1.0394469395053416, "actual_bound": 10.4815555275694, "above": 5, "meshlet_culled": 5765, "new_vertex_bytes": 66708, "new_geometry_bytes": 74320}
+{"frame": 0, "method": "lod_heuristic", "budget": 327680, "bytes": 220700, "tris": 22251, "logical_tris": 28016, "active": 6, "maxerr": 0.6398389022539325, "actual_bound": 10.180443770550253, "above": 5, "meshlet_culled": 5765, "new_vertex_bytes": 91548, "new_geometry_bytes": 127040}
+{"frame": 0, "method": "lod_cert", "budget": 163840, "bytes": 163248, "tris": 13523, "logical_tris": 14350, "active": 6, "maxerr": 10.180443770550253, "actual_bound": 10.180443770550253, "above": 6, "meshlet_culled": 827, "new_vertex_bytes": 74136, "new_geometry_bytes": 87000}
+{"frame": 0, "method": "lod_cert", "budget": 327680, "bytes": 311004, "tris": 41346, "logical_tris": 55348, "active": 6, "maxerr": 3.1735975466159507, "actual_bound": 3.1735975466159507, "above": 3, "meshlet_culled": 14002, "new_vertex_bytes": 147996, "new_geometry_bytes": 160896}
+{"frame": 1, "method": "tree_heuristic", "budget": 163840, "bytes": 163256, "tris": 17013, "logical_tris": 17493, "active": 46, "maxerr": 3.745525715776472, "actual_bound": 12.058760833969366, "above": 18, "meshlet_culled": 480, "new_vertex_bytes": 7584, "new_geometry_bytes": 14308}
+{"frame": 1, "method": "tree_heuristic", "budget": 327680, "bytes": 325068, "tris": 37683, "logical_tris": 39167, "active": 216, "maxerr": 1.5482908348424491, "actual_bound": 3.016765541254491, "above": 39, "meshlet_culled": 1484, "new_vertex_bytes": 11328, "new_geometry_bytes": 20948}
+{"frame": 1, "method": "tree_cert", "budget": 163840, "bytes": 163516, "tris": 16329, "logical_tris": 17222, "active": 55, "maxerr": 10.913441834950811, "actual_bound": 10.913441834950811, "above": 16, "meshlet_culled": 893, "new_vertex_bytes": 10620, "new_geometry_bytes": 20140}
+{"frame": 1, "method": "tree_cert", "budget": 327680, "bytes": 327548, "tris": 38654, "logical_tris": 39595, "active": 241, "maxerr": 1.3042861802008765, "actual_bound": 1.3042861802008765, "above": 29, "meshlet_culled": 941, "new_vertex_bytes": 16884, "new_geometry_bytes": 31424}
+{"frame": 1, "method": "lod_heuristic", "budget": 163840, "bytes": 132236, "tris": 17842, "logical_tris": 21252, "active": 5, "maxerr": 1.0692104596636447, "actual_bound": 11.216522234729393, "above": 5, "meshlet_culled": 3410, "new_vertex_bytes": 984, "new_geometry_bytes": 1112}
+{"frame": 1, "method": "lod_heuristic", "budget": 327680, "bytes": 209796, "tris": 21982, "logical_tris": 25392, "active": 5, "maxerr": 0.6708868396504263, "actual_bound": 11.216522234729393, "above": 5, "meshlet_culled": 3410, "new_vertex_bytes": 984, "new_geometry_bytes": 1112}
+{"frame": 1, "method": "lod_cert", "budget": 163840, "bytes": 163776, "tris": 13653, "logical_tris": 13748, "active": 5, "maxerr": 10.781684353177031, "actual_bound": 10.781684353177031, "above": 5, "meshlet_culled": 95, "new_vertex_bytes": 25608, "new_geometry_bytes": 78312}
+{"frame": 1, "method": "lod_cert", "budget": 327680, "bytes": 256532, "tris": 34246, "logical_tris": 42512, "active": 5, "maxerr": 3.2644703280568157, "actual_bound": 3.2644703280568157, "above": 4, "meshlet_culled": 8266, "new_vertex_bytes": 20532, "new_geometry_bytes": 79588}
+{"frame": 2, "method": "tree_heuristic", "budget": 163840, "bytes": 163668, "tris": 15441, "logical_tris": 16677, "active": 39, "maxerr": 3.7171527942853295, "actual_bound": 13.081722804699812, "above": 15, "meshlet_culled": 1236, "new_vertex_bytes": 13920, "new_geometry_bytes": 34980}
+{"frame": 2, "method": "tree_heuristic", "budget": 327680, "bytes": 327452, "tris": 35745, "logical_tris": 38477, "active": 181, "maxerr": 1.7234783056655034, "actual_bound": 3.16868665212336, "above": 45, "meshlet_culled": 2732, "new_vertex_bytes": 24408, "new_geometry_bytes": 47584}
+{"frame": 2, "method": "tree_cert", "budget": 163840, "bytes": 163088, "tris": 16551, "logical_tris": 17886, "active": 43, "maxerr": 10.796285766715865, "actual_bound": 10.796285766715865, "above": 20, "meshlet_culled": 1335, "new_vertex_bytes": 6024, "new_geometry_bytes": 14396}
+{"frame": 2, "method": "tree_cert", "budget": 327680, "bytes": 327108, "tris": 34677, "logical_tris": 36549, "active": 210, "maxerr": 1.4160048391698639, "actual_bound": 1.4160048391698639, "above": 30, "meshlet_culled": 1872, "new_vertex_bytes": 13284, "new_geometry_bytes": 29860}
+{"frame": 2, "method": "lod_heuristic", "budget": 163840, "bytes": 144740, "tris": 17785, "logical_tris": 23876, "active": 6, "maxerr": 1.0577324589133492, "actual_bound": 12.168035897531157, "above": 5, "meshlet_culled": 6091, "new_vertex_bytes": 8256, "new_geometry_bytes": 15584}
+{"frame": 2, "method": "lod_heuristic", "budget": 327680, "bytes": 213624, "tris": 21925, "logical_tris": 28016, "active": 6, "maxerr": 0.7042399449252426, "actual_bound": 12.168035897531157, "above": 5, "meshlet_culled": 6091, "new_vertex_bytes": 8256, "new_geometry_bytes": 15584}
+{"frame": 2, "method": "lod_cert", "budget": 163840, "bytes": 163220, "tris": 13618, "logical_tris": 13830, "active": 6, "maxerr": 10.665942704770275, "actual_bound": 10.665942704770275, "above": 6, "meshlet_culled": 212, "new_vertex_bytes": 60, "new_geometry_bytes": 476}
+{"frame": 2, "method": "lod_cert", "budget": 327680, "bytes": 326424, "tris": 34320, "logical_tris": 52102, "active": 6, "maxerr": 3.2294261582807917, "actual_bound": 3.2294261582807917, "above": 4, "meshlet_culled": 17782, "new_vertex_bytes": 29292, "new_geometry_bytes": 66796}
+{"frame": 3, "method": "tree_heuristic", "budget": 163840, "bytes": 162896, "tris": 14274, "logical_tris": 16005, "active": 23, "maxerr": 3.7770815539641815, "actual_bound": 13.839354474708351, "above": 15, "meshlet_culled": 1731, "new_vertex_bytes": 13020, "new_geometry_bytes": 33896}
+{"frame": 3, "method": "tree_heuristic", "budget": 327680, "bytes": 325024, "tris": 34587, "logical_tris": 36071, "active": 165, "maxerr": 1.7688902593683777, "actual_bound": 3.2864507376906817, "above": 42, "meshlet_culled": 1484, "new_vertex_bytes": 13896, "new_geometry_bytes": 45480}
+{"frame": 3, "method": "tree_cert", "budget": 163840, "bytes": 158980, "tris": 17085, "logical_tris": 18258, "active": 56, "maxerr": 10.274628149642744, "actual_bound": 10.274628149642744, "above": 16, "meshlet_culled": 1173, "new_vertex_bytes": 3996, "new_geometry_bytes": 8488}
+{"frame": 3, "method": "tree_cert", "budget": 327680, "bytes": 326556, "tris": 34118, "logical_tris": 34882, "active": 203, "maxerr": 1.4307861072586512, "actual_bound": 1.4307861072586512, "above": 26, "meshlet_culled": 764, "new_vertex_bytes": 15096, "new_geometry_bytes": 37076}
+{"frame": 3, "method": "lod_heuristic", "budget": 163840, "bytes": 145472, "tris": 17484, "logical_tris": 23876, "active": 6, "maxerr": 1.006624679262063, "actual_bound": 12.872751132321055, "above": 6, "meshlet_culled": 6392, "new_vertex_bytes": 3516, "new_geometry_bytes": 6528}
+{"frame": 3, "method": "lod_heuristic", "budget": 327680, "bytes": 211048, "tris": 21624, "logical_tris": 28016, "active": 6, "maxerr": 0.7392781708815657, "actual_bound": 12.872751132321055, "above": 6, "meshlet_culled": 6392, "new_vertex_bytes": 3516, "new_geometry_bytes": 6528}
+{"frame": 3, "method": "lod_cert", "budget": 163840, "bytes": 162908, "tris": 13609, "logical_tris": 13912, "active": 6, "maxerr": 10.150583036136624, "actual_bound": 10.150583036136624, "above": 6, "meshlet_culled": 303, "new_vertex_bytes": 420, "new_geometry_bytes": 1620}
+{"frame": 3, "method": "lod_cert", "budget": 327680, "bytes": 314160, "tris": 33440, "logical_tris": 53414, "active": 6, "maxerr": 3.073385943095304, "actual_bound": 3.073385943095304, "above": 4, "meshlet_culled": 19974, "new_vertex_bytes": 11916, "new_geometry_bytes": 22704}
+{"frame": 4, "method": "tree_heuristic", "budget": 163840, "bytes": 162504, "tris": 17351, "logical_tris": 17977, "active": 34, "maxerr": 3.866884959107847, "actual_bound": 14.168397186405866, "above": 16, "meshlet_culled": 626, "new_vertex_bytes": 2700, "new_geometry_bytes": 4820}
+{"frame": 4, "method": "tree_heuristic", "budget": 327680, "bytes": 327452, "tris": 37406, "logical_tris": 39548, "active": 183, "maxerr": 1.8781301442849248, "actual_bound": 3.323363967529835, "above": 41, "meshlet_culled": 2142, "new_vertex_bytes": 12984, "new_geometry_bytes": 41124}
+{"frame": 4, "method": "tree_cert", "budget": 163840, "bytes": 163220, "tris": 16258, "logical_tris": 17391, "active": 44, "maxerr": 9.475295335323198, "actual_bound": 9.475295335323198, "above": 17, "meshlet_culled": 1133, "new_vertex_bytes": 2880, "new_geometry_bytes": 6444}
+{"frame": 4, "method": "tree_cert", "budget": 327680, "bytes": 327196, "tris": 37133, "logical_tris": 39007, "active": 197, "maxerr": 1.4442966035861438, "actual_bound": 1.4442966035861438, "above": 31, "meshlet_culled": 1874, "new_vertex_bytes": 13440, "new_geometry_bytes": 38432}
+{"frame": 4, "method": "lod_heuristic", "budget": 163840, "bytes": 141984, "tris": 18711, "logical_tris": 22636, "active": 6, "maxerr": 1.4229554698629538, "actual_bound": 14.168397186405866, "above": 5, "meshlet_culled": 3925, "new_vertex_bytes": 12732, "new_geometry_bytes": 36628}
+{"frame": 4, "method": "lod_heuristic", "budget": 327680, "bytes": 252292, "tris": 24783, "logical_tris": 28708, "active": 6, "maxerr": 0.7294591746249703, "actual_bound": 13.178812007293725, "above": 5, "meshlet_culled": 3925, "new_vertex_bytes": 12732, "new_geometry_bytes": 45168}
+{"frame": 4, "method": "lod_cert", "budget": 163840, "bytes": 163484, "tris": 13613, "logical_tris": 13830, "active": 6, "maxerr": 9.36090053015304, "actual_bound": 9.36090053015304, "above": 6, "meshlet_culled": 217, "new_vertex_bytes": 732, "new_geometry_bytes": 1528}
+{"frame": 4, "method": "lod_cert", "budget": 327680, "bytes": 298280, "tris": 37102, "logical_tris": 47760, "active": 6, "maxerr": 2.834286464301035, "actual_bound": 2.834286464301035, "above": 4, "meshlet_culled": 10658, "new_vertex_bytes": 19944, "new_geometry_bytes": 44604}
+{"frame": 5, "method": "tree_heuristic", "budget": 163840, "bytes": 162432, "tris": 17915, "logical_tris": 18905, "active": 36, "maxerr": 3.8210405403418086, "actual_bound": 14.000421686558823, "above": 17, "meshlet_culled": 990, "new_vertex_bytes": 1332, "new_geometry_bytes": 1840}
+{"frame": 5, "method": "tree_heuristic", "budget": 327680, "bytes": 326976, "tris": 38948, "logical_tris": 40029, "active": 187, "maxerr": 1.8646953404285005, "actual_bound": 3.274749245730933, "above": 40, "meshlet_culled": 1081, "new_vertex_bytes": 7944, "new_geometry_bytes": 21128}
+{"frame": 5, "method": "tree_cert", "budget": 163840, "bytes": 163092, "tris": 14832, "logical_tris": 16195, "active": 29, "maxerr": 8.560475731841823, "actual_bound": 8.560475731841823, "above": 19, "meshlet_culled": 1363, "new_vertex_bytes": 2112, "new_geometry_bytes": 6852}
+{"frame": 5, "method": "tree_cert", "budget": 327680, "bytes": 326712, "tris": 35575, "logical_tris": 36288, "active": 178, "maxerr": 1.3902330690852778, "actual_bound": 1.3902330690852778, "above": 31, "meshlet_culled": 713, "new_vertex_bytes": 8244, "new_geometry_bytes": 30652}
+{"frame": 5, "method": "lod_heuristic", "budget": 163840, "bytes": 141984, "tris": 19785, "logical_tris": 22636, "active": 6, "maxerr": 1.4060854136974164, "actual_bound": 14.000421686558823, "above": 5, "meshlet_culled": 2851, "new_vertex_bytes": 0, "new_geometry_bytes": 0}
+{"frame": 5, "method": "lod_heuristic", "budget": 327680, "bytes": 252308, "tris": 25857, "logical_tris": 28708, "active": 6, "maxerr": 0.7208109649606333, "actual_bound": 13.022568678906561, "above": 5, "meshlet_culled": 2851, "new_vertex_bytes": 0, "new_geometry_bytes": 1680}
+{"frame": 5, "method": "lod_cert", "budget": 163840, "bytes": 163688, "tris": 13860, "logical_tris": 14468, "active": 6, "maxerr": 8.45712550170628, "actual_bound": 8.45712550170628, "above": 6, "meshlet_culled": 608, "new_vertex_bytes": 216, "new_geometry_bytes": 11104}
+{"frame": 5, "method": "lod_cert", "budget": 327680, "bytes": 318992, "tris": 35245, "logical_tris": 46306, "active": 6, "maxerr": 2.6555179801472004, "actual_bound": 2.6555179801472004, "above": 5, "meshlet_culled": 11061, "new_vertex_bytes": 20328, "new_geometry_bytes": 56480}
+{"frame": 6, "method": "tree_heuristic", "budget": 163840, "bytes": 162600, "tris": 17647, "logical_tris": 17832, "active": 27, "maxerr": 2.1247534094420417, "actual_bound": 7.785168306400937, "above": 7, "meshlet_culled": 185, "new_vertex_bytes": 2712, "new_geometry_bytes": 5960}
+{"frame": 6, "method": "tree_heuristic", "budget": 327680, "bytes": 325768, "tris": 37209, "logical_tris": 37654, "active": 150, "maxerr": 1.0467953929389628, "actual_bound": 5.136593152769783, "above": 14, "meshlet_culled": 445, "new_vertex_bytes": 600, "new_geometry_bytes": 24324}
+{"frame": 6, "method": "tree_cert", "budget": 163840, "bytes": 163484, "tris": 18360, "logical_tris": 20187, "active": 39, "maxerr": 5.255585154866068, "actual_bound": 5.255585154866068, "above": 15, "meshlet_culled": 1827, "new_vertex_bytes": 3228, "new_geometry_bytes": 7984}
+{"frame": 6, "method": "tree_cert", "budget": 327680, "bytes": 323996, "tris": 34586, "logical_tris": 35796, "active": 168, "maxerr": 0.860044096377487, "actual_bound": 0.860044096377487, "above": 2, "meshlet_culled": 1210, "new_vertex_bytes": 7152, "new_geometry_bytes": 41824}
+{"frame": 6, "method": "lod_heuristic", "budget": 163840, "bytes": 146824, "tris": 14928, "logical_tris": 17942, "active": 6, "maxerr": 0.7818772779765002, "actual_bound": 7.785168306400937, "above": 4, "meshlet_culled": 3014, "new_vertex_bytes": 0, "new_geometry_bytes": 29896}
+{"frame": 6, "method": "lod_heuristic", "budget": 327680, "bytes": 182360, "tris": 16860, "logical_tris": 19874, "active": 6, "maxerr": 0.7224709833758741, "actual_bound": 7.241416809915522, "above": 4, "meshlet_culled": 3014, "new_vertex_bytes": 0, "new_geometry_bytes": 32668}
+{"frame": 6, "method": "lod_cert", "budget": 163840, "bytes": 162264, "tris": 14006, "logical_tris": 14006, "active": 6, "maxerr": 5.217230615196477, "actual_bound": 5.217230615196477, "above": 6, "meshlet_culled": 0, "new_vertex_bytes": 0, "new_geometry_bytes": 9616}
+{"frame": 6, "method": "lod_cert", "budget": 327680, "bytes": 256040, "tris": 36100, "logical_tris": 39888, "active": 6, "maxerr": 1.5720706679070777, "actual_bound": 1.5720706679070777, "above": 4, "meshlet_culled": 3788, "new_vertex_bytes": 3072, "new_geometry_bytes": 16656}
+{"frame": 7, "method": "tree_heuristic", "budget": 163840, "bytes": 162312, "tris": 17284, "logical_tris": 17980, "active": 28, "maxerr": 1.3365608573077539, "actual_bound": 4.897204155385178, "above": 4, "meshlet_culled": 696, "new_vertex_bytes": 1512, "new_geometry_bytes": 3700}
+{"frame": 7, "method": "tree_heuristic", "budget": 327680, "bytes": 289480, "tris": 31969, "logical_tris": 33251, "active": 101, "maxerr": 0.7005491446735672, "actual_bound": 4.845762885026115, "above": 5, "meshlet_culled": 1282, "new_vertex_bytes": 0, "new_geometry_bytes": 13672}
+{"frame": 7, "method": "tree_cert", "budget": 163840, "bytes": 161308, "tris": 17284, "logical_tris": 19182, "active": 43, "maxerr": 3.418966323754706, "actual_bound": 3.418966323754706, "above": 4, "meshlet_culled": 1898, "new_vertex_bytes": 1476, "new_geometry_bytes": 11408}
+{"frame": 7, "method": "tree_cert", "budget": 327680, "bytes": 235972, "tris": 25373, "logical_tris": 27486, "active": 89, "maxerr": 0.7316514273647584, "actual_bound": 0.7316514273647584, "above": 0, "meshlet_culled": 2113, "new_vertex_bytes": 0, "new_geometry_bytes": 26680}
+{"frame": 7, "method": "lod_heuristic", "budget": 163840, "bytes": 86316, "tris": 9513, "logical_tris": 10970, "active": 6, "maxerr": 0.7378716725434876, "actual_bound": 4.897204155385178, "above": 4, "meshlet_culled": 1457, "new_vertex_bytes": 0, "new_geometry_bytes": 14660}
+{"frame": 7, "method": "lod_heuristic", "budget": 327680, "bytes": 86316, "tris": 9513, "logical_tris": 10970, "active": 6, "maxerr": 0.7378716725434876, "actual_bound": 4.897204155385178, "above": 4, "meshlet_culled": 1457, "new_vertex_bytes": 0, "new_geometry_bytes": 15316}
+{"frame": 7, "method": "lod_cert", "budget": 163840, "bytes": 163396, "tris": 21331, "logical_tris": 21944, "active": 6, "maxerr": 3.3776893004379542, "actual_bound": 3.3776893004379542, "above": 5, "meshlet_culled": 613, "new_vertex_bytes": 1968, "new_geometry_bytes": 10968}
+{"frame": 7, "method": "lod_cert", "budget": 327680, "bytes": 228040, "tris": 33308, "logical_tris": 35952, "active": 6, "maxerr": 1.022694241222667, "actual_bound": 1.022694241222667, "above": 3, "meshlet_culled": 2644, "new_vertex_bytes": 0, "new_geometry_bytes": 8388}
+
+=== delta.jsonl ===
+{"kind": "carved", "nodes": 31, "parent_triangles": 14452, "refinement_triangles": 28944, "common": 4610, "delta": 160830, "direct": 174476, "delta_zlib": 105796, "direct_zlib": 110474, "childcodec": 77186, "deltacodec": 84502, "rows": [{"node": 173, "parent": 290, "children": 580, "common": 85, "delta": 3259, "direct": 3504, "delta_zlib": 2025, "direct_zlib": 2098, "childcodec": 1619, "deltacodec": 1733}, {"node": 174, "parent": 383, "children": 769, "common": 113, "delta": 4320, "direct": 4646, "delta_zlib": 2803, "direct_zlib": 2870, "childcodec": 2035, "deltacodec": 2230}, {"node": 175, "parent": 145, "children": 293, "common": 47, "delta": 1631, "direct": 1770, "delta_zlib": 1076, "direct_zlib": 1103, "childcodec": 862, "deltacodec": 907}, {"node": 176, "parent": 344, "children": 690, "common": 99, "delta": 3884, "direct": 4168, "delta_zlib": 2511, "direct_zlib": 2597, "childcodec": 1938, "deltacodec": 2053}, {"node": 177, "parent": 185, "children": 373, "common": 54, "delta": 2099, "direct": 2254, "delta_zlib": 1382, "direct_zlib": 1427, "childcodec": 1041, "deltacodec": 1119}, {"node": 178, "parent": 384, "children": 770, "common": 109, "delta": 4341, "direct": 4652, "delta_zlib": 2803, "direct_zlib": 2887, "childcodec": 2162, "deltacodec": 2304}, {"node": 179, "parent": 288, "children": 576, "common": 95, "delta": 3196, "direct": 3480, "delta_zlib": 2112, "direct_zlib": 2199, "childcodec": 1622, "deltacodec": 1718}, {"node": 180, "parent": 384, "children": 768, "common": 108, "delta": 4331, "direct": 4640, "delta_zlib": 2755, "direct_zlib": 2843, "childcodec": 2156, "deltacodec": 2290}, {"node": 181, "parent": 384, "children": 770, "common": 113, "delta": 4326, "direct": 4652, "delta_zlib": 2756, "direct_zlib": 2881, "childcodec": 2173, "deltacodec": 2271}, {"node": 182, "parent": 333, "children": 669, "common": 89, "delta": 3793, "direct": 4042, "delta_zlib": 2250, "direct_zlib": 2305, "childcodec": 1750, "deltacodec": 1864}, {"node": 183, "parent": 288, "children": 578, "common": 71, "delta": 3299, "direct": 3492, "delta_zlib": 2071, "direct_zlib": 2121, "childcodec": 1567, "deltacodec": 1678}, {"node": 184, "parent": 189, "children": 379, "common": 59, "delta": 2117, "direct": 2290, "delta_zlib": 1357, "direct_zlib": 1395, "childcodec": 1000, "deltacodec": 1058}, {"node": 185, "parent": 286, "children": 572, "common": 88, "delta": 3198, "direct": 3456, "delta_zlib": 2069, "direct_zlib": 2147, "childcodec": 1618, "deltacodec": 1677}, {"node": 186, "parent": 338, "children": 676, "common": 103, "delta": 3783, "direct": 4084, "delta_zlib": 2462, "direct_zlib": 2561, "childcodec": 1913, "deltacodec": 1997}, {"node": 187, "parent": 334, "children": 670, "common": 175, "delta": 3476, "direct": 4048, "delta_zlib": 2230, "direct_zlib": 2479, "childcodec": 1799, "deltacodec": 1876}, {"node": 188, "parent": 340, "children": 682, "common": 83, "delta": 3895, "direct": 4120, "delta_zlib": 2529, "direct_zlib": 2571, "childcodec": 1885, "deltacodec": 2009}, {"node": 189, "parent": 328, "children": 658, "common": 99, "delta": 3688, "direct": 3976, "delta_zlib": 2265, "direct_zlib": 2351, "childcodec": 1701, "deltacodec": 1775}, {"node": 190, "parent": 384, "children": 768, "common": 114, "delta": 4309, "direct": 4640, "delta_zlib": 2785, "direct_zlib": 2886, "childcodec": 2062, "deltacodec": 2258}, {"node": 191, "parent": 383, "children": 767, "common": 109, "delta": 4322, "direct": 4634, "delta_zlib": 2832, "direct_zlib": 2941, "childcodec": 2097, "deltacodec": 2242}, {"node": 192, "parent": 378, "children": 758, "common": 199, "delta": 3929, "direct": 4580, "delta_zlib": 2531, "direct_zlib": 2845, "childcodec": 2095, "deltacodec": 2175}, {"node": 193, "parent": 374, "children": 748, "common": 99, "delta": 4243, "direct": 4520, "delta_zlib": 2697, "direct_zlib": 2773, "childcodec": 1990, "deltacodec": 2154}, {"node": 194, "parent": 244, "children": 488, "common": 73, "delta": 2736, "direct": 2948, "delta_zlib": 1806, "direct_zlib": 1881, "childcodec": 1397, "deltacodec": 1461}, {"node": 195, "parent": 376, "children": 752, "common": 160, "delta": 4038, "direct": 4544, "delta_zlib": 2567, "direct_zlib": 2751, "childcodec": 2007, "deltacodec": 2109}, {"node": 196, "parent": 335, "children": 673, "common": 86, "delta": 3829, "direct": 4066, "delta_zlib": 2426, "direct_zlib": 2502, "childcodec": 1782, "deltacodec": 1859}, {"node": 197, "parent": 287, "children": 575, "common": 84, "delta": 3231, "direct": 3474, "delta_zlib": 2080, "direct_zlib": 2164, "childcodec": 1420, "deltacodec": 1579}, {"node": 198, "parent": 276, "children": 554, "common": 72, "delta": 3148, "direct": 3348, "delta_zlib": 2046, "direct_zlib": 2095, "childcodec": 1461, "deltacodec": 1542}, {"node": 199, "parent": 1240, "children": 2482, "common": 351, "delta": 13919, "direct": 14924, "delta_zlib": 9519, "direct_zlib": 9782, "childcodec": 6504, "deltacodec": 7335}, {"node": 200, "parent": 954, "children": 1910, "common": 300, "delta": 10598, "direct": 11484, "delta_zlib": 7170, "direct_zlib": 7486, "childcodec": 4933, "deltacodec": 5582}, {"node": 201, "parent": 1054, "children": 2108, "common": 280, "delta": 11890, "direct": 12676, "delta_zlib": 7716, "direct_zlib": 8008, "childcodec": 5467, "deltacodec": 6161}, {"node": 202, "parent": 880, "children": 1760, "common": 532, "delta": 8805, "direct": 10580, "delta_zlib": 5906, "direct_zlib": 6736, "childcodec": 4455, "deltacodec": 4900}, {"node": 203, "parent": 2064, "children": 4128, "common": 561, "delta": 23197, "direct": 24784, "delta_zlib": 16259, "direct_zlib": 16789, "childcodec": 10675, "deltacodec": 12586}]}
+{"kind": "torus", "nodes": 20, "parent_triangles": 9160, "refinement_triangles": 18348, "common": 2446, "delta": 103740, "direct": 110604, "delta_zlib": 66646, "direct_zlib": 68433, "childcodec": 48426, "deltacodec": 53386, "rows": [{"node": 110, "parent": 385, "children": 771, "common": 109, "delta": 4347, "direct": 4658, "delta_zlib": 2796, "direct_zlib": 2908, "childcodec": 2154, "deltacodec": 2275}, {"node": 111, "parent": 239, "children": 481, "common": 59, "delta": 2746, "direct": 2906, "delta_zlib": 1734, "direct_zlib": 1779, "childcodec": 1284, "deltacodec": 1381}, {"node": 112, "parent": 288, "children": 576, "common": 82, "delta": 3245, "direct": 3480, "delta_zlib": 1954, "direct_zlib": 2027, "childcodec": 1532, "deltacodec": 1618}, {"node": 113, "parent": 288, "children": 576, "common": 98, "delta": 3185, "direct": 3480, "delta_zlib": 2035, "direct_zlib": 2124, "childcodec": 1527, "deltacodec": 1630}, {"node": 114, "parent": 387, "children": 775, "common": 107, "delta": 4378, "direct": 4682, "delta_zlib": 2684, "direct_zlib": 2812, "childcodec": 2063, "deltacodec": 2188}, {"node": 115, "parent": 332, "children": 664, "common": 91, "delta": 3754, "direct": 4012, "delta_zlib": 2358, "direct_zlib": 2396, "childcodec": 1749, "deltacodec": 1900}, {"node": 116, "parent": 337, "children": 677, "common": 90, "delta": 3838, "direct": 4090, "delta_zlib": 2417, "direct_zlib": 2481, "childcodec": 1803, "deltacodec": 1919}, {"node": 117, "parent": 294, "children": 588, "common": 85, "delta": 3308, "direct": 3552, "delta_zlib": 2160, "direct_zlib": 2198, "childcodec": 1668, "deltacodec": 1755}, {"node": 118, "parent": 383, "children": 767, "common": 113, "delta": 4307, "direct": 4634, "delta_zlib": 2679, "direct_zlib": 2748, "childcodec": 2026, "deltacodec": 2154}, {"node": 119, "parent": 282, "children": 566, "common": 70, "delta": 3229, "direct": 3420, "delta_zlib": 2053, "direct_zlib": 2080, "childcodec": 1529, "deltacodec": 1652}, {"node": 120, "parent": 331, "children": 665, "common": 88, "delta": 3772, "direct": 4018, "delta_zlib": 2374, "direct_zlib": 2395, "childcodec": 1827, "deltacodec": 1933}, {"node": 121, "parent": 379, "children": 759, "common": 112, "delta": 4261, "direct": 4586, "delta_zlib": 2646, "direct_zlib": 2723, "childcodec": 1942, "deltacodec": 2109}, {"node": 122, "parent": 236, "children": 474, "common": 63, "delta": 2688, "direct": 2864, "delta_zlib": 1687, "direct_zlib": 1715, "childcodec": 1321, "deltacodec": 1414}, {"node": 123, "parent": 387, "children": 775, "common": 108, "delta": 4374, "direct": 4682, "delta_zlib": 2759, "direct_zlib": 2867, "childcodec": 2104, "deltacodec": 2186}, {"node": 124, "parent": 331, "children": 665, "common": 95, "delta": 3746, "direct": 4018, "delta_zlib": 2353, "direct_zlib": 2405, "childcodec": 1770, "deltacodec": 1883}, {"node": 125, "parent": 357, "children": 717, "common": 99, "delta": 4053, "direct": 4334, "delta_zlib": 2524, "direct_zlib": 2625, "childcodec": 1931, "deltacodec": 2026}, {"node": 126, "parent": 962, "children": 1924, "common": 247, "delta": 10883, "direct": 11568, "delta_zlib": 7007, "direct_zlib": 7223, "childcodec": 4937, "deltacodec": 5624}, {"node": 127, "parent": 834, "children": 1670, "common": 223, "delta": 9413, "direct": 10040, "delta_zlib": 6220, "direct_zlib": 6364, "childcodec": 4282, "deltacodec": 4924}, {"node": 128, "parent": 820, "children": 1642, "common": 198, "delta": 9336, "direct": 9872, "delta_zlib": 6137, "direct_zlib": 6274, "childcodec": 4204, "deltacodec": 4827}, {"node": 129, "parent": 1308, "children": 2616, "common": 309, "delta": 14877, "direct": 15708, "delta_zlib": 10069, "direct_zlib": 10289, "childcodec": 6773, "deltacodec": 7988}]}
+{"kind": "lobes", "nodes": 29, "parent_triangles": 13482, "refinement_triangles": 27018, "common": 4158, "delta": 150674, "direct": 162864, "delta_zlib": 100498, "direct_zlib": 104471, "childcodec": 73732, "deltacodec": 80464, "rows": [{"node": 161, "parent": 392, "children": 786, "common": 132, "delta": 4352, "direct": 4748, "delta_zlib": 2806, "direct_zlib": 2963, "childcodec": 2135, "deltacodec": 2282}, {"node": 162, "parent": 343, "children": 687, "common": 84, "delta": 3921, "direct": 4150, "delta_zlib": 2406, "direct_zlib": 2441, "childcodec": 2018, "deltacodec": 2109}, {"node": 163, "parent": 383, "children": 769, "common": 134, "delta": 4241, "direct": 4646, "delta_zlib": 2657, "direct_zlib": 2821, "childcodec": 2041, "deltacodec": 2150}, {"node": 164, "parent": 287, "children": 575, "common": 108, "delta": 3141, "direct": 3474, "delta_zlib": 2051, "direct_zlib": 2147, "childcodec": 1611, "deltacodec": 1682}, {"node": 165, "parent": 288, "children": 576, "common": 101, "delta": 3174, "direct": 3480, "delta_zlib": 2014, "direct_zlib": 2112, "childcodec": 1533, "deltacodec": 1639}, {"node": 166, "parent": 280, "children": 562, "common": 70, "delta": 3205, "direct": 3396, "delta_zlib": 2127, "direct_zlib": 2174, "childcodec": 1496, "deltacodec": 1629}, {"node": 167, "parent": 389, "children": 781, "common": 102, "delta": 4434, "direct": 4718, "delta_zlib": 2834, "direct_zlib": 2900, "childcodec": 2235, "deltacodec": 2392}, {"node": 168, "parent": 289, "children": 581, "common": 69, "delta": 3325, "direct": 3510, "delta_zlib": 2205, "direct_zlib": 2243, "childcodec": 1718, "deltacodec": 1852}, {"node": 169, "parent": 244, "children": 488, "common": 61, "delta": 2781, "direct": 2948, "delta_zlib": 1832, "direct_zlib": 1857, "childcodec": 1399, "deltacodec": 1487}, {"node": 170, "parent": 385, "children": 773, "common": 105, "delta": 4374, "direct": 4670, "delta_zlib": 2923, "direct_zlib": 3009, "childcodec": 2281, "deltacodec": 2453}, {"node": 171, "parent": 241, "children": 485, "common": 73, "delta": 2718, "direct": 2930, "delta_zlib": 1763, "direct_zlib": 1820, "childcodec": 1427, "deltacodec": 1474}, {"node": 172, "parent": 243, "children": 489, "common": 115, "delta": 2585, "direct": 2954, "delta_zlib": 1715, "direct_zlib": 1858, "childcodec": 1326, "deltacodec": 1414}, {"node": 173, "parent": 338, "children": 676, "common": 89, "delta": 3836, "direct": 4084, "delta_zlib": 2465, "direct_zlib": 2501, "childcodec": 1949, "deltacodec": 2030}, {"node": 174, "parent": 332, "children": 664, "common": 98, "delta": 3728, "direct": 4012, "delta_zlib": 2446, "direct_zlib": 2511, "childcodec": 1763, "deltacodec": 1892}, {"node": 175, "parent": 195, "children": 391, "common": 56, "delta": 2201, "direct": 2362, "delta_zlib": 1408, "direct_zlib": 1438, "childcodec": 1129, "deltacodec": 1207}, {"node": 176, "parent": 387, "children": 777, "common": 98, "delta": 4425, "direct": 4694, "delta_zlib": 2883, "direct_zlib": 2948, "childcodec": 2140, "deltacodec": 2288}, {"node": 177, "parent": 387, "children": 777, "common": 120, "delta": 4342, "direct": 4694, "delta_zlib": 2820, "direct_zlib": 2893, "childcodec": 2056, "deltacodec": 2225}, {"node": 178, "parent": 379, "children": 761, "common": 172, "delta": 4049, "direct": 4598, "delta_zlib": 2644, "direct_zlib": 2875, "childcodec": 2102, "deltacodec": 2181}, {"node": 179, "parent": 385, "children": 771, "common": 107, "delta": 4354, "direct": 4658, "delta_zlib": 2798, "direct_zlib": 2889, "childcodec": 2083, "deltacodec": 2230}, {"node": 180, "parent": 340, "children": 682, "common": 80, "delta": 3906, "direct": 4120, "delta_zlib": 2572, "direct_zlib": 2635, "childcodec": 1895, "deltacodec": 2042}, {"node": 181, "parent": 386, "children": 772, "common": 136, "delta": 4251, "direct": 4664, "delta_zlib": 2778, "direct_zlib": 2917, "childcodec": 2235, "deltacodec": 2326}, {"node": 182, "parent": 283, "children": 569, "common": 82, "delta": 3203, "direct": 3438, "delta_zlib": 2086, "direct_zlib": 2156, "childcodec": 1598, "deltacodec": 1709}, {"node": 183, "parent": 193, "children": 387, "common": 56, "delta": 2177, "direct": 2338, "delta_zlib": 1435, "direct_zlib": 1473, "childcodec": 1084, "deltacodec": 1143}, {"node": 184, "parent": 339, "children": 681, "common": 98, "delta": 3837, "direct": 4118, "delta_zlib": 2344, "direct_zlib": 2430, "childcodec": 1747, "deltacodec": 1809}, {"node": 185, "parent": 936, "children": 1874, "common": 279, "delta": 10457, "direct": 11268, "delta_zlib": 7024, "direct_zlib": 7357, "childcodec": 4974, "deltacodec": 5566}, {"node": 186, "parent": 1321, "children": 2645, "common": 512, "delta": 14313, "direct": 15902, "delta_zlib": 10024, "direct_zlib": 10607, "childcodec": 7024, "deltacodec": 7828}, {"node": 187, "parent": 937, "children": 1877, "common": 225, "delta": 10678, "direct": 11286, "delta_zlib": 7271, "direct_zlib": 7419, "childcodec": 4916, "deltacodec": 5559}, {"node": 188, "parent": 656, "children": 1312, "common": 175, "delta": 7396, "direct": 7888, "delta_zlib": 5047, "direct_zlib": 5259, "childcodec": 3502, "deltacodec": 3912}, {"node": 189, "parent": 1924, "children": 3850, "common": 621, "delta": 21270, "direct": 23116, "delta_zlib": 15120, "direct_zlib": 15818, "childcodec": 10315, "deltacodec": 11954}]}
+
+=== raster.log ===
+0 cull_full 60731 16901 0 0 0 1.20741827e-06 1.20741827e-06 0
+0 lod_cert160 13628 16901 0.0164195854 0 0.0455576838 29.4643303 18.5547979 0.0539609265
+0 lod_cert320 39912 16901 0.000532449861 0 0.00234256136 7.38895564 2.79358191 0.0104589692
+0 lod_heuristic160 20036 16901 0.0019516234 0 0.0383284964 12.9415236 5.89749762 0.0229485298
+0 lod_heuristic320 28040 16901 0.00141953037 0 0.00256526134 9.35601857 3.9819097 0.0142635708
+0 meshlet_lod_cert160 13547 16901 0.00956711746 0 0.0739561461 23.7422719 13.7121701 0.040960246
+0 meshlet_lod_cert320 41370 16901 0.000473288765 0 0.00191966281 7.01016338 2.66303098 0.00986995546
+0 meshlet_lod_heuristic160 18135 16901 0.00159687722 0 0.0382048539 12.1984853 5.40467996 0.0212304928
+0 meshlet_lod_heuristic320 22275 16901 0.00141953037 0 0.00256526134 9.35601857 3.9819097 0.0142635708
+0 meshlet_tree_cert160 15795 16901 0.00271964053 0 0.0577100082 16.1071838 8.10068559 0.028305656
+0 meshlet_tree_cert320 36079 16901 0.000532449861 0 0.0211250033 7.50997039 3.07333637 0.0109586169
+0 meshlet_tree_heuristic160 16751 16901 0.00201123928 0 0.0234183809 12.2660339 5.38398256 0.0194875883
+0 meshlet_tree_heuristic320 37336 16901 0.000532418363 0 0.00228163098 5.90400792 2.64231609 0.0092404601
+0 threshold_lod_cert160 12554 16901 0.0291910418 0 0.0542519672 30.387402 23.4800316 0.06836093
+0 threshold_lod_cert320 33680 16901 0.00112372841 0 0.0475872711 9.54163104 3.60972575 0.0165452775
+0 threshold_tree_cert160 13866 16901 0.00313349888 0 0.0616736409 16.9390614 8.60607964 0.0299751684
+0 threshold_tree_cert320 30138 16901 0.00130115921 0 0.0423632076 11.0760654 4.62887743 0.0164395465
+0 tree_cert160 18212 16901 0.00301525364 0 0.0616087657 16.7539369 8.54094431 0.0290978514
+0 tree_cert320 37992 16901 0.000591575958 0 0.0211265289 7.37387489 3.05884226 0.0110232683
+0 tree_heuristic160 16839 16901 0.00207051585 0 0.0308190724 12.9698508 5.88709028 0.0222668298
+0 tree_heuristic320 37715 16901 0.000591575958 0 0.00233899404 6.17465184 2.71806784 0.0094263956
+0 tree_normal160 17466 16901 0.00218844266 0 0.0514525189 13.5461723 6.16351949 0.0230432927
+0 tree_normal320 39106 16901 0.00041412767 0 0.0211162063 7.58919173 3.11096881 0.0117757809
+1 cull_full 63292 17774 0 0 0 1.20741827e-06 1.20741827e-06 0
+1 lod_cert160 13702 17774 0.00427446569 0.0175045999 0.111878258 16.9421368 9.26129687 0.0356828871
+1 lod_cert320 37288 17774 0.000393789379 0.000795703203 0.023631633 6.84213728 2.6639987 0.00996854731
+1 lod_heuristic160 17412 17774 0.00180007875 0.00323238351 0.0366815842 12.8913349 6.03648019 0.0225885132
+1 lod_heuristic320 25416 17774 0.000618811881 0.0017405142 0.0236794423 9.14693905 3.97053264 0.0140699932
+1 meshlet_lod_cert160 13677 17774 0.00562145146 0.0129282482 0.0906091892 18.5931664 10.715867 0.0376648422
+1 meshlet_lod_cert320 34270 17774 0.000393789379 0.000745971753 0.0105552535 6.29279523 2.46423699 0.00908656297
+1 meshlet_lod_heuristic160 17866 17774 0.00112504922 0.00233737816 0.0365818604 11.5998549 5.32063842 0.01975577
+1 meshlet_lod_heuristic320 22006 17774 0.000618811881 0.0017405142 0.0236794423 9.14693905 3.97053264 0.0140699932
+1 meshlet_tree_cert160 16353 17774 0.00196839323 0.00402784684 0.0466248755 14.2055852 7.71519282 0.0271573865
+1 meshlet_tree_cert320 38678 17774 0.000449994375 0.0008454767 0.0236355897 6.82436385 2.82065561 0.0102876775
+1 meshlet_tree_heuristic160 17037 17774 0.00174382629 0.00323254426 0.0165993694 12.2092547 5.48936633 0.019766436
+1 meshlet_tree_heuristic320 37707 17774 0.000393767227 0.000795703203 0.0105630256 6.67929365 2.88821841 0.0101050057
+1 threshold_lod_cert160 8618 17774 0.0264104293 0.0472472273 0.210783262 32.2665817 22.8504931 0.0779889765
+1 threshold_lod_cert320 33352 17774 0.000618811881 0.00149194351 0.0503849019 8.16815253 3.07049052 0.0153144272
+1 threshold_tree_cert160 12558 17774 0.00247455149 0.00482347091 0.0645122562 15.4983705 8.23303545 0.0294302021
+1 threshold_tree_cert320 29541 17774 0.000674953597 0.00169086931 0.025619242 9.46890159 3.96657911 0.0138993543
+1 tree_cert160 17051 17774 0.00202463304 0.00432620587 0.0614163709 14.8014737 7.96948641 0.0278980147
+1 tree_cert320 38235 17774 0.000449994375 0.000895166103 0.0236441971 7.34985611 3.07210985 0.0110774777
+1 tree_heuristic160 17269 17774 0.00174382629 0.00328227571 0.0165978242 12.1382822 5.46572947 0.0196552445
+1 tree_heuristic320 39191 17774 0.000393767227 0.000845434653 0.0105630256 6.67929365 2.88821841 0.0101050057
+1 tree_normal160 17284 17774 0.00163122961 0.00328243895 0.0286471056 12.5345212 5.70842934 0.0211756517
+1 tree_normal320 40710 17774 0.000225047823 0.000547100368 0.0236233142 6.94124602 2.83584167 0.0105977101
+2 cull_full 63989 18350 0 0 0 1.20741827e-06 1.20741827e-06 0
+2 lod_cert160 14030 18350 0.00550168864 0.00822126123 0.0686909531 14.5283586 7.23458039 0.0305007583
+2 lod_cert320 39912 18350 0.000926178153 0.00114073863 0.0207531998 7.16680141 2.71849649 0.0105458477
+2 lod_heuristic160 20036 18350 0.00217912399 0.0033269962 0.0487389799 13.1779581 6.3300742 0.0233273187
+2 lod_heuristic320 28040 18350 0.000980712651 0.00137845803 0.020819822 9.1565888 4.04063685 0.0142946586
+2 meshlet_lod_cert160 13642 18350 0.00762568767 0.0112135323 0.0594943573 15.6578853 8.29506112 0.0339427154
+2 meshlet_lod_cert320 34344 18350 0.000980712651 0.00118832589 0.0207850988 7.07074276 2.63377892 0.0111728427
+2 meshlet_lod_heuristic160 17809 18350 0.00125306456 0.00194876182 0.0486444603 11.5485931 5.38613826 0.0201439437
+2 meshlet_lod_heuristic320 21949 18350 0.000980712651 0.00137845803 0.020819822 9.1565888 4.04063685 0.0142946586
+2 meshlet_tree_cert160 16575 18350 0.0024511139 0.00370616744 0.0544183275 14.5491991 7.65588782 0.027916368
+2 meshlet_tree_cert320 34701 18350 0.00114397777 0.00137813049 0.00542935416 7.55349945 2.99970739 0.0121784314
+2 meshlet_tree_heuristic160 15465 18350 0.00223335875 0.00332652188 0.0246973751 13.3985708 6.29087017 0.023240769
+2 meshlet_tree_heuristic320 35769 18350 0.000708215297 0.000950479992 0.002177687 6.64193486 2.73273195 0.00930632354
+2 threshold_lod_cert160 8658 18350 0.0295030211 0.0465536079 0.107588884 28.4273567 21.0562149 0.0694244123
+2 threshold_lod_cert320 33680 18350 0.00201590934 0.00228147726 0.0218260935 8.11187564 3.08002717 0.0175712677
+2 threshold_tree_cert160 13866 18350 0.00272331155 0.00437137698 0.054468316 15.0367463 7.8999503 0.0287818495
+2 threshold_tree_cert320 29845 18350 0.0013074744 0.00171078268 0.00564359287 9.8735257 4.20307589 0.0158966263
+2 tree_cert160 18749 18350 0.00266899069 0.00394374228 0.0544374771 14.9051167 7.86204529 0.0285772361
+2 tree_cert320 34713 18350 0.00125292804 0.00147317398 0.00543412897 8.03701019 3.39707244 0.0131968664
+2 tree_heuristic160 16179 18350 0.00207005502 0.00318395666 0.0422305412 13.6211786 6.40580588 0.0238659792
+2 tree_heuristic320 37391 18350 0.000817171497 0.00104552799 0.00217173652 7.19862024 3.06450567 0.0102980685
+2 tree_normal160 18832 18350 0.00207005502 0.00308876639 0.0246671499 13.2196916 6.25511454 0.0230838128
+2 tree_normal320 37946 18350 0.000708176717 0.000807984791 0.00209383792 7.75195192 3.10633716 0.0112880033
+3 cull_full 64689 18836 0 0 0 1.20741827e-06 1.20741827e-06 0
+3 lod_cert160 14030 18836 0.00339648676 0.00737589936 0.036230537 14.0778283 6.86505039 0.0252231073
+3 lod_cert320 42536 18836 0.000371589341 0.0010862186 0.0138430249 6.32249727 2.43196229 0.00859643196
+3 lod_heuristic160 20036 18836 0.00254750027 0.00389175491 0.0354994169 13.2648572 6.33703064 0.0236103072
+3 lod_heuristic320 28040 18836 0.000743099788 0.00144816038 0.0144327617 9.33265703 4.05417387 0.0152109319
+3 meshlet_lod_cert160 13633 18836 0.00514725391 0.0101796136 0.0378061218 14.7509841 7.63167471 0.0286361137
+3 meshlet_lod_cert320 33464 18836 0.000318505149 0.0010862186 0.0142800258 6.56718423 2.51796017 0.0110952244
+3 meshlet_lod_heuristic160 17508 18836 0.00127375013 0.00212688931 0.0353990757 11.1948059 5.19455626 0.0197699573
+3 meshlet_lod_heuristic320 21648 18836 0.000743099788 0.00144816038 0.0144327617 9.33265703 4.05417387 0.0152109319
+3 meshlet_tree_cert160 17109 18836 0.00249376559 0.00416195431 0.0416388708 14.324026 7.51454012 0.0264570712
+3 meshlet_tree_cert320 34142 18836 0.000955261901 0.00176462604 0.0145253644 7.99885161 3.38193784 0.0143524229
+3 meshlet_tree_heuristic160 14298 18836 0.00302419355 0.00443358668 0.0231972917 13.6980412 6.48231791 0.023440988
+3 meshlet_tree_heuristic320 34611 18836 0.000530785563 0.00104081817 0.0140049114 7.66968566 3.29099414 0.0113197151
+3 threshold_lod_cert160 8822 18836 0.0236379054 0.0412333846 0.0873182119 28.6311519 20.4196975 0.0642324539
+3 threshold_lod_cert320 34008 18836 0.000902335456 0.00235358016 0.0142878447 7.26055093 2.71929613 0.0142683757
+3 threshold_tree_cert160 13866 18836 0.00281196944 0.00465957928 0.0416724366 14.7040872 7.65935111 0.0268255105
+3 threshold_tree_cert320 28589 18836 0.00143281681 0.00230758789 0.0145873787 9.88338109 4.28986581 0.0168200878
+3 tree_cert160 17800 18836 0.00249376559 0.00434290884 0.0416389129 14.324026 7.51454012 0.0264815286
+3 tree_cert320 33754 18836 0.00122061243 0.00208135378 0.0145287931 7.72144817 3.24535501 0.0139700772
+3 tree_heuristic160 15727 18836 0.00297129517 0.00425281636 0.0231972404 13.679551 6.47944514 0.0234325773
+3 tree_heuristic320 35721 18836 0.000637010298 0.00122194062 0.0139976287 6.81292615 2.72514652 0.00949975433
+3 tree_normal160 16484 18836 0.00286502547 0.00416233091 0.0163528502 13.1997604 6.26867976 0.022565945
+3 tree_normal320 36469 18836 0.000477707006 0.000995610264 0.0140259954 7.59741184 2.99823621 0.0108305661
+4 cull_full 68707 18516 0 0 0 1.20741827e-06 1.20741827e-06 0
+4 lod_cert160 14030 18516 0.00507340242 0.00729244577 0.10821353 15.6991205 7.98895633 0.0371196505
+4 lod_cert320 42536 18516 0.00075589871 0.000981996727 0.0100247452 6.35731981 2.45843726 0.00839195328
+4 lod_heuristic160 19344 18516 0.00161978295 0.00364690481 0.0425287989 11.5281515 5.34164808 0.0210953463
+4 lod_heuristic320 28732 18516 0.00107991361 0.00158982512 0.0111904576 9.45878326 4.06941911 0.0147516522
+4 meshlet_lod_cert160 13637 18516 0.0070164076 0.0102365149 0.0730766578 16.669823 9.3937125 0.034818529
+4 meshlet_lod_cert320 37126 18516 0.000701905945 0.000888473229 0.0100206226 5.90849852 2.29901215 0.00782136307
+4 meshlet_lod_heuristic160 18735 18516 0.00232118758 0.00313230482 0.0324092891 13.1630307 6.12603471 0.0226024129
+4 meshlet_lod_heuristic320 24807 18516 0.00107991361 0.00158982512 0.0111904576 9.45878326 4.06941911 0.0147516522
+4 meshlet_tree_cert160 16282 18516 0.00194373954 0.00373954097 0.0380705081 14.1444573 7.39152218 0.0273233121
+4 meshlet_tree_cert320 37157 18516 0.000917926566 0.00163643164 0.0339124637 7.72115022 3.22087515 0.0143471777
+4 meshlet_tree_heuristic160 17375 18516 0.00237568166 0.00462789828 0.0224286748 13.5998399 6.23287621 0.0226675789
+4 meshlet_tree_heuristic320 37430 18516 0.000809978941 0.00116898906 0.0139626062 7.71381809 3.30342064 0.0116948387
+4 threshold_lod_cert160 8928 18516 0.016506635 0.0329844889 0.111519285 28.8203844 19.2523002 0.0667851353
+4 threshold_lod_cert320 34008 18516 0.00124176655 0.00187029504 0.0492527226 7.43959977 2.88730122 0.0172733089
+4 threshold_tree_cert160 13866 18516 0.0019977323 0.00406656072 0.0532495386 14.6435827 7.81797837 0.028845224
+4 threshold_tree_cert320 30395 18516 0.00113384806 0.00224403927 0.035520425 10.7883636 4.7524364 0.0188487564
+4 tree_cert160 18372 18516 0.00194373954 0.00373954097 0.0532151584 14.5590965 7.76833192 0.0286324007
+4 tree_cert320 38317 18516 0.000863930886 0.0018234524 0.0354185201 9.70267221 4.42024713 0.0167649105
+4 tree_heuristic160 16134 18516 0.00259165272 0.00472161189 0.0223880153 14.755634 7.65046482 0.0275153889
+4 tree_heuristic320 38595 18516 0.000863930886 0.00130932897 0.0139450657 7.15594861 2.95552181 0.0105424261
+4 tree_normal160 18798 18516 0.00248366719 0.00458115183 0.0368237866 13.2767325 6.21041768 0.023695535
+4 tree_normal320 39861 18516 0.000809935205 0.0011222295 0.0139464569 7.47248009 3.031931 0.0108234113
+5 cull_full 70783 17017 0 0 0 1.20741827e-06 1.20741827e-06 0
+5 lod_cert160 14030 17017 0.00534413907 0.00892204183 0.101542595 18.4637319 10.3314359 0.0430177638
+5 lod_cert320 42536 17017 0.000352547153 0.000975371861 0.0113295643 6.6108674 2.60172872 0.00928621596
+5 lod_heuristic160 19344 17017 0.00123355263 0.00248719824 0.036435771 12.1853172 5.71455483 0.0214988206
+5 lod_heuristic320 28732 17017 0.000822465045 0.00165821303 0.0117961691 10.1201154 4.42423753 0.0153226774
+5 meshlet_lod_cert160 13884 17017 0.00675318574 0.0118461463 0.102121995 21.8526166 13.7796729 0.0489902988
+5 meshlet_lod_cert320 35269 17017 0.000352547153 0.000926603267 0.0113285854 6.49382256 2.58639879 0.00921782205
+5 meshlet_lod_heuristic160 19809 17017 0.00205555882 0.00375444927 0.01247818 13.6971778 6.26237599 0.0222557452
+5 meshlet_lod_heuristic320 25881 17017 0.000822465045 0.00165821303 0.0117961691 10.1201154 4.42423753 0.0153226774
+5 meshlet_tree_cert160 14856 17017 0.00199706314 0.00341396801 0.0403148192 15.0288588 7.76461227 0.0290389574
+5 meshlet_tree_cert320 35599 17017 0.000998707555 0.00165813216 0.0398007395 10.6346576 4.67802091 0.0190310995
+5 meshlet_tree_heuristic160 17939 17017 0.00276048397 0.00438917337 0.0195819097 14.0370084 6.37505589 0.0228501378
+5 meshlet_tree_heuristic320 38972 17017 0.000470062871 0.00112178706 0.0113361183 7.3947136 2.94846921 0.0107166845
+5 threshold_lod_cert160 8928 17017 0.0153819057 0.0269980507 0.102835393 30.6690777 22.1081598 0.0706989864
+5 threshold_lod_cert320 34008 17017 0.000705052879 0.00170681752 0.0576825262 8.7011884 3.48016968 0.0197746199
+5 threshold_tree_cert160 13866 17017 0.00234934806 0.00375536481 0.0532695795 15.8910837 8.37043799 0.0310391993
+5 threshold_tree_cert320 28914 17017 0.00123340773 0.00204828091 0.039846589 11.8058713 5.24205623 0.0210259325
+5 tree_cert160 16362 17017 0.00229061435 0.00365782286 0.0532589728 15.8596394 8.34112737 0.0308687752
+5 tree_cert320 35944 17017 0.000998707555 0.00160936357 0.0398004278 10.5998414 4.66991332 0.0190289741
+5 tree_heuristic160 17423 17017 0.00305433186 0.00482832618 0.0203935903 15.2881563 7.74815927 0.0280894315
+5 tree_heuristic320 40309 17017 0.000411305012 0.00112173234 0.0113274518 7.38227592 2.95525235 0.0108737759
+5 tree_normal160 18601 17017 0.00299524285 0.00468178493 0.0367851538 14.1438363 6.67831418 0.0256117198
+5 tree_normal320 40182 17017 0.000411305012 0.00107296137 0.0113344646 8.09163997 3.22598685 0.0112577802
+6 cull_full 76221 7360 0 0 0 1.20741827e-06 1.20741827e-06 0
+6 lod_cert160 14030 7360 0.0057010995 0.00730929875 0.137036318 19.4401682 10.3093386 0.051024233
+6 lod_cert320 39912 7360 0.000271702214 0.000439850451 0.0231254868 7.28602427 2.60718923 0.0116850288
+6 lod_heuristic160 17274 7360 0.00203693645 0.00197889182 0.034136702 13.3073919 6.49494919 0.0242094181
+6 lod_heuristic320 19898 7360 0.00190114068 0.00153930731 0.034157392 12.9089633 6.12421279 0.0229596855
+6 meshlet_lod_cert160 14030 7360 0.0057010995 0.00862779579 0.137036318 19.4401682 10.3093386 0.051024233
+6 meshlet_lod_cert320 36124 7360 0.000271702214 0.000439850451 0.0231254868 7.28602427 2.60718923 0.0116850288
+6 meshlet_lod_heuristic160 14952 7360 0.00244366006 0.00291288816 0.0342103348 14.7280237 6.91696142 0.025480196
+6 meshlet_lod_heuristic320 16884 7360 0.00190114068 0.00153930731 0.034157392 12.9089633 6.12421279 0.0229596855
+6 meshlet_tree_cert160 18384 7360 0.00203721309 0.00269349164 0.0360596795 14.1800397 7.88371095 0.0288337445
+6 meshlet_tree_cert320 34610 7360 0.000815106643 0.00126450052 0.0231779987 10.5418625 4.47776382 0.0165980848
+6 meshlet_tree_heuristic160 17671 7360 0.00244465571 0.00357280273 0.0162666968 14.0347767 6.42858538 0.0237117283
+6 meshlet_tree_heuristic320 37233 7360 0.000679255536 0.000714756983 0.0230588416 8.50161777 3.56440137 0.0138049548
+6 threshold_lod_cert160 9058 7360 0.0166779661 0.0210427998 0.153252248 30.1489423 19.9879247 0.0735328695
+6 threshold_lod_cert320 34008 7360 0.000543404429 0.000879700902 0.0628102216 8.59916756 3.09509412 0.0214454228
+6 threshold_tree_cert160 13866 7360 0.00230852797 0.00313324538 0.0625516482 15.4292203 8.39866923 0.0317628897
+6 threshold_tree_cert320 33632 7360 0.00108680886 0.0015941073 0.0231861804 10.6975546 4.69562241 0.0175285082
+6 tree_cert160 19631 7360 0.00203721309 0.00296833773 0.0625304562 14.8959758 8.23760615 0.0313397188
+6 tree_cert320 35164 7360 0.00108680886 0.00137445709 0.0231861804 10.6975546 4.69562241 0.0175266977
+6 tree_heuristic160 17244 7360 0.00244465571 0.00384763371 0.0320925809 14.4730379 6.77330656 0.0259341501
+6 tree_heuristic320 37678 7360 0.000679255536 0.000659775676 0.0230588416 8.50161777 3.56440137 0.0138049548
+6 tree_normal160 18647 7360 0.00244465571 0.00379266751 0.0320855093 13.5998399 6.58038119 0.024897765
+6 tree_normal320 41401 7360 0.000407553322 0.000549813064 0.0231410582 8.23246684 3.25117523 0.0133874547
+7 cull_full 74216 3331 0 0 0 1.20741827e-06 1.20741827e-06 0
+7 lod_cert160 21312 3331 0.00480192077 0.0073371284 0.133107717 15.9553859 7.79757997 0.0363732443
+7 lod_cert320 35976 3331 0.000600420294 0.000506329114 0.00171970994 7.90304794 2.99404367 0.0108879652
+7 lod_heuristic160 10994 3331 0.00390039004 0.00354295837 0.0751978364 17.3109196 8.80367208 0.0326311836
+7 lod_heuristic320 10994 3331 0.00390039004 0.00341642414 0.0751978364 17.3109196 8.80367208 0.0326311836
+7 meshlet_lod_cert160 21355 3331 0.00390156062 0.00695762176 0.0988255436 15.4391552 7.54899377 0.029848966
+7 meshlet_lod_cert320 33332 3331 0.000600420294 0.000506329114 0.00171970994 7.90304794 2.99404367 0.0108879652
+7 meshlet_lod_heuristic160 9537 3331 0.00390039004 0.00392156863 0.0751978364 17.3109196 8.80367208 0.0326311836
+7 meshlet_lod_heuristic320 9537 3331 0.00390039004 0.00341642414 0.0751978364 17.3109196 8.80367208 0.0326311836
+7 meshlet_tree_cert160 17308 3331 0.00150060024 0.00253100481 0.05724254 15.2925526 7.68571888 0.0282991877
+7 meshlet_tree_cert320 25397 3331 0.00150060024 0.00139258134 0.0230378686 13.0961861 5.82136822 0.0217422314
+7 meshlet_tree_heuristic160 17308 3331 0.00390039004 0.00392355398 0.0237192841 14.6219716 6.78835818 0.024415022
+7 meshlet_tree_heuristic320 31993 3331 0.00120084059 0.00113938473 0.00169754529 9.53719122 3.93388823 0.0140429249
+7 threshold_lod_cert160 16668 3331 0.0159015902 0.0222418804 0.150872256 26.2516919 17.4314105 0.0608604281
+7 threshold_lod_cert320 34008 3331 0.00120084059 0.00101265823 0.0443147142 8.37120659 3.18855248 0.0174396698
+7 threshold_tree_cert160 17116 3331 0.00120048019 0.00265721878 0.0724483787 15.9460814 7.96907413 0.0302923721
+7 threshold_tree_cert320 34879 3331 0.000900630441 0.00139258134 0.0016989679 10.3507506 4.35626164 0.0150628345
+7 tree_cert160 18280 3331 0.00120048019 0.00240445457 0.0724479985 15.9460814 7.96907413 0.0302677072
+7 tree_cert320 27510 3331 0.00150060024 0.00164577795 0.0230378686 13.0961861 5.82136822 0.0217422314
+7 tree_heuristic160 17817 3331 0.00390039004 0.00392355398 0.0237195276 14.7171196 6.78835818 0.0244327114
+7 tree_heuristic320 33275 3331 0.00120084059 0.00113938473 0.00169754529 9.53719122 3.93388823 0.0140429249
+7 tree_normal160 17726 3331 0.00420042004 0.00405012024 0.00652206083 14.1742205 6.75198305 0.024078889
+7 tree_normal320 41223 3331 0.000300210147 0.000506393214 0.00125899052 8.47882618 3.28330528 0.0117168818
+
