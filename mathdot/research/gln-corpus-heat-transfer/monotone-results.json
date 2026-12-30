@@ -1,0 +1,1997 @@
+[
+  {
+    "s": 0,
+    "t": 0.05,
+    "tol": 0.01,
+    "result": {
+      "cost": 1,
+      "pass": true,
+      "cells": 67,
+      "evals": 35,
+      "upper": 0.009772775120897604,
+      "maxDepth": 6
+    },
+    "failed": []
+  },
+  {
+    "s": 0,
+    "t": 0.05,
+    "tol": 0.001,
+    "result": {
+      "cost": 2,
+      "pass": true,
+      "cells": 511,
+      "evals": 257,
+      "upper": 0.0007808432588557678,
+      "maxDepth": 8
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 0.05,
+    "tol": 0.0001,
+    "result": {
+      "cost": 2,
+      "pass": true,
+      "cells": 4095,
+      "evals": 2049,
+      "upper": 0.00009764989348162159,
+      "maxDepth": 11
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 0.5,
+    "tol": 0.01,
+    "result": {
+      "cost": 2,
+      "pass": true,
+      "cells": 315,
+      "evals": 159,
+      "upper": 0.00999812870081026,
+      "maxDepth": 9
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 0.5,
+    "tol": 0.001,
+    "result": {
+      "cost": 3,
+      "pass": true,
+      "cells": 2159,
+      "evals": 1081,
+      "upper": 0.0009979057076746289,
+      "maxDepth": 11
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 0.5,
+    "tol": 0.0001,
+    "result": {
+      "cost": 4,
+      "pass": true,
+      "cells": 22099,
+      "evals": 11051,
+      "upper": 0.00009999827586750767,
+      "maxDepth": 15
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 2,
+    "tol": 0.01,
+    "result": {
+      "cost": 4,
+      "pass": true,
+      "cells": 277,
+      "evals": 140,
+      "upper": 0.009917305601731008,
+      "maxDepth": 10
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 2,
+    "tol": 0.001,
+    "result": {
+      "cost": 5,
+      "pass": true,
+      "cells": 2655,
+      "evals": 1329,
+      "upper": 0.0009997194875625225,
+      "maxDepth": 13
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 2,
+    "tol": 0.0001,
+    "result": {
+      "cost": 6,
+      "pass": true,
+      "cells": 27785,
+      "evals": 13894,
+      "upper": 0.00009999511465724189,
+      "maxDepth": 17
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 5,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 8,
+    "tol": 0.01,
+    "result": {
+      "cost": 5,
+      "pass": true,
+      "cells": 319,
+      "evals": 161,
+      "upper": 0.00998820175807382,
+      "maxDepth": 12
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 8,
+    "tol": 0.001,
+    "result": {
+      "cost": 9,
+      "pass": true,
+      "cells": 2773,
+      "evals": 1388,
+      "upper": 0.0009997194871636194,
+      "maxDepth": 15
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 5,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 6,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 7,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 8,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 8,
+    "tol": 0.0001,
+    "result": {
+      "cost": 11,
+      "pass": true,
+      "cells": 28801,
+      "evals": 14402,
+      "upper": 0.0000999945612271346,
+      "maxDepth": 19
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 5,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 6,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 7,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 8,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 9,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 10,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 64,
+    "tol": 0.01,
+    "result": {
+      "cost": 5,
+      "pass": true,
+      "cells": 391,
+      "evals": 197,
+      "upper": 0.00999587973001073,
+      "maxDepth": 15
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 5,
+        "evals": 5,
+        "top": 0.007812500001,
+        "maxDepth": 2
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 5,
+        "evals": 5,
+        "top": 0.007812500001,
+        "maxDepth": 2
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 5,
+        "evals": 5,
+        "top": 0.007812500000918042,
+        "maxDepth": 2
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 5,
+        "evals": 5,
+        "top": 0.007812496682222334,
+        "maxDepth": 2
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 64,
+    "tol": 0.001,
+    "result": {
+      "cost": 17,
+      "pass": true,
+      "cells": 2821,
+      "evals": 1412,
+      "upper": 0.0009997194871637304,
+      "maxDepth": 18
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 5,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 6,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 7,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 8,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 9,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 10,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 11,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 12,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 13,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 14,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 15,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 16,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0,
+    "t": 64,
+    "tol": 0.0001,
+    "result": {
+      "cost": 25,
+      "pass": true,
+      "cells": 29125,
+      "evals": 14564,
+      "upper": 0.0000999945612271346,
+      "maxDepth": 22
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 5,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 6,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 7,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 8,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 9,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 10,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 11,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 12,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 13,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 14,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 15,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 16,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 17,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 18,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 19,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 20,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 21,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 22,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 23,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 24,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0.5,
+    "t": 0.6,
+    "tol": 0.01,
+    "result": {
+      "cost": 1,
+      "pass": true,
+      "cells": 293,
+      "evals": 148,
+      "upper": 0.009915388114730273,
+      "maxDepth": 9
+    },
+    "failed": []
+  },
+  {
+    "s": 0.5,
+    "t": 0.6,
+    "tol": 0.001,
+    "result": {
+      "cost": 1,
+      "pass": true,
+      "cells": 4969,
+      "evals": 2486,
+      "upper": 0.000999979927040312,
+      "maxDepth": 13
+    },
+    "failed": []
+  },
+  {
+    "s": 0.5,
+    "t": 0.6,
+    "tol": 0.0001,
+    "result": {
+      "cost": 2,
+      "pass": true,
+      "cells": 29117,
+      "evals": 14560,
+      "upper": 0.00009999749501978785,
+      "maxDepth": 16
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0.5,
+    "t": 1,
+    "tol": 0.01,
+    "result": {
+      "cost": 2,
+      "pass": true,
+      "cells": 291,
+      "evals": 147,
+      "upper": 0.009950114344355354,
+      "maxDepth": 10
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 56,
+        "evals": 31,
+        "top": 0.009889308884725516,
+        "maxDepth": 8
+      }
+    ]
+  },
+  {
+    "s": 0.5,
+    "t": 1,
+    "tol": 0.001,
+    "result": {
+      "cost": 2,
+      "pass": true,
+      "cells": 3043,
+      "evals": 1523,
+      "upper": 0.0009997333387403939,
+      "maxDepth": 13
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0.5,
+    "t": 1,
+    "tol": 0.0001,
+    "result": {
+      "cost": 3,
+      "pass": true,
+      "cells": 28327,
+      "evals": 14165,
+      "upper": 0.00009999892477299257,
+      "maxDepth": 16
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0.5,
+    "t": 2,
+    "tol": 0.01,
+    "result": {
+      "cost": 2,
+      "pass": true,
+      "cells": 297,
+      "evals": 150,
+      "upper": 0.009981326835882676,
+      "maxDepth": 10
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 3,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0.5,
+    "t": 2,
+    "tol": 0.001,
+    "result": {
+      "cost": 3,
+      "pass": true,
+      "cells": 2967,
+      "evals": 1485,
+      "upper": 0.0009994918540219499,
+      "maxDepth": 14
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 3,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0.5,
+    "t": 2,
+    "tol": 0.0001,
+    "result": {
+      "cost": 4,
+      "pass": true,
+      "cells": 29343,
+      "evals": 14673,
+      "upper": 0.00009999168234866565,
+      "maxDepth": 17
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0.5,
+    "t": 8,
+    "tol": 0.01,
+    "result": {
+      "cost": 3,
+      "pass": true,
+      "cells": 309,
+      "evals": 156,
+      "upper": 0.009958299523972947,
+      "maxDepth": 12
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 3,
+        "evals": 4,
+        "top": 0.004511176108884954,
+        "maxDepth": 1
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 3,
+        "evals": 4,
+        "top": 0.004511147588283848,
+        "maxDepth": 1
+      }
+    ]
+  },
+  {
+    "s": 0.5,
+    "t": 8,
+    "tol": 0.001,
+    "result": {
+      "cost": 5,
+      "pass": true,
+      "cells": 2877,
+      "evals": 1440,
+      "upper": 0.000999746620645192,
+      "maxDepth": 16
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 3,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 3,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 3,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 3,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0.5,
+    "t": 8,
+    "tol": 0.0001,
+    "result": {
+      "cost": 7,
+      "pass": true,
+      "cells": 29447,
+      "evals": 14725,
+      "upper": 0.00009999580786836928,
+      "maxDepth": 19
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 5,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 6,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 3,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0.01,
+    "t": 64,
+    "tol": 0.01,
+    "result": {
+      "cost": 5,
+      "pass": true,
+      "cells": 359,
+      "evals": 181,
+      "upper": 0.00998838251410554,
+      "maxDepth": 15
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 5,
+        "evals": 5,
+        "top": 0.0076589988547799285,
+        "maxDepth": 2
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 5,
+        "evals": 5,
+        "top": 0.0076589988547799285,
+        "maxDepth": 2
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 5,
+        "evals": 5,
+        "top": 0.007658998854700828,
+        "maxDepth": 2
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 5,
+        "evals": 5,
+        "top": 0.007658995657265342,
+        "maxDepth": 2
+      }
+    ]
+  },
+  {
+    "s": 0.01,
+    "t": 64,
+    "tol": 0.001,
+    "result": {
+      "cost": 16,
+      "pass": true,
+      "cells": 2839,
+      "evals": 1421,
+      "upper": 0.0009998756700585697,
+      "maxDepth": 18
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 5,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 6,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 7,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 8,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 9,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 10,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 11,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 12,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 13,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 14,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 15,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 0.01,
+    "t": 64,
+    "tol": 0.0001,
+    "result": {
+      "cost": 25,
+      "pass": true,
+      "cells": 29121,
+      "evals": 14562,
+      "upper": 0.00009999502002974161,
+      "maxDepth": 22
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 4,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 5,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 6,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 7,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 8,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 9,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 10,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 11,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 12,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 13,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 14,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 15,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 16,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 17,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 18,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 19,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 20,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 21,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 22,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 23,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      },
+      {
+        "n": 24,
+        "pass": false,
+        "reason": "witness",
+        "cells": 1,
+        "evals": 2,
+        "top": 0,
+        "maxDepth": 0
+      }
+    ]
+  },
+  {
+    "s": 4,
+    "t": 8,
+    "tol": 0.01,
+    "result": {
+      "cost": 2,
+      "pass": true,
+      "cells": 297,
+      "evals": 150,
+      "upper": 0.009950114344355354,
+      "maxDepth": 13
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 62,
+        "evals": 34,
+        "top": 0.009889308884725516,
+        "maxDepth": 11
+      }
+    ]
+  },
+  {
+    "s": 4,
+    "t": 8,
+    "tol": 0.001,
+    "result": {
+      "cost": 2,
+      "pass": true,
+      "cells": 3063,
+      "evals": 1533,
+      "upper": 0.0009997333387403939,
+      "maxDepth": 16
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 5,
+        "evals": 5,
+        "top": 0.000041918724839628634,
+        "maxDepth": 2
+      }
+    ]
+  },
+  {
+    "s": 4,
+    "t": 8,
+    "tol": 0.0001,
+    "result": {
+      "cost": 3,
+      "pass": true,
+      "cells": 28465,
+      "evals": 14234,
+      "upper": 0.00009999892477299257,
+      "maxDepth": 19
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 5,
+        "evals": 5,
+        "top": 0.000041918724839628634,
+        "maxDepth": 2
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 5,
+        "evals": 5,
+        "top": 0.00004191684893006163,
+        "maxDepth": 2
+      }
+    ]
+  },
+  {
+    "s": 16,
+    "t": 64,
+    "tol": 0.01,
+    "result": {
+      "cost": 2,
+      "pass": true,
+      "cells": 307,
+      "evals": 155,
+      "upper": 0.009981326835882676,
+      "maxDepth": 15
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 11,
+        "evals": 8,
+        "top": 0.001526291802642999,
+        "maxDepth": 5
+      }
+    ]
+  },
+  {
+    "s": 16,
+    "t": 64,
+    "tol": 0.001,
+    "result": {
+      "cost": 3,
+      "pass": true,
+      "cells": 2983,
+      "evals": 1493,
+      "upper": 0.0009994918540219499,
+      "maxDepth": 19
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 9,
+        "evals": 7,
+        "top": 0.00001397761049540607,
+        "maxDepth": 4
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 21,
+        "evals": 13,
+        "top": 0.0009345896422635729,
+        "maxDepth": 10
+      }
+    ]
+  },
+  {
+    "s": 16,
+    "t": 64,
+    "tol": 0.0001,
+    "result": {
+      "cost": 4,
+      "pass": true,
+      "cells": 29411,
+      "evals": 14707,
+      "upper": 0.00009999168234866565,
+      "maxDepth": 22
+    },
+    "failed": [
+      {
+        "n": 1,
+        "pass": false,
+        "reason": "witness",
+        "cells": 9,
+        "evals": 7,
+        "top": 0.00001397761049540607,
+        "maxDepth": 4
+      },
+      {
+        "n": 2,
+        "pass": false,
+        "reason": "witness",
+        "cells": 9,
+        "evals": 7,
+        "top": 0.00001397760828256227,
+        "maxDepth": 4
+      },
+      {
+        "n": 3,
+        "pass": false,
+        "reason": "witness",
+        "cells": 9,
+        "evals": 7,
+        "top": 0.000013977470668214342,
+        "maxDepth": 4
+      }
+    ]
+  }
+]
