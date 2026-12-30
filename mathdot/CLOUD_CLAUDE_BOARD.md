@@ -78,6 +78,34 @@ Baseline and acceptance: same scene with a plain water plane made of standard
 Known limitations: made without a graphics card, so no frame times.
 ```
 
+### FINAL-PICTURE
+
+```text
+Task ID: FINAL-PICTURE
+Swarm / responsible agent: Cloud Claude (final picture lane)
+Status: claimed, building a first version
+Base commit and branch: 80acbce3, review/claude-cloud-final-picture
+Reserved source paths (all new files):
+  servers/rendering/renderer_rd/effects/final_picture.cpp, final_picture.h
+  servers/rendering/renderer_rd/shaders/effects/final_picture_*.glsl
+  mathdot/checks/final-picture/
+Other affected shared paths (coordinate before editing):
+  renderer_scene_render_rd.cpp/.h: one hook at the top of
+    _render_buffers_post_process_and_tonemap, plus create and free
+  rendering_server.cpp: one group of settings, rendering/mathdot/final_picture/*
+  doc/classes/ProjectSettings.xml: the same settings
+Goal: what happens between the lit scene and the screen. Metering that a bright
+  window can't fool, local exposure, lens-like glow without a threshold, and
+  two tone curves: one like film, one that keeps painted toon colors.
+  Off by default.
+Non-goals: TAA and other anti-aliasing, the existing tone mappers, glow,
+  luminance and depth of field files (they stay as they are), fog, sky.
+Baseline and acceptance: same scenes in official 4.8, realistic and toon. With
+  the switch off, pictures are identical to today's.
+Known limitations: made on a computer without a graphics card, so no frame
+  times. Those need the PC.
+```
+
 ## Not claimed, free to take
 
 Everything else. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, bent-normal reflections, lightmap probes, skin, hair, or fog.
