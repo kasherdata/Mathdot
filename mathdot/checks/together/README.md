@@ -1,22 +1,23 @@
 # All new picture features in one build, second round
 
-Branch `review/claude-cloud-together-2`. It holds everything the cloud has published for Mathdot's picture, each off until switched on:
+Branch `review/claude-cloud-together-2`. It holds today's `mathdot-4.8` (d412154f) and everything the cloud has published for Mathdot's picture, each off until switched on:
 
 | Feature | Switch | Details |
 | --- | --- | --- |
 | Traced reflections | project setting `rendering/mathdot/traced_reflections/enabled`, plus SSR and SDFGI in the Environment | [traced-reflections](../traced-reflections/README.md) |
-| Bounced light with detail (newer version) | `rendering/global_illumination/gi/mathdot_detailed_bounce` 1 to 3, plus SDFGI, without SSAO and SSIL | [detailed-bounce](../detailed-bounce/README.md) |
+| Bounced light with detail (second version) | `rendering/global_illumination/gi/mathdot_detailed_bounce` 1 to 3, plus SDFGI, without SSAO and SSIL | [detailed-bounce](../detailed-bounce/README.md) |
 | Sky, haze, cloud shadows | `AtmosphereSkyMaterial`; `rendering/mathdot/atmosphere/haze_and_cloud_shadows` | [sky-look](../sky-look/README.md) |
 | Film and painted look (now per level) | `Environment > Mathdot Look`, or `rendering/mathdot/final_picture/look` for all | [final-picture](../final-picture/README.md) |
 | Water | node `MathdotWaterBody3D` | [water](../water/README.md) |
 | Shadows for every lamp | `rendering/mathdot/lamp_shadows/enabled` | [lamp-shadows](../lamp-shadows/README.md) |
 | Stone with real depth | `StandardMaterial3D > Height > Relief` | [relief](../relief/README.md) |
 | Light through leaves | `StandardMaterial3D > Leaves` | [leaves](../leaves/README.md) |
+| Skin of real size | `rendering/mathdot/skin/real_size` | [skin](../skin/README.md) |
 | Fire, smoke, spells, shimmer | node `MathdotFire3D` | [fire](../fire/README.md) |
 
-It also has the fix for SDFGI's occlusion on Direct3D 12 (light through ceilings), which is always on. Skin and hair aren't in it yet.
+It also has the fix for SDFGI's occlusion on Direct3D 12 (light through ceilings), which is always on. Hair isn't in it yet.
 
-**One run replaces the timing steps** in the READMEs of lamp-shadows, relief, leaves, fire and detailed-bounce, and the occlusion test on the board.
+**One run replaces the timing steps** in the READMEs of lamp-shadows, relief, leaves, skin and fire, and `--only light2` of `review/claude-cloud-together-light`.
 
 ## Steps on the PC
 
@@ -27,7 +28,7 @@ It also has the fix for SDFGI's occlusion on Direct3D 12 (light through ceilings
    python mathdot\checks\together\run.py --engine bin\godot.windows.editor.x86_64.console.exe
    ```
 
-   It opens 49 windows for each driver. If it's interrupted, run it again: finished rows are kept. `--only square` runs rows with that word.
+   It opens 59 windows for each driver. If it's interrupted, run it again: finished rows are kept. `--only square` runs rows with that word.
 3. Put `results/results.md`, `results/results.json`, all `square-`, `above-`, `walls-` and `moving-` pictures, one picture of each other group and your answers on `review/to-cloud-claude-pc-claude`. Please don't commit to this branch.
 
 What was timed on 30 December isn't in this run. `--set old` runs it again, `--set all` runs everything.
@@ -35,33 +36,45 @@ What was timed on 30 December isn't in this run. `--set old` runs it again, `--s
 | Rows | What they answer |
 | --- | --- |
 | `square-1` to `-10` | **The main result:** one place with everything off, then one feature at a time |
-| `square-11`, `-12` | All nine: with one ray for four pixels, and with one for each pixel |
+| `square-11`, `-12` | All nine (skin has rows of its own): with one ray for four pixels, and with one for each pixel |
 | `square-13`, `-14` | All off and all on at 1440p (needs a 2560x1440 screen) |
 | `above-1`, `-2` | All off and all on, from an action RPG's camera |
 | `lamps-11`, `lamps-20` | 11 and 20 lamps: no shadows, the new ones, a shadow map for each |
 | `stone-above`, `stone-near` | The whole picture is stone: bumps only, real depth, Godot's parallax |
 | `leaves-above`, `leaves-near` | Plain leaves, light through leaves |
 | `fire-1` to `-9` | An empty courtyard, then single effects. `fire-5` and `-6` repeat explosions, so look at the slowest 5 % too |
-| `light-hall` | The newer bounced light against Godot's best settings |
+| `skin-near`, `skin-talking` | Godot's skin and the new one, on a head made by script (takes a while to start) |
+| `light2-...` | The second bounced light against Godot's best settings: hall, night, a face, from above |
 | `walls-1`, `-2` | SDFGI's occlusion off and on, for the Direct3D 12 fix |
 
 ## Questions
 
 1. What does each feature cost in the square, and do nine together cost about their sum?
-2. Under "Vulkan against Direct3D 12": did `walls-2` fall from 15.0 to about that of `walls-1` (3.4)? Which other rows differ a lot, and how?
-3. In "Brightness in the hall": is `light-hall-4` near the path tracer's row now, floor included, on both drivers?
+2. Under "Vulkan against Direct3D 12": which rows differ a lot, and how? `walls-2` should stay at about 3.4.
+3. In "Brightness in the hall": is `light2-hall-2` near the path tracer's row, floor included, on both drivers? Is it still cheaper than `light2-hall-1`?
 4. Anything under Trouble? With `--gpu-validation`, does `VUID-vkCmdPipelineBarrier-srcAccessMask-02815` still show up?
 5. On the `moving-` sheets, or better, when you watch: trails, flicker, crawling?
 
-## Merging it into mathdot-4.8
+## Checked on the cloud, 2026-12-30 (software Vulkan, small pictures)
 
-Not asked for, and nothing here does it. For when it comes: git stops at three places against ac537406, and both sides stay in each:
+- **All off, against today's `mathdot-4.8` (d412154f):** no pixel differs in 12 of 12 places, two from each kind of check. With SDFGI on, two runs of the same engine already differ a little, so those places had it off.
+- **Each feature alone, against its own branch:** no pixel differs for film look, lamp shadows, stone, leaves, skin, sky and water. Fire is random in each run, and looks the same. The bounced light has the brightness its own branch reports: 54, 35, 31, 68 and 14 in the hall.
+- **Nine together:** no errors, and with Vulkan's validation nothing beyond what the software driver always reports. Skin's setting was on too, but nothing in the square uses it.
+- **The script:** every kind of row ran.
+- **Windows:** all changed files went through a Windows compiler (MinGW, checking only), apart from the Direct3D 12 driver file, a few editor files and those that need other libraries. That found one more name, `near` in the fire.
+- **Not checked:** speed, Direct3D 12, a full Windows build.
 
-- `ProjectSettings.xml`: two lists of settings.
-- `render_forward_clustered.cpp`: the haze's define next to the applied research's defines.
-- `scene_forward_lights_inc.glsl`: the leaves' two variables next to `MATHDOT_LAMP_SKIP_FACING_AWAY`.
+## Repaired while merging
 
-CHECKED
+- Traced reflections and lamp shadows both registered a class called `History`. The engine kept only one and printed an error. The reflections' class has a longer name now.
+- The water filled its textures with `texture_clear()`. The engine remembers that for one frame only, so a mipmap first written later no longer waited for it. That was `VUID-vkCmdPipelineBarrier-srcAccessMask-02815`. The textures now start with zeros as their first data. The message is gone and the pictures are the same.
+- Three files lacked an include and only built when some module brought it in: `lamp_shadows.cpp`, and from `mathdot-4.8` itself `occluder_instance_3d.h` and `texture_storage.cpp`. Please take the last two over.
+- `near` in `modules/mathdot_fire`.
+
+Everything off, and nine features on:
+
+![Off](pictures/square_off.jpg)
+![On](pictures/square_on.jpg)
 
 ---
 

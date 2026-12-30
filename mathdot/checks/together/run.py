@@ -20,13 +20,14 @@ RAYS = "global_illumination/gi/mathdot_detailed_bounce="  # 1: one ray per four 
 
 
 LAMPS = "mathdot/lamp_shadows/enabled=true"
+SKIN = "mathdot/skin/real_size=true"
 # What an ordinary game has on at 1080p: one ray for four pixels, both for reflections and bounced light.
 SQUARE = [TRACED, HAZE, LAMPS, RAYS + "1"] + LIGHT
 SQUARE_ON = "sky=atmo water=new fire=new relief=1 leaves=1 look=1 ssao=0"
 
 
 def new_rows():
-    """The square shows all nine features in one place, one at a time and then together."""
+    """The square shows nine features in one place, one at a time and then together."""
     r = [
         ("square-1-all-off", "square", "", [], None),
         ("square-2-reflections", "square", "", [TRACED], None),
@@ -59,6 +60,10 @@ def new_rows():
         ("leaves-above-2-new", "leaves", "mode=new", [], None),
         ("leaves-near-1-plain", "leaves", "mode=plain cam=near", [], None),
         ("leaves-near-2-new", "leaves", "mode=new cam=near", [], None),
+        ("skin-near-1-godot", "skin", "mode=godot", [], None),
+        ("skin-near-2-new", "skin", "mode=new", [SKIN], None),
+        ("skin-talking-1-godot", "skin", "mode=godot cam=talk", [], None),
+        ("skin-talking-2-new", "skin", "mode=new cam=talk", [SKIN], None),
         ("fire-1-none", "fire", "fx=none", [], None),
         ("fire-2-one-small-fire", "fire", "fx=brazier", [], None),
         ("fire-3-the-same-as-flat-cards", "fire", "fx=brazier look=cards", [], None),
@@ -69,7 +74,7 @@ def new_rows():
         ("fire-8-campfire-with-shimmer", "fire", "fx=campfire set=heat_haze:1", [], None),
         ("fire-9-smoke-in-the-sun", "fire", "fx=smoke day=1", [], None),
     ]
-    # Measured before, and changed since: the bounced light, and SDFGI's occlusion on Direct3D 12.
+    # Measured before, and changed since: the bounced light (light2), and SDFGI's occlusion on Direct3D 12.
     again = ("light2-hall", "light2-night", "light2-face", "light2-above", "walls-")
     return r + [row for row in rows() if row[0].startswith(again)]
 
@@ -230,7 +235,7 @@ def copy_place(place, target):
         shutil.copy(CHECKS / "leaves" / "project" / "main.gd", target / "leaves.gd")
     elif place == "fire":
         shutil.copytree(CHECKS / "fire", target, ignore=shutil.ignore_patterns("pictures", ".godot", "work"))
-    elif place in ("lamp-shadows", "relief", "leaves"):
+    elif place in ("lamp-shadows", "relief", "leaves", "skin"):
         shutil.copytree(CHECKS / place / "project", target, ignore=shutil.ignore_patterns(".godot"))
     elif place == "reflections":
         shutil.copytree(CHECKS / "traced-reflections" / "project", target)
