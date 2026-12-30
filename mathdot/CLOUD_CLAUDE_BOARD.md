@@ -106,6 +106,38 @@ Known limitations: made on a computer without a graphics card, so no frame
   times. Those need the PC.
 ```
 
+### RT-REFLECTIONS
+
+```text
+Task ID: RT-REFLECTIONS
+Swarm / responsible agent: Cloud Claude, reflections lane
+Status: claimed, building a first version
+Base commit and branch: 80acbce3, review/claude-cloud-reflections
+Reserved source paths (all new files):
+  servers/rendering/renderer_rd/effects/traced_reflections.cpp, .h
+  servers/rendering/renderer_rd/shaders/effects/traced_reflections_*.glsl
+  mathdot/checks/traced-reflections/, mathdot/research/traced-reflections/
+Other affected shared paths (small hooks):
+  effects/ss_effects.cpp, .h: stop after the depth pyramid when asked to
+  forward_clustered/render_forward_clustered.cpp, .h: _process_ssr calls the
+    new effect, and one flag for the scene shader
+  shaders/forward_clustered/scene_forward_clustered.glsl and _inc.glsl: skip
+    the fade at roughness 0.6 to 0.7 when that flag is set
+  rendering_server.cpp: settings under rendering/mathdot/traced_reflections/*
+  doc/classes/ProjectSettings.xml: the same settings
+Read only: environment/gi.cpp, gi.h, gi.glsl. The effect binds SDFGI's distance
+  fields and light by itself, so nothing changes there.
+Goal: reflections that go on when the reflected thing is off screen or hidden,
+  and on rougher surfaces. Rays go through the depth pyramid first, then
+  through SDFGI's distance fields, then to the sky, and a filter over
+  neighbors and time removes the noise. Off by default.
+Non-goals: bounced diffuse light, water, reflection probes, the old screen
+  space reflections (they stay as they are), clearcoat.
+Baseline and acceptance: same scenes in official 4.8. With the switch off,
+  pictures are identical to today's.
+Known limitations: made without a graphics card, so no frame times.
+```
+
 ## Not claimed, free to take
 
 Everything else. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, bent-normal reflections, lightmap probes, skin, hair, or fog.
