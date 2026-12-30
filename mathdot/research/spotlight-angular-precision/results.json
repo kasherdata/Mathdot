@@ -1,0 +1,2540 @@
+[
+  {
+    "0.01:nativeHalf": {
+      "n": 2048,
+      "finite": 1016,
+      "max": 1,
+      "bad01": 736,
+      "bad001": 778,
+      "nonfinite": 1032,
+      "outsideLeak": 282,
+      "insideBlack": 0,
+      "halfMismatch": 795,
+      "rms": 0.6118451004609589
+    },
+    "all:nativeHalf": {
+      "n": 30720,
+      "finite": 29688,
+      "max": 1,
+      "bad01": 11436,
+      "bad001": 13460,
+      "nonfinite": 1032,
+      "outsideLeak": 2258,
+      "insideBlack": 3750,
+      "halfMismatch": 16655,
+      "rms": 0.40269260849812855
+    },
+    "0.01:nativeF32": {
+      "n": 2048,
+      "finite": 102,
+      "max": 1,
+      "bad01": 66,
+      "bad001": 71,
+      "nonfinite": 1946,
+      "outsideLeak": 18,
+      "insideBlack": 0,
+      "halfMismatch": 72,
+      "rms": 0.5246671642885438
+    },
+    "all:nativeF32": {
+      "n": 30720,
+      "finite": 28774,
+      "max": 1,
+      "bad01": 2990,
+      "bad001": 4621,
+      "nonfinite": 1946,
+      "outsideLeak": 185,
+      "insideBlack": 632,
+      "halfMismatch": 6871,
+      "rms": 0.13385002300553292
+    },
+    "0.01:renormF32": {
+      "n": 2048,
+      "finite": 212,
+      "max": 1,
+      "bad01": 148,
+      "bad001": 159,
+      "nonfinite": 1836,
+      "outsideLeak": 43,
+      "insideBlack": 0,
+      "halfMismatch": 161,
+      "rms": 0.5474765224453829
+    },
+    "all:renormF32": {
+      "n": 30720,
+      "finite": 28884,
+      "max": 1,
+      "bad01": 3188,
+      "bad001": 4826,
+      "nonfinite": 1836,
+      "outsideLeak": 318,
+      "insideBlack": 498,
+      "halfMismatch": 7036,
+      "rms": 0.14337670653564222
+    },
+    "0.01:chordOldDen": {
+      "n": 2048,
+      "finite": 2025,
+      "max": 1,
+      "bad01": 1371,
+      "bad001": 1409,
+      "nonfinite": 23,
+      "outsideLeak": 0,
+      "insideBlack": 1371,
+      "halfMismatch": 1436,
+      "rms": 0.629634529415486
+    },
+    "all:chordOldDen": {
+      "n": 30720,
+      "finite": 30697,
+      "max": 1,
+      "bad01": 2421,
+      "bad001": 4496,
+      "nonfinite": 23,
+      "outsideLeak": 125,
+      "insideBlack": 1500,
+      "halfMismatch": 6722,
+      "rms": 0.16250944707572568
+    },
+    "0.01:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.006019041979802742,
+      "bad01": 0,
+      "bad001": 22,
+      "nonfinite": 0,
+      "outsideLeak": 1,
+      "insideBlack": 0,
+      "halfMismatch": 330,
+      "rms": 0.00028807043696023126
+    },
+    "all:chordStableDen": {
+      "n": 30720,
+      "finite": 30720,
+      "max": 0.006019041979802742,
+      "bad01": 0,
+      "bad001": 34,
+      "nonfinite": 0,
+      "outsideLeak": 1,
+      "insideBlack": 0,
+      "halfMismatch": 1456,
+      "rms": 0.00008610156655672434
+    },
+    "0.01:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.006019041979802742,
+      "bad01": 0,
+      "bad001": 22,
+      "nonfinite": 0,
+      "outsideLeak": 1,
+      "insideBlack": 0,
+      "halfMismatch": 335,
+      "rms": 0.00029286814229382923
+    },
+    "all:chordRenorm": {
+      "n": 30720,
+      "finite": 30720,
+      "max": 0.006019041979802742,
+      "bad01": 0,
+      "bad001": 34,
+      "nonfinite": 0,
+      "outsideLeak": 1,
+      "insideBlack": 0,
+      "halfMismatch": 1411,
+      "rms": 0.00008790882503742465
+    },
+    "0.01:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.006019041979802742,
+      "bad01": 0,
+      "bad001": 22,
+      "nonfinite": 0,
+      "outsideLeak": 1,
+      "insideBlack": 0,
+      "halfMismatch": 335,
+      "rms": 0.00029288115948215935
+    },
+    "all:crossHybrid": {
+      "n": 30720,
+      "finite": 30720,
+      "max": 0.006019041979802742,
+      "bad01": 0,
+      "bad001": 34,
+      "nonfinite": 0,
+      "outsideLeak": 1,
+      "insideBlack": 0,
+      "halfMismatch": 1332,
+      "rms": 0.00008791567189025456
+    },
+    "0.01:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.005975709403051033,
+      "bad01": 0,
+      "bad001": 21,
+      "nonfinite": 0,
+      "outsideLeak": 1,
+      "insideBlack": 0,
+      "halfMismatch": 330,
+      "rms": 0.0002978897787308363
+    },
+    "all:chordHalfOut": {
+      "n": 30720,
+      "finite": 30720,
+      "max": 0.005975709403051033,
+      "bad01": 0,
+      "bad001": 33,
+      "nonfinite": 0,
+      "outsideLeak": 1,
+      "insideBlack": 0,
+      "halfMismatch": 1456,
+      "rms": 0.00011720928823856864
+    },
+    "0.02:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 1,
+      "bad01": 1456,
+      "bad001": 1507,
+      "nonfinite": 0,
+      "outsideLeak": 321,
+      "insideBlack": 677,
+      "halfMismatch": 1539,
+      "rms": 0.6311248751276014
+    },
+    "0.02:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 1,
+      "bad01": 1099,
+      "bad001": 1178,
+      "nonfinite": 0,
+      "outsideLeak": 97,
+      "insideBlack": 471,
+      "halfMismatch": 1224,
+      "rms": 0.4574044634517911
+    },
+    "0.02:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 1,
+      "bad01": 1142,
+      "bad001": 1220,
+      "nonfinite": 0,
+      "outsideLeak": 166,
+      "insideBlack": 365,
+      "halfMismatch": 1260,
+      "rms": 0.47537447830678325
+    },
+    "0.02:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.27356516104298456,
+      "bad01": 232,
+      "bad001": 842,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 52,
+      "halfMismatch": 966,
+      "rms": 0.022212068740281823
+    },
+    "0.02:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.002629313971781233,
+      "bad01": 0,
+      "bad001": 11,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 233,
+      "rms": 0.00015539442793551384
+    },
+    "0.02:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0027426487894409712,
+      "bad01": 0,
+      "bad001": 11,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 240,
+      "rms": 0.000161566876137441
+    },
+    "0.02:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0027426487894409712,
+      "bad01": 0,
+      "bad001": 11,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 240,
+      "rms": 0.000161594018286824
+    },
+    "0.02:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0026290755532021315,
+      "bad01": 0,
+      "bad001": 11,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 233,
+      "rms": 0.0001755478296830945
+    },
+    "0.05:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 1,
+      "bad01": 1481,
+      "bad001": 1538,
+      "nonfinite": 0,
+      "outsideLeak": 315,
+      "insideBlack": 687,
+      "halfMismatch": 1573,
+      "rms": 0.6390969040406531
+    },
+    "0.05:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.999295302933997,
+      "bad01": 876,
+      "bad001": 1042,
+      "nonfinite": 0,
+      "outsideLeak": 6,
+      "insideBlack": 132,
+      "halfMismatch": 1103,
+      "rms": 0.15183855328327234
+    },
+    "0.05:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.998477578163147,
+      "bad01": 878,
+      "bad001": 1040,
+      "nonfinite": 0,
+      "outsideLeak": 20,
+      "insideBlack": 108,
+      "halfMismatch": 1104,
+      "rms": 0.15965036647318334
+    },
+    "0.05:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.6328790507515479,
+      "bad01": 492,
+      "bad001": 935,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 77,
+      "halfMismatch": 1027,
+      "rms": 0.04533613037286872
+    },
+    "0.05:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.001203846111883622,
+      "bad01": 0,
+      "bad001": 1,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 160,
+      "rms": 0.00005759567406815106
+    },
+    "0.05:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.001203846111883622,
+      "bad01": 0,
+      "bad001": 1,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 160,
+      "rms": 0.00005790083577317681
+    },
+    "0.05:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0012054554372925574,
+      "bad01": 0,
+      "bad001": 1,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 160,
+      "rms": 0.00005791789720472638
+    },
+    "0.05:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0012062302976746375,
+      "bad01": 0,
+      "bad001": 1,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 160,
+      "rms": 0.00010007369860605087
+    },
+    "0.1:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 1,
+      "bad01": 1465,
+      "bad001": 1524,
+      "nonfinite": 0,
+      "outsideLeak": 293,
+      "insideBlack": 681,
+      "halfMismatch": 1555,
+      "rms": 0.6255961684806572
+    },
+    "0.1:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.722152590751648,
+      "bad01": 692,
+      "bad001": 1026,
+      "nonfinite": 0,
+      "outsideLeak": 39,
+      "insideBlack": 25,
+      "halfMismatch": 1132,
+      "rms": 0.07238813369069974
+    },
+    "0.1:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.8593720197677612,
+      "bad01": 733,
+      "bad001": 1045,
+      "nonfinite": 0,
+      "outsideLeak": 53,
+      "insideBlack": 22,
+      "halfMismatch": 1140,
+      "rms": 0.08346304357019001
+    },
+    "0.1:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.2425244728409779,
+      "bad01": 270,
+      "bad001": 982,
+      "nonfinite": 0,
+      "outsideLeak": 95,
+      "insideBlack": 0,
+      "halfMismatch": 1128,
+      "rms": 0.03589958263521942
+    },
+    "0.1:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0004686368375799166,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 113,
+      "rms": 0.000024914124194446342
+    },
+    "0.1:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0004686368375799166,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 112,
+      "rms": 0.00002335775973688994
+    },
+    "0.1:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0004686368375799166,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 112,
+      "rms": 0.000023360927765592612
+    },
+    "0.1:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0004686368375799166,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 113,
+      "rms": 0.00008440197621273102
+    },
+    "0.25:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 1,
+      "bad01": 1410,
+      "bad001": 1470,
+      "nonfinite": 0,
+      "outsideLeak": 305,
+      "insideBlack": 642,
+      "halfMismatch": 1514,
+      "rms": 0.6136680781519375
+    },
+    "0.25:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.235810798039655,
+      "bad01": 179,
+      "bad001": 734,
+      "nonfinite": 0,
+      "outsideLeak": 5,
+      "insideBlack": 4,
+      "halfMismatch": 982,
+      "rms": 0.01894188092485112
+    },
+    "0.25:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.235810798039655,
+      "bad01": 207,
+      "bad001": 748,
+      "nonfinite": 0,
+      "outsideLeak": 10,
+      "insideBlack": 3,
+      "halfMismatch": 985,
+      "rms": 0.019153258354723163
+    },
+    "0.25:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.029022276401519775,
+      "bad01": 56,
+      "bad001": 241,
+      "nonfinite": 0,
+      "outsideLeak": 20,
+      "insideBlack": 0,
+      "halfMismatch": 780,
+      "rms": 0.0042234576250342075
+    },
+    "0.25:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00014680824819113258,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 98,
+      "rms": 0.000010012046490983294
+    },
+    "0.25:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00014680824819113258,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 99,
+      "rms": 0.00001058159457087954
+    },
+    "0.25:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00014567575994040016,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 99,
+      "rms": 0.000010552203392654093
+    },
+    "0.25:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0002493911888943323,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 98,
+      "rms": 0.0000814456821191039
+    },
+    "0.5:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 1,
+      "bad01": 1421,
+      "bad001": 1488,
+      "nonfinite": 0,
+      "outsideLeak": 291,
+      "insideBlack": 604,
+      "halfMismatch": 1528,
+      "rms": 0.5854706029424978
+    },
+    "0.5:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.1636555199906311,
+      "bad01": 60,
+      "bad001": 427,
+      "nonfinite": 0,
+      "outsideLeak": 13,
+      "insideBlack": 0,
+      "halfMismatch": 902,
+      "rms": 0.010967885948258505
+    },
+    "0.5:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.13497549843458223,
+      "bad01": 61,
+      "bad001": 467,
+      "nonfinite": 0,
+      "outsideLeak": 16,
+      "insideBlack": 0,
+      "halfMismatch": 908,
+      "rms": 0.009261598609032582
+    },
+    "0.5:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.004447834250313698,
+      "bad01": 0,
+      "bad001": 63,
+      "nonfinite": 0,
+      "outsideLeak": 10,
+      "insideBlack": 0,
+      "halfMismatch": 461,
+      "rms": 0.0006291654183983518
+    },
+    "0.5:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00007410502134030938,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 62,
+      "rms": 0.000004795791172269779
+    },
+    "0.5:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00007410502134030938,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 63,
+      "rms": 0.000004923217051607217
+    },
+    "0.5:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00007315134702390313,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 64,
+      "rms": 0.000004930215974423234
+    },
+    "0.5:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0002449991076275415,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 62,
+      "rms": 0.00008320576798024683
+    },
+    "1:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 1,
+      "bad01": 1285,
+      "bad001": 1383,
+      "nonfinite": 0,
+      "outsideLeak": 231,
+      "insideBlack": 341,
+      "halfMismatch": 1429,
+      "rms": 0.4494006426288142
+    },
+    "1:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.058203816919036866,
+      "bad01": 16,
+      "bad001": 112,
+      "nonfinite": 0,
+      "outsideLeak": 4,
+      "insideBlack": 0,
+      "halfMismatch": 697,
+      "rms": 0.003276166319901008
+    },
+    "1:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.058203816919036866,
+      "bad01": 17,
+      "bad001": 111,
+      "nonfinite": 0,
+      "outsideLeak": 4,
+      "insideBlack": 0,
+      "halfMismatch": 686,
+      "rms": 0.0030487788236326107
+    },
+    "1:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0013863437377090726,
+      "bad01": 0,
+      "bad001": 24,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 260,
+      "rms": 0.0001532314843667943
+    },
+    "1:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00004535843955233432,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 45,
+      "rms": 0.0000025863720587632627
+    },
+    "1:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00004535843955233432,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 48,
+      "rms": 0.000002644162000613088
+    },
+    "1:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00004585357528996692,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 48,
+      "rms": 0.0000026498425860197076
+    },
+    "1:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00024383951269180137,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 45,
+      "rms": 0.00007833172801743469
+    },
+    "2:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.9998907446861267,
+      "bad01": 1052,
+      "bad001": 1180,
+      "nonfinite": 0,
+      "outsideLeak": 105,
+      "insideBlack": 79,
+      "halfMismatch": 1230,
+      "rms": 0.20117511339936792
+    },
+    "2:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.01349761692993301,
+      "bad01": 2,
+      "bad001": 29,
+      "nonfinite": 0,
+      "outsideLeak": 3,
+      "insideBlack": 0,
+      "halfMismatch": 364,
+      "rms": 0.0004620692733796281
+    },
+    "2:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.018929228323166902,
+      "bad01": 2,
+      "bad001": 35,
+      "nonfinite": 0,
+      "outsideLeak": 6,
+      "insideBlack": 0,
+      "halfMismatch": 381,
+      "rms": 0.0005894311774546685
+    },
+    "2:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0003358017554804249,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 165,
+      "rms": 0.00003701782413984206
+    },
+    "2:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000026005584868316056,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 40,
+      "rms": 0.0000013220319122970296
+    },
+    "2:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000026005584868316056,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 40,
+      "rms": 0.0000014062581927236573
+    },
+    "2:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00002452523824947317,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 37,
+      "rms": 0.0000014073445103213308
+    },
+    "2:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00024400161309146018,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 40,
+      "rms": 0.00007891090877142514
+    },
+    "5:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.6668018102645874,
+      "bad01": 712,
+      "bad001": 1034,
+      "nonfinite": 0,
+      "outsideLeak": 49,
+      "insideBlack": 32,
+      "halfMismatch": 1130,
+      "rms": 0.0640562950710597
+    },
+    "5:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0036828522965393073,
+      "bad01": 0,
+      "bad001": 2,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 149,
+      "rms": 0.00009409921952538723
+    },
+    "5:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0014791145757987456,
+      "bad01": 0,
+      "bad001": 1,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 153,
+      "rms": 0.000049712126020904684
+    },
+    "5:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00009213720892387034,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 90,
+      "rms": 0.000009600257278241567
+    },
+    "5:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000007424189362947864,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 36,
+      "rms": 4.608013230930603e-7
+    },
+    "5:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000007424189362947864,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 38,
+      "rms": 4.620451717459374e-7
+    },
+    "5:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000008377863679354114,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 37,
+      "rms": 4.858926475894555e-7
+    },
+    "5:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0002440502880339812,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 36,
+      "rms": 0.00008008433544821681
+    },
+    "10:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.2791680102631531,
+      "bad01": 332,
+      "bad001": 934,
+      "nonfinite": 0,
+      "outsideLeak": 25,
+      "insideBlack": 7,
+      "halfMismatch": 1093,
+      "rms": 0.029566713152507
+    },
+    "10:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00042473553769006855,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 87,
+      "rms": 0.000014782627262084462
+    },
+    "10:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00042473553769006855,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 99,
+      "rms": 0.000015794785057226077
+    },
+    "10:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00003130286755359535,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 102,
+      "rms": 0.0000037866678542745435
+    },
+    "10:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000006507335327032848,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 39,
+      "rms": 4.0816206436939297e-7
+    },
+    "10:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0000066769612373507314,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 39,
+      "rms": 4.2094071754552184e-7
+    },
+    "10:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000008414683959845348,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 39,
+      "rms": 4.1579616605619785e-7
+    },
+    "10:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00024398776394707333,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 39,
+      "rms": 0.00008020094334130179
+    },
+    "30:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.11454153111428833,
+      "bad01": 48,
+      "bad001": 327,
+      "nonfinite": 0,
+      "outsideLeak": 11,
+      "insideBlack": 0,
+      "halfMismatch": 872,
+      "rms": 0.006988374093335947
+    },
+    "30:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000031070333753269175,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 56,
+      "rms": 0.0000015625876869302038
+    },
+    "30:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000031070333753269175,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 61,
+      "rms": 0.0000016459513628563528
+    },
+    "30:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000003814697265625,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 48,
+      "rms": 3.219129378811451e-7
+    },
+    "30:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0000026814017748399976,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 41,
+      "rms": 1.799982685797457e-7
+    },
+    "30:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0000026814017748399976,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 38,
+      "rms": 1.890128933431208e-7
+    },
+    "30:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0000027943281053488533,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 43,
+      "rms": 2.2284436656388461e-7
+    },
+    "30:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0002425840102893151,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 41,
+      "rms": 0.00007869689093833402
+    },
+    "45:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.09775158747045243,
+      "bad01": 21,
+      "bad001": 161,
+      "nonfinite": 0,
+      "outsideLeak": 8,
+      "insideBlack": 0,
+      "halfMismatch": 813,
+      "rms": 0.005433618547427986
+    },
+    "45:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00007536993524381863,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 34,
+      "rms": 0.0000017666420419182043
+    },
+    "45:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00007536993524381863,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 35,
+      "rms": 0.0000017984534680997563
+    },
+    "45:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000004174639719467521,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 33,
+      "rms": 1.9974282950158396e-7
+    },
+    "45:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000004174639719467521,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 33,
+      "rms": 1.9974282950158396e-7
+    },
+    "45:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000004174639719467521,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 31,
+      "rms": 1.9860242127399156e-7
+    },
+    "45:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000004036699792431264,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 42,
+      "rms": 2.647296997904148e-7
+    },
+    "45:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00024384747663519502,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 33,
+      "rms": 0.00007837759340414816
+    },
+    "89:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.037386255403996316,
+      "bad01": 12,
+      "bad001": 52,
+      "nonfinite": 0,
+      "outsideLeak": 3,
+      "insideBlack": 0,
+      "halfMismatch": 451,
+      "rms": 0.001876850261463383
+    },
+    "89:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000009195944310036452,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 13,
+      "rms": 3.124733925427165e-7
+    },
+    "89:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000009195944310036452,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 13,
+      "rms": 3.170770310197678e-7
+    },
+    "89:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0000019073486328125,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 26,
+      "rms": 1.1776612785720215e-7
+    },
+    "89:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0000019073486328125,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 26,
+      "rms": 1.1776612785720215e-7
+    },
+    "89:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0000023716107537818942,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 22,
+      "rms": 1.172767704237197e-7
+    },
+    "89:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000004421344230731705,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 25,
+      "rms": 2.6233241801935865e-7
+    },
+    "89:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00024294891015042008,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 26,
+      "rms": 0.0000799615209461103
+    },
+    "120:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.022635579614349366,
+      "bad01": 4,
+      "bad001": 31,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 388,
+      "rms": 0.0008280605620241635
+    },
+    "120:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0000022116776193792376,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 8,
+      "rms": 1.2076360531638153e-7
+    },
+    "120:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000007746671295993934,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 8,
+      "rms": 2.217700676768312e-7
+    },
+    "120:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0000028532860323338127,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 18,
+      "rms": 1.2876097907541727e-7
+    },
+    "120:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0000028532860323338127,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 18,
+      "rms": 1.2876097907541727e-7
+    },
+    "120:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.0000028532860323338127,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 16,
+      "rms": 1.5465134500131447e-7
+    },
+    "120:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 9.075593878637989e-7,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 9,
+      "rms": 5.690474219250475e-8
+    },
+    "120:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00024333967934742073,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 18,
+      "rms": 0.00007771418779907789
+    },
+    "179.99:nativeHalf": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.020144403485961915,
+      "bad01": 1,
+      "bad001": 53,
+      "nonfinite": 0,
+      "outsideLeak": 19,
+      "insideBlack": 0,
+      "halfMismatch": 745,
+      "rms": 0.0005953317025390425
+    },
+    "179.99:nativeF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000002342209194150513,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 48,
+      "rms": 1.2065531773486305e-7
+    },
+    "179.99:renormF32": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000002342209194150513,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 42,
+      "rms": 1.0737361276685558e-7
+    },
+    "179.99:chordOldDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000002860990882425085,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 182,
+      "rms": 2.384482373213383e-7
+    },
+    "179.99:chordStableDen": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.000002860990882425085,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 182,
+      "rms": 2.384482373213383e-7
+    },
+    "179.99:chordRenorm": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00000213698415496566,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 130,
+      "rms": 2.14364660930421e-7
+    },
+    "179.99:crossHybrid": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 9.5367431640625e-7,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 42,
+      "rms": 7.269151598502102e-8
+    },
+    "179.99:chordHalfOut": {
+      "n": 2048,
+      "finite": 2048,
+      "max": 0.00024405848888520154,
+      "bad01": 0,
+      "bad001": 0,
+      "nonfinite": 0,
+      "outsideLeak": 0,
+      "insideBlack": 0,
+      "halfMismatch": 182,
+      "rms": 0.00007643159959710981
+    }
+  },
+  {
+    "0.01:rawCross": {
+      "n": 2048,
+      "max": 0.0030141047313576586,
+      "bad001": 15,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 281,
+      "rms": 0.00016760732417619095
+    },
+    "all:rawCross": {
+      "n": 30720,
+      "max": 0.0030141047313576586,
+      "bad001": 29,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 1260,
+      "rms": 0.00005867271560081356
+    },
+    "0.01:fmaCross": {
+      "n": 2048,
+      "max": 0.00000384996269531257,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 19,
+      "rms": 1.80568558071992e-7
+    },
+    "all:fmaCross": {
+      "n": 30720,
+      "max": 0.000004776319626031977,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 422,
+      "rms": 1.9612174383671848e-7
+    },
+    "0.02:rawCross": {
+      "n": 2048,
+      "max": 0.002775111706116218,
+      "bad001": 13,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 226,
+      "rms": 0.00014020319864388784
+    },
+    "0.02:fmaCross": {
+      "n": 2048,
+      "max": 0.0000035553287053291527,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 30,
+      "rms": 2.1018404900490804e-7
+    },
+    "0.05:rawCross": {
+      "n": 2048,
+      "max": 0.0011650792109906272,
+      "bad001": 1,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 155,
+      "rms": 0.00005679005048650941
+    },
+    "0.05:fmaCross": {
+      "n": 2048,
+      "max": 0.000004776319626031977,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 20,
+      "rms": 2.2154080651196487e-7
+    },
+    "0.1:rawCross": {
+      "n": 2048,
+      "max": 0.0005026448564199315,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 109,
+      "rms": 0.000022136686319867403
+    },
+    "0.1:fmaCross": {
+      "n": 2048,
+      "max": 0.000003240675139348781,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 27,
+      "rms": 2.0310471117107437e-7
+    },
+    "0.25:rawCross": {
+      "n": 2048,
+      "max": 0.00020653508273527077,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 92,
+      "rms": 0.000011862946010558859
+    },
+    "0.25:fmaCross": {
+      "n": 2048,
+      "max": 0.0000028917226757574355,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 27,
+      "rms": 1.9998011605960708e-7
+    },
+    "0.5:rawCross": {
+      "n": 2048,
+      "max": 0.00008401696808368886,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 70,
+      "rms": 0.000004876560268189283
+    },
+    "0.5:fmaCross": {
+      "n": 2048,
+      "max": 0.0000039547727045397,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 29,
+      "rms": 2.4675843486972687e-7
+    },
+    "1:rawCross": {
+      "n": 2048,
+      "max": 0.00005097964930045329,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 51,
+      "rms": 0.000002597976951470182
+    },
+    "1:fmaCross": {
+      "n": 2048,
+      "max": 0.000003987795349713608,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 31,
+      "rms": 2.025077738391323e-7
+    },
+    "2:rawCross": {
+      "n": 2048,
+      "max": 0.00001740288305784876,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 40,
+      "rms": 0.0000010988444334765247
+    },
+    "2:fmaCross": {
+      "n": 2048,
+      "max": 0.0000030879285459750605,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 22,
+      "rms": 1.8077540114047652e-7
+    },
+    "5:rawCross": {
+      "n": 2048,
+      "max": 0.000008065998720829803,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 37,
+      "rms": 5.050096033037537e-7
+    },
+    "5:fmaCross": {
+      "n": 2048,
+      "max": 0.00000310714276319235,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 25,
+      "rms": 1.8030717980040004e-7
+    },
+    "10:rawCross": {
+      "n": 2048,
+      "max": 0.00000700508033424363,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 36,
+      "rms": 3.6356178744750834e-7
+    },
+    "10:fmaCross": {
+      "n": 2048,
+      "max": 0.000004599986694220348,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 30,
+      "rms": 2.40074653560576e-7
+    },
+    "30:rawCross": {
+      "n": 2048,
+      "max": 0.0000031263896086430876,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 35,
+      "rms": 2.2815148528202727e-7
+    },
+    "30:fmaCross": {
+      "n": 2048,
+      "max": 0.0000031263896086430876,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 35,
+      "rms": 2.0610509114792863e-7
+    },
+    "45:rawCross": {
+      "n": 2048,
+      "max": 0.000004159872991293945,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 32,
+      "rms": 2.4685969460679834e-7
+    },
+    "45:fmaCross": {
+      "n": 2048,
+      "max": 0.000004159872991293945,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 32,
+      "rms": 2.3517586978841402e-7
+    },
+    "89:rawCross": {
+      "n": 2048,
+      "max": 0.0000034676699143254552,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 29,
+      "rms": 1.933108699439601e-7
+    },
+    "89:fmaCross": {
+      "n": 2048,
+      "max": 0.000002588682414095267,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 28,
+      "rms": 1.8339821559843248e-7
+    },
+    "120:rawCross": {
+      "n": 2048,
+      "max": 9.976639627762296e-7,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 9,
+      "rms": 5.5067484695369926e-8
+    },
+    "120:fmaCross": {
+      "n": 2048,
+      "max": 9.976639627762296e-7,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 9,
+      "rms": 5.470561899487863e-8
+    },
+    "179.99:rawCross": {
+      "n": 2048,
+      "max": 0.0000011773330578224162,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 58,
+      "rms": 1.0353266848783676e-7
+    },
+    "179.99:fmaCross": {
+      "n": 2048,
+      "max": 0.0000011773330578224162,
+      "bad001": 0,
+      "outsideLeak": 0,
+      "nonfinite": 0,
+      "halfMismatch": 58,
+      "rms": 1.0348836533587644e-7
+    }
+  },
+  [
+    {
+      "alpha": 0.01,
+      "q": 0.3,
+      "ideal": 0.9099999997920987,
+      "V": {
+        "half": {
+          "min": 0.9998999834060669,
+          "max": 0.9998999834060669,
+          "nonfinite": 120,
+          "maxJump": 0,
+          "span": 0
+        },
+        "full": {
+          "min": 0.9998999834060669,
+          "max": 0.9998999834060669,
+          "nonfinite": 222,
+          "maxJump": 0,
+          "span": 0
+        },
+        "chord": {
+          "min": 0.9097727537155151,
+          "max": 0.9102099537849426,
+          "nonfinite": 0,
+          "maxJump": 0.0003420710563659668,
+          "span": 0.00043720006942749023
+        },
+        "fma": {
+          "min": 0.9097726941108704,
+          "max": 0.9102099537849426,
+          "nonfinite": 0,
+          "maxJump": 0.0003421902656555176,
+          "span": 0.0004372596740722656
+        }
+      }
+    },
+    {
+      "alpha": 0.01,
+      "q": 0.7,
+      "ideal": 0.5099999993656343,
+      "V": {
+        "half": {
+          "min": 0.9998999834060669,
+          "max": 0.9998999834060669,
+          "nonfinite": 129,
+          "maxJump": 0,
+          "span": 0
+        },
+        "full": {
+          "min": 0.9998999834060669,
+          "max": 0.9998999834060669,
+          "nonfinite": 225,
+          "maxJump": 0,
+          "span": 0
+        },
+        "chord": {
+          "min": 0.509541392326355,
+          "max": 0.5105229616165161,
+          "nonfinite": 0,
+          "maxJump": 0.000750422477722168,
+          "span": 0.0009815692901611328
+        },
+        "fma": {
+          "min": 0.5095412731170654,
+          "max": 0.5104434490203857,
+          "nonfinite": 0,
+          "maxJump": 0.0007169246673583984,
+          "span": 0.0009021759033203125
+        }
+      }
+    },
+    {
+      "alpha": 0.01,
+      "q": 0.95,
+      "ideal": 0.09749999977662982,
+      "V": {
+        "half": {
+          "min": 0.9998999834060669,
+          "max": 0.9998999834060669,
+          "nonfinite": 122,
+          "maxJump": 0,
+          "span": 0
+        },
+        "full": {
+          "min": 0.9998999834060669,
+          "max": 0.9998999834060669,
+          "nonfinite": 236,
+          "maxJump": 0,
+          "span": 0
+        },
+        "chord": {
+          "min": 0.09687614440917969,
+          "max": 0.09801584482192993,
+          "nonfinite": 0,
+          "maxJump": 0.001007378101348877,
+          "span": 0.0011397004127502441
+        },
+        "fma": {
+          "min": 0.09687614440917969,
+          "max": 0.09801578521728516,
+          "nonfinite": 0,
+          "maxJump": 0.001007378101348877,
+          "span": 0.0011396408081054688
+        }
+      }
+    },
+    {
+      "alpha": 0.01,
+      "q": 1.02,
+      "ideal": 0,
+      "V": {
+        "half": {
+          "min": 0.9998999834060669,
+          "max": 0.9998999834060669,
+          "nonfinite": 121,
+          "maxJump": 0,
+          "span": 0
+        },
+        "full": {
+          "min": 0.9998999834060669,
+          "max": 0.9998999834060669,
+          "nonfinite": 229,
+          "maxJump": 0,
+          "span": 0
+        },
+        "chord": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        },
+        "fma": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        }
+      }
+    },
+    {
+      "alpha": 0.1,
+      "q": 0.3,
+      "ideal": 0.9099999792098582,
+      "V": {
+        "half": {
+          "min": 0,
+          "max": 0.9998999834060669,
+          "nonfinite": 0,
+          "maxJump": 0.9998999834060669,
+          "span": 0.9998999834060669
+        },
+        "full": {
+          "min": 0.8461538553237915,
+          "max": 0.9998999834060669,
+          "nonfinite": 0,
+          "maxJump": 0.11538457870483398,
+          "span": 0.1537461280822754
+        },
+        "chord": {
+          "min": 0.9099823832511902,
+          "max": 0.9100189208984375,
+          "nonfinite": 0,
+          "maxJump": 0.000024378299713134766,
+          "span": 0.00003653764724731445
+        },
+        "fma": {
+          "min": 0.9099823832511902,
+          "max": 0.9100189208984375,
+          "nonfinite": 0,
+          "maxJump": 0.000024437904357910156,
+          "span": 0.00003653764724731445
+        }
+      }
+    },
+    {
+      "alpha": 0.1,
+      "q": 0.7,
+      "ideal": 0.509999936563416,
+      "V": {
+        "half": {
+          "min": 0,
+          "max": 0.9998999834060669,
+          "nonfinite": 0,
+          "maxJump": 0.9998999834060669,
+          "span": 0.9998999834060669
+        },
+        "full": {
+          "min": 0.4615384340286255,
+          "max": 0.615384578704834,
+          "nonfinite": 0,
+          "maxJump": 0.11538457870483398,
+          "span": 0.1538461446762085
+        },
+        "chord": {
+          "min": 0.5099595785140991,
+          "max": 0.5100460052490234,
+          "nonfinite": 0,
+          "maxJump": 0.00006842613220214844,
+          "span": 0.0000864267349243164
+        },
+        "fma": {
+          "min": 0.5099595785140991,
+          "max": 0.5100460052490234,
+          "nonfinite": 0,
+          "maxJump": 0.00006842613220214844,
+          "span": 0.0000864267349243164
+        }
+      }
+    },
+    {
+      "alpha": 0.1,
+      "q": 0.95,
+      "ideal": 0.09749997766297436,
+      "V": {
+        "half": {
+          "min": 0,
+          "max": 0.9998999834060669,
+          "nonfinite": 0,
+          "maxJump": 0.9998999834060669,
+          "span": 0.9998999834060669
+        },
+        "full": {
+          "min": 0.07692307233810425,
+          "max": 0.192307710647583,
+          "nonfinite": 0,
+          "maxJump": 0.11538463830947876,
+          "span": 0.11538463830947876
+        },
+        "chord": {
+          "min": 0.09744155406951904,
+          "max": 0.09755057096481323,
+          "nonfinite": 0,
+          "maxJump": 0.00010901689529418945,
+          "span": 0.00010901689529418945
+        },
+        "fma": {
+          "min": 0.09744161367416382,
+          "max": 0.09755051136016846,
+          "nonfinite": 0,
+          "maxJump": 0.00010889768600463867,
+          "span": 0.00010889768600463867
+        }
+      }
+    },
+    {
+      "alpha": 0.1,
+      "q": 1.02,
+      "ideal": 0,
+      "V": {
+        "half": {
+          "min": 0,
+          "max": 0.9998999834060669,
+          "nonfinite": 0,
+          "maxJump": 0.9998999834060669,
+          "span": 0.9998999834060669
+        },
+        "full": {
+          "min": 0,
+          "max": 0.07692307233810425,
+          "nonfinite": 0,
+          "maxJump": 0.07692307233810425,
+          "span": 0.07692307233810425
+        },
+        "chord": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        },
+        "fma": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        }
+      }
+    },
+    {
+      "alpha": 1,
+      "q": 0.3,
+      "ideal": 0.9099979209563444,
+      "V": {
+        "half": {
+          "min": 0,
+          "max": 0.9998999834060669,
+          "nonfinite": 0,
+          "maxJump": 0.9998999834060669,
+          "span": 0.9998999834060669
+        },
+        "full": {
+          "min": 0.9091976284980774,
+          "max": 0.9111546277999878,
+          "nonfinite": 0,
+          "maxJump": 0.0011742115020751953,
+          "span": 0.0019569993019104004
+        },
+        "chord": {
+          "min": 0.9099963307380676,
+          "max": 0.9099997878074646,
+          "nonfinite": 0,
+          "maxJump": 0.00000286102294921875,
+          "span": 0.0000034570693969726562
+        },
+        "fma": {
+          "min": 0.9099963307380676,
+          "max": 0.9099995493888855,
+          "nonfinite": 0,
+          "maxJump": 0.00000286102294921875,
+          "span": 0.0000032186508178710938
+        }
+      }
+    },
+    {
+      "alpha": 1,
+      "q": 0.7,
+      "ideal": 0.5099936562771753,
+      "V": {
+        "half": {
+          "min": 0,
+          "max": 0.9998999834060669,
+          "nonfinite": 0,
+          "maxJump": 0.9998999834060669,
+          "span": 0.9998999834060669
+        },
+        "full": {
+          "min": 0.5091976523399353,
+          "max": 0.5107631683349609,
+          "nonfinite": 0,
+          "maxJump": 0.0011740922927856445,
+          "span": 0.0015655159950256348
+        },
+        "chord": {
+          "min": 0.5099889636039734,
+          "max": 0.5099977254867554,
+          "nonfinite": 0,
+          "maxJump": 0.000007331371307373047,
+          "span": 0.000008761882781982422
+        },
+        "fma": {
+          "min": 0.5099890232086182,
+          "max": 0.5099976062774658,
+          "nonfinite": 0,
+          "maxJump": 0.000007331371307373047,
+          "span": 0.00000858306884765625
+        }
+      }
+    },
+    {
+      "alpha": 1,
+      "q": 0.95,
+      "ideal": 0.09749776628402473,
+      "V": {
+        "half": {
+          "min": 0,
+          "max": 0.9998999834060669,
+          "nonfinite": 0,
+          "maxJump": 0.9998999834060669,
+          "span": 0.9998999834060669
+        },
+        "full": {
+          "min": 0.09667319059371948,
+          "max": 0.09823876619338989,
+          "nonfinite": 0,
+          "maxJump": 0.0011742115020751953,
+          "span": 0.0015655755996704102
+        },
+        "chord": {
+          "min": 0.09749233722686768,
+          "max": 0.09750282764434814,
+          "nonfinite": 0,
+          "maxJump": 0.000009000301361083984,
+          "span": 0.00001049041748046875
+        },
+        "fma": {
+          "min": 0.09749245643615723,
+          "max": 0.09750276803970337,
+          "nonfinite": 0,
+          "maxJump": 0.000008881092071533203,
+          "span": 0.000010311603546142578
+        }
+      }
+    },
+    {
+      "alpha": 1,
+      "q": 1.02,
+      "ideal": 0,
+      "V": {
+        "half": {
+          "min": 0,
+          "max": 0.9998999834060669,
+          "nonfinite": 0,
+          "maxJump": 0.9998999834060669,
+          "span": 0.9998999834060669
+        },
+        "full": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        },
+        "chord": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        },
+        "fma": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        }
+      }
+    },
+    {
+      "alpha": 5,
+      "q": 0.3,
+      "ideal": 0.9099480060440438,
+      "V": {
+        "half": {
+          "min": 0.8305190801620483,
+          "max": 0.9906488060951233,
+          "nonfinite": 0,
+          "maxJump": 0.13633662462234497,
+          "span": 0.16012972593307495
+        },
+        "full": {
+          "min": 0.9099182486534119,
+          "max": 0.9099808931350708,
+          "nonfinite": 0,
+          "maxJump": 0.00004696846008300781,
+          "span": 0.00006264448165893555
+        },
+        "chord": {
+          "min": 0.9099475145339966,
+          "max": 0.9099483489990234,
+          "nonfinite": 0,
+          "maxJump": 7.152557373046875e-7,
+          "span": 8.344650268554688e-7
+        },
+        "fma": {
+          "min": 0.9099475145339966,
+          "max": 0.9099483489990234,
+          "nonfinite": 0,
+          "maxJump": 5.960464477539062e-7,
+          "span": 8.344650268554688e-7
+        }
+      }
+    },
+    {
+      "alpha": 5,
+      "q": 0.7,
+      "ideal": 0.5098413678854161,
+      "V": {
+        "half": {
+          "min": 0.43413424491882324,
+          "max": 0.5895805358886719,
+          "nonfinite": 0,
+          "maxJump": 0.10710817575454712,
+          "span": 0.15544629096984863
+        },
+        "full": {
+          "min": 0.5098211169242859,
+          "max": 0.5098681449890137,
+          "nonfinite": 0,
+          "maxJump": 0.0000470280647277832,
+          "span": 0.0000470280647277832
+        },
+        "chord": {
+          "min": 0.5098406672477722,
+          "max": 0.5098422765731812,
+          "nonfinite": 0,
+          "maxJump": 0.000001430511474609375,
+          "span": 0.0000016093254089355469
+        },
+        "fma": {
+          "min": 0.5098406076431274,
+          "max": 0.509842038154602,
+          "nonfinite": 0,
+          "maxJump": 0.0000013113021850585938,
+          "span": 0.000001430511474609375
+        }
+      }
+    },
+    {
+      "alpha": 5,
+      "q": 0.95,
+      "ideal": 0.09744414896792541,
+      "V": {
+        "half": {
+          "min": 0.021208584308624268,
+          "max": 0.16619151830673218,
+          "nonfinite": 0,
+          "maxJump": 0.1361486315727234,
+          "span": 0.1449829339981079
+        },
+        "full": {
+          "min": 0.0974123477935791,
+          "max": 0.09747499227523804,
+          "nonfinite": 0,
+          "maxJump": 0.00004696846008300781,
+          "span": 0.00006264448165893555
+        },
+        "chord": {
+          "min": 0.0974428653717041,
+          "max": 0.09744530916213989,
+          "nonfinite": 0,
+          "maxJump": 0.0000023245811462402344,
+          "span": 0.0000024437904357910156
+        },
+        "fma": {
+          "min": 0.0974428653717041,
+          "max": 0.09744524955749512,
+          "nonfinite": 0,
+          "maxJump": 0.000002384185791015625,
+          "span": 0.000002384185791015625
+        }
+      }
+    },
+    {
+      "alpha": 5,
+      "q": 1.02,
+      "ideal": 0,
+      "V": {
+        "half": {
+          "min": 0,
+          "max": 0.03731083869934082,
+          "nonfinite": 0,
+          "maxJump": 0.03731083869934082,
+          "span": 0.03731083869934082
+        },
+        "full": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        },
+        "chord": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        },
+        "fma": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        }
+      }
+    },
+    {
+      "alpha": 45,
+      "q": 0.3,
+      "ideal": 0.9056650074922993,
+      "V": {
+        "half": {
+          "min": 0.9046149253845215,
+          "max": 0.9066934585571289,
+          "nonfinite": 0,
+          "maxJump": 0.0015201568603515625,
+          "span": 0.002078533172607422
+        },
+        "full": {
+          "min": 0.9056645631790161,
+          "max": 0.905665397644043,
+          "nonfinite": 0,
+          "maxJump": 5.960464477539062e-7,
+          "span": 8.344650268554688e-7
+        },
+        "chord": {
+          "min": 0.9056649804115295,
+          "max": 0.9056650400161743,
+          "nonfinite": 0,
+          "maxJump": 5.960464477539063e-8,
+          "span": 5.960464477539063e-8
+        },
+        "fma": {
+          "min": 0.9056649804115295,
+          "max": 0.9056650400161743,
+          "nonfinite": 0,
+          "maxJump": 5.960464477539063e-8,
+          "span": 5.960464477539063e-8
+        }
+      }
+    },
+    {
+      "alpha": 45,
+      "q": 0.7,
+      "ideal": 0.4968820505886714,
+      "V": {
+        "half": {
+          "min": 0.4958958625793457,
+          "max": 0.49796509742736816,
+          "nonfinite": 0,
+          "maxJump": 0.0017774105072021484,
+          "span": 0.002069234848022461
+        },
+        "full": {
+          "min": 0.4968818426132202,
+          "max": 0.49688243865966797,
+          "nonfinite": 0,
+          "maxJump": 5.960464477539062e-7,
+          "span": 5.960464477539062e-7
+        },
+        "chord": {
+          "min": 0.496881902217865,
+          "max": 0.49688220024108887,
+          "nonfinite": 0,
+          "maxJump": 1.7881393432617188e-7,
+          "span": 2.980232238769531e-7
+        },
+        "fma": {
+          "min": 0.496881902217865,
+          "max": 0.49688220024108887,
+          "nonfinite": 0,
+          "maxJump": 1.7881393432617188e-7,
+          "span": 2.980232238769531e-7
+        }
+      }
+    },
+    {
+      "alpha": 45,
+      "q": 0.95,
+      "ideal": 0.09292030849806765,
+      "V": {
+        "half": {
+          "min": 0.0919986367225647,
+          "max": 0.09380733966827393,
+          "nonfinite": 0,
+          "maxJump": 0.001721799373626709,
+          "span": 0.0018087029457092285
+        },
+        "full": {
+          "min": 0.09292006492614746,
+          "max": 0.09292066097259521,
+          "nonfinite": 0,
+          "maxJump": 5.960464477539062e-7,
+          "span": 5.960464477539062e-7
+        },
+        "chord": {
+          "min": 0.09292018413543701,
+          "max": 0.09292048215866089,
+          "nonfinite": 0,
+          "maxJump": 2.980232238769531e-7,
+          "span": 2.980232238769531e-7
+        },
+        "fma": {
+          "min": 0.09292006492614746,
+          "max": 0.09292060136795044,
+          "nonfinite": 0,
+          "maxJump": 2.980232238769531e-7,
+          "span": 5.364418029785156e-7
+        }
+      }
+    },
+    {
+      "alpha": 45,
+      "q": 1.02,
+      "ideal": 0,
+      "V": {
+        "half": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        },
+        "full": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        },
+        "chord": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        },
+        "fma": {
+          "min": 0,
+          "max": 0,
+          "nonfinite": 0,
+          "maxJump": 0,
+          "span": 0
+        }
+      }
+    }
+  ],
+  {
+    "n": 61440,
+    "zeroExact": 0,
+    "maxRel": 4.5614488031198164e-7,
+    "ratioOutside": 0,
+    "attenOutside": 0,
+    "rangeOutside": 0
+  }
+]
