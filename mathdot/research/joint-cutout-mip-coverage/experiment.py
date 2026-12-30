@@ -158,7 +158,7 @@ def render_case(base,cs,curves,kind,th,size,frames,aspect=1,mode_shift=None):
    samples[m]=(z,a,b,l,t)
   for m in ["plain","native","area"]+(["joint"] if "joint" in cs else []):per[m].append((samples[m][0]>=th)*inside)
   z,a,b,l,t=samples["area"];c=curves[min(l,len(curves)-1)]
-  cutoff=np.interp(t,np.linspace(0,1,len(c["q"])),c["q"]) if c["eligible"] else th
+  cutoff=np.interp(t,c.get("nodes",np.linspace(0,1,len(c["q"]))),c["q"]) if c["eligible"] else th
   # Deliberately evaluate isotropic LUT under explicit anisotropic negative control too.
   per["threshold"].append((z>=cutoff)*inside)
   per["nearest_area"].append(((a if t<.5 else b)>=th)*inside)
