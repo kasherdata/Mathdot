@@ -283,6 +283,9 @@ public:
 		int processing_layer = 0;
 		Sky *dirty_list = nullptr;
 		float baked_exposure = 1.0;
+		float base_brightness = 0.0; // Brightness that the base level of the radiance map was last drawn with.
+		float gi_brightness = 0.0; // Brightness held by the level that SDFGI reads.
+		float current_brightness = 1.0; // Brightness that the environment being rendered asks for.
 
 		// State to track when radiance octmap needs updating.
 		SkyMaterialData *prev_material_data = nullptr;
@@ -310,6 +313,7 @@ public:
 
 	uint32_t sky_ggx_samples_quality;
 	bool sky_use_octmap_array;
+	bool sky_correct_gi_energy = false;
 
 	Sky *dirty_sky_list = nullptr;
 	mutable RID_Owner<Sky, true> sky_owner;

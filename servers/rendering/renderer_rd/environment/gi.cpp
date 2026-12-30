@@ -1380,6 +1380,10 @@ void GI::SDFGI::update_probes(RID p_env, SkyRD::Sky *p_sky) {
 					integrate_sky_uniform_set = RD::get_singleton()->uniform_set_create(uniforms, gi->sdfgi_shader.integrate.version_get_shader(gi->sdfgi_shader.integrate_shader, 0), 1);
 				}
 				sky_uniform_set = integrate_sky_uniform_set;
+				if (gi->mathdot_correct_sky_energy) {
+					// The radiance map already contains the brightness it was drawn with. Only make up for later changes.
+					push_constant.sky_energy = p_sky->gi_brightness == 0.0f ? 0.0f : p_sky->current_brightness / p_sky->gi_brightness;
+				}
 				push_constant.sky_flags |= SDFGIShader::IntegratePushConstant::SKY_FLAGS_MODE_SKY;
 
 				// Encode sky orientation as quaternion in existing push constants.
@@ -3522,6 +3526,7 @@ GI::GI() {
 	singleton = this;
 	mathdot_sdfgi_linear_bg_color = GLOBAL_GET("rendering/global_illumination/sdfgi/mathdot_linear_bg_color");
 	mathdot_correct_sdfgi = GLOBAL_GET("rendering/global_illumination/sdfgi/mathdot_correct_directions");
+	mathdot_correct_sky_energy = GLOBAL_GET("rendering/global_illumination/sdfgi/mathdot_correct_sky_energy");
 
 	sdfgi_ray_count = RSE::EnvironmentSDFGIRayCount(CLAMP(int32_t(GLOBAL_GET("rendering/global_illumination/sdfgi/probe_ray_count")), 0, int32_t(RSE::ENV_SDFGI_RAY_COUNT_MAX - 1)));
 	sdfgi_frames_to_converge = RSE::EnvironmentSDFGIFramesToConverge(CLAMP(int32_t(GLOBAL_GET("rendering/global_illumination/sdfgi/frames_to_converge")), 0, int32_t(RSE::ENV_SDFGI_CONVERGE_MAX - 1)));

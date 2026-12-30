@@ -717,6 +717,7 @@ SkyRD::SkyRD() {
 	roughness_layers = GLOBAL_GET("rendering/reflections/sky_reflections/roughness_layers");
 	sky_ggx_samples_quality = GLOBAL_GET("rendering/reflections/sky_reflections/ggx_samples");
 	sky_use_octmap_array = GLOBAL_GET("rendering/reflections/sky_reflections/texture_array_reflections");
+	sky_correct_gi_energy = GLOBAL_GET("rendering/global_illumination/sdfgi/mathdot_correct_sky_energy");
 }
 
 void SkyRD::init() {
@@ -1301,6 +1302,14 @@ void SkyRD::update_radiance_buffers(Ref<RenderSceneBuffersRD> p_render_buffers, 
 
 	int max_processing_layer = sky_use_octmap_array ? sky->reflection.layers.size() : sky->reflection.layers[0].mipmaps.size();
 
+	sky->current_brightness = p_brightness_multiplier;
+	if (sky_correct_gi_energy && Math::abs(sky->base_brightness) < Math::abs(p_brightness_multiplier) * 0.01f) {
+		// Too dark to be scaled up to the current brightness, so draw it again.
+		sky->reflection.dirty = true;
+	}
+	// SDFGI reads mipmap 2. Without arrays, the filter writes each mipmap in its own step.
+	const int gi_layer = sky_use_octmap_array ? 0 : MIN(2, max_processing_layer - 1);
+
 	// Update radiance octmap
 	if (sky->reflection.dirty && (sky->processing_layer >= max_processing_layer || update_single_frame)) {
 		Projection cm;
@@ -1384,6 +1393,10 @@ void SkyRD::update_radiance_buffers(Ref<RenderSceneBuffersRD> p_render_buffers, 
 			sky->processing_layer = 1;
 		}
 		sky->baked_exposure = p_luminance_multiplier;
+		sky->base_brightness = p_brightness_multiplier;
+		if (gi_layer == 0 || update_single_frame || shader_data->uses_quarter_res) {
+			sky->gi_brightness = p_brightness_multiplier;
+		}
 		sky->reflection.dirty = false;
 
 	} else {
@@ -1392,6 +1405,9 @@ void SkyRD::update_radiance_buffers(Ref<RenderSceneBuffersRD> p_render_buffers, 
 
 			if (sky_use_octmap_array) {
 				sky->reflection.update_reflection_mipmaps(sky->processing_layer, sky->processing_layer + 1);
+			}
+			if (sky->processing_layer == gi_layer) {
+				sky->gi_brightness = sky->base_brightness;
 			}
 
 			sky->processing_layer++;

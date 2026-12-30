@@ -3156,6 +3156,9 @@
 		<member name="rendering/global_illumination/sdfgi/mathdot_correct_directions" type="bool" setter="" getter="" default="false">
 			If [code]true[/code], SDFGI uses equal-area probe ray sampling, corrected light normalization and world directions, and samples probe texel centers. Scenes tuned for the former lighting may need their light energy adjusted. Requires a restart.
 		</member>
+		<member name="rendering/global_illumination/sdfgi/mathdot_correct_sky_energy" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], sky light in SDFGI follows [member Environment.background_energy_multiplier] in proportion and as soon as it changes. By default, the multiplier is applied twice, and changes can be missed until the sky is drawn again for another reason. With a multiplier that is always [code]1.0[/code], there is no difference. Requires a restart.
+		</member>
 		<member name="rendering/global_illumination/sdfgi/mathdot_linear_bg_color" type="bool" setter="" getter="" default="false">
 			If enabled, converts SDFGI [constant Environment.BG_COLOR] values to linear light, matching ordinary ambient color handling. Does not change sky radiance or probe normalization. Requires restart.
 		</member>
