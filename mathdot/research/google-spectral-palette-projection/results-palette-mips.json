@@ -1,0 +1,94 @@
+{
+  "rankApprox": 24,
+  "palette": [
+    "D65",
+    "A",
+    "FL2",
+    "FL11",
+    "LED5",
+    "LED8",
+    "HP1",
+    "HP4"
+  ],
+  "global": {
+    "6": {
+      "n": 384,
+      "max": 0.037147824438440356,
+      "globalAdmissions": 137,
+      "paletteAdmissions": 176,
+      "globalBoundFail": 0,
+      "paletteBoundFail": 0,
+      "rmse": 0.00758843261223987
+    },
+    "8": {
+      "n": 384,
+      "max": 0.013491083994101174,
+      "globalAdmissions": 228,
+      "paletteAdmissions": 368,
+      "globalBoundFail": 0,
+      "paletteBoundFail": 0,
+      "rmse": 0.002515280022467754
+    },
+    "12": {
+      "n": 384,
+      "max": 0.003528051488090466,
+      "globalAdmissions": 337,
+      "paletteAdmissions": 384,
+      "globalBoundFail": 0,
+      "paletteBoundFail": 0,
+      "rmse": 0.0007255697641010512
+    }
+  },
+  "specific": {
+    "6": {
+      "n": 384,
+      "max": 0.04114617535954221,
+      "globalAdmissions": 159,
+      "paletteAdmissions": 248,
+      "globalBoundFail": 0,
+      "paletteBoundFail": 0,
+      "rmse": 0.005439025725922443
+    },
+    "8": {
+      "n": 384,
+      "max": 0.008958810149098852,
+      "globalAdmissions": 311,
+      "paletteAdmissions": 384,
+      "globalBoundFail": 0,
+      "paletteBoundFail": 0,
+      "rmse": 0.001589618457304431
+    },
+    "12": {
+      "n": 384,
+      "max": 0.002140207621231189,
+      "globalAdmissions": 383,
+      "paletteAdmissions": 384,
+      "globalBoundFail": 0,
+      "paletteBoundFail": 0,
+      "rmse": 0.00037350533028493227
+    },
+    "24": {
+      "n": 384,
+      "max": 2.887588829712206e-15,
+      "globalAdmissions": 384,
+      "paletteAdmissions": 384,
+      "globalBoundFail": 0,
+      "paletteBoundFail": 0,
+      "rmse": 5.83894017422427e-16
+    }
+  },
+  "mips": {
+    "n": 16000,
+    "max": 0.021702396173242114,
+    "globalFailures": 0,
+    "paletteFailures": 0,
+    "globalAdmissions": 12025,
+    "paletteAdmissions": 12000,
+    "outsidePaletteFalse": 1097,
+    "outsideTotal": 4000,
+    "insideTotal": 12000,
+    "acceptErr": 0.00415778756926313,
+    "quantOnlyMax": 0,
+    "rmse": 0.0013249221726518822
+  }
+}
