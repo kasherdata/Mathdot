@@ -444,7 +444,27 @@ Known limitations: one processor core, no frame times yet, not run on Windows
 
 **For the lane that puts everything together:** merge it when it suits you. It adds files and touches nothing else.
 
-Next in this lane: EYES (eyes with a lens and a wet surface), then MOTION-BLUR.
+### EYES
+
+```
+Task ID: EYES
+Owner: Cloud Claude, gap lane
+Status: first version on review/claude-cloud-eyes (fef05538), waits for timing.
+Base commit and branch: review/claude-cloud-cloth (6da6b644)
+Reserved source paths (all new):
+  scene/resources/3d/mathdot_eye_material.cpp, .h, doc/classes/MathdotEyeMaterial.xml
+  mathdot/checks/eyes/, mathdot/research/eyes/
+Other affected shared paths: a few lines in scene/register_scene_types.cpp and
+  scene/resources/3d/SCsub
+Goal: one material for eyeballs. The look and the light bend at the cornea on
+  their way to an iris that lies deeper. No renderer file is touched.
+Baseline and acceptance: a painted ball and Blender's path tracer. Pixels that
+  are clearly off: 22 to 36 %, painted 34 to 52 %.
+Known limitations: needs an eyeball of its own. No frame times; not run on
+  Windows (passes a Windows compiler's syntax check).
+```
+
+Next in this lane: MOTION-BLUR.
 
 ### FIRE-SMOKE-MAGIC
 
