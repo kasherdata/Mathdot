@@ -329,6 +329,29 @@ Goal: stones, bricks and planks with real depth on flat walls and floors, also
   curvature-bounded-height-ray where they help.
 ```
 
+### FIRE-SMOKE-MAGIC
+
+```text
+Task ID: FIRE-SMOKE-MAGIC
+Swarm / responsible agent: Cloud Claude, fire lane
+Status: started 30 Dec
+Base commit and branch: 880e4780, review/claude-cloud-fire-magic
+Reserved source paths (all new):
+  modules/mathdot_fire/ (node, compute shaders for the gas, volume shaders)
+  mathdot/checks/fire/, mathdot/research/fire/
+Other affected shared paths: none planned. As with the water, a module is
+  found by itself, so no renderer, scene or settings file is edited.
+Goal: one node for fire, smoke and spells whose gas really moves: a small gas
+  simulation on the graphics card, drawn as a volume that every lamp and the
+  sun light through the usual light list, with sparks and a light that follow
+  the same gas. Nothing changes in scenes without the node.
+Non-goals: volumetric fog (fog.cpp), clouds, Godot's particles, sword trails,
+  lightning, wet or burnt ground.
+Baseline and acceptance: the same effects made of flat particle cards and
+  plain see-through shapes, seen from a game camera above.
+Known limitations: made without a graphics card, so no frame times.
+```
+
 ## Not claimed, free to take
 
 Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, lightmap probes, skin, or hair. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
