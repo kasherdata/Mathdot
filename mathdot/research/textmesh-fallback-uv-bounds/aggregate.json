@@ -1,0 +1,97 @@
+{
+  "summary": {
+    "n": 52,
+    "groups": {
+      "mixed": {
+        "cases": 20,
+        "actualMissing": 20,
+        "nativeBad": 20,
+        "nativeNonfinite": 0,
+        "nativeOutside": 72,
+        "candidateBad": 0,
+        "candidateNonfinite": 0,
+        "candidateOutside": 0,
+        "maxUVShift": 1.5555555820465101,
+        "geom": 0,
+        "N": 0.0000840889697428794,
+        "T": 0.00004316076956456541,
+        "sameIndices": true,
+        "zeroArea": 0
+      },
+      "empty": {
+        "cases": 8,
+        "actualMissing": 0,
+        "nativeBad": 8,
+        "nativeNonfinite": 0,
+        "nativeOutside": 8,
+        "candidateBad": 0,
+        "candidateNonfinite": 0,
+        "candidateOutside": 0,
+        "maxUVShift": 0.600000023841858,
+        "geom": 0,
+        "N": 0,
+        "T": 0,
+        "sameIndices": true,
+        "zeroArea": 8
+      },
+      "all_missing": {
+        "cases": 16,
+        "actualMissing": 12,
+        "nativeBad": 16,
+        "nativeNonfinite": 64,
+        "nativeOutside": 4,
+        "candidateBad": 0,
+        "candidateNonfinite": 0,
+        "candidateOutside": 0,
+        "maxUVShift": 0.600000023841858,
+        "geom": 0,
+        "N": 0,
+        "T": 0,
+        "sameIndices": true,
+        "zeroArea": 4
+      },
+      "supported": {
+        "cases": 8,
+        "actualMissing": 0,
+        "nativeBad": 0,
+        "nativeNonfinite": 0,
+        "nativeOutside": 0,
+        "candidateBad": 0,
+        "candidateNonfinite": 0,
+        "candidateOutside": 0,
+        "maxUVShift": 1.1920928999487046e-7,
+        "geom": 0,
+        "N": 0.0000840889697428794,
+        "T": 0.00004316076956456541,
+        "sameIndices": true,
+        "zeroArea": 0
+      }
+    }
+  },
+  "visible": {
+    "cases": 32,
+    "nonfinite": 64,
+    "outside": 72,
+    "maxU": 2.51255536079407,
+    "minU": -1.51367342472076,
+    "maxV": 2.55555558204651,
+    "minV": -0.333333253860474,
+    "candidateBad": 0
+  },
+  "depth": {
+    "0": {
+      "cases": 16,
+      "nonfinite": 32,
+      "outside": 36,
+      "maxV": 2.55555558204651,
+      "minV": -0.333333253860474
+    },
+    "0.05": {
+      "cases": 16,
+      "nonfinite": 32,
+      "outside": 36,
+      "maxV": 1.02222228050232,
+      "minV": -0.133333295583725
+    }
+  }
+}
