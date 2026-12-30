@@ -48,7 +48,7 @@ using namespace RendererRD;
 #define RB_TR_HISTORY_INFO_1 SNAME("history_info_1")
 #define RB_TR_RESULT SNAME("result")
 
-void TracedReflections::History::free_data() {
+void TracedReflections::TracedReflectionsHistory::free_data() {
 	if (ubo.is_valid()) {
 		RD::get_singleton()->free_rid(ubo);
 		ubo = RID();
@@ -56,7 +56,7 @@ void TracedReflections::History::free_data() {
 	valid = false;
 }
 
-TracedReflections::History::~History() {
+TracedReflections::TracedReflectionsHistory::~TracedReflectionsHistory() {
 	free_data();
 }
 
@@ -132,7 +132,7 @@ void TracedReflections::process(Ref<RenderSceneBuffersRD> p_render_buffers, cons
 	const Size2i full_size = p_render_buffers->get_internal_size();
 
 	// Textures are freed with the render buffers when the size of the frame changes.
-	Ref<History> history;
+	Ref<TracedReflectionsHistory> history;
 	if (p_render_buffers->has_custom_data(RB_SCOPE_TRACED_REFLECTIONS)) {
 		history = p_render_buffers->get_custom_data(RB_SCOPE_TRACED_REFLECTIONS);
 	} else {

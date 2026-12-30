@@ -223,15 +223,15 @@ void MathdotFireWalls::find(const RID &p_space, const Transform3D &p_box, const 
 		if (!shape.is_mesh) {
 			continue;
 		}
-		const AABB near = (wall.place.affine_inverse() * p_box).xform(AABB(-p_half, p_half * 2.0));
-		if (shape.near_for.has_volume() && shape.near_for.is_equal_approx(near)) {
+		const AABB nearby = (wall.place.affine_inverse() * p_box).xform(AABB(-p_half, p_half * 2.0));
+		if (shape.near_for.has_volume() && shape.near_for.is_equal_approx(nearby)) {
 			continue;
 		}
-		shape.near_for = near;
+		shape.near_for = nearby;
 		shape.near_faces.clear();
 		const Vector3 *f = shape.faces.ptr();
-		const Vector3 low = near.position;
-		const Vector3 high = near.get_end();
+		const Vector3 low = nearby.position;
+		const Vector3 high = nearby.get_end();
 		for (int i = 0; i + 2 < shape.faces.size(); i += 3) {
 			const Vector3 &a = f[i];
 			const Vector3 &b = f[i + 1];
@@ -239,7 +239,7 @@ void MathdotFireWalls::find(const RID &p_space, const Transform3D &p_box, const 
 			if (MIN(a.x, MIN(b.x, c.x)) > high.x || MAX(a.x, MAX(b.x, c.x)) < low.x || MIN(a.z, MIN(b.z, c.z)) > high.z || MAX(a.z, MAX(b.z, c.z)) < low.z || MIN(a.y, MIN(b.y, c.y)) > high.y || MAX(a.y, MAX(b.y, c.y)) < low.y) {
 				continue;
 			}
-			if (Face3(a, b, c).intersects_aabb(near)) {
+			if (Face3(a, b, c).intersects_aabb(nearby)) {
 				shape.near_faces.push_back(a);
 				shape.near_faces.push_back(b);
 				shape.near_faces.push_back(c);

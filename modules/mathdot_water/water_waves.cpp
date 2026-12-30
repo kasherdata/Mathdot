@@ -151,11 +151,20 @@ RID MathdotWaterWaves::_make_texture(int p_format, int p_layers, int p_mipmaps) 
 	if (p_format == RD::DATA_FORMAT_R32_UINT) {
 		tf.usage_bits |= RD::TEXTURE_USAGE_STORAGE_ATOMIC_BIT;
 	}
-	RID texture = rd->texture_create(tf, RD::TextureView());
-	if (texture.is_valid()) {
-		rd->texture_clear(texture, Color(0, 0, 0, 0), 0, p_mipmaps, 0, p_layers);
+	// Start with zeros in the texture itself, not with texture_clear(): the passes write single mipmaps,
+	// some of them for the first time long after the clear, and the engine then no longer waits for it.
+	int pixels = 0;
+	for (int i = 0; i < p_mipmaps; i++) {
+		pixels += (SIZE >> i) * (SIZE >> i);
 	}
-	return texture;
+	const int pixel_size = p_format == RD::DATA_FORMAT_R32G32B32A32_SFLOAT ? 16 : (p_format == RD::DATA_FORMAT_R16G16B16A16_SFLOAT ? 8 : 4);
+	Vector<uint8_t> zeros;
+	zeros.resize_initialized(pixels * pixel_size);
+	Vector<Vector<uint8_t>> data;
+	for (int i = 0; i < p_layers; i++) {
+		data.push_back(zeros);
+	}
+	return rd->texture_create(tf, RD::TextureView(), data);
 }
 
 void MathdotWaterWaves::_add_mips(RID p_texture, int p_layers) {

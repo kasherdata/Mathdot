@@ -359,7 +359,7 @@ void MathdotFire3D::_step(double p_delta, const Vector3 &p_moved, const Vector3 
 	if (!gas_is_shared && stir_group != StringName()) {
 		const Vector<Node *> nodes = get_tree()->get_nodes_in_group(stir_group);
 		const Transform3D to_local = turned->get_global_transform().affine_inverse();
-		const AABB near = AABB(low, size).grow(1.0);
+		const AABB nearby = AABB(low, size).grow(1.0);
 		HashMap<ObjectID, Vector3> places;
 		int count = 0;
 		for (Node *node : nodes) {
@@ -368,7 +368,7 @@ void MathdotFire3D::_step(double p_delta, const Vector3 &p_moved, const Vector3 
 				continue;
 			}
 			const Vector3 place = to_local.xform(body->get_global_position());
-			if (!near.has_point(place)) {
+			if (!nearby.has_point(place)) {
 				continue;
 			}
 			places[body->get_instance_id()] = place;

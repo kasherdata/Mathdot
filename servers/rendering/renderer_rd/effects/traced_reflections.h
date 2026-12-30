@@ -126,8 +126,8 @@ private:
 		int32_t last_pass;
 	};
 
-	class History : public RenderBufferCustomDataRD {
-		GDCLASS(History, RenderBufferCustomDataRD);
+	class TracedReflectionsHistory : public RenderBufferCustomDataRD {
+		GDCLASS(TracedReflectionsHistory, RenderBufferCustomDataRD);
 
 	public:
 		RID ubo;
@@ -139,7 +139,7 @@ private:
 
 		virtual void configure(RenderSceneBuffersRD *p_render_buffers) override {}
 		virtual void free_data() override;
-		~History();
+		~TracedReflectionsHistory();
 	};
 
 	enum TraceMode {
