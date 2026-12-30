@@ -295,7 +295,8 @@ Result: Dot's numbers and proof in certified-directional-relief-micromesh hold.
 ```text
 Task ID: LAMP-SHADOWS
 Swarm / responsible agent: Cloud Claude, gap lane
-Status: started 30 Dec
+Status: first version pushed (38d48a4d), off by default, waits for frame times.
+  Steps for the PC: mathdot/checks/lamp-shadows/README.md on the branch
 Base commit and branch: 880e4780, review/claude-cloud-lamp-shadows
 Reserved source paths (all new files):
   servers/rendering/renderer_rd/effects/lamp_shadows.cpp, .h
@@ -322,11 +323,23 @@ Known limitations: made without a graphics card, so no frame times.
 ```text
 Task ID: RELIEF-SURFACES
 Swarm / responsible agent: Cloud Claude, gap lane
-Status: next after LAMP-SHADOWS
+Status: first version pushed (af98b141), off by default, waits for frame times.
+  Steps for the PC: mathdot/checks/relief/README.md on the branch
+Base commit and branch: 880e4780, review/claude-cloud-relief
+Reserved source paths:
+  scene/resources/material.cpp, .h: only the parts about heightmap_relief
+  modules/mathdot/mathdot_media.cpp, .h: MathdotTexture.height_from_normal
+  doc/classes/BaseMaterial3D.xml, modules/mathdot/doc_classes/MathdotTexture.xml
+  mathdot/checks/relief/, mathdot/research/relief/
 Goal: stones, bricks and planks with real depth on flat walls and floors, also
   with world triplanar textures, and height maps made from normal maps.
-  It will use Dot's review/bilinear-pom-first-root and
-  curvature-bounded-height-ray where they help.
+Non-goals: tessellation, outlines that follow the stones, shadow maps.
+Baseline and acceptance: the same yard built from real triangles. With the
+  switch off, pictures are identical to today's.
+Dot's review/bilinear-pom-first-root and curvature-bounded-height-ray: not used
+  yet. 6 to 24 plain steps already gave the same picture here. They are the
+  next thing to try if thin joints break up or the steps cost too much.
+Known limitations: made without a graphics card, so no frame times.
 ```
 
 ### FIRE-SMOKE-MAGIC
