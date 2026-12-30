@@ -138,6 +138,35 @@ Baseline and acceptance: same scenes in official 4.8. With the switch off,
 Known limitations: made without a graphics card, so no frame times.
 ```
 
+### SKY-CLOUDS
+
+```text
+Task ID: SKY-CLOUDS
+Swarm / responsible agent: Cloud Claude, sky lane
+Status: claimed, in progress
+Base commit and branch: 80acbce3, review/claude-cloud-sky-nz6dn5
+Reserved source paths:
+  servers/rendering/renderer_rd/environment/sky.cpp, sky.h
+  servers/rendering/renderer_rd/shaders/environment/sky.glsl
+  new: environment/atmosphere.cpp, atmosphere.h, shaders/environment/atmosphere*.glsl
+  new: scene/resources/3d/atmosphere_sky_material.cpp, .h
+Other affected shared paths (a few lines each, behind one define):
+  forward_clustered/render_forward_clustered.cpp (one define, three bindings: set 1, 48-50)
+  shaders/forward_clustered/scene_forward_clustered.glsl (haze after the fog
+    block, cloud shadow in the directional light loop)
+  storage_rd/light_storage.cpp, .h (sun color factor for directional lights)
+  servers/rendering/shader_types.cpp (one sky render mode)
+  one project setting, register_scene_types.cpp, doc/classes
+Goal: one air model that draws the sky, lit clouds with depth, haze over
+  distance, the shadow of clouds on the ground and the sun's color, so they
+  agree through the day. A scene picks it by using its sky material.
+Non-goals: volumetric fog (fog.cpp stays as it is), SDFGI's code, exposure and
+  tone mapping, water, night sky art.
+Baseline and acceptance: same scenes in official 4.8 and here. With the setting
+  off, shaders and pictures are identical to today's.
+Known limitations: made on a computer without a graphics card, no frame times.
+```
+
 ## Not claimed, free to take
 
 Everything else. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, bent-normal reflections, lightmap probes, skin, hair, or fog.
