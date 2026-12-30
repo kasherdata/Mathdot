@@ -1,0 +1,92 @@
+{
+  "summary": {
+    "n": 60,
+    "boxes": 6,
+    "models": {
+      "native": {
+        "n": 60,
+        "min": 0.14788388903737415,
+        "max": 160.15043166890874,
+        "aniso": 1065.3852407102086,
+        "minClear": 1.8947368562221527,
+        "overlap": 0,
+        "outRange": 0,
+        "maxHintRatio": 1,
+        "meanHintRatio": 1,
+        "betterMinThanNative": 0,
+        "lessHintThanNative": 60,
+        "areaError": 2.842170943040401e-14
+      },
+      "exact": {
+        "n": 60,
+        "min": 4.999870278194605,
+        "max": 5.000129143034533,
+        "aniso": 1.0000482767547687,
+        "minClear": 1.9999970495701334,
+        "overlap": 0,
+        "outRange": 0,
+        "maxHintRatio": 14.481481481481481,
+        "meanHintRatio": 3.6915445198611923,
+        "betterMinThanNative": 60,
+        "lessHintThanNative": 0,
+        "areaError": 2.842170943040401e-14
+      },
+      "budget": {
+        "n": 60,
+        "min": 0.9755784652885835,
+        "max": 4.96565866491462,
+        "aniso": 1.0000706219439401,
+        "minClear": 1.999998807907101,
+        "overlap": 0,
+        "outRange": 0,
+        "maxHintRatio": 1,
+        "meanHintRatio": 0.98588247903543,
+        "betterMinThanNative": 60,
+        "lessHintThanNative": 60,
+        "areaError": 2.842170943040401e-14
+      },
+      "xatlas": {
+        "n": 60,
+        "min": 4.9403100624649054,
+        "max": 25.0000669062424,
+        "aniso": 4.798962920046982,
+        "minClear": -0.0000013113021903876643,
+        "overlap": 4,
+        "outRange": 0,
+        "maxHintRatio": 3.5,
+        "meanHintRatio": 1.8209281050075992,
+        "betterMinThanNative": 60,
+        "lessHintThanNative": 10,
+        "areaError": 2.842170943040401e-14
+      }
+    },
+    "xatlasSucceeded": 60
+  },
+  "paired": {
+    "boxMin": 0.24000012874603802,
+    "boxMax": 98.24561747542602,
+    "boxAniso": 409.35651988498313,
+    "exactLessThanXatlas": 12,
+    "budgetVsNativeMin": {
+      "min": 1.0144493226891864,
+      "median": 3.1860755173789577,
+      "max": 8.881565555143913,
+      "mean": 3.951262106428941
+    },
+    "exactVsXatlasArea": {
+      "min": 0.6652892561983471,
+      "median": 1.3869169960474308,
+      "max": 4.137566137566138,
+      "mean": 1.7472649725362854
+    },
+    "preservation": {
+      "V": 0,
+      "UV": 0,
+      "N": 0.0000647264114377322,
+      "T": 0
+    },
+    "sameIndex": true,
+    "sameSign": true,
+    "worstAreaRatio": 3.09303821495662
+  }
+}
