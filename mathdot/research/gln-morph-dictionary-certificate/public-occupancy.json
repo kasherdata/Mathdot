@@ -1,0 +1,149 @@
+{
+  "occupancy": {
+    "MorphStressTest": {
+      "gltf": "560cb2b1d7feb345e9884f2cd28d2b4ba77cbf59",
+      "bin": "53ebd67241d1b379763630e6e77c2af3f3fcdc07",
+      "animations": {
+        "Individuals": [
+          {
+            "targets": 8,
+            "keys": 281,
+            "counts": {
+              "0": 49,
+              "1": 232
+            },
+            "mid": {
+              "0": 40,
+              "1": 240
+            }
+          }
+        ],
+        "TheWave": [
+          {
+            "targets": 8,
+            "keys": 59,
+            "counts": {
+              "0": 2,
+              "1": 8,
+              "2": 8,
+              "3": 8,
+              "4": 8,
+              "5": 8,
+              "6": 8,
+              "7": 8,
+              "8": 1
+            },
+            "mid": {
+              "1": 8,
+              "2": 8,
+              "3": 8,
+              "4": 8,
+              "5": 8,
+              "6": 8,
+              "7": 8,
+              "8": 2
+            }
+          }
+        ],
+        "Pulse": [
+          {
+            "targets": 8,
+            "keys": 191,
+            "counts": {
+              "0": 12,
+              "1": 20,
+              "2": 20,
+              "3": 20,
+              "4": 20,
+              "5": 20,
+              "6": 20,
+              "7": 20,
+              "8": 39
+            },
+            "mid": {
+              "0": 10,
+              "1": 20,
+              "2": 20,
+              "3": 20,
+              "4": 20,
+              "5": 20,
+              "6": 20,
+              "7": 20,
+              "8": 40
+            }
+          }
+        ]
+      }
+    },
+    "AnimatedMorphCube": {
+      "gltf": "b1b72014733ac6603611f819ef8a1c71c0f93366",
+      "bin": "7b14a1793452ffe0860fe0ef1f0d7a60187b99d8",
+      "animations": {
+        "Square": [
+          {
+            "targets": 2,
+            "keys": 127,
+            "counts": {
+              "0": 2,
+              "1": 72,
+              "2": 53
+            },
+            "mid": {
+              "1": 72,
+              "2": 54
+            }
+          }
+        ]
+      }
+    }
+  },
+  "fit": [
+    {
+      "mesh": 0,
+      "primitive": 0,
+      "N": 24,
+      "S": 8,
+      "poses": 1059,
+      "sourceActiveTotal": 2696,
+      "fine": 418,
+      "relaxed": 418,
+      "fineReadProxyReduction": 0.6491097922848665,
+      "relaxedReadProxyReduction": 0.6491097922848665,
+      "admittedByR": {
+        "1": 418
+      },
+      "rawViolations": 0,
+      "maxAcceptedPosObserved": 1.0728836059570313e-7,
+      "maxAcceptedAngleObserved": 0,
+      "pivotOrder": [
+        0,
+        1
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 1,
+      "N": 1504,
+      "S": 8,
+      "poses": 1059,
+      "sourceActiveTotal": 2696,
+      "fine": 0,
+      "relaxed": 0,
+      "fineReadProxyReduction": 0,
+      "relaxedReadProxyReduction": 0,
+      "admittedByR": {},
+      "rawViolations": 0,
+      "maxAcceptedPosObserved": 0,
+      "maxAcceptedAngleObserved": 0,
+      "pivotOrder": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    }
+  ]
+}
