@@ -40,8 +40,9 @@ function evalGroups(B,p,n,eps,mode){
  // Prefer cheap zeroth moment where it fits, then first moment if selected. Per-group threshold proxy.
  front.sort((a,b)=>maxabs(mode==='zero'?a.e0:a.e1)/a.ls.length-maxabs(mode==='zero'?b.e0:b.e1)/b.ls.length);
  for(const g of front){let order=-1;
-  if(g.ls.length>=4&&maxabs(add(err,g.e0))<=eps)order=0;
-  else if(mode!=='zero'&&g.ls.length>=8&&maxabs(add(err,g.e1))<=eps)order=1;
+  if(mode==='affineOnly'&&g.ls.length>=8&&maxabs(add(err,g.e1))<=eps)order=1;
+  else if(mode!=='cone'&&g.ls.length>=4&&maxabs(add(err,g.e0))<=eps)order=0;
+  else if(mode!=='zero'&&mode!=='cone'&&g.ls.length>=8&&maxabs(add(err,g.e1))<=eps)order=1;
   if(order<0){value=add(value,sum(g.ls,p,n));evals+=g.ls.length;continue;}
   let v=g.M.map((a,c)=>dot(n,order?add(a,g.J[c].map(r=>dot(r,p))):a));
   // clamp tiny/approx negative: true front radiance >=0, clamping cannot increase abs error.
@@ -50,13 +51,14 @@ function evalGroups(B,p,n,eps,mode){
  }
  return {value,err,evals,back,ag0,ag1,cone};
 }
-function evalDrop(B,p,n,eps){
+function evalDrop(B,p,n,eps,cone=false){
  const omitted=new Set();let err=zeros(),value=zeros(),evals=0;
  // Strong static individual contribution upper bounds, no per-light fragment geometry cost for pruning.
  let d=B.drop.slice().sort((a,b)=>maxabs(a.ub)-maxabs(b.ub));
  for(const a of d)if(maxabs(add(err,a.ub))<=eps){err=add(err,a.ub);omitted.add(a.L);}
- for(const L of B.binned)if(!omitted.has(L)){value=add(value,exact(L,p,n));evals++;}
- return {value,err,evals,back:0,ag0:0,ag1:0,cone:0};
+ let back=0,excluded=new Set();if(cone)for(const g of B.groups){if(dot(g.axis,n)<-Math.sin(g.beta)-1e-12)for(const L of g.ls){if(!omitted.has(L))back++;excluded.add(L);}}
+ for(const L of B.binned)if(!omitted.has(L)&&!excluded.has(L)){value=add(value,exact(L,p,n));evals++;}
+ return {value,err,evals,back,ag0:0,ag1:0,cone:cone?B.groups.length:0};
 }
 function scene(seed,kind,rho,N=256){
  let s=seed;const rnd=()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296),sphere=()=>unit([rnd()-.5,rnd()-.5,rnd()-.5]);
@@ -76,11 +78,11 @@ function scene(seed,kind,rho,N=256){
 }
 function run(seed,kind,rho,eps,N=256,Q=192){
  const S=scene(seed,kind,rho,N),B=build(S.lights,rho),R={seed,kind,rho,eps,N,Q,binned:B.binned.length,remaining:B.remain.length,groups:B.groups.map(g=>({N:g.ls.length,beta:g.beta,e0:g.e0,e1:g.e1})),models:{},baseBinError:0,referenceMax:0};
- for(const k of ['drop','zero','affine'])R.models[k]={evals:0,back:0,ag0:0,ag1:0,cone:0,errMax:0,errSq:0,certMax:0,viol:0,admit:0};
+ for(const k of ['drop','coneDrop','cone','zero','affine','affineOnly'])R.models[k]={evals:0,back:0,ag0:0,ag1:0,cone:0,errMax:0,errSq:0,certMax:0,viol:0,admit:0};
  for(let k=0;k<Q;k++){
   let p=mul(S.sphere(),rho*Math.cbrt(S.rnd())),n=kind==='grazing'?unit([1e-4*(S.rnd()-.5),S.rnd()-.5,S.rnd()-.5]):S.sphere();
   const full=sum(S.lights,p,n),bin=sum(B.binned,p,n);R.baseBinError=Math.max(R.baseBinError,maxabs(sub(full,bin)));R.referenceMax=Math.max(R.referenceMax,maxabs(full));
-  for(const [name,f] of [['drop',()=>evalDrop(B,p,n,eps)],['zero',()=>evalGroups(B,p,n,eps,'zero')],['affine',()=>evalGroups(B,p,n,eps,'affine')]]){let a=f(),r=R.models[name],e=absError(a.value,full);for(const prop of ['evals','back','ag0','ag1','cone'])r[prop]+=a[prop];r.errMax=Math.max(r.errMax,maxabs(e));r.errSq+=dot(e,e);r.certMax=Math.max(r.certMax,maxabs(a.err));if(e.some((x,i)=>x>a.err[i]+1e-10))r.viol++;if(a.ag0+a.ag1)r.admit++;}
+  for(const [name,f] of [['drop',()=>evalDrop(B,p,n,eps)],['coneDrop',()=>evalDrop(B,p,n,eps,true)],['cone',()=>evalGroups(B,p,n,eps,'cone')],['zero',()=>evalGroups(B,p,n,eps,'zero')],['affine',()=>evalGroups(B,p,n,eps,'affine')],['affineOnly',()=>evalGroups(B,p,n,eps,'affineOnly')]]){let a=f(),r=R.models[name],e=absError(a.value,full);for(const prop of ['evals','back','ag0','ag1','cone'])r[prop]+=a[prop];r.errMax=Math.max(r.errMax,maxabs(e));r.errSq+=dot(e,e);r.certMax=Math.max(r.certMax,maxabs(a.err));if(e.some((x,i)=>x>a.err[i]+1e-10))r.viol++;if(a.ag0+a.ag1)r.admit++;}
  }
  for(const a of Object.values(R.models)){a.rmse=Math.sqrt(a.errSq/(3*Q));delete a.errSq;}
  return R;
