@@ -36,6 +36,15 @@ nref=summary["models"]["normalBC5"]
 assert normal["scale"].tolist()==nref["scale"] and normal["center"].tolist()==nref["center"]
 manifest["normal_tile"]=emit("normal_tile",[a[0] for a in normal["raws"]],32,"BC5_UNORM_BLOCK")
 manifest["normal_scale"]=nref["scale"];manifest["normal_center"]=nref["center"]
+# Native detail-normal mix control: actual tangent normal encoding, ordinary repeat without stochastic overlap.
+slope=F[:,:,5:7].copy();slope[:,:,1]*=-1
+xy=.5+.5*slope/np.sqrt(1+np.sum(slope*slope,axis=2,keepdims=True))
+nativebits=[]
+while True:
+ _,_,bits=D.pillow_block(np.concatenate((xy,xy[:,:,1:2]),axis=2),"BC5");nativebits.append(bits)
+ if len(xy)==1:break
+ xy=D.B.mip(xy)
+manifest["native_detail"]=emit("native_detail",nativebits,32,"BC5_UNORM_BLOCK")
 for stage, (name,sha) in enumerate(files):
  pack=get(name,sha)
  tilebits=[unpack(x[0]) for x in pack["tile"]]
