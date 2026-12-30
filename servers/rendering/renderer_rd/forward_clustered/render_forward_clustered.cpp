@@ -887,6 +887,8 @@ uint32_t RenderForwardClustered::_setup_environment(const RenderDataRD *p_render
 			ss_flags |= environment_get_ssr_enabled(p_render_data->environment) ? SCREEN_SPACE_EFFECTS_FLAGS_USE_SSR : 0;
 			ss_flags |= bool(GLOBAL_GET_CACHED(bool, "rendering/lights_and_shadows/contact_shadow/enabled")) ? SCREEN_SPACE_EFFECTS_FLAGS_USE_SSCS : 0;
 
+			ss_flags |= p_render_data->lamp_shadows ? SCREEN_SPACE_EFFECTS_FLAGS_USE_LAMP_SHADOWS : 0;
+
 			if (rd.is_valid()) {
 				Ref<RenderBufferDataForwardClustered> rb_data;
 				if (rd->has_custom_data(RB_SCOPE_FORWARD_CLUSTERED)) {
@@ -1689,6 +1691,34 @@ void RenderForwardClustered::_process_sscs(Ref<RenderSceneBuffersRD> p_render_bu
 	}
 }
 
+void RenderForwardClustered::_process_lamp_shadows(RenderDataRD *p_render_data, RID p_normal_roughness) {
+	ERR_FAIL_COND(p_normal_roughness.is_null());
+
+	RENDER_TIMESTAMP("Mathdot Lamp Shadows");
+
+	if (lamp_shadows == nullptr) {
+		lamp_shadows = memnew(RendererRD::LampShadows);
+	}
+
+	RendererRD::LightStorage *light_storage = RendererRD::LightStorage::get_singleton();
+
+	RendererRD::LampShadows::Settings settings;
+	settings.normal_roughness = p_normal_roughness;
+	settings.projection = p_render_data->scene_data->view_projection[0];
+	settings.cam_transform = p_render_data->scene_data->cam_transform;
+	settings.cluster_buffer = p_render_data->cluster_buffer;
+	settings.cluster_size = p_render_data->cluster_size;
+	settings.max_cluster_elements = p_render_data->cluster_max_elements;
+	settings.omni_light_buffer = light_storage->get_omni_light_buffer();
+	settings.spot_light_buffer = light_storage->get_spot_light_buffer();
+	settings.rays = 1 << CLAMP(GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/rays_per_pixel"), 0, 2);
+	settings.steps = GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/steps");
+	settings.thickness = GLOBAL_GET_CACHED(float, "rendering/mathdot/lamp_shadows/thickness");
+	settings.lamp_size = GLOBAL_GET_CACHED(float, "rendering/mathdot/lamp_shadows/lamp_size");
+
+	lamp_shadows->process(p_render_data->render_buffers, settings);
+}
+
 void RenderForwardClustered::_copy_framebuffer_to_ss_effects(Ref<RenderSceneBuffersRD> p_render_buffers, bool p_use_ssil, bool p_use_ssr) {
 	ERR_FAIL_NULL(ss_effects);
 	ERR_FAIL_COND(p_render_buffers.is_null());
@@ -1868,6 +1898,10 @@ void RenderForwardClustered::_pre_opaque_render(RenderDataRD *p_render_data, boo
 
 	if (current_cluster_builder) {
 		current_cluster_builder->bake_cluster();
+	}
+
+	if (p_render_data->lamp_shadows && rb_data.is_valid() && current_cluster_builder) {
+		_process_lamp_shadows(p_render_data, p_normal_roughness_slices[0]);
 	}
 
 	if (rb_data.is_valid()) {
@@ -2088,6 +2122,8 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 			using_sscs = true;
 		}
 
+		p_render_data->lamp_shadows = RendererRD::LampShadows::is_enabled(rb) && !p_render_data->transparent_bg && p_render_data->environment.is_valid() && rb->get_internal_size().x >= 8 && rb->get_internal_size().y >= 8;
+
 		if (p_render_data->scene_data->view_count > 1) {
 			color_pass_flags |= COLOR_PASS_FLAG_MULTIVIEW;
 			// Try enabling here in case is_xr_enabled() returns false.
@@ -2135,6 +2171,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 					environment_get_ssao_enabled(p_render_data->environment) ||
 					using_ssil ||
 					using_sscs ||
+					p_render_data->lamp_shadows ||
 					ce_needs_normal_roughness ||
 					get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_NORMAL_BUFFER ||
 					scene_state.used_normal_texture) {
@@ -2314,7 +2351,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 
 	bool debug_voxelgis = get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_VOXEL_GI_ALBEDO || get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_VOXEL_GI_LIGHTING || get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_VOXEL_GI_EMISSION;
 	bool debug_sdfgi_probes = get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_SDFGI_PROBES;
-	bool force_depth_pre_pass = scene_state.used_opaque_stencil || using_ssao || using_ssr || using_sscs || using_ssil;
+	bool force_depth_pre_pass = scene_state.used_opaque_stencil || using_ssao || using_ssr || using_sscs || using_ssil || p_render_data->lamp_shadows;
 	bool depth_pre_pass = (force_depth_pre_pass || scene_shader.depth_prepass_enabled) && depth_framebuffer.is_valid();
 
 	SceneShaderForwardClustered::ShaderSpecialization base_specialization = scene_shader.default_specialization;
@@ -4046,6 +4083,13 @@ RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_rend
 		u.append_id(p_use_transparency_moments ? rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_ABSORBANCE) : texture_storage->texture_rd_get_default(RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_BLACK));
 		uniforms.push_back(u);
 	}
+	{
+		RD::Uniform u;
+		u.binding = 51;
+		u.uniform_type = RD::UNIFORM_TYPE_TEXTURE;
+		u.append_id(RendererRD::LampShadows::has_result(rb) ? RendererRD::LampShadows::get_result(rb) : texture_storage->texture_rd_get_default(RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_WHITE));
+		uniforms.push_back(u);
+	}
 #ifdef MODULE_TEXTURE_STREAMING_ENABLED
 	{
 		RD::Uniform u;
@@ -5597,6 +5641,11 @@ RenderForwardClustered::RenderForwardClustered() {
 }
 
 RenderForwardClustered::~RenderForwardClustered() {
+	if (lamp_shadows != nullptr) {
+		memdelete(lamp_shadows);
+		lamp_shadows = nullptr;
+	}
+
 	if (ss_effects != nullptr) {
 		memdelete(ss_effects);
 		ss_effects = nullptr;
