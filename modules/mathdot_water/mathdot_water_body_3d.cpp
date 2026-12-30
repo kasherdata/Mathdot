@@ -69,10 +69,10 @@ void MathdotWaterBody3D::_build_rings() {
 		const int hole = ring == 0 ? 0 : HALF_RING / 2 - 1;
 		for (int y = -HALF_RING; y <= HALF_RING; y++) {
 			for (int x = -HALF_RING; x <= HALF_RING; x++) {
-				const bool far = ring == rings - 1 && shape == SHAPE_SEA && MAX(Math::abs(x), Math::abs(y)) == HALF_RING;
+				const bool far_value = ring == rings - 1 && shape == SHAPE_SEA && MAX(Math::abs(x), Math::abs(y)) == HALF_RING;
 				points.push_back(Vector3(x * cell, 0, y * cell));
 				normals.push_back(Vector3(0, 1, 0));
-				extra.push_back(Vector2(cell, far ? 4.0 : 0.0));
+				extra.push_back(Vector2(cell, far_value ? 4.0 : 0.0));
 			}
 		}
 		for (int y = -HALF_RING; y < HALF_RING; y++) {

@@ -33,7 +33,7 @@
 #include "core/math/random_pcg.h"
 #include "core/templates/sort_array.h"
 
-static const float FAR = 1e9;
+static const float FAR_TIME = 1e9;
 static const float GRAVITY = 9.81;
 
 void MathdotWaterGround::setup(const Rect2 &p_area, int p_resolution) {
@@ -155,7 +155,7 @@ void MathdotWaterGround::_march(LocalVector<float> &r_time, const LocalVector<fl
 	done.resize(r_time.size());
 	for (uint32_t i = 0; i < r_time.size(); i++) {
 		done[i] = 0;
-		if (r_time[i] < FAR) {
+		if (r_time[i] < FAR_TIME) {
 			heap.push_back({ r_time[i], (int)i });
 		}
 	}
@@ -180,11 +180,11 @@ void MathdotWaterGround::_march(LocalVector<float> &r_time, const LocalVector<fl
 			}
 			const int n = _at(nx, ny);
 			const float slow = p_slowness[n] * cell;
-			if (done[n] || slow >= FAR) {
+			if (done[n] || slow >= FAR_TIME) {
 				continue;
 			}
-			float a = FAR;
-			float b = FAR;
+			float a = FAR_TIME;
+			float b = FAR_TIME;
 			if (nx > 0 && done[n - 1]) {
 				a = r_time[n - 1];
 			}
@@ -220,11 +220,11 @@ void MathdotWaterGround::solve_shore() {
 		for (int x = 0; x < width; x++) {
 			const int i = _at(x, y);
 			slowness[i] = 1.0f;
-			shore[i] = FAR;
+			shore[i] = FAR_TIME;
 			const float d = depth[i];
 			// Where the depth crosses zero between two cells is known better than to one cell.
-			float gx = FAR;
-			float gy = FAR;
+			float gx = FAR_TIME;
+			float gy = FAR_TIME;
 			const auto cross = [&](int p_other, float &r_best) {
 				const float o = depth[p_other];
 				if ((o > 0.0f) != (d > 0.0f)) {
@@ -243,9 +243,9 @@ void MathdotWaterGround::solve_shore() {
 			if (y < height - 1) {
 				cross(i + width, gy);
 			}
-			if (gx < FAR && gy < FAR) {
+			if (gx < FAR_TIME && gy < FAR_TIME) {
 				shore[i] = gx * gy / MAX(Math::sqrt(gx * gx + gy * gy), 1e-6f);
-			} else if (gx < FAR || gy < FAR) {
+			} else if (gx < FAR_TIME || gy < FAR_TIME) {
 				shore[i] = MIN(gx, gy);
 			}
 		}
@@ -269,9 +269,9 @@ void MathdotWaterGround::solve_swell(const Vector2 &p_direction, float p_period)
 	for (int y = 0; y < height; y++) {
 		for (int x = 0; x < width; x++) {
 			const int i = _at(x, y);
-			arrival[i] = FAR;
+			arrival[i] = FAR_TIME;
 			if (depth[i] <= 0.0f) {
-				slowness[i] = FAR;
+				slowness[i] = FAR_TIME;
 				continue;
 			}
 			// Speed of a wave with this period over this depth: Eckart 1952.
@@ -289,13 +289,13 @@ void MathdotWaterGround::solve_swell(const Vector2 &p_direction, float p_period)
 		for (int y = 1; y < height - 1; y++) {
 			for (int x = 1; x < width - 1; x++) {
 				const int i = _at(x, y);
-				if (arrival[i] < FAR) {
+				if (arrival[i] < FAR_TIME) {
 					continue;
 				}
 				float sum = 0.0f;
 				int count = 0;
 				for (int n : { i - 1, i + 1, i - width, i + width }) {
-					if (arrival[n] < FAR) {
+					if (arrival[n] < FAR_TIME) {
 						sum += arrival[n];
 						count++;
 					}
@@ -308,7 +308,7 @@ void MathdotWaterGround::solve_swell(const Vector2 &p_direction, float p_period)
 		arrival = std::move(next);
 	}
 	for (float &t : arrival) {
-		if (t >= FAR) {
+		if (t >= FAR_TIME) {
 			t = 0.0f;
 		}
 	}
