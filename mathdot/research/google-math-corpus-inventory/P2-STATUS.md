@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**900 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**930 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -13,3 +13,7 @@ At prior checkpoint 6f71d152788da0954f1840292a2d9884c28c1d89, re-fetched TSVs 01
 ## 24th batch
 
 At previous checkpoint 4dffe7afbc85f501137efaa6406393c38d2c0b64, re-fetched TSVs 01–23 and 17 separately tracked IDs, exactly 871 distinct. The 24th canonical TSV is verbatim from [29-work receipt](https://github.com/kasherdata/Mathdot/blob/bd02f118e63c4845c9110a77f9e0a797deeb4975/mathdot/research/public-proof-intake-900/p2-source-statements-24.tsv), blob a4575d31b4d2b7a11bb47a501424167e5f0a350a. Verified membership of all 29 in P2 metadata 25 checkpoint files, all unique and disjoint from prior 871. Actual selected statement+body passages, two anchors each; one candidate lacking actual source excluded. **900/11003 cumulative.** Future deduplicate TSVs 01–24 plus 17 prior IDs as a union. No Lean execution/proof validation. Deeper other-corpus reviews not added to P2 count.
+
+## 25th batch
+
+At previous checkpoint e84fe6000c069b45d77493c49e17b32b3009884b, re-fetched TSVs 01–24 and 17 separately tracked IDs, exactly 900 distinct. The 25th canonical TSV is verbatim from [30-work receipt](https://github.com/kasherdata/Mathdot/blob/c313f7d2e07078f06170b23064326debe549bc60/mathdot/research/public-proof-intake-930/p2-source-statements-25.tsv), blob 0fc899a7c5b98a715408f312755fa2377fca6785. Verified 30 new unique P2 metadata memberships disjoint from prior900, actual source statement/body passages, two anchors each. Two proposed candidates with no visible Lean path excluded. **930/11003 cumulative.** Future deduplicate TSVs 01–25 plus prior 17 IDs as union. No execution or proof validation.
