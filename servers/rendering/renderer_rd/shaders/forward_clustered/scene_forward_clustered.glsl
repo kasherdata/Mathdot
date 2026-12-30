@@ -905,6 +905,11 @@ layout(early_fragment_tests) in;
 #endif
 #endif // TEXTURE_STREAMING
 
+#if defined(DEPTH_USED) && defined(DEPTH_ONLY_BEHIND_USED)
+// Depth is reversed, so behind means less. The graphics card may skip what the mesh itself already hides.
+layout(depth_less) out float gl_FragDepth;
+#endif
+
 layout(location = 0) in vec3 vertex_interp;
 
 #ifdef NORMAL_USED
@@ -1360,6 +1365,10 @@ void fragment_shader(in SceneData scene_data) {
 	{
 #CODE : FRAGMENT
 	}
+
+#if defined(DEPTH_USED) && defined(DEPTH_ONLY_BEHIND_USED)
+	gl_FragDepth = min(gl_FragDepth, gl_FragCoord.z); // Anything else would be undefined.
+#endif
 
 	float roughness = roughness_highp;
 	float metallic = metallic_highp;

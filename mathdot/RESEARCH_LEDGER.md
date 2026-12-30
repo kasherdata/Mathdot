@@ -15,6 +15,14 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
 
+## 2026-12-30 — Relief that writes depth: where its cost comes from
+
+**REVIEW:** branch `review/claude-conservative-depth`. Two separate commits: better lines in the shader piece `deep_relief`, and `render_mode depth_only_behind`. Numbers: [checks/applied-research-5](checks/applied-research-5/README.md).
+
+- **A shader that writes depth must skip its work in shadow maps by itself.** As long as it writes no depth, the compiler removes everything that a shadow map doesn't use, so a costly search is free there. One written depth value keeps all of it, in every part of the sun's shadow. Choosing the result with `IN_SHADOW_PASS ? a : b` isn't enough: the search has to be inside an `if`. On the software driver a big floor went from 428 to 148 ms, with the same picture. **Not confirmed on a graphics card yet.**
+- **Depth that only moves away from the camera can be promised to the graphics card** (`depth_less` with reversed depth, `SV_DepthLessEqual` in Direct3D). It may then skip pixels that something nearer than the mesh already hides. The value has to be limited to the mesh's own depth, because breaking the promise is undefined.
+- **Godot's Direct3D 12 path loses that promise.** Mesa's SPIR-V reader stores it, and its DXIL writer ignores it.
+
 ## 2026-12-30 — Research applied, batch 5: shadows that bend over relief, with discoveries
 
 **STABLE, merged on 2026-12-30.** The shader piece `deep_relief` gains `mathdot_relief_place()`, and reads two texels per step instead of four. Pictures and numbers: [checks/applied-research-5](checks/applied-research-5/README.md). Bent shadows are cheap; writing `DEPTH` can triple a frame on a large floor, so measure it. Nothing changes without the piece.
