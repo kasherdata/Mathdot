@@ -43,7 +43,8 @@ Warped common nongrazing subset 63/128, physical domain guard 107/128 vs unwarpe
 |---|---:|---:|---:|---:|---:|
 | silk | 5.69% | 7.15% | 8.07% | 3.78% | 2.94% |
 | velvet | 2.83% | 3.47% | 4.54% | 2.57% | .98% |
-See result logs for full rank2/4/8, signed/positive, and grazing results. Raw unguarded interpolation was very poor in old unwarped atlas. Warp broadens valid region but e.g. signed4 silk still 10.80% L2 across all physical warp-eligible 107; do not confuse geometry guard with error certificate.
+| linen | 3.10% | 3.31% | 4.49% | 2.82% | 1.32% |
+Warped narrow still fails, signed4 12.94% L2 worst per-query 141.28%; do not select. See result logs for full rank2/4/8, signed/positive, and grazing results. Raw unguarded interpolation was very poor in old unwarped atlas. Warp broadens valid region but e.g. signed4 silk still 10.80% L2 across all physical warp-eligible 107; do not confuse geometry guard with error certificate.
 
 ### Actual moving-light and smooth fallback (silk)
 Adaptive training-only 24,576-byte budget chose 24,408 bytes (steps 3,3,2,2 of fine grid). 16,384 chose 16,344; 36,864 chose31,320; 65,536 chose54,360. 
