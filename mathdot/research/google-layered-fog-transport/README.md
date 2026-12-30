@@ -1,0 +1,91 @@
+# Layered fog/cloud multiple-scattering transport — macro/micro proof transfer
+
+**Research only.** Practical new quality feature candidate: an authored horizontally layered participating medium (large cloud bank, mist layer) under incident illumination along the slab normal, with physically meaningful all-order light scattering rather than an arbitrary ambient boost. A small depth×view-direction source texture can capture its multiple scattering at runtime. This is a *plane-parallel specialist*; not a general dynamic 3D cloud/fog simulation or shadow solution. Do not use on arbitrary finite volume, invisible geometry, off-normal sun, varying horizontal density or unverified occluders. The owner wants fundamentally improved graphics; this addresses a missing physical optical effect rather than claiming generic FPS or total photorealism.
+
+## Source receipt and current engine scope
+
+Caleb A. Shaw & Dmitriy Y. Anistratov, [Hybrid Two-Level Transport Method with Solution Decomposition in Macro and Micro Components, arXiv:2607.01346v2](https://arxiv.org/abs/2607.01346), v2, CC BY 4.0. AI-generated Lean companion repository `google-deepmind/formal-papers-2026`, pinned f9d1bd914e884d4f49573abc7aa3f2ba82fec413, dir `arxiv/2607.01346`, README blob c3fbd335ce175590a9e4dfa74892b7902660202b. Textually read selected actual proof bodies:
+- `Papers/arxiv_2607_01346/Continuous.lean` cf0d918011d8a877e78368a20a8fd4f82cc84f1d L774–804 forward equivalence of 1D slab transport with macro P1 flux + micro residual, moment closure proof.
+- `Discretization.lean` 47717c72cee8e8a41b12acb40328e48732da9a30 L420–430 discrete global balance via telescoping cell currents, L434–441 moment elimination.
+- `Algorithm.lean` c6a9d11c32929cb63e9a8961d59de95606a33043 L272–309 exact continuous/discrete Eddington ratio, correct macro factors 1/3 and 1.
+- `LOQDStability.lean` 0a809743d1667d06be57dc2830faeaa840be88aa L571–594 closure perturbation energy estimate statement and initial difference definitions.
+The source is isotropic slab transport with its own finite-volume LOQD and correlated Monte Carlo algorithm; README identifies indexing and factor errata. Our original implementation uses deterministic positive discrete ordinates with anisotropic HG (angular kernel and collision-order split), independent GMRES moment projection and finite source-residual energy bound. **Not a claim of executing or proving the source's Lean modules**, not implementation of their specific algorithm. P2 source screened advances 829→830/11003.
+
+Current Mathdot pin checked 80acbce3de5f80060be41e9946275293a84d410a. `servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl` blob 53685c3d91fe64fa6278150f94d49ea7a1248c3b L403–440 directional-light geometry shadow and HG single-scatter contribution, L445–460 authored/sky ambient injection (source itself calls mip bias not physically based), L730–803 SDFGI ambient injection and final total_light×scattering+emission. L847–851 view-ray Beer transmittance/in-scatter accumulation. This inspected path does not show a self-consistent multiple-collision solve in the medium or direct sun attenuation through the authored fog itself; ambient/GI inputs are separate approximations, not equivalent to solving transport. Do not call the physical single-order control below a pixel-accurate emulation of native shader. Do not change native ambient, density, emission, shadow or existing Beer floor semantics. Prior atmosphere spherical-column/block and HG direct-only research are not the same.
+
+Primary graphics/transport comparators:
+- [Hillaire 2020, A Scalable and Production Ready Sky and Atmosphere Rendering Technique](https://diglib.eg.org/items/8a3e5350-18b3-46bd-9274-3add5af88c75), [author PDF](https://sebh.github.io/publications/egsr2020.pdf): cheap isotropic multiple-scatter LUT approximation for planetary atmosphere, tested against path tracing. Distinct geometry/domain, no claim outperforming actual source. 
+- [Real-Time Multiple Scattering using Light Propagation Volumes, 2012](https://research.chalmers.se/publication/156140): GPU 3D propagation alternative; our layered solution simpler domain, not replacement for its general volume.
+- [Joseph, Wiscombe & Weinman 1976, Delta-Eddington Approximation](https://doi.org/10.1175/1520-0469(1976)033%3C2452:TDEAFR%3E2.0.CO;2), [NASA abstract](https://ntrs.nasa.gov/citations/19770033965): forward-peak delta scaling and two angular terms. We test a delta-scaled two-ordinate proxy, not their full analytic Eddington method or shader.
+- Standard full/coarse discrete ordinates with exact outgoing ray reconstruction are strong controls; independent analog Monte Carlo gives separate physical flux check. No native/GPU timings.
+
+## Physical finite model and cross-technique result
+
+Optical depth coordinate τ from sun-facing top. μ is signed direction cosine along the normal, μ>0 downward. Horizontally translation-invariant layers, vacuum incoming diffuse boundary at both ends, known layer albedo a=σ_s/σ_t∈[0,1), anisotropy g∈(-1,1), and collimated **normally incident** unit power. Azimuth symmetry exact in this domain. Direct beam B=e^{-τ}, transmitted uncollided fraction e^{-τ_total}. Phase angular normalization uses probability measure dμ/2 and HG azimuth average. 
+For N Gauss–Legendre ordinates with positive normalized weights w, construct positive K by 128 azimuth quadrature, then symmetric diagonal balancing: K_i,j = d_i p_i,j d_j w_j, ensuring row sums and weighted column conservation to numeric tolerance. Direct phase sampled p(μ,1) normalized independently for discrete beam power. This corrects discretization mass (not exact continuum phase), can be significant at low N/high g.
+Cell source constant, direct cell-average B via expm1 and exact positive exponential sweep: T=exp(-Δτ/|μ|), I_out=T I_in+(1−T)S, I_avg=S+(I_in−S)(1−T)/(Δτ/|μ|). Streaming cell balance exactly telescopes in real arithmetic. Define sweep V and positive conservative scatter P; Q=a Bavg p(μ,1); S=Q+a P V(S). No pre-clipping of negative approximant: check actual total source/intensity and refuse if negative. Full solver restarted GMRES(24), residual target 5e−11 relative. In exact arithmetic a_max<1 gives unique positive solution. Discrete model is finite and specific; actual spatial/angle convergence measured, not theorem of continuum convergence here.
+
+### New finite conservation residual certificate
+For candidate source S̃ and its angular intensities V(S̃), define **full** residual r=Q+a P V(S̃)−S̃ (not reduced residual). The error obeys true positive transport with signed forcing r. By positive inverse and vacuum boundaries, absolute error is dominated component-wise by the transport solution of |r|. Integrating its balance,
+```
+sum_j w_j |mu_j| |boundary radiance error_j|
++ |error in total absorption|
+<= sum_cells Δτ_c sum_j w_j |r_cj|.
+```
+Reflection and transmission boundary errors both included; direct beam identical. Since absorption term nonnegative, outgoing absolute weighted error alone also bounded. Per-direction bound dividing by w|μ| exists but can be very loose near tangent. This is an exact finite real-arithmetic consequence of positivity and conservation, not universal error bound for F32/device sampling/continuous medium. Numeric reference residual added for comparisons. The bound is meaningful even at high albedo without dividing by 1−a_max. For interior L1 radiance, only derive bound from absorption if a_max<1 (potentially loose). Algebraic/global energy balance alone can hide directional errors when approximation preserves zeroth moment. 
+No inferred visibility of hidden geometry; when domain fails do not apply this profile. 
+
+## Strong controls and measured results
+
+`witness.js`: 13 profiles, α=.4–.995, g=-.45…+.92, total optical thickness .3…24, up to three heterogeneous layers. Positive N40, Δτ≤.25 reference, 7–87 full GMRES sweeps/calls. All physical flux nonnegative; max |R+T+A−1| 6.53e−10 and true residual energy max 1.396e−9 in F64. Six selected reference refinements to N64 and Δτ≤.125: max sum absolute R/T/A discrepancy .000587, outgoing relative weighted RMS discrepancy up to 1.065% (high g=.92). This is a known physical/discretization floor, not accuracy of table solver to reality.
+
+`monte-carlo.js`: independent original analog photon random walk in 3D using continuous HG angles and heterogeneous optical path, 200,000 histories/profile = **2.6 million**, none hit history cap, maximum 486 scattering events. All 39 R/T/A incident-power estimates within 3 empirical standard errors of N40 references (max 2.980, backscatter; max absolute discrepancy .00333). This corroborates scalar energy/flux, not exact directional luminance. 
+Physical single-scatter-only model outgoing diffuse relative RMS error ranges 21.44% to 99.27%, mean 71.22% over these intentionally varying profiles; thick cloud nearly black if higher orders absent. Delta-scaled two-stream proxy often adequate only coarse flux, not directional luminance. Illustrative full reference fractions:
+| Profile | Reflected | Transmitted including ballistic | Absorbed |
+|---|---:|---:|---:|
+| shafts (τ3,g.75,a.95) | .17032 | .61977 | .20991 |
+| white-cloud (τ8,g.85,a.98) | .25819 | .49140 | .25041 |
+| thick-cloud (τ24,g.85,a.995) | .53904 | .23760 | .22336 |
+| absorbing-barrier | .17838 | .03928 | .78233 |
+This is real missing multiple scattering energy, but not direct proof of native's screenshot error.
+
+## Macro/micro tail decomposition and reduced unknowns
+
+Exact first K scattering orders by full positive angular sweep; unknown tail seeded by next full scattering source. Approximate **only tail** scatter via Legendre moments l=0…L (HG coefficient g^l) or positive grouped angular kernel. Streaming remains full angle, boundaries can regenerate angular high modes; no assumption repeated scatter always removes them. Source prefix+tail solves true direct and approximate tail, residual full operator certificate above. 182 candidate methods (first, prefix/tail, grouped) all observed abs outgoing plus absorption error within residual bound; 12 methods generated negative total/source and should be refused, mainly low L high g. Positive grouped kernel more robust physically but larger brightness errors. For example K3 L6 white cloud diffuse directional rel error .272%, flux .000076, residual bound .0162. High g .92 K6 L6 .511%. Near-isotropic exact L0, smoke L4 enough. 
+`strong-controls.js` includes small N4/8/12/16/24/32 angular solves, then **exact arbitrary outgoing ray reconstruction** from physical HG angular kernel of full discrete solution rather than interpolation of quadrature radiance. This is considerably stronger than basic interpolation. Ordinary N24 sometimes wins hybrid; do not universally recommend prefix split.
+
+`reduced-moments.js`: in tail solve, scatter lies in span of L+1 Legendre vectors at each cell (including a and eigenvalues). Let expansion M map coefficient field to fine-angle source, projection B include scatter moments and factors. Solve coefficient y directly:
+```
+(I - B V M) y = B V(seed),   S_tail = seed + M y.
+```
+Same approximation mathematically, but Krylov unknown count C×(L+1) rather than C×N. Initial full-angle prefix independent. For 195 K/L/profile variants, max F64 source/edge discrepancy 3.032e−9 vs direct full-vector solve, all solver residual targets logged. L8 needs 22.5% of angular unknown storage, lower vector dot/orthogonalization work; fine streaming still present. Include modeled matrix multiplications + sweep + Krylov vector operations (not wall time/GPU): 
+| Profile | Coarse N24 formal output: relative error / normalized work | K3 L8 reduced tail: relative error / normalized work |
+|---|---|---|
+| white-cloud | .0446% / .464 | .107% / .465 |
+| deep-cloud | .0574% / .463 | .123% / .468 |
+| shafts | .0319% / .470 | .0167% / .500 |
+| cloud-gradient | .0639% / .463 | .0584% / .405 |
+| thin-layer | .1222% / .468 | .0197% / .557 |
+| high g .92 | 1.338% / .467 | (K6 L8) .255% / .512 |
+Normalized by full N40 solve operation proxy; N24 strong for many scenarios, hybrid occasionally better under demanding anisotropy/thin layers or opt-in certified accuracy but N64 refinement floor warns against overinterpreting sub-percent differences. For low g exact full Legendre lower order no prefix needed. Actual CPU/GPU scheduling, allocations, cache, source construction and table refresh costs unmeasured. Prefer ordinary N24/40 or exact low-order where simpler; adaptive prefix tail only if real preprocessing time matters and full residual/positivity checks pass. No requirement to solve every frame.
+
+## Practical quality tier: precomputed multiple-scattering source texture
+
+A full static profile can be precomputed offline (or rebuilt asynchronously on authored weather profile changes). It needs no new volume ray tracer at every pixel. Evaluate multiple-scat source S_ms=a P I once in each layer depth cell; store a 2D texture depth×μ (RGB for individual wavelength-band albedo). Direct physically attenuated sun term Q=a Bavg p(μ,1) computed separately, preserving sharp direct peak. Under slab assumptions total source is Q+S_ms. Add **only** S_ms if direct term correctly replaced with attenuated Q and same units; otherwise replace corresponding directional-light contribution explicitly and disable double-counted ambient/GI injection for this light. Fog emission and unrelated lights unchanged. Volume integration can use existing Beer along view path with correct σ_t scaling; map authored world depth to known cumulative optical depth. Spatial depth cells used as nearest rows in numerical model; interpolation across discontinuous layers is invalid, use layer-safe coordinates/borders and evaluate view shading continuity separately. Actual view vector sign must be mapped consistently to propagation μ. No arbitrary proxy geometry, sun-angle interpolation, RGB spectral accuracy, horizontal boundary handling or temporal profile transitions tested.
+
+`table-witness.js` evaluates physical angular reconstruction of exact full discrete state at 96 held-out query angles, separate direct term, FP16-rounded multiple-source samples and ideal linear interpolation. Strong uniform μ LUT vs symmetric endpoint-clustered t parameter (μ=sign(t)(2|t|−t²), inverse t=sign(μ)(1−sqrt(1−|μ|))). 13 profiles. 64 angular×max 96 depth cells = **49,152 bytes RGBA16F (48 KiB) maximum per profile** + actual padding/alignment. A scalar equivalent R16F is 12KiB, actual RGB per-band solver independent. Ideal runtime one multiple-source texture lookup and analytic direct source, one sqrt/abs/sign warp, plus existing Beer; nearest depth row must be implemented intentionally. 
+| Profile | Uniform64 outgoing rel RMS | Warped64 outgoing rel RMS | Uniform64 source rel RMS | Warped64 source rel RMS |
+|---|---:|---:|---:|---:|
+| white-cloud | .244% | .025% | 1.731% | .100% |
+| droplet-cloud g=.92 | 2.646% | .124% | 15.991% | .562% |
+| thin-layer | 1.306% | .068% | 3.603% | .190% |
+| thick-cloud | .010% | .024% | .871% | .054% |
+| smoke | .005% | .005% | .018% | .018% |
+Warped64 max outgoing error .124%, max source weighted relative RMS .562%, mean outgoing .028%; 13 profiles relative to **same discrete input transport**, not continuum or GPU. Strong uniform wins some deep-cloud outgoing errors, while loses interior source; source/volume quality metric matters for camera inside fog. At g=.92 actual N40→N64 reference discrepancy still about 1%, so no physical .124% claim. 16/32/64 angle tiers; choose per profile. A simple denser LUT remains a viable alternative; no universal compression or FPS claim.
+`table-normalization.js` 312 variants: continuous angular mass of piecewise-linear warped samples integrates exactly as piecewise quadratic in t, weight dμ/2=(1−|t|)dt. Simpson per segment split at 0 exact-real, positive correction target=source zeroth moment. Packed-only scale lowers worst integrated row mass mismatch .012217→.002921 (half quantization dominates some), runtime extra scale achieves F64 mass difference ≤8.75e−16, but **does not guarantee global balance of radiance after re-sweeping**: raw vs corrected max total transport imbalance .000389 vs .000389, directional errors sometimes worsen. All 312 same-grid residual checks hold. Do not mandate extra scale; prefer raw positive table audited full residual and optional normalization only when required and separately beneficial. Static table old source is a fixed point approximation, no in-frame iterative solve.
+
+## Handoff / acceptance
+- First evaluate authored large homogeneous or layered fog volume with solar direction perpendicular to slab; ensure lateral size makes edge interactions immaterial for test. Separate opt-in sky/cloud or volume material, keep native default and unrelated light. Explicit reject authored density varying horizontally, geometry embedded in medium/blocking light, tilted sun, overlapping volumes, invalid or stale profile. No exact solution claim for finite bounded cloud. 
+- Compare actual native direct+ambient, strongest available multiple-scattering volumetric approximation and high-sample reference path tracing with actual phase, layer albedo, density, sunlight, shadow and exposure. A/B around bright/smoky layers, cloud limb, sunlit far ends vs occluded, camera inside volume, color absorption and high rough HG. Verify energy, no double boost, actual fog source units, shadow boundary and native Beer. 
+- Actual 64×96 FP16 texture creation, border/mip behavior, shader profile (target one lookup plus direct term/warp), memory, frame time and temporal stability on owner hardware only under separate authorization. Recompute source table after profile parameters change, test freshness and transition; don't assume phase/source interpolation between different media solves transport or conserves energy.
+- For moving/dynamic 3D volumetric scattering, public LPV or physically based cloud models and directional propagation needed; slab table is not solution. Source transfer points toward higher fidelity at very modest memory, but Claude implementation/testing and measured scene comparisons separate. No engine modifications by this branch.
