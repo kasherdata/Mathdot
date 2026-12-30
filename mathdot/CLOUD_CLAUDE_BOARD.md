@@ -355,7 +355,8 @@ Known limitations: made without a graphics card, so no frame times.
 ```text
 Task ID: LEAVES
 Swarm / responsible agent: Cloud Claude, gap lane
-Status: first version pushed (89dc6524), off by default, waits for frame times.
+Status: first version pushed (8811336f, fixes suns with one or two shadow maps),
+  off by default, waits for frame times.
   Steps for the PC: mathdot/checks/leaves/README.md on the branch
 Base commit and branch: 880e4780, review/claude-cloud-leaves
 Reserved source paths:
@@ -380,9 +381,25 @@ Known limitations: made without a graphics card, so no frame times.
 ```text
 Task ID: SKIN-HAIR
 Swarm / responsible agent: Cloud Claude, gap lane
-Status: started 30 Dec, first looking at what is missing
-Goal: skin and hair that hold up close to the camera. Files follow here once
-  they are known.
+Status: first versions pushed, off by default, wait for frame times.
+  Steps for the PC: mathdot/checks/skin/README.md and
+  mathdot/checks/hair/README.md on the branches
+Base commit and branch: 880e4780, review/claude-cloud-skin-hair (skin only)
+  8811336f (leaves), review/claude-cloud-hair (hair, contains leaves)
+Reserved source paths, skin:
+  effects/subsurface_scattering.glsl, the skin parts of effects/ss_effects
+  shaders/scene_forward_lights_inc.glsl: the SSS_MODE_SKIN block
+  flag SCREEN_SPACE_EFFECTS_FLAGS_REAL_SKIN, settings rendering/mathdot/skin/*
+Reserved source paths, hair:
+  SPECULAR_HAIR blocks in scene_forward_lights_inc.glsl and
+  scene_forward_clustered.glsl, render_mode specular_hair
+  mathdot/checks/skin, mathdot/checks/hair, mathdot/research/skin and hair
+Goal: skin and hair that hold up close to the camera.
+Non-goals: eyes, hair made of real strands, hair that moves.
+Baseline and acceptance: a path tracer. With the switches off, pictures are
+  identical to today's.
+Known limitations: made without a graphics card, so no frame times. Hair wants
+  Alpha Hash with TAA.
 ```
 
 ### FIRE-SMOKE-MAGIC
