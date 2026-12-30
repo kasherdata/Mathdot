@@ -1,0 +1,93 @@
+[
+  {
+    "seed": 200,
+    "kind": "far",
+    "rho": 0.1,
+    "eps": 0.002,
+    "Q": 128,
+    "pad": 3.2205804066245336e-9,
+    "maxHalfSource": 0.00044116460640179767,
+    "maxCandidateToHalf": 0.0004455659748629631,
+    "maxCandidateIdeal": 0.000011847404713369314,
+    "viol": 0,
+    "nonfinite": 0
+  },
+  {
+    "seed": 201,
+    "kind": "far",
+    "rho": 0.25,
+    "eps": 0.002,
+    "Q": 128,
+    "pad": 3.5908911686369476e-9,
+    "maxHalfSource": 0.00042012902735062696,
+    "maxCandidateToHalf": 0.0003917363698670018,
+    "maxCandidateIdeal": 0.00005272764772022709,
+    "viol": 0,
+    "nonfinite": 0
+  },
+  {
+    "seed": 202,
+    "kind": "far",
+    "rho": 0.5,
+    "eps": 0.01,
+    "Q": 128,
+    "pad": 3.7098355469868564e-9,
+    "maxHalfSource": 0.0003820442735836954,
+    "maxCandidateToHalf": 0.00039422418499759915,
+    "maxCandidateIdeal": 0.00024433904522085104,
+    "viol": 0,
+    "nonfinite": 0
+  },
+  {
+    "seed": 203,
+    "kind": "grazing",
+    "rho": 0.1,
+    "eps": 0.002,
+    "Q": 128,
+    "pad": 3.5114439820106622e-9,
+    "maxHalfSource": 0.00041482064357561965,
+    "maxCandidateToHalf": 0.0004157992765031482,
+    "maxCandidateIdeal": 0.000016174534439042376,
+    "viol": 0,
+    "nonfinite": 0
+  },
+  {
+    "seed": 204,
+    "kind": "random",
+    "rho": 0.1,
+    "eps": 0.002,
+    "Q": 128,
+    "pad": 1.850150266590823e-9,
+    "maxHalfSource": 0.00042055730861059737,
+    "maxCandidateToHalf": 0.000420557308610528,
+    "maxCandidateIdeal": 0.0000027706465553639648,
+    "viol": 0,
+    "nonfinite": 0
+  },
+  {
+    "seed": 205,
+    "kind": "near",
+    "rho": 0.25,
+    "eps": 0.01,
+    "Q": 128,
+    "pad": 2.6281568227735482e-9,
+    "maxHalfSource": 0.5143980484687063,
+    "maxCandidateToHalf": 0.5143980484689337,
+    "maxCandidateIdeal": 6.821210263296962e-13,
+    "viol": 0,
+    "nonfinite": 0
+  },
+  {
+    "seed": 206,
+    "kind": "colored",
+    "rho": 0.2,
+    "eps": 0.01,
+    "Q": 128,
+    "pad": 3.5965111575278986e-9,
+    "maxHalfSource": 0.00035695314188974314,
+    "maxCandidateToHalf": 0.00035644825178704487,
+    "maxCandidateIdeal": 0.00004389776088609132,
+    "viol": 0,
+    "nonfinite": 0
+  }
+]
