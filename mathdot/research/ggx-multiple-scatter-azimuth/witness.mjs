@@ -1,12 +1,12 @@
 // Original stochastic Smith-GGX microsurface witness. Node >=20.
-const PI=Math.PI, N=8, M=24, R=92000;
-const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mul=(a,s)=>a.map(x=>x*s),add=(a,b)=>a.map((x,i)=>x+b[i]),unit=a=>mul(a,1/Math.hypot(...a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],rng=s=>()=>((s=Math.imul(s,1664525)+1013904223|0)>>>0+.5)/4294967296;
+const PI=Math.PI, N=8, M=24, R=Number(globalThis.process?.argv[2]||14000);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mul=(a,s)=>a.map(x=>x*s),add=(a,b)=>a.map((x,i)=>x+b[i]),unit=a=>mul(a,1/Math.hypot(...a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],rngUnused=0;
 function rnd(s){return()=>{s=(Math.imul(s,1664525)+1013904223)|0;return ((s>>>0)+.5)/4294967296}}
 const mu=i=>Math.sqrt((i+.5)/N), phi=j=>2*PI*(j+.5)/M,lam=(z,a)=>.5*(Math.hypot(z,a*Math.sqrt(Math.max(0,1-z*z)))/Math.max(1e-300,z)-1);
 // GGX stretch: D(m) (i.m) dm = (M i).s / PI ds. In tangent disk of Mi, upper-sphere truncation is x >= -axis.z sqrt(1-y²).
 function normal(i,a,r){let w=unit([a*i[0],a*i[1],i[2]]),h=Math.hypot(w[0],w[1]),t=h>1e-15?[-w[2]*w[0]/h,-w[2]*w[1]/h,h]:[1,0,0],b=cross(w,t),y,x;do{y=2*r()-1;x=2*r()-1;}while(x*x+y*y>=1);let z=Math.sqrt(1-y*y),xx=z*(-w[2]+(1+w[2])*r()),zz=Math.sqrt(Math.max(0,1-xx*xx-y*y)),s=add(add(mul(t,xx),mul(b,y)),mul(w,zz));return unit([a*s[0],a*s[1],s[2]]);}
 function walk(i,a,r){let C=1,through=[1,1,1],K=0;for(;K<128;){let d=mul(i,-1),l=lam(Math.abs(d[2]),a),u=r();if(d[2]>0){if(l===0||Math.log(u)<=l*Math.log(C))return {d,through,K};C=Math.exp(Math.log(C)-Math.log(u)/l);}else C*=Math.exp(Math.log(u)/(1+l));let n=normal(i,a,r),c=Math.max(0,Math.min(1,dot(i,n))),f=(1-c)**5;for(let k=0;k<3;k++)through[k]*=F[k]+(1-F[k])*f;let w=add(mul(n,2*c),mul(i,-1));i=mul(w,-1);K++;}return null;}
-let F=[1,.75,.12];
+let F=(globalThis.process?.argv[3]||'1,.75,.12').split(',').map(Number);
 function trace(a,seed,count){let H=[],S=[],E=[],lost=0,minN=1;for(let i=0;i<N;i++){let z=mu(i),v=[Math.sqrt(1-z*z),0,z],r=rnd(seed+7919*i),h=Array.from({length:3},()=>new Float64Array(N*M)),s=h.map(()=>new Float64Array(N*M)),e=0;for(let k=0;k<count;k++){let p=walk(v,a,r);if(!p){lost++;continue;}let m=Math.min(N-1,Math.floor(N*p.d[2]**2)),j=Math.min(M-1,Math.floor(M*((Math.atan2(p.d[1],p.d[0])+2*PI)%(2*PI))/(2*PI))),q=m*M+j;for(let c=0;c<3;c++)(p.K===1?s[c]:h[c])[q]+=p.through[c]/count;if(p.K===1)e++;}H.push(h);S.push(s);E.push(e/count);}return {H,S,E,lost};}
 const sum=x=>x.reduce((s,v)=>s+v,0);
 function fit(a,train,test){let D=train.E.map(x=>1-x),A=sum(train.E)/N,den=1-A,co=Array(3).fill(0),co2=co.slice(),Q=0;for(let i=0;i<N;i++)for(let m=0;m<N;m++){let P=D[i]*D[m]/(N*den),g=Math.sqrt(1-mu(i)**2)*Math.sqrt(1-mu(m)**2);Q+=P*g*g/2;for(let j=0;j<M;j++)for(let c=0;c<3;c++){let f=(1+20*F[c])/21,scale=f*f*A/(1-f*den),w=train.H[i][c][m*M+j];co[c]+=w*g*Math.cos(phi(j))/scale;co2[c]+=w*g*g*Math.cos(2*phi(j))/scale;}}
@@ -16,4 +16,4 @@ let lights=[(z,p)=>1,(z,p)=>.5+.5*Math.cos(p),(z,p)=>.5+.5*Math.cos(2*p),(z,p)=>
 let fullEnergy=test.H.map((h,i)=>sum(h[0])+sum(test.S[i][0]));return {a,E:train.E,c1,c2,err:err.map(x=>x.map(Math.sqrt)),bias,lost:train.lost+test.lost,fullEnergy};}
 function check(a){let error=0;for(let i=0;i<N;i++){let z=mu(i),v=[Math.sqrt(1-z*z),0,z],r=rnd(491+i),s=0;for(let j=0;j<R;j++){let n=normal(v,a,r),l=add(mul(n,2*dot(v,n)),mul(v,-1));if(l[2]>0)s+=(1+lam(z,a))/(1+lam(z,a)+lam(l[2],a))/R;}let p=traceOne(v,a,r,R);error=Math.max(error,Math.abs(s-p));}return error;}
 function traceOne(v,a,r,count){let p=0;for(let j=0;j<count;j++){let q=walk(v,a,r);if(q&&q.K===1)p++;}return p/count;}
-let out=[];for(let a of [.15,.45,.8,1]){let train=trace(a,1301,R),test=trace(a,728903,R),q=fit(a,train,test);q.singleCheck=check(a);out.push(q);console.log(JSON.stringify(q));}
+let out=[];for(let a of (globalThis.process?.argv[4]||'.15,.45,.8,1').split(',').map(Number)){let train=trace(a,1301,R),test=trace(a,728903,R),q=fit(a,train,test);q.singleCheck=check(a);out.push(q);console.log(JSON.stringify(q));}
