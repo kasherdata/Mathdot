@@ -89,3 +89,19 @@ The math is right: the other half of a dual paraboloid map has the inverse radiu
 ### ss-depth-mip-ownership
 
 The fault is real in the code: in `ss_effects_downsample.glsl`, four threads per layer write each pixel of the fourth depth mipmap, because the second half of the condition compares a value with itself. The repair was built with the ownership from the research. With SSAO at Ultra quality, full size and a wide radius, 11,676 of 518,400 pixels changed, by 1 of 255 at most, on the software driver. A graphics card may order those writes differently, so it could matter more there. It was taken out because it showed no gain. Worth another look only if SSAO or SSIL flickers in large dark areas.
+
+## Added 2026-12-30: three graphics card tests that failed by mistake, looked at again
+
+All three pass on a Radeon once their tests are repaired (`review/claude-earlier-tests-radeon`). Passing means that the formula is right, not that a game looks better.
+
+### bilinear-pom-first-root, in StandardMaterial3D
+
+Built as a switch and taken out again. Godot's deep parallax with 32 layers is already within 0.26 to 0.33 of 255 of a picture with 800 layers, on average, and 0.35 to 0.58 % of the pixels are off by more than 10. The exact way came out at 0.21 to 0.47 and 0.53 to 1.04 %, so no closer. Its smaller mipmaps for long rays may be the reason, which wasn't looked into. No difference could be seen side by side. One scene of cobbles, four variants. The code is kept in `checks/applied-research-5/exact_deep_parallax.patch`. The same search lives on in the shader piece `deep_relief`, where the place of the hit is what makes the visible difference.
+
+### stable-hg-sky-phase
+
+In PhysicalSkyMaterial, the largest difference is 1 of 255 for the exact formula, with an eccentricity from 0.8 to 0.9999. Averaged over the size of the sun, it is 2 of 255 up to 0.99, the largest setting below 1 that the editor offers, and 29 in a few hundred pixels at 0.9999. Godot's formula is good enough for skies. **When to look again:** a glow much narrower than the sun itself.
+
+### anisotropic-ggx-half-product
+
+This is about right results, not speed. Only the Mobile renderer uses half precision, so Forward+ gains nothing. With the Radeon's order of multiplying forced on the software driver, only highlights on brushed metal with a roughness of 0.05 changed: their soft rim turned hard white. At 0.09 and above nothing could be seen. **When to look again:** a Mobile game with polished, brushed metal. Then compute `D` in full precision and end it with `saturateHalf`, as `D_GGX` does.

@@ -15,6 +15,21 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
 
+## 2026-12-30 — Research applied, batch 5: shadows that bend over relief, with discoveries
+
+**REVIEW:** branch `review/claude-applied-research-5`, on top of batch 4. The shader piece `deep_relief` gains `mathdot_relief_place()`, and reads two texels per step instead of four. Pictures and numbers: [checks/applied-research-5](checks/applied-research-5/README.md). Not timed on a graphics card. Nothing changes without the piece.
+
+**Discoveries made while applying it.** They hold for other engines too.
+
+- **Relief mapping gets most of its missing realism from one more value: the place of the hit, given to the shadow lookup.** The search already knows how far the ray went, so the place costs a few multiplications. Shadows then bend over every stone. Written to the depth buffer too, things stand between the stones. Against real geometry the error falls from 2.78 to 1.51 of 255.
+- **The surface must not shadow its own relief.** The relief lies below the mesh, so the mesh would put all of it in shadow. Lifting the relief above the mesh instead avoids that, but no longer agrees with the depth buffer or with things that touch it. What works: in the shadow pass only, sink the mesh by the depth of the relief.
+- **Marching from texel to texel shares half of its reads.** Neighboring cells share two corners, so each step needs two new texels, not four.
+- **The size of the picture and its mipmap can disagree.** Asking for the size of a mipmap whose number differs between neighboring pixels gave wrong sizes in Mesa's software driver, seen as dark specks along mipmap borders. Shifting the size of the full picture by the mipmap's number always agrees. Not seen on a graphics card so far.
+- **`x / (w * sqrt(w))` can turn into infinity for small w.** On a Radeon RX 9060 XT it did so for w below about 2e-13. Three `precise` multiplications by `inversesqrt(w)` pass all checks there. **That fix is tested on this card. The explanation isn't confirmed:** the driver may compute the root of `w * w * w`, which gets too small for a 32-bit number. It fits the rows that failed, but the driver's code wasn't read. Outputs: branch `review/claude-earlier-tests-radeon` (3d596028).
+- **Nothing else in Mathdot is at risk from that.** The shaders of the engine, the lightmapper and all pieces were searched for it. `lightmap_moments_inc.glsl` keeps w above 1e-6, `octmap_downsampler_raster.glsl` above 1, and the fog's glow stays at 0.9 or less.
+
+**Not built:** exact hits for StandardMaterial3D's deep parallax, the sun glow and the half precision highlights. Reasons in [FAILED_RESULTS.md](research/FAILED_RESULTS.md).
+
 ## 2026-12-30 — Skin weights that are cut off: real, but too small to see
 
 **KEEP the engine as it is.** Weights are stored in 16 bits and cut off instead of rounded (`rendering_server.cpp`, `ARRAY_WEIGHTS`), so they add up to slightly less than 1. That pulls a vertex toward the origin of the skeleton, by the missing share of its distance from there.

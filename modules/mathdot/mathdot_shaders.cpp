@@ -413,7 +413,7 @@ float mathdot_leaf_gloss(vec3 normal, vec3 light, vec3 view, float roughness) {
 	{ "deep_relief",
 			"Gives flat walls and floors real depth from a height texture, without steps or missed edges.",
 			"Brick, carvings, cobbles and scales seen up close at a slant.",
-			"Four texel reads per texel that the view passes, up to 48. Use it near the camera only.",
+			"Two texel reads per texel that the view passes, up to 48. Use it near the camera only.",
 			R"SHADER(// Depth for flat walls and floors. It finds the exact point where the view meets the height texture, where the usual
 // method takes steps and can miss thin edges.
 //   vec3 to_eye = normalize(vec3(dot(VIEW, TANGENT), -dot(VIEW, BINORMAL), dot(VIEW, NORMAL)));
@@ -422,6 +422,7 @@ float mathdot_leaf_gloss(vec3 normal, vec3 light, vec3 view, float roughness) {
 // `depth` is the deepest point in units of UV: 0.05 on a wall whose texture is 2 meters wide is 10 centimeters.
 // White in the height texture is the wall's surface, black the deepest point. The texture has to repeat or
 // have an even border. hit.z is the height there, from 0.0 to 1.0.
+// Shadows and things that touch the surface still see it as flat. mathdot_relief_place() below changes that.
 
 float mathdot_relief_texel(sampler2D tex, ivec2 at, ivec2 size, int lod) {
 	return texelFetch(tex, ((at % size) + size) % size, lod).r;
@@ -434,7 +435,7 @@ vec3 mathdot_relief_ray(sampler2D tex, vec3 from, vec3 along, float lod_wanted) 
 	float crossed = dot(abs(along.xy) * size0, vec2(1.0));
 	float last = floor(log2(max(size0.x, size0.y)));
 	int lod = int(clamp(ceil(max(lod_wanted - 0.5, log2(max(crossed, 1.0) / (most - 2.0)))), 0.0, last));
-	ivec2 size = textureSize(tex, lod);
+	ivec2 size = max(textureSize(tex, 0) >> lod, ivec2(1)); // textureSize(tex, lod) is wrong in some drivers if neighbors differ in lod.
 	vec2 at = from.xy * vec2(size) - 0.5;
 	vec2 go = along.xy * vec2(size);
 	go = mix(go, vec2(1e-6), lessThan(abs(go), vec2(1e-6)));
@@ -442,13 +443,13 @@ vec3 mathdot_relief_ray(sampler2D tex, vec3 from, vec3 along, float lod_wanted) 
 	ivec2 step_to = ivec2(sign(go));
 	vec2 every = abs(1.0 / go);
 	vec2 next = (vec2(cell) + max(vec2(step_to), 0.0) - at) / go;
+	float h00 = mathdot_relief_texel(tex, cell, size, lod);
+	float h10 = mathdot_relief_texel(tex, cell + ivec2(1, 0), size, lod);
+	float h01 = mathdot_relief_texel(tex, cell + ivec2(0, 1), size, lod);
+	float h11 = mathdot_relief_texel(tex, cell + ivec2(1, 1), size, lod);
 	float t = 0.0;
 	for (int i = 0; i < int(most) + 2 && t < 1.0; i++) {
 		float end = min(min(next.x, next.y), 1.0);
-		float h00 = mathdot_relief_texel(tex, cell, size, lod);
-		float h10 = mathdot_relief_texel(tex, cell + ivec2(1, 0), size, lod);
-		float h01 = mathdot_relief_texel(tex, cell + ivec2(0, 1), size, lod);
-		float h11 = mathdot_relief_texel(tex, cell + ivec2(1, 1), size, lod);
 		// Within a cell, the height above the ray is a parabola: c + b * s + a * s * s.
 		vec2 f = at + go * t - vec2(cell);
 		float twist = h00 - h10 - h01 + h11;
@@ -470,12 +471,41 @@ vec3 mathdot_relief_ray(sampler2D tex, vec3 from, vec3 along, float lod_wanted) 
 			}
 		}
 		t = end;
+		// The next cell shares two of its corners with this one.
 		if (next.x < next.y) {
 			next.x += every.x;
 			cell.x += step_to.x;
+			ivec2 edge = cell + ivec2(max(step_to.x, 0), 0);
+			float low = mathdot_relief_texel(tex, edge, size, lod);
+			float high = mathdot_relief_texel(tex, edge + ivec2(0, 1), size, lod);
+			if (step_to.x > 0) {
+				h00 = h10;
+				h01 = h11;
+				h10 = low;
+				h11 = high;
+			} else {
+				h10 = h00;
+				h11 = h01;
+				h00 = low;
+				h01 = high;
+			}
 		} else {
 			next.y += every.y;
 			cell.y += step_to.y;
+			ivec2 edge = cell + ivec2(0, max(step_to.y, 0));
+			float low = mathdot_relief_texel(tex, edge, size, lod);
+			float high = mathdot_relief_texel(tex, edge + ivec2(1, 0), size, lod);
+			if (step_to.y > 0) {
+				h00 = h01;
+				h10 = h11;
+				h01 = low;
+				h11 = high;
+			} else {
+				h01 = h00;
+				h11 = h10;
+				h00 = low;
+				h10 = high;
+			}
 		}
 	}
 	return from + along;
@@ -489,6 +519,21 @@ vec3 mathdot_relief(sampler2D tex, vec2 uv, vec3 to_eye, float depth) {
 	float lod = 0.5 * log2(max(max(dot(a, a), dot(b, b)), 1.0));
 	vec2 slide = to_eye.xy / max(to_eye.z, 0.05) * depth;
 	return mathdot_relief_ray(tex, vec3(uv, 1.0), vec3(-slide, -1.0), lod);
+}
+
+// Fragment only. Where the point that mathdot_relief() found lies in space, for VERTEX, `uv`, `to_eye` and `depth` as above.
+// With it, shadows bend over the stones, and things stand between them:
+//   LIGHT_VERTEX = mathdot_relief_place(VERTEX, UV, VIEW, to_eye, hit, 0.05);
+//   vec4 screen = PROJECTION_MATRIX * vec4(LIGHT_VERTEX, 1.0);
+//   DEPTH = IN_SHADOW_PASS ? FRAGCOORD.z : screen.z / screen.w; // Costs more, so only where things touch the surface.
+// The relief lies below the mesh, which would shadow all of it. So turn off cast_shadow on floors. On walls, put this
+// in vertex(), with the relief's depth in meters (0.05 times the size that the texture covers):
+//   if (IN_SHADOW_PASS) { VERTEX -= NORMAL * depth_in_meters; }
+vec3 mathdot_relief_place(vec3 vertex, vec2 uv, vec3 view, vec3 to_eye, vec3 hit, float depth) {
+	vec2 a = dFdx(uv);
+	vec2 b = dFdy(uv);
+	float size = sqrt(length(cross(dFdx(vertex), dFdy(vertex))) / max(abs(a.x * b.y - a.y * b.x), 1e-12)); // Of one UV unit.
+	return vertex - view * ((1.0 - hit.z) / max(to_eye.z, 0.05) * depth * size);
 }
 
 // 1.0 where the light reaches the point that mathdot_relief() found, 0.0 in the shadow of the relief.
