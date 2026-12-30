@@ -1,0 +1,30 @@
+projection 129241 misses 0 near_fallback 30
+rows 48 redraw 2496.0 unchanged 384.0 nearfull 36.0 pagebad 0.0 layerbad 0.0 onlynewbad 1404894.0 stalebad 7233291.0 pixel checks 102236160.0
+(2, 256, 16, 0) dirty% 6.9 page draw/pix% 18.6 12.9 static draw/pix% 10.7 11.6 proxies setup256/copy1 100.0 12.2 38.4 12.2 online% 12.2 sel online [2.0, 50.0, 0.0]
+(2, 256, 16, 1) dirty% 17.5 page draw/pix% 47.0 23.0 static draw/pix% 12.0 11.5 proxies setup256/copy1 100.0 26.8 27.6 26.8 online% 29.3 sel online [2.0, 23.0, 27.0]
+(2, 256, 16, 2) dirty% 33.7 page draw/pix% 115.8 49.4 static draw/pix% 37.3 16.9 proxies setup256/copy1 100.0 55.2 59.1 55.2 online% 57.6 sel online [2.0, 28.0, 22.0]
+(2, 256, 16, 3) dirty% 24.5 page draw/pix% 64.1 31.7 static draw/pix% 16.2 16.5 proxies setup256/copy1 100.0 35.6 38.4 35.6 online% 31.6 sel online [4.0, 29.0, 19.0]
+(2, 256, 32, 0) dirty% 9.3 page draw/pix% 23.0 17.8 static draw/pix% 10.7 11.6 proxies setup256/copy1 100.0 16.4 38.4 16.4 online% 16.4 sel online [2.0, 50.0, 0.0]
+(2, 256, 32, 1) dirty% 26.7 page draw/pix% 51.1 33.5 static draw/pix% 12.0 11.5 proxies setup256/copy1 100.0 35.9 27.6 35.9 online% 30.4 sel online [2.0, 14.0, 36.0]
+(2, 256, 32, 2) dirty% 63.6 page draw/pix% 119.7 77.8 static draw/pix% 37.3 16.9 proxies setup256/copy1 100.0 79.6 59.1 79.6 online% 64.1 sel online [2.0, 10.0, 40.0]
+(2, 256, 32, 3) dirty% 37.6 page draw/pix% 79.7 47.5 static draw/pix% 16.2 16.5 proxies setup256/copy1 100.0 50.7 38.4 50.7 online% 41.6 sel online [3.0, 13.0, 36.0]
+(2, 256, 64, 0) dirty% 23.8 page draw/pix% 40.1 37.2 static draw/pix% 10.7 11.6 proxies setup256/copy1 100.0 34.0 38.4 34.0 online% 37.4 sel online [2.0, 36.0, 14.0]
+(2, 256, 64, 1) dirty% 40.0 page draw/pix% 48.0 42.6 static draw/pix% 12.0 11.5 proxies setup256/copy1 100.0 43.2 27.6 43.2 online% 32.1 sel online [2.0, 11.0, 39.0]
+(2, 256, 64, 2) dirty% 88.1 page draw/pix% 106.9 90.5 static draw/pix% 37.3 16.9 proxies setup256/copy1 100.0 92.5 59.1 92.5 online% 65.1 sel online [2.0, 5.0, 45.0]
+(2, 256, 64, 3) dirty% 62.7 page draw/pix% 91.8 71.3 static draw/pix% 16.2 16.5 proxies setup256/copy1 100.0 72.8 38.4 72.8 online% 47.3 sel online [3.0, 6.0, 43.0]
+Online aggregate comparisons by cost setting
+0 minmax 0.13180400684773053 0.35648366421906147 online worse than best fixed 48 online worse than baseline 0
+1 minmax 0.12245272686273878 0.6510747060684988 online worse than best fixed 42 online worse than baseline 0
+2 minmax 0.14418716861081654 0.9764277890783915 online worse than best fixed 24 online worse than baseline 0
+mode 0 page 16 256 full/page/layer/online relative 128 full 256.1 31.4 98.2 31.4
+mode 0 page 32 256 full/page/layer/online relative 128 full 256.1 41.9 98.2 41.9
+mode 0 page 64 256 full/page/layer/online relative 128 full 256.1 87.1 98.2 95.8
+mode 1 page 16 256 full/page/layer/online relative 128 full 244.3 65.5 67.4 71.5
+mode 1 page 32 256 full/page/layer/online relative 128 full 244.3 87.6 67.4 74.4
+mode 1 page 64 256 full/page/layer/online relative 128 full 244.3 105.6 67.4 78.4
+mode 2 page 16 256 full/page/layer/online relative 128 full 250.2 138.0 147.9 144.1
+mode 2 page 32 256 full/page/layer/online relative 128 full 250.2 199.3 147.9 160.5
+mode 2 page 64 256 full/page/layer/online relative 128 full 250.2 231.5 147.9 162.9
+mode 3 page 16 256 full/page/layer/online relative 128 full 256.7 91.4 98.6 81.2
+mode 3 page 32 256 full/page/layer/online relative 128 full 256.7 130.2 98.6 106.8
+mode 3 page 64 256 full/page/layer/online relative 128 full 256.7 187.0 98.6 121.3
