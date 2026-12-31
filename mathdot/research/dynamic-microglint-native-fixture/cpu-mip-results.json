@@ -1,0 +1,332 @@
+[
+  {
+    "kind": 1,
+    "pose": 0,
+    "actual_half_raw_missed_forced": 0,
+    "forced_skip_fraction": 0.8444976806640625,
+    "authorized_skip_fraction": 0.8444976806640625,
+    "f32_f64_gate_disagreements": 0,
+    "f32_only": 0,
+    "f64_only": 0,
+    "max_omitted_full_half": 0.001949310302734375,
+    "metrics": {
+      "ordinary4-mip": [
+        0.017568222844171973,
+        0.062126407720987105
+      ],
+      "collapsed4-mip": [
+        0.0175681573637645,
+        0.06212346738838211
+      ],
+      "sparse-mip": [
+        0.017593254602210156,
+        0.062309504586095285
+      ]
+    },
+    "sparse_vs_collapsed_mip": [
+      0.00020596925096309546,
+      0.00024630118121511397
+    ]
+  },
+  {
+    "kind": 1,
+    "pose": 1,
+    "actual_half_raw_missed_forced": 0,
+    "forced_skip_fraction": 0.7909088134765625,
+    "authorized_skip_fraction": 0.7909088134765625,
+    "f32_f64_gate_disagreements": 1,
+    "f32_only": 1,
+    "f64_only": 0,
+    "max_omitted_full_half": 0.002101898193359375,
+    "metrics": {
+      "ordinary4-mip": [
+        0.02015088871342963,
+        0.0686957121412892
+      ],
+      "collapsed4-mip": [
+        0.020150673616800178,
+        0.06869552962145838
+      ],
+      "sparse-mip": [
+        0.020142027148441505,
+        0.06888515968551367
+      ]
+    },
+    "sparse_vs_collapsed_mip": [
+      0.000265323515595007,
+      0.00032327460969197895
+    ],
+    "temporal": {
+      "ordinary4-mip": 0.017455598833763332,
+      "collapsed4-mip": 0.017455558275551328,
+      "sparse-mip": 0.017444073071805812
+    }
+  },
+  {
+    "kind": 1,
+    "pose": 2,
+    "actual_half_raw_missed_forced": 0,
+    "forced_skip_fraction": 0.6532249450683594,
+    "authorized_skip_fraction": 0.6532249450683594,
+    "f32_f64_gate_disagreements": 0,
+    "f32_only": 0,
+    "f64_only": 0,
+    "max_omitted_full_half": 0.0021686553955078125,
+    "metrics": {
+      "ordinary4-mip": [
+        0.010604226548065063,
+        0.03184205320487345
+      ],
+      "collapsed4-mip": [
+        0.010604205707953646,
+        0.0318410562250325
+      ],
+      "sparse-mip": [
+        0.010507692237506135,
+        0.03181472168960958
+      ]
+    },
+    "sparse_vs_collapsed_mip": [
+      0.00031015210849521396,
+      0.00037614317427891184
+    ],
+    "temporal": {
+      "ordinary4-mip": 0.013708987510253411,
+      "collapsed4-mip": 0.0137089084293982,
+      "sparse-mip": 0.013699153445945345
+    }
+  },
+  {
+    "kind": 1,
+    "pose": 3,
+    "actual_half_raw_missed_forced": 0,
+    "forced_skip_fraction": 0.43280029296875,
+    "authorized_skip_fraction": 0.43280029296875,
+    "f32_f64_gate_disagreements": 0,
+    "f32_only": 0,
+    "f64_only": 0,
+    "max_omitted_full_half": 0.00218963623046875,
+    "metrics": {
+      "ordinary4-mip": [
+        0.005363359836423905,
+        0.019454037786178102
+      ],
+      "collapsed4-mip": [
+        0.005363453917824328,
+        0.019454103904575335
+      ],
+      "sparse-mip": [
+        0.005403773676015324,
+        0.019689367127048232
+      ]
+    },
+    "sparse_vs_collapsed_mip": [
+      0.0002657584604576452,
+      0.00033216198022209374
+    ],
+    "temporal": {
+      "ordinary4-mip": 0.0077883635238735465,
+      "collapsed4-mip": 0.007788105112727897,
+      "sparse-mip": 0.007765326066423717
+    }
+  },
+  {
+    "kind": 1,
+    "pose": 4,
+    "actual_half_raw_missed_forced": 0,
+    "forced_skip_fraction": 0.20939254760742188,
+    "authorized_skip_fraction": 0.20939254760742188,
+    "f32_f64_gate_disagreements": 0,
+    "f32_only": 0,
+    "f64_only": 0,
+    "max_omitted_full_half": 0.0023059844970703125,
+    "metrics": {
+      "ordinary4-mip": [
+        0.003278728649231371,
+        0.01134850438039077
+      ],
+      "collapsed4-mip": [
+        0.003278722226596466,
+        0.011348169050730826
+      ],
+      "sparse-mip": [
+        0.0032650417474056367,
+        0.011414101964315236
+      ]
+    },
+    "sparse_vs_collapsed_mip": [
+      0.0001493643952239951,
+      0.00020273953486214325
+    ],
+    "temporal": {
+      "ordinary4-mip": 0.0034343080635426916,
+      "collapsed4-mip": 0.0034344232034626446,
+      "sparse-mip": 0.00347215128363318
+    }
+  },
+  {
+    "kind": 2,
+    "pose": 0,
+    "actual_half_raw_missed_forced": 0,
+    "forced_skip_fraction": 0.011295318603515625,
+    "authorized_skip_fraction": 0,
+    "f32_f64_gate_disagreements": 0,
+    "f32_only": 0,
+    "f64_only": 0,
+    "max_omitted_full_half": 0.0010614395141601562,
+    "metrics": {
+      "ordinary4-mip": [
+        0.0048071484678297634,
+        0.014932791025311249
+      ],
+      "collapsed4-mip": [
+        0.004806632259927422,
+        0.014925891165558168
+      ],
+      "sparse-mip": [
+        0.004806632259927422,
+        0.014925891165558168
+      ]
+    },
+    "sparse_vs_collapsed_mip": [
+      0,
+      0
+    ]
+  },
+  {
+    "kind": 2,
+    "pose": 1,
+    "actual_half_raw_missed_forced": 0,
+    "forced_skip_fraction": 0.012821197509765625,
+    "authorized_skip_fraction": 0,
+    "f32_f64_gate_disagreements": 0,
+    "f32_only": 0,
+    "f64_only": 0,
+    "max_omitted_full_half": 0.00119781494140625,
+    "metrics": {
+      "ordinary4-mip": [
+        0.006571373393844808,
+        0.020374215724571234
+      ],
+      "collapsed4-mip": [
+        0.0065715377648284225,
+        0.020374438133113525
+      ],
+      "sparse-mip": [
+        0.0065715377648284225,
+        0.020374438133113525
+      ]
+    },
+    "sparse_vs_collapsed_mip": [
+      0,
+      0
+    ],
+    "temporal": {
+      "ordinary4-mip": 0.006070647907029758,
+      "collapsed4-mip": 0.006071234186372529,
+      "sparse-mip": 0.006071234186372529
+    }
+  },
+  {
+    "kind": 2,
+    "pose": 2,
+    "actual_half_raw_missed_forced": 0,
+    "forced_skip_fraction": 0.017486572265625,
+    "authorized_skip_fraction": 0,
+    "f32_f64_gate_disagreements": 0,
+    "f32_only": 0,
+    "f64_only": 0,
+    "max_omitted_full_half": 0.0010576248168945312,
+    "metrics": {
+      "ordinary4-mip": [
+        0.007770081878965612,
+        0.02172596452235033
+      ],
+      "collapsed4-mip": [
+        0.00777036773536992,
+        0.021731697354957374
+      ],
+      "sparse-mip": [
+        0.00777036773536992,
+        0.021731697354957374
+      ]
+    },
+    "sparse_vs_collapsed_mip": [
+      0,
+      0
+    ],
+    "temporal": {
+      "ordinary4-mip": 0.006140480275850033,
+      "collapsed4-mip": 0.006140770130451293,
+      "sparse-mip": 0.006140770130451293
+    }
+  },
+  {
+    "kind": 2,
+    "pose": 3,
+    "actual_half_raw_missed_forced": 0,
+    "forced_skip_fraction": 0.025539398193359375,
+    "authorized_skip_fraction": 0,
+    "f32_f64_gate_disagreements": 0,
+    "f32_only": 0,
+    "f64_only": 0,
+    "max_omitted_full_half": 0.0009698867797851562,
+    "metrics": {
+      "ordinary4-mip": [
+        0.008425684700635991,
+        0.024494039551816355
+      ],
+      "collapsed4-mip": [
+        0.008425273254052009,
+        0.02449577316190885
+      ],
+      "sparse-mip": [
+        0.008425273254052009,
+        0.02449577316190885
+      ]
+    },
+    "sparse_vs_collapsed_mip": [
+      0,
+      0
+    ],
+    "temporal": {
+      "ordinary4-mip": 0.006060675412540205,
+      "collapsed4-mip": 0.006060353650417736,
+      "sparse-mip": 0.006060353650417736
+    }
+  },
+  {
+    "kind": 2,
+    "pose": 4,
+    "actual_half_raw_missed_forced": 0,
+    "forced_skip_fraction": 0.037425994873046875,
+    "authorized_skip_fraction": 0,
+    "f32_f64_gate_disagreements": 0,
+    "f32_only": 0,
+    "f64_only": 0,
+    "max_omitted_full_half": 0.0009522438049316406,
+    "metrics": {
+      "ordinary4-mip": [
+        0.00918296125338426,
+        0.027362979248004984
+      ],
+      "collapsed4-mip": [
+        0.009182874142691649,
+        0.02736686697997689
+      ],
+      "sparse-mip": [
+        0.009182874142691649,
+        0.02736686697997689
+      ]
+    },
+    "sparse_vs_collapsed_mip": [
+      0,
+      0
+    ],
+    "temporal": {
+      "ordinary4-mip": 0.006086710947293632,
+      "collapsed4-mip": 0.006086679871131776,
+      "sparse-mip": 0.006086679871131776
+    }
+  }
+]

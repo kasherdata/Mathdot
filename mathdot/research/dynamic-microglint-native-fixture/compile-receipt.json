@@ -1,0 +1,74 @@
+{
+  "compiler": "cloud libshaderc",
+  "native_parser": "UNRUN",
+  "native_gpu": "UNRUN",
+  "versions": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ] 2.3.5 1.17.0 13.0.0\n4.8.stable.official.6b1d9928d\n",
+  "results": [
+    {
+      "file": "update.comp",
+      "status": 0,
+      "bytes": 15156,
+      "error": "",
+      "sha256": "255eb8d2cee39de3c05021ee010362ab7e2b31384b013cb63bd2a7bb4de2b1d8"
+    },
+    {
+      "file": "mip.comp",
+      "status": 0,
+      "bytes": 1860,
+      "error": "",
+      "sha256": "6790e4734fccab47e1b10722660aaa96f67d6d2bcc43a2f8c5bdea102ffaa20c"
+    },
+    {
+      "file": "box_h.comp",
+      "status": 0,
+      "bytes": 4584,
+      "error": "",
+      "sha256": "3c43cd429ba4945bd8369b541ee5ec41d649e53382f9b7df4be4048401ee263b"
+    },
+    {
+      "file": "box_v.comp",
+      "status": 0,
+      "bytes": 4584,
+      "error": "",
+      "sha256": "49d17f23e365bf3f742a27e35acb25db97e26d6ad7e481a7af9754accab402c1"
+    },
+    {
+      "file": "draw.vert",
+      "status": 0,
+      "bytes": 1208,
+      "error": "",
+      "sha256": "04ddaecfb450f1756ba5ebf24039060b569efe841245a3d2a7e70e9f89886100"
+    },
+    {
+      "file": "draw.frag",
+      "status": 0,
+      "bytes": 2532,
+      "error": "",
+      "sha256": "a067671397ce3e8bf0ead5bc30c8e7e5d07ae2a6c580957a540ba3aeff785aa1"
+    },
+    {
+      "python": "prepare.py",
+      "parse": "PASS"
+    },
+    {
+      "python": "score.py",
+      "parse": "PASS"
+    },
+    {
+      "python": "study.py",
+      "parse": "PASS"
+    },
+    {
+      "python": "adaptive_cache.py",
+      "parse": "PASS"
+    },
+    {
+      "python": "dynamic.py",
+      "parse": "PASS"
+    },
+    {
+      "python": "coarse_guard.py",
+      "parse": "PASS"
+    }
+  ]
+}

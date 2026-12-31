@@ -1,0 +1,298 @@
+[
+  {
+    "kind": 1,
+    "pose": 0,
+    "stats": {
+      "full": {
+        "max_abs_half_atlas": 0.0001220703125,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 5.782596623760128e-13,
+        "max_quantized_bilinear_vs_direct_box": 0.00006559254961757688
+      },
+      "sparse": {
+        "max_abs_half_atlas": 0.000244140625,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 6.68669980496972e-13,
+        "max_quantized_bilinear_vs_direct_box": 0.00008304753750931759
+      }
+    },
+    "metrics": {
+      "full": [
+        0.0037103418564740334,
+        0.01037104175448387
+      ],
+      "full exact atlas": [
+        0.003710408466503626,
+        0.010371114006574892
+      ],
+      "sparse": [
+        0.0038705295202613064,
+        0.010540653232790277
+      ],
+      "sparse exact atlas": [
+        0.0038704956659047205,
+        0.010540405572827333
+      ]
+    },
+    "f32_accepted_above_ideal_point003": 0,
+    "shade_count": 652224
+  },
+  {
+    "kind": 1,
+    "pose": 1,
+    "stats": {
+      "full": {
+        "max_abs_half_atlas": 0.000244140625,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 9.661160760288112e-13,
+        "max_quantized_bilinear_vs_direct_box": 0.00010299937898128331
+      },
+      "sparse": {
+        "max_abs_half_atlas": 0.000244140625,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 1.0976081155078532e-12,
+        "max_quantized_bilinear_vs_direct_box": 0.00011313225852904729
+      }
+    },
+    "metrics": {
+      "full": [
+        0.004906133391197806,
+        0.017703944655430993
+      ],
+      "full exact atlas": [
+        0.004906204177287544,
+        0.017704012196270272
+      ],
+      "sparse": [
+        0.004948187343951851,
+        0.017485041084985487
+      ],
+      "sparse exact atlas": [
+        0.0049482071874047545,
+        0.01748476543273895
+      ]
+    },
+    "f32_accepted_above_ideal_point003": 0,
+    "shade_count": 876992,
+    "temporal": {
+      "full": 0.006827902074902695,
+      "full exact atlas": 0.006827924576273863,
+      "sparse": 0.006808043752004529,
+      "sparse exact atlas": 0.006808070640069105
+    }
+  },
+  {
+    "kind": 1,
+    "pose": 2,
+    "stats": {
+      "full": {
+        "max_abs_half_atlas": 0.0001220703125,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 5.614397835529417e-13,
+        "max_quantized_bilinear_vs_direct_box": 0.000048894010275440936
+      },
+      "sparse": {
+        "max_abs_half_atlas": 0.0001220703125,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 5.257044799478194e-13,
+        "max_quantized_bilinear_vs_direct_box": 0.000053945593612714227
+      }
+    },
+    "metrics": {
+      "full": [
+        0.005382784468604933,
+        0.0197178520980288
+      ],
+      "full exact atlas": [
+        0.005382764067170002,
+        0.019718289537173583
+      ],
+      "sparse": [
+        0.005224969371037381,
+        0.019457809817658787
+      ],
+      "sparse exact atlas": [
+        0.005224951074954148,
+        0.019456994119946558
+      ]
+    },
+    "f32_accepted_above_ideal_point003": 0,
+    "shade_count": 1454480,
+    "temporal": {
+      "full": 0.00893802925779316,
+      "full exact atlas": 0.00893813526487291,
+      "sparse": 0.008925286025963671,
+      "sparse exact atlas": 0.008925300061834125
+    }
+  },
+  {
+    "kind": 1,
+    "pose": 3,
+    "stats": {
+      "full": {
+        "max_abs_half_atlas": 0.00006103515625,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 2.314693575700133e-13,
+        "max_quantized_bilinear_vs_direct_box": 0.00002523211126911895
+      },
+      "sparse": {
+        "max_abs_half_atlas": 0.000030517578125,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 2.722405634258962e-13,
+        "max_quantized_bilinear_vs_direct_box": 0.00002628668009703461
+      }
+    },
+    "metrics": {
+      "full": [
+        0.002228256350971547,
+        0.007610643434316943
+      ],
+      "full exact atlas": [
+        0.0022282504552817994,
+        0.0076115012277229825
+      ],
+      "sparse": [
+        0.0023360268544667133,
+        0.007809767810796819
+      ],
+      "sparse exact atlas": [
+        0.0023360223512336542,
+        0.00781009262097324
+      ]
+    },
+    "f32_accepted_above_ideal_point003": 0,
+    "shade_count": 2379008,
+    "temporal": {
+      "full": 0.007019322188837183,
+      "full exact atlas": 0.007019290744603647,
+      "sparse": 0.007001336107975322,
+      "sparse exact atlas": 0.007001311648072378
+    }
+  },
+  {
+    "kind": 1,
+    "pose": 4,
+    "stats": {
+      "full": {
+        "max_abs_half_atlas": 0.00006103515625,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 2.456576608800276e-13,
+        "max_quantized_bilinear_vs_direct_box": 0.00002360322451037955
+      },
+      "sparse": {
+        "max_abs_half_atlas": 0.000030517578125,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 2.4809321264029904e-13,
+        "max_quantized_bilinear_vs_direct_box": 0.000017180355896803667
+      }
+    },
+    "metrics": {
+      "full": [
+        0.001419125839287535,
+        0.006661763719556477
+      ],
+      "full exact atlas": [
+        0.0014191089391324496,
+        0.0066613019622142455
+      ],
+      "sparse": [
+        0.0013979418490114247,
+        0.006521834686158001
+      ],
+      "sparse exact atlas": [
+        0.0013979362304412186,
+        0.006522535228021794
+      ]
+    },
+    "f32_accepted_above_ideal_point003": 0,
+    "shade_count": 3316048,
+    "temporal": {
+      "full": 0.0033566834807514136,
+      "full exact atlas": 0.0033566702753324946,
+      "sparse": 0.003395919101772614,
+      "sparse exact atlas": 0.0033959207810436583
+    }
+  },
+  {
+    "kind": 2,
+    "pose": 1,
+    "stats": {
+      "full": {
+        "max_abs_half_atlas": 0.0001220703125,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 1.2521927938990984e-12,
+        "max_quantized_bilinear_vs_direct_box": 0.000055436221793520035
+      },
+      "sparse": {
+        "max_abs_half_atlas": 0.0001220703125,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 1.2521927938990984e-12,
+        "max_quantized_bilinear_vs_direct_box": 0.000055436221793520035
+      }
+    },
+    "metrics": {
+      "full": [
+        0.0034332021996829228,
+        0.010199105926020602
+      ],
+      "full exact atlas": [
+        0.0034330533262086848,
+        0.010196895755386895
+      ],
+      "sparse": [
+        0.0034332021996829228,
+        0.010199105926020602
+      ],
+      "sparse exact atlas": [
+        0.0034330533262086848,
+        0.010196895755386895
+      ]
+    },
+    "f32_accepted_above_ideal_point003": 0,
+    "shade_count": 4194304
+  },
+  {
+    "kind": 2,
+    "pose": 4,
+    "stats": {
+      "full": {
+        "max_abs_half_atlas": 0.0001220703125,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 1.0149381335367025e-12,
+        "max_quantized_bilinear_vs_direct_box": 0.000058820424944039384
+      },
+      "sparse": {
+        "max_abs_half_atlas": 0.0001220703125,
+        "more_than_one_half_ulp": 0,
+        "max_exact_bilinear_vs_direct_box": 1.0149381335367025e-12,
+        "max_quantized_bilinear_vs_direct_box": 0.000058820424944039384
+      }
+    },
+    "metrics": {
+      "full": [
+        0.00326457025596124,
+        0.010017760328691321
+      ],
+      "full exact atlas": [
+        0.0032640298035463635,
+        0.010013061245273002
+      ],
+      "sparse": [
+        0.00326457025596124,
+        0.010017760328691321
+      ],
+      "sparse exact atlas": [
+        0.0032640298035463635,
+        0.010013061245273002
+      ]
+    },
+    "f32_accepted_above_ideal_point003": 0,
+    "shade_count": 4194304,
+    "temporal": {
+      "full": 0.004640000796751614,
+      "full exact atlas": 0.004639228816998201,
+      "sparse": 0.004640000796751614,
+      "sparse exact atlas": 0.004639228816998201
+    }
+  }
+]
