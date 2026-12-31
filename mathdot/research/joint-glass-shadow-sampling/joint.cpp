@@ -84,4 +84,9 @@ int main(int argc,char**argv){assert(argc==2);string out=argv[1];cout<<setprecis
  }
  if(frame)for(int i=0;i<200;i++)for(int k=0;k<3;k++){double d=R[i][k]-prevR[i][k];tmA+=pow((U[i][k]-prevA[i][k])-d,2);tmC+=pow((C[i][k]-prevC[i][k])-d,2);tmV+=pow((VV[i][k]-prevV[i][k])-d,2);}prevR=R;prevA=U;prevC=C;prevV=VV;
  }cout<<"motion16";stats(a16);cout<<"\nmotion32";stats(a32);cout<<"\nref_convergence_max "<<conv<<" temporal_RMS_angular "<<sqrt(tmA/(8*200*3))<<" color "<<sqrt(tmC/(8*200*3))<<" crossfit "<<sqrt(tmV/(8*200*3))<<"\n";
+ // Held-out seeds and independent source/blocker positions, edge-rich.
+ Stats hold16,hold32;
+ for(int seed=0;seed<8;seed++)for(int i=0;i<250;i++){V s=norm({.33+.05*rand01(seed+770),1,.13+.07*rand01(seed+900)});auto A=disk(s,3,32);P p={-.69+.3*(rand01(i+seed*333+17)-.5),-.9+1.8*rand01(i+seed*333+921)};double move=-.1+.2*rand01(seed+2200);bool two=seed%2;accum(hold16,eval(p,A,32,move,two,true,16,uint64_t(seed+7)*9911+i*117));accum(hold32,eval(p,A,32,move,two,true,32,uint64_t(seed+7)*9911+i*117));}
+ cout<<"heldout16";stats(hold16);cout<<"\nheldout32";stats(hold32);cout<<"\n";
+
 }
