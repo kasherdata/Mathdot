@@ -1,0 +1,6 @@
+{"kind": "ornate", "method": "source_oblique", "exact_mu_threshold": 0.0625, "triangles": 32768, "exact_spd_fail": 0, "first": null, "certified": true}
+{"kind": "rough", "method": "source_oblique", "exact_mu_threshold": 0.0625, "triangles": 32768, "exact_spd_fail": 1606, "first": [34, 70, 0], "certified": false}
+{"kind": "bad_cross", "method": "source_oblique", "exact_mu_threshold": 0.0625, "triangles": 32768, "exact_spd_fail": 9216, "first": [46, 0, 0], "certified": false}
+{"method": "drop_triangle", "chart_valid": false, "nonpositive": 0, "doubled_area": 32767, "edges_bad": 2, "boundary_length": 514}
+{"method": "flip_triangle", "chart_valid": false, "nonpositive": 1, "doubled_area": 32766, "edges_bad": 2, "boundary_length": 512}
+{"method": "duplicate_triangle", "chart_valid": false, "nonpositive": 0, "doubled_area": 32769, "edges_bad": 3, "boundary_length": 511}
