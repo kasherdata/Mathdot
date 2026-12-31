@@ -109,6 +109,7 @@ def compare(full,sparse,uniform4=None,reference8=None,cpu_ref=False,images=None)
     repeat={}
     for label,(p,m) in runs.items():
         keys=["cache.rgba16f","draw.rgba16f"]+(["mask.r32u"] if m["mode"]<2 else [])+(["box.rgba16f"] if m["box"] else [])
+        if len(m.get("first_last",[]))!=6 or not all(x["exact"] and all(v for v in x["first"].values()) for x in m["first_last"]):failure.append("first frame vs repeated "+label)
         repeat[label]={k:hashlib.sha256((p/f"visit0-{k}").read_bytes()).digest()==hashlib.sha256((p/f"visit5-{k}").read_bytes()).digest() for k in keys}
         if not all(repeat[label].values()):failure.append("repeat "+label)
     return {"kind":kind,"paired_exact_gates_failed":failure,"repeat":repeat,"rows":rows,"timings":{k:timings(m) for k,(p,m) in runs.items()}}

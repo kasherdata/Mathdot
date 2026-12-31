@@ -94,8 +94,10 @@ func uniform(type:int,binding:int,ids:Array) -> RDUniform:
     u.binding=binding
     for id in ids:u.add_id(id)
     return u
-func uset(shader:RID,items:Array[RDUniform]) -> RID:
-    return remember(rd.uniform_set_create(items,shader,0))
+func uset(shader:RID,items:Array) -> RID:
+    var typed_items:Array[RDUniform]=[]
+    for item in items:typed_items.append(item)
+    return remember(rd.uniform_set_create(typed_items,shader,0))
 func compute(pipe:RID,set_id:RID,side:int,params:PackedByteArray=PackedByteArray(),side_y:int=-1) -> void:
     var cmd=rd.compute_list_begin()
     rd.compute_list_bind_compute_pipeline(cmd,pipe)
@@ -145,6 +147,11 @@ func full_frame(t:int, requested:int, timestamp:bool) -> Dictionary:
             marks[rd.get_captured_timestamp_name(i)]=rd.get_captured_timestamp_gpu_time(i)
         row["gpu_ns"]=marks
     return row
+func bytes_hash(bytes:PackedByteArray)->String:
+    var hashing=HashingContext.new()
+    if hashing.start(HashingContext.HASH_SHA256)!=OK:return ""
+    if hashing.update(bytes)!=OK:return ""
+    return hashing.finish().hex_encode()
 func save_bytes(file:String,bytes:PackedByteArray,expected:int)->bool:
     if bytes.size()!=expected:
         push_error("Unexpected byte size %s: %s expected %s" % [file,bytes.size(),expected])
@@ -221,14 +228,16 @@ func run()->void:
     update_set=uset(update_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[sampler,source_tex]),uniform(RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER,1,[metadata]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,2,[slices[0]]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,3,[mask_tex])])
     for i in range(1,mip_levels):
         mip_sets.append(uset(mip_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[nearest_sampler,slices[i-1]]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,1,[slices[i]])]))
-    framebuffer=remember(rd.framebuffer_create([out_tex]))
+    var targets:Array[RID]=[out_tex]
+    framebuffer=remember(rd.framebuffer_create(targets))
     var blend=RDPipelineColorBlendState.new()
     var attach=RDPipelineColorBlendStateAttachment.new()
     attach.write_r=true
     attach.write_g=true
     attach.write_b=true
     attach.write_a=true
-    blend.attachments=[attach]
+    var attachments:Array[RDPipelineColorBlendStateAttachment]=[attach]
+    blend.attachments=attachments
     draw_pipeline=remember(rd.render_pipeline_create(draw_shader,rd.framebuffer_get_format(framebuffer),-1,RenderingDevice.RENDER_PRIMITIVE_TRIANGLES,RDPipelineRasterizationState.new(),RDPipelineMultisampleState.new(),RDPipelineDepthStencilState.new(),blend))
     if use_box==1:
         box_h=tex2d(base_side,base_side,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT,RenderingDevice.TEXTURE_USAGE_STORAGE_BIT|RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT)
@@ -261,12 +270,16 @@ func run()->void:
     # through all subsequent sparse/non-sparse frames. Timing excludes bootstrap.
     full_frame(4,0 if mode<2 else mode,false)
     var rows=[]
+    var first_last=[]
     var visits=[0,1,2,3,4,0] # repeated pose0 after violent opposite history
     var total_mip_bytes=0
     for i in range(mip_levels):total_mip_bytes+=(base_side>>i)*(base_side>>i)*8
     for idx in range(visits.size()):
         var t=visits[idx]
         var warm=full_frame(t,mode,false)
+        var first={"cache":bytes_hash(rd.texture_get_data(cache_tex,0)),"draw":bytes_hash(rd.texture_get_data(out_tex,0))}
+        if mode<2:first["mask"]=bytes_hash(rd.texture_get_data(mask_tex,0))
+        if use_box==1:first["box"]=bytes_hash(rd.texture_get_data(box_v,0))
         for n in range(timed_repeats):
             var before=Time.get_ticks_usec()
             var row=full_frame(t,mode,true)
@@ -275,19 +288,29 @@ func run()->void:
             row["pose"]=t
             rows.append(row)
         # Actual native readback outside timed loop, mip chain in one parent.
-        if not save_bytes("visit%d-cache.rgba16f"%idx,rd.texture_get_data(cache_tex,0),total_mip_bytes):
+        var cache_raw=rd.texture_get_data(cache_tex,0)
+        var draw_raw=rd.texture_get_data(out_tex,0)
+        var last={"cache":bytes_hash(cache_raw),"draw":bytes_hash(draw_raw)}
+        if not save_bytes("visit%d-cache.rgba16f"%idx,cache_raw,total_mip_bytes):
             fail("Cache readback size/format mismatch")
             return
-        if use_box==1 and not save_bytes("visit%d-box.rgba16f"%idx,rd.texture_get_data(box_v,0),base_side*base_side*8):
-            fail("Box atlas readback mismatch")
-            return
-        if not save_bytes("visit%d-draw.rgba16f"%idx,rd.texture_get_data(out_tex,0),192*144*8):
+        if use_box==1:
+            var box_raw=rd.texture_get_data(box_v,0)
+            last["box"]=bytes_hash(box_raw)
+            if not save_bytes("visit%d-box.rgba16f"%idx,box_raw,base_side*base_side*8):
+                fail("Box atlas readback mismatch")
+                return
+        if not save_bytes("visit%d-draw.rgba16f"%idx,draw_raw,192*144*8):
             fail("Draw readback mismatch")
             return
-        if mode<2 and not save_bytes("visit%d-mask.r32u"%idx,rd.texture_get_data(mask_tex,0),512*512*4):
-            fail("Mask readback mismatch")
-            return
-    var manifest={"source_sha256":FileAccess.get_sha256(input_dir.path_join("kind%d.rg8"%kind)),"cone_sha256":FileAccess.get_sha256(input_dir.path_join("kind%d.cone6"%kind)),"mode":mode,"kind":kind,"box":use_box,"explicit":explicit_filter,"base_side":base_side,"mip_levels":mip_levels,"cache_bytes":total_mip_bytes,"timed_repeats":timed_repeats,"mem_before":mem_before,"mem_after":mem_after,"rows":rows,"device":rd.get_device_name(),"vendor":rd.get_device_vendor_name()}
+        if mode<2:
+            var mask_raw=rd.texture_get_data(mask_tex,0)
+            last["mask"]=bytes_hash(mask_raw)
+            if not save_bytes("visit%d-mask.r32u"%idx,mask_raw,512*512*4):
+                fail("Mask readback mismatch")
+                return
+        first_last.append({"visit":idx,"pose":t,"first":first,"last":last,"exact":first==last})
+    var manifest={"source_sha256":FileAccess.get_sha256(input_dir.path_join("kind%d.rg8"%kind)),"cone_sha256":FileAccess.get_sha256(input_dir.path_join("kind%d.cone6"%kind)),"mode":mode,"kind":kind,"box":use_box,"explicit":explicit_filter,"base_side":base_side,"mip_levels":mip_levels,"cache_bytes":total_mip_bytes,"timed_repeats":timed_repeats,"first_last":first_last,"mem_before":mem_before,"mem_after":mem_after,"rows":rows,"device":rd.get_device_name(),"vendor":rd.get_device_vendor_name()}
     var f=FileAccess.open(output_dir.path_join("manifest.json"),FileAccess.WRITE)
     if f==null:
         fail("Manifest write failed")
