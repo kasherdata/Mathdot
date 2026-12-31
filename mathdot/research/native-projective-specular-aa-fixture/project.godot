@@ -1,0 +1,15 @@
+config_version=5
+[application]
+config/name="Native directional polished glint fixture"
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=480
+window/vsync/vsync_mode=0
+[rendering]
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/use_taa=false
+anti_aliasing/quality/msaa_3d=0
+lights_and_shadows/use_physical_light_units=false
+anti_aliasing/screen_space_roughness_limiter/enabled=true
+anti_aliasing/screen_space_roughness_limiter/amount=0.25
+anti_aliasing/screen_space_roughness_limiter/limit=0.18
