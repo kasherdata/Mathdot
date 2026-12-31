@@ -67,7 +67,7 @@ func pipeline(sh:RID,fb:RID,n:int,hardware_a2c:bool,blend:bool,alpha_one:bool,de
   att.src_color_blend_factor=RenderingDevice.BLEND_FACTOR_SRC_ALPHA;att.dst_color_blend_factor=RenderingDevice.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA
   att.src_alpha_blend_factor=RenderingDevice.BLEND_FACTOR_ONE;att.dst_alpha_blend_factor=RenderingDevice.BLEND_FACTOR_ZERO
  var cb:=RDPipelineColorBlendState.new();cb.attachments=[att]
- var id:=rd.render_pipeline_create(sh,rd.framebuffer_get_format(fb),-1,RenderingDevice.RENDER_PRIMITIVE_TRIANGLES,rast,ms,ds,cb)
+ var id:=rd.render_pipeline_create(sh,rd.framebuffer_get_format(fb),RenderingDevice.INVALID_FORMAT_ID,RenderingDevice.RENDER_PRIMITIVE_TRIANGLES,rast,ms,ds,cb)
  if id.is_valid():keep.append(id)
  return id
 func params(center:Vector2,size:float,angle:float,lod:float,repeats:float,constant:float,z:float,tint:Color,mode:int,n:int,seed:int,alpha_channel:bool,cutoff:float)->PackedByteArray:
@@ -99,7 +99,7 @@ func run()->void:
  var out:String=opts.out
  var size:=float(opts.size)
  var table:={"hard_native":0,"hard_area":0,"hard_plain":0,"explicit_nearest":1,"explicit_dither":2,"hw_noblend":3,"hw_blend":4,"hw_one":5,"hw_no_depth":4,"explicit_same_phase":7}
- if not table.has(mode) or not n in [4,8] or out.is_empty() or not out.is_absolute_path() or not test in ["swatch","wire","overlap","overlap_constant","shadow_proxy"]:
+ if not table.has(mode) or not (n in [4,8]) or out.is_empty() or not out.is_absolute_path() or not (test in ["swatch","wire","overlap","overlap_constant","shadow_proxy"]):
   push_error("Invalid mode, samples, test or absolute output directory");quit(2);return
  if not ClassDB.class_exists("MathdotCoverageMask"):
   push_error("requires current Mathdot native module");quit(3);return
@@ -182,7 +182,7 @@ func run()->void:
   rd.compute_list_bind_compute_pipeline(cl,cp)
   rd.compute_list_bind_uniform_set(cl,read_set,0)
   rd.compute_list_set_push_constant(cl,rp,16)
-  rd.compute_list_dispatch(cl,SIDE/8,SIDE/8,1)
+  rd.compute_list_dispatch(cl,SIDE>>3,SIDE>>3,1)
   rd.compute_list_end();rd.submit();rd.sync()
   var raw:=rd.buffer_get_data(records)
   var resolve_raw:=rd.texture_get_data(resolved,0)
