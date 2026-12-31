@@ -1,0 +1,15 @@
+# Selected public mathematical proof intake 1195
+
+30 newly selected actual source body excerpts and declaration pairs (60 anchors) from Google DeepMind's formal-papers-2016 and -2017 corpus. The 33 earlier TSVs and 17 independent receipts were fetched, unioned and checked: 1,165 distinct. All new IDs are exact P2 metadata members, disjoint from the earlier union. The updated cumulative count is **1,195 / 11,003**. Two metadata-selected works (1611.07386, 1607.00208) lack a resolved source path in this pass and are not counted. No Lean execution, proof validation, or engine implementation. Board checked f76a70a36bbc23cbae8fa59f1650c40594c8b953; base bf41ec6f404134866689e719403b9dfd13d73247.
+
+## Technical disposition
+
+* Simplex integral (1704.05867): the actual Lean proof reduces finite monomial integrals to factorial products on its chosen simplex measure. Uniform triangle barycentric moments E[b0^i b1^j b2^k] = 2 i! j! k!/(i+j+k+2)!, independently follow repeated beta integration. Useful exact offline reference for polynomial surface-light/color products with affine authored attributes; a Gaussian quadrature of sufficient degree and Bernstein-basis integrals already accomplish this. Arbitrary texture, visibility step or BRDF not polynomial; expansion can grow combinatorially. HOLD.
+* 1602.08800 normalized PCA residual: q(α) = ||r_a+αr_b||²/||a+αb||², stationarity gives quadratic after cubic cancellation. Independently differentiate (A+2Bα+Cα²)/(D+2Eα+Fα²): half numerator is (BD−AE)+(CD−AF)α+(CE−BF)α². Require nonzero denominator and compare all stationary roots/infinity; unnormalized least-squares α=−B/C not equivalent. Conventional Rayleigh-Ritz in two-dimensional supervised subspace or Lanczos stronger.
+* 1704.05752 double exponential transformation: actual counterexample proves asymptotic bound ranking is not realized error ranking. Existing Gauss/adaptive quadrature and direct spectral reference stay primary.
+* 1608.02875 iterative refinement: symmetric positive Hessian and relative Loewner enclosure (1−ε)A ≤ H ≤ (1+ε)A, ε<1/2. In A-weighted norm the iteration I−H⁻¹A has magnitude at most ε/(1−ε). This follows from symmetric conjugation by A^1/2, and cannot justify unconstrained indefinite contacts. Conventional PCG and earlier modal/cloth/IK certificates already cover. HOLD.
+* 1609.00061 nonlinear pixel relation composition is bounded under component error and injective output variable map, not automatically exact surface or intersection. Existing interval subdivision and half-open geometry tests preferred.
+* 1611.06755 WENO7 reconstructs exact cell average cubic and linear derivative degree ≤7 in analyzed stencil. Actual nonlinear weights and discontinuities need separate controls; overlaps earlier WENO and conservative volume methods. 
+* Other actual source receipts in TSV. No strong genuinely distinct new graphics/FPS prototype justified.
+
+This intake is a source screen, not a statement that every original paper or Lean theorem was ingested completely or independently verified.
