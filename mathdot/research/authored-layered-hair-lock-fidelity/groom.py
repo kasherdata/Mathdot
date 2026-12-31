@@ -135,11 +135,13 @@ def curves(dense=True,matched=False):
  co=bpy.data.hair_curves.new('Original author native hair curves');co.add_curves(sizes)
  arr=np.concatenate(p).astype(np.float32);rr=np.concatenate(rad).astype(np.float32)
  co.attributes['position'].data.foreach_set('vector',arr.ravel())
- if CLEAR:
-  typ=co.attributes.get('curve_type')or co.attributes.new('curve_type','INT','CURVE');typ.data.foreach_set('value',np.ones(len(sizes),dtype=np.int32))
- a=co.attributes.get('radius')or co.attributes.new('radius','FLOAT','POINT');a.data.foreach_set('value',rr)
+  a=co.attributes.get('radius')or co.attributes.new('radius','FLOAT','POINT');a.data.foreach_set('value',rr)
  # Explicit polyline curve primitive; no inferred interpolation geometry or source private assets.
  o=bpy.data.objects.new('Dense native groom' if dense else '48-fiber production curve groom',co);bpy.context.scene.collection.objects.link(o);co.materials.append(hairmat())
+ if CLEAR:
+  bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.context.view_layer.objects.active=o
+  bpy.ops.object.mode_set(mode='EDIT');bpy.ops.curves.select_all(action='SELECT');bpy.ops.curves.curve_type_set(type='POLY');bpy.ops.object.mode_set(mode='OBJECT')
+  typ=co.attributes['curve_type'];assert len(typ.data)==len(sizes) and all(x.value==1 for x in typ.data)
  assert len(co.points)==len(arr) and len(co.curves)==len(sizes)
  return dict(curves=len(sizes),points=len(arr),segments=int(sum(x-1 for x in sizes)),radius_m_min=float(rr.min()),radius_m_max=float(rr.max()),native_type=o.type)
 def meshobj(name,verts,faces,uvs,mat):
