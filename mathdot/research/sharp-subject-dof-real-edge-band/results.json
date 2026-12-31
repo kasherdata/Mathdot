@@ -1,0 +1,239 @@
+{
+  "cases": [
+    {
+      "t": 0,
+      "card": 0,
+      "mode": 0,
+      "stats": {
+        "hidden": 81036,
+        "needed": 33972,
+        "hiddenFilm": 66700,
+        "neededFilm": 32406,
+        "hiddenExtraFraction": 0.4192210869243299,
+        "extraFilmFraction": 0.164825439453125,
+        "holes": 0,
+        "maxMassErr": 0,
+        "maxEq": 5.551115123125783e-16,
+        "avgUnknown": 0.05620270006640958,
+        "maxUnknown": 0.849247471009129,
+        "unknownEdge": 37542,
+        "nBg": 129908,
+        "K": 4053
+      },
+      "metrics": [
+        {
+          "name": "pinhole",
+          "linearRMS": 0.24919011596780907,
+          "displayRMS": 0.04666923681119145,
+          "maxDisplay": 0.4506277844553653
+        },
+        {
+          "name": "mixedGather",
+          "linearRMS": 0.028020696396652084,
+          "displayRMS": 0.01719876926245655,
+          "maxDisplay": 0.30848451156793905
+        },
+        {
+          "name": "visibleOnly",
+          "linearRMS": 0.02594131604400185,
+          "displayRMS": 0.011048199994060478,
+          "maxDisplay": 0.2836935552528021
+        },
+        {
+          "name": "realEdgeBand",
+          "linearRMS": 2.8154867689873117e-17,
+          "displayRMS": 3.290144238545233e-17,
+          "maxDisplay": 3.885780586188048e-16
+        },
+        {
+          "name": "fullLayerRef",
+          "linearRMS": 0,
+          "displayRMS": 0,
+          "maxDisplay": 0
+        }
+      ]
+    },
+    {
+      "t": 1.2,
+      "card": 0,
+      "mode": 0,
+      "stats": {
+        "hidden": 81045,
+        "needed": 34060,
+        "hiddenFilm": 66710,
+        "neededFilm": 32460,
+        "hiddenExtraFraction": 0.4202603491887223,
+        "extraFilmFraction": 0.16510009765625,
+        "holes": 0,
+        "maxMassErr": 0,
+        "maxEq": 5.551115123125783e-16,
+        "avgUnknown": 0.0562556442917579,
+        "maxUnknown": 0.8564026646928201,
+        "unknownEdge": 37513,
+        "nBg": 129898,
+        "K": 4053
+      },
+      "metrics": [
+        {
+          "name": "pinhole",
+          "linearRMS": 0.2464979582687323,
+          "displayRMS": 0.04643106079124329,
+          "maxDisplay": 0.45507410978665436
+        },
+        {
+          "name": "mixedGather",
+          "linearRMS": 0.0284831308247498,
+          "displayRMS": 0.01796638375330559,
+          "maxDisplay": 0.3123219904673599
+        },
+        {
+          "name": "visibleOnly",
+          "linearRMS": 0.026885544864682524,
+          "displayRMS": 0.012131910121323194,
+          "maxDisplay": 0.2868486105341816
+        },
+        {
+          "name": "realEdgeBand",
+          "linearRMS": 2.7796127105547667e-17,
+          "displayRMS": 3.3194612249040165e-17,
+          "maxDisplay": 3.3306690738754696e-16
+        },
+        {
+          "name": "fullLayerRef",
+          "linearRMS": 0,
+          "displayRMS": 0,
+          "maxDisplay": 0
+        }
+      ]
+    },
+    {
+      "t": 0,
+      "card": 1,
+      "mode": 0,
+      "stats": {
+        "hidden": 83811,
+        "needed": 36745,
+        "hiddenFilm": 69475,
+        "neededFilm": 35179,
+        "hiddenExtraFraction": 0.4384269367982723,
+        "extraFilmFraction": 0.17892964680989584,
+        "holes": 0,
+        "maxMassErr": 0,
+        "maxEq": 5.551115123125783e-16,
+        "avgUnknown": 0.07514894388903284,
+        "maxUnknown": 0.849247471009129,
+        "unknownEdge": 60815,
+        "nBg": 127133,
+        "K": 4053
+      },
+      "metrics": [
+        {
+          "name": "pinhole",
+          "linearRMS": 0.24912333981504106,
+          "displayRMS": 0.046446969204697784,
+          "maxDisplay": 0.4506277844553653
+        },
+        {
+          "name": "mixedGather",
+          "linearRMS": 0.028103356331918856,
+          "displayRMS": 0.01761059712575521,
+          "maxDisplay": 0.30848451156793905
+        },
+        {
+          "name": "visibleOnly",
+          "linearRMS": 0.025547460875777157,
+          "displayRMS": 0.010788403881160586,
+          "maxDisplay": 0.2836935552528021
+        },
+        {
+          "name": "realEdgeBand",
+          "linearRMS": 2.736650756630372e-17,
+          "displayRMS": 3.1848324757463657e-17,
+          "maxDisplay": 3.885780586188048e-16
+        },
+        {
+          "name": "fullLayerRef",
+          "linearRMS": 0,
+          "displayRMS": 0,
+          "maxDisplay": 0
+        }
+      ]
+    },
+    {
+      "t": 0,
+      "card": 0,
+      "mode": 1,
+      "stats": {
+        "hidden": 81036,
+        "needed": 33972,
+        "hiddenFilm": 66700,
+        "neededFilm": 32406,
+        "hiddenExtraFraction": 0.4192210869243299,
+        "extraFilmFraction": 0.164825439453125,
+        "holes": 0,
+        "maxMassErr": 0,
+        "maxEq": 1.0685896612017132e-15,
+        "avgUnknown": 0.05620270006640958,
+        "maxUnknown": 0.849247471009129,
+        "unknownEdge": 37542,
+        "nBg": 129908,
+        "K": 4053
+      },
+      "metrics": [
+        {
+          "name": "pinhole",
+          "linearRMS": 0.2491901159678091,
+          "displayRMS": 0.04666923681119145,
+          "maxDisplay": 0.4506277844553653
+        },
+        {
+          "name": "mixedGather",
+          "linearRMS": 0.02802069639665208,
+          "displayRMS": 0.017198769262456542,
+          "maxDisplay": 0.30848451156793905
+        },
+        {
+          "name": "visibleOnly",
+          "linearRMS": 0.02594131604400185,
+          "displayRMS": 0.011048199994060478,
+          "maxDisplay": 0.2836935552528021
+        },
+        {
+          "name": "realEdgeBand",
+          "linearRMS": 7.213243851338619e-17,
+          "displayRMS": 1.1264224595566752e-16,
+          "maxDisplay": 1.7208456881689926e-15
+        },
+        {
+          "name": "fullLayerRef",
+          "linearRMS": 0,
+          "displayRMS": 0,
+          "maxDisplay": 0
+        }
+      ]
+    }
+  ],
+  "hiddenLamp": {
+    "lampSamples": 224,
+    "hidden": 224,
+    "visibleCount": 1479,
+    "maxRedDifference": 0.678821935880199,
+    "position": [
+      164.75,
+      72.75
+    ],
+    "radius": 18
+  },
+  "correlatedNearCounterexample": {
+    "transmittance": [
+      0,
+      1
+    ],
+    "background": [
+      1,
+      0
+    ],
+    "trueBackground": 0,
+    "productAverages": 0.25
+  }
+}
