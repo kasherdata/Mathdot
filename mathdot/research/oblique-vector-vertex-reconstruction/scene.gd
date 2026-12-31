@@ -78,7 +78,9 @@ func full(k:String)->ArrayMesh:
 func material(k:String,mode:int)->ShaderMaterial:
 	var row=manifest[k]
 	var m=ShaderMaterial.new()
-	m.shader=load("res://vertex.gdshader")
+	m.shader=Shader.new()
+	var src=FileAccess.get_file_as_string("res://vertex.gdshader")
+	m.shader.code=src.replace("uniform int mode=0;", "const int mode="+str(mode)+";").replace("uniform int bits_per_vertex=12;", "const int bits_per_vertex="+str(int(row.bits))+";")
 	assert(m.shader!=null)
 	if mode==0 or mode==1:
 		m.set_shader_parameter("packed_tex",ImageTexture.create_from_image(read_image(k,".packed.rgba8",Image.FORMAT_RGBA8,256,int(row.packed.bytes)/1024)))
@@ -89,8 +91,6 @@ func material(k:String,mode:int)->ShaderMaterial:
 	var c=PackedVector2Array()
 	for v in row.coeff:c.append(Vector2(v[0],v[1]))
 	m.set_shader_parameter("coeff",c)
-	m.set_shader_parameter("bits_per_vertex",int(row.bits))
-	m.set_shader_parameter("mode",mode)
 	m.set_shader_parameter("height_scale",float(row.scale))
 	m.set_shader_parameter("residual_scale",Vector2(row.residual_scale[0],row.residual_scale[1]))
 	return m
