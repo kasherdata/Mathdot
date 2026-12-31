@@ -19,7 +19,7 @@ def clothmat(mode):
     # a deliberately strong artistic approximation, not exact Godot native rim term.
     if mode=='artist':
         p.inputs['Roughness'].default_value=.54;p.inputs['Specular IOR Level'].default_value=.44
-        p.inputs['Anisotropic IOR Level'].default_value=.38
+        p.inputs['Anisotropic'].default_value=.38
         # Facing is zero near front and increases toward rim; use normal·view directly instead.
         geo=n.new('ShaderNodeNewGeometry');dot=n.new('ShaderNodeVectorMath');dot.operation='DOT_PRODUCT';l.new(geo.outputs['Normal'],dot.inputs[0]);l.new(geo.outputs['Incoming'],dot.inputs[1])
         powr=n.new('ShaderNodeMath');powr.operation='ABSOLUTE';l.new(dot.outputs['Value'],powr.inputs[0])
