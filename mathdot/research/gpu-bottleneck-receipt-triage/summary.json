@@ -1,0 +1,2142 @@
+{
+  "together": {
+    "d3d12": {
+      "valid_rows": 43,
+      "max_labels": [
+        {
+          "label": "Trace Reflections",
+          "row": "reflections-palace-3-traced",
+          "pass_mean_ms": 2.663,
+          "frame_median_ms": 5.685,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render 3D Transparent Pass",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 2.145,
+          "frame_median_ms": 4.11,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Render Opaque Pass",
+          "row": "look-night-1-godot-auto-exposure",
+          "pass_mean_ms": 2.051,
+          "frame_median_ms": 3.63,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Directional/SpotLight Shadows",
+          "row": "sky-vista-4-new-no-clouds",
+          "pass_mean_ms": 1.092,
+          "frame_median_ms": 3.24,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render GI + Render Directional/SpotLight Shadows (Parallel)",
+          "row": "reflections-palace-3-traced",
+          "pass_mean_ms": 0.819,
+          "frame_median_ms": 5.685,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSR",
+          "row": "walls-2-occlusion-on",
+          "pass_mean_ms": 0.813,
+          "frame_median_ms": 3.697,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Setup Sky",
+          "row": "sky-vista-6-new-96-steps",
+          "pass_mean_ms": 0.687,
+          "frame_median_ms": 3.687,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render GI",
+          "row": "reflections-street-2-traced",
+          "pass_mean_ms": 0.557,
+          "frame_median_ms": 4.009,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Mathdot Final Picture",
+          "row": "look-night-2-film",
+          "pass_mean_ms": 0.485,
+          "frame_median_ms": 3.856,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "GI + Render Depth Pre-Pass (Parallel)",
+          "row": "reflections-palace-3-traced",
+          "pass_mean_ms": 0.467,
+          "frame_median_ms": 5.685,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSAO",
+          "row": "reflections-palace-3-traced",
+          "pass_mean_ms": 0.389,
+          "frame_median_ms": 5.685,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSIL",
+          "row": "look-hall-1-godot",
+          "pass_mean_ms": 0.293,
+          "frame_median_ms": 3.852,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Depth Pre-Pass",
+          "row": "sky-vista-4-new-no-clouds",
+          "pass_mean_ms": 0.289,
+          "frame_median_ms": 3.24,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "TAA",
+          "row": "sky-game-1-godot",
+          "pass_mean_ms": 0.279,
+          "frame_median_ms": 2.964,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve MSAA",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 0.236,
+          "frame_median_ms": 4.11,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Glow",
+          "row": "together-3-sky",
+          "pass_mean_ms": 0.178,
+          "frame_median_ms": 3.456,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Copy Screen Texture",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 0.175,
+          "frame_median_ms": 4.11,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Resolve Color",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 0.162,
+          "frame_median_ms": 4.11,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Process SSCS",
+          "row": "reflections-palace-3-traced",
+          "pass_mean_ms": 0.143,
+          "frame_median_ms": 5.685,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve Depth Pre-Pass (MSAA)",
+          "row": "look-hall-3-film",
+          "pass_mean_ms": 0.14,
+          "frame_median_ms": 4.071,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Tonemap",
+          "row": "look-hall-2-godot-auto-exposure",
+          "pass_mean_ms": 0.098,
+          "frame_median_ms": 3.843,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve MSAA (Post-Transparent)",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 0.094,
+          "frame_median_ms": 4.11,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Average SDFGI Probes",
+          "row": "together-5-water",
+          "pass_mean_ms": 0.093,
+          "frame_median_ms": 3.599,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Copy Final Framebuffer (SSIL/SSR)",
+          "row": "look-night-1-godot-auto-exposure",
+          "pass_mean_ms": 0.091,
+          "frame_median_ms": 3.63,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Bake 3D Cluster",
+          "row": "look-hall-2-godot-auto-exposure",
+          "pass_mean_ms": 0.089,
+          "frame_median_ms": 3.843,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render SDFGI",
+          "row": "together-5-water",
+          "pass_mean_ms": 0.083,
+          "frame_median_ms": 3.599,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Setup Shadows",
+          "row": "water-sea-4-new-no-reflections",
+          "pass_mean_ms": 0.072,
+          "frame_median_ms": 1.932,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Sky",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 0.065,
+          "frame_median_ms": 4.11,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Prepare Depth for SSAO/SSIL",
+          "row": "together-4-film-look",
+          "pass_mean_ms": 0.053,
+          "frame_median_ms": 3.229,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process Post Opaque Compositor Effects",
+          "row": "look-hall-2-godot-auto-exposure",
+          "pass_mean_ms": 0.049,
+          "frame_median_ms": 3.843,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Copy Depth Texture",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 0.042,
+          "frame_median_ms": 4.11,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Pre Opaque Render",
+          "row": "sky-vista-4-new-no-clouds",
+          "pass_mean_ms": 0.035,
+          "frame_median_ms": 3.24,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render 3D Cluster Elements",
+          "row": "look-night-1-godot-auto-exposure",
+          "pass_mean_ms": 0.028,
+          "frame_median_ms": 3.63,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Auto exposure",
+          "row": "look-night-1-godot-auto-exposure",
+          "pass_mean_ms": 0.026,
+          "frame_median_ms": 3.63,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Setup 3D Scene",
+          "row": "together-6-all-on",
+          "pass_mean_ms": 0.016,
+          "frame_median_ms": 5.237,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process Pre Opaque Compositor Effects",
+          "row": "reflections-palace-5-traced-rough-0.5",
+          "pass_mean_ms": 0.015,
+          "frame_median_ms": 4.642,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process Post Sky Compositor Effects",
+          "row": "together-7-all-on-full-rays",
+          "pass_mean_ms": 0.014,
+          "frame_median_ms": 5.534,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Pack 3D Cluster Elements",
+          "row": "look-night-1-godot-auto-exposure",
+          "pass_mean_ms": 0.014,
+          "frame_median_ms": 3.63,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render 3D Scene",
+          "row": "together-5-water",
+          "pass_mean_ms": 0.011,
+          "frame_median_ms": 3.599,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process Post Transparent Compositor Effects",
+          "row": "reflections-street-2-traced",
+          "pass_mean_ms": 0.009,
+          "frame_median_ms": 4.009,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process Pre Transparent Compositor Effects",
+          "row": "together-7-all-on-full-rays",
+          "pass_mean_ms": 0.009,
+          "frame_median_ms": 5.534,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Frame Begin",
+          "row": "water-sea-4-new-no-reflections",
+          "pass_mean_ms": 0.004,
+          "frame_median_ms": 1.932,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Prepare Render Frame",
+          "row": "water-sea-3-new",
+          "pass_mean_ms": 0.003,
+          "frame_median_ms": 2.581,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Canvas 0",
+          "row": "together-3-sky",
+          "pass_mean_ms": 0.003,
+          "frame_median_ms": 3.456,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render CanvasItems",
+          "row": "water-sea-5-plain-1440p",
+          "pass_mean_ms": 0.003,
+          "frame_median_ms": 1.622,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Render Viewport 0",
+          "row": "reflections-palace-3-traced",
+          "pass_mean_ms": 0.003,
+          "frame_median_ms": 5.685,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull 2D Lights",
+          "row": "sky-game-2-new",
+          "pass_mean_ms": 0.002,
+          "frame_median_ms": 3.269,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull DirectionalLight3D, Split 1",
+          "row": "water-rapids-3-new-painted",
+          "pass_mean_ms": 0.002,
+          "frame_median_ms": 1.723,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull DirectionalLight3D, Split 3",
+          "row": "together-5-water",
+          "pass_mean_ms": 0.002,
+          "frame_median_ms": 3.599,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Prepare 3D Scene",
+          "row": "sky-vista-1-godot",
+          "pass_mean_ms": 0.002,
+          "frame_median_ms": 3,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Viewports",
+          "row": "water-sea-5-plain-1440p",
+          "pass_mean_ms": 0.002,
+          "frame_median_ms": 1.622,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Update Occlusion Buffer",
+          "row": "together-7-all-on-full-rays",
+          "pass_mean_ms": 0.002,
+          "frame_median_ms": 5.534,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull 3D Scene",
+          "row": "together-1-all-off",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 2.879,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull CanvasItem Tree",
+          "row": "together-1-all-off",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 2.879,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull DirectionalLight3D, Split 0",
+          "row": "together-1-all-off",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 2.879,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull DirectionalLight3D, Split 2",
+          "row": "together-1-all-off",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 2.879,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Update Visibility Dependencies",
+          "row": "together-1-all-off",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 2.879,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Update Volumetric Fog",
+          "row": "together-1-all-off",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 2.879,
+          "size": [
+            1920,
+            1080
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "label": "traced_vs_native",
+          "off": "reflections-palace-2-godot",
+          "on": "reflections-palace-3-traced",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 3.693,
+          "on_ms": 5.685,
+          "delta_ms": 1.9919999999999995,
+          "frame_time_percent": 53.93988627132411,
+          "fps_percent": -35.03957783641161
+        },
+        {
+          "label": "quarter_vs_native",
+          "off": "reflections-palace-2-godot",
+          "on": "reflections-palace-4-traced-quarter-rays",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 3.693,
+          "on_ms": 4.956,
+          "delta_ms": 1.2630000000000003,
+          "frame_time_percent": 34.19983753046305,
+          "fps_percent": -25.48426150121066
+        },
+        {
+          "label": "water_1440",
+          "off": "water-sea-5-plain-1440p",
+          "on": "water-sea-6-new-1440p",
+          "size": [
+            2560,
+            1440
+          ],
+          "off_ms": 1.622,
+          "on_ms": 4.11,
+          "delta_ms": 2.4880000000000004,
+          "frame_time_percent": 153.3908754623921,
+          "fps_percent": -60.5352798053528
+        },
+        {
+          "label": "film_night",
+          "off": "look-night-1-godot-auto-exposure",
+          "on": "look-night-2-film",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 3.63,
+          "on_ms": 3.856,
+          "delta_ms": 0.22599999999999998,
+          "frame_time_percent": 6.225895316804397,
+          "fps_percent": -5.860995850622408
+        },
+        {
+          "label": "harbor_combined",
+          "off": "together-1-all-off",
+          "on": "together-6-all-on",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 2.879,
+          "on_ms": 5.237,
+          "delta_ms": 2.358,
+          "frame_time_percent": 81.90343869399098,
+          "fps_percent": -45.0257781172427
+        }
+      ]
+    },
+    "vulkan": {
+      "valid_rows": 43,
+      "max_labels": [
+        {
+          "label": "Trace Reflections",
+          "row": "reflections-palace-3-traced",
+          "pass_mean_ms": 2.909,
+          "frame_median_ms": 5.53,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render 3D Transparent Pass",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 2.068,
+          "frame_median_ms": 3.849,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Render Opaque Pass",
+          "row": "look-night-1-godot-auto-exposure",
+          "pass_mean_ms": 1.749,
+          "frame_median_ms": 3.152,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Directional/SpotLight Shadows",
+          "row": "sky-game-2-new",
+          "pass_mean_ms": 1.115,
+          "frame_median_ms": 3.186,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSR",
+          "row": "walls-1-occlusion-off",
+          "pass_mean_ms": 0.687,
+          "frame_median_ms": 2.992,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Setup Sky",
+          "row": "sky-vista-6-new-96-steps",
+          "pass_mean_ms": 0.647,
+          "frame_median_ms": 3.51,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render GI + Render Directional/SpotLight Shadows (Parallel)",
+          "row": "reflections-palace-4-traced-quarter-rays",
+          "pass_mean_ms": 0.59,
+          "frame_median_ms": 4.661,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Mathdot Final Picture",
+          "row": "together-7-all-on-full-rays",
+          "pass_mean_ms": 0.504,
+          "frame_median_ms": 5.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "GI + Render Depth Pre-Pass (Parallel)",
+          "row": "reflections-street-2-traced",
+          "pass_mean_ms": 0.433,
+          "frame_median_ms": 3.862,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render GI",
+          "row": "reflections-street-2-traced",
+          "pass_mean_ms": 0.423,
+          "frame_median_ms": 3.862,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSAO",
+          "row": "reflections-palace-4-traced-quarter-rays",
+          "pass_mean_ms": 0.387,
+          "frame_median_ms": 4.661,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "TAA",
+          "row": "sky-game-1-godot",
+          "pass_mean_ms": 0.283,
+          "frame_median_ms": 2.863,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSIL",
+          "row": "look-hall-3-film",
+          "pass_mean_ms": 0.279,
+          "frame_median_ms": 3.545,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Depth Pre-Pass",
+          "row": "sky-vista-4-new-no-clouds",
+          "pass_mean_ms": 0.273,
+          "frame_median_ms": 3.006,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve MSAA",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 0.241,
+          "frame_median_ms": 3.849,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Resolve Color",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 0.212,
+          "frame_median_ms": 3.849,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Copy Screen Texture",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 0.185,
+          "frame_median_ms": 3.849,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Process SSCS",
+          "row": "reflections-palace-4-traced-quarter-rays",
+          "pass_mean_ms": 0.14,
+          "frame_median_ms": 4.661,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve Depth Pre-Pass (MSAA)",
+          "row": "look-hall-1-godot",
+          "pass_mean_ms": 0.13,
+          "frame_median_ms": 3.159,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Glow",
+          "row": "together-1-all-off",
+          "pass_mean_ms": 0.119,
+          "frame_median_ms": 2.365,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Average SDFGI Probes",
+          "row": "reflections-palace-2-godot",
+          "pass_mean_ms": 0.109,
+          "frame_median_ms": 3.225,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render SDFGI",
+          "row": "together-5-water",
+          "pass_mean_ms": 0.108,
+          "frame_median_ms": 3.061,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Tonemap",
+          "row": "together-1-all-off",
+          "pass_mean_ms": 0.099,
+          "frame_median_ms": 2.365,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Sky",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 0.088,
+          "frame_median_ms": 3.849,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Copy Final Framebuffer (SSIL/SSR)",
+          "row": "look-night-2-film",
+          "pass_mean_ms": 0.085,
+          "frame_median_ms": 3.421,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Setup Shadows",
+          "row": "water-sea-3-new",
+          "pass_mean_ms": 0.078,
+          "frame_median_ms": 2.362,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Bake 3D Cluster",
+          "row": "look-hall-2-godot-auto-exposure",
+          "pass_mean_ms": 0.068,
+          "frame_median_ms": 3.161,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Prepare Depth for SSAO/SSIL",
+          "row": "walls-2-occlusion-on",
+          "pass_mean_ms": 0.059,
+          "frame_median_ms": 3.216,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render 3D Cluster Elements",
+          "row": "look-night-1-godot-auto-exposure",
+          "pass_mean_ms": 0.048,
+          "frame_median_ms": 3.152,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Pre Opaque Render",
+          "row": "sky-vista-4-new-no-clouds",
+          "pass_mean_ms": 0.039,
+          "frame_median_ms": 3.006,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Copy Depth Texture",
+          "row": "water-sea-6-new-1440p",
+          "pass_mean_ms": 0.037,
+          "frame_median_ms": 3.849,
+          "size": [
+            2560,
+            1440
+          ]
+        },
+        {
+          "label": "Auto exposure",
+          "row": "look-hall-2-godot-auto-exposure",
+          "pass_mean_ms": 0.026,
+          "frame_median_ms": 3.161,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Setup 3D Scene",
+          "row": "reflections-palace-1-none",
+          "pass_mean_ms": 0.017,
+          "frame_median_ms": 2.407,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Pack 3D Cluster Elements",
+          "row": "look-night-1-godot-auto-exposure",
+          "pass_mean_ms": 0.011,
+          "frame_median_ms": 3.152,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Prepare Render Frame",
+          "row": "together-5-water",
+          "pass_mean_ms": 0.005,
+          "frame_median_ms": 3.061,
+          "size": [
+            1920,
+            1080
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "label": "traced_vs_native",
+          "off": "reflections-palace-2-godot",
+          "on": "reflections-palace-3-traced",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 3.225,
+          "on_ms": 5.53,
+          "delta_ms": 2.305,
+          "frame_time_percent": 71.47286821705427,
+          "fps_percent": -41.68173598553345
+        },
+        {
+          "label": "quarter_vs_native",
+          "off": "reflections-palace-2-godot",
+          "on": "reflections-palace-4-traced-quarter-rays",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 3.225,
+          "on_ms": 4.661,
+          "delta_ms": 1.4359999999999995,
+          "frame_time_percent": 44.527131782945716,
+          "fps_percent": -30.808839304870194
+        },
+        {
+          "label": "water_1440",
+          "off": "water-sea-5-plain-1440p",
+          "on": "water-sea-6-new-1440p",
+          "size": [
+            2560,
+            1440
+          ],
+          "off_ms": 1.446,
+          "on_ms": 3.849,
+          "delta_ms": 2.4030000000000005,
+          "frame_time_percent": 166.18257261410793,
+          "fps_percent": -62.43180046765394
+        },
+        {
+          "label": "film_night",
+          "off": "look-night-1-godot-auto-exposure",
+          "on": "look-night-2-film",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 3.152,
+          "on_ms": 3.421,
+          "delta_ms": 0.2689999999999997,
+          "frame_time_percent": 8.534263959390852,
+          "fps_percent": -7.863197895352226
+        },
+        {
+          "label": "harbor_combined",
+          "off": "together-1-all-off",
+          "on": "together-6-all-on",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 2.365,
+          "on_ms": 4.725,
+          "delta_ms": 2.3599999999999994,
+          "frame_time_percent": 99.78858350951371,
+          "fps_percent": -49.94708994708994
+        }
+      ]
+    }
+  },
+  "light2": {
+    "d3d12": {
+      "valid_rows": 11,
+      "max_labels": [
+        {
+          "label": "Mathdot Detailed Bounced Light",
+          "row": "light2-hall-3-new-full-rays",
+          "pass_mean_ms": 4.841,
+          "frame_median_ms": 7.988,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Trace Reflections",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 1.122,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Opaque Pass",
+          "row": "light2-face-1-godot-best",
+          "pass_mean_ms": 1.061,
+          "frame_median_ms": 4.405,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSIL",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.85,
+          "frame_median_ms": 4.766,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSR",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.722,
+          "frame_median_ms": 4.766,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render GI + Render Directional/SpotLight Shadows (Parallel)",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.7,
+          "frame_median_ms": 4.766,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "GI + Render Depth Pre-Pass (Parallel)",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.514,
+          "frame_median_ms": 3.951,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Setup Sky",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.486,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Mathdot Final Picture",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.472,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render GI",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.437,
+          "frame_median_ms": 3.951,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render 3D Transparent Pass",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.425,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSAO",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.372,
+          "frame_median_ms": 4.766,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "TAA",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.26,
+          "frame_median_ms": 4.766,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Glow",
+          "row": "light2-harbor-1-all-off",
+          "pass_mean_ms": 0.164,
+          "frame_median_ms": 2.846,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSCS",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.15,
+          "frame_median_ms": 4.766,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve MSAA",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.124,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Average SDFGI Probes",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.091,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Copy Final Framebuffer (SSIL/SSR)",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.09,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Tonemap",
+          "row": "light2-harbor-1-all-off",
+          "pass_mean_ms": 0.089,
+          "frame_median_ms": 2.846,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve Color",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.087,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Copy Screen Texture",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.078,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render SDFGI",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.077,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve Depth Pre-Pass (MSAA)",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.066,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Bake 3D Cluster",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.057,
+          "frame_median_ms": 3.951,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Prepare Depth for SSAO/SSIL",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.029,
+          "frame_median_ms": 4.766,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Copy Depth Texture",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.024,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Sky",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.022,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve Velocity Buffer",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.02,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render 3D Cluster Elements",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.018,
+          "frame_median_ms": 3.951,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Setup 3D Scene",
+          "row": "light2-night-2-new-quarter-rays",
+          "pass_mean_ms": 0.016,
+          "frame_median_ms": 3.993,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process Post Opaque Compositor Effects",
+          "row": "light2-above-2-new-quarter-rays",
+          "pass_mean_ms": 0.008,
+          "frame_median_ms": 4.802,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Pack 3D Cluster Elements",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.008,
+          "frame_median_ms": 3.951,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve MSAA (Post-Transparent)",
+          "row": "light2-harbor-1-all-off",
+          "pass_mean_ms": 0.008,
+          "frame_median_ms": 2.846,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process Post Sky Compositor Effects",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.007,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process Post Transparent Compositor Effects",
+          "row": "light2-hall-2-new-quarter-rays",
+          "pass_mean_ms": 0.007,
+          "frame_median_ms": 4.624,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process Pre Transparent Compositor Effects",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.007,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Pre Opaque Render",
+          "row": "light2-harbor-1-all-off",
+          "pass_mean_ms": 0.006,
+          "frame_median_ms": 2.846,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process Pre Opaque Compositor Effects",
+          "row": "light2-hall-3-new-full-rays",
+          "pass_mean_ms": 0.006,
+          "frame_median_ms": 7.988,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render 3D Scene",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.006,
+          "frame_median_ms": 3.951,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Frame Begin",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.003,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Prepare Render Frame",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.002,
+          "frame_median_ms": 6.03,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Canvas 0",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.002,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render CanvasItems",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.002,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Viewport 0",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.002,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull 2D Lights",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull 3D Scene",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull CanvasItem Tree",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull DirectionalLight3D, Split 0",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull DirectionalLight3D, Split 1",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull DirectionalLight3D, Split 2",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Cull DirectionalLight3D, Split 3",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Prepare 3D Scene",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Viewports",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Setup Shadows",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Update Occlusion Buffer",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Update Visibility Dependencies",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Update Volumetric Fog",
+          "row": "light2-hall-1-godot-best",
+          "pass_mean_ms": 0.001,
+          "frame_median_ms": 4.549,
+          "size": [
+            1920,
+            1080
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "label": "GI_full_vs_native",
+          "off": "light2-hall-1-godot-best",
+          "on": "light2-hall-3-new-full-rays",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 4.549,
+          "on_ms": 7.988,
+          "delta_ms": 3.439,
+          "frame_time_percent": 75.59903275445153,
+          "fps_percent": -43.05207811717576
+        },
+        {
+          "label": "GI_quarter_vs_native",
+          "off": "light2-hall-1-godot-best",
+          "on": "light2-hall-2-new-quarter-rays",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 4.549,
+          "on_ms": 4.624,
+          "delta_ms": 0.07499999999999929,
+          "frame_time_percent": 1.6487140030775782,
+          "fps_percent": -1.6219723183390822
+        },
+        {
+          "label": "GI_full_vs_quarter",
+          "off": "light2-hall-2-new-quarter-rays",
+          "on": "light2-hall-3-new-full-rays",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 4.624,
+          "on_ms": 7.988,
+          "delta_ms": 3.3640000000000008,
+          "frame_time_percent": 72.75086505190313,
+          "fps_percent": -42.113169754631954
+        },
+        {
+          "label": "harbor_five",
+          "off": "light2-harbor-1-all-off",
+          "on": "light2-harbor-2-all-five-quarter-rays",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 2.846,
+          "on_ms": 6.03,
+          "delta_ms": 3.184,
+          "frame_time_percent": 111.87631763879126,
+          "fps_percent": -52.80265339966832
+        }
+      ]
+    },
+    "vulkan": {
+      "valid_rows": 11,
+      "max_labels": [
+        {
+          "label": "Mathdot Detailed Bounced Light",
+          "row": "light2-hall-3-new-full-rays",
+          "pass_mean_ms": 6.52,
+          "frame_median_ms": 9.262,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Trace Reflections",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 1.128,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Opaque Pass",
+          "row": "light2-face-1-godot-best",
+          "pass_mean_ms": 0.964,
+          "frame_median_ms": 4.051,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSIL",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.843,
+          "frame_median_ms": 4.274,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSR",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.611,
+          "frame_median_ms": 4.274,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render GI + Render Directional/SpotLight Shadows (Parallel)",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.548,
+          "frame_median_ms": 4.274,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Mathdot Final Picture",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.477,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "GI + Render Depth Pre-Pass (Parallel)",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.456,
+          "frame_median_ms": 3.728,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Setup Sky",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.436,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render 3D Transparent Pass",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.407,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSAO",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.371,
+          "frame_median_ms": 4.274,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render GI",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.371,
+          "frame_median_ms": 3.728,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "TAA",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.26,
+          "frame_median_ms": 4.274,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Process SSCS",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.148,
+          "frame_median_ms": 4.274,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render SDFGI",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.128,
+          "frame_median_ms": 3.728,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve MSAA",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.118,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Glow",
+          "row": "light2-harbor-1-all-off",
+          "pass_mean_ms": 0.117,
+          "frame_median_ms": 2.354,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Tonemap",
+          "row": "light2-harbor-1-all-off",
+          "pass_mean_ms": 0.099,
+          "frame_median_ms": 2.354,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Average SDFGI Probes",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.09,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve Color",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.088,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Copy Final Framebuffer (SSIL/SSR)",
+          "row": "light2-above-1-godot-best",
+          "pass_mean_ms": 0.087,
+          "frame_median_ms": 4.274,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Copy Screen Texture",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.082,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve Depth Pre-Pass (MSAA)",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.048,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Bake 3D Cluster",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.044,
+          "frame_median_ms": 3.728,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Prepare Depth for SSAO/SSIL",
+          "row": "light2-face-1-godot-best",
+          "pass_mean_ms": 0.028,
+          "frame_median_ms": 4.051,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render Sky",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.025,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Copy Depth Texture",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.023,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Setup 3D Scene",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.016,
+          "frame_median_ms": 3.728,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Resolve Velocity Buffer",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.016,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Render 3D Cluster Elements",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.015,
+          "frame_median_ms": 3.728,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Pre Opaque Render",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.012,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Pack 3D Cluster Elements",
+          "row": "light2-night-1-godot-best",
+          "pass_mean_ms": 0.006,
+          "frame_median_ms": 3.728,
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "label": "Prepare Render Frame",
+          "row": "light2-harbor-2-all-five-quarter-rays",
+          "pass_mean_ms": 0.005,
+          "frame_median_ms": 5.798,
+          "size": [
+            1920,
+            1080
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "label": "GI_full_vs_native",
+          "off": "light2-hall-1-godot-best",
+          "on": "light2-hall-3-new-full-rays",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 4.165,
+          "on_ms": 9.262,
+          "delta_ms": 5.097,
+          "frame_time_percent": 122.37695078031211,
+          "fps_percent": -55.03131073202332
+        },
+        {
+          "label": "GI_quarter_vs_native",
+          "off": "light2-hall-1-godot-best",
+          "on": "light2-hall-2-new-quarter-rays",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 4.165,
+          "on_ms": 4.683,
+          "delta_ms": 0.5179999999999998,
+          "frame_time_percent": 12.436974789915967,
+          "fps_percent": -11.061285500747376
+        },
+        {
+          "label": "GI_full_vs_quarter",
+          "off": "light2-hall-2-new-quarter-rays",
+          "on": "light2-hall-3-new-full-rays",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 4.683,
+          "on_ms": 9.262,
+          "delta_ms": 4.579000000000001,
+          "frame_time_percent": 97.77920136664532,
+          "fps_percent": -49.43856618440942
+        },
+        {
+          "label": "harbor_five",
+          "off": "light2-harbor-1-all-off",
+          "on": "light2-harbor-2-all-five-quarter-rays",
+          "size": [
+            1920,
+            1080
+          ],
+          "off_ms": 2.354,
+          "on_ms": 5.798,
+          "delta_ms": 3.444,
+          "frame_time_percent": 146.304163126593,
+          "fps_percent": -59.39979303208003
+        }
+      ]
+    }
+  },
+  "target_savings": [
+    {
+      "frame_ms": 6.25,
+      "starting_fps": 160,
+      "target_10pct_fps_gain_ms": 0.5681818181818183,
+      "target_20pct_fps_gain_ms": 1.041666666666666
+    },
+    {
+      "frame_ms": 9.8,
+      "starting_fps": 102.0408163265306,
+      "target_10pct_fps_gain_ms": 0.8909090909090924,
+      "target_20pct_fps_gain_ms": 1.6333333333333329
+    },
+    {
+      "frame_ms": 16.1,
+      "starting_fps": 62.11180124223602,
+      "target_10pct_fps_gain_ms": 1.4636363636363647,
+      "target_20pct_fps_gain_ms": 2.6833333333333336
+    },
+    {
+      "frame_ms": 19.86,
+      "starting_fps": 50.35246727089628,
+      "target_10pct_fps_gain_ms": 1.8054545454545483,
+      "target_20pct_fps_gain_ms": 3.3099999999999987
+    }
+  ]
+}
