@@ -1,0 +1,66 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0) uniform sampler2D source_xy;
+layout(set=0,binding=1,std430) readonly buffer PackedCones { uint words[]; } cones;
+layout(set=0,binding=2,rgba16f) uniform writeonly image2D cache_out;
+layout(set=0,binding=3,r32ui) uniform writeonly uimage2D skip_out;
+layout(push_constant,std430) uniform Params { vec4 light_alpha; vec4 view_energy; vec4 f0_eps; ivec4 ctl; } p;
+// ctl=mode (0 collapsed4,1 sparse,2 uniform4,3 reference8), output side, explicit bilinear, author eligible
+float halfword(uint i) {
+    vec2 v=unpackHalf2x16(cones.words[i>>1u]);
+    return (i&1u)==0u?v.x:v.y;
+}
+vec3 decode_normal(vec2 xy) {return normalize(vec3(xy,sqrt(max(0.0,1.0-dot(xy,xy)))));}
+vec2 source_at(vec2 pos) {
+    if(p.ctl.z==0) return textureLod(source_xy,pos/512.0,0.0).xy*2.0-1.0;
+    vec2 q=pos-vec2(.5);ivec2 i=ivec2(floor(q));vec2 f=fract(q);
+    ivec2 a=i&ivec2(511), b=(i+ivec2(1,0))&ivec2(511),c=(i+ivec2(0,1))&ivec2(511),d=(i+ivec2(1))&ivec2(511);
+    return mix(mix(texelFetch(source_xy,a,0).xy,texelFetch(source_xy,b,0).xy,f.x),mix(texelFetch(source_xy,c,0).xy,texelFetch(source_xy,d,0).xy,f.x),f.y)*2.0-1.0;
+}
+vec3 shade(vec2 pos,vec3 L,vec3 V,vec3 H) {
+    vec3 n=decode_normal(source_at(pos));float a=p.light_alpha.w;
+    float nl=clamp(dot(n,L),1e-5,1.0),nv=clamp(dot(n,V),1e-5,1.0),nh=clamp(dot(n,H),0.0,1.0);
+    vec3 cr=cross(n,H);float z=dot(cr,cr)+pow(a*nh,2.0);
+    float D=a*a/(3.141592653589793*max(z*z,1e-20));
+    float G=.5/(2.0*(1.0-a)*nl*nv+a*(nl+nv));
+    vec3 F=p.f0_eps.xyz+(1.0-p.f0_eps.xyz)*pow(clamp(1.0-dot(L,H),0.0,1.0),5.0);
+    return p.view_energy.w*nl*D*G*F;
+}
+bool skip_block(ivec2 b,vec3 L,vec3 V,vec3 H) {
+    if(p.ctl.w==0) return false;
+    uint k=3u*uint(b.y*512+b.x);
+    vec2 xy=vec2(halfword(k),halfword(k+1u));
+    float r=halfword(k+2u)+.00002; // explicit arithmetic margin, not formal hardware interval
+    if(any(isnan(xy))||any(isinf(xy))||isnan(r)||isinf(r)||r<0.0||dot(xy,xy)>=1.0) return false;
+    vec3 C=decode_normal(xy);
+    float nv=dot(C,V)-r;
+    if(min(nv,min(dot(C,L)-r,dot(C,H)-r))<=.05) return false;
+    float chord=min(max(0.0,length(C-H)-r),sqrt(2.0));
+    float a=p.light_alpha.w;
+    float q=a*a+(1.0-a*a)*chord*chord*(1.0-.25*chord*chord);
+    float D=a*a/(3.141592653589793*q*q);
+    float G=.25/(max(nv,.05)*(1.0-a));
+    float upper=p.view_energy.w*D*G;
+    return !isnan(upper)&&!isinf(upper)&&upper<=p.f0_eps.w*.999;
+}
+void main(){
+    ivec2 b=ivec2(gl_GlobalInvocationID.xy);
+    vec3 L=normalize(p.light_alpha.xyz),V=normalize(p.view_energy.xyz),H=normalize(L+V);
+    if(p.ctl.x>=2){
+        if(any(greaterThanEqual(b,ivec2(p.ctl.y)))) return;
+        float S=float(p.ctl.y)/512.0;
+        imageStore(cache_out,b,vec4(shade((vec2(b)+.5)/S,L,V,H),1.0));return;
+    }
+    if(any(greaterThanEqual(b,ivec2(512))))return;
+    bool omit=p.ctl.x==1&&skip_block(b,L,V,H);
+    imageStore(skip_out,b,uvec4(omit?1u:0u,0,0,0));
+    for(int j=0;j<2;j++)for(int i=0;i<2;i++){
+        ivec2 c=2*b+ivec2(i,j);vec3 val=vec3(0.0);
+        if(!omit){
+            vec2 pos=(vec2(c)+.5)*.5;
+            // exact dyadic sample positions in each bilinear source chart
+            val=.25*(shade(pos+vec2(-.125,-.125),L,V,H)+shade(pos+vec2(.125,-.125),L,V,H)+shade(pos+vec2(-.125,.125),L,V,H)+shade(pos+vec2(.125,.125),L,V,H));
+        }
+        imageStore(cache_out,c,vec4(val,1.0));
+    }
+}
