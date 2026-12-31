@@ -145,8 +145,10 @@ def run():
  mat=skinmat();skin.data.materials.append(mat);smooth.data.materials.append(mat)
  curved,straight,rad,P,N,length,diameter,area=roots()
  m=hairmat();hair=make_hair(curved,rad,m,'Curved tapered vellus');simple=make_hair(straight,rad,m,'Straight chord vellus')
+ sub_ids=np.arange(len(curved))[::2];sub_points=curved[sub_ids,:1,:]+.65*(curved[sub_ids]-curved[sub_ids,:1,:]);sub=make_hair(sub_points,.65*rad[sub_ids],m,'Subtle short fine vellus')
+ print('SUBTLE count',len(sub_ids),'density',len(sub_ids)/area,'length_mm',length[sub_ids].mean()*650,'diam_um',diameter[sub_ids].mean()*650000,flush=True)
  def choose(mode):
-  skin.hide_render=mode=='smooth';smooth.hide_render=mode!='smooth';hair.hide_render=mode!='curved';simple.hide_render=mode!='straight'
+  skin.hide_render=mode=='smooth';smooth.hide_render=mode!='smooth';hair.hide_render=mode!='curved';simple.hide_render=mode!='straight';sub.hide_render=mode!='subtle'
   she=0. if not mode.startswith('sheen') else float(mode.split('_')[1])
   mat.node_tree.nodes.get('Principled BSDF').inputs['Sheen Weight'].default_value=she
  def illumination(kind):
@@ -156,6 +158,12 @@ def run():
    front.data.energy=.20;back.data.energy=.015;fill.data.energy=.025
   else:
    front.data.energy=.06;back.data.energy=.12;fill.data.energy=.017
+ if '--presentation' in args:
+  for kind in ['rim','front']:
+   illumination(kind)
+   for mode in ['skin','sheen_0.3','straight','curved','subtle']:
+    choose(mode);render(scene,out,'presentation_'+kind+'_'+mode,48,384)
+  return
  if quick:
   illumination('rim')
   for mode in ['skin','curved','sheen_0.3']:
