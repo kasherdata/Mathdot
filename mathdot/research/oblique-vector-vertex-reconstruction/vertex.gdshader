@@ -14,6 +14,10 @@ uint word(int idx){
 	return b.x|(b.y<<8u)|(b.z<<16u)|(b.w<<24u);
 }
 uint get_code(ivec2 q){
+	if(mode==4||mode==5){
+		uvec4 b=uvec4(round(texelFetch(packed_tex,ivec2(q.y,q.x),0)*255.0));
+		return (b.x|(b.y<<8u)|(b.z<<16u)|(b.w<<24u))&((1u<<uint(bits_per_vertex))-1u);
+	}
 	int i=(q.x*129+q.y)*bits_per_vertex;
 	int k=i/32;uint off=uint(i%32);
 	uint a=word(k)>>off;
@@ -68,7 +72,7 @@ void vertex(){
 		// Position grid already present on the shared mesh; no dependency on VERTEX_ID or driver vertex reordering.
 		ivec2 q=ivec2(round((VERTEX.xy/vec2(.44,.38)+vec2(.5))*128.0));
 		vec3 p=point_at(q);VERTEX=p;
-		NORMAL=mode==1?oct_normal(q):normal_at(q,p);
+		NORMAL=(mode==1||mode==5)?oct_normal(q):normal_at(q,p);
 	}
 }
 void fragment(){
