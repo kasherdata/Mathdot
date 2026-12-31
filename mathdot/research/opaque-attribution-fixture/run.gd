@@ -299,10 +299,15 @@ func _run() -> void:
  var ssr_seen:=false
  for label in pass_values:
   pass_stats[label]=stats(pass_values[label])
-  if "Depth Pre-Pass" in label: depth_seen=true
+  if label=="Render Depth Pre-Pass" or label=="GI + Render Depth Pre-Pass (Parallel)": depth_seen=true
   if label=="Process SSAO": ssao_seen=true
   if label=="Process SSR": ssr_seen=true
- var prepass_valid: bool=not frame_gpu.is_empty() and (depth_seen==(prepass!="off"))
+ var min_captured:=maxi(16,int(float(n)*0.8))
+ var prepass_valid: bool=frame_gpu.size()>=min_captured and (depth_seen==(prepass!="off"))
+ if prepass!="off":
+  var direct_n: int=int(pass_stats.get("Render Depth Pre-Pass",{}).get("n",0))
+  var parallel_n: int=int(pass_stats.get("GI + Render Depth Pre-Pass (Parallel)",{}).get("n",0))
+  if direct_n+parallel_n<int(float(frame_gpu.size())*0.9): prepass_valid=false
  if prepass=="forced_ssao" and not ssao_seen: prepass_valid=false
  if prepass=="forced_ssr" and not ssr_seen: prepass_valid=false
  if viewport_gpu.is_empty():
@@ -314,7 +319,7 @@ func _run() -> void:
  DirAccess.make_dir_recursive_absolute(out_dir)
  if pic.save_png(out_dir+"/frame.png")!=OK:
   fail("PNG write failed");return
- var data: Dictionary={"gpu_not_run":false,"backend":RenderingServer.get_current_rendering_driver_name(),"adapter":RenderingServer.get_video_adapter_name(),"prepass":prepass,"global_prepass_setting":ProjectSettings.get_setting("rendering/driver/depth_prepass/enable"),"depth_marker_seen":depth_seen,"ssao_marker_seen":ssao_seen,"ssr_marker_seen":ssr_seen,"attribution_valid":prepass_valid,"opaque_marker_seen":pass_stats.has("Render Opaque Pass"),"target":[target.x,target.y],"order":order,"fetch":fetch_on,"construction":checks,"viewport_gpu_ms":stats(viewport_gpu),"viewport_cpu_ms":stats(viewport_cpu),"rd_frame_gpu_ms":stats(frame_gpu),"rd_pass_intervals_ms":pass_stats,"unique_timestamp_frames":frame_gpu.size(),"requested_frames":n,"wall_ms_per_frame":elapsed,"engine_visible_counters":frame_counters,"video_memory_mb":float(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED))/1048576.0}
+ var data: Dictionary={"gpu_not_run":false,"backend":RenderingServer.get_current_rendering_driver_name(),"adapter":RenderingServer.get_video_adapter_name(),"prepass":prepass,"global_prepass_setting":ProjectSettings.get_setting("rendering/driver/depth_prepass/enable"),"depth_marker_seen":depth_seen,"ssao_marker_seen":ssao_seen,"ssr_marker_seen":ssr_seen,"attribution_valid":prepass_valid,"opaque_marker_seen":int(pass_stats.get("Render Opaque Pass",{}).get("n",0))>=maxi(1,int(float(frame_gpu.size())*0.9)),"target":[target.x,target.y],"order":order,"fetch":fetch_on,"construction":checks,"viewport_gpu_ms":stats(viewport_gpu),"viewport_cpu_ms":stats(viewport_cpu),"rd_frame_gpu_ms":stats(frame_gpu),"rd_pass_intervals_ms":pass_stats,"unique_timestamp_frames":frame_gpu.size(),"requested_frames":n,"wall_ms_per_frame":elapsed,"engine_visible_counters":frame_counters,"video_memory_mb":float(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED))/1048576.0}
  var f:=FileAccess.open(out_dir+"/result.json",FileAccess.WRITE)
  if f==null:
   fail("Result write failed");return
