@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,731 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,765 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -244,3 +244,7 @@ Prior canonical pin `2eb0c38c37d19fe7c3a87c6e6e2b4aa48d9f7675`. Independently re
 ## 83rd batch
 
 Prior canonical pin `80012314ceeab172daeb6c1c6dc810837214c1b3`. Independently refetched TSV01–82+17 IDs exactly2,697;34 unique new rows zero overlap. [Conservative fields source receipt](https://github.com/kasherdata/Mathdot/tree/9bcad2c4f3cf4368757d2a5f0328b1d604d89b88/mathdot/research/public-proof-intake-grumbus-2731-conservative-fields), TSV83 source blob7b4e2541fca3b2458fc321114dc35f2fca1e1ea5,68 anchors register268a60d8c1bbc228132cd8c55f5c7540c947b581,29,326 LF split lines. **2,731/11,003 cumulative, 8,272 remaining.** Future dedup01–83+17 union. Conditional cut-cell conservative/affine-preserving redistribution with exact slopes and volume conditions; positivity/CFL unresolved; independent slice-product factorization, C² authored seams and tensor-train rank. Ordinary conservative finite-volume/merge, direct or native methods first; no proof verification, implementation, GPU or speed claim.
+
+## 84th batch
+
+Prior canonical pin `43b6da0c76ea46cd29b14a3757b65a5da5ca52b0`. Independently refetched TSV01–83+17 IDs exactly2,731;34 unique new rows zero overlap. [Radial transport source receipt](https://github.com/kasherdata/Mathdot/tree/c9275670b0e177f602bfd8282451df47c59250e9/mathdot/research/public-proof-intake-grumbus-2765-radial-transport), TSV84 source blob007ff85c3ca0e0651c46df2a2fc596cac088c161,68 anchors registerb68c8b46fd11298bd79cbfa01dc5e7a963431a4d,30,735 LF split lines. **2,765/11,003 cumulative, 8,238 remaining.** Future dedup01–84+17 union. Conditional radial scalar max(r,s)^q kernel sorted prefix-suffix exact finite model, 2048 bins versus 4,194,304 direct terms maximum abs1.22e−15 in JS Float64 (count, not timing); exact tree edge-subtree imbalance transport; conditional affine potential and other techniques. Ordinary radial prefix sums/LUT and native methods first, no scene GI, proof verification, implementation, hardware or speed claim.
