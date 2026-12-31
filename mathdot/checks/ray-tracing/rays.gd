@@ -11,6 +11,7 @@ var background := Color.BLACK
 var everywhere := false
 var shadow_rays := true
 var strength := 1.0
+var flat := false ## One ray and a plain color per object, no light at what it hits.
 var rebuilt_bodies := 0 ## So many of the meshes are built anew every frame, as animated characters would need.
 var error := ""
 var triangles := 0
@@ -41,6 +42,8 @@ func _setup() -> void:
 		return
 	var source := RDShaderSource.new()
 	source.source_compute = FileAccess.get_file_as_string("res://trace.glsl").replace("\r", "")
+	if flat:
+		source.source_compute = source.source_compute.replace("#version 460\n", "#version 460\n#define FLAT\n")
 	var spirv := rd.shader_compile_spirv_from_source(source)
 	if spirv.compile_error_compute != "":
 		error = spirv.compile_error_compute

@@ -56,6 +56,9 @@ void main() {
 	}
 	if (rayQueryGetIntersectionTypeEXT(q, true) == gl_RayQueryCommittedIntersectionTriangleEXT) {
 		Thing t = things[rayQueryGetIntersectionInstanceCustomIndexEXT(q, true)];
+#ifdef FLAT
+		light = t.color.rgb; // The safest version: one ray, one color per object, no light worked out.
+#else
 		uint tri = t.where.x + 3u * uint(rayQueryGetIntersectionPrimitiveIndexEXT(q, true));
 		vec2 b = rayQueryGetIntersectionBarycentricsEXT(q, true);
 		vec3 m = normals[t.where.y + indices[tri]].xyz * (1.0 - b.x - b.y) + normals[t.where.y + indices[tri + 1u]].xyz * b.x + normals[t.where.y + indices[tri + 2u]].xyz * b.y;
@@ -72,6 +75,7 @@ void main() {
 			}
 		}
 		light = t.color.rgb * (p.ambient.rgb + sun * p.sun.w);
+#endif
 	}
 	vec4 old = imageLoad(color_image, at);
 	imageStore(color_image, at, vec4(mix(old.rgb, light, p.options.z), old.a));

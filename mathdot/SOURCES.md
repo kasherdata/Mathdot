@@ -463,3 +463,7 @@ The [binary distance and nearest-site checks](checks/periodic-edt/README.md) and
 
 ### SDFGI sampling and directions (brief 138, optional)
 The supplied [geometric repair](research/picture-quality/briefs-135-to-141.md#138-live-bounced-light-equal-areas-and-true-directions) samples equal sphere areas with uniform height, normalizes spherical-harmonic integration to 4π, uses actual unsqueezed directions for sky and probe light, samples texel centers, and estimates/faces unsigned-distance slopes over half a cell. The ambient texture compensates for the changed constant coefficient; spatially varying fog may still look different. Setting `rendering/global_illumination/sdfgi/mathdot_correct_directions` is false by default and captured at renderer startup, preserving incompatible probe history modes. See [checks](checks/picture-quality-138/README.md). This is a geometric bug repair, not a new paper claim.
+
+### Ray queries on Direct3D 12 (review branch, off by default)
+
+Driver code by Skyth (blueskythlikesclouds), Godot pull request [118654](https://github.com/godotengine/godot/pull/118654), reduced to ray queries by ylzz1997 in [127028](https://github.com/godotengine/godot/pull/127028); the shader translator is Skyth's change to Mesa. See [the check](checks/ray-tracing/README.md).

@@ -1,10 +1,10 @@
 extends Node3D
-## Mirror floor drawn with hardware ray tracing. Options after "--": out=folder rays=0/1 truth=1 things=400 detail=64 bodies=0 all=1 shadow=0 moves=1 seconds=4
+## Mirror floor drawn with hardware ray tracing. Options after "--": out=folder rays=0/1 truth=1 things=400 detail=64 bodies=0 all=1 shadow=0 moves=1 seconds=4 flat=1
 ## truth=1 draws no rays and no floor, but looks from the mirrored place below it: turned over, that is what the mirror has to show.
 
 const SUN := Vector3(0.45, 0.8, 0.35)
 const MirrorRays := preload("res://rays.gd")
-var o := {"out": "", "rays": "1", "truth": "0", "things": "400", "detail": "64", "bodies": "0", "all": "0", "shadow": "1", "moves": "0", "seconds": "4"}
+var o := {"out": "", "rays": "1", "truth": "0", "things": "400", "detail": "64", "bodies": "0", "all": "0", "shadow": "1", "moves": "0", "seconds": "4", "flat": "0"}
 var rays: MirrorRays
 var movers: Array = []
 var times := {}
@@ -100,6 +100,7 @@ func _ready() -> void:
 	rays.ambient = Color(0.3, 0.3, 0.3)
 	rays.background = env.background_color.srgb_to_linear()
 	rays.everywhere = o.all == "1"
+	rays.flat = o.flat == "1"
 	rays.shadow_rays = o.shadow == "1"
 	rays.rebuilt_bodies = int(o.bodies)
 	if o.rays == "1" and not truth:
