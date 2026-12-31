@@ -25,7 +25,7 @@ static inline void transfer(const Source &src,const double *O,const double*D,dou
    if(kind==2){if(p==0&&m[k]==0&&m[k+1]==0&&m[k+2]==0){out[0]=out[1]=out[2]=0;return;}}
    else for(int c=0;c<3;c++)out[c]*=m[k+c];
  }
- if(block){double dz=2.65-z;if(dz>0&&std::abs(x+dz*src.s-.35)<.14&&y+dz*src.t>.2&&y+dz*src.t<2.1)out[0]=out[1]=out[2]=0;}
+ if(block){double dz=2.65-z;if(dz>0&&x+dz*src.s>-.6&&x+dz*src.s<.9&&y+dz*src.t>.2&&y+dz*src.t<3.4)out[0]=out[1]=out[2]=0;}
 }
 static inline void cuts(std::vector<double>&v,double a,double b,const std::vector<double>&C,double L){
  if(std::abs(b)<1e-13)return;
@@ -66,7 +66,7 @@ extern "C" void render(int count,const double *O,const double *D,const double*di
       cuts(C,ax,bx,p.x,L);cuts(C,ay,by,p.y,L);
       if(std::abs(d[2])>1e-13){double x=(p.z-O[2])/d[2];if(x>0&&x<L)C.push_back(x);}
      }
-     if(block){static const std::vector<double>X={.21,.49},Y={.2,2.1};cuts(C,O[0]+(2.65-O[2])*s.s,d[0]-d[2]*s.s,X,L);cuts(C,O[1]+(2.65-O[2])*s.t,d[1]-d[2]*s.t,Y,L);if(std::abs(d[2])>1e-13){double x=(2.65-O[2])/d[2];if(x>0&&x<L)C.push_back(x);}}
+     if(block){static const std::vector<double>X={-.6,.9},Y={.2,3.4};cuts(C,O[0]+(2.65-O[2])*s.s,d[0]-d[2]*s.s,X,L);cuts(C,O[1]+(2.65-O[2])*s.t,d[1]-d[2]*s.t,Y,L);if(std::abs(d[2])>1e-13){double x=(2.65-O[2])/d[2];if(x>0&&x<L)C.push_back(x);}}
     }
     std::sort(C.begin(),C.end());C.erase(std::unique(C.begin(),C.end()),C.end());
     for(size_t j=1;j<C.size();j++){double l=(C[j]+C[j-1])*.5;transfer(s,O,d,l,kind,block,V);double w=integrated(E0,k,C[j-1],C[j])*ph*ss;for(int c=0;c<3;c++)a[c]+=w*V[c];cnt++;}
