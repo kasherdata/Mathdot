@@ -140,7 +140,7 @@ func run()->void:
   var vals:=[0.,.01,.0625,.125,.136,.25,.5,.75,1.]
   for i in vals.size():
    var mat:=coverage_material(d,mode,Color.WHITE,samples,32.,vals[i])
-   mesh_quad(Vector2(28,28),Vector3((i%3-1)*36,(1-i/3)*36,0),mat)
+   mesh_quad(Vector2(28,28),Vector3((i%3-1)*36,(1-int(i/3.0))*36,0),mat)
  elif test=="shadow" or test=="shadow_clear":
   var light:=DirectionalLight3D.new()
   light.shadow_enabled=true;light.light_energy=1.0
