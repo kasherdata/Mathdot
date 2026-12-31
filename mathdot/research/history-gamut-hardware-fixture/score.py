@@ -37,6 +37,8 @@ def event_masks(ids,velocity):
     return ev
 def metrics(a,b,events):
     # Exact same tone transform as source, after decoding actual f16 outputs.
+    invalid=int((~np.isfinite(a[...,:3]).all(axis=-1)|(a[...,3]!=1)).sum())
+    if invalid:return {'rms':None,'temporal':None,'tail':None,'event_rms':None,'nonfinite_pixels':invalid}
     e=tm(a[8:,2:-2,2:-2,:3].astype(np.float64))-tm(b[8:,2:-2,2:-2,:3].astype(np.float64))
     sq=np.mean(e*e,axis=-1);k=max(1,sq.size//100);ev=events[8:,2:-2,2:-2]
     return {'rms':float(np.sqrt(sq.mean())),'temporal':float(np.sqrt(np.mean(np.diff(e,axis=0)**2))),'tail':float(np.sqrt(np.mean(np.partition(sq.ravel(),-k)[-k:]))),'event_rms':float(np.sqrt(sq[ev].mean())) if ev.any() else None,'nonfinite_pixels':int((~np.isfinite(a[...,:3]).all(axis=-1)|(a[...,3]!=1)).sum())}
@@ -67,9 +69,11 @@ def frame_scores(inp,out,modes,scenes):
             scores[str(mode)]=metrics(a,ref,events)
         base=scores['0']
         for mode,s in scores.items():
-            s['rms_ratio']=s['rms']/base['rms'];s['temporal_ratio']=s['temporal']/base['temporal'];s['tail_ratio']=s['tail']/base['tail']
+            if s['nonfinite_pixels'] or base['nonfinite_pixels']:
+                s.update(rms_ratio=None,temporal_ratio=None,tail_ratio=None,quality_screen='REFUSE');continue
+            s['rms_ratio']=s['rms']/max(base['rms'],1e-12);s['temporal_ratio']=s['temporal']/max(base['temporal'],1e-12);s['tail_ratio']=s['tail']/max(base['tail'],1e-12)
             # No silent aggregate win: any temporal/tail >5% is explicit regression screen.
-            s['quality_screen']='REFUSE' if s['nonfinite_pixels'] or s['temporal_ratio']>1.05 or s['tail_ratio']>1.05 else 'REVIEW_ONLY'
+            s['quality_screen']='REFUSE' if s['temporal_ratio']>1.05 or s['tail_ratio']>1.05 else 'REVIEW_ONLY'
         montage(out,name,ref,{'native':views['0'],**{MODES[int(k)]:v for k,v in views.items() if k!='0'}})
         results[name]=scores
     return results
