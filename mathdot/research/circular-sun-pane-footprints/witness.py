@@ -66,12 +66,13 @@ def montage(imgs,path,alpha):
     im.save(path,compress_level=9)
 def area_controls():
     rng=np.random.default_rng(391);p=[];q=[]
-    for c in np.r_[np.linspace(-1.1,1.1,501),[-1+1e-10,-1+1e-7,1-1e-7,1-1e-10]]:
+    for c in np.r_[np.linspace(-1.1,1.1,501),[-1,1,-1+1e-10,-1+1e-7,1-1e-7,1-1e-10]]:
         poly=np.array([[c,-2],[2,-2],[2,2],[c,2]],float);out=np.zeros(3)
         lib.disk_moments(len(poly),np.ascontiguousarray(poly),out)
         x=np.clip(c,-1,1);area=np.arccos(x)-x*np.sqrt(1-x*x);moment=2/3*(1-x*x)**1.5
         p.append(abs(out[0]-area));q.append(max(abs(out[1]-moment),abs(out[2])))
-    return {"cases":len(p),"max_area_error":float(max(p)),"max_moment_error":float(max(q))}
+    z=np.zeros(3);lib.disk_moments(4,np.array([[-1.,-1.],[1.,-1.],[1.,1.],[-1.,1.]]),z)
+    return {"cases":len(p),"max_area_error":float(max(p)),"max_moment_error":float(max(q)),"tangent_square_area":float(z[0]),"tangent_square_moment":z[1:].tolist()}
 if __name__=="__main__":
     print("AREA",json.dumps(area_controls()),flush=True)
     for name,frame,alpha,block in [("sun",0,.25,False),("wide",1,3.,False),("blocker",1,.25,True)]:
