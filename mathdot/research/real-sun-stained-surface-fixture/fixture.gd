@@ -98,7 +98,9 @@ func run_fixture():
         sun.light_energy = row[3]
         floor_mat.set_shader_parameter("enabled",row[4])
         blocker.visible = row[5]
-        floor_mat.set_shader_parameter("disk_radius",tan(deg_to_rad(row[6])))
+        sun.light_angular_distance = row[6]
+        # SOURCE metadata is the actual sun node property; no independent angular proxy.
+        floor_mat.set_shader_parameter("disk_radius",tan(deg_to_rad(sun.light_angular_distance)))
         floor_mat.set_shader_parameter("sample_count",row[7])
         assert(sun.global_basis.z.dot(Vector3(row[1]).normalized()) > 0.99999)
         assert(not row[5] or row[6] == 0.0)
