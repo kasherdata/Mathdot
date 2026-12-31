@@ -26,7 +26,7 @@ const H=t=>[2*t**3-3*t*t+1,-2*t**3+3*t*t,t**3-2*t*t+t,t**3-t*t],HD=t=>[6*t*t-6*t
 function C(t){return [-.5*t+t*t-.5*t**3,1-2.5*t*t+1.5*t**3,.5*t+2*t*t-1.5*t**3,-.5*t*t+.5*t**3]}
 function CD(t){return [-.5+2*t-1.5*t*t,-5*t+4.5*t*t,.5+4*t-4.5*t*t,-t+1.5*t*t]}
 function B(t){return [(1-t)**3/6,(3*t**3-6*t*t+4)/6,(-3*t**3+3*t*t+3*t+1)/6,t**3/6]}
-function BD(t){return [-(1-t)**2/2,(9*t*t-12*t)/6,(-9*t*t+6*t+3)/6,t*t/2]}
+function BD(t){return [-((1-t)**2)/2,(9*t*t-12*t)/6,(-9*t*t+6*t+3)/6,t*t/2]}
 function bake(sh,N,method,bits=16){
  let scalar=method!=="hermite", pad=scalar&&method!=="bilinear"?2:1,dim=N+pad*2,h=2/N, q=bits===16?half:Math.fround, data=faces.map((_,f)=>Array.from({length:dim*dim},(_,idx)=>{let u=-1+(idx%dim-pad+.5)*h,v=-1+(Math.floor(idx/dim)-pad+.5)*h;let a=truth(sh,f,u,v);return scalar?[method==="bspline"?a[0]:q(a[0])]:[q(a[0]),q(h*a[1]),q(h*a[2]),q(h*h*a[3])]}));
  if(method==="bspline"){ // Prefilter scalar samples to interpolate cubic B-spline knots. Clamped outer endpoints.
