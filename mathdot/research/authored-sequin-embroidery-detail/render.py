@@ -157,7 +157,7 @@ def render(name,ang,scale,target,lightang,mode,res=384):
     scene.cycles.seed=99
     ts=time.monotonic();bpy.ops.render.render(write_still=True)
     print('RESULT',name,mode,res,round(time.monotonic()-ts,2),flush=True)
-for name,ang,scale,target,lightang in views:
-    for mode in ['baked','low','full']:render(name,ang,scale,target,lightang,mode)
-for i,lightang in enumerate([-75,-30,15,60,105]):
-    for mode in ['baked','low','full']:render('motion'+str(i),45,.085,(.027,.006,0),lightang,mode,256)
+# First gate at gameplay-scale: 100px swatch across 256px frame.
+scene.cycles.samples=96
+for name,ang,lightang in [('game_front',12,-50),('game_grazing',56,25)]:
+    for mode in ['baked','full']:render(name,ang,.46,(0,0,0),lightang,mode,256)
