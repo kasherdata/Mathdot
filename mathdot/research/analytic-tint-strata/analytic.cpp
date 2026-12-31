@@ -1,7 +1,9 @@
 // Original combination of own pinned research disk.cpp and joint.cpp.
 // Neither source nor native renderer modified. See README.
 #define P disk_panes
+#define norm disk_norm
 #include "disk.cpp"
+#undef norm
 #undef P
 #define main former_joint_main
 #include "joint.cpp"
