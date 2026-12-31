@@ -72,7 +72,7 @@ func go():
 			for m in METHODS:
 				var mesh=read_mesh(k,m)
 				var a=mesh.surface_get_arrays(0)
-				var row={"kind":k,"method":m,"vertices":mesh.surface_get_array_len(0),"triangles":mesh.surface_get_array_index_len(0)/3,"surface_format":mesh.surface_get_format(0),"aabb":str(mesh.get_aabb()),"expanded_bytes_no_header":24*mesh.surface_get_array_len(0)+12*mesh.surface_get_array_index_len(0)}
+				var row={"kind":k,"method":m,"vertices":mesh.surface_get_array_len(0),"triangles":mesh.surface_get_array_index_len(0)/3,"surface_format":mesh.surface_get_format(0),"aabb":str(mesh.get_aabb()),"expanded_bytes_no_header":24*mesh.surface_get_array_len(0)+4*mesh.surface_get_array_index_len(0)}
 				if target_dir!="":
 					var path=target_dir.path_join(k+"."+m+".res")
 					assert(ResourceSaver.save(mesh,path)==OK)
