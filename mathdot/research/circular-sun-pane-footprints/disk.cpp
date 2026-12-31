@@ -19,7 +19,7 @@ static Moment disk(const Poly&p){
   if(AA>1e-28&&det>0){double sq=std::sqrt(det);for(double k:{(-B-sq)/AA,(-B+sq)/AA})if(k>0&&k<1)roots[nn++]=k;}
   std::sort(roots,roots+nn);
   for(int j=1;j<nn;j++){V2 x=add(a,mul(d,roots[j-1])),y=add(a,mul(d,roots[j])),m=mul(add(x,y),.5);
-   if(dot(m,m)<=1+1e-13){double A=cross(x,y)/2;out.A+=A;out.M=add(out.M,mul(add(x,y),A/3));}
+   if(dot(m,m)<1-1e-13 || (dot(m,m)<=1+1e-13 && dot(x,x)<=1+1e-13 && dot(y,y)<=1+1e-13)){double A=cross(x,y)/2;out.A+=A;out.M=add(out.M,mul(add(x,y),A/3));}
    else{double lx=std::sqrt(dot(x,x)),ly=std::sqrt(dot(y,y));if(lx<1e-15||ly<1e-15)continue;x=mul(x,1/lx);y=mul(y,1/ly);double th=std::atan2(cross(x,y),dot(x,y));out.A+=th/2;out.M=add(out.M,{(y.y-x.y)/3,(x.x-y.x)/3});}
   }
  }
