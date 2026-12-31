@@ -148,12 +148,12 @@ def run():
  args=sys.argv[sys.argv.index('--')+1:];p=Path(args[0]);out=Path(args[1]);out.mkdir(exist_ok=True);quick='--quick' in args
  ob,W,S,mats=setup(p);sc=bpy.context.scene;cd=bpy.data.cameras.new('Satchel detail camera');cd.type='ORTHO';cd.clip_start=.005;cd.clip_end=10
  cam=bpy.data.objects.new('Matched satchel camera',cd);bpy.context.collection.objects.link(cam);sc.camera=cam
- key=light('Warm softbox',(-.38,.28,.52),90,.30,(1,.88,.71),(0,0,.05));rim=light('Grazing cool strip',(.34,.09,.20),48,.19,(.76,.87,1),(0,0,.05));fill=light('Fill',(.12,-.30,.33),20,.25,(1,.94,.87),(0,0,.05))
- for view in (['front'] if quick else ['front','grazing','macro','macro_rim']):
-  if view=='front':t=(0,.015,.04);cam.location=(.09,.025,.75);cd.ortho_scale=.34;key.location=(-.38,.28,.52);key.data.energy=90;rim.data.energy=36
-  elif view=='grazing':t=(0,.01,.035);cam.location=(.59,.13,.48);cd.ortho_scale=.34;key.location=(-.38,.28,.27);key.data.energy=70;rim.data.energy=52
-  elif view=='macro':t=(-.105,-.036,.048);cam.location=(-.06,-.01,.50);cd.ortho_scale=.105;key.location=(-.20,.12,.24);key.data.energy=50;rim.data.energy=26
-  else:t=(-.106,-.038,.048);cam.location=(-.38,.01,.24);cd.ortho_scale=.105;key.location=(.03,-.06,.10);key.data.energy=20;rim.data.energy=26
+ key=light('Warm softbox',(-.38,.28,.52),10,.30,(1,.88,.71),(0,0,.05));rim=light('Grazing cool strip',(.34,.09,.20),6,.19,(.76,.87,1),(0,0,.05));fill=light('Fill',(.12,-.30,.33),2.5,.25,(1,.94,.87),(0,0,.05))
+ for view in (['front','macro_rim'] if quick else ['front','grazing','macro','macro_rim']):
+  if view=='front':t=(0,.015,.04);cam.location=(.09,.025,.75);cd.ortho_scale=.34;key.location=(-.38,.28,.52);key.data.energy=10;rim.data.energy=4
+  elif view=='grazing':t=(0,.01,.035);cam.location=(.59,.13,.48);cd.ortho_scale=.34;key.location=(-.38,.28,.27);key.data.energy=8;rim.data.energy=6
+  elif view=='macro':t=(-.105,-.036,.048);cam.location=(-.06,-.01,.50);cd.ortho_scale=.105;key.location=(-.20,.12,.24);key.data.energy=3.5;rim.data.energy=3
+  else:t=(-.106,-.038,.048);cam.location=(-.38,.01,.24);cd.ortho_scale=.105;key.location=(.03,-.06,.10);key.data.energy=1.8;rim.data.energy=3
   cam_aim(cam,t);aim(key,t);aim(rim,t)
   for n in ['paint','hybrid','full']:
    ob.data.materials[0]=mats[n];W.hide_render=n=='paint';S.hide_render=n!='full'
