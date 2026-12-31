@@ -74,7 +74,7 @@ def frame_scores(inp,out,modes,scenes):
         results[name]=scores
     return results
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--input',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--modes',type=int,nargs='+',default=[0,1,2,3,4,5,6,7,9]);p.add_argument('--scenes',nargs='*',default=[]);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--input',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--modes',type=int,nargs='+',default=[0,1,2,3,4,5,6,7,9,10,11,12,13]);p.add_argument('--scenes',nargs='*',default=[]);a=p.parse_args()
     result={'packet':packet_scores(a.input,a.out,a.modes),'frames':frame_scores(a.input,a.out,a.modes,a.scenes)}
     (a.out/'score.json').write_text(json.dumps(result,indent=2))
     print(json.dumps(result,indent=2))
