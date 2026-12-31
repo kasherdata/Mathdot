@@ -15,6 +15,9 @@ def load(directory,which):
         extra=dict(np.load(opt,allow_pickle=False))
         for k in ["background_dof","subject_dof_premult","subject_dof_alpha"]:
             if k in extra:data[k]=extra[k]
+    if which=="strong":
+        actual_bg=d.parent/"bg_control"/"background_aperture_strong.npy"
+        if actual_bg.exists():data["background_dof"]=np.load(actual_bg,allow_pickle=False)
     meta={"name":"authored-neutral-portrait-"+which,"focus_m":m["focus_axis_distance_m"],"focal_mm":m["lens_mm"],"fstop":m["apertures_fstop"][0 if which=="moderate" else 1],"vertical_fov_deg":m["vertical_fov_deg"],"depth_convention":"camera_axis_positive","color_convention":"scene_linear_rgb","near":.05,"far":100.,
           "face_rect":[278,142,366,266],"hair_rect":[233,73,407,185],"pack_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"actual_source_meta":m}
     return data,meta

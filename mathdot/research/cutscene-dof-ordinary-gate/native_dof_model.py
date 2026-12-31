@@ -197,7 +197,8 @@ def evaluate(data,meta,emit=False):
         if "background_dof" in data and "subject_dof_premult" in data and "subject_dof_alpha" in data:
             out["actual aperture independent layers"]=layer_comp(data["subject_dof_premult"],data["subject_dof_alpha"],data["background_dof"])
     masks=regions(alpha,data.get("hair_mask"),data.get("face_mask"),meta.get("face_rect"),meta.get("hair_rect"))
-    row={"name":meta.get("name","portrait"),"size":list(rgb.shape[:2][::-1]),"host_physical":host,"matched_coefficient_px":coef,"matched_native_amount":coef/64,"practical_far_hold":holdparams,"reference_aperture_radius_m":radius,"actual_depth_coc_range":[float(np.nanmin(coc)),float(np.nanmax(coc))],"subject_coc_p95":float(np.quantile(np.abs(coc[alpha>.5]),.95)),"metrics":metrics(out,ref,masks),"face_detail":detail(out,ref,rgb,masks.get("authored_face_roi",masks["subject_interior"])),"cost":cost}
+    source_layer_checks={k:metrics({k:v},rgb,masks)[k] for k,v in out.items() if k in ("known independent layers pinhole","known layer preserved pinhole")}
+    row={"source_layer_composite_vs_actual_pinhole":source_layer_checks,"name":meta.get("name","portrait"),"size":list(rgb.shape[:2][::-1]),"host_physical":host,"matched_coefficient_px":coef,"matched_native_amount":coef/64,"practical_far_hold":holdparams,"reference_aperture_radius_m":radius,"actual_depth_coc_range":[float(np.nanmin(coc)),float(np.nanmax(coc))],"subject_coc_p95":float(np.quantile(np.abs(coc[alpha>.5]),.95)),"metrics":metrics(out,ref,masks),"face_detail":detail(out,ref,rgb,masks.get("authored_face_roi",masks["subject_interior"])),"cost":cost}
     if emit:
         for key,v in out.items():output_jpeg(v,key.replace(" ","-")+".jpg")
         output_jpeg(ref,"reference.jpg")
