@@ -1,0 +1,21 @@
+# GLn source-only screen: base evolution and perturbation
+
+Prior canonical count 2802, commit 7e6a97ac5e278135f9f08689d971cd4dfed29b09. Upstream constantterm/gln exact commit 9924a353b78b2920c20fdf585ae0e302d6206451, root tree 67b01c7c25b2ab0d38bded4db7c131a31dd541ce. PCurvature analytical/differential/numerical source selection. 80 pinned file bodies retrieved and blob-matched, 50 path-disjoint selected mathematical modules, 99 selected proof body anchors, 5,915 LF-split lines in selected retrieved files. These are selected excerpts, not all lines audited or proof validation. No Lean or upstream code executed. Fingerprints are FNV1a over UTF-16 code units. Lexical markers include comments and are not proof status.
+
+## Actual source
+
+* [DerivativeIdeal.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/PCurvature/Units/Diagonal/DerivativeIdeal.lean#L49-L84), blob cac4c7406b86ab9672e2723facef38c9c258b90c. The inverse derivative follows by differentiating Y^{-1}Y=I, using the fundamental equation and multiplying by Y^{-1}. The formal conjugation derivative then factors a residual between two fundamental matrix factors; the proof explicitly uses product rule and derivative of variable substitution. This formal power-series statement is not a general floating-point solver.
+* Cauchy.lean in GrothendieckKatz/Line gives recursive coefficients of a linear solution. CauchyDerivatives.lean, TaylorSeries.lean and StableProjector.lean contain local derivative and transformed matrix identities. Other selected modules cover finite analytic and operator methods.
+
+## Independent finite analogue: stable-base perturbation order
+
+Complement earlier time-ordered full-generator tail with a known cheap exact/stable base propagator U0(t,s) for y'=A0(t)y and perturbation B(t), so target generator A0+B. Variation of constants gives U(t,s)=U0(t,s)+∫_s^t U0(t,v)B(v)U(v,s)dv. Define W0=U0, W_{k+1}=∫ U0(t,v)B(v)W_k(v,s)dv. Assume independently demonstrated ||U0(t,s)||≤exp(∫_s^t μ0(v)dv) in a consistent fixed induced norm and b=∫_s^t||B(v)||dv. Induction by ordered integration gives
+
+||W_k(t,s)||≤exp(∫_s^t μ0) b^k/k!,
+||U−Σ_{k=0}^p W_k||≤exp(∫ μ0) exp(b)b^(p+1)/(p+1)!.
+
+The geometric alternative for b<p+2 is first omitted term /(1−b/(p+2)), times the base growth bound. In particular a strongly damped base can have small forward propagator even when its generator norm is huge; a perturbation-only certificate may admit fewer terms than the previous full-generator norm. One may use explicit analytic base exponentials for fixed linear damping or stiffness. Unlike explicitly transforming into U0^{-1} coordinates, the forward integral never requires an inverse of a potentially tiny damped factor. For unitary base the inverse-coordinate formulation does not amplify norm; for dissipative/non-normal base it can be severely ill-conditioned. Need independent base growth bound (negative logarithmic norm only in its appropriate consistent norm), exact or bounded base evaluation, and quadrature error. Actual time varying B need not commute with A0; replacing integrals by unconstrained products/exponentials is not justified.
+
+This is standard Duhamel/variation-of-constants perturbation calculus, not new physics. For a known authored linear system with stiff cheap exact base and small perturbation, perhaps lower-order controlled correction. Strong native/ordinary comparator exact matrix exponential for constant full generator, splitting, exponential integrators, Magnus, implicit or adaptive ODE methods. For many tiny transforms direct full exponentials or substeps may cost less; integrating perturbation terms can be expensive. No collisions, nonlinear springs, hidden forces, changing norm, unknown dynamics or broad game performance claim. HOLD until an actual eligible repeated linear game workload shows measured advantage in accuracy and cost. No engine or PC execution.
+
+Coordination refresh: Mathdot main bf6c9467a24c384a09d6a12cf8eea650d17ce5eb; ledger 184867dbd58008d5f5c85144749bffd0cbe3bf1d; failed results c7d37281d2a4489cb4f1eae6caff17fdd07e90d5; SWARM 166528b06d233a172ccf77c65566c048a87c9843; Cloud board 2d14e92e0778077b47344d749868113749e1262f. Independent research-only branch. No PC or claimed source edits.
