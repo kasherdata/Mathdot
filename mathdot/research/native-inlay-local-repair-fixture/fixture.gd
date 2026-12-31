@@ -189,7 +189,7 @@ func make_scene(m: int, mode: String) -> Node3D:
 	sky_mat.ground_horizon_color = Color(0.32, 0.34, 0.38)
 	sky.sky_material = sky_mat
 	e.sky = sky
-	e.reflected_light_source = Environment.REFLECTED_SOURCE_SKY
+	e.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	world.environment = e
 	scene.add_child(world)
