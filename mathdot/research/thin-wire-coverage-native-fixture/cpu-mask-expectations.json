@@ -1,0 +1,750 @@
+{
+  "4": {
+    "explicit_nearest": {
+      "swatches": [
+        {
+          "alpha": 0,
+          "mean_fraction": 0,
+          "counts": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.01,
+          "mean_fraction": 0,
+          "counts": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.0625,
+          "mean_fraction": 0,
+          "counts": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.125,
+          "mean_fraction": 0.25,
+          "counts": [
+            0,
+            4096,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.136,
+          "mean_fraction": 0.25,
+          "counts": [
+            0,
+            4096,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "mean_fraction": 0.25,
+          "counts": [
+            0,
+            4096,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "mean_fraction": 0.5,
+          "counts": [
+            0,
+            0,
+            4096,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "mean_fraction": 0.75,
+          "counts": [
+            0,
+            0,
+            0,
+            4096,
+            0
+          ]
+        },
+        {
+          "alpha": 1,
+          "mean_fraction": 1,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "mask_count_violations": 0,
+      "half_overlap_union": 0.7486572265625,
+      "half_mask_intersection": 0.2513427734375
+    },
+    "explicit_dither": {
+      "swatches": [
+        {
+          "alpha": 0,
+          "mean_fraction": 0,
+          "counts": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.01,
+          "mean_fraction": 0.01171875,
+          "counts": [
+            3904,
+            192,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.0625,
+          "mean_fraction": 0.0625,
+          "counts": [
+            3072,
+            1024,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.125,
+          "mean_fraction": 0.125,
+          "counts": [
+            2048,
+            2048,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.136,
+          "mean_fraction": 0.13671875,
+          "counts": [
+            1856,
+            2240,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "mean_fraction": 0.25,
+          "counts": [
+            0,
+            4096,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "mean_fraction": 0.5,
+          "counts": [
+            0,
+            0,
+            4096,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "mean_fraction": 0.75,
+          "counts": [
+            0,
+            0,
+            0,
+            4096,
+            0
+          ]
+        },
+        {
+          "alpha": 1,
+          "mean_fraction": 1,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "mask_count_violations": 0,
+      "half_overlap_union": 0.7486572265625,
+      "half_mask_intersection": 0.2513427734375
+    },
+    "explicit_same_phase": {
+      "swatches": [
+        {
+          "alpha": 0,
+          "mean_fraction": 0,
+          "counts": [
+            4096,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.01,
+          "mean_fraction": 0.01171875,
+          "counts": [
+            3904,
+            192,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.0625,
+          "mean_fraction": 0.0625,
+          "counts": [
+            3072,
+            1024,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.125,
+          "mean_fraction": 0.125,
+          "counts": [
+            2048,
+            2048,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.136,
+          "mean_fraction": 0.13671875,
+          "counts": [
+            1856,
+            2240,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "mean_fraction": 0.25,
+          "counts": [
+            0,
+            4096,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "mean_fraction": 0.5,
+          "counts": [
+            0,
+            0,
+            4096,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "mean_fraction": 0.75,
+          "counts": [
+            0,
+            0,
+            0,
+            4096,
+            0
+          ]
+        },
+        {
+          "alpha": 1,
+          "mean_fraction": 1,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "mask_count_violations": 0,
+      "half_overlap_union": 0.5,
+      "half_mask_intersection": 0.5
+    }
+  },
+  "8": {
+    "explicit_nearest": {
+      "swatches": [
+        {
+          "alpha": 0,
+          "mean_fraction": 0,
+          "counts": [
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.01,
+          "mean_fraction": 0,
+          "counts": [
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.0625,
+          "mean_fraction": 0.125,
+          "counts": [
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.125,
+          "mean_fraction": 0.125,
+          "counts": [
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.136,
+          "mean_fraction": 0.125,
+          "counts": [
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "mean_fraction": 0.25,
+          "counts": [
+            0,
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "mean_fraction": 0.5,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "mean_fraction": 0.75,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4096,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 1,
+          "mean_fraction": 1,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "mask_count_violations": 0,
+      "half_overlap_union": 0.74932861328125,
+      "half_mask_intersection": 0.25067138671875
+    },
+    "explicit_dither": {
+      "swatches": [
+        {
+          "alpha": 0,
+          "mean_fraction": 0,
+          "counts": [
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.01,
+          "mean_fraction": 0.009765625,
+          "counts": [
+            3776,
+            320,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.0625,
+          "mean_fraction": 0.0625,
+          "counts": [
+            2048,
+            2048,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.125,
+          "mean_fraction": 0.125,
+          "counts": [
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.136,
+          "mean_fraction": 0.13671875,
+          "counts": [
+            0,
+            3712,
+            384,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "mean_fraction": 0.25,
+          "counts": [
+            0,
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "mean_fraction": 0.5,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "mean_fraction": 0.75,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4096,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 1,
+          "mean_fraction": 1,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "mask_count_violations": 0,
+      "half_overlap_union": 0.74932861328125,
+      "half_mask_intersection": 0.25067138671875
+    },
+    "explicit_same_phase": {
+      "swatches": [
+        {
+          "alpha": 0,
+          "mean_fraction": 0,
+          "counts": [
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.01,
+          "mean_fraction": 0.009765625,
+          "counts": [
+            3776,
+            320,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.0625,
+          "mean_fraction": 0.0625,
+          "counts": [
+            2048,
+            2048,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.125,
+          "mean_fraction": 0.125,
+          "counts": [
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.136,
+          "mean_fraction": 0.13671875,
+          "counts": [
+            0,
+            3712,
+            384,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "mean_fraction": 0.25,
+          "counts": [
+            0,
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "mean_fraction": 0.5,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            4096,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "mean_fraction": 0.75,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4096,
+            0,
+            0
+          ]
+        },
+        {
+          "alpha": 1,
+          "mean_fraction": 1,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4096
+          ]
+        }
+      ],
+      "mask_count_violations": 0,
+      "half_overlap_union": 0.5,
+      "half_mask_intersection": 0.5
+    }
+  }
+}
