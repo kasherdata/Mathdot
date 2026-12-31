@@ -1,0 +1,1868 @@
+{
+  "anchorCount": 24,
+  "dimension": 64,
+  "views": [
+    {
+      "view": [
+        -0.93,
+        0.44,
+        0
+      ],
+      "hits": 6722,
+      "tail": 0.0068474201181002664,
+      "meta": [
+        {
+          "meanReads": 1,
+          "fallback": 0
+        },
+        {
+          "meanReads": 1.999702469503124,
+          "fallback": 0
+        },
+        {
+          "meanReads": 3.999404939006248,
+          "fallback": 0
+        }
+      ],
+      "rows": [
+        {
+          "sz": 5,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.05664637653886445,
+              "displayRMS": 0.037965159529659565,
+              "maxDisplay": 0.11297946289752264
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.038950014580120325,
+              "displayRMS": 0.028859437881947943,
+              "maxDisplay": 0.09000375571061792
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.0962171854632683,
+              "displayRMS": 0.07435703495194707,
+              "maxDisplay": 0.18551208590076673
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.06232788721339937,
+              "displayRMS": 0.042921319036543705,
+              "maxDisplay": 0.11733207703593623
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.05359296347589047,
+              "displayRMS": 0.03436916824712546,
+              "maxDisplay": 0.08684422076515602
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.05803842129928662,
+              "displayRMS": 0.037074700156522485,
+              "maxDisplay": 0.09015400871456147
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 16,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.12219102306119324,
+              "displayRMS": 0.05310902033991157,
+              "maxDisplay": 0.37282368684799666
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.11512343046744594,
+              "displayRMS": 0.05337417884642612,
+              "maxDisplay": 0.32438019692435305
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.14651167068980936,
+              "displayRMS": 0.07808171797870431,
+              "maxDisplay": 0.44897712525448735
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.1495299321683104,
+              "displayRMS": 0.06812081977368016,
+              "maxDisplay": 0.3859428854789205
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.1320578119856304,
+              "displayRMS": 0.058957986960349866,
+              "maxDisplay": 0.285219102233344
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.12922117196880267,
+              "displayRMS": 0.05767936332411457,
+              "maxDisplay": 0.3003109783234077
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 32,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.16086182673736366,
+              "displayRMS": 0.06102969041806648,
+              "maxDisplay": 0.41900562344849424
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.1554813356781482,
+              "displayRMS": 0.0641428825284728,
+              "maxDisplay": 0.3705621335248508
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.18051881376732817,
+              "displayRMS": 0.08038302307457484,
+              "maxDisplay": 0.49515906185498487
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.2157577844356675,
+              "displayRMS": 0.08174497886662059,
+              "maxDisplay": 0.47883990393601517
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.18216957486762872,
+              "displayRMS": 0.07192576277521255,
+              "maxDisplay": 0.40333925169882695
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.1797428312786016,
+              "displayRMS": 0.07281386276860358,
+              "maxDisplay": 0.40823837456219114
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 64,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.2181307874058518,
+              "displayRMS": 0.0664513928770084,
+              "maxDisplay": 0.48915118358401516
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.21422938323042579,
+              "displayRMS": 0.07260114171444017,
+              "maxDisplay": 0.4407076936603716
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.2330799578350831,
+              "displayRMS": 0.08006969827159237,
+              "maxDisplay": 0.5653046219905058
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.28418351122348906,
+              "displayRMS": 0.09172076273548521,
+              "maxDisplay": 0.5661605118540854
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.2475537280112993,
+              "displayRMS": 0.08415648316581147,
+              "maxDisplay": 0.5072104675053877
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.24331681714866255,
+              "displayRMS": 0.08561294400588905,
+              "maxDisplay": 0.4968650849791284
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 128,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.2765289077386559,
+              "displayRMS": 0.06986937253773062,
+              "maxDisplay": 0.498746039628791
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.27344330620410523,
+              "displayRMS": 0.07872734783028015,
+              "maxDisplay": 0.45026205253078766
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.28857265890747724,
+              "displayRMS": 0.07832282517134118,
+              "maxDisplay": 0.5749854925832583
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.34318895723686793,
+              "displayRMS": 0.09545587197152111,
+              "maxDisplay": 0.574215936067255
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.30725478338375706,
+              "displayRMS": 0.09157483434855518,
+              "maxDisplay": 0.5681132688746051
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.302421918464692,
+              "displayRMS": 0.09386560319800787,
+              "maxDisplay": 0.5665627245472404
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "view": [
+        -0.78,
+        0.48,
+        0
+      ],
+      "hits": 6582,
+      "tail": 0.007883272032580296,
+      "meta": [
+        {
+          "meanReads": 1,
+          "fallback": 0
+        },
+        {
+          "meanReads": 2,
+          "fallback": 0
+        },
+        {
+          "meanReads": 4,
+          "fallback": 0
+        }
+      ],
+      "rows": [
+        {
+          "sz": 5,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.07095206319326756,
+              "displayRMS": 0.04527236500557144,
+              "maxDisplay": 0.16421874305622253
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.05177792032296387,
+              "displayRMS": 0.03246254243350777,
+              "maxDisplay": 0.11984741440929286
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.10873824948068032,
+              "displayRMS": 0.08255507028380486,
+              "maxDisplay": 0.232073615097122
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.059027058723720605,
+              "displayRMS": 0.03383264031670813,
+              "maxDisplay": 0.09265926340955033
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.04884990775812292,
+              "displayRMS": 0.03295076675515407,
+              "maxDisplay": 0.07740922269580958
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.04863563398267016,
+              "displayRMS": 0.03281017423668269,
+              "maxDisplay": 0.0773351008138014
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 16,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.15145979211679964,
+              "displayRMS": 0.05953043580311799,
+              "maxDisplay": 0.39143726724907935
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.14301176135901342,
+              "displayRMS": 0.05794036968050363,
+              "maxDisplay": 0.3440355853735976
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.17432791747722545,
+              "displayRMS": 0.08478128327608164,
+              "maxDisplay": 0.4654088844418082
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.14995957752010844,
+              "displayRMS": 0.05889771645892449,
+              "maxDisplay": 0.3332742957342405
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.13365334966557935,
+              "displayRMS": 0.05683918978087923,
+              "maxDisplay": 0.2947533963720289
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.13345293513293077,
+              "displayRMS": 0.056707408076131685,
+              "maxDisplay": 0.2952794718155881
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 32,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.19797304990417045,
+              "displayRMS": 0.0657323653431844,
+              "maxDisplay": 0.4504345945577045
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.1914875346872291,
+              "displayRMS": 0.06803599162164381,
+              "maxDisplay": 0.4020539095046923
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.21633500493568505,
+              "displayRMS": 0.08484876639544493,
+              "maxDisplay": 0.5264539276033111
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.22158751251103212,
+              "displayRMS": 0.07460409754195343,
+              "maxDisplay": 0.48898554044355536
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.18520344531179658,
+              "displayRMS": 0.07141162932305756,
+              "maxDisplay": 0.42865703281262846
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.1848767622110013,
+              "displayRMS": 0.07126614304301337,
+              "maxDisplay": 0.42774546644819866
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 64,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.24985859569852562,
+              "displayRMS": 0.07020159987552976,
+              "maxDisplay": 0.4891036657497224
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.2447509116382013,
+              "displayRMS": 0.07562298888849525,
+              "maxDisplay": 0.44075525047091924
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.26477815005689914,
+              "displayRMS": 0.0838704155945945,
+              "maxDisplay": 0.5650565631526234
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.2826737977260655,
+              "displayRMS": 0.08475401379745304,
+              "maxDisplay": 0.5333023405959407
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.24729343690331626,
+              "displayRMS": 0.0820584148438608,
+              "maxDisplay": 0.5055000433480533
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.24688485926315037,
+              "displayRMS": 0.08191450851796492,
+              "maxDisplay": 0.5058426431880225
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 128,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.30759631308509644,
+              "displayRMS": 0.07353240514653887,
+              "maxDisplay": 0.5092350652271236
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.3034470099169343,
+              "displayRMS": 0.08199345589035681,
+              "maxDisplay": 0.4607577204571276
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.31993502425610076,
+              "displayRMS": 0.08161954821098709,
+              "maxDisplay": 0.585460359238638
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.34363644640576574,
+              "displayRMS": 0.093223047453664,
+              "maxDisplay": 0.6258890108781273
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.31064731266784507,
+              "displayRMS": 0.09072971247034982,
+              "maxDisplay": 0.5517297766113761
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.31025170609656416,
+              "displayRMS": 0.09060025349005897,
+              "maxDisplay": 0.5507067515639829
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "view": [
+        -0.65,
+        0.51,
+        0
+      ],
+      "hits": 6492,
+      "tail": 0.009988454085162963,
+      "meta": [
+        {
+          "meanReads": 0.9996919285274184,
+          "fallback": 0.00030807147258163895
+        },
+        {
+          "meanReads": 1.9996919285274184,
+          "fallback": 0
+        },
+        {
+          "meanReads": 3.999383857054837,
+          "fallback": 0
+        }
+      ],
+      "rows": [
+        {
+          "sz": 5,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.05299892790429893,
+              "displayRMS": 0.036584318238314484,
+              "maxDisplay": 0.1413872822814739
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.03818413162751411,
+              "displayRMS": 0.02617535399852256,
+              "maxDisplay": 0.09762871023361164
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.09105682540836622,
+              "displayRMS": 0.07427039878291673,
+              "maxDisplay": 0.2080227602226371
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.06650858003054859,
+              "displayRMS": 0.03806732074973974,
+              "maxDisplay": 0.14820892446884426
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.0527373130660817,
+              "displayRMS": 0.034094498763904024,
+              "maxDisplay": 0.12430936383347257
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.04417638562357169,
+              "displayRMS": 0.029949073387670156,
+              "maxDisplay": 0.1021431724556019
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 16,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.11838959017526841,
+              "displayRMS": 0.05239923662516282,
+              "maxDisplay": 0.3419540532195766
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.11137669329073309,
+              "displayRMS": 0.05192152644982668,
+              "maxDisplay": 0.2943844513009789
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.14248151160123398,
+              "displayRMS": 0.07851979483029982,
+              "maxDisplay": 0.416275231868988
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.14142952206516732,
+              "displayRMS": 0.05834926000793156,
+              "maxDisplay": 0.3364861192694574
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.10745477644648771,
+              "displayRMS": 0.054702839711961215,
+              "maxDisplay": 0.284901583756052
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.09690628322361522,
+              "displayRMS": 0.05131224034278736,
+              "maxDisplay": 0.2620670225739652
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 32,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.1662174380432017,
+              "displayRMS": 0.059410286919427076,
+              "maxDisplay": 0.4345968074896988
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.1613546946126065,
+              "displayRMS": 0.06257854696517023,
+              "maxDisplay": 0.3870206533380902
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.1843767703695981,
+              "displayRMS": 0.0792087187537412,
+              "maxDisplay": 0.5089316393300571
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.21923999414120432,
+              "displayRMS": 0.07260753744622392,
+              "maxDisplay": 0.4858477313113582
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.17617484196705208,
+              "displayRMS": 0.0685057326819325,
+              "maxDisplay": 0.43860197918095783
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.16367390452742608,
+              "displayRMS": 0.06563355768432533,
+              "maxDisplay": 0.41334239011127444
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 64,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.20350679817869868,
+              "displayRMS": 0.06651151736881236,
+              "maxDisplay": 0.44128838884904953
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.19962569342623782,
+              "displayRMS": 0.07263222982988199,
+              "maxDisplay": 0.39392243114916226
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.2186803000967111,
+              "displayRMS": 0.08014051323621817,
+              "maxDisplay": 0.5151858835418783
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.2756051099238536,
+              "displayRMS": 0.08336104780538325,
+              "maxDisplay": 0.5416569715532473
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.2277474193302422,
+              "displayRMS": 0.08105463641615882,
+              "maxDisplay": 0.4979526327246143
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.21293654790262362,
+              "displayRMS": 0.0788758597685231,
+              "maxDisplay": 0.4785168411296701
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 128,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.2562075811435304,
+              "displayRMS": 0.07142251162840955,
+              "maxDisplay": 0.4952808323155421
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.2531532049917847,
+              "displayRMS": 0.08045021567732127,
+              "maxDisplay": 0.4498067204751359
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.2684832444331406,
+              "displayRMS": 0.07907669931668905,
+              "maxDisplay": 0.5682101659772929
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.3279750301796289,
+              "displayRMS": 0.09265264737346542,
+              "maxDisplay": 0.6508333531039278
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.28291691292492827,
+              "displayRMS": 0.09078218994159654,
+              "maxDisplay": 0.6024952525879973
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.26866524146930276,
+              "displayRMS": 0.08900685342472982,
+              "maxDisplay": 0.572507672052301
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "view": [
+        0.59,
+        0.82,
+        0
+      ],
+      "hits": 5054,
+      "tail": 0.013665283495527626,
+      "meta": [
+        {
+          "meanReads": 1,
+          "fallback": 0
+        },
+        {
+          "meanReads": 1.9715077166600712,
+          "fallback": 0
+        },
+        {
+          "meanReads": 3.925999208547685,
+          "fallback": 0
+        }
+      ],
+      "rows": [
+        {
+          "sz": 5,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.04682270074555295,
+              "displayRMS": 0.033419714132244344,
+              "maxDisplay": 0.11753684529025538
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.030815086412232517,
+              "displayRMS": 0.018455232151085844,
+              "maxDisplay": 0.0739417880878025
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.0794332661346465,
+              "displayRMS": 0.060028304732701876,
+              "maxDisplay": 0.18393615733745655
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.08371576581693871,
+              "displayRMS": 0.03912446166016882,
+              "maxDisplay": 0.11123861232042392
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.11715230552745394,
+              "displayRMS": 0.049336360037372004,
+              "maxDisplay": 0.1340648016192288
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.1258181777699816,
+              "displayRMS": 0.052588016869359655,
+              "maxDisplay": 0.14044923327366177
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 16,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.07955711298622438,
+              "displayRMS": 0.04108196165099126,
+              "maxDisplay": 0.21377274052932965
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.06632777414299566,
+              "displayRMS": 0.03148148550643545,
+              "maxDisplay": 0.16528769846869995
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.10941100600738372,
+              "displayRMS": 0.0690864403490727,
+              "maxDisplay": 0.29001443225227774
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.15066507624641437,
+              "displayRMS": 0.04714355237520372,
+              "maxDisplay": 0.2308599931000216
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.18342394249153157,
+              "displayRMS": 0.05058367054804609,
+              "maxDisplay": 0.21091819362689912
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.19229396044438304,
+              "displayRMS": 0.05119987530554669,
+              "maxDisplay": 0.19513687108043526
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 32,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.1173529039583363,
+              "displayRMS": 0.04816949131663717,
+              "maxDisplay": 0.33828049607567284
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.10855684388559737,
+              "displayRMS": 0.0433240241621552,
+              "maxDisplay": 0.28979473218394114
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.13988820431933374,
+              "displayRMS": 0.07147086491541702,
+              "maxDisplay": 0.41452371249045006
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.20474188139392605,
+              "displayRMS": 0.0642420519723214,
+              "maxDisplay": 0.3483800365865452
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.21876265030733383,
+              "displayRMS": 0.0631086815217617,
+              "maxDisplay": 0.31063476454819255
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.22463645636271778,
+              "displayRMS": 0.06267030521643109,
+              "maxDisplay": 0.3170146410219868
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 64,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.17150405536858226,
+              "displayRMS": 0.05400050381368393,
+              "maxDisplay": 0.4640724208090496
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.1654873387887715,
+              "displayRMS": 0.05328661597139216,
+              "maxDisplay": 0.4155865828840946
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.1879076982945637,
+              "displayRMS": 0.07185707374773147,
+              "maxDisplay": 0.5403157936018552
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.26017204686895606,
+              "displayRMS": 0.0737725110402255,
+              "maxDisplay": 0.5232907925940844
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.2624009063083909,
+              "displayRMS": 0.07249422689679655,
+              "maxDisplay": 0.4634239669226074
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.26537117394201926,
+              "displayRMS": 0.07187387532801298,
+              "maxDisplay": 0.4537163811033558
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 128,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.2429426311232959,
+              "displayRMS": 0.05922834660364281,
+              "maxDisplay": 0.512972058066993
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.23868462878405863,
+              "displayRMS": 0.062433234018439004,
+              "maxDisplay": 0.4644874046900412
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.2549146938427711,
+              "displayRMS": 0.07091103148926409,
+              "maxDisplay": 0.5892129287974862
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.32447607216232527,
+              "displayRMS": 0.08335833134447257,
+              "maxDisplay": 0.5732565335276179
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.32109776597657247,
+              "displayRMS": 0.08172144550835662,
+              "maxDisplay": 0.5687822061791598
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.32203831506790315,
+              "displayRMS": 0.0809027253469718,
+              "maxDisplay": 0.5524765623384673
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "view": [
+        1.31,
+        0.96,
+        0
+      ],
+      "hits": 4460,
+      "tail": 0.011969427747506072,
+      "meta": [
+        {
+          "meanReads": 0.9923766816143498,
+          "fallback": 0.007623318385650224
+        },
+        {
+          "meanReads": 1.964798206278027,
+          "fallback": 0
+        },
+        {
+          "meanReads": 3.902017937219731,
+          "fallback": 0
+        }
+      ],
+      "rows": [
+        {
+          "sz": 5,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.032355857473806746,
+              "displayRMS": 0.028656475109307362,
+              "maxDisplay": 0.11017402152626199
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.033994176515303516,
+              "displayRMS": 0.025576255175836744,
+              "maxDisplay": 0.0815342218583795
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.05474383900483999,
+              "displayRMS": 0.05481729220625393,
+              "maxDisplay": 0.14992693019838527
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.021221025525721502,
+              "displayRMS": 0.01748711099825142,
+              "maxDisplay": 0.0467955202446394
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.02044745903911303,
+              "displayRMS": 0.015891296777711825,
+              "maxDisplay": 0.045606096906201266
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.02757332184625644,
+              "displayRMS": 0.02202558014873286,
+              "maxDisplay": 0.06099705850116177
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 16,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.06003897100385978,
+              "displayRMS": 0.033671225781046116,
+              "maxDisplay": 0.22768981964431567
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.05779305051931709,
+              "displayRMS": 0.033962699687057105,
+              "maxDisplay": 0.18826795266185758
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.08148615025897846,
+              "displayRMS": 0.057135685078469105,
+              "maxDisplay": 0.2859076866493364
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.0628724619843379,
+              "displayRMS": 0.036122555752800774,
+              "maxDisplay": 0.22825469334454546
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.06267320352040691,
+              "displayRMS": 0.03542872222150706,
+              "maxDisplay": 0.17637420173193236
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.06989074340522443,
+              "displayRMS": 0.03846450508177651,
+              "maxDisplay": 0.1799822964716714
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 32,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.08660648454993132,
+              "displayRMS": 0.04120487313188311,
+              "maxDisplay": 0.32033363041955715
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.08479278611217475,
+              "displayRMS": 0.04399400157879826,
+              "maxDisplay": 0.27639144629818163
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.10343627817625126,
+              "displayRMS": 0.05951157560439252,
+              "maxDisplay": 0.3873208868285475
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.10955631049894589,
+              "displayRMS": 0.04918219137195462,
+              "maxDisplay": 0.3458887422456007
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.10021813720820846,
+              "displayRMS": 0.04683899567897548,
+              "maxDisplay": 0.3305839436142948
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.10224429543744341,
+              "displayRMS": 0.048237615461519355,
+              "maxDisplay": 0.3376936160854241
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 64,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.11644780534972012,
+              "displayRMS": 0.04723956734495688,
+              "maxDisplay": 0.4446581728166373
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.11504201911084853,
+              "displayRMS": 0.0519582215823131,
+              "maxDisplay": 0.39948797915894824
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.12967091234270303,
+              "displayRMS": 0.061014545056648425,
+              "maxDisplay": 0.5140665671093061
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.15235711528176685,
+              "displayRMS": 0.059792313002552486,
+              "maxDisplay": 0.4995298121872483
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.13757854780048367,
+              "displayRMS": 0.05746827785206234,
+              "maxDisplay": 0.5037613317515253
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.13758161785855422,
+              "displayRMS": 0.05889953481972103,
+              "maxDisplay": 0.49722739040703523
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 128,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.16608817128039394,
+              "displayRMS": 0.05389470462455669,
+              "maxDisplay": 0.5064381853067021
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.16509328707716123,
+              "displayRMS": 0.061212448027633426,
+              "maxDisplay": 0.46126799164901305
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.17572284701616453,
+              "displayRMS": 0.06163273548537479,
+              "maxDisplay": 0.5766521120928387
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.20199896875162426,
+              "displayRMS": 0.06896217695232557,
+              "maxDisplay": 0.5905141023306568
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.18765133098074593,
+              "displayRMS": 0.06755421782603165,
+              "maxDisplay": 0.5601496405667168
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.18607410309808217,
+              "displayRMS": 0.06941224003259219,
+              "maxDisplay": 0.5586844607209254
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "view": [
+        -0.93,
+        0.44,
+        1
+      ],
+      "hits": 6722,
+      "tail": 0.0068474201181002664,
+      "meta": [
+        {
+          "meanReads": 1,
+          "fallback": 0
+        },
+        {
+          "meanReads": 1.999702469503124,
+          "fallback": 0
+        },
+        {
+          "meanReads": 3.999404939006248,
+          "fallback": 0
+        }
+      ],
+      "rows": [
+        {
+          "sz": 5,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.20165503739179028,
+              "displayRMS": 0.08975686899317237,
+              "maxDisplay": 0.22100921685268549
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.09969921303976617,
+              "displayRMS": 0.03705280496881476,
+              "maxDisplay": 0.09727416104547948
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.24491056045470425,
+              "displayRMS": 0.12505594685010515,
+              "maxDisplay": 0.289181596965943
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.21255002884608934,
+              "displayRMS": 0.09246172000017448,
+              "maxDisplay": 0.21346873892963847
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.19882331228533978,
+              "displayRMS": 0.08032385193213797,
+              "maxDisplay": 0.21578831581123814
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.17944311881484157,
+              "displayRMS": 0.06986372216841576,
+              "maxDisplay": 0.1866603197519836
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 16,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.28267956138236217,
+              "displayRMS": 0.09167575430249156,
+              "maxDisplay": 0.4056035698444978
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.21498939880494664,
+              "displayRMS": 0.05868339799524304,
+              "maxDisplay": 0.26992774934111174
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.3183613274839687,
+              "displayRMS": 0.12536920959385905,
+              "maxDisplay": 0.4763228884171007
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.30352067652113,
+              "displayRMS": 0.10567940945442961,
+              "maxDisplay": 0.3894012560879255
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.28045532987393024,
+              "displayRMS": 0.088814065110477,
+              "maxDisplay": 0.3179256440232057
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.26450815303307,
+              "displayRMS": 0.07705262611835241,
+              "maxDisplay": 0.2929851236246248
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 32,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.3389015832381785,
+              "displayRMS": 0.09247400933635831,
+              "maxDisplay": 0.4386856209787046
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.2831908011312107,
+              "displayRMS": 0.06990400382495007,
+              "maxDisplay": 0.30300783879178417
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.3700722390637263,
+              "displayRMS": 0.12371601577024258,
+              "maxDisplay": 0.5147342205011147
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.3709720448169543,
+              "displayRMS": 0.11589779071899588,
+              "maxDisplay": 0.5089435036857373
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.3403529461968386,
+              "displayRMS": 0.09700130468772462,
+              "maxDisplay": 0.43138422792437275
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.328025685965941,
+              "displayRMS": 0.08768869419912055,
+              "maxDisplay": 0.41792540288095165
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 64,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.40367554004393646,
+              "displayRMS": 0.09395811175345022,
+              "maxDisplay": 0.49403801610533116
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.35785092683315584,
+              "displayRMS": 0.08156944261329391,
+              "maxDisplay": 0.35516772296616783
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.4304102941969561,
+              "displayRMS": 0.12186103790553232,
+              "maxDisplay": 0.5673219646725804
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.4440499207898348,
+              "displayRMS": 0.12236081545762188,
+              "maxDisplay": 0.5567614317891084
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.41180742435409795,
+              "displayRMS": 0.10538792735280966,
+              "maxDisplay": 0.537665539062788
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.3999378110783968,
+              "displayRMS": 0.09732167005971108,
+              "maxDisplay": 0.5216307693183233
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 128,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.478490272577637,
+              "displayRMS": 0.09442863599166126,
+              "maxDisplay": 0.5068562399368473
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.44004695924510584,
+              "displayRMS": 0.09250803584290365,
+              "maxDisplay": 0.38830895518760045
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.5015005630446774,
+              "displayRMS": 0.11818888855119984,
+              "maxDisplay": 0.5829048394592573
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.5206517044641606,
+              "displayRMS": 0.12354655284508312,
+              "maxDisplay": 0.5735461034635472
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.4894610840874437,
+              "displayRMS": 0.10963295940195812,
+              "maxDisplay": 0.5938784231376832
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.4786909142547988,
+              "displayRMS": 0.10306880937539062,
+              "maxDisplay": 0.5740019576720795
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "view": [
+        -0.93,
+        1.15,
+        0
+      ],
+      "hits": 3968,
+      "tail": 0.013418687633537109,
+      "meta": [
+        {
+          "meanReads": 0,
+          "fallback": 1
+        },
+        {
+          "meanReads": 0,
+          "fallback": 1
+        },
+        {
+          "meanReads": 0,
+          "fallback": 1
+        }
+      ],
+      "rows": [
+        {
+          "sz": 5,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.05453395419868409,
+              "displayRMS": 0.04479425033657493,
+              "maxDisplay": 0.22779585823029141
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.05193984894112561,
+              "displayRMS": 0.04066984968799997,
+              "maxDisplay": 0.2047540595741264
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.0663675228022435,
+              "displayRMS": 0.05742440752709024,
+              "maxDisplay": 0.2581101044798502
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.05193984894112561,
+              "displayRMS": 0.04066984968799997,
+              "maxDisplay": 0.2047540595741264
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.05193984894112561,
+              "displayRMS": 0.04066984968799997,
+              "maxDisplay": 0.2047540595741264
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.05193984894112561,
+              "displayRMS": 0.04066984968799997,
+              "maxDisplay": 0.2047540595741264
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 16,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.10517479488696753,
+              "displayRMS": 0.04416223958914487,
+              "maxDisplay": 0.35314198232130584
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.10048515788855211,
+              "displayRMS": 0.04221361048905144,
+              "maxDisplay": 0.3047759111702488
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.11783426860009942,
+              "displayRMS": 0.05798281984119698,
+              "maxDisplay": 0.429130752210227
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.10048515788855211,
+              "displayRMS": 0.04221361048905144,
+              "maxDisplay": 0.3047759111702488
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.10048515788855211,
+              "displayRMS": 0.04221361048905144,
+              "maxDisplay": 0.3047759111702488
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.10048515788855211,
+              "displayRMS": 0.04221361048905144,
+              "maxDisplay": 0.3047759111702488
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 32,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.1511939401542426,
+              "displayRMS": 0.04502058596505674,
+              "maxDisplay": 0.44553686870845277
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.14758539140847574,
+              "displayRMS": 0.04568885759609344,
+              "maxDisplay": 0.3997410292320924
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.16244201514907486,
+              "displayRMS": 0.05769139732579885,
+              "maxDisplay": 0.5131658675176954
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.14758539140847574,
+              "displayRMS": 0.04568885759609344,
+              "maxDisplay": 0.3997410292320924
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.14758539140847574,
+              "displayRMS": 0.04568885759609344,
+              "maxDisplay": 0.3997410292320924
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.14758539140847574,
+              "displayRMS": 0.04568885759609344,
+              "maxDisplay": 0.3997410292320924
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 64,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.1930039908565804,
+              "displayRMS": 0.0483435128501033,
+              "maxDisplay": 0.5015149063028246
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.19012645164458278,
+              "displayRMS": 0.05119504779488145,
+              "maxDisplay": 0.4530414880798867
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.2024664161221644,
+              "displayRMS": 0.058474686642305276,
+              "maxDisplay": 0.5775486540630781
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.19012645164458278,
+              "displayRMS": 0.05119504779488145,
+              "maxDisplay": 0.4530414880798867
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.19012645164458278,
+              "displayRMS": 0.05119504779488145,
+              "maxDisplay": 0.4530414880798867
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.19012645164458278,
+              "displayRMS": 0.05119504779488145,
+              "maxDisplay": 0.4530414880798867
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        },
+        {
+          "sz": 128,
+          "metrics": [
+            {
+              "name": "glossy",
+              "linearRMS": 0.24131480667831992,
+              "displayRMS": 0.05104664571944952,
+              "maxDisplay": 0.5085600323327932
+            },
+            {
+              "name": "meanFill",
+              "linearRMS": 0.23899742883120673,
+              "displayRMS": 0.056185869235978486,
+              "maxDisplay": 0.46008661410985535
+            },
+            {
+              "name": "direct",
+              "linearRMS": 0.24934323995363697,
+              "displayRMS": 0.05857739424515797,
+              "maxDisplay": 0.5845937800930467
+            },
+            {
+              "name": "bake1",
+              "linearRMS": 0.23899742883120673,
+              "displayRMS": 0.056185869235978486,
+              "maxDisplay": 0.46008661410985535
+            },
+            {
+              "name": "bake2",
+              "linearRMS": 0.23899742883120673,
+              "displayRMS": 0.056185869235978486,
+              "maxDisplay": 0.46008661410985535
+            },
+            {
+              "name": "bake4",
+              "linearRMS": 0.23899742883120673,
+              "displayRMS": 0.056185869235978486,
+              "maxDisplay": 0.46008661410985535
+            },
+            {
+              "name": "ref",
+              "linearRMS": 0,
+              "displayRMS": 0,
+              "maxDisplay": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sameLightMeanDisplayRMS": {
+    "5": {
+      "glossy": 0.03637960640301944,
+      "meanFill": 0.02630576432818017,
+      "direct": 0.06920562019152489,
+      "bake1": 0.03428657055228236,
+      "bake2": 0.03332841811625347,
+      "bake4": 0.03488950895979357
+    },
+    "16": {
+      "glossy": 0.04795837604004596,
+      "meanFill": 0.04573605203404979,
+      "direct": 0.07352098430252552,
+      "bake1": 0.05372678087370814,
+      "bake2": 0.05130248184454869,
+      "bake4": 0.05107267842607136
+    },
+    "32": {
+      "glossy": 0.05510934142583964,
+      "meanFill": 0.05641508937124806,
+      "direct": 0.0750845897487141,
+      "bake1": 0.06847617143981478,
+      "bake2": 0.06435816039618796,
+      "bake4": 0.06412429683477855
+    },
+    "64": {
+      "glossy": 0.06088091625599826,
+      "meanFill": 0.06522023959730454,
+      "direct": 0.075390449181357,
+      "bake1": 0.07868012967621989,
+      "bake2": 0.075446407834938,
+      "bake4": 0.07543534448802222
+    },
+    "128": {
+      "glossy": 0.06558946810817572,
+      "meanFill": 0.07296334028880613,
+      "direct": 0.07431256793473123,
+      "bake1": 0.08673041501908972,
+      "bake2": 0.08447248001897796,
+      "bake4": 0.08475753509847214
+    }
+  }
+}
