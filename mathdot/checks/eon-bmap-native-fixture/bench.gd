@@ -3,6 +3,17 @@ extends SceneTree
 func _initialize()->void:
 	call_deferred("run")
 func run()->void:
+	var main_rd:=RenderingServer.get_rendering_device()
+	if main_rd==null:
+		print("BMAP_BENCH no rendering device")
+		quit(2)
+		return
+	var low:=main_rd.get_device_name().to_lower()
+	if low.contains("llvmpipe") or low.contains("lavapipe") or low.contains("swiftshader") or low.contains("software") or low.contains("basic render"):
+		print("BMAP_BENCH software device refused")
+		quit(2)
+		return
+	print("BMAP_BENCH_DEVICE ",main_rd.get_device_name())
 	var args:=OS.get_cmdline_user_args()
 	var use_b:=args.has("bmap")
 	var layer:=0
@@ -22,6 +33,10 @@ func run()->void:
 		quit(2)
 		return
 	var tex:=ImageTexture.create_from_image(img)
+	if tex.get_format()!=Image.FORMAT_BPTC_RGBA:
+		print("BMAP_BENCH texture format not retained")
+		quit(2)
+		return
 	var mat:=ShaderMaterial.new()
 	mat.shader=load("res://"+("bmap_material.gdshader" if use_b else "raw_material.gdshader"))
 	mat.set_shader_parameter("scalar_map",tex)
@@ -66,6 +81,10 @@ func run()->void:
 			var ms:=RenderingServer.viewport_get_measured_render_time_gpu(rid)
 			times.append(ms)
 	times.sort()
+	if times.is_empty() or times[times.size()/2]<=0.0:
+		print("BMAP_BENCH GPU timestamp unavailable")
+		quit(2)
+		return
 	print("BMAP_BENCH ",name," layer ",layer," count ",times.size()," GPU median_ms ",times[times.size()/2]," p95_ms ",times[int(times.size()*0.95)])
 	var out:=FileAccess.open("user://bmap_bench_"+name+"_"+str(layer)+".json",FileAccess.WRITE)
 	if out: out.store_string(JSON.stringify(times))
