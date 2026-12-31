@@ -1,0 +1,9 @@
+# Licensed source geometry for this research
+No original asset binaries or textures are redistributed in this branch. Geometry-only rendered comparisons are adaptations with neutral materials, original author animation and deliberately hypothetical pivot translation.
+
+- **Cesium Man**, © 2017 Cesium; CC BY 4.0 International. Source [model page](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CesiumMan), [model-specific license](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/CesiumMan/LICENSE.md), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Model-specific license excludes logos and associated trademarks; this research discards source textures/materials in rendered adaptations and presents only neutral geometry. No endorsement.
+- **Fox**, PixelMannen model (2014, CC0), tomkranis rigging and animation (2014, CC BY 4.0), @AsoboStudio and @scurest glTF conversion (2017, CC BY 4.0). [Model page](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox), [model-specific license](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/Fox/LICENSE.md), [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Image adaptations: original geometry with neutral materials, CPU path-traced display and displacement heatmap; explicitly distinguish published original animation from altered hypothetical joint placement. Attribution in image and SVG metadata; additional full attribution here.
+- Exact GLB files read from public Khronos connector: CesiumMan blob 8586c4e6a59bf8ef585c2a685c50a80d28503216 (438044 bytes), Fox blob 1ef5c0d05658caea339680fe581aa2c8302b3365 (162852 bytes). Both verified by computing Git blob SHA from bytes.
+
+Research source code here independently authored. No native engine modifications.
