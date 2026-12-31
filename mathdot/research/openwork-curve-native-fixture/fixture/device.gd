@@ -46,7 +46,8 @@ func _run() -> void:
 			rec.append(m)
 		var packed:=PackedScene.new()
 		if packed.pack(scene)!=OK:checks.append("pack scene")
-		var scn_path:="res://generated/scene_%s_%d_%s.tscn"%[tier,count,"attr" if attr else "raw"]
+		var suffix: String = "%s_%d_%s%s%s"%[tier,count,"attr" if attr else "raw","" if shadow else "_noshadow","_mask" if mask else ""]
+		var scn_path:="res://generated/scene_%s.tscn"%suffix
 		if ResourceSaver.save(packed,scn_path)!=OK:checks.append("save scene")
 		var reopened:=ResourceLoader.load(scn_path,"PackedScene",ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
 		var node:=reopened.instantiate()
@@ -56,7 +57,7 @@ func _run() -> void:
 			var obj:=node.get_node_or_null("Ornament_%03d"%k) as MeshInstance3D
 			if obj==null or obj.mesh==null:checks.append("scene reload mesh")
 		node.queue_free()
-		var fh:=FileAccess.open("res://generated/scene_check_%s_%d_%s.json"%[tier,count,"attr" if attr else "raw"],FileAccess.WRITE)
+		var fh:=FileAccess.open("res://generated/scene_check_%s.json"%suffix,FileAccess.WRITE)
 		fh.store_string(JSON.stringify({"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"display":DisplayServer.get_name(),"tier":tier,"count":count,"attr":attr,"shadow":shadow,"mask":mask,"path":rec,"failures":checks},"\t"))
 		print("SCENE_VALIDATION ",tier," ",count," ",checks.size())
 		quit(0 if checks.is_empty() else 1)
