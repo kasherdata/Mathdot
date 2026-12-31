@@ -79,4 +79,6 @@ function visual(){
 }
 
 function centered(){const dirs=Array.from({length:2600},randDir),R=[];for(const sh of shapes)for(const [method,N] of [["hermite",16],["catmull",32],["bspline",32]]){const M=bake(sh,N,method,16,1);R.push({shape:sh.name,method,N,offset:1,...evaluate(sh,M,dirs),...rays(sh,M)})}return R}
-if(typeof process!=="undefined"&&process.stdout) console.log(process.argv.includes("--visual")?visual():JSON.stringify(process.argv.includes("--centered")?centered():run(),null,2));
+if(typeof process!=="undefined"&&process.stdout&&import.meta.url===new URL("file://"+process.argv[1]).href) console.log(process.argv.includes("--visual")?visual():JSON.stringify(process.argv.includes("--centered")?centered():run(),null,2));
+
+export {dot,add,mul,norm,unit,cross,clamp,faces,frame,basis,axes,shapes,signal,truth,normals,bake,pngData};
