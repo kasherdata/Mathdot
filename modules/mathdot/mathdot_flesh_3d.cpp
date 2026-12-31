@@ -55,6 +55,8 @@ constexpr float SQUEEZE = 8.0f; // Resistance against a change of volume, compar
 constexpr float LAG = 0.012f; // Seconds. Flesh dampens a vibration by pi * its frequency * this.
 constexpr int MAX_STEPS = 48;
 constexpr float LONGEST_FRAME = 0.05f;
+constexpr float FIRM = 4e5f; // Newtons per meter and kilogram. Whatever bone holds like this moves by less than a tenth of a millimeter.
+constexpr float TOUCH_MARGIN = 0.03f; // Meters.
 
 template <typename T>
 Vector<uint8_t> as_bytes(const T *p_data, uint32_t p_count) {
@@ -81,15 +83,28 @@ void MathdotFleshSolver::create(const Ref<RefCounted> &p_setup) {
 			file->print_errors("mathdot_flesh_shader");
 			ERR_FAIL_MSG("Can't compile the shader of MathdotFlesh3D.");
 		}
-		const char *names[PIPE_MAX] = { "prepare", "cells", "points", "show" };
+		const char *names[PIPE_MAX] = { "prepare", "cells", "points", "show", "prepare_patch", "gather_patch", "cells_patch", "points_patch", "show_patch" };
 		for (int i = 0; i < PIPE_MAX; i++) {
 			shaders[i] = rd->shader_create_from_spirv(file->get_spirv_stages(names[i]));
 			ERR_FAIL_COND(shaders[i].is_null());
 			pipelines[i] = rd->compute_pipeline_create(shaders[i]);
 		}
+		turn = rd->storage_buffer_create(16);
 	}
 	users++;
 	joined = true;
+	for (int i = 0; i < CAGE_MAX; i++) {
+		if (!setups[i].points.is_empty()) {
+			cages[i].ready = _create_cage(i);
+			setups[i] = Setup();
+		}
+	}
+}
+
+bool MathdotFleshSolver::_create_cage(int p_cage) {
+	RenderingDevice *rd = RD::get_singleton();
+	Setup &setup = setups[p_cage];
+	Cage &cage = cages[p_cage];
 	const uint32_t points = setup.point_cells.size() / (8 * sizeof(uint32_t));
 	const uint32_t cells = setup.stiffness.size() / sizeof(float);
 	const auto empty = [&](uint32_t p_size) {
@@ -97,67 +112,148 @@ void MathdotFleshSolver::create(const Ref<RefCounted> &p_setup) {
 		zero.resize_initialized(p_size);
 		return rd->storage_buffer_create(p_size, zero);
 	};
-	buffers[0] = rd->storage_buffer_create(setup.points.size(), setup.points);
-	buffers[1] = rd->storage_buffer_create(setup.point_cells.size(), setup.point_cells);
-	buffers[2] = rd->storage_buffer_create(setup.cell_points.size(), setup.cell_points);
-	buffers[3] = rd->storage_buffer_create(setup.stiffness.size(), setup.stiffness);
-	buffers[4] = empty(setup.bone_count * 48);
-	buffers[5] = empty(MAX_SHAPES * SHAPE_FLOATS * sizeof(float));
-	buffers[6] = empty(points * 32 * sizeof(float));
-	buffers[7] = empty(cells * 32 * sizeof(float));
-	buffers[8] = empty(points * 4 * sizeof(float));
-	setup = Setup();
+	const auto filled = [&](const Vector<uint8_t> &p_data) { return rd->storage_buffer_create(p_data.size(), p_data); };
+	const uint32_t vec4_size = 4 * sizeof(float);
+	cage.buffers[BUFFER_POINTS] = filled(setup.points);
+	cage.buffers[BUFFER_POINT_CELLS] = filled(setup.point_cells);
+	cage.buffers[BUFFER_CELL_POINTS] = filled(setup.cell_points);
+	cage.buffers[BUFFER_STIFFNESS] = filled(setup.stiffness);
+	cage.buffers[BUFFER_MOTIONS] = empty(points * 2 * vec4_size);
+	cage.buffers[BUFFER_FORCES] = empty(cells * 24 * sizeof(float));
+	cage.buffers[BUFFER_SHOWN] = empty(points * vec4_size);
+	cage.buffers[BUFFER_PULLS] = empty(points * vec4_size);
+	cage.buffers[BUFFER_WALLS] = empty(points * 3 * vec4_size);
+	cage.buffers[BUFFER_LASTS] = empty(points * 2 * vec4_size);
+	cage.buffers[BUFFER_TURN] = turn;
+	if (p_cage == CAGE_BODY) {
+		cage.buffers[BUFFER_BONES] = empty(setup.bone_count * 48);
+		cage.buffers[BUFFER_SHAPES] = empty(MAX_SHAPES * SHAPE_FLOATS * sizeof(float));
+	} else {
+		const uint32_t blocks = (points + 63) / 64 + (cells + 63) / 64;
+		cage.buffers[BUFFER_BONES] = cages[CAGE_BODY].buffers[BUFFER_BONES];
+		cage.buffers[BUFFER_SHAPES] = cages[CAGE_BODY].buffers[BUFFER_SHAPES];
+		cage.buffers[BUFFER_GUIDE_MOTIONS] = cages[CAGE_BODY].buffers[BUFFER_MOTIONS];
+		cage.buffers[BUFFER_LINKS] = filled(setup.links);
+		cage.buffers[BUFFER_GUIDES] = empty(points * vec4_size);
+		cage.buffers[BUFFER_AWAKE] = empty(blocks * sizeof(uint32_t));
+		cage.buffers[BUFFER_BLOCKS] = empty(blocks * sizeof(uint32_t));
+		cage.buffers[BUFFER_COUNTS] = rd->storage_buffer_create(6 * sizeof(uint32_t), Vector<uint8_t>(), RD::STORAGE_BUFFER_USAGE_DISPATCH_INDIRECT);
+	}
 	// Each shader sees only the buffers that it uses.
-	const uint32_t uses[PIPE_MAX] = { 1 << 0 | 1 << 4 | 1 << 5 | 1 << 6, 1 << 2 | 1 << 3 | 1 << 6 | 1 << 7, 1 << 0 | 1 << 1 | 1 << 6 | 1 << 7, 1 << 6 | 1 << 8 };
-	for (int i = 0; i < PIPE_MAX; i++) {
+	const auto bits = [](std::initializer_list<int> p_buffers) {
+		uint32_t sum = 0;
+		for (const int buffer : p_buffers) {
+			sum |= 1u << buffer;
+		}
+		return sum;
+	};
+	const uint32_t prepare = bits({ BUFFER_POINTS, BUFFER_BONES, BUFFER_SHAPES, BUFFER_MOTIONS, BUFFER_PULLS, BUFFER_WALLS, BUFFER_LASTS, BUFFER_TURN });
+	const uint32_t cell = bits({ BUFFER_CELL_POINTS, BUFFER_STIFFNESS, BUFFER_MOTIONS, BUFFER_FORCES });
+	const uint32_t point = bits({ BUFFER_POINT_CELLS, BUFFER_MOTIONS, BUFFER_FORCES, BUFFER_PULLS, BUFFER_WALLS });
+	const uint32_t show = bits({ BUFFER_MOTIONS, BUFFER_SHOWN, BUFFER_TURN });
+	const uint32_t uses[PIPE_MAX] = {
+		prepare,
+		cell,
+		point,
+		show,
+		prepare | bits({ BUFFER_POINT_CELLS, BUFFER_CELL_POINTS, BUFFER_LINKS, BUFFER_GUIDE_MOTIONS, BUFFER_GUIDES, BUFFER_AWAKE }),
+		bits({ BUFFER_AWAKE, BUFFER_BLOCKS, BUFFER_COUNTS }),
+		cell | bits({ BUFFER_BLOCKS }),
+		point | bits({ BUFFER_BLOCKS }),
+		show | bits({ BUFFER_PULLS }),
+	};
+	const int first = p_cage == CAGE_BODY ? PIPE_PREPARE : PIPE_PREPARE_PATCH;
+	const int last = p_cage == CAGE_BODY ? PIPE_SHOW : PIPE_SHOW_PATCH;
+	for (int i = first; i <= last; i++) {
 		Vector<RD::Uniform> uniforms;
 		for (int b = 0; b < BUFFER_MAX; b++) {
-			if (uses[i] & (1 << b)) {
-				uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, b, buffers[b]));
+			if (uses[i] & (1u << b)) {
+				uniforms.push_back(RD::Uniform(RD::UNIFORM_TYPE_STORAGE_BUFFER, b, cage.buffers[b]));
 			}
 		}
 		sets[i] = rd->uniform_set_create(uniforms, shaders[i], 0);
-		ERR_FAIL_COND(sets[i].is_null());
+		ERR_FAIL_COND_V(sets[i].is_null(), false);
 	}
-	ready = true;
+	return true;
 }
 
-void MathdotFleshSolver::set_stiffness(const Vector<uint8_t> &p_stiffness) {
-	if (ready) {
-		RD::get_singleton()->buffer_update(buffers[3], 0, p_stiffness.size(), p_stiffness.ptr());
+void MathdotFleshSolver::set_stiffness(const Vector<uint8_t> &p_stiffness, int p_cage) {
+	if (cages[p_cage].ready) {
+		RD::get_singleton()->buffer_update(cages[p_cage].buffers[BUFFER_STIFFNESS], 0, p_stiffness.size(), p_stiffness.ptr());
 	}
 }
 
-void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, int p_steps, bool p_save) {
-	if (!ready) {
+RID MathdotFleshSolver::_get_shown() const {
+	return cages[cages[CAGE_TOUCH].ready ? CAGE_TOUCH : CAGE_BODY].buffers[BUFFER_SHOWN];
+}
+
+void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector2i &p_steps, bool p_save) {
+	const Cage &whole = cages[CAGE_BODY];
+	const Cage &patch = cages[CAGE_TOUCH];
+	if (!whole.ready) {
 		return;
 	}
 	RenderingDevice *rd = RD::get_singleton();
-	rd->buffer_update(buffers[4], 0, p_bones.size(), p_bones.ptr());
+	rd->buffer_update(whole.buffers[BUFFER_BONES], 0, p_bones.size(), p_bones.ptr());
 	if (!p_shapes.is_empty()) {
-		rd->buffer_update(buffers[5], 0, p_shapes.size(), p_shapes.ptr());
+		rd->buffer_update(whole.buffers[BUFFER_SHAPES], 0, p_shapes.size(), p_shapes.ptr());
 	}
 	const Push *push = reinterpret_cast<const Push *>(p_push.ptr());
 	rd->draw_command_begin_label("Mathdot Flesh");
 	RD::ComputeListID list = rd->compute_list_begin();
-	const auto run = [&](int p_pipe, uint32_t p_count) {
+	const auto bind = [&](int p_pipe, int p_cage) {
 		rd->compute_list_bind_compute_pipeline(list, pipelines[p_pipe]);
 		rd->compute_list_bind_uniform_set(list, sets[p_pipe], 0);
-		rd->compute_list_set_push_constant(list, push, sizeof(Push));
+		rd->compute_list_set_push_constant(list, &push[p_cage], sizeof(Push));
+	};
+	const auto run = [&](int p_pipe, int p_cage, uint32_t p_count) {
+		bind(p_pipe, p_cage);
 		rd->compute_list_dispatch_threads(list, p_count, 1, 1);
 		rd->compute_list_add_barrier(list);
 	};
-	run(PIPE_PREPARE, push->point_count);
-	for (int i = 0; i < p_steps; i++) {
-		run(PIPE_CELLS, push->cell_count);
-		run(PIPE_POINTS, push->point_count);
+	run(PIPE_PREPARE, CAGE_BODY, push[0].point_count);
+	for (int i = 0; i < p_steps[0]; i++) {
+		run(PIPE_CELLS, CAGE_BODY, push[0].cell_count);
+		run(PIPE_POINTS, CAGE_BODY, push[0].point_count);
 	}
-	run(PIPE_SHOW, push->point_count);
+	run(PIPE_SHOW, CAGE_BODY, push[0].point_count);
 	rd->compute_list_end();
+	if (patch.ready) {
+		const uint32_t none[6] = { 0, 1, 1, 0, 1, 1 };
+		rd->buffer_update(patch.buffers[BUFFER_COUNTS], 0, sizeof(none), none);
+		list = rd->compute_list_begin();
+		run(PIPE_PREPARE_PATCH, CAGE_TOUCH, push[1].point_count);
+		run(PIPE_GATHER_PATCH, CAGE_TOUCH, (push[1].point_count + 63) / 64 + (push[1].cell_count + 63) / 64);
+		for (int i = 0; i < p_steps[1]; i++) {
+			bind(PIPE_CELLS_PATCH, CAGE_TOUCH);
+			rd->compute_list_dispatch_indirect(list, patch.buffers[BUFFER_COUNTS], 3 * sizeof(uint32_t));
+			rd->compute_list_add_barrier(list);
+			bind(PIPE_POINTS_PATCH, CAGE_TOUCH);
+			rd->compute_list_dispatch_indirect(list, patch.buffers[BUFFER_COUNTS], 0);
+			rd->compute_list_add_barrier(list);
+		}
+		run(PIPE_SHOW_PATCH, CAGE_TOUCH, push[1].point_count);
+		rd->compute_list_end();
+	}
 	rd->draw_command_end_label();
 	if (p_save) {
-		rd->buffer_get_data_async(buffers[8], callable_mp(this, &MathdotFleshSolver::_saved));
+		rd->buffer_get_data_async(_get_shown(), callable_mp(this, &MathdotFleshSolver::_saved));
+		if (patch.ready) {
+			rd->buffer_get_data_async(patch.buffers[BUFFER_COUNTS], callable_mp(this, &MathdotFleshSolver::_saved_counts));
+		}
 	}
+}
+
+void MathdotFleshSolver::_saved_counts(const Vector<uint8_t> &p_data) {
+	MutexLock lock(saved_mutex);
+	const uint32_t *counts = reinterpret_cast<const uint32_t *>(p_data.ptr());
+	saved_awake[0] = counts[0] * 64;
+	saved_awake[1] = counts[3] * 64;
+}
+
+Vector2i MathdotFleshSolver::get_awake() {
+	MutexLock lock(saved_mutex);
+	return Vector2i(saved_awake[0], saved_awake[1]);
 }
 
 void MathdotFleshSolver::_saved(const Vector<uint8_t> &p_data) {
@@ -173,7 +269,7 @@ Vector<float> MathdotFleshSolver::get_saved() {
 
 void MathdotFleshSolver::show(const PackedInt64Array &p_instances) {
 	for (const int64_t instance : p_instances) {
-		RS::get_singleton()->instance_set_flesh_cage(RID::from_uint64(instance), ready ? buffers[8] : RID());
+		RS::get_singleton()->instance_set_flesh_cage(RID::from_uint64(instance), _get_shown());
 	}
 }
 
@@ -182,13 +278,17 @@ void MathdotFleshSolver::free_all() {
 	if (!rd) {
 		return;
 	}
-	for (RID &buffer : buffers) {
-		if (buffer.is_valid()) {
-			rd->free_rid(buffer); // Takes its sets along.
+	for (int i = 0; i < CAGE_MAX; i++) {
+		for (int b = 0; b < BUFFER_MAX; b++) {
+			RID &buffer = cages[i].buffers[b];
+			const bool shared = b == BUFFER_TURN || (i == CAGE_TOUCH && (b == BUFFER_BONES || b == BUFFER_SHAPES || b == BUFFER_GUIDE_MOTIONS));
+			if (buffer.is_valid() && !shared) {
+				rd->free_rid(buffer); // Takes its sets along.
+			}
 			buffer = RID();
 		}
+		cages[i].ready = false;
 	}
-	ready = false;
 	if (joined) {
 		joined = false;
 		users--;
@@ -199,6 +299,10 @@ void MathdotFleshSolver::free_all() {
 				}
 				shaders[i] = RID();
 				pipelines[i] = RID();
+			}
+			if (turn.is_valid()) {
+				rd->free_rid(turn);
+				turn = RID();
 			}
 		}
 	}
@@ -254,6 +358,58 @@ void get_binds(const MeshInstance3D *p_mesh, const Skeleton3D *p_skeleton, Local
 }
 
 } // namespace
+
+void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, MathdotFleshSolver::Setup &r_setup) const {
+	// What the graphics card has to know.
+	struct GpuPoint {
+		float rest[3];
+		float outside;
+		uint16_t bones[4];
+		uint16_t weights[4];
+		float inverse_mass;
+		float hold;
+		uint32_t skip;
+		uint32_t near_skin;
+	};
+	static_assert(sizeof(GpuPoint) == 48);
+	// Lengths are meters in the shader. The mass grows with the third power of the scale, and the hold with the first.
+	const float mass_scale = p_scale * p_scale * p_scale;
+	LocalVector<GpuPoint> points;
+	LocalVector<uint32_t> point_cells;
+	LocalVector<uint32_t> cell_points;
+	points.resize(p_body.points.size());
+	point_cells.resize(p_body.points.size() * 8);
+	for (uint32_t &one : point_cells) {
+		one = 0xFFFFFFFF;
+	}
+	for (uint32_t i = 0; i < points.size(); i++) {
+		const MathdotFleshBody::Point &from = p_body.points[i];
+		GpuPoint &to = points[i];
+		for (int k = 0; k < 3; k++) {
+			to.rest[k] = from.at[k];
+		}
+		for (int k = 0; k < 4; k++) {
+			to.bones[k] = from.weights.bones[k];
+			to.weights[k] = Math::round(from.weights.weights[k] * 65535.0f);
+		}
+		to.outside = from.outside * p_scale;
+		to.inverse_mass = 1.0f / MAX(from.mass * mass_scale, 1e-9f);
+		to.hold = from.hold * p_scale * to.inverse_mass;
+		to.skip = from.skip;
+		to.near_skin = from.near_skin;
+	}
+	for (uint32_t c = 0; c < p_body.cells.size(); c++) {
+		for (int k = 0; k < 8; k++) {
+			const uint32_t point = p_body.cells[c].points[k];
+			cell_points.push_back(point);
+			point_cells[point * 8 + 7 - k] = c * 8 + k; // The place of the cell around the point makes this unique.
+		}
+	}
+	r_setup.points = as_bytes(points.ptr(), points.size());
+	r_setup.point_cells = as_bytes(point_cells.ptr(), point_cells.size());
+	r_setup.cell_points = as_bytes(cell_points.ptr(), cell_points.size());
+	r_setup.bone_count = p_body.bones.size();
+}
 
 void MathdotFlesh3D::_build() {
 	Skeleton3D *skeleton = _get_skeleton();
@@ -345,6 +501,18 @@ void MathdotFlesh3D::_build() {
 		WARN_PRINT("MathdotFlesh3D: " + wrong);
 		return;
 	}
+	body.sort(FIRM * scale * scale);
+	touch_body = MathdotFleshBody();
+	if (touch_cell_size > 0.0f && touch_cell_size / scale < body.cell_size * 0.9f && body.points.size() < 65536) {
+		touch_body.bones = body.bones;
+		const String touch_wrong = touch_body.build(skin, triangles, touch_cell_size / scale);
+		if (touch_wrong.is_empty()) {
+			touch_body.sort(FIRM * scale * scale);
+		} else {
+			WARN_PRINT("MathdotFlesh3D works without fine cells: " + touch_wrong);
+			touch_body = MathdotFleshBody();
+		}
+	}
 	built_scale = scale;
 
 	skeleton_id = skeleton->get_instance_id();
@@ -356,57 +524,32 @@ void MathdotFlesh3D::_build() {
 		rest_inverse[i] = skeleton->get_bone_global_rest(i).affine_inverse();
 	}
 
-	// What the graphics card has to know.
-	struct GpuPoint {
-		float rest[3];
-		float outside;
-		uint16_t bones[4];
-		uint16_t weights[4];
-		float inverse_mass;
-		float hold;
-		uint32_t skip;
-		uint32_t near_skin;
-	};
-	static_assert(sizeof(GpuPoint) == 48);
-	// Lengths are meters in the shader. The mass grows with the third power of the scale, and the hold with the first.
-	const float mass_scale = scale * scale * scale;
-	LocalVector<GpuPoint> points;
-	LocalVector<uint32_t> point_cells;
-	LocalVector<uint32_t> cell_points;
-	points.resize(body.points.size());
-	point_cells.resize(body.points.size() * 8);
-	for (uint32_t &one : point_cells) {
-		one = 0xFFFFFFFF;
-	}
-	for (uint32_t i = 0; i < points.size(); i++) {
-		const MathdotFleshBody::Point &from = body.points[i];
-		GpuPoint &to = points[i];
-		for (int k = 0; k < 3; k++) {
-			to.rest[k] = from.at[k];
-		}
-		for (int k = 0; k < 4; k++) {
-			to.bones[k] = from.weights.bones[k];
-			to.weights[k] = Math::round(from.weights.weights[k] * 65535.0f);
-		}
-		to.outside = from.outside * scale;
-		to.inverse_mass = 1.0f / MAX(from.mass * mass_scale, 1e-9f);
-		to.hold = from.hold * scale * to.inverse_mass;
-		to.skip = from.skip;
-		to.near_skin = from.near_skin;
-	}
-	for (uint32_t c = 0; c < body.cells.size(); c++) {
-		for (int k = 0; k < 8; k++) {
-			const uint32_t point = body.cells[c].points[k];
-			cell_points.push_back(point);
-			point_cells[point * 8 + 7 - k] = c * 8 + k; // The place of the cell around the point makes this unique.
-		}
-	}
 	solver.instantiate();
-	solver->setup.points = as_bytes(points.ptr(), points.size());
-	solver->setup.point_cells = as_bytes(point_cells.ptr(), point_cells.size());
-	solver->setup.cell_points = as_bytes(cell_points.ptr(), cell_points.size());
-	solver->setup.stiffness = _make_stiffness();
-	solver->setup.bone_count = body.bones.size();
+	_fill_setup(body, scale, solver->setups[MathdotFleshSolver::CAGE_BODY]);
+	solver->setups[MathdotFleshSolver::CAGE_BODY].stiffness = _make_stiffness(body, stiffest[0]);
+	if (!touch_body.points.is_empty()) {
+		MathdotFleshSolver::Setup &setup = solver->setups[MathdotFleshSolver::CAGE_TOUCH];
+		_fill_setup(touch_body, scale, setup);
+		setup.stiffness = _make_stiffness(touch_body, stiffest[1]);
+		LocalVector<uint32_t> links;
+		LocalVector<uint32_t> entries;
+		LocalVector<MathdotFleshBody::Follow> follow;
+		for (uint32_t i = 0; i < touch_body.moving_points; i++) {
+			links.push_back(touch_body.moving_points + 1 + entries.size());
+			body.follow(touch_body.points[i].at, follow);
+			for (const MathdotFleshBody::Follow &one : follow) {
+				const uint32_t share = CLAMP(int(Math::round(one.share * 65535.0f)), 0, 65535);
+				if (share > 0 && one.point < body.moving_points) {
+					entries.push_back(one.point | share << 16);
+				}
+			}
+		}
+		links.push_back(touch_body.moving_points + 1 + entries.size());
+		for (const uint32_t one : entries) {
+			links.push_back(one);
+		}
+		setup.links = as_bytes(links.ptr(), links.size());
+	}
 	RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::create).bind(Ref<RefCounted>(solver)));
 
 	meshes.clear();
@@ -436,6 +579,7 @@ bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skel
 	}
 	const Basis turn = to_rest[0].basis.orthonormalized();
 	const float to_mesh = 1.0f / MAX(to_rest[0].basis.get_uniform_scale(), 1e-9f);
+	const MathdotFleshBody &cage = _get_finest();
 	bool any = false;
 	LocalVector<MathdotFleshBody::Follow> follow;
 	for (int s = 0; s < mesh->get_surface_count(); s++) {
@@ -452,7 +596,7 @@ bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skel
 		const int each = bones.size() / at.size();
 		LocalVector<uint32_t> starts;
 		LocalVector<uint32_t> entries;
-		const float slope_scale = 1.0f / body.cell_size;
+		const float slope_scale = 1.0f / cage.cell_size;
 		for (int i = 0; i < at.size(); i++) {
 			starts.push_back(entries.size() / 2);
 			Vector3 rest;
@@ -464,12 +608,11 @@ bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skel
 					sum += weights[i * each + b];
 				}
 			}
-			body.follow(sum > 0.0f ? rest / sum : at[i], follow);
+			cage.follow(sum > 0.0f ? rest / sum : at[i], follow);
 			// Where bone holds all points around, there is nothing to add.
 			bool moves = false;
 			for (const MathdotFleshBody::Follow &one : follow) {
-				const MathdotFleshBody::Point &point = body.points[one.point];
-				moves = moves || point.hold < point.mass * 4e5f;
+				moves = moves || one.point < cage.moving_points;
 			}
 			if (!moves) {
 				continue;
@@ -512,18 +655,36 @@ bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skel
 	return any;
 }
 
-Vector<uint8_t> MathdotFlesh3D::_make_stiffness() {
+Vector<uint8_t> MathdotFlesh3D::_make_stiffness(const MathdotFleshBody &p_body, float &r_stiffest) const {
 	LocalVector<float> stiffness;
-	stiffest = 100.0f;
-	for (const MathdotFleshBody::Cell &cell : body.cells) {
+	r_stiffest = 100.0f;
+	for (const MathdotFleshBody::Cell &cell : p_body.cells) {
 		float sum = 0.0f;
 		for (int i = 0; i < MathdotFleshBody::PART_MAX; i++) {
 			sum += cell.stiffness[i] / MAX(part_softness[i] * softness, 0.05f);
 		}
 		stiffness.push_back(sum);
-		stiffest = MAX(stiffest, sum);
+		if (cell.loose && cell.full > 0.0f) {
+			// Cells that are half empty are half as stiff, but half as heavy, too. So they vibrate as fast as full ones.
+			r_stiffest = MAX(r_stiffest, sum / cell.full);
+		}
 	}
 	return as_bytes(stiffness.ptr(), stiffness.size());
+}
+
+int MathdotFlesh3D::_get_steps(int p_cage, float p_frame, MathdotFleshSolver::Push &r_push) const {
+	// The longest step that stays stable: sound must not cross half a cell, nor must friction inside turn a movement around.
+	const float sound = r_push.cell_size / Math::sqrt(stiffest[p_cage] * (SQUEEZE + 2.0f) / 1000.0f);
+	const float thick = r_push.cell_size * r_push.cell_size / MAX(stiffest[p_cage] * r_push.lag / 1000.0f, 1e-9f);
+	const float longest = 1.0f / (1.0f / (0.65f * sound) + 1.0f / (0.15f * thick));
+	r_push.step_time = longest;
+	if (restart) {
+		r_push.step_time = longest / MAX(steps_scale, 1.0f);
+		return 120; // Settles before it is seen.
+	}
+	const int steps = CLAMP(int(Math::ceil(p_frame / longest * steps_scale)), 2, int(MAX_STEPS * MAX(steps_scale, 1.0f)));
+	r_push.step_time = MIN(p_frame / steps, longest);
+	return steps;
 }
 
 float MathdotFlesh3D::_get_sight(const Skeleton3D *p_skeleton) const {
@@ -598,7 +759,10 @@ void MathdotFlesh3D::_before_draw() {
 	}
 	if (stiffness_dirty) {
 		stiffness_dirty = false;
-		RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::set_stiffness).bind(_make_stiffness()));
+		RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::set_stiffness).bind(_make_stiffness(body, stiffest[0]), 0));
+		if (!touch_body.points.is_empty()) {
+			RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::set_stiffness).bind(_make_stiffness(touch_body, stiffest[1]), 1));
+		}
 	}
 
 	const Transform3D to_world = skeleton->get_global_transform();
@@ -694,10 +858,11 @@ void MathdotFlesh3D::_before_draw() {
 		}
 	}
 
-	MathdotFleshSolver::Push push;
+	MathdotFleshSolver::Push pushes[MathdotFleshSolver::CAGE_MAX];
+	MathdotFleshSolver::Push &push = pushes[0];
 	const float frame = MIN(float(passed > 0.0 ? passed : 1.0 / 60.0), LONGEST_FRAME);
-	push.point_count = body.points.size();
-	push.cell_count = body.cells.size();
+	push.point_count = body.moving_points;
+	push.cell_count = body.moving_cells;
 	push.shape_count = shapes.size() / MathdotFleshSolver::SHAPE_FLOATS;
 	push.flags = (restart ? 1 : 0) | (jumped ? 2 : 0);
 	push.cell_size = body.cell_size * built_scale;
@@ -712,21 +877,19 @@ void MathdotFlesh3D::_before_draw() {
 	push.origin_shift[2] = shift.z;
 	push.gravity[1] = -9.81f * gravity;
 	push.rest_gravity[1] = -9.81f * gravity;
-	// The longest step that stays stable: sound must not cross half a cell, nor must friction inside turn a movement around.
-	const float sound = push.cell_size / Math::sqrt(stiffest * (SQUEEZE + 2.0f) / 1000.0f);
-	const float thick = push.cell_size * push.cell_size / MAX(stiffest * push.lag / 1000.0f, 1e-9f);
-	const float longest = 1.0f / (1.0f / (0.65f * sound) + 1.0f / (0.2f * thick));
-	int steps = CLAMP(int(Math::ceil(frame / longest * steps_scale)), 2, int(MAX_STEPS * MAX(steps_scale, 1.0f)));
-	push.step_time = MIN(frame / steps, longest);
 	push.frame_time = MAX(float(passed), 1e-4f);
-	if (restart) {
-		// Settles before it is seen.
-		push.drag = 20.0f;
-		steps = 120;
-		push.step_time = longest;
+	push.margin = TOUCH_MARGIN;
+	push.drag = restart ? 20.0f : 0.0f;
+	pushes[1] = push;
+	last_steps[0] = _get_steps(0, frame, push);
+	last_steps[1] = 0;
+	if (!touch_body.points.is_empty()) {
+		pushes[1].point_count = touch_body.moving_points;
+		pushes[1].cell_count = touch_body.moving_cells;
+		pushes[1].cell_size = touch_body.cell_size * built_scale;
+		last_steps[1] = _get_steps(1, frame, pushes[1]);
 	}
-	last_steps = steps;
-	RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::step).bind(as_bytes(&push, 1), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), steps, saving));
+	RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::step).bind(as_bytes(pushes, 2), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), Vector2i(last_steps[0], last_steps[1]), saving));
 	PackedInt64Array instances;
 	for (const ObjectID id : meshes) {
 		const MeshInstance3D *mesh = ObjectDB::get_instance<MeshInstance3D>(id);
@@ -810,6 +973,11 @@ void MathdotFlesh3D::set_cell_size(float p_size) {
 	rebuild();
 }
 
+void MathdotFlesh3D::set_touch_cell_size(float p_size) {
+	touch_cell_size = MAX(p_size, 0.0f);
+	rebuild();
+}
+
 void MathdotFlesh3D::set_leave_out(const TypedArray<NodePath> &p_meshes) {
 	leave_out = p_meshes;
 	rebuild();
@@ -836,7 +1004,13 @@ Dictionary MathdotFlesh3D::get_info() const {
 	info["points"] = body.points.size();
 	info["cells"] = body.cells.size();
 	info["cell_size"] = body.cell_size * built_scale;
-	info["steps"] = last_steps;
+	info["moving_cells"] = body.moving_cells;
+	info["steps"] = last_steps[0];
+	if (!touch_body.points.is_empty()) {
+		info["touch_cells"] = touch_body.cells.size();
+		info["touch_steps"] = last_steps[1];
+		info["touch_cells_awake"] = solver.is_valid() ? solver->get_awake().y : 0; // Known only while saving.
+	}
 	info["build_msec"] = build_usec / 1000.0;
 	info["frame_msec"] = frame_usec / 1000.0;
 	info["shown"] = shown;
@@ -870,7 +1044,7 @@ PackedVector3Array MathdotFlesh3D::get_saved_moves() const {
 
 PackedVector3Array MathdotFlesh3D::get_cage_points() const {
 	PackedVector3Array points;
-	for (const MathdotFleshBody::Point &point : body.points) {
+	for (const MathdotFleshBody::Point &point : _get_finest().points) {
 		points.push_back(point.at);
 	}
 	return points;
@@ -919,6 +1093,7 @@ void MathdotFlesh3D::_bind_methods() {
 
 	ADD_GROUP("Cage", "");
 	BIND_PROPERTY(Variant::FLOAT, cell_size, PROPERTY_HINT_RANGE, "0,0.1,0.001,suffix:m");
+	BIND_PROPERTY(Variant::FLOAT, touch_cell_size, PROPERTY_HINT_RANGE, "0,0.1,0.001,suffix:m");
 	BIND_PROPERTY(Variant::FLOAT, steps_scale, PROPERTY_HINT_RANGE, "0.5,8,0.1");
 	BIND_PROPERTY(Variant::ARRAY, leave_out, PROPERTY_HINT_TYPE_STRING, vformat("%d/%d:%s", Variant::NODE_PATH, PROPERTY_HINT_NODE_PATH_VALID_TYPES, "MeshInstance3D"));
 	BIND_PROPERTY(Variant::DICTIONARY, bone_parts, PROPERTY_HINT_NONE, "");

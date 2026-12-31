@@ -94,6 +94,8 @@ public:
 	struct Cell {
 		uint32_t points[8] = {};
 		float stiffness[PART_MAX] = {}; // Pascals from each part, so that parts can be made softer later.
+		float full = 0.0f; // How much of it lies in the body.
+		bool loose = true; // Whether bone leaves any of its points free. Known after sort().
 	};
 
 	// A limb as others feel it.
@@ -119,12 +121,16 @@ public:
 	LocalVector<Limb> limbs;
 	float cell_size = 0.0f;
 	float height = 0.0f;
+	uint32_t moving_points = 0; // These come first. Bone holds the others still, and nothing presses on them.
+	uint32_t moving_cells = 0; // The same for cells: these have a point that moves.
 
 	static Part part_of(const String &p_name, int &r_side);
 	static float get_default_stiffness(Part p_part);
 	void name_parts(const Dictionary &p_own);
 	// An empty text, or what is wrong.
 	String build(const LocalVector<Skin> &p_skin, const LocalVector<uint32_t> &p_triangles, float p_cell_size);
+	// Puts neighbors side by side, and what bone holds more firmly than this (for each kilogram) at the end.
+	void sort(float p_firm);
 	void follow(const Vector3 &p_at, LocalVector<Follow> &r_follow) const;
 
 private:

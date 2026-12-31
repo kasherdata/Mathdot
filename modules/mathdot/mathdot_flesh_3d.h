@@ -62,7 +62,7 @@ public:
 		float limit = 0.0f;
 		float drag = 0.0f;
 		float rub = 0.0f;
-		float pad = 0.0f;
+		float margin = 0.0f;
 	};
 	static_assert(sizeof(Push) == 96);
 
@@ -71,8 +71,14 @@ public:
 		Vector<uint8_t> point_cells;
 		Vector<uint8_t> cell_points;
 		Vector<uint8_t> stiffness;
+		Vector<uint8_t> links; // How the points of the second cage go along with the first one.
 		uint32_t bone_count = 0;
 	};
+
+	// The first cage fills the body. The second one, of finer cells, works only where something touches.
+	enum { CAGE_BODY,
+		CAGE_TOUCH,
+		CAGE_MAX };
 
 	enum { MAX_SHAPES = 96,
 		SHAPE_FLOATS = 16 };
@@ -82,33 +88,67 @@ private:
 		PIPE_CELLS,
 		PIPE_POINTS,
 		PIPE_SHOW,
+		PIPE_PREPARE_PATCH,
+		PIPE_GATHER_PATCH,
+		PIPE_CELLS_PATCH,
+		PIPE_POINTS_PATCH,
+		PIPE_SHOW_PATCH,
 		PIPE_MAX };
-	enum { BUFFER_MAX = 9 };
+	enum { BUFFER_POINTS,
+		BUFFER_POINT_CELLS,
+		BUFFER_CELL_POINTS,
+		BUFFER_STIFFNESS,
+		BUFFER_BONES,
+		BUFFER_SHAPES,
+		BUFFER_MOTIONS,
+		BUFFER_FORCES,
+		BUFFER_SHOWN,
+		BUFFER_PULLS,
+		BUFFER_WALLS,
+		BUFFER_LASTS,
+		BUFFER_LINKS,
+		BUFFER_GUIDE_MOTIONS, // Belongs to the first cage.
+		BUFFER_GUIDES,
+		BUFFER_AWAKE,
+		BUFFER_BLOCKS,
+		BUFFER_COUNTS,
+		BUFFER_TURN, // Shared by all figures.
+		BUFFER_MAX };
 
 	// Shared by all figures.
 	static inline RID shaders[PIPE_MAX];
 	static inline RID pipelines[PIPE_MAX];
+	static inline RID turn;
 	static inline int users = 0;
 
-	RID buffers[BUFFER_MAX];
+	struct Cage {
+		RID buffers[BUFFER_MAX];
+		bool ready = false;
+	};
+	Cage cages[CAGE_MAX];
 	RID sets[PIPE_MAX];
 	LocalVector<RID> shown_on;
 	Mutex saved_mutex;
 	Vector<float> saved;
-	bool ready = false;
+	uint32_t saved_awake[2] = {};
 	bool joined = false; // Counted in users.
 
+	bool _create_cage(int p_cage);
+	RID _get_shown() const;
 	void _saved(const Vector<uint8_t> &p_data);
+	void _saved_counts(const Vector<uint8_t> &p_data);
 
 public:
 	void create(const Ref<RefCounted> &p_setup);
-	void set_stiffness(const Vector<uint8_t> &p_stiffness);
-	void step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, int p_steps, bool p_save);
+	void set_stiffness(const Vector<uint8_t> &p_stiffness, int p_cage);
+	// p_push holds one Push for each cage.
+	void step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector2i &p_steps, bool p_save);
 	void show(const PackedInt64Array &p_instances);
 	void free_all();
 	Vector<float> get_saved();
+	Vector2i get_awake();
 
-	Setup setup;
+	Setup setups[CAGE_MAX];
 };
 
 class MathdotFlesh3D : public Node {
@@ -124,6 +164,7 @@ class MathdotFlesh3D : public Node {
 	float friction = 0.3f;
 	float limit = 0.12f;
 	float cell_size = 0.0f;
+	float touch_cell_size = 0.0f;
 	bool touch_itself = true;
 	float steps_scale = 1.0f;
 	float fade_begin = 8.0f;
@@ -134,6 +175,7 @@ class MathdotFlesh3D : public Node {
 	Dictionary bone_parts;
 
 	MathdotFleshBody body;
+	MathdotFleshBody touch_body; // Empty without fine cells.
 	Ref<MathdotFleshSolver> solver;
 	ObjectID skeleton_id;
 	LocalVector<ObjectID> meshes;
@@ -142,7 +184,7 @@ class MathdotFlesh3D : public Node {
 	LocalVector<Vector3> last_heads;
 	Vector3 origin;
 	float built_scale = 1.0f;
-	float stiffest = 0.0f;
+	float stiffest[MathdotFleshSolver::CAGE_MAX] = {};
 	double waiting = 0.0;
 	bool built = false;
 	bool failed = false;
@@ -151,7 +193,7 @@ class MathdotFlesh3D : public Node {
 	bool shown = false;
 	bool saving = false;
 	int build_usec = 0;
-	int last_steps = 0;
+	int last_steps[MathdotFleshSolver::CAGE_MAX] = {};
 	uint64_t frame_usec = 0;
 
 	Skeleton3D *_get_skeleton() const;
@@ -159,7 +201,10 @@ class MathdotFlesh3D : public Node {
 	void _build();
 	void _clear();
 	void _hide();
-	Vector<uint8_t> _make_stiffness();
+	const MathdotFleshBody &_get_finest() const { return touch_body.points.is_empty() ? body : touch_body; }
+	void _fill_setup(const MathdotFleshBody &p_body, float p_scale, MathdotFleshSolver::Setup &r_setup) const;
+	Vector<uint8_t> _make_stiffness(const MathdotFleshBody &p_body, float &r_stiffest) const;
+	int _get_steps(int p_cage, float p_frame, MathdotFleshSolver::Push &r_push) const;
 	bool _give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skeleton);
 	void _find_meshes(Node *p_node, const Skeleton3D *p_skeleton, LocalVector<MeshInstance3D *> &r_meshes) const;
 	float _get_sight(const Skeleton3D *p_skeleton) const;
@@ -190,6 +235,8 @@ public:
 	float get_limit() const { return limit; }
 	void set_cell_size(float p_size);
 	float get_cell_size() const { return cell_size; }
+	void set_touch_cell_size(float p_size);
+	float get_touch_cell_size() const { return touch_cell_size; }
 	void set_steps_scale(float p_scale) { steps_scale = CLAMP(p_scale, 0.5f, 8.0f); }
 	float get_steps_scale() const { return steps_scale; }
 	void set_touch_itself(bool p_touch) { touch_itself = p_touch; }

@@ -165,6 +165,40 @@ TEST_CASE("[MathdotFlesh] The skin follows the cage without edges") {
 	CHECK(follow.is_empty());
 }
 
+TEST_CASE("[MathdotFlesh] Sorting changes the order and nothing else") {
+	String wrong;
+	const MathdotFleshBody before = make_limb(wrong);
+	MathdotFleshBody after = make_limb(wrong);
+	REQUIRE(wrong.is_empty());
+	after.sort(2e4f); // Low enough for some points to count as still.
+	REQUIRE(after.points.size() == before.points.size());
+	REQUIRE(after.cells.size() == before.cells.size());
+	CHECK(after.moving_points > 0);
+	CHECK(after.moving_points < after.points.size());
+	CHECK(after.moving_cells <= after.cells.size());
+	for (uint32_t c = 0; c < after.cells.size(); c++) {
+		const MathdotFleshBody::Cell &cell = after.cells[c];
+		CHECK(after.points[cell.points[7]].at.is_equal_approx(after.points[cell.points[0]].at + Vector3(0.02, 0.02, 0.02)));
+		bool moves = false;
+		for (const uint32_t point : cell.points) {
+			moves = moves || point < after.moving_points;
+		}
+		CHECK(moves == (c < after.moving_cells));
+	}
+	LocalVector<MathdotFleshBody::Follow> a;
+	LocalVector<MathdotFleshBody::Follow> b;
+	for (int i = 0; i < 20; i++) {
+		const Vector3 at = Vector3(Math::cos(i * 0.7f) * 0.07f, 0.05f + i * 0.025f, Math::sin(i * 0.7f) * 0.07f);
+		before.follow(at, a);
+		after.follow(at, b);
+		REQUIRE(a.size() == b.size());
+		for (uint32_t k = 0; k < a.size(); k++) {
+			CHECK(before.points[a[k].point].at.is_equal_approx(after.points[b[k].point].at));
+			CHECK(a[k].share == doctest::Approx(b[k].share));
+		}
+	}
+}
+
 TEST_CASE("[MathdotFlesh] A model in centimeters gets the same cage") {
 	String wrong;
 	const MathdotFleshBody little = make_limb(wrong);

@@ -41,7 +41,7 @@ A shader that writes `DEPTH` should put its costly work inside `if (!IN_SHADOW_P
 
 ## Bodies of flesh
 
-Characters look like plastic in a close talk or cutscene because their skin follows the bones exactly. Put a `MathdotFlesh3D` under the `Skeleton3D`: arms, thighs, belly and cheeks then wobble a little after sudden movements and give way where they are touched. Switch it on for the shot only (`active`), and use `cell_size = 0.05` for people in the background and `0.0126` for a close view of a hand pressing into skin. The animation has to lay the hand on the skin, at most 1 cm deep. Not for a view from far above. [checks/soft-flesh](checks/soft-flesh/README.md) has settings and limits.
+Characters look like plastic in a close talk or cutscene because their skin follows the bones exactly. Put a `MathdotFlesh3D` under the `Skeleton3D`: arms, thighs, belly and cheeks then wobble a little after sudden movements and give way where they are touched. Switch it on for the shot only (`active`), and use `cell_size = 0.05` for people in the background and `touch_cell_size = 0.0126` for a close view of a hand pressing into skin. The animation has to lay the hand on the skin, at most 1 cm deep. Not for a view from far above. [checks/soft-flesh](checks/soft-flesh/README.md) has settings and limits.
 
 ## A finished look for each level
 

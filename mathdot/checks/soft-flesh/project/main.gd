@@ -8,6 +8,7 @@ extends Node3D
 ## film=FOLDER    saves every frame. every=N, from=SECONDS, to=SECONDS
 ## speed=X        plays slower or faster
 ## cell=X         size of the cage's cells in meters (0 is automatic). steps=X more steps
+## fine=X         size of the cells where something touches, for example 0.0126. awake=1 prints how many of them work
 ## soft=X         softness, 1.7 if left out. gravity=X, damping=X
 ## moves=FILE     writes how far the cage has moved in each frame
 ## hop=SECONDS    the figure is moved 3 m aside at that time. pause=SECONDS stops the tree for a second
@@ -108,6 +109,7 @@ func add_figure(at: Vector3, soft: bool, label := "") -> void:
 		flesh = ClassDB.instantiate("MathdotFlesh3D")
 		flesh.name = "Flesh"
 		flesh.cell_size = float(value("cell", "0"))
+		flesh.touch_cell_size = float(value("fine", "0"))
 		flesh.steps_scale = float(value("steps", "1"))
 		flesh.active = value("show", "both") != "off"
 		flesh.softness = float(value("soft", "1.7"))
@@ -119,7 +121,7 @@ func add_figure(at: Vector3, soft: bool, label := "") -> void:
 			flesh.cell_size = 0.0126
 			flesh.steps_scale = 1.2
 		flesh.touch_itself = value("touch", "1") == "1"
-		flesh.set_saving(args.has("moves"))
+		flesh.set_saving(args.has("moves") or args.has("awake"))
 	var shape: CollisionShape3D
 	if clip == "lean":
 		shape = add_box(at + Vector3(0, TABLE - 0.02, 0.62), Vector3(0.95, 0.04, 0.62), Color(0.36, 0.23, 0.13), self)
@@ -148,7 +150,7 @@ func _ready() -> void:
 	elif show == "both":
 		# Two pictures, each with the same camera. Labels are added later.
 		add_figure(Vector3(-20, 0, 0), false, "Stiff")
-		add_figure(Vector3(20, 0, 0), true, "Soft")
+		add_figure(Vector3(20, 0, 0), true, "Softer" if float(value("soft", "1.7")) == 1.7 and not args.has("third") else "Soft")
 		if args.has("third"):
 			add_figure(Vector3(60, 0, 0), true, "Softer" if args.third == "softer" else "Finer cage")
 	else:
@@ -274,6 +276,8 @@ func _process(delta: float) -> void:
 						print(limb)
 	if velocity and time >= float(value("from", "0")):
 		print("%.3f s: %.1f pixels in all, at most %.2f" % [time, velocity.last.x, velocity.last.y])
+	if value("awake", "0") == "1" and frame % 6 == 0:
+		print("%.2f s: %d fine cells work" % [time, figures[-1].flesh.get_info().touch_cells_awake])
 	if moves and frame > 1:
 		var flesh: Object = figures[-1].flesh
 		var now: PackedVector3Array = flesh.get_saved_moves()

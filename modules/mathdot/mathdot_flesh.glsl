@@ -4,6 +4,11 @@ prepare = "#define MODE_PREPARE";
 cells = "#define MODE_CELLS";
 points = "#define MODE_POINTS";
 show = "#define MODE_SHOW";
+prepare_patch = "#define MODE_PREPARE\n#define PATCH";
+gather_patch = "#define MODE_GATHER\n#define PATCH";
+cells_patch = "#define MODE_CELLS\n#define PATCH";
+points_patch = "#define MODE_POINTS\n#define PATCH";
+show_patch = "#define MODE_SHOW\n#define PATCH";
 
 #[compute]
 
@@ -35,74 +40,153 @@ struct Shape {
 	vec4 d; // Capsule: end at rest. Otherwise: half size.
 };
 
-#if defined(MODE_PREPARE) || defined(MODE_POINTS)
+// A second cage of finer cells can lie in the first one (PATCH). It works only where something touches the body. There it feels
+// everything by itself. Elsewhere it goes along with the first cage. Blocks of 64 points or cells wake and sleep together.
+
+#ifdef MODE_PREPARE
 layout(set = 0, binding = 0, std430) buffer restrict readonly Points {
 	Point data[];
 }
 points;
 #endif
 
-#if defined(MODE_POINTS)
+#if defined(MODE_POINTS) || (defined(MODE_PREPARE) && defined(PATCH))
 layout(set = 0, binding = 1, std430) buffer restrict readonly PointCells {
 	uint data[]; // Eight for each point: where the force of a cell on it lies.
 }
 point_cells;
 #endif
 
-#if defined(MODE_CELLS)
+#if defined(MODE_CELLS) || (defined(MODE_PREPARE) && defined(PATCH))
 layout(set = 0, binding = 2, std430) buffer restrict readonly CellPoints {
 	uint data[];
 }
 cell_points;
 #endif
 
-#if defined(MODE_CELLS)
+#ifdef MODE_CELLS
 layout(set = 0, binding = 3, std430) buffer restrict readonly CellStiffness {
 	float data[];
 }
 cell_stiffness;
 #endif
 
-#if defined(MODE_PREPARE)
+#ifdef MODE_PREPARE
 layout(set = 0, binding = 4, std430) buffer restrict readonly Bones {
 	vec4 data[];
 }
 bones;
-#endif
 
-#if defined(MODE_PREPARE)
 layout(set = 0, binding = 5, std430) buffer restrict readonly Shapes {
 	Shape data[];
 }
 shapes;
 #endif
 
-struct State {
-	vec4 moved;
-	vec4 speed;
-	vec4 pull;
-	vec4 last; // Where the bones put it.
-	vec4 last_speed; // In w whether it is known.
-	vec4 walls[3]; // Planes that it must not cross.
+// What each small step reads is kept apart from the rest, so that it fits into the memory close to the processor.
+struct Motion {
+	vec4 moved; // In w: one of the numbers below.
+	vec4 speed; // In w: how firmly bone holds it.
 };
 
-layout(set = 0, binding = 6, std430) buffer restrict States {
-	State data[];
+#define FREE 0.0
+#define TOUCHED 1.0
+#define ASLEEP -1.0
+
+#ifndef MODE_GATHER
+layout(set = 0, binding = 6, std430) buffer restrict Motions {
+	Motion data[];
 }
-states;
+motions;
+#endif
 
 #if defined(MODE_CELLS) || defined(MODE_POINTS)
 layout(set = 0, binding = 7, std430) buffer restrict Forces {
-	vec4 data[];
+	float data[]; // Three for each corner of each cell.
 }
 forces;
 #endif
 
-#if defined(MODE_SHOW)
+#ifdef MODE_SHOW
 layout(set = 0, binding = 8, std430) buffer restrict Shown {
 	vec4 data[];
 }
 shown;
+#endif
+
+#if defined(MODE_PREPARE) || defined(MODE_POINTS) || (defined(MODE_SHOW) && defined(PATCH))
+layout(set = 0, binding = 9, std430) buffer restrict Pulls {
+	vec4 data[]; // In w: one divided by the mass. For points asleep: where they go in this frame.
+}
+pulls;
+#endif
+
+#if defined(MODE_PREPARE) || defined(MODE_POINTS)
+layout(set = 0, binding = 10, std430) buffer restrict Walls {
+	vec4 data[][3]; // Planes that a point must not cross.
+}
+walls;
+#endif
+
+#ifdef MODE_PREPARE
+struct Last {
+	vec4 at; // Where the bones put it. In w: how long it stays awake, in seconds.
+	vec4 speed; // In w: whether it is known.
+};
+
+layout(set = 0, binding = 11, std430) buffer restrict Lasts {
+	Last data[];
+}
+lasts;
+#endif
+
+#ifdef PATCH
+#ifdef MODE_PREPARE
+layout(set = 0, binding = 12, std430) buffer restrict readonly Links {
+	uint data[]; // Where the links of each point start. Then for each link: point of the first cage, and its share.
+}
+links;
+
+layout(set = 0, binding = 13, std430) buffer restrict readonly GuideMotions {
+	Motion data[];
+}
+guide_motions;
+
+layout(set = 0, binding = 14, std430) buffer restrict Guides {
+	vec4 data[]; // Where the first cage was in the last frame.
+}
+guides;
+#endif
+
+#if defined(MODE_PREPARE) || defined(MODE_GATHER)
+layout(set = 0, binding = 15, std430) buffer Awake {
+	uint data[]; // For each block of points, then for each block of cells.
+}
+awake;
+#endif
+
+#if defined(MODE_GATHER) || defined(MODE_CELLS) || defined(MODE_POINTS)
+layout(set = 0, binding = 16, std430) buffer restrict Blocks {
+	uint data[]; // Those that are awake: points, then cells.
+}
+blocks;
+#endif
+
+#ifdef MODE_GATHER
+layout(set = 0, binding = 17, std430) buffer restrict Counts {
+	uint data[]; // Workgroups for points, then for cells.
+}
+counts;
+#endif
+#endif
+
+#if defined(MODE_PREPARE) || defined(MODE_SHOW)
+// All figures write here, so that the engine finishes one before it starts the next. Otherwise it mixes their steps, and their data
+// push each other out of the memory close to the processor.
+layout(set = 0, binding = 18, std430) buffer restrict Turn {
+	uint data[];
+}
+turn_of_figures;
 #endif
 
 layout(push_constant, std430) uniform Params {
@@ -128,13 +212,17 @@ layout(push_constant, std430) uniform Params {
 	float limit;
 	float drag;
 	float rub;
-	float pad;
+	float margin; // Meters from a shape within which fine cells work.
 }
 params;
 
 #define FLAG_RESTART 1u // Forget everything.
 #define PRESS 28.0
 #define FLAG_JUMPED 2u // Moved to another place, which is not a movement.
+#define AWAKE_TIME 0.5 // Seconds, for a dent to come out.
+#define CLOSER 0.008 // The body's own limbs wake flesh if they are this much closer than at rest.
+
+#define POINT_BLOCKS ((params.point_count + 63) / 64)
 
 #ifdef MODE_PREPARE
 
@@ -184,29 +272,51 @@ void main() {
 	ay = normalize(ay - ax * dot(ax, ay));
 	mat3 turn = mat3(ax, ay, cross(ax, ay)); // From rest to the world.
 
-	State s = states.data[n];
+	if (n == 0) {
+		turn_of_figures.data[0]++;
+	}
+	Motion m = motions.data[n];
+	Last last = lasts.data[n];
 	bool restart = (params.flags & FLAG_RESTART) != 0;
 	bool jumped = (params.flags & FLAG_JUMPED) != 0;
+#ifdef PATCH
+	vec3 guide = vec3(0.0);
+	for (uint i = links.data[n]; i < links.data[n + 1]; i++) {
+		uint link = links.data[i];
+		guide += guide_motions.data[link & 0xFFFF].moved.xyz * (float(link >> 16) / 65535.0);
+	}
+	vec3 old_guide = restart ? guide : guides.data[n].xyz;
+	guides.data[n] = vec4(guide, 0.0);
+#else
+	vec3 guide = vec3(0.0);
+#endif
+	bool touched_before = !restart && m.moved.w == TOUCHED;
 	if (restart) {
-		s.moved = vec4(0.0);
-		s.speed = vec4(0.0);
+		m.moved.xyz = guide;
+		m.speed.xyz = vec3(0.0);
+		last.at.w = 0.0;
 	}
 	// After a jump to another place, the movement goes on as it was. After a start, it isn't known for one frame.
-	vec3 speed = restart ? vec3(0.0) : jumped ? s.last_speed.xyz : (at - (s.last.xyz - params.origin_shift)) / params.frame_time;
-	vec3 change = restart || jumped || s.last_speed.w == 0.0 ? vec3(0.0) : (speed - s.last_speed.xyz) / params.frame_time;
-	s.last = vec4(at, 0.0);
-	s.last_speed = vec4(speed, restart ? 0.0 : 1.0);
-	s.pull = vec4((params.gravity - change) * turn - params.rest_gravity, 0.0);
+	vec3 speed = restart ? vec3(0.0) : jumped ? last.speed.xyz : (at - (last.at.xyz - params.origin_shift)) / params.frame_time;
+	vec3 change = restart || jumped || last.speed.w == 0.0 ? vec3(0.0) : (speed - last.speed.xyz) / params.frame_time;
+	vec3 pull = (params.gravity - change) * turn - params.rest_gravity;
+	float awake_time = max(last.at.w - params.frame_time, 0.0);
 
+	vec4 planes[3];
 	for (int i = 0; i < 3; i++) {
-		s.walls[i] = vec4(0.0, 0.0, 0.0, -1e10);
+		planes[i] = vec4(0.0, 0.0, 0.0, -1e10);
 	}
-	if (p.near_skin != 0) {
-		vec3 now = at + turn * s.moved.xyz;
+#ifndef PATCH
+	if (p.near_skin != 0)
+#endif
+	{
+		vec3 now = at + turn * m.moved.xyz;
 		for (uint i = 0; i < params.shape_count; i++) {
 			Shape shape = shapes.data[i];
 			int kind = int(shape.c.w);
 			vec4 out_way;
+			float push_less = 0.0;
+			float before = 1e10; // How far the shape is at rest.
 			if (kind == 0) {
 				if (i < 32 && (p.skip & (1u << i)) != 0) {
 					continue;
@@ -216,7 +326,8 @@ void main() {
 				// A shape never pushes harder than it does at rest, where nothing presses.
 				if (shape.d.w > 0.0) {
 					vec4 rest = capsule(p.rest * params.scale, vec4(shape.c.xyz * params.scale, shape.a.w), vec4(shape.d.xyz * params.scale, shape.b.w));
-					out_way.w += max(0.0, -(rest.w + p.outside));
+					before = rest.w;
+					push_less = max(0.0, -(rest.w + p.outside));
 				}
 			} else {
 				vec3 q = vec3(dot(shape.a, vec4(now, 1.0)), dot(shape.b, vec4(now, 1.0)), dot(vec4(shape.c.xyz, shape.d.w), vec4(now, 1.0)));
@@ -224,15 +335,45 @@ void main() {
 				float gap;
 				if (kind == 1) { // Box.
 					vec3 e = abs(q) - shape.d.xyz;
+					// Where bone alone would put it. If the box lies between there and here, the way out leads back.
+					vec3 home = vec3(dot(shape.a, vec4(at, 1.0)), dot(shape.b, vec4(at, 1.0)), dot(vec4(shape.c.xyz, shape.d.w), vec4(at, 1.0)));
+					vec3 way_there = q - home;
+					way_there += vec3(lessThan(abs(way_there), vec3(1e-7))) * 1e-7;
+					vec3 enter = (-sign(way_there) * shape.d.xyz - home) / way_there;
+					vec3 leave = (sign(way_there) * shape.d.xyz - home) / way_there;
+					float first = max(enter.x, max(enter.y, enter.z));
+					bool between = first > 0.0 && first < 1.0 && first < min(leave.x, min(leave.y, leave.z));
 					vec3 beyond = max(e, 0.0);
 					float far = length(beyond);
-					if (far > 1e-6) {
+					if (between) {
+						int side = enter.x == first ? 0 : enter.y == first ? 1 : 2;
+						local = vec3(0.0);
+						local[side] = -sign(way_there[side]);
+						gap = dot(local, q) - shape.d[side];
+					} else if (far > 1e-6) {
 						local = sign(q) * beyond / far;
 						gap = far;
 					} else {
-						gap = max(e.x, max(e.y, e.z));
-						local = sign(q) * vec3(equal(vec3(gap), e));
-						local = normalize(local + vec3(0.0, 1e-9, 0.0));
+						// Out through the nearest side. But a side that it came through stays the way out, or thin tables would be passed.
+						gap = -1e10;
+						float best = -1e10;
+						local = vec3(0.0, 1.0, 0.0);
+						for (int side = 0; side < 6; side++) {
+							vec3 way = vec3(0.0);
+							way[side / 2] = (side & 1) != 0 ? 1.0 : -1.0;
+							float depth = dot(way, q) - shape.d[side / 2];
+							vec3 out_there = (way.x * shape.a.xyz + way.y * shape.b.xyz + way.z * shape.c.xyz) * turn;
+							bool known = false;
+							for (int k = 0; k < 3 && touched_before; k++) {
+								known = known || (walls.data[n][k].w > -1e9 && dot(walls.data[n][k].xyz, out_there) > 0.8);
+							}
+							float score = depth + (known ? 1.0 : 0.0);
+							if (score > best) {
+								best = score;
+								gap = depth;
+								local = way;
+							}
+						}
 					}
 				} else { // Plane.
 					local = vec3(0.0, 1.0, 0.0);
@@ -240,21 +381,72 @@ void main() {
 				}
 				out_way = vec4(local.x * shape.a.xyz + local.y * shape.b.xyz + local.z * shape.c.xyz, gap);
 			}
-			float gap = out_way.w + p.outside;
-			if (gap < 0.03 && gap > -0.12) {
+#ifdef PATCH
+			if (out_way.w < min(params.margin, before - CLOSER) && out_way.w > -0.12) {
+				awake_time = AWAKE_TIME;
+			}
+#endif
+			float gap = out_way.w + push_less + p.outside;
+			if (p.near_skin != 0 && gap < 0.03 && gap > -0.12) {
 				vec3 normal = out_way.xyz * turn;
-				float way = dot(normal, s.moved.xyz) - gap;
+				float way = dot(normal, m.moved.xyz) - gap;
 				// The skin lies between points at its surface and deeper ones, which give way less. So those outside go a little too far.
 				way += way > 0.0 ? min(way * min(params.cell_size * PRESS, 0.7), 0.006) : 0.0;
 				if (kind == 0 && way > 0.04) {
 					// A limb that passes right through another one must not drag its flesh along.
 					way = max(0.12 - 2.0 * way, 0.0);
 				}
-				add_wall(s.walls, vec4(normal, way), s.moved.xyz);
+				add_wall(planes, vec4(normal, way), m.moved.xyz);
 			}
 		}
 	}
-	states.data[n] = s;
+	lasts.data[n] = Last(vec4(at, awake_time), vec4(speed, restart ? 0.0 : 1.0));
+	m.speed.w = p.hold;
+	m.moved.w = planes[0].w > -1e9 ? TOUCHED : FREE;
+	pulls.data[n] = vec4(pull, p.inverse_mass);
+#ifdef PATCH
+	if (awake_time <= 0.0) {
+		// Goes along with the first cage. What is left of a dent fades.
+		vec3 goal = guide + (m.moved.xyz - old_guide) * exp(-params.frame_time * 10.0);
+		m.speed.xyz = (goal - m.moved.xyz) / params.frame_time;
+		m.moved.w = ASLEEP;
+		pulls.data[n].xyz = goal;
+	} else {
+		// Wakes the cells around, and all of their points.
+		for (uint i = 0; i < 8; i++) {
+			uint which = point_cells.data[n * 8 + i];
+			if (which != 0xFFFFFFFF) {
+				awake.data[POINT_BLOCKS + which / 512] = 1;
+				for (uint k = which / 8 * 8; k < which / 8 * 8 + 8; k++) {
+					uint other = cell_points.data[k];
+					if (other < params.point_count) {
+						awake.data[other / 64] = 1;
+					}
+				}
+			}
+		}
+	}
+#endif
+	motions.data[n] = m;
+	if (m.moved.w == TOUCHED) {
+		walls.data[n] = planes;
+	}
+}
+
+#endif
+
+#ifdef MODE_GATHER
+
+void main() {
+	uint b = gl_GlobalInvocationID.x;
+	uint point_blocks = POINT_BLOCKS;
+	if (b >= point_blocks + (params.cell_count + 63) / 64 || awake.data[b] == 0) {
+		return;
+	}
+	awake.data[b] = 0;
+	bool of_cells = b >= point_blocks;
+	uint which = atomicAdd(counts.data[of_cells ? 3 : 0], 1);
+	blocks.data[which + (of_cells ? point_blocks : 0)] = of_cells ? b - point_blocks : b;
 }
 
 #endif
@@ -262,7 +454,11 @@ void main() {
 #ifdef MODE_CELLS
 
 void main() {
+#ifdef PATCH
+	uint c = blocks.data[POINT_BLOCKS + gl_WorkGroupID.x] * 64 + gl_LocalInvocationID.x;
+#else
 	uint c = gl_GlobalInvocationID.x;
+#endif
 	if (c >= params.cell_count) {
 		return;
 	}
@@ -273,8 +469,8 @@ void main() {
 	for (uint i = 0; i < 8; i++) {
 		vec3 s = vec3((i & 4) != 0 ? 1.0 : -1.0, (i & 2) != 0 ? 1.0 : -1.0, (i & 1) != 0 ? 1.0 : -1.0);
 		uint n = cell_points.data[c * 8 + i];
-		vec3 a = states.data[n].moved.xyz;
-		vec3 r = states.data[n].speed.xyz * params.lag;
+		vec3 a = motions.data[n].moved.xyz;
+		vec3 r = motions.data[n].speed.xyz * params.lag;
 		d += outerProduct(a, s);
 		w += outerProduct(r, s);
 		a += r;
@@ -295,7 +491,11 @@ void main() {
 	for (uint i = 0; i < 8; i++) {
 		vec3 s = vec3((i & 4) != 0 ? 1.0 : -1.0, (i & 2) != 0 ? 1.0 : -1.0, (i & 1) != 0 ? 1.0 : -1.0);
 		vec3 bent = 3.0 * (bend[0] * (s.x * s.y) + bend[1] * (s.y * s.z) + bend[2] * (s.z * s.x)) + 1.5 * bend[3] * (s.x * s.y * s.z);
-		forces.data[c * 8 + i] = vec4(stress * s + bent * bend_scale, 0.0);
+		vec3 force = stress * s + bent * bend_scale;
+		uint to = (c * 8 + i) * 3;
+		forces.data[to] = force.x;
+		forces.data[to + 1] = force.y;
+		forces.data[to + 2] = force.z;
 	}
 }
 
@@ -304,28 +504,40 @@ void main() {
 #ifdef MODE_POINTS
 
 void main() {
+#ifdef PATCH
+	uint n = blocks.data[gl_WorkGroupID.x] * 64 + gl_LocalInvocationID.x;
+#else
 	uint n = gl_GlobalInvocationID.x;
+#endif
 	if (n >= params.point_count) {
 		return;
 	}
+	Motion m = motions.data[n];
+	float time = params.step_time;
+#ifdef PATCH
+	if (m.moved.w == ASLEEP) {
+		motions.data[n].moved.xyz = m.moved.xyz + m.speed.xyz * time;
+		return;
+	}
+#endif
 	vec3 force = vec3(0.0);
 	for (uint i = 0; i < 8; i++) {
 		uint which = point_cells.data[n * 8 + i];
 		if (which != 0xFFFFFFFF) {
-			force += forces.data[which].xyz;
+			force += vec3(forces.data[which * 3], forces.data[which * 3 + 1], forces.data[which * 3 + 2]);
 		}
 	}
-	float time = params.step_time;
-	float hold = points.data[n].hold;
-	vec3 moved = states.data[n].moved.xyz;
-	vec3 speed = states.data[n].speed.xyz;
+	vec4 pull = pulls.data[n];
+	float hold = m.speed.w;
+	vec3 moved = m.moved.xyz;
+	vec3 speed = m.speed.xyz;
 	// The hold of the bone is solved for the end of the step, so that it can't overshoot.
-	speed += (force * points.data[n].inverse_mass + states.data[n].pull.xyz) * time - moved * (time * hold);
+	speed += (force * pull.w + pull.xyz) * time - moved * (time * hold);
 	speed /= 1.0 + time * (time + params.lag) * hold + time * params.drag;
 	vec3 next = moved + speed * time;
-	if (points.data[n].near_skin != 0) {
+	if (m.moved.w == TOUCHED) {
 		for (int i = 0; i < 3; i++) {
-			vec4 wall = states.data[n].walls[i];
+			vec4 wall = walls.data[n][i];
 			float depth = wall.w - dot(wall.xyz, next);
 			if (depth > 0.0) {
 				// Deep places come out over a few steps, without being thrown.
@@ -346,8 +558,7 @@ void main() {
 		next = vec3(0.0);
 		speed = vec3(0.0);
 	}
-	states.data[n].moved = vec4(next, 0.0);
-	states.data[n].speed = vec4(speed, 0.0);
+	motions.data[n] = Motion(vec4(next, m.moved.w), vec4(speed, hold));
 }
 
 #endif
@@ -359,7 +570,17 @@ void main() {
 	if (n >= params.point_count) {
 		return;
 	}
-	shown.data[n] = vec4(states.data[n].moved.xyz * (params.strength / params.scale), 0.0);
+	if (n == 0) {
+		turn_of_figures.data[0]++;
+	}
+	vec4 moved = motions.data[n].moved;
+#ifdef PATCH
+	if (moved.w == ASLEEP) {
+		moved.xyz = pulls.data[n].xyz;
+		motions.data[n].moved.xyz = moved.xyz;
+	}
+#endif
+	shown.data[n] = vec4(moved.xyz * (params.strength / params.scale), 0.0);
 }
 
 #endif

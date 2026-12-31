@@ -539,6 +539,7 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 		}
 	}
 	for (uint32_t c = 0; c < cells.size(); c++) {
+		cells[c].full = extra[c].full;
 		for (int k = 0; k < 8; k++) {
 			const Vector3i at = coarse[c] + Vector3i(k >> 2 & 1, k >> 1 & 1, k & 1);
 			int32_t &which = point_at[(at.x * ps.y + at.y) * ps.z + at.z];
@@ -808,6 +809,66 @@ void MathdotFleshBody::_skip_limbs() {
 			}
 		}
 	}
+}
+
+void MathdotFleshBody::sort(float p_firm) {
+	struct Order {
+		uint64_t key;
+		uint32_t which;
+		bool operator<(const Order &p_other) const { return key < p_other.key; }
+	};
+	// Blocks of 4 x 4 x 4 lie together, and so do blocks of blocks.
+	const auto key_of = [&](const Point &p_point, bool p_still) {
+		const Vector3i at = Vector3i((p_point.at / cell_size).round()) - low;
+		uint64_t key = p_still ? uint64_t(1) << 40 : 0;
+		for (int bit = 0; bit < 9; bit++) {
+			for (int axis = 0; axis < 3; axis++) {
+				key |= uint64_t(at[axis] >> bit & 1) << (bit * 3 + axis);
+			}
+		}
+		return key;
+	};
+	const auto is_firm = [&](const Point &p_point) { return p_point.hold >= p_point.mass * p_firm; };
+	// The skin of hands and feet hardly moves by itself, but gives way when it presses on something.
+	const auto is_still = [&](const Point &p_point) { return is_firm(p_point) && !(p_point.near_skin && bones[p_point.weights.strongest()].part == PART_FIRM); };
+	LocalVector<Order> order;
+	moving_points = 0;
+	for (uint32_t i = 0; i < points.size(); i++) {
+		const bool still = is_still(points[i]);
+		moving_points += !still;
+		order.push_back({ key_of(points[i], still), i });
+	}
+	order.sort();
+	LocalVector<uint32_t> place;
+	place.resize(points.size());
+	LocalVector<Point> sorted_points;
+	for (uint32_t i = 0; i < order.size(); i++) {
+		place[order[i].which] = i;
+		sorted_points.push_back(points[order[i].which]);
+	}
+	SWAP(points, sorted_points);
+	for (int32_t &one : point_at) {
+		one = one >= 0 ? int32_t(place[one]) : -1;
+	}
+	order.clear();
+	moving_cells = 0;
+	for (uint32_t i = 0; i < cells.size(); i++) {
+		bool still = true;
+		cells[i].loose = false;
+		for (uint32_t &point : cells[i].points) {
+			point = place[point];
+			still = still && point >= moving_points;
+			cells[i].loose = cells[i].loose || !is_firm(points[point]);
+		}
+		moving_cells += !still;
+		order.push_back({ key_of(points[cells[i].points[0]], still), i });
+	}
+	order.sort();
+	LocalVector<Cell> sorted_cells;
+	for (const Order &one : order) {
+		sorted_cells.push_back(cells[one.which]);
+	}
+	SWAP(cells, sorted_cells);
 }
 
 // Smooth shares of the points around (quadratic B-splines), so that the skin shows no edges of cells.
