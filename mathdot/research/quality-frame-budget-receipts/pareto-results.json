@@ -1,0 +1,1134 @@
+{
+  "GI": {
+    "target_codes": [
+      53,
+      37,
+      31,
+      60,
+      14
+    ],
+    "point_names": [
+      "left_wall",
+      "far_wall",
+      "ceiling",
+      "arches",
+      "floor"
+    ],
+    "by_driver": {
+      "d3d12": [
+        {
+          "mode": "native",
+          "key": "light2-hall-1-godot-best",
+          "median": 4.549,
+          "p95": 4.806,
+          "wall": 6.335,
+          "video_memory_mb": 819.8,
+          "size": [
+            1920,
+            1080
+          ],
+          "point_codes": [
+            48,
+            28,
+            34,
+            68,
+            13
+          ],
+          "abs_errors": [
+            5,
+            9,
+            3,
+            8,
+            1
+          ],
+          "mae": 5.2,
+          "worst": 9,
+          "mae_rounding_interval": [
+            4.2,
+            6.2
+          ],
+          "worst_rounding_interval": [
+            8,
+            10
+          ]
+        },
+        {
+          "mode": "quarter",
+          "key": "light2-hall-2-new-quarter-rays",
+          "median": 4.624,
+          "p95": 4.838,
+          "wall": 7.589,
+          "video_memory_mb": 844.6,
+          "size": [
+            1920,
+            1080
+          ],
+          "point_codes": [
+            59,
+            37,
+            36,
+            74,
+            16
+          ],
+          "abs_errors": [
+            6,
+            0,
+            5,
+            14,
+            2
+          ],
+          "mae": 5.4,
+          "worst": 14,
+          "mae_rounding_interval": [
+            4.6,
+            6.4
+          ],
+          "worst_rounding_interval": [
+            13,
+            15
+          ]
+        },
+        {
+          "mode": "full",
+          "key": "light2-hall-3-new-full-rays",
+          "median": 7.988,
+          "p95": 8.353,
+          "wall": 12.881,
+          "video_memory_mb": 993.3,
+          "size": [
+            1920,
+            1080
+          ],
+          "point_codes": [
+            59,
+            38,
+            36,
+            74,
+            16
+          ],
+          "abs_errors": [
+            6,
+            1,
+            5,
+            14,
+            2
+          ],
+          "mae": 5.6,
+          "worst": 14,
+          "mae_rounding_interval": [
+            4.6,
+            6.6
+          ],
+          "worst_rounding_interval": [
+            13,
+            15
+          ]
+        }
+      ],
+      "vulkan": [
+        {
+          "mode": "native",
+          "key": "light2-hall-1-godot-best",
+          "median": 4.165,
+          "p95": 4.383,
+          "wall": 6.116,
+          "video_memory_mb": 683.4,
+          "size": [
+            1920,
+            1080
+          ],
+          "point_codes": [
+            60,
+            29,
+            35,
+            71,
+            25
+          ],
+          "abs_errors": [
+            7,
+            8,
+            4,
+            11,
+            11
+          ],
+          "mae": 8.2,
+          "worst": 11,
+          "mae_rounding_interval": [
+            7.2,
+            9.2
+          ],
+          "worst_rounding_interval": [
+            10,
+            12
+          ]
+        },
+        {
+          "mode": "quarter",
+          "key": "light2-hall-2-new-quarter-rays",
+          "median": 4.683,
+          "p95": 4.792,
+          "wall": 6.27,
+          "video_memory_mb": 707.9,
+          "size": [
+            1920,
+            1080
+          ],
+          "point_codes": [
+            50,
+            33,
+            34,
+            68,
+            10
+          ],
+          "abs_errors": [
+            3,
+            4,
+            3,
+            8,
+            4
+          ],
+          "mae": 4.4,
+          "worst": 8,
+          "mae_rounding_interval": [
+            3.4,
+            5.4
+          ],
+          "worst_rounding_interval": [
+            7,
+            9
+          ]
+        },
+        {
+          "mode": "full",
+          "key": "light2-hall-3-new-full-rays",
+          "median": 9.262,
+          "p95": 9.427,
+          "wall": 14.397,
+          "video_memory_mb": 856.6,
+          "size": [
+            1920,
+            1080
+          ],
+          "point_codes": [
+            50,
+            33,
+            34,
+            68,
+            10
+          ],
+          "abs_errors": [
+            3,
+            4,
+            3,
+            8,
+            4
+          ],
+          "mae": 4.4,
+          "worst": 8,
+          "mae_rounding_interval": [
+            3.4,
+            5.4
+          ],
+          "worst_rounding_interval": [
+            7,
+            9
+          ]
+        }
+      ]
+    },
+    "observed_front": {
+      "d3d12": [
+        "native"
+      ],
+      "vulkan": [
+        "native",
+        "quarter"
+      ],
+      "robust": [
+        "native",
+        "quarter"
+      ]
+    },
+    "robust_rows": [
+      {
+        "mode": "native",
+        "median": 4.549,
+        "p95": 4.806,
+        "wall": 6.335,
+        "mae": 8.2,
+        "worst": 11,
+        "mae_rounding_interval": [
+          7.2,
+          9.2
+        ],
+        "worst_rounding_interval": [
+          10,
+          12
+        ]
+      },
+      {
+        "mode": "quarter",
+        "median": 4.683,
+        "p95": 4.838,
+        "wall": 7.589,
+        "mae": 5.4,
+        "worst": 14,
+        "mae_rounding_interval": [
+          4.6,
+          6.4
+        ],
+        "worst_rounding_interval": [
+          13,
+          15
+        ]
+      },
+      {
+        "mode": "full",
+        "median": 9.262,
+        "p95": 9.427,
+        "wall": 14.397,
+        "mae": 5.6,
+        "worst": 14,
+        "mae_rounding_interval": [
+          4.6,
+          6.6
+        ],
+        "worst_rounding_interval": [
+          13,
+          15
+        ]
+      }
+    ]
+  },
+  "reflection_preservation": {
+    "warning": "Same-backend full-ray JPEG target, not physical truth or perceptual quality.",
+    "by_driver": {
+      "d3d12": [
+        {
+          "mode": "native",
+          "key": "reflections-palace-2-godot",
+          "median": 3.693,
+          "p95": 3.834,
+          "wall": 3.972,
+          "video_memory_mb": 760.3,
+          "size": [
+            1920,
+            1080
+          ],
+          "whole_mae_to_full": 7.566349826388889,
+          "floor_mae_to_full": 13.164477996254682,
+          "sphere_mae_to_full": 14.625684864276408,
+          "floor_pixels_over10": 61.71202013108614,
+          "sphere_pixels_over10": 49.14960826655721
+        },
+        {
+          "mode": "quarter",
+          "key": "reflections-palace-4-traced-quarter-rays",
+          "median": 4.956,
+          "p95": 5.109,
+          "wall": 5.465,
+          "video_memory_mb": 861.8,
+          "size": [
+            1920,
+            1080
+          ],
+          "whole_mae_to_full": 1.1899327256944445,
+          "floor_mae_to_full": 0.8416227762172285,
+          "sphere_mae_to_full": 2.2945883080803573,
+          "floor_pixels_over10": 0.13810861423220974,
+          "sphere_pixels_over10": 3.7834847322113756
+        },
+        {
+          "mode": "full",
+          "key": "reflections-palace-3-traced",
+          "median": 5.685,
+          "p95": 5.834,
+          "wall": 6.21,
+          "video_memory_mb": 903.8,
+          "size": [
+            1920,
+            1080
+          ],
+          "whole_mae_to_full": 0,
+          "floor_mae_to_full": 0,
+          "sphere_mae_to_full": 0,
+          "floor_pixels_over10": 0,
+          "sphere_pixels_over10": 0
+        }
+      ],
+      "vulkan": [
+        {
+          "mode": "native",
+          "key": "reflections-palace-2-godot",
+          "median": 3.225,
+          "p95": 3.402,
+          "wall": 3.577,
+          "video_memory_mb": 623.5,
+          "size": [
+            1920,
+            1080
+          ],
+          "whole_mae_to_full": 7.033120659722222,
+          "floor_mae_to_full": 12.88213366104869,
+          "sphere_mae_to_full": 12.175027810992331,
+          "floor_pixels_over10": 65.11967462546816,
+          "sphere_pixels_over10": 48.471436474934414
+        },
+        {
+          "mode": "quarter",
+          "key": "reflections-palace-4-traced-quarter-rays",
+          "median": 4.661,
+          "p95": 4.819,
+          "wall": 5.177,
+          "video_memory_mb": 724.9,
+          "size": [
+            1920,
+            1080
+          ],
+          "whole_mae_to_full": 1.0350947627314815,
+          "floor_mae_to_full": 0.7962585830212234,
+          "sphere_mae_to_full": 2.4819421888292017,
+          "floor_pixels_over10": 0.2756320224719101,
+          "sphere_pixels_over10": 5.577070654792712
+        },
+        {
+          "mode": "full",
+          "key": "reflections-palace-3-traced",
+          "median": 5.53,
+          "p95": 5.689,
+          "wall": 6.112,
+          "video_memory_mb": 766.9,
+          "size": [
+            1920,
+            1080
+          ],
+          "whole_mae_to_full": 0,
+          "floor_mae_to_full": 0,
+          "sphere_mae_to_full": 0,
+          "floor_pixels_over10": 0,
+          "sphere_pixels_over10": 0
+        }
+      ]
+    },
+    "robust_rows": [
+      {
+        "mode": "native",
+        "median": 3.693,
+        "p95": 3.834,
+        "wall": 3.972,
+        "whole_mae_to_full": 7.566349826388889,
+        "floor_mae_to_full": 13.164477996254682,
+        "sphere_mae_to_full": 14.625684864276408
+      },
+      {
+        "mode": "quarter",
+        "median": 4.956,
+        "p95": 5.109,
+        "wall": 5.465,
+        "whole_mae_to_full": 1.1899327256944445,
+        "floor_mae_to_full": 0.8416227762172285,
+        "sphere_mae_to_full": 2.4819421888292017
+      },
+      {
+        "mode": "full",
+        "median": 5.685,
+        "p95": 5.834,
+        "wall": 6.21,
+        "whole_mae_to_full": 0,
+        "floor_mae_to_full": 0,
+        "sphere_mae_to_full": 0
+      }
+    ],
+    "front": [
+      "native",
+      "quarter",
+      "full"
+    ]
+  },
+  "harbor": {
+    "quality_unknown": true,
+    "by_driver": {
+      "d3d12": {
+        "rows": [
+          {
+            "mode": "together-1-all-off",
+            "key": "together-1-all-off",
+            "median": 2.879,
+            "p95": 3.181,
+            "wall": 3.388,
+            "video_memory_mb": 931.7,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 0,
+            "quality": null
+          },
+          {
+            "mode": "together-2-reflections",
+            "key": "together-2-reflections",
+            "median": 3.876,
+            "p95": 4.02,
+            "wall": 4.156,
+            "video_memory_mb": 1052.4,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 1,
+            "quality": null
+          },
+          {
+            "mode": "together-3-sky",
+            "key": "together-3-sky",
+            "median": 3.456,
+            "p95": 3.647,
+            "wall": 3.814,
+            "video_memory_mb": 953.7,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 1,
+            "quality": null
+          },
+          {
+            "mode": "together-4-film-look",
+            "key": "together-4-film-look",
+            "median": 3.229,
+            "p95": 3.422,
+            "wall": 3.611,
+            "video_memory_mb": 933.3,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 1,
+            "quality": null
+          },
+          {
+            "mode": "together-5-water",
+            "key": "together-5-water",
+            "median": 3.599,
+            "p95": 3.735,
+            "wall": 4.136,
+            "video_memory_mb": 974.5,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 1,
+            "quality": null
+          },
+          {
+            "mode": "together-6-all-on",
+            "key": "together-6-all-on",
+            "median": 5.237,
+            "p95": 5.357,
+            "wall": 5.948,
+            "video_memory_mb": 1147.2,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 4,
+            "quality": null
+          },
+          {
+            "mode": "together-7-all-on-full-rays",
+            "key": "together-7-all-on-full-rays",
+            "median": 5.534,
+            "p95": 5.656,
+            "wall": 6.095,
+            "video_memory_mb": 1189.2,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 4,
+            "quality": null
+          }
+        ],
+        "additive_all_on_prediction": 5.523,
+        "measured_all_on": 5.237,
+        "residual": -0.2859999999999996,
+        "cost_only": [
+          {
+            "budget_ms": 4,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky"
+              ],
+              "predicted_cost": 3.806,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "max_measured_count": 1
+          },
+          {
+            "budget_ms": 4.5,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky"
+              ],
+              "predicted_cost": 3.806,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "max_measured_count": 1
+          },
+          {
+            "budget_ms": 4.7,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky",
+                "together-5-water"
+              ],
+              "predicted_cost": 4.526,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "max_measured_count": 1
+          },
+          {
+            "budget_ms": 5.3,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky",
+                "together-5-water"
+              ],
+              "predicted_cost": 4.526,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water",
+              "together-6-all-on"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "max_measured_count": 4
+          },
+          {
+            "budget_ms": 5.4,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky",
+                "together-5-water"
+              ],
+              "predicted_cost": 4.526,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water",
+              "together-6-all-on"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water",
+              "together-6-all-on"
+            ],
+            "max_measured_count": 4
+          },
+          {
+            "budget_ms": 6.25,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky",
+                "together-5-water",
+                "together-2-reflections"
+              ],
+              "predicted_cost": 5.523,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water",
+              "together-6-all-on",
+              "together-7-all-on-full-rays"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water",
+              "together-6-all-on",
+              "together-7-all-on-full-rays"
+            ],
+            "max_measured_count": 4
+          }
+        ]
+      },
+      "vulkan": {
+        "rows": [
+          {
+            "mode": "together-1-all-off",
+            "key": "together-1-all-off",
+            "median": 2.365,
+            "p95": 2.656,
+            "wall": 2.876,
+            "video_memory_mb": 754.9,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 0,
+            "quality": null
+          },
+          {
+            "mode": "together-2-reflections",
+            "key": "together-2-reflections",
+            "median": 3.281,
+            "p95": 3.534,
+            "wall": 3.697,
+            "video_memory_mb": 875.5,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 1,
+            "quality": null
+          },
+          {
+            "mode": "together-3-sky",
+            "key": "together-3-sky",
+            "median": 2.8,
+            "p95": 3.089,
+            "wall": 3.344,
+            "video_memory_mb": 776.8,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 1,
+            "quality": null
+          },
+          {
+            "mode": "together-4-film-look",
+            "key": "together-4-film-look",
+            "median": 2.625,
+            "p95": 2.886,
+            "wall": 3.074,
+            "video_memory_mb": 756.3,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 1,
+            "quality": null
+          },
+          {
+            "mode": "together-5-water",
+            "key": "together-5-water",
+            "median": 3.061,
+            "p95": 3.259,
+            "wall": 3.644,
+            "video_memory_mb": 798.4,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 1,
+            "quality": null
+          },
+          {
+            "mode": "together-6-all-on",
+            "key": "together-6-all-on",
+            "median": 4.725,
+            "p95": 4.882,
+            "wall": 5.629,
+            "video_memory_mb": 970.7,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 4,
+            "quality": null
+          },
+          {
+            "mode": "together-7-all-on-full-rays",
+            "key": "together-7-all-on-full-rays",
+            "median": 5.03,
+            "p95": 5.161,
+            "wall": 5.67,
+            "video_memory_mb": 1012.7,
+            "size": [
+              1920,
+              1080
+            ],
+            "count": 4,
+            "quality": null
+          }
+        ],
+        "additive_all_on_prediction": 4.671999999999999,
+        "measured_all_on": 4.725,
+        "residual": 0.053000000000000824,
+        "cost_only": [
+          {
+            "budget_ms": 4,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky",
+                "together-5-water"
+              ],
+              "predicted_cost": 3.7559999999999993,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "max_measured_count": 1
+          },
+          {
+            "budget_ms": 4.5,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky",
+                "together-5-water"
+              ],
+              "predicted_cost": 3.7559999999999993,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "max_measured_count": 1
+          },
+          {
+            "budget_ms": 4.7,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky",
+                "together-5-water",
+                "together-2-reflections"
+              ],
+              "predicted_cost": 4.671999999999999,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water"
+            ],
+            "max_measured_count": 1
+          },
+          {
+            "budget_ms": 5.3,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky",
+                "together-5-water",
+                "together-2-reflections"
+              ],
+              "predicted_cost": 4.671999999999999,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water",
+              "together-6-all-on",
+              "together-7-all-on-full-rays"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water",
+              "together-6-all-on",
+              "together-7-all-on-full-rays"
+            ],
+            "max_measured_count": 4
+          },
+          {
+            "budget_ms": 5.4,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky",
+                "together-5-water",
+                "together-2-reflections"
+              ],
+              "predicted_cost": 4.671999999999999,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water",
+              "together-6-all-on",
+              "together-7-all-on-full-rays"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water",
+              "together-6-all-on",
+              "together-7-all-on-full-rays"
+            ],
+            "max_measured_count": 4
+          },
+          {
+            "budget_ms": 6.25,
+            "greedy_count_only": {
+              "subset": [
+                "together-4-film-look",
+                "together-3-sky",
+                "together-5-water",
+                "together-2-reflections"
+              ],
+              "predicted_cost": 4.671999999999999,
+              "measured": false
+            },
+            "measured_median_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water",
+              "together-6-all-on",
+              "together-7-all-on-full-rays"
+            ],
+            "measured_p95_feasible": [
+              "together-1-all-off",
+              "together-2-reflections",
+              "together-3-sky",
+              "together-4-film-look",
+              "together-5-water",
+              "together-6-all-on",
+              "together-7-all-on-full-rays"
+            ],
+            "max_measured_count": 4
+          }
+        ]
+      }
+    },
+    "robust_rows": [
+      {
+        "mode": "together-1-all-off",
+        "median": 2.879,
+        "p95": 3.181,
+        "wall": 3.388,
+        "quality": null,
+        "count": 0
+      },
+      {
+        "mode": "together-2-reflections",
+        "median": 3.876,
+        "p95": 4.02,
+        "wall": 4.156,
+        "quality": null,
+        "count": 1
+      },
+      {
+        "mode": "together-3-sky",
+        "median": 3.456,
+        "p95": 3.647,
+        "wall": 3.814,
+        "quality": null,
+        "count": 1
+      },
+      {
+        "mode": "together-4-film-look",
+        "median": 3.229,
+        "p95": 3.422,
+        "wall": 3.611,
+        "quality": null,
+        "count": 1
+      },
+      {
+        "mode": "together-5-water",
+        "median": 3.599,
+        "p95": 3.735,
+        "wall": 4.136,
+        "quality": null,
+        "count": 1
+      },
+      {
+        "mode": "together-6-all-on",
+        "median": 5.237,
+        "p95": 5.357,
+        "wall": 5.948,
+        "quality": null,
+        "count": 4
+      },
+      {
+        "mode": "together-7-all-on-full-rays",
+        "median": 5.534,
+        "p95": 5.656,
+        "wall": 6.095,
+        "quality": null,
+        "count": 4
+      }
+    ],
+    "robust_measured_p95_feasibility": [
+      {
+        "budget": 4,
+        "rows": [
+          "together-1-all-off",
+          "together-3-sky",
+          "together-4-film-look",
+          "together-5-water"
+        ]
+      },
+      {
+        "budget": 4.5,
+        "rows": [
+          "together-1-all-off",
+          "together-2-reflections",
+          "together-3-sky",
+          "together-4-film-look",
+          "together-5-water"
+        ]
+      },
+      {
+        "budget": 4.7,
+        "rows": [
+          "together-1-all-off",
+          "together-2-reflections",
+          "together-3-sky",
+          "together-4-film-look",
+          "together-5-water"
+        ]
+      },
+      {
+        "budget": 5.3,
+        "rows": [
+          "together-1-all-off",
+          "together-2-reflections",
+          "together-3-sky",
+          "together-4-film-look",
+          "together-5-water"
+        ]
+      },
+      {
+        "budget": 5.4,
+        "rows": [
+          "together-1-all-off",
+          "together-2-reflections",
+          "together-3-sky",
+          "together-4-film-look",
+          "together-5-water",
+          "together-6-all-on"
+        ]
+      },
+      {
+        "budget": 6.25,
+        "rows": [
+          "together-1-all-off",
+          "together-2-reflections",
+          "together-3-sky",
+          "together-4-film-look",
+          "together-5-water",
+          "together-6-all-on",
+          "together-7-all-on-full-rays"
+        ]
+      }
+    ]
+  }
+}
