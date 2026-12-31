@@ -1,0 +1,25 @@
+# P2 source intake 90: repeated poles and idle state update
+
+35 new selected works disjoint from 2,940 canonical works at 73a2d42ef54f05b28c0581c64f743d1e60603981; prospective 2,975/11,003. 70 actual selected declaration and proof-body excerpts across 34808 LF-split module lines, not entire proof verification. Exact metadata, README and source module blobs listed, FNV1a64 over UTF16 code units of exact LF-joined excerpt, no appended newline. Whole-module lexical check did not detect sorry/admit/axiom; not a proof assurance. Fresh board check mathdot bf6c9467a24c384a09d6a12cf8eea650d17ce5eb; ledger 184867dbd58008d5f5c85144749bffd0cbe3bf1d, FAILED c7d37281d2a4489cb4f1eae6caff17fdd07e90d5, SWARM 166528b06d233a172ccf77c65566c048a87c9843, Cloud board 21a24d76e4cb4ce16e7478375de83f663ee606e0 blob 2d14e92e0778077b47344d749868113749e1262f. No upstream execution, shared source, PC, engine or default changes.
+
+## Narrow computation lead: exact fast-forward linear settling
+
+2310.09808 RationalTransforms.lean L328–336 gives repeated-pole inverse Z-transform in geometric times binomial/falling factorial form; L1439–1446 gives an alternative binomial formulation. Inspired checking a common two-stage linear relaxation, not claiming new mathematics. Consider constant input u, two states whose residuals to u satisfy e_(t+1)=r e_t, g_(t+1)=r g_t+(1-r)e_t, with the *previous* stage-one state used (different from code paths that update e first). In this restricted case transition = r I+(1-r)N where N^2=0. Exact n-step transition has diagonal p=r^n and offdiagonal q=n(1-r)r^(n-1), with q=0 for n=0; r=0 allowed using ordinary 0^0 convention at n=1. Derivation is binomial theorem, straightforward known method. Store two states and n, fast-forward only if r/u unchanged for all skipped ticks, no intermediate dependents, no procedural noise, clamps, state triggers, nonlinear interactions or observable samples. Could be useful for explicitly idle interpolation/animation smoothing. No broader engine applicability inferred.
+
+Ordinary strong baseline: exact binary power of same structured transition, not generic dense matrix. Also ordinary per-tick recurrence. Synthetic 1056 cases across six r values 0,.05,.5,.95,.9999,1, eleven skip counts 0 to4096 and 16 deterministic initial states each. Coefficients r quantized f32 then d=1-r calculated in double. Exact float64 closed form maximum absolute state discrepancy against float64 stepping 4.996e−15; binary power 4.052e−14. Separately rounded float32 applied to closed-form coefficients and final state max 7.579e−8, compared with f32 stepped recurrence max 6.670e−6 versus float64 stepping. This changes individual float32 results vs stepped baseline in 446/1056 cases; not bit identical; important refusal if deterministic bit parity or per-step observability required. Float64 reference not exact rational, no hardware FMA/exp accuracy or runtime claim.
+
+Operation accounting: 466,176 two-state ordinary stepping updates across cases vs 7,776 structured composition steps for per-case ordinary binary powering. Closed form per case one or two power evaluations and a few scalar arithmetic ops; actual pow cost and break-even not measured. Precompute p,q for fixed n/r or reuse across many objects, which is also possible for binary power and is an important ordinary baseline. If no time needed during sleep or static state already, skip entirely. Retain as documented routine, not engine proposal; standard closed form is already known. No claim of graphics or observed frame rate gain.
+
+Reproducible original JS:
+```js
+const F=Math.fround,ns=[0,1,2,3,7,15,31,63,127,511,4096],rs=[0,.05,.5,.95,.9999,1];
+let seed=203;const rnd=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296};
+let mxForm=0,mxBin=0,mx32=0,mxIter32=0,totalSteps=0,totalPows=0,bitDiff=0,cases=0;
+for(let r0 of rs)for(let n of ns)for(let trial=0;trial<16;trial++){let r=F(r0),d=1-r,e=F(2*rnd()-1),g=F(2*rnd()-1),x=e,y=g,x32=e,y32=g;for(let i=0;i<n;i++){[x,y]=[r*x,d*x+r*y];[x32,y32]=[F(r*x32),F(F(d*x32)+F(r*y32))]}totalSteps+=n;
+let p=r**n,q=n===0?0:n*d*r**(n-1),closed=[p*e,p*g+q*e];
+let a=1,b=0,c=r,h=d,k=n,ops=0;while(k>0){if(k%2){[a,b]=[a*c,a*h+b*c];ops++}k=Math.floor(k/2);if(k){[c,h]=[c*c,2*c*h];ops++}}totalPows+=ops;let bin=[a*e,a*g+b*e];
+let p32=F(p),q32=F(q),cl32=[F(p32*e),F(F(p32*g)+F(q32*e))];let err=(u,v)=>Math.max(Math.abs(u[0]-v[0]),Math.abs(u[1]-v[1]));mxForm=Math.max(mxForm,err(closed,[x,y]));mxBin=Math.max(mxBin,err(bin,[x,y]));mx32=Math.max(mx32,err(cl32,[x,y]));mxIter32=Math.max(mxIter32,err([x32,y32],[x,y]));bitDiff+=cl32.some((v,i)=>!Object.is(v,[x32,y32][i]));cases++;}
+console.log({cases,mxForm,mxBin,mx32,mxIter32,totalSteps,totalPows,bitDiff})
+```
+
+Other screened source candidates: weighted Gram eigensystem (2410.12994) conventional SVD/Nystrom; TV denoising primal-dual objective certificate (2410.08404) standard 1D TV solver; dyadic Hough line variance (2311.10064) only uniform model, not raster visual result; symmetric-conjugate splitting (2401.04196) Hermitian guarantee under assumptions but ordinary Strang first. No engine proposal.
