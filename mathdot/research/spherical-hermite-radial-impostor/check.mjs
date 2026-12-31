@@ -51,4 +51,30 @@ function rays(sh,M,views=3,grid=19){
  for(let i=0;i<views;i++){let a=.033*i+.23,k=unit([Math.sin(a),.15,Math.cos(a)]),right=unit(cross([0,1,0],k)),up=cross(k,right),d=mul(k,-1);for(let y=0;y<grid;y++)for(let x=0;x<grid;x++){let o=add(mul(k,2),add(mul(right,2.6*(x/(grid-1)-.5)),mul(up,2.6*(y/(grid-1)-.5)))),A=hit(sh,null,o,d,96),B=hit(sh,M,o,d,96),key=x+y*grid;n++;if(!A||!B){if(!!A!==!!B)mismatch++;last.delete(key);continue;}valid++;let e=B.t-A.t;ts+=e*e;nes+=angle(A.n,B.n)**2;let p=last.get(key);if(p!==undefined)flicker+=Math.abs(e-p);last.set(key,e)}}
  return {rays:n,silhouetteMismatch:mismatch,bothHit:valid,hitRms:Math.sqrt(ts/valid),hitNormalRms:Math.sqrt(nes/valid),meanMotionErrorDiff:flicker/valid}}
 function run(){const dirs=Array.from({length:2600},randDir),result=[];for(const sh of shapes){for(const M of [bake(sh,16,"hermite"),bake(sh,16,"catmull"),bake(sh,32,"bilinear"),bake(sh,32,"catmull"),bake(sh,32,"bspline"),bake(sh,16,"hermite",32),bake(sh,32,"catmull",32)]){const r=evaluate(sh,M,dirs);Object.assign(r,{shape:sh.name,method:M.method,N:M.N,bits:M.bits,bytes:M.bytes});if(M.bits===16&&(M.method==="hermite"||M.N===32))Object.assign(r,rays(sh,M));result.push(r)}}return result}
-if(typeof process!=="undefined"&&process.stdout) console.log(JSON.stringify(run(),null,2));
+
+// Optional visual: node check.mjs --visual > comparison.svg
+function pngData(w,h,rgb){
+ const out=[137,80,78,71,13,10,26,10],u=n=>[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255];
+ function crc(a){let c=0xffffffff;for(const v of a){c^=v;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0}
+ function chunk(name,data){let n=[...name].map(x=>x.charCodeAt(0));out.push(...u(data.length),...n,...data,...u(crc(n.concat(data))))}
+ chunk("IHDR",[...u(w),...u(h),8,2,0,0,0]);
+ let z=[120,1],raw=[];for(let j=0;j<h;j++)raw.push(0,...rgb.slice(j*w*3,(j+1)*w*3));
+ let a=1,b=0;for(const v of raw){a=(a+v)%65521;b=(b+a)%65521}
+ for(let i=0;i<raw.length;i+=65535){let n=Math.min(65535,raw.length-i),q=65535-n;z.push(i+n===raw.length?1:0,n&255,n>>8,q&255,q>>8,...raw.slice(i,i+n))}
+ z.push(...u((b<<16)|a));chunk("IDAT",z);chunk("IEND",[]);
+ const abc="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";let base="";for(let i=0;i<out.length;i+=3){let x=(out[i]<<16)|((out[i+1]||0)<<8)|(out[i+2]||0);base+=abc[(x>>>18)&63]+abc[(x>>>12)&63]+(i+1<out.length?abc[(x>>>6)&63]:"=")+(i+2<out.length?abc[x&63]:"=")}
+ return "data:image/png;base64,"+base;
+}
+function visual(){
+ const res=48,cell=232,figWidth=1000,figHeight=2120;
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+figWidth+'" height="'+figHeight+'" viewBox="0 0 '+figWidth+' '+figHeight+'"><rect width="100%" height="100%" fill="#171d27"/>';
+ const label=(x,y,s,size=18)=>'<text x="'+x+'" y="'+y+'" font-family="sans-serif" font-size="'+size+'" fill="#f1f5f9">'+s+'</text>';
+ svg+=label(20,27,"Authored radial surfaces · exact geometry vs equal-storage approximants",23)+label(20,51,"48×48 orthographic ray witness, display enlarged. Normal colors highlight seams; same light and ray scan.",15);
+ const names=["Exact reference","Bilinear R16 32²","Hermite RGBA16 16²","Prefiltered B-spline R16 32²"];for(let j=0;j<4;j++)svg+=label(20+j*245,82,names[j],15);
+ for(let si=0;si<2;si++){let sh=shapes[si===0?1:2],methods=[null,bake(sh,32,"bilinear"),bake(sh,16,"hermite"),bake(sh,32,"bspline")];
+ for(let v=0;v<2;v++){let a=.23+v*.066,k=unit([Math.sin(a),.15,Math.cos(a)]),right=unit(cross([0,1,0],k)),up=cross(k,right),d=mul(k,-1),light=unit(add(k,add(mul(right,-.9),mul(up,1.2)))),halfway=unit(add(light,k));let y0=112+(si*2+v)*500;svg+=label(20,y0-8,sh.name+" surface / camera "+(v+1)+" · shaded top, normal map below",17);
+ for(let j=0;j<4;j++){let rgb=[],nrgb=[];for(let y=0;y<res;y++)for(let x=0;x<res;x++){let o=add(mul(k,2),add(mul(right,2.6*((x+.5)/res-.5)),mul(up,2.6*(.5-(y+.5)/res)))),I=hit(sh,methods[j],o,d,96);if(!I){rgb.push(18,22,29);nrgb.push(18,22,29);continue;}let nl=Math.max(0,dot(I.n,light)),nh=Math.max(0,dot(I.n,halfway)),S=.10+.62*nl+.6*nh**45;for(let ch of [1,.81,.60])rgb.push(Math.round(255*Math.sqrt(clamp(ch*S,0,1))));for(let n of [dot(I.n,right),dot(I.n,up),dot(I.n,k)])nrgb.push(Math.round(clamp(.5+.5*n,0,1)*255))}
+ const X=20+j*245;for(const [i,A] of [rgb,nrgb].entries())svg+='<image x="'+X+'" y="'+(y0+i*(cell+8))+'" width="'+cell+'" height="'+cell+'" image-rendering="pixelated" xlink:href="'+pngData(res,res,A)+'"/>';}
+ }}return svg+"</svg>\n";
+}
+\nif(typeof process!=="undefined"&&process.stdout) console.log(process.argv.includes("--visual")?visual():JSON.stringify(run(),null,2));
