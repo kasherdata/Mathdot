@@ -35,7 +35,7 @@ extern "C" int set_mesh(int which,const float* data,const int*ids,int n){
 static bool clip(double o,double d,double lo,double hi,double &a,double&b){if(abs(d)<1e-15)return o>=lo&&o<=hi;double u=(lo-o)/d,v=(hi-o)/d;if(u>v)swap(u,v);a=max(a,u);b=min(b,v);return a<=b;}
 static bool boxhit(Box b,Ray r,double t0,double t1,double &dist){for(int i=0;i<3;i++)if(!clip(r.o.at(i),r.d.at(i),b.lo.at(i)-1e-10,b.hi.at(i)+1e-10,t0,t1))return false;dist=t0;return true;}
 static bool triHit(const Tri&t,Ray r,double t0,double t1,Hit&h,bool shadow){
- V e1=t.p[1]-t.p[0],e2=t.p[2]-t.p[0],p=cross(r.d,e2);double det=dot(e1,p);if(abs(det)<1e-14)return false;double inv=1/det;V s=r.o-t.p[0];double u=dot(s,p)*inv;if(u<0||u>1)return false;V q=cross(s,e1);double v=dot(r.d,q)*inv;if(v<0||u+v>1)return false;double z=dot(e2,q)*inv;if(z<t0||z>t1||z>=h.t)return false;
+ V e1=t.p[1]-t.p[0],e2=t.p[2]-t.p[0],p=cross(r.d,e2);double det=dot(e1,p);if(abs(det)<1e-14)return false;double inv=1/det;V s=r.o-t.p[0];double u=dot(s,p)*inv;if(u< -1e-12||u>1+1e-12)return false;V q=cross(s,e1);double v=dot(r.d,q)*inv;if(v< -1e-12||u+v>1+1e-12)return false;double z=dot(e2,q)*inv;if(z<t0||z>t1||z>=h.t)return false;
  h.t=z;h.ok=true;if(!shadow){h.p=r.o+r.d*z;h.gn=norm(cross(e1,e2));h.n=norm(t.n[0]*(1-u-v)+t.n[1]*u+t.n[2]*v);if(dot(h.n,h.gn)<0)h.n=h.n*-1;h.id=t.id;}return true;
 }
 static Hit trace(int which,Ray r,double t0,double t1,Stats *st=nullptr,bool shadow=false){
