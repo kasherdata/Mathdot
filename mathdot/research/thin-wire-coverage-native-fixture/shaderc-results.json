@@ -1,0 +1,84 @@
+{
+  "vertex": {
+    "status": 0,
+    "log": "",
+    "bytes": 1864,
+    "sha256": "416dc033b720f9beb48d67906adfc444ba6e0ef7ba2e500a35d2eda4856cd7af",
+    "instructions": 103,
+    "builtins": [
+      42
+    ],
+    "execution_modes": [],
+    "capabilities": [
+      1
+    ],
+    "texture_fetch_sites": 0,
+    "sample_mask_decorated": false
+  },
+  "hardware_fragment": {
+    "status": 0,
+    "log": "",
+    "bytes": 2276,
+    "sha256": "0d8e2534abea1b750fd385ac629b11bf9a47a3d615726aac1969aae7066326d6",
+    "instructions": 143,
+    "builtins": [],
+    "execution_modes": [
+      [
+        4,
+        7
+      ]
+    ],
+    "capabilities": [
+      1
+    ],
+    "texture_fetch_sites": 0,
+    "sample_mask_decorated": false
+  },
+  "explicit_fragment": {
+    "status": 0,
+    "log": "",
+    "bytes": 4584,
+    "sha256": "b7b97d70ff1c8fa259002837f80040c54c9add2b77137386b4912c0e2a7bbb91",
+    "instructions": 272,
+    "builtins": [
+      20,
+      15
+    ],
+    "execution_modes": [
+      [
+        4,
+        7
+      ]
+    ],
+    "capabilities": [
+      1
+    ],
+    "texture_fetch_sites": 0,
+    "sample_mask_decorated": true
+  },
+  "read_samples": {
+    "status": 0,
+    "log": "",
+    "bytes": 1996,
+    "sha256": "31edd8127224a0d6bf97dde2a0a73e84d3b676b95ba6ce6f9dfe6f3e02cb2064",
+    "instructions": 122,
+    "builtins": [
+      28,
+      25
+    ],
+    "execution_modes": [
+      [
+        4,
+        17,
+        8,
+        8,
+        1
+      ]
+    ],
+    "capabilities": [
+      1
+    ],
+    "texture_fetch_sites": 2,
+    "sample_mask_decorated": false
+  }
+}
