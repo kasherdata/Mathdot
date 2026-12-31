@@ -135,7 +135,7 @@ def curves(dense=True,matched=False):
  co=bpy.data.hair_curves.new('Original author native hair curves');co.add_curves(sizes)
  arr=np.concatenate(p).astype(np.float32);rr=np.concatenate(rad).astype(np.float32)
  co.attributes['position'].data.foreach_set('vector',arr.ravel())
-  a=co.attributes.get('radius')or co.attributes.new('radius','FLOAT','POINT');a.data.foreach_set('value',rr)
+ a=co.attributes.get('radius')or co.attributes.new('radius','FLOAT','POINT');a.data.foreach_set('value',rr)
  # Explicit polyline curve primitive; no inferred interpolation geometry or source private assets.
  o=bpy.data.objects.new('Dense native groom' if dense else '48-fiber production curve groom',co);bpy.context.scene.collection.objects.link(o);co.materials.append(hairmat())
  if CLEAR:
