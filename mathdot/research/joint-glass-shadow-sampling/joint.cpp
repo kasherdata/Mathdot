@@ -89,4 +89,11 @@ int main(int argc,char**argv){assert(argc==2);string out=argv[1];cout<<setprecis
  for(int seed=0;seed<8;seed++)for(int i=0;i<250;i++){V s=norm({.33+.05*rand01(seed+770),1,.13+.07*rand01(seed+900)});auto A=disk(s,3,32);P p={-.69+.3*(rand01(i+seed*333+17)-.5),-.9+1.8*rand01(i+seed*333+921)};double move=-.1+.2*rand01(seed+2200);bool two=seed%2;accum(hold16,eval(p,A,32,move,two,true,16,uint64_t(seed+7)*9911+i*117));accum(hold32,eval(p,A,32,move,two,true,32,uint64_t(seed+7)*9911+i*117));}
  cout<<"heldout16";stats(hold16);cout<<"\nheldout32";stats(hold32);cout<<"\n";
 
+ // Independent dense continuum-discretization check on held-out actual rays.
+ // No group/probe estimator state is used in the direct reference.
+ double e3264=0,e64128=0,eA=0,eC=0,mx3264=0,mx64128=0;int n=180;
+ auto refonly=[](P p,vector<Atom> const& D,double m,bool two){V z={};for(auto a:D)if(visible(p,a.d,m,true))z=add(z,mul(tint(colorID(p,a.d,two)),a.w));return z;};
+ for(int i=0;i<n;i++){V s=norm({.33+.05*rand01(i+18333),1,.13+.07*rand01(i+18400)});auto A=disk(s,3,32),B=disk(s,3,64),C=disk(s,3,128);P p={-.69+.3*(rand01(i+19017)-.5),-.9+1.8*rand01(i+19921)};double move=-.1+.2*rand01(i+21200);bool two=i%2;auto x=refonly(p,A,move,two),y=refonly(p,B,move,two),z=refonly(p,C,move,two);auto q=eval(p,A,32,move,two,true,16,i*1729+812);for(int k=0;k<3;k++){e3264+=pow(x[k]-y[k],2);e64128+=pow(y[k]-z[k],2);eA+=pow(q.angular[k]-z[k],2);eC+=pow(q.color[k]-z[k],2);}mx3264=max(mx3264,maxdiff(x,y));mx64128=max(mx64128,maxdiff(y,z));}
+ cout<<"independent_dense n "<<n<<" RMS32to64 "<<sqrt(e3264/(3*n))<<" RMS64to128 "<<sqrt(e64128/(3*n))<<" max32to64 "<<mx3264<<" max64to128 "<<mx64128<<" angular16_vs128 "<<sqrt(eA/(3*n))<<" color16_vs128 "<<sqrt(eC/(3*n))<<"\n";
+
 }
