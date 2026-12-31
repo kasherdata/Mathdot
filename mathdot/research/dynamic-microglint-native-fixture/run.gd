@@ -146,6 +146,7 @@ func full_frame(t:int, requested:int, timestamp:bool) -> Dictionary:
         for i in rd.get_captured_timestamps_count():
             marks[rd.get_captured_timestamp_name(i)]=rd.get_captured_timestamp_gpu_time(i)
         row["gpu_ns"]=marks
+        row["gpu_timestamp_frame"]=rd.get_captured_timestamps_frame()
     return row
 func bytes_hash(bytes:PackedByteArray)->String:
     var hashing=HashingContext.new()

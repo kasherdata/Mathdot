@@ -37,12 +37,14 @@ def mip_check(levels):
     return {"beyond_one_half_ulp":violations,"max_abs":max_abs}
 def timings(m):
     r=m["rows"];sync=np.array([x["total_cpu_sync_us"] for x in r],float)
-    vals=[]
+    vals=[];last_end=-1;last_frame=-1
     for x in r:
         k=x.get("gpu_ns",{})
         if all(n in k for n in ["update_begin","update_end","mip_end","draw_end"]):
             a=np.array([k[n] for n in ["update_begin","update_end","mip_end","draw_end"]],float)
-            if a[0]>0 and np.all(np.diff(a)>0):vals.append(np.diff(a)/1e6)
+            frame=x.get("gpu_timestamp_frame",-1)
+            if a[0]>0 and a[0]>last_end and frame>last_frame and np.all(np.diff(a)>0):
+                vals.append(np.diff(a)/1e6);last_end=a[-1];last_frame=frame
     return {"samples":len(r),"gpu_valid":len(vals),"median_gpu_ms_update_mip_draw":np.median(vals,axis=0).tolist() if len(vals)==len(r) else None,"p95_gpu_ms_update_mip_draw":np.percentile(vals,95,axis=0).tolist() if len(vals)==len(r) else None,"median_gpu_total_ms":float(np.median(np.sum(vals,axis=-1))) if len(vals)==len(r) else None,"median_total_cpu_sync_ms":float(np.median(sync)/1000),"p95_total_cpu_sync_ms":float(np.percentile(sync,95)/1000),"memory":{k:m[k] for k in ["mem_before","mem_after","cache_bytes"]}}
 def compare(full,sparse,uniform4=None,reference8=None,cpu_ref=False,images=None):
     P,M=load_run(full);Q,N=load_run(sparse);assert M["mode"]==0 and N["mode"]==1 and M["kind"]==N["kind"] and M["explicit"]==N["explicit"]
