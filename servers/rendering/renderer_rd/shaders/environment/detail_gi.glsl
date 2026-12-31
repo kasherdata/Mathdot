@@ -205,9 +205,9 @@ vec3 sky_light(vec3 world_dir) {
 
 // Reads one of the cascades where a ray hits. Neighboring rays can hit in different ones, so the index has to be marked as
 // non-uniform. Without that, all of them may read the cascade of one ray, even though the index comes from a loop.
-// The software driver Lavapipe reads the wrong places with that mark. There, each cascade is read by a constant number.
-#ifdef CONSTANT_CASCADES
-#define CASCADE_READER(m_name, m_textures) \
+// Reading each cascade by a constant number works with every driver. The software driver Lavapipe reads the wrong places
+// with the mark, so there everything is read that way.
+#define CASCADE_READER_CONSTANT(m_name, m_textures) \
 	vec4 m_name(uint c, vec3 uvw) { \
 		switch (c) { \
 			case 0u: return textureLod(sampler3D(m_textures[0], linear_sampler), uvw, 0.0); \
@@ -220,6 +220,8 @@ vec3 sky_light(vec3 world_dir) {
 			default: return textureLod(sampler3D(m_textures[7], linear_sampler), uvw, 0.0); \
 		} \
 	}
+#ifdef CONSTANT_CASCADES
+#define CASCADE_READER(m_name, m_textures) CASCADE_READER_CONSTANT(m_name, m_textures)
 #else
 #define CASCADE_READER(m_name, m_textures) \
 	vec4 m_name(uint c, vec3 uvw) { \
@@ -230,6 +232,9 @@ CASCADE_READER(read_sdf, sdf_cascades)
 CASCADE_READER(read_light, light_cascades)
 CASCADE_READER(read_aniso0, aniso0_cascades)
 CASCADE_READER(read_aniso1, aniso1_cascades)
+#ifdef MODE_TRACE
+CASCADE_READER_CONSTANT(read_sdf_anywhere, sdf_cascades)
+#endif
 
 vec3 voxel_light(uint c, vec3 uvw, vec3 ray_dir) {
 	vec2 e = vec2(0.5 / sdfgi.grid_size.x, 0.0);
@@ -362,8 +367,10 @@ bool visible_light(vec3 seen, vec4 surface, out vec3 light) {
 		for (uint c = 0u; c < sdfgi.max_cascades; c++) {
 			vec3 p = (world_pos - sdfgi.cascades[c].position) * sdfgi.cascades[c].to_cell;
 			if (all(greaterThan(p, vec3(2.0))) && all(lessThan(p, sdfgi.grid_size - 2.0))) {
-				// Things that move aren't in the voxels.
-				known = read_sdf(c, p / sdfgi.grid_size).r * 255.0 < 1.5;
+				// Things that move aren't in the voxels. Where this fails by mistake, a reflection counts as light, and rooms with
+				// polished floors get far too bright. So it is read in the safest way, and allows a whole cell of distance, because a
+				// surface can lie just between two layers of cells.
+				known = read_sdf_anywhere(c, p / sdfgi.grid_size).r * 255.0 < 2.1;
 				if (known) {
 					light = voxel_light(c, p / sdfgi.grid_size, world_dir);
 				}
