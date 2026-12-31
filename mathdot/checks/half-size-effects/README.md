@@ -41,7 +41,7 @@ Commit c4e67efd62, this folder's small scene, 1920 x 1080, Radeon RX 9060 XT. Gr
 - Mode 1 stays at full size with one cloud and matches mode 2 with 10 and 40.
 - Pictures: no errors, both drivers agree, 0.09 to 0.15 of 255 off on average.
 
-**Repaired since:** a fine dotted line where a flame meets the ground. The small depth picture changed between nearest and farthest on flat ground too, so the flame was cut at two heights in turn. Now it does that only at real edges, where the distances differ by more than 1 to 3 %. The repair was compared with software Vulkan only.
+**Repaired since:** a fine dotted line where a flame meets the ground. The small depth picture changed between nearest and farthest on flat ground too, so the flame was cut at two heights in turn. Now it does that only at real edges, where the distances differ by more than 1 to 3 %. Checked on the same PC at 5480db01a7: the line is gone with Direct3D 12 and Vulkan, 24 pictures without errors, and the gain is unchanged (three rounds with other jobs running: Direct3D 12, 1 cloud 0.73 to 0.67 ms, 10 clouds 2.31 to 1.06; Vulkan 0.68 to 0.62 and 1.96 to 0.97).
 
 ## Known limits
 
