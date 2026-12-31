@@ -15,8 +15,8 @@ func _run() -> void:
 	var mode: String=a.get("mode","validate")
 	var tier: String=a.get("tier","fine")
 	var count:=clampi(int(a.get("count","1")),1,64)
-	var attr:=a.get("attr","1")=="1"
-	var shadow:=a.get("shadow","1")=="1"
+	var attr: bool =a.get("attr","1")=="1"
+	var shadow: bool =a.get("shadow","1")=="1"
 	var path: String=a.get("out","res://generated/device")
 	if mode=="render" and DisplayServer.get_name()=="headless":
 		push_error("Render mode requires the actual target graphics backend and window. Headless is structural validation only.")
@@ -66,7 +66,7 @@ func _run() -> void:
 	RenderingServer.viewport_set_measure_render_time(view,true)
 	RenderingServer.set_default_clear_color(Color(0.1,0.11,0.13))
 	var frames:=clampi(int(a.get("frames","120")),60,600)
-	var capture:=a.get("capture","1")=="1"
+	var capture: bool =a.get("capture","1")=="1"
 	for _k in 30:
 		await process_frame
 		await RenderingServer.frame_post_draw
