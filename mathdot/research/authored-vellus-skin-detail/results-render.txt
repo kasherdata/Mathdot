@@ -1,0 +1,28 @@
+Actual 384²64-sample raw Cycles still batch; standard output retained metrics and tail; large visual tool output truncated some progress lines and front full JPEG, verified edge retained. Exact first-run source 177618efb; later subtle presentation separate.
+Time: 00:16.28 (Saving: 00:00.03)
+RENDERED rim_curved_repeat
+FIT sheen joint interior checker {'sheen_0.15': np.float64(0.18647636353805308), 'sheen_0.3': np.float64(0.18117559139853867), 'sheen_0.6': np.float64(0.1793594272339824)} pick sheen_0.6
+HALO rim count 4353 sum_alpha 1074.070588235294 mean display-linear contribution 0.06673069254527607
+COMPARE rim smooth all 0.23195806891799242 interior holdout 0.19935882216608128 halo residual 0.9993812292185501 outside alpha sum 0.972549019607843 extra abs mean 0.039137292558787784
+COMPARE rim skin all 0.23192411896786752 interior holdout 0.19881747197339117 halo residual 1.0 outside alpha sum 0.0 extra abs mean 0.038532911321199376
+COMPARE rim sheen_0.6 all 0.21656258001053624 interior holdout 0.18086277244018584 halo residual 1.0 outside alpha sum 0.0 extra abs mean 0.043332907350201136
+COMPARE rim straight all 0.21819544425144338 interior holdout 0.19798160784453117 halo residual 0.7656573769117501 outside alpha sum 917.7686274509804 extra abs mean 0.04115612874870031
+COMPARE rim curved all 0.0 interior holdout 0.0 halo residual 0.0 outside alpha sum 1074.070588235294 extra abs mean 0.0
+REPEAT SEED noise floor display-linear relative 0.13251895026518862
+Warning: truncated output (original token count: 328641)
+Time: 00:16.73 (Saving: 00:00.04)
+RENDERED front_straight
+FIT sheen joint interior checker {'sheen_0.15': np.float64(0.11867367968479625), 'sheen_0.3': np.float64(0.11607586683186726), 'sheen_0.6': np.float64(0.11923094497108155)} pick sheen_0.3
+HALO rim count 4353 sum_alpha 1074.070588235294 mean display-linear contribution 0.06673069254527607
+COMPARE rim smooth all 0.23195806891799242 interior holdout 0.19935882216608128 halo residual 0.9993812292185501 outside alpha sum 0.972549019607843 extra abs mean 0.039137292558787784
+COMPARE rim skin all 0.23192411896786752 interior holdout 0.19881747197339117 halo residual 1.0 outside alpha sum 0.0 extra abs mean 0.038532911321199376
+COMPARE rim sheen_0.3 all 0.21817820478732178 interior holdout 0.18285332558500322 halo residual 1.0 outside alpha sum 0.0 extra abs mean 0.039832597719178464
+COMPARE rim straight all 0.21819544425144338 interior holdout 0.19798160784453117 halo residual 0.7656573769117501 outside alpha sum 917.7686274509804 extra abs mean 0.04115612874870031
+COMPARE rim curved all 0.0 interior holdout 0.0 halo residual 0.0 outside alpha sum 1074.070588235294 extra abs mean 0.0
+HALO front count 4363 sum_alpha 1076.749019607843 mean display-linear contribution 0.04230613578976737
+COMPARE front smooth all 0.09444421782575829 interior holdout 0.0753676191319162 halo residual 0.999664832897944 outside alpha sum 0.9960784313725489 extra abs mean 0.026186465093589045
+COMPARE front skin all 0.0944318315481797 interior holdout 0.07513844128987712 halo residual 1.0 outside alpha sum 0.0 extra abs mean 0.025601791575756237
+COMPARE front sheen_0.3 all 0.09004002830516308 interior holdout 0.07024183991239545 halo residual 0.9999734395050591 outside alpha sum 0.10980392156862745 extra abs mean 0.028681681657034726
+COMPARE front straight all 0.09164108431210748 interior holdout 0.07793046143278214 halo residual 0.815911547417151 outside alpha sum 920.2549019607843 extra abs mean 0.02769011874934723
+COMPARE front curved all 0.0 interior holdout 0.0 halo residual 0.0 outside alpha sum 1076.749019607843 extra abs mean 0.0
+REPEAT SEED noise floor display-linear relative 0.13251895026518862
