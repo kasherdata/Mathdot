@@ -124,10 +124,10 @@ func create_scene(style:int) -> void:
 func camera_dir(off:float) -> Vector3:
 	var theta:=.48+deg_to_rad(off)
 	return Vector3(sin(theta)*cos(-.78),sin(theta)*sin(-.78),cos(theta))
-func admitted(off:float,patch:int,experimental:bool,authored_sky:bool) -> bool:
+func admitted(off:float,patch:int,_experimental:bool,authored_sky:bool) -> bool:
 	# CPU selection: exact cut/orthographic/identity transform explicitly authored.
 	# no automatic environmental classification.
-	var max_deg:=.5 if experimental else .000001
+	var max_deg:=.000001 # exact anchor only; experimental motion refused
 	return authored_sky and patch>=128 and camera.projection==Camera3D.PROJECTION_ORTHOGONAL and gem.transform.is_equal_approx(Transform3D.IDENTITY) and absf(off)<=max_deg
 func setup(mode:String,patch:int,off:float,style:int,experimental:bool,authored_sky:bool) -> void:
 	var cv:=camera_dir(off)
