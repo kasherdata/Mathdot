@@ -58,11 +58,16 @@ V angularContinuous(P p,Sun f,bool two,bool block,double shift,int B,uint64_t se
  for(int r=0;r<nr;r++)for(int a=0;a<na;a++){uint64_t x=mix(seed+uint64_t(r*na+a+1)*0x9e3779b97f4a7c15ULL);double rho=sqrt((r+rand01(x))/nr),phi=2*acos(-1)*(a+rand01(x^0x7731b8aULL))/na;V2 q={rho*cos(phi),rho*sin(phi)};V d=norm(rawdir(f,q));if(visible(p,d,shift,block))total=add(total,mul(tint(colorID(p,d,two)),wgeom(f,q)*acos(-1)/(f.Z*B)));}
  return total;
 }
-V analytic(P p,Sun f,bool two,bool block,double shift,int B,uint64_t seed,StatA&st,bool whole=false){
+
+struct ReuseDraw{V d;double w;};
+static array<vector<vector<ReuseDraw>>,2> tab;
+void prepare(Sun f){for(int k=0;k<2;k++){int B=k?32:16,nr=4,na=B/nr;tab[k].clear();for(int l=0;l<64;l++){vector<ReuseDraw>a;for(int r=0;r<nr;r++)for(int j=0;j<na;j++){uint64_t x=mix(uint64_t(l+1)*791923+uint64_t(r*na+j+1)*0x9e3779b97f4a7c15ULL);double rho=sqrt((r+rand01(x))/nr),phi=2*acos(-1)*(j+rand01(x^0x7731b8aULL))/na;V2 q={rho*cos(phi),rho*sin(phi)};a.push_back({norm(rawdir(f,q)),wgeom(f,q)*acos(-1)/(f.Z*B)});}tab[k].push_back(move(a));}}}
+V angularReusable(P p,bool two,bool block,double shift,int B,uint64_t seed,int constant=-1){V z={};auto &r=tab[B==32][mix(seed)&63];for(auto a:r)if(visible(p,a.d,shift,block))z=add(z,mul(tint(constant>=0?constant:colorID(p,a.d,two)),a.w));return z;}
+V analytic(P p,Sun f,bool two,bool block,double shift,int B,uint64_t seed,StatA&st,bool whole=false,bool reuse=false){
  auto R=planA(p,f,two);st.lines+=R.lines;st.cells+=R.cells.size();
- auto fallback=[&](){st.fallback++;st.vis+=B;return angularContinuous(p,f,two,block,shift,B,seed^0xef052a741ULL);};
+ auto fallback=[&](){st.fallback++;st.vis+=B;return reuse?angularReusable(p,two,block,shift,B,seed^0xef052a741ULL):angularContinuous(p,f,two,block,shift,B,seed^0xef052a741ULL);};
  if(!R.valid)return fallback();
- if(R.cells.size()==1&&R.cells[0].A>acos(-1)-1e-10){st.uniform++;if(dot(tint(R.cells[0].id),tint(R.cells[0].id))==0)return {};st.vis+=B;return angularContinuous(p,f,two,block,shift,B,seed);}
+ if(R.cells.size()==1&&R.cells[0].A>acos(-1)-1e-10){st.uniform++;if(dot(tint(R.cells[0].id),tint(R.cells[0].id))==0)return {};st.vis+=B;return reuse?angularReusable(p,two,block,shift,B,seed,R.cells[0].id):angularContinuous(p,f,two,block,shift,B,seed);}
  array<vector<int>,36> G;array<double,36>M{},score{};array<int,36>n{};vector<int> ids;
  for(int i=0;i<(int)R.cells.size();i++){auto &c=R.cells[i];if(dot(tint(c.id),tint(c.id))==0)continue;G[c.id].push_back(i);M[c.id]+=c.A;}
  for(int k=0;k<36;k++)if(M[k]>0){ids.push_back(k);n[k]=1;score[k]=M[k]*sqrt(dot(tint(k),tint(k)));}
@@ -91,14 +96,16 @@ V refonly(P p,vector<Atom>const&A,bool two,double shift){V z={};for(auto a:A)if(
 double rms(Image const&a,Image const&b){double t=0;for(int i=0;i<(int)a.size();i++)for(int k=0;k<3;k++)t+=pow(a[i][k]-b[i][k],2);return sqrt(t/(3*a.size()));}
 double ms(Clock::time_point t){return chrono::duration<double,milli>(Clock::now()-t).count();}
 int main(int argc,char**argv){assert(argc==2);string out=argv[1];cout<<setprecision(10);
- for(int f=0;f<3;f++){double angle=f?3:.25;V s=norm(f==2?V{.39,1,.11}:V{.35,1,.18});Sun sun=makeSun(s,angle);double move=f==2?.16:0.;bool two=f==2;auto A=disk(s,angle,32);auto R=disk(s,angle,64);const int W=256,H=176;Image truth(W*H),ordinary(W*H),candidate(W*H),grid(W*H),whole(W*H);vector<P> positions;for(int j=0;j<H;j++)for(int i=0;i<W;i++)positions.push_back({-2.5+5*(i+.5)/W,-2+4*(j+.5)/H});
+ for(int f=0;f<3;f++){double angle=f?3:.25;V s=norm(f==2?V{.39,1,.11}:V{.35,1,.18});Sun sun=makeSun(s,angle);double move=f==2?.16:0.;bool two=f==2;auto A=disk(s,angle,32);auto R=disk(s,angle,64);const int W=256,H=176;Image truth(W*H),ordinary(W*H),candidate(W*H),grid(W*H),whole(W*H),fixed(W*H),fixedA(W*H);prepare(sun);vector<P> positions;for(int j=0;j<H;j++)for(int i=0;i<W;i++)positions.push_back({-2.5+5*(i+.5)/W,-2+4*(j+.5)/H});
   auto t=Clock::now();for(int k=0;k<W*H;k++)ordinary[k]=angularContinuous(positions[k],sun,two,true,move,16,12345+uint64_t(k)*73471);double oa=ms(t);
   t=Clock::now();StatA st;for(int k=0;k<W*H;k++)candidate[k]=analytic(positions[k],sun,two,true,move,16,12345+uint64_t(k)*73471,st);double ca=ms(t);
   t=Clock::now();StatA stw;for(int k=0;k<W*H;k++)whole[k]=analytic(positions[k],sun,two,true,move,16,12345+uint64_t(k)*73471,stw,true);double cw=ms(t);
   t=Clock::now();for(int k=0;k<W*H;k++)grid[k]=discrete(positions[k],sun,A,two,true,move,16,12345+uint64_t(k)*73471);double cg=ms(t);
+  t=Clock::now();for(int k=0;k<W*H;k++)fixed[k]=angularReusable(positions[k],two,true,move,16,12345+uint64_t(k)*73471);double cf=ms(t);
+  t=Clock::now();StatA stf;for(int k=0;k<W*H;k++)fixedA[k]=analytic(positions[k],sun,two,true,move,16,12345+uint64_t(k)*73471,stf,false,true);double cfa=ms(t);
   for(int k=0;k<W*H;k++)truth[k]=refonly(positions[k],R,two,move);
-  cout<<"scene "<<f<<" RMS angular "<<rms(ordinary,truth)<<" analytic "<<rms(candidate,truth)<<" whole "<<rms(whole,truth)<<" grid "<<rms(grid,truth)<<" CPU_ms angular "<<oa<<" analytic "<<ca<<" whole "<<cw<<" grid "<<cg<<" lines "<<st.lines<<" cells "<<st.cells<<" attempts "<<st.attempts<<" actual_vis "<<st.vis<<" uniform "<<st.uniform<<" fallback "<<st.fallback<<" membership "<<st.membership<<" whole_attempts "<<stw.attempts<<" whole_fallback "<<stw.fallback<<"\n";
-  save(truth,out+"/truth-"+to_string(f)+".bin");save(ordinary,out+"/angular-"+to_string(f)+".bin");save(candidate,out+"/analytic-"+to_string(f)+".bin");save(grid,out+"/grid-"+to_string(f)+".bin");
+  cout<<"scene "<<f<<" RMS angular "<<rms(ordinary,truth)<<" analytic "<<rms(candidate,truth)<<" whole "<<rms(whole,truth)<<" grid "<<rms(grid,truth)<<" CPU_ms angular "<<oa<<" analytic "<<ca<<" whole "<<cw<<" grid "<<cg<<" lines "<<st.lines<<" cells "<<st.cells<<" attempts "<<st.attempts<<" actual_vis "<<st.vis<<" uniform "<<st.uniform<<" fallback "<<st.fallback<<" membership "<<st.membership<<" whole_attempts "<<stw.attempts<<" whole_fallback "<<stw.fallback<<" reusable_RMS "<<rms(fixed,truth)<<" reusable_analytic_RMS "<<rms(fixedA,truth)<<" reusable_CPU_ms "<<cf<<" reusable_analytic_CPU_ms "<<cfa<<"\n";
+  save(truth,out+"/truth-"+to_string(f)+".bin");save(ordinary,out+"/angular-"+to_string(f)+".bin");save(candidate,out+"/analytic-"+to_string(f)+".bin");save(grid,out+"/grid-"+to_string(f)+".bin");save(fixed,out+"/reusable-"+to_string(f)+".bin");save(fixedA,out+"/reusable-analytic-"+to_string(f)+".bin");
  }
  // High-resolution independent reference, heldout motion and source changes.
  double e[2][2]={},motion[2]={},massmax=0,meanMaxZ=0;long check=0,samples=0;StatA sa[2];Image prevT,prevA,prevB;
