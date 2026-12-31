@@ -117,7 +117,7 @@ def setup(out):
  scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.device='CPU'
  scene.cycles.samples=32;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.035
  scene.cycles.max_bounces=8;scene.cycles.diffuse_bounces=4;scene.cycles.glossy_bounces=4;scene.cycles.transmission_bounces=6
- scene.cycles.transparent_max_bounces=8;scene.cycles.use_denoising=True
+ scene.cycles.transparent_max_bounces=8;scene.cycles.use_denoising=False
  scene.render.resolution_percentage=100;scene.render.resolution_x=384;scene.render.resolution_y=384
  scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGBA'
  scene.render.image_settings.color_depth='8';scene.render.film_transparent=True
@@ -132,7 +132,7 @@ def setup(out):
  back=light('Rear grazing rim',(.025,.022,.018),.22,.020,(.78,.88,1),(.010,0,0))
  fill=light('Soft frontal bounce',(.010,-.026,-.014),.017,.034,(1,.89,.75),(.006,0,0))
  return scene,cam,front,back,fill
-def render(scene,out,name,samples=40,res=384,seed=812,denoise=True):
+def render(scene,out,name,samples=40,res=384,seed=812,denoise=False):
  scene.cycles.samples=samples;scene.cycles.seed=seed;scene.cycles.use_denoising=denoise;scene.render.resolution_x=res;scene.render.resolution_y=res
  scene.render.filepath=str(out/(name+'.png'));bpy.ops.render.render(write_still=True)
  print('RENDERED',name,flush=True)
@@ -159,7 +159,7 @@ def run():
  if quick:
   illumination('rim')
   for mode in ['skin','curved','sheen_0.3']:
-   choose(mode);render(scene,out,'preview_'+mode,12,256)
+   choose(mode);render(scene,out,'preview_'+mode,24,256)
   return
  for kind in ['rim','front']:
   illumination(kind)
