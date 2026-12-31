@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,658 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,697 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -236,3 +236,7 @@ Prior canonical pin `0354360d390693e5c2d0c3194f2e48aaa2f5aee3`. Independently re
 ## 81st batch
 
 Prior canonical pin `f68d292314b3acd87402b35289d9645e5841964a`. Independently refetched TSV01–80+17 IDs exactly2,622;36 unique new rows zero overlap. [Radial-overlap source receipt](https://github.com/kasherdata/Mathdot/tree/b2016cb0fd741052c620af99b3bde2d32669bb25/mathdot/research/public-proof-intake-grumbus-2658-radial-overlap), TSV81 source blob91320c76d89fe571460b2bb8d97258191516630b,72 anchors registerf33eb6a90835ded8fdc43e2100d53685ca9aba59,31,161 LF split lines. **2,658/11,003 cumulative, 8,345 remaining.** Future dedup01–81+17 union. Conditional compact C² Wendland brush, concentric one-dimensional Hertz overlap (not general contact solver), radial Hessian projection, GL5 polynomial products, spherical harmonic L2 limits and independent Sylvester batching. Ordinary baked material/native solvers first. No proof verification, implementation, GPU or speed claim.
+
+## 82nd batch
+
+Prior canonical pin `2eb0c38c37d19fe7c3a87c6e6e2b4aa48d9f7675`. Independently refetched TSV01–81+17 IDs exactly2,658;39 unique new rows zero overlap. [Structured fields source receipt](https://github.com/kasherdata/Mathdot/tree/e16b3c59ae5c204895954045841e830ed343bf71/mathdot/research/public-proof-intake-grumbus-2697-structured-fields), TSV82 source blobae253e9fa7a49c013a79b21c67637d9cc6135c23,78 anchors register8451406b16a576fd62ae558e7690460a9d4c83e5,36,360 LF split lines. **2,697/11,003 cumulative, 8,306 remaining.** Future dedup01–82+17 union. Conditional polynomial disc Poisson chart, separable tensor application, Kelvin/Mandel elastic energy rotation, commuting time-varying rotations and quartic positivity. Ordinary structured/baked/grid/native methods first; no 3D GI, proof verification, implementation, GPU or speed claim.
