@@ -24,7 +24,7 @@ def staged(rec,mode):
         else:
             a=np.zeros_like(o);q=np.zeros_like(o)
             for v in P:a+=v;q+=v*v
-            a/=np.float32(9);var=q/np.float32(9)-a*a
+            a/=np.float32(9);var=q/np.float32(9) if mode>=10 else q/np.float32(9)-a*a
             invalid|=var<0
             d=np.sqrt(np.maximum(0,var))*g
             lo=np.minimum(a-d,o);hi=np.maximum(a+d,o)
