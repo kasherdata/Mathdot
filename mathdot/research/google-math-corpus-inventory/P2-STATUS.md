@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,489 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,521 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -216,3 +216,7 @@ Prior canonical pin `5ec1d8b0763658791a712e9e8f5329ae3057cd6c`. Independently re
 ## 76th batch
 
 Prior canonical pin `9effea0e07a4b0f23b8793be0fee3f1188858bb4`. Independently refetched TSV01–75+17 separate IDs exactly2,461;28 unique new rows zero overlap. [Exact angular moments source receipt](https://github.com/kasherdata/Mathdot/tree/ae32efa07b106f1d5f82cbd663aa7ec0b08c1aeb/mathdot/research/public-proof-intake-grumbus-2489-angular-moments), TSV76 verbatim blob66b7e675a895fb26d41c9b4ea067da6dd3124781,56 actual anchors registerdd9be965393dc90752f98e0d99771d6dcf905275,22,658 LF split lines. **2,489/11,003 cumulative, 8,514 remaining.** Future dedup01–76+17 union. Conditional normalized planar cosine quadrature, exact column mass but not positivity for centered POD, Gaussian fourth moment and bounded positive extinction; analytic, direct or native baselines. No proof, implementation or performance claim.
+
+## 77th batch
+
+Prior canonical pin `4a4b61c113a660a9aea3059372e646a100e4235a`. Independently refetched TSV01–76+17 separate IDs exactly2,489;32 unique new rows zero overlap. [Positive products source receipt](https://github.com/kasherdata/Mathdot/tree/521c0c63315c46af71025ceeb521822065b647e5/mathdot/research/public-proof-intake-grumbus-2521-positive-products), TSV77 source blob2857469a98d9b07d0eb3eadd86d2104679eac38d,64 source anchors registercc534fe2401a0a516328de1abcfef185432edc04,28,060 LF split lines. **2,521/11,003 cumulative, 8,482 remaining.** Future dedup01–77+17 union. Conditional positive opacity products, valid periodic spectral covariance, spectral tail bounds, ordinary exponential/SVD/native methods first. No proof verification, implementation or performance claim.
