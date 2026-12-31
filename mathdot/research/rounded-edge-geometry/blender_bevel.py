@@ -17,7 +17,7 @@ for segments in [2,4,8,16,32]:
         mod=obj.modifiers.new("Round authored convex edges","BEVEL")
         mod.width=r; mod.segments=segments; mod.profile=.5; mod.limit_method='NONE'
         mod.offset_type='OFFSET'; mod.use_clamp_overlap=True; mod.harden_normals=True
-        mod.face_strength_mode='AFFECTED'
+        mod.face_strength_mode='FSTR_AFFECTED'
         # Harden normals already matches flat faces, keep the actual Blender loop normals.
         dep=bpy.context.evaluated_depsgraph_get()
         ev=obj.evaluated_get(dep);mesh=ev.to_mesh();mesh.calc_loop_triangles()
