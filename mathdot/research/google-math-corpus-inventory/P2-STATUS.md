@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,647 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,670 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -92,3 +92,7 @@ Prior canonical pin `3bb1d16c00adb9eeca4dd339d8db1d53df531fe5`. Independently re
 ## 45th batch
 
 Prior canonical pin `bc641e8182f41fbf9e5621e05781605085533847`. Independent refetch TSV01–44+17 IDs exactly1,617; 30 unique additional rows zero overlap. [Exact sparse/transport source receipt](https://github.com/kasherdata/Mathdot/tree/bd19dc1f7c09040b284bb6c0f6756d69d07bf04a/mathdot/research/public-proof-intake-grumbus-1647-sparse-transport), TSV45 blob7f6354e698209942bd2b62544f94425da1498984, 60 actual anchors register012d68a18804407474478360b509ae18dc0cd984, 28,090 split source lines received. **1,647/11,003 cumulative, 9,356 remaining**. Future dedup01–45+17 as union. Conditional bounded quadrature, sparse material representation and memory math; no measured performance or proof validation.
+
+## 46th batch
+
+Prior canonical pin `beae287fc3babb262daa51c0298432ed5bf237f8`. Independently refetched TSV01–45+17 separate IDs exactly1,647, 23 unique new rows zero overlap. [Exact positive guards source receipt](https://github.com/kasherdata/Mathdot/tree/8064331a961a75be887393f9d36ae48c2bf7e980/mathdot/research/public-proof-intake-grumbus-1670-positive-guards), TSV46 blob fbc6e6a5e2c835e9190a53bfda184587fcbdd42f, 46 actual anchors register5f169b53cf1255851f432c33d3d7cb2155ec9eda, 22,281 split source lines received. **1,670/11,003 cumulative, 9,333 remaining**. Future dedup01–46+17 as union. Conditional compression-error bounds and compact offline reference dictionaries, no actual GPU performance or proof validation.
