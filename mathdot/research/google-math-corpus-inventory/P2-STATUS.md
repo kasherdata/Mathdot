@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,975 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**3,010 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -272,3 +272,7 @@ Prior canonical pin `a0485cad34f2a5c89d1c4d49cdb200a6d2b33e44`. Independently re
 ## 90th batch
 
 Prior canonical pin `73a2d42ef54f05b28c0581c64f743d1e60603981`. Independently refetched TSV01–89+17 IDs exactly2,940;35 unique new rows zero overlap. [Idle filter source receipt](https://github.com/kasherdata/Mathdot/tree/6857e05f7ee629d1c85c75dbc84fd82e845172d4/mathdot/research/public-proof-intake-grumbus-2975-idle-filter), TSV90 source bloba6dd29e5cfcf0ad6ea99bd06d35e8b2fce4e05a3,70 anchors register9e77a76afc437bd178ff8a4cf362bd2ef234adef,34,808 LF split lines. **2,975/11,003 cumulative, 8,028 remaining.** Future dedup01–90+17 union. Standard repeated-pole constant-input idle skip closed form; 1056 synthetic cases, 466176 updates vs7776 structured binary composition count, max Float64 error4.996e−15, F32 bit mismatches446/1056; no bit parity, only unobserved fixed linear state, actual native workload/timing required. Other conditional dual residual, Hough, Gram and splitting controls. HOLD no runtime/visual/proof/engine/GPU claim.
+
+## 91st batch
+
+Prior canonical pin `34f68fe472b21204576d0b6d71796c6e8e37c254`. Independently refetched TSV01–90+17 IDs exactly2,975;35 unique new rows zero overlap. [Packed rank source receipt](https://github.com/kasherdata/Mathdot/tree/ca511ec33a5f38d8ae137140744fff10d421f960/mathdot/research/public-proof-intake-grumbus-3010-packed-rank), TSV91 source blob2af8531713f9b14a19dc12e5961e3e019794846e,70 anchors registerb454bd161e0575db61f58bfb5e5f9877620e9b41,32,650 LF split lines. **3,010/11,003 cumulative, 7,993 remaining.** Future dedup01–91+17 union. Standard two-bitplane static rank directory four classes: 49440 exact queries zero mismatches, 17962B vs dense3 prefix786444B and one-hot34346B, identical to ordinary packed rank; single-class bitmap only8718B. Popcount/load counts not timing, static grouped authored payload need unverified. HOLD no novel, real asset, performance, proof or implementation claim.
