@@ -25,7 +25,7 @@ function blocked(p,d) {
 function impulses(s,r,N,reference) {
  const u=norm(cross(s,Math.abs(s[1])<.95?[0,1,0]:[1,0,0])),v=cross(s,u);
  let arr=[];
- if(!r)return [{d:s,w:1}];
+ if(!r || (!reference && N===1))return [{d:s,w:1}];
  let add=(rad,ang)=>{
   let q=s.map((x,k)=>x+r*rad*(Math.cos(ang)*u[k]+Math.sin(ang)*v[k]));
   const inv=1/Math.sqrt(dot(q,q)),d=scale(q,inv);
