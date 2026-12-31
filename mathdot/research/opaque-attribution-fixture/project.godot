@@ -1,0 +1,12 @@
+config_version=5
+[application]
+config/name="Opaque attribution isolated fixture"
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/vsync/vsync_mode=0
+[rendering]
+renderer/rendering_method="forward_plus"
+driver/depth_prepass/enable=true
+driver/depth_prepass/disable_for_vendors=""
+lights_and_shadows/contact_shadow/enabled=false
