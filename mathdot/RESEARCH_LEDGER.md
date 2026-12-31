@@ -1305,3 +1305,5 @@ Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far a
 - Worn ground from every route people might take: one matrix, factored once, gives the wear between all pairs of doors and roads. No cost per frame.
 - Relief with sloped tiles: 12 to 53 % fewer reads than flat min/max tiles. Needs timing on a graphics card.
 - Two failed, see [FAILED_RESULTS.md](research/FAILED_RESULTS.md).
+- The README also ranks published methods that Mathdot lacks. First: frames made between two real ones, and drawing far sun shadows less often. Reusing last frame's colors is not worth it in front of an upscaler: rendering fewer pixels was as good or better in every test.
+- Dots' environment-refraction-layered-trace used planes in 4 x 4 tiles before our sloped tiles did.

@@ -43,7 +43,7 @@ Average reads per ray to within half a texel of height, relief 6 % of the textur
 - With a hard limit of 8 reads, tilted tiles look closest to the exact picture, but ragged edges are left.
 - Memory: about 1.33 bytes per texel of the height map, on top of it.
 - Each read costs more arithmetic and depends on the one before. Only a graphics card can tell whether fewer reads are faster.
-- Closest known work: planar tiles in a screen-space tree (Widmer and others, 2015); min/max pyramids for displacement (Oh and others, 2006; Thonat and others, 2021 and 2023). We found no relief mapping with sloped tiles, but it is a small step from these.
+- Closest known work: planar tiles in a screen-space tree (Widmer and others, 2015); min/max pyramids for displacement (Oh and others, 2006; Thonat and others, 2021 and 2023). In this repository, Dots' [environment-refraction-layered-trace](https://github.com/kasherdata/Mathdot/branches/all?query=environment-refraction) already used tiles of 4 x 4 pixels with a plane each for rays through the depth buffer, with about 40 to 65 % fewer reads. We found no relief mapping with sloped tiles, but it is a small step from these.
 
 ## Pixels that remember their random directions: failed
 
@@ -64,6 +64,64 @@ Choosing helps only the narrow sun, and there simply letting each surface keep i
 
 The same tiles over the shadow map could prove in one or two reads that a pixel is fully lit. But narrowing the blend between shadow maps, which removes many of these reads, saved only 3.5 % of a sunny frame in a real game (`checks/applied-research-1`). There is too little left to win.
 
-## Ideas that turned out to be known
+## Known ideas, and which could still help
 
-Checked by search: soft shadows from a distance transform of the shadow map (Rong and Tan, 2006); shading only what the last frame can't provide (Nehab and others, 2007); keeping color and slope together in mipmaps (Heitz and others, 2013); planar tiles for screen-space rays (Widmer and others, 2015).
+"Already published" only means that we may not call an idea new. It is no reason to leave it out of Mathdot.
+
+**What this list is.** Our first report said "about 25 ideas, most already published". Only the ones marked * were written down at the time. The rest were short thoughts without notes, so that number can't be backed up item by item. The unmarked rows were collected afterwards, by going through the renderer of `mathdot-4.8` (70011c198d) and the ledgers for published methods in the same areas that it lacks.
+
+Frame times to compare with, Radeon RX 9060 XT, Direct3D 12, 1080p, village square test scene, all extras off, 3.41 ms: opaque surfaces with their light 0.98, screen space reflections 0.34, glow 0.17, transparent things 0.14, ambient occlusion 0.10. With all extras on, 7.93 ms: opaque 1.59, traced reflections 1.37, bounced light 1.15. The real game hasn't been split into passes yet, so every gain below is an estimate until it is.
+
+### Missing in Mathdot and worth a test, best first
+
+| | Idea | What it could bring | Cheapest test |
+| --- | --- | --- | --- |
+| 1 | **In-between frames**, made from two real ones and their motion (AMD FSR Frame Generation 4.0 and others) | The only published idea here that raises the shown frame rate dramatically, and it helps even where the processor is the limit. Controls don't respond faster, and thin moving things, spells and text can smear. Needs a good real frame rate first. Not in the engine; whether the game's FSR plugin offers it has to be looked up there | No code: switch on AMD's own version in the driver (Fluid Motion Frames) and play the city for five minutes. It knows nothing about the game's motion, so built in properly it should look better |
+| 2 | **Far sun shadows drawn less often.** Each frame draws the shadow maps for near ground and only one of the far ones; the others keep their picture and their matrix | Today every shadow map of the sun is culled and drawn again in every frame (`renderer_scene_cull.cpp`, "Directional Shadows"). Saves processor time and card time where many objects cast shadows, so it fits the city. Shadows of people far away would move in small steps | Switch the sun's shadow off in the city and read processor and card time. That is the most it could ever save. Go on only if it is over 0.7 ms |
+| 3 | **Smoke, fire and spells at half size**, blended back with the depth buffer | Transparent things are drawn at full internal size today. Helps only heavy fights, where many layers overlap. Soft effects lose little, thin sparks lose a lot and should stay at full size | Hide all particles in the heaviest fight and compare |
+| 4 | **Resolution that follows the load** | Holds a steady frame rate in fights instead of dropping. Godot only has a fixed scale. No gain where the processor is the limit | A script of a few lines that changes `scaling_3d_scale`, if the FSR plugin allows it without a flash |
+| 5 | **Planes in the depth pyramid for traced reflections** (*, Widmer and others 2015) | Reflections are the dearest extra, 1.3 ms. The plain depth pyramid is there, the planes aren't. Dots measured 40 to 65 % fewer reads, but the planes have to be built every frame | Set the number of ray steps to zero and time it. If finding the hit is under half of the 1.3 ms, forget it |
+
+### Known, and little to win here
+
+| Idea | Why not |
+| --- | --- |
+| Reuse the finished colors of the last frame * (Nehab and others 2007) | Next section |
+| Reuse only the light of the last frame and read the texture fresh * | The half of that idea that holds up better, but in our test moving shadows and highlights eat the gain. A large change to a forward renderer |
+| Soft shadows from a distance transform of the shadow map * (Rong and Tan 2006) | Missing. But the sun's soft shadow reads are a small part: a shortcut that removes many of them saved 2.9 to 3.5 % in the real game |
+| Color and slope together in mipmaps * (Heitz and others 2013) | Missing. Godot already makes far away normal maps rougher, on import and on screen. What is left is a slight color shift on far, tilted, two-colored surfaces |
+| Correct noise by its random numbers * (Sen and Darabi 2012 and others) | This was our failed test above |
+| Ambient occlusion with a bit mask (Therrien and others 2023) | Missing. Better around thin things like railings, about as costly as the usual methods. The new bounced light replaces ambient occlusion where it is on |
+| AMD Ray Regeneration, a trained noise filter | AMD gives 2.6 to 3.7 ms at 1080p on a faster card. Our reflections and bounced light cost 2.5 ms together, filters included |
+| One random texture read instead of eight or more, smoothed over time (Fajardo and others 2023) | Missing. More noise for the upscaler. Test: anisotropic filtering at 1; if the frame hardly gets faster, forget it |
+
+### Already there
+
+| Idea | Where |
+| --- | --- |
+| Shade plain areas more coarsely | `VRS_ADAPTIVE`. With threshold 0.2 it saved 5 % of a palace frame at 1080p and 8 % at 4K, and cost 5 % in the city with the default threshold. **Nobody has judged the picture at 0.2 yet**, so this is the cheapest open question of all |
+| Shadows for many lamps at one price | `review/claude-cloud-lamp-shadows-2`, not merged |
+| Rays per pixel for bounced light and reflections, smoothed over time | `review/claude-cloud-visible-gi-3`, `-reflections-3`, not merged |
+| Trails from walkers (Helbing and others 1997) | Our worn ground builds on it |
+
+### Reusing last frame's shading, looked at closely
+
+**What it would save.** At most the opaque pass, about 1 of 3.4 ms in the test scene. Reusing half of it, minus roughly 0.13 ms for finding out what can be reused (the price of the adaptive shading rates), leaves about 0.35 ms or 10 %. Mueller and others (2021) reused more than 57 % and got 1.1 to 3 times the speed on one screen, but by shading in texture space. Their version that moves the last picture along, which is the one that would fit Godot, gained nothing with a moving camera.
+
+**FSR takes most of the rest away.** FSR gets its detail by looking at a slightly different point of every pixel in each frame. A reused pixel brings nothing new, so FSR has less to work with, and a color that was moved along is a little blurred each time. `reused_shading.py` tests that with a perfect stand-in for the upscaler (it knows all motion exactly). It is not FSR 4. Every column shades about the same number of pixels, and the numbers are errors, so lower is better:
+
+| Scene, 67 % internal size (the camera moves in all but the first) | Everything shaded | Half: simply render fewer pixels | Half: reuse colors | Half: reuse only the light |
+| --- | ---: | ---: | ---: | ---: |
+| nothing moves | 0.024 | 0.039 | 0.052 | 0.024 |
+| camera moves | 0.046 | 0.054 | 0.061 | 0.046 |
+| with a normal map | 0.063 | 0.071 | 0.080 | 0.068 |
+| with a walking shadow | 0.062 | 0.070 | 0.077 | 0.071 |
+| with a flickering torch | 0.056 | 0.064 | 0.070 | 0.056 |
+| with a highlight | 0.063 | 0.071 | 0.074 | 0.069 |
+| all together | 0.094 | 0.104 | 0.110 | 0.108 |
+
+Reusing finished colors is worse than rendering half the pixels (67 % internal size down to 47 %, about from FSR Quality to Performance) in all seven scenes, and fewer pixels also make every other pass cheaper. At 100 % internal size the two are even (all together: 0.091 and 0.091). So there is no reason to build it. Reusing only the light keeps the texture sharp and is nearly free of loss under even light, but with moving shadows, or with everything together, it is no better than fewer pixels either.
+
+**Where it would ghost:** behind the shadows of moving people and leaves, around torches and spell flashes (the light stays a frame or more), in highlights and reflections on polished floors when the camera moves, on water, and where the cutaway opens a house.
+
+Sources: [Nehab 2007](https://gfx.cs.princeton.edu/pubs/Nehab_2007_ARS/NehEtAl07.pdf), [Mueller 2021](https://arbook.icg.tugraz.at/schmalstieg/Schmalstieg_396.pdf), [FSR SDK](https://gpuopen.com/amd-fsr-sdk/), [Ray Regeneration](https://gpuopen.com/amd-fsr-rayregeneration/), [Therrien 2023](https://arxiv.org/abs/2301.11376), [scrolling shadow maps, 2012](https://advances.realtimerendering.com/s2012/insomniac/Acton-CSM_Scrolling(Siggraph2012).pdf), [shadows in Cyberpunk 2077](https://history.siggraph.org/wp-content/uploads/2022/06/2021-Talks-Dybisz_Shadows-Optimizations-in-Cyberpunk-2077.pdf).
