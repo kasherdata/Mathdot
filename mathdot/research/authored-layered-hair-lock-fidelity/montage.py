@@ -21,3 +21,5 @@ for v in [0,2]:
   for k,_ in mask:
    p=Image.open(root/'masks'/f'{k}.v{v}.l0.png').convert('RGBA');a=p.getchannel('A');p=Image.merge('RGB',(a,a,a));p.save(dest/f'{k}.v{v}.l0.png')
   sheet(dest,v,0,mask,f'hair-mask-v{v}','Actual Cycles hair coverage alpha, neutral scalp holdout; guarded polyline source')
+
+if (root/'polished'/'reference.v2.l0.png').exists():sheet(root/'polished',2,0,hero,'hair-polished-natural','128 sample gentle darker light, guarded native polyline author groom; undenoised CPU')
