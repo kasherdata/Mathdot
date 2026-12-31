@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**3,010 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**3,045 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -276,3 +276,7 @@ Prior canonical pin `73a2d42ef54f05b28c0581c64f743d1e60603981`. Independently re
 ## 91st batch
 
 Prior canonical pin `34f68fe472b21204576d0b6d71796c6e8e37c254`. Independently refetched TSV01–90+17 IDs exactly2,975;35 unique new rows zero overlap. [Packed rank source receipt](https://github.com/kasherdata/Mathdot/tree/ca511ec33a5f38d8ae137140744fff10d421f960/mathdot/research/public-proof-intake-grumbus-3010-packed-rank), TSV91 source blob2af8531713f9b14a19dc12e5961e3e019794846e,70 anchors registerb454bd161e0575db61f58bfb5e5f9877620e9b41,32,650 LF split lines. **3,010/11,003 cumulative, 7,993 remaining.** Future dedup01–91+17 union. Standard two-bitplane static rank directory four classes: 49440 exact queries zero mismatches, 17962B vs dense3 prefix786444B and one-hot34346B, identical to ordinary packed rank; single-class bitmap only8718B. Popcount/load counts not timing, static grouped authored payload need unverified. HOLD no novel, real asset, performance, proof or implementation claim.
+
+## 92nd batch
+
+Prior canonical pin `758567a288f6a8e3554159dcd57d9c9b33c8122e`. Independently refetched TSV01–91+17 IDs exactly3,010;35 unique new rows zero overlap. [Tile authoring source receipt](https://github.com/kasherdata/Mathdot/tree/cdf3f6bf2e6c27c981da639c13eff80c6337bb19/mathdot/research/public-proof-intake-grumbus-3045-tile-authoring), TSV92 source blobd6bed7d5f6d3531356e276a29f5ed444c434f999,70 anchors registeree8ba69a66a489abdb1bcd054a3c646b5966ee7a,28,654 LF split lines. **3,045/11,003 cumulative, 7,958 remaining.** Future dedup01–92+17 union. Constrained lozenge mosaic tiles ordinary bipartite matching with forced/forbidden edges solved160 synthetic positives and rejected160 impossibles; greedy only23/160, standard matching/min-cost matching stronger baseline. No renderer/aesthetic or actual runtime win. Further randomized SVD and Fejer caveats; HOLD optional authored art only, no proof/implementation/device claim.
