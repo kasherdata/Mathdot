@@ -52,3 +52,11 @@ for x,y,r,t in items:
  gaps.append(max(abs(z(x+u,y+v)-z(x,y)-zx*u-zy*v) for u,v in zip(dx,dy)))
 print('Leaf tangent plane rim deviation max um',max(gaps)*1e6,'median um',np.median(gaps)*1e6,'nominal inset35um; projection approx')
 for n,j in [(48,16),(24,8),(12,4)]:bounds(n,j)
+
+neg=[];pos=[]
+for x,y,r,t in items:
+ d=1e-6;zx=(z(x+d,y)-z(x-d,y))/(2*d);zy=(z(x,y+d)-z(x,y-d))/(2*d)
+ ph=np.arange(256)*2*PI/256;dx=r*np.cos(ph);dy=r*np.sin(ph)
+ dev=[z(x+u,y+v)-z(x,y)-zx*u-zy*v for u,v in zip(dx,dy)]
+ neg.append(min(dev));pos.append(max(dev))
+print('RIM negative min um',min(neg)*1e6,'positive max um',max(pos)*1e6,'below inset',sum(a<-.000035 for a in neg),'positive > .035',sum(a>.000035 for a in pos))
