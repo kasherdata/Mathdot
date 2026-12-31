@@ -67,7 +67,7 @@ def main():
  key=light('Large softbox',(-.07,.014,.12),.65,.065,(1,.87,.68),tgt)
  rim=light('Narrow strip',(.065,.075,.035),.30,.032,(.76,.86,1),tgt)
  fill=light('Fill',(.03,-.03,.08),.06,.045,(1,.94,.87),tgt)
- for view in (['front'] if quick else ['front','oblique','rim','macro','macro_rim']):
+ for view in (['front'] if quick else ['front','oblique','rim'] if '--whole' in args else ['front','oblique','rim','macro','macro_rim']):
   cd.ortho_scale=.115
   if view=='front':cam.location=(.015,-.018,.20);key.location=(-.07,.014,.12);key.data.energy=.52;rim.data.energy=.13;tgt=(0,.038,.004)
   elif view=='oblique':cam.location=(.115,-.015,.12);key.location=(.03,.08,.12);key.data.energy=.50;rim.data.energy=.18;tgt=(0,.038,.004)
