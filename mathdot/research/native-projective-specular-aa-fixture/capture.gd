@@ -23,6 +23,7 @@ var bench:bool=false
 var authored_orthographic:bool=true
 var authored_directional:bool=true
 var authored_normal_map:bool=false
+var layer_manifest:Array[Dictionary]=[]
 
 func _initialize()->void:
 	call_deferred("run")
@@ -118,7 +119,7 @@ func add_patch(center:Vector2,rx:float,ry:float,axis:Vector2,cv:Vector3,t:Vector
 	var g:=mesh_patch(rx,ry,axis,cv,t)
 	var m:=MeshInstance3D.new()
 	m.mesh=g["mesh"]
-	var grad:float=float(g["max_gradient"])
+	var grad:float=float(g["max_gradient"])+.001
 	max_gradient=maxf(max_gradient,grad)
 	m.material_override=direct_material(cv,t,f,b,rough,rx,ry,axis,grad,tag)
 	pendant.add_child(m)
@@ -127,6 +128,8 @@ func add_patch(center:Vector2,rx:float,ry:float,axis:Vector2,cv:Vector3,t:Vector
 	m.set_meta("patch_gradient",grad)
 	m.set_meta("tag",tag)
 	patches.append(m)
+	if tag:
+		layer_manifest.append({"center":[center.x,center.y],"radii":[rx,ry],"axis":[axis.x,axis.y],"inscribed":cos(PI/SEG)-.00025})
 
 func bg()->void:
 	var q:=QuadMesh.new()
@@ -141,9 +144,12 @@ func bg()->void:
 
 func scene_guard()->bool:
 	# Explicit fixture ownership, not arbitrary scene scan or native primitive ID.
+	for n in patches:
+		if n.material_override is StandardMaterial3D and (n.material_override as StandardMaterial3D).normal_enabled:
+			return false
 	if not authored_orthographic or not authored_directional or authored_normal_map:
 		return false
-	if camera.projection!=Camera3D.PROJECTION_ORTHOGONAL or not is_instance_valid(sun):
+	if camera.projection!=Camera3D.PROJECTION_ORTHOGONAL or not is_instance_valid(sun) or not is_equal_approx(camera.size,H*U) or not camera.position.is_equal_approx(Vector3(0,0,DIST)):
 		return false
 	if camera.transform.basis!=Basis.IDENTITY or pendant.transform.basis!=Basis.IDENTITY:
 		return false
@@ -152,6 +158,9 @@ func scene_guard()->bool:
 		if n.transform.basis!=Basis.IDENTITY or not is_finite(float(n.get_meta("patch_gradient"))):
 			return false
 		if bool(n.get_meta("tag")):
+			var xy:=Vector2(n.position.x,n.position.y)/U
+			if xy.length()<=13.0+float(n.get_meta("authored_radius"))+.1 or n.position.z+n.mesh.get_aabb().position.z<=0.0:
+				return false
 			tagged.append(n)
 	for i in range(tagged.size()):
 		for j in range(i+1,tagged.size()):
@@ -196,7 +205,7 @@ func build()->void:
 		root3.add_child(point);point.position=Vector3(.2,.1,10.)
 	else:
 		sun=DirectionalLight3D.new();sun.light_energy=.045/PI
-		sun.light_specular=1.;sun.shadow_enabled=false
+		sun.light_specular=1.;sun.light_angular_distance=0.;sun.shadow_enabled=false
 		root3.add_child(sun)
 	pendant=Node3D.new();root3.add_child(pendant)
 	bg()
@@ -220,6 +229,13 @@ func build()->void:
 			var f:=Vector3(.87,.49,.13) if ring!=1 else Vector3(.73,.84,.93)
 			var b:=Vector3(.10,.045,.008) if ring!=1 else Vector3(.044,.064,.080)
 			add_patch(axis*radii[ring],rx[ring],ry[ring],axis,cv,tilt,rough,f,b,true,.04)
+	if negative=="normal_map":
+		var mm:=standard_mat(Vector3(.87,.49,.13),Vector3(.10,.045,.008),.08)
+		var im:=Image.create_empty(2,2,false,Image.FORMAT_RGBA8)
+		im.set_pixel(0,0,Color(.5,.5,1.));im.set_pixel(1,0,Color(.8,.5,.9))
+		im.set_pixel(0,1,Color(.2,.5,.9));im.set_pixel(1,1,Color(.5,.8,.9))
+		mm.normal_enabled=true;mm.normal_texture=ImageTexture.create_from_image(im)
+		patches[2].material_override=mm
 	# Actual native derivative limiter, default source parameters.
 	RenderingServer.screen_space_roughness_limiter_set_active(mode in ["native_limiter","native_taa","native_msaa8","standard_limiter"],.25,.18)
 
@@ -273,7 +289,7 @@ func run()->void:
 		await draw_frame()
 	if not projection_guard():
 		push_error("Projection guard failed");quit(6);return
-	print("GLINT_RECEIPT ",JSON.stringify({"mode":mode,"scale":scale,"size":[v.size.x,v.size.y],"driver":RenderingServer.get_current_rendering_driver_name(),"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"version":Engine.get_version_info(),"patches":patches.size(),"triangles":detailed_triangles,"mesh_max_gradient":max_gradient,"camera_z":DIST,"authored_guard":ok}))
+	print("GLINT_RECEIPT ",JSON.stringify({"mode":mode,"scale":scale,"size":[v.size.x,v.size.y],"driver":RenderingServer.get_current_rendering_driver_name(),"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"version":Engine.get_version_info(),"patches":patches.size(),"triangles":detailed_triangles,"mesh_max_gradient":max_gradient,"camera_z":DIST,"authored_guard":ok,"limiter_requested":mode in ["native_limiter","native_taa","native_msaa8","standard_limiter"],"taa":v.use_taa,"msaa":v.msaa_3d,"patch_manifest":layer_manifest}))
 	if bench:
 		for j in range(160):
 			pose(j%frames);await draw_frame()
