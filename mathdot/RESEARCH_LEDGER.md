@@ -15,6 +15,14 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
 
+## 2026-12-31 — Better BC5 blocks: a fast search, and no visible gain
+
+**HOLD/REJECT, not in the engine.** [Numbers, picture and patch](checks/cleaner-normals/README.md).
+
+- **Two end values per block don't need a full search.** Nine starts and steps of 4, 2 and 1 come within 1 % of the best error, over 100 times faster than trying all pairs.
+- **Compare compressed textures as graphics cards blend them, without rounding.** Judged by a decoder that rounds to whole numbers, the better encoder looks worse.
+- Smaller errors in normal maps than Godot's aren't visible on ordinary surfaces, not even shiny ones.
+
 ## 2026-12-31 — Stained glass from the sun, with one light for a row of windows
 
 **REVIEW, not timed yet.** Class `MathdotStainedGlass`, setting `rendering/mathdot/projectors_in_volumetric_fog` (off). From the studies `grumbus-stained-glass-transmission` and `-shafts`. Pictures and numbers: [checks/stained-glass](checks/stained-glass/README.md).

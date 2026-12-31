@@ -24,7 +24,15 @@ Godot can already project a texture with a spot light, as other engines do for s
 
 The colored haze was checked with plain light blue windows, against a light blue sun through empty ones. Red, green and blue of the beam, times 1000: expected 19.4, 29.1, 64.5; found 22.3, 31.2, 63.5; without the setting 85.4, 79.5, 72.3. Haze behind real glass is darker than behind an empty window, as it should be. `fog_energy` makes it stronger for effect.
 
+## Why a light and not the sun itself
+
+The colors come from a light of their own that takes direction, color, strength and size from the scene's `DirectionalLight3D`, every frame. It goes out with the sun, and things in the way of the sun stop it too. The picture agrees with one where the real sun is colored on its way through the glass ("Exact" above).
+
+Coloring the sun directly would need another texture read for each pixel in the sun, everywhere in the game, and changes to `scene_forward_clustered.glsl`, which Cloud Claude is working on. What it could do better: two panes behind each other, and things farther than 50 m in front of the window.
+
 ## Limits
+
+- `light_angular_distance` is used as Godot uses it for the edges of sun shadows, as a radius. The real sun has a radius of 0.27 degrees, so 0.5 is softer than nature.
 
 - The softness is right on the floor, and a little too strong near the window.
 - With a very large sun (2 degrees) the outline of the window stays too sharp.

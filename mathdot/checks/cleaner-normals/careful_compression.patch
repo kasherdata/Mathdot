@@ -1,0 +1,601 @@
+diff --git a/core/io/image.cpp b/core/io/image.cpp
+index cc2ab548cf..4f477d90ad 100644
+--- a/core/io/image.cpp
++++ b/core/io/image.cpp
+@@ -106,6 +106,7 @@ void (*Image::_image_compress_astc_func)(Image *, Image::UsedChannels, Image::Co
+ 
+ Error (*Image::_image_compress_bptc_rd_func)(Image *, Image::UsedChannels, Image::BPTCFormat) = nullptr;
+ Error (*Image::_image_compress_bc_rd_func)(Image *, Image::UsedChannels) = nullptr;
++void (*Image::_image_compress_careful_func)(Image *, Image::UsedChannels) = nullptr;
+ 
+ // External VRAM decompression function pointers.
+ 
+@@ -3292,6 +3293,11 @@ Error Image::compress_from_channels(CompressMode p_mode, UsedChannels p_channels
+ Error Image::_compress_from_channels(CompressMode p_mode, UsedChannels p_channels, CompressProfile p_profile, BPTCFormat p_bptc_format) {
+ 	ERR_FAIL_COND_V(data.is_empty(), ERR_INVALID_DATA);
+ 
++	if (p_mode == COMPRESS_S3TC && (p_channels == USED_CHANNELS_R || p_channels == USED_CHANNELS_RG) && _image_compress_careful_func && bool(GLOBAL_GET("rendering/mathdot/cleaner_normal_maps"))) {
++		_image_compress_careful_func(this, p_channels);
++		return OK;
++	}
++
+ 	// RenderingDevice only.
+ 	if (GLOBAL_GET("rendering/textures/vram_compression/compress_with_gpu")) {
+ 		switch (p_mode) {
+diff --git a/core/io/image.h b/core/io/image.h
+index 1168aa1a06..dbd6e7d2d5 100644
+--- a/core/io/image.h
++++ b/core/io/image.h
+@@ -254,6 +254,7 @@ public:
+ 
+ 	static Error (*_image_compress_bptc_rd_func)(Image *, UsedChannels p_channels, BPTCFormat p_bptc_format);
+ 	static Error (*_image_compress_bc_rd_func)(Image *, UsedChannels p_channels);
++	static void (*_image_compress_careful_func)(Image *, UsedChannels p_channels); // Mathdot: one or two channels, for cleaner_normal_maps.
+ 
+ 	// External VRAM decompression function pointers.
+ 
+diff --git a/modules/mathdot/mathdot_channel_compress.cpp b/modules/mathdot/mathdot_channel_compress.cpp
+new file mode 100644
+index 0000000000..d1d4b6b77e
+--- /dev/null
++++ b/modules/mathdot/mathdot_channel_compress.cpp
+@@ -0,0 +1,262 @@
++/**************************************************************************/
++/*  mathdot_channel_compress.cpp                                          */
++/**************************************************************************/
++/*                         This file is part of:                          */
++/*                             GODOT ENGINE                               */
++/*                        https://godotengine.org                         */
++/**************************************************************************/
++/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
++/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
++/*                                                                        */
++/* Permission is hereby granted, free of charge, to any person obtaining  */
++/* a copy of this software and associated documentation files (the        */
++/* "Software"), to deal in the Software without restriction, including    */
++/* without limitation the rights to use, copy, modify, merge, publish,    */
++/* distribute, sublicense, and/or sell copies of the Software, and to     */
++/* permit persons to whom the Software is furnished to do so, subject to  */
++/* the following conditions:                                              */
++/*                                                                        */
++/* The above copyright notice and this permission notice shall be         */
++/* included in all copies or substantial portions of the Software.        */
++/*                                                                        */
++/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
++/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
++/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
++/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
++/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
++/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
++/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
++/**************************************************************************/
++
++#ifdef TOOLS_ENABLED
++
++#include "mathdot_channel_compress.h"
++
++#include "core/object/worker_thread_pool.h"
++#include "core/os/os.h"
++
++namespace MathdotChannelCompress {
++
++// All values are multiplied by 35, so that the steps between the ends are whole numbers.
++static constexpr int UNIT = 35;
++static constexpr int WHITE = 255 * UNIT;
++
++static _FORCE_INLINE_ int even_step(int p_value, int p_low, int p_step, int p_last, float p_inverse) {
++	return CLAMP((int)((p_value - p_low) * p_inverse + 0.5f), 0, p_last);
++}
++
++// Eight even steps from low to high.
++static int error_of_eight(const int p_values[16], int p_low, int p_high) {
++	const int low = UNIT * p_low;
++	const int step = 5 * (p_high - p_low);
++	const float inverse = 1.0f / step;
++	int error = 0;
++	for (int i = 0; i < 16; i++) {
++		const int difference = p_values[i] - low - step * even_step(p_values[i], low, step, 7, inverse);
++		error += difference * difference;
++	}
++	return error;
++}
++
++// Six even steps from low to high, and black and white besides.
++static int error_of_six(const int p_values[16], int p_low, int p_high) {
++	const int low = UNIT * p_low;
++	const int step = 7 * (p_high - p_low);
++	const float inverse = step > 0 ? 1.0f / step : 0.0f;
++	int error = 0;
++	for (int i = 0; i < 16; i++) {
++		int difference = Math::abs(p_values[i] - low - step * even_step(p_values[i], low, step, 5, inverse));
++		difference = MIN(difference, MIN(p_values[i], WHITE - p_values[i]));
++		error += difference * difference;
++	}
++	return error;
++}
++
++// Moves both ends in smaller and smaller steps, as long as the block gets better.
++static void improve(const int p_values[16], bool p_six, int p_low, int p_high, Ends &r_best) {
++	const auto allowed = [&](int p_new_low, int p_new_high) {
++		return p_new_low >= 0 && p_new_high <= 255 && (p_six ? p_new_low <= p_new_high : p_new_low < p_new_high);
++	};
++	const auto error_of = [&](int p_new_low, int p_new_high) {
++		return p_six ? error_of_six(p_values, p_new_low, p_new_high) : error_of_eight(p_values, p_new_low, p_new_high);
++	};
++	if (!allowed(p_low, p_high)) {
++		return;
++	}
++	int error = error_of(p_low, p_high);
++	for (int step = 4; step > 0 && error > 0;) {
++		int best_low = p_low;
++		int best_high = p_high;
++		int best_error = error;
++		for (int i = 0; i < 9; i++) {
++			const int low = p_low + (i % 3 - 1) * step;
++			const int high = p_high + (i / 3 - 1) * step;
++			if (i == 4 || !allowed(low, high)) {
++				continue;
++			}
++			const int moved = error_of(low, high);
++			if (moved < best_error) {
++				best_error = moved;
++				best_low = low;
++				best_high = high;
++			}
++		}
++		if (best_error < error) {
++			error = best_error;
++			p_low = best_low;
++			p_high = best_high;
++		} else {
++			step /= 2;
++		}
++	}
++	if (error < r_best.error) {
++		r_best = p_six ? Ends{ p_low, p_high, error } : Ends{ p_high, p_low, error };
++	}
++}
++
++Ends find_ends(const uint8_t p_texels[16]) {
++	int values[16];
++	int low = 255;
++	int high = 0;
++	int inner_low = 255; // Without texels that are black or white already.
++	int inner_high = 0;
++	for (int i = 0; i < 16; i++) {
++		const int texel = p_texels[i];
++		values[i] = texel * UNIT;
++		low = MIN(low, texel);
++		high = MAX(high, texel);
++		if (texel > 2 && texel < 253) {
++			inner_low = MIN(inner_low, texel);
++			inner_high = MAX(inner_high, texel);
++		}
++	}
++	if (low == high) {
++		return Ends{ low, high, 0 };
++	}
++
++	Ends best{ high, low, error_of_eight(values, low, high) };
++	const int range = high - low;
++	// The error has several valleys, so start in more than one place.
++	improve(values, false, low, high, best);
++	improve(values, false, low + range / 14, high - range / 14, best);
++	improve(values, false, low, high - range / 7, best);
++	improve(values, false, low + range / 7, high, best);
++	improve(values, false, low + range / 4, high - range / 4, best);
++	improve(values, false, low, MIN(255, high + range / 6), best);
++	improve(values, false, MAX(0, low - range / 6), high, best);
++	if (best.error > 0 && inner_low <= inner_high && (range < 64 || low <= 2 || high >= 253)) {
++		const int inset = (inner_high - inner_low) / 10;
++		improve(values, true, inner_low, inner_high, best);
++		improve(values, true, inner_low + inset, inner_high - inset, best);
++	}
++	return best;
++}
++
++void compress_block(const uint8_t p_texels[16], uint8_t r_block[8]) {
++	const Ends ends = find_ends(p_texels);
++	const bool six = ends.a <= ends.b;
++	const int last = six ? 5 : 7;
++	const int low = UNIT * MIN(ends.a, ends.b);
++	const int step = (six ? 7 : 5) * Math::abs(ends.a - ends.b);
++	const float inverse = step > 0 ? 1.0f / step : 0.0f;
++
++	uint64_t bits = 0;
++	for (int i = 0; i < 16; i++) {
++		const int value = p_texels[i] * UNIT;
++		const int place = even_step(value, low, step, last, inverse); // Counted from the low end.
++		const int difference = Math::abs(value - low - step * place);
++		// The format counts from its first end: 0 is the first, 1 is the second, and 2 is next to the first.
++		const int from_first = six ? place : last - place;
++		uint64_t index = from_first == 0 ? 0 : (from_first == last ? 1 : from_first + 1);
++		if (six && MIN(value, WHITE - value) < difference) {
++			index = value < WHITE - value ? 6 : 7;
++		}
++		bits |= index << (3 * i);
++	}
++	r_block[0] = ends.a;
++	r_block[1] = ends.b;
++	for (int i = 0; i < 6; i++) {
++		r_block[2 + i] = (bits >> (8 * i)) & 0xFF;
++	}
++}
++
++namespace {
++struct Level {
++	const uint8_t *source; // RGBA8.
++	uint8_t *target;
++	int width;
++	int height;
++	int blocks_across;
++	int channels;
++
++	void compress_row(uint32_t p_row) const {
++		for (int column = 0; column < blocks_across; column++) {
++			for (int channel = 0; channel < channels; channel++) {
++				uint8_t texels[16];
++				for (int i = 0; i < 16; i++) {
++					// Small mipmaps don't fill a block. Repeat their last texels.
++					const int x = MIN(column * 4 + (i & 3), width - 1);
++					const int y = MIN((int)p_row * 4 + (i >> 2), height - 1);
++					texels[i] = source[((int64_t)y * width + x) * 4 + channel];
++				}
++				compress_block(texels, target + (((int64_t)p_row * blocks_across + column) * channels + channel) * 8);
++			}
++		}
++	}
++
++	static void run(void *p_level, uint32_t p_row) {
++		static_cast<const Level *>(p_level)->compress_row(p_row);
++	}
++};
++} // namespace
++
++void compress(Image *r_image, Image::UsedChannels p_channels) {
++	if (r_image->is_compressed()) {
++		return;
++	}
++	ERR_FAIL_COND(p_channels != Image::USED_CHANNELS_R && p_channels != Image::USED_CHANNELS_RG);
++	const uint64_t start = OS::get_singleton()->get_ticks_msec();
++
++	r_image->convert(Image::FORMAT_RGBA8);
++	// The largest level needs whole blocks.
++	const int width = (r_image->get_width() + 3) & ~3;
++	const int height = (r_image->get_height() + 3) & ~3;
++	if (r_image->get_width() != width || r_image->get_height() != height) {
++		r_image->resize(width, height, Image::INTERPOLATE_NEAREST);
++	}
++
++	const Image::Format format = p_channels == Image::USED_CHANNELS_R ? Image::FORMAT_RGTC_R : Image::FORMAT_RGTC_RG;
++	const bool mipmaps = r_image->has_mipmaps();
++	const Vector<uint8_t> source = r_image->get_data();
++	Vector<uint8_t> target;
++	target.resize(Image::get_image_data_size(width, height, format, mipmaps));
++	uint8_t *write = target.ptrw();
++
++	const int levels = mipmaps ? Image::get_image_required_mipmaps(width, height, format) + 1 : 1;
++	for (int i = 0; i < levels; i++) {
++		int64_t source_offset, source_size;
++		Level level;
++		r_image->get_mipmap_offset_size_and_dimensions(i, source_offset, source_size, level.width, level.height);
++		int target_width, target_height;
++		const int64_t target_offset = Image::get_image_mipmap_offset_and_dimensions(width, height, format, i, target_width, target_height);
++		level.source = source.ptr() + source_offset;
++		level.target = write + target_offset;
++		level.blocks_across = (level.width + 3) / 4;
++		level.channels = format == Image::FORMAT_RGTC_R ? 1 : 2;
++		const int rows = (level.height + 3) / 4;
++		if (rows * level.blocks_across < 256) {
++			for (int row = 0; row < rows; row++) {
++				level.compress_row(row);
++			}
++		} else {
++			WorkerThreadPool *pool = WorkerThreadPool::get_singleton();
++			pool->wait_for_group_task_completion(pool->add_native_group_task(&Level::run, &level, rows, -1, true, "MathdotChannelCompress"));
++		}
++	}
++	r_image->set_data(width, height, mipmaps, format, target);
++	print_verbose(vformat("Mathdot: Compressing %d x %d texels with care took %d ms.", width, height, OS::get_singleton()->get_ticks_msec() - start));
++}
++
++} // namespace MathdotChannelCompress
++
++#endif // TOOLS_ENABLED
+diff --git a/modules/mathdot/mathdot_channel_compress.h b/modules/mathdot/mathdot_channel_compress.h
+new file mode 100644
+index 0000000000..0e64293b6d
+--- /dev/null
++++ b/modules/mathdot/mathdot_channel_compress.h
+@@ -0,0 +1,55 @@
++/**************************************************************************/
++/*  mathdot_channel_compress.h                                            */
++/**************************************************************************/
++/*                         This file is part of:                          */
++/*                             GODOT ENGINE                               */
++/*                        https://godotengine.org                         */
++/**************************************************************************/
++/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
++/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
++/*                                                                        */
++/* Permission is hereby granted, free of charge, to any person obtaining  */
++/* a copy of this software and associated documentation files (the        */
++/* "Software"), to deal in the Software without restriction, including    */
++/* without limitation the rights to use, copy, modify, merge, publish,    */
++/* distribute, sublicense, and/or sell copies of the Software, and to     */
++/* permit persons to whom the Software is furnished to do so, subject to  */
++/* the following conditions:                                              */
++/*                                                                        */
++/* The above copyright notice and this permission notice shall be         */
++/* included in all copies or substantial portions of the Software.        */
++/*                                                                        */
++/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
++/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
++/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
++/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
++/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
++/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
++/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
++/**************************************************************************/
++
++#pragma once
++
++#ifdef TOOLS_ENABLED
++
++#include "core/io/image.h"
++
++// Compresses textures with one or two channels (BC4 and BC5), above all normal maps, with less error than the compressors
++// that Godot uses, at the same size and in the same format.
++// Each block of 4 by 4 texels stores two end values and picks one of eight steps for every texel. Godot takes the smallest
++// and largest texel as the ends. Here the ends move as long as the whole block gets closer to the source.
++namespace MathdotChannelCompress {
++
++struct Ends {
++	int a = 0; // Eight even steps if a > b, else six and black and white.
++	int b = 0;
++	int error = 0; // Sum of squares, in units of 1 / (35 * 255).
++};
++
++Ends find_ends(const uint8_t p_texels[16]);
++void compress_block(const uint8_t p_texels[16], uint8_t r_block[8]);
++void compress(Image *r_image, Image::UsedChannels p_channels);
++
++} // namespace MathdotChannelCompress
++
++#endif // TOOLS_ENABLED
+diff --git a/modules/mathdot/register_types.cpp b/modules/mathdot/register_types.cpp
+index 3bed8c415b..a051e94a4c 100644
+--- a/modules/mathdot/register_types.cpp
++++ b/modules/mathdot/register_types.cpp
+@@ -47,6 +47,7 @@
+ #include "mathdot_owned_scene.h"
+ #ifdef TOOLS_ENABLED
+ #include "mathdot_bc4_quality.h"
++#include "mathdot_channel_compress.h"
+ #endif
+ #include "mathdot_media.h"
+ #include "mathdot_coverage_mask.h"
+@@ -78,6 +79,9 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
+ 	}
+ 	GDREGISTER_ABSTRACT_CLASS(MathdotAdvisor);
+ 	GDREGISTER_ABSTRACT_CLASS(MathdotShaders);
++#ifdef TOOLS_ENABLED
++	Image::_image_compress_careful_func = MathdotChannelCompress::compress;
++#endif
+ 	GDREGISTER_ABSTRACT_CLASS(MathdotGraphs);
+ 	GDREGISTER_CLASS(MathdotCrowdFlow);
+ 	GDREGISTER_CLASS(MathdotSpring);
+diff --git a/modules/mathdot/tests/test_mathdot_channel_compress.h b/modules/mathdot/tests/test_mathdot_channel_compress.h
+new file mode 100644
+index 0000000000..50661e9330
+--- /dev/null
++++ b/modules/mathdot/tests/test_mathdot_channel_compress.h
+@@ -0,0 +1,196 @@
++/**************************************************************************/
++/*  test_mathdot_channel_compress.h                                       */
++/**************************************************************************/
++/*                         This file is part of:                          */
++/*                             GODOT ENGINE                               */
++/*                        https://godotengine.org                         */
++/**************************************************************************/
++/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
++/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
++/*                                                                        */
++/* Permission is hereby granted, free of charge, to any person obtaining  */
++/* a copy of this software and associated documentation files (the        */
++/* "Software"), to deal in the Software without restriction, including    */
++/* without limitation the rights to use, copy, modify, merge, publish,    */
++/* distribute, sublicense, and/or sell copies of the Software, and to     */
++/* permit persons to whom the Software is furnished to do so, subject to  */
++/* the following conditions:                                              */
++/*                                                                        */
++/* The above copyright notice and this permission notice shall be         */
++/* included in all copies or substantial portions of the Software.        */
++/*                                                                        */
++/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
++/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
++/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
++/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
++/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
++/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
++/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
++/**************************************************************************/
++
++#pragma once
++
++#ifdef TOOLS_ENABLED
++
++#include "../mathdot_bc4_quality_kernel.h"
++#include "../mathdot_channel_compress.h"
++
++#include "core/config/project_settings.h"
++#include "core/math/random_pcg.h"
++#include "tests/test_macros.h"
++
++namespace TestMathdotChannelCompress {
++
++static void make_block(RandomPCG &r_random, int p_kind, uint8_t r_texels[16]) {
++	const float across = r_random.random(-12.0f, 12.0f);
++	const float down = r_random.random(-12.0f, 12.0f);
++	const float middle = r_random.random(0.0f, 255.0f);
++	const float noise = p_kind == 2 ? 60 : (p_kind == 1 ? 6 : 0.5);
++	for (int i = 0; i < 16; i++) {
++		float value = middle + across * (i % 4 - 1.5) + down * (i / 4 - 1.5) + r_random.random(-noise, noise);
++		if (p_kind == 3) { // A mask with some black and white.
++			value = r_random.randf() < 0.3 ? 0 : (r_random.randf() < 0.3 ? 255 : 120 + value * 0.05);
++		}
++		r_texels[i] = CLAMP(Math::round(value), 0.0f, 255.0f);
++	}
++}
++
++static Ref<Image> make_bumps(int p_width, int p_height, bool p_mipmaps) {
++	Vector<uint8_t> bytes;
++	bytes.resize(p_width * p_height * 3);
++	uint8_t *w = bytes.ptrw();
++	for (int y = 0; y < p_height; y++) {
++		for (int x = 0; x < p_width; x++) {
++			const Vector3 normal = Vector3(0.6 * Math::sin(x * 0.05 + y * 0.02), 0.5 * Math::cos(y * 0.07), 1.0).normalized();
++			for (int i = 0; i < 3; i++) {
++				*w++ = Math::round((normal[i] * 0.5 + 0.5) * 255.0);
++			}
++		}
++	}
++	Ref<Image> image = Image::create_from_data(p_width, p_height, false, Image::FORMAT_RGB8, bytes);
++	if (p_mipmaps) {
++		image->generate_mipmaps(true);
++	}
++	return image;
++}
++
++static Ref<Image> compress(const Ref<Image> &p_image, bool p_careful, Image::UsedChannels p_channels) {
++	const String name = "rendering/mathdot/cleaner_normal_maps";
++	const Variant before = ProjectSettings::get_singleton()->get_setting(name);
++	ProjectSettings::get_singleton()->set_setting(name, p_careful);
++	Ref<Image> copy = p_image->duplicate();
++	CHECK(copy->compress_from_channels(Image::COMPRESS_S3TC, p_channels) == OK);
++	ProjectSettings::get_singleton()->set_setting(name, before);
++	return copy;
++}
++
++// In steps of 1/255, for the largest level. Graphics cards blend the ends of a block without rounding. Image.decompress()
++// rounds down to whole numbers, which would hide the difference.
++static double error_of(const Ref<Image> &p_compressed, const Ref<Image> &p_source, int p_channels) {
++	namespace Kernel = MathdotBC4QualityKernel;
++	const Vector<uint8_t> bytes = p_compressed->get_data();
++	const Vector<uint8_t> source = p_source->get_data(); // RGB8.
++	const int width = p_source->get_width();
++	const int height = p_source->get_height();
++	const uint8_t *read = bytes.ptr();
++	int64_t sum = 0;
++	for (int y = 0; y < height; y += 4) {
++		for (int x = 0; x < width; x += 4) {
++			for (int channel = 0; channel < p_channels; channel++) {
++				Kernel::Block block;
++				for (int i = 0; i < 16; i++) {
++					block[i] = source[((y + i / 4) * width + x + i % 4) * 3 + channel];
++				}
++				Kernel::Bytes copy;
++				for (int i = 0; i < 8; i++) {
++					copy[i] = *read++;
++				}
++				sum += Kernel::metrics(block, copy).ideal.sse;
++			}
++		}
++	}
++	return Math::sqrt(double(sum) / (width * height * p_channels)) / 35.0;
++}
++
++TEST_CASE("[Mathdot][ChannelCompress] Blocks come close to the best that the format can do") {
++	namespace Kernel = MathdotBC4QualityKernel;
++	RandomPCG random(20261231);
++	for (int kind = 0; kind < 4; kind++) {
++		int64_t ours = 0;
++		int64_t best = 0;
++		int64_t plain = 0;
++		bool agrees = true;
++		for (int n = 0; n < 400; n++) {
++			uint8_t texels[16];
++			make_block(random, kind, texels);
++			Kernel::Block block;
++			for (int i = 0; i < 16; i++) {
++				block[i] = texels[i];
++			}
++			uint8_t bytes[8];
++			MathdotChannelCompress::compress_block(texels, bytes);
++			Kernel::Bytes copy;
++			for (int i = 0; i < 8; i++) {
++				copy[i] = bytes[i];
++			}
++			const int64_t error = Kernel::metrics(block, copy).ideal.sse; // Decodes the bytes on its own.
++			agrees = agrees && error == MathdotChannelCompress::find_ends(texels).error;
++			const Kernel::Histogram histogram = Kernel::histogram(block);
++			const int low = *std::min_element(block.begin(), block.end());
++			const int high = *std::max_element(block.begin(), block.end());
++			const Kernel::Search exact = Kernel::exact(histogram, Kernel::local(histogram, low, high), Kernel::MAX_NODES);
++			agrees = agrees && error >= exact.endpoint.sse;
++			ours += error;
++			best += exact.endpoint.sse;
++			plain += Kernel::score(histogram, high, low).sse;
++		}
++		CAPTURE(kind);
++		CHECK(agrees);
++		CHECK(ours <= best * 1.05 + 400 * 16 * 12); // The last part is a tenth of a step.
++		CHECK(ours < plain * 0.8);
++	}
++}
++
++TEST_CASE("[Mathdot][ChannelCompress] Normal maps get cleaner, at any size, and nothing changes while it is off") {
++	const Ref<Image> bumps = make_bumps(128, 128, false);
++	const Ref<Image> before = compress(bumps, false, Image::USED_CHANNELS_RG);
++	const Ref<Image> after = compress(bumps, true, Image::USED_CHANNELS_RG);
++	CHECK(after->get_format() == Image::FORMAT_RGTC_RG);
++	CHECK(after->get_data_size() == before->get_data_size());
++	CHECK(error_of(after, bumps, 2) < error_of(before, bumps, 2) * 0.8);
++
++	const Ref<Image> one_before = compress(bumps, false, Image::USED_CHANNELS_R);
++	const Ref<Image> one_after = compress(bumps, true, Image::USED_CHANNELS_R);
++	CHECK(one_after->get_format() == Image::FORMAT_RGTC_R);
++	CHECK(error_of(one_after, bumps, 1) < error_of(one_before, bumps, 1) * 0.8);
++
++	// Color textures keep going the usual way.
++	CHECK(compress(bumps, true, Image::USED_CHANNELS_RGB)->get_data() == compress(bumps, false, Image::USED_CHANNELS_RGB)->get_data());
++
++	for (const Vector2i &size : { Vector2i(128, 64), Vector2i(60, 36), Vector2i(4, 4), Vector2i(130, 70), Vector2i(1, 1), Vector2i(256, 4) }) {
++		CAPTURE(size);
++		const Ref<Image> source = make_bumps(size.x, size.y, true);
++		const Ref<Image> small_before = compress(source, false, Image::USED_CHANNELS_RG);
++		const Ref<Image> small_after = compress(source, true, Image::USED_CHANNELS_RG);
++		CHECK(small_after->get_size() == small_before->get_size());
++		CHECK(small_after->get_mipmap_count() == small_before->get_mipmap_count());
++		REQUIRE(small_after->get_data_size() == small_before->get_data_size());
++		// Every level, down to a single texel.
++		Ref<Image> a = small_before->duplicate();
++		Ref<Image> b = small_after->duplicate();
++		a->decompress();
++		b->decompress();
++		const Vector<uint8_t> bytes_a = a->get_data();
++		const Vector<uint8_t> bytes_b = b->get_data();
++		REQUIRE(bytes_a.size() == bytes_b.size());
++		int largest = 0;
++		for (int i = 0; i < bytes_a.size(); i++) {
++			largest = MAX(largest, Math::abs(bytes_a[i] - bytes_b[i]));
++		}
++		CHECK(largest < 24);
++	}
++}
++
++} // namespace TestMathdotChannelCompress
++
++#endif // TOOLS_ENABLED
+diff --git a/servers/rendering/rendering_server.cpp b/servers/rendering/rendering_server.cpp
+index a75fbba1e6..7ae71d6c47 100644
+--- a/servers/rendering/rendering_server.cpp
++++ b/servers/rendering/rendering_server.cpp
+@@ -3728,6 +3728,7 @@ void RenderingServer::init() {
+ 	GLOBAL_DEF_RST("rendering/mathdot/taa_reset_offscreen", false);
+ 	GLOBAL_DEF_RST("rendering/mathdot/even_reflection_blur", false);
+ 	GLOBAL_DEF("rendering/mathdot/projectors_in_volumetric_fog", false);
++	GLOBAL_DEF("rendering/mathdot/cleaner_normal_maps", false);
+ 	GLOBAL_DEF_RST(PropertyInfo(Variant::FLOAT, "rendering/mathdot/soft_sun_shadow_blend", PROPERTY_HINT_RANGE, "0.05,1.0,0.01"), 1.0);
+ 
+ 	GLOBAL_DEF_BASIC(PropertyInfo(Variant::INT, "rendering/mathdot/final_picture/look", PROPERTY_HINT_ENUM, "Off,Film,Painted"), 0);
