@@ -199,6 +199,14 @@ func cpu_map_check() -> void:
  var mismatch: int=0
  var eligible: int=0
  var checked: int=0
+ for expected in RATES:
+  var c:=encode(expected)
+  var ex:=int(floor(c.r*2.0+0.1))
+  var ey:=int(floor(c.g*2.0+0.1))
+  if ex<ey-1: ex=ey-1
+  if ey<ex-1: ey=ex-1
+  if Vector2i(1<<ex,1<<ey)!=expected:
+   fail("Source rate-bin encoding mismatch");return
  for f in range(FRAMES):
   make_map(f)
   var static_map := mode=="static" or mode=="fixed"
