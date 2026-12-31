@@ -1,5 +1,0 @@
-source,blob_sha,item,coverage
-src/Theorems/SumProduct.lean,8cc87bdb93b16328cfb77bf8f607fee9f2a7bca6,erdos_szemeredi; iterated; explicit,actual statements inspected; no direct algorithm due existential/asymptotic huge constants
-src/Theorems/Roth.lean,1a9c4a44ea92c13d7700e92ff9692209cbe0fb3e,roth; roth_lower_bound; roth_effective,actual statements and proof wrappers inspected; no direct finite rational avoidance bound
-src/Theorems/Subspace.lean,dbf71382880c8f84c91373e643dabff2c994267e,schmidt_subspace,actual statement and proof wrapper inspected; no runtime numerical condition result
-src/Theorems/PolynomialMaps.lean,070b5984f0a1bba4e3f7752a710ce831b649e786,fueter_polya_conjecture; bounded range; not_bijective_eval_rat; injective_pow_add_three_mul_pow,actual statements and proof wrappers inspected; no practical hash improvement

@@ -1,8 +1,0 @@
-first_exit=0
-second_exit=0
-native.log 1440 1860 17608eabc78eedd79797a5ac8883432ea342300783007b225c3a6b5f2e02549b {'engine': {'build': 'official', 'hash': '6b1d9928daae3867beddb1110a99468b4b09cf34', 'hex': 264192, 'major': 4, 'minor': 8, 'patch': 0, 'status': 'stable', 'string': '4.8-stable (official)', 'timestamp': 0}, 'failures': 0, 'hit_tests': 720, 'miss_tests': 720, 'physics_engine': 'GodotPhysics3D', 'unexpected_no_contact': [[4, 0, 0], [4, 0, 21], [4, 1, 0]]}
-bad overlap []
-no contacts [{'direction': 0, 'far': False, 'hull': 4, 'kind': 0, 'overlap': True}, {'direction': 21, 'far': False, 'hull': 4, 'kind': 0, 'overlap': True}, {'direction': 0, 'far': False, 'hull': 4, 'kind': 1, 'overlap': True}]
-native-repeat.log 1440 1860 17608eabc78eedd79797a5ac8883432ea342300783007b225c3a6b5f2e02549b {'engine': {'build': 'official', 'hash': '6b1d9928daae3867beddb1110a99468b4b09cf34', 'hex': 264192, 'major': 4, 'minor': 8, 'patch': 0, 'status': 'stable', 'string': '4.8-stable (official)', 'timestamp': 0}, 'failures': 0, 'hit_tests': 720, 'miss_tests': 720, 'physics_engine': 'GodotPhysics3D', 'unexpected_no_contact': [[4, 0, 0], [4, 0, 21], [4, 1, 0]]}
-bad overlap []
-no contacts [{'direction': 0, 'far': False, 'hull': 4, 'kind': 0, 'overlap': True}, {'direction': 21, 'far': False, 'hull': 4, 'kind': 0, 'overlap': True}, {'direction': 0, 'far': False, 'hull': 4, 'kind': 1, 'overlap': True}]

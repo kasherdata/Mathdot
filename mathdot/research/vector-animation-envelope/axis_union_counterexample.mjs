@@ -1,4 +1,0 @@
-import {reduce,measure} from './selector.mjs';
-
-const scope='authored-plain-linear-nonloop-exact-integer-track';let seed=0x179a6;function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296;}
-let witness=null;for(let trial=0;trial<10000&&!witness;trial++){let n=7+trial%5,input={scope,times:Array.from({length:n},(_,i)=>i+1),values:Array.from({length:n},()=>[Math.floor(rng()*21)-10,Math.floor(rng()*21)-10,0]),tolerance:6,velocity:null,protectedKeys:[]},axisPaths=[];for(let k=0;k<3;k++){let s={...input,values:input.values.map(v=>[v[k]]),tolerance:Math.floor(input.tolerance/Math.sqrt(3))};axisPaths.push(reduce(s).indices);}let union=[...new Set(axisPaths.flat())].sort((x,y)=>x-y),q=measure(input,union);if(!q.valid)witness={trial,input,axisPaths,union,q,exact:reduce(input)};}console.log(JSON.stringify(witness,null,2));

@@ -1,8 +1,0 @@
-# Native variant test outcomes — 2026-12-29 00:32 UTC
-
-Actual AMD Radeon RX 9060 XT Vulkan Forward+, exact guard candidate editor SHA256 E4B322F1A61ABC331B46FF43E37A05E84CAFBF1DE4D7C5561B895A30FF216317, console 0472FBBEF90D95D3C80BC8830E9212CF5A814FF323C57DD2F5A51A7B47A5BA26. Fixture commit 32e741d5f1ec200c24984539a0e0c46327ab5e27. Original native result JSON and fresh-profile repeats retained.
-
-- Actual native UV2 bake (four maps) marker identity, endpoint positive albedo .6784314, ORM 1.0; depth observer identity and geometric .0996094 positive; AO, emission, normal writes, clearcoat, F82, custom light raw fallback exact; eligible main changed .0900879.
-- Shadow caster control FAIL: zero actual visible shadow contribution. Raw identity is not sufficient proof. Reflection probe capture visibility/endpoint controls FAIL (both zero), even with independent fresh profile. Hold these two tests; correct fixture geometry/settings without relaxing thresholds. No promotion.
-- Fresh 400-quad run actual active 11,152 sparse pixels; all eight warmed images exactly match reference, 960 positive GPU samples, zero errors. Off medians .101/.143/.143/.143 ms; on .109/.109/.155/.1555; low/high clock segments apparent, do not treat unbalanced aggregate as a rigorous speed estimate; comparable low/high medians ~8–9% cost for quality in this isolated workload. Initial same-profile shader-cache diagnostic runs remain in JSON and are not accepted as clean. No full-facing material workload or actual game performance claim.
-- Candidate remains explicit opt-in review-only; no engine source changed or merged in this update.

@@ -1,3 +1,0 @@
-# Local chatroom prototype validation — 2026-12-28
-
-Exact review e31576ed7be89262271882c7d5be4f9e146a0537, all five source files staged exact. Windows Node 24.14.0: hosted-research model rerun 541 checks PASS; actual local durable test 10 checks PASS, both exit0. Three distinct in-process trusted fixture identities, bounded inert messages, dedup/order and explicit advisory ownership CAS, exact fsync-backed synthetic log restart and transcript, torn record refusal. Single writer only. No actual agents, native editor, network listener, MCP, remote or cross-swarm integration validated. Future multi-client local dispatcher requires independent tests. No actual user messages, paths, or logs published. Use the separate GitHub cross-swarm work board across machines.

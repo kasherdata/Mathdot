@@ -1,6 +1,0 @@
-source,blob_sha,items,coverage
-library/Canon/Topology/ThreeManifold/Moise/Statements.lean,ad94b96f3870ca242b55edc0851e37b6fe971f13,exists_triangulation; hauptvermutung; smoothability,actual full statements read and no-use hypotheses recorded
-library/Canon/Topology/PiecewiseLinear/Spine/Statements.lean,f35286975e1a1cd5995ef2e4a86f03e56c054aca,exists_spineMoves,actual statement read; no arbitrary mesh claim
-library/Canon/Topology/ThreeManifold/CollapsedIdealTriangulation/Statements.lean,f00b99116d86e18e0c364463268dc1d6db4644dc,exists_idealMoves,actual statement read; no arbitrary volume claim
-library/Canon/Topology/ThreeManifold/SmoothUniqueness/Statements.lean,3a95713a2aa44b3781844414415408e9277ed15e,munkresWhitehead_exists_isotopic_diffeomorph,actual statement read; no direct smoothing claim
-thirdparty/meshoptimizer/simplifier.cpp,85c502524f439be82198dc451caba27a62b720de,classification and triangle flip guards,actual source inspected; no native reproduction

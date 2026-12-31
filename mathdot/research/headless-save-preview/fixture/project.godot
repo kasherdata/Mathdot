@@ -1,7 +1,0 @@
-config_version=5
-[application]
-config/name="Mathdot Headless Save Probe"
-[editor_plugins]
-enabled=PackedStringArray("res://addons/save_probe/plugin.cfg")
-[rendering]
-renderer/rendering_method="gl_compatibility"

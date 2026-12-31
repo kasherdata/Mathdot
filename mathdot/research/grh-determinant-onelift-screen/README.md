@@ -1,5 +1,0 @@
-# GRH source screen 14: finish Determinant and OneLift
-
-Pinned primary [source tree](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New). 36 additional modules screened at selected-statement/hypothesis and selected argument level. Cumulative 249/306 unique module paths (81.4%), 57 remain. Reduction17/17; Derivatives23/23; UpperBound55/55; Spanning91/91; Determinant33/33; OneLift24/24; Congruences5/53; Appendix0/9; Main1/1. Not proof replay, proof-line coverage or Lib/compact variant audit.
-
-Principal patterns include commuting squares under primitive finite Fourier characters, exact adjoint factorizations, identity-coset approximation under arithmetic separation and decay, and Hecke ratios. Fourier weighting, adjoints, Schur certificates and separated Gaussian tails already investigated. p-adic heights and representation-specific vanishing are not floating-point error tolerances. No strong distinct engine experiment justified. No PC, engine or main change.

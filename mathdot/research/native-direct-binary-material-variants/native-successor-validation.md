@@ -1,3 +1,0 @@
-# Independent successor native controls — Dec 29 00:34 UTC
-
-Exact fixture b24783dbaea89cdbfff51c4f8aa0acd7a8121d23, same guarded candidate binary as native-validation.md, fresh per-process user profiles. Actual closed solid caster PASS all six (three positive controls .297363; standard/marker0/repeat/marker1 raw identical). Native reflection probe independent emitting panel visibility .594604, color .664368, candidate target visibility .069458, repeated/empty/marker raw identical. However direct target endpoint and reflected endpoint positive controls both zero; reflection still HOLD (exit1, two failures). No weakened thresholds or source changes. New source not yet merged; retain earlier original shadow/reflection failure records.
