@@ -43,10 +43,13 @@ try{
   foreach($m in $Modes){RunCase "frame" $m $Tag}
  }}
  foreach($m in $Modes){RunCase "bench" $m "multi-p0"}
- & $Python score.py --input $Data --out $Job --modes ($Modes+8|Where-Object {$_ -ne 8}) --scenes $Tags 2>&1|Tee-Object -FilePath (Join-Path $Logs "score.txt")
+ & $Python score.py --input $Data --out $Job --modes $Modes --scenes $Tags 2>&1|Tee-Object -FilePath (Join-Path $Logs "score.txt")
  if($LASTEXITCODE -ne 0){throw "Scoring failed"}
+ Copy-Item (Join-Path $Job 'score.json') (Join-Path $Job 'main-score.json') -Force
  # Read raw author diagnostic separately only; frame output not expected for mode8.
  & $Python score.py --input $Data --out $Job --modes 8 2>&1|Tee-Object -FilePath (Join-Path $Logs "raw-author-diagnostic.txt")
- # score.py stores score.json; preserve main by separate copy before raw diagnostic or run raw manually.
+ if($LASTEXITCODE -ne 0){throw 'Raw diagnostic scoring failed'}
+ Move-Item (Join-Path $Job 'score.json') (Join-Path $Job 'raw-author-score.json') -Force
+ Copy-Item (Join-Path $Job 'main-score.json') (Join-Path $Job 'score.json') -Force
  Write-Host "Read logs, score.json and comparison sheets. No automatic engine merge."
 }finally{Pop-Location}
