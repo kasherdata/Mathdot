@@ -2831,7 +2831,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 			RID half_color = rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_HALF_SIZE_EFFECTS);
 			RID half_depth = rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_HALF_SIZE_EFFECTS_DEPTH);
 			RID half_depth_copy = rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_HALF_SIZE_EFFECTS_DEPTH_COPY);
-			copy_effects->shrink_depth_for_effects(rb->get_depth_texture(), FramebufferCacheRD::get_singleton()->get_cache(half_depth_copy, half_depth));
+			copy_effects->shrink_depth_for_effects(FramebufferCacheRD::get_singleton()->get_cache(half_depth_copy, half_depth), rb->get_depth_texture(), p_render_data->scene_data->cam_projection);
 
 			// The lists of lights cover the same parts of the screen, which are half as many pixels wide now.
 			const Size2i half_size = (rb->get_internal_size() + Size2i(1, 1)) / 2;

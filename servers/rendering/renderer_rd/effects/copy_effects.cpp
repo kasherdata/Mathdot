@@ -1479,7 +1479,20 @@ void CopyEffects::octmap_roughness_raster(RID p_source_rd_texture, RID p_dest_fr
 	RD::get_singleton()->draw_list_end();
 }
 
-void CopyEffects::shrink_depth_for_effects(RID p_depth, RID p_dest_framebuffer) {
+CopyEffects::HalfSizeEffectsPushConstant CopyEffects::_get_half_size_effects_push_constant(const Projection &p_projection) {
+	// Turns depths into distances along the view, for perspective and orthogonal cameras alike.
+	Projection correction;
+	correction.set_depth_correction(false);
+	const Projection projection = correction * p_projection;
+	HalfSizeEffectsPushConstant push_constant;
+	push_constant.depth_to_distance[0] = projection.columns[3][2];
+	push_constant.depth_to_distance[1] = projection.columns[3][3];
+	push_constant.depth_to_distance[2] = projection.columns[2][2];
+	push_constant.depth_to_distance[3] = projection.columns[2][3];
+	return push_constant;
+}
+
+void CopyEffects::shrink_depth_for_effects(RID p_dest_framebuffer, RID p_depth, const Projection &p_projection) {
 	UniformSetCacheRD *uniform_set_cache = UniformSetCacheRD::get_singleton();
 	ERR_FAIL_NULL(uniform_set_cache);
 	MaterialStorage *material_storage = MaterialStorage::get_singleton();
@@ -1489,9 +1502,12 @@ void CopyEffects::shrink_depth_for_effects(RID p_depth, RID p_dest_framebuffer) 
 	RID shader = half_size_effects.shader.version_get_shader(half_size_effects.shader_version, HALF_SIZE_EFFECTS_SHRINK_DEPTH);
 	RD::Uniform u_depth(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 0, Vector<RID>({ default_sampler, p_depth }));
 
+	const HalfSizeEffectsPushConstant push_constant = _get_half_size_effects_push_constant(p_projection);
+
 	RD::DrawListID draw_list = RD::get_singleton()->draw_list_begin(p_dest_framebuffer, RD::DRAW_IGNORE_ALL);
 	RD::get_singleton()->draw_list_bind_render_pipeline(draw_list, half_size_effects.pipelines[HALF_SIZE_EFFECTS_SHRINK_DEPTH].get_render_pipeline(RD::INVALID_ID, RD::get_singleton()->framebuffer_get_format(p_dest_framebuffer)));
 	RD::get_singleton()->draw_list_bind_uniform_set(draw_list, uniform_set_cache->get_cache(shader, 0, u_depth), 0);
+	RD::get_singleton()->draw_list_set_push_constant(draw_list, &push_constant, sizeof(HalfSizeEffectsPushConstant));
 	RD::get_singleton()->draw_list_draw(draw_list, false, 1u, 3u);
 	RD::get_singleton()->draw_list_end();
 }
@@ -1508,15 +1524,7 @@ void CopyEffects::merge_half_size_effects(RID p_dest_framebuffer, RID p_depth, R
 	RD::Uniform u_half_depth(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 0, Vector<RID>({ default_sampler, p_half_depth }));
 	RD::Uniform u_half_color(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 0, Vector<RID>({ default_sampler, p_half_color }));
 
-	// Turns depths into distances along the view, for perspective and orthogonal cameras alike.
-	Projection correction;
-	correction.set_depth_correction(false);
-	const Projection projection = correction * p_projection;
-	HalfSizeEffectsPushConstant push_constant;
-	push_constant.depth_to_distance[0] = projection.columns[3][2];
-	push_constant.depth_to_distance[1] = projection.columns[3][3];
-	push_constant.depth_to_distance[2] = projection.columns[2][2];
-	push_constant.depth_to_distance[3] = projection.columns[2][3];
+	const HalfSizeEffectsPushConstant push_constant = _get_half_size_effects_push_constant(p_projection);
 
 	RD::DrawListID draw_list = RD::get_singleton()->draw_list_begin(p_dest_framebuffer);
 	RD::get_singleton()->draw_list_bind_render_pipeline(draw_list, half_size_effects.pipelines[HALF_SIZE_EFFECTS_MERGE].get_render_pipeline(RD::INVALID_ID, RD::get_singleton()->framebuffer_get_format(p_dest_framebuffer)));

@@ -17,12 +17,22 @@ void main() {
 
 layout(set = 0, binding = 0) uniform sampler2D full_depth;
 
+layout(push_constant, std430) uniform Params {
+	vec4 depth_to_distance;
+}
+params;
+
+vec4 depth_to_distance(vec4 depth) {
+	vec4 p = params.depth_to_distance;
+	return (p.x - depth * p.y) / (p.z - depth * p.w);
+}
+
 #ifdef MODE_SHRINK_DEPTH
 
 layout(location = 0) out float depth_copy;
 
 void main() {
-	// Every other pixel keeps the nearest of the four depths, the rest the farthest.
+	// At edges, every other pixel keeps the nearest of the four depths, the rest the farthest.
 	// So both sides of an edge can be found again when the effects are merged.
 	ivec2 pos = ivec2(gl_FragCoord.xy);
 	ivec2 last = textureSize(full_depth, 0) - ivec2(1);
@@ -31,7 +41,14 @@ void main() {
 	float b = texelFetch(full_depth, min(base + ivec2(1, 0), last), 0).r;
 	float c = texelFetch(full_depth, min(base + ivec2(0, 1), last), 0).r;
 	float d = texelFetch(full_depth, min(base + ivec2(1, 1), last), 0).r;
-	depth_copy = ((pos.x + pos.y) & 1) == 0 ? min(min(a, b), min(c, d)) : max(max(a, b), max(c, d));
+	float lowest = min(min(a, b), min(c, d));
+	float highest = max(max(a, b), max(c, d));
+	float one_side = ((pos.x + pos.y) & 1) == 0 ? lowest : highest;
+	// Without an edge, take the depth in the middle. It is exact on flat surfaces. Changing sides there
+	// would draw a dotted line where an effect cuts through the ground.
+	vec2 distances = depth_to_distance(vec4(highest, lowest, 0.0, 0.0)).xy; // Depth is reversed.
+	float edge = smoothstep(0.01, 0.03, (distances.y - distances.x) / max(distances.x, 1e-6));
+	depth_copy = mix((a + b + c + d) * 0.25, one_side, edge);
 	gl_FragDepth = depth_copy;
 }
 
@@ -40,17 +57,7 @@ void main() {
 layout(set = 1, binding = 0) uniform sampler2D half_depth;
 layout(set = 2, binding = 0) uniform sampler2D half_color;
 
-layout(push_constant, std430) uniform Params {
-	vec4 depth_to_distance;
-}
-params;
-
 layout(location = 0) out vec4 frag_color;
-
-vec4 depth_to_distance(vec4 depth) {
-	vec4 p = params.depth_to_distance;
-	return (p.x - depth * p.y) / (p.z - depth * p.w);
-}
 
 void main() {
 	ivec2 half_size = textureSize(half_color, 0);
