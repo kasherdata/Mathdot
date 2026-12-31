@@ -1,5 +1,7 @@
 # Mathdot research ledger — living notes
 
+**[All research in one place](research/ALL_RESEARCH.md):** every study by Dots, Bosun, Cloud Claude and Claude from all branches, by topic, with the best leads on top. New findings still go in this ledger; that file explains how to add them there.
+
 Last updated: 2026-12-30 UTC. Audience: Mathdot contributors, including independent research and implementation agents. This is a shared record of what we have investigated, what is implementable, why, and which evidence supports each decision. Append new dated entries or update the current status and preserve the previous conclusion. Do not treat a numerical prototype as a native-engine or GPU validation.
 
 See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.md](HANDOVER.md) for build/test instructions. Stable code baseline of this entry: [89525fc](https://github.com/kasherdata/Mathdot/commit/89525fc39150aec3bd2a55d16a9c2389a6f561fb). A docs-only ledger commit does not alter the binary.
