@@ -44,7 +44,7 @@ def run():
   # Show side/three-quarter view, and same crop at affected joint.
   for view in ['whole','zoom']:
    tgt=np.zeros(3) if view=='whole' else joint
-   cam.location=Vector(tgt)+Vector((1.7,-.65,.45));aim(cam,tgt)
+   cam.location=Vector(tgt)+Vector((1.7,-.65,.45) if name=='CesiumMan' else (-1.7,-.40,.30));aim(cam,tgt)
    cd.ortho_scale=1.10*np.linalg.norm(np.ptp(A,axis=0)) if view=='whole' else .29
    for mode in ['authored','medial','heat']:
     ob=construct(A if mode=='authored' else B,F,dif,mode=='heat',name=='CesiumMan')
