@@ -18,9 +18,9 @@
 
 In the cloud, on Linux with a software Vulkan driver, 2026-12-30 and 31:
 
-- Seven engine tests (`--test --test-case="*LivingClothing*"`): the garment gets covered and nothing leaves it, a cut closes, withering and regrowth, sun at 20 and 120 frames a second, folding, and modeled leaves whose stalks are found and whose mesh is given back.
+- Eight engine tests (`--test --test-case="*LivingClothing*"`): the garment gets covered and nothing leaves it, a cut closes, withering and regrowth, sun at 20 and 120 frames a second, folding, modeled leaves whose stalks are found and whose mesh is given back, and vines on a garment that a cloth has already taken.
 - Gloom of 1 for 40 s on the test robe of 2,325 leaves: about 1,990 stayed, and the first brown patches showed after about 10 s.
-- Plants and vines on a robe that `MathdotCloth3D` moves, running and turning, looked at in pictures. That node is on another branch.
+- Plants and vines on a robe that `MathdotCloth3D` moves, running and in wind of 3 m/s, looked at in pictures with the version on `review/claude-cloud-together-4`. That node isn't on this branch. The vines used to copy the mesh that the cloth had made for itself. Its movement then counted twice, and bare vines came through the leaves. Now the cloth lets go of the garment while the copy is made.
 - Pictures and films of each row in the table, looked at by eye.
 - The resting pose of modeled leaves against the same garment without the node: under 0.1 % of the pixels differ, along edges.
 - On a private garment of 3,541 modeled pieces, the stalks of all 2,552 leaves and petals were found within 0.1 mm of the ones that its maker had written down.

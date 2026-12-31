@@ -40,6 +40,7 @@ class DirectionalLight3D;
 class MeshInstance3D;
 class MultiMeshInstance3D;
 class Skeleton3D;
+class SkeletonModifier3D;
 
 // Lets leaves, flowers and bark grow on a garment while the game runs. They follow the body and moving cloth,
 // turn to the sun, shake in the wind and with every step, and wither when their sap runs out.
@@ -249,7 +250,7 @@ private:
 	LocalVector<Vector3> mesh_vertices; // As in the mesh.
 	LocalVector<Vector3> skinned; // Now, from the origin of the frame.
 	LocalVector<int> cloth_points; // For each vertex the point of the cloth that moves it, or -1.
-	bool cloth_matched = false;
+	int cloth_tries = 10; // In how many more frames to look for those that aren't found.
 	bool connected_late = false;
 	Vector3 origin;
 	Vector3 last_origin;
@@ -286,6 +287,8 @@ private:
 	void _swing(Vector3 &r_swing, Vector3 &r_speed, Vector3 &r_last_position, Vector3 &r_last_speed, const Vector3 &p_position, float p_length, float p_seed, float p_delta, const Vector3 &p_shift, bool p_first, Vector3 *r_air = nullptr);
 	DirectionalLight3D *_find_sun();
 	void _skin(bool p_points = true);
+	class ClothHold;
+	SkeletonModifier3D *_find_cloth(MeshInstance3D *p_garment) const;
 	void _read_cloth();
 	Frame _get_frame(const MathdotGarmentSurface::Place &p_place, const Vector2 &p_along) const;
 	bool _is_in_sight(const AABB &p_box) const;

@@ -42,6 +42,7 @@
 #include "scene/3d/mesh_instance_3d.h"
 #include "scene/3d/multimesh_instance_3d.h"
 #include "scene/3d/skeleton_3d.h"
+#include "scene/3d/skeleton_modifier_3d.h"
 #include "scene/main/scene_tree.h"
 #include "scene/main/viewport.h"
 #include "scene/main/window.h"
@@ -563,7 +564,7 @@ void MathdotLivingClothing3D::_clear() {
 	mesh_vertices.clear();
 	skinned.clear();
 	cloth_points.clear();
-	cloth_matched = false;
+	cloth_tries = 10;
 	built = false;
 	for (Batch &batch : batches) {
 		if (batch.node) {
@@ -574,10 +575,47 @@ void MathdotLivingClothing3D::_clear() {
 	}
 }
 
+// A cloth that has already put its own mesh into the garment lets go of it as long as this lives. A copy of its
+// mesh would keep what it added to the bones, and it would move twice.
+class MathdotLivingClothing3D::ClothHold {
+	ObjectID id;
+
+public:
+	ClothHold(const MathdotLivingClothing3D *p_plants, MeshInstance3D *p_garment) {
+		SkeletonModifier3D *cloth = p_garment ? p_plants->_find_cloth(p_garment) : nullptr;
+		if (cloth && cloth->is_inside_tree() && cloth->is_active()) {
+			id = cloth->get_instance_id();
+			cloth->set_active(false);
+		}
+	}
+	~ClothHold() {
+		if (SkeletonModifier3D *cloth = ObjectDB::get_instance<SkeletonModifier3D>(id)) {
+			cloth->set_active(true); // It starts anew, on the mesh that it finds now.
+		}
+	}
+};
+
+SkeletonModifier3D *MathdotLivingClothing3D::_find_cloth(MeshInstance3D *p_garment) const {
+	if (!cloth_path.is_empty()) {
+		if (SkeletonModifier3D *cloth = Object::cast_to<SkeletonModifier3D>(get_node_or_null(cloth_path))) {
+			return cloth;
+		}
+	}
+	const Node *skeleton = p_garment->get_node_or_null(p_garment->get_skeleton_path());
+	for (int i = 0; skeleton && i < skeleton->get_child_count(); i++) {
+		SkeletonModifier3D *cloth = Object::cast_to<SkeletonModifier3D>(skeleton->get_child(i));
+		if (cloth && cloth->has_method("get_animated_points") && cloth->get_node_or_null(cloth->get("mesh_instance")) == p_garment) {
+			return cloth;
+		}
+	}
+	return nullptr;
+}
+
 bool MathdotLivingClothing3D::_build() {
+	MeshInstance3D *garment = _get_garment();
+	const ClothHold hold(this, garment);
 	_clear();
 	dirty = false;
-	MeshInstance3D *garment = _get_garment();
 	if (!garment || garment->get_mesh().is_null()) {
 		return false;
 	}
@@ -878,17 +916,26 @@ void MathdotLivingClothing3D::_read_cloth() {
 	if (points.is_empty()) {
 		return;
 	}
-	if (!cloth_matched) {
+	if (cloth_tries > 0) {
 		// The cloth has its own numbers for the vertices. In the same pose, the same vertices are in the same place.
+		// The two may not have seen the same pose yet, so what isn't found is looked for again in the next frames.
+		cloth_tries--;
 		const PackedVector3Array animated = cloth->call("get_animated_points");
 		const float cell = 0.002f;
 		HashMap<Vector3i, LocalVector<int>> cells;
 		for (int i = 0; i < animated.size(); i++) {
 			cells[Vector3i(((animated[i] - origin) / cell).floor())].push_back(i);
 		}
-		cloth_points.resize(skinned.size());
+		if (cloth_points.size() != skinned.size()) {
+			cloth_points.resize(skinned.size());
+			for (int &point : cloth_points) {
+				point = -1;
+			}
+		}
 		for (uint32_t i = 0; i < skinned.size(); i++) {
-			cloth_points[i] = -1;
+			if (cloth_points[i] >= 0) {
+				continue;
+			}
 			float best = cell * cell;
 			const Vector3i center = Vector3i((skinned[i] / cell).floor());
 			for (int n = 0; n < 27; n++) {
@@ -905,7 +952,6 @@ void MathdotLivingClothing3D::_read_cloth() {
 				}
 			}
 		}
-		cloth_matched = true;
 	}
 	for (uint32_t i = 0; i < skinned.size(); i++) {
 		if (cloth_points[i] >= 0 && cloth_points[i] < points.size()) {
@@ -1236,6 +1282,7 @@ bool MathdotLivingClothing3D::_is_piece_surface(int p_surface) const {
 
 void MathdotLivingClothing3D::_drop_pieces() {
 	MeshInstance3D *garment = ObjectDB::get_instance<MeshInstance3D>(garment_id);
+	const ClothHold hold(this, own_mesh.is_valid() ? garment : nullptr);
 	if (garment && own_mesh.is_valid() && garment->get_mesh() == own_mesh) {
 		garment->set_mesh(source_mesh);
 		for (uint32_t i = 0; i < dry_materials.size(); i++) {
