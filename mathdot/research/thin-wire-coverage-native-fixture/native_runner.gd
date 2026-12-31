@@ -32,7 +32,7 @@ func coverage_material(d:Dictionary,mode:String,tint:Color,samples:int,size:floa
  var helper:=""
  if use_manual:helper=str(ClassDB.class_call_static("MathdotCoverageMask","get_shader_code"))
  var expr:="mathdot_coverage_mask_sample(coverage_tex, UV*2.0, fixture_lod)" if use_manual else "texture(coverage_tex,UV*2.0).r"
- sh.code="shader_type spatial;\nrender_mode "+modes+";\n"+"""
+ var shader_code="shader_type spatial;\nrender_mode "+modes+";\n"+"""
  uniform sampler2D coverage_tex : filter_linear_mipmap, repeat_enable;
  uniform vec3 tint : source_color=vec3(1.0);
  uniform float fixed_alpha=-1.0;
@@ -49,10 +49,11 @@ func coverage_material(d:Dictionary,mode:String,tint:Color,samples:int,size:floa
   return (float(a*16u+b*4u+c)+0.5)/64.0;
  }
  """+helper+"\nvoid fragment(){\n float c=clamp(fixed_alpha>=0.0?fixed_alpha:"+expr+",0.0,1.0);\n"
- if round_count:sh.code+=" float z=c*sample_count; c=(floor(z)+float(ordered_rank(ivec2(FRAGCOORD.xy))<fract(z)))/sample_count;\n"
+ if round_count:shader_code+=" float z=c*sample_count; c=(floor(z)+float(ordered_rank(ivec2(FRAGCOORD.xy))<fract(z)))/sample_count;\n"
  # No ALPHA_SCISSOR_THRESHOLD, ALPHA_HASH_SCALE, ALPHA_ANTIALIASING_EDGE or ALPHA_TEXTURE_COORDINATE.
  # Native transparent blend + alpha-to-one behavior must be measured; no per-sample count access.
- sh.code+=" ALBEDO=tint; ALPHA=c;\n}"
+ shader_code+=" ALBEDO=tint; ALPHA=c;\n}"
+ sh.code=shader_code
  mat.shader=sh
  mat.set_shader_parameter("coverage_tex",ImageTexture.create_from_image(Mask.coverage_image(d)))
  mat.set_shader_parameter("tint",Vector3(tint.r,tint.g,tint.b))
