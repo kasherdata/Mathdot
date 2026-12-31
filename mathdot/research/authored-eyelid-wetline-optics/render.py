@@ -91,7 +91,7 @@ def wetline(mat,geom=True):
    inner=np.r_[inward,globe_z(*inward)+.000025]
    for j in range(m+1):
     q=j/m;xy=(1-q)*outer[:2]+q*inner[:2]
-    # Concave wetting bridge, bounded on top of both supporting approximate surfaces.
+    # Authored rounded wet bridge, bounded on top of supporting approximate surfaces.
     z=(1-q)*outer[2]+q*inner[2]
     g=globe_z(*xy)+.000012
     if geom:
@@ -186,7 +186,7 @@ def run():
  cd=bpy.data.cameras.new('Neutral eye closeup');cd.type='ORTHO';cd.ortho_scale=.033;cd.clip_start=.001;cd.clip_end=2
  cam=bpy.data.objects.new('Macro eye camera',cd);bpy.context.collection.objects.link(cam);sc.camera=cam
  key=light('Soft window',(-.026,.022,.055),.16,.020,(1,.95,.88));key.data.shape='RECTANGLE';key.data.size=.013;key.data.size_y=.027
- fill=light('Fill',(.023,-.021,.036),.033,.023,(.80,.89,1))
+ fill=light('Lower strip reflected in wetline',(0.,-.024,.040),.033,.023,(.90,.95,1));fill.data.shape='RECTANGLE';fill.data.size=.022;fill.data.size_y=.006
  rim=light('Grazing window',(.032,.017,.024),.065,.014,(.85,.92,1))
  for view in (['front'] if quick else ['front','oblique','grazing']):
   if view=='front':cam.location=(.003,.002,.085);key.location=(-.026,.022,.055);key.data.energy=.066;fill.data.energy=.020;rim.data.energy=.020
@@ -195,6 +195,6 @@ def run():
   camera_aim(cam);aim(key)
   for mode in ['dry','painted','meniscus']:
    plate.hide_render=False;plate.data.materials[0]=paintedMat if mode=='painted' else dryMat;men.hide_render=mode!='meniscus'
-   res=256 if quick else 384;sc.cycles.samples=48 if quick else 192;sc.cycles.seed=1129;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(view+'_'+mode+'.png'))
+   res=256 if quick else 320;sc.cycles.samples=48 if quick else 128;sc.cycles.seed=1129;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(view+'_'+mode+'.png'))
    bpy.ops.render.render(write_still=True);print('RENDERED',view,mode,flush=True)
 if __name__=='__main__':run()
