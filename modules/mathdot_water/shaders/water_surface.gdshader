@@ -464,12 +464,14 @@ void light() {
 #endif
 	DIFFUSE_LIGHT += incoming * lit / PI;
 
-	// Sun on the waves. The width of the highlight comes from the steepness the pixel hides.
+	// Sun and lamps on the waves. The width of the highlight comes from the steepness the pixel hides.
 	vec3 half_way = normalize(LIGHT + VIEW);
 	float nh = clamp(dot(NORMAL, half_way), 0.0, 1.0);
 	float nv = max(dot(NORMAL, VIEW), 0.02);
 	float vh = clamp(dot(VIEW, half_way), 0.0, 1.0);
-	float glint_width = LIGHT_IS_DIRECTIONAL ? glint_alpha2 : min(glint_alpha2 + 0.02, 1.0);
+	// Lamps are no points: they have a size and light up what is around them. As points they'd leave hard dots that
+	// come and go with each wave. The lamp itself is in the reflection anyway, where the screen shows it.
+	float glint_width = LIGHT_IS_DIRECTIONAL ? glint_alpha2 : min(glint_alpha2 + 0.05, 1.0);
 	float d = nh * nh * (glint_width - 1.0) + 1.0;
 	float ggx = glint_width / (PI * d * d);
 	float g = 0.5 / max(to_light * sqrt(nv * nv * (1.0 - glint_width) + glint_width) + nv * sqrt(to_light * to_light * (1.0 - glint_width) + glint_width), 1e-4);

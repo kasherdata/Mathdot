@@ -95,6 +95,9 @@ void main() {
 		float count = 0.0;
 		for (int y = -2; y <= 2; y++) {
 			for (int x = -2; x <= 2; x++) {
+				if (((x + y) & 1) != 0) {
+					continue; // Half of them give nearly the same average.
+				}
 				ivec2 p = pixel_pos + ivec2(x, y);
 				if (any(lessThan(p, ivec2(0))) || any(greaterThanEqual(p, scene_data.full_size))) {
 					continue;

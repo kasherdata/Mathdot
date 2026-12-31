@@ -357,7 +357,6 @@ void TracedReflections::process(Ref<RenderSceneBuffersRD> p_render_buffers, cons
 			const RID targets[3] = { result, resolved, result };
 
 			RD::Uniform u_info(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 2, Vector<RID>{ nearest_sampler, history_info_out });
-			RD::Uniform u_filter_depth(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 3, Vector<RID>{ nearest_sampler, depth });
 			RD::Uniform u_normal_roughness(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 4, Vector<RID>{ nearest_sampler, full_normal_roughness });
 
 			for (int i = 0; i < 3; i++) {
@@ -368,7 +367,7 @@ void TracedReflections::process(Ref<RenderSceneBuffersRD> p_render_buffers, cons
 
 				RD::ComputeListID compute_list = rd->compute_list_begin();
 				rd->compute_list_bind_compute_pipeline(compute_list, filter_pipeline.get_rid());
-				rd->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 0, u_scene_data, u_color, u_info, u_filter_depth, u_normal_roughness, u_out), 0);
+				rd->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 0, u_scene_data, u_color, u_info, u_normal_roughness, u_out), 0);
 				rd->compute_list_set_push_constant(compute_list, &push_constant, sizeof(PushConstant));
 				rd->compute_list_dispatch_threads(compute_list, full_size.x, full_size.y, 1);
 				rd->compute_list_end();
