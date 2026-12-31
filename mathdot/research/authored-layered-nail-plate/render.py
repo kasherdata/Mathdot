@@ -183,4 +183,6 @@ def run():
   cam_aim(cam);aim(key)
   for mode in (['thin_layer','layered'] if quick and mnee else ['opaque','coat','thin_layer','layered']):
    plate.data.materials[0]=mats[mode];sc.cycles.seed=911;sc.cycles.samples=32 if quick else 128;res=256 if quick else 320;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(v+'_'+mode+'.png'));bpy.ops.render.render(write_still=True);print('RENDERED',v,mode,'mnee',mnee,flush=True)
+  if v=='front' and not quick and not mnee:
+   plate.data.materials[0]=mats['thin_layer'];sc.cycles.seed=2217;sc.render.filepath=str(out/'front_thin_layer_repeat.png');bpy.ops.render.render(write_still=True);print('RENDERED front thin_layer_repeat',flush=True)
 if __name__=='__main__':run()
