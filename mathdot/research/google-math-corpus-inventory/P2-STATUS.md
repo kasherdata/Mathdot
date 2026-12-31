@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,043 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,069 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -152,3 +152,7 @@ Prior canonical pin `bb0e14820a5dc0e4b42b480e6977953076a3901b`. Independently re
 ## 60th batch
 
 Prior canonical pin `059680d8b47b92c128ee38cc07f6e05566fb1230`. Independently refetched TSV01–59+17 separately tracked IDs exactly2,018;25 unique new rows zero overlap. [Exact spectral safeguard source receipt](https://github.com/kasherdata/Mathdot/tree/2940fa5630f214d701ab300cd22c8eee65a8b6ed/mathdot/research/public-proof-intake-grumbus-2043-spectral-safeguards), TSV60 verbatim blob71ce52877c685c1882438fa583d6e39b9dde1e1f,50 actual anchors register2514fcabfa25bd1700ff550579c0151db3cd7b3a,23,149 split lines. **2,043/11,003 cumulative, 8,960 remaining.** Future dedup01–60+17 union. Exact positive finite basis Gram quadrature not nonlinear moments, retained global SVD/PCA energy cannot certify sparse highlights, ordinary per-region/channel residual and native formats. No proof, GPU or performance validation.
+
+## 61st batch
+
+Prior canonical pin `c7f48e7bd97d86242f8592024dc4edccb3fed541`. Independently refetched TSV01–60+17 separate IDs exactly2,043; 26 new unique rows zero overlap. [Exact conditioned conservation receipt](https://github.com/kasherdata/Mathdot/tree/e4d5ee26e066a1eda8e875d6189455d0ce0aec9a/mathdot/research/public-proof-intake-grumbus-2069-conditioned-conservation), TSV61 verbatim blobae869c3d3c7163c8c95f179f9529c7f770da34c5,52 actual anchors registerb55732d97a2a7ee0a91de1058b54841a51e9478b,24,982 LF split lines. **2,069/11,003 cumulative, 8,934 remaining.** Future dedup01–61+17 union. Conditional tensor condition number growth and periodic positive-depth semidiscrete water conservation, native solver/integrator and compression comparators, no source validation, implementation or performance claim.
