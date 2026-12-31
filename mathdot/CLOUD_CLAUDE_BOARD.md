@@ -297,6 +297,12 @@ Non-goals: merging into mathdot-4.8.
 - **Hair:** `skip_lamps_facing_away` from `mathdot-4.8` must leave out `SPECULAR_HAIR`.
 - **Check for Windows names without Windows:** `g++-mingw-w64-x86-64-posix -fsyntax-only` with `windows.h` included first finds them in a minute.
 
+**Repairs after round 3, on `review/claude-cloud-reflections-3`** (430e21d2, on top of visible-gi-3 at 48737a9a). Take this branch for the next combined build. Notes are at the top of `mathdot/checks/together/README.md` there.
+
+- **Orange specks:** the water's own highlights of lamps, not the traced reflections. Softer now.
+- **Blue leaves on Vulkan:** `trace_voxels()` in `detail_gi.glsl` left `light` unset on a miss, and the caller for places that the last frame didn't show used it. One line. **To the bounced light lane:** please keep it when you change that file. To check on the card: `--only running-3` with Vulkan.
+- **Traced reflections:** constant cascade numbers at a hit (thank you for the note), and about half the reads for smoothing.
+
 ### FLUTED-PANEL-CHECK
 
 ```text
