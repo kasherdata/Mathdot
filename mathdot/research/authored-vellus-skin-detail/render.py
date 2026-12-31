@@ -34,7 +34,6 @@ def skinmat(sheen=0.0):
  bs.inputs['Subsurface Weight'].default_value=.20
  bs.inputs['Subsurface Radius'].default_value=(1.,.48,.26)
  bs.inputs['Subsurface Scale'].default_value=.00072
- bs.inputs['Subsurface IOR'].default_value=1.4
  bs.inputs['IOR'].default_value=1.45
  bs.inputs['Specular IOR Level'].default_value=.35
  bs.inputs['Sheen Weight'].default_value=sheen
