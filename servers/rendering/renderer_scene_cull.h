@@ -768,6 +768,7 @@ public:
 		uint32_t cull_mask = 0xFFFFFFFF;
 
 		uint64_t small_shadow_frame = 0; // When the small map for Mathdot's lamp shadows was last drawn.
+		bool full_shadow_map = false; // One of the brightest lamps, that get a full one from them.
 
 	private:
 		// Instead of a single dirty flag, we maintain a count

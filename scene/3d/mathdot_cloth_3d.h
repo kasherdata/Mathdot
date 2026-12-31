@@ -30,7 +30,9 @@
 
 #pragma once
 
+#include "core/object/worker_thread_pool.h"
 #include "scene/3d/mathdot_cloth_solver.h"
+#include "scene/3d/skeleton_3d.h"
 #include "scene/3d/skeleton_modifier_3d.h"
 #include "scene/resources/mesh.h"
 #include "scene/resources/texture.h"
@@ -68,6 +70,9 @@ private:
 	float gravity_scale = 1.0f;
 	float body_motion = 0.5f;
 	int substeps = 5;
+	int most_points = 5000;
+	bool ahead = true;
+	bool rest_out_of_sight = true;
 	float teleport_distance = 1.0f;
 
 	Vector3 wind;
@@ -78,23 +83,21 @@ private:
 	float thickness = 0.015f;
 	float friction = 0.3f;
 
-	// One vertex of the mesh that is written every frame.
-	struct Vertex {
-		uint32_t index = 0; // In the surface.
-		uint32_t point = 0;
-		Vector3 normal;
-		Vector3 tangent;
-		float tangent_sign = 1.0f;
-	};
-
-	// A point of the cloth. Vertices at the same place share one.
+	// A point that is simulated. The mesh around it follows it.
 	struct Point {
 		Vector3 rest;
 		uint32_t bone_from = 0;
 		uint32_t bone_count = 0;
-		Transform3D pose; // From the mesh to the world, blended from its bones.
-		Vector3 rest_normal; // Of the triangles around it, before the cloth moves.
-		Vector3 normal; // The same, after.
+		uint32_t side[2] = {}; // The way from one to the other tells how it turns.
+	};
+
+	// A place on the mesh where one or more vertices of the cloth are.
+	struct Place {
+		Vector3 rest;
+		uint32_t bone_from = 0;
+		uint32_t bone_count = 0;
+		uint32_t follow_from = 0; // The points that it follows too.
+		uint32_t follow_count = 0;
 	};
 
 	struct Influence {
@@ -102,18 +105,8 @@ private:
 		float weight = 0.0f;
 	};
 
-	struct Piece {
-		int surface = 0;
-		uint32_t vertex_count = 0;
-		uint32_t normal_offset = 0;
-		uint32_t normal_stride = 0;
-		bool has_normal = false;
-		bool has_tangent = false;
-		LocalVector<Vertex> vertices;
-		uint32_t first = 0;
-		uint32_t last = 0;
-		Vector<uint8_t> positions; // Of the vertices from first to last.
-		Vector<uint8_t> normals;
+	struct Heavier {
+		_FORCE_INLINE_ bool operator()(const Influence &p_a, const Influence &p_b) const { return p_a.weight != p_b.weight ? p_a.weight > p_b.weight : p_a.bind < p_b.bind; }
 	};
 
 	struct Body {
@@ -126,11 +119,48 @@ private:
 	MathdotClothSolver solver;
 	LocalVector<Point> points;
 	LocalVector<Influence> influences;
-	LocalVector<Piece> pieces;
+	LocalVector<Place> places;
+	LocalVector<Influence> follows;
+	float spacing = 0.0f; // Between the points, 0 if there is one for each place.
 	LocalVector<Body> bodies;
 	LocalVector<float> rest_distance; // From each point to each body, as modeled.
 	LocalVector<int> bind_bones;
 	LocalVector<Transform3D> bind_poses;
+	LocalVector<Vector3> target_normals;
+	LocalVector<Vector3> normals;
+
+	// The bones that move the mesh: first those of the skin, then the offsets of the points.
+	RID own_skeleton;
+	LocalVector<Transform3D> poses; // From the mesh to the world at each point, as the animation has it.
+	Vector<float> offsets; // What the cloth adds to that, as the rendering server takes it: 12 for each point.
+	Vector<float> offsets_drawn; // The ones it has.
+	LocalVector<Transform3D> known_poses; // Of the bones, in the frame that is drawn while the simulation runs.
+	LocalVector<Transform3D> poses_before; // Of the bones.
+	LocalVector<Vector3> ends; // Of the bodies.
+	LocalVector<Vector3> ends_before;
+	ObjectID skeleton_id;
+	Ref<SkinReference> skin_reference;
+
+	// What one step of the simulation needs. It runs next to everything else.
+	struct Frame {
+		Transform3D place;
+		Transform3D last_place;
+		float delta = 0.0f;
+		float carried = 0.0f; // The part of the body's own way that the cloth is taken along.
+		bool restart = false;
+		bool seen = true;
+		bool guessed = false; // If it is for the next frame.
+		LocalVector<Transform3D> bind_poses; // From the mesh to its place.
+	};
+	Frame frame;
+	Frame now; // What is drawn. The simulation may already be one frame ahead of it.
+	WorkerThreadPool::TaskID simulating = WorkerThreadPool::INVALID_TASK_ID;
+	bool draw_waits = false;
+	uint64_t simulation_usec = 0;
+	uint64_t frame_usec = 0; // What the frame waits for.
+	uint64_t last_frame_usec = 0;
+	int still_frames = 0;
+	float fastest = 0.0f; // The farthest that any point went in the last step.
 
 	ObjectID mesh_instance_id;
 	Ref<Mesh> source_mesh;
@@ -138,19 +168,28 @@ private:
 	bool dirty = true;
 	bool built = false;
 	bool first_frame = true;
-	Transform3D last_place;
 	double time = 0.0;
 
 	void _make_dirty();
 	void _clear();
 	bool _build(MeshInstance3D *p_mesh_instance);
 	void _find_bodies(const LocalVector<int> &p_main_bone, const LocalVector<float> &p_loose);
+	void _choose_points(const LocalVector<Point> &p_places, const LocalVector<float> &p_loose, const LocalVector<uint32_t> &p_triangles);
+	void _make_mesh(const LocalVector<Array> &p_arrays, const LocalVector<LocalVector<uint32_t>> &p_vertices, const LocalVector<uint32_t> &p_place);
 	void _find_room();
 	void _find_outer_layers();
 	bool _get_body_ends(const Body &p_body, Skeleton3D *p_skeleton, bool p_rest, Vector3 *r_ends) const;
-	void _update_poses(MeshInstance3D *p_mesh_instance);
-	void _update_normals(const LocalVector<Vector3> &p_positions, bool p_rest);
-	void _write(MeshInstance3D *p_mesh_instance);
+	void _find_sides();
+	bool _read_poses();
+	void _write_poses();
+	bool _is_in_sight(const Transform3D &p_place) const;
+	void _simulate(void *p_userdata);
+	Transform3D _blend(const Point &p_point, const LocalVector<Transform3D> &p_poses) const;
+	void _write_offsets();
+	void _finish_simulation();
+	void _start_frame(double p_delta);
+	void _before_draw();
+	PackedVector3Array _get_places(bool p_animated) const;
 
 protected:
 	static void _bind_methods();
@@ -197,6 +236,12 @@ public:
 	float get_body_motion() const;
 	void set_substeps(int p_substeps);
 	int get_substeps() const;
+	void set_most_points(int p_points);
+	int get_most_points() const;
+	void set_simulate_ahead(bool p_enable);
+	bool is_simulating_ahead() const;
+	void set_rest_out_of_sight(bool p_enable);
+	bool is_resting_out_of_sight() const;
 	void set_teleport_distance(float p_distance);
 	float get_teleport_distance() const;
 
@@ -216,6 +261,9 @@ public:
 
 	void reset();
 	int get_point_count() const;
+	int get_simulated_point_count() const;
+	float get_simulation_time() const;
+	float get_frame_time() const;
 	PackedVector3Array get_points() const;
 	PackedVector3Array get_animated_points() const;
 };

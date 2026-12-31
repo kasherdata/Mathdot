@@ -8,6 +8,7 @@
 
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 
+#define USE_TILES
 #include "lamp_shadows_inc.glsl"
 
 layout(set = 0, binding = 1) uniform sampler2D source_depth;
@@ -25,7 +26,8 @@ void main() {
 		return;
 	}
 
-	float depth = texelFetch(source_depth, pixel, 0).r;
+	ivec2 full = full_pixel(pixel);
+	float depth = texelFetch(source_depth, full, 0).r;
 	vec4 current = texelFetch(source_ratio, pixel, 0);
 	if (depth <= 0.0) {
 		imageStore(output_ratio, pixel, vec4(1.0, 1.0, 1.0, 0.0));
@@ -34,6 +36,12 @@ void main() {
 	}
 
 	float view_z = view_distance(depth);
+	if (!is_near_shadow(pixel)) {
+		// What is left from before would be cut off below in any case.
+		imageStore(output_ratio, pixel, vec4(1.0, 1.0, 1.0, MAX_AGE + 1.0));
+		imageStore(output_distance, pixel, vec4(view_z));
+		return;
+	}
 	vec3 result = current.rgb;
 	float age = 0.0;
 
@@ -43,10 +51,11 @@ void main() {
 		vec3 mean = vec3(0.0);
 		vec3 mean_sq = vec3(0.0);
 		float count = 0.0;
-		for (int y = -3; y <= 3; y++) {
-			for (int x = -3; x <= 3; x++) {
+		int reach = scene.scale > 1 ? 2 : 3;
+		for (int y = -reach; y <= reach; y++) {
+			for (int x = -reach; x <= reach; x++) {
 				ivec2 p = clamp(pixel + ivec2(x, y), ivec2(0), scene.screen_size - 1);
-				float z = view_distance(texelFetch(source_depth, p, 0).r);
+				float z = view_distance(texelFetch(source_depth, full_pixel(p), 0).r);
 				if (abs(z - view_z) > 0.03 * view_z) {
 					continue;
 				}
@@ -59,13 +68,13 @@ void main() {
 		mean /= max(count, 1.0);
 		vec3 deviation = sqrt(max(mean_sq / max(count, 1.0) - mean * mean, vec3(0.0)));
 
-		vec3 position = view_position((vec2(pixel) + 0.5) / vec2(scene.screen_size), depth);
+		vec3 position = view_position(full_uv(full), depth);
 		vec4 before = scene.view_to_prev_view * vec4(position, 1.0);
 		vec4 clip = scene.prev_projection * vec4(before.xyz, 1.0);
 		vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
 
 		if (all(greaterThanEqual(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)))) {
-			vec2 texel = uv * vec2(scene.screen_size) - 0.5;
+			vec2 texel = uv * vec2(scene.full_size) / float(scene.scale) - 0.5;
 			ivec2 base = ivec2(floor(texel));
 			vec2 f = texel - vec2(base);
 			vec4 history = vec4(0.0);

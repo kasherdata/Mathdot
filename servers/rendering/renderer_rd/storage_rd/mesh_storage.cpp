@@ -2571,6 +2571,18 @@ void MeshStorage::skeleton_bone_set_transform(RID p_skeleton, int p_bone, const 
 	_skeleton_make_dirty(skeleton);
 }
 
+void MeshStorage::skeleton_bones_set_transforms(RID p_skeleton, int p_first_bone, const Vector<float> &p_rows) {
+	Skeleton *skeleton = skeleton_owner.get_or_null(p_skeleton);
+
+	ERR_FAIL_NULL(skeleton);
+	ERR_FAIL_COND(skeleton->use_2d);
+	ERR_FAIL_COND(p_first_bone < 0 || p_first_bone * 12 + p_rows.size() > skeleton->size * 12);
+
+	memcpy(skeleton->data.ptr() + p_first_bone * 12, p_rows.ptr(), p_rows.size() * sizeof(float));
+
+	_skeleton_make_dirty(skeleton);
+}
+
 Transform3D MeshStorage::skeleton_bone_get_transform(RID p_skeleton, int p_bone) const {
 	Skeleton *skeleton = skeleton_owner.get_or_null(p_skeleton);
 

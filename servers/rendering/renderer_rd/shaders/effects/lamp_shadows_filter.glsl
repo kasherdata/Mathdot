@@ -10,6 +10,7 @@
 
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 
+#define USE_TILES
 #include "lamp_shadows_inc.glsl"
 
 layout(set = 0, binding = 1) uniform sampler2D source_depth;
@@ -24,15 +25,16 @@ void main() {
 	}
 
 	vec4 center = texelFetch(source_ratio, pixel, 0);
-	float depth = texelFetch(source_depth, pixel, 0).r;
-	if (depth <= 0.0) {
+	ivec2 full = full_pixel(pixel);
+	float depth = texelFetch(source_depth, full, 0).r;
+	if (depth <= 0.0 || !is_near_shadow(pixel)) {
 		imageStore(output_ratio, pixel, center);
 		return;
 	}
 
-	vec3 position = view_position((vec2(pixel) + 0.5) / vec2(scene.screen_size), depth);
-	vec3 normal = decode_normal(texelFetch(source_normal_roughness, pixel, 0));
-	float flat_tolerance = size_of_pixel(-position.z) * float(params.step_size) * 1.5 + 0.005;
+	vec3 position = view_position(full_uv(full), depth);
+	vec3 normal = decode_normal(texelFetch(source_normal_roughness, full, 0));
+	float flat_tolerance = size_of_pixel(-position.z) * float(params.step_size * scene.scale) * 1.5 + 0.005;
 
 	// The longer a pixel has been watched, the less it has to borrow.
 	float value_tolerance = mix(1.5, 0.3, clamp((center.a - 1.0) / 12.0, 0.0, 1.0)) / float(params.step_size);
@@ -49,12 +51,13 @@ void main() {
 			if (any(lessThan(p, ivec2(0))) || any(greaterThanEqual(p, scene.screen_size))) {
 				continue;
 			}
-			float d = texelFetch(source_depth, p, 0).r;
+			ivec2 full_p = full_pixel(p);
+			float d = texelFetch(source_depth, full_p, 0).r;
 			if (d <= 0.0) {
 				continue;
 			}
-			vec3 other = view_position((vec2(p) + 0.5) / vec2(scene.screen_size), d);
-			vec3 other_normal = decode_normal(texelFetch(source_normal_roughness, p, 0));
+			vec3 other = view_position(full_uv(full_p), d);
+			vec3 other_normal = decode_normal(texelFetch(source_normal_roughness, full_p, 0));
 			vec3 c = texelFetch(source_ratio, p, 0).rgb;
 
 			float weight = kernel[abs(x)] * kernel[abs(y)];

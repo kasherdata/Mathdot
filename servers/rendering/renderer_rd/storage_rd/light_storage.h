@@ -124,6 +124,7 @@ private:
 		uint64_t last_pass = 0;
 		uint32_t cull_mask = 0;
 		uint32_t light_directional_index = 0;
+		bool full_shadow_map = false; // Chosen by Mathdot's lamp shadows.
 
 		Rect2 directional_rect;
 
@@ -602,6 +603,8 @@ public:
 	}
 
 	virtual bool light_wants_small_shadow(RID p_light) const override;
+	virtual void light_instance_set_full_shadow_map(RID p_light_instance, bool p_enabled) override;
+	bool has_lamps_without_full_map(const PagedArray<RID> &p_lights) const;
 	virtual bool light_instance_has_shadow_map(RID p_light_instance, RID p_shadow_atlas) override { return shadow_atlas_owns_light_instance(p_shadow_atlas, p_light_instance); }
 
 	virtual bool light_has_projector(RID p_light) const override {
