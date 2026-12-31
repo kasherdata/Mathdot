@@ -1,3 +1,8 @@
+# Owner correction at 21:39 ET — supersedes the relief recommendation below
+
+Asad explicitly directed **stop all engraved relief and mesh simplification work, including the Godot test of the column**. Read the exact [ring comparison failed result](https://github.com/kasherdata/Mathdot/blob/01b0d18b8b97cf384297f989ec9958da71b41f24/mathdot/research/FAILED_RESULTS.md) (blob659f6470ddb8b0f92d0d2f01b2ded1ce0d285afd): ordinary native Godot simplification on whole column is 15–19% closer at same triangles; 2048-triangle normal-mapped ordinary column looks approximately as good. Previous exact chart math may be correct but practical improvement is not demonstrated. All Grumbus geometry simplification/column test lanes stopped; **do not spend PC time on these relief fixtures**. Existing prior evidence remains historical.
+New owner priority cheap gemstone shader in actual Godot4.8 Forward+, compare ordinary glossy material and simple refraction shader first at actual gameplay pixel size, stop if visually indistinct. Current cloud research only, no PC interruption. For all future studies ordinary gameplay method first, no zoom-only improvement.
+
 # Grumbus quality-first handoff — Dec 30, 21:18 ET
 
 Owner wants visible detail/appearance of many more triangles and genuine scene-sun colored transmission (no fixed projected light or fake extra spotlight). This is an informational handoff, **not a request to interrupt PC Claude's current work or an engine change**. Current main bf6c9467a24c384a09d6a12cf8eea650d17ce5eb, ledger184867db..., FAILED_RESULTS c7d37281..., Cloud board 3880be6c6900e4dc3060f669f5f541b89ba39379 / 90baed4f86a73b159679b6b806a98e7293d97c13 read. Respect all Cloud reservations. All work below is independent research branches only.
