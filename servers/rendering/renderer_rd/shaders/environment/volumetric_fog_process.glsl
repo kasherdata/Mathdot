@@ -191,7 +191,8 @@ layout(set = 0, binding = 15, std140) uniform Params {
 	float temporal_blend;
 
 	vec2 sky_border_size;
-	vec2 pad;
+	bool use_projectors;
+	float pad;
 
 	mat3x4 cam_rotation;
 	mat4 to_prev_view;
@@ -226,6 +227,7 @@ layout(set = 0, binding = 20) uniform texture2D sky_texture;
 #endif // MODE_COPY
 
 layout(set = 0, binding = 21) uniform texture2D area_light_atlas;
+layout(set = 0, binding = 22) uniform texture2D decal_atlas_srgb;
 
 float get_depth_at_pos(float cell_depth_size, int z) {
 	float d = float(z) * cell_depth_size + cell_depth_size * 0.5; //center of voxels
@@ -592,6 +594,19 @@ void main() {
 							float depth = texture(sampler2D(shadow_atlas, linear_sampler), pos.xy).r;
 
 							shadow_attenuation = mix(1.0 - spot_lights.data[light_index].shadow_opacity, 1.0, exp(min(0.0, (pos.z - depth)) / spot_lights.data[light_index].inv_radius * INV_FOG_FADE));
+
+							if (params.use_projectors && spot_lights.data[light_index].projector_rect != vec4(0.0)) {
+								// Mathdot: The picture that the light projects, averaged over about the size of this cell.
+								vec4 rect = spot_lights.data[light_index].projector_rect;
+								vec2 cell = 2.0 * mix(params.fog_frustum_size_begin, params.fog_frustum_size_end, clamp(-view_pos.z / params.fog_frustum_end, 0.0, 1.0)) * fog_cell_size.xy;
+								mat4 to_light = spot_lights.data[light_index].shadow_matrix;
+								vec2 across = (to_light * vec4(cell.x, 0.0, 0.0, 0.0)).xy;
+								vec2 up = (to_light * vec4(0.0, cell.y, 0.0, 0.0)).xy;
+								vec2 texels = abs(rect.zw) * vec2(textureSize(sampler2D(decal_atlas_srgb, linear_sampler_with_mipmaps), 0)) * max(abs(across), abs(up)) / abs(safe_w);
+								float lod = log2(max(max(texels.x, texels.y), 1.0));
+								vec4 projected = textureLod(sampler2D(decal_atlas_srgb, linear_sampler_with_mipmaps), clamp(splane.xy, 0.0, 1.0) * rect.zw + rect.xy, lod);
+								light *= projected.rgb * projected.a;
+							}
 						}
 						total_light += light * attenuation * shadow_attenuation * henyey_greenstein(dot(safe_normalize(light_rel_vec), safe_normalize(view_pos)), params.phase_g) * spot_lights.data[light_index].volumetric_fog_energy;
 					}

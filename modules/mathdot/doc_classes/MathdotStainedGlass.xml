@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotStainedGlass" inherits="Node3D" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Sunlight that takes on the colors of a window.
+	</brief_description>
+	<description>
+		Throws the picture of a stained glass window into a room, as the sun does: in the right place and size, softer the farther it falls, bent over whatever stands in its way. One node serves a whole row of equal windows in a wall, and needs only one light and one shadow map for all of them.
+		Put the node in the middle of the window, or of the row, with its local +Z axis pointing into the room and +X along the wall. It looks for the sun itself, and follows its direction, color and energy.
+		[codeblock]
+		var glass = MathdotStainedGlass.new()
+		glass.texture = preload("res://window.png")
+		glass.size = Vector2(1.4, 3.6)
+		glass.columns = 5 # Five windows,
+		glass.spacing = 2.6 # 2.6 meters from middle to middle.
+		glass.height_above_floor = 3.4
+		add_child(glass)
+		[/codeblock]
+		[b]The visible window[/b] is a mesh of your own, with [member GeometryInstance3D.cast_shadow] off, or it stops the colored light. An opaque, unshaded material with the same texture is cheapest. The wall needs a real opening. The node keeps the white light of the sun out of it.
+		[b]Haze:[/b] turn on [member ProjectSettings.rendering/mathdot/projectors_in_volumetric_fog], or volumetric fog below the window stays white.
+		[b]Bounced light:[/b] SDFGI doesn't see the projected colors. Give the visible window an emission texture instead, and it lights the room in its colors.
+		[b]Note:[/b] The sun lights nothing in the room through the panes anymore, so without a texture the light stays white, but still comes from this node. Things outside, up to 50 meters in front of the window, get the picture as well if the sun reaches them on its way in. Clouds in a sky shader don't dim it. Not available in the Compatibility renderer.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="is_lit" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] while the sun shines through the window and the camera is near enough. Otherwise the node costs no light.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="columns" type="int" setter="set_columns" getter="get_columns" default="1">
+			How many equal windows stand in a row along the local X axis. Use one node for a row instead of several nodes: it needs one light, not one for each window.
+		</member>
+		<member name="energy" type="float" setter="set_energy" getter="get_energy" default="1.0">
+			Makes the light stronger or weaker. At [code]1.0[/code], white glass lets the sun through unchanged.
+		</member>
+		<member name="fog_energy" type="float" setter="set_fog_energy" getter="get_fog_energy" default="1.0">
+			Makes the light in volumetric fog stronger or weaker. The sun's own [member Light3D.light_volumetric_fog_energy] counts too.
+		</member>
+		<member name="height_above_floor" type="float" setter="set_height_above_floor" getter="get_height_above_floor" default="2.0">
+			How high the middle of the window is above the floor, in meters. There the picture has exactly the right size and softness.
+		</member>
+		<member name="max_distance" type="float" setter="set_max_distance" getter="get_max_distance" default="60.0">
+			The light turns off when the camera is farther from the window than this, in meters. [code]0.0[/code] keeps it on.
+		</member>
+		<member name="resolution" type="int" setter="set_resolution" getter="get_resolution" default="512">
+			Width and height of the projected picture, for all [member columns] together. The picture is made again when the sun has turned by half a degree. That takes about 4 milliseconds of processor time at 512, and four times as long at 1024.
+		</member>
+		<member name="shadow_caster_mask" type="int" setter="set_shadow_caster_mask" getter="get_shadow_caster_mask" default="4294443007">
+			Which layers cast shadows in this light. Layer 20 never does, because the panes that keep the white light out use it.
+		</member>
+		<member name="size" type="Vector2" setter="set_size" getter="get_size" default="Vector2(1, 2)">
+			Width and height of one window, in meters.
+		</member>
+		<member name="spacing" type="float" setter="set_spacing" getter="get_spacing" default="2.0">
+			Distance between the middles of neighboring windows, in meters.
+		</member>
+		<member name="sun" type="NodePath" setter="set_sun" getter="get_sun" default="NodePath(&quot;&quot;)">
+			The [DirectionalLight3D] that shines through the window. If empty, the first visible one in the scene is used. Its [member Light3D.light_angular_distance] says how soft the picture gets.
+		</member>
+		<member name="texture" type="Texture2D" setter="set_texture" getter="get_texture">
+			The color that the glass lets through, seen from inside the room. Black for lead and frames.
+		</member>
+	</members>
+</class>

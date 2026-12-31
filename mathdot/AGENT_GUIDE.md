@@ -39,6 +39,17 @@ A shader that writes `DEPTH` should put its costly work inside `if (!IN_SHADOW_P
 - **Cutouts far away:** import leaf, grass and fence textures with `mipmaps/preserve_alpha_test_coverage` on and the material's `alpha_scissor_threshold` as `mipmaps/alpha_test_threshold`. **This import option is the big step.** Without it they swell, thin out or vanish. `rendering/mathdot/match_filtered_cutout_area` adds only a little on top: with palm, ivy and hair textures of a real game, 97 to 104 % of the true area stayed visible, against 88 to 100 % with the import option alone. To use it, switch it on and import them again. Look at thin wire fences from afar, where it can be worse.
 - **Trees near the camera:** if you know the branches, from a tree generator or a skeleton, `MathdotTreeSway` moves them. Its class reference has the code. To switch it off, don't call `advance()`. Use a plain wind shader for trees far away.
 
+## Stained glass
+
+`MathdotStainedGlass` lets the sun throw the picture of a window into a room. It fits halls, chapels and palaces with sun, and painted screens or patterned grilles too. **Use one node for a whole row of equal windows** (`columns`, `spacing`): it needs one light and one shadow map, however many windows there are.
+
+1. Put the node in the middle of the row, +Z into the room, and set `size` and `height_above_floor`.
+2. Turn off `cast_shadow` on the visible glass. Make that glass opaque and unshaded: see-through glass costs more and shows nothing more in a bright window.
+3. With volumetric fog, turn on `rendering/mathdot/projectors_in_volumetric_fog`, or the haze stays white. It also colors the haze below any other spot light with a projector and a shadow.
+4. With SDFGI, give the visible glass an emission texture. Then the room gets bounced light in the colors of the glass.
+
+[checks/stained-glass](checks/stained-glass/README.md) has pictures and a scene to copy from.
+
 ## A finished look for each level
 
 `Environment.mathdot_look` replaces the tone curve, glow and auto exposure of a level: Film for realistic games, Painted for toon shaded ones. It is off by default. [looks/README.md](looks/README.md) has starting points for halls, caves, nights and dusk. Set the environment's own contrast and saturation back to 1 first, or colors get too strong. To let players choose, leave `mathdot_look` at 1 (Off) or set it to 2 (Film) from the game's graphics menu. In a real game it cost 3 to 6 % of the frame at 1080p and 3 to 4 % at 4K.

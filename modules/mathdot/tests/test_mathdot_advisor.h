@@ -31,6 +31,7 @@
 #pragma once
 
 #include "../mathdot_advisor.h"
+#include "../mathdot_stained_glass.h"
 
 #include "core/config/project_settings.h"
 #include "scene/3d/light_3d.h"
@@ -104,6 +105,12 @@ TEST_CASE("[SceneTree][Mathdot][Advisor] Finds the conditions of a scene") {
 	CHECK_FALSE(fits(result, lamps)); // No shadow yet.
 	CHECK(fits(result, hard_sun));
 	CHECK_FALSE(fits(result, soft_sun));
+
+	const String fog = "rendering/mathdot/projectors_in_volumetric_fog";
+	environment->set_volumetric_fog_enabled(true);
+	CHECK_FALSE(fits(MathdotAdvisor::scan(root), fog));
+	root->add_child(memnew(MathdotStainedGlass));
+	CHECK(fits(MathdotAdvisor::scan(root), fog));
 
 	lamp->set_shadow(true);
 	sun->set_param(Light3D::PARAM_SIZE, 0.5);

@@ -36,6 +36,7 @@
 #include "mathdot_graphs.h"
 #include "mathdot_scent_tracker.h"
 #include "mathdot_shaders.h"
+#include "mathdot_stained_glass.h"
 #include "mathdot_regex.h"
 #include "mathdot_groom.h"
 #include "mathdot_deadline_walk.h"
@@ -83,6 +84,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(MathdotMove);
 	GDREGISTER_CLASS(MathdotSway);
 	GDREGISTER_CLASS(MathdotTreeSway);
+	GDREGISTER_CLASS(MathdotStainedGlass);
 	GDREGISTER_CLASS(MathdotTracker);
 	GDREGISTER_CLASS(MathdotGait);
 	GDREGISTER_CLASS(MathdotSpin);
