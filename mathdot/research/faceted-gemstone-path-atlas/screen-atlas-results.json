@@ -1,0 +1,922 @@
+[
+  {
+    "cut": 0,
+    "frame": 0,
+    "theta": -0.105,
+    "hit_subpixels": 16006,
+    "planes": 66,
+    "atlas_bytes": 442368,
+    "cert_margin": 8.156218915622846e-07,
+    "face_edge_max": 8,
+    "training_seconds": 0.26504715300006865,
+    "full": [
+      {
+        "sec": 0.8880400139996709,
+        "full": 1021697,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1021697,
+        "candidate_tests": 0,
+        "plane_proxy": 67432002,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.9076713469999049,
+        "full": 1014339,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1014339,
+        "candidate_tests": 0,
+        "plane_proxy": 66946374,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.8428249949997735,
+        "full": 1010100,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1010100,
+        "candidate_tests": 0,
+        "plane_proxy": 66666600,
+        "edge_proxy": 0
+      }
+    ],
+    "atlas": [
+      {
+        "sec": 0.9040459269999701,
+        "full48_sec": 0.6249014130003161,
+        "full48_stats": {
+          "full": 701997,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 701997,
+          "candidate_tests": 0,
+          "plane_proxy": 46331802,
+          "edge_proxy": 0
+        },
+        "full": 600428,
+        "accepted": 101569,
+        "rejected": 537456,
+        "steps": 701997,
+        "candidate_tests": 639025,
+        "plane_proxy": 40267273,
+        "edge_proxy": 2284240
+      },
+      {
+        "sec": 1.1815153340003235,
+        "full48_sec": 0.6141802639999696,
+        "full48_stats": {
+          "full": 700498,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 700498,
+          "candidate_tests": 0,
+          "plane_proxy": 46232868,
+          "edge_proxy": 0
+        },
+        "full": 598462,
+        "accepted": 102036,
+        "rejected": 537271,
+        "steps": 700498,
+        "candidate_tests": 639307,
+        "plane_proxy": 40137799,
+        "edge_proxy": 2279291
+      },
+      {
+        "sec": 0.9311745429999974,
+        "full48_sec": 0.6798284269998476,
+        "full48_stats": {
+          "full": 698797,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 698797,
+          "candidate_tests": 0,
+          "plane_proxy": 46120602,
+          "edge_proxy": 0
+        },
+        "full": 596084,
+        "accepted": 102713,
+        "rejected": 534892,
+        "steps": 698797,
+        "candidate_tests": 637605,
+        "plane_proxy": 39979149,
+        "edge_proxy": 2280755
+      }
+    ],
+    "max_path_color_delta": 0.0,
+    "mean_reference_tail": 0.01774348851874662,
+    "metrics": {
+      "ordinary": 0.1155147375134852,
+      "12": 0.030951864976275507,
+      "24": 0.018702715082299756,
+      "full48": 0.009646764298206278,
+      "atlas48": 0.009646764298206278,
+      "reference96": 0.0
+    }
+  },
+  {
+    "cut": 0,
+    "frame": 1,
+    "theta": -0.025,
+    "hit_subpixels": 16046,
+    "planes": 66,
+    "atlas_bytes": 442368,
+    "cert_margin": 8.156218915622846e-07,
+    "face_edge_max": 8,
+    "training_seconds": 0.26504715300006865,
+    "full": [
+      {
+        "sec": 0.8987998289999268,
+        "full": 1011475,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1011475,
+        "candidate_tests": 0,
+        "plane_proxy": 66757350,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.8891053069996815,
+        "full": 1005051,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1005051,
+        "candidate_tests": 0,
+        "plane_proxy": 66333366,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.925600612999915,
+        "full": 1002805,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1002805,
+        "candidate_tests": 0,
+        "plane_proxy": 66185130,
+        "edge_proxy": 0
+      }
+    ],
+    "atlas": [
+      {
+        "sec": 0.9035737079998398,
+        "full48_sec": 0.6343626459997722,
+        "full48_stats": {
+          "full": 700994,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 700994,
+          "candidate_tests": 0,
+          "plane_proxy": 46265604,
+          "edge_proxy": 0
+        },
+        "full": 606890,
+        "accepted": 94104,
+        "rejected": 544206,
+        "steps": 700994,
+        "candidate_tests": 638310,
+        "plane_proxy": 40693050,
+        "edge_proxy": 2265775
+      },
+      {
+        "sec": 0.9758779339999819,
+        "full48_sec": 0.6058970959998078,
+        "full48_stats": {
+          "full": 698805,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 698805,
+          "candidate_tests": 0,
+          "plane_proxy": 46121130,
+          "edge_proxy": 0
+        },
+        "full": 604330,
+        "accepted": 94475,
+        "rejected": 540930,
+        "steps": 698805,
+        "candidate_tests": 635405,
+        "plane_proxy": 40521185,
+        "edge_proxy": 2247275
+      },
+      {
+        "sec": 0.863214452000193,
+        "full48_sec": 0.6150085999997827,
+        "full48_stats": {
+          "full": 697533,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 697533,
+          "candidate_tests": 0,
+          "plane_proxy": 46037178,
+          "edge_proxy": 0
+        },
+        "full": 602952,
+        "accepted": 94581,
+        "rejected": 538951,
+        "steps": 697533,
+        "candidate_tests": 633532,
+        "plane_proxy": 40428364,
+        "edge_proxy": 2248951
+      }
+    ],
+    "max_path_color_delta": 0.0,
+    "mean_reference_tail": 0.01800566760547507,
+    "metrics": {
+      "ordinary": 0.11078763265369446,
+      "12": 0.03441123596782693,
+      "24": 0.016731326638855355,
+      "full48": 0.009326263522857219,
+      "atlas48": 0.009326263522857219,
+      "reference96": 0.0
+    }
+  },
+  {
+    "cut": 0,
+    "frame": 2,
+    "theta": 0.065,
+    "hit_subpixels": 16072,
+    "planes": 66,
+    "atlas_bytes": 442368,
+    "cert_margin": 8.156218915622846e-07,
+    "face_edge_max": 8,
+    "training_seconds": 0.26504715300006865,
+    "full": [
+      {
+        "sec": 0.8722940210000161,
+        "full": 1018226,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1018226,
+        "candidate_tests": 0,
+        "plane_proxy": 67202916,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.8689636460003385,
+        "full": 1014958,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1014958,
+        "candidate_tests": 0,
+        "plane_proxy": 66987228,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.8582249989999582,
+        "full": 1009135,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1009135,
+        "candidate_tests": 0,
+        "plane_proxy": 66602910,
+        "edge_proxy": 0
+      }
+    ],
+    "atlas": [
+      {
+        "sec": 0.8970477079997181,
+        "full48_sec": 0.6132655009996597,
+        "full48_stats": {
+          "full": 703294,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 703294,
+          "candidate_tests": 0,
+          "plane_proxy": 46417404,
+          "edge_proxy": 0
+        },
+        "full": 630844,
+        "accepted": 72450,
+        "rejected": 569363,
+        "steps": 703294,
+        "candidate_tests": 641813,
+        "plane_proxy": 42277517,
+        "edge_proxy": 2278454
+      },
+      {
+        "sec": 0.8735921400002553,
+        "full48_sec": 0.6299699189999046,
+        "full48_stats": {
+          "full": 701446,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 701446,
+          "candidate_tests": 0,
+          "plane_proxy": 46295436,
+          "edge_proxy": 0
+        },
+        "full": 628985,
+        "accepted": 72461,
+        "rejected": 567841,
+        "steps": 701446,
+        "candidate_tests": 640302,
+        "plane_proxy": 42153312,
+        "edge_proxy": 2281551
+      },
+      {
+        "sec": 0.8777538260001165,
+        "full48_sec": 0.6408928370001377,
+        "full48_stats": {
+          "full": 700629,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 700629,
+          "candidate_tests": 0,
+          "plane_proxy": 46241514,
+          "edge_proxy": 0
+        },
+        "full": 628275,
+        "accepted": 72354,
+        "rejected": 566979,
+        "steps": 700629,
+        "candidate_tests": 639333,
+        "plane_proxy": 42105483,
+        "edge_proxy": 2277609
+      }
+    ],
+    "max_path_color_delta": 0.0,
+    "mean_reference_tail": 0.017938197015916313,
+    "metrics": {
+      "ordinary": 0.12615081666716985,
+      "12": 0.026874806475270463,
+      "24": 0.013692481825002418,
+      "full48": 0.00774891114496294,
+      "atlas48": 0.00774891114496294,
+      "reference96": 0.0
+    }
+  },
+  {
+    "cut": 0,
+    "frame": 3,
+    "theta": 0.145,
+    "hit_subpixels": 16142,
+    "planes": 66,
+    "atlas_bytes": 442368,
+    "cert_margin": 8.156218915622846e-07,
+    "face_edge_max": 8,
+    "training_seconds": 0.26504715300006865,
+    "full": [
+      {
+        "sec": 0.8770287210004426,
+        "full": 1033387,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1033387,
+        "candidate_tests": 0,
+        "plane_proxy": 68203542,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.8395086339996851,
+        "full": 1025743,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1025743,
+        "candidate_tests": 0,
+        "plane_proxy": 67699038,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.9553690809998443,
+        "full": 1023020,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 1023020,
+        "candidate_tests": 0,
+        "plane_proxy": 67519320,
+        "edge_proxy": 0
+      }
+    ],
+    "atlas": [
+      {
+        "sec": 0.8596277899996494,
+        "full48_sec": 0.5970094389999758,
+        "full48_stats": {
+          "full": 710546,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 710546,
+          "candidate_tests": 0,
+          "plane_proxy": 46896036,
+          "edge_proxy": 0
+        },
+        "full": 615201,
+        "accepted": 95345,
+        "rejected": 551593,
+        "steps": 710546,
+        "candidate_tests": 646938,
+        "plane_proxy": 41250204,
+        "edge_proxy": 2295464
+      },
+      {
+        "sec": 0.9471275370001422,
+        "full48_sec": 0.6611620220000987,
+        "full48_stats": {
+          "full": 707946,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 707946,
+          "candidate_tests": 0,
+          "plane_proxy": 46724436,
+          "edge_proxy": 0
+        },
+        "full": 612105,
+        "accepted": 95841,
+        "rejected": 548151,
+        "steps": 707946,
+        "candidate_tests": 643992,
+        "plane_proxy": 41042922,
+        "edge_proxy": 2294266
+      },
+      {
+        "sec": 0.993866331999925,
+        "full48_sec": 0.6547656960001405,
+        "full48_stats": {
+          "full": 707991,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 707991,
+          "candidate_tests": 0,
+          "plane_proxy": 46727406,
+          "edge_proxy": 0
+        },
+        "full": 612644,
+        "accepted": 95347,
+        "rejected": 548893,
+        "steps": 707991,
+        "candidate_tests": 644240,
+        "plane_proxy": 41078744,
+        "edge_proxy": 2294725
+      }
+    ],
+    "max_path_color_delta": 0.0,
+    "mean_reference_tail": 0.01400263175231686,
+    "metrics": {
+      "ordinary": 0.1132612810119308,
+      "12": 0.02684289616523138,
+      "24": 0.015236240917858612,
+      "full48": 0.008722541102670237,
+      "atlas48": 0.008722541102670237,
+      "reference96": 0.0
+    }
+  },
+  {
+    "cut": 1,
+    "frame": 0,
+    "theta": -0.105,
+    "hit_subpixels": 15980,
+    "planes": 82,
+    "atlas_bytes": 442368,
+    "cert_margin": 1.531534484664528e-06,
+    "face_edge_max": 8,
+    "training_seconds": 0.2537665219997507,
+    "full": [
+      {
+        "sec": 0.5795395089999147,
+        "full": 517303,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 517303,
+        "candidate_tests": 0,
+        "plane_proxy": 42418846,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.591107202999865,
+        "full": 511879,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 511879,
+        "candidate_tests": 0,
+        "plane_proxy": 41974078,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.5802991949999523,
+        "full": 510211,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 510211,
+        "candidate_tests": 0,
+        "plane_proxy": 41837302,
+        "edge_proxy": 0
+      }
+    ],
+    "atlas": [
+      {
+        "sec": 0.6610828500001844,
+        "full48_sec": 0.5148679740000262,
+        "full48_stats": {
+          "full": 447196,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 447196,
+          "candidate_tests": 0,
+          "plane_proxy": 36670072,
+          "edge_proxy": 0
+        },
+        "full": 351404,
+        "accepted": 95792,
+        "rejected": 261071,
+        "steps": 447196,
+        "candidate_tests": 356863,
+        "plane_proxy": 29171991,
+        "edge_proxy": 1360539
+      },
+      {
+        "sec": 0.6052179129997057,
+        "full48_sec": 0.49635655500014764,
+        "full48_stats": {
+          "full": 442409,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 442409,
+          "candidate_tests": 0,
+          "plane_proxy": 36277538,
+          "edge_proxy": 0
+        },
+        "full": 346412,
+        "accepted": 95997,
+        "rejected": 261406,
+        "steps": 442409,
+        "candidate_tests": 357403,
+        "plane_proxy": 28763187,
+        "edge_proxy": 1357714
+      },
+      {
+        "sec": 0.8236059420000856,
+        "full48_sec": 0.7592316029999893,
+        "full48_stats": {
+          "full": 442200,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 442200,
+          "candidate_tests": 0,
+          "plane_proxy": 36260400,
+          "edge_proxy": 0
+        },
+        "full": 345851,
+        "accepted": 96349,
+        "rejected": 260456,
+        "steps": 442200,
+        "candidate_tests": 356805,
+        "plane_proxy": 28716587,
+        "edge_proxy": 1354715
+      }
+    ],
+    "max_path_color_delta": 0.0,
+    "mean_reference_tail": 0.006922528956630461,
+    "metrics": {
+      "ordinary": 0.1258733794380855,
+      "12": 0.054283770624279325,
+      "24": 0.031688105875035545,
+      "full48": 0.010544433656470275,
+      "atlas48": 0.010544433656470275,
+      "reference96": 0.0
+    }
+  },
+  {
+    "cut": 1,
+    "frame": 1,
+    "theta": -0.025,
+    "hit_subpixels": 16050,
+    "planes": 82,
+    "atlas_bytes": 442368,
+    "cert_margin": 1.531534484664528e-06,
+    "face_edge_max": 8,
+    "training_seconds": 0.2537665219997507,
+    "full": [
+      {
+        "sec": 0.9347665789996427,
+        "full": 521539,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 521539,
+        "candidate_tests": 0,
+        "plane_proxy": 42766198,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.6296907129999454,
+        "full": 512186,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 512186,
+        "candidate_tests": 0,
+        "plane_proxy": 41999252,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.5046436049997283,
+        "full": 512781,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 512781,
+        "candidate_tests": 0,
+        "plane_proxy": 42048042,
+        "edge_proxy": 0
+      }
+    ],
+    "atlas": [
+      {
+        "sec": 0.7619160429999283,
+        "full48_sec": 0.6236824960001286,
+        "full48_stats": {
+          "full": 450730,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 450730,
+          "candidate_tests": 0,
+          "plane_proxy": 36959860,
+          "edge_proxy": 0
+        },
+        "full": 361843,
+        "accepted": 88887,
+        "rejected": 268740,
+        "steps": 450730,
+        "candidate_tests": 357627,
+        "plane_proxy": 30028753,
+        "edge_proxy": 1364331
+      },
+      {
+        "sec": 0.5993221710000398,
+        "full48_sec": 0.47889130400017166,
+        "full48_stats": {
+          "full": 446024,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 446024,
+          "candidate_tests": 0,
+          "plane_proxy": 36573968,
+          "edge_proxy": 0
+        },
+        "full": 356899,
+        "accepted": 89125,
+        "rejected": 263301,
+        "steps": 446024,
+        "candidate_tests": 352426,
+        "plane_proxy": 29618144,
+        "edge_proxy": 1353948
+      },
+      {
+        "sec": 0.6718194370000674,
+        "full48_sec": 0.6078459610002938,
+        "full48_stats": {
+          "full": 445839,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 445839,
+          "candidate_tests": 0,
+          "plane_proxy": 36558798,
+          "edge_proxy": 0
+        },
+        "full": 357550,
+        "accepted": 88289,
+        "rejected": 260589,
+        "steps": 445839,
+        "candidate_tests": 348878,
+        "plane_proxy": 29667978,
+        "edge_proxy": 1339354
+      }
+    ],
+    "max_path_color_delta": 0.0,
+    "mean_reference_tail": 0.006197131614741194,
+    "metrics": {
+      "ordinary": 0.1175357614815362,
+      "12": 0.050366504511434165,
+      "24": 0.02418619073886009,
+      "full48": 0.006859071451243243,
+      "atlas48": 0.006859071451243243,
+      "reference96": 0.0
+    }
+  },
+  {
+    "cut": 1,
+    "frame": 2,
+    "theta": 0.065,
+    "hit_subpixels": 16098,
+    "planes": 82,
+    "atlas_bytes": 442368,
+    "cert_margin": 1.531534484664528e-06,
+    "face_edge_max": 8,
+    "training_seconds": 0.2537665219997507,
+    "full": [
+      {
+        "sec": 0.6607544419998703,
+        "full": 527565,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 527565,
+        "candidate_tests": 0,
+        "plane_proxy": 43260330,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.5990924909997375,
+        "full": 521338,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 521338,
+        "candidate_tests": 0,
+        "plane_proxy": 42749716,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.7032973989998936,
+        "full": 521203,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 521203,
+        "candidate_tests": 0,
+        "plane_proxy": 42738646,
+        "edge_proxy": 0
+      }
+    ],
+    "atlas": [
+      {
+        "sec": 0.7184838049997779,
+        "full48_sec": 0.6495662839997749,
+        "full48_stats": {
+          "full": 453664,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 453664,
+          "candidate_tests": 0,
+          "plane_proxy": 37200448,
+          "edge_proxy": 0
+        },
+        "full": 382908,
+        "accepted": 70756,
+        "rejected": 283697,
+        "steps": 453664,
+        "candidate_tests": 354453,
+        "plane_proxy": 31752909,
+        "edge_proxy": 1352629
+      },
+      {
+        "sec": 0.7458933459997752,
+        "full48_sec": 0.7418989170000714,
+        "full48_stats": {
+          "full": 450462,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 450462,
+          "candidate_tests": 0,
+          "plane_proxy": 36937884,
+          "edge_proxy": 0
+        },
+        "full": 379236,
+        "accepted": 71226,
+        "rejected": 278102,
+        "steps": 450462,
+        "candidate_tests": 349328,
+        "plane_proxy": 31446680,
+        "edge_proxy": 1331004
+      },
+      {
+        "sec": 0.8250922170000194,
+        "full48_sec": 0.773686724000072,
+        "full48_stats": {
+          "full": 449822,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 449822,
+          "candidate_tests": 0,
+          "plane_proxy": 36885404,
+          "edge_proxy": 0
+        },
+        "full": 377985,
+        "accepted": 71837,
+        "rejected": 274432,
+        "steps": 449822,
+        "candidate_tests": 346269,
+        "plane_proxy": 31341039,
+        "edge_proxy": 1325852
+      }
+    ],
+    "max_path_color_delta": 0.0,
+    "mean_reference_tail": 0.006063089312616078,
+    "metrics": {
+      "ordinary": 0.10535336660269767,
+      "12": 0.0605326145303074,
+      "24": 0.02885774128942182,
+      "full48": 0.01039804444401368,
+      "atlas48": 0.01039804444401368,
+      "reference96": 0.0
+    }
+  },
+  {
+    "cut": 1,
+    "frame": 3,
+    "theta": 0.145,
+    "hit_subpixels": 16128,
+    "planes": 82,
+    "atlas_bytes": 442368,
+    "cert_margin": 1.531534484664528e-06,
+    "face_edge_max": 8,
+    "training_seconds": 0.2537665219997507,
+    "full": [
+      {
+        "sec": 0.7044198739999956,
+        "full": 529449,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 529449,
+        "candidate_tests": 0,
+        "plane_proxy": 43414818,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.7638329850001355,
+        "full": 519490,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 519490,
+        "candidate_tests": 0,
+        "plane_proxy": 42598180,
+        "edge_proxy": 0
+      },
+      {
+        "sec": 0.686018408000109,
+        "full": 517662,
+        "accepted": 0,
+        "rejected": 0,
+        "steps": 517662,
+        "candidate_tests": 0,
+        "plane_proxy": 42448284,
+        "edge_proxy": 0
+      }
+    ],
+    "atlas": [
+      {
+        "sec": 0.6747210140001698,
+        "full48_sec": 0.48126344899992546,
+        "full48_stats": {
+          "full": 454826,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 454826,
+          "candidate_tests": 0,
+          "plane_proxy": 37295732,
+          "edge_proxy": 0
+        },
+        "full": 366184,
+        "accepted": 88642,
+        "rejected": 271666,
+        "steps": 454826,
+        "candidate_tests": 360308,
+        "plane_proxy": 30387396,
+        "edge_proxy": 1372539
+      },
+      {
+        "sec": 0.6560684020000735,
+        "full48_sec": 0.676945564000107,
+        "full48_stats": {
+          "full": 450175,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 450175,
+          "candidate_tests": 0,
+          "plane_proxy": 36914350,
+          "edge_proxy": 0
+        },
+        "full": 360834,
+        "accepted": 89341,
+        "rejected": 265793,
+        "steps": 450175,
+        "candidate_tests": 355134,
+        "plane_proxy": 29943522,
+        "edge_proxy": 1351892
+      },
+      {
+        "sec": 0.6413034930001231,
+        "full48_sec": 0.5966176380002253,
+        "full48_stats": {
+          "full": 449747,
+          "accepted": 0,
+          "rejected": 0,
+          "steps": 449747,
+          "candidate_tests": 0,
+          "plane_proxy": 36879254,
+          "edge_proxy": 0
+        },
+        "full": 360753,
+        "accepted": 88994,
+        "rejected": 262854,
+        "steps": 449747,
+        "candidate_tests": 351848,
+        "plane_proxy": 29933594,
+        "edge_proxy": 1345784
+      }
+    ],
+    "max_path_color_delta": 0.0,
+    "mean_reference_tail": 0.007295933308327603,
+    "metrics": {
+      "ordinary": 0.09262697264315464,
+      "12": 0.05399640540252179,
+      "24": 0.029698450842834834,
+      "full48": 0.01162807348184084,
+      "atlas48": 0.01162807348184084,
+      "reference96": 0.0
+    }
+  }
+]
