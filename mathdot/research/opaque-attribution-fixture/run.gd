@@ -197,14 +197,21 @@ func scene_setup() -> void:
 func verify_construction() -> Dictionary:
  var arrays:=mesh.surface_get_arrays(0)
  var v: PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+ var normals: PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
  var uv: PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV]
  var ix: PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
  var bad: int=0
  var bad_plane: int=0
+ var bad_normal: int=0
+ var bad_uv: int=0
  var light_sum: float=0.0
  var bad_light: int=0
  for point in v:
   if point.z!=0.0: bad_plane+=1
+ for normal in normals:
+  if not normal.is_equal_approx(Vector3(0,0,1)): bad_normal+=1
+ for point in uv:
+  if point.x<0.0 or point.x>1.0 or point.y<0.0 or point.y>1.0: bad_uv+=1
  for light in light_nodes:
   light_sum+=light.light_energy
   if light.shadow_enabled or not light.position.is_equal_approx(Vector3(0,0,2.5)) or absf(light.omni_range-25.0)>0.0001: bad_light+=1
@@ -214,7 +221,7 @@ func verify_construction() -> Dictionary:
   var m:=scene_nodes[i].material_override
   var want:=0 if order=="native" else (i if order=="near" else -i)
   if m.render_priority!=want: bad+=1
- return {"constructed_vertices":v.size(),"constructed_indices":ix.size(),"expected_vertices":(grid+1)*(grid+1),"expected_indices":6*grid*grid,"uv_count":uv.size(),"bad_indices_or_priorities":bad,"layers":scene_nodes.size(),"material_resources":mesh_mats.size(),"lights":light_nodes.size(),"light_energy_sum":light_sum,"bad_light_state":bad_light,"bad_plane_state":bad_plane,"complement_errors":complement_errors,"tex_size":tex_size,"image_pair_bytes":8*tex_size*tex_size,"logical_triangles":2*grid*grid*layers,"logical_fetches_per_fragment":2*pairs if fetch_on else 0,"logical_address_loops":pairs,"logical_alu_steps":alu_steps}
+ return {"constructed_vertices":v.size(),"constructed_indices":ix.size(),"expected_vertices":(grid+1)*(grid+1),"expected_indices":6*grid*grid,"uv_count":uv.size(),"bad_indices_or_priorities":bad,"layers":scene_nodes.size(),"material_resources":mesh_mats.size(),"lights":light_nodes.size(),"light_energy_sum":light_sum,"bad_light_state":bad_light,"bad_plane_state":bad_plane,"bad_normal_state":bad_normal,"bad_uv_state":bad_uv,"normal_count":normals.size(),"complement_errors":complement_errors,"tex_size":tex_size,"image_pair_bytes":8*tex_size*tex_size,"logical_triangles":2*grid*grid*layers,"logical_fetches_per_fragment":2*pairs if fetch_on else 0,"logical_address_loops":pairs,"logical_alu_steps":alu_steps}
 
 func stats(a: Array) -> Dictionary:
  if a.is_empty(): return {"n":0}
@@ -257,7 +264,7 @@ func _run() -> void:
    fail("SSCS unexpectedly enabled; prepass attribution invalid");return
  scene_setup()
  var checks:=verify_construction()
- if checks.constructed_vertices!=checks.expected_vertices or checks.constructed_indices!=checks.expected_indices or checks.uv_count!=checks.constructed_vertices or checks.bad_indices_or_priorities!=0 or checks.complement_errors!=0 or checks.layers!=layers or checks.lights!=lights or checks.bad_light_state!=0 or checks.bad_plane_state!=0 or absf(checks.light_energy_sum-1.6)>0.0001:
+ if checks.constructed_vertices!=checks.expected_vertices or checks.constructed_indices!=checks.expected_indices or checks.uv_count!=checks.constructed_vertices or checks.bad_indices_or_priorities!=0 or checks.complement_errors!=0 or checks.layers!=layers or checks.lights!=lights or checks.bad_light_state!=0 or checks.bad_plane_state!=0 or checks.bad_normal_state!=0 or checks.bad_uv_state!=0 or checks.normal_count!=checks.constructed_vertices or absf(checks.light_energy_sum-1.6)>0.0001:
   fail("Construction checks failed");return
  if selftest_only:
   print(JSON.stringify({"selftest_only":true,"gpu_not_run":true,"prepass":prepass,"order":order,"fetch":fetch_on,"construction":checks}))
