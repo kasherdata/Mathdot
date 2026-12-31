@@ -27,8 +27,8 @@ function C(t){return [-.5*t+t*t-.5*t**3,1-2.5*t*t+1.5*t**3,.5*t+2*t*t-1.5*t**3,-
 function CD(t){return [-.5+2*t-1.5*t*t,-5*t+4.5*t*t,.5+4*t-4.5*t*t,-t+1.5*t*t]}
 function B(t){return [(1-t)**3/6,(3*t**3-6*t*t+4)/6,(-3*t**3+3*t*t+3*t+1)/6,t**3/6]}
 function BD(t){return [-((1-t)**2)/2,(9*t*t-12*t)/6,(-9*t*t+6*t+3)/6,t*t/2]}
-function bake(sh,N,method,bits=16){
- let scalar=method!=="hermite", pad=scalar&&method!=="bilinear"?2:1,dim=N+pad*2,h=2/N, q=bits===16?half:Math.fround, data=faces.map((_,f)=>Array.from({length:dim*dim},(_,idx)=>{let u=-1+(idx%dim-pad+.5)*h,v=-1+(Math.floor(idx/dim)-pad+.5)*h;let a=truth(sh,f,u,v);return scalar?[method==="bspline"?a[0]:q(a[0])]:[q(a[0]),q(h*a[1]),q(h*a[2]),q(h*h*a[3])]}));
+function bake(sh,N,method,bits=16,offset=0){
+ let scalar=method!=="hermite", pad=scalar&&method!=="bilinear"?2:1,dim=N+pad*2,h=2/N, q=bits===16?half:Math.fround, data=faces.map((_,f)=>Array.from({length:dim*dim},(_,idx)=>{let u=-1+(idx%dim-pad+.5)*h,v=-1+(Math.floor(idx/dim)-pad+.5)*h;let a=truth(sh,f,u,v);return scalar?[method==="bspline"?a[0]-offset:q(a[0]-offset)]:[q(a[0]-offset),q(h*a[1]),q(h*a[2]),q(h*h*a[3])]}));
  if(method==="bspline"){ // Prefilter scalar samples to interpolate cubic B-spline knots. Clamped outer endpoints.
   function line(z){let n=z.length,a=new Array(n).fill(1),b=new Array(n).fill(4),c=new Array(n).fill(1),r=z.map(x=>6*x);b[0]=5;b[n-1]=5;for(let i=1;i<n;i++){let m=a[i]/b[i-1];b[i]-=m*c[i-1];r[i]-=m*r[i-1]}r[n-1]/=b[n-1];for(let i=n-2;i>=0;i--)r[i]=(r[i]-c[i]*r[i+1])/b[i];return r;}
   for(const D of data){for(let j=0;j<dim;j++){let r=line(Array.from({length:dim},(_,i)=>D[j*dim+i][0]));for(let i=0;i<dim;i++)D[j*dim+i][0]=r[i]}for(let i=0;i<dim;i++){let r=line(Array.from({length:dim},(_,j)=>D[j*dim+i][0]));for(let j=0;j<dim;j++)D[j*dim+i][0]=q(r[j]);}}
@@ -37,7 +37,7 @@ function bake(sh,N,method,bits=16){
  function evalF(f,u,v){let X=(u+1)/h-.5,Y=(v+1)/h-.5,i=Math.floor(X),j=Math.floor(Y),x=X-i,y=Y-j,s=[0,0,0];
  if(!scalar){let a=H(x),b=H(y),da=HD(x),db=HD(y);for(let l=0;l<2;l++)for(let k=0;k<2;k++){const t=tex(f,i+k,j+l);for(let m=0;m<4;m++){const p=k+(m&1?2:0),q=l+(m&2?2:0);s[0]+=a[p]*b[q]*t[m];s[1]+=da[p]*b[q]*t[m]/h;s[2]+=a[p]*db[q]*t[m]/h}}}
  else {let lin=method==="bilinear";let fast=method==="bspline";let a=lin?[1-x,x]:fast?B(x):C(x),b=lin?[1-y,y]:fast?B(y):C(y),da=lin?[-1,1]:fast?BD(x):CD(x),db=lin?[-1,1]:fast?BD(y):CD(y),off=lin?0:-1;for(let l=0;l<b.length;l++)for(let k=0;k<a.length;k++){let t=tex(f,i+k+off,j+l+off)[0];s[0]+=a[k]*b[l]*t;s[1]+=da[k]*b[l]*t/h;s[2]+=a[k]*db[l]*t/h}}
- return s;}
+ s[0]+=offset;return s;}
  return {method,N,bits,bytes:6*dim*dim*(scalar?1:4)*bits/8,evalF};
 }
 let seed=983413;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}function randDir(){let z=rand()*2-1,a=rand()*TAU,k=Math.sqrt(1-z*z);return [Math.cos(a)*k,Math.sin(a)*k,z]}
@@ -78,4 +78,5 @@ function visual(){
  }}return svg+"</svg>\n";
 }
 
-if(typeof process!=="undefined"&&process.stdout) console.log(process.argv.includes("--visual")?visual():JSON.stringify(run(),null,2));
+function centered(){const dirs=Array.from({length:2600},randDir),R=[];for(const sh of shapes)for(const [method,N] of [["hermite",16],["catmull",32],["bspline",32]]){const M=bake(sh,N,method,16,1);R.push({shape:sh.name,method,N,offset:1,...evaluate(sh,M,dirs),...rays(sh,M)})}return R}
+if(typeof process!=="undefined"&&process.stdout) console.log(process.argv.includes("--visual")?visual():JSON.stringify(process.argv.includes("--centered")?centered():run(),null,2));
