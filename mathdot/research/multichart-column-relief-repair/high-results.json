@@ -1,0 +1,628 @@
+[
+  {
+    "motif": 0,
+    "triangle_count": 98304,
+    "records": [
+      {
+        "chart": 0,
+        "repair": {
+          "initial_bad": 4,
+          "negative": 0,
+          "zero": 4,
+          "flips": 4,
+          "unresolved": 0
+        },
+        "audit": {
+          "negative": 0,
+          "zero": 0,
+          "min_positive_homogeneous_cross": 636753841050465533952,
+          "denom_exp": 31,
+          "V": 12801,
+          "E": 37376,
+          "F": 24576,
+          "chi": 1,
+          "components": 1,
+          "nonmanifold": 0,
+          "internal_orient_errors": 0,
+          "directed_border": true,
+          "bad_links": 0,
+          "strict_wedge": true,
+          "side_exact": true,
+          "boundary": {
+            "positive_denominators": true,
+            "bottom_u_monotone": true,
+            "top_u_monotone": true,
+            "right_z_monotone": true,
+            "left_z_monotone": true,
+            "right_u_one": true,
+            "left_u_minus_one": true,
+            "top_bottom_separated": true
+          }
+        }
+      },
+      {
+        "chart": 1,
+        "repair": {
+          "initial_bad": 0,
+          "negative": 0,
+          "zero": 0,
+          "flips": 0,
+          "unresolved": 0
+        },
+        "audit": {
+          "negative": 0,
+          "zero": 0,
+          "min_positive_homogeneous_cross": 393398808821753446400,
+          "denom_exp": 31,
+          "V": 12801,
+          "E": 37376,
+          "F": 24576,
+          "chi": 1,
+          "components": 1,
+          "nonmanifold": 0,
+          "internal_orient_errors": 0,
+          "directed_border": true,
+          "bad_links": 0,
+          "strict_wedge": true,
+          "side_exact": true,
+          "boundary": {
+            "positive_denominators": true,
+            "bottom_u_monotone": true,
+            "top_u_monotone": true,
+            "right_z_monotone": true,
+            "left_z_monotone": true,
+            "right_u_one": true,
+            "left_u_minus_one": true,
+            "top_bottom_separated": true
+          }
+        }
+      },
+      {
+        "chart": 2,
+        "repair": {
+          "initial_bad": 0,
+          "negative": 0,
+          "zero": 0,
+          "flips": 0,
+          "unresolved": 0
+        },
+        "audit": {
+          "negative": 0,
+          "zero": 0,
+          "min_positive_homogeneous_cross": 655479159197506109440,
+          "denom_exp": 31,
+          "V": 12801,
+          "E": 37376,
+          "F": 24576,
+          "chi": 1,
+          "components": 1,
+          "nonmanifold": 0,
+          "internal_orient_errors": 0,
+          "directed_border": true,
+          "bad_links": 0,
+          "strict_wedge": true,
+          "side_exact": true,
+          "boundary": {
+            "positive_denominators": true,
+            "bottom_u_monotone": true,
+            "top_u_monotone": true,
+            "right_z_monotone": true,
+            "left_z_monotone": true,
+            "right_u_one": true,
+            "left_u_minus_one": true,
+            "top_bottom_separated": true
+          }
+        }
+      },
+      {
+        "chart": 3,
+        "repair": {
+          "initial_bad": 1,
+          "negative": 0,
+          "zero": 1,
+          "flips": 1,
+          "unresolved": 0
+        },
+        "audit": {
+          "negative": 0,
+          "zero": 0,
+          "min_positive_homogeneous_cross": 408978255913515089920,
+          "denom_exp": 31,
+          "V": 12801,
+          "E": 37376,
+          "F": 24576,
+          "chi": 1,
+          "components": 1,
+          "nonmanifold": 0,
+          "internal_orient_errors": 0,
+          "directed_border": true,
+          "bad_links": 0,
+          "strict_wedge": true,
+          "side_exact": true,
+          "boundary": {
+            "positive_denominators": true,
+            "bottom_u_monotone": true,
+            "top_u_monotone": true,
+            "right_z_monotone": true,
+            "left_z_monotone": true,
+            "right_u_one": true,
+            "left_u_minus_one": true,
+            "top_bottom_separated": true
+          }
+        }
+      }
+    ],
+    "seams": [
+      {
+        "seam": 0,
+        "samples": 257,
+        "all_position_normal_material_attrs_exact": true,
+        "all_source_vertices_used": true
+      },
+      {
+        "seam": 1,
+        "samples": 257,
+        "all_position_normal_material_attrs_exact": true,
+        "all_source_vertices_used": true
+      },
+      {
+        "seam": 2,
+        "samples": 257,
+        "all_position_normal_material_attrs_exact": true,
+        "all_source_vertices_used": true
+      },
+      {
+        "seam": 3,
+        "samples": 257,
+        "all_position_normal_material_attrs_exact": true,
+        "all_source_vertices_used": true
+      }
+    ],
+    "close": [
+      {
+        "rgb_RMS": 0.009078695438802242,
+        "rgb_p99": 0.03036225028336048,
+        "coverage": 0.0031665554270148277,
+        "depth_RMS": 0.0005731441779062152,
+        "material_RMS": 0.018121441826224327,
+        "bright_ref_RMS": 0.023474397137761116,
+        "seam_pixels": 1020,
+        "seam_RMS": 0.02249094843864441,
+        "seam_missing_fg": 0
+      },
+      {
+        "rgb_RMS": 0.008064894936978817,
+        "rgb_p99": 0.03700658679008484,
+        "coverage": 0.0033318104688078165,
+        "depth_RMS": 0.0009102598996832967,
+        "material_RMS": 0.009339263662695885,
+        "bright_ref_RMS": 0.015908122062683105,
+        "seam_pixels": 785,
+        "seam_RMS": 0.0032218315172940493,
+        "seam_missing_fg": 0
+      },
+      {
+        "rgb_RMS": 0.0063068862073123455,
+        "rgb_p99": 0.028888195753097534,
+        "coverage": 0.0,
+        "depth_RMS": 0.0002266518713440746,
+        "material_RMS": 0.007522278465330601,
+        "bright_ref_RMS": 0.016225596889853477,
+        "seam_pixels": 2048,
+        "seam_RMS": 0.004647336434572935,
+        "seam_missing_fg": 0
+      }
+    ],
+    "motion": [
+      {
+        "rgb_RMS": 0.008294194005429745,
+        "rgb_p99": 0.03354049474000931,
+        "coverage": 0.0,
+        "depth_RMS": 0.0002927842433564365,
+        "material_RMS": 0.005379143636673689,
+        "bright_ref_RMS": 0.02110939472913742,
+        "seam_pixels": 194,
+        "seam_RMS": 0.0022405260242521763,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": null
+      },
+      {
+        "rgb_RMS": 0.010397869162261486,
+        "rgb_p99": 0.04247136414051056,
+        "coverage": 0.0,
+        "depth_RMS": 0.00023919128580018878,
+        "material_RMS": 0.007365695666521788,
+        "bright_ref_RMS": 0.029775723814964294,
+        "seam_pixels": 192,
+        "seam_RMS": 0.009495733305811882,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.013076185248792171
+      },
+      {
+        "rgb_RMS": 0.006499027367681265,
+        "rgb_p99": 0.023827923461794853,
+        "coverage": 0.0,
+        "depth_RMS": 0.00023015185433905572,
+        "material_RMS": 0.00795586034655571,
+        "bright_ref_RMS": 0.01772993430495262,
+        "seam_pixels": 192,
+        "seam_RMS": 0.003907899837940931,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.012115553952753544
+      },
+      {
+        "rgb_RMS": 0.0030137815047055483,
+        "rgb_p99": 0.012300924398005009,
+        "coverage": 0.0,
+        "depth_RMS": 0.0002884903224185109,
+        "material_RMS": 0.007666459307074547,
+        "bright_ref_RMS": 0.007273523602634668,
+        "seam_pixels": 192,
+        "seam_RMS": 0.0008845786796882749,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.007098499685525894
+      },
+      {
+        "rgb_RMS": 0.003920404706150293,
+        "rgb_p99": 0.010156791657209396,
+        "coverage": 0.0,
+        "depth_RMS": 0.00038737646536901593,
+        "material_RMS": 0.007539030164480209,
+        "bright_ref_RMS": 0.01181807555258274,
+        "seam_pixels": 192,
+        "seam_RMS": 0.001718630432151258,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.004761804826557636
+      },
+      {
+        "rgb_RMS": 0.0093820970505476,
+        "rgb_p99": 0.024143576622009277,
+        "coverage": 0.0,
+        "depth_RMS": 0.00047851409181021154,
+        "material_RMS": 0.00736782792955637,
+        "bright_ref_RMS": 0.027962591499090195,
+        "seam_pixels": 189,
+        "seam_RMS": 0.006915980484336615,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.008922514505684376
+      },
+      {
+        "rgb_RMS": 0.008219457231462002,
+        "rgb_p99": 0.024445004761219025,
+        "coverage": 0.0,
+        "depth_RMS": 0.0006125883664935827,
+        "material_RMS": 0.008371792733669281,
+        "bright_ref_RMS": 0.020870540291070938,
+        "seam_pixels": 187,
+        "seam_RMS": 0.009913668967783451,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.01041108462959528
+      },
+      {
+        "rgb_RMS": 0.007587841711938381,
+        "rgb_p99": 0.023056982085108757,
+        "coverage": 0.0,
+        "depth_RMS": 0.0004192449268884957,
+        "material_RMS": 0.012678762897849083,
+        "bright_ref_RMS": 0.021281493827700615,
+        "seam_pixels": 175,
+        "seam_RMS": 0.0039042546413838863,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.008690699003636837
+      }
+    ]
+  },
+  {
+    "motif": 1,
+    "triangle_count": 98304,
+    "records": [
+      {
+        "chart": 0,
+        "repair": {
+          "initial_bad": 6,
+          "negative": 4,
+          "zero": 2,
+          "flips": 6,
+          "unresolved": 0
+        },
+        "audit": {
+          "negative": 0,
+          "zero": 0,
+          "min_positive_homogeneous_cross": 219561355518483169280,
+          "denom_exp": 31,
+          "V": 12801,
+          "E": 37376,
+          "F": 24576,
+          "chi": 1,
+          "components": 1,
+          "nonmanifold": 0,
+          "internal_orient_errors": 0,
+          "directed_border": true,
+          "bad_links": 0,
+          "strict_wedge": true,
+          "side_exact": true,
+          "boundary": {
+            "positive_denominators": true,
+            "bottom_u_monotone": true,
+            "top_u_monotone": true,
+            "right_z_monotone": true,
+            "left_z_monotone": true,
+            "right_u_one": true,
+            "left_u_minus_one": true,
+            "top_bottom_separated": true
+          }
+        }
+      },
+      {
+        "chart": 1,
+        "repair": {
+          "initial_bad": 4,
+          "negative": 1,
+          "zero": 3,
+          "flips": 4,
+          "unresolved": 0
+        },
+        "audit": {
+          "negative": 0,
+          "zero": 0,
+          "min_positive_homogeneous_cross": 424678244615251918848,
+          "denom_exp": 31,
+          "V": 12801,
+          "E": 37376,
+          "F": 24576,
+          "chi": 1,
+          "components": 1,
+          "nonmanifold": 0,
+          "internal_orient_errors": 0,
+          "directed_border": true,
+          "bad_links": 0,
+          "strict_wedge": true,
+          "side_exact": true,
+          "boundary": {
+            "positive_denominators": true,
+            "bottom_u_monotone": true,
+            "top_u_monotone": true,
+            "right_z_monotone": true,
+            "left_z_monotone": true,
+            "right_u_one": true,
+            "left_u_minus_one": true,
+            "top_bottom_separated": true
+          }
+        }
+      },
+      {
+        "chart": 2,
+        "repair": {
+          "initial_bad": 3,
+          "negative": 2,
+          "zero": 1,
+          "flips": 3,
+          "unresolved": 0
+        },
+        "audit": {
+          "negative": 0,
+          "zero": 0,
+          "min_positive_homogeneous_cross": 424561099376095395840,
+          "denom_exp": 31,
+          "V": 12801,
+          "E": 37376,
+          "F": 24576,
+          "chi": 1,
+          "components": 1,
+          "nonmanifold": 0,
+          "internal_orient_errors": 0,
+          "directed_border": true,
+          "bad_links": 0,
+          "strict_wedge": true,
+          "side_exact": true,
+          "boundary": {
+            "positive_denominators": true,
+            "bottom_u_monotone": true,
+            "top_u_monotone": true,
+            "right_z_monotone": true,
+            "left_z_monotone": true,
+            "right_u_one": true,
+            "left_u_minus_one": true,
+            "top_bottom_separated": true
+          }
+        }
+      },
+      {
+        "chart": 3,
+        "repair": {
+          "initial_bad": 8,
+          "negative": 1,
+          "zero": 7,
+          "flips": 8,
+          "unresolved": 0
+        },
+        "audit": {
+          "negative": 0,
+          "zero": 0,
+          "min_positive_homogeneous_cross": 469945065623895998464,
+          "denom_exp": 31,
+          "V": 12801,
+          "E": 37376,
+          "F": 24576,
+          "chi": 1,
+          "components": 1,
+          "nonmanifold": 0,
+          "internal_orient_errors": 0,
+          "directed_border": true,
+          "bad_links": 0,
+          "strict_wedge": true,
+          "side_exact": true,
+          "boundary": {
+            "positive_denominators": true,
+            "bottom_u_monotone": true,
+            "top_u_monotone": true,
+            "right_z_monotone": true,
+            "left_z_monotone": true,
+            "right_u_one": true,
+            "left_u_minus_one": true,
+            "top_bottom_separated": true
+          }
+        }
+      }
+    ],
+    "seams": [
+      {
+        "seam": 0,
+        "samples": 257,
+        "all_position_normal_material_attrs_exact": true,
+        "all_source_vertices_used": true
+      },
+      {
+        "seam": 1,
+        "samples": 257,
+        "all_position_normal_material_attrs_exact": true,
+        "all_source_vertices_used": true
+      },
+      {
+        "seam": 2,
+        "samples": 257,
+        "all_position_normal_material_attrs_exact": true,
+        "all_source_vertices_used": true
+      },
+      {
+        "seam": 3,
+        "samples": 257,
+        "all_position_normal_material_attrs_exact": true,
+        "all_source_vertices_used": true
+      }
+    ],
+    "close": [
+      {
+        "rgb_RMS": 0.01283692754805088,
+        "rgb_p99": 0.04818173870444298,
+        "coverage": 0.004335375968366861,
+        "depth_RMS": 0.0006743043195456266,
+        "material_RMS": 0.021366363391280174,
+        "bright_ref_RMS": 0.03478717803955078,
+        "seam_pixels": 1023,
+        "seam_RMS": 0.02740458957850933,
+        "seam_missing_fg": 0
+      },
+      {
+        "rgb_RMS": 0.011601212434470654,
+        "rgb_p99": 0.05708454176783562,
+        "coverage": 0.010151175782084465,
+        "depth_RMS": 0.0006575679290108383,
+        "material_RMS": 0.015472060069441795,
+        "bright_ref_RMS": 0.025062689557671547,
+        "seam_pixels": 790,
+        "seam_RMS": 0.010176404379308224,
+        "seam_missing_fg": 0
+      },
+      {
+        "rgb_RMS": 0.011038422584533691,
+        "rgb_p99": 0.047629594802856445,
+        "coverage": 0.0,
+        "depth_RMS": 0.00021896883845329285,
+        "material_RMS": 0.008052940480411053,
+        "bright_ref_RMS": 0.02784339152276516,
+        "seam_pixels": 2047,
+        "seam_RMS": 0.0065264590084552765,
+        "seam_missing_fg": 0
+      }
+    ],
+    "motion": [
+      {
+        "rgb_RMS": 0.0151694780215621,
+        "rgb_p99": 0.06036292016506195,
+        "coverage": 0.0026895718183368444,
+        "depth_RMS": 0.00034706361475400627,
+        "material_RMS": 0.011304737068712711,
+        "bright_ref_RMS": 0.038177285343408585,
+        "seam_pixels": 196,
+        "seam_RMS": 0.010236145928502083,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": null
+      },
+      {
+        "rgb_RMS": 0.01532868854701519,
+        "rgb_p99": 0.06597591936588287,
+        "coverage": 0.0,
+        "depth_RMS": 0.00022998431813903153,
+        "material_RMS": 0.007666459307074547,
+        "bright_ref_RMS": 0.0435204915702343,
+        "seam_pixels": 192,
+        "seam_RMS": 0.021845566108822823,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.021229952573776245
+      },
+      {
+        "rgb_RMS": 0.008288742043077946,
+        "rgb_p99": 0.031329941004514694,
+        "coverage": 0.0,
+        "depth_RMS": 0.00022151197481434792,
+        "material_RMS": 0.01063146535307169,
+        "bright_ref_RMS": 0.022881558164954185,
+        "seam_pixels": 192,
+        "seam_RMS": 0.01529765035957098,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.017319878563284874
+      },
+      {
+        "rgb_RMS": 0.005356600042432547,
+        "rgb_p99": 0.019444046542048454,
+        "coverage": 0.0,
+        "depth_RMS": 0.0003143470676150173,
+        "material_RMS": 0.011251285672187805,
+        "bright_ref_RMS": 0.013959086500108242,
+        "seam_pixels": 192,
+        "seam_RMS": 0.0026698100846260786,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.00985179003328085
+      },
+      {
+        "rgb_RMS": 0.005359458737075329,
+        "rgb_p99": 0.019045662134885788,
+        "coverage": 0.0027839713729918003,
+        "depth_RMS": 0.0004327436035964638,
+        "material_RMS": 0.013543574139475822,
+        "bright_ref_RMS": 0.012952001765370369,
+        "seam_pixels": 192,
+        "seam_RMS": 0.0023582701105624437,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.0073770578019320965
+      },
+      {
+        "rgb_RMS": 0.012202868238091469,
+        "rgb_p99": 0.03952767699956894,
+        "coverage": 0.0030072503723204136,
+        "depth_RMS": 0.0006180991185829043,
+        "material_RMS": 0.010271715000271797,
+        "bright_ref_RMS": 0.03661196678876877,
+        "seam_pixels": 193,
+        "seam_RMS": 0.014132299460470676,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.011603573337197304
+      },
+      {
+        "rgb_RMS": 0.01247209683060646,
+        "rgb_p99": 0.03686057776212692,
+        "coverage": 0.004584648180752993,
+        "depth_RMS": 0.0006544646457768977,
+        "material_RMS": 0.010587791912257671,
+        "bright_ref_RMS": 0.03247256577014923,
+        "seam_pixels": 183,
+        "seam_RMS": 0.010624888353049755,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.014620785601437092
+      },
+      {
+        "rgb_RMS": 0.008894809521734715,
+        "rgb_p99": 0.034278541803359985,
+        "coverage": 0.0,
+        "depth_RMS": 0.000429090898251161,
+        "material_RMS": 0.015267252922058105,
+        "bright_ref_RMS": 0.02148572728037834,
+        "seam_pixels": 174,
+        "seam_RMS": 0.0066148219630122185,
+        "seam_missing_fg": 0,
+        "motion_error_delta_RMS": 0.011971490457654
+      }
+    ]
+  }
+]
