@@ -197,4 +197,6 @@ def run():
    plate.hide_render=False;plate.data.materials[0]=paintedMat if mode=='painted' else dryMat;men.hide_render=mode!='meniscus'
    res=256 if quick else 320;sc.cycles.samples=48 if quick else 128;sc.cycles.seed=1129;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(view+'_'+mode+'.png'))
    bpy.ops.render.render(write_still=True);print('RENDERED',view,mode,flush=True)
+  if view=='front' and not quick:
+   sc.cycles.seed=2217;sc.render.filepath=str(out/'front_meniscus_repeat.png');bpy.ops.render.render(write_still=True);print('RENDERED front meniscus_repeat',flush=True)
 if __name__=='__main__':run()
