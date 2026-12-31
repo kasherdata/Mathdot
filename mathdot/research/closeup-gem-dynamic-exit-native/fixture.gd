@@ -2,7 +2,7 @@ extends SceneTree
 const ANCHOR := Vector3(0.3282850674645881,-0.3247597903736583,0.8869949227792842)
 const RIGHT := Vector3(0.7032794192004101,0.7109135380122773,0.0)
 const UP_ANCHOR := Vector3(-0.6305766987519476,0.6238052741259276,0.46177917554148284)
-const MODES := ["glossy","metal-glossy","native-refract","simple-refract","dynamic","mask"]
+const MODES := ["glossy","metal-glossy","artist-fit","native-refract","simple-refract","dynamic","mask"]
 const SIZES := [4,8,16,32,64,128,256]
 var meta: ImageTexture
 var hdr: ImageTexture
@@ -145,9 +145,9 @@ func setup(mode:String,patch:int,off:float,style:int,experimental:bool,authored_
 		m.set_shader_parameter("env_mean",env_mean(style))
 		m.set_shader_parameter("current_cam",cv)
 		gem.material_override=m
-	elif chosen=="simple-refract":
+	elif chosen=="simple-refract" or chosen=="artist-fit":
 		var m:=ShaderMaterial.new()
-		m.shader=load("res://simple_refract.gdshader")
+		m.shader=load("res://artist_fit.gdshader" if chosen=="artist-fit" else "res://simple_refract.gdshader")
 		m.set_shader_parameter("env_map",hdr)
 		gem.material_override=m
 	else:
