@@ -15,7 +15,7 @@ void fragment(){
     bool mask=true;
     if(layer_id==0){
         x-=9.0*sin(t*.31);y-=3.0*sin(t*.27);
-        float u=x-22.0,v=y-101.0;
+        float u=x-22.0; float v=y-101.0;
         float h=length(vec2(u*.87,v+12.0))-48.0;
         float h2=length(vec2(u*.88,v-14.0))-33.0;
         bool bars=(abs(h)<1.15 && x<84.0 && y<152.0) || (abs(h2)<.85 && x<80.0 && y>42.0);
@@ -27,7 +27,7 @@ void fragment(){
         float spec=exp(-dot(vec2(x-cx+1.3,y-cy+1.0),vec2(x-cx+1.3,y-cy+1.0))/2.5);
         col=vec3(.36,.16,.035)+spec*vec3(6.2,3.8,.8)+(.15+.1*sin(y*.23))*vec3(.7,.34,.07);
     }else if(layer_id==1){
-        float u=x-(128.0+2.0*sin(t*.23)),v=y-(91.0+1.1*sin(t*.37));
+        float u=x-(128.0+2.0*sin(t*.23)); float v=y-(91.0+1.1*sin(t*.37));
         float r=length(vec2(u,v));float a=atan(v,u);
         bool core=r<48.0;bool ring=r>=42.0&&core;
         float relief=sin(.62*r+3.0*sin(9.0*a))*.5+.5;
@@ -49,9 +49,9 @@ void fragment(){
         mask=core||bead||fine||drops||drop;
         if(bead||fine||drops||drop){float shine=exp(-dot(d+vec2(.6,.45),d+vec2(.6,.45))/.45);col=gold+shine*vec3(4.0,2.0,.4);}
     }else{
-        float u=x-2.0*sin(t*.17),v=y;
-        float gx=round((u-17.0)/40.0)*40.0+17.0,gy=round((v-33.0)/43.0)*43.0+33.0;
-        float dx=u-gx,dy=v-gy;
+        float u=x-2.0*sin(t*.17); float v=y;
+        float gx=round((u-17.0)/40.0)*40.0+17.0; float gy=round((v-33.0)/43.0)*43.0+33.0;
+        float dx=u-gx; float dy=v-gy;
         float rad=2.4+1.1*(.5+.5*cos(gx*.07+gy*.1));
         bool light=dx*dx+dy*dy<rad*rad;
         float hue=.5+.5*sin(gx*.1+gy*.06);

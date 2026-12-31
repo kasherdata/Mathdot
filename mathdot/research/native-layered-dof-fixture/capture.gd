@@ -51,12 +51,14 @@ func build() -> void:
 	camera.near=0.05
 	camera.far=15.0
 	camera.cull_mask=7
+	var attr:=CameraAttributesPractical.new()
+	attr.dof_blur_near_enabled=false
+	attr.dof_blur_far_enabled=false
 	match mode:
 		"near": camera.cull_mask=1
 		"focus": camera.cull_mask=2
 		"far": camera.cull_mask=4
 		"native":
-			var attr:=CameraAttributesPractical.new()
 			attr.dof_blur_near_enabled=true
 			attr.dof_blur_far_enabled=true
 			attr.dof_blur_near_distance=4.0
@@ -65,7 +67,7 @@ func build() -> void:
 			attr.dof_blur_near_transition=-1.0
 			attr.dof_blur_far_transition=-1.0
 			attr.dof_blur_amount=38.0/64.0
-			camera.attributes=attr
+	camera.attributes=attr
 	stage.add_child(camera)
 	camera.current=true
 	var sh: Shader = load("res://planes.gdshader")
@@ -104,6 +106,20 @@ func eligible() -> bool:
 			return false
 	return true
 
+func projection_check() -> bool:
+	var expanded: bool = mode in ["near","focus","far"]
+	var logical_scale: float = float(scale) if expanded else 1.0
+	var half_size:=Vector2(viewport.size)*0.5
+	for z in DEPTHS:
+		for pixel in [half_size,Vector2(0.5,0.5),Vector2(viewport.size)-Vector2(0.5,0.5)]:
+			var q:Vector2=(pixel-half_size)/logical_scale
+			var expect:=Vector3(q.x*U*z/4.0,-q.y*U*z/4.0,-z)
+			var observed:Vector3=camera.project_position(pixel,z)
+			if expect.distance_to(observed)>0.00002:
+				print("DOF_PROJECTION_MISMATCH ",expect," ",observed)
+				return false
+	return true
+
 func draw_one() -> void:
 	viewport.render_target_update_mode=SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw
@@ -124,6 +140,7 @@ func run() -> void:
 		push_error("Forward+ explicitly required");quit(2);return
 	build()
 	if negative=="interpenetrating":
+		planes[0].position.z=-4.0
 		planes[0].rotation.y=0.5
 	elif negative=="duplicate_layer":
 		planes[0].layers=2
@@ -136,7 +153,9 @@ func run() -> void:
 		push_error("Unable to create output");quit(2);return
 	for j in range(8):
 		await draw_one()
-	print("DOF_RECEIPT ",JSON.stringify({"mode":mode,"scale":scale,"size":[viewport.size.x,viewport.size.y],"driver":RenderingServer.get_current_rendering_driver_name(),"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"version":Engine.get_version_info(),"mask":camera.cull_mask,"transparent":viewport.transparent_bg,"hdr_2d":viewport.use_hdr_2d,"fov":camera.fov,"depths":DEPTHS,"ownership":"three fixed XY cards only"}))
+	if not projection_check():
+		push_error("Native camera projection guard failed");quit(6);return
+	print("DOF_RECEIPT ",JSON.stringify({"mode":mode,"scale":scale,"size":[viewport.size.x,viewport.size.y],"driver":RenderingServer.get_current_rendering_driver_name(),"renderer":RenderingServer.get_current_rendering_method(),"adapter":RenderingServer.get_video_adapter_name(),"version":Engine.get_version_info(),"mask":camera.cull_mask,"transparent":viewport.transparent_bg,"hdr_2d":viewport.use_hdr_2d,"fov":camera.fov,"depths":DEPTHS,"ownership":"three fixed XY cards only","native_dof":mode=="native","dof_quality":ProjectSettings.get_setting("rendering/camera/depth_of_field/depth_of_field_bokeh_quality"),"dof_shape":ProjectSettings.get_setting("rendering/camera/depth_of_field/depth_of_field_bokeh_shape"),"dof_jitter":ProjectSettings.get_setting("rendering/camera/depth_of_field/depth_of_field_use_jitter")}))
 	for j in range(frames):
 		for m in mats:
 			m.set_shader_parameter("time_index",float(j))

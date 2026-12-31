@@ -1,0 +1,27 @@
+{
+  "measured_cloud_CPU_only": {
+    "godot_binary": "4.8.stable.official.6b1d9928d",
+    "runner_ast": "PASS",
+    "disk_symmetry_normalization": "PASS",
+    "premult_composite": "PASS",
+    "ideal_half_layer_calibration_and_inverted_mask_refusal": "PASS",
+    "native_parser": "NOT RUN (read-only project)",
+    "native_render": "NOT RUN",
+    "ideal_half_capture_resampling_same64": [
+      {
+        "source_scale": 2,
+        "tone_rms": 0.019077848368661724,
+        "worst1pct": 0.09566515341635327,
+        "layered_vs_same64_rms": 0.04834210815184337
+      },
+      {
+        "source_scale": 4,
+        "tone_rms": 0.012251028934820208,
+        "worst1pct": 0.07474938711930952,
+        "layered_vs_same64_rms": 0.04754141812059512
+      }
+    ],
+    "note": "These are CPU-generated ideal half plane rasters, not actual native captures; 64-ray comparison itself noisy; captured layer reference is not equivalent to analytic continuous ray reference.",
+    "isolated_translated_shaderc": "PASS, 13880 SPIR-V bytes, not Godot parser or native render variant"
+  }
+}
