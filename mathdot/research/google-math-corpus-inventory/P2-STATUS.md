@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,536 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,559 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -76,3 +76,7 @@ Previous canonical pin `5048ba4f88dbc7f4097f6da62b0905b571908496`. Independently
 ## 41st batch
 
 Prior canonical pin `42f4ba1549169b6e13d96829df8a6a16ddadf329`. Independently re-fetched TSV01–40+17 separate IDs, exact 1,486, confirmed 50 unique new rows no overlap. Source reviewer confirmed exact selected metadata and exclusion of prior Tao18. [Source receipt](https://github.com/kasherdata/Mathdot/tree/c3670c811d52c723478d1936db566dd13e3478e5/mathdot/research/public-proof-intake-grumbus-1536-positive) TSV41 verbatim blob `a0ea5ff3231aac32d11ac08745a4e77f63a0882b`, 100 selected actual body anchors (register blob ec574a95186ac0104590cb6a2765f9ce636b1b1e); 47,494 LF-split module lines received. **1,536/11,003 cumulative, 9,467 remaining.** Future deduplicate01–41+17 as union. Positive angular moment pruning and vMF moment techniques are conditional standard mathematical transfers, not a graphics result; no full proof/Lean or native-device validation.
+
+## 42nd batch
+
+Prior canonical pin `e3cd6fb6263a3f7ad885fd9790cab0843e77b6bd`. Independently refetched TSV01–41+17 separate IDs exactly 1,536; verified 23 new distinct, zero overlap. [Exact research receipt](https://github.com/kasherdata/Mathdot/tree/4d1b83e0e296f67138845bb538e99661f8240bc0/mathdot/research/public-proof-intake-grumbus-1559-filtering), TSV42 verbatim blob a5f54f323767f5883ad1558747aa7d135d8e49c5; 46 selected actual statement/body anchors register a0ddbda6687e06a3de612860a0d65bc2106bf0b5; 23,915 LF split lines received. **1,559/11,003 cumulative, 9,444 remaining**. Future dedup01–42+17 as union. Primary source angular/filtering transfer and risk separation for texture compression are conditional, no proof validation or FPS/GPU claim.
