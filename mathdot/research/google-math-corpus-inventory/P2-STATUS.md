@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,432 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,461 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -208,3 +208,7 @@ Prior canonical pin `e9ed32564a11ba80f1ff6d5206af7867af196611`. Independently re
 ## 74th batch
 
 Prior canonical pin `97abf4b754ceb074c1a5e6f4c2407bc9b7cef0f2`. Independent refetch TSV01–73+17 separate IDs exactly2,403,29 unique new rows zero overlap. [Exact signed optics source receipt](https://github.com/kasherdata/Mathdot/tree/fe053a923a94b49b7d984e474e2f4732040b8372/mathdot/research/public-proof-intake-grumbus-2432-signed-optics), TSV74 blob ceb60d1d24f05a3a81a43e761aed146744b8215a,58 actual anchors registerbcd5d3188001aadd60adc6914834e5e16cc9e279,29,054 LF split lines. **2,432/11,003 cumulative, 8,571 remaining.** Future dedup01–74+17 union. Conditional signed planar optics correctness, low-rank Gram and analytic triangle moments with ordinary vector/geometry algorithms; no proof/engine/GPU/performance validation.
+
+## 75th batch
+
+Prior canonical pin `5ec1d8b0763658791a712e9e8f5329ae3057cd6c`. Independently refetched TSV01–74+17 IDs exactly2,432;29 unique new rows zero overlap. [Exact sparse equivariant source receipt](https://github.com/kasherdata/Mathdot/tree/6d9e2dfa4c569e320de2f42cca710ce0ac585f81/mathdot/research/public-proof-intake-grumbus-2461-sparse-equivariant), TSV75 blob4a42e8c912ca4c9ac516397ab924a4a406fdf7b7,58 actual anchors register9eec6a775b76033aca02ac11968ec40fa8ef9729,26,867 LF split lines. **2,461/11,003 cumulative, 8,542 remaining.** Future dedup01–75+17 union. Constant rotation/vector DFT linearity and nearest-neighbor exact action Hessian block-tridiagonal, standard banded/matrix-free and native integration controls. No proof verification, engine or GPU performance claim.
