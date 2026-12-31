@@ -27,17 +27,17 @@ Particles of `GPUParticles3D` take part on their own if they are at least 24 pix
 
 ## Timed on the PC
 
-Commit c4e67efd62, this folder's small scene, 1920 x 1080, Radeon RX 9060 XT, Direct3D 12. Graphics card time in ms, one round so far. Measured before the repair below, which adds a little arithmetic to the shrinking step.
+Commit c4e67efd62, this folder's small scene, 1920 x 1080, Radeon RX 9060 XT. Graphics card time in ms, middle values of two rounds. Measured before the repair below, which adds a little arithmetic to the shrinking step.
 
-| Clouds | Mode 0 | Mode 2 |
-| ---: | ---: | ---: |
-| 1 | 0.70 | 0.62 |
-| 3 | 1.05 | 0.72 |
-| 10 | 2.26 | 1.04 |
-| 20 | 3.80 | 1.50 |
-| 40 | 5.80 | 2.12 |
+| Clouds | Direct3D 12, mode 0 | mode 2 | Vulkan, mode 0 | mode 2 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 0.68 | 0.61 | 0.62 | 0.57 |
+| 3 | 1.02 | 0.71 | 0.90 | 0.65 |
+| 10 | 2.24 | 1.03 | 1.92 | 0.94 |
+| 20 | 4.03 | 1.48 | 3.27 | 1.31 |
+| 40 | 5.99 | 2.09 | 4.95 | 1.83 |
 
-- Mode 2 wins from the first cloud on. Vulkan gives similar numbers.
+- Mode 2 wins from the first cloud on, with both drivers.
 - Mode 1 stays at full size with one cloud and matches mode 2 with 10 and 40.
 - Pictures: no errors, both drivers agree, 0.09 to 0.15 of 255 off on average.
 

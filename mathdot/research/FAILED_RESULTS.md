@@ -116,3 +116,7 @@ In PhysicalSkyMaterial, the largest difference is 1 of 255 for the exact formula
 ### anisotropic-ggx-half-product
 
 This is about right results, not speed. Only the Mobile renderer uses half precision, so Forward+ gains nothing. With the Radeon's order of multiplying forced on the software driver, only highlights on brushed metal with a roughness of 0.05 changed: their soft rim turned hard white. At 0.09 and above nothing could be seen. **When to look again:** a Mobile game with polished, brushed metal. Then compute `D` in full precision and end it with `saturateHalf`, as `D_GGX` does.
+
+## 2026-12-31: planes in the depth pyramid for traced reflections
+
+Not built. Sloped planes instead of flat cells save 26 to 39 % of the reads per ray in a processor test. But setting the ray steps from 64 to 0 saves only 0.05 to 0.27 ms of a whole frame on a Radeon RX 9060 XT (1920 x 1080, Direct3D 12; Vulkan similar or less), so at most about 0.1 ms could be won, before the cost of building the planes. Numbers: [graphics-ideas-2026-12-31](graphics-ideas-2026-12-31/README.md).

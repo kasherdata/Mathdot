@@ -1,6 +1,6 @@
 # Two ideas looked at, not built (2026-12-31)
 
-Everything here ran on a processor. Nothing was timed on a graphics card.
+The tests here ran on a processor. Only the ray steps of the reflections were timed on a graphics card, and that settled the second idea: not worth building.
 
 ## Resolution that follows the load
 
@@ -44,7 +44,17 @@ A read costs more with planes: three numbers instead of one. The planes also hav
 
 **What it takes.** One new pass that builds the planes after the depth pyramid, and a changed loop in `traced_reflections_trace.glsl`. That file belongs to Cloud Claude (RT-REFLECTIONS on its board), so it would have to agree or do it.
 
-**Advice:** set the number of steps to zero on the PC first and compare the time. If the walk takes less than half of the 1.3 ms, forget it.
+**Timed on the PC afterwards: not worth building.** Radeon RX 9060 XT, 1920 x 1080, engine at d4d4605f, Direct3D 12, time of the whole frame in ms:
+
+| View | 64 steps | 0 steps | The walk |
+| --- | ---: | ---: | ---: |
+| palace-3 | 4.82 | 4.55 | 0.27 |
+| palace-4 | 4.13 | 4.06 | 0.07 |
+| street-2 | 3.49 | 3.40 | 0.09 |
+| above-2 | 4.33 | 4.23 | 0.10 |
+| above-1 | 3.37 | 3.22 | 0.15 |
+
+Vulkan is similar or less. The walk is far below the assumed half of 1.3 ms. Two fifths of the largest value would be 0.11 ms, about what building the planes was guessed to cost. Whoever wants cheaper reflections has to look at the other parts of the 1.3 ms.
 
     g++ -O2 -std=c++17 -o walk reflection_walk.cpp
     ./walk 1.7 5 64     # camera height, tilt in degrees, step limit
