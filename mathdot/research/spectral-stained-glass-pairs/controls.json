@@ -1,0 +1,57 @@
+{
+  "global9": {
+    "cells_channels": 10560,
+    "global_raw_bound": 0.006389916202862911,
+    "global_half_bound": 0.006531132982716259,
+    "modeled_fractional_bound": 0.007259740160450634,
+    "all_cells_.001_half": false,
+    "all_cells_.001_fractional_model": false
+  },
+  "global17": {
+    "cells_channels": 42240,
+    "global_raw_bound": 0.0015974790507157278,
+    "global_half_bound": 0.0018006212592953708,
+    "modeled_fractional_bound": 0.0021878130317563083,
+    "all_cells_.001_half": false,
+    "all_cells_.001_fractional_model": false
+  },
+  "global33": {
+    "cells_channels": 168960,
+    "global_raw_bound": 0.00039936976267893157,
+    "global_half_bound": 0.0005833437264268312,
+    "modeled_fractional_bound": 0.0007702638924424562,
+    "all_cells_.001_half": true,
+    "all_cells_.001_fractional_model": true
+  },
+  "domain": {
+    "valid": {
+      "XYZ_RMS": 0.000029866323617398777,
+      "XYZ_max": 0.00037914862903376534,
+      "relative_L2": 0.00033708727424838406
+    },
+    "unknown_solar_absorption": {
+      "XYZ_RMS": 0.009918889915157469,
+      "XYZ_max": 0.06546924792608427,
+      "relative_L2": 0.12342082537342401
+    },
+    "independent_pane_angles": {
+      "XYZ_RMS": 0.01635355382705767,
+      "XYZ_max": 0.15204564956645467,
+      "relative_L2": 0.18947322189739724
+    },
+    "status": "refuse mismatched source spectral family or unequal pane angles; no reconstruction"
+  },
+  "cpu": {
+    "queries": 200000,
+    "median_after_warmup_seconds": {
+      "LUT17": 0.038440911999714444,
+      "bands9": 0.018175701000018307,
+      "bands15": 0.023546429999896645
+    },
+    "checksums": {
+      "LUT17": 47080.49812779882,
+      "bands9": 46684.41586787658,
+      "bands15": 46970.55832684687
+    }
+  }
+}
