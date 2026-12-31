@@ -44,7 +44,7 @@ func make(parent: Node, count: int, use_compress: bool, shadow: bool, tier: Stri
 	env.background_mode=Environment.BG_SKY
 	env.ambient_light_source=Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_energy=0.35
-	env.reflected_light_source=Environment.REFLECTED_SOURCE_SKY
+	env.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode=Environment.TONE_MAPPER_FILMIC
 	world.environment=env
 	n.add_child(world)
