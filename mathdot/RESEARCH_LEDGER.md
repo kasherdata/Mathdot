@@ -15,6 +15,18 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
 
+## 2026-12-31 — Smoke and spells at half size, and three ideas looked at
+
+**REVIEW, branch `review/claude-half-size-effects`. Off by default, not timed on a graphics card.** Setting `rendering/mathdot/half_size_effects/mode`. Pictures, numbers and steps for timing: [checks/half-size-effects](checks/half-size-effects/README.md). The method itself is well known; these are the things that turned out to matter:
+
+- **Keep both sides of an edge in the small depth picture.** One half of its pixels, like the black fields of a chessboard, keeps the nearest of four depths, the other half the farthest. Whatever a full-size pixel belongs to, one of its four small neighbors nearly always has the same depth. Thin railings stay clean that way.
+- **Effects must read the same small depth that they are tested against.** Soft particles fade out near surfaces by reading the depth texture. If that is still the full-size one, they fade by the railing's depth in small pixels that stand for the wall behind it. This drew a dotted line along every edge. With the small depth for both, pixels that are off by more than 32 of 255 fell from 280 to 40.
+- **Added light must not count as cover.** Blending with Add usually adds to alpha as well. In a picture that is laid over the scene later, that would darken the background. Only the alpha factor has to change.
+- **Light lists need no new grid.** A half-size pixel lies in the same screen tile if the tile size is halved along with the picture.
+- **Whatever switches on in the middle of a fight has to have its shaders ready.** Otherwise the help arrives with a stutter.
+
+**Load-following resolution, faster search for traced reflections:** looked at with small tests, not built. See [research/graphics-ideas-2026-12-31](research/graphics-ideas-2026-12-31/README.md).
+
 ## 2026-12-30 — Relief that writes depth: where its cost comes from
 
 **STABLE, merged on 2026-12-30.** Better lines in the shader piece `deep_relief`, and `render_mode depth_only_behind`. Numbers: [checks/applied-research-5](checks/applied-research-5/README.md).

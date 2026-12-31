@@ -3382,6 +3382,19 @@
 		<member name="rendering/mathdot/final_picture/metering" type="float" setter="" getter="" default="1.0">
 			How far the [b]Film[/b] look adapts to dark and bright places. The very bright and very dark parts of the picture and its edges count less. [code]0.0[/code] keeps the exposure fixed. The [b]Painted[/b] look does not adapt.
 		</member>
+		<member name="rendering/mathdot/half_size_effects/heavy_coverage" type="float" setter="" getter="" default="3.0">
+			With [member rendering/mathdot/half_size_effects/mode] set to [b]In Heavy Scenes[/b], effects are drawn at half size once the boxes around them cover this many screens together. They return to full size at 60 % of it, so that they do not switch back and forth. The boxes are the ones used for culling, so keep [member GPUParticles3D.visibility_aabb] close to the particles.
+		</member>
+		<member name="rendering/mathdot/half_size_effects/mode" type="int" setter="" getter="" default="0">
+			Draws smoke, fire and spells at half the width and height, and puts them over the picture with clean edges at everything solid. This saves time on the graphics card when many layers of effects cover much of the screen, and makes them slightly softer. Can be changed while the game runs, so it can be offered to players as a graphics option.
+			[b]Off:[/b] Effects are drawn at full size.
+			[b]In Heavy Scenes:[/b] Half size only while effects cover much of the screen, see [member rendering/mathdot/half_size_effects/heavy_coverage].
+			[b]Always:[/b] Half size at all times.
+			Which effects take part can be chosen with [member GeometryInstance3D.mathdot_effect_resolution]. By default these are the particles of [GPUParticles3D] nodes, except for small ones such as sparks, which would lose their shape.
+			Other transparent surfaces, such as glass and water, are drawn at full size, either all behind or all in front of the half-size effects. The order with the fewest mistakes is chosen.
+			[b]Note:[/b] In shaders of such effects, [code]VIEWPORT_SIZE[/code] and [code]FRAGCOORD[/code] refer to the smaller picture. [code]SCREEN_UV[/code] and the depth texture work as usual.
+			[b]Note:[/b] Only supported in the Forward+ rendering method. Doesn't apply to reflection probes or stereo rendering.
+		</member>
 		<member name="rendering/mathdot/match_filtered_cutout_area" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Makes [b]Preserve Alpha Test Coverage[/b] of imported textures, and of [method Image.generate_mipmaps], keep the visible area of leaves, grass and fences as the graphics card shows it: smoothed between the texels, in textures that repeat. Every mipmap is made from the plain average of the one before, so errors don't add up. Replaces [member rendering/mathdot/correct_cutout_coverage] and is more exact. The very smallest mipmaps have too few texels to match, and stay all or nothing. Works with every renderer. Read when mipmaps are made: import the affected textures again after changing it.
 		</member>

@@ -68,6 +68,20 @@ void RenderForwardClustered::RenderBufferDataForwardClustered::ensure_specular()
 	}
 }
 
+void RenderForwardClustered::RenderBufferDataForwardClustered::ensure_half_size_effects() {
+	ERR_FAIL_NULL(render_buffers);
+
+	if (render_buffers->has_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_HALF_SIZE_EFFECTS)) {
+		return;
+	}
+
+	const Size2i size = (render_buffers->get_internal_size() + Size2i(1, 1)) / 2;
+	render_buffers->create_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_HALF_SIZE_EFFECTS, RD::DATA_FORMAT_R16G16B16A16_SFLOAT, HALF_SIZE_EFFECTS_USAGE, RD::TEXTURE_SAMPLES_1, size);
+	render_buffers->create_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_HALF_SIZE_EFFECTS_DEPTH, RD::DATA_FORMAT_D32_SFLOAT, HALF_SIZE_EFFECTS_DEPTH_USAGE, RD::TEXTURE_SAMPLES_1, size);
+	// Effects that soften where they meet a surface read the depth while it is in use, so they need a copy.
+	render_buffers->create_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_HALF_SIZE_EFFECTS_DEPTH_COPY, RD::DATA_FORMAT_R32_SFLOAT, HALF_SIZE_EFFECTS_USAGE, RD::TEXTURE_SAMPLES_1, size);
+}
+
 void RenderForwardClustered::RenderBufferDataForwardClustered::ensure_transparency_moments() {
 	ERR_FAIL_NULL(render_buffers);
 
@@ -516,6 +530,10 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 					pipeline_specialization.moment_pass = (p_color_pass_flags & COLOR_PASS_FLAG_SEPARATE_SPECULAR) != 0 ? 1 : 2;
 				}
 
+				if constexpr ((p_color_pass_flags & COLOR_PASS_FLAG_HALF_SIZE) != 0) {
+					pipeline_key.color_pass_flags |= SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_HALF_SIZE;
+				}
+
 				pipeline_key.version = SceneShaderForwardClustered::PIPELINE_VERSION_COLOR_PASS;
 			} break;
 			case PASS_MODE_SHADOW:
@@ -708,6 +726,7 @@ void RenderForwardClustered::_render_list(RenderingDevice::DrawListID p_draw_lis
 				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_MULTIVIEW | COLOR_PASS_FLAG_MOTION_VECTORS);
 				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_MOMENTS | COLOR_PASS_FLAG_SEPARATE_SPECULAR);
 				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_MOMENTS);
+				VALID_FLAG_COMBINATION(COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_HALF_SIZE);
 				default: {
 					ERR_FAIL_MSG("Invalid color pass flag combination " + itos(p_params->color_pass_flags));
 				}
@@ -811,6 +830,136 @@ void RenderForwardClustered::_setup_moment_transparency(RenderDataRD *p_render_d
 	p_render_data->scene_data->transparency_depth_range = Math::make_half_float(range_near) | (uint32_t(Math::make_half_float(MAX(range_far, range_near + 0.01f))) << 16);
 
 	scene_shader.enable_advanced_shader_group();
+}
+
+// The part of the screen that a box covers. Boxes around the camera cover all of it.
+static float _get_box_coverage(const Projection &p_view_projection, const AABB &p_box) {
+	Rect2 rect;
+	for (int i = 0; i < 8; i++) {
+		const Vector3 end = p_box.get_endpoint(i);
+		const Vector4 corner = p_view_projection.xform(Vector4(end.x, end.y, end.z, 1.0));
+		if (corner.w <= 1e-4) {
+			return 1.0;
+		}
+		const Vector2 point = Vector2(corner.x, corner.y) / corner.w;
+		if (i == 0) {
+			rect.position = point;
+		} else {
+			rect.expand_to(point);
+		}
+	}
+	return rect.intersection(Rect2(-1, -1, 2, 2)).get_area() / 4.0;
+}
+
+void RenderForwardClustered::_setup_half_size_effects(RenderDataRD *p_render_data) {
+	half_size_effects.from = 0;
+	half_size_effects.count = 0;
+
+	const int mode = GLOBAL_GET_CACHED(int, "rendering/mathdot/half_size_effects/mode");
+	Ref<RenderSceneBuffersRD> rb = p_render_data->render_buffers;
+	if (mode == 0 || rb.is_null() || !rb->has_custom_data(RB_SCOPE_FORWARD_CLUSTERED) || p_render_data->reflection_probe.is_valid() || p_render_data->scene_data->view_count > 1 || p_render_data->render_region != Rect2i() || get_debug_draw_mode() != RSE::VIEWPORT_DEBUG_DRAW_DISABLED) {
+		return;
+	}
+
+	global_pipeline_data_required.use_half_size_effects = true;
+
+	// Particles whose mesh is smaller than this on the screen are sparks and the like. They would lose
+	// their shape at half size, and cost little at full size.
+	const float smallest_automatic_size = 24.0;
+	const Projection &projection = p_render_data->scene_data->cam_projection;
+	const Projection view_projection = projection * Projection(p_render_data->scene_data->cam_transform.affine_inverse());
+	const float pixels = Math::abs(projection.columns[1][1]) * 0.5 * rb->get_internal_size().y;
+	auto takes_part = [&](const GeometryInstanceSurfaceDataCache *p_surf) {
+		const GeometryInstanceForwardClustered *inst = p_surf->owner;
+		if (inst->effect_resolution == RSE::EFFECT_RESOLUTION_FULL || !p_surf->shader->supports_half_size()) {
+			return false;
+		}
+		if (inst->effect_resolution == RSE::EFFECT_RESOLUTION_HALF) {
+			return true;
+		}
+		if (!(inst->base_flags & INSTANCE_DATA_FLAG_PARTICLES) || (p_surf->flags & GeometryInstanceSurfaceDataCache::FLAG_USES_PARTICLE_TRAILS)) {
+			return false;
+		}
+		const float size = RendererRD::MeshStorage::get_singleton()->mesh_surface_get_aabb(p_surf->surface).get_longest_axis_size() * inst->lod_model_scale;
+		const float distance = p_render_data->scene_data->cam_orthogonal ? 1.0 : MAX(float(p_render_data->scene_data->cam_transform.origin.distance_to(inst->transformed_aabb.get_center())), 1e-3f);
+		return size * pixels / distance >= smallest_automatic_size;
+	};
+
+	// Surfaces of order-independent transparency are already taken.
+	LocalVector<GeometryInstanceSurfaceDataCache *> &elements = render_list[RENDER_LIST_ALPHA].elements;
+	const uint32_t start = moment_transparency.count > 0 ? moment_transparency.from + moment_transparency.count : 0;
+	const uint32_t total = elements.size() - start;
+
+	half_size_effects.effects.clear();
+	half_size_effects.others.clear();
+	float coverage = 0.0;
+
+	// All effects are put over the scene at once. Find the place among the other surfaces where the fewest
+	// pairs of an effect and another surface are drawn in the wrong order. Render priorities weigh much more.
+	const int64_t priority_weight = 1000;
+	int64_t cost = 0;
+	int64_t lowest_cost = 0;
+	uint32_t best_place = 0;
+	LocalVector<uint32_t> &order = half_size_effects.effects_behind;
+	order.clear();
+	for (uint32_t i = 0; i < total; i++) {
+		GeometryInstanceSurfaceDataCache *surf = elements[start + i];
+		if (takes_part(surf)) {
+			half_size_effects.effects.push_back(surf);
+			if (mode == 1) {
+				coverage += _get_box_coverage(view_projection, surf->owner->transformed_aabb);
+			}
+		} else {
+			half_size_effects.others.push_back(surf);
+			order.push_back(half_size_effects.effects.size());
+		}
+	}
+	const uint32_t effects_total = half_size_effects.effects.size();
+
+	if (mode == 1) {
+		// Changes back later than it came, so that it doesn't flicker between the two.
+		Ref<RenderBufferDataForwardClustered> rb_data = rb->get_custom_data(RB_SCOPE_FORWARD_CLUSTERED);
+		const float limit = GLOBAL_GET_CACHED(float, "rendering/mathdot/half_size_effects/heavy_coverage");
+		rb_data->effects_are_heavy = coverage > (rb_data->effects_are_heavy ? limit * 0.6f : limit);
+		if (!rb_data->effects_are_heavy) {
+			return;
+		}
+	}
+	if (effects_total == 0) {
+		return;
+	}
+
+	uint32_t lower = 0; // Effects with a lower priority than the surface.
+	uint32_t not_higher = 0; // Effects with the same or a lower priority.
+	for (uint32_t i = 0; i < half_size_effects.others.size(); i++) {
+		const uint64_t priority = half_size_effects.others[i]->sort.priority;
+		while (lower < effects_total && half_size_effects.effects[lower]->sort.priority < priority) {
+			lower++;
+		}
+		while (not_higher < effects_total && half_size_effects.effects[not_higher]->sort.priority <= priority) {
+			not_higher++;
+		}
+		// Drawing this surface before the effects is wrong for the effects that belong behind it, and right for the rest.
+		cost += int64_t(order[i] - lower) + int64_t(lower) * priority_weight;
+		cost -= int64_t(not_higher - order[i]) + int64_t(effects_total - not_higher) * priority_weight;
+		if (cost < lowest_cost) {
+			lowest_cost = cost;
+			best_place = i + 1;
+		}
+	}
+
+	uint32_t place = start;
+	for (uint32_t i = 0; i < best_place; i++) {
+		elements[place++] = half_size_effects.others[i];
+	}
+	half_size_effects.from = place;
+	half_size_effects.count = effects_total;
+	for (GeometryInstanceSurfaceDataCache *surf : half_size_effects.effects) {
+		elements[place++] = surf;
+	}
+	for (uint32_t i = best_place; i < half_size_effects.others.size(); i++) {
+		elements[place++] = half_size_effects.others[i];
+	}
 }
 
 uint32_t RenderForwardClustered::_setup_environment(const RenderDataRD *p_render_data, bool p_no_fog, const Size2i &p_screen_size, const Size2 &p_viewport_size, const Color &p_default_bg_color, bool p_opaque_render_buffers, bool p_apply_alpha_multiplier, bool p_pancake_shadows) {
@@ -2118,6 +2267,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 	render_list[RENDER_LIST_MOTION].sort_by_key();
 	render_list[RENDER_LIST_ALPHA].sort_by_reverse_depth_and_priority();
 	_setup_moment_transparency(p_render_data);
+	_setup_half_size_effects(p_render_data);
 
 	int *render_info = p_render_data->render_info ? p_render_data->render_info->info[RSE::VIEWPORT_RENDER_INFO_TYPE_VISIBLE] : (int *)nullptr;
 	_fill_instance_data(RENDER_LIST_OPAQUE, render_info);
@@ -2530,7 +2680,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 			}
 		}
 
-		if (scene_state.used_depth_texture || scene_state.used_normal_texture || using_separate_specular || ce_needs_normal_roughness || ce_pre_transparent_resolved_depth) {
+		if (scene_state.used_depth_texture || scene_state.used_normal_texture || using_separate_specular || ce_needs_normal_roughness || ce_pre_transparent_resolved_depth || half_size_effects.count > 0) {
 			for (uint32_t v = 0; v < rb->get_view_count(); v++) {
 				resolve_effects->resolve_depth(rb->get_depth_msaa(v), rb->get_depth_texture(v), rb->get_internal_size(), texture_multisamples[msaa]);
 			}
@@ -2666,6 +2816,34 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 			resolve(RB_TEX_TRANSPARENCY_COLOR_MSAA, RB_TEX_TRANSPARENCY_COLOR);
 
 			copy_effects->merge_moment_transparency(rb_data->get_transparency_merge_fb(), rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_ABSORBANCE), rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_TRANSPARENCY_COLOR), p_render_data->render_region);
+			RD::get_singleton()->draw_command_end_label();
+		}
+
+		if (half_size_effects.count > 0) {
+			if (half_size_effects.from > from) {
+				render_part(from, half_size_effects.from - from, transparent_color_pass_flags, rp_uniform_set, alpha_framebuffer, RD::DRAW_DEFAULT_ALL, Vector<Color>());
+			}
+			from = half_size_effects.from + half_size_effects.count;
+
+			RENDER_TIMESTAMP("Half-Size Effects");
+			RD::get_singleton()->draw_command_begin_label("Half-Size Effects");
+			rb_data->ensure_half_size_effects();
+			RID half_color = rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_HALF_SIZE_EFFECTS);
+			RID half_depth = rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_HALF_SIZE_EFFECTS_DEPTH);
+			RID half_depth_copy = rb->get_texture(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_HALF_SIZE_EFFECTS_DEPTH_COPY);
+			copy_effects->shrink_depth_for_effects(rb->get_depth_texture(), FramebufferCacheRD::get_singleton()->get_cache(half_depth_copy, half_depth));
+
+			// The lists of lights cover the same parts of the screen, which are half as many pixels wide now.
+			const Size2i half_size = (rb->get_internal_size() + Size2i(1, 1)) / 2;
+			const uint32_t cluster_size = p_render_data->cluster_size;
+			p_render_data->cluster_size = cluster_size / 2;
+			const uint32_t half_size_uniform_buffer_index = _setup_environment(p_render_data, is_reflection_probe, half_size, half_size, p_default_bg_color, false);
+			p_render_data->cluster_size = cluster_size;
+
+			RID half_size_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_ALPHA, p_render_data, is_multiview, radiance_texture, samplers, half_size_uniform_buffer_index, true, false, half_depth_copy);
+			render_part(half_size_effects.from, half_size_effects.count, COLOR_PASS_FLAG_TRANSPARENT | COLOR_PASS_FLAG_HALF_SIZE, half_size_uniform_set, FramebufferCacheRD::get_singleton()->get_cache(half_color, half_depth), RD::DRAW_CLEAR_COLOR_ALL, { Color(0, 0, 0, 0) });
+
+			copy_effects->merge_half_size_effects(rb_data->get_transparency_merge_fb(), rb->get_depth_texture(), half_depth_copy, half_color, p_render_data->scene_data->cam_projection);
 			RD::get_singleton()->draw_command_end_label();
 		}
 
@@ -3634,7 +3812,7 @@ void RenderForwardClustered::_update_render_base_uniform_set() {
 	}
 }
 
-RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas, bool p_use_transparency_moments) {
+RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas, bool p_use_transparency_moments, RID p_depth_texture) {
 	RendererRD::TextureStorage *texture_storage = RendererRD::TextureStorage::get_singleton();
 	RendererRD::LightStorage *light_storage = RendererRD::LightStorage::get_singleton();
 
@@ -3862,7 +4040,9 @@ RID RenderForwardClustered::_setup_render_pass_uniform_set(RenderListType p_rend
 		u.binding = 24;
 		u.uniform_type = RD::UNIFORM_TYPE_TEXTURE;
 		RID texture;
-		if (rb.is_valid() && rb->has_texture(RB_SCOPE_BUFFERS, RB_TEX_BACK_DEPTH)) {
+		if (p_depth_texture.is_valid()) {
+			texture = p_depth_texture;
+		} else if (rb.is_valid() && rb->has_texture(RB_SCOPE_BUFFERS, RB_TEX_BACK_DEPTH)) {
 			texture = rb->get_texture(RB_SCOPE_BUFFERS, RB_TEX_BACK_DEPTH);
 		} else {
 			texture = texture_storage->texture_rd_get_default(is_multiview ? RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_2D_ARRAY_DEPTH : RendererRD::TextureStorage::DEFAULT_RD_TEXTURE_DEPTH);
@@ -4454,6 +4634,7 @@ void RenderForwardClustered::_update_global_pipeline_data_requirements_from_proj
 	global_pipeline_data_required.use_16_bit_shadows = directional_shadow_16_bits || positional_shadow_16_bits;
 	global_pipeline_data_required.use_32_bit_shadows = !directional_shadow_16_bits || !positional_shadow_16_bits;
 	global_pipeline_data_required.texture_samples = RenderSceneBuffersRD::msaa_to_samples(RenderSceneBuffersRD::get_nearest_supported_msaa_3d(RSE::ViewportMSAA(msaa_3d_mode), _render_buffers_can_be_storage()));
+	global_pipeline_data_required.use_half_size_effects = int(GLOBAL_GET("rendering/mathdot/half_size_effects/mode")) != 0;
 }
 
 void RenderForwardClustered::_update_global_pipeline_data_requirements_from_light_storage() {
@@ -4870,6 +5051,17 @@ static RD::FramebufferFormatID _get_color_framebuffer_format_for_pipeline(RD::Da
 	return RD::get_singleton()->framebuffer_format_create_multipass(attachments, passes, p_view_count);
 }
 
+static RD::FramebufferFormatID _get_half_size_effects_framebuffer_format_for_pipeline() {
+	thread_local Vector<RD::AttachmentFormat> attachments;
+	attachments.resize(2);
+	RD::AttachmentFormat *formats = attachments.ptrw();
+	formats[0].format = RD::DATA_FORMAT_R16G16B16A16_SFLOAT;
+	formats[0].usage_flags = RenderForwardClustered::RenderBufferDataForwardClustered::HALF_SIZE_EFFECTS_USAGE;
+	formats[1].format = RD::DATA_FORMAT_D32_SFLOAT;
+	formats[1].usage_flags = RenderForwardClustered::RenderBufferDataForwardClustered::HALF_SIZE_EFFECTS_DEPTH_USAGE;
+	return RD::get_singleton()->framebuffer_format_create(attachments);
+}
+
 static RD::FramebufferFormatID _get_reflection_probe_color_framebuffer_format_for_pipeline(bool p_storage) {
 	RD::AttachmentFormat attachment;
 	thread_local Vector<RD::AttachmentFormat> attachments;
@@ -5022,6 +5214,14 @@ void RenderForwardClustered::_mesh_compile_pipelines_for_surface(const SurfacePi
 				pipeline_key.framebuffer_format_id = _get_color_framebuffer_format_for_pipeline(buffers_color_format, buffers_can_be_storage, RD::TextureSamples(p_global.texture_samples), false, false, view_count);
 				_mesh_compile_pipeline_for_surface(p_surface.shader, p_surface.mesh_surface, true, p_surface.instanced, p_source, pipeline_key, r_pipeline_pairs);
 
+				if (alpha && !multiview && p_surface.half_size_effect && p_global.use_half_size_effects && p_surface.shader->supports_half_size()) {
+					// Particles drawn at half size.
+					SceneShaderForwardClustered::ShaderData::PipelineKey half_size_key = pipeline_key;
+					half_size_key.color_pass_flags |= SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_HALF_SIZE;
+					half_size_key.framebuffer_format_id = _get_half_size_effects_framebuffer_format_for_pipeline();
+					_mesh_compile_pipeline_for_surface(p_surface.shader, p_surface.mesh_surface, true, p_surface.instanced, p_source, half_size_key, r_pipeline_pairs);
+				}
+
 				// Generate all the possible variants used during the advanced color passes.
 				const uint32_t separate_specular_iterations = p_global.use_separate_specular ? 2 : 1;
 				const uint32_t motion_vectors_iterations = p_global.use_motion_vectors ? 2 : 1;
@@ -5132,6 +5332,7 @@ void RenderForwardClustered::_mesh_generate_all_pipelines_for_surface_cache(Geom
 	surface.shader = p_surface_cache->shader;
 	surface.shader_shadow = p_surface_cache->shader_shadow;
 	surface.instanced = p_surface_cache->owner->mesh_instance.is_valid();
+	surface.half_size_effect = (p_surface_cache->owner->base_flags & INSTANCE_DATA_FLAG_PARTICLES) != 0 || p_surface_cache->owner->effect_resolution == RSE::EFFECT_RESOLUTION_HALF;
 	surface.uses_opaque = !uses_alpha_pass;
 	surface.uses_transparent = uses_alpha_pass || uses_fade;
 	surface.uses_depth = (p_surface_cache->flags & (GeometryInstanceSurfaceDataCache::FLAG_PASS_DEPTH | GeometryInstanceSurfaceDataCache::FLAG_PASS_OPAQUE | GeometryInstanceSurfaceDataCache::FLAG_PASS_SHADOW)) != 0;

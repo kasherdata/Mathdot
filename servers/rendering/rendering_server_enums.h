@@ -819,6 +819,12 @@ enum VisibilityRangeFadeMode {
 	VISIBILITY_RANGE_FADE_DEPENDENCIES,
 };
 
+enum EffectResolution {
+	EFFECT_RESOLUTION_AUTOMATIC,
+	EFFECT_RESOLUTION_FULL,
+	EFFECT_RESOLUTION_HALF,
+};
+
 /* BAKE API */
 
 enum BakeChannels {

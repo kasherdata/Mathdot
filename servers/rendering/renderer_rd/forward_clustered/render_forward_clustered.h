@@ -49,6 +49,9 @@
 
 #define RB_SCOPE_FORWARD_CLUSTERED SNAME("forward_clustered")
 
+#define RB_TEX_HALF_SIZE_EFFECTS SNAME("half_size_effects")
+#define RB_TEX_HALF_SIZE_EFFECTS_DEPTH SNAME("half_size_effects_depth")
+#define RB_TEX_HALF_SIZE_EFFECTS_DEPTH_COPY SNAME("half_size_effects_depth_copy")
 #define RB_TEX_TRANSPARENCY_MOMENTS SNAME("transparency_moments")
 #define RB_TEX_TRANSPARENCY_MOMENTS_MSAA SNAME("transparency_moments_msaa")
 #define RB_TEX_TRANSPARENCY_ABSORBANCE SNAME("transparency_absorbance")
@@ -137,6 +140,11 @@ public:
 		RID get_specular(uint32_t p_layer) { return render_buffers->get_texture_slice(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_SPECULAR, p_layer, 0); }
 		RID get_specular_msaa(uint32_t p_layer) { return render_buffers->get_texture_slice(RB_SCOPE_FORWARD_CLUSTERED, RB_TEX_SPECULAR_MSAA, p_layer, 0); }
 
+		bool effects_are_heavy = false;
+		static constexpr uint32_t HALF_SIZE_EFFECTS_USAGE = RD::TEXTURE_USAGE_COLOR_ATTACHMENT_BIT | RD::TEXTURE_USAGE_SAMPLING_BIT;
+		static constexpr uint32_t HALF_SIZE_EFFECTS_DEPTH_USAGE = RD::TEXTURE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | RD::TEXTURE_USAGE_SAMPLING_BIT;
+		void ensure_half_size_effects();
+
 		void ensure_transparency_moments();
 		RID get_transparency_moments_fb(bool p_color);
 		RID get_transparency_merge_fb();
@@ -188,7 +196,7 @@ private:
 
 	void _update_render_base_uniform_set();
 	RID _setup_sdfgi_render_pass_uniform_set(RID p_albedo_texture, RID p_emission_texture, RID p_emission_aniso_texture, RID p_geom_facing_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index);
-	RID _setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas = false, bool p_use_transparency_moments = false);
+	RID _setup_render_pass_uniform_set(RenderListType p_render_list, const RenderDataRD *p_render_data, bool p_is_multiview, RID p_radiance_texture, const RendererRD::MaterialStorage::Samplers &p_samplers, uint32_t p_uniform_buffer_index, bool p_use_directional_shadow_atlas = false, bool p_use_transparency_moments = false, RID p_depth_texture = RID());
 
 	struct BestFitNormal {
 		BestFitNormalShaderRD shader;
@@ -227,6 +235,7 @@ private:
 		COLOR_PASS_FLAG_MULTIVIEW = 1 << 2,
 		COLOR_PASS_FLAG_MOTION_VECTORS = 1 << 3,
 		COLOR_PASS_FLAG_MOMENTS = 1 << 4,
+		COLOR_PASS_FLAG_HALF_SIZE = 1 << 5,
 	};
 
 	struct GeometryInstanceSurfaceDataCache;
@@ -656,6 +665,7 @@ private:
 		SceneShaderForwardClustered::ShaderData *shader = nullptr;
 		SceneShaderForwardClustered::ShaderData *shader_shadow = nullptr;
 		bool instanced = false;
+		bool half_size_effect = false;
 		bool uses_opaque = false;
 		bool uses_transparent = false;
 		bool uses_depth = false;
@@ -680,6 +690,7 @@ private:
 				uint32_t use_32_bit_shadows : 1;
 				uint32_t use_shadow_cubemaps : 1;
 				uint32_t use_shadow_dual_paraboloid : 1;
+				uint32_t use_half_size_effects : 1;
 			};
 		};
 	};
@@ -783,6 +794,17 @@ private:
 	} moment_transparency;
 
 	void _setup_moment_transparency(RenderDataRD *p_render_data);
+
+	// Smoke, fire and spells at half size: the part of the transparent render list that is drawn into a smaller picture.
+	struct HalfSizeEffects {
+		LocalVector<GeometryInstanceSurfaceDataCache *> effects;
+		LocalVector<GeometryInstanceSurfaceDataCache *> others;
+		LocalVector<uint32_t> effects_behind; // For each of the others.
+		uint32_t from = 0;
+		uint32_t count = 0;
+	} half_size_effects;
+
+	void _setup_half_size_effects(RenderDataRD *p_render_data);
 
 	virtual void _update_shader_quality_settings() override;
 
