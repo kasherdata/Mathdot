@@ -16,11 +16,11 @@ def frame(V):
  ref=np.array([0.,1,0]) if abs(V[2])>.97 else np.array([0.,0,1]);r=norm(np.cross(ref,V));u=norm(np.cross(V,r));return r,u
 def oct_decode(x,y):
  z=1-abs(x)-abs(y)
- if z<0:x,y=(1-abs(y))*np.sign(x),(1-abs(x))*np.sign(y)
+ if z<0:x,y=(1-abs(y))*(1 if x>=0 else -1),(1-abs(x))*(1 if y>=0 else -1)
  return norm(np.array([x,y,z],float))
 def oct_encode(V):
  q=V/np.sum(abs(V));x,y,z=q
- return np.array([x,y]) if z>=0 else np.array([(1-abs(y))*np.sign(x),(1-abs(x))*np.sign(y)])
+ return np.array([x,y]) if z>=0 else np.array([(1-abs(y))*(1 if x>=0 else -1),(1-abs(x))*(1 if y>=0 else -1)])
 def nodes(V):
  u=np.clip((oct_encode(V)+1)*(GRID-1)/2,0,GRID-1);i=np.minimum(GRID-2,np.floor(u).astype(int));d=u-i;x,y=i;fx,fy=d
  if fx+fy<=1:return [(y*GRID+x,1-fx-fy),(y*GRID+x+1,fx),((y+1)*GRID+x,fy)]
@@ -73,17 +73,31 @@ def finish(rgb,cov,dep,n,aa,stats):
 def ordinary(A,V,L,d,n,aa,parallax,shadow):
  N=n*aa;eye,ray,r,u,f=pcam(V,d,N);t0=-d/(ray@V);allq=[];P=[];T=[];w=[];hits=[];work=0;t=time.perf_counter()
  for k,wk in nodes(V):
-  s=A['dirs'][k];den=ray@s;tt=t0.copy();p=eye+tt[:,None]*ray;q,ok=sample(A,k,p);work+=len(ray)
+  source=A['dirs'][k];den=ray@source;tt=t0.copy();p=eye+tt[:,None]*ray;q,ok=sample(A,k,p);work+=len(ray)
   if parallax:
-   for j in range(5):
-    tt1=(q[...,0]-eye@s)/den;tt=np.where(ok&(tt1>0),tt1,tt);p=eye+tt[:,None]*ray;q,ok=sample(A,k,p);work+=len(ray)
+   # Stronger ordinary depth impostor: fixed 32 interval search from front of capture depth support.
+   # A hit requires direct same source texel/ID at its solved depth; no depth averaging across discontinuities.
+   tA=(R-eye@source)/den;tB=(-R-eye@source)/den;lo=np.minimum(tA,tB);hi=np.maximum(tA,tB)
+   best=np.full(len(ray),np.inf);winner=q.copy();valid=np.zeros(len(ray),bool)
+   for j in range(33):
+    idx=np.flatnonzero(~valid);z=lo[idx]+(hi[idx]-lo[idx])*j/32
+    if not len(idx):break
+    Q,O=sample(A,k,eye+z[:,None]*ray[idx]);work+=len(idx);candidate=(Q[:,0]-eye@source)/den[idx]
+    qq,check=sample(A,k,eye+candidate[:,None]*ray[idx]);work+=len(idx)
+    good=O&check&(qq[:,8]==Q[:,8])&(abs(qq[:,0]-Q[:,0])<1e-7)&(candidate>=lo[idx])&(candidate<=hi[idx])
+    order=idx[good];valid[order]=True;best[order]=candidate[good];winner[order]=qq[good]
+   ok=valid;tt=np.where(valid,best,t0);q=winner
   p=eye+tt[:,None]*ray
-  # Relight from stored actual position for billboard even when ray itself was not displaced.
-  p2=p+s*(q[...,0]-p@s)[:,None];allq.append(q);P.append(p2);T.append(tt);w.append(wk);hits.append(ok)
+  p2=p+source*(q[...,0]-p@source)[:,None];allq.append(q);P.append(p2);T.append(tt);w.append(wk);hits.append(ok)
  q=np.stack(allq);p=np.stack(P);tt=np.stack(T);valid=np.stack(hits);weights=np.asarray(w)[:,None]*valid
+ coverage=np.clip(weights.sum(0),0,1)
  if parallax:
   nearest=np.min(np.where(valid,tt,np.inf),axis=0);weights*=abs(tt-nearest)<=.045
- coverage=np.clip(weights.sum(0),0,1);rgb=np.zeros((len(ray),3))
+  # Depth-select without erroneous alpha attenuation due removing inconsistent farther views.
+  # Use opaque subpixel when any depth-verified positive exists, conventional hard visibility.
+  coverage=np.any(weights>0,axis=0).astype(float)
+  weights/=np.maximum(1e-10,weights.sum(0))
+ rgb=np.zeros((len(ray),3))
  for j in range(3):
   ok=weights[j]>0
   if np.any(ok):rgb[ok]+=shade(p[j][ok],q[j][ok],-ray[ok],L,shadow,A)*weights[j][ok,None]
@@ -151,21 +165,21 @@ def main():
   # Indexed native-shaped: FP32 position12, oct normal4, component attribute2, 32-bit indices12/triangle.
   m['indexed_payload_bytes']=18*m['vertices_indexed']+12*m['triangles'];m['radius_measured']=float(np.linalg.norm(a[...,:3],axis=-1).max());metas.append(m)
  print('meshes',metas,flush=True);assert max(x['radius_measured'] for x in metas)<=R
- hi=48 if pilot else 96;A=atlas(hi,1);B=atlas(hi//2,4);C=atlas(hi,4)
+ hi=48 if pilot else 96;A=atlas(hi,1);B=atlas(hi//2,4);C=atlas(hi,4);D=atlas(hi*2,1)
  cases=[(23,18,3.8,37,34),(67,-8,5.7,110,25),(119,32,9.2,183,42)]
  def compare(p,n,aa,shadow=True,allm=True):
   a,e,d,la,le=p;V=direction(a,e);L=direction(la,le)
   r={};r['fine']=capture_mesh(2,V,L,d,n,aa,shadow);r['lowmesh']=capture_mesh(0,V,L,d,n,aa,shadow);r['midmesh']=capture_mesh(1,V,L,d,n,aa,shadow)
   r['billboard']=ordinary(A,V,L,d,n,aa,False,shadow);r['parallax']=ordinary(A,V,L,d,n,aa,True,shadow)
-  r['single_splat']=splat(A,V,L,d,n,aa,1,shadow);r['layer_equal']=splat(B,V,L,d,n,aa,4,shadow);r['layer_high']=splat(C,V,L,d,n,aa,4,shadow)
+  r['single_splat']=splat(A,V,L,d,n,aa,1,shadow);r['layer_equal']=splat(B,V,L,d,n,aa,4,shadow);r['layer_high']=splat(C,V,L,d,n,aa,4,shadow);r['premium_single']=splat(D,V,L,d,n,aa,1,shadow)
   mo={k:{'metric':metric(v,r['fine']),'stats':v[3]} for k,v in r.items()}
   mo['bound_pixels']=bound(A,V,d,n);mo['texel_projected_px']=n/(2*np.tan(np.radians(FOV)/2))*SPAN/(A['n']*(d-R))
   print('case',p,'N',n,[(k,round(x['metric']['rgb_RMS'],3),round(x['metric']['coverage_IoU'],3)) for k,x in mo.items() if isinstance(x,dict)],flush=True)
   return r,mo
  rows=[];full=[]
  for p in cases:
-  r,m=compare(p,N,aa);rows.append([r[k][0] for k in ('lowmesh','billboard','parallax','single_splat','layer_equal','layer_high','fine')]);full.append(m)
- sheet(rows,['Low curve mesh','3-view billboard','Depth parallax','First-layer splat','4 layers equal bytes','4 layers high bytes','Fine geometry'],['close / dynamic light','mid / adverse angle','far / dynamic light'],out/'comparison.jpg',N,'Original openwork ornament | actual perspective CPU captures and LOD')
+  r,m=compare(p,N,aa);rows.append([r[k][0] for k in ('lowmesh','billboard','parallax','single_splat','layer_equal','layer_high','premium_single','fine')]);full.append(m)
+ sheet(rows,['Low curve mesh','3-view billboard','Depth parallax','First-layer splat','4 layers equal bytes','4 layers high bytes','Premium single equal bytes','Fine geometry'],['close / dynamic light','mid / adverse angle','far / dynamic light'],out/'comparison.jpg',N,'Original openwork ornament | actual perspective CPU captures and LOD')
  if pilot:return
  # Matched smaller ordered view/zoom/light path, actual shadow and no-shadow controls.
  seq=[(11+145*i/15,10+22*np.sin(i*.34),4.0+11*(i/15),28+234*i/15,20+25*np.sin(i*.3)**2) for i in range(16)]
@@ -184,6 +198,6 @@ def main():
  controls=[]
  for p in cases:
   _,m=compare(p,96,2,False);controls.append(m)
- data={'mesh':metas,'atlas':[{k:v for k,v in q.items() if k not in ('a','dirs')} for q in (A,B,C)],'full_views':full,'cases':cases,'sequence':seq,'motion':res,'hybrid_selected':selected,'no_shadow':controls}
+ data={'mesh':metas,'atlas':[{k:v for k,v in q.items() if k not in ('a','dirs')} for q in (A,B,C,D)],'full_views':full,'cases':cases,'sequence':seq,'motion':res,'hybrid_selected':selected,'no_shadow':controls}
  (out/'results.json').write_text(json.dumps(data,indent=2))
 if __name__=='__main__':main()
