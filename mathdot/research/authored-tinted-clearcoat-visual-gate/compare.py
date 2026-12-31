@@ -1,8 +1,8 @@
 from PIL import Image, ImageDraw
 import numpy as np,sys,json
 from pathlib import Path
-p=Path(sys.argv[1]);modes=['raw','baked','coat_view','two_angle'];rows=['ordinary','light_grazing','view_grazing']
-sheet=Image.new('RGB',(4*256,3*278),'#202020');d=ImageDraw.Draw(sheet);metrics={}
+p=Path(sys.argv[1]);modes=['raw','baked','baked_tuned','coat_view','two_angle'];rows=['ordinary','light_grazing','view_grazing']
+sheet=Image.new('RGB',(5*256,3*278),'#202020');d=ImageDraw.Draw(sheet);metrics={}
 for j,row in enumerate(rows):
     images=[]
     for i,mode in enumerate(modes):
