@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,256 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,285 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -184,3 +184,7 @@ Prior canonical pin `f02ad3b36585b8fbe552a333fc75ea5537ea8169`. Independently re
 ## 68th batch
 
 Prior canonical pin `846e3e53e3891df9be72a3e268f2113707039e6e`. Independently refetched TSV01–67+17 separate IDs exactly2,228,28 unique new rows zero overlap. [Exact solver basis source receipt](https://github.com/kasherdata/Mathdot/tree/0d1a76f082012741cd1e432fa656cdad54f5a718/mathdot/research/public-proof-intake-grumbus-2256-solver-basis), TSV68 blob395b65528ad2b543a35f7e68c13dd56f245f04ed,56 actual anchors register8ece95426f5edf0bf7da3dbeaef6d70c7f331677,23,656 split module lines. **2,256/11,003 cumulative, 8,747 remaining.** Future dedup01–68+17 union. Conditional solver updates, restricted block-orthogonal storage and Hilbert-vs-perceptual metric warning; ordinary QR/SVD/native integrator, no proof verification or performance claim.
+
+## 69th batch
+
+Prior canonical pin `380a5d268c75f9592e2667763d1b889002a20034`. Independently refetched TSV01–68+17 separate IDs exactly2,256,29 unique new entries zero overlap. [Exact oscillatory basis source receipt](https://github.com/kasherdata/Mathdot/tree/7e93e243cd1d1a09f2495ddaa7531dd134aebf19/mathdot/research/public-proof-intake-grumbus-2285-oscillatory-basis), TSV69 blob e18afd733494f2ed3b3a29bcde8cf05462f7e81e,58 actual anchors register c7a5dee96d376bdad4947d45be90b94bc8189cb2,26,653 split lines. **2,285/11,003 cumulative, 8,718 remaining.** Future dedup01–69+17 union. Finite known oscillatory quadrature Filon/Levin standard, Procrustes basis alignment rotates coefficients jointly, smooth Hermite defect not arbitrary global animation guarantee. No proof verification, engine or hardware/performance claim.
