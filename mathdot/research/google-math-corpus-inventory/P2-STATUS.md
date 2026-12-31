@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,800 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,835 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -252,3 +252,7 @@ Prior canonical pin `43b6da0c76ea46cd29b14a3757b65a5da5ca52b0`. Independently re
 ## 85th batch
 
 Prior canonical pin `cc027a13e585a0d55a43fa006c69ee4223ba4132`. Independently refetched TSV01–84+17 IDs exactly2,765;35 unique new rows zero overlap. [Positive kernel source receipt](https://github.com/kasherdata/Mathdot/tree/e92f46c506783a56dcec12bb9202a3446a0dc59a/mathdot/research/public-proof-intake-grumbus-2800-positive-kernels), TSV85 source blob6f131d8f7fce5585b025e0a3cb01533fa5252f61,70 anchors registeraef55aa1a3e98e96831ed3257f4ce23dd74865a5,34,614 LF split lines. **2,800/11,003 cumulative, 8,203 remaining.** Future dedup01–85+17 union. Truncated Poisson directional kernel positivity source guard, ordinary exact full-kernel minimum minus geometric tail stronger in 5 tested orders; positive kernel/Fejer/native baseline. Additional exact minimax isotonic LUT, QR/PCG bounds, stable-rank counterexample and cubic error. HOLD authored nonnegative directional response only; no proof verification, implementation, actual quality/GPU or speed claim.
+
+## 86th batch
+
+Prior canonical pin `02c89604d804eaf5233f05a6213d74645dd80465`. Independently refetched TSV01–85+17 IDs exactly2,800;35 unique new rows zero overlap. [Guarded fitting source receipt](https://github.com/kasherdata/Mathdot/tree/f3a7c3556ae7f385e70ce85c16dfabbec0915e29/mathdot/research/public-proof-intake-grumbus-2835-guarded-fitting), TSV86 source blob6814407d00ede78807debb3295f7a284debabc39,70 anchors register50b43169496f4d6932237e7f23291358fe3fc358,30,341 LF split lines. **2,835/11,003 cumulative, 8,168 remaining.** Future dedup01–86+17 union. Conditional multi-Gabor truncated Gram exact winner gap guard (synthetic 231 admits/57 refresh, no mismatch, but naive refresh cost dominates cached full Gram); Rippa SPD leave-one-out only conditioned successful pivot, stable QR and block holdouts first. Other analytical stripe/feature/convolution leads. No real texture, speed, proof verification, implementation or GPU claim, HOLD.
