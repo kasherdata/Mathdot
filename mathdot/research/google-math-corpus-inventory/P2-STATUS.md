@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,375 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,403 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -200,3 +200,7 @@ Prior canonical pin `810215ee08a72770daa40e515c718ced0f85f382`. Independently re
 ## 72nd batch
 
 Prior canonical pin `80f1b996def7b387182c00acf7764f9fb624c853`. Independently refetched TSV01–71+17 separate IDs exactly2,345;30 unique new rows zero overlap. [Exact discrete energy source receipt](https://github.com/kasherdata/Mathdot/tree/e0550586dcd6e0f08009a3b97e0acd4924a14344/mathdot/research/public-proof-intake-grumbus-2375-discrete-energy), TSV72 verbatim blob3583a34e9323d55f6bff11781ef4f2a66645ad0f,60 actual anchors register37b318beb1f2b568d96a47f079edef8b3977f765,28,378 split lines. **2,375/11,003 cumulative, 8,628 remaining.** Future dedup01–72+17 union. Conditional Störmer-Verlet modified energy, strict linear modal condition, subnormal product and control variate counterexample limits; native integrator/ordinary methods, no contact or actual GPU performance/proof claims.
+
+## 73rd batch
+
+Prior canonical pin `e9ed32564a11ba80f1ff6d5206af7867af196611`. Independently refetched TSV01–72+17 separate IDs exactly2,375,28 unique new rows zero overlap. [Exact conditional radial source receipt](https://github.com/kasherdata/Mathdot/tree/782965f81bc2cddaf9db2106664155111633b3b6/mathdot/research/public-proof-intake-grumbus-2403-conditional-radial), TSV73 blob4516c169dbfc772c7ba1c09fca78c92598f8ba4e,56 actual anchors registerc54aec47c6714b5e454e634b196fe55867fb5b8a,27,131 split lines. **2,403/11,003 cumulative, 8,600 remaining.** Future dedup01–73+17 union. Known invariant radial compression, Frenet/parallel transport scope, trajectory derivative agreement and signed kernel counterexamples. Ordinary native/SVD/filter/integrator controls required; no proof, engine or performance claims.
