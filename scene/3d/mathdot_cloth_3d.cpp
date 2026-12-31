@@ -733,13 +733,13 @@ void MathdotCloth3D::_choose_points(const LocalVector<Point> &p_places, const Lo
 	for (float &d : distance) {
 		d = 1e20f;
 	}
-	const float far = spacing * 1.9f;
+	const float farthest = spacing * 1.9f;
 	LocalVector<uint32_t> seen;
 	for (uint32_t k = 0; k < chosen.size(); k++) {
 		seen.clear();
-		net.walk(chosen[k], far, distance, [&](uint32_t p_at) { seen.push_back(p_at); });
+		net.walk(chosen[k], farthest, distance, [&](uint32_t p_at) { seen.push_back(p_at); });
 		for (uint32_t i : seen) {
-			const float t = 1.0f - (distance[i] / far) * (distance[i] / far);
+			const float t = 1.0f - (distance[i] / farthest) * (distance[i] / farthest);
 			around[i].push_back({ k, t * t });
 			distance[i] = 1e20f;
 		}
