@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from gamut import *
 import scene_test as S
-MODES={0:'native',1:'YCC_mean',2:'DOP22_mean_var',3:'DOP22_current_var',4:'DOP32_mean_var',5:'DOP32_current_var',6:'DOP32_current_minmax',7:'RGB_current_var',8:'DOP32_author_raw',9:'DOP32_mean_minmax'}
+MODES={0:'native',1:'YCC_mean',2:'DOP22_mean_var',3:'DOP22_current_var',4:'DOP32_mean_var',5:'DOP32_current_var',6:'DOP32_current_minmax',7:'RGB_current_var',8:'DOP32_author_raw',9:'DOP32_mean_minmax',10:'RGB_centered',11:'DOP22_centered_mean',12:'DOP32_centered_mean',13:'DOP32_centered_current'}
 CASES=['orthogonal','axial','arbitrary','noisy','three_color','hidden_third']
 SCENES=['palette','tint','multi','noise','static','tint_static','thin','hidden_third','palette_shift']
 def make_witness():
@@ -57,9 +57,9 @@ def make_scene(name,phase=0):
     return np.array(cur),np.array(vel),np.array(refs),np.array(ids_all),np.concatenate(packet)
 def cpu_clip(rec,mode):
     C=rec[:,:9,:3].astype(np.float64).transpose(1,0,2);H=rec[:,9,:3].astype(np.float64);g=rec[:,10,0].astype(np.float64)
-    if mode==0:return native(C,H,g)
-    A=YCC if mode==1 else DOP22 if mode in [2,3] else RGB if mode==7 else DOP32
-    center=C[4] if mode in [3,5,6,7,8] else C.mean(0)
+    if mode in [0,10]:return native(C,H,g)
+    A=YCC if mode==1 else DOP22 if mode in [2,3,11] else RGB if mode==7 else DOP32
+    center=C[4] if mode in [3,5,6,7,8,13] else C.mean(0)
     return rayclip(C,H,center,A,mode not in [6,9],g)
 def cpu_resolve(rec,mode):
     v=cpu_clip(rec,mode);h=S.tm(v);q=S.tm(rec[:,4,:3].astype(np.float64))
