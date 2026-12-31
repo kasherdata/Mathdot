@@ -23,7 +23,8 @@ def point(t,q,side=0):
  outer=patch_at(phi,.022);inward=p-n*width*.78;inner=np.r_[inward,globe_z(*inward)+.000025]
  xy=(1-q)*outer[:2]+q*inner[:2];z=(1-q)*outer[2]+q*inner[2];g=globe_z(*xy)+.000012
  if side==0:z=max(g+.000010,z+.000026+.000080*taper*math.sin(PI*q)**2)
- else:z=min(g-.000045,z-.000065)
+ elif side==1:z=min(g-.000045,z-.000065)
+ else:z=max(g,z-.000014)
  return np.r_[xy,z]
 def normal(t,q):
  h=2e-5
@@ -45,6 +46,8 @@ if __name__=='__main__':
  P=np.array([point(t,q) for t,q in zip(tt,qq)]);N=np.array([normal(t,q) for t,q in zip(tt,qq)])
  B=np.array([point(t,q,1) for t,q in zip(tt,qq)])
  thick=(P[:,2]-B[:,2])*1000
+ S=np.array([point(t,q,2) for t,q in zip(tt,qq)]);relief=(P[:,2]-S[:,2])*1000
+ print('EXPOSED top minus authored support mm',relief.min(),np.median(relief),relief.max())
  width=np.array([np.linalg.norm(point(t,0)[:2]-point(t,1)[:2])*1000 for t in np.linspace(0,1,401)])
  print('AUTHORED thickness_mm min/median/max',thick.min(),np.median(thick),thick.max(),'xy footprint_width_mm',width.min(),np.median(width),width.max())
  print('PIXEL FOOTPRINT front 33mm/320 projected XY width pixels approx',width.min()/.103125,width.max()/.103125)
