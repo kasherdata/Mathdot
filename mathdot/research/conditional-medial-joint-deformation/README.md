@@ -41,10 +41,10 @@ The local determinant identity equals 1 where discriminant positive and branch r
 121×64 surface sections, closed triangle surface volume vs same rest; edge length quantiles/stretch, center-outward normal proxy and RMS matching reference positions. Note model error is vertex correspondence, not perceptual score. On declared cubic angle-profile reference:
 | case | LBS / ordinary DQS joint-region RMS mm | DQS mean-volume correction | quintic+local correction | mesh volume error DQS → candidate |
 |---|---:|---:|---:|---:|
-| elbow90° | see results.txt /20.820 |21.816|1.020|+9.328% →−.0030%|
-| elbow105° | see results.txt /24.764 |25.889|1.652|+12.885% →−.0031%|
-| shoulder75° | see results.txt /26.669 |28.071|.899|+9.594% →+.00054%|
-| shoulder90° | see results.txt /32.628 |34.273|1.569|+14.004% →+.00190%|
+| elbow90° | 18.108 /20.820 |21.816|1.020|+9.328% →−.0030%|
+| elbow105° | 20.530 /24.764 |25.889|1.652|+12.885% →−.0031%|
+| shoulder75° | 24.365 /26.669 |28.071|.899|+9.594% →+.00054%|
+| shoulder90° | 28.725 /32.628 |34.273|1.569|+14.004% →+.00190%|
 
 Independent alternative reference curvature profiles (cosine, quintic, skew) with new end transforms: 20 valid reference cases, 18 local quintic accepted (2 skew severe refused), max4.2622mm accepted RMS, avg1.5121, best of all compared methods13/18. Simple quintic mean-area correction wins five quintic curvature cases and remains a strong fallback under severe skew. Across all profiles, 28 valid,26 accepted, local correction wins21/26. Four additional reference cases invalid due too-tight curvature and two other initial severe cases invalid. The model target and candidate both favor smooth bending by explicit author declaration, so these are useful bounded synthetic controls, not validation on characters. Ordinary pose-preserving alternatives may better fit a deliberately sharp/kinked joint. 
 - Example cosine elbow90 DQS20.367mm, cubic Hermite7.444, quintic1.511; cosine shoulder75 DQS26.122, cubic9.007, quintic1.529. 
