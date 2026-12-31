@@ -1,0 +1,27 @@
+# Authored layered scale armor fidelity (research-only)
+
+**Decision:** ordinary production hybrid for normal play; real dense relief optional for hero shots. This is a visible authoring tier, not a novel renderer, simulation, or universal recommendation.
+
+**Evidence:** actual Blender 4.3.2 CPU Cycles, 10 native 320×320 renders, 48 samples, unfiltered finite-sample noise. No Godot renderer, GPU, user PC, private character, engine patch, physics/contact solver, or production asset. Original source fixture; no outside asset. Board main bf6c9467a24c384a09d6a12cf8eea650d17ce5eb, ledger184867dbd58008d5f5c85144749bffd0cbe3bf1d, failedc7d37281d2a4489cb4f1eae6caff17fdd07e90d5, Cloud board blobd0d7b0f985f9839ba715f19f6ef82da83947efba checked before new topic. No overlap with Cloud CLOTH/SKIN-HAIR implementation.
+
+## Fixture and controls
+64 explicitly authored staggered overlapping curved metal scales on a neutral 0.55×0.58m swatch, radius .43m. Plate pitch .062m, height .091m, width tapers toward lower tip. Source profile from script: local t∈[0,1], s∈[-1,1], h=.002+.0065t+.0025(1−s²)sin(πt)^.6 + .00042 cos(8πs+1.1sinπt)sin²πt + .00065 exp(−((|s|−.82)/.075)²)sin^.5πt metres. Width .027(1−.90 max(0,(t−.57)/.43)^1.5). 1024² shared exact-author envelope color and height from highest authored hit. Strong flat control uses actual native material bump .016m, not a flat-colored foil. Hybrid keeps only low-frequency plate shape in real geometry plus 1K high-frequency residual bump; at shared hard edges this is a shading approximation, not equivalent to exact shadow/displacement. Actual medium, dense and reference model all full height, same chart color and native metallic material. Source color chart applies equally to all variants; base leather vs baked metal material in exposed gaps is a small uncontrolled difference (the flat control uses same metallic roughness everywhere), so metrics not geometry-only. All geometry has a 5,408-tri base; medium and hybrid 20,256; dense 120,096; reference 324,896 real triangle-equivalent counts (native quads triangulated). Fixed 320px view pair first front neutral, second grazing with prescribed position/lighting change and nonlinear bend/twist. No isolated motion attribution because view, lights and pose change together.
+
+Transform holds fixed chart z and rotates/translates (x,y) at each z; original radial mapping (u,h) on angular interval narrower than 2π is injective for positive R+h, and pose is a rigid transform in each fixed-z slice. This guards chart mapping, not strain, interplate collision, plate rigidity, or dynamics. Shell skirts from top profile to .0002m are explicit visual surfaces; overlapping skirts may physically intersect (not simulation). Pose deliberately bends the author profile, not an articulated rigid-scale model. No silhouette/contact guarantee, hidden-detail inference, or physical armor construction.
+
+## Results (display RGB RMS vs dense 48×48 per plate reference)
+| Mode | Real tris incl base | Front | Grazing bent |
+|---|---:|---:|---:|
+| Authored 1K baked bump |5408|.105088|.089871|
+| Medium geometry full profile |20256|.060933|.045105|
+| Hybrid medium smooth macro + authored residual bump |20256|.052966|.044753|
+| Dense actual geometry 28×28 per plate |120096|.026216|.018526|
+| Reference 48×48 |324896|0|0|
+
+Dense geometry reduces the measured full image RMS vs baked bump 75.1% front and 79.4% grazing in these specific views. This does not imply perceived quality percentages. Reference shares nominal 48 samples (not an independently converged ground truth), no seed-replay noise floor, no 3D collision validation, no motion sequence. Medium loses visible fine ribs; hybrid visually restores them, front slightly closer but grazing nearly identical RMS; dense preserves more actual rib shape and reference-like lip/overlap shadows. Strong baked baseline already convincing at distance, particularly front view. Geometry's visible advantage is near-grazing projecting edge thickness and self-shadow, not every pixel. Bright-reference RMS uses brightness proxy not geometric masks. Timing raw native cloud logs 3–6s per render, shared machine not a reliable performance comparison or game frame time. Bump/texture footprint 1K author color+height; hybrid color+residual; dense uses color only. No compressed resident texture/mesh bytes or GPU cost measured.
+
+## Reproduce
+`blender -b -t 4 -P armor.py -- output`; `blender -b -t 4 -P hybrid.py -- output`; `python metrics.py output`. Source first, original native logs and measured JSON archived. `armor-comparison-0.svg` and `armor-comparison-1.svg` embed actual matched JPEGs from these exact native PNGs. No hidden synthesized look or image generator used.
+
+## Handoff
+Use real overlapping plate shells near camera, low-res actual geometric shell and authored high-frequency normal/height detail elsewhere; dense actual ribs and bevels as adjustable character showcase quality. Separate rigid attachment/overlap QA if applying to moving characters, redo material matching (especially leather gaps) and independent sample convergence, then actual matched Godot Forward+ Vulkan/D3D12 motion/lighting and GPU test for ordinary production mesh+normal/POM, draw batching, shadows, depth, resident storage. POM not tested here; self-shadow occlusion and silhouette remain real geometry capabilities. No default or engine source change.
