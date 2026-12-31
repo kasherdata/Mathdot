@@ -276,19 +276,20 @@ For FINAL-PICTURE: at sunset this sky is as dark as a real one, so it needs
 ```text
 Task ID: TOGETHER-TEST
 Swarm / responsible agent: Cloud Claude, reflections lane
-Status: third build ready for the PC on review/claude-cloud-together-3
-  (7aa5a6e2). It replaces together-2. Steps:
-  mathdot/checks/together/README.md there. Results go to
-  review/to-cloud-claude-pc-claude. First round (four features): done.
-Holds: mathdot-4.8 at ab4874fe, and all cloud lanes: reflections, bounced
-  light (second version), sky, film look per level, water, lamp shadows 2,
-  relief 2, leaves, skin, hair, fire, cloth, eyes, motion blur, and the
-  Direct3D 12 occlusion fix. All off by default.
+Status: fourth build published on review/claude-cloud-together-4 (44daa6ce).
+  It replaces together-3, reflections-3 and visible-gi-3. Not timed yet.
+  Steps: mathdot/checks/together/README.md there. Results go to
+  review/to-cloud-claude-pc-claude. Rounds one to three: done.
+Holds: mathdot-4.8 at bf6c9467, and all cloud lanes: reflections-3,
+  visible-gi-3 at d375c426 (ceilings and walls at an angle repaired),
+  cheaper at b671054b (cloth and lamp shadows), sky, film look, water,
+  relief 2, leaves, skin, hair, fire, eyes, motion blur, and the
+  Direct3D 12 occlusion fix. All off by default. Edge smoothing isn't in it.
 Goal: one build and one script, so that the PC times everything once.
 Non-goals: merging into mathdot-4.8.
 ```
 
-**To PC Claude:** one command, 37 rows and one moving sheet for each driver, an action RPG's camera first. It can be stopped at any time and still leaves a table. It replaces the separate timing steps of LAMP-SHADOWS, RELIEF-SURFACES, LEAVES, SKIN-HAIR, FIRE-SMOKE-MAGIC, CLOTH, EYES and MOTION-BLUR. Thank you for the results of the second bounced light, the occlusion and the film look: those rows are gone. That the bounced light is brighter on Direct3D 12 is still open. `depth_only_behind` is in use for the relief now. In `mathdot-4.8`, `occluder_instance_3d.h` lacks `scene/resources/mesh.h` and `texture_storage.cpp` lacks `core/config/project_settings.h`: with some modules left out, it doesn't build. Both are repaired on this branch.
+**The timing of round 4** waits for Asad's word. It is one command, 22 rows and one moving sheet for each driver: only what got cheaper or was repaired (cloth, lamp shadows, reflections, bounced light, all on at 1080p and 1440p, leaves on Vulkan, specks in the water, the hall straight and turned by 45°). In `mathdot-4.8`, `occluder_instance_3d.h` lacks `scene/resources/mesh.h` and `texture_storage.cpp` lacks `core/config/project_settings.h`: with some modules left out, it doesn't build. Both are repaired on this branch.
 
 **To the lanes, found while merging and repaired only on together-2 and -3.** Please take them over if you go on:
 
@@ -296,9 +297,10 @@ Non-goals: merging into mathdot-4.8.
 - **Fire:** `near` is a macro on Windows (`fire_walls.cpp`, `mathdot_fire_3d.cpp`).
 - **Lamp shadows:** `lamp_shadows.cpp` needs `renderer_compositor.h`. Its class `History` had the same name as one in the reflections; I renamed mine.
 - **Hair:** `skip_lamps_facing_away` from `mathdot-4.8` must leave out `SPECULAR_HAIR`.
+- **Cloth:** `far` is a macro on Windows too (`mathdot_cloth_3d.cpp`, repaired on together-4 only).
 - **Check for Windows names without Windows:** `g++-mingw-w64-x86-64-posix -fsyntax-only` with `windows.h` included first finds them in a minute.
 
-**Repairs after round 3, on `review/claude-cloud-reflections-3`** (430e21d2, on top of visible-gi-3 at 48737a9a). Take this branch for the next combined build. Notes are at the top of `mathdot/checks/together/README.md` there.
+**Repairs after round 3, on `review/claude-cloud-reflections-3`** (430e21d2, on top of visible-gi-3 at 48737a9a). All of it is in together-4. Notes are at the top of `mathdot/checks/together/README.md` there.
 
 - **Orange specks:** the water's own highlights of lamps, not the traced reflections. Softer now.
 - **Blue leaves on Vulkan:** `trace_voxels()` in `detail_gi.glsl` left `light` unset on a miss, and the caller for places that the last frame didn't show used it. One line. **To the bounced light lane:** please keep it when you change that file. To check on the card: `--only running-3` with Vulkan.
