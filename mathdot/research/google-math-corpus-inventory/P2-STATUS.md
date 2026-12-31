@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,854 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,880 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -124,3 +124,7 @@ Prior canonical pin `9fccd8f9d532840f70dc446f9eb981b919e0b938`. Independently re
 ## 53rd batch
 
 Prior canonical pin `8c25f709b8d479b058ed77878eaf1a7013ff8e21`. Independently refetched TSV01–52+17 separate IDs exactly1,827; 27 unique rows zero overlap. [Exact spectral bounds source receipt](https://github.com/kasherdata/Mathdot/tree/914f8cd8cef69b49e032dc4a86c8f7bdd66c4d3c/mathdot/research/public-proof-intake-grumbus-1854-spectral-bounds), TSV53 blob7c11cf580c91c643acf5a046ed6db9e697c882ce,54 actual anchors registerbc60def3e0f8f2cddacdee79a0df2f6e95c860c1,25,619 LF split source lines. **1,854/11,003 cumulative, 9,149 remaining.** Future dedup01–53+17 union. Conditional dyadic filtering and spherical polynomial quadrature, native mips/BC/direct angular quadrature strong, no proof validation or GPU measurements.
+
+## 54th batch
+
+Prior canonical pin `66bdcd3843a5f2b31fd46a52d805cd5f55121a81`. Independently refetched TSV01–53+17 separate IDs exactly1,854; 26 unique new rows no overlap. [Exact positive spectral source receipt](https://github.com/kasherdata/Mathdot/tree/2128be877f91485dfef12d0841ef1956e64367e8/mathdot/research/public-proof-intake-grumbus-1880-positive-spectral), TSV54 blob7102413afa3a32c8e154a75d8a3b086668ab0383,52 actual body anchors registerf05a8ccc8d6306a998282b16792522f1d8dca888,23,515 split lines. **1,880/11,003 cumulative, 9,123 remaining.** Future dedup01–54+17 union. Positive measured spectral moment plausibility and shared multichannel variance bound only, no spectrum recovery from RGB; deterministic dense measured spectral/RGB/3/9-band LUT baseline. No proof verification, GPU/performance or implementation claim.
