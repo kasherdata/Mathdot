@@ -58,13 +58,13 @@ def math_audit():
    y0=n//2;x0=n//3;ys=np.arange(y0,min(n,y0+4));xs=np.arange(x0,min(n,x0+4));d=rng.normal(size=(len(ys),len(xs),3));e2=e.copy();e2[np.ix_(ys,xs)]+=d;ks=kernel(.2,1,.5);A=local_matrix(n,ys,xs,ks);g=local_grad(e,ys,xs,ks);dd=d.reshape(-1,3);pred=2*np.sum(dd*g)+np.sum(dd*(A@dd));truth=qvalue(e2,ks)-qvalue(e,ks);deltaerr=max(deltaerr,abs(pred-truth));assert abs(pred-truth)<1e-9
    count+=1
  return {'lattice_cases':count,'independent_piecewise_gauss_cases':count*2,'delta_cases':count,'max_quadrature_abs_error':maxerr,'max_delta_abs_error':deltaerr}
-def select(err,bits,subset):
+def select(err,bits,subset,valid=None):
  n=err.shape[1];w=(n+3)//4;sel=np.zeros((w,w),np.int64);e=np.empty((n,n,3))
  for by in range(w):
   for bx in range(w):
-   y,x=by*4,bx*4;z=err[subset,y:y+4,x:x+4];loss=np.sum(z*z,axis=(1,2,3));i=subset[int(np.argmin(loss))];sel[by,bx]=i;e[y:y+4,x:x+4]=err[i,y:y+4,x:x+4]
+   y,x=by*4,bx*4;active=subset if valid is None else [i for i in subset if valid[i,by,bx]];assert active;z=err[active,y:y+4,x:x+4];loss=np.sum(z*z,axis=(1,2,3));i=active[int(np.argmin(loss))];sel[by,bx]=i;e[y:y+4,x:x+4]=err[i,y:y+4,x:x+4]
  return sel,e
-def optimize(err,initial,initial_e,ks):
+def optimize(err,initial,initial_e,ks,valid=None):
  n=err.shape[1];w=len(initial);sel=initial.copy();e=initial_e.copy();before=qvalue(e,ks);changes=0
  for sweep in range(3):
   order=range(w*w) if sweep%2==0 else reversed(range(w*w))
@@ -72,6 +72,7 @@ def optimize(err,initial,initial_e,ks):
    by,bx=divmod(i,w);ys=np.arange(by*4,min(n,by*4+4));xs=np.arange(bx*4,min(n,bx*4+4));old=e[np.ix_(ys,xs)]
    d=(err[:,ys[0]:ys[-1]+1,xs[0]:xs[-1]+1]-old).reshape(len(err),-1,3);g=local_grad(e,ys,xs,ks);A=local_matrix(n,ys,xs,ks)
    dq=2*np.einsum('kid,id->k',d,g)+np.einsum('kid,ij,kjd->k',d,A,d)
+   if valid is not None:dq[~valid[:,by,bx]]=np.inf
    best=int(np.argmin(dq))
    if dq[best]<-1e-14:sel[by,bx]=best;e[np.ix_(ys,xs)]=err[best,ys[0]:ys[-1]+1,xs[0]:xs[-1]+1];changes+=1
   assert qvalue(e,ks)<=before+1e-10
@@ -83,17 +84,25 @@ def mip(a,g):
  for i in range(9):
   b,t=encode(a,i);bits.append(b);times.append(t)
  dec=np.stack([decode(b,n) for b in bits])
- assert np.all(dec[:,:,:,3]==255),('opaque alpha altered',n)
+ # BC7 mode 6 can change alpha by one even with opaque input. Opaque albedo ignores alpha;
+ # separately maintain strict exact-alpha candidate routes, never use unrestricted route for cutouts.
  src=lin(a[:,:,:3]);colors=lin(dec[:,:,:,:3]);e=colors-src[None]
+ w=(n+3)//4;valid=np.empty((len(bits),w,w),bool)
+ for by in range(w):
+  for bx in range(w):valid[:,by,bx]=np.all(dec[:,by*4:by*4+4,bx*4:bx*4+4,3]==255,axis=(1,2))
+ assert np.all(np.any(valid[:7],axis=0))
  ss,se=select(e,bits,list(range(7)));allsel,alle=select(e,bits,list(range(10)))
  f,fe,fs=optimize(e,allsel,alle,kernel(.2,1,0));m,me,ms=optimize(e,allsel,alle,kernel(.2,1,.5))
- sels={'standard-oracle':ss,'linear-oracle':allsel,'phase-opt':f,'phase-motion-opt':m}
- payload=dict(zip(LABELS,bits));out=dict(zip(LABELS,colors))
+ st,ste=select(e,bits,list(range(7)),valid);at,ate=select(e,bits,list(range(10)),valid)
+ ft,fte,fts=optimize(e,at,ate,kernel(.2,1,0),valid);mt,mte,mts=optimize(e,at,ate,kernel(.2,1,.5),valid)
+ sels={'standard-oracle':ss,'linear-oracle':allsel,'phase-opt':f,'phase-motion-opt':m,'strict-standard-oracle':st,'strict-linear-oracle':at,'strict-phase-opt':ft,'strict-phase-motion-opt':mt}
+ payload=dict(zip(LABELS,bits));out=dict(zip(LABELS,colors));alpha={k:int(np.count_nonzero(dec[i,:,:,3]!=255)) for i,k in enumerate(LABELS)}
  for k,s in sels.items():
-  payload[k]=assemble(bits,s);out[k]=lin(decode(payload[k],n)[:,:,:3])
- for key,sel,E in [('standard-oracle',ss,se),('linear-oracle',allsel,alle),('phase-opt',f,fe),('phase-motion-opt',m,me)]:
+  payload[k]=assemble(bits,s);z=decode(payload[k],n);out[k]=lin(z[:,:,:3]);alpha[k]=int(np.count_nonzero(z[:,:,3]!=255))
+  if k.startswith('strict-'):assert alpha[k]==0
+ for key,E in [('standard-oracle',se),('linear-oracle',alle),('phase-opt',fe),('phase-motion-opt',me),('strict-standard-oracle',ste),('strict-linear-oracle',ate),('strict-phase-opt',fte),('strict-phase-motion-opt',mte)]:
   assert np.array_equal(out[key]-src,E)
- records={'n':n,'times':dict(zip(LABELS,times)),'phase_opt':fs,'motion_opt':ms,'selection':{k:{LABELS[i]:int(np.count_nonzero(s==i)) for i in range(10)} for k,s in sels.items()},'decoder_components':int(dec.size+4*n*n*4)}
+ records={'n':n,'times':dict(zip(LABELS,times)),'phase_opt':fs,'motion_opt':ms,'strict_phase_opt':fts,'strict_motion_opt':mts,'alpha_changed_points':alpha,'selection':{k:{LABELS[i]:int(np.count_nonzero(s==i)) for i in range(10)} for k,s in sels.items()},'decoder_components':int(dec.size+8*n*n*4)}
  return src,out,payload,records
 def sample(a,u,v):
  n=len(a);return f_interp(a,u*n-.5,v*n-.5)
