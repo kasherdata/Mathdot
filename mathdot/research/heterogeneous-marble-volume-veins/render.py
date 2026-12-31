@@ -164,13 +164,13 @@ def run():
   for k in ['front','side','rim']:
    lightset(k)
    for n in ['opaque','sss_0.75','surface_volume','volume_veins']:
-    choose(n);render(scene,out,k+'_'+n,320,40)
+    choose(n);render(scene,out,k+'_'+n,256,128 if n in ['surface_volume','volume_veins'] else 64)
   return
  if '--motion' in args:
   for j in range(5):
    theta=-.45+j*.225;side.location=(.065*math.cos(theta),.065*math.sin(theta),.024);aim(side,(0,0,0));lightset('side')
    for n in ['opaque','sss_0.75','volume_veins']:
-    choose(n);render(scene,out,'motion_%d_'%j+n,192,16)
+    choose(n);render(scene,out,'motion_%d_'%j+n,192,64 if n=='volume_veins' else 32)
   return
  # stronger reference seed controls, separately optional.
  for k in ['front','rim']:
