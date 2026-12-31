@@ -116,3 +116,7 @@ In PhysicalSkyMaterial, the largest difference is 1 of 255 for the exact formula
 ### anisotropic-ggx-half-product
 
 This is about right results, not speed. Only the Mobile renderer uses half precision, so Forward+ gains nothing. With the Radeon's order of multiplying forced on the software driver, only highlights on brushed metal with a roughness of 0.05 changed: their soft rim turned hard white. At 0.09 and above nothing could be seen. **When to look again:** a Mobile game with polished, brushed metal. Then compute `D` in full precision and end it with `saturateHalf`, as `D_GGX` does.
+
+## Engraved column with repaired chart triangles (2026-12-30)
+
+`review/multichart-column-relief-repair` at d9bf95df85: the proof and its numbers hold, but it is no gain. The repair changes no picture. Godot's present simplifier on the whole column is 15 to 19% closer to the full model at 65,536 triangles, because it doesn't have to keep the points along four seams. A plain column with 2,048 triangles and an exact normal map comes about as close to a finer reference (.0417 / .0416 against .0399 / .0444). Compare any further relief geometry with a plain mesh and a normal map first. Numbers: `mathdot/checks/ring-simplification/README.md`.
