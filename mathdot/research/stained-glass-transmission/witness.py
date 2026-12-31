@@ -120,9 +120,37 @@ def partition(P,N,center,half,g=2,guard=True,block=False):
         v=sample(p[None,:],n[None,:],s.ravel()[None,:],t.ravel()[None,:],block=block)[0]
         out.append((v*w[:,None]).sum(axis=0));work.append(len(w))
     return np.asarray(out),np.asarray(work),refuse
+def certificate(P,N,C,A):
+    # Positive interval enclosure of direct RGB over every exact constant-pane cell.
+    lower=[];upper=[]
+    for p,n in zip(P,N):
+        S=[C[0]-A[0],C[0]+A[0]];T=[C[1]-A[1],C[1]+A[1]]
+        for z,X,Y,_ in PANES:
+            d=z-p[2]
+            if d<=1e-10:continue
+            xx=(X-p[0])/d;yy=(Y-p[1])/d
+            S.extend(xx[(xx>S[0])&(xx<S[1])]);T.extend(yy[(yy>T[0])&(yy<T[1])])
+        S=np.unique(S);T=np.unique(T);lo=np.zeros(3);hi=np.zeros(3)
+        for a,b in zip(S[:-1],S[1:]):
+            for c,d in zip(T[:-1],T[1:]):
+                sm=(a+b)/2;tm=(c+d)/2
+                # q ranges exactly for an axis-aligned slope rectangle.
+                q0=np.sqrt(1+np.clip(0,a,b)**2+np.clip(0,c,d)**2)
+                q1=np.sqrt(1+max(a*a,b*b)+max(c*c,d*d))
+                ns=[n[0]*a,n[0]*b];nt=[n[1]*c,n[1]*d]
+                w0=max(0,min(ns)+min(nt)+n[2])/q1
+                w1=max(0,max(ns)+max(nt)+n[2])/q0
+                v=np.ones(3)
+                for pane in PANES:
+                    z=pane[0]-p[2]
+                    if z>1e-10:v*=lookup(pane,np.asarray(p[0]+z*sm),np.asarray(p[1]+z*tm))
+                area=(b-a)*(d-c)/(4*A[0]*A[1])
+                lo+=area*w0*v**q1;hi+=area*w1*v**q0
+        lower.append(lo);upper.append(hi)
+    return np.asarray(lower),np.asarray(upper)
 def view(frame):
-    eye=np.array([.55+frame*.48,2.55,-5.75])
-    target=np.array([0,1.35,2.05])
+    eye=np.array([.55,2.55,-5.75]) if frame==0 else np.array([2.35,2.55,-3.3])
+    target=np.array([0,1.35,2.05]) if frame==0 else np.array([-.45,.85,2.3])
     f=target-eye;f/=np.linalg.norm(f);r=np.cross(f,[0,1,0]);r/=np.linalg.norm(r);u=np.cross(r,f)
     X,Y=np.meshgrid((2*(np.arange(W)+.5)/W-1)*.45*W/H,(1-2*(np.arange(H)+.5)/H)*.45)
     D=f+X[...,None]*r+Y[...,None]*u;D/=np.linalg.norm(D,axis=-1)[...,None]
@@ -169,7 +197,9 @@ def scene(frame,full=True):
     # Independent dense quadrature convergence / exact partition high order on disjoint receiver sample.
     rng=np.random.default_rng(914+frame);ids=rng.choice(len(PP),min(384,len(PP)),replace=False)
     q8,_,_=partition(PP[ids],NN[ids],C,A,8)
-    result["convergence"]={"joint_vs_q8":metrics(primary[ids],q8),"ray64_vs_q8":metrics(ref[ids],q8),"ray128_vs_q8":metrics(grid(PP[ids],NN[ids],C,A,128),q8)}
+    result["convergence"]={"joint_vs_q8":metrics(primary[ids],q8),"ray64_vs_q8":metrics(ref[ids],q8),"ray128_vs_q8":metrics(grid(PP[ids],NN[ids],C,A,128),q8),"ray16_vs_q8":metrics(grid(PP[ids],NN[ids],C,A,16),q8),"map1024_16_vs_q8":metrics(grid(PP[ids],NN[ids],C,A,16,"map",1024),q8)}
+    lo,hi=certificate(PP[ids],NN[ids],C,A)
+    result["certificate"]={"channels":int(q8.size),"violations":int(np.sum((q8<lo-1e-10)|(q8>hi+1e-10))),"joint_violations":int(np.sum((primary[ids]<lo-1e-10)|(primary[ids]>hi+1e-10))),"max_width":float(np.max(hi-lo)),"mean_width":float(np.mean(hi-lo))}
     if frame==0:
         # Refusal and additive optical-depth correlation controls with a previously undeclared blocker.
         block_ref=grid(PP[ids],NN[ids],C,A,64,block=True)
