@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,461 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,489 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -212,3 +212,7 @@ Prior canonical pin `97abf4b754ceb074c1a5e6f4c2407bc9b7cef0f2`. Independent refe
 ## 75th batch
 
 Prior canonical pin `5ec1d8b0763658791a712e9e8f5329ae3057cd6c`. Independently refetched TSV01–74+17 IDs exactly2,432;29 unique new rows zero overlap. [Exact sparse equivariant source receipt](https://github.com/kasherdata/Mathdot/tree/6d9e2dfa4c569e320de2f42cca710ce0ac585f81/mathdot/research/public-proof-intake-grumbus-2461-sparse-equivariant), TSV75 blob4a42e8c912ca4c9ac516397ab924a4a406fdf7b7,58 actual anchors register9eec6a775b76033aca02ac11968ec40fa8ef9729,26,867 LF split lines. **2,461/11,003 cumulative, 8,542 remaining.** Future dedup01–75+17 union. Constant rotation/vector DFT linearity and nearest-neighbor exact action Hessian block-tridiagonal, standard banded/matrix-free and native integration controls. No proof verification, engine or GPU performance claim.
+
+## 76th batch
+
+Prior canonical pin `9effea0e07a4b0f23b8793be0fee3f1188858bb4`. Independently refetched TSV01–75+17 separate IDs exactly2,461;28 unique new rows zero overlap. [Exact angular moments source receipt](https://github.com/kasherdata/Mathdot/tree/ae32efa07b106f1d5f82cbd663aa7ec0b08c1aeb/mathdot/research/public-proof-intake-grumbus-2489-angular-moments), TSV76 verbatim blob66b7e675a895fb26d41c9b4ea067da6dd3124781,56 actual anchors registerdd9be965393dc90752f98e0d99771d6dcf905275,22,658 LF split lines. **2,489/11,003 cumulative, 8,514 remaining.** Future dedup01–76+17 union. Conditional normalized planar cosine quadrature, exact column mass but not positivity for centered POD, Gaussian fourth moment and bounded positive extinction; analytic, direct or native baselines. No proof, implementation or performance claim.
