@@ -157,7 +157,7 @@ func run()->void:
   if test=="swatch":
    var vals:=[0.,.01,.0625,.125,.136,.25,.5,.75,1.]
    for j in vals.size():
-    var c:=Vector2(10+(j%3)*22,10+(j/3)*22)
+    var c:=Vector2(10+(j%3)*22,10+int(j/3.0)*22)
     draw(list,pipe,ua,params(c,18.,0.,0.,1.,vals[j],.2,Color.WHITE,draw_mode,n,137,hard,float(d.threshold)))
   elif test=="overlap" or test=="overlap_constant":
    var constant:=-1. if test=="overlap" else .5
