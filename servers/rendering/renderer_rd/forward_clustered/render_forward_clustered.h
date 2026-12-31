@@ -34,6 +34,7 @@
 #include "core/templates/paged_allocator.h"
 #include "servers/rendering/multi_uma_buffer.h"
 #include "servers/rendering/renderer_rd/cluster_builder_rd.h"
+#include "servers/rendering/renderer_rd/effects/clean_edges.h"
 #include "servers/rendering/renderer_rd/effects/fsr2.h"
 #include "servers/rendering/renderer_rd/effects/lamp_shadows.h"
 #include "servers/rendering/renderer_rd/effects/motion_vectors_store.h"
@@ -319,6 +320,7 @@ private:
 		SCREEN_SPACE_EFFECTS_FLAGS_TRACED_REFLECTIONS = (1 << 5),
 		SCREEN_SPACE_EFFECTS_FLAGS_USE_LAMP_SHADOWS = (1 << 7),
 		SCREEN_SPACE_EFFECTS_FLAGS_REAL_SKIN = (1 << 8),
+		SCREEN_SPACE_EFFECTS_FLAGS_MOVING_ALPHA_HASH = (1 << 9),
 	};
 
 	struct SceneState {
@@ -795,6 +797,7 @@ private:
 	/* Effects */
 
 	RendererRD::TAA *taa = nullptr;
+	RendererRD::CleanEdges *clean_edges = nullptr;
 	RendererRD::FSR2Effect *fsr2_effect = nullptr;
 	RendererRD::SSEffects *ss_effects = nullptr;
 	RendererRD::TracedReflections *traced_reflections = nullptr;

@@ -908,6 +908,10 @@ uint32_t RenderForwardClustered::_setup_environment(const RenderDataRD *p_render
 	} else {
 		scene_state.ubo.ss_effects_flags = 0;
 	}
+	if (p_render_data->render_buffers.is_valid() && p_render_data->reflection_probe.is_null() && p_render_data->scene_data->taa_jitter != Vector2() && bool(GLOBAL_GET_CACHED(bool, "rendering/mathdot/clean_edges/enabled"))) {
+		// The same in the depth pass and in the color pass, or things get holes.
+		scene_state.ubo.ss_effects_flags |= SCREEN_SPACE_EFFECTS_FLAGS_MOVING_ALPHA_HASH;
+	}
 
 	if (uniform_buffer_index >= scene_state.implementation_uniform_buffers.size()) {
 		uint32_t from = scene_state.implementation_uniform_buffers.size();
@@ -2098,6 +2102,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 
 	bool using_debug_mvs = get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_MOTION_VECTORS;
 	bool using_taa = rb->get_use_taa();
+	bool using_clean_edges = !is_reflection_probe && RendererRD::CleanEdges::is_enabled(rb);
 
 	enum {
 		SCALE_NONE,
@@ -2536,7 +2541,7 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 	// Shadow pass can change the base uniform set samplers.
 	_update_render_base_uniform_set();
 
-	uint32_t opaque_pass_uniform_buffer_index = _setup_environment(p_render_data, is_reflection_probe, screen_size, screen_size, p_default_bg_color, true, using_motion_pass);
+	uint32_t opaque_pass_uniform_buffer_index = _setup_environment(p_render_data, is_reflection_probe, screen_size, screen_size, p_default_bg_color, true, using_motion_pass || using_clean_edges);
 
 	RID rp_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_OPAQUE, p_render_data, is_multiview, radiance_texture, samplers, opaque_pass_uniform_buffer_index, true);
 
@@ -2923,7 +2928,15 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 		} else if (using_taa) {
 			RD::get_singleton()->draw_command_begin_label("TAA");
 			RENDER_TIMESTAMP("TAA");
-			taa->process(rb, rb->get_base_data_format(), p_render_data->scene_data->z_near, p_render_data->scene_data->z_far);
+			if (using_clean_edges) {
+				if (clean_edges == nullptr) {
+					clean_edges = memnew(RendererRD::CleanEdges);
+				}
+				const RenderSceneDataRD *scene_data = p_render_data->scene_data;
+				clean_edges->process(rb, scene_data->cam_projection, scene_data->cam_transform, scene_data->prev_cam_projection, scene_data->prev_cam_transform, scene_data->taa_jitter);
+			} else {
+				taa->process(rb, rb->get_base_data_format(), p_render_data->scene_data->z_near, p_render_data->scene_data->z_far);
+			}
 			RD::get_singleton()->draw_command_end_label();
 		}
 	}
@@ -5794,6 +5807,11 @@ RenderForwardClustered::~RenderForwardClustered() {
 	if (taa != nullptr) {
 		memdelete(taa);
 		taa = nullptr;
+	}
+
+	if (clean_edges != nullptr) {
+		memdelete(clean_edges);
+		clean_edges = nullptr;
 	}
 
 	if (fsr2_effect) {

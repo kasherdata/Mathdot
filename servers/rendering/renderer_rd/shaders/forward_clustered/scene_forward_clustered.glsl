@@ -1491,7 +1491,12 @@ void fragment_shader(in SceneData scene_data) {
 		alpha = 1.0;
 	}
 #else
-	if (alpha < compute_alpha_hash_threshold(object_pos, alpha_hash_scale)) {
+	float alpha_hash_threshold = compute_alpha_hash_threshold(object_pos, alpha_hash_scale);
+	if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_MOVING_ALPHA_HASH)) {
+		// Steps of the golden ratio: a few frames together reach the right opacity, without dots.
+		alpha_hash_threshold = clamp(fract(alpha_hash_threshold + 0.61803399 * scene_data_block.data.taa_frame_count), 0.00001, 1.0);
+	}
+	if (alpha < alpha_hash_threshold) {
 		discard;
 	}
 #endif // MODE_RENDER_MATERIAL
