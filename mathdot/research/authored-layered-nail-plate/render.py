@@ -16,6 +16,7 @@ def shape_uv(u,v):
  w=.00605*(.62+.38*smooth(t/.19))*(1-.19*smooth((t-.86)/.14))
  x=v*w
  y-=.00125*v*v*smooth((t-.80)/.20)
+ y+=.00165*v*v*(1-smooth(t/.20))
  # gently curved nail plate underside, tangent to body dorsal cross-section along attached part
  b=RZ*math.sqrt(max(.10,1-(x/RX)**2))+.000035
  b+=.00013*math.sin(PI*t)-.00056*smooth((y-CONTACT)/.006)
@@ -80,6 +81,26 @@ def nail(mat,N=100,M=64,bed=False):
    idx=ob.data.loops[l].vertex_index%C;i,j=divmod(idx,M+1);uv.data[l].uv=(j/M,tm*i/N)
  print('GEOMETRY',ob.name,len(vs),'vertices',len(fs),'faces',flush=True)
  return ob
+def cuticle(mat):
+ # Small neutral skin lip following basal and lateral boundaries, not a second nail.
+ pts=[]
+ for v in np.linspace(-1,1,44):p,h=shape_uv(0,v);pts.append(np.r_[p[:2],p[2]+.00028])
+ for t in np.linspace(.015,.82,58):p,h=shape_uv(t,1.0);pts.append(np.r_[p[:2],p[2]+.00024])
+ # separate tube for opposite edge
+ curves=[pts]
+ pts=[]
+ for t in np.linspace(.0,.82,58):p,h=shape_uv(t,-1.0);pts.append(np.r_[p[:2],p[2]+.00024])
+ curves.append(pts);vs=[];fs=[];K=8
+ for pts in curves:
+  off=len(vs);N=len(pts)
+  for j,p in enumerate(pts):
+   tangent=np.array(pts[min(N-1,j+1)])-np.array(pts[max(0,j-1)]);tangent/=np.linalg.norm(tangent);u=np.cross(tangent,[0,0,1]);u/=max(np.linalg.norm(u),1e-12);v=np.cross(tangent,u);r=.00024*(.55+.45*math.sin(PI*j/(N-1))**.5)
+   for i in range(K):
+    a=2*PI*i/K;vs.append(tuple(p+r*(u*math.cos(a)+v*math.sin(a))))
+  for j in range(N-1):
+   for i in range(K):
+    a=off+j*K;k=(i+1)%K;fs.append((a+i,a+k,a+K+k,a+K+i))
+ return mesh('Subtle authored skin fold at nail boundary',vs,fs,mat)
 def material(mode):
  m=bpy.data.materials.new(mode);m.use_nodes=True;nt=m.node_tree;nt.nodes.clear()
  def link(a,b):nt.links.new(a,b)
@@ -113,7 +134,7 @@ def material(mode):
  stria=mathn('MULTIPLY',.5,mathn('ADD',1,mathn('SINE',mathn('ADD',mathn('MULTIPLY',x,11.5),mathn('MULTIPLY',coarse,2.0)))))
  pigment=mix((.39,.16,.145,1),(.61,.31,.27,1),coarse)
  pigment=mix(pigment,(.55,.26,.22,1),mathn('MULTIPLY',stria,.15))
- basewhite=mathn('MULTIPLY',.35,mathn('SUBTRACT',1,smoothn(t,.10,.23)))
+ basewhite=mathn('MULTIPLY',.20,mathn('SUBTRACT',1,smoothn(t,.08,.20)))
  pigment=mix(pigment,(.72,.64,.56,1),basewhite)
  # Base and opaque-paint share authored pigment. Simpler opaque paint has matched pale free edge.
  edge=smoothn(t,.72,.81)
@@ -129,10 +150,12 @@ def material(mode):
  # Geometric curved dielectric plate above same pigmented base. Authored, not measured.
  glass=nt.nodes.new('ShaderNodeBsdfGlass');glass.inputs['IOR'].default_value=1.50;glass.inputs['Roughness'].default_value=.12;glass.inputs['Color'].default_value=(.99,.97,.94,1);link(bump.outputs['Normal'],glass.inputs['Normal'])
  diffuse=nt.nodes.new('ShaderNodeBsdfDiffuse');diffuse.inputs['Color'].default_value=(.75,.66,.55,1);diffuse.inputs['Roughness'].default_value=.3;link(bump.outputs['Normal'],diffuse.inputs['Normal'])
- mx=nt.nodes.new('ShaderNodeMixShader');mx.inputs[0].default_value=.06;link(glass.outputs[0],mx.inputs[1]);link(diffuse.outputs[0],mx.inputs[2]);link(mx.outputs[0],out.inputs['Surface'])
+ mx=nt.nodes.new('ShaderNodeMixShader');mx.inputs[0].default_value=.06
+ if mode=='thin_layer':link(mathn('ADD',.055,mathn('MULTIPLY',.38,edge)),mx.inputs[0])
+ link(glass.outputs[0],mx.inputs[1]);link(diffuse.outputs[0],mx.inputs[2]);link(mx.outputs[0],out.inputs['Surface'])
  sc=nt.nodes.new('ShaderNodeVolumeScatter');sc.inputs['Color'].default_value=(.96,.93,.86,1);sc.inputs['Anisotropy'].default_value=.10;link(mathn('ADD',420.,mathn('MULTIPLY',1150.,edge)),sc.inputs['Density'])
  ab=nt.nodes.new('ShaderNodeVolumeAbsorption');ab.inputs['Color'].default_value=(.93,.80,.68,1);ab.inputs['Density'].default_value=120.
- A=nt.nodes.new('ShaderNodeAddShader');link(sc.outputs[0],A.inputs[0]);link(ab.outputs[0],A.inputs[1]);link(A.outputs[0],out.inputs['Volume'])
+ A=nt.nodes.new('ShaderNodeAddShader');link(sc.outputs[0],A.inputs[0]);link(ab.outputs[0],A.inputs[1]);link(ab.outputs[0] if mode=='thin_layer' else A.outputs[0],out.inputs['Volume'])
  return m
 def aim(o,t=(0,.003,.003)):o.rotation_euler=(Vector(t)-o.location).to_track_quat('-Z','Y').to_euler()
 def cam_aim(o,t=(0,.003,.003)):
@@ -145,7 +168,7 @@ def run():
  sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.use_denoising=False;sc.cycles.use_adaptive_sampling=True;sc.cycles.adaptive_threshold=.024;sc.cycles.max_bounces=16;sc.cycles.transmission_bounces=10;sc.cycles.volume_bounces=8;sc.cycles.volume_step_rate=.50
  sc.render.threads_mode='FIXED';sc.render.threads=4;sc.render.film_transparent=True;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast'
  sc.world.use_nodes=True;sc.world.node_tree.nodes.get('Background').inputs[0].default_value=(.28,.31,.36,1);sc.world.node_tree.nodes.get('Background').inputs[1].default_value=.22
- finger=body(material('skin'));bed=nail(material('bed'),bed=True);mats={n:material(n) for n in ['opaque','coat','layered']};plate=nail(mats['opaque'])
+ skinmat=material('skin');finger=body(skinmat);lip=cuticle(skinmat);bed=nail(material('bed'),bed=True);mats={n:material(n) for n in ['opaque','coat','thin_layer','layered']};plate=nail(mats['opaque'])
  cd=bpy.data.cameras.new('Fingertip macro');cd.type='ORTHO';cd.ortho_scale=.029;cd.clip_start=.001;cd.clip_end=2;cam=bpy.data.objects.new('Fingertip macro',cd);bpy.context.collection.objects.link(cam);sc.camera=cam
  key=light('Broad softbox',(-.027,.010,.045),.085,.025,(1,.90,.82));key.data.shape='RECTANGLE';key.data.size=.014;key.data.size_y=.028
  fill=light('Fill',(.024,-.018,.027),.021,.023,(.83,.91,1));back=light('Free edge backlight',(.010,.030,-.022),.04,.012,(1,.83,.62))
@@ -155,5 +178,5 @@ def run():
   else:cam.location=(.028,.044,.032);key.location=(-.018,-.007,.037);key.data.energy=.036;fill.data.energy=.018;back.data.energy=.080
   cam_aim(cam);aim(key)
   for mode in ['opaque','coat','layered']:
-   plate.data.materials[0]=mats[mode];sc.cycles.seed=911;sc.cycles.samples=32 if quick else 96;res=256 if quick else 320;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(v+'_'+mode+'.png'));bpy.ops.render.render(write_still=True);print('RENDERED',v,mode,flush=True)
+   plate.data.materials[0]=mats[mode];sc.cycles.seed=911;sc.cycles.samples=32 if quick else 128;res=256 if quick else 320;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(v+'_'+mode+'.png'));bpy.ops.render.render(write_still=True);print('RENDERED',v,mode,flush=True)
 if __name__=='__main__':run()
