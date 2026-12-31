@@ -19,6 +19,10 @@ layout(set = 0, binding = 1) uniform sampler2D source_depth;
 layout(set = 0, binding = 2) uniform sampler2D source_normal_roughness;
 layout(rgba16f, set = 0, binding = 3) uniform restrict writeonly image2D output_ratio;
 
+layout(r8, set = 0, binding = 4) uniform restrict writeonly image2D output_tiles;
+
+shared uint shadow_in_tile;
+
 layout(set = 1, binding = 0, std430) restrict readonly buffer OmniLights {
 	LightData data[];
 }
@@ -265,28 +269,28 @@ float ask_map(Pick pick, vec3 position, vec3 normal, vec2 random, float hit) {
 	return first > holder && first < enough ? 0.0 : 1.0;
 }
 
-void main() {
-	ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+void trace(ivec2 pixel) {
 	if (any(greaterThanEqual(pixel, scene.screen_size))) {
 		return;
 	}
 
-	float depth = texelFetch(source_depth, pixel, 0).r;
+	ivec2 full = full_pixel(pixel);
+	float depth = texelFetch(source_depth, full, 0).r;
 	if (depth <= 0.0) {
 		imageStore(output_ratio, pixel, vec4(1.0, 1.0, 1.0, 0.0));
 		return;
 	}
 
-	vec2 uv = (vec2(pixel) + 0.5) / vec2(scene.screen_size);
+	vec2 uv = full_uv(full);
 	vec3 position = view_position(uv, depth);
-	vec3 normal = decode_normal(texelFetch(source_normal_roughness, pixel, 0));
+	vec3 normal = decode_normal(texelFetch(source_normal_roughness, full, 0));
 
 	vec2 noise_position = vec2(pixel) + 5.588238 * float(scene.frame % 64u);
 	for (uint i = 0; i < scene.rays; i++) {
 		pick_random[i] = fract(gradient_noise(noise_position) + float(i) / float(scene.rays)) * 0.9999;
 	}
 
-	gather_lights(pixel, position, normal);
+	gather_lights(full, position, normal);
 	if (all_weight <= 0.0) {
 		imageStore(output_ratio, pixel, vec4(1.0, 1.0, 1.0, 1.0));
 		return;
@@ -324,4 +328,21 @@ void main() {
 	// out below 0; only the average means something.
 	vec3 ratio = 1.0 - blocked * all_weight / max(all_light, vec3(0.00001) * all_weight);
 	imageStore(output_ratio, pixel, vec4(max(ratio, vec3(-8.0)), 1.0));
+	if (any(greaterThan(blocked, vec3(0.0)))) {
+		atomicOr(shadow_in_tile, 1u);
+	}
+}
+
+void main() {
+	if (gl_LocalInvocationIndex == 0) {
+		shadow_in_tile = 0u;
+	}
+	memoryBarrierShared();
+	barrier();
+	trace(ivec2(gl_GlobalInvocationID.xy));
+	memoryBarrierShared();
+	barrier();
+	if (gl_LocalInvocationIndex == 0) {
+		imageStore(output_tiles, ivec2(gl_WorkGroupID.xy), vec4(float(shadow_in_tile)));
+	}
 }

@@ -3522,13 +3522,48 @@ void RendererSceneCull::_render_scene(const RendererSceneRender::CameraData *p_c
 			}
 		}
 
-		// Small maps for Mathdot's lamp shadows: only a few in each frame, the ones that have waited longest first.
+		// Full maps for the lamps that bring the most light to the picture, for Mathdot's lamp shadows.
+		if (use_small_shadows && p_shadow_atlas.is_valid()) {
+			const uint32_t most = MAX(int(GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/full_maps")), 0);
+			LocalVector<Pair<float, InstanceLightData *>> brightest;
+			for (uint32_t i = 0; i < (uint32_t)scene_cull_result.lights.size(); i++) {
+				const Instance *ins = scene_cull_result.lights[i];
+				InstanceLightData *light = static_cast<InstanceLightData *>(ins->base_data);
+				const bool had_map = light->full_shadow_map;
+				light->full_shadow_map = false;
+				if (most > 0 && RSG::light_storage->light_wants_small_shadow(ins->base)) {
+					const float range = RSG::light_storage->light_get_param(ins->base, RSE::LIGHT_PARAM_RANGE);
+					const float seen = range / MAX(camera_position.distance_to(ins->transform.origin), MAX(range, 0.01f));
+					float light_here = RSG::light_storage->light_get_color(ins->base).srgb_to_linear().get_luminance() * RSG::light_storage->light_get_param(ins->base, RSE::LIGHT_PARAM_ENERGY) * seen * seen;
+					if (had_map) {
+						light_here *= 1.25f; // So that two that are nearly the same don't change places all the time.
+					}
+					uint32_t at = brightest.size();
+					while (at > 0 && brightest[at - 1].first < light_here) {
+						at--;
+					}
+					brightest.insert(at, Pair<float, InstanceLightData *>(light_here, light));
+					if (brightest.size() > most) {
+						brightest.resize(most);
+					}
+				}
+			}
+			for (const Pair<float, InstanceLightData *> &light : brightest) {
+				light.second->full_shadow_map = true;
+			}
+			for (uint32_t i = 0; i < (uint32_t)scene_cull_result.lights.size(); i++) {
+				const InstanceLightData *light = static_cast<InstanceLightData *>(scene_cull_result.lights[i]->base_data);
+				RSG::light_storage->light_instance_set_full_shadow_map(light->instance, light->full_shadow_map);
+			}
+		}
+
+		// Small maps for the others: only a few in each frame, the ones that have waited longest first.
 		LocalVector<InstanceLightData *> small_shadows;
 		if (use_small_shadows && p_shadow_atlas.is_valid()) {
 			const uint32_t most = MAX(int(GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/small_maps_per_frame")), 0);
 			for (uint32_t i = 0; i < (uint32_t)scene_cull_result.lights.size(); i++) {
 				InstanceLightData *light = static_cast<InstanceLightData *>(scene_cull_result.lights[i]->base_data);
-				if (!RSG::light_storage->light_wants_small_shadow(scene_cull_result.lights[i]->base) || !(light->is_shadow_dirty() || !RSG::light_storage->light_instance_has_shadow_map(light->instance, p_shadow_atlas))) {
+				if (light->full_shadow_map || !RSG::light_storage->light_wants_small_shadow(scene_cull_result.lights[i]->base) || !(light->is_shadow_dirty() || !RSG::light_storage->light_instance_has_shadow_map(light->instance, p_shadow_atlas))) {
 					continue;
 				}
 				uint32_t at = small_shadows.size();
@@ -3556,7 +3591,7 @@ void RendererSceneCull::_render_scene(const RendererSceneRender::CameraData *p_c
 				continue;
 			}
 
-			const bool small_shadow = use_small_shadows && RSG::light_storage->light_wants_small_shadow(ins->base);
+			const bool small_shadow = use_small_shadows && !light->full_shadow_map && RSG::light_storage->light_wants_small_shadow(ins->base);
 			if (small_shadow) {
 				if (!small_shadows.has(light)) {
 					continue; // Keeps the map that it has, if any, for a few more frames.

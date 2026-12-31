@@ -395,7 +395,26 @@ bool LightStorage::light_wants_small_shadow(RID p_light) const {
 	ERR_FAIL_NULL_V(light, false);
 
 	return !light->shadow && !light->negative && light->allow_contact_shadows && (light->type == RSE::LIGHT_OMNI || light->type == RSE::LIGHT_SPOT) &&
-			bool(GLOBAL_GET_CACHED(bool, "rendering/mathdot/lamp_shadows/enabled")) && int(GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/small_maps_per_frame")) > 0;
+			bool(GLOBAL_GET_CACHED(bool, "rendering/mathdot/lamp_shadows/enabled")) &&
+			(int(GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/small_maps_per_frame")) > 0 || int(GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/full_maps")) > 0);
+}
+
+void LightStorage::light_instance_set_full_shadow_map(RID p_light_instance, bool p_enabled) {
+	LightInstance *light_instance = light_instance_owner.get_or_null(p_light_instance);
+	ERR_FAIL_NULL(light_instance);
+	light_instance->full_shadow_map = p_enabled;
+}
+
+// Whether any of these lights is left for the lamp shadows.
+bool LightStorage::has_lamps_without_full_map(const PagedArray<RID> &p_lights) const {
+	for (uint32_t i = 0; i < (uint32_t)p_lights.size(); i++) {
+		const LightInstance *light_instance = light_instance_owner.get_or_null(p_lights[i]);
+		const Light *light = light_instance ? light_owner.get_or_null(light_instance->light) : nullptr;
+		if (light && !light->shadow && !light->negative && light->allow_contact_shadows && !light_instance->full_shadow_map && (light->type == RSE::LIGHT_OMNI || light->type == RSE::LIGHT_SPOT)) {
+			return true;
+		}
+	}
+	return false;
 }
 
 RSE::LightOmniShadowMode LightStorage::light_omni_get_shadow_mode(RID p_light) {
@@ -1168,13 +1187,14 @@ void LightStorage::update_light_buffers(RenderDataRD *p_render_data, const Paged
 			light_data.cos_spot_angle = MIN(Math::floor(Math::log2(MAX(MIN(texture_size.x, texture_size.y), 1.0f))), texture_storage->area_light_atlas_get_mipmaps()) - 1.0f; // max mipmaps
 		}
 
-		const bool small_shadow = p_render_data->lamp_shadows && !light->shadow && light_wants_small_shadow(light_instance->light);
+		const bool full_shadow = !light->shadow && light_instance->full_shadow_map;
+		const bool small_shadow = p_render_data->lamp_shadows && !light->shadow && !full_shadow && light_wants_small_shadow(light_instance->light);
 
 		const bool needs_shadow =
 				p_using_shadows &&
 				owns_shadow_atlas(p_shadow_atlas) &&
 				shadow_atlas_owns_light_instance(p_shadow_atlas, light_instance->self) &&
-				(light->shadow || small_shadow);
+				(light->shadow || small_shadow || full_shadow);
 
 		bool in_shadow_range = true;
 		if (needs_shadow && light->distance_fade) {

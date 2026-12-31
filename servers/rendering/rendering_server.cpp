@@ -3690,6 +3690,8 @@ void RenderingServer::init() {
 	GLOBAL_DEF_RST("rendering/lights_and_shadows/use_physical_light_units", false);
 
 	GLOBAL_DEF("rendering/mathdot/lamp_shadows/enabled", false);
+	GLOBAL_DEF("rendering/mathdot/lamp_shadows/half_size", true);
+	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/lamp_shadows/full_maps", PROPERTY_HINT_RANGE, "0,32,1,or_greater"), 8);
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/lamp_shadows/rays_per_pixel", PROPERTY_HINT_ENUM, "1 (Fast),2 (Average),4 (Slow)"), 0);
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/lamp_shadows/small_maps_per_frame", PROPERTY_HINT_RANGE, "0,16,1"), 2);
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/lamp_shadows/steps", PROPERTY_HINT_RANGE, "8,64,1"), 24);

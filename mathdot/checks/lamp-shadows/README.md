@@ -2,7 +2,7 @@
 
 In official Godot, a lamp only casts shadows if it has a shadow map, and each map has to be drawn again whenever something moves in its light. So games give most lamps none, and people and furniture seem to float in a lamp-lit room.
 
-This setting gives a shadow to all lamps without a map. Fine shadows come from the depth buffer, at one price for any number of lamps. Each lamp also gets a small shadow map for what the camera doesn't see and for fog, and only two of those are drawn in a frame. It's off by default.
+This setting gives a shadow to all lamps without a map. The eight that bring the most light to the picture get a map by themselves (`Full Maps`). For the others, fine shadows come from the depth buffer, at one price for any number of lamps. Each of them also gets a small shadow map for what the camera doesn't see and for fog, and only two of those are drawn in a frame. It's off by default.
 
 ![Three pictures of a dungeon room](pictures/game-camera.jpg)
 
@@ -33,7 +33,36 @@ Difference from a shadow map for every lamp, on average and as the share of pixe
 - **Off**, four pictures are the same as 880e4780, pixel for pixel.
 - **Not known yet:** frame times, Direct3D 12, Windows.
 
+## Cheaper now
+
+On a PC with a Radeon RX 9060 XT at 1080p, the first version took 1.7 ms of a frame, and shadow maps for 20 lamps 0.33 ms. So now the brightest lamps have maps, and the rest run at half the width and height. Here everything runs on a processor, so only the share counts:
+
+| 20 lamps, 960 x 540, on a processor | Added to a frame |
+| --- | --- |
+| Before | 248 ms |
+| Same picture, but skipping places without shadows (`Half Size` off, `Full Maps` 0) | 143 ms |
+| At half the size (`Full Maps` 0) | 54 ms |
+| At half the size with eight full maps (as it is now) | 200 ms |
+
+The last row is so high because a processor draws shadow maps slowly. A graphics card doesn't.
+
+Difference from a shadow map for every lamp, as above:
+
+| Camera | Before | Half size, no full maps | With full maps |
+| --- | --- | --- | --- |
+| From above, 11 lamps | 1.0, 1.0 % | 1.5, 1.5 % | 0.2, 0.1 % (8 maps) |
+| From above, 20 lamps, people walking | 1.4, 1.2 % | 2.0, 1.9 % | 1.1, 0.4 % (4 maps) |
+| At eye height, 11 lamps | 0.9, 0.6 % | 1.3, 1.0 % | 0.6, 0.2 % (4 maps) |
+| At eye height, spot lights | 0.2, 0.4 % | 0.3, 0.5 % | 0.1, 0.1 % (4 maps) |
+| At eye height, fog | 0.5, 0.0 % | 0.6, 0.1 % | 0.2, 0.0 % (4 maps) |
+
+It's as calm as before: standing still with 20 lamps, a pixel varies by 0.30 of 255 (0.38 before, 0.28 with a map for every lamp).
+
+![Before, now, and a map for every lamp](pictures/cheaper.jpg)
+
 ## Limits
+
+- When the camera moves on and another lamp becomes one of the eight, its shadow gets sharper at once, and the one that lost its place softer.
 
 - Small maps are 256 pixels wide with Godot's default atlas, and there is room for 32 lamps at a time (64 spot lights). With more in the picture, the rest go without. Shadows of thin things outside the picture are missing or rough.
 - A small map can be a few frames old. When many lamps wait for their turn, the shadow of someone who runs outside the picture comes late.
@@ -43,8 +72,8 @@ Difference from a shadow map for every lamp, on average and as the share of pixe
 
 ## For PC Claude: time it
 
-1. Check out `review/claude-cloud-lamp-shadows-2` in a worktree of its own and build it with Direct3D 12.
-2. Close what else uses the graphics card, then run this from the root of the worktree. It opens 10 windows for each driver, about 15 seconds each:
+1. Check out `review/claude-cloud-cheaper` in a worktree of its own and build it with Direct3D 12.
+2. Close what else uses the graphics card, then run this from the root of the worktree. It opens 13 windows for each driver, about 15 seconds each:
 
    ```
    python mathdot\checks\lamp-shadows\run.py --engine bin\godot.windows.editor.x86_64.console.exe
@@ -52,9 +81,9 @@ Difference from a shadow map for every lamp, on average and as the share of pixe
 
 3. Put `mathdot/checks/lamp-shadows/work/results.md` and the pictures on `review/to-cloud-claude-pc-claude`.
 
-Rows 2 and 5 include the small maps now. Row 9 leaves them out, row 0 has fog.
+Rows 2 and 5 are the mix as it is now. Row A has only half size, row B only full maps, row C has the full size and no full maps, as the first version. Row 9 leaves the small maps out, row 0 has fog.
 
-Questions: what do rows 2 and 5 cost over 1 and 4, and how much of that is the small maps (5 against 9)? What do the shadow maps in 3 and 6 cost in comparison? Do `-2` and `-5` look like `-3` and `-6` on both drivers? Any crawling or trails when you watch?
+Questions: is row 5 or row B the better choice for 20 lamps? What do rows 2 and 5 cost over 1 and 4, and how much of that is the small maps (5 against 9)? What do the shadow maps in 3 and 6 cost in comparison? Do `-2` and `-5` look like `-3` and `-6` on both drivers? Any crawling or trails when you watch?
 
 ## Pictures
 

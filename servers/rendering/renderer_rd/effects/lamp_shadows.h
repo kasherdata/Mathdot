@@ -31,6 +31,7 @@
 #pragma once
 
 #include "servers/rendering/renderer_rd/pipeline_deferred_rd.h"
+#include "servers/rendering/renderer_rd/shaders/effects/lamp_shadows_enlarge.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/lamp_shadows_filter.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/lamp_shadows_temporal.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/lamp_shadows_trace.glsl.gen.h"
@@ -56,6 +57,7 @@ public:
 		RID spot_light_buffer;
 		RID shadow_atlas; // Optional, for small shadow maps.
 
+		bool half_size = true;
 		int rays = 1;
 		int steps = 24;
 		float thickness = 0.4;
@@ -97,7 +99,10 @@ private:
 		float pixel_size;
 		uint32_t history_valid;
 		uint32_t orthogonal;
-		uint32_t pad;
+		int32_t scale;
+
+		int32_t full_size[2];
+		int32_t offset[2];
 	};
 
 	struct PushConstant {
@@ -116,6 +121,7 @@ private:
 		uint32_t frame = 0;
 		int current = 0;
 		bool valid = false;
+		bool half_size = false;
 
 		virtual void configure(RenderSceneBuffersRD *p_render_buffers) override {}
 		virtual void free_data() override;
@@ -133,6 +139,10 @@ private:
 	LampShadowsFilterShaderRD filter_shader;
 	RID filter_version;
 	PipelineDeferredRD filter_pipeline;
+
+	LampShadowsEnlargeShaderRD enlarge_shader;
+	RID enlarge_version;
+	PipelineDeferredRD enlarge_pipeline;
 };
 
 } // namespace RendererRD
