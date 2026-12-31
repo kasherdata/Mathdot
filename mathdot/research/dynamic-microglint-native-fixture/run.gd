@@ -7,6 +7,13 @@ var kind = 1
 var mode = 1
 var explicit_filter = 0
 var timed_repeats = 25
+var use_box = 0
+var box_h: RID
+var box_v: RID
+var box_h_pipe: RID
+var box_v_pipe: RID
+var box_h_set: RID
+var box_v_set: RID
 var base_side = 1024
 var mip_levels = 11
 var work_side = 512
@@ -47,9 +54,10 @@ func parse_args():
         elif s.begins_with("--kind="): kind=int(s.trim_prefix("--kind="))
         elif s.begins_with("--mode="): mode=int(s.trim_prefix("--mode="))
         elif s.begins_with("--explicit="): explicit_filter=int(s.trim_prefix("--explicit="))
+        elif s.begins_with("--box="):use_box=int(s.trim_prefix("--box="))
         elif s.begins_with("--repeats="): timed_repeats=int(s.trim_prefix("--repeats="))
         else: return false
-    return not input_dir.is_empty() and not output_dir.is_empty() and kind in [1,2] and mode in [0,1,2,3] and explicit_filter in [0,1] and timed_repeats>=1 and timed_repeats<=200
+    return not input_dir.is_empty() and not output_dir.is_empty() and kind in [1,2] and mode in [0,1,2,3] and explicit_filter in [0,1] and use_box in [0,1] and timed_repeats>=1 and timed_repeats<=200
 func tex2d(side_x:int,side_y:int,data_format:int,usage:int,levels:int=1,bytes:PackedByteArray=PackedByteArray()) -> RID:
     if not rd.texture_is_format_supported_for_usage(data_format,usage):
         push_error("Unsupported texture format/usage: %s / %s" % [data_format,usage])
@@ -87,12 +95,12 @@ func uniform(type:int,binding:int,ids:Array) -> RDUniform:
     return u
 func uset(shader:RID,items:Array[RDUniform]) -> RID:
     return remember(rd.uniform_set_create(items,shader,0))
-func compute(pipe:RID,set_id:RID,side:int,params:PackedByteArray=PackedByteArray()) -> void:
+func compute(pipe:RID,set_id:RID,side:int,params:PackedByteArray=PackedByteArray(),side_y:int=-1) -> void:
     var cmd=rd.compute_list_begin()
     rd.compute_list_bind_compute_pipeline(cmd,pipe)
     rd.compute_list_bind_uniform_set(cmd,set_id,0)
     if not params.is_empty():rd.compute_list_set_push_constant(cmd,params,params.size())
-    rd.compute_list_dispatch(cmd,ceili(side/8.0),ceili(side/8.0),1)
+    rd.compute_list_dispatch(cmd,ceili(side/8.0),ceili((side if side_y<0 else side_y)/8.0),1)
     rd.compute_list_end()
 func pose_params(t:int,requested:int) -> PackedByteArray:
     var L=Vector3(.14+.060*t,.075-.018*t,1.0).normalized()
@@ -108,13 +116,19 @@ func full_frame(t:int, requested:int, timestamp:bool) -> Dictionary:
     if timestamp:rd.capture_timestamp("update_begin")
     compute(update_pipeline,update_set,work_side,pose_params(t,requested))
     if timestamp:rd.capture_timestamp("update_end")
-    for i in range(1,mip_levels):
-        compute(mip_pipeline,mip_sets[i-1],base_side>>i)
+    if use_box==1:
+        var window=int((24 if kind==1 else 16)*base_side/512)
+        var box_params=PackedInt32Array([window,base_side,0,0]).to_byte_array()
+        compute(box_h_pipe,box_h_set,ceili(base_side/32.0),box_params,base_side)
+        compute(box_v_pipe,box_v_set,ceili(base_side/32.0),box_params,base_side)
+    else:
+        for i in range(1,mip_levels):
+            compute(mip_pipeline,mip_sets[i-1],base_side>>i)
     if timestamp:rd.capture_timestamp("mip_end")
     var draw=rd.draw_list_begin(framebuffer,RenderingDevice.DRAW_IGNORE_COLOR_ALL)
     rd.draw_list_bind_render_pipeline(draw,draw_pipeline)
     rd.draw_list_bind_uniform_set(draw,draw_set,0)
-    var constants=PackedFloat32Array([24.0 if kind==1 else 16.0,float(t),float(base_side),0.0]).to_byte_array()
+    var constants=PackedFloat32Array([24.0 if kind==1 else 16.0,float(t),float(base_side),float(use_box)]).to_byte_array()
     rd.draw_list_set_push_constant(draw,constants,constants.size())
     rd.draw_list_draw(draw,false,1,3)
     rd.draw_list_end()
@@ -141,7 +155,7 @@ func save_bytes(file:String,bytes:PackedByteArray,expected:int)->bool:
     return true
 func run()->void:
     if not parse_args():
-        fail("Expected --input=... --output=... --kind=1|2 --mode=0|1|2|3 --explicit=0|1 --repeats=25")
+        fail("Expected --input=... --output=... --kind=1|2 --mode=0|1|2|3 --explicit=0|1 --box=0|1 --repeats=25")
         return
     input_dir=ProjectSettings.globalize_path(input_dir)
     output_dir=ProjectSettings.globalize_path(output_dir)
@@ -153,7 +167,7 @@ func run()->void:
         fail("No local RD; use non-headless Vulkan or supported D3D12")
         return
     base_side=1024 if mode<2 else (2048 if mode==2 else 4096)
-    mip_levels=1+int(log(base_side)/log(2.0)+.5)
+    mip_levels=1 if use_box==1 else 1+int(log(base_side)/log(2.0)+.5)
     work_side=512 if mode<2 else base_side
     var raw=FileAccess.get_file_as_bytes(input_dir.path_join("kind%d.rg8"%kind))
     var meta=FileAccess.get_file_as_bytes(input_dir.path_join("kind%d.cone6"%kind))
@@ -204,7 +218,22 @@ func run()->void:
     attach.write_a=true
     blend.attachments=[attach]
     draw_pipeline=remember(rd.render_pipeline_create(draw_shader,rd.framebuffer_get_format(framebuffer),-1,RenderingDevice.RENDER_PRIMITIVE_TRIANGLES,RDPipelineRasterizationState.new(),RDPipelineMultisampleState.new(),RDPipelineDepthStencilState.new(),blend))
-    draw_set=uset(draw_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[sampler,cache_tex])])
+    if use_box==1:
+        box_h=tex2d(base_side,base_side,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT,RenderingDevice.TEXTURE_USAGE_STORAGE_BIT|RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT)
+        box_v=tex2d(base_side,base_side,RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT,usage)
+        if not box_h.is_valid() or not box_v.is_valid():
+            fail("Box atlas allocation unsupported")
+            return
+        var h_shader=compile_shader("box_h.comp")
+        var v_shader=compile_shader("box_v.comp")
+        if not h_shader.is_valid() or not v_shader.is_valid():
+            fail("Box shader compile failed")
+            return
+        box_h_pipe=remember(rd.compute_pipeline_create(h_shader))
+        box_v_pipe=remember(rd.compute_pipeline_create(v_shader))
+        box_h_set=uset(h_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[sampler,cache_tex]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,1,[box_h])])
+        box_v_set=uset(v_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[sampler,box_h]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,1,[box_v])])
+    draw_set=uset(draw_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[sampler,box_v if use_box==1 else cache_tex])])
     if not update_pipeline.is_valid() or not mip_pipeline.is_valid() or not draw_pipeline.is_valid() or not update_set.is_valid() or not draw_set.is_valid() or not sampler.is_valid() or not framebuffer.is_valid() or not rd.render_pipeline_is_valid(draw_pipeline):
         fail("Native pipeline/descriptor creation failed")
         return
@@ -212,6 +241,9 @@ func run()->void:
         if not s.is_valid():
             fail("Native mip descriptor creation failed")
             return
+    if use_box==1 and (not box_h_pipe.is_valid() or not box_v_pipe.is_valid() or not box_h_set.is_valid() or not box_v_set.is_valid()):
+        fail("Box pipeline unsupported")
+        return
     var mem_after={"textures":rd.get_memory_usage(RenderingDevice.MEMORY_TEXTURES),"buffers":rd.get_memory_usage(RenderingDevice.MEMORY_BUFFERS)}
     # Prepopulate actual previous light with full cache, then overwrite every pixel
     # through all subsequent sparse/non-sparse frames. Timing excludes bootstrap.
@@ -234,13 +266,16 @@ func run()->void:
         if not save_bytes("visit%d-cache.rgba16f"%idx,rd.texture_get_data(cache_tex,0),total_mip_bytes):
             fail("Cache readback size/format mismatch")
             return
+        if use_box==1 and not save_bytes("visit%d-box.rgba16f"%idx,rd.texture_get_data(box_v,0),base_side*base_side*8):
+            fail("Box atlas readback mismatch")
+            return
         if not save_bytes("visit%d-draw.rgba16f"%idx,rd.texture_get_data(out_tex,0),192*144*8):
             fail("Draw readback mismatch")
             return
         if mode<2 and not save_bytes("visit%d-mask.r32u"%idx,rd.texture_get_data(mask_tex,0),512*512*4):
             fail("Mask readback mismatch")
             return
-    var manifest={"source_sha256":FileAccess.get_sha256(input_dir.path_join("kind%d.rg8"%kind)),"cone_sha256":FileAccess.get_sha256(input_dir.path_join("kind%d.cone6"%kind)),"mode":mode,"kind":kind,"explicit":explicit_filter,"base_side":base_side,"mip_levels":mip_levels,"cache_bytes":total_mip_bytes,"timed_repeats":timed_repeats,"mem_before":mem_before,"mem_after":mem_after,"rows":rows,"device":rd.get_device_name(),"vendor":rd.get_device_vendor_name()}
+    var manifest={"source_sha256":FileAccess.get_sha256(input_dir.path_join("kind%d.rg8"%kind)),"cone_sha256":FileAccess.get_sha256(input_dir.path_join("kind%d.cone6"%kind)),"mode":mode,"kind":kind,"box":use_box,"explicit":explicit_filter,"base_side":base_side,"mip_levels":mip_levels,"cache_bytes":total_mip_bytes,"timed_repeats":timed_repeats,"mem_before":mem_before,"mem_after":mem_after,"rows":rows,"device":rd.get_device_name(),"vendor":rd.get_device_vendor_name()}
     var f=FileAccess.open(output_dir.path_join("manifest.json"),FileAccess.WRITE)
     if f==null:
         fail("Manifest write failed")
