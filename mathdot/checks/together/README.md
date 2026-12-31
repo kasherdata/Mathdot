@@ -1,92 +1,88 @@
-# All new picture features in one build, third round
+# All new picture features in one build, fourth round
 
-> **This branch, `review/claude-cloud-reflections-3`,** is `review/claude-cloud-visible-gi-3` with the two faults from round 3 repaired and cheaper reflections. It will be part of the next combined build, so there's nothing to time here alone.
->
-> - **Orange specks in the water:** they weren't the traced reflections. The water drew highlights of the lamps as if they were points: hard dots on each wave. Lamps now have a soft highlight (`water_surface.gdshader`). The sun is as before.
-> - **Blue leaves on Vulkan:** `trace_voxels()` in `detail_gi.glsl` left its light unset when a ray met nothing, and one caller used it anyway: for places that the last frame didn't show. So it only happened to what had just come into the picture. Direct3D 12 seems to put 0 there. With a blue value put there on purpose, the same leaves turn blue on the cloud. **Please check on the card:** `--only running-3` with Vulkan.
-> - **Traced reflections, cascade at a hit:** a `switch` with constant numbers, as you found for `sdfgi_integrate.glsl`.
-> - **Traced reflections, cheaper:** smoothing and blending look at every other neighbor, and the smoothing no longer reads the depth buffer. "Trace Reflections" takes 48 % less time on the software driver, in the palace and in the square from above. Pictures: 0.11 of 255 apart on average, as much as two frames in a row. How much the card saves isn't known.
-> - New keys of the square: `mirror=0` (no reflections in the water), `cam=sea`, `night=1`.
+Branch `review/claude-cloud-together-4`. It holds today's `mathdot-4.8` (bf6c9467, with the finished picture) and everything the cloud has published for Mathdot's picture, each off until switched on. It replaces `review/claude-cloud-together-3`, `-reflections-3` and `-visible-gi-3`.
 
-> **This branch, `review/claude-cloud-visible-gi-3`,** is `review/claude-cloud-together-3` (7aa5a6e2) plus the third version of the bounced light. It was timed on the PC, and it now has the index mark that the PC's Claude found, so both drivers should give the same picture. Everything below also works here.
->
-> `--set light3` runs only the bounced light, ten rows and two sheets for each driver. It is worth another run when the PC is free, because four small repairs were taken out since, and two faults repaired:
->
-> 1. "Vulkan against Direct3D 12": still below 1 for all rows?
-> 2. "Against a path tracer": `face` 5.5, `hall` 5.2 and `hall-turned` 5.3 on the cloud. The card had 5.7, 7.2 and 7.5. If the cause was found, `hall` comes down there too: its ceiling and arches were too bright and too blue.
-> 3. Is `new` still as cheap as last time (4.19 ms for `hall` on Direct3D 12, 4.25 ms on Vulkan)?
+**New since round 3:**
 
-Branch `review/claude-cloud-together-3`. It holds today's `mathdot-4.8` (ab4874fe) and everything the cloud has published for Mathdot's picture, each off until switched on. It replaces `review/claude-cloud-together-2`.
+- **Cloth** is worked out beside the frame instead of within it.
+- **Lamp shadows:** the eight lamps that bring the most light get full maps by themselves, the others run at half the size.
+- **Traced reflections:** smoothing reads about half as much. 48 % less time on the software driver, pictures 0.11 of 255 apart. A hit reads its cascade by a constant number, as in `sdfgi_integrate.glsl`.
+- **Bounced light:** cascades marked for Vulkan, reflections on polished floors no longer count as light (ceilings and arches were too bright and too blue), and walls at an angle get their sunlight.
+- **Orange specks in the water:** the water drew its highlights of lamps as if they were points. They're soft now.
+- **Blue leaves on Vulkan:** `trace_voxels()` in `detail_gi.glsl` left its light unset when a ray met nothing. **Not confirmed on a card yet.**
 
 | Feature | Switch | Details |
 | --- | --- | --- |
 | Traced reflections | project setting `rendering/mathdot/traced_reflections/enabled`, plus SSR and SDFGI in the Environment | [traced-reflections](../traced-reflections/README.md) |
-| Bounced light with detail (third version on this branch) | `rendering/global_illumination/gi/mathdot_detailed_bounce` 1 to 3, plus SDFGI, without SSAO and SSIL | [detailed-bounce](../detailed-bounce/README.md) |
+| Bounced light with detail | `rendering/global_illumination/gi/mathdot_detailed_bounce` 1 to 3, plus SDFGI, without SSAO and SSIL | [detailed-bounce](../detailed-bounce/README.md) |
 | Sky, haze, cloud shadows | `AtmosphereSkyMaterial`; `rendering/mathdot/atmosphere/haze_and_cloud_shadows` | [sky-look](../sky-look/README.md) |
 | Film and painted look (per level) | `Environment > Mathdot Look`, or `rendering/mathdot/final_picture/look` for all | [final-picture](../final-picture/README.md) |
 | Water | node `MathdotWaterBody3D` | [water](../water/README.md) |
-| Shadows for every lamp, **now also for what is off screen, and in fog** | `rendering/mathdot/lamp_shadows/enabled` | [lamp-shadows](../lamp-shadows/README.md) |
-| Stone with real depth, **now with shadows that bend over it** | `StandardMaterial3D > Height > Relief` | [relief](../relief/README.md) |
+| Shadows for every lamp, also off screen and in fog | `rendering/mathdot/lamp_shadows/enabled` | [lamp-shadows](../lamp-shadows/README.md) |
+| Stone with real depth | `StandardMaterial3D > Height > Relief` | [relief](../relief/README.md) |
 | Light through leaves | `StandardMaterial3D > Leaves` | [leaves](../leaves/README.md) |
 | Skin of real size | `rendering/mathdot/skin/real_size` | [skin](../skin/README.md) |
 | Hair | `StandardMaterial3D > Shading > Specular Mode: Hair` | [hair](../hair/README.md) |
 | Fire, smoke, spells, shimmer | node `MathdotFire3D` | [fire](../fire/README.md) |
-| **New: capes and robes that move** | node `MathdotCloth3D` | [cloth](../cloth/README.md) |
-| **New: eyes** | `MathdotEyeMaterial` | [eyes](../eyes/README.md) |
-| **New: motion blur** | `rendering/mathdot/motion_blur/enabled` | [motion-blur](../motion-blur/README.md) |
+| Capes and robes that move | node `MathdotCloth3D` | [cloth](../cloth/README.md) |
+| Eyes | `MathdotEyeMaterial` | [eyes](../eyes/README.md) |
+| Motion blur | `rendering/mathdot/motion_blur/enabled` | [motion-blur](../motion-blur/README.md) |
 
 It also has the fix for SDFGI's occlusion on Direct3D 12 (light through ceilings), which is always on.
 
-**One run replaces the timing steps** in the READMEs of all these features. Thank you for the results of the second bounced light and the occlusion: those rows are gone.
-
 ## Steps on the PC
 
-1. Check out `review/claude-cloud-together-3` in a worktree of its own, and build it like last time (Clang, with Direct3D 12). For the CPU time of cloth, `optimize=speed` or better.
+1. Check out `review/claude-cloud-together-4` in a worktree of its own, and build it like last time (Clang, with Direct3D 12, `optimize=speed` or better).
 2. Close what else uses the graphics card. Run this from the root of the worktree and leave its windows alone:
 
    ```
    python mathdot\checks\together\run.py --engine bin\godot.windows.editor.x86_64.console.exe
    ```
 
-   37 rows and one moving sheet, first with Direct3D 12, then with Vulkan. The rows that matter most come first, and `results/results.md` is written again after each one. So it can be stopped at any time. Finished rows are kept when it starts again. `--only above` runs rows with that word.
-3. Put `results/results.md`, `results/results.json`, the `above-`, `running-`, `square-` and `moving-` pictures, one picture of each other group and your answers on `review/to-cloud-claude-pc-claude`. Please don't commit to this branch.
+   22 rows and one moving sheet, first with Direct3D 12, then with Vulkan: only what should have changed. `results/results.md` is written again after each row, so it can be stopped at any time. Finished rows are kept when it starts again.
+3. Put `results/results.md`, `results/results.json`, the pictures and your answers on `review/to-cloud-claude-pc-claude`. Please don't commit to this branch.
 
-`--set more` has 23 rows with single features from nearer. They're only worth it if something is dearer than it should be. `--set old` is what was timed on 30 December.
+`--set short` is the whole list of round 3, `--set more` has single features from nearer, `--set light3` all rows of the bounced light.
 
-| Rows | What they answer |
-| --- | --- |
-| `above-1` to `-11` | **The main result:** a square seen from an action RPG's camera. Everything off, then one feature at a time |
-| `above-12` | Eleven together (skin, hair and eyes have rows of their own), with one ray for four pixels |
-| `running-1` to `-3` | The camera goes along with a running hero who swings a sword: off, motion blur alone, all on |
-| `above-13`, `-14` | All off and all on at 1440p (needs a 2560x1440 screen) |
-| `lamps-20` | 20 lamps: no shadows, the new ones, those without their small maps, a shadow map for each |
-| `stone-above` | The whole picture is stone: bumps only, real depth |
-| `fire-1` to `-3` | An empty courtyard, eight small fires, explosions again and again. Look at the slowest 5 % too |
-| `cloth-1`, `-2` | Six figures with a cape and a robe: on bones, and moving. Look at **CPU ms** |
-| `square-1` to `-3` | The same square at eye height: all off, all on, and with one ray for each pixel |
-| `skin-`, `hair-`, `eyes-talking` | Godot's and the new one, from as near as in a dialogue |
+| Rows | What they answer | Round 3 (Direct3D 12, Vulkan) |
+| --- | --- | --- |
+| `above-1`, `-2`, `-3`, `-4`, `-11` | The square from an action RPG's camera: off, then reflections, bounced light, lamp shadows and cloth alone | reflections 1.58, 1.78 ms; bounced light 1.15, 1.34 ms; lamp shadows 1.71, 1.91 ms |
+| `above-12` | Eleven features together | 6.71, 6.80 ms on top |
+| `running-1`, `-3` | The camera goes along with a running hero: off, all on | |
+| `lamps-20` | 20 lamps: no shadows, the new ones (`-2`), a full map for each by the new setting (`-5`), Godot's shadow maps | |
+| `cloth-1`, `-2` | Six figures with a cape and a robe, on bones and moving. Look at **whole frame ms** | about 4.4 ms of processor time for one figure |
+| `above-13`, `-14` | All off and all on at 1440p (needs a 2560x1440 screen) | 17.0, 16.3 ms for a whole frame |
+| `light3-face`, `light3-hall` | Bounced light in the shade and in a hall, Godot's best and the new one | |
+| `light3-hall-turned-2` | The same hall turned by 45° | |
 
 ## Questions
 
-1. What does each feature cost from above, and do eleven together cost about their sum?
-2. What would you leave out of the realistic game for its price, and what is so cheap that it can always be on?
-3. Under "Vulkan against Direct3D 12": which rows differ a lot, and how? Moving water, fire and clouds differ by nature. `above-3` shows the bounced light, which you found brighter on Direct3D 12.
-4. How much CPU time does cloth take for one figure?
-5. Anything under Trouble? With `--gpu-validation`, does `VUID-vkCmdPipelineBarrier-srcAccessMask-02815` still show up?
-6. On the `moving-` sheet, or better, when you watch: trails, flicker, crawling?
+1. What do cloth, lamp shadows, reflections, bounced light and all together cost now, at 1080p and 1440p?
+2. `lamps-20-2` or `-5`: which is cheaper on the card? If a map for every lamp is, `full_maps` should be higher by default.
+3. **Are the leaves green on Vulkan** in `running-3-all-on` and on the moving sheet?
+4. **Are the orange specks gone** from the water in `above-12` and `running-3`?
+5. **Are both faults of the bounced light gone, on both drivers?** Two tables in `results.md` tell:
+   - "Brightness in the hall": ceiling and wall with arches. A path tracer has 32 and 61, the cloud 31 and 65.
+   - "Against a path tracer": `face` 5.5, `hall` 5.1 and `hall-turned` 5.4 on the cloud. The card had 5.7, 7.2 and 7.5 before.
+6. "Vulkan against Direct3D 12": below 1 for the `light3` rows?
+7. Anything under Trouble? Trails, flicker or crawling on the moving sheet, or when you watch?
 
-## Checked on the cloud, 2026-12-30 (software Vulkan, small pictures)
+## Checked on the cloud, 2026-12-31 (software Vulkan, small pictures)
 
-- **All off, against `mathdot-4.8` (ab4874fe):** no pixel differs in 17 of 17 places. With SDFGI on, two runs of the same engine already differ a little, so those places had it off.
-- **Each feature alone, against its own branch:** no pixel differs for lamp shadows (20 lamps, and in fog), stone, leaves, skin, hair, cloth, eyes and motion blur, eleven places in all. Film look, sky and water were compared like that in the second round, and so was the brightness of the bounced light.
-- **All together:** no errors in the square, still and running, nor with cloth or eyes from near. With Vulkan's validation, the messages are of the same kinds as with everything off: SDFGI's occlusion texture can't be filtered by the software driver.
-- **The script:** the new kinds of rows ran.
-- **Windows:** the changed files went through a Windows compiler (MinGW, checking only), apart from the Direct3D 12 driver file, a few editor files, `register_scene_types.cpp` and those that need other libraries.
+- **All off, against `mathdot-4.8` (bf6c9467):** no pixel differs in 17 of 17 places. SDFGI was off there, because two runs of one engine already differ a little with it.
+- **Each feature alone, against `review/claude-cloud-cheaper`:** no pixel differs for lamp shadows (20 lamps, and in fog), stone, leaves, skin, hair, cloth, eyes and motion blur, eleven places in all. That was before the last merge, which only touched the bounced light. Its shaders are those of `visible-gi-3` plus the line for the leaves, and it is as close to the path tracer.
+- **All together:** no errors in the square, still and with the running camera, nor with cloth, eyes or 20 lamps from near. Vulkan's validation has the same three kinds of messages as `mathdot-4.8` with everything off: the software driver can't filter SDFGI's occlusion texture.
+- **The script:** the first 18 rows and the sheet ran, and so did the new light in both halls.
+- **Windows:** the changed files went through a Windows compiler (MinGW, checking only), apart from the Direct3D 12 driver file, a few editor files, `register_scene_types.cpp` and those that need other libraries. That found a variable called `far` in the cloth, which is a macro on Windows. It has another name now.
 - **Not checked:** speed, Direct3D 12, a full Windows build.
+
+The lamps of the square hang 12 cm higher than in round 3. Right above their posts, they rightly threw a wide dark disc around each. That doesn't change the cost in any way we would expect.
+
+New keys of the square: `mirror=0` (no reflections in the water), `cam=sea`, `night=1`.
 
 ## Changed while merging
 
-New in this round:
+From the third round:
 
 - **Relief uses `depth_only_behind`** from `mathdot-4.8`, because it only goes down. The pictures are the same. By your measurement, that saves time with Vulkan where floors are hidden.
 - **Motion blur** comes before the film look, so bright streaks glow.

@@ -40,9 +40,10 @@ def changed_rows():
         ("lamps-20-5-new-only-full-maps", "lamp-shadows", "mode=new all=1", [LAMPS, "mathdot/lamp_shadows/full_maps=32"], None),
         ("lamps-20-4-shadow-maps", "lamp-shadows", "mode=maps all=1", [], None),
     ]
-    face = [row for row in light3_rows() if row[0].startswith("light3-face")]
+    # A face in the shade, a hall, and the same hall turned by 45 degrees. All three are compared with a path tracer's pictures.
+    light = [row for row in light3_rows() if row[0].startswith("light3-face") or row[0].startswith("light3-hall")]
     main_view = [row for row in short_rows() if row[0] in names]
-    return main_view[:-2] + lamps + main_view[-2:] + face
+    return main_view[:-2] + lamps + main_view[-2:] + light
 
 
 def short_rows():
