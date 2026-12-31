@@ -29,7 +29,7 @@ static int build(Mesh&m,int lo,int hi){
 }
 extern "C" int set_mesh(int which,const float* data,const int*ids,int n){
  if(which<0||which>3||n<1||n>2000000)return -1;auto&m=mesh[which];m={};m.t.resize(n);m.ids.resize(n);iota(m.ids.begin(),m.ids.end(),0);
- for(int i=0;i<n;i++){Tri&t=m.t[i];for(int j=0;j<3;j++){const float *v=data+18*i+6*j;t.p[j]={v[0],v[1],v[2]};t.n[j]={v[3],v[4],v[5]}; // Preserve raw interpolated normals; normalize once at actual hit.t.box.add(t.p[j]);}t.center=(t.p[0]+t.p[1]+t.p[2])/3.;t.id=ids[i];}
+ for(int i=0;i<n;i++){Tri&t=m.t[i];for(int j=0;j<3;j++){const float *v=data+18*i+6*j;t.p[j]={v[0],v[1],v[2]};t.n[j]={v[3],v[4],v[5]}; /* Preserve raw interpolated normals; normalize once at actual hit. */t.box.add(t.p[j]);}t.center=(t.p[0]+t.p[1]+t.p[2])/3.;t.id=ids[i];}
  m.nodes.reserve(n*2);build(m,0,n);return m.nodes.size();
 }
 static bool clip(double o,double d,double lo,double hi,double &a,double&b){if(abs(d)<1e-15)return o>=lo&&o<=hi;double u=(lo-o)/d,v=(hi-o)/d;if(u>v)swap(u,v);a=max(a,u);b=min(b,v);return a<=b;}
