@@ -106,7 +106,7 @@ def mannequin():
  return m
 def setup():
  clear();mannequin();sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=SAMPLES
- sc.cycles.use_denoising=bool(STUDIO==2);sc.cycles.use_adaptive_sampling=False;sc.cycles.seed=SEED
+ sc.cycles.use_denoising=False;sc.cycles.use_adaptive_sampling=False;sc.cycles.seed=SEED
  sc.cycles.max_bounces=7;sc.cycles.transparent_max_bounces=24;sc.cycles.glossy_bounces=4;sc.cycles.diffuse_bounces=3
  sc.render.resolution_x=RES;sc.render.resolution_y=RES;sc.render.resolution_percentage=100
  sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.film_transparent=bool(MASK)
