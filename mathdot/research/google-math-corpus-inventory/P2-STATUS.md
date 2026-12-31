@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,376 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,436 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -62,3 +62,9 @@ Previous canonical pin `614a2fabf2294438f6c764fd7d5321e8ad3c0b66`. Re-fetched al
 - TSV38 is a verbatim copy of the separately [reconciled six selected source-only receipts](https://github.com/kasherdata/Mathdot/blob/a4a5e1acd0162bcefc9c0dfa1cf1042191b2de30/mathdot/research/public-proof-intake-grumbus-1376/tao-six-selected.tsv), blob `47cf14db796e228f53da483daf5c3a0306be08d2`. Prior source-only archive `a7ec5194e008b1d4c0252388142ac66e853491c9` had 18 actual sources: seven selected P2 identities, one already canonical (2112.14162), six additional selected distinct. Those six exact source blobs and ranges were independently rechecked, including extension of thm_main_stability at 2109.02494 to actual body L737–760; eleven nonselected works are not counted. **1,376/11,003** cumulative, 9,627 remaining.
 
 Future deduplicate TSV01–38 plus the earlier 17 separate IDs as a union. Source bodies screened only; none of these receipts imply theorem validity, proof dependency verification, native integration or graphics measurement.
+
+## 39th batch
+
+Previous canonical pin `f1b7639708ad6e1e8c8d09f30fcfbd1de69ae21f`. Re-fetched canonical TSVs 01–38 and 17 separately tracked IDs, exact union 1,376. Reconstructed the 25 metadata-checkpoint files at that pin (11,003 distinct selected P2 IDs). All 60 additional works have exact selected metadata membership and are unique, disjoint from prior 1,376 and the earlier entire 18-work Tao source-only register.
+
+TSV39 verbatim adopted from [60-work research receipt](https://github.com/kasherdata/Mathdot/blob/61edd6453b40fce725aa936761929cc75ca97581/mathdot/research/public-proof-intake-grumbus-1436-perf/p2-source-statements-39.tsv), blob `cace27891b7bd3e114f231ea42e256726b3ad1fc`; [120-anchor register](https://github.com/kasherdata/Mathdot/blob/61edd6453b40fce725aa936761929cc75ca97581/mathdot/research/public-proof-intake-grumbus-1436-perf/selected-anchor-register.tsv), blob `9ac966d73194aaa4d814a141b52ab41140190ab0`. Source module and README identities pinned; 51,001 source module lines received but only selected declarations and actual body excerpts screened. No Lean execution, theorem/dependency validation or native engine measurement. **1,436/11,003 cumulative, 9,567 remaining.** Future deduplicate TSVs 01–39 plus the earlier 17 separate IDs as a union.
