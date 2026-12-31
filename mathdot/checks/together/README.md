@@ -53,7 +53,7 @@ It also has the fix for SDFGI's occlusion on Direct3D 12 (light through ceilings
 | `cloth-1`, `-2` | Six figures with a cape and a robe, on bones and moving. Look at **whole frame ms** | about 4.4 ms of processor time for one figure |
 | `above-13`, `-14` | All off and all on at 1440p (needs a 2560x1440 screen) | 17.0, 16.3 ms for a whole frame |
 | `light3-face`, `light3-hall` | Bounced light in the shade and in a hall, Godot's best and the new one | |
-| `light3-hall-turned-2` | The same hall turned by 45° | |
+| `light3-hall-turned` | The same hall turned by 45°, Godot's best and the new one | |
 
 ## Questions
 
