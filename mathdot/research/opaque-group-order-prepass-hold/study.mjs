@@ -101,5 +101,7 @@ for(let name of ["corridor","courtyard","market","adversarial"])for(let cam of c
 // Explicit depth tie negative control: two coplanar different materials, depth compare <=/equal, last wins.
 // A distant D24 reverse-depth quantization example: distinct world depth can become same stored depth.
 const d24=z=>Math.round((.1/z)*((1<<24)-1));
-const negative={coplanar_owner_native:"B",coplanar_owner_reordered:"A",d24_near:d24(100),d24_far:d24(100.0001),strict_depth_order_required:true};
+function tieOwner(order,quant){let best=-Infinity;for(let o of order)best=Math.max(best,quant(o.z));let color=null,writes=0;for(let o of order)if(quant(o.z)===best){color=o.id;writes++;}return{color,writes,best};}
+let coplanar=[{id:"A",z:10},{id:"B",z:10}],nearTie=[{id:"A",z:100},{id:"B",z:100.0001}];
+const negative={coplanar_native:tieOwner(coplanar,z=>.1/z),coplanar_reordered:tieOwner([...coplanar].reverse(),z=>.1/z),d24_distinct_depth_native:tieOwner(nearTie,d24),d24_distinct_depth_reordered:tieOwner([...nearTie].reverse(),d24),unquantized_distinct_native:tieOwner(nearTie,z=>.1/z),unquantized_distinct_reordered:tieOwner([...nearTie].reverse(),z=>.1/z),strict_depth_order_required:true};
 console.log(JSON.stringify({results,negative},null,2));
