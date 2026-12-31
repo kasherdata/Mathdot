@@ -39,11 +39,11 @@ def analytic(name,x,y,phase):
         return .14+a[...,None]*np.array([.70,.51,.36])
     raise ValueError(name)
 def sample(name,h,w,ratio,phase,n=8):
-    yy,xx=np.meshgrid(np.arange(h)+.5,np.arange(w)+.5,indexing='ij');x=xx*ratio;y=yy*ratio
+    yy,xx=np.meshgrid(np.arange(h)+.5,np.arange(w)+.5,indexing='ij');rx=W/w;ry=H/h;x=xx*rx;y=yy*ry
     z=np.zeros((h,w,3))
     for t in (np.arange(n)+.5)/n-.5:
         for s in (np.arange(n)+.5)/n-.5:
-            z+=np.broadcast_to(analytic(name,x+s*ratio,y+t*ratio,phase),(h,w,3))
+            z+=np.broadcast_to(analytic(name,x+s*rx,y+t*ry,phase),(h,w,3))
     return np.clip(z/(n*n),0,1)
 def lanczos_weights(n,m):
     r=m/n;p=(np.arange(m)+.5)/r-.5;q=p[:,None]-np.arange(n)[None,:]
