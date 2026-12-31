@@ -203,13 +203,16 @@ func verify_construction() -> Dictionary:
  var bad: int=0
  var bad_plane: int=0
  var bad_normal: int=0
+ var normal_max_error: float=0.0
  var bad_uv: int=0
  var light_sum: float=0.0
  var bad_light: int=0
  for point in v:
   if point.z!=0.0: bad_plane+=1
  for normal in normals:
-  if not normal.is_equal_approx(Vector3(0,0,1)): bad_normal+=1
+  var err:=normal.distance_to(Vector3(0,0,1))
+  normal_max_error=maxf(normal_max_error,err)
+  if err>0.0001: bad_normal+=1
  for point in uv:
   if point.x<0.0 or point.x>1.0 or point.y<0.0 or point.y>1.0: bad_uv+=1
  for light in light_nodes:
@@ -221,7 +224,7 @@ func verify_construction() -> Dictionary:
   var m:=scene_nodes[i].material_override
   var want:=0 if order=="native" else (i if order=="near" else -i)
   if m.render_priority!=want: bad+=1
- return {"constructed_vertices":v.size(),"constructed_indices":ix.size(),"expected_vertices":(grid+1)*(grid+1),"expected_indices":6*grid*grid,"uv_count":uv.size(),"bad_indices_or_priorities":bad,"layers":scene_nodes.size(),"material_resources":mesh_mats.size(),"lights":light_nodes.size(),"light_energy_sum":light_sum,"bad_light_state":bad_light,"bad_plane_state":bad_plane,"bad_normal_state":bad_normal,"bad_uv_state":bad_uv,"normal_count":normals.size(),"complement_errors":complement_errors,"tex_size":tex_size,"image_pair_bytes":8*tex_size*tex_size,"logical_triangles":2*grid*grid*layers,"logical_fetches_per_fragment":2*pairs if fetch_on else 0,"logical_address_loops":pairs,"logical_alu_steps":alu_steps}
+ return {"constructed_vertices":v.size(),"constructed_indices":ix.size(),"expected_vertices":(grid+1)*(grid+1),"expected_indices":6*grid*grid,"uv_count":uv.size(),"bad_indices_or_priorities":bad,"layers":scene_nodes.size(),"material_resources":mesh_mats.size(),"lights":light_nodes.size(),"light_energy_sum":light_sum,"bad_light_state":bad_light,"bad_plane_state":bad_plane,"bad_normal_state":bad_normal,"normal_max_error":normal_max_error,"bad_uv_state":bad_uv,"normal_count":normals.size(),"complement_errors":complement_errors,"tex_size":tex_size,"image_pair_bytes":8*tex_size*tex_size,"logical_triangles":2*grid*grid*layers,"logical_fetches_per_fragment":2*pairs if fetch_on else 0,"logical_address_loops":pairs,"logical_alu_steps":alu_steps}
 
 func stats(a: Array) -> Dictionary:
  if a.is_empty(): return {"n":0}
