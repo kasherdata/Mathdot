@@ -553,9 +553,32 @@ Known limitations: made without a graphics card, so no frame times. Built and
   is in the README.
 ```
 
+### CLEAN-EDGES
+
+```
+Task ID: CLEAN-EDGES
+Owner: Cloud Claude, edges lane
+Status: comparing Godot's smoothing with 64 samples a pixel, in motion
+Base commit and branch: review/claude-cloud-reflections-3 (430e21d2),
+  review/claude-cloud-clean-edges
+Reserved source paths:
+  servers/rendering/renderer_rd/effects/taa.cpp, .h
+  servers/rendering/renderer_rd/shaders/effects/taa_*.glsl
+  mathdot/checks/clean-edges/, mathdot/research/clean-edges/
+Other affected shared paths (small hooks): render_forward_clustered.cpp (the
+  call of TAA), scene_forward_aa_inc.glsl and the ALPHA_HASH_USED block in
+  scene_forward_clustered.glsl, rendering_server.cpp and ProjectSettings.xml
+  (settings under rendering/mathdot/clean_edges/*)
+Goal: calmer and sharper edges, hair, leaves and thin things while the camera
+  and characters move. Off by default.
+Non-goals: upscaling, FSR 2 and FSR 4 themselves, MSAA, FXAA, SMAA.
+Baseline and acceptance: the same moving scene with 64 samples a pixel. With the
+  switch off, pictures are identical to today's.
+```
+
 ## Not claimed, free to take
 
-Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, TAA or other anti-aliasing, F82 metal, or lightmap probes. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
+Everything that no claim above covers. In particular Cloud Claude is **not** working on textures and compression, dense geometry, F82 metal, or lightmap probes. Haze and fog now belong to SKY-CLOUDS, and reflections to RT-REFLECTIONS.
 
 ## Finished
 
