@@ -91,6 +91,8 @@ public:
 	struct PlaybackInfo {
 		double time = 0.0;
 		double delta = 0.0;
+		double previous_time = 0.0; // Only for ping-pong, where "time - delta" isn't the previous time after a turn.
+		bool has_previous_time = false;
 		double start = 0.0;
 		double end = 0.0;
 		bool seeked = false;
@@ -103,6 +105,17 @@ public:
 		// Everything inside of an added animation stays on the side of the outermost one.
 		AdditiveOrder get_input_order(AdditiveOrder p_order) const { return additive_order == ADDITIVE_NONE ? p_order : additive_order; }
 	};
+
+	// Whether a ping-pong animation changes its direction when a step goes past an end by p_overrun.
+	// Every further p_length is another turn, and two turns cancel out.
+	static bool is_pingpong_turned(double p_overrun, double p_length) {
+		double period = 2.0 * p_length;
+		if (!(p_length > 0.0) || !Math::is_finite(period) || !Math::is_finite(p_overrun)) {
+			return true;
+		}
+		double phase = Math::fposmod(p_overrun, period);
+		return phase > 0.0 && phase <= p_length;
+	}
 
 	struct AnimationInstance {
 		Ref<Animation> animation;

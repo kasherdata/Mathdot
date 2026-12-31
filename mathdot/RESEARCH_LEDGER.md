@@ -1288,3 +1288,12 @@ Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far a
 - `nonuniformEXT()` was enough for another shader with the same fault, but not here. Test both drivers after such a change, instead of trusting the qualifier.
 - A real game's hall with SDFGI: 10.4 ms per frame with and without. The floor got at most 4 of 255 brighter.
 - For other engines: never index an array of textures by a per-ray result without checking it on each driver.
+
+### 2026-12-31: Ping-pong animations, two repairs
+
+**REPAIRED, always on.** Reported by MrRenter in issue 17, reproduced on bf6c9467a2. The same lines are in official Godot 4.8.
+
+- **Direction after a long step.** A step that passed both ends turned the direction once instead of twice, so the animation went on the wrong way. Rule from MrRenter: with an overrun d past the first end and the length L, the direction changes if d mod 2L is above 0 and at most L. Used in AnimationPlayer and in AnimationTree.
+- **Root motion at the ends.** The mixer took "time minus step" for the previous time and started over at the other end, as for a repeating animation. A ping-pong animation has no such jump: its motion is the pose now minus the pose before, however often it turned. AnimationPlayer was wrong by up to two steps at every turn, AnimationTree by the length of the whole clip. Both now hand the real previous time to the mixer. This covers fades, blending, local root motion, custom timelines, position, turn and scale. MrRenter's patch covered one unblended AnimationPlayer.
+- Tests: `tests/scene/test_fork_animation_pingpong.cpp`, 8 cases; 6 of them fail without the repair. Repeating animations move as before.
+- For other engines: store the previous phase. It can't be worked out from the folded phase and the step.

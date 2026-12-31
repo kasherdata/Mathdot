@@ -1363,7 +1363,10 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 		bool seeked_backward = std::signbit(p_delta);
 #ifndef _3D_DISABLED
 		bool calc_root = !seeked || is_external_seeking;
-		int64_t skipped_loops = seeked ? 0 : _get_skipped_loops(a->get_loop_mode(), time, delta, start, end);
+		// A ping-pong animation turns at its ends instead of starting over there, so its motion is
+		// the way from the previous to the current time, however often it turned in between.
+		bool pingpong_step = ai.playback_info.has_previous_time && !seeked;
+		int64_t skipped_loops = seeked || pingpong_step ? 0 : _get_skipped_loops(a->get_loop_mode(), time, delta, start, end);
 #endif // _3D_DISABLED
 		LocalVector<TrackCache *> *t_cache = animation_track_num_to_track_cache.getptr(a);
 		ERR_CONTINUE_EDMSG(!t_cache, "No animation in cache.");
@@ -1414,7 +1417,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 						if (root_motion_local) {
 							rot_track = a->find_track(a->track_get_path(i), Animation::TYPE_ROTATION_3D);
 						}
-						double prev_time = time - delta;
+						double prev_time = pingpong_step ? ai.playback_info.previous_time : time - delta;
 						if (!backward) {
 							if (Animation::is_less_approx(prev_time, start)) {
 								switch (a->get_loop_mode()) {
@@ -1452,7 +1455,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 							Vector3 loc[2];
 							Quaternion rot;
 							if (!backward) {
-								if (Animation::is_greater_approx(prev_time, time)) {
+								if (!pingpong_step && Animation::is_greater_approx(prev_time, time)) {
 									Error err = a->try_position_track_interpolate(i, prev_time, &loc[0]);
 									if (err != OK) {
 										continue;
@@ -1468,7 +1471,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 									prev_time = start;
 								}
 							} else {
-								if (Animation::is_less_approx(prev_time, time)) {
+								if (!pingpong_step && Animation::is_less_approx(prev_time, time)) {
 									Error err = a->try_position_track_interpolate(i, prev_time, &loc[0]);
 									if (err != OK) {
 										continue;
@@ -1500,7 +1503,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 						} else {
 							Vector3 loc[2];
 							if (!backward) {
-								if (Animation::is_greater_approx(prev_time, time)) {
+								if (!pingpong_step && Animation::is_greater_approx(prev_time, time)) {
 									Error err = a->try_position_track_interpolate(i, prev_time, &loc[0]);
 									if (err != OK) {
 										continue;
@@ -1512,7 +1515,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 									prev_time = start;
 								}
 							} else {
-								if (Animation::is_less_approx(prev_time, time)) {
+								if (!pingpong_step && Animation::is_less_approx(prev_time, time)) {
 									Error err = a->try_position_track_interpolate(i, prev_time, &loc[0]);
 									if (err != OK) {
 										continue;
@@ -1576,7 +1579,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 					}
 					TrackCacheTransform *t = static_cast<TrackCacheTransform *>(track);
 					if (track->root_motion && calc_root) {
-						double prev_time = time - delta;
+						double prev_time = pingpong_step ? ai.playback_info.previous_time : time - delta;
 						if (!backward) {
 							if (Animation::is_less_approx(prev_time, start)) {
 								switch (a->get_loop_mode()) {
@@ -1612,7 +1615,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 						}
 						Quaternion rot[2];
 						if (!backward) {
-							if (Animation::is_greater_approx(prev_time, time)) {
+							if (!pingpong_step && Animation::is_greater_approx(prev_time, time)) {
 								Error err = a->try_rotation_track_interpolate(i, prev_time, &rot[0]);
 								if (err != OK) {
 									continue;
@@ -1624,7 +1627,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 								prev_time = start;
 							}
 						} else {
-							if (Animation::is_less_approx(prev_time, time)) {
+							if (!pingpong_step && Animation::is_less_approx(prev_time, time)) {
 								Error err = a->try_rotation_track_interpolate(i, prev_time, &rot[0]);
 								if (err != OK) {
 									continue;
@@ -1681,7 +1684,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 					}
 					TrackCacheTransform *t = static_cast<TrackCacheTransform *>(track);
 					if (track->root_motion && calc_root) {
-						double prev_time = time - delta;
+						double prev_time = pingpong_step ? ai.playback_info.previous_time : time - delta;
 						if (!backward) {
 							if (Animation::is_less_approx(prev_time, start)) {
 								switch (a->get_loop_mode()) {
@@ -1717,7 +1720,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 						}
 						Vector3 scale[2];
 						if (!backward) {
-							if (Animation::is_greater_approx(prev_time, time)) {
+							if (!pingpong_step && Animation::is_greater_approx(prev_time, time)) {
 								Error err = a->try_scale_track_interpolate(i, prev_time, &scale[0]);
 								if (err != OK) {
 									continue;
@@ -1729,7 +1732,7 @@ void AnimationMixer::_blend_process(double p_delta, bool p_update_only) {
 								prev_time = start;
 							}
 						} else {
-							if (Animation::is_less_approx(prev_time, time)) {
+							if (!pingpong_step && Animation::is_less_approx(prev_time, time)) {
 								Error err = a->try_scale_track_interpolate(i, prev_time, &scale[0]);
 								if (err != OK) {
 									continue;

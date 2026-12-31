@@ -194,11 +194,15 @@ void AnimationPlayer::_process_playback_data(PlaybackData &cd, double p_delta, f
 
 		case Animation::LOOP_PINGPONG: {
 			if (Animation::is_less_approx(next_pos, start) && Animation::is_greater_or_equal_approx(cd.pos, start)) {
-				cd.speed_scale *= -1.0;
+				if (is_pingpong_turned(start - next_pos, end - start)) {
+					cd.speed_scale *= -1.0;
+				}
 				looped_flag = Animation::LOOPED_FLAG_START;
 			}
 			if (Animation::is_greater_approx(next_pos, end) && Animation::is_less_or_equal_approx(cd.pos, end)) {
-				cd.speed_scale *= -1.0;
+				if (is_pingpong_turned(next_pos - end, end - start)) {
+					cd.speed_scale *= -1.0;
+				}
 				looped_flag = Animation::LOOPED_FLAG_END;
 			}
 			next_pos = Math::pingpong(next_pos - start, end - start) + start;
@@ -242,6 +246,8 @@ void AnimationPlayer::_process_playback_data(PlaybackData &cd, double p_delta, f
 	} else {
 		pi.time = next_pos;
 		pi.delta = delta;
+		pi.previous_time = prev_pos;
+		pi.has_previous_time = p_from->animation->get_loop_mode() == Animation::LOOP_PINGPONG;
 		pi.start = start;
 		pi.end = end;
 		pi.seeked = p_seeked;
