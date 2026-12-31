@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,137 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,165 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -40,3 +40,6 @@ At prior checkpoint 4460280874b9587895b2dfa21d4168f7ee434613, re-fetched TSVs 01
 
 
 32nd canonical TSV: `p2-source-statements-32.tsv` blob `e3f60916fd7b24dc264c58c662ee8d17f9b59bb3`, 27 new distinct selected 2019 works / 54 exact source declaration/body excerpt anchors, prior inventory `f65e68954a4872ec8bba9750605dbdf40bbb8d2d`. Exact [research intake](https://github.com/kasherdata/Mathdot/tree/4a355989df60ae9d7ec51bd3f3fb8018da07f755/mathdot/research/public-proof-intake-1137). Prior 1,110 + 27 = 1,137 distinct selected works. No full verification/native integration.
+
+
+33rd canonical TSV: `p2-source-statements-33.tsv` blob `980c8a555cef519ebcc9de433b594ea0bc3b241b`, 28 new distinct selected 2018 works / 56 exact source declaration/body excerpt anchors, prior inventory `6a996d570dc9b080be68fea5f542a47ef19c78cf`. Exact [research intake](https://github.com/kasherdata/Mathdot/tree/379d300064a086e67a819c1e1f962bdd524d4ec5/mathdot/research/public-proof-intake-1165). Prior 1,137 + 28 = 1,165 distinct selected works. No full verification/native integration.
