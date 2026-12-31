@@ -58,7 +58,8 @@ func material(k: int) -> StandardMaterial3D:
 func hash_bytes(a: PackedByteArray) -> String:
 	var h := HashingContext.new()
 	h.start(HashingContext.HASH_SHA256)
-	h.update(a)
+	if not a.is_empty():
+		h.update(a)
 	return h.finish().hex_encode()
 
 func surface_info(mesh: ArrayMesh) -> Dictionary:
