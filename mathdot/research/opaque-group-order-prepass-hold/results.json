@@ -1,0 +1,2537 @@
+{
+  "results": [
+    {
+      "scene": "corridor",
+      "camera": [
+        0,
+        0,
+        0
+      ],
+      "draws": 108,
+      "groups": 16,
+      "visible": 17876,
+      "total_covered": 404198,
+      "meta8": {
+        "checks": 634854,
+        "viol": 0,
+        "metadataChecks": 30240,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 581094,
+        "viol": 0,
+        "metadataChecks": 7560,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 35474,
+          "no_prepass_passed_samples": 35474,
+          "prepass_color_passed_samples": 17876,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 96
+        },
+        "depthCenter": {
+          "depth_pass_writes": 18951,
+          "no_prepass_passed_samples": 18951,
+          "prepass_color_passed_samples": 17876,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 79,
+          "material": 104,
+          "geometry": 107,
+          "repeat_runs": 107
+        },
+        "depthNear": {
+          "depth_pass_writes": 17876,
+          "no_prepass_passed_samples": 17876,
+          "prepass_color_passed_samples": 17876,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 81,
+          "material": 101,
+          "geometry": 101,
+          "repeat_runs": 103
+        },
+        "groupMin": {
+          "depth_pass_writes": 33262,
+          "no_prepass_passed_samples": 33262,
+          "prepass_color_passed_samples": 17876,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 11,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 96
+        },
+        "groupMedian": {
+          "depth_pass_writes": 46172,
+          "no_prepass_passed_samples": 46172,
+          "prepass_color_passed_samples": 17876,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 9,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 96
+        },
+        "coverage8": {
+          "depth_pass_writes": 35474,
+          "no_prepass_passed_samples": 35474,
+          "prepass_color_passed_samples": 17876,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 96
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 35474,
+          "no_prepass_passed_samples": 35474,
+          "prepass_color_passed_samples": 17876,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 96
+        },
+        "coverage16": {
+          "depth_pass_writes": 35474,
+          "no_prepass_passed_samples": 35474,
+          "prepass_color_passed_samples": 17876,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 96
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 35474,
+          "no_prepass_passed_samples": 35474,
+          "prepass_color_passed_samples": 17876,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 96
+        }
+      }
+    },
+    {
+      "scene": "corridor",
+      "camera": [
+        0.5,
+        0.15,
+        0.08
+      ],
+      "draws": 107,
+      "groups": 16,
+      "visible": 17694,
+      "total_covered": 377638,
+      "meta8": {
+        "checks": 595046,
+        "viol": 0,
+        "metadataChecks": 29960,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 551206,
+        "viol": 0,
+        "metadataChecks": 7490,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 35232,
+          "no_prepass_passed_samples": 35232,
+          "prepass_color_passed_samples": 17694,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 94
+        },
+        "depthCenter": {
+          "depth_pass_writes": 18190,
+          "no_prepass_passed_samples": 18190,
+          "prepass_color_passed_samples": 17694,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 84,
+          "material": 104,
+          "geometry": 106,
+          "repeat_runs": 106
+        },
+        "depthNear": {
+          "depth_pass_writes": 17917,
+          "no_prepass_passed_samples": 17917,
+          "prepass_color_passed_samples": 17694,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 85,
+          "material": 102,
+          "geometry": 105,
+          "repeat_runs": 106
+        },
+        "groupMin": {
+          "depth_pass_writes": 34254,
+          "no_prepass_passed_samples": 34254,
+          "prepass_color_passed_samples": 17694,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 12,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 94
+        },
+        "groupMedian": {
+          "depth_pass_writes": 43308,
+          "no_prepass_passed_samples": 43308,
+          "prepass_color_passed_samples": 17694,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 9,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 94
+        },
+        "coverage8": {
+          "depth_pass_writes": 35112,
+          "no_prepass_passed_samples": 35112,
+          "prepass_color_passed_samples": 17694,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 94
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 35237,
+          "no_prepass_passed_samples": 35237,
+          "prepass_color_passed_samples": 17694,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 94
+        },
+        "coverage16": {
+          "depth_pass_writes": 35237,
+          "no_prepass_passed_samples": 35237,
+          "prepass_color_passed_samples": 17694,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 94
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 35237,
+          "no_prepass_passed_samples": 35237,
+          "prepass_color_passed_samples": 17694,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 94
+        }
+      }
+    },
+    {
+      "scene": "corridor",
+      "camera": [
+        -0.7,
+        -0.1,
+        -0.11
+      ],
+      "draws": 103,
+      "groups": 16,
+      "visible": 17276,
+      "total_covered": 365603,
+      "meta8": {
+        "checks": 578595,
+        "viol": 0,
+        "metadataChecks": 28840,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 538915,
+        "viol": 0,
+        "metadataChecks": 7210,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 34959,
+          "no_prepass_passed_samples": 34959,
+          "prepass_color_passed_samples": 17276,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "depthCenter": {
+          "depth_pass_writes": 17725,
+          "no_prepass_passed_samples": 17725,
+          "prepass_color_passed_samples": 17276,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 75,
+          "material": 96,
+          "geometry": 100,
+          "repeat_runs": 100
+        },
+        "depthNear": {
+          "depth_pass_writes": 19539,
+          "no_prepass_passed_samples": 19539,
+          "prepass_color_passed_samples": 17276,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 75,
+          "material": 95,
+          "geometry": 99,
+          "repeat_runs": 99
+        },
+        "groupMin": {
+          "depth_pass_writes": 32265,
+          "no_prepass_passed_samples": 32265,
+          "prepass_color_passed_samples": 17276,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 11,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "groupMedian": {
+          "depth_pass_writes": 44943,
+          "no_prepass_passed_samples": 44943,
+          "prepass_color_passed_samples": 17276,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 8,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "coverage8": {
+          "depth_pass_writes": 34632,
+          "no_prepass_passed_samples": 34632,
+          "prepass_color_passed_samples": 17276,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 34525,
+          "no_prepass_passed_samples": 34525,
+          "prepass_color_passed_samples": 17276,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "coverage16": {
+          "depth_pass_writes": 34517,
+          "no_prepass_passed_samples": 34517,
+          "prepass_color_passed_samples": 17276,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 34626,
+          "no_prepass_passed_samples": 34626,
+          "prepass_color_passed_samples": 17276,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        }
+      }
+    },
+    {
+      "scene": "corridor",
+      "camera": [
+        1,
+        0.25,
+        0.16
+      ],
+      "draws": 101,
+      "groups": 16,
+      "visible": 16076,
+      "total_covered": 343365,
+      "meta8": {
+        "checks": 542149,
+        "viol": 0,
+        "metadataChecks": 28280,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 513861,
+        "viol": 0,
+        "metadataChecks": 7070,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 31955,
+          "no_prepass_passed_samples": 31955,
+          "prepass_color_passed_samples": 16076,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 90
+        },
+        "depthCenter": {
+          "depth_pass_writes": 16291,
+          "no_prepass_passed_samples": 16291,
+          "prepass_color_passed_samples": 16076,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 74,
+          "material": 97,
+          "geometry": 99,
+          "repeat_runs": 100
+        },
+        "depthNear": {
+          "depth_pass_writes": 19292,
+          "no_prepass_passed_samples": 19292,
+          "prepass_color_passed_samples": 16076,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 83,
+          "material": 96,
+          "geometry": 99,
+          "repeat_runs": 100
+        },
+        "groupMin": {
+          "depth_pass_writes": 32837,
+          "no_prepass_passed_samples": 32837,
+          "prepass_color_passed_samples": 16076,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 13,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 90
+        },
+        "groupMedian": {
+          "depth_pass_writes": 40254,
+          "no_prepass_passed_samples": 40254,
+          "prepass_color_passed_samples": 16076,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 7,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 90
+        },
+        "coverage8": {
+          "depth_pass_writes": 31823,
+          "no_prepass_passed_samples": 31823,
+          "prepass_color_passed_samples": 16076,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 90
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 32090,
+          "no_prepass_passed_samples": 32090,
+          "prepass_color_passed_samples": 16076,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 90
+        },
+        "coverage16": {
+          "depth_pass_writes": 31831,
+          "no_prepass_passed_samples": 31831,
+          "prepass_color_passed_samples": 16076,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 90
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 32090,
+          "no_prepass_passed_samples": 32090,
+          "prepass_color_passed_samples": 16076,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 90
+        }
+      }
+    },
+    {
+      "scene": "corridor",
+      "camera": [
+        -1.1,
+        0.2,
+        -0.18
+      ],
+      "draws": 95,
+      "groups": 16,
+      "visible": 15750,
+      "total_covered": 333482,
+      "meta8": {
+        "checks": 526442,
+        "viol": 0,
+        "metadataChecks": 26600,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 491946,
+        "viol": 0,
+        "metadataChecks": 6650,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 31647,
+          "no_prepass_passed_samples": 31647,
+          "prepass_color_passed_samples": 15750,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 47,
+          "repeat_runs": 85
+        },
+        "depthCenter": {
+          "depth_pass_writes": 15844,
+          "no_prepass_passed_samples": 15844,
+          "prepass_color_passed_samples": 15750,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 69,
+          "material": 91,
+          "geometry": 93,
+          "repeat_runs": 93
+        },
+        "depthNear": {
+          "depth_pass_writes": 18150,
+          "no_prepass_passed_samples": 18150,
+          "prepass_color_passed_samples": 15750,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 70,
+          "material": 94,
+          "geometry": 94,
+          "repeat_runs": 94
+        },
+        "groupMin": {
+          "depth_pass_writes": 42852,
+          "no_prepass_passed_samples": 42852,
+          "prepass_color_passed_samples": 15750,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 14,
+          "material": 16,
+          "geometry": 47,
+          "repeat_runs": 85
+        },
+        "groupMedian": {
+          "depth_pass_writes": 38754,
+          "no_prepass_passed_samples": 38754,
+          "prepass_color_passed_samples": 15750,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 9,
+          "material": 16,
+          "geometry": 47,
+          "repeat_runs": 85
+        },
+        "coverage8": {
+          "depth_pass_writes": 31121,
+          "no_prepass_passed_samples": 31121,
+          "prepass_color_passed_samples": 15750,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 47,
+          "repeat_runs": 85
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 31330,
+          "no_prepass_passed_samples": 31330,
+          "prepass_color_passed_samples": 15750,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 47,
+          "repeat_runs": 85
+        },
+        "coverage16": {
+          "depth_pass_writes": 31313,
+          "no_prepass_passed_samples": 31313,
+          "prepass_color_passed_samples": 15750,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 47,
+          "repeat_runs": 85
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 31294,
+          "no_prepass_passed_samples": 31294,
+          "prepass_color_passed_samples": 15750,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 47,
+          "repeat_runs": 85
+        }
+      }
+    },
+    {
+      "scene": "courtyard",
+      "camera": [
+        0,
+        0,
+        0
+      ],
+      "draws": 95,
+      "groups": 16,
+      "visible": 10272,
+      "total_covered": 14118,
+      "meta8": {
+        "checks": 16230,
+        "viol": 0,
+        "metadataChecks": 26600,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 14118,
+        "viol": 0,
+        "metadataChecks": 6650,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 11934,
+          "no_prepass_passed_samples": 11934,
+          "prepass_color_passed_samples": 10272,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 93
+        },
+        "depthCenter": {
+          "depth_pass_writes": 10272,
+          "no_prepass_passed_samples": 10272,
+          "prepass_color_passed_samples": 10272,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 68,
+          "material": 90,
+          "geometry": 94,
+          "repeat_runs": 94
+        },
+        "depthNear": {
+          "depth_pass_writes": 10272,
+          "no_prepass_passed_samples": 10272,
+          "prepass_color_passed_samples": 10272,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 73,
+          "material": 90,
+          "geometry": 92,
+          "repeat_runs": 94
+        },
+        "groupMin": {
+          "depth_pass_writes": 12295,
+          "no_prepass_passed_samples": 12295,
+          "prepass_color_passed_samples": 10272,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 11,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 93
+        },
+        "groupMedian": {
+          "depth_pass_writes": 12038,
+          "no_prepass_passed_samples": 12038,
+          "prepass_color_passed_samples": 10272,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 12,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 93
+        },
+        "coverage8": {
+          "depth_pass_writes": 11460,
+          "no_prepass_passed_samples": 11460,
+          "prepass_color_passed_samples": 10272,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 10,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 93
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 11934,
+          "no_prepass_passed_samples": 11934,
+          "prepass_color_passed_samples": 10272,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 93
+        },
+        "coverage16": {
+          "depth_pass_writes": 11934,
+          "no_prepass_passed_samples": 11934,
+          "prepass_color_passed_samples": 10272,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 93
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 11934,
+          "no_prepass_passed_samples": 11934,
+          "prepass_color_passed_samples": 10272,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 93
+        }
+      }
+    },
+    {
+      "scene": "courtyard",
+      "camera": [
+        0.5,
+        0.15,
+        0.08
+      ],
+      "draws": 93,
+      "groups": 16,
+      "visible": 9189,
+      "total_covered": 12767,
+      "meta8": {
+        "checks": 14431,
+        "viol": 0,
+        "metadataChecks": 26040,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 12767,
+        "viol": 0,
+        "metadataChecks": 6510,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 10867,
+          "no_prepass_passed_samples": 10867,
+          "prepass_color_passed_samples": 9189,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 90
+        },
+        "depthCenter": {
+          "depth_pass_writes": 9192,
+          "no_prepass_passed_samples": 9192,
+          "prepass_color_passed_samples": 9189,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 68,
+          "material": 90,
+          "geometry": 93,
+          "repeat_runs": 93
+        },
+        "depthNear": {
+          "depth_pass_writes": 9195,
+          "no_prepass_passed_samples": 9195,
+          "prepass_color_passed_samples": 9189,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 69,
+          "material": 88,
+          "geometry": 91,
+          "repeat_runs": 91
+        },
+        "groupMin": {
+          "depth_pass_writes": 11243,
+          "no_prepass_passed_samples": 11243,
+          "prepass_color_passed_samples": 9189,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 12,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 90
+        },
+        "groupMedian": {
+          "depth_pass_writes": 10861,
+          "no_prepass_passed_samples": 10861,
+          "prepass_color_passed_samples": 9189,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 13,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 90
+        },
+        "coverage8": {
+          "depth_pass_writes": 10321,
+          "no_prepass_passed_samples": 10321,
+          "prepass_color_passed_samples": 9189,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 10,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 90
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 10867,
+          "no_prepass_passed_samples": 10867,
+          "prepass_color_passed_samples": 9189,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 90
+        },
+        "coverage16": {
+          "depth_pass_writes": 10867,
+          "no_prepass_passed_samples": 10867,
+          "prepass_color_passed_samples": 9189,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 90
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 10867,
+          "no_prepass_passed_samples": 10867,
+          "prepass_color_passed_samples": 9189,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 90
+        }
+      }
+    },
+    {
+      "scene": "courtyard",
+      "camera": [
+        -0.7,
+        -0.1,
+        -0.11
+      ],
+      "draws": 84,
+      "groups": 16,
+      "visible": 8951,
+      "total_covered": 12631,
+      "meta8": {
+        "checks": 14679,
+        "viol": 0,
+        "metadataChecks": 23520,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 12631,
+        "viol": 0,
+        "metadataChecks": 5880,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 10526,
+          "no_prepass_passed_samples": 10526,
+          "prepass_color_passed_samples": 8951,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 82
+        },
+        "depthCenter": {
+          "depth_pass_writes": 8951,
+          "no_prepass_passed_samples": 8951,
+          "prepass_color_passed_samples": 8951,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 61,
+          "material": 81,
+          "geometry": 83,
+          "repeat_runs": 83
+        },
+        "depthNear": {
+          "depth_pass_writes": 8951,
+          "no_prepass_passed_samples": 8951,
+          "prepass_color_passed_samples": 8951,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 65,
+          "material": 80,
+          "geometry": 82,
+          "repeat_runs": 82
+        },
+        "groupMin": {
+          "depth_pass_writes": 10581,
+          "no_prepass_passed_samples": 10581,
+          "prepass_color_passed_samples": 8951,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 11,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 82
+        },
+        "groupMedian": {
+          "depth_pass_writes": 10586,
+          "no_prepass_passed_samples": 10586,
+          "prepass_color_passed_samples": 8951,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 11,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 82
+        },
+        "coverage8": {
+          "depth_pass_writes": 9953,
+          "no_prepass_passed_samples": 9953,
+          "prepass_color_passed_samples": 8951,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 10,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 82
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 10520,
+          "no_prepass_passed_samples": 10520,
+          "prepass_color_passed_samples": 8951,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 82
+        },
+        "coverage16": {
+          "depth_pass_writes": 10526,
+          "no_prepass_passed_samples": 10526,
+          "prepass_color_passed_samples": 8951,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 82
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 10526,
+          "no_prepass_passed_samples": 10526,
+          "prepass_color_passed_samples": 8951,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 82
+        }
+      }
+    },
+    {
+      "scene": "courtyard",
+      "camera": [
+        1,
+        0.25,
+        0.16
+      ],
+      "draws": 81,
+      "groups": 16,
+      "visible": 8302,
+      "total_covered": 11755,
+      "meta8": {
+        "checks": 13739,
+        "viol": 0,
+        "metadataChecks": 22680,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 11755,
+        "viol": 0,
+        "metadataChecks": 5670,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 9894,
+          "no_prepass_passed_samples": 9894,
+          "prepass_color_passed_samples": 8302,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 78
+        },
+        "depthCenter": {
+          "depth_pass_writes": 8302,
+          "no_prepass_passed_samples": 8302,
+          "prepass_color_passed_samples": 8302,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 59,
+          "material": 77,
+          "geometry": 80,
+          "repeat_runs": 80
+        },
+        "depthNear": {
+          "depth_pass_writes": 8310,
+          "no_prepass_passed_samples": 8310,
+          "prepass_color_passed_samples": 8302,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 67,
+          "material": 79,
+          "geometry": 81,
+          "repeat_runs": 81
+        },
+        "groupMin": {
+          "depth_pass_writes": 10354,
+          "no_prepass_passed_samples": 10354,
+          "prepass_color_passed_samples": 8302,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 12,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 78
+        },
+        "groupMedian": {
+          "depth_pass_writes": 9756,
+          "no_prepass_passed_samples": 9756,
+          "prepass_color_passed_samples": 8302,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 13,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 78
+        },
+        "coverage8": {
+          "depth_pass_writes": 9420,
+          "no_prepass_passed_samples": 9420,
+          "prepass_color_passed_samples": 8302,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 12,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 78
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 9810,
+          "no_prepass_passed_samples": 9810,
+          "prepass_color_passed_samples": 8302,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 78
+        },
+        "coverage16": {
+          "depth_pass_writes": 9894,
+          "no_prepass_passed_samples": 9894,
+          "prepass_color_passed_samples": 8302,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 78
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 9894,
+          "no_prepass_passed_samples": 9894,
+          "prepass_color_passed_samples": 8302,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 78
+        }
+      }
+    },
+    {
+      "scene": "courtyard",
+      "camera": [
+        -1.1,
+        0.2,
+        -0.18
+      ],
+      "draws": 76,
+      "groups": 16,
+      "visible": 8086,
+      "total_covered": 11643,
+      "meta8": {
+        "checks": 13883,
+        "viol": 0,
+        "metadataChecks": 21280,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 11899,
+        "viol": 0,
+        "metadataChecks": 5320,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 9508,
+          "no_prepass_passed_samples": 9508,
+          "prepass_color_passed_samples": 8086,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 74
+        },
+        "depthCenter": {
+          "depth_pass_writes": 8090,
+          "no_prepass_passed_samples": 8090,
+          "prepass_color_passed_samples": 8086,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 57,
+          "material": 74,
+          "geometry": 75,
+          "repeat_runs": 75
+        },
+        "depthNear": {
+          "depth_pass_writes": 8086,
+          "no_prepass_passed_samples": 8086,
+          "prepass_color_passed_samples": 8086,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 62,
+          "material": 73,
+          "geometry": 74,
+          "repeat_runs": 74
+        },
+        "groupMin": {
+          "depth_pass_writes": 9380,
+          "no_prepass_passed_samples": 9380,
+          "prepass_color_passed_samples": 8086,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 12,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 74
+        },
+        "groupMedian": {
+          "depth_pass_writes": 9543,
+          "no_prepass_passed_samples": 9543,
+          "prepass_color_passed_samples": 8086,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 14,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 74
+        },
+        "coverage8": {
+          "depth_pass_writes": 8986,
+          "no_prepass_passed_samples": 8986,
+          "prepass_color_passed_samples": 8086,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 10,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 74
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 9493,
+          "no_prepass_passed_samples": 9493,
+          "prepass_color_passed_samples": 8086,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 74
+        },
+        "coverage16": {
+          "depth_pass_writes": 9381,
+          "no_prepass_passed_samples": 9381,
+          "prepass_color_passed_samples": 8086,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 74
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 9508,
+          "no_prepass_passed_samples": 9508,
+          "prepass_color_passed_samples": 8086,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 45,
+          "repeat_runs": 74
+        }
+      }
+    },
+    {
+      "scene": "market",
+      "camera": [
+        0,
+        0,
+        0
+      ],
+      "draws": 145,
+      "groups": 20,
+      "visible": 17920,
+      "total_covered": 156736,
+      "meta8": {
+        "checks": 245120,
+        "viol": 0,
+        "metadataChecks": 40600,
+        "pairChecks": 106400
+      },
+      "meta16": {
+        "checks": 208704,
+        "viol": 0,
+        "metadataChecks": 10150,
+        "pairChecks": 26600
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 49660,
+          "no_prepass_passed_samples": 49660,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 132
+        },
+        "depthCenter": {
+          "depth_pass_writes": 18602,
+          "no_prepass_passed_samples": 18602,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 123,
+          "material": 143,
+          "geometry": 145,
+          "repeat_runs": 145
+        },
+        "depthNear": {
+          "depth_pass_writes": 17920,
+          "no_prepass_passed_samples": 17920,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 119,
+          "material": 141,
+          "geometry": 145,
+          "repeat_runs": 145
+        },
+        "groupMin": {
+          "depth_pass_writes": 41677,
+          "no_prepass_passed_samples": 41677,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 18,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 132
+        },
+        "groupMedian": {
+          "depth_pass_writes": 39757,
+          "no_prepass_passed_samples": 39757,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 16,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 132
+        },
+        "coverage8": {
+          "depth_pass_writes": 39569,
+          "no_prepass_passed_samples": 39569,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 12,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 132
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 48156,
+          "no_prepass_passed_samples": 48156,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 132
+        },
+        "coverage16": {
+          "depth_pass_writes": 40144,
+          "no_prepass_passed_samples": 40144,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 16,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 132
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 49049,
+          "no_prepass_passed_samples": 49049,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 132
+        }
+      }
+    },
+    {
+      "scene": "market",
+      "camera": [
+        0.5,
+        0.15,
+        0.08
+      ],
+      "draws": 140,
+      "groups": 20,
+      "visible": 17920,
+      "total_covered": 154034,
+      "meta8": {
+        "checks": 240562,
+        "viol": 0,
+        "metadataChecks": 39200,
+        "pairChecks": 106400
+      },
+      "meta16": {
+        "checks": 202162,
+        "viol": 0,
+        "metadataChecks": 9800,
+        "pairChecks": 26600
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 49550,
+          "no_prepass_passed_samples": 49550,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 128
+        },
+        "depthCenter": {
+          "depth_pass_writes": 18880,
+          "no_prepass_passed_samples": 18880,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 113,
+          "material": 137,
+          "geometry": 139,
+          "repeat_runs": 139
+        },
+        "depthNear": {
+          "depth_pass_writes": 18398,
+          "no_prepass_passed_samples": 18398,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 112,
+          "material": 133,
+          "geometry": 138,
+          "repeat_runs": 139
+        },
+        "groupMin": {
+          "depth_pass_writes": 38327,
+          "no_prepass_passed_samples": 38327,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 17,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 128
+        },
+        "groupMedian": {
+          "depth_pass_writes": 38177,
+          "no_prepass_passed_samples": 38177,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 17,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 128
+        },
+        "coverage8": {
+          "depth_pass_writes": 39404,
+          "no_prepass_passed_samples": 39404,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 17,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 128
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 47594,
+          "no_prepass_passed_samples": 47594,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 128
+        },
+        "coverage16": {
+          "depth_pass_writes": 37331,
+          "no_prepass_passed_samples": 37331,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 17,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 128
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 48354,
+          "no_prepass_passed_samples": 48354,
+          "prepass_color_passed_samples": 17920,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 128
+        }
+      }
+    },
+    {
+      "scene": "market",
+      "camera": [
+        -0.7,
+        -0.1,
+        -0.11
+      ],
+      "draws": 142,
+      "groups": 20,
+      "visible": 17721,
+      "total_covered": 145104,
+      "meta8": {
+        "checks": 223888,
+        "viol": 0,
+        "metadataChecks": 39760,
+        "pairChecks": 106400
+      },
+      "meta16": {
+        "checks": 190416,
+        "viol": 0,
+        "metadataChecks": 9940,
+        "pairChecks": 26600
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 47398,
+          "no_prepass_passed_samples": 47398,
+          "prepass_color_passed_samples": 17721,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 129
+        },
+        "depthCenter": {
+          "depth_pass_writes": 18229,
+          "no_prepass_passed_samples": 18229,
+          "prepass_color_passed_samples": 17721,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 113,
+          "material": 139,
+          "geometry": 142,
+          "repeat_runs": 142
+        },
+        "depthNear": {
+          "depth_pass_writes": 17961,
+          "no_prepass_passed_samples": 17961,
+          "prepass_color_passed_samples": 17721,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 116,
+          "material": 135,
+          "geometry": 141,
+          "repeat_runs": 142
+        },
+        "groupMin": {
+          "depth_pass_writes": 42610,
+          "no_prepass_passed_samples": 42610,
+          "prepass_color_passed_samples": 17721,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 17,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 129
+        },
+        "groupMedian": {
+          "depth_pass_writes": 37600,
+          "no_prepass_passed_samples": 37600,
+          "prepass_color_passed_samples": 17721,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 16,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 129
+        },
+        "coverage8": {
+          "depth_pass_writes": 38712,
+          "no_prepass_passed_samples": 38712,
+          "prepass_color_passed_samples": 17721,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 16,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 129
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 46159,
+          "no_prepass_passed_samples": 46159,
+          "prepass_color_passed_samples": 17721,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 129
+        },
+        "coverage16": {
+          "depth_pass_writes": 41751,
+          "no_prepass_passed_samples": 41751,
+          "prepass_color_passed_samples": 17721,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 19,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 129
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 46480,
+          "no_prepass_passed_samples": 46480,
+          "prepass_color_passed_samples": 17721,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 129
+        }
+      }
+    },
+    {
+      "scene": "market",
+      "camera": [
+        1,
+        0.25,
+        0.16
+      ],
+      "draws": 135,
+      "groups": 20,
+      "visible": 17129,
+      "total_covered": 143564,
+      "meta8": {
+        "checks": 223436,
+        "viol": 0,
+        "metadataChecks": 37800,
+        "pairChecks": 106400
+      },
+      "meta16": {
+        "checks": 188364,
+        "viol": 0,
+        "metadataChecks": 9450,
+        "pairChecks": 26600
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 45165,
+          "no_prepass_passed_samples": 45165,
+          "prepass_color_passed_samples": 17129,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 126
+        },
+        "depthCenter": {
+          "depth_pass_writes": 18575,
+          "no_prepass_passed_samples": 18575,
+          "prepass_color_passed_samples": 17129,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 106,
+          "material": 131,
+          "geometry": 133,
+          "repeat_runs": 133
+        },
+        "depthNear": {
+          "depth_pass_writes": 17523,
+          "no_prepass_passed_samples": 17523,
+          "prepass_color_passed_samples": 17129,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 106,
+          "material": 132,
+          "geometry": 135,
+          "repeat_runs": 135
+        },
+        "groupMin": {
+          "depth_pass_writes": 36026,
+          "no_prepass_passed_samples": 36026,
+          "prepass_color_passed_samples": 17129,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 16,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 126
+        },
+        "groupMedian": {
+          "depth_pass_writes": 34242,
+          "no_prepass_passed_samples": 34242,
+          "prepass_color_passed_samples": 17129,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 15,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 126
+        },
+        "coverage8": {
+          "depth_pass_writes": 35487,
+          "no_prepass_passed_samples": 35487,
+          "prepass_color_passed_samples": 17129,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 18,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 126
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 42366,
+          "no_prepass_passed_samples": 42366,
+          "prepass_color_passed_samples": 17129,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 126
+        },
+        "coverage16": {
+          "depth_pass_writes": 34891,
+          "no_prepass_passed_samples": 34891,
+          "prepass_color_passed_samples": 17129,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 19,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 126
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 45293,
+          "no_prepass_passed_samples": 45293,
+          "prepass_color_passed_samples": 17129,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 60,
+          "repeat_runs": 126
+        }
+      }
+    },
+    {
+      "scene": "market",
+      "camera": [
+        -1.1,
+        0.2,
+        -0.18
+      ],
+      "draws": 128,
+      "groups": 20,
+      "visible": 16578,
+      "total_covered": 133233,
+      "meta8": {
+        "checks": 203825,
+        "viol": 0,
+        "metadataChecks": 35840,
+        "pairChecks": 106400
+      },
+      "meta16": {
+        "checks": 172913,
+        "viol": 0,
+        "metadataChecks": 8960,
+        "pairChecks": 26600
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 42988,
+          "no_prepass_passed_samples": 42988,
+          "prepass_color_passed_samples": 16578,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 59,
+          "repeat_runs": 115
+        },
+        "depthCenter": {
+          "depth_pass_writes": 16741,
+          "no_prepass_passed_samples": 16741,
+          "prepass_color_passed_samples": 16578,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 110,
+          "material": 122,
+          "geometry": 128,
+          "repeat_runs": 128
+        },
+        "depthNear": {
+          "depth_pass_writes": 17084,
+          "no_prepass_passed_samples": 17084,
+          "prepass_color_passed_samples": 16578,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 103,
+          "material": 123,
+          "geometry": 126,
+          "repeat_runs": 128
+        },
+        "groupMin": {
+          "depth_pass_writes": 38819,
+          "no_prepass_passed_samples": 38819,
+          "prepass_color_passed_samples": 16578,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 19,
+          "material": 20,
+          "geometry": 59,
+          "repeat_runs": 115
+        },
+        "groupMedian": {
+          "depth_pass_writes": 35373,
+          "no_prepass_passed_samples": 35373,
+          "prepass_color_passed_samples": 16578,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 17,
+          "material": 20,
+          "geometry": 59,
+          "repeat_runs": 115
+        },
+        "coverage8": {
+          "depth_pass_writes": 33785,
+          "no_prepass_passed_samples": 33785,
+          "prepass_color_passed_samples": 16578,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 15,
+          "material": 20,
+          "geometry": 59,
+          "repeat_runs": 115
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 40975,
+          "no_prepass_passed_samples": 40975,
+          "prepass_color_passed_samples": 16578,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 59,
+          "repeat_runs": 115
+        },
+        "coverage16": {
+          "depth_pass_writes": 39654,
+          "no_prepass_passed_samples": 39654,
+          "prepass_color_passed_samples": 16578,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 17,
+          "material": 20,
+          "geometry": 59,
+          "repeat_runs": 115
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 41830,
+          "no_prepass_passed_samples": 41830,
+          "prepass_color_passed_samples": 16578,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 5,
+          "material": 20,
+          "geometry": 59,
+          "repeat_runs": 115
+        }
+      }
+    },
+    {
+      "scene": "adversarial",
+      "camera": [
+        0,
+        0,
+        0
+      ],
+      "draws": 96,
+      "groups": 16,
+      "visible": 17866,
+      "total_covered": 236606,
+      "meta8": {
+        "checks": 412030,
+        "viol": 0,
+        "metadataChecks": 26880,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 381246,
+        "viol": 0,
+        "metadataChecks": 6720,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 129563,
+          "no_prepass_passed_samples": 129563,
+          "prepass_color_passed_samples": 17866,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "depthCenter": {
+          "depth_pass_writes": 18199,
+          "no_prepass_passed_samples": 18199,
+          "prepass_color_passed_samples": 17866,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 67,
+          "material": 90,
+          "geometry": 94,
+          "repeat_runs": 94
+        },
+        "depthNear": {
+          "depth_pass_writes": 17866,
+          "no_prepass_passed_samples": 17866,
+          "prepass_color_passed_samples": 17866,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 65,
+          "material": 89,
+          "geometry": 96,
+          "repeat_runs": 96
+        },
+        "groupMin": {
+          "depth_pass_writes": 129563,
+          "no_prepass_passed_samples": 129563,
+          "prepass_color_passed_samples": 17866,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "groupMedian": {
+          "depth_pass_writes": 34794,
+          "no_prepass_passed_samples": 34794,
+          "prepass_color_passed_samples": 17866,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 10,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "coverage8": {
+          "depth_pass_writes": 23665,
+          "no_prepass_passed_samples": 23665,
+          "prepass_color_passed_samples": 17866,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 68014,
+          "no_prepass_passed_samples": 68014,
+          "prepass_color_passed_samples": 17866,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "coverage16": {
+          "depth_pass_writes": 24309,
+          "no_prepass_passed_samples": 24309,
+          "prepass_color_passed_samples": 17866,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 68014,
+          "no_prepass_passed_samples": 68014,
+          "prepass_color_passed_samples": 17866,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 91
+        }
+      }
+    },
+    {
+      "scene": "adversarial",
+      "camera": [
+        0.5,
+        0.15,
+        0.08
+      ],
+      "draws": 92,
+      "groups": 16,
+      "visible": 17039,
+      "total_covered": 230906,
+      "meta8": {
+        "checks": 399546,
+        "viol": 0,
+        "metadataChecks": 25760,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 372218,
+        "viol": 0,
+        "metadataChecks": 6440,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 127464,
+          "no_prepass_passed_samples": 127464,
+          "prepass_color_passed_samples": 17039,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 86
+        },
+        "depthCenter": {
+          "depth_pass_writes": 17536,
+          "no_prepass_passed_samples": 17536,
+          "prepass_color_passed_samples": 17039,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 66,
+          "material": 89,
+          "geometry": 91,
+          "repeat_runs": 91
+        },
+        "depthNear": {
+          "depth_pass_writes": 17039,
+          "no_prepass_passed_samples": 17039,
+          "prepass_color_passed_samples": 17039,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 62,
+          "material": 81,
+          "geometry": 92,
+          "repeat_runs": 92
+        },
+        "groupMin": {
+          "depth_pass_writes": 111411,
+          "no_prepass_passed_samples": 111411,
+          "prepass_color_passed_samples": 17039,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 8,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 86
+        },
+        "groupMedian": {
+          "depth_pass_writes": 34125,
+          "no_prepass_passed_samples": 34125,
+          "prepass_color_passed_samples": 17039,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 9,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 86
+        },
+        "coverage8": {
+          "depth_pass_writes": 22833,
+          "no_prepass_passed_samples": 22833,
+          "prepass_color_passed_samples": 17039,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 86
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 63479,
+          "no_prepass_passed_samples": 63479,
+          "prepass_color_passed_samples": 17039,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 86
+        },
+        "coverage16": {
+          "depth_pass_writes": 22833,
+          "no_prepass_passed_samples": 22833,
+          "prepass_color_passed_samples": 17039,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 86
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 68351,
+          "no_prepass_passed_samples": 68351,
+          "prepass_color_passed_samples": 17039,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 86
+        }
+      }
+    },
+    {
+      "scene": "adversarial",
+      "camera": [
+        -0.7,
+        -0.1,
+        -0.11
+      ],
+      "draws": 87,
+      "groups": 16,
+      "visible": 16936,
+      "total_covered": 226576,
+      "meta8": {
+        "checks": 396496,
+        "viol": 0,
+        "metadataChecks": 24360,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 367632,
+        "viol": 0,
+        "metadataChecks": 6090,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 122545,
+          "no_prepass_passed_samples": 122545,
+          "prepass_color_passed_samples": 16936,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 83
+        },
+        "depthCenter": {
+          "depth_pass_writes": 17546,
+          "no_prepass_passed_samples": 17546,
+          "prepass_color_passed_samples": 16936,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 64,
+          "material": 79,
+          "geometry": 87,
+          "repeat_runs": 87
+        },
+        "depthNear": {
+          "depth_pass_writes": 17218,
+          "no_prepass_passed_samples": 17218,
+          "prepass_color_passed_samples": 16936,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 58,
+          "material": 76,
+          "geometry": 87,
+          "repeat_runs": 87
+        },
+        "groupMin": {
+          "depth_pass_writes": 88654,
+          "no_prepass_passed_samples": 88654,
+          "prepass_color_passed_samples": 16936,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 10,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 83
+        },
+        "groupMedian": {
+          "depth_pass_writes": 32782,
+          "no_prepass_passed_samples": 32782,
+          "prepass_color_passed_samples": 16936,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 10,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 83
+        },
+        "coverage8": {
+          "depth_pass_writes": 23364,
+          "no_prepass_passed_samples": 23364,
+          "prepass_color_passed_samples": 16936,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 83
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 64526,
+          "no_prepass_passed_samples": 64526,
+          "prepass_color_passed_samples": 16936,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 83
+        },
+        "coverage16": {
+          "depth_pass_writes": 23558,
+          "no_prepass_passed_samples": 23558,
+          "prepass_color_passed_samples": 16936,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 83
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 65202,
+          "no_prepass_passed_samples": 65202,
+          "prepass_color_passed_samples": 16936,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 83
+        }
+      }
+    },
+    {
+      "scene": "adversarial",
+      "camera": [
+        1,
+        0.25,
+        0.16
+      ],
+      "draws": 83,
+      "groups": 16,
+      "visible": 15440,
+      "total_covered": 216190,
+      "meta8": {
+        "checks": 376958,
+        "viol": 0,
+        "metadataChecks": 23240,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 355454,
+        "viol": 0,
+        "metadataChecks": 5810,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 119569,
+          "no_prepass_passed_samples": 119569,
+          "prepass_color_passed_samples": 15440,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 79
+        },
+        "depthCenter": {
+          "depth_pass_writes": 15960,
+          "no_prepass_passed_samples": 15960,
+          "prepass_color_passed_samples": 15440,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 60,
+          "material": 80,
+          "geometry": 82,
+          "repeat_runs": 82
+        },
+        "depthNear": {
+          "depth_pass_writes": 15930,
+          "no_prepass_passed_samples": 15930,
+          "prepass_color_passed_samples": 15440,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 62,
+          "material": 78,
+          "geometry": 82,
+          "repeat_runs": 82
+        },
+        "groupMin": {
+          "depth_pass_writes": 77703,
+          "no_prepass_passed_samples": 77703,
+          "prepass_color_passed_samples": 15440,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 10,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 79
+        },
+        "groupMedian": {
+          "depth_pass_writes": 39665,
+          "no_prepass_passed_samples": 39665,
+          "prepass_color_passed_samples": 15440,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 11,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 79
+        },
+        "coverage8": {
+          "depth_pass_writes": 21085,
+          "no_prepass_passed_samples": 21085,
+          "prepass_color_passed_samples": 15440,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 79
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 68004,
+          "no_prepass_passed_samples": 68004,
+          "prepass_color_passed_samples": 15440,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 79
+        },
+        "coverage16": {
+          "depth_pass_writes": 21056,
+          "no_prepass_passed_samples": 21056,
+          "prepass_color_passed_samples": 15440,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 79
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 73186,
+          "no_prepass_passed_samples": 73186,
+          "prepass_color_passed_samples": 15440,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 48,
+          "repeat_runs": 79
+        }
+      }
+    },
+    {
+      "scene": "adversarial",
+      "camera": [
+        -1.1,
+        0.2,
+        -0.18
+      ],
+      "draws": 79,
+      "groups": 16,
+      "visible": 15585,
+      "total_covered": 212547,
+      "meta8": {
+        "checks": 373379,
+        "viol": 0,
+        "metadataChecks": 22120,
+        "pairChecks": 67200
+      },
+      "meta16": {
+        "checks": 349763,
+        "viol": 0,
+        "metadataChecks": 5530,
+        "pairChecks": 16800
+      },
+      "methods": {
+        "native": {
+          "depth_pass_writes": 115672,
+          "no_prepass_passed_samples": 115672,
+          "prepass_color_passed_samples": 15585,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 75
+        },
+        "depthCenter": {
+          "depth_pass_writes": 16299,
+          "no_prepass_passed_samples": 16299,
+          "prepass_color_passed_samples": 15585,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 59,
+          "material": 73,
+          "geometry": 79,
+          "repeat_runs": 79
+        },
+        "depthNear": {
+          "depth_pass_writes": 16403,
+          "no_prepass_passed_samples": 16403,
+          "prepass_color_passed_samples": 15585,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 50,
+          "material": 71,
+          "geometry": 78,
+          "repeat_runs": 78
+        },
+        "groupMin": {
+          "depth_pass_writes": 51791,
+          "no_prepass_passed_samples": 51791,
+          "prepass_color_passed_samples": 15585,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 14,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 75
+        },
+        "groupMedian": {
+          "depth_pass_writes": 39671,
+          "no_prepass_passed_samples": 39671,
+          "prepass_color_passed_samples": 15585,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 8,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 75
+        },
+        "coverage8": {
+          "depth_pass_writes": 21887,
+          "no_prepass_passed_samples": 21887,
+          "prepass_color_passed_samples": 15585,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 75
+        },
+        "shaderCoverage8": {
+          "depth_pass_writes": 66654,
+          "no_prepass_passed_samples": 66654,
+          "prepass_color_passed_samples": 15585,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 75
+        },
+        "coverage16": {
+          "depth_pass_writes": 21994,
+          "no_prepass_passed_samples": 21994,
+          "prepass_color_passed_samples": 15585,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 6,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 75
+        },
+        "shaderCoverage16": {
+          "depth_pass_writes": 74467,
+          "no_prepass_passed_samples": 74467,
+          "prepass_color_passed_samples": 15585,
+          "owner_mismatch": 0,
+          "prepass_color_owner_mismatch": 0,
+          "shader": 4,
+          "material": 16,
+          "geometry": 46,
+          "repeat_runs": 75
+        }
+      }
+    }
+  ],
+  "negative": {
+    "coplanar_native": {
+      "color": "B",
+      "writes": 2,
+      "best": 0.01
+    },
+    "coplanar_reordered": {
+      "color": "A",
+      "writes": 2,
+      "best": 0.01
+    },
+    "d24_distinct_depth_native": {
+      "color": "B",
+      "writes": 2,
+      "best": 16777
+    },
+    "d24_distinct_depth_reordered": {
+      "color": "A",
+      "writes": 2,
+      "best": 16777
+    },
+    "unquantized_distinct_native": {
+      "color": "A",
+      "writes": 1,
+      "best": 0.001
+    },
+    "unquantized_distinct_reordered": {
+      "color": "A",
+      "writes": 1,
+      "best": 0.001
+    },
+    "strict_depth_order_required": true
+  }
+}
