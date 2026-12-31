@@ -1,0 +1,858 @@
+[
+  {
+    "kind": 1,
+    "mode": "slow",
+    "frame": 0,
+    "metrics": {
+      "reference": [
+        0,
+        0
+      ],
+      "cache2": [
+        0.007399831696289375,
+        0.020845429053488337
+      ],
+      "rebuild20": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ],
+      "cache4": [
+        0.0036875847170960785,
+        0.010202319924067872
+      ],
+      "direct64": [
+        0.043014725888266735,
+        0.1569400237126728
+      ],
+      "stale0": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ],
+      "guard0.001": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ],
+      "guard0.003": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ],
+      "guard0.005": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ],
+      "angular lerp4": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ]
+    },
+    "guards": {
+      "0.001": {
+        "update_fraction": 1,
+        "shade_work": 1887440,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.003": {
+        "update_fraction": 1,
+        "shade_work": 1887440,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.005": {
+        "update_fraction": 1,
+        "shade_work": 1887440,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      }
+    },
+    "rebuild_shades": 1887440,
+    "cache4_shades": 4194304,
+    "direct64_shades": 1769472
+  },
+  {
+    "kind": 1,
+    "mode": "fast",
+    "frame": 0,
+    "metrics": {
+      "reference": [
+        0,
+        0
+      ],
+      "cache2": [
+        0.007399831696289375,
+        0.020845429053488337
+      ],
+      "rebuild20": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ],
+      "cache4": [
+        0.0036875847170960785,
+        0.010202319924067872
+      ],
+      "direct64": [
+        0.043014725888266735,
+        0.1569400237126728
+      ],
+      "stale0": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ],
+      "guard0.001": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ],
+      "guard0.003": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ],
+      "guard0.005": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ],
+      "angular lerp4": [
+        0.0037104956585652326,
+        0.010371039616370275
+      ]
+    },
+    "guards": {
+      "0.001": {
+        "update_fraction": 1,
+        "shade_work": 1887440,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.003": {
+        "update_fraction": 1,
+        "shade_work": 1887440,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.005": {
+        "update_fraction": 1,
+        "shade_work": 1887440,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      }
+    },
+    "rebuild_shades": 1887440,
+    "cache4_shades": 4194304,
+    "direct64_shades": 1769472
+  },
+  {
+    "kind": 1,
+    "mode": "fast",
+    "frame": 1,
+    "metrics": {
+      "reference": [
+        0,
+        0
+      ],
+      "cache2": [
+        0.015888086404953605,
+        0.03653912579850167
+      ],
+      "rebuild20": [
+        0.004906254271329532,
+        0.01770349177293982
+      ],
+      "cache4": [
+        0.004910254795490736,
+        0.01796074076600814
+      ],
+      "direct64": [
+        0.0492690790349812,
+        0.16972343313529814
+      ],
+      "stale0": [
+        0.030673195071771523,
+        0.10269684250762406
+      ],
+      "guard0.001": [
+        0.0049150499973809395,
+        0.01764911699980596
+      ],
+      "guard0.003": [
+        0.004922256572315363,
+        0.017607964056662068
+      ],
+      "guard0.005": [
+        0.004923101811547301,
+        0.01760378043380524
+      ],
+      "angular lerp4": [
+        0.032749888918098956,
+        0.10747263186851302
+      ]
+    },
+    "guards": {
+      "0.001": {
+        "update_fraction": 0.3136129379272461,
+        "shade_work": 1160187,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0003752708435058594,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.003": {
+        "update_fraction": 0.11135005950927734,
+        "shade_work": 583755,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.00128936767578125,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.005": {
+        "update_fraction": 0.09903621673583984,
+        "shade_work": 519235,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0021076202392578125,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      }
+    },
+    "rebuild_shades": 1887440,
+    "cache4_shades": 4194304,
+    "direct64_shades": 1769472,
+    "temporal": {
+      "reference": 0,
+      "cache2": 0.010194734272511548,
+      "rebuild20": 0.006827793437972302,
+      "cache4": 0.0068114731052303186,
+      "direct64": 0.05894108634114227,
+      "stale0": 0.02918848237976886,
+      "guard0.001": 0.006807539145509475,
+      "guard0.003": 0.006792225632691274,
+      "guard0.005": 0.006790589862264214,
+      "angular lerp4": 0.030694715621825314
+    }
+  },
+  {
+    "kind": 1,
+    "mode": "slow",
+    "frame": 1,
+    "metrics": {
+      "reference": [
+        0,
+        0
+      ],
+      "cache2": [
+        0.008768120690105073,
+        0.023187735058628353
+      ],
+      "rebuild20": [
+        0.004149754750371393,
+        0.011480409577111283
+      ],
+      "cache4": [
+        0.004135280997513429,
+        0.01143652205413266
+      ],
+      "direct64": [
+        0.045806110760142515,
+        0.16345341918431502
+      ],
+      "stale0": [
+        0.010433621889814332,
+        0.03245199935031357
+      ],
+      "guard0.001": [
+        0.004157829237622801,
+        0.011489162638656757
+      ],
+      "guard0.003": [
+        0.004159949107442057,
+        0.011491380765713075
+      ],
+      "guard0.005": [
+        0.004160496149940289,
+        0.011492091475128424
+      ],
+      "angular lerp4": [
+        0.008541751517647335,
+        0.02571572689650229
+      ]
+    },
+    "guards": {
+      "0.001": {
+        "update_fraction": 0.17110538482666016,
+        "shade_work": 859109,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.00007677078247070312,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.003": {
+        "update_fraction": 0.09656524658203125,
+        "shade_work": 506280,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0002422332763671875,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.005": {
+        "update_fraction": 0.07819938659667969,
+        "shade_work": 409990,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.000392913818359375,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      }
+    },
+    "rebuild_shades": 1887440,
+    "cache4_shades": 4194304,
+    "direct64_shades": 1769472,
+    "temporal": {
+      "reference": 0,
+      "cache2": 0.0019585686137510807,
+      "rebuild20": 0.0011580384569117098,
+      "cache4": 0.0010502807834682193,
+      "direct64": 0.0487184678594545,
+      "stale0": 0.007878722009709408,
+      "guard0.001": 0.0011614265903023841,
+      "guard0.003": 0.0011622886066752945,
+      "guard0.005": 0.0011625310399188521,
+      "angular lerp4": 0.005755227302483564
+    }
+  },
+  {
+    "kind": 1,
+    "mode": "slow",
+    "frame": 4,
+    "metrics": {
+      "reference": [
+        0,
+        0
+      ],
+      "cache2": [
+        0.010702242873490005,
+        0.027551697912363303
+      ],
+      "rebuild20": [
+        0.004020567645461421,
+        0.01176625691643179
+      ],
+      "cache4": [
+        0.004006742827843071,
+        0.011649840549633807
+      ],
+      "direct64": [
+        0.044026510654750724,
+        0.15930626783556784
+      ],
+      "stale0": [
+        0.022828566894966654,
+        0.08144767927008688
+      ],
+      "guard0.001": [
+        0.004047722448313476,
+        0.011787694088803126
+      ],
+      "guard0.003": [
+        0.004059405782462378,
+        0.011795614267458655
+      ],
+      "guard0.005": [
+        0.004060995267458137,
+        0.011796818898220027
+      ],
+      "angular lerp4": [
+        0.004020567645461421,
+        0.01176625691643179
+      ]
+    },
+    "guards": {
+      "0.001": {
+        "update_fraction": 0.22277545928955078,
+        "shade_work": 1017733,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0002617835998535156,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.003": {
+        "update_fraction": 0.1028909683227539,
+        "shade_work": 539445,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.000865936279296875,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.005": {
+        "update_fraction": 0.08899688720703125,
+        "shade_work": 466600,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.001361846923828125,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      }
+    },
+    "rebuild_shades": 1887440,
+    "cache4_shades": 4194304,
+    "direct64_shades": 1769472,
+    "temporal": {
+      "reference": 0,
+      "cache2": 0.0016352532753429571,
+      "rebuild20": 0.0014642762621966494,
+      "cache4": 0.001421758341880985,
+      "direct64": 0.05047810666457071,
+      "stale0": 0.007431386095267437,
+      "guard0.001": 0.0014617764281714565,
+      "guard0.003": 0.001460202891385566,
+      "guard0.005": 0.0014600611772221685,
+      "angular lerp4": 0.005969721519317755
+    }
+  },
+  {
+    "kind": 1,
+    "mode": "fast",
+    "frame": 2,
+    "metrics": {
+      "reference": [
+        0,
+        0
+      ],
+      "cache2": [
+        0.008392692814094816,
+        0.03434228749749237
+      ],
+      "rebuild20": [
+        0.005382259476197109,
+        0.019717497837573175
+      ],
+      "cache4": [
+        0.005409216046456275,
+        0.020064505710689847
+      ],
+      "direct64": [
+        0.03557037973161257,
+        0.16488548043936266
+      ],
+      "stale0": [
+        0.02239164495569433,
+        0.07548090800158963
+      ],
+      "guard0.001": [
+        0.005341388094977676,
+        0.01964654370801616
+      ],
+      "guard0.003": [
+        0.005243780641809851,
+        0.019485201774262485
+      ],
+      "guard0.005": [
+        0.005221284393696023,
+        0.01944130065316017
+      ],
+      "angular lerp4": [
+        0.01482207361172382,
+        0.0501906381971524
+      ]
+    },
+    "guards": {
+      "0.001": {
+        "update_fraction": 0.5856142044067383,
+        "shade_work": 1452925,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0005977153778076172,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.003": {
+        "update_fraction": 0.16359329223632812,
+        "shade_work": 842120,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0019369125366210938,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.005": {
+        "update_fraction": 0.11844730377197266,
+        "shade_work": 620853,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0033636093139648438,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      }
+    },
+    "rebuild_shades": 1887440,
+    "cache4_shades": 4194304,
+    "direct64_shades": 1769472,
+    "temporal": {
+      "reference": 0,
+      "cache2": 0.017552608761985264,
+      "rebuild20": 0.008937927756332356,
+      "cache4": 0.00896535146674414,
+      "direct64": 0.05703886085236612,
+      "stale0": 0.028507857794707464,
+      "guard0.001": 0.008933624019502727,
+      "guard0.003": 0.008881259199150412,
+      "guard0.005": 0.00886673114656243,
+      "angular lerp4": 0.023052316696401988
+    }
+  },
+  {
+    "kind": 1,
+    "mode": "fast",
+    "frame": 3,
+    "metrics": {
+      "reference": [
+        0,
+        0
+      ],
+      "cache2": [
+        0.008861179320776801,
+        0.03658204524641246
+      ],
+      "rebuild20": [
+        0.0022289807761023657,
+        0.007613072532851086
+      ],
+      "cache4": [
+        0.002226509131065141,
+        0.00761754314934121
+      ],
+      "direct64": [
+        0.022833321308516487,
+        0.13254193835898048
+      ],
+      "stale0": [
+        0.02766745405264284,
+        0.09405012891931719
+      ],
+      "guard0.001": [
+        0.0022457040587867817,
+        0.007646745756455769
+      ],
+      "guard0.003": [
+        0.0023899604481322566,
+        0.007913124927251772
+      ],
+      "guard0.005": [
+        0.0024774515355410224,
+        0.008072417665745613
+      ],
+      "angular lerp4": [
+        0.006338781341865585,
+        0.022351533066860607
+      ]
+    },
+    "guards": {
+      "0.001": {
+        "update_fraction": 0.8290872573852539,
+        "shade_work": 1708225,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0006849765777587891,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.003": {
+        "update_fraction": 0.31043052673339844,
+        "shade_work": 1161766,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0023956298828125,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.005": {
+        "update_fraction": 0.18469715118408203,
+        "shade_work": 935389,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0038690567016601562,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      }
+    },
+    "rebuild_shades": 1887440,
+    "cache4_shades": 4194304,
+    "direct64_shades": 1769472,
+    "temporal": {
+      "reference": 0,
+      "cache2": 0.013068891847143297,
+      "rebuild20": 0.00701990358269691,
+      "cache4": 0.007035822814777707,
+      "direct64": 0.04116085133644623,
+      "stale0": 0.015067243004064323,
+      "guard0.001": 0.007004263754872866,
+      "guard0.003": 0.007083763236792098,
+      "guard0.005": 0.0071530568778269115,
+      "angular lerp4": 0.010973274328574811
+    }
+  },
+  {
+    "kind": 1,
+    "mode": "fast",
+    "frame": 4,
+    "metrics": {
+      "reference": [
+        0,
+        0
+      ],
+      "cache2": [
+        0.0033352156297441152,
+        0.015190040199099175
+      ],
+      "rebuild20": [
+        0.001418198116290004,
+        0.006656886320911268
+      ],
+      "cache4": [
+        0.0014130323003586774,
+        0.006668522355540456
+      ],
+      "direct64": [
+        0.01583202928148532,
+        0.10927215108422701
+      ],
+      "stale0": [
+        0.0311648623929184,
+        0.10105702186077761
+      ],
+      "guard0.001": [
+        0.0014153451598825598,
+        0.0066412222851282
+      ],
+      "guard0.003": [
+        0.0013944883445032722,
+        0.006355582377176545
+      ],
+      "guard0.005": [
+        0.0014423158064728338,
+        0.006082254777013756
+      ],
+      "angular lerp4": [
+        0.001418198116290004,
+        0.006656886320911268
+      ]
+    },
+    "guards": {
+      "0.001": {
+        "update_fraction": 0.9529504776000977,
+        "shade_work": 1838105,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.000756382942199707,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.003": {
+        "update_fraction": 0.5462646484375,
+        "shade_work": 1411664,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.002483844757080078,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.005": {
+        "update_fraction": 0.34177207946777344,
+        "shade_work": 1197238,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.004169940948486328,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      }
+    },
+    "rebuild_shades": 1887440,
+    "cache4_shades": 4194304,
+    "direct64_shades": 1769472,
+    "temporal": {
+      "reference": 0,
+      "cache2": 0.008924392882100661,
+      "rebuild20": 0.0033558304344414066,
+      "cache4": 0.003354842577928595,
+      "direct64": 0.026427318881827432,
+      "stale0": 0.006829149835847584,
+      "guard0.001": 0.0033659139841207787,
+      "guard0.003": 0.003371695794877248,
+      "guard0.005": 0.003328749336735302,
+      "angular lerp4": 0.006317017188832678
+    }
+  },
+  {
+    "kind": 1,
+    "mode": "slow",
+    "frame": 2,
+    "metrics": {
+      "reference": [
+        0,
+        0
+      ],
+      "cache2": [
+        0.009878892573314979,
+        0.02563351862676069
+      ],
+      "rebuild20": [
+        0.004340648609082229,
+        0.01222994697805919
+      ],
+      "cache4": [
+        0.004308965873139481,
+        0.01201708050798621
+      ],
+      "direct64": [
+        0.04734945215254398,
+        0.16985536336929788
+      ],
+      "stale0": [
+        0.016231275962652367,
+        0.05330536181481863
+      ],
+      "guard0.001": [
+        0.004356312567379487,
+        0.01224777113941136
+      ],
+      "guard0.003": [
+        0.0043611262465580326,
+        0.0122529600638779
+      ],
+      "guard0.005": [
+        0.0043620964559401,
+        0.012254042381664708
+      ],
+      "angular lerp4": [
+        0.010450815292861161,
+        0.03236063825402705
+      ]
+    },
+    "guards": {
+      "0.001": {
+        "update_fraction": 0.185546875,
+        "shade_work": 912256,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.00014591217041015625,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.003": {
+        "update_fraction": 0.09887886047363281,
+        "shade_work": 518410,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0005016326904296875,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.005": {
+        "update_fraction": 0.08221054077148438,
+        "shade_work": 431020,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.00083160400390625,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      }
+    },
+    "rebuild_shades": 1887440,
+    "cache4_shades": 4194304,
+    "direct64_shades": 1769472,
+    "temporal": {
+      "reference": 0,
+      "cache2": 0.001774658112673364,
+      "rebuild20": 0.0011471725656485698,
+      "cache4": 0.0010478074745703025,
+      "direct64": 0.05076489385496835,
+      "stale0": 0.0070938492952338904,
+      "guard0.001": 0.001148190738105482,
+      "guard0.003": 0.0011485550256640658,
+      "guard0.005": 0.0011486206907648593,
+      "angular lerp4": 0.002851165447333369
+    }
+  },
+  {
+    "kind": 1,
+    "mode": "slow",
+    "frame": 3,
+    "metrics": {
+      "reference": [
+        0,
+        0
+      ],
+      "cache2": [
+        0.010484827238017852,
+        0.02663357748278416
+      ],
+      "rebuild20": [
+        0.00423251835821773,
+        0.012148808721578799
+      ],
+      "cache4": [
+        0.004226802142524194,
+        0.012104218733567247
+      ],
+      "direct64": [
+        0.04657731444889727,
+        0.16594924457264357
+      ],
+      "stale0": [
+        0.02038149024179409,
+        0.06954019441847833
+      ],
+      "guard0.001": [
+        0.004255110487631918,
+        0.012174070291940564
+      ],
+      "guard0.003": [
+        0.004263330006350408,
+        0.012182665957063372
+      ],
+      "guard0.005": [
+        0.004264650913615131,
+        0.012183933556927066
+      ],
+      "angular lerp4": [
+        0.008516551331159888,
+        0.026612458262978842
+      ]
+    },
+    "guards": {
+      "0.001": {
+        "update_fraction": 0.203125,
+        "shade_work": 966944,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.00020265579223632812,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.003": {
+        "update_fraction": 0.10079002380371094,
+        "shade_work": 528430,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.0007085800170898438,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      },
+      "0.005": {
+        "update_fraction": 0.08565139770507812,
+        "shade_work": 449060,
+        "guard_violations_against_current_half": 0,
+        "max_cache_delta": 0.001117706298828125,
+        "storage_bytes_half_RGB": 6291456,
+        "radius_half_bytes": 2097152
+      }
+    },
+    "rebuild_shades": 1887440,
+    "cache4_shades": 4194304,
+    "direct64_shades": 1769472,
+    "temporal": {
+      "reference": 0,
+      "cache2": 0.0019805037271498284,
+      "rebuild20": 0.0015401152427749788,
+      "cache4": 0.0014201901915870145,
+      "direct64": 0.05223904005147206,
+      "stale0": 0.00719008353498922,
+      "guard0.001": 0.0015391634967972254,
+      "guard0.003": 0.001538682903387138,
+      "guard0.005": 0.0015386436541073574,
+      "angular lerp4": 0.0031726005810876748
+    }
+  }
+]
