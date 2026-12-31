@@ -1,0 +1,235 @@
+{
+  "cloud_godot": "4.8.stable.official.6b1d9928d",
+  "parser": {
+    "exit_code": 0,
+    "status": "PASS"
+  },
+  "cpu_only_construction": {
+    "cases": 6,
+    "rows": [
+      {
+        "construction": {
+          "bad_indices_or_priorities": 0,
+          "bad_light_state": 0,
+          "bad_plane_state": 0,
+          "complement_errors": 0,
+          "constructed_indices": 6,
+          "constructed_vertices": 4,
+          "expected_indices": 6,
+          "expected_vertices": 4,
+          "image_pair_bytes": 32768,
+          "layers": 1,
+          "light_energy_sum": 1.60000002384186,
+          "lights": 1,
+          "logical_address_loops": 1,
+          "logical_alu_steps": 1,
+          "logical_fetches_per_fragment": 2,
+          "logical_triangles": 2,
+          "material_resources": 1,
+          "tex_size": 64,
+          "uv_count": 4
+        },
+        "fetch": true,
+        "gpu_not_run": true,
+        "order": "native",
+        "prepass": "off",
+        "selftest_only": true
+      },
+      {
+        "construction": {
+          "bad_indices_or_priorities": 0,
+          "bad_light_state": 0,
+          "bad_plane_state": 0,
+          "complement_errors": 0,
+          "constructed_indices": 98304,
+          "constructed_vertices": 16641,
+          "expected_indices": 98304,
+          "expected_vertices": 16641,
+          "image_pair_bytes": 32768,
+          "layers": 1,
+          "light_energy_sum": 1.60000002384186,
+          "lights": 1,
+          "logical_address_loops": 1,
+          "logical_alu_steps": 1,
+          "logical_fetches_per_fragment": 2,
+          "logical_triangles": 32768,
+          "material_resources": 1,
+          "tex_size": 64,
+          "uv_count": 16641
+        },
+        "fetch": true,
+        "gpu_not_run": true,
+        "order": "native",
+        "prepass": "on",
+        "selftest_only": true
+      },
+      {
+        "construction": {
+          "bad_indices_or_priorities": 0,
+          "bad_light_state": 0,
+          "bad_plane_state": 0,
+          "complement_errors": 0,
+          "constructed_indices": 6,
+          "constructed_vertices": 4,
+          "expected_indices": 6,
+          "expected_vertices": 4,
+          "image_pair_bytes": 32768,
+          "layers": 8,
+          "light_energy_sum": 1.60000002384186,
+          "lights": 1,
+          "logical_address_loops": 32,
+          "logical_alu_steps": 1,
+          "logical_fetches_per_fragment": 64,
+          "logical_triangles": 16,
+          "material_resources": 8,
+          "tex_size": 64,
+          "uv_count": 4
+        },
+        "fetch": true,
+        "gpu_not_run": true,
+        "order": "near",
+        "prepass": "forced_ssao",
+        "selftest_only": true
+      },
+      {
+        "construction": {
+          "bad_indices_or_priorities": 0,
+          "bad_light_state": 0,
+          "bad_plane_state": 0,
+          "complement_errors": 0,
+          "constructed_indices": 6,
+          "constructed_vertices": 4,
+          "expected_indices": 6,
+          "expected_vertices": 4,
+          "image_pair_bytes": 32768,
+          "layers": 8,
+          "light_energy_sum": 1.60000002384186,
+          "lights": 1,
+          "logical_address_loops": 32,
+          "logical_alu_steps": 1,
+          "logical_fetches_per_fragment": 64,
+          "logical_triangles": 16,
+          "material_resources": 8,
+          "tex_size": 64,
+          "uv_count": 4
+        },
+        "fetch": true,
+        "gpu_not_run": true,
+        "order": "far",
+        "prepass": "forced_ssr",
+        "selftest_only": true
+      },
+      {
+        "construction": {
+          "bad_indices_or_priorities": 0,
+          "bad_light_state": 0,
+          "bad_plane_state": 0,
+          "complement_errors": 0,
+          "constructed_indices": 24,
+          "constructed_vertices": 9,
+          "expected_indices": 24,
+          "expected_vertices": 9,
+          "image_pair_bytes": 32768,
+          "layers": 8,
+          "light_energy_sum": 1.60000002384186,
+          "lights": 32,
+          "logical_address_loops": 32,
+          "logical_alu_steps": 256,
+          "logical_fetches_per_fragment": 0,
+          "logical_triangles": 64,
+          "material_resources": 1,
+          "tex_size": 64,
+          "uv_count": 9
+        },
+        "fetch": false,
+        "gpu_not_run": true,
+        "order": "native",
+        "prepass": "off",
+        "selftest_only": true
+      },
+      {
+        "construction": {
+          "bad_indices_or_priorities": 0,
+          "bad_light_state": 0,
+          "bad_plane_state": 0,
+          "complement_errors": 0,
+          "constructed_indices": 6,
+          "constructed_vertices": 4,
+          "expected_indices": 6,
+          "expected_vertices": 4,
+          "image_pair_bytes": 8388608,
+          "layers": 1,
+          "light_energy_sum": 1.60000002384186,
+          "lights": 64,
+          "logical_address_loops": 64,
+          "logical_alu_steps": 512,
+          "logical_fetches_per_fragment": 128,
+          "logical_triangles": 2,
+          "material_resources": 1,
+          "tex_size": 1024,
+          "uv_count": 4
+        },
+        "fetch": true,
+        "gpu_not_run": true,
+        "order": "native",
+        "prepass": "on",
+        "selftest_only": true
+      }
+    ],
+    "texture_rgb_complement_total": 3207168,
+    "no_gpu": true
+  },
+  "standalone_glsl_shaderc": [
+    {
+      "pairs": 1,
+      "alu": 1,
+      "fetch": true,
+      "status": 0,
+      "spirv_bytes": 3404,
+      "diagnostics": ""
+    },
+    {
+      "pairs": 32,
+      "alu": 1,
+      "fetch": true,
+      "status": 0,
+      "spirv_bytes": 3420,
+      "diagnostics": ""
+    },
+    {
+      "pairs": 32,
+      "alu": 1,
+      "fetch": false,
+      "status": 0,
+      "spirv_bytes": 3208,
+      "diagnostics": ""
+    },
+    {
+      "pairs": 1,
+      "alu": 256,
+      "fetch": true,
+      "status": 0,
+      "spirv_bytes": 3420,
+      "diagnostics": ""
+    },
+    {
+      "pairs": 64,
+      "alu": 512,
+      "fetch": true,
+      "status": 0,
+      "spirv_bytes": 3436,
+      "diagnostics": ""
+    }
+  ],
+  "python_synthetic_QA": {
+    "synthetic_tool_qa": "PASS",
+    "factor_isolation_count": 11,
+    "paired_mock_delta": [
+      1,
+      1
+    ],
+    "missing_pass_not_assumed_zero": true,
+    "strict_visual_negative": true
+  },
+  "limits": "No actual Godot shader backend compile, no viewport rendering/timestamps or hardware counters executed. Cloud CPU-only construction skips texture upload; shaderc tests translated original expressions only. Python mock numbers are not GPU results."
+}
