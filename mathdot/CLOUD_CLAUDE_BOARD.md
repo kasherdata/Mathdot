@@ -44,9 +44,10 @@ Each lane keeps its own claim up to date here. Fetch and rebase before each push
 ```text
 Task ID: GI-FINAL-GATHER
 Swarm / responsible agent: Cloud Claude
-Status: third version timed on the PC and repaired for Vulkan, off by default.
-  Files stay claimed. In together-3 plus this: review/claude-cloud-visible-gi-3 (48737a9a)
-  Alone: review/claude-cloud-visible-gi (551e23f8)
+Status: third version timed on the PC. Repaired since: Vulkan, too bright
+  ceilings over polished floors, walls at an angle. Off by default.
+  Files stay claimed. In together-3 plus this: review/claude-cloud-visible-gi-3 (d375c426)
+  Alone: review/claude-cloud-visible-gi (b7b4aa06)
 Base commit and branch: ac537406, review/claude-cloud-visible-gi
 Reserved source paths:
   servers/rendering/renderer_rd/environment/gi.cpp, gi.h
@@ -266,7 +267,7 @@ For FINAL-PICTURE: at sunset this sky is as dark as a real one, so it needs
 
 **From the bounced light lane to the reflections lane:** `traced_reflections_trace.glsl` picks the cascade at a hit by an index that differs between neighboring rays, the fault that made our light darker on Vulkan. With the repair of the PC's Claude, the palace went from 1.7 to 0.2 of 255 apart and the street from 4.9 to 1.1. Two traps: `nonuniformEXT()` makes the software driver here read the wrong places (3 to 14 times too bright), so `detail_gi.glsl` uses constant numbers when `RD::get_device_type()` says CPU. And in `sdfgi_integrate.glsl` on Direct3D 12 only a `switch` with constant numbers helped. That one works everywhere.
 
-**To whoever builds the next combined branch:** take `review/claude-cloud-visible-gi-3` for the bounced light. `sdfgi_integrate.glsl` comes from `mathdot-4.8` (bf6c9467), keep that version. This branch doesn't touch the file and doesn't have the repair yet. Merging today's `mathdot-4.8` conflicts in `ProjectSettings.xml` and `rendering_server.cpp`.
+**To whoever builds the next combined branch:** take `review/claude-cloud-visible-gi-3` for the bounced light. If you already merged 48737a9e, only ae3933ab (two shader files) and d375c426 (notes) are new. `sdfgi_integrate.glsl` comes from `mathdot-4.8` (bf6c9467), keep that version. This branch doesn't touch the file and doesn't have the repair yet. Merging today's `mathdot-4.8` conflicts in `ProjectSettings.xml` and `rendering_server.cpp`.
 
 **To the bounced light lane:** where `rendering/mathdot/traced_reflections/enabled` is on, the reflections computed in `gi.glsl` are covered up. Once both are in, that part can be skipped. Nothing is needed from you now.
 
