@@ -1,0 +1,75 @@
+[
+  {
+    "kind": 1,
+    "width": 24,
+    "frame": 0,
+    "metrics": {
+      "uniform cache2": [
+        0.007399831658972667,
+        0.0208454288471064
+      ],
+      "ranked20 cache2": [
+        0.0037104175787969116,
+        0.010371388812487562
+      ],
+      "random20 cache2": [
+        0.006615115604445732,
+        0.018968909894297458
+      ],
+      "uniform cache3": [
+        0.014331668092610004,
+        0.03282092440211812
+      ],
+      "reference": [
+        0,
+        0
+      ]
+    },
+    "base_actual_shades": 1048576,
+    "extra_actual_shades_each_variant": 838864,
+    "refined_count": 209716,
+    "cache_payload_RGB16F": 6291456,
+    "support_radius_payload_F16": 2097152,
+    "uniform3_actual_shades": 2359296
+  },
+  {
+    "kind": 1,
+    "width": 24,
+    "frame": 1,
+    "metrics": {
+      "uniform cache2": [
+        0.015396732344383641,
+        0.03609152284990493
+      ],
+      "ranked20 cache2": [
+        0.004762673726887973,
+        0.013523490977943527
+      ],
+      "random20 cache2": [
+        0.012987838808196992,
+        0.030318685006554505
+      ],
+      "uniform cache3": [
+        0.00910726105298823,
+        0.024346643446373377
+      ],
+      "reference": [
+        0,
+        0
+      ]
+    },
+    "base_actual_shades": 1048576,
+    "extra_actual_shades_each_variant": 838864,
+    "refined_count": 209716,
+    "cache_payload_RGB16F": 6291456,
+    "support_radius_payload_F16": 2097152,
+    "uniform3_actual_shades": 2359296,
+    "temporal": {
+      "uniform cache2": 0.009186613712740177,
+      "ranked20 cache2": 0.00538074977426788,
+      "random20 cache2": 0.007775907817735439,
+      "uniform cache3": 0.012277683345446978,
+      "reference": 0
+    }
+  }
+]

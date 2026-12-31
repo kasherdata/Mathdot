@@ -1,0 +1,35 @@
+[
+  {
+    "kind": 2,
+    "width": 16,
+    "frame": 0,
+    "metrics": {
+      "uniform cache2": [
+        0.010852483464483769,
+        0.03187994473117178
+      ],
+      "ranked20 cache2": [
+        0.007763937153461623,
+        0.02362064056561382
+      ],
+      "random20 cache2": [
+        0.009731731105367623,
+        0.02775105735046619
+      ],
+      "uniform cache3": [
+        0.006506886686722727,
+        0.01801073534708951
+      ],
+      "reference": [
+        0,
+        0
+      ]
+    },
+    "base_actual_shades": 1048576,
+    "extra_actual_shades_each_variant": 838864,
+    "refined_count": 209716,
+    "cache_payload_RGB16F": 6291456,
+    "support_radius_payload_F16": 2097152,
+    "uniform3_actual_shades": 2359296
+  }
+]

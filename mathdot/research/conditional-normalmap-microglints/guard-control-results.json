@@ -1,0 +1,196 @@
+[
+  {
+    "kind": 2,
+    "nearest": false,
+    "width": 16,
+    "frame": 0,
+    "S": 8,
+    "reference_check_double_density_96": [
+      0.0006360732863154271,
+      0.001749374786639921
+    ],
+    "metrics": {
+      "native mean": [
+        0.5610240820856207,
+        0.7998101654968383
+      ],
+      "native limiter": [
+        0.5608543354581389,
+        0.7946165736259846
+      ],
+      "Toksvig": [
+        0.013222727402293218,
+        0.03742985828106965
+      ],
+      "LEAN closure25": [
+        0.3261360323473033,
+        0.6077464667059891
+      ],
+      "LEAN importance128": [
+        0.013419793172742497,
+        0.04083629435409245
+      ],
+      "direct64": [
+        0.05252202463650561,
+        0.1583258980022731
+      ],
+      "guarded4": [
+        0,
+        0
+      ],
+      "unguarded4": [
+        0.06400824679487965,
+        0.35368429488078074
+      ],
+      "guarded8": [
+        0,
+        0
+      ],
+      "unguarded8": [
+        0.05676576973399678,
+        0.2595996939465848
+      ],
+      "reference": [
+        0,
+        0
+      ]
+    },
+    "stats": {
+      "4": {
+        "accepted_tiles": 0,
+        "tile_count": 4096,
+        "admitted_full_tiles_per_pixel": 0,
+        "full_tiles_per_pixel": 1,
+        "raw_dense_samples_per_pixel": 16384,
+        "candidate_logical_samples_per_pixel": 16388,
+        "interval_violations_vs_finite_dense_ref": 0,
+        "representative_interval_violations": 0,
+        "cached_unique_raw_samples_plus_groups": 16793600,
+        "cached_full_source_samples": 16777216,
+        "cached_boundary_axis_fraction": [
+          0.5,
+          0.5
+        ],
+        "metadata_bytes": 131072,
+        "cached_raw_tile_samples": 16777216,
+        "cached_group_evals": 16384
+      },
+      "8": {
+        "accepted_tiles": 0,
+        "tile_count": 4096,
+        "admitted_full_tiles_per_pixel": 0,
+        "full_tiles_per_pixel": 1,
+        "raw_dense_samples_per_pixel": 16384,
+        "candidate_logical_samples_per_pixel": 16392,
+        "interval_violations_vs_finite_dense_ref": 0,
+        "representative_interval_violations": 0,
+        "cached_unique_raw_samples_plus_groups": 16809984,
+        "cached_full_source_samples": 16777216,
+        "cached_boundary_axis_fraction": [
+          0.5,
+          0.5
+        ],
+        "metadata_bytes": 262144,
+        "cached_raw_tile_samples": 16777216,
+        "cached_group_evals": 32768
+      }
+    }
+  },
+  {
+    "kind": 1,
+    "nearest": true,
+    "width": 24,
+    "frame": 0,
+    "S": 2,
+    "reference_check_double_density_96": [
+      0.0012535085371076491,
+      0.004684838083511541
+    ],
+    "metrics": {
+      "native mean": [
+        0.11412242493103816,
+        0.22782203820947539
+      ],
+      "native limiter": [
+        0.11411974884978032,
+        0.22781555473624165
+      ],
+      "Toksvig": [
+        0.10990184503660079,
+        0.2210107546825099
+      ],
+      "LEAN closure25": [
+        0.11191959326510875,
+        0.2168594482186371
+      ],
+      "LEAN importance128": [
+        0.112906242392862,
+        0.22019166181592975
+      ],
+      "direct64": [
+        0.06600872672425162,
+        0.182583031540632
+      ],
+      "guarded4": [
+        0.00001290856058051428,
+        0.00005495649380352285
+      ],
+      "unguarded4": [
+        0.02998358869889014,
+        0.12193747529952617
+      ],
+      "guarded8": [
+        0.000013052434453243278,
+        0.00005413009754976699
+      ],
+      "unguarded8": [
+        0.018200379692189995,
+        0.08353549685168157
+      ],
+      "reference": [
+        0,
+        0
+      ]
+    },
+    "stats": {
+      "4": {
+        "accepted_tiles": 1858,
+        "tile_count": 4096,
+        "admitted_full_tiles_per_pixel": 1.8224826388888888,
+        "full_tiles_per_pixel": 4,
+        "raw_dense_samples_per_pixel": 2304,
+        "candidate_logical_samples_per_pixel": 1853.4444444444443,
+        "interval_violations_vs_finite_dense_ref": 0,
+        "representative_interval_violations": 0,
+        "cached_unique_raw_samples_plus_groups": 1064960,
+        "cached_full_source_samples": 1048576,
+        "cached_boundary_axis_fraction": [
+          1,
+          1
+        ],
+        "metadata_bytes": 131072,
+        "cached_raw_tile_samples": 572928,
+        "cached_group_evals": 16384
+      },
+      "8": {
+        "accepted_tiles": 2012,
+        "tile_count": 4096,
+        "admitted_full_tiles_per_pixel": 1.9720052083333333,
+        "full_tiles_per_pixel": 4,
+        "raw_dense_samples_per_pixel": 2304,
+        "candidate_logical_samples_per_pixel": 1831.1666666666667,
+        "interval_violations_vs_finite_dense_ref": 0,
+        "representative_interval_violations": 0,
+        "cached_unique_raw_samples_plus_groups": 1081344,
+        "cached_full_source_samples": 1048576,
+        "cached_boundary_axis_fraction": [
+          1,
+          1
+        ],
+        "metadata_bytes": 262144,
+        "cached_raw_tile_samples": 533504,
+        "cached_group_evals": 32768
+      }
+    }
+  }
+]

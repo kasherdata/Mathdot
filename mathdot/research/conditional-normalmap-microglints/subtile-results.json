@@ -1,0 +1,102 @@
+[
+  {
+    "kind": 1,
+    "nearest": false,
+    "width": 24,
+    "frame": 0,
+    "accepted_subtiles": 8638,
+    "tiles": 16384,
+    "interval_violations_vs_dense_ref": 0,
+    "cluster_bytes": 131072,
+    "subcount_bytes": 131072,
+    "metrics": {
+      "Sobol64": [
+        0.04320401803954478,
+        0.1572338068661282
+      ],
+      "conditional64raw": [
+        0.035171916591252586,
+        0.12901627381763092
+      ],
+      "strict64logical": [
+        0.05394976873418085,
+        0.21725987578648928
+      ],
+      "reference": [
+        0,
+        0
+      ]
+    },
+    "cache_assumed": {
+      "enabled": 27648,
+      "mean_covered_fraction": 0.3664761766975309,
+      "actual_raw_samples": 1769472,
+      "mean_raw": 64,
+      "modeled_uncached_group_eval_per_pixel": 36,
+      "logical_group_plus_raw": 100,
+      "note": "strict disabled path may still need metadata acceptance query; cache-aware path charges real extra group work separately"
+    },
+    "strict": {
+      "enabled": 27648,
+      "mean_covered_fraction": 0.3664761766975309,
+      "actual_raw_samples": 774144,
+      "mean_raw": 28,
+      "modeled_uncached_group_eval_per_pixel": 36,
+      "logical_group_plus_raw": 64,
+      "note": "strict disabled path may still need metadata acceptance query; cache-aware path charges real extra group work separately"
+    }
+  },
+  {
+    "kind": 1,
+    "nearest": false,
+    "width": 24,
+    "frame": 1,
+    "accepted_subtiles": 6982,
+    "tiles": 16384,
+    "interval_violations_vs_dense_ref": 0,
+    "cluster_bytes": 131072,
+    "subcount_bytes": 131072,
+    "metrics": {
+      "Sobol64": [
+        0.05279754431782888,
+        0.16577240203108567
+      ],
+      "conditional64raw": [
+        0.045540708977999333,
+        0.1441820732465001
+      ],
+      "strict64logical": [
+        0.06790334090331097,
+        0.22732187470801718
+      ],
+      "reference": [
+        0,
+        0
+      ]
+    },
+    "cache_assumed": {
+      "enabled": 27648,
+      "mean_covered_fraction": 0.29662181712962965,
+      "actual_raw_samples": 1769472,
+      "mean_raw": 64,
+      "modeled_uncached_group_eval_per_pixel": 36,
+      "logical_group_plus_raw": 100,
+      "note": "strict disabled path may still need metadata acceptance query; cache-aware path charges real extra group work separately"
+    },
+    "strict": {
+      "enabled": 27648,
+      "mean_covered_fraction": 0.29662181712962965,
+      "actual_raw_samples": 774144,
+      "mean_raw": 28,
+      "modeled_uncached_group_eval_per_pixel": 36,
+      "logical_group_plus_raw": 64,
+      "note": "strict disabled path may still need metadata acceptance query; cache-aware path charges real extra group work separately"
+    },
+    "temporal": {
+      "Sobol64": 0.060523883339059795,
+      "conditional64raw": 0.052171193603847595,
+      "strict64logical": 0.07427072188362968,
+      "reference": 0
+    }
+  }
+]

@@ -302,11 +302,11 @@ def picture(a):
 def jpg(img,name):
     f=io.BytesIO();img.save(f,format="JPEG",quality=94,subsampling=0);raw=f.getvalue()
     print(json.dumps({"image":name,"base64":base64.b64encode(raw).decode(),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"size":img.size}),flush=True)
-def run(kind,w,nearest=False,S=8):
+def run(kind,w,nearest=False,S=8,frames=2):
     src=maps(kind);alpha=.012 if kind<2 else .018;F0=np.array([.86,.48,.15] if kind<2 else [.72,.78,.87],np.float32)
     clusters={K:build_clusters(src,K,nearest) for K in [4,8]}
     prev=None;rows=[]
-    for t in range(2):
+    for t in range(frames):
         L=unit(np.array([.14+.023*t,.075+.018*t,1.],np.float32))
         x,y=fp(t,w)
         ref,ps,tile=rgb_reference(src,L,alpha,F0,x,y,w,S,nearest)
@@ -342,4 +342,4 @@ def run(kind,w,nearest=False,S=8):
         jpg(sh,f"kind{kind}-{'nearest' if nearest else 'bilinear'}-w{w}-frame{t}.jpg")
         print(json.dumps(row),flush=True);prev=out
 if __name__=="__main__":
-    run(int(sys.argv[1]),int(sys.argv[2]),bool(int(sys.argv[3])) if len(sys.argv)>3 else False,int(sys.argv[4]) if len(sys.argv)>4 else 8)
+    run(int(sys.argv[1]),int(sys.argv[2]),bool(int(sys.argv[3])) if len(sys.argv)>3 else False,int(sys.argv[4]) if len(sys.argv)>4 else 8,int(sys.argv[5]) if len(sys.argv)>5 else 2)
