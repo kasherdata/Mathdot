@@ -108,7 +108,7 @@ def delaunay(P,F,targets,metric=None):
    s=tr.find_simplex(coords);assert s.min()>=0
    delta=coords-tr.transform[s,2];bc=np.einsum('nij,nj->ni',tr.transform[s,:2],delta);bc=np.c_[bc,1-bc.sum(1)]
    orig=ids[tr.simplices[s]];pred=np.einsum('ni,nij->nj',bc,P[orig])
-   err=np.linalg.norm(pred-P,axis=1);t=P[orig];n=unit(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]));flip=np.sum(n*ns,axis=1)<0;n[flip]*=-1
+   err=np.linalg.norm(pred-P,axis=1);t=P[orig];n=unit(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]))
    a=angles(n,ns);score=err/.0005+a/10;score[ids]=-1
    # Insert one best location per current triangle; add up to 64 before retriangulating.
    order=np.argsort(score)[::-1];new=[];used=set()
@@ -128,7 +128,7 @@ def compact(P,F,n=None):
 def native_mode(P,nn,F,target,lock,tag):
  import subprocess
  with open(tag+'.bin','wb')as f:np.asarray([len(P),F.size],np.uint32).tofile(f);P.astype(np.float32).tofile(f);nn.astype(np.float32).tofile(f);F.astype(np.uint32).tofile(f)
- subprocess.run(['./native',tag+'.bin',tag+'.out',str(target),'lock'if lock else 'free'],check=True)
+ subprocess.run(['./native',tag+'.bin',tag+'.out',str(target)]+(['lock']if lock else []),check=True)
  with open(tag+'.out','rb')as f:n,m=np.fromfile(f,np.uint32,2);p=np.fromfile(f,np.float32,3*n).reshape(-1,3);nn=np.fromfile(f,np.float32,3*n).reshape(-1,3);ff=np.fromfile(f,np.uint32,m).reshape(-1,3)
  return p,nn,ff
 def run(k,od):
