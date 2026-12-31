@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,695 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,719 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -100,3 +100,7 @@ Prior canonical pin `beae287fc3babb262daa51c0298432ed5bf237f8`. Independently re
 ## 47th batch
 
 Prior canonical pin `81ccda6fd33918a0a9fb8ced75224e04aba461b2`. Refetched TSV01–46+17 prior IDs, exactly1,670; 25 distinct new entries zero overlap. [Weathering positive-transport receipt](https://github.com/kasherdata/Mathdot/tree/8c1807da2154ff21b0b3ec7c90b0eae005c2312e/mathdot/research/public-proof-intake-grumbus-1695-positive-weathering), TSV47 blob6f435e2dbfa470420e0e8157e6ddd93ea40dd786,50 actual anchors register581bd982faee37668905c296f1df07dba3db4a6b,25,198 split module lines. **1,695/11,003 cumulative, 9,308 remaining.** Future dedup01–47+17 union. Finite graph uniformized positive diffusion, Poisson tail and symmetric finite-volume conductance conditional offline tools; no actual visible, GPU/FPS or proof verification.
+
+## 48th batch
+
+Prior canonical pin `56d4a0b76718c873f663f18afb92bdef95cf90f1`. Independently refetched TSV01–47+17 separate IDs exactly1,695; 24 unique new rows, zero overlap. [Exact optical/decoder source receipt](https://github.com/kasherdata/Mathdot/tree/24b9f9a54d1386e1ddf00cadd463bde92dd7e891/mathdot/research/public-proof-intake-grumbus-1719-optical-decoder), TSV48 verbatim blob957a0f66a3cbe2552dd42392a72210d603f27977,48 actual anchors register5439067bfe3556ffb46d6a5c520f638394cf1dad,22,411 LF-split module lines. **1,719/11,003 cumulative, 9,284 remaining.** Future dedup01–48+17 union. Optical angular ring budget via square-root weights and bounded decoder Lipschitz preflight conditional domain/normalization, no proof, implementation or FPS claim.
