@@ -210,6 +210,9 @@ void main() {
 #ifdef MATHDOT_DETAILED_BOUNCE
 	// The colors were rounded down. Take the middle of the step, or else each bounce loses a little.
 	albedo = mix(min(albedo + 0.5 / float(0x1F), vec3(1.0)), vec3(0.0), equal(albedo, vec3(0.0)));
+	// Even dull surfaces send about 4 % of the light on without coloring it. Most of that goes one way, away from the light, which
+	// voxels can't tell. Count a quarter of it, as if it went everywhere.
+	albedo = mix(albedo, vec3(1.0), 0.01);
 #endif
 	vec3 light_accum[6] = vec3[](vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0));
 	uint valid_aniso = (voxel_albedo >> 15) & 0x3F;
