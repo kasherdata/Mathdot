@@ -175,7 +175,7 @@ const Feature FEATURES[] = {
 	{ DETAILED_BOUNCE, "rendering/global_illumination/gi/mathdot_detailed_bounce", true, true, 1,
 			"Bounced light with detail: dark corners, colors on what is next to them, the right brightness deep inside rooms. 1 looks nearly like 2 and 3.",
 			"An environment uses SDFGI and the renderer is Forward+. Best with rooms, courtyards and lamps.",
-			"Turn SSAO and SSIL off and set the environment's SDFGI bounce feedback to 1. Setting 1 then took 0.3 to 0.7 ms less than SDFGI with both at 1080p, in its first version. Restart after a change." },
+			"Turn SSAO and SSIL off and set the environment's SDFGI bounce feedback to 1. Setting 1 then took 0.4 to 0.5 ms less than SDFGI with both at 1080p on Direct3D 12, and about the same on Vulkan. Restart after a change." },
 	{ SHADER_TILING, "MathdotShaders.get_include(\"random_tiling\")", false, true, 0,
 			"Hides the repeats of a tiled texture, and keeps its contrast.",
 			"Ground, rock, sand, moss, plaster or leather covers a large area. Not for bricks, planks, patterns or writing.",
