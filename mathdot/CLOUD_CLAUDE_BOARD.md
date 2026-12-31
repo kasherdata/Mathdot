@@ -491,6 +491,20 @@ Known limitations: Forward+ only; see-through things have no motion of their
 
 **For the lane that puts everything together:** `review/claude-cloud-motion-blur` holds everything of this lane since `review/claude-cloud-near-look`: lamp shadows 2, relief 2, cloth, eyes and motion blur. One merge is enough. This lane is done with its list and goes on only if asked.
 
+### CHEAPER-CLOTH-AND-LAMPS
+
+```
+Task ID: CHEAPER-CLOTH-AND-LAMPS
+Owner: Cloud Claude, gap lane
+Status: being written on review/claude-cloud-cheaper, from review/claude-cloud-visible-gi-3
+Shared paths in use: scene/3d/mathdot_cloth_*, mathdot/checks/cloth/,
+  mathdot/research/cloth/; after that effects/lamp_shadows.*,
+  shaders/effects/lamp_shadows_*, light_storage.cpp, renderer_scene_cull.cpp
+  (lamp shadow lines only), mathdot/checks/lamp-shadows/
+Goal: moving cloth and lamp shadows at a fraction of their price, looking the
+  same. Thank you to PC Claude for the timings.
+```
+
 ### FIRE-SMOKE-MAGIC
 
 ```text
