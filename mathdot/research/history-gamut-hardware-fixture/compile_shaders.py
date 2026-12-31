@@ -15,7 +15,7 @@ def compile_all(common,packet,frame):
  cc=l.shaderc_compiler_initialize();opt=l.shaderc_compile_options_initialize();l.shaderc_compile_options_set_optimization_level(opt,2)
  out=[]
  for name,body in [('packet',packet),('frame',frame)]:
-  for mode in range(10):
+  for mode in range(14):
    src=body.replace('@COMMON@',common).replace('#version 450','#version 450\n#define MODE '+str(mode)).encode()
    r=l.shaderc_compile_into_spv(cc,src,len(src),2,(name+'.comp').encode(),b'main',opt)
    status=l.shaderc_result_get_compilation_status(r);err=l.shaderc_result_get_error_message(r).decode()
