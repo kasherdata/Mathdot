@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,069 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,095 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -156,3 +156,7 @@ Prior canonical pin `059680d8b47b92c128ee38cc07f6e05566fb1230`. Independently re
 ## 61st batch
 
 Prior canonical pin `c7f48e7bd97d86242f8592024dc4edccb3fed541`. Independently refetched TSV01–60+17 separate IDs exactly2,043; 26 new unique rows zero overlap. [Exact conditioned conservation receipt](https://github.com/kasherdata/Mathdot/tree/e4d5ee26e066a1eda8e875d6189455d0ce0aec9a/mathdot/research/public-proof-intake-grumbus-2069-conditioned-conservation), TSV61 verbatim blobae869c3d3c7163c8c95f179f9529c7f770da34c5,52 actual anchors registerb55732d97a2a7ee0a91de1058b54841a51e9478b,24,982 LF split lines. **2,069/11,003 cumulative, 8,934 remaining.** Future dedup01–61+17 union. Conditional tensor condition number growth and periodic positive-depth semidiscrete water conservation, native solver/integrator and compression comparators, no source validation, implementation or performance claim.
+
+## 62nd batch
+
+Prior canonical pin `3314ce6f50e3fa605054b96a3863b1b29a265b5b`. Independent refetch TSV01–61+17 separate IDs exactly2,069,26 unique new rows no overlap. [Exact sparse dynamics source receipt](https://github.com/kasherdata/Mathdot/tree/82e29522505de2d44e6c4fc309cfae73493da104/mathdot/research/public-proof-intake-grumbus-2095-sparse-dynamics), TSV62 blob a285b5b41a060f171d81d818068dbdd46e26cab9,52 actual anchors registerc28c4470d198c9aee30cef065134cda37c12e401,24,290 LF lines. **2,095/11,003 cumulative, 8,908 remaining.** Future dedup01–62+17 union. Conditional additive pyramid commutation, sparse matvec padding/locality and native projection controls, no nonlinear BRDF/normal/alpha surrogate, actual sorting/physics workloads required. No proof, implementation, native GPU or performance claim.
