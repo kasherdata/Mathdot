@@ -23,6 +23,9 @@ uint make_mask(uint k,uint n,ivec2 p,uint seed){
 void main(){
  vec4 tex=textureLod(mask_tex,uv,pc.cfg.x);float a=clamp(pc.cfg.z>=0.0?pc.cfg.z:(pc.flags.w!=0u?tex.a:tex.r),0,1);
  uint mode=pc.flags.x,n=pc.flags.y;if(n!=4u&&n!=8u)discard;
+#ifdef EXPLICIT_MASK
+ gl_SampleMask[0]=int((1u<<n)-1u);
+#endif
  if(mode==0u){if(a<pc.view.z)discard;color=vec4(pc.tint.rgb,1.0);return;}
  if(mode==6u){color=vec4(pc.tint.rgb,1.0);return;}
 #ifdef EXPLICIT_MASK
