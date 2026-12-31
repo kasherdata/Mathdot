@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**991 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,022 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -25,3 +25,6 @@ At previous checkpoint 9957c0c528bb17b90132877bf0ac2c3a8da8f602, re-fetched TSVs
 ## 27th batch
 
 At prior checkpoint 4460280874b9587895b2dfa21d4168f7ee434613, re-fetched TSVs 01–26 plus 17 separately tracked IDs, exactly960 distinct. The 27th TSV is verbatim from [31-work 2024 corpus source receipt](https://github.com/kasherdata/Mathdot/blob/0868ac3377aef268f0f00b81910826fc89ec0290/mathdot/research/public-proof-intake-991/p2-source-statements-27.tsv), blob a7677e8c5aea7e8db0c67adc22a90e4ee3723769. All31 unique P2 metadata memberships verified distinct from prior960; actual selected proof-body excerpts and two anchors each. One candidate with no visible Lean path excluded. **991/11003 cumulative.** Next deduplicate 01–27 plus 17 separate IDs as union. No execution, proof validation, or metadata-only increments.
+
+
+28th canonical TSV: `p2-source-statements-28.tsv` blob `51960cca1c50ca8ed91d274af6cdd26e7b0d8e13`, 31 new distinct selected 2023 works / 62 exact source declaration/body excerpt anchors, prior inventory `35d3d2bbf6247c8b5300c7af2c99bce65848ee69`. Exact archived [research intake](https://github.com/kasherdata/Mathdot/tree/7fc4a129522d908bbff1855e049a30f59815e042/mathdot/research/public-proof-intake-1022). Prior 991 + 31 = 1,022 distinct selected works. No full proof verification, no Lean execution or production claim.
