@@ -1,0 +1,116 @@
+[
+  {
+    "gpu": {
+      "api": "1.4.367",
+      "device": "AMD Radeon RX 9060 XT",
+      "driver": "vulkan",
+      "first_through_readback_wall_ms": 82.0,
+      "gpu_event_ms": null,
+      "height": 32,
+      "records": [
+        {
+          "dispatch_plus_sync_wall_ms": 0.922,
+          "max_abs": 1.95371170608194e-06,
+          "peak_energy": 1.00009098649025,
+          "readback_wall_ms": 0.114,
+          "repeat": 0,
+          "rms": 3.07089973790799e-07
+        },
+        {
+          "dispatch_plus_sync_wall_ms": 0.532,
+          "max_abs": 1.95371170608194e-06,
+          "peak_energy": 1.00009098649025,
+          "readback_wall_ms": 0.103,
+          "repeat": 1,
+          "rms": 3.07089973790799e-07
+        },
+        {
+          "dispatch_plus_sync_wall_ms": 0.522,
+          "max_abs": 1.95371170608194e-06,
+          "peak_energy": 1.00009098649025,
+          "readback_wall_ms": 0.082,
+          "repeat": 2,
+          "rms": 3.07089973790799e-07
+        },
+        {
+          "dispatch_plus_sync_wall_ms": 0.517,
+          "max_abs": 1.95371170608194e-06,
+          "peak_energy": 1.00009098649025,
+          "readback_wall_ms": 0.075,
+          "repeat": 3,
+          "rms": 3.07089973790799e-07
+        }
+      ],
+      "samples_per_texel": 2048,
+      "scope": "fixed offline standard GGX numerical integration; finite sample CPU64 parity; wall timings only, not game fps",
+      "setup_wall_ms": 80.959,
+      "vendor": "AMD",
+      "width": 32
+    },
+    "cpu_log": "REFERENCE_RESULT width=32 height=32 samples=2048 threads=4 sample_setup_ms=0.1406 cpu64_ms=6.3527 total_ms=12.3913\nCPU32 repeat=0 ms=8.1782 max_abs=1.953711706e-06\nCPU32 repeat=1 ms=4.3777 max_abs=1.953711706e-06\nCPU32 repeat=2 ms=4.697 max_abs=1.953711706e-06\nCPU32 repeat=3 ms=4.4636 max_abs=1.953711706e-06\n",
+    "png_log": "PNG bytes 4762 clipped 14 max_quant_error 5.2094499999988386e-05 sha256 15accee5900fb538e5e8e081b9eeb5534cc66e4fd033b81fadca8c49fd2de60c\n",
+    "sha256": {
+      "samples.bin": "235ea9da30c551ad7cc917a859e605fb562bf65ba6fc846bf8c9400a9da30683",
+      "ref64.bin": "b0c6f3c805b7428bf366ec3b6ca831e5d46d331065d61a0de393d1731796d8cd",
+      "ggx-vulkan.csv": "951ad9ce53d9d7974cf07e83957be39a8f9543c4874ef50aecd99f5861410e50",
+      "ggx-vulkan-linear16.png": "15accee5900fb538e5e8e081b9eeb5534cc66e4fd033b81fadca8c49fd2de60c"
+    }
+  },
+  {
+    "gpu": {
+      "api": "1.4.367",
+      "device": "AMD Radeon RX 9060 XT",
+      "driver": "vulkan",
+      "first_through_readback_wall_ms": 106.938,
+      "gpu_event_ms": null,
+      "height": 32,
+      "records": [
+        {
+          "dispatch_plus_sync_wall_ms": 0.846,
+          "max_abs": 1.95371170608194e-06,
+          "peak_energy": 1.00009098649025,
+          "readback_wall_ms": 0.1,
+          "repeat": 0,
+          "rms": 3.07089973790799e-07
+        },
+        {
+          "dispatch_plus_sync_wall_ms": 0.518,
+          "max_abs": 1.95371170608194e-06,
+          "peak_energy": 1.00009098649025,
+          "readback_wall_ms": 0.08,
+          "repeat": 1,
+          "rms": 3.07089973790799e-07
+        },
+        {
+          "dispatch_plus_sync_wall_ms": 0.513,
+          "max_abs": 1.95371170608194e-06,
+          "peak_energy": 1.00009098649025,
+          "readback_wall_ms": 0.08,
+          "repeat": 2,
+          "rms": 3.07089973790799e-07
+        },
+        {
+          "dispatch_plus_sync_wall_ms": 0.513,
+          "max_abs": 1.95371170608194e-06,
+          "peak_energy": 1.00009098649025,
+          "readback_wall_ms": 0.078,
+          "repeat": 3,
+          "rms": 3.07089973790799e-07
+        }
+      ],
+      "samples_per_texel": 2048,
+      "scope": "fixed offline standard GGX numerical integration; finite sample CPU64 parity; wall timings only, not game fps",
+      "setup_wall_ms": 105.989,
+      "vendor": "AMD",
+      "width": 32
+    },
+    "cpu_log": "REFERENCE_RESULT width=32 height=32 samples=2048 threads=4 sample_setup_ms=0.1361 cpu64_ms=6.3834 total_ms=12.8804\nCPU32 repeat=0 ms=6.6863 max_abs=1.953711706e-06\nCPU32 repeat=1 ms=5.0093 max_abs=1.953711706e-06\nCPU32 repeat=2 ms=3.9122 max_abs=1.953711706e-06\nCPU32 repeat=3 ms=3.8549 max_abs=1.953711706e-06\n",
+    "png_log": "PNG bytes 4762 clipped 14 max_quant_error 5.2094499999988386e-05 sha256 15accee5900fb538e5e8e081b9eeb5534cc66e4fd033b81fadca8c49fd2de60c\n",
+    "sha256": {
+      "samples.bin": "235ea9da30c551ad7cc917a859e605fb562bf65ba6fc846bf8c9400a9da30683",
+      "ref64.bin": "b0c6f3c805b7428bf366ec3b6ca831e5d46d331065d61a0de393d1731796d8cd",
+      "ggx-vulkan.csv": "951ad9ce53d9d7974cf07e83957be39a8f9543c4874ef50aecd99f5861410e50",
+      "ggx-vulkan-linear16.png": "15accee5900fb538e5e8e081b9eeb5534cc66e4fd033b81fadca8c49fd2de60c"
+    }
+  }
+]

@@ -1,0 +1,16 @@
+# Three trusted local agent pipes, one owned room (review-only fixture)
+
+This is a **local process-level demonstration**, not an installed MCP endpoint or native Mathdot editor chatroom. The prior room model has passed 541 hosted checks and, per root, actual Node durable restart checks. Here one trusted owner process creates a new synthetic room directory, launches exactly three fixed fixture workers via independent stdin/stdout pipes, binds each pipe to one fixed member, serializes messages through the existing room model, appends/fsyncs each accepted row before ack, and retains a plain-text owner transcript. Agent text is inert; it is not executed, interpreted as instructions, or forwarded to external services. No network listener, arbitrary path, shell, generic command access, caller member/session/token, or game assets.
+
+Only five operations: post (six message kinds), read (bounded cursor), status (current revision/resource claims), claim and release (advisory CAS). Each request is exact JSON envelope with bounded id and fixed per-op args. The server binds identity from the trusted launcher, not input. One dispatcher accepts max128 requests; each pipe input bounded to 8 KiB, UTF-8 decode fatal, reply bound128 KiB; no arbitrary evaluation. The launcher launches only its fixed trusted child script with fixed role/phase, shell disabled; test process timeout terminates only own workers. The room log limit is512 records, read limit64. This is not a general process launcher or authentication boundary; it assumes owner-controlled synthetic files. Claims are advisory and never a substitute for native resource write locks. Scope/isolation and restart are enforced by existing room model.
+
+## Run
+
+```sh
+node dispatch-test.cjs
+node pipe-fixture-test.cjs
+```
+
+Pure dispatcher 147 checks passed in hosted V8. **Pipe fixture not yet run** by this lane; run on target PC. Each of three independent local child processes sends its own fixed requests; first-post and claim barriers withhold ack until all three reached the serial owner, exercising concurrent outstanding operations, one claim winner and retry deduplication. Destroy workers, close log, reconstruct owner room from durable validated records, start three new independent workers, reject stale claim attempts, replay duplicate requests without another entry, release resource by its actual owner only. Require exactly five persisted records (three agent messages, one claim, one release), monotonically ordered, all three initial outstanding operations proven, six child process runs clean, owner transcript exactly five lines, default disabled and separate room isolation. Script prints synthetic transcript plus actual counts only. No real user chat data or cloud swarms. Temp artifacts remain local.
+
+Next native integration must explicitly bind the same trusted owner and authorized participant channels to existing editor-owned local sessions and display owner-only transcript via a read-only view. Actual transport for arbitrary external agents, concurrent editor operations, process-independent ACL validation, retention, and project coordination via GitHub remain separate tasks. GitHub coordination board is the shared source of truth across independent cloud swarms, not this room. No source/default engine changes here.

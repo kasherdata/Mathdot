@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="Mathdot DFG material calibration MODE"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+[rendering]
+renderer/rendering_method="forward_plus"
+rendering_device/driver.windows="vulkan"
+reflections/sky_reflections/mathdot_safe_dfg_radial=VALUE
+anti_aliasing/screen_space_roughness_limiter/enabled=false

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="FABRIK3D" inherits="IterateIK3D" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
+	<brief_description>
+		Position based forward and backward reaching inverse kinematics solver.
+	</brief_description>
+	<description>
+		[FABRIK3D] is position based IK, allowing precise and accurate tracking of targets. It's ideal for simple chains without limitations.
+		The resulting twist around the forward vector will always be kept from the previous pose.
+		[b]Note:[/b] When the target is close to the root, it tends to produce zig-zag patterns, resulting in unnatural visual movement.
+	</description>
+	<tutorials>
+		<link title="Inverse Kinematics Returns to Godot 4.6 - IKModifier3D">https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/#ikmodifier3d-and-7-child-classes</link>
+	</tutorials>
+	<members>
+		<member name="accelerated" type="bool" setter="set_accelerated" getter="is_accelerated" default="false">
+			If [code]true[/code], the solver predicts where its latest iterations lead, and uses the prediction whenever it gets closer to the target. Limbs that are almost stretched out reach their targets in far fewer iterations this way. Limbs that have a [JointLimitation3D] or a rotation axis on any of their joints are solved as usual.
+			[b]Note:[/b] This helps most if [member IterateIK3D.max_iterations] is at least 6 and [member IterateIK3D.angular_delta_limit] is high.
+		</member>
+	</members>
+</class>

@@ -1,0 +1,45 @@
+
+{
+  "ordinary": {
+    "n": 1000,
+    "residual_over_1e-3": 0,
+    "max_exact_rounded_residual": 7.671756179661315e-06,
+    "max_condition_proxy": 616.5269676841581
+  },
+  "huge": {
+    "n": 1000,
+    "residual_over_1e-3": 0,
+    "max_exact_rounded_residual": 0.0004345540073700249,
+    "max_condition_proxy": 43660.606549232325
+  },
+  "tiny": {
+    "n": 999,
+    "residual_over_1e-3": 0,
+    "max_exact_rounded_residual": 0.00021589442985714413,
+    "max_condition_proxy": 10049.54879336698
+  },
+  "anisotropic": {
+    "n": 1000,
+    "residual_over_1e-3": 993,
+    "max_exact_rounded_residual": 1.909033005447006e+62,
+    "max_condition_proxy": 9.452625454223674e+69
+  },
+  "diag": {
+    "n": 1000,
+    "residual_over_1e-3": 0,
+    "max_exact_rounded_residual": 0.0,
+    "max_condition_proxy": 2.826955303645415e+73
+  },
+  "near-dependent": {
+    "n": 1000,
+    "residual_over_1e-3": 487,
+    "max_exact_rounded_residual": 35.59300875663757,
+    "max_condition_proxy": 2696821848.817383
+  },
+  "unimodular": {
+    "n": 1000,
+    "residual_over_1e-3": 464,
+    "max_exact_rounded_residual": 69981033464.0,
+    "max_condition_proxy": 6.630936696421345e+19
+  }
+}

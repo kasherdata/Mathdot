@@ -1,0 +1,53 @@
+{
+  "data": {
+    "adapter": "AMD Radeon RX 9060 XT",
+    "api": "1.4.367",
+    "area_delta": {
+      "max_abs": 0.952941179275513,
+      "mean_luma_after": 0.319570149293842,
+      "mean_luma_before": 0.104658472096791,
+      "rms": 0.23955283678719,
+      "samples": 13416
+    },
+    "captures": 5,
+    "driver": "vulkan",
+    "fog_delta": {
+      "max_abs": 0.266666680574417,
+      "mean_luma_after": 0.328475960821721,
+      "mean_luma_before": 0.319570149293842,
+      "rms": 0.072737956187018,
+      "samples": 13416
+    },
+    "renderer": "forward_plus",
+    "scope": "render smoke and observed toggle pixel differences, no independent radiometric or performance reference",
+    "sdfgi_delta": {
+      "max_abs": 0.180392175912857,
+      "mean_luma_after": 0.313774319434634,
+      "mean_luma_before": 0.319570149293842,
+      "rms": 0.017969067069683,
+      "samples": 13416
+    },
+    "size": [
+      640,
+      360
+    ],
+    "voxel_cell_bytes": 452832,
+    "voxel_delta": {
+      "max_abs": 0.337254911661148,
+      "mean_luma_after": 0.339345439527539,
+      "mean_luma_before": 0.319570149293842,
+      "rms": 0.0290966942929653,
+      "samples": 13416
+    },
+    "voxel_octree_bytes": 905664
+  },
+  "png_sha256": {
+    "01_area_off": "a270f18a338f69ac20a01c84c293740cc6c5dea985ffc86ed95b1657774ed750",
+    "02_area_on": "3ebcc0f2b567ad4b01283b3a14ffa5a5931672651137218bc8a9e233896f4531",
+    "03_area_fog": "402fa1fdcbc167c654706d0beb59c1efbf29723dfa9cbbcc96700692f4ff1eac",
+    "04_area_sdfgi": "209c9e0de5ea3cd2ed976f1d29fe4451e5690e3dab2920313d91be8ac329682b",
+    "05_area_voxelgi": "049f6a80598a31cd1f9c29acbfcf38ccb7b7252c2fab01751c6c2866c7ff0108"
+  },
+  "launcher_sha256": "81ef0e7a97c9e23ca506ed74381f971332f5a3247f5c0485d05412bb8de1f4fb",
+  "native_sha256": "74658cd7925cbb0f5ed38fe40aca701550cf2e45ba40654b6f925186f08132c0"
+}

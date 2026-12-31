@@ -1,0 +1,43 @@
+{
+  "count": 2500,
+  "bad": 0,
+  "maxBinary": 5.257244291804516e-15,
+  "maxCert": 1.4210854715202004e-14,
+  "by": {
+    "binary": {
+      "queries": 6000,
+      "naiveNRMS": 0.6370353071744294,
+      "quadratureNRMS": 8.463373025791946e-16,
+      "certifiedAbsolutePoint02": 6000,
+      "maxError": 7.105427357601002e-14
+    },
+    "uniform": {
+      "queries": 6000,
+      "naiveNRMS": 0.5856442058771021,
+      "quadratureNRMS": 0.4112778206993577,
+      "certifiedAbsolutePoint02": 0,
+      "maxError": 1.9586493715682252
+    },
+    "three-scales": {
+      "queries": 6000,
+      "naiveNRMS": 0.7637304883137038,
+      "quadratureNRMS": 0.3907045097525557,
+      "certifiedAbsolutePoint02": 84,
+      "maxError": 23.17169964405659
+    },
+    "rare-gloss": {
+      "queries": 6000,
+      "naiveNRMS": 0.43003057659972077,
+      "quadratureNRMS": 0.29818112041266726,
+      "certifiedAbsolutePoint02": 0,
+      "maxError": 1.9219650850950556
+    },
+    "logwide": {
+      "queries": 6000,
+      "naiveNRMS": 0.8536782528665908,
+      "quadratureNRMS": 0.6809698862221311,
+      "certifiedAbsolutePoint02": 0,
+      "maxError": 11.903912247513038
+    }
+  }
+}

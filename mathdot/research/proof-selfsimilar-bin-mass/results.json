@@ -1,0 +1,529 @@
+{
+  "controls": {
+    "brute": 70135,
+    "histogram": 3743,
+    "cdf": 2880,
+    "infiniteTailBins": 186808,
+    "infiniteTailFail": 0,
+    "fail": 0
+  },
+  "results": [
+    {
+      "name": "binarySeparated",
+      "q": 2,
+      "n": 12,
+      "m": 10,
+      "bins": 1024,
+      "nonzero": 1024,
+      "alignedWork": 2050,
+      "alignedPrefixWork": 4072,
+      "digitCDFWork": 16402,
+      "prefixCDFWork": 2578,
+      "maxCountBits": 13,
+      "wrong": 0,
+      "tailWidth": 0.5,
+      "tailMax": 0.00048828125,
+      "tailPrefixWork": 8168,
+      "quality": null
+    },
+    {
+      "name": "binarySeparated",
+      "q": 2,
+      "n": 26,
+      "m": 10,
+      "bins": 1024,
+      "nonzero": 1024,
+      "alignedWork": 2078,
+      "alignedPrefixWork": 4072,
+      "digitCDFWork": 37296,
+      "prefixCDFWork": 8738,
+      "maxCountBits": 27,
+      "wrong": 0,
+      "tailWidth": 0.000030517578125,
+      "tailMax": 2.9802322387695312e-8,
+      "tailPrefixWork": 8196,
+      "quality": null
+    },
+    {
+      "name": "binarySeparated",
+      "q": 2,
+      "n": 52,
+      "m": 10,
+      "bins": 1024,
+      "nonzero": 1024,
+      "alignedWork": 2130,
+      "alignedPrefixWork": 4072,
+      "digitCDFWork": 64038,
+      "prefixCDFWork": 8718,
+      "maxCountBits": 53,
+      "wrong": 0,
+      "tailWidth": 4.547473508864641e-13,
+      "tailMax": 4.440892098500626e-16,
+      "tailPrefixWork": 8248,
+      "quality": {
+        "256": {
+          "TV": 0.7734375,
+          "RMSE": 0.0018989684065068414
+        },
+        "4096": {
+          "TV": 0.200439453125,
+          "RMSE": 0.000498778049581334
+        },
+        "65536": {
+          "TV": 0.0496063232421875,
+          "RMSE": 0.00012315698575991182
+        }
+      }
+    },
+    {
+      "name": "binarySeparated",
+      "q": 2,
+      "n": 80,
+      "m": 10,
+      "bins": 1024,
+      "nonzero": 1024,
+      "alignedWork": 2186,
+      "alignedPrefixWork": 4072,
+      "digitCDFWork": 92642,
+      "prefixCDFWork": 8722,
+      "maxCountBits": 81,
+      "wrong": 0,
+      "tailWidth": 1.6940658945086007e-21,
+      "tailMax": 1.6543612251060553e-24,
+      "tailPrefixWork": 8304,
+      "quality": null
+    },
+    {
+      "name": "cantor",
+      "q": 3,
+      "n": 12,
+      "m": 7,
+      "bins": 2187,
+      "nonzero": 128,
+      "alignedWork": 264,
+      "alignedPrefixWork": 6544,
+      "digitCDFWork": 12236,
+      "prefixCDFWork": 1592,
+      "maxCountBits": 13,
+      "wrong": 0,
+      "tailWidth": 0.0625,
+      "tailMax": 0.000244140625,
+      "tailPrefixWork": 13112,
+      "quality": null
+    },
+    {
+      "name": "cantor",
+      "q": 3,
+      "n": 26,
+      "m": 7,
+      "bins": 2187,
+      "nonzero": 128,
+      "alignedWork": 292,
+      "alignedPrefixWork": 6544,
+      "digitCDFWork": 26570,
+      "prefixCDFWork": 1506,
+      "maxCountBits": 27,
+      "wrong": 0,
+      "tailWidth": 0.000003814697265625,
+      "tailMax": 1.4901161193847656e-8,
+      "tailPrefixWork": 13140,
+      "quality": null
+    },
+    {
+      "name": "cantor",
+      "q": 3,
+      "n": 52,
+      "m": 7,
+      "bins": 2187,
+      "nonzero": 128,
+      "alignedWork": 344,
+      "alignedPrefixWork": 6544,
+      "digitCDFWork": 53202,
+      "prefixCDFWork": 1544,
+      "maxCountBits": 53,
+      "wrong": 0,
+      "tailWidth": 5.684341886080802e-14,
+      "tailMax": 2.220446049250313e-16,
+      "tailPrefixWork": 13192,
+      "quality": {
+        "256": {
+          "TV": 0.26171875,
+          "RMSE": 0.0012332862512099171
+        },
+        "4096": {
+          "TV": 0.068359375,
+          "RMSE": 0.00032392616193161464
+        },
+        "65536": {
+          "TV": 0.01678466796875,
+          "RMSE": 0.00007981894532241861
+        }
+      }
+    },
+    {
+      "name": "cantor",
+      "q": 3,
+      "n": 80,
+      "m": 7,
+      "bins": 2187,
+      "nonzero": 128,
+      "alignedWork": 400,
+      "alignedPrefixWork": 6544,
+      "digitCDFWork": 81908,
+      "prefixCDFWork": 1456,
+      "maxCountBits": 81,
+      "wrong": 0,
+      "tailWidth": 2.117582368135751e-22,
+      "tailMax": 8.271806125530277e-25,
+      "tailPrefixWork": 13248,
+      "quality": null
+    },
+    {
+      "name": "overlap",
+      "q": 2,
+      "n": 12,
+      "m": 10,
+      "bins": 3072,
+      "nonzero": 3072,
+      "alignedWork": 12288,
+      "alignedPrefixWork": 24524,
+      "digitCDFWork": 92068,
+      "prefixCDFWork": 12120,
+      "maxCountBits": 34,
+      "wrong": 0,
+      "tailWidth": 1.5510204081632653,
+      "tailMax": 0.0014196608100567655,
+      "tailPrefixWork": 49096,
+      "quality": null
+    },
+    {
+      "name": "overlap",
+      "q": 2,
+      "n": 26,
+      "m": 10,
+      "bins": 3072,
+      "nonzero": 3072,
+      "alignedWork": 12456,
+      "alignedPrefixWork": 24636,
+      "digitCDFWork": 221012,
+      "prefixCDFWork": 53332,
+      "maxCountBits": 73,
+      "wrong": 0,
+      "tailWidth": 0.00014130844513290188,
+      "tailMax": 1.2870125336524752e-7,
+      "tailPrefixWork": 49376,
+      "quality": null
+    },
+    {
+      "name": "overlap",
+      "q": 2,
+      "n": 52,
+      "m": 10,
+      "bins": 3072,
+      "nonzero": 3072,
+      "alignedWork": 12768,
+      "alignedPrefixWork": 24844,
+      "digitCDFWork": 397268,
+      "prefixCDFWork": 53688,
+      "maxCountBits": 146,
+      "wrong": 0,
+      "tailWidth": 4.987784784713453e-12,
+      "tailMax": 4.542787047169307e-15,
+      "tailPrefixWork": 49896,
+      "quality": {
+        "256": {
+          "TV": 0.8766885180126085,
+          "RMSE": 0.001154794998103823
+        },
+        "4096": {
+          "TV": 0.3128636150693231,
+          "RMSE": 0.00029204686749749155
+        },
+        "65536": {
+          "TV": 0.07747905895390646,
+          "RMSE": 0.00007135592256759684
+        }
+      }
+    },
+    {
+      "name": "overlap",
+      "q": 2,
+      "n": 80,
+      "m": 10,
+      "bins": 3072,
+      "nonzero": 3072,
+      "alignedWork": 13104,
+      "alignedPrefixWork": 25068,
+      "digitCDFWork": 592980,
+      "prefixCDFWork": 54544,
+      "maxCountBits": 225,
+      "wrong": 0,
+      "tailWidth": 4.7032338552687695e-20,
+      "tailMax": 4.2836230430400545e-23,
+      "tailPrefixWork": 50456,
+      "quality": null
+    },
+    {
+      "name": "duplicates",
+      "q": 2,
+      "n": 12,
+      "m": 10,
+      "bins": 3072,
+      "nonzero": 3072,
+      "alignedWork": 9216,
+      "alignedPrefixWork": 18393,
+      "digitCDFWork": 66234,
+      "prefixCDFWork": 8112,
+      "maxCountBits": 39,
+      "wrong": 0,
+      "tailWidth": 1.1111111111111112,
+      "tailMax": 0.009669865446894318,
+      "tailPrefixWork": 36822,
+      "quality": null
+    },
+    {
+      "name": "duplicates",
+      "q": 2,
+      "n": 26,
+      "m": 10,
+      "bins": 3072,
+      "nonzero": 3072,
+      "alignedWork": 9342,
+      "alignedPrefixWork": 18477,
+      "digitCDFWork": 164055,
+      "prefixCDFWork": 38514,
+      "maxCountBits": 83,
+      "wrong": 0,
+      "tailWidth": 0.000012909607533646076,
+      "tailMax": 1.243594015848188e-7,
+      "tailPrefixWork": 37032,
+      "quality": null
+    },
+    {
+      "name": "duplicates",
+      "q": 2,
+      "n": 52,
+      "m": 10,
+      "bins": 3072,
+      "nonzero": 3072,
+      "alignedWork": 9576,
+      "alignedPrefixWork": 18633,
+      "digitCDFWork": 296895,
+      "prefixCDFWork": 38787,
+      "maxCountBits": 165,
+      "wrong": 0,
+      "tailWidth": 9.001206616437862e-15,
+      "tailMax": 8.671926906016184e-17,
+      "tailPrefixWork": 37422,
+      "quality": {
+        "256": {
+          "TV": 0.807038393137966,
+          "RMSE": 0.0011451797894879683
+        },
+        "4096": {
+          "TV": 0.28815309043308934,
+          "RMSE": 0.00028627206489229733
+        },
+        "65536": {
+          "TV": 0.07242889031985258,
+          "RMSE": 0.00007070262692542228
+        }
+      }
+    },
+    {
+      "name": "duplicates",
+      "q": 2,
+      "n": 80,
+      "m": 10,
+      "bins": 3072,
+      "nonzero": 3072,
+      "alignedWork": 9828,
+      "alignedPrefixWork": 18801,
+      "digitCDFWork": 437529,
+      "prefixCDFWork": 39477,
+      "maxCountBits": 254,
+      "wrong": 0,
+      "tailWidth": 1.2393395214665453e-24,
+      "tailMax": 1.1940024103872278e-26,
+      "tailPrefixWork": 37842,
+      "quality": null
+    },
+    {
+      "name": "sparseWide",
+      "q": 5,
+      "n": 12,
+      "m": 5,
+      "bins": 24219,
+      "nonzero": 1458,
+      "alignedWork": 2280,
+      "alignedPrefixWork": 90825,
+      "digitCDFWork": 76560,
+      "prefixCDFWork": 1851,
+      "maxCountBits": 25,
+      "wrong": 0,
+      "tailWidth": 0.0001220703125,
+      "tailMax": 0.0000019073486328125,
+      "tailPrefixWork": 181650,
+      "quality": null
+    },
+    {
+      "name": "sparseWide",
+      "q": 5,
+      "n": 26,
+      "m": 5,
+      "bins": 24219,
+      "nonzero": 1458,
+      "alignedWork": 2532,
+      "alignedPrefixWork": 90867,
+      "digitCDFWork": 181152,
+      "prefixCDFWork": 1902,
+      "maxCountBits": 53,
+      "wrong": 0,
+      "tailWidth": 4.547473508864641e-13,
+      "tailMax": 7.105427357601002e-15,
+      "tailPrefixWork": 181734,
+      "quality": null
+    },
+    {
+      "name": "sparseWide",
+      "q": 5,
+      "n": 52,
+      "m": 5,
+      "bins": 24219,
+      "nonzero": 1458,
+      "alignedWork": 3000,
+      "alignedPrefixWork": 90945,
+      "digitCDFWork": 376272,
+      "prefixCDFWork": 2058,
+      "maxCountBits": 105,
+      "wrong": 0,
+      "tailWidth": 1.0097419586828951e-28,
+      "tailMax": 1.5777218104420236e-30,
+      "tailPrefixWork": 181890,
+      "quality": {
+        "256": {
+          "TV": 0.7331136067708336,
+          "RMSE": 0.0004118059044611248
+        },
+        "4096": {
+          "TV": 0.21606445312499994,
+          "RMSE": 0.00010297936167048935
+        },
+        "65536": {
+          "TV": 0.05475870768229163,
+          "RMSE": 0.000025248642265424597
+        }
+      }
+    },
+    {
+      "name": "sparseWide",
+      "q": 5,
+      "n": 80,
+      "m": 5,
+      "bins": 24219,
+      "nonzero": 1458,
+      "alignedWork": 3504,
+      "alignedPrefixWork": 91029,
+      "digitCDFWork": 585402,
+      "prefixCDFWork": 1923,
+      "maxCountBits": 161,
+      "wrong": 0,
+      "tailWidth": 1.401298464324817e-45,
+      "tailMax": 2.1895288505075267e-47,
+      "tailPrefixWork": 182058,
+      "quality": null
+    },
+    {
+      "name": "denseWide",
+      "q": 3,
+      "n": 12,
+      "m": 7,
+      "bins": 13122,
+      "nonzero": 13122,
+      "alignedWork": 85566,
+      "alignedPrefixWork": 255983,
+      "digitCDFWork": 624000,
+      "prefixCDFWork": 131885,
+      "maxCountBits": 60,
+      "wrong": 0,
+      "tailWidth": 0.047702287783525255,
+      "tailMax": 0.000005694692957505714,
+      "tailPrefixWork": 512057,
+      "quality": null
+    },
+    {
+      "name": "denseWide",
+      "q": 3,
+      "n": 26,
+      "m": 7,
+      "bins": 13122,
+      "nonzero": 13122,
+      "alignedWork": 86658,
+      "alignedPrefixWork": 256893,
+      "digitCDFWork": 1465295,
+      "prefixCDFWork": 408681,
+      "maxCountBits": 129,
+      "wrong": 0,
+      "tailWidth": 8.780655039684983e-9,
+      "tailMax": 1.0482384279926513e-12,
+      "tailPrefixWork": 514059,
+      "quality": null
+    },
+    {
+      "name": "denseWide",
+      "q": 3,
+      "n": 52,
+      "m": 7,
+      "bins": 13122,
+      "nonzero": 13122,
+      "alignedWork": 88686,
+      "alignedPrefixWork": 258583,
+      "digitCDFWork": 3021512,
+      "prefixCDFWork": 930657,
+      "maxCountBits": 258,
+      "wrong": 0,
+      "tailWidth": 2.726739598932353e-21,
+      "tailMax": 3.2551936248632053e-25,
+      "tailPrefixWork": 517777,
+      "quality": {
+        "256": {
+          "TV": 0.9749526079705627,
+          "RMSE": 0.0005553880751520119
+        },
+        "4096": {
+          "TV": 0.6677056251296563,
+          "RMSE": 0.0001364234800566178
+        },
+        "65536": {
+          "TV": 0.16496714904326001,
+          "RMSE": 0.000034120582433314365
+        }
+      }
+    },
+    {
+      "name": "denseWide",
+      "q": 3,
+      "n": 80,
+      "m": 7,
+      "bins": 13122,
+      "nonzero": 13122,
+      "alignedWork": 90870,
+      "alignedPrefixWork": 260403,
+      "digitCDFWork": 4697069,
+      "prefixCDFWork": 1488201,
+      "maxCountBits": 397,
+      "wrong": 0,
+      "tailWidth": 9.238799653226086e-35,
+      "tailMax": 1.1029319317600173e-38,
+      "tailPrefixWork": 521781,
+      "quality": null
+    }
+  ],
+  "atomicCounterexample": {
+    "finiteBin": [
+      "31"
+    ],
+    "infiniteBin": 32,
+    "tailMustRemainUncertain": true
+  }
+}

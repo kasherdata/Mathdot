@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotStatistics" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Waiting lines, balance tests that stop early, and a few test runs that cover many settings.
+	</brief_description>
+	<description>
+		All methods are static, so you don't need an object: [code]MathdotStatistics.get_queue_wait(2.0, 1.5, 4)[/code].
+	</description>
+	<tutorials>
+		<link title="Wald: Sequential Tests of Statistical Hypotheses">https://doi.org/10.1214/aoms/1177731118</link>
+		<link title="Cohen, Dalal, Fredman and Patton: The AETG System: An Approach to Testing Based on Combinatorial Design">https://doi.org/10.1109/32.605761</link>
+		<link title="Strang, Abbott and Thomas: The Network HHD">https://doi.org/10.48550/arXiv.2011.01825</link>
+	</tutorials>
+	<methods>
+		<method name="audit_early_judge" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="fine_rate" type="float" />
+			<param index="1" name="bad_rate" type="float" />
+			<param index="2" name="alpha" type="float" />
+			<param index="3" name="beta" type="float" />
+			<param index="4" name="max_trials" type="int" />
+			<param index="5" name="true_rate" type="float" />
+			<description>
+				Calculates the exact outcome chances and average match count of an early-stopping balance test capped at [param max_trials] matches, when the real win rate is [param true_rate]. [param alpha] is the allowed false-alarm limit at [param fine_rate], and [param beta] is the allowed missed-detection limit at [param bad_rate].
+				Returns a dictionary with [code]accept_fine[/code], [code]accept_bad[/code] and [code]undecided[/code] (which add up to [code]1.0[/code]), [code]expected_trials[/code], the log-odds stopping thresholds [code]lower_bound[/code] and [code]upper_bound[/code], and [code]fixed_trials[/code] (the smallest single-batch sample size up to [code]8192[/code] that meets both error limits without stopping early, or [code]-1[/code] if more than [code]8192[/code] matches would be needed).
+				Returns an empty dictionary if the rates are not distinct numbers strictly between [code]0[/code] and [code]1[/code], if [param alpha] or [param beta] is not strictly between [code]0[/code] and [code]0.5[/code], if [param max_trials] is outside [code]1[/code] to [code]4096[/code], or if [param true_rate] is outside [code]0[/code] to [code]1[/code].
+			</description>
+		</method>
+		<method name="audit_pair_coverage" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="runs" type="PackedInt32Array[]" />
+			<param index="1" name="choices" type="PackedInt32Array" />
+			<param index="2" name="impossible" type="PackedInt32Array" default="PackedInt32Array()" />
+			<param index="3" name="check_triples" type="bool" default="false" />
+			<description>
+				Checks a list of test [param runs] against [param choices] and [param impossible]. Counts only pairs of choices that can actually appear together in a complete valid run, excluding pairs blocked indirectly through other settings.
+				Returns a dictionary with [code]valid_runs[/code], [code]run_count[/code], [code]forbidden_hits[/code], [code]feasible_pairs[/code], [code]covered_pairs[/code] and [code]pair_ratio[/code]. When [param check_triples] is [code]true[/code], there are at least 3 settings, and the sum of [param choices] is at most [code]128[/code], the dictionary also includes [code]total_triples[/code], [code]covered_triples[/code] and [code]triple_ratio[/code]. Returns an empty dictionary if [param choices] or [param impossible] is malformed.
+			</description>
+		</method>
+		<method name="cover_pairs" qualifiers="static">
+			<return type="PackedInt32Array[]" />
+			<param index="0" name="choices" type="PackedInt32Array" />
+			<param index="1" name="impossible" type="PackedInt32Array" default="PackedInt32Array()" />
+			<param index="2" name="seed" type="int" default="0" />
+			<description>
+				Plans test runs so that every choice of every setting is tested together with every choice of every other setting. Most bugs need only one or two settings to be wrong together, and this finds them in very few runs: 10 settings with 4 choices take about 30 runs instead of 1,048,576.
+				[param choices] has the number of choices of each setting. Each run has one choice for each setting, counted from 0. Pairs that don't go together can be left out with [param impossible], with four numbers for each: a setting, its choice, another setting and its choice.
+			</description>
+		</method>
+		<method name="cover_pairs_deterministic" qualifiers="static">
+			<return type="PackedInt32Array[]" />
+			<param index="0" name="choices" type="PackedInt32Array" />
+			<param index="1" name="impossible" type="PackedInt32Array" default="PackedInt32Array()" />
+			<description>
+				Plans test runs like [method cover_pairs], without a random seed so the same inputs always produce the exact same list of runs. Supports up to [code]64[/code] settings whose choices add up to at most [code]512[/code].
+				A single choice [code]c[/code] of setting [code]s[/code] can also be ruled out by passing [code][s, c, s, c][/code] in [param impossible] (passing two different choices of the same setting is rejected as invalid). Uses exact constraint backtracking to skip pairs that cannot fit into any complete valid run and to finish every possible pair even when three or more settings interact.
+			</description>
+		</method>
+		<method name="get_queue_length" qualifiers="static">
+			<return type="float" />
+			<param index="0" name="arrivals" type="float" />
+			<param index="1" name="service_time" type="float" />
+			<param index="2" name="servers" type="int" />
+			<description>
+				Returns how many people wait on average. See [method get_queue_wait].
+			</description>
+		</method>
+		<method name="get_queue_wait" qualifiers="static">
+			<return type="float" />
+			<param index="0" name="arrivals" type="float" />
+			<param index="1" name="service_time" type="float" />
+			<param index="2" name="servers" type="int" />
+			<description>
+				Returns how long people wait on average, in one line for all [param servers], such as tills or doctors. [param arrivals] is how many come per second, and [param service_time] how many seconds each one takes. Any other unit of time works too.
+				Use it to balance a shop, or for places that the player can't see. It is for people who arrive at random, over a long time. If more people come than can be served, the line grows forever, and this returns [constant @GDScript.INF].
+			</description>
+		</method>
+		<method name="judge_early" qualifiers="static">
+			<return type="int" />
+			<param index="0" name="wins" type="int" />
+			<param index="1" name="losses" type="int" />
+			<param index="2" name="fine_rate" type="float" />
+			<param index="3" name="bad_rate" type="float" />
+			<param index="4" name="error" type="float" default="0.05" />
+			<description>
+				Checks if something wins too often, and can be asked after every single match. Returns [code]1[/code] as soon as it is clear enough that the rate is [param bad_rate], [code]-1[/code] if it is [param fine_rate], and [code]0[/code] if more matches are needed. In both cases, it is wrong in at most a share of about [param error].
+				Stopping at a normal test as soon as it looks good is wrong much more often. This one is made for it, and usually needs half as many matches. If the truth is between the two rates, it can take long, so set a limit.
+				[codeblock]
+				while MathdotStatistics.judge_early(wins, losses, 0.5, 0.55) == 0:
+					play_match()
+				[/codeblock]
+			</description>
+		</method>
+		<method name="rank_votes" qualifiers="static">
+			<return type="PackedInt32Array" />
+			<param index="0" name="ballots" type="PackedInt32Array[]" />
+			<param index="1" name="options" type="int" />
+			<param index="2" name="seed" type="int" default="0" />
+			<description>
+				Returns all options from the best to the worst, when each player lists some of them in the order they like. If one option wins against each other one, it always comes first. With one vote for each player, three similar maps can split their votes, so that a map that most players dislike wins.
+				Options are numbers from [code]0[/code] to [code]options - 1[/code]. Those that a player leaves out count as worse than the ones on their list. [param seed] decides ties.
+				[codeblock]
+				var ranking = MathdotStatistics.rank_votes([[2, 0], [1, 2, 0], [2]], 3, randi())
+				load_map(ranking[0])
+				[/codeblock]
+			</description>
+		</method>
+		<method name="split_matchups" qualifiers="static">
+			<return type="Dictionary" />
+			<param index="0" name="wins" type="PackedInt64Array" />
+			<param index="1" name="characters" type="int" />
+			<description>
+				Separates how strong each character is from who counters whom. For [param characters] characters, pass a table of that many rows and columns as one array, with the number of wins by character [code]i[/code] against character [code]j[/code] at [code]i * characters + j[/code]. Enter zero on the diagonal. Each distinct pair needs at least one decisive match, counts must be non-negative, and draws should be left out. Every pair has the same weight.
+				Returns [code]strengths[/code], a [PackedFloat64Array] of ratings with average zero; [code]counters[/code], a [PackedFloat64Array] in the same order as the input, with positive values for an advantage beyond the two characters' strengths; and [code]cycle_share[/code], from zero (pure strength differences) to one (pure rock-paper-scissors). Strength and counter values are on the natural log odds scale. The share is the fraction of squared log odds left after removing strength differences, not a fraction of matches won.
+				The log odds for each pair is [code]log((wins[i,j] + 0.5) / (wins[j,i] + 0.5))[/code]. The half-win on each side keeps the answer finite even when one character wins every match. When all pairs are even, the share is zero. An invalid table or a character count outside 2 to 2048 returns an empty dictionary.
+				Use many matches with similar player skill for every pairing. With small samples, random noise can look like a counter.
+				[codeblock]
+				var matchups = MathdotStatistics.split_matchups([0, 80, 20, 20, 0, 80, 80, 20, 0], 3)
+				print(matchups.cycle_share) # 1.0: a pure cycle.
+				[/codeblock]
+			</description>
+		</method>
+		<method name="unload_wait" qualifiers="static">
+			<return type="float" />
+			<param index="0" name="break_even" type="float" />
+			<param index="1" name="roll" type="float" default="1.0" />
+			<description>
+				Returns how long to keep something that isn't in use, such as a room or a sound, before you unload it. [param break_even] is for how long keeping it costs as much as loading it again.
+				With a [param roll] of [code]1[/code], this is [param break_even] itself, and you never pay more than twice what you would have paid if you knew the future. With a new random number from [code]0[/code] to [code]1[/code] each time, it is at most 1.58 times as much on average. No other rule can promise less without knowing the players.
+				[codeblock]
+				unload_at = now + MathdotStatistics.unload_wait(30.0, randf())
+				[/codeblock]
+			</description>
+		</method>
+	</methods>
+</class>

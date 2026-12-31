@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotStateCoder" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Sends where things are in very few bytes.
+	</brief_description>
+	<description>
+		Both sides guess where each thing is now, from the last two states that both of them know. Only the difference from the guess is sent, and the better the guess, the fewer bits it takes. In a test with 64 people who walk, turn and stop, and one packet in ten lost, each took about 1.7 bytes per update at a delay of 300 ms. A [Vector3] and a [Quaternion] take 36.
+		[codeblock]
+		# On both sides. Here, a position in steps of 2 mm, and a direction in 4096 steps that starts again after a full turn.
+		coder.setup([0.002, 0.002, 0.002, TAU / 4096], [0, 0, 0, TAU])
+		# On the server, for each player who listens. All values are in one array, one thing after the other.
+		send_unreliable(coder.encode(tick, values))
+		# On the player's side.
+		var state = coder.decode(packet)
+		if state:
+			show(state.values)
+			send_unreliable_answer(state.tick)
+		# On the server, when the answer comes back.
+		coder.confirm(tick_from_answer)
+		[/codeblock]
+		Packets may get lost or arrive in another order. Use one coder for each connection and direction.
+	</description>
+	<tutorials>
+		<link title="Witten, Neal and Cleary: Arithmetic Coding for Data Compression">https://doi.org/10.1145/214762.214771</link>
+	</tutorials>
+	<methods>
+		<method name="confirm">
+			<return type="void" />
+			<param index="0" name="tick" type="int" />
+			<description>
+				Tells the sender that the other side has received this tick. From then on, it can be used for guesses.
+			</description>
+		</method>
+		<method name="decode">
+			<return type="Dictionary" />
+			<param index="0" name="packet" type="PackedByteArray" />
+			<description>
+				Reads a packet. Returns a dictionary with its [code]tick[/code] and [code]values[/code], or an empty one if the packet is damaged, very late, or builds on a state that isn't known here.
+			</description>
+		</method>
+		<method name="encode">
+			<return type="PackedByteArray" />
+			<param index="0" name="tick" type="int" />
+			<param index="1" name="values" type="PackedFloat64Array" />
+			<description>
+				Packs all values of a tick. Every tick must be higher than the one before. The number of things may change, but things that stay should keep their place in the array.
+			</description>
+		</method>
+		<method name="get_state" qualifiers="const">
+			<return type="PackedFloat64Array" />
+			<param index="0" name="tick" type="int" />
+			<description>
+				Returns the values of a recent tick exactly as the other side sees them, rounded to the steps. Returns an empty array if the tick isn't known.
+			</description>
+		</method>
+		<method name="setup">
+			<return type="void" />
+			<param index="0" name="steps" type="PackedFloat64Array" />
+			<param index="1" name="periods" type="PackedFloat64Array" default="PackedFloat64Array()" />
+			<description>
+				Sets how finely each value of a thing is rounded. For values that start again, such as angles, [param periods] says after how much, and is [code]0[/code] for all others. Both sides must use the same numbers.
+			</description>
+		</method>
+	</methods>
+</class>

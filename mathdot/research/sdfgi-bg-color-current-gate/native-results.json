@@ -1,0 +1,51 @@
+{
+  "criteria": {
+    "same_physical_adapter": true,
+    "clean_logs": true,
+    "parity_uniform_ffffff": true,
+    "parity_uniform_000000": true,
+    "parity_ambient_336699": true,
+    "parity_clear_336699": true,
+    "parity_dark_336699": true,
+    "default_equals_explicit_off": true,
+    "dark_black": true,
+    "uniform_black": true,
+    "white_nontrivial": true,
+    "heldout_336699": true,
+    "heldout_b04070": true
+  },
+  "colors": {
+    "336699": {
+      "legacy": {
+        "mean_abs_linear": 0.044272743184791435,
+        "max_abs_linear": 0.07960567847090566,
+        "max_code": 47
+      },
+      "linear": {
+        "mean_abs_linear": 0.0002217465706368238,
+        "max_abs_linear": 0.0007025407825476185,
+        "max_code": 1
+      }
+    },
+    "b04070": {
+      "legacy": {
+        "mean_abs_linear": 0.04668608059874351,
+        "max_abs_linear": 0.09329563251235351,
+        "max_code": 44
+      },
+      "linear": {
+        "mean_abs_linear": 0.0003995573355353488,
+        "max_abs_linear": 0.0011153105652686318,
+        "max_code": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "gpu": null,
+      "diagnostics": null,
+      "name": null
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,5284 @@
+{
+  "aggregate": {
+    "trials": 54,
+    "hybridKeys": 763,
+    "boxKeys": 1056,
+    "nativeKeys": 2830,
+    "nativeProtectedKeys": 2871,
+    "hybridBad": 0,
+    "bruteMismatch": 0,
+    "boxBad": 0,
+    "nativeBad": 34,
+    "nativeProtectedBad": 5,
+    "hybridWork": 157363,
+    "bruteWork": 1191953
+  },
+  "fixture": {
+    "small": 240,
+    "smallMismatch": 0,
+    "scalarCount": 80,
+    "stats": {
+      "straight": {
+        "trials": 6,
+        "hybridKeys": 24,
+        "boxKeys": 24,
+        "nativeKeys": 12,
+        "nativeProtectedKeys": 24,
+        "hybridBad": 0,
+        "bruteMismatch": 0,
+        "boxBad": 0,
+        "nativeBad": 6,
+        "nativeProtectedBad": 0,
+        "hybridWork": 878,
+        "bruteWork": 230384,
+        "hybridPosMax": 0,
+        "hybridVelMax": 0,
+        "nativePosMax": 0,
+        "nativeVelMax": 0
+      },
+      "arc": {
+        "trials": 6,
+        "hybridKeys": 62,
+        "boxKeys": 81,
+        "nativeKeys": 426,
+        "nativeProtectedKeys": 430,
+        "hybridBad": 0,
+        "bruteMismatch": 0,
+        "boxBad": 0,
+        "nativeBad": 4,
+        "nativeProtectedBad": 1,
+        "hybridWork": 43452,
+        "bruteWork": 97355,
+        "hybridPosMax": 7.948580426456523,
+        "hybridVelMax": 2.334655709938966,
+        "nativePosMax": 13.088761972818375,
+        "nativeVelMax": 2.1748910843381237
+      },
+      "drift": {
+        "trials": 6,
+        "hybridKeys": 24,
+        "boxKeys": 24,
+        "nativeKeys": 454,
+        "nativeProtectedKeys": 459,
+        "hybridBad": 0,
+        "bruteMismatch": 0,
+        "boxBad": 0,
+        "nativeBad": 3,
+        "nativeProtectedBad": 0,
+        "hybridWork": 878,
+        "bruteWork": 230384,
+        "hybridPosMax": 1.5536214691556909,
+        "hybridVelMax": 1.1743349181558045,
+        "nativePosMax": 0.9128709291752769,
+        "nativeVelMax": 0.9013878188659973
+      },
+      "contact": {
+        "trials": 6,
+        "hybridKeys": 75,
+        "boxKeys": 111,
+        "nativeKeys": 317,
+        "nativeProtectedKeys": 320,
+        "hybridBad": 0,
+        "bruteMismatch": 0,
+        "boxBad": 0,
+        "nativeBad": 3,
+        "nativeProtectedBad": 0,
+        "hybridWork": 31130,
+        "bruteWork": 73915,
+        "hybridPosMax": 7.973378201561137,
+        "hybridVelMax": 7.1154500651490515,
+        "nativePosMax": 4.440720662234904,
+        "nativeVelMax": 2.220360331117452
+      },
+      "jitter": {
+        "trials": 6,
+        "hybridKeys": 239,
+        "boxKeys": 406,
+        "nativeKeys": 375,
+        "nativeProtectedKeys": 379,
+        "hybridBad": 0,
+        "bruteMismatch": 0,
+        "boxBad": 0,
+        "nativeBad": 5,
+        "nativeProtectedBad": 4,
+        "hybridWork": 10159,
+        "bruteWork": 42042,
+        "hybridPosMax": 7.988272654335229,
+        "hybridVelMax": 9.285225872381014,
+        "nativePosMax": 11.540523102068976,
+        "nativeVelMax": 8.92717449389472
+      },
+      "diagonal": {
+        "trials": 6,
+        "hybridKeys": 42,
+        "boxKeys": 42,
+        "nativeKeys": 313,
+        "nativeProtectedKeys": 315,
+        "hybridBad": 0,
+        "bruteMismatch": 0,
+        "boxBad": 0,
+        "nativeBad": 4,
+        "nativeProtectedBad": 0,
+        "hybridWork": 40913,
+        "bruteWork": 200767,
+        "hybridPosMax": 7.909698687897873,
+        "hybridVelMax": 1.9024164607723733,
+        "nativePosMax": 1.7320508075688772,
+        "nativeVelMax": 1.3856406460551018
+      },
+      "saw": {
+        "trials": 6,
+        "hybridKeys": 171,
+        "boxKeys": 199,
+        "nativeKeys": 455,
+        "nativeProtectedKeys": 458,
+        "hybridBad": 0,
+        "bruteMismatch": 0,
+        "boxBad": 0,
+        "nativeBad": 1,
+        "nativeProtectedBad": 0,
+        "hybridWork": 9007,
+        "bruteWork": 37909,
+        "hybridPosMax": 7.889395944620027,
+        "hybridVelMax": 2.7000228622717484,
+        "nativePosMax": 1.2806248474865698,
+        "nativeVelMax": 1.224744871391589
+      },
+      "wiggle": {
+        "trials": 6,
+        "hybridKeys": 102,
+        "boxKeys": 145,
+        "nativeKeys": 460,
+        "nativeProtectedKeys": 462,
+        "hybridBad": 0,
+        "bruteMismatch": 0,
+        "boxBad": 0,
+        "nativeBad": 2,
+        "nativeProtectedBad": 0,
+        "hybridWork": 20068,
+        "bruteWork": 48813,
+        "hybridPosMax": 7.96994353806851,
+        "hybridVelMax": 3.6678501877803025,
+        "nativePosMax": 5.674087263356932,
+        "nativeVelMax": 1.7677669529663689
+      },
+      "slow": {
+        "trials": 6,
+        "hybridKeys": 24,
+        "boxKeys": 24,
+        "nativeKeys": 18,
+        "nativeProtectedKeys": 24,
+        "hybridBad": 0,
+        "bruteMismatch": 0,
+        "boxBad": 0,
+        "nativeBad": 6,
+        "nativeProtectedBad": 0,
+        "hybridWork": 878,
+        "bruteWork": 230384,
+        "hybridPosMax": 1.0747136603746326,
+        "hybridVelMax": 1.5835281609977663,
+        "nativePosMax": 1.5682186230834783,
+        "nativeVelMax": 1.5682186230834783
+      }
+    },
+    "records": [
+      {
+        "fam": "straight",
+        "trial": 0,
+        "n": 65,
+        "velocity": null,
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 2,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 61,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4851,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "straight",
+        "trial": 1,
+        "n": 65,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 2,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 61,
+          "velPoints": 64,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4851,
+          "velPoints": 5566,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "straight",
+        "trial": 2,
+        "n": 65,
+        "velocity": null,
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 2,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 61,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4851,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "straight",
+        "trial": 3,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 2,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 125,
+          "velPoints": 128,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 38829,
+          "velPoints": 41624,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "straight",
+        "trial": 4,
+        "n": 129,
+        "velocity": null,
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 2,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 125,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 38829,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "straight",
+        "trial": 5,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 2,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 125,
+          "velPoints": 128,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 38829,
+          "velPoints": 41624,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "arc",
+        "trial": 0,
+        "n": 65,
+        "velocity": null,
+        "a": 10,
+        "b": 10,
+        "box": 12,
+        "native": 42,
+        "nativeProtected": 42,
+        "qa": {
+          "pos": 7.870871443744373,
+          "speed": 2.334655709938966,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.870871443744373,
+          "speed": 2.334655709938966,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 5.396295025292816,
+          "speed": 1.868455046383249,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 13.088761972818375,
+          "speed": 2.1748910843381237,
+          "bad": 8,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 13.088761972818375,
+          "speed": 2.1748910843381237,
+          "bad": 8,
+          "velBad": 0,
+          "valid": false
+        },
+        "counters": {
+          "edges": 557,
+          "outerReject": 98,
+          "innerAccept": 335,
+          "exact": 127,
+          "points": 711,
+          "velPoints": 0,
+          "breaks": 28,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 2047,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "arc",
+        "trial": 1,
+        "n": 65,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 11,
+        "b": 11,
+        "box": 16,
+        "native": 49,
+        "nativeProtected": 50,
+        "qa": {
+          "pos": 7.472616676907762,
+          "speed": 2.179704363236242,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.472616676907762,
+          "speed": 2.179704363236242,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 3.408787865318668,
+          "speed": 1.355261854357877,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 2.1081851067789197,
+          "speed": 1.1661903789690602,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 2.1081851067789197,
+          "speed": 1.1661903789690602,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 552,
+          "outerReject": 102,
+          "innerAccept": 252,
+          "exact": 201,
+          "points": 1034,
+          "velPoints": 1124,
+          "breaks": 28,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 2022,
+          "velPoints": 1821,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "arc",
+        "trial": 2,
+        "n": 65,
+        "velocity": null,
+        "a": 10,
+        "b": 10,
+        "box": 13,
+        "native": 42,
+        "nativeProtected": 44,
+        "qa": {
+          "pos": 7.439338008183255,
+          "speed": 2.0444284042245155,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.439338008183255,
+          "speed": 2.0444284042245155,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.781621620898478,
+          "speed": 1.5481260332660367,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 6.62971530308806,
+          "speed": 1.5674920254980567,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 2.473863375370596,
+          "speed": 0.9055385138137417,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 546,
+          "outerReject": 103,
+          "innerAccept": 334,
+          "exact": 112,
+          "points": 660,
+          "velPoints": 0,
+          "breaks": 33,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 2031,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "arc",
+        "trial": 3,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 10,
+        "b": 10,
+        "box": 13,
+        "native": 98,
+        "nativeProtected": 98,
+        "qa": {
+          "pos": 7.948580426456523,
+          "speed": 1.3352422897430785,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.948580426456523,
+          "speed": 1.3352422897430785,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.831479614597601,
+          "speed": 1.2739063428063362,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1,
+          "speed": 0.8660254037844386,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1,
+          "speed": 0.8660254037844386,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 2134,
+          "outerReject": 339,
+          "innerAccept": 1280,
+          "exact": 518,
+          "points": 6406,
+          "velPoints": 6349,
+          "breaks": 64,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 17054,
+          "velPoints": 14093,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "arc",
+        "trial": 4,
+        "n": 129,
+        "velocity": null,
+        "a": 11,
+        "b": 11,
+        "box": 13,
+        "native": 100,
+        "nativeProtected": 101,
+        "qa": {
+          "pos": 7.920670692653071,
+          "speed": 1.2959639260813998,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.920670692653071,
+          "speed": 1.2959639260813998,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.858500754944762,
+          "speed": 1.262523003634023,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0.8660254037844386,
+          "speed": 0.8660254037844386,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0.8660254037844386,
+          "speed": 0.8660254037844386,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 2143,
+          "outerReject": 340,
+          "innerAccept": 1347,
+          "exact": 459,
+          "points": 5791,
+          "velPoints": 0,
+          "breaks": 65,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 17049,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "arc",
+        "trial": 5,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 10,
+        "b": 10,
+        "box": 14,
+        "native": 95,
+        "nativeProtected": 95,
+        "qa": {
+          "pos": 7.772277947826487,
+          "speed": 1.7760340297978527,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.772277947826487,
+          "speed": 1.7760340297978527,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.856521266973722,
+          "speed": 1.4497764834110987,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0.8660254037844386,
+          "speed": 0.9718253158075502,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 0.8660254037844386,
+          "speed": 0.9718253158075502,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 2141,
+          "outerReject": 335,
+          "innerAccept": 1244,
+          "exact": 565,
+          "points": 6754,
+          "velPoints": 6550,
+          "breaks": 59,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 16757,
+          "velPoints": 13951,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "drift",
+        "trial": 0,
+        "n": 65,
+        "velocity": null,
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 51,
+        "nativeProtected": 51,
+        "qa": {
+          "pos": 1.4142135623730951,
+          "speed": 1.1573975812130126,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 1.4142135623730951,
+          "speed": 1.1573975812130126,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 1.4142135623730951,
+          "speed": 1.1573975812130126,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0.9128709291752769,
+          "speed": 0.45643546458763845,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 0.9128709291752769,
+          "speed": 0.45643546458763845,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 61,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4851,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "drift",
+        "trial": 1,
+        "n": 65,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 49,
+        "nativeProtected": 49,
+        "qa": {
+          "pos": 1.3386929317181364,
+          "speed": 0.9840706589104236,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 1.3386929317181364,
+          "speed": 0.9840706589104236,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 1.3386929317181364,
+          "speed": 0.9840706589104236,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0.5150787536377127,
+          "speed": 0.39528470752104744,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 0.5150787536377127,
+          "speed": 0.39528470752104744,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 61,
+          "velPoints": 64,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4851,
+          "velPoints": 5566,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "drift",
+        "trial": 2,
+        "n": 65,
+        "velocity": null,
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 57,
+        "nativeProtected": 57,
+        "qa": {
+          "pos": 1.118033988749895,
+          "speed": 1.1653431646335017,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 1.118033988749895,
+          "speed": 1.1653431646335017,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 1.118033988749895,
+          "speed": 1.1653431646335017,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0.9013878188659973,
+          "speed": 0.9013878188659973,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 0.9013878188659973,
+          "speed": 0.9013878188659973,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 61,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4851,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "drift",
+        "trial": 3,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 103,
+        "nativeProtected": 106,
+        "qa": {
+          "pos": 1.3276848791778502,
+          "speed": 1.1145512705247258,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 1.3276848791778502,
+          "speed": 1.1145512705247258,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 1.3276848791778502,
+          "speed": 1.1145512705247258,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0.8660254037844387,
+          "speed": 0.7071067811865476,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0.8660254037844387,
+          "speed": 0.7071067811865476,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 125,
+          "velPoints": 128,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 38829,
+          "velPoints": 41624,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "drift",
+        "trial": 4,
+        "n": 129,
+        "velocity": null,
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 95,
+        "nativeProtected": 96,
+        "qa": {
+          "pos": 1.5536214691556909,
+          "speed": 1.1202640836568558,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 1.5536214691556909,
+          "speed": 1.1202640836568558,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 1.5536214691556909,
+          "speed": 1.1202640836568558,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0.7071067811865476,
+          "speed": 0.7071067811865476,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0.7071067811865476,
+          "speed": 0.7071067811865476,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 125,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 38829,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "drift",
+        "trial": 5,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 99,
+        "nativeProtected": 100,
+        "qa": {
+          "pos": 1.2853264695463562,
+          "speed": 1.1743349181558045,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 1.2853264695463562,
+          "speed": 1.1743349181558045,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 1.2853264695463562,
+          "speed": 1.1743349181558045,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0.7905694150420949,
+          "speed": 0.7905694150420949,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0.7905694150420949,
+          "speed": 0.7905694150420949,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 125,
+          "velPoints": 128,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 38829,
+          "velPoints": 41624,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "contact",
+        "trial": 0,
+        "n": 65,
+        "velocity": null,
+        "a": 13,
+        "b": 13,
+        "box": 18,
+        "native": 50,
+        "nativeProtected": 50,
+        "qa": {
+          "pos": 7.730810571910648,
+          "speed": 3.3852621759621515,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.730810571910648,
+          "speed": 3.3852621759621515,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 5.024937810560445,
+          "speed": 2.707050978463464,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.0101525445522108,
+          "speed": 0.6666666666666666,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1.0101525445522108,
+          "speed": 0.6666666666666666,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 432,
+          "outerReject": 96,
+          "innerAccept": 260,
+          "exact": 79,
+          "points": 376,
+          "velPoints": 0,
+          "breaks": 39,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 1575,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "contact",
+        "trial": 1,
+        "n": 65,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 12,
+        "b": 12,
+        "box": 21,
+        "native": 53,
+        "nativeProtected": 53,
+        "qa": {
+          "pos": 7.84219357067906,
+          "speed": 2.8467525357852934,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.84219357067906,
+          "speed": 2.8467525357852934,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.025743604633551,
+          "speed": 1.498298354528788,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.118033988749895,
+          "speed": 1.118033988749895,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1.118033988749895,
+          "speed": 1.118033988749895,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 430,
+          "outerReject": 78,
+          "innerAccept": 201,
+          "exact": 139,
+          "points": 572,
+          "velPoints": 665,
+          "breaks": 39,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 1561,
+          "velPoints": 1163,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "contact",
+        "trial": 2,
+        "n": 65,
+        "velocity": null,
+        "a": 13,
+        "b": 13,
+        "box": 18,
+        "native": 49,
+        "nativeProtected": 50,
+        "qa": {
+          "pos": 7.77192239910936,
+          "speed": 7.1154500651490515,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.77192239910936,
+          "speed": 7.1154500651490515,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 5.014042780032895,
+          "speed": 2.005095549659743,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.118033988749895,
+          "speed": 1,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 1.118033988749895,
+          "speed": 1,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 443,
+          "outerReject": 93,
+          "innerAccept": 255,
+          "exact": 98,
+          "points": 450,
+          "velPoints": 0,
+          "breaks": 40,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 1547,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "contact",
+        "trial": 3,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 12,
+        "b": 12,
+        "box": 18,
+        "native": 56,
+        "nativeProtected": 58,
+        "qa": {
+          "pos": 7.973378201561137,
+          "speed": 2.0615528128088303,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.973378201561137,
+          "speed": 2.0615528128088303,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.58257569495584,
+          "speed": 1.345362404707371,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 4.06201920231798,
+          "speed": 2.03100960115899,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 1.299038105676658,
+          "speed": 1.299038105676658,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 1676,
+          "outerReject": 277,
+          "innerAccept": 969,
+          "exact": 433,
+          "points": 4346,
+          "velPoints": 4645,
+          "breaks": 77,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 12295,
+          "velPoints": 9582,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "contact",
+        "trial": 4,
+        "n": 129,
+        "velocity": null,
+        "a": 12,
+        "b": 12,
+        "box": 17,
+        "native": 54,
+        "nativeProtected": 54,
+        "qa": {
+          "pos": 7.775321298941616,
+          "speed": 2.469567863432541,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.775321298941616,
+          "speed": 2.469567863432541,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.5697716026077275,
+          "speed": 1.401327520910682,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.52529689314733,
+          "speed": 1.261680123761121,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1.52529689314733,
+          "speed": 1.261680123761121,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 1748,
+          "outerReject": 273,
+          "innerAccept": 1116,
+          "exact": 362,
+          "points": 4025,
+          "velPoints": 0,
+          "breaks": 71,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 13424,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "contact",
+        "trial": 5,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 13,
+        "b": 13,
+        "box": 19,
+        "native": 55,
+        "nativeProtected": 55,
+        "qa": {
+          "pos": 7.5,
+          "speed": 2.0742394113993856,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.5,
+          "speed": 2.0742394113993856,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4,
+          "speed": 1.0295630140987,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 4.440720662234904,
+          "speed": 2.220360331117452,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 1.4545454545454546,
+          "speed": 1,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 1711,
+          "outerReject": 284,
+          "innerAccept": 937,
+          "exact": 493,
+          "points": 4651,
+          "velPoints": 4960,
+          "breaks": 74,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 12592,
+          "velPoints": 9646,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "jitter",
+        "trial": 0,
+        "n": 65,
+        "velocity": null,
+        "a": 15,
+        "b": 15,
+        "box": 31,
+        "native": 58,
+        "nativeProtected": 59,
+        "qa": {
+          "pos": 7.902466677679618,
+          "speed": 8.712839964495707,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.902466677679618,
+          "speed": 8.712839964495707,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 5.877658972754373,
+          "speed": 6.841966091702004,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 5.315072906367325,
+          "speed": 5.315072906367325,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 5.315072906367325,
+          "speed": 5.315072906367325,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 536,
+          "outerReject": 184,
+          "innerAccept": 130,
+          "exact": 225,
+          "points": 685,
+          "velPoints": 0,
+          "breaks": 35,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 1677,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "jitter",
+        "trial": 1,
+        "n": 65,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 41,
+        "b": 41,
+        "box": 64,
+        "native": 57,
+        "nativeProtected": 57,
+        "qa": {
+          "pos": 7.262919523166975,
+          "speed": 2.891366458960192,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.262919523166975,
+          "speed": 2.891366458960192,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 3.5355339059327378,
+          "speed": 1.1785113019775793,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 5.9066817155564495,
+          "speed": 5.9066817155564495,
+          "bad": 0,
+          "velBad": 11,
+          "valid": false
+        },
+        "qp": {
+          "pos": 5.9066817155564495,
+          "speed": 5.9066817155564495,
+          "bad": 0,
+          "velBad": 11,
+          "valid": false
+        },
+        "counters": {
+          "edges": 289,
+          "outerReject": 58,
+          "innerAccept": 65,
+          "exact": 109,
+          "points": 224,
+          "velPoints": 210,
+          "breaks": 60,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 1717,
+          "velPoints": 485,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "jitter",
+        "trial": 2,
+        "n": 65,
+        "velocity": null,
+        "a": 14,
+        "b": 14,
+        "box": 29,
+        "native": 55,
+        "nativeProtected": 55,
+        "qa": {
+          "pos": 7.9724525711979,
+          "speed": 9.285225872381014,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.9724525711979,
+          "speed": 9.285225872381014,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 5.792715732327589,
+          "speed": 9.248310656546957,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 5.55090082779363,
+          "speed": 5.55090082779363,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 5.55090082779363,
+          "speed": 5.55090082779363,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 535,
+          "outerReject": 152,
+          "innerAccept": 147,
+          "exact": 239,
+          "points": 787,
+          "velPoints": 0,
+          "breaks": 30,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 1634,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "jitter",
+        "trial": 3,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 68,
+        "b": 68,
+        "box": 113,
+        "native": 74,
+        "nativeProtected": 74,
+        "qa": {
+          "pos": 7.988272654335229,
+          "speed": 2.9738443133425796,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.988272654335229,
+          "speed": 2.9738443133425796,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.06201920231798,
+          "speed": 1.3540064007726602,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 8.80051018929225,
+          "speed": 7.120612684313057,
+          "bad": 1,
+          "velBad": 31,
+          "valid": false
+        },
+        "qp": {
+          "pos": 8.80051018929225,
+          "speed": 7.120612684313057,
+          "bad": 1,
+          "velBad": 31,
+          "valid": false
+        },
+        "counters": {
+          "edges": 665,
+          "outerReject": 229,
+          "innerAccept": 146,
+          "exact": 193,
+          "points": 393,
+          "velPoints": 389,
+          "breaks": 107,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 7680,
+          "velPoints": 1063,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "jitter",
+        "trial": 4,
+        "n": 129,
+        "velocity": null,
+        "a": 25,
+        "b": 25,
+        "box": 51,
+        "native": 65,
+        "nativeProtected": 66,
+        "qa": {
+          "pos": 7.981423745172286,
+          "speed": 8.491826135237998,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.981423745172286,
+          "speed": 8.491826135237998,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 5.7282196186948,
+          "speed": 8.04328567467577,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 11.540523102068976,
+          "speed": 8.231987913013478,
+          "bad": 2,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 11.540523102068976,
+          "speed": 8.231987913013478,
+          "bad": 2,
+          "velBad": 0,
+          "valid": false
+        },
+        "counters": {
+          "edges": 1425,
+          "outerReject": 521,
+          "innerAccept": 319,
+          "exact": 588,
+          "points": 2452,
+          "velPoints": 0,
+          "breaks": 96,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 8510,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "jitter",
+        "trial": 5,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 76,
+        "b": 76,
+        "box": 118,
+        "native": 66,
+        "nativeProtected": 68,
+        "qa": {
+          "pos": 7.794228634059948,
+          "speed": 2.989983277545211,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.794228634059948,
+          "speed": 2.989983277545211,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 3.3541019662496847,
+          "speed": 1.2409673645990857,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 8.558621384311845,
+          "speed": 8.92717449389472,
+          "bad": 2,
+          "velBad": 35,
+          "valid": false
+        },
+        "qp": {
+          "pos": 8.558621384311845,
+          "speed": 8.92717449389472,
+          "bad": 2,
+          "velBad": 34,
+          "valid": false
+        },
+        "counters": {
+          "edges": 646,
+          "outerReject": 206,
+          "innerAccept": 140,
+          "exact": 196,
+          "points": 451,
+          "velPoints": 472,
+          "breaks": 115,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 7615,
+          "velPoints": 1131,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "diagonal",
+        "trial": 0,
+        "n": 65,
+        "velocity": null,
+        "a": 7,
+        "b": 7,
+        "box": 7,
+        "native": 47,
+        "nativeProtected": 46,
+        "qa": {
+          "pos": 7.909698687897873,
+          "speed": 1.6743157806499147,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.909698687897873,
+          "speed": 1.6743157806499147,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 6.928203230275509,
+          "speed": 1.7320508075688772,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0.8660254037844386,
+          "speed": 0.8660254037844386,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0.8660254037844386,
+          "speed": 0.8660254037844386,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 639,
+          "exact": 79,
+          "points": 695,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4274,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "diagonal",
+        "trial": 1,
+        "n": 65,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 7,
+        "b": 7,
+        "box": 7,
+        "native": 43,
+        "nativeProtected": 43,
+        "qa": {
+          "pos": 7.74010204632342,
+          "speed": 1.4433756729740643,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.74010204632342,
+          "speed": 1.4433756729740643,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 6.92820323027551,
+          "speed": 1.4433756729740643,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0.8660254037844386,
+          "speed": 0.8660254037844386,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 0.8660254037844386,
+          "speed": 0.8660254037844386,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 715,
+          "outerReject": 2,
+          "innerAccept": 632,
+          "exact": 84,
+          "points": 757,
+          "velPoints": 434,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4272,
+          "velPoints": 4588,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "diagonal",
+        "trial": 2,
+        "n": 65,
+        "velocity": null,
+        "a": 7,
+        "b": 7,
+        "box": 7,
+        "native": 42,
+        "nativeProtected": 43,
+        "qa": {
+          "pos": 7.710419724016293,
+          "speed": 1.8557687223952257,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.710419724016293,
+          "speed": 1.8557687223952257,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 6.569847890778499,
+          "speed": 1.7986681463215264,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 0.8660254037844386,
+          "speed": 0.8660254037844386,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0.8660254037844386,
+          "speed": 0.8660254037844386,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 715,
+          "outerReject": 3,
+          "innerAccept": 635,
+          "exact": 80,
+          "points": 678,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4216,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "diagonal",
+        "trial": 3,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 7,
+        "b": 7,
+        "box": 7,
+        "native": 57,
+        "nativeProtected": 58,
+        "qa": {
+          "pos": 7.893608598428654,
+          "speed": 1.9024164607723733,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.893608598428654,
+          "speed": 1.9024164607723733,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 6.92820323027551,
+          "speed": 1.6358257627039396,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.299038105676658,
+          "speed": 1.299038105676658,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 1.299038105676658,
+          "speed": 1.299038105676658,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 2389,
+          "exact": 409,
+          "points": 8041,
+          "velPoints": 5507,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 34758,
+          "velPoints": 34650,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "diagonal",
+        "trial": 4,
+        "n": 129,
+        "velocity": null,
+        "a": 7,
+        "b": 7,
+        "box": 7,
+        "native": 62,
+        "nativeProtected": 63,
+        "qa": {
+          "pos": 7.794228634059948,
+          "speed": 1.8813655323592977,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.794228634059948,
+          "speed": 1.8813655323592977,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 6.831978185410572,
+          "speed": 1.9245008972987525,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.7320508075688772,
+          "speed": 1.3856406460551018,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 1.7320508075688772,
+          "speed": 1.3856406460551018,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 2795,
+          "outerReject": 2,
+          "innerAccept": 2516,
+          "exact": 280,
+          "points": 5228,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 34759,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "diagonal",
+        "trial": 5,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 7,
+        "b": 7,
+        "box": 7,
+        "native": 62,
+        "nativeProtected": 62,
+        "qa": {
+          "pos": 7.677896863402337,
+          "speed": 1.7320508075688772,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.677896863402337,
+          "speed": 1.7320508075688772,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 6.928203230275509,
+          "speed": 1.7320508075688772,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.3856406460551018,
+          "speed": 1.3856406460551018,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1.3856406460551018,
+          "speed": 1.3856406460551018,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 2795,
+          "outerReject": 10,
+          "innerAccept": 2471,
+          "exact": 317,
+          "points": 5493,
+          "velPoints": 3550,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 34117,
+          "velPoints": 34603,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "saw",
+        "trial": 0,
+        "n": 65,
+        "velocity": null,
+        "a": 28,
+        "b": 28,
+        "box": 32,
+        "native": 60,
+        "nativeProtected": 60,
+        "qa": {
+          "pos": 7.236021006050217,
+          "speed": 2.6364023372677052,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.236021006050217,
+          "speed": 2.6364023372677052,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 3.585685828003181,
+          "speed": 1.7899948694488097,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.2806248474865698,
+          "speed": 0.9354143466934853,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1.2806248474865698,
+          "speed": 0.9354143466934853,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 221,
+          "outerReject": 61,
+          "innerAccept": 145,
+          "exact": 18,
+          "points": 53,
+          "velPoints": 0,
+          "breaks": 58,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 810,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "saw",
+        "trial": 1,
+        "n": 65,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 26,
+        "b": 26,
+        "box": 33,
+        "native": 56,
+        "nativeProtected": 56,
+        "qa": {
+          "pos": 7.426977851050857,
+          "speed": 2.6476404589747453,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.426977851050857,
+          "speed": 2.6476404589747453,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 2.638181191654584,
+          "speed": 1.1832159566199232,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.224744871391589,
+          "speed": 1.224744871391589,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1.224744871391589,
+          "speed": 1.224744871391589,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 259,
+          "outerReject": 9,
+          "innerAccept": 136,
+          "exact": 67,
+          "points": 248,
+          "velPoints": 309,
+          "breaks": 53,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 960,
+          "velPoints": 567,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "saw",
+        "trial": 2,
+        "n": 65,
+        "velocity": null,
+        "a": 29,
+        "b": 29,
+        "box": 30,
+        "native": 57,
+        "nativeProtected": 57,
+        "qa": {
+          "pos": 7.373170034906042,
+          "speed": 2.7000228622717484,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.373170034906042,
+          "speed": 2.7000228622717484,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.031128874149275,
+          "speed": 2.3392781412696997,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1,
+          "speed": 1,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1,
+          "speed": 1,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 241,
+          "outerReject": 62,
+          "innerAccept": 165,
+          "exact": 17,
+          "points": 60,
+          "velPoints": 0,
+          "breaks": 57,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 844,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "saw",
+        "trial": 3,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 31,
+        "b": 31,
+        "box": 35,
+        "native": 94,
+        "nativeProtected": 97,
+        "qa": {
+          "pos": 7.734221474601165,
+          "speed": 2.164486082191336,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.734221474601165,
+          "speed": 2.164486082191336,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 3.78525098243168,
+          "speed": 1.2610621625351297,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.2247448713915892,
+          "speed": 1,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 1.2247448713915892,
+          "speed": 1,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 857,
+          "outerReject": 34,
+          "innerAccept": 587,
+          "exact": 126,
+          "points": 1015,
+          "velPoints": 1133,
+          "breaks": 119,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 5804,
+          "velPoints": 3328,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "saw",
+        "trial": 4,
+        "n": 129,
+        "velocity": null,
+        "a": 29,
+        "b": 29,
+        "box": 33,
+        "native": 95,
+        "nativeProtected": 95,
+        "qa": {
+          "pos": 7.0285133563222315,
+          "speed": 1.5023130314433288,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.0285133563222315,
+          "speed": 1.5023130314433288,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 3.766629793329841,
+          "speed": 1.3932610920384718,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1,
+          "speed": 1.2,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1,
+          "speed": 1.2,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 775,
+          "outerReject": 122,
+          "innerAccept": 618,
+          "exact": 38,
+          "points": 293,
+          "velPoints": 0,
+          "breaks": 108,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 5176,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "saw",
+        "trial": 5,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 28,
+        "b": 28,
+        "box": 36,
+        "native": 93,
+        "nativeProtected": 93,
+        "qa": {
+          "pos": 7.889395944620027,
+          "speed": 1.8884914614580603,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.889395944620027,
+          "speed": 1.8884914614580603,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.068851871911234,
+          "speed": 1.434521258005409,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.0198039027185568,
+          "speed": 1.1547005383792515,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1.0198039027185568,
+          "speed": 1.1547005383792515,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 896,
+          "outerReject": 19,
+          "innerAccept": 606,
+          "exact": 154,
+          "points": 1256,
+          "velPoints": 1391,
+          "breaks": 124,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 6102,
+          "velPoints": 3788,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "wiggle",
+        "trial": 0,
+        "n": 65,
+        "velocity": null,
+        "a": 18,
+        "b": 18,
+        "box": 23,
+        "native": 57,
+        "nativeProtected": 57,
+        "qa": {
+          "pos": 7.376059245965965,
+          "speed": 3.6678501877803025,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.376059245965965,
+          "speed": 3.6678501877803025,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.716990566028302,
+          "speed": 3.2532035493238562,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.9390719429665317,
+          "speed": 0.9695359714832659,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1.9390719429665317,
+          "speed": 0.9695359714832659,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 382,
+          "outerReject": 97,
+          "innerAccept": 209,
+          "exact": 79,
+          "points": 247,
+          "velPoints": 0,
+          "breaks": 47,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 1084,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "wiggle",
+        "trial": 1,
+        "n": 65,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 18,
+        "b": 18,
+        "box": 35,
+        "native": 52,
+        "nativeProtected": 53,
+        "qa": {
+          "pos": 7.701917074807994,
+          "speed": 3,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.701917074807994,
+          "speed": 3,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 3.905124837953327,
+          "speed": 1.4177446878757824,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 3.307381972225779,
+          "speed": 1.7677669529663689,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 3.307381972225779,
+          "speed": 1.7677669529663689,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 365,
+          "outerReject": 47,
+          "innerAccept": 132,
+          "exact": 148,
+          "points": 405,
+          "velPoints": 478,
+          "breaks": 47,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 1102,
+          "velPoints": 714,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "wiggle",
+        "trial": 2,
+        "n": 65,
+        "velocity": null,
+        "a": 17,
+        "b": 17,
+        "box": 20,
+        "native": 60,
+        "nativeProtected": 60,
+        "qa": {
+          "pos": 7.96994353806851,
+          "speed": 3.189488909868294,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.96994353806851,
+          "speed": 3.189488909868294,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 5.531726674375732,
+          "speed": 2.657296462534039,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 2.3748684174075834,
+          "speed": 1.1874342087037917,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 2.3748684174075834,
+          "speed": 1.1874342087037917,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 379,
+          "outerReject": 91,
+          "innerAccept": 208,
+          "exact": 83,
+          "points": 242,
+          "velPoints": 0,
+          "breaks": 45,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 1057,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "wiggle",
+        "trial": 3,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 16,
+        "b": 16,
+        "box": 22,
+        "native": 104,
+        "nativeProtected": 104,
+        "qa": {
+          "pos": 7.80749839897518,
+          "speed": 2.0963137289060527,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.80749839897518,
+          "speed": 2.0963137289060527,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 4.6097722286464435,
+          "speed": 1.3542193450848632,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.2247448713915892,
+          "speed": 1.0198039027185568,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1.2247448713915892,
+          "speed": 1.0198039027185568,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 1525,
+          "outerReject": 302,
+          "innerAccept": 756,
+          "exact": 470,
+          "points": 3110,
+          "velPoints": 2937,
+          "breaks": 88,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 8290,
+          "velPoints": 5859,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "wiggle",
+        "trial": 4,
+        "n": 129,
+        "velocity": null,
+        "a": 16,
+        "b": 16,
+        "box": 21,
+        "native": 98,
+        "nativeProtected": 98,
+        "qa": {
+          "pos": 7.794228634059948,
+          "speed": 2.4407030237208294,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.794228634059948,
+          "speed": 2.4407030237208294,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 5.678908345800274,
+          "speed": 1.6190434753730143,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.927248223318863,
+          "speed": 1.0274023338281626,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qp": {
+          "pos": 1.927248223318863,
+          "speed": 1.0274023338281626,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 1463,
+          "outerReject": 297,
+          "innerAccept": 849,
+          "exact": 320,
+          "points": 1960,
+          "velPoints": 0,
+          "breaks": 92,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 7704,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "wiggle",
+        "trial": 5,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 17,
+        "b": 17,
+        "box": 24,
+        "native": 89,
+        "nativeProtected": 90,
+        "qa": {
+          "pos": 7.830970547958388,
+          "speed": 1.987203963320508,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 7.830970547958388,
+          "speed": 1.987203963320508,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 5.774680837545068,
+          "speed": 1.611502024668354,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 5.674087263356932,
+          "speed": 1.4318854206912528,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 5.674087263356932,
+          "speed": 1.4318854206912528,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 1437,
+          "outerReject": 298,
+          "innerAccept": 696,
+          "exact": 446,
+          "points": 2645,
+          "velPoints": 2493,
+          "breaks": 89,
+          "shortcuts": 0
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 7525,
+          "velPoints": 4948,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "slow",
+        "trial": 0,
+        "n": 65,
+        "velocity": null,
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 3,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 1.0065945132861065,
+          "speed": 0.5426633437013039,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 1.0065945132861065,
+          "speed": 0.5426633437013039,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 1.0065945132861065,
+          "speed": 0.5426633437013039,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.044831447571768,
+          "speed": 0.5421151989096864,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 1.0065945132861065,
+          "speed": 0.5426633437013039,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 61,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4851,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "slow",
+        "trial": 1,
+        "n": 65,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 3,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 1.0747136603746326,
+          "speed": 1.5835281609977663,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 1.0747136603746326,
+          "speed": 1.5835281609977663,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 1.0747136603746326,
+          "speed": 1.5835281609977663,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.5682186230834783,
+          "speed": 1.5682186230834783,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 1.0747136603746326,
+          "speed": 1.5835281609977663,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 61,
+          "velPoints": 64,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4851,
+          "velPoints": 5566,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "slow",
+        "trial": 2,
+        "n": 65,
+        "velocity": null,
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 3,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 0.770436745507363,
+          "speed": 0.8981707939179825,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 0.770436745507363,
+          "speed": 0.8981707939179825,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 0.770436745507363,
+          "speed": 0.8981707939179825,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.0786374628269368,
+          "speed": 0.8978100130742211,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0.770436745507363,
+          "speed": 0.8981707939179825,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 61,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 715,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 715,
+          "points": 4851,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "slow",
+        "trial": 3,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 3,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 0.9898871366018838,
+          "speed": 1.3326551529705601,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 0.9898871366018838,
+          "speed": 1.3326551529705601,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 0.9898871366018838,
+          "speed": 1.3326551529705601,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.1559658683745297,
+          "speed": 1.3281309977069067,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0.9898871366018838,
+          "speed": 1.3326551529705601,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 125,
+          "velPoints": 128,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 38829,
+          "velPoints": 41624,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "slow",
+        "trial": 4,
+        "n": 129,
+        "velocity": null,
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 3,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 0.9357300557533009,
+          "speed": 0.9583110734106907,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 0.9357300557533009,
+          "speed": 0.9583110734106907,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 0.9357300557533009,
+          "speed": 0.9583110734106907,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.2478354962115545,
+          "speed": 0.9561564283807419,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 0.9357300557533009,
+          "speed": 0.9583110734106907,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 125,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 38829,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      },
+      {
+        "fam": "slow",
+        "trial": 5,
+        "n": 129,
+        "velocity": [
+          3,
+          1
+        ],
+        "a": 4,
+        "b": 4,
+        "box": 4,
+        "native": 3,
+        "nativeProtected": 4,
+        "qa": {
+          "pos": 1.0660579683285214,
+          "speed": 0.9534838589947258,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qb": {
+          "pos": 1.0660579683285214,
+          "speed": 0.9534838589947258,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qc": {
+          "pos": 1.0660579683285214,
+          "speed": 0.9534838589947258,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "qn": {
+          "pos": 1.1466596451673745,
+          "speed": 0.9532372555833616,
+          "bad": 0,
+          "velBad": 0,
+          "valid": false
+        },
+        "qp": {
+          "pos": 1.0660579683285214,
+          "speed": 0.9534838589947258,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        },
+        "counters": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 125,
+          "velPoints": 128,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "bruteCounters": {
+          "edges": 2795,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 2795,
+          "points": 38829,
+          "velPoints": 41624,
+          "breaks": 0,
+          "shortcuts": 0
+        }
+      }
+    ],
+    "long": [
+      {
+        "fam": "straight",
+        "n": 257,
+        "keys": 4,
+        "state": "ok",
+        "count": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 253,
+          "velPoints": 256,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "q": {
+          "pos": 0,
+          "speed": 0,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        }
+      },
+      {
+        "fam": "drift",
+        "n": 257,
+        "keys": 4,
+        "state": "ok",
+        "count": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 3,
+          "points": 253,
+          "velPoints": 256,
+          "breaks": 0,
+          "shortcuts": 3
+        },
+        "q": {
+          "pos": 1.422862946633246,
+          "speed": 1.1543691049276144,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        }
+      },
+      {
+        "fam": "arc",
+        "n": 257,
+        "keys": 10,
+        "state": "ok",
+        "count": {
+          "edges": 8385,
+          "outerReject": 1182,
+          "innerAccept": 5157,
+          "exact": 2049,
+          "points": 51661,
+          "velPoints": 49246,
+          "breaks": 128,
+          "shortcuts": 0
+        },
+        "q": {
+          "pos": 7.832349783111068,
+          "speed": 1.2233429802542206,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        }
+      },
+      {
+        "fam": "wiggle",
+        "n": 257,
+        "keys": 16,
+        "state": "ok",
+        "count": {
+          "edges": 5594,
+          "outerReject": 975,
+          "innerAccept": 3105,
+          "exact": 1517,
+          "points": 18944,
+          "velPoints": 16655,
+          "breaks": 178,
+          "shortcuts": 0
+        },
+        "q": {
+          "pos": 7.826237921249263,
+          "speed": 1.7041997755544975,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        }
+      },
+      {
+        "fam": "saw",
+        "n": 257,
+        "keys": 31,
+        "state": "ok",
+        "count": {
+          "edges": 3235,
+          "outerReject": 113,
+          "innerAccept": 2512,
+          "exact": 383,
+          "points": 6710,
+          "velPoints": 7083,
+          "breaks": 246,
+          "shortcuts": 0
+        },
+        "q": {
+          "pos": 7.579861056035847,
+          "speed": 1.4407427407314652,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        }
+      },
+      {
+        "fam": "diagonal",
+        "n": 257,
+        "keys": 7,
+        "state": "ok",
+        "count": {
+          "edges": 11051,
+          "outerReject": 1,
+          "innerAccept": 9942,
+          "exact": 1111,
+          "points": 41664,
+          "velPoints": 21850,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "q": {
+          "pos": 7.604785576982102,
+          "speed": 1.6373292790299543,
+          "bad": 0,
+          "velBad": 0,
+          "valid": true
+        }
+      }
+    ],
+    "unionWitness": {
+      "fam": "jitter",
+      "trial": 4,
+      "n": 129,
+      "input": {
+        "scope": "authored-plain-linear-nonloop-exact-integer-track",
+        "times": [
+          0,
+          1,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          14,
+          17,
+          19,
+          21,
+          23,
+          25,
+          28,
+          31,
+          34,
+          36,
+          37,
+          39,
+          42,
+          44,
+          46,
+          47,
+          50,
+          51,
+          54,
+          55,
+          58,
+          61,
+          63,
+          64,
+          65,
+          66,
+          69,
+          72,
+          75,
+          78,
+          80,
+          82,
+          85,
+          88,
+          89,
+          91,
+          92,
+          95,
+          97,
+          100,
+          101,
+          102,
+          103,
+          106,
+          107,
+          108,
+          110,
+          111,
+          113,
+          114,
+          117,
+          120,
+          122,
+          125,
+          126,
+          129,
+          130,
+          131,
+          132,
+          135,
+          138,
+          140,
+          142,
+          144,
+          146,
+          148,
+          151,
+          153,
+          156,
+          159,
+          161,
+          162,
+          163,
+          165,
+          167,
+          169,
+          172,
+          175,
+          177,
+          180,
+          181,
+          184,
+          186,
+          187,
+          189,
+          191,
+          194,
+          197,
+          199,
+          201,
+          202,
+          204,
+          207,
+          208,
+          211,
+          212,
+          213,
+          216,
+          217,
+          218,
+          220,
+          223,
+          226,
+          227,
+          229,
+          231,
+          232,
+          233,
+          236,
+          238,
+          239,
+          242,
+          245,
+          248,
+          250,
+          252,
+          255,
+          257,
+          259,
+          260,
+          263
+        ],
+        "values": [
+          [
+            5,
+            0,
+            5
+          ],
+          [
+            6,
+            -7,
+            11
+          ],
+          [
+            14,
+            -9,
+            11
+          ],
+          [
+            20,
+            -6,
+            15
+          ],
+          [
+            19,
+            -14,
+            14
+          ],
+          [
+            24,
+            -15,
+            22
+          ],
+          [
+            24,
+            -20,
+            21
+          ],
+          [
+            23,
+            -18,
+            29
+          ],
+          [
+            30,
+            -25,
+            30
+          ],
+          [
+            32,
+            -26,
+            37
+          ],
+          [
+            34,
+            -31,
+            41
+          ],
+          [
+            36,
+            -36,
+            50
+          ],
+          [
+            40,
+            -42,
+            53
+          ],
+          [
+            43,
+            -44,
+            59
+          ],
+          [
+            50,
+            -49,
+            68
+          ],
+          [
+            56,
+            -55,
+            72
+          ],
+          [
+            65,
+            -61,
+            78
+          ],
+          [
+            66,
+            -68,
+            78
+          ],
+          [
+            69,
+            -64,
+            78
+          ],
+          [
+            71,
+            -65,
+            80
+          ],
+          [
+            79,
+            -74,
+            81
+          ],
+          [
+            83,
+            -76,
+            79
+          ],
+          [
+            91,
+            -81,
+            83
+          ],
+          [
+            97,
+            -87,
+            82
+          ],
+          [
+            104,
+            -93,
+            81
+          ],
+          [
+            108,
+            -95,
+            81
+          ],
+          [
+            107,
+            -105,
+            80
+          ],
+          [
+            109,
+            -109,
+            79
+          ],
+          [
+            117,
+            -113,
+            77
+          ],
+          [
+            127,
+            -123,
+            84
+          ],
+          [
+            131,
+            -132,
+            91
+          ],
+          [
+            135,
+            -134,
+            95
+          ],
+          [
+            137,
+            -134,
+            95
+          ],
+          [
+            133,
+            -136,
+            100
+          ],
+          [
+            133,
+            -140,
+            102
+          ],
+          [
+            131,
+            -140,
+            104
+          ],
+          [
+            139,
+            -140,
+            110
+          ],
+          [
+            139,
+            -139,
+            109
+          ],
+          [
+            147,
+            -139,
+            107
+          ],
+          [
+            153,
+            -147,
+            108
+          ],
+          [
+            151,
+            -156,
+            109
+          ],
+          [
+            153,
+            -163,
+            111
+          ],
+          [
+            159,
+            -162,
+            116
+          ],
+          [
+            161,
+            -160,
+            111
+          ],
+          [
+            162,
+            -157,
+            115
+          ],
+          [
+            165,
+            -164,
+            111
+          ],
+          [
+            173,
+            -167,
+            115
+          ],
+          [
+            177,
+            -171,
+            119
+          ],
+          [
+            183,
+            -176,
+            116
+          ],
+          [
+            179,
+            -172,
+            112
+          ],
+          [
+            179,
+            -179,
+            111
+          ],
+          [
+            178,
+            -185,
+            109
+          ],
+          [
+            175,
+            -186,
+            104
+          ],
+          [
+            177,
+            -187,
+            105
+          ],
+          [
+            176,
+            -186,
+            98
+          ],
+          [
+            180,
+            -185,
+            103
+          ],
+          [
+            178,
+            -189,
+            104
+          ],
+          [
+            184,
+            -184,
+            104
+          ],
+          [
+            184,
+            -191,
+            106
+          ],
+          [
+            183,
+            -196,
+            100
+          ],
+          [
+            180,
+            -194,
+            101
+          ],
+          [
+            184,
+            -201,
+            99
+          ],
+          [
+            186,
+            -201,
+            96
+          ],
+          [
+            184,
+            -209,
+            87
+          ],
+          [
+            190,
+            -217,
+            80
+          ],
+          [
+            185,
+            -219,
+            82
+          ],
+          [
+            191,
+            -220,
+            75
+          ],
+          [
+            188,
+            -222,
+            74
+          ],
+          [
+            194,
+            -225,
+            73
+          ],
+          [
+            199,
+            -225,
+            74
+          ],
+          [
+            205,
+            -229,
+            68
+          ],
+          [
+            204,
+            -234,
+            63
+          ],
+          [
+            202,
+            -241,
+            62
+          ],
+          [
+            205,
+            -239,
+            60
+          ],
+          [
+            211,
+            -240,
+            53
+          ],
+          [
+            213,
+            -238,
+            55
+          ],
+          [
+            217,
+            -237,
+            54
+          ],
+          [
+            220,
+            -243,
+            44
+          ],
+          [
+            227,
+            -246,
+            37
+          ],
+          [
+            233,
+            -247,
+            36
+          ],
+          [
+            234,
+            -253,
+            37
+          ],
+          [
+            235,
+            -253,
+            30
+          ],
+          [
+            239,
+            -259,
+            26
+          ],
+          [
+            247,
+            -256,
+            19
+          ],
+          [
+            250,
+            -263,
+            15
+          ],
+          [
+            255,
+            -265,
+            11
+          ],
+          [
+            262,
+            -268,
+            6
+          ],
+          [
+            260,
+            -267,
+            4
+          ],
+          [
+            259,
+            -265,
+            7
+          ],
+          [
+            259,
+            -275,
+            -1
+          ],
+          [
+            257,
+            -276,
+            -7
+          ],
+          [
+            260,
+            -280,
+            -9
+          ],
+          [
+            265,
+            -282,
+            -9
+          ],
+          [
+            262,
+            -282,
+            -16
+          ],
+          [
+            263,
+            -286,
+            -27
+          ],
+          [
+            270,
+            -288,
+            -31
+          ],
+          [
+            271,
+            -289,
+            -38
+          ],
+          [
+            275,
+            -288,
+            -47
+          ],
+          [
+            279,
+            -292,
+            -50
+          ],
+          [
+            285,
+            -292,
+            -48
+          ],
+          [
+            283,
+            -293,
+            -54
+          ],
+          [
+            289,
+            -294,
+            -57
+          ],
+          [
+            291,
+            -302,
+            -66
+          ],
+          [
+            292,
+            -301,
+            -64
+          ],
+          [
+            287,
+            -298,
+            -64
+          ],
+          [
+            288,
+            -300,
+            -62
+          ],
+          [
+            294,
+            -307,
+            -61
+          ],
+          [
+            292,
+            -313,
+            -67
+          ],
+          [
+            295,
+            -311,
+            -70
+          ],
+          [
+            295,
+            -320,
+            -71
+          ],
+          [
+            299,
+            -321,
+            -73
+          ],
+          [
+            305,
+            -320,
+            -74
+          ],
+          [
+            306,
+            -319,
+            -76
+          ],
+          [
+            312,
+            -319,
+            -74
+          ],
+          [
+            311,
+            -317,
+            -78
+          ],
+          [
+            316,
+            -322,
+            -80
+          ],
+          [
+            319,
+            -323,
+            -76
+          ],
+          [
+            320,
+            -329,
+            -81
+          ],
+          [
+            326,
+            -336,
+            -85
+          ],
+          [
+            331,
+            -340,
+            -82
+          ],
+          [
+            331,
+            -349,
+            -83
+          ],
+          [
+            339,
+            -359,
+            -80
+          ],
+          [
+            343,
+            -359,
+            -75
+          ],
+          [
+            349,
+            -364,
+            -71
+          ],
+          [
+            356,
+            -367,
+            -72
+          ],
+          [
+            357,
+            -374,
+            -68
+          ],
+          [
+            358,
+            -377,
+            -71
+          ],
+          [
+            360,
+            -375,
+            -71
+          ],
+          [
+            363,
+            -380,
+            -75
+          ]
+        ],
+        "tolerance": 8,
+        "velocity": null,
+        "protectedKeys": [
+          43,
+          86
+        ]
+      },
+      "axisPaths": [
+        [
+          0,
+          3,
+          7,
+          19,
+          24,
+          26,
+          31,
+          34,
+          37,
+          39,
+          40,
+          43,
+          44,
+          48,
+          51,
+          55,
+          67,
+          69,
+          76,
+          86,
+          88,
+          94,
+          99,
+          109,
+          121,
+          123,
+          128
+        ],
+        [
+          0,
+          1,
+          3,
+          4,
+          7,
+          17,
+          19,
+          33,
+          38,
+          41,
+          43,
+          44,
+          53,
+          55,
+          60,
+          66,
+          68,
+          72,
+          76,
+          80,
+          86,
+          87,
+          89,
+          103,
+          105,
+          106,
+          109,
+          112,
+          116,
+          121,
+          128
+        ],
+        [
+          0,
+          1,
+          2,
+          15,
+          20,
+          28,
+          31,
+          36,
+          38,
+          42,
+          43,
+          47,
+          54,
+          56,
+          61,
+          64,
+          69,
+          74,
+          76,
+          77,
+          86,
+          88,
+          92,
+          97,
+          103,
+          105,
+          112,
+          116,
+          118,
+          125,
+          128
+        ]
+      ],
+      "union": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        15,
+        17,
+        19,
+        20,
+        24,
+        26,
+        28,
+        31,
+        33,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        47,
+        48,
+        51,
+        53,
+        54,
+        55,
+        56,
+        60,
+        61,
+        64,
+        66,
+        67,
+        68,
+        69,
+        72,
+        74,
+        76,
+        77,
+        80,
+        86,
+        87,
+        88,
+        89,
+        92,
+        94,
+        97,
+        99,
+        103,
+        105,
+        106,
+        109,
+        112,
+        116,
+        118,
+        121,
+        123,
+        125,
+        128
+      ],
+      "qu": {
+        "pos": 8.022345336082088,
+        "speed": 8.022345336082088,
+        "bad": 1,
+        "velBad": 0,
+        "valid": false
+      }
+    },
+    "controls": [
+      {
+        "status": "refuse",
+        "reason": "unsupported source/interpolation/bounds/metadata",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "count": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 0,
+          "points": 0,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "sourceUnchanged": true
+      },
+      {
+        "status": "refuse",
+        "reason": "unsupported source/interpolation/bounds/metadata",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "count": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 0,
+          "points": 0,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "sourceUnchanged": true
+      },
+      {
+        "status": "refuse",
+        "reason": "unsupported source/interpolation/bounds/metadata",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "count": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 0,
+          "points": 0,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "sourceUnchanged": true
+      },
+      {
+        "status": "refuse",
+        "reason": "unsupported source/interpolation/bounds/metadata",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "count": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 0,
+          "points": 0,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "sourceUnchanged": true
+      },
+      {
+        "status": "refuse",
+        "reason": "unsupported source/interpolation/bounds/metadata",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "count": {
+          "edges": 0,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 0,
+          "points": 0,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "sourceUnchanged": true
+      },
+      {
+        "status": "refuse",
+        "reason": "work/time cap",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "count": {
+          "edges": 1,
+          "outerReject": 0,
+          "innerAccept": 0,
+          "exact": 1,
+          "points": 1,
+          "velPoints": 0,
+          "breaks": 0,
+          "shortcuts": 0
+        },
+        "sourceUnchanged": true
+      }
+    ],
+    "sampled": 5400,
+    "sampledViolations": 0,
+    "witness": {
+      "input": {
+        "scope": "authored-plain-linear-nonloop-exact-integer-track",
+        "times": [
+          0,
+          60,
+          120
+        ],
+        "values": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4975,
+            4975,
+            0
+          ],
+          [
+            10000,
+            10000,
+            0
+          ]
+        ],
+        "tolerance": 8,
+        "velocity": [
+          1,
+          1
+        ],
+        "protectedKeys": []
+      },
+      "native": [
+        0,
+        2
+      ],
+      "nativeMeasure": {
+        "pos": 35.35533905932737,
+        "speed": 0.5892556509887895,
+        "bad": 1,
+        "velBad": 0,
+        "valid": false
+      },
+      "optimal": {
+        "status": "ok",
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "count": {
+          "edges": 3,
+          "outerReject": 1,
+          "innerAccept": 2,
+          "exact": 1,
+          "points": 1,
+          "velPoints": 0,
+          "breaks": 1,
+          "shortcuts": 0
+        }
+      },
+      "optimalMeasure": {
+        "pos": 0,
+        "speed": 0,
+        "bad": 0,
+        "velBad": 0,
+        "valid": true
+      }
+    }
+  },
+  "axisUnion": {
+    "trial": 726,
+    "input": {
+      "scope": "authored-plain-linear-nonloop-exact-integer-track",
+      "times": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "values": [
+        [
+          -2,
+          5,
+          0
+        ],
+        [
+          -9,
+          -3,
+          0
+        ],
+        [
+          -5,
+          -5,
+          0
+        ],
+        [
+          -9,
+          3,
+          0
+        ],
+        [
+          -2,
+          6,
+          0
+        ],
+        [
+          -3,
+          -5,
+          0
+        ],
+        [
+          -3,
+          6,
+          0
+        ],
+        [
+          -2,
+          5,
+          0
+        ]
+      ],
+      "tolerance": 6,
+      "velocity": null,
+      "protectedKeys": []
+    },
+    "axisPaths": [
+      [
+        0,
+        1,
+        5,
+        7
+      ],
+      [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        7
+      ]
+    ],
+    "union": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "q": {
+      "pos": 6.041522986797286,
+      "speed": 6.041522986797286,
+      "bad": 1,
+      "velBad": 0,
+      "valid": false
+    },
+    "exact": {
+      "status": "ok",
+      "indices": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "count": {
+        "edges": 22,
+        "outerReject": 10,
+        "innerAccept": 7,
+        "exact": 6,
+        "points": 7,
+        "velPoints": 0,
+        "breaks": 3,
+        "shortcuts": 0
+      }
+    }
+  },
+  "priorScalar": {
+    "n": 120,
+    "mismatch": 0
+  }
+}

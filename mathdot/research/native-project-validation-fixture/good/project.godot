@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="Mathdot Project Validation"
+run/main_scene="res://main.tscn"
+[input]
+fixture_jump={
+"deadzone":0.5,
+"events":[Object(InputEventKey,"physical_keycode":32)]
+}
+[rendering]
+renderer/rendering_method="gl_compatibility"

@@ -1,0 +1,78 @@
+{
+  "float": {
+    "seed": "0x9e72e8ab",
+    "thresholdTexels": 0.25,
+    "cases": 3000,
+    "samples": 646800,
+    "maxWitness": 4.547473508864641e-13,
+    "maxViolation": 7.280572087049741e-14,
+    "checksum": 77116.95090721094,
+    "stats": {
+      "almost_flat": {
+        "n": 600,
+        "invalid": 0,
+        "edgeAccept": 588,
+        "rangeAccept": 584,
+        "grussAccept": 584,
+        "edgeOnly": 4,
+        "heuristicAccept": 580,
+        "heuristicBad": 10,
+        "worstRatio": 2.555443251549788
+      },
+      "depth_aligned": {
+        "n": 600,
+        "invalid": 0,
+        "edgeAccept": 460,
+        "rangeAccept": 449,
+        "grussAccept": 449,
+        "edgeOnly": 11,
+        "heuristicAccept": 350,
+        "heuristicBad": 12,
+        "worstRatio": 2.5113702251691836
+      },
+      "uv_depth_decoupled": {
+        "n": 600,
+        "invalid": 0,
+        "edgeAccept": 473,
+        "rangeAccept": 448,
+        "grussAccept": 443,
+        "edgeOnly": 25,
+        "heuristicAccept": 361,
+        "heuristicBad": 8,
+        "worstRatio": 2.004797379971581
+      },
+      "random": {
+        "n": 600,
+        "invalid": 0,
+        "edgeAccept": 91,
+        "rangeAccept": 78,
+        "grussAccept": 18,
+        "edgeOnly": 13,
+        "heuristicAccept": 0,
+        "heuristicBad": 0,
+        "worstRatio": 2.413637431505891
+      },
+      "near_clip": {
+        "n": 600,
+        "invalid": 200,
+        "edgeAccept": 16,
+        "rangeAccept": 14,
+        "grussAccept": 0,
+        "edgeOnly": 2,
+        "heuristicAccept": 0,
+        "heuristicBad": 0,
+        "worstRatio": 1.8371577609743033
+      }
+    }
+  },
+  "bigint": {
+    "seed": "0xc8447ea1",
+    "triangles": 1000,
+    "accepted": 745,
+    "rejected": 255,
+    "samples": 250000,
+    "badSamples": 48007,
+    "falseAdmit": 0,
+    "floatDisagree": 0
+  }
+}

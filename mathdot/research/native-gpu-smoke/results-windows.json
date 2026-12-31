@@ -1,0 +1,45 @@
+{
+  "executable_sha256": "81ef0e7a97c9e23ca506ed74381f971332f5a3247f5c0485d05412bb8de1f4fb",
+  "results": [
+    {
+      "fixture": "native-microdetail-reference-fixture",
+      "status": "pass",
+      "data": {
+        "adapter": "AMD Radeon RX 9060 XT",
+        "api": "1.4.367",
+        "driver": "vulkan",
+        "red_max": 0.949019610881805,
+        "red_min": 0.23137255012989,
+        "rendered_frames": 16,
+        "renderer": "forward_plus",
+        "size": [
+          960,
+          540
+        ],
+        "vendor": "AMD",
+        "png_sha256": "3a0a8199ddb56c826878dc7071d80a03e1233ee8e5bb597009a45b3636102da0"
+      }
+    },
+    {
+      "fixture": "native-phase-capped-fixture",
+      "status": "pass",
+      "data": {
+        "adapter": "AMD Radeon RX 9060 XT",
+        "api": "1.4.367",
+        "driver": "vulkan",
+        "red_max": 0.949019610881805,
+        "red_min": 0.494117647409439,
+        "rendered_frames": 16,
+        "renderer": "forward_plus",
+        "size": [
+          960,
+          540
+        ],
+        "vendor": "AMD",
+        "png_sha256": "2a2a8bae8ea7369270510e32d74817022ef220cb9b30923b1ee2bc5f852bc09d"
+      }
+    }
+  ],
+  "scope": "fixed real-render smoke only; no timing or quantitative fidelity",
+  "native_executable_sha256": "74658cd7925cbb0f5ed38fe40aca701550cf2e45ba40654b6f925186f08132c0"
+}

@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+BENCH clustered cell=8 pages=1331 build_ms=79.29 views=36 exact_aabb_candidates=55813 sphere_candidates=57165 mono_submitted=216000 mono_batches=36 paged_submitted=58745 paged_batches=12918
+BENCH dispersed cell=8 pages=5136 build_ms=103.36 views=36 exact_aabb_candidates=52664 sphere_candidates=53888 mono_submitted=216000 mono_batches=36 paged_submitted=53043 paged_batches=45096
+BENCH clustered cell=24 pages=315 build_ms=50.89 views=36 exact_aabb_candidates=55813 sphere_candidates=57165 mono_submitted=216000 mono_batches=36 paged_submitted=62845 paged_batches=3116
+BENCH dispersed cell=24 pages=1051 build_ms=82.76 views=36 exact_aabb_candidates=52664 sphere_candidates=53888 mono_submitted=216000 mono_batches=36 paged_submitted=60458 paged_batches=10313
+BENCH clustered cell=64 pages=84 build_ms=61.31 views=36 exact_aabb_candidates=55813 sphere_candidates=57165 mono_submitted=216000 mono_batches=36 paged_submitted=66252 paged_batches=904
+BENCH dispersed cell=64 pages=135 build_ms=53.33 views=36 exact_aabb_candidates=52664 sphere_candidates=53888 mono_submitted=216000 mono_batches=36 paged_submitted=80791 paged_batches=1598
+BENCH clustered cell=128 pages=44 build_ms=52.90 views=36 exact_aabb_candidates=55813 sphere_candidates=57165 mono_submitted=216000 mono_batches=36 paged_submitted=92552 paged_batches=651
+BENCH dispersed cell=128 pages=46 build_ms=53.88 views=36 exact_aabb_candidates=52664 sphere_candidates=53888 mono_submitted=216000 mono_batches=36 paged_submitted=105951 paged_batches=711
+CHECKS=1225850 FAILURES=0 display=headless

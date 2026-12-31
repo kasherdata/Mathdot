@@ -1,0 +1,222 @@
+[
+  {
+    "summary": {
+      "generic-contract": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 4.440892098500626e-16,
+        "red": 6.106226635438361e-16,
+        "closed": 8.215650382226158e-15,
+        "acceptedMax": 6.106226635438361e-16,
+        "worse": 0
+      },
+      "symmetric": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 4.996003610813204e-16,
+        "red": 2.498001805406602e-16,
+        "closed": 1.7486012637846216e-15,
+        "acceptedMax": 2.498001805406602e-16,
+        "worse": 0
+      },
+      "elliptic": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 2.220446049250313e-16,
+        "red": 2.220446049250313e-16,
+        "closed": 1.1157741397482823e-14,
+        "acceptedMax": 2.220446049250313e-16,
+        "worse": 0
+      },
+      "jordan": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 2.220446049250313e-16,
+        "red": 2.220446049250313e-16,
+        "closed": 1.1102230246251565e-16,
+        "acceptedMax": 2.220446049250313e-16,
+        "worse": 0
+      },
+      "near-repeated": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 5.551115123125783e-16,
+        "red": 9.992007221626409e-16,
+        "closed": 1.432187701766452e-14,
+        "acceptedMax": 9.992007221626409e-16,
+        "worse": 0
+      },
+      "nonnormal": {
+        "count": 600,
+        "eligible": 0,
+        "binary": 3.813521348132816e-15,
+        "red": 7.480368798260524e-15,
+        "closed": 9.434507499319376e-15,
+        "acceptedMax": 0,
+        "worse": 0
+      },
+      "unstable": {
+        "count": 600,
+        "eligible": 0,
+        "binary": 1.6759792527199263e-14,
+        "red": 9.737572831409016e-15,
+        "closed": 9.707161038806524e-14,
+        "acceptedMax": 0,
+        "worse": 0
+      },
+      "nilpotent": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 0,
+        "red": 0,
+        "closed": 0,
+        "acceptedMax": 0,
+        "worse": 0
+      }
+    },
+    "global": {
+      "timings": {
+        "scalarBinary": [
+          99,
+          104,
+          94,
+          92,
+          94
+        ],
+        "closed": [
+          44,
+          45,
+          46,
+          45,
+          48
+        ],
+        "reduction": [
+          71,
+          72,
+          73,
+          75,
+          74
+        ],
+        "guarded": [
+          109,
+          114,
+          115,
+          107,
+          106
+        ]
+      },
+      "cases": 4800
+    },
+    "sink": 301824.3630646511
+  },
+  {
+    "summary": {
+      "generic-contract": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 7.771561172376096e-16,
+        "red": 9.992007221626409e-16,
+        "closed": 1.887379141862766e-15,
+        "acceptedMax": 9.992007221626409e-16,
+        "worse": 0
+      },
+      "symmetric": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 4.996003610813204e-16,
+        "red": 4.440892098500626e-16,
+        "closed": 2.220446049250313e-15,
+        "acceptedMax": 4.440892098500626e-16,
+        "worse": 0
+      },
+      "elliptic": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 1.2212453270876722e-15,
+        "red": 1.2212453270876722e-15,
+        "closed": 5.5067062021407764e-14,
+        "acceptedMax": 1.2212453270876722e-15,
+        "worse": 0
+      },
+      "jordan": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 2.0122792321330962e-16,
+        "red": 2.0122792321330962e-16,
+        "closed": 1.1102230246251565e-16,
+        "acceptedMax": 2.0122792321330962e-16,
+        "worse": 0
+      },
+      "near-repeated": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 7.771561172376096e-16,
+        "red": 6.661338147750939e-16,
+        "closed": 5.981326545168031e-15,
+        "acceptedMax": 6.661338147750939e-16,
+        "worse": 0
+      },
+      "nonnormal": {
+        "count": 600,
+        "eligible": 0,
+        "binary": 3.444188387848697e-15,
+        "red": 4.763195784639299e-15,
+        "closed": 3.1051232755103252e-15,
+        "acceptedMax": 0,
+        "worse": 0
+      },
+      "unstable": {
+        "count": 600,
+        "eligible": 0,
+        "binary": 6.909446806680238e-14,
+        "red": 1.927626352145931e-14,
+        "closed": 8.257056846163775e-14,
+        "acceptedMax": 0,
+        "worse": 0
+      },
+      "nilpotent": {
+        "count": 600,
+        "eligible": 600,
+        "binary": 0,
+        "red": 0,
+        "closed": 0,
+        "acceptedMax": 0,
+        "worse": 0
+      }
+    },
+    "global": {
+      "timings": {
+        "scalarBinary": [
+          93,
+          94,
+          92,
+          94,
+          93
+        ],
+        "closed": [
+          57,
+          48,
+          44,
+          45,
+          43
+        ],
+        "reduction": [
+          69,
+          69,
+          70,
+          69,
+          69
+        ],
+        "guarded": [
+          107,
+          107,
+          108,
+          108,
+          110
+        ]
+      },
+      "cases": 4800
+    },
+    "sink": 296497.4359535475
+  }
+]

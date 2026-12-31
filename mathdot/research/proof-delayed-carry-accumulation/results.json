@@ -1,0 +1,234 @@
+{
+  "results": [
+    {
+      "family": "uniform_ldr",
+      "N": 512,
+      "cap": 1,
+      "tol": 0.000244140625,
+      "fixtures": 128,
+      "one": 128,
+      "two": 0,
+      "refused": 0,
+      "guardViolations": 0,
+      "orderMismatches": 0,
+      "maxFixed": 0.00001901388168334961,
+      "maxCandidate": 0.00002753734588623047,
+      "maxErr": {
+        "forward": 0.00017321109771728516,
+        "reverse": 0.00015980005264282227,
+        "random": 0.00014007091522216797,
+        "pairwise": 0.000026702880859375,
+        "kahan": 0.000007748603820800781
+      },
+      "sumErr": {
+        "forward": 0.00004476262256503105,
+        "reverse": 0.000042315106838941574,
+        "random": 0.000041408929973840714,
+        "pairwise": 0.0000060549937188625336,
+        "kahan": 0.0000034901313483715057
+      },
+      "meanFixed": 0.00001145014539361,
+      "meanCandidate": 0.00001209275797009468,
+      "fixedWinsKahan": 0,
+      "fixedTiesKahan": 27,
+      "plan": {
+        "p": 22,
+        "b": 0,
+        "limbs": 1,
+        "worst": 0.00006103515625
+      }
+    },
+    {
+      "family": "bright_faint",
+      "N": 1024,
+      "cap": 65536,
+      "tol": 0.000244140625,
+      "fixtures": 128,
+      "one": 0,
+      "two": 128,
+      "refused": 0,
+      "guardViolations": 0,
+      "orderMismatches": 0,
+      "maxFixed": 0,
+      "maxCandidate": 0.0038840174674987793,
+      "maxErr": {
+        "forward": 0.015674471855163574,
+        "reverse": 0.0038840174674987793,
+        "random": 0.01439589262008667,
+        "pairwise": 0.011430621147155762,
+        "kahan": 0.0038840174674987793
+      },
+      "sumErr": {
+        "forward": 0.011599446646869183,
+        "reverse": 0.0019984254613518715,
+        "random": 0.00551870372146368,
+        "pairwise": 0.004860774613916874,
+        "kahan": 0.0019984254613518715
+      },
+      "meanFixed": 0,
+      "meanCandidate": 0.0019984254613518715,
+      "fixedWinsKahan": 0,
+      "fixedTiesKahan": 128,
+      "plan": {
+        "p": 24,
+        "b": 22,
+        "limbs": 2,
+        "worst": 0
+      }
+    },
+    {
+      "family": "dense_hdr",
+      "N": 2048,
+      "cap": 64,
+      "tol": 0.0009765625,
+      "fixtures": 128,
+      "one": 0,
+      "two": 128,
+      "refused": 0,
+      "guardViolations": 0,
+      "orderMismatches": 0,
+      "maxFixed": 0,
+      "maxCandidate": 0.001953125,
+      "maxErr": {
+        "forward": 0.07794189453125,
+        "reverse": 0.09149169921875,
+        "random": 0.091552734375,
+        "pairwise": 0.00469970703125,
+        "kahan": 0.001953125
+      },
+      "sumErr": {
+        "forward": 0.02142810821533203,
+        "reverse": 0.022363662719726562,
+        "random": 0.021480560302734375,
+        "pairwise": 0.0014638900756835938,
+        "kahan": 0.0009870529174804688
+      },
+      "meanFixed": 0,
+      "meanCandidate": 0.0009870529174804688,
+      "fixedWinsKahan": 0,
+      "fixedTiesKahan": 128,
+      "plan": {
+        "p": 24,
+        "b": 21,
+        "limbs": 2,
+        "worst": 0
+      }
+    },
+    {
+      "family": "tiny_only",
+      "N": 4096,
+      "cap": 0.000244140625,
+      "tol": 0.000003814697265625,
+      "fixtures": 128,
+      "one": 128,
+      "two": 0,
+      "refused": 0,
+      "guardViolations": 0,
+      "orderMismatches": 0,
+      "maxFixed": 0,
+      "maxCandidate": 0,
+      "maxErr": {
+        "forward": 0,
+        "reverse": 0,
+        "random": 0,
+        "pairwise": 0,
+        "kahan": 0
+      },
+      "sumErr": {
+        "forward": 0,
+        "reverse": 0,
+        "random": 0,
+        "pairwise": 0,
+        "kahan": 0
+      },
+      "meanFixed": 0,
+      "meanCandidate": 0,
+      "fixedWinsKahan": 0,
+      "fixedTiesKahan": 128,
+      "plan": {
+        "p": 24,
+        "b": 0,
+        "limbs": 1,
+        "worst": 0
+      }
+    },
+    {
+      "family": "extreme_hdr",
+      "N": 4096,
+      "cap": 1048576,
+      "tol": 0.000003814697265625,
+      "fixtures": 128,
+      "one": 0,
+      "two": 0,
+      "refused": 128,
+      "guardViolations": 0,
+      "orderMismatches": 0,
+      "maxFixed": 0,
+      "maxCandidate": 0,
+      "maxErr": {
+        "forward": 0.503609299659729,
+        "reverse": 0.06198304891586304,
+        "random": 0.47640562057495117,
+        "pairwise": 0.1816490888595581,
+        "kahan": 0.06198304891586304
+      },
+      "sumErr": {
+        "forward": 0.37456407165154815,
+        "reverse": 0.028994164895266294,
+        "random": 0.19501269469037652,
+        "pairwise": 0.06760156201198697,
+        "kahan": 0.028994164895266294
+      },
+      "meanFixed": 0,
+      "meanCandidate": 0,
+      "fixedWinsKahan": 0,
+      "fixedTiesKahan": 0,
+      "plan": null
+    },
+    {
+      "family": "overwide",
+      "N": 8192,
+      "cap": 134217728,
+      "tol": 5.960464477539063e-8,
+      "fixtures": 128,
+      "one": 0,
+      "two": 0,
+      "refused": 128,
+      "guardViolations": 0,
+      "orderMismatches": 0,
+      "maxFixed": 0,
+      "maxCandidate": 0,
+      "maxErr": {
+        "forward": 0.029358983039855957,
+        "reverse": 0.029358983039855957,
+        "random": 0.029358983039855957,
+        "pairwise": 0.029358983039855957,
+        "kahan": 0.029358983039855957
+      },
+      "sumErr": {
+        "forward": 0.022673871368169785,
+        "reverse": 0.022673871368169785,
+        "random": 0.022673871368169785,
+        "pairwise": 0.022673871368169785,
+        "kahan": 0.022673871368169785
+      },
+      "meanFixed": 0,
+      "meanCandidate": 0,
+      "fixedWinsKahan": 0,
+      "fixedTiesKahan": 0,
+      "plan": null
+    }
+  ],
+  "negatives": {
+    "signed": true,
+    "tooMany": true,
+    "excess": true,
+    "unsupported": true,
+    "overflowDenied": true
+  },
+  "negativeRelative": {
+    "truth": 0.000030517578125,
+    "candidate": 0,
+    "withinAbsolute": true
+  }
+}

@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[sub_resource type="Animation" id="Animation_567rs"]
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton:Root")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 1, 1, 0, 0)
+
+[sub_resource type="Animation" id="Animation_57f5a"]
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton:Root")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 1, 0, 1, 0)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sku6q"]
+_data = {
+&"Control": SubResource("Animation_567rs"),
+&"Rise": SubResource("Animation_57f5a")
+}
+
+[node name="MathdotAnimationFixture" type="Node3D" unique_id=1143797001]
+
+[node name="Skeleton" type="Skeleton3D" parent="." unique_id=1228906429]
+bones/0/name = "Root"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
+
+[node name="Player" type="AnimationPlayer" parent="." unique_id=560062767]
+libraries/ = SubResource("AnimationLibrary_sku6q")

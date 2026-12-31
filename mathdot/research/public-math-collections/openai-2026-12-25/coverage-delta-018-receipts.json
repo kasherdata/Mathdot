@@ -1,0 +1,594 @@
+[
+  {
+    "family": "003",
+    "scope": "lean/docs/003.md",
+    "scope_blob": "cf794e93da2e1a494434153f5b91f2990fe9fd60",
+    "comparator": "lean/ComparatorChallenges/QuasiRiemannHypothesis.lean",
+    "comparator_blob": "e7d1caf6c579dc9afbf0d2b01f79e5cd2511b028",
+    "disposition": "Riemann zeta nonzero Re>7/8 only selected comparator; Dirichlet, Hecke, Siegel companions and later ERH not inferred from it.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 5,
+        "decl": "theorem riemannZeta_ne_zero_of_seven_eighths_lt_re"
+      }
+    ]
+  },
+  {
+    "family": "005",
+    "scope": "lean/docs/005.md",
+    "scope_blob": "b8d3af65448c39017827ba4e7441b44a45f355a1",
+    "comparator": "lean/ComparatorChallenges/Catalan.lean",
+    "comparator_blob": "f7941ef960ec9d0ec745f15f2ee7b2ff46bd6058",
+    "disposition": "Irrationality of specific Catalan series. No finite precision algorithm.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 7,
+        "decl": "theorem catalan_irrational :"
+      }
+    ]
+  },
+  {
+    "family": "007",
+    "scope": "lean/docs/007.md",
+    "scope_blob": "dad638d19609ebbddc93a5594dfc2ecd2a26a7a6",
+    "comparator": "lean/ComparatorChallenges/OrdinaryElliott.lean",
+    "comparator_blob": "914f601065031ff59b509058cb3d9d709fd0b23e",
+    "disposition": "Shift correlation tends to zero for one-bounded multiplicative pair with one uniformly nonpretentious under fixed-modulus characters and growing frequency range; no finite decorrelation/RNG bound.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf",
+    "anchors": [
+      {
+        "line": 33,
+        "decl": "theorem binary_corrected_elliott"
+      }
+    ]
+  },
+  {
+    "family": "008",
+    "scope": "lean/docs/008.md",
+    "scope_blob": "f227db94ecd5f03a621ea359e3733946e7dab3d1",
+    "comparator": "lean/ComparatorChallenges/DeligneDrinfeld.lean",
+    "comparator_blob": "35b7ac31d724c1b5383d30513443ecabda05e53c",
+    "disposition": "Graded rational free Lie algebra isomorphism preserving Ihara bracket and continuous weight completion. No practical finite bracket compression algorithm.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/The-Deligne-Drinfeld-conjecture-September-23-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 189,
+        "decl": "theorem main : MainStatement := by"
+      }
+    ]
+  },
+  {
+    "family": "009",
+    "scope": "lean/docs/009.md",
+    "scope_blob": "f5cb872d28dab31ab4cdccea8956676ffd2e37c1",
+    "comparator": "lean/ComparatorChallenges/BogomolovPopInjectivity.lean",
+    "comparator_blob": "b0446666dc770587524b19249d3d865a584e655f",
+    "disposition": "Injectivity modulo Frobenius and l-adic units for essentially finite-type fields trdeg≥2 over algebraically closed constants in characteristic≠l. Not reconstruction existence.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/The-Bogomolov-Pop-reconstruction-theorem-September-23-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 117,
+        "decl": "theorem main_graph_injective (ell : ℕ) [Fact ell.Prime]"
+      }
+    ]
+  },
+  {
+    "family": "012",
+    "scope": "lean/docs/012.md",
+    "scope_blob": "a92487d8cc5e8fa243fc0af64b8be34a06d165f0",
+    "comparator": "lean/ComparatorChallenges/JointDickman.lean",
+    "comparator_blob": "df9a8e2616a7485c59f8fc9c50291eb7601cb1ce",
+    "disposition": "Natural density limit with both thresholds n^a,n^b and fixed 0<a,b<1; strict ordering limits 1/2. No finite procedural sampling quality bound.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/The-joint-Dickman-law-for-consecutive-integers-September-24-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 58,
+        "decl": "theorem decreasing_order :"
+      }
+    ]
+  },
+  {
+    "family": "013",
+    "scope": "lean/docs/013.md",
+    "scope_blob": "8eeb95c35a98a41433342ee053a9cf5154581e70",
+    "comparator": "lean/ComparatorChallenges/OstmannComplete.lean",
+    "comparator_blob": "2ce3996246081109689092abdf75e91c1e473490",
+    "disposition": "Nontrivial summand sets of naturals, infinite symmetric difference from primes. No useful finite sumset material algorithm.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/the-additive-indecomposability-of-the-primes-September-24-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 33,
+        "decl": "theorem twoInfiniteSummandsImpossible : TwoInfiniteSummandsImpossible := by"
+      }
+    ]
+  },
+  {
+    "family": "015",
+    "scope": "lean/docs/015.md",
+    "scope_blob": "41cb082d16a4e16fada3cca0229ef8b0fa2d467f",
+    "comparator": "lean/ComparatorChallenges/DukePrimeDegree.lean",
+    "comparator_blob": "47ad89df9fa87c19d5f4fad08d0361336a3a30ab",
+    "disposition": "Totally real varying fields fixed prime degree≥5 and discriminant→∞ with packet measure weak Haar convergence/tightness. No finite lattice graphics condition.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Equidistribution-of-Prime-Degree-Torus-Packets-with-Arbitrary-Local-Type-September-24-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 215,
+        "decl": "theorem prime_degree_packet_measures_tendsto_haar_unconditional"
+      }
+    ]
+  },
+  {
+    "family": "017",
+    "scope": "lean/docs/017.md",
+    "scope_blob": "08ebac405fcc7fd8c8e7cda9bfe8e83d2bbfba0f",
+    "comparator": "lean/ComparatorChallenges/PiExponent.lean",
+    "comparator_blob": "bf78c83492e3f7aa3ab922b13d0b4151e7f601c3",
+    "disposition": "Asymptotic irrationality exponent of pi exactly 2, nonexplicit denominator threshold. Not finite precision optimization.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 7,
+        "decl": "theorem main :"
+      }
+    ]
+  },
+  {
+    "family": "020",
+    "scope": "lean/docs/020.md",
+    "scope_blob": "a7375a7bfb57399b2ae594429ab921269f1f2405",
+    "comparator": "lean/ComparatorChallenges/PowerFreeValues.lean",
+    "comparator_blob": "515e91fe8f60e8b63c74de87a313b34b12054061",
+    "disposition": "Irreducible integer polynomials degree d≥4, k=d-2 local admissibility; density and positive Euler product. Not finite noise quality.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026/manuscript.pdf",
+    "anchors": [
+      {
+        "line": 37,
+        "decl": "theorem allDegrees (f : Polynomial ℤ)"
+      }
+    ]
+  },
+  {
+    "family": "021",
+    "scope": "lean/docs/021.md",
+    "scope_blob": "7d6cd6364d752006f3b7605780f892d9282c231a",
+    "comparator": "lean/ComparatorChallenges/Jacobsthal.lean",
+    "comparator_blob": "f647dedd8b5c4b9ee24394ee5ebbe9acef1d98d9",
+    "disposition": "Quadratic Jacobsthal bound selected comparator: existence C and gap length for modulus with at most k distinct prime factors. Improved iter-log comparator not read.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 24,
+        "decl": "theorem erdos_970_quadratic : NumberTheoryLean.Targets.JacobsthalQuadratic := by"
+      }
+    ]
+  },
+  {
+    "family": "023",
+    "scope": "lean/docs/023.md",
+    "scope_blob": "4a1fc7738b4915758da296feb987d9638018aa5b",
+    "comparator": "lean/ComparatorChallenges/PattersonFirstMoment.lean",
+    "comparator_blob": "4ff9710eda593d43ff80dce2ab69ec254d015832",
+    "disposition": "Fixed angular Fourier mode cancellation on primary Eisenstein primes, sharp asymptotic first-moment scope. No finite spectral texture guarantee.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/An-unconditional-first-moment-for-cubic-Gauss-sums-September-25-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 92,
+        "decl": "theorem patterson_angularCancellation : AngularCancellationStatement := by"
+      }
+    ]
+  },
+  {
+    "family": "024",
+    "scope": "lean/docs/024.md",
+    "scope_blob": "e313b808b590070606dfe934ccae8f1797a52f88",
+    "comparator": "lean/ComparatorChallenges/TotientAsymptotic.lean",
+    "comparator_blob": "37ec86e3512c5b838ffa9d7c3e94991ac11fb1bb",
+    "disposition": "Totient count regular variation and weighted companion asymptotics/zero branch with stated positivity condition. No timing result or finite counting algorithm.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/An-asymptotic-formula-for-the-number-of-totients-September-25-2026/An-asymptotic-formula-for-the-number-of-totients-September-25-2026.pdf",
+    "anchors": [
+      {
+        "line": 118,
+        "decl": "theorem totient_asymptotic_formula"
+      },
+      {
+        "line": 128,
+        "decl": "theorem weighted_totient_asymptotic"
+      }
+    ]
+  },
+  {
+    "family": "025",
+    "scope": "lean/docs/025.md",
+    "scope_blob": "dd8d775e3fdb48649809770086e4ff22c9b751ff",
+    "comparator": "lean/ComparatorChallenges/EgyptianFractions.lean",
+    "comparator_blob": "792eb7539b90cd9f59a8f818c149a3d658fc9ab2",
+    "disposition": "Exact rational distinct unit-fraction expansion length and cardinality asymptotics. Potential authored rational weighting representation but generic integer denominators arithmetic costs and huge bounds; no practical numerical case.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Short-Egyptian-fractions-September-25-2026/Short-Egyptian-fractions-September-25-2026.pdf",
+    "anchors": [
+      {
+        "line": 48,
+        "decl": "theorem egyptian_length_is_minimum :"
+      },
+      {
+        "line": 57,
+        "decl": "theorem main_double_log_order :"
+      },
+      {
+        "line": 64,
+        "decl": "theorem one_expansions_finite_and_bounded :"
+      },
+      {
+        "line": 71,
+        "decl": "theorem counting_double_log_order :"
+      }
+    ]
+  },
+  {
+    "family": "026",
+    "scope": "lean/docs/026.md",
+    "scope_blob": "f1d0ec6813807ab053eb34d610f1a370d7c033e8",
+    "comparator": "lean/ComparatorChallenges/PrimeGaps.lean",
+    "comparator_blob": "30450675a284489ec37f1f82004f3980717551c2",
+    "disposition": "Comparator actual carries both large-gap positive-density statement and prime-ratio increases, unlike narrower scope prose. Asymptotic, no finite RNG guarantee.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026/main.pdf",
+    "anchors": [
+      {
+        "line": 36,
+        "decl": "theorem large_gaps_and_ratio_density :"
+      }
+    ]
+  },
+  {
+    "family": "027",
+    "scope": "lean/docs/027.md",
+    "scope_blob": "62ddda51535029b3cee361f82bed7f7fc946b846",
+    "comparator": "lean/ComparatorChallenges/CharacterVarietiesAllSeamsSupport.lean",
+    "comparator_blob": "ad7008eda1679969dc541623524d89867461aa92",
+    "disposition": "Supporting marked seam equation for existing proper diagram, rank-max seam, positive-genus parent and existing solution. Does not prove integral-point existence/density or arbitrary finite mesh seam consistency.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Integral-points-on-character-varieties-of-curves-September-25-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 17,
+        "decl": "theorem producedMarkedValues_allSeams :"
+      }
+    ]
+  },
+  {
+    "family": "028",
+    "scope": "lean/docs/028.md",
+    "scope_blob": "d127bda379395e1136f7fe276272b75ea210009c",
+    "comparator": "lean/ComparatorChallenges/GaussianMoat.lean",
+    "comparator_blob": "758b2f13cb75832c8a42f850ecdca6a3534da835",
+    "disposition": "Uniform component-size bound and bounded-step injective Gaussian-prime walk exclusion for D; no constructive practical bound, not game graph pathfinding.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 36,
+        "decl": "theorem fullMain : MainEndpoint ∧ UniformEndpoint := by"
+      }
+    ]
+  },
+  {
+    "family": "032",
+    "scope": "lean/docs/032.md",
+    "scope_blob": "e3d9dc0b863a9a8fecc849f77dcbbe2d194c94ed",
+    "comparator": "lean/ComparatorChallenges/HodgeConjectureCMAbelianVarieties/Challenge.lean",
+    "comparator_blob": "8c1726268436ce5e19513234a5b2750085db9777",
+    "disposition": "Hodge class inclusion for smooth integral projective complex group scheme with CM hypothesis. Tate and arbitrary characteristic consequences not selected.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 38,
+        "decl": "theorem hodge_conjecture_for_cm_abelian_varieties"
+      }
+    ]
+  },
+  {
+    "family": "033",
+    "scope": "lean/docs/033.md",
+    "scope_blob": "f3524758d7b3ab1688df48551dc2bce8d817d5d0",
+    "comparator": "lean/ComparatorChallenges/LogKodairaFiberNegative.lean",
+    "comparator_blob": "399a9de26676b0fcf9e7e89ae6b5e31474109111",
+    "disposition": "Very general negative-fiber log Kodaira branch for stratum-smooth connected fibration; total section vanishing. Finite and negative-base branches unselected.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/The-reverse-logarithmic-Kodaira-inequality-and-additivity-September-26-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 233,
+        "decl": "theorem veryGenerally_fiber_negative_branch"
+      }
+    ]
+  },
+  {
+    "family": "039",
+    "scope": "lean/docs/039.md",
+    "scope_blob": "a0287fe5262399b08105a47be6ece7aec89f0212",
+    "comparator": "lean/ComparatorChallenges/Nagata.lean",
+    "comparator_blob": "b2b453fbdef76a33643c0cf77ee62f4a39bd6f24",
+    "disposition": "Complex projective plane very-general configurations r≥10 excluding countable proper Zariski sets; degree/multiplicity inequality for effective curves and coordinate formulation. Not a finite arbitrary point interpolation bound; Seshadri companion not read.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Nagatas-Conjecture-for-Plane-Curves-September-23-2026/main.pdf",
+    "anchors": [
+      {
+        "line": 365,
+        "decl": "theorem nagata_conjecture_coordinates : FullNagata := by"
+      }
+    ]
+  },
+  {
+    "family": "047",
+    "scope": "lean/docs/047.md",
+    "scope_blob": "24ea9a2140a18a7611605ae5b5f046fbb63c49c9",
+    "comparator": "lean/ComparatorChallenges/ComplexCancellation.lean",
+    "comparator_blob": "4066ae67e0506a60911ca9763bb2cc4e56eeb1da",
+    "disposition": "Explicit complex dimension4 domain non-polynomial, adjoining a variable yields polynomial ring. No implementable chart acceleration.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/An-explicit-failure-of-complex-affine-space-cancellation-September-23-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 25,
+        "decl": "theorem main : MainStatement := by"
+      }
+    ]
+  },
+  {
+    "family": "049",
+    "scope": "lean/docs/049.md",
+    "scope_blob": "2ecd18d3df9eae6b15a0d6c170e3d480e5ea891e",
+    "comparator": "lean/ComparatorChallenges/AbhyankarSathaye.lean",
+    "comparator_blob": "ae48f1b8a118307b7af85be71e1cfec0b4ab29d4",
+    "disposition": "Affine-space quotient noncoordinate polynomial existence n≥4, stable-coordinate and derivation companions not read. Not a 3D mesh chart algorithm.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/An-explicit-noncoordinate-polynomial-with-affine-three-space-zero-fibre-September-24-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 11,
+        "decl": "theorem exists_noncoordinate_polynomial (n : ℕ) (hn : 4 ≤ n) :"
+      }
+    ]
+  },
+  {
+    "family": "050",
+    "scope": "lean/docs/050.md",
+    "scope_blob": "63672c73023df96c9b9b40b968b390e7e6c00723",
+    "comparator": "lean/ComparatorChallenges/QuadricBundles.lean",
+    "comparator_blob": "0e56aea69f438c79cb66100f8d02deb4508e95f8",
+    "disposition": "Ample power-pullback twist rank2 algebraic bundles eventually lack strictly Griffiths-positive smooth Hermitian metric. Global positive-curvature obstruction, not local real SPD metric/covariance numerical bound.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/ample-rank-two-bundles-on-the-quadric-surface-without-griffiths-positive-metrics-September-24-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 174,
+        "decl": "theorem main_theorem : SourceMainTheorem := by"
+      }
+    ]
+  },
+  {
+    "family": "052",
+    "scope": "lean/docs/052.md",
+    "scope_blob": "510edec7a3f990c7f8ab25bd214c19f4f1030a0f",
+    "comparator": "lean/ComparatorChallenges/KahlerSplitting.lean",
+    "comparator_blob": "b2a65c1ad6815602906d6c2ce11af6200942fba5",
+    "disposition": "Both holomorphic tangent summands integrable, compact connected Kähler manifold, universal cover compatible product. No automatic splitting for arbitrary mesh or rig; second comparator not read.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Universal-cover-splitting-for-compact-Kahler-manifolds-September-23-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 124,
+        "decl": "theorem main (X : ComplexManifold.{u} n) [CompactSpace X.Carrier]"
+      }
+    ]
+  },
+  {
+    "family": "058",
+    "scope": "lean/docs/058.md",
+    "scope_blob": "a831050aa960a134206921105e911c5614d4e2f1",
+    "comparator": "lean/ComparatorChallenges/SymmetricDomains.lean",
+    "comparator_blob": "05d033b97fd40b6b643588da4a63194d9685bcf1",
+    "disposition": "Connected bounded semialgebraic relatively open complex affine subset, proper discrete holomorphic compact quotient; smooth + bounded symmetric biholomorphism conclusion. Not local UV atlas solver.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Symmetry-of-semialgebraic-bounded-domains-with-compact-quotient-September-24-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 47,
+        "decl": "theorem main {n : ℕ} (V U : Set (Affine n))"
+      }
+    ]
+  },
+  {
+    "family": "066",
+    "scope": "lean/docs/066.md",
+    "scope_blob": "37b205ada7f9044d1631ce85e00ff69f5eedc758",
+    "comparator": "lean/ComparatorChallenges/CartierChartCompactnessSupport.lean",
+    "comparator_blob": "6c79c16e103614b08895c88576d6d23f4d28c8c1",
+    "disposition": "Supporting compactness of normalized chart retractions on algebraically closed local formally etale chart. No global Cartier section theorem or useful finite constraint tracker.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Uniform-Cartier-sections-for-Fano-type-contractions-September-25-2026/Uniform-Cartier-sections-for-Fano-type-contractions-September-25-2026.pdf",
+    "anchors": [
+      {
+        "line": 25,
+        "decl": "lemma isCompact_closedChartFieldRetraction_cone"
+      }
+    ]
+  },
+  {
+    "family": "194",
+    "scope": "lean/docs/194.md",
+    "scope_blob": "f5bf94172539d9dee7d9534e8d256ad8d65383b6",
+    "comparator": "lean/ComparatorChallenges/DuttaDomain.lean",
+    "comparator_blob": "c8782275912b6b8be30b58b40bedefc5bc603b05",
+    "disposition": "Complete local Noetherian domain characteristic p, bounded free short complex with finite homology; Dutta convergence and lower multiplicity. Full flat-local Lech not selected.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Lechs-multiplicity-conjecture-September-23-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 74,
+        "decl": "theorem dutta_domain : DuttaDomainClaim.{u} := by"
+      }
+    ]
+  },
+  {
+    "family": "195",
+    "scope": "lean/docs/195.md",
+    "scope_blob": "991b9b5eaac9b15815f8d985b1e10e7d201e6e0c",
+    "comparator": "lean/ComparatorChallenges/SurfaceConeCandidateSupport.lean",
+    "comparator_blob": "4860a4aa7ffedb6fb83d5256c4ca3645b5395563",
+    "disposition": "Only existence of complete integrally closed local complex domain Krull dimension3 with residue C. No assertion absence of small CM module; candidate != counterexample.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/A-Complete-Local-Domain-Without-a-Small-Cohen-Macaulay-Module-September-23-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 8,
+        "decl": "theorem candidate_ring_properties :"
+      }
+    ]
+  },
+  {
+    "family": "196",
+    "scope": "lean/docs/196.md",
+    "scope_blob": "4f6c9f8a5104ab8169901fb99a56fd12d2de169f",
+    "comparator": "lean/ComparatorChallenges/TorsionFreeZeroDivisors.lean",
+    "comparator_blob": "2dbb208512c5080fa9129b4aff5a2e5050755fc4",
+    "disposition": "Finitely presented torsion-free group, finite 2-dimensional classifying space and nonzero group-algebra elements over F2 with zero product. Not a finite float matrix/physics counterexample.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/A-Torsion-Free-Group-Algebra-with-Zero-Divisors-September-23-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 35,
+        "decl": "theorem main : MainTheorem := by"
+      }
+    ]
+  },
+  {
+    "family": "197",
+    "scope": "lean/docs/197.md",
+    "scope_blob": "4fea1727a756f9d11ae5470f840000ce1bf70cf2",
+    "comparator": "lean/ComparatorChallenges/KaplanskyFinitelyPresented.lean",
+    "comparator_blob": "5eb5f9cacc7b82fa773f498285cd0c2b9806d972",
+    "disposition": "Selected characteristic-two finite field/finitely presented group direct-finiteness counterexample explicitly has odd-order torsion; family heading must not be read as torsion-free. Other characteristic/determinant companion statements unselected. Finite ordinary square matrices unaffected.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/A-Counterexample-to-Kaplanskys-Direct-Finiteness-Conjecture-in-Characteristic-Two-September-23-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 7,
+        "decl": "theorem finitelyPresented_counterexample :"
+      }
+    ]
+  },
+  {
+    "family": "198",
+    "scope": "lean/docs/198.md",
+    "scope_blob": "1541ec451e506dccf14e7f1514fa8cbecdc50408",
+    "comparator": "lean/ComparatorChallenges/LittleFinitistic.lean",
+    "comparator_blob": "1d9cff5c1fd669aa3e691750554e7427e0e2da46",
+    "disposition": "Finite-dimensional complex algebra unbounded finite projective dimensions of finitely generated modules. Not numerical matrix dimensions.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/An-algebra-of-infinite-little-finitistic-dimension-September-23-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 23,
+        "decl": "theorem exists_counterexample :"
+      }
+    ]
+  },
+  {
+    "family": "199",
+    "scope": "lean/docs/199.md",
+    "scope_blob": "3f57aa2cfe69c168ccc85b0503ef02f2051a5f79",
+    "comparator": "lean/ComparatorChallenges/AuslanderReiten.lean",
+    "comparator_blob": "2cc548312795233ecac8b25a768f7a5d8161aec7",
+    "disposition": "Finite algebra and nonprojective Gorenstein-projective module over rational function field F2(q,H1,H2), positive Ext vanish and other hypotheses. Tachikawa companion unselected; not finite engine solver.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/An-explicit-counterexample-to-the-Auslander-Reiten-conjecture-September-23-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 70,
+        "decl": "theorem main : FullStatement.{v} := by"
+      }
+    ]
+  },
+  {
+    "family": "205",
+    "scope": "lean/docs/205.md",
+    "scope_blob": "22ab925cac1695f0b4a3b06d5b95163cc3ee97c1",
+    "comparator": "lean/ComparatorChallenges/UniversalTensorSquares.lean",
+    "comparator_blob": "935b1ac8a650d05d05c1a313e0d831bd605a5706",
+    "disposition": "Universal irreducible tensor square for symmetric groups n>0 outside {2,4,9}; all Kronecker coefficients positive/injective intertwining. Not low-rank or cheap decomposition; Saxl companion unread.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Universal-Tensor-Squares-for-Symmetric-Groups-September-24-2026/main.pdf",
+    "anchors": [
+      {
+        "line": 91,
+        "decl": "theorem universal_tensor_square"
+      }
+    ]
+  },
+  {
+    "family": "206",
+    "scope": "lean/docs/206.md",
+    "scope_blob": "92f5bd40d2852719dea28d044acd61ee21db4c03",
+    "comparator": "lean/ComparatorChallenges/FiniteCongruenceGraph.lean",
+    "comparator_blob": "99c6b56b02e6c1ee007a0b87352eddff08d5edd8",
+    "disposition": "Finite congruence lattice iff finite colored graph witness with symmetry, identity bottom/triangle join, distinction and marked-equivalence closure under all admissible placements. No constructive bounded witness or runtime search guarantee; potential offline verifier pattern but existing explicit state/lattice checks simpler.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Finite-Congruence-Lattices-Characterization-and-Undecidability-September-24-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 57,
+        "decl": "theorem graph_criterion (Lat : Type) [Fintype Lat] [Lattice Lat] [OrderBot Lat] :"
+      }
+    ]
+  },
+  {
+    "family": "207",
+    "scope": "lean/docs/207.md",
+    "scope_blob": "e5783e5f14b11a7ea6a5eb0729e2812dfd3e4924",
+    "comparator": "lean/ComparatorChallenges/BassTrace.lean",
+    "comparator_blob": "0393bdfd8cf50fd708574b4e89b06e00cb2750d4",
+    "disposition": "Complex group-ring Hattori-Stallings trace virtual modules vanishes infinite-order conjugacy class; torsion-free companion unread. No finite shader trace estimator.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/The-Bass-trace-conjecture-for-complex-group-rings-September-24-2026/The-Bass-trace-conjecture-for-complex-group-rings-September-24-2026.pdf",
+    "anchors": [
+      {
+        "line": 470,
+        "decl": "theorem bassTraceModules_vanishing_and_support {G : Type u} [_root_.Group G]"
+      }
+    ]
+  },
+  {
+    "family": "210",
+    "scope": "lean/docs/210.md",
+    "scope_blob": "eab6acd16032a6fcd2273dc431928680975d3cb9",
+    "comparator": "lean/ComparatorChallenges/FoulkesHowe.lean",
+    "comparator_blob": "2320f7269dac7ccd52e0a49325ae4acc7e28432e",
+    "disposition": "Canonical averaged Foulkes–Howe surjectivity on finite-dimensional complex V, a>=2,b>=a(a−1), uniqueness canonical map. Huge permutation symmetrization, no practical low-rank or finite shader acceleration.",
+    "stage": "selected_comparator_statement_read",
+    "selected_paper": "preprints/Quadratic-Stabilization-of-the-Canonical-Foulkes-Howe-Map-September-25-2026/paper.pdf",
+    "anchors": [
+      {
+        "line": 42,
+        "decl": "theorem canonical_foulkes_howe_surjective :"
+      }
+    ]
+  }
+]

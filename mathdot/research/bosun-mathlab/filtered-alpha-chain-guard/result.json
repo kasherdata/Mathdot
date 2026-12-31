@@ -1,0 +1,5831 @@
+{
+  "strict": [
+    {
+      "seed": 1940229145,
+      "name": "kelp",
+      "train": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "trainHoldoutFails": [],
+      "qualified": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmFails": [],
+      "final": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmStats": {
+        "candidate": {
+          "coverage": 0.10219020022450205,
+          "iou": 0.3257316053504674,
+          "localMean": 0.10217011993065164,
+          "localMax": 0.20120244094466963,
+          "motion": 0.07476440337275171,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.10219020022450205,
+          "iou": 0.3257316053504674,
+          "localMean": 0.10217011993065164,
+          "localMax": 0.20120244094466963,
+          "motion": 0.07476440337275171,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "finalStats": {
+        "candidate": {
+          "coverage": 0.10219020022450205,
+          "iou": 0.3257316053504674,
+          "localMean": 0.10217011993065164,
+          "localMax": 0.20120244094466963,
+          "motion": 0.07476440337275171,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.10219020022450205,
+          "iou": 0.3257316053504674,
+          "localMean": 0.10217011993065164,
+          "localMax": 0.20120244094466963,
+          "motion": 0.07476440337275171,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "naiveFilteredFails": [
+        {
+          "kind": "node",
+          "l": 1,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "node",
+          "l": 2,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "node",
+          "l": 3,
+          "method": "filtered",
+          "why": [
+            "localMax",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.25,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "localMean",
+            "iou",
+            "coverage",
+            "localMax",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.5,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "iou",
+            "localMean",
+            "localMax",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.75,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "localMax",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "motion"
+          ]
+        }
+      ],
+      "naiveFilteredStats": {
+        "candidate": {
+          "coverage": 0.03229522889637229,
+          "iou": 0.46941386609267866,
+          "localMean": 0.056181902011696476,
+          "localMax": 0.15317520983819607,
+          "motion": 0.08504972981439424,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.10219020022450205,
+          "iou": 0.3257316053504674,
+          "localMean": 0.10217011993065164,
+          "localMax": 0.20120244094466963,
+          "motion": 0.07476440337275171,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "rawStats": {
+        "coverage": 0.10219020022450205,
+        "iou": 0.3257316053504674,
+        "localMean": 0.10217011993065164,
+        "localMax": 0.20120244094466963,
+        "motion": 0.07476440337275171,
+        "phaseN": 45,
+        "motionN": 30
+      }
+    },
+    {
+      "seed": 1940229145,
+      "name": "fence",
+      "train": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "trainHoldoutFails": [],
+      "qualified": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmFails": [],
+      "final": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmStats": {
+        "candidate": {
+          "coverage": 0.1654580102853265,
+          "iou": 0.28230874104106746,
+          "localMean": 0.1657029962946336,
+          "localMax": 0.1858002971303464,
+          "motion": 0.11302372934450619,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.1654580102853265,
+          "iou": 0.28230874104106746,
+          "localMean": 0.1657029962946336,
+          "localMax": 0.1858002971303464,
+          "motion": 0.11302372934450619,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "finalStats": {
+        "candidate": {
+          "coverage": 0.1654580102853265,
+          "iou": 0.28230874104106746,
+          "localMean": 0.1657029962946336,
+          "localMax": 0.1858002971303464,
+          "motion": 0.11302372934450619,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.1654580102853265,
+          "iou": 0.28230874104106746,
+          "localMean": 0.1657029962946336,
+          "localMax": 0.1858002971303464,
+          "motion": 0.11302372934450619,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "naiveFilteredFails": [
+        {
+          "kind": "node",
+          "l": 2,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "node",
+          "l": 3,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.25,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "localMax"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.5,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "localMax"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "motion"
+          ]
+        }
+      ],
+      "naiveFilteredStats": {
+        "candidate": {
+          "coverage": 0.04724462891899653,
+          "iou": 0.49501121358100963,
+          "localMean": 0.05255019045866464,
+          "localMax": 0.07006118539369771,
+          "motion": 0.1291565510220064,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.1654580102853265,
+          "iou": 0.28230874104106746,
+          "localMean": 0.1657029962946336,
+          "localMax": 0.1858002971303464,
+          "motion": 0.11302372934450619,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "rawStats": {
+        "coverage": 0.1654580102853265,
+        "iou": 0.28230874104106746,
+        "localMean": 0.1657029962946336,
+        "localMax": 0.1858002971303464,
+        "motion": 0.11302372934450619,
+        "phaseN": 45,
+        "motionN": 30
+      }
+    },
+    {
+      "seed": 1940229145,
+      "name": "dense",
+      "train": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "trainHoldoutFails": [],
+      "qualified": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmFails": [],
+      "final": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmStats": {
+        "candidate": {
+          "coverage": 0.062381984145630474,
+          "iou": 0.831853222382543,
+          "localMean": 0.08968210153661149,
+          "localMax": 0.15887117431197612,
+          "motion": 0.06466442164617432,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.062381984145630474,
+          "iou": 0.831853222382543,
+          "localMean": 0.08968210153661149,
+          "localMax": 0.15887117431197612,
+          "motion": 0.06466442164617432,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "finalStats": {
+        "candidate": {
+          "coverage": 0.062381984145630474,
+          "iou": 0.831853222382543,
+          "localMean": 0.08968210153661149,
+          "localMax": 0.15887117431197612,
+          "motion": 0.06466442164617432,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.062381984145630474,
+          "iou": 0.831853222382543,
+          "localMean": 0.08968210153661149,
+          "localMax": 0.15887117431197612,
+          "motion": 0.06466442164617432,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "naiveFilteredFails": [
+        {
+          "kind": "node",
+          "l": 1,
+          "method": "filtered",
+          "why": [
+            "localMax",
+            "iou",
+            "coverage",
+            "localMean",
+            "motion"
+          ]
+        },
+        {
+          "kind": "node",
+          "l": 2,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "node",
+          "l": 3,
+          "method": "filtered",
+          "why": [
+            "localMean",
+            "localMax",
+            "iou"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.25,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "coverage",
+            "localMean",
+            "localMax",
+            "iou"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.5,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "coverage",
+            "localMean",
+            "localMax",
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.75,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "coverage",
+            "localMean",
+            "localMax",
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "localMax",
+            "localMean",
+            "iou"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "localMax"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "iou",
+            "motion"
+          ]
+        }
+      ],
+      "naiveFilteredStats": {
+        "candidate": {
+          "coverage": 0.033628318584070796,
+          "iou": 0.831109703646512,
+          "localMean": 0.07832461759971528,
+          "localMax": 0.1497664682202647,
+          "motion": 0.06694859947268124,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.062381984145630474,
+          "iou": 0.831853222382543,
+          "localMean": 0.08968210153661149,
+          "localMax": 0.15887117431197612,
+          "motion": 0.06466442164617432,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "rawStats": {
+        "coverage": 0.062381984145630474,
+        "iou": 0.831853222382543,
+        "localMean": 0.08968210153661149,
+        "localMax": 0.15887117431197612,
+        "motion": 0.06466442164617432,
+        "phaseN": 45,
+        "motionN": 30
+      }
+    },
+    {
+      "seed": 1940229145,
+      "name": "islands",
+      "train": [
+        "box",
+        "filtered",
+        "box",
+        "box",
+        "box"
+      ],
+      "trainHoldoutFails": [
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.25,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "localMean",
+            "localMax",
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.5,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "localMean",
+            "iou"
+          ]
+        }
+      ],
+      "qualified": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmFails": [],
+      "final": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmStats": {
+        "candidate": {
+          "coverage": 0.044331323256846016,
+          "iou": 0.44544193593054937,
+          "localMean": 0.044295131474111654,
+          "localMax": 0.0512371555835969,
+          "motion": 0.025715926593050872,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.044331323256846016,
+          "iou": 0.44544193593054937,
+          "localMean": 0.044295131474111654,
+          "localMax": 0.0512371555835969,
+          "motion": 0.025715926593050872,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "finalStats": {
+        "candidate": {
+          "coverage": 0.044331323256846016,
+          "iou": 0.44544193593054937,
+          "localMean": 0.044295131474111654,
+          "localMax": 0.0512371555835969,
+          "motion": 0.025715926593050872,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.044331323256846016,
+          "iou": 0.44544193593054937,
+          "localMean": 0.044295131474111654,
+          "localMax": 0.0512371555835969,
+          "motion": 0.025715926593050872,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "naiveFilteredFails": [
+        {
+          "kind": "node",
+          "l": 3,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.5,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "motion"
+          ]
+        }
+      ],
+      "naiveFilteredStats": {
+        "candidate": {
+          "coverage": 0.018520548898808747,
+          "iou": 0.6177635266512049,
+          "localMean": 0.019410755656800966,
+          "localMax": 0.02557713929804978,
+          "motion": 0.024797034484558955,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.044331323256846016,
+          "iou": 0.44544193593054937,
+          "localMean": 0.044295131474111654,
+          "localMax": 0.0512371555835969,
+          "motion": 0.025715926593050872,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "rawStats": {
+        "coverage": 0.044331323256846016,
+        "iou": 0.44544193593054937,
+        "localMean": 0.044295131474111654,
+        "localMax": 0.0512371555835969,
+        "motion": 0.025715926593050872,
+        "phaseN": 45,
+        "motionN": 30
+      }
+    },
+    {
+      "seed": 2403078823,
+      "name": "kelp",
+      "train": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "trainHoldoutFails": [],
+      "qualified": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmFails": [],
+      "final": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmStats": {
+        "candidate": {
+          "coverage": 0.10277320942212474,
+          "iou": 0.3180835252121622,
+          "localMean": 0.10290911623269995,
+          "localMax": 0.21486649356532148,
+          "motion": 0.07544313049834231,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.10277320942212474,
+          "iou": 0.3180835252121622,
+          "localMean": 0.10290911623269995,
+          "localMax": 0.21486649356532148,
+          "motion": 0.07544313049834231,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "finalStats": {
+        "candidate": {
+          "coverage": 0.10277320942212474,
+          "iou": 0.3180835252121622,
+          "localMean": 0.10290911623269995,
+          "localMax": 0.21486649356532148,
+          "motion": 0.07544313049834231,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.10277320942212474,
+          "iou": 0.3180835252121622,
+          "localMean": 0.10290911623269995,
+          "localMax": 0.21486649356532148,
+          "motion": 0.07544313049834231,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "naiveFilteredFails": [
+        {
+          "kind": "node",
+          "l": 1,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "node",
+          "l": 2,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "node",
+          "l": 3,
+          "method": "filtered",
+          "why": [
+            "localMax",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.25,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "localMax",
+            "iou",
+            "localMean",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.5,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "iou",
+            "localMax",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.75,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "localMax",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "localMax",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "localMax",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "motion"
+          ]
+        }
+      ],
+      "naiveFilteredStats": {
+        "candidate": {
+          "coverage": 0.030457444679388452,
+          "iou": 0.4648209914380767,
+          "localMean": 0.06414778468363166,
+          "localMax": 0.20094612557666744,
+          "motion": 0.0851410969274545,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.10277320942212474,
+          "iou": 0.3180835252121622,
+          "localMean": 0.10290911623269995,
+          "localMax": 0.21486649356532148,
+          "motion": 0.07544313049834231,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "rawStats": {
+        "coverage": 0.10277320942212474,
+        "iou": 0.3180835252121622,
+        "localMean": 0.10290911623269995,
+        "localMax": 0.21486649356532148,
+        "motion": 0.07544313049834231,
+        "phaseN": 45,
+        "motionN": 30
+      }
+    },
+    {
+      "seed": 2403078823,
+      "name": "fence",
+      "train": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "trainHoldoutFails": [],
+      "qualified": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmFails": [],
+      "final": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmStats": {
+        "candidate": {
+          "coverage": 0.16023007109231557,
+          "iou": 0.2872323024141263,
+          "localMean": 0.16054009743017308,
+          "localMax": 0.18250823714345035,
+          "motion": 0.11249380008875658,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.16023007109231557,
+          "iou": 0.2872323024141263,
+          "localMean": 0.16054009743017308,
+          "localMax": 0.18250823714345035,
+          "motion": 0.11249380008875658,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "finalStats": {
+        "candidate": {
+          "coverage": 0.16023007109231557,
+          "iou": 0.2872323024141263,
+          "localMean": 0.16054009743017308,
+          "localMax": 0.18250823714345035,
+          "motion": 0.11249380008875658,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.16023007109231557,
+          "iou": 0.2872323024141263,
+          "localMean": 0.16054009743017308,
+          "localMax": 0.18250823714345035,
+          "motion": 0.11249380008875658,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "naiveFilteredFails": [
+        {
+          "kind": "node",
+          "l": 2,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "node",
+          "l": 3,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.25,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "coverage",
+            "localMean",
+            "localMax",
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.5,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "localMax",
+            "coverage",
+            "localMean"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "motion"
+          ]
+        }
+      ],
+      "naiveFilteredStats": {
+        "candidate": {
+          "coverage": 0.05128740613116837,
+          "iou": 0.5135181808227047,
+          "localMean": 0.055344472435228546,
+          "localMax": 0.07681766523494059,
+          "motion": 0.12093612133552614,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.16023007109231557,
+          "iou": 0.2872323024141263,
+          "localMean": 0.16054009743017308,
+          "localMax": 0.18250823714345035,
+          "motion": 0.11249380008875658,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "rawStats": {
+        "coverage": 0.16023007109231557,
+        "iou": 0.2872323024141263,
+        "localMean": 0.16054009743017308,
+        "localMax": 0.18250823714345035,
+        "motion": 0.11249380008875658,
+        "phaseN": 45,
+        "motionN": 30
+      }
+    },
+    {
+      "seed": 2403078823,
+      "name": "dense",
+      "train": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "trainHoldoutFails": [],
+      "qualified": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmFails": [],
+      "final": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmStats": {
+        "candidate": {
+          "coverage": 0.0805962356749419,
+          "iou": 0.8496095742049273,
+          "localMean": 0.08923559291929217,
+          "localMax": 0.16773827049646656,
+          "motion": 0.0591145221499987,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.0805962356749419,
+          "iou": 0.8496095742049273,
+          "localMean": 0.08923559291929217,
+          "localMax": 0.16773827049646656,
+          "motion": 0.0591145221499987,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "finalStats": {
+        "candidate": {
+          "coverage": 0.0805962356749419,
+          "iou": 0.8496095742049273,
+          "localMean": 0.08923559291929217,
+          "localMax": 0.16773827049646656,
+          "motion": 0.0591145221499987,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.0805962356749419,
+          "iou": 0.8496095742049273,
+          "localMean": 0.08923559291929217,
+          "localMax": 0.16773827049646656,
+          "motion": 0.0591145221499987,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "naiveFilteredFails": [
+        {
+          "kind": "node",
+          "l": 1,
+          "method": "filtered",
+          "why": [
+            "localMax",
+            "iou",
+            "coverage",
+            "localMean",
+            "motion"
+          ]
+        },
+        {
+          "kind": "node",
+          "l": 2,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "node",
+          "l": 3,
+          "method": "filtered",
+          "why": [
+            "iou",
+            "localMax",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.25,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "iou"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.5,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "coverage",
+            "localMean",
+            "localMax",
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.75,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "localMean",
+            "localMax",
+            "iou",
+            "coverage",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "iou",
+            "localMax",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 1,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "localMean",
+            "iou",
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "localMean",
+            "iou",
+            "motion"
+          ]
+        }
+      ],
+      "naiveFilteredStats": {
+        "candidate": {
+          "coverage": 0.03896589831275398,
+          "iou": 0.8450458108626855,
+          "localMean": 0.07364573095885205,
+          "localMax": 0.1429593993760802,
+          "motion": 0.06754379095204532,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.0805962356749419,
+          "iou": 0.8496095742049273,
+          "localMean": 0.08923559291929217,
+          "localMax": 0.16773827049646656,
+          "motion": 0.0591145221499987,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "rawStats": {
+        "coverage": 0.0805962356749419,
+        "iou": 0.8496095742049273,
+        "localMean": 0.08923559291929217,
+        "localMax": 0.16773827049646656,
+        "motion": 0.0591145221499987,
+        "phaseN": 45,
+        "motionN": 30
+      }
+    },
+    {
+      "seed": 2403078823,
+      "name": "islands",
+      "train": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "trainHoldoutFails": [],
+      "qualified": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmFails": [],
+      "final": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "confirmStats": {
+        "candidate": {
+          "coverage": 0.044837758112094395,
+          "iou": 0.44279547186781776,
+          "localMean": 0.044861188629236874,
+          "localMax": 0.04945558683243411,
+          "motion": 0.02648079985381262,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.044837758112094395,
+          "iou": 0.44279547186781776,
+          "localMean": 0.044861188629236874,
+          "localMax": 0.04945558683243411,
+          "motion": 0.02648079985381262,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "finalStats": {
+        "candidate": {
+          "coverage": 0.044837758112094395,
+          "iou": 0.44279547186781776,
+          "localMean": 0.044861188629236874,
+          "localMax": 0.04945558683243411,
+          "motion": 0.02648079985381262,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.044837758112094395,
+          "iou": 0.44279547186781776,
+          "localMean": 0.044861188629236874,
+          "localMax": 0.04945558683243411,
+          "motion": 0.02648079985381262,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "naiveFilteredFails": [
+        {
+          "kind": "node",
+          "l": 3,
+          "method": "filtered",
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 0,
+          "frac": 0.25,
+          "methods": [
+            "box",
+            "filtered"
+          ],
+          "why": [
+            "localMax"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.5,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 2,
+          "frac": 0.75,
+          "methods": [
+            "filtered",
+            "filtered"
+          ],
+          "why": [
+            "motion"
+          ]
+        },
+        {
+          "kind": "edge",
+          "l": 3,
+          "frac": 0.25,
+          "methods": [
+            "filtered",
+            "box"
+          ],
+          "why": [
+            "motion"
+          ]
+        }
+      ],
+      "naiveFilteredStats": {
+        "candidate": {
+          "coverage": 0.018059362518599735,
+          "iou": 0.6169026829363308,
+          "localMean": 0.018821813802810068,
+          "localMax": 0.022955509988379016,
+          "motion": 0.025266922494583236,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.044837758112094395,
+          "iou": 0.44279547186781776,
+          "localMean": 0.044861188629236874,
+          "localMax": 0.04945558683243411,
+          "motion": 0.02648079985381262,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "rawStats": {
+        "coverage": 0.044837758112094395,
+        "iou": 0.44279547186781776,
+        "localMean": 0.044861188629236874,
+        "localMax": 0.04945558683243411,
+        "motion": 0.02648079985381262,
+        "phaseN": 45,
+        "motionN": 30
+      }
+    }
+  ],
+  "tradeoffs": {
+    "rows": [
+      {
+        "seed": 1940229145,
+        "name": "kelp",
+        "entries": [
+          {
+            "budget": {
+              "name": "strict",
+              "localMean": 0,
+              "localMax": 0,
+              "iou": 0,
+              "motion": 0
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "A",
+              "localMean": 0,
+              "localMax": 0.01,
+              "iou": 0,
+              "motion": 0.005
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "B",
+              "localMean": 0.002,
+              "localMax": 0.02,
+              "iou": 0,
+              "motion": 0.01
+            },
+            "train": [
+              "box",
+              "box",
+              "center",
+              "center",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "center",
+              "center",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "center",
+              "center",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.0826028315103419,
+                "iou": 0.39112775199463684,
+                "localMean": 0.08437988490580536,
+                "localMax": 0.16895267619532953,
+                "motion": 0.07771686636907092,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.008927872190461275
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.0826028315103419,
+                "iou": 0.39112775199463684,
+                "localMean": 0.08437988490580536,
+                "localMax": 0.16895267619532953,
+                "motion": 0.07771686636907092,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.008927872190461275
+            }
+          },
+          {
+            "budget": {
+              "name": "C",
+              "localMean": 0.005,
+              "localMax": 0.04,
+              "iou": 0.005,
+              "motion": 0.02
+            },
+            "train": [
+              "box",
+              "box",
+              "center",
+              "center",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "center",
+              "center",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "center",
+              "center",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.0826028315103419,
+                "iou": 0.39112775199463684,
+                "localMean": 0.08437988490580536,
+                "localMax": 0.16895267619532953,
+                "motion": 0.07771686636907092,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.008927872190461275
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.0826028315103419,
+                "iou": 0.39112775199463684,
+                "localMean": 0.08437988490580536,
+                "localMax": 0.16895267619532953,
+                "motion": 0.07771686636907092,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.008927872190461275
+            }
+          },
+          {
+            "budget": {
+              "name": "D",
+              "localMean": 0.01,
+              "localMax": 0.08,
+              "iou": 0.02,
+              "motion": 0.04
+            },
+            "train": [
+              "box",
+              "filtered",
+              "filtered",
+              "center",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "filtered",
+              "filtered",
+              "center",
+              "box"
+            ],
+            "confirmationFailures": [
+              {
+                "kind": "edge",
+                "l": 0,
+                "frac": 0.25,
+                "methods": [
+                  "box",
+                  "filtered"
+                ],
+                "why": [
+                  "coverage",
+                  "iou"
+                ]
+              }
+            ],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.05226372899644103,
+                "iou": 0.44689790553438713,
+                "localMean": 0.06458680479722606,
+                "localMax": 0.1401552317320111,
+                "motion": 0.08245751429242695,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10219020022450205,
+                "iou": 0.3257316053504674,
+                "localMean": 0.10217011993065164,
+                "localMax": 0.20120244094466963,
+                "motion": 0.07476440337275171,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0.004150677421881119,
+              "iouLoss": 0.02243662676921676,
+              "localMean": 0.003670219945885606,
+              "localMax": 0.005673821252638985,
+              "motion": 0.019735296421019663
+            }
+          }
+        ]
+      },
+      {
+        "seed": 1940229145,
+        "name": "fence",
+        "entries": [
+          {
+            "budget": {
+              "name": "strict",
+              "localMean": 0,
+              "localMax": 0,
+              "iou": 0,
+              "motion": 0
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "A",
+              "localMean": 0,
+              "localMax": 0.01,
+              "iou": 0,
+              "motion": 0.005
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "B",
+              "localMean": 0.002,
+              "localMax": 0.02,
+              "iou": 0,
+              "motion": 0.01
+            },
+            "train": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.15831049155506832,
+                "iou": 0.30499191790724955,
+                "localMean": 0.15855238101978802,
+                "localMax": 0.17883532723434203,
+                "motion": 0.11389041167410653,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.009397760200485564
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.15831049155506832,
+                "iou": 0.30499191790724955,
+                "localMean": 0.15855238101978802,
+                "localMax": 0.17883532723434203,
+                "motion": 0.11389041167410653,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.009397760200485564
+            }
+          },
+          {
+            "budget": {
+              "name": "C",
+              "localMean": 0.005,
+              "localMax": 0.04,
+              "iou": 0.005,
+              "motion": 0.02
+            },
+            "train": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.15831049155506832,
+                "iou": 0.30499191790724955,
+                "localMean": 0.15855238101978802,
+                "localMax": 0.17883532723434203,
+                "motion": 0.11389041167410653,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.009397760200485564
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.15831049155506832,
+                "iou": 0.30499191790724955,
+                "localMean": 0.15855238101978802,
+                "localMax": 0.17883532723434203,
+                "motion": 0.11389041167410653,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.009397760200485564
+            }
+          },
+          {
+            "budget": {
+              "name": "D",
+              "localMean": 0.01,
+              "localMax": 0.08,
+              "iou": 0.02,
+              "motion": 0.04
+            },
+            "train": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.15831049155506832,
+                "iou": 0.30499191790724955,
+                "localMean": 0.15855238101978802,
+                "localMax": 0.17883532723434203,
+                "motion": 0.11389041167410653,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.009397760200485564
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.15831049155506832,
+                "iou": 0.30499191790724955,
+                "localMean": 0.15855238101978802,
+                "localMax": 0.17883532723434203,
+                "motion": 0.11389041167410653,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.1654580102853265,
+                "iou": 0.28230874104106746,
+                "localMean": 0.1657029962946336,
+                "localMax": 0.1858002971303464,
+                "motion": 0.11302372934450619,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.009397760200485564
+            }
+          }
+        ]
+      },
+      {
+        "seed": 1940229145,
+        "name": "dense",
+        "entries": [
+          {
+            "budget": {
+              "name": "strict",
+              "localMean": 0,
+              "localMax": 0,
+              "iou": 0,
+              "motion": 0
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "A",
+              "localMean": 0,
+              "localMax": 0.01,
+              "iou": 0,
+              "motion": 0.005
+            },
+            "train": [
+              "box",
+              "center",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "center",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [
+              {
+                "kind": "edge",
+                "l": 0,
+                "frac": 0.25,
+                "methods": [
+                  "box",
+                  "center"
+                ],
+                "why": [
+                  "localMean"
+                ]
+              },
+              {
+                "kind": "edge",
+                "l": 1,
+                "frac": 0.5,
+                "methods": [
+                  "center",
+                  "box"
+                ],
+                "why": [
+                  "localMean"
+                ]
+              }
+            ],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.062333255018665,
+                "iou": 0.8319300730731455,
+                "localMean": 0.08964055982579319,
+                "localMax": 0.15884478444568476,
+                "motion": 0.06459654893361527,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0.00007971938775510213,
+              "localMax": 0.0012755102040816328,
+              "motion": 0.00007831466833738143
+            }
+          },
+          {
+            "budget": {
+              "name": "B",
+              "localMean": 0.002,
+              "localMax": 0.02,
+              "iou": 0,
+              "motion": 0.01
+            },
+            "train": [
+              "box",
+              "center",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "center",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "center",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.062333255018665,
+                "iou": 0.8319300730731455,
+                "localMean": 0.08964055982579319,
+                "localMax": 0.15884478444568476,
+                "motion": 0.06459654893361527,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0.00007971938775510213,
+              "localMax": 0.0012755102040816328,
+              "motion": 0.00007831466833738143
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.062333255018665,
+                "iou": 0.8319300730731455,
+                "localMean": 0.08964055982579319,
+                "localMax": 0.15884478444568476,
+                "motion": 0.06459654893361527,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0.00007971938775510213,
+              "localMax": 0.0012755102040816328,
+              "motion": 0.00007831466833738143
+            }
+          },
+          {
+            "budget": {
+              "name": "C",
+              "localMean": 0.005,
+              "localMax": 0.04,
+              "iou": 0.005,
+              "motion": 0.02
+            },
+            "train": [
+              "box",
+              "center",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "center",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "center",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.062333255018665,
+                "iou": 0.8319300730731455,
+                "localMean": 0.08964055982579319,
+                "localMax": 0.15884478444568476,
+                "motion": 0.06459654893361527,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0.00007971938775510213,
+              "localMax": 0.0012755102040816328,
+              "motion": 0.00007831466833738143
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.062333255018665,
+                "iou": 0.8319300730731455,
+                "localMean": 0.08964055982579319,
+                "localMax": 0.15884478444568476,
+                "motion": 0.06459654893361527,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0.00007971938775510213,
+              "localMax": 0.0012755102040816328,
+              "motion": 0.00007831466833738143
+            }
+          },
+          {
+            "budget": {
+              "name": "D",
+              "localMean": 0.01,
+              "localMax": 0.08,
+              "iou": 0.02,
+              "motion": 0.04
+            },
+            "train": [
+              "box",
+              "center",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "center",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "center",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.062333255018665,
+                "iou": 0.8319300730731455,
+                "localMean": 0.08964055982579319,
+                "localMax": 0.15884478444568476,
+                "motion": 0.06459654893361527,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0.00007971938775510213,
+              "localMax": 0.0012755102040816328,
+              "motion": 0.00007831466833738143
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.062333255018665,
+                "iou": 0.8319300730731455,
+                "localMean": 0.08964055982579319,
+                "localMax": 0.15884478444568476,
+                "motion": 0.06459654893361527,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.062381984145630474,
+                "iou": 0.831853222382543,
+                "localMean": 0.08968210153661149,
+                "localMax": 0.15887117431197612,
+                "motion": 0.06466442164617432,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0.00007971938775510213,
+              "localMax": 0.0012755102040816328,
+              "motion": 0.00007831466833738143
+            }
+          }
+        ]
+      },
+      {
+        "seed": 1940229145,
+        "name": "islands",
+        "entries": [
+          {
+            "budget": {
+              "name": "strict",
+              "localMean": 0,
+              "localMax": 0,
+              "iou": 0,
+              "motion": 0
+            },
+            "train": [
+              "box",
+              "filtered",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [
+              {
+                "kind": "edge",
+                "l": 0,
+                "frac": 0.25,
+                "methods": [
+                  "box",
+                  "filtered"
+                ],
+                "why": [
+                  "localMean",
+                  "localMax",
+                  "iou",
+                  "motion"
+                ]
+              },
+              {
+                "kind": "edge",
+                "l": 0,
+                "frac": 0.5,
+                "methods": [
+                  "box",
+                  "filtered"
+                ],
+                "why": [
+                  "localMean",
+                  "iou"
+                ]
+              }
+            ],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "A",
+              "localMean": 0,
+              "localMax": 0.01,
+              "iou": 0,
+              "motion": 0.005
+            },
+            "train": [
+              "box",
+              "filtered",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [
+              {
+                "kind": "edge",
+                "l": 0,
+                "frac": 0.25,
+                "methods": [
+                  "box",
+                  "filtered"
+                ],
+                "why": [
+                  "localMean",
+                  "iou"
+                ]
+              },
+              {
+                "kind": "edge",
+                "l": 0,
+                "frac": 0.5,
+                "methods": [
+                  "box",
+                  "filtered"
+                ],
+                "why": [
+                  "localMean",
+                  "iou"
+                ]
+              }
+            ],
+            "qualified": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [
+              {
+                "kind": "edge",
+                "l": 2,
+                "frac": 0.5,
+                "methods": [
+                  "filtered",
+                  "box"
+                ],
+                "why": [
+                  "motion"
+                ]
+              }
+            ],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.03725167723914689,
+                "iou": 0.5204304254430905,
+                "localMean": 0.0372516618369504,
+                "localMax": 0.04389086391591912,
+                "motion": 0.022995797112799223,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.005403712115279194
+            }
+          },
+          {
+            "budget": {
+              "name": "B",
+              "localMean": 0.002,
+              "localMax": 0.02,
+              "iou": 0,
+              "motion": 0.01
+            },
+            "train": [
+              "box",
+              "filtered",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [
+              {
+                "kind": "edge",
+                "l": 0,
+                "frac": 0.25,
+                "methods": [
+                  "box",
+                  "filtered"
+                ],
+                "why": [
+                  "iou"
+                ]
+              },
+              {
+                "kind": "edge",
+                "l": 0,
+                "frac": 0.5,
+                "methods": [
+                  "box",
+                  "filtered"
+                ],
+                "why": [
+                  "iou"
+                ]
+              }
+            ],
+            "qualified": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.03725167723914689,
+                "iou": 0.5204304254430905,
+                "localMean": 0.0372516618369504,
+                "localMax": 0.04389086391591912,
+                "motion": 0.022995797112799223,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.005403712115279194
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.03725167723914689,
+                "iou": 0.5204304254430905,
+                "localMean": 0.0372516618369504,
+                "localMax": 0.04389086391591912,
+                "motion": 0.022995797112799223,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.005403712115279194
+            }
+          },
+          {
+            "budget": {
+              "name": "C",
+              "localMean": 0.005,
+              "localMax": 0.04,
+              "iou": 0.005,
+              "motion": 0.02
+            },
+            "train": [
+              "box",
+              "filtered",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [
+              {
+                "kind": "edge",
+                "l": 0,
+                "frac": 0.25,
+                "methods": [
+                  "box",
+                  "filtered"
+                ],
+                "why": [
+                  "iou"
+                ]
+              },
+              {
+                "kind": "edge",
+                "l": 0,
+                "frac": 0.5,
+                "methods": [
+                  "box",
+                  "filtered"
+                ],
+                "why": [
+                  "iou"
+                ]
+              }
+            ],
+            "qualified": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.03725167723914689,
+                "iou": 0.5204304254430905,
+                "localMean": 0.0372516618369504,
+                "localMax": 0.04389086391591912,
+                "motion": 0.022995797112799223,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.005403712115279194
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.03725167723914689,
+                "iou": 0.5204304254430905,
+                "localMean": 0.0372516618369504,
+                "localMax": 0.04389086391591912,
+                "motion": 0.022995797112799223,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.005403712115279194
+            }
+          },
+          {
+            "budget": {
+              "name": "D",
+              "localMean": 0.01,
+              "localMax": 0.08,
+              "iou": 0.02,
+              "motion": 0.04
+            },
+            "train": [
+              "box",
+              "filtered",
+              "filtered",
+              "filtered",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "filtered",
+              "filtered",
+              "filtered",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "filtered",
+              "filtered",
+              "filtered",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.018520548898808747,
+                "iou": 0.6177635266512049,
+                "localMean": 0.019410755656800966,
+                "localMax": 0.02557713929804978,
+                "motion": 0.024797034484558955,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0.005223897301592562,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.022789568486177466
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.018520548898808747,
+                "iou": 0.6177635266512049,
+                "localMean": 0.019410755656800966,
+                "localMax": 0.02557713929804978,
+                "motion": 0.024797034484558955,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044331323256846016,
+                "iou": 0.44544193593054937,
+                "localMean": 0.044295131474111654,
+                "localMax": 0.0512371555835969,
+                "motion": 0.025715926593050872,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0.005223897301592562,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.022789568486177466
+            }
+          }
+        ]
+      },
+      {
+        "seed": 2403078823,
+        "name": "kelp",
+        "entries": [
+          {
+            "budget": {
+              "name": "strict",
+              "localMean": 0,
+              "localMax": 0,
+              "iou": 0,
+              "motion": 0
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "A",
+              "localMean": 0,
+              "localMax": 0.01,
+              "iou": 0,
+              "motion": 0.005
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "B",
+              "localMean": 0.002,
+              "localMax": 0.02,
+              "iou": 0,
+              "motion": 0.01
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "C",
+              "localMean": 0.005,
+              "localMax": 0.04,
+              "iou": 0.005,
+              "motion": 0.02
+            },
+            "train": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "center",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.09154636663447062,
+                "iou": 0.3577360014972451,
+                "localMean": 0.09222310778255018,
+                "localMax": 0.1971765539350897,
+                "motion": 0.0770224763098128,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.013783381627378813
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.09154636663447062,
+                "iou": 0.3577360014972451,
+                "localMean": 0.09222310778255018,
+                "localMax": 0.1971765539350897,
+                "motion": 0.0770224763098128,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.013783381627378813
+            }
+          },
+          {
+            "budget": {
+              "name": "D",
+              "localMean": 0.01,
+              "localMax": 0.08,
+              "iou": 0.02,
+              "motion": 0.04
+            },
+            "train": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.0750150103114313,
+                "iou": 0.3950662324196556,
+                "localMean": 0.08066585036709886,
+                "localMax": 0.18113700890582154,
+                "motion": 0.07925444435742812,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.022476309812827944
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.0750150103114313,
+                "iou": 0.3950662324196556,
+                "localMean": 0.08066585036709886,
+                "localMax": 0.18113700890582154,
+                "motion": 0.07925444435742812,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.10277320942212474,
+                "iou": 0.3180835252121622,
+                "localMean": 0.10290911623269995,
+                "localMax": 0.21486649356532148,
+                "motion": 0.07544313049834231,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.022476309812827944
+            }
+          }
+        ]
+      },
+      {
+        "seed": 2403078823,
+        "name": "fence",
+        "entries": [
+          {
+            "budget": {
+              "name": "strict",
+              "localMean": 0,
+              "localMax": 0,
+              "iou": 0,
+              "motion": 0
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "A",
+              "localMean": 0,
+              "localMax": 0.01,
+              "iou": 0,
+              "motion": 0.005
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "B",
+              "localMean": 0.002,
+              "localMax": 0.02,
+              "iou": 0,
+              "motion": 0.01
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "C",
+              "localMean": 0.005,
+              "localMax": 0.04,
+              "iou": 0.005,
+              "motion": 0.02
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "D",
+              "localMean": 0.01,
+              "localMax": 0.08,
+              "iou": 0.02,
+              "motion": 0.04
+            },
+            "train": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [
+              {
+                "kind": "node",
+                "l": 2,
+                "method": "filtered",
+                "why": [
+                  "motion"
+                ]
+              }
+            ],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.1188781858842161,
+                "iou": 0.3923157082514776,
+                "localMean": 0.11981181084701027,
+                "localMax": 0.14297186968326772,
+                "motion": 0.11761296890907663,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.16023007109231557,
+                "iou": 0.2872323024141263,
+                "localMean": 0.16054009743017308,
+                "localMax": 0.18250823714345035,
+                "motion": 0.11249380008875658,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.042368235570522356
+            }
+          }
+        ]
+      },
+      {
+        "seed": 2403078823,
+        "name": "dense",
+        "entries": [
+          {
+            "budget": {
+              "name": "strict",
+              "localMean": 0,
+              "localMax": 0,
+              "iou": 0,
+              "motion": 0
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "A",
+              "localMean": 0,
+              "localMax": 0.01,
+              "iou": 0,
+              "motion": 0.005
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "B",
+              "localMean": 0.002,
+              "localMax": 0.02,
+              "iou": 0,
+              "motion": 0.01
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "C",
+              "localMean": 0.005,
+              "localMax": 0.04,
+              "iou": 0.005,
+              "motion": 0.02
+            },
+            "train": [
+              "box",
+              "center",
+              "box",
+              "center",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "center",
+              "box",
+              "center",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "center",
+              "box",
+              "center",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.07887157264555651,
+                "iou": 0.8509133594134475,
+                "localMean": 0.08824657959695968,
+                "localMax": 0.16404170070723495,
+                "motion": 0.058639413162085235,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0.0007209062821832424,
+              "localMean": 0.001533910978184394,
+              "localMax": 0,
+              "motion": 0.0008614613517111819
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.07887157264555651,
+                "iou": 0.8509133594134475,
+                "localMean": 0.08824657959695968,
+                "localMax": 0.16404170070723495,
+                "motion": 0.058639413162085235,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0.0007209062821832424,
+              "localMean": 0.001533910978184394,
+              "localMax": 0,
+              "motion": 0.0008614613517111819
+            }
+          },
+          {
+            "budget": {
+              "name": "D",
+              "localMean": 0.01,
+              "localMax": 0.08,
+              "iou": 0.02,
+              "motion": 0.04
+            },
+            "train": [
+              "box",
+              "center",
+              "box",
+              "center",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "center",
+              "box",
+              "center",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "center",
+              "box",
+              "center",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.07887157264555651,
+                "iou": 0.8509133594134475,
+                "localMean": 0.08824657959695968,
+                "localMax": 0.16404170070723495,
+                "motion": 0.058639413162085235,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0.0007209062821832424,
+              "localMean": 0.001533910978184394,
+              "localMax": 0,
+              "motion": 0.0008614613517111819
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.07887157264555651,
+                "iou": 0.8509133594134475,
+                "localMean": 0.08824657959695968,
+                "localMax": 0.16404170070723495,
+                "motion": 0.058639413162085235,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.0805962356749419,
+                "iou": 0.8496095742049273,
+                "localMean": 0.08923559291929217,
+                "localMax": 0.16773827049646656,
+                "motion": 0.0591145221499987,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0.0007209062821832424,
+              "localMean": 0.001533910978184394,
+              "localMax": 0,
+              "motion": 0.0008614613517111819
+            }
+          }
+        ]
+      },
+      {
+        "seed": 2403078823,
+        "name": "islands",
+        "entries": [
+          {
+            "budget": {
+              "name": "strict",
+              "localMean": 0,
+              "localMax": 0,
+              "iou": 0,
+              "motion": 0
+            },
+            "train": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            }
+          },
+          {
+            "budget": {
+              "name": "A",
+              "localMean": 0,
+              "localMax": 0.01,
+              "iou": 0,
+              "motion": 0.005
+            },
+            "train": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [
+              {
+                "kind": "edge",
+                "l": 2,
+                "frac": 0.5,
+                "methods": [
+                  "filtered",
+                  "box"
+                ],
+                "why": [
+                  "motion"
+                ]
+              }
+            ],
+            "final": [
+              "box",
+              "box",
+              "box",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.03700629127835644,
+                "iou": 0.5211445357560898,
+                "localMean": 0.037109974290945064,
+                "localMax": 0.04156501681132223,
+                "motion": 0.023658861304722376,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.006265173466990365
+            }
+          },
+          {
+            "budget": {
+              "name": "B",
+              "localMean": 0.002,
+              "localMax": 0.02,
+              "iou": 0,
+              "motion": 0.01
+            },
+            "train": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.03700629127835644,
+                "iou": 0.5211445357560898,
+                "localMean": 0.037109974290945064,
+                "localMax": 0.04156501681132223,
+                "motion": 0.023658861304722376,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.006265173466990365
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.03700629127835644,
+                "iou": 0.5211445357560898,
+                "localMean": 0.037109974290945064,
+                "localMax": 0.04156501681132223,
+                "motion": 0.023658861304722376,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.006265173466990365
+            }
+          },
+          {
+            "budget": {
+              "name": "C",
+              "localMean": 0.005,
+              "localMax": 0.04,
+              "iou": 0.005,
+              "motion": 0.02
+            },
+            "train": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "box",
+              "filtered",
+              "box",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.03700629127835644,
+                "iou": 0.5211445357560898,
+                "localMean": 0.037109974290945064,
+                "localMax": 0.04156501681132223,
+                "motion": 0.023658861304722376,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.006265173466990365
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.03700629127835644,
+                "iou": 0.5211445357560898,
+                "localMean": 0.037109974290945064,
+                "localMax": 0.04156501681132223,
+                "motion": 0.023658861304722376,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0,
+              "motion": 0.006265173466990365
+            }
+          },
+          {
+            "budget": {
+              "name": "D",
+              "localMean": 0.01,
+              "localMax": 0.08,
+              "iou": 0.02,
+              "motion": 0.04
+            },
+            "train": [
+              "box",
+              "filtered",
+              "filtered",
+              "filtered",
+              "box"
+            ],
+            "trainingHoldoutFailures": [],
+            "qualified": [
+              "box",
+              "filtered",
+              "filtered",
+              "filtered",
+              "box"
+            ],
+            "confirmationFailures": [],
+            "final": [
+              "box",
+              "filtered",
+              "filtered",
+              "filtered",
+              "box"
+            ],
+            "finalStats": {
+              "candidate": {
+                "coverage": 0.018059362518599735,
+                "iou": 0.6169026829363308,
+                "localMean": 0.018821813802810068,
+                "localMax": 0.022955509988379016,
+                "motion": 0.025266922494583236,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "maxObservedRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0.00008796622097114685,
+              "motion": 0.02247630981282794
+            },
+            "qualifiedStats": {
+              "candidate": {
+                "coverage": 0.018059362518599735,
+                "iou": 0.6169026829363308,
+                "localMean": 0.018821813802810068,
+                "localMax": 0.022955509988379016,
+                "motion": 0.025266922494583236,
+                "phaseN": 45,
+                "motionN": 30
+              },
+              "baseline": {
+                "coverage": 0.044837758112094395,
+                "iou": 0.44279547186781776,
+                "localMean": 0.044861188629236874,
+                "localMax": 0.04945558683243411,
+                "motion": 0.02648079985381262,
+                "phaseN": 45,
+                "motionN": 30
+              }
+            },
+            "qualifiedMaxRegression": {
+              "coverage": 0,
+              "iouLoss": 0,
+              "localMean": 0,
+              "localMax": 0.00008796622097114685,
+              "motion": 0.02247630981282794
+            }
+          }
+        ]
+      }
+    ],
+    "exhaustiveChecks": 80
+  },
+  "lockedResults": [
+    {
+      "seed": 1940229145,
+      "name": "kelp",
+      "locked": [
+        "box",
+        "box",
+        "center",
+        "center",
+        "box"
+      ],
+      "fails": [
+        {
+          "kind": "node",
+          "l": 3,
+          "method": "center",
+          "why": [
+            "motion"
+          ]
+        }
+      ],
+      "stats": {
+        "candidate": {
+          "coverage": 0.08409248360300163,
+          "iou": 0.3918934517438938,
+          "localMean": 0.08621521276328624,
+          "localMax": 0.1701522803795531,
+          "motion": 0.0896548375191811,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.10366399264482128,
+          "iou": 0.32641332449401583,
+          "localMean": 0.10396197688493199,
+          "localMax": 0.20272484950515252,
+          "motion": 0.08672765767340679,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "maxObservedRegression": {
+        "coverage": 0,
+        "iouLoss": 0,
+        "localMean": 0,
+        "localMax": 0,
+        "motion": 0.010197540935842908
+      }
+    },
+    {
+      "seed": 1940229145,
+      "name": "fence",
+      "locked": [
+        "box",
+        "box",
+        "center",
+        "box",
+        "box"
+      ],
+      "fails": [],
+      "stats": {
+        "candidate": {
+          "coverage": 0.1573580923152626,
+          "iou": 0.30474262349994746,
+          "localMean": 0.15735883336202944,
+          "localMax": 0.16735728497092134,
+          "motion": 0.12386418817862214,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.16448795395243734,
+          "iou": 0.28214214548419053,
+          "localMean": 0.16449162927212474,
+          "localMax": 0.1744439342924191,
+          "motion": 0.1237534720198901,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "maxObservedRegression": {
+        "coverage": 0,
+        "iouLoss": 0,
+        "localMean": 0,
+        "localMax": 0,
+        "motion": 0.009265194335994403
+      }
+    },
+    {
+      "seed": 1940229145,
+      "name": "dense",
+      "locked": [
+        "box",
+        "center",
+        "box",
+        "box",
+        "box"
+      ],
+      "fails": [],
+      "stats": {
+        "candidate": {
+          "coverage": 0.06535490679771316,
+          "iou": 0.8309398996914973,
+          "localMean": 0.09252669255887473,
+          "localMax": 0.16217950097566577,
+          "motion": 0.06827107977390597,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.06540411397937183,
+          "iou": 0.830861945898916,
+          "localMean": 0.09257344819127196,
+          "localMax": 0.16228344445082135,
+          "motion": 0.06836819921139019,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "maxObservedRegression": {
+        "coverage": 0,
+        "iouLoss": 0,
+        "localMean": 0,
+        "localMax": 0,
+        "motion": 0.00005827166249053328
+      }
+    },
+    {
+      "seed": 1940229145,
+      "name": "islands",
+      "locked": [
+        "box",
+        "box",
+        "filtered",
+        "box",
+        "box"
+      ],
+      "fails": [],
+      "stats": {
+        "candidate": {
+          "coverage": 0.03699991582982085,
+          "iou": 0.5219560830772916,
+          "localMean": 0.037009851762973806,
+          "localMax": 0.04389057079634731,
+          "motion": 0.024746032670978777,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.044062441323673186,
+          "iou": 0.44712259711107344,
+          "localMean": 0.044053496862963594,
+          "localMax": 0.05102951070043872,
+          "motion": 0.028273410640405575,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "maxObservedRegression": {
+        "coverage": 0,
+        "iouLoss": 0,
+        "localMean": 0,
+        "localMax": 0,
+        "motion": 0.0062350678864868045
+      }
+    },
+    {
+      "seed": 2403078823,
+      "name": "kelp",
+      "locked": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "fails": [],
+      "stats": {
+        "candidate": {
+          "coverage": 0.10448368069718808,
+          "iou": 0.31583277903510976,
+          "localMean": 0.1048986003102362,
+          "localMax": 0.22147596546270792,
+          "motion": 0.08861954431559933,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.10448368069718808,
+          "iou": 0.31583277903510976,
+          "localMean": 0.1048986003102362,
+          "localMax": 0.22147596546270792,
+          "motion": 0.08861954431559933,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "maxObservedRegression": {
+        "coverage": 0,
+        "iouLoss": 0,
+        "localMean": 0,
+        "localMax": 0,
+        "motion": 0
+      }
+    },
+    {
+      "seed": 2403078823,
+      "name": "fence",
+      "locked": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "fails": [],
+      "stats": {
+        "candidate": {
+          "coverage": 0.16027297036562232,
+          "iou": 0.28717264818067895,
+          "localMean": 0.1603324878460266,
+          "localMax": 0.16837107262651774,
+          "motion": 0.1259095235320397,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.16027297036562232,
+          "iou": 0.28717264818067895,
+          "localMean": 0.1603324878460266,
+          "localMax": 0.16837107262651774,
+          "motion": 0.1259095235320397,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "maxObservedRegression": {
+        "coverage": 0,
+        "iouLoss": 0,
+        "localMean": 0,
+        "localMax": 0,
+        "motion": 0
+      }
+    },
+    {
+      "seed": 2403078823,
+      "name": "dense",
+      "locked": [
+        "box",
+        "box",
+        "box",
+        "box",
+        "box"
+      ],
+      "fails": [],
+      "stats": {
+        "candidate": {
+          "coverage": 0.08157255793174448,
+          "iou": 0.8511199229860554,
+          "localMean": 0.08986067494109339,
+          "localMax": 0.16699800642153864,
+          "motion": 0.06373560204339296,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.08157255793174448,
+          "iou": 0.8511199229860554,
+          "localMean": 0.08986067494109339,
+          "localMax": 0.16699800642153864,
+          "motion": 0.06373560204339296,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "maxObservedRegression": {
+        "coverage": 0,
+        "iouLoss": 0,
+        "localMean": 0,
+        "localMax": 0,
+        "motion": 0
+      }
+    },
+    {
+      "seed": 2403078823,
+      "name": "islands",
+      "locked": [
+        "box",
+        "box",
+        "filtered",
+        "box",
+        "box"
+      ],
+      "fails": [],
+      "stats": {
+        "candidate": {
+          "coverage": 0.036980491942323994,
+          "iou": 0.5194735026045777,
+          "localMean": 0.037083583427392625,
+          "localMax": 0.044665204762269164,
+          "motion": 0.02617757317949614,
+          "phaseN": 45,
+          "motionN": 30
+        },
+        "baseline": {
+          "coverage": 0.0447422773860627,
+          "iou": 0.4435184120356688,
+          "localMean": 0.04475435806335133,
+          "localMax": 0.05256108273390469,
+          "motion": 0.029813724918905264,
+          "phaseN": 45,
+          "motionN": 30
+        }
+      },
+      "maxObservedRegression": {
+        "coverage": 0,
+        "iouLoss": 0,
+        "localMean": 0,
+        "localMax": 0,
+        "motion": 0.006934327836373169
+      }
+    }
+  ]
+}

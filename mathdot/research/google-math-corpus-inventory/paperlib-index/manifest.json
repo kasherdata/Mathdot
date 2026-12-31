@@ -1,0 +1,195 @@
+{
+  "repo": "google-deepmind/formal-papers",
+  "commit": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+  "paperLibTree": "599520328c549256a1858073cfcfa4601092cac6",
+  "indexed": [
+    {
+      "dir": "Dynamics",
+      "tree": "e149f0d1cdf97ff14e8c7d347ab17e2b7d2c9dcb",
+      "blobs": 1364,
+      "truncated": false
+    },
+    {
+      "dir": "Geometry",
+      "tree": "6c812d89b1651c5da444e2f6f4a90759e1f69a1b",
+      "blobs": 2321,
+      "truncated": false
+    },
+    {
+      "dir": "LinearAlgebra",
+      "tree": "553be036e5864e85965e373406fd83752a498321",
+      "blobs": 1058,
+      "truncated": false
+    },
+    {
+      "dir": "NumericalAnalysis",
+      "tree": "94de137bcd93001d956dda9bd56a847ba3352383",
+      "blobs": 1317,
+      "truncated": false
+    },
+    {
+      "dir": "Optimization",
+      "tree": "78e0fa896de3d317cbae2809d6086c8deb252cfe",
+      "blobs": 1858,
+      "truncated": false
+    }
+  ],
+  "remainingTopLevel": [
+    {
+      "path": "Algebra",
+      "sha": "2370709cdf6e3dd3625263d1f38717f45f6a98cd",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "AlgebraicGeometry",
+      "sha": "dbcd109209366beba891fe49ff1ec61bdb588c3d",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "AlgebraicTopology",
+      "sha": "f7bd1763b82b3e95284ec105560c63c69a8410ec",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "Analysis",
+      "sha": "ed96f87be69b73dfff87a133566ba8d6acc9c7f3",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "CategoryTheory",
+      "sha": "ea2e50dd7d407c4897816da44792c3f3b1e97022",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "Combinatorics",
+      "sha": "83038799965fa33c2f0aee68c555cb69ed5e99e4",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "Computability",
+      "sha": "029572a666e6aa53e456863f8ae7a1f9dae3f7fe",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "Data",
+      "sha": "ff250f88cf844e017acef1f044907c63a8ea743f",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "FieldTheory",
+      "sha": "3181b25e6a1db19c4c7b327d2fc06771274dd6c6",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "GroupTheory",
+      "sha": "a8d1b2d05d378774e34436d9fdc458eb78b02453",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "InformationTheory",
+      "sha": "4869c73d9b3acdc65a8e01e27a32ce6429067742",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "KnotTheory",
+      "sha": "b791b3d8c75d77f9386d7237bd64cc37f05b480d",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "Logic",
+      "sha": "2e228c2c35d3845c8793c3d86dc2479c7d072bf3",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "LowDimTopology",
+      "sha": "0c93a604535eb50b405436543e4f7508281d38d8",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "MeasureTheory",
+      "sha": "0c6aafd7f910a6973b63a5c4566df132b492d124",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "Meta.lean",
+      "sha": "93f38106ac344a25686103ba0d3fb1c9fb7ae53d",
+      "type": "blob",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "Meta",
+      "sha": "28d7bd6870df53d9336882bd13d2091434a9f4d3",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "ModelTheory",
+      "sha": "d4acd78ae944c789cafac86589f616654984dea4",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "NumberTheory",
+      "sha": "67fc306d6f127785dde239ba35cc406d838a6a6c",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "Order",
+      "sha": "235828e2e506f7fe7214c4e9d9e897a3947d7f64",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "Probability",
+      "sha": "f5ee723f69e5275d7964028e9f449ae094246400",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "RepresentationTheory",
+      "sha": "3d29406a255e512c24a18229caae13bfcc199c9a",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "RingTheory",
+      "sha": "43cfd1392e037b1a8b652c6eb827aad111ae59c7",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "SetTheory",
+      "sha": "9fd8f6ff2158e747fee640b0acfa044a216bedb9",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "Statistics",
+      "sha": "431495ea2c7f727e8b1a0dca7f9f322c92922e21",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    },
+    {
+      "path": "Topology",
+      "sha": "173d0f1a1c3f5490c1c2331d95dad842919af039",
+      "type": "tree",
+      "status": "NOT_RECURSIVELY_INDEXED"
+    }
+  ]
+}

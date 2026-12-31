@@ -1,0 +1,86 @@
+{
+  "common": {
+    "nSmall": 1000,
+    "checksum": 226337,
+    "nLarge": 120,
+    "profiles": [
+      {
+        "fraction": 1,
+        "convex": 120,
+        "meanSort": 1681.5,
+        "DPTransitions": 23537045,
+        "HybridDPTransitionsPlusMerge": 20,
+        "ratio": 1176852.25,
+        "baselineMedianMs": 107,
+        "hybridMedianMs": 1,
+        "checksum": 618591
+      },
+      {
+        "fraction": 0.9,
+        "convex": 107,
+        "meanSort": 1504.15,
+        "DPTransitions": 22567635,
+        "HybridDPTransitionsPlusMerge": 357316,
+        "ratio": 63.15875863381433,
+        "baselineMedianMs": 101,
+        "hybridMedianMs": 3,
+        "checksum": 659673
+      },
+      {
+        "fraction": 0.75,
+        "convex": 91.05,
+        "meanSort": 1275.15,
+        "DPTransitions": 21731687,
+        "HybridDPTransitionsPlusMerge": 1738005,
+        "ratio": 12.503811554051916,
+        "baselineMedianMs": 90,
+        "hybridMedianMs": 9,
+        "checksum": 643957
+      },
+      {
+        "fraction": 0.5,
+        "convex": 62.15,
+        "meanSort": 863.95,
+        "DPTransitions": 22533544,
+        "HybridDPTransitionsPlusMerge": 6620212,
+        "ratio": 3.4037496080185954,
+        "baselineMedianMs": 99,
+        "hybridMedianMs": 30,
+        "checksum": 685438
+      },
+      {
+        "fraction": 0.25,
+        "convex": 29.5,
+        "meanSort": 405,
+        "DPTransitions": 21727340,
+        "HybridDPTransitionsPlusMerge": 14624503,
+        "ratio": 1.4856805732133256,
+        "baselineMedianMs": 97,
+        "hybridMedianMs": 62,
+        "checksum": 672755
+      },
+      {
+        "fraction": 0,
+        "convex": 0,
+        "meanSort": 0,
+        "DPTransitions": 21789033,
+        "HybridDPTransitionsPlusMerge": 21789033,
+        "ratio": 1,
+        "baselineMedianMs": 92,
+        "hybridMedianMs": 100,
+        "checksum": 671431
+      }
+    ]
+  },
+  "irregular": {
+    "csCount": 2000,
+    "checksum": 223265,
+    "eligible": 4119,
+    "greedyRatioTrap": {
+      "budget": 6,
+      "ratioGreedyValue": 9,
+      "exact": 10,
+      "hybrid": 10
+    }
+  }
+}

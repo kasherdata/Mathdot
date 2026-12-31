@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.1-supplement",
+  "previous_schema": "review/cross-lab-formal-math-audit-alpha-bounds@57cc8fd895bfdbe18b02df5d98526013d99d9036",
+  "collections": [
+    {
+      "repo": "funsearch",
+      "ref": "cc53f274237d7ab05c19df939edbc1f9616a7c19",
+      "blob": "6491a8c392293f4f13769115ec201828566ffbd9",
+      "kind": "heuristic_search_and_constructions",
+      "phase": "README_inspected",
+      "denominator": {
+        "unit": "released_directories",
+        "count": 6
+      },
+      "verification": "provider_reported_only",
+      "selection": null,
+      "disposition": "1D packing not atlas; investigate offline batch assignment only"
+    },
+    {
+      "repo": "alphatensor",
+      "ref": "1949163da3bef7e3eb268a3ac015fd1c2dbfc767",
+      "blob": "2c1c30db9ab92a91ca5c523ae95a2b10cd8cd2cd",
+      "kind": "tensor_factorizations_and_benchmarks",
+      "phase": "README_inspected",
+      "denominator": {
+        "unit": "reported_nonequivalent_4x4_algorithms",
+        "count": 14236
+      },
+      "verification": "provider_reported_only",
+      "selection": null,
+      "disposition": "finite-field algorithms are not real arithmetic; additions and error matter"
+    },
+    {
+      "repo": "alphadev",
+      "ref": "709dfb1b36f8efa6134145f0563bfb4cb3f8f923",
+      "blob": "b85466ea457b73b3e3e5b0181ba5d12ebd79ba15",
+      "kind": "assembly_algorithm_and_tests",
+      "phase": "README_inspected",
+      "denominator": {
+        "unit": "listed_sort_kernels",
+        "count": 9
+      },
+      "verification": "provider_reported_only",
+      "selection": null,
+      "disposition": "integer comparator domains/native ABI; ordinary compiler baseline first"
+    },
+    {
+      "repo": "alphaevolve_results",
+      "ref": "4226acbf237ff9ad10ba7673a2af127a2d8a5971",
+      "blob": "c46971e290a577cf49681de5d3d9c9d268ebafdb",
+      "kind": "selected_improved_constructions",
+      "phase": "README_inspected",
+      "denominator": {
+        "unit": "selected_notebook",
+        "count": 1
+      },
+      "verification": "provider_reported_only",
+      "selection": "only results outperforming previous best; not denominator of all experiments",
+      "disposition": "avoid treating historical release as independent of newer alphaevolve corpus"
+    }
+  ],
+  "statements": [
+    {
+      "path": "Interpolation/TensorHat.lean",
+      "lines": "737–751,1011–1018",
+      "hypotheses": "positive grid spacing; active-grid-cell data pointwise in interval or absolute differences bounded; finite tensor-hat setting",
+      "scope": "local interpolation bound, explicit 2D bilinear witness; adapted heightfield certificate",
+      "repository": "google-deepmind/formal-papers",
+      "ref": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "blob": "e115074d0af73f2c15c4ffeb59be6dc851edf4cc",
+      "phase": "statement_inspected",
+      "axioms": "not_independently_checked",
+      "proof_build": "not_performed",
+      "semantic_source_fidelity": "not_independently_checked"
+    },
+    {
+      "path": "Interpolation/CubicHermite.lean",
+      "lines": "610–614",
+      "hypotheses": "positive uniform spacing, globally C4 scalar field; fourth derivative bounded everywhere; nodal values and true derivatives",
+      "scope": "M4 h^4/384 value error; unknown texture derivatives or seams do not qualify",
+      "repository": "google-deepmind/formal-papers",
+      "ref": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "blob": "7d01c883aec02de80e5528d807903e90fad84086",
+      "phase": "statement_inspected",
+      "axioms": "not_independently_checked",
+      "proof_build": "not_performed",
+      "semantic_source_fidelity": "not_independently_checked"
+    },
+    {
+      "path": "AnisotropicLagrange/ApelError.lean",
+      "lines": "1321–1340",
+      "hypotheses": "k≥1, nondegenerate rectangle, globally C^(k+1) scalar function",
+      "scope": "L2 and derivative inequalities; not pointwise max-height guarantee",
+      "repository": "google-deepmind/formal-papers",
+      "ref": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "blob": "d41ac9c14d6341931c01e40b0ccf85c8058563d6",
+      "phase": "statement_inspected",
+      "axioms": "not_independently_checked",
+      "proof_build": "not_performed",
+      "semantic_source_fidelity": "not_independently_checked"
+    },
+    {
+      "path": "OptimalRecovery/ChebyshevRecovery.lean",
+      "lines": "718–730",
+      "hypotheses": "complete ambient real inner-product space; subspace orthogonal projection; bounded admissible model",
+      "scope": "minimax recovery, not arbitrary texture superresolution",
+      "repository": "google-deepmind/formal-papers",
+      "ref": "829bf655c57354b315b04986a4be2a6d4e7388a4",
+      "blob": "fcbcc3627ecad17a5234dcbc328a7fbd6bfb192b",
+      "phase": "statement_inspected",
+      "axioms": "not_independently_checked",
+      "proof_build": "not_performed",
+      "semantic_source_fidelity": "not_independently_checked"
+    }
+  ]
+}

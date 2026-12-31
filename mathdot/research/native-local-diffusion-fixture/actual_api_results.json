@@ -1,0 +1,2214 @@
+{
+  "graphs": {
+    "creature_1_raw": {
+      "edges": 4450,
+      "n": 843,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 204700,
+          "hybrid_edges": 32488,
+          "hybrid_p50_us": 26,
+          "hybrid_p95_us": 34,
+          "max_bound": 0.0000948991558954038,
+          "max_error_ref": 0.0000844745432289587,
+          "max_independent_residual": 0.0000948991558743944,
+          "max_ref_bound": 6.61429417831216e-10,
+          "max_rounding_allowance": 2.10093308852452e-14,
+          "pcg_p50_us": 67,
+          "pcg_p95_us": 71,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 80,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 195800,
+          "hybrid_edges": 195800,
+          "hybrid_p50_us": 60,
+          "hybrid_p95_us": 67,
+          "max_bound": 0.0000918505678381332,
+          "max_error_ref": 0.000058276871421215,
+          "max_independent_residual": 0.0000918505678289836,
+          "max_ref_bound": 7.22890198965462e-10,
+          "max_rounding_allowance": 2.3179778273685e-14,
+          "pcg_p50_us": 61,
+          "pcg_p95_us": 69,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 75,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 302600,
+          "hybrid_edges": 302600,
+          "hybrid_p50_us": 87,
+          "hybrid_p95_us": 92,
+          "max_bound": 0.0000975526646673412,
+          "max_error_ref": 0.0000439804722126014,
+          "max_independent_residual": 0.0000975526646104785,
+          "max_ref_bound": 8.13470327665131e-10,
+          "max_rounding_allowance": 7.30725972352547e-14,
+          "pcg_p50_us": 87,
+          "pcg_p95_us": 92,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 82,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 315950,
+          "hybrid_edges": 315950,
+          "hybrid_p50_us": 92,
+          "hybrid_p95_us": 99,
+          "max_bound": 0.0000795174140229995,
+          "max_error_ref": 0.000019146213217091,
+          "max_independent_residual": 0.0000795174140183423,
+          "max_ref_bound": 7.24675242018553e-10,
+          "max_rounding_allowance": 1.23989631495985e-14,
+          "pcg_p50_us": 92,
+          "pcg_p95_us": 102,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 131,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 111250,
+          "hybrid_edges": 27148,
+          "hybrid_p50_us": 23,
+          "hybrid_p95_us": 24,
+          "max_bound": 0.000085083445148991,
+          "max_error_ref": 0.000083861539063701,
+          "max_independent_residual": 0.0000850834450850392,
+          "max_ref_bound": 4.42670476049224e-10,
+          "max_rounding_allowance": 6.39517329066933e-14,
+          "pcg_p50_us": 43,
+          "pcg_p95_us": 48,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 87,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 280350,
+          "hybrid_edges": 282289,
+          "hybrid_p50_us": 86,
+          "hybrid_p95_us": 96,
+          "max_bound": 0.0000849479075994821,
+          "max_error_ref": 0.0000511684441146947,
+          "max_independent_residual": 0.0000849479075994515,
+          "max_ref_bound": 8.42562208630313e-10,
+          "max_rounding_allowance": 7.27858799707409e-16,
+          "pcg_p50_us": 85,
+          "pcg_p95_us": 100,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 71,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 658600,
+          "hybrid_edges": 658600,
+          "hybrid_p50_us": 170,
+          "hybrid_p95_us": 182,
+          "max_bound": 0.0000923859437708736,
+          "max_error_ref": 0.00000762658477229229,
+          "max_independent_residual": 0.0000923859437675231,
+          "max_ref_bound": 9.24271213694887e-10,
+          "max_rounding_allowance": 2.0067918138876e-14,
+          "pcg_p50_us": 169,
+          "pcg_p95_us": 180,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 70,
+          "tested": 6
+        }
+      }
+    },
+    "creature_1_welded": {
+      "edges": 38892,
+      "n": 6451,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 1439004,
+          "hybrid_edges": 242016,
+          "hybrid_p50_us": 189,
+          "hybrid_p95_us": 209,
+          "max_bound": 0.0000945038624857902,
+          "max_error_ref": 0.0000909662155567418,
+          "max_independent_residual": 0.0000945038624844463,
+          "max_ref_bound": 9.43957051226084e-10,
+          "max_rounding_allowance": 1.34392280290441e-15,
+          "pcg_p50_us": 410,
+          "pcg_p95_us": 591,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 720,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 1555680,
+          "hybrid_edges": 1555680,
+          "hybrid_p50_us": 484,
+          "hybrid_p95_us": 543,
+          "max_bound": 0.0000473832398803557,
+          "max_error_ref": 0.0000247076075416131,
+          "max_independent_residual": 0.0000473832398645933,
+          "max_ref_bound": 7.82690414168375e-10,
+          "max_rounding_allowance": 1.5762456444246e-14,
+          "pcg_p50_us": 485,
+          "pcg_p95_us": 542,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 701,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 2527980,
+          "hybrid_edges": 2527980,
+          "hybrid_p50_us": 689,
+          "hybrid_p95_us": 695,
+          "max_bound": 0.0000937200098111257,
+          "max_error_ref": 0.0000423240748697734,
+          "max_independent_residual": 0.0000937200097732489,
+          "max_ref_bound": 9.52843010558906e-10,
+          "max_rounding_allowance": 1.04818551841662e-13,
+          "pcg_p50_us": 689,
+          "pcg_p95_us": 699,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 698,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 2177952,
+          "hybrid_edges": 2177952,
+          "hybrid_p50_us": 670,
+          "hybrid_p95_us": 715,
+          "max_bound": 0.0000942596299164471,
+          "max_error_ref": 0.0000290332746192149,
+          "max_independent_residual": 0.000094259629910932,
+          "max_ref_bound": 7.47692911734708e-10,
+          "max_rounding_allowance": 1.62323767708555e-14,
+          "pcg_p50_us": 666,
+          "pcg_p95_us": 726,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 706,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 816732,
+          "hybrid_edges": 233691,
+          "hybrid_p50_us": 176,
+          "hybrid_p95_us": 184,
+          "max_bound": 0.000082661908737501,
+          "max_error_ref": 0.0000803952577191902,
+          "max_independent_residual": 0.0000826619086877608,
+          "max_ref_bound": 7.87890824648139e-10,
+          "max_rounding_allowance": 4.97402005651335e-14,
+          "pcg_p50_us": 303,
+          "pcg_p95_us": 350,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 772,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 2139060,
+          "hybrid_edges": 2143252,
+          "hybrid_p50_us": 658,
+          "hybrid_p95_us": 707,
+          "max_bound": 0.0000677592976235652,
+          "max_error_ref": 0.0000151535181037312,
+          "max_independent_residual": 0.000067759297623324,
+          "max_ref_bound": 8.66839327751178e-10,
+          "max_rounding_allowance": 4.46172910900308e-15,
+          "pcg_p50_us": 650,
+          "pcg_p95_us": 706,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 896,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 4394796,
+          "hybrid_edges": 4394796,
+          "hybrid_p50_us": 1021,
+          "hybrid_p95_us": 1285,
+          "max_bound": 0.0000962804023865761,
+          "max_error_ref": 0.0000117079420806684,
+          "max_independent_residual": 0.0000962804023782883,
+          "max_ref_bound": 9.05185592472735e-10,
+          "max_rounding_allowance": 8.553710040618e-14,
+          "pcg_p50_us": 1008,
+          "pcg_p95_us": 1291,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 714,
+          "tested": 6
+        }
+      }
+    },
+    "creature_2_raw": {
+      "edges": 4510,
+      "n": 830,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 144320,
+          "hybrid_edges": 32898,
+          "hybrid_p50_us": 26,
+          "hybrid_p95_us": 31,
+          "max_bound": 0.000094705537443168,
+          "max_error_ref": 0.0000889821329349214,
+          "max_independent_residual": 0.0000947055374418611,
+          "max_ref_bound": 7.77674093589905e-10,
+          "max_rounding_allowance": 2.59196147617963e-15,
+          "pcg_p50_us": 49,
+          "pcg_p95_us": 56,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 80,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 166870,
+          "hybrid_edges": 166870,
+          "hybrid_p50_us": 54,
+          "hybrid_p95_us": 71,
+          "max_bound": 0.0000825214517849435,
+          "max_error_ref": 0.0000422765411807991,
+          "max_independent_residual": 0.0000825214517847116,
+          "max_ref_bound": 3.59412017232912e-10,
+          "max_rounding_allowance": 2.63018908952875e-14,
+          "pcg_p50_us": 54,
+          "pcg_p95_us": 71,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 73,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 297660,
+          "hybrid_edges": 297660,
+          "hybrid_p50_us": 86,
+          "hybrid_p95_us": 91,
+          "max_bound": 0.0000677340185796223,
+          "max_error_ref": 0.0000266645117676656,
+          "max_independent_residual": 0.0000677340185675681,
+          "max_ref_bound": 3.58569931360713e-10,
+          "max_rounding_allowance": 6.91487408240217e-14,
+          "pcg_p50_us": 85,
+          "pcg_p95_us": 86,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 70,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 270600,
+          "hybrid_edges": 270600,
+          "hybrid_p50_us": 80,
+          "hybrid_p95_us": 99,
+          "max_bound": 0.0000904132210671293,
+          "max_error_ref": 0.0000325073401642572,
+          "max_independent_residual": 0.0000904132210668511,
+          "max_ref_bound": 8.94017674960802e-10,
+          "max_rounding_allowance": 1.40423358162799e-14,
+          "pcg_p50_us": 80,
+          "pcg_p95_us": 96,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 81,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 99220,
+          "hybrid_edges": 27333,
+          "hybrid_p50_us": 22,
+          "hybrid_p95_us": 23,
+          "max_bound": 0.0000909780116777882,
+          "max_error_ref": 0.0000871039329249246,
+          "max_independent_residual": 0.0000909780116771572,
+          "max_ref_bound": 4.54085074511484e-10,
+          "max_rounding_allowance": 5.68445640493527e-14,
+          "pcg_p50_us": 42,
+          "pcg_p95_us": 43,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 86,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 220990,
+          "hybrid_edges": 223197,
+          "hybrid_p50_us": 68,
+          "hybrid_p95_us": 88,
+          "max_bound": 0.0000754160543438427,
+          "max_error_ref": 0.0000314691367278601,
+          "max_independent_residual": 0.000075416054343185,
+          "max_ref_bound": 7.55793407936529e-10,
+          "max_rounding_allowance": 1.86834461747207e-14,
+          "pcg_p50_us": 66,
+          "pcg_p95_us": 85,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 73,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 604340,
+          "hybrid_edges": 604340,
+          "hybrid_p50_us": 154,
+          "hybrid_p95_us": 168,
+          "max_bound": 0.000087407886028419,
+          "max_error_ref": 0.00000763012957231534,
+          "max_independent_residual": 0.0000874078860213805,
+          "max_ref_bound": 9.20846902315618e-10,
+          "max_rounding_allowance": 4.05912282952503e-14,
+          "pcg_p50_us": 150,
+          "pcg_p95_us": 169,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 71,
+          "tested": 6
+        }
+      }
+    },
+    "creature_2_welded": {
+      "edges": 21590,
+      "n": 3593,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 647700,
+          "hybrid_edges": 134834,
+          "hybrid_p50_us": 100,
+          "hybrid_p95_us": 110,
+          "max_bound": 0.0000927505310284845,
+          "max_error_ref": 0.000089208482349337,
+          "max_independent_residual": 0.0000927505310283678,
+          "max_ref_bound": 8.87517658172905e-10,
+          "max_rounding_allowance": 2.78057064135792e-14,
+          "pcg_p50_us": 194,
+          "pcg_p95_us": 247,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 385,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 712470,
+          "hybrid_edges": 712470,
+          "hybrid_p50_us": 225,
+          "hybrid_p95_us": 246,
+          "max_bound": 0.0000580759350591539,
+          "max_error_ref": 0.000029965920883437,
+          "max_independent_residual": 0.0000580759350591062,
+          "max_ref_bound": 8.5486208517979e-10,
+          "max_rounding_allowance": 2.78742508607699e-14,
+          "pcg_p50_us": 223,
+          "pcg_p95_us": 243,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 386,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 1360170,
+          "hybrid_edges": 1360170,
+          "hybrid_p50_us": 361,
+          "hybrid_p95_us": 385,
+          "max_bound": 0.0000852205025428306,
+          "max_error_ref": 0.0000364982699684879,
+          "max_independent_residual": 0.0000852205024697608,
+          "max_ref_bound": 8.46853490080938e-10,
+          "max_rounding_allowance": 8.44056541240285e-14,
+          "pcg_p50_us": 382,
+          "pcg_p95_us": 387,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 390,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 1252220,
+          "hybrid_edges": 1252220,
+          "hybrid_p50_us": 380,
+          "hybrid_p95_us": 429,
+          "max_bound": 0.0000686064490106013,
+          "max_error_ref": 0.0000213058874955051,
+          "max_independent_residual": 0.0000686064490073232,
+          "max_ref_bound": 9.64634917800642e-10,
+          "max_rounding_allowance": 4.65944015141939e-15,
+          "pcg_p50_us": 378,
+          "pcg_p95_us": 419,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 385,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 518160,
+          "hybrid_edges": 130144,
+          "hybrid_p50_us": 96,
+          "hybrid_p95_us": 103,
+          "max_bound": 0.0000949828058358922,
+          "max_error_ref": 0.0000916035780082612,
+          "max_independent_residual": 0.00009498280583589,
+          "max_ref_bound": 6.1272785740779e-10,
+          "max_rounding_allowance": 9.08046424510922e-16,
+          "pcg_p50_us": 186,
+          "pcg_p95_us": 191,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 381,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 885190,
+          "hybrid_edges": 888819,
+          "hybrid_p50_us": 274,
+          "hybrid_p95_us": 317,
+          "max_bound": 0.0000814321135159912,
+          "max_error_ref": 0.0000408569271143225,
+          "max_independent_residual": 0.0000814321135159828,
+          "max_ref_bound": 7.34838593005135e-10,
+          "max_rounding_allowance": 4.90802060451601e-15,
+          "pcg_p50_us": 272,
+          "pcg_p95_us": 317,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 388,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 2353310,
+          "hybrid_edges": 2353310,
+          "hybrid_p50_us": 576,
+          "hybrid_p95_us": 608,
+          "max_bound": 0.0000873220483064132,
+          "max_error_ref": 0.0000171888508129057,
+          "max_independent_residual": 0.00008732204830619,
+          "max_ref_bound": 8.98759953239856e-10,
+          "max_rounding_allowance": 4.19792510215206e-14,
+          "pcg_p50_us": 569,
+          "pcg_p95_us": 621,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 383,
+          "tested": 6
+        }
+      }
+    },
+    "grid_128": {
+      "edges": 73148,
+      "n": 16384,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 3657400,
+          "hybrid_edges": 450211,
+          "hybrid_p50_us": 436,
+          "hybrid_p95_us": 443,
+          "max_bound": 0.0000949192380609046,
+          "max_error_ref": 0.0000745808744135831,
+          "max_independent_residual": 0.0000949192380608463,
+          "max_ref_bound": 5.61258579415292e-10,
+          "max_rounding_allowance": 8.49700084598615e-15,
+          "pcg_p50_us": 1269,
+          "pcg_p95_us": 1389,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 1009,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 3803696,
+          "hybrid_edges": 3803696,
+          "hybrid_p50_us": 1342,
+          "hybrid_p95_us": 1384,
+          "max_bound": 0.0000745348634103693,
+          "max_error_ref": 0.000039678447752069,
+          "max_independent_residual": 0.0000745348634065789,
+          "max_ref_bound": 8.99089525043077e-10,
+          "max_rounding_allowance": 3.79042500511795e-15,
+          "pcg_p50_us": 1349,
+          "pcg_p95_us": 1386,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 1000,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 5193508,
+          "hybrid_edges": 5193508,
+          "hybrid_p50_us": 1730,
+          "hybrid_p95_us": 1779,
+          "max_bound": 0.0000777220253112752,
+          "max_error_ref": 0.000036370888066628,
+          "max_independent_residual": 0.0000777220252871248,
+          "max_ref_bound": 5.36673433188358e-10,
+          "max_rounding_allowance": 7.18897733226545e-14,
+          "pcg_p50_us": 1734,
+          "pcg_p95_us": 1828,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 1005,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 5120360,
+          "hybrid_edges": 5120360,
+          "hybrid_p50_us": 1713,
+          "hybrid_p95_us": 1800,
+          "max_bound": 0.0000815326000908578,
+          "max_error_ref": 0.0000215647217113671,
+          "max_independent_residual": 0.0000815326000884232,
+          "max_ref_bound": 8.30930708212101e-10,
+          "max_rounding_allowance": 2.43463018842482e-15,
+          "pcg_p50_us": 1715,
+          "pcg_p95_us": 1805,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 1030,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 2267588,
+          "hybrid_edges": 439759,
+          "hybrid_p50_us": 420,
+          "hybrid_p95_us": 430,
+          "max_bound": 0.0000944836401937548,
+          "max_error_ref": 0.000086513283156623,
+          "max_independent_residual": 0.0000944836401922935,
+          "max_ref_bound": 4.75416989568419e-10,
+          "max_rounding_allowance": 2.73319236167302e-15,
+          "pcg_p50_us": 935,
+          "pcg_p95_us": 1055,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 1130,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 4827768,
+          "hybrid_edges": 4829762,
+          "hybrid_p50_us": 1606,
+          "hybrid_p95_us": 1639,
+          "max_bound": 0.000078843706229467,
+          "max_error_ref": 0.0000241845254051033,
+          "max_independent_residual": 0.0000788437062293129,
+          "max_ref_bound": 9.71323090226741e-10,
+          "max_rounding_allowance": 5.08643962452565e-15,
+          "pcg_p50_us": 1602,
+          "pcg_p95_us": 1632,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 1007,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 15507376,
+          "hybrid_edges": 15507376,
+          "hybrid_p50_us": 4179,
+          "hybrid_p95_us": 4482,
+          "max_bound": 0.0000913068410930634,
+          "max_error_ref": 0.00000811451483910141,
+          "max_independent_residual": 0.0000913068410881861,
+          "max_ref_bound": 9.78742736331689e-10,
+          "max_rounding_allowance": 8.74803430649801e-15,
+          "pcg_p50_us": 4143,
+          "pcg_p95_us": 4479,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 1011,
+          "tested": 6
+        }
+      }
+    },
+    "grid_256": {
+      "edges": 294108,
+      "n": 65536,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 14705400,
+          "hybrid_edges": 1774881,
+          "hybrid_p50_us": 1706,
+          "hybrid_p95_us": 1773,
+          "max_bound": 0.0000947587517053561,
+          "max_error_ref": 0.0000755130463067112,
+          "max_independent_residual": 0.0000947587517046464,
+          "max_ref_bound": 7.39632159269258e-10,
+          "max_rounding_allowance": 1.00431951166949e-14,
+          "pcg_p50_us": 6012,
+          "pcg_p95_us": 6627,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 4558,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 14999508,
+          "hybrid_edges": 14999508,
+          "hybrid_p50_us": 5982,
+          "hybrid_p95_us": 6430,
+          "max_bound": 0.0000877700679064895,
+          "max_error_ref": 0.0000375776516277122,
+          "max_independent_residual": 0.0000877700679059647,
+          "max_ref_bound": 7.67516729924253e-10,
+          "max_rounding_allowance": 5.24726746428672e-16,
+          "pcg_p50_us": 5955,
+          "pcg_p95_us": 6460,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 4566,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 20587560,
+          "hybrid_edges": 20587560,
+          "hybrid_p50_us": 8245,
+          "hybrid_p95_us": 8417,
+          "max_bound": 0.0000927241668219347,
+          "max_error_ref": 0.0000469986945197676,
+          "max_independent_residual": 0.0000927241667801951,
+          "max_ref_bound": 9.75236370629267e-10,
+          "max_rounding_allowance": 5.24519731576363e-14,
+          "pcg_p50_us": 8244,
+          "pcg_p95_us": 8476,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 4426,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 19411128,
+          "hybrid_edges": 19411128,
+          "hybrid_p50_us": 7562,
+          "hybrid_p95_us": 7796,
+          "max_bound": 0.0000860904944927867,
+          "max_error_ref": 0.0000332927993666882,
+          "max_independent_residual": 0.0000860904944883752,
+          "max_ref_bound": 9.43058156679142e-10,
+          "max_rounding_allowance": 4.82259767059859e-14,
+          "pcg_p50_us": 7625,
+          "pcg_p95_us": 7798,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 4536,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 8823240,
+          "hybrid_edges": 1765508,
+          "hybrid_p50_us": 1741,
+          "hybrid_p95_us": 1797,
+          "max_bound": 0.0000921491401470021,
+          "max_error_ref": 0.0000853520867862088,
+          "max_independent_residual": 0.0000921491401469999,
+          "max_ref_bound": 9.64791417979705e-10,
+          "max_rounding_allowance": 7.12185302051416e-17,
+          "pcg_p50_us": 4354,
+          "pcg_p95_us": 4440,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 4418,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 19117020,
+          "hybrid_edges": 19119005,
+          "hybrid_p50_us": 7495,
+          "hybrid_p95_us": 7701,
+          "max_bound": 0.0000857943371623882,
+          "max_error_ref": 0.0000374604479098073,
+          "max_independent_residual": 0.0000857943371622952,
+          "max_ref_bound": 8.13347913802067e-10,
+          "max_rounding_allowance": 5.94401169452287e-14,
+          "pcg_p50_us": 7477,
+          "pcg_p95_us": 7665,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 4479,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 61468572,
+          "hybrid_edges": 61468572,
+          "hybrid_p50_us": 20953,
+          "hybrid_p95_us": 21955,
+          "max_bound": 0.0000964822751509499,
+          "max_error_ref": 0.00000601604872739849,
+          "max_independent_residual": 0.000096482275148255,
+          "max_ref_bound": 9.59314333075787e-10,
+          "max_rounding_allowance": 1.32138359499115e-14,
+          "pcg_p50_us": 21039,
+          "pcg_p95_us": 21814,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 4488,
+          "tested": 6
+        }
+      }
+    },
+    "grid_64": {
+      "edges": 18234,
+      "n": 4096,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 911700,
+          "hybrid_edges": 119503,
+          "hybrid_p50_us": 107,
+          "hybrid_p95_us": 119,
+          "max_bound": 0.0000947613832409921,
+          "max_error_ref": 0.0000788334010088897,
+          "max_independent_residual": 0.0000947613832409844,
+          "max_ref_bound": 9.79081963381733e-10,
+          "max_rounding_allowance": 8.37292745987234e-15,
+          "pcg_p50_us": 308,
+          "pcg_p95_us": 337,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 256,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 984636,
+          "hybrid_edges": 984636,
+          "hybrid_p50_us": 322,
+          "hybrid_p95_us": 329,
+          "max_bound": 0.0000652708652565683,
+          "max_error_ref": 0.0000302085064198291,
+          "max_independent_residual": 0.0000652708652564823,
+          "max_ref_bound": 9.62534857425389e-10,
+          "max_rounding_allowance": 1.74645996449396e-15,
+          "pcg_p50_us": 321,
+          "pcg_p95_us": 333,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 259,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 1203444,
+          "hybrid_edges": 1203444,
+          "hybrid_p50_us": 401,
+          "hybrid_p95_us": 444,
+          "max_bound": 0.0000854421600949263,
+          "max_error_ref": 0.0000357332379455899,
+          "max_independent_residual": 0.000085442160020597,
+          "max_ref_bound": 7.91092542669549e-10,
+          "max_rounding_allowance": 7.88226634570316e-14,
+          "pcg_p50_us": 401,
+          "pcg_p95_us": 405,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 262,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 1294614,
+          "hybrid_edges": 1294614,
+          "hybrid_p50_us": 445,
+          "hybrid_p95_us": 455,
+          "max_bound": 0.0000821172533967582,
+          "max_error_ref": 0.0000220979453691809,
+          "max_independent_residual": 0.0000821172533965263,
+          "max_ref_bound": 9.59518017217873e-10,
+          "max_rounding_allowance": 1.88051681973729e-14,
+          "pcg_p50_us": 443,
+          "pcg_p95_us": 455,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 262,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 583488,
+          "hybrid_edges": 110303,
+          "hybrid_p50_us": 99,
+          "hybrid_p95_us": 105,
+          "max_bound": 0.0000930708153314114,
+          "max_error_ref": 0.0000864583817893798,
+          "max_independent_residual": 0.0000930708153312598,
+          "max_ref_bound": 9.6971271963504e-10,
+          "max_rounding_allowance": 4.28069716175775e-14,
+          "pcg_p50_us": 222,
+          "pcg_p95_us": 268,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 258,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 1239912,
+          "hybrid_edges": 1241587,
+          "hybrid_p50_us": 406,
+          "hybrid_p95_us": 424,
+          "max_bound": 0.0000761496636362028,
+          "max_error_ref": 0.0000237178639645695,
+          "max_independent_residual": 0.000076149663636198,
+          "max_ref_bound": 8.46379213272139e-10,
+          "max_rounding_allowance": 4.28713867791503e-16,
+          "pcg_p50_us": 403,
+          "pcg_p95_us": 423,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 254,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 4284990,
+          "hybrid_edges": 4284990,
+          "hybrid_p50_us": 1137,
+          "hybrid_p95_us": 1155,
+          "max_bound": 0.0000964101553877307,
+          "max_error_ref": 0.0000106387486332579,
+          "max_independent_residual": 0.0000964101553862301,
+          "max_ref_bound": 9.28374448654627e-10,
+          "max_rounding_allowance": 9.2326875853789e-14,
+          "pcg_p50_us": 1133,
+          "pcg_p95_us": 1165,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 256,
+          "tested": 6
+        }
+      }
+    },
+    "prop_1_raw": {
+      "edges": 1448,
+      "n": 261,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 86880,
+          "hybrid_edges": 17356,
+          "hybrid_p50_us": 14,
+          "hybrid_p95_us": 23,
+          "max_bound": 0.0000936558707684629,
+          "max_error_ref": 0.0000899124780898014,
+          "max_independent_residual": 0.0000936558707684601,
+          "max_ref_bound": 9.69195750311884e-10,
+          "max_rounding_allowance": 2.92345357991164e-14,
+          "pcg_p50_us": 27,
+          "pcg_p95_us": 28,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 23,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 82536,
+          "hybrid_edges": 82536,
+          "hybrid_p50_us": 25,
+          "hybrid_p95_us": 28,
+          "max_bound": 0.0000959086710626616,
+          "max_error_ref": 0.0000269347374230455,
+          "max_independent_residual": 0.0000959086710443976,
+          "max_ref_bound": 9.64491250741711e-10,
+          "max_rounding_allowance": 1.8264049669349e-14,
+          "pcg_p50_us": 25,
+          "pcg_p95_us": 28,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 20,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 95568,
+          "hybrid_edges": 95568,
+          "hybrid_p50_us": 28,
+          "hybrid_p95_us": 29,
+          "max_bound": 0.0000376852881226706,
+          "max_error_ref": 0.000016586195917212,
+          "max_independent_residual": 0.000037685288030026,
+          "max_ref_bound": 6.46394959076198e-10,
+          "max_rounding_allowance": 9.26446080766995e-14,
+          "pcg_p50_us": 28,
+          "pcg_p95_us": 29,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 21,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 112944,
+          "hybrid_edges": 112944,
+          "hybrid_p50_us": 31,
+          "hybrid_p95_us": 36,
+          "max_bound": 0.0000892689494451581,
+          "max_error_ref": 0.0000235324968430979,
+          "max_independent_residual": 0.0000892689494091073,
+          "max_ref_bound": 8.19226178895374e-10,
+          "max_rounding_allowance": 3.60507928847884e-14,
+          "pcg_p50_us": 31,
+          "pcg_p95_us": 34,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 22,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 44888,
+          "hybrid_edges": 9490,
+          "hybrid_p50_us": 9,
+          "hybrid_p95_us": 11,
+          "max_bound": 0.0000869575435302224,
+          "max_error_ref": 0.0000733503602808952,
+          "max_independent_residual": 0.0000869575435302206,
+          "max_ref_bound": 5.34297592974988e-10,
+          "max_rounding_allowance": 9.39244342024192e-16,
+          "pcg_p50_us": 18,
+          "pcg_p95_us": 19,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 38,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 1,
+          "baseline_edges": 104256,
+          "hybrid_edges": 95838,
+          "hybrid_p50_us": 31,
+          "hybrid_p95_us": 37,
+          "max_bound": 0.0000940927192535573,
+          "max_error_ref": 0.0000852224567201968,
+          "max_independent_residual": 0.0000940927192512299,
+          "max_ref_bound": 8.03972270510328e-10,
+          "max_rounding_allowance": 6.46162810757911e-15,
+          "pcg_p50_us": 30,
+          "pcg_p95_us": 32,
+          "routes": {
+            "local:accepted": 1,
+            "pcg:locality": 5
+          },
+          "setup_us": 22,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 273672,
+          "hybrid_edges": 273672,
+          "hybrid_p50_us": 63,
+          "hybrid_p95_us": 68,
+          "max_bound": 0.000082593518497253,
+          "max_error_ref": 0.000004406272936909,
+          "max_independent_residual": 0.0000825935184886454,
+          "max_ref_bound": 9.5143395812168e-10,
+          "max_rounding_allowance": 2.71512684297398e-14,
+          "pcg_p50_us": 63,
+          "pcg_p95_us": 68,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 21,
+          "tested": 6
+        }
+      }
+    },
+    "prop_1_welded": {
+      "edges": 2964,
+      "n": 496,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 133380,
+          "hybrid_edges": 26650,
+          "hybrid_p50_us": 20,
+          "hybrid_p95_us": 31,
+          "max_bound": 0.0000945691161328155,
+          "max_error_ref": 0.0000917333381493684,
+          "max_independent_residual": 0.0000945691161328126,
+          "max_ref_bound": 7.90602373126493e-10,
+          "max_rounding_allowance": 7.55954543754656e-15,
+          "pcg_p50_us": 47,
+          "pcg_p95_us": 56,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 41,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 151164,
+          "hybrid_edges": 151164,
+          "hybrid_p50_us": 47,
+          "hybrid_p95_us": 51,
+          "max_bound": 0.0000710533853478894,
+          "max_error_ref": 0.0000221142692557135,
+          "max_independent_residual": 0.0000710533853462902,
+          "max_ref_bound": 8.99225862778787e-10,
+          "max_rounding_allowance": 9.95650637674109e-15,
+          "pcg_p50_us": 46,
+          "pcg_p95_us": 50,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 42,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 195624,
+          "hybrid_edges": 195624,
+          "hybrid_p50_us": 54,
+          "hybrid_p95_us": 63,
+          "max_bound": 0.0000835591738954036,
+          "max_error_ref": 0.000022051848413307,
+          "max_independent_residual": 0.0000835591738350118,
+          "max_ref_bound": 5.83314403331754e-10,
+          "max_rounding_allowance": 1.03282887884554e-13,
+          "pcg_p50_us": 53,
+          "pcg_p95_us": 56,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 40,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 225264,
+          "hybrid_edges": 225264,
+          "hybrid_p50_us": 57,
+          "hybrid_p95_us": 63,
+          "max_bound": 0.000067658926096836,
+          "max_error_ref": 0.0000198795914457921,
+          "max_independent_residual": 0.0000676589260411974,
+          "max_ref_bound": 8.04765934994671e-10,
+          "max_rounding_allowance": 5.56385856441063e-14,
+          "pcg_p50_us": 58,
+          "pcg_p95_us": 64,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 44,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 82992,
+          "hybrid_edges": 18638,
+          "hybrid_p50_us": 15,
+          "hybrid_p95_us": 18,
+          "max_bound": 0.0000937096523425495,
+          "max_error_ref": 0.0000911838125898137,
+          "max_independent_residual": 0.0000937096523402457,
+          "max_ref_bound": 5.49592120485426e-10,
+          "max_rounding_allowance": 5.68436865232193e-14,
+          "pcg_p50_us": 31,
+          "pcg_p95_us": 34,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 46,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 204516,
+          "hybrid_edges": 207824,
+          "hybrid_p50_us": 57,
+          "hybrid_p95_us": 64,
+          "max_bound": 0.000076921804528393,
+          "max_error_ref": 0.0000280345644765208,
+          "max_independent_residual": 0.0000769218045221732,
+          "max_ref_bound": 8.52286838296156e-10,
+          "max_rounding_allowance": 2.29644997679426e-14,
+          "pcg_p50_us": 54,
+          "pcg_p95_us": 58,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 81,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 486096,
+          "hybrid_edges": 486096,
+          "hybrid_p50_us": 107,
+          "hybrid_p95_us": 127,
+          "max_bound": 0.0000905062724515834,
+          "max_error_ref": 0.00000436317059034961,
+          "max_independent_residual": 0.0000905062724439778,
+          "max_ref_bound": 9.71007608135048e-10,
+          "max_rounding_allowance": 2.63579034900235e-14,
+          "pcg_p50_us": 106,
+          "pcg_p95_us": 129,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 42,
+          "tested": 6
+        }
+      }
+    },
+    "prop_2_raw": {
+      "edges": 1520,
+      "n": 280,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 89680,
+          "hybrid_edges": 19848,
+          "hybrid_p50_us": 15,
+          "hybrid_p95_us": 23,
+          "max_bound": 0.0000947193947964537,
+          "max_error_ref": 0.0000875987845768353,
+          "max_independent_residual": 0.0000947193947931317,
+          "max_ref_bound": 9.05953920519323e-10,
+          "max_rounding_allowance": 3.32203611407705e-15,
+          "pcg_p50_us": 28,
+          "pcg_p95_us": 30,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 22,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 89680,
+          "hybrid_edges": 89680,
+          "hybrid_p50_us": 28,
+          "hybrid_p95_us": 29,
+          "max_bound": 0.0000899200810645088,
+          "max_error_ref": 0.0000277746359293337,
+          "max_independent_residual": 0.0000899200810489022,
+          "max_ref_bound": 9.22538407766364e-10,
+          "max_rounding_allowance": 4.18349098310448e-14,
+          "pcg_p50_us": 28,
+          "pcg_p95_us": 30,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 20,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 100320,
+          "hybrid_edges": 100320,
+          "hybrid_p50_us": 30,
+          "hybrid_p95_us": 32,
+          "max_bound": 0.0000446143829258701,
+          "max_error_ref": 0.0000133542558731561,
+          "max_independent_residual": 0.0000446143829087031,
+          "max_ref_bound": 7.46076074138606e-10,
+          "max_rounding_allowance": 8.22519610472854e-14,
+          "pcg_p50_us": 30,
+          "pcg_p95_us": 31,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 21,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 114000,
+          "hybrid_edges": 114000,
+          "hybrid_p50_us": 34,
+          "hybrid_p95_us": 56,
+          "max_bound": 0.000090390778340713,
+          "max_error_ref": 0.0000214370732850439,
+          "max_independent_residual": 0.0000903907783350812,
+          "max_ref_bound": 8.04303446184605e-10,
+          "max_rounding_allowance": 1.77391535163308e-14,
+          "pcg_p50_us": 34,
+          "pcg_p95_us": 51,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 50,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 48640,
+          "hybrid_edges": 9964,
+          "hybrid_p50_us": 9,
+          "hybrid_p95_us": 11,
+          "max_bound": 0.0000899304647814104,
+          "max_error_ref": 0.0000859555359034765,
+          "max_independent_residual": 0.000089930464781105,
+          "max_ref_bound": 6.11082434963825e-10,
+          "max_rounding_allowance": 5.69479088451813e-14,
+          "pcg_p50_us": 18,
+          "pcg_p95_us": 21,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 22,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 109440,
+          "hybrid_edges": 111144,
+          "hybrid_p50_us": 33,
+          "hybrid_p95_us": 36,
+          "max_bound": 0.0000913758498080673,
+          "max_error_ref": 0.0000311443271273845,
+          "max_independent_residual": 0.000091375849808027,
+          "max_ref_bound": 6.95234828717482e-10,
+          "max_rounding_allowance": 1.58873565345163e-15,
+          "pcg_p50_us": 32,
+          "pcg_p95_us": 35,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 20,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 319200,
+          "hybrid_edges": 319200,
+          "hybrid_p50_us": 80,
+          "hybrid_p95_us": 82,
+          "max_bound": 0.0000938245363168516,
+          "max_error_ref": 0.00000463150711474369,
+          "max_independent_residual": 0.0000938245362924481,
+          "max_ref_bound": 9.06570890255636e-10,
+          "max_rounding_allowance": 2.44034935488469e-14,
+          "pcg_p50_us": 80,
+          "pcg_p95_us": 82,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 20,
+          "tested": 6
+        }
+      }
+    },
+    "prop_2_welded": {
+      "edges": 7440,
+      "n": 1242,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 394320,
+          "hybrid_edges": 56766,
+          "hybrid_p50_us": 41,
+          "hybrid_p95_us": 55,
+          "max_bound": 0.0000945103534633428,
+          "max_error_ref": 0.0000908480331167015,
+          "max_independent_residual": 0.0000945103534633268,
+          "max_ref_bound": 9.37768955894352e-10,
+          "max_rounding_allowance": 9.93766158773057e-16,
+          "pcg_p50_us": 113,
+          "pcg_p95_us": 125,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 91,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 394320,
+          "hybrid_edges": 394320,
+          "hybrid_p50_us": 111,
+          "hybrid_p95_us": 116,
+          "max_bound": 0.0000975556381740554,
+          "max_error_ref": 0.0000361592218796132,
+          "max_independent_residual": 0.0000975556381738121,
+          "max_ref_bound": 9.06841238502523e-10,
+          "max_rounding_allowance": 1.24520992204457e-14,
+          "pcg_p50_us": 111,
+          "pcg_p95_us": 117,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 95,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 491040,
+          "hybrid_edges": 491040,
+          "hybrid_p50_us": 131,
+          "hybrid_p95_us": 132,
+          "max_bound": 0.0000808433897417812,
+          "max_error_ref": 0.0000327206645492073,
+          "max_independent_residual": 0.0000808433896839142,
+          "max_ref_bound": 4.50154913281013e-10,
+          "max_rounding_allowance": 1.22669601798457e-13,
+          "pcg_p50_us": 131,
+          "pcg_p95_us": 132,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 96,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 595200,
+          "hybrid_edges": 595200,
+          "hybrid_p50_us": 175,
+          "hybrid_p95_us": 236,
+          "max_bound": 0.000097271797447385,
+          "max_error_ref": 0.0000144102932292597,
+          "max_independent_residual": 0.0000972717974225511,
+          "max_ref_bound": 9.37741884421664e-10,
+          "max_rounding_allowance": 4.9786313038782e-14,
+          "pcg_p50_us": 157,
+          "pcg_p95_us": 241,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 95,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 252960,
+          "hybrid_edges": 46098,
+          "hybrid_p50_us": 34,
+          "hybrid_p95_us": 36,
+          "max_bound": 0.0000899489077029677,
+          "max_error_ref": 0.0000871237452018618,
+          "max_independent_residual": 0.0000899489077019582,
+          "max_ref_bound": 5.171634540634e-10,
+          "max_rounding_allowance": 1.00944643269263e-15,
+          "pcg_p50_us": 82,
+          "pcg_p95_us": 85,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 96,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 550560,
+          "hybrid_edges": 555057,
+          "hybrid_p50_us": 148,
+          "hybrid_p95_us": 155,
+          "max_bound": 0.0000902568931543812,
+          "max_error_ref": 0.00002153847071922,
+          "max_independent_residual": 0.0000902568931509795,
+          "max_ref_bound": 9.28128683179433e-10,
+          "max_rounding_allowance": 6.74985851174988e-14,
+          "pcg_p50_us": 144,
+          "pcg_p95_us": 152,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 95,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 1413600,
+          "hybrid_edges": 1413600,
+          "hybrid_p50_us": 302,
+          "hybrid_p95_us": 369,
+          "max_bound": 0.000096620180021394,
+          "max_error_ref": 0.00000563485776168006,
+          "max_independent_residual": 0.0000966201799972295,
+          "max_ref_bound": 9.46863868021823e-10,
+          "max_rounding_allowance": 8.14695262207205e-14,
+          "pcg_p50_us": 287,
+          "pcg_p95_us": 371,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 94,
+          "tested": 6
+        }
+      }
+    },
+    "prop_3_raw": {
+      "edges": 2396,
+      "n": 442,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 155740,
+          "hybrid_edges": 22862,
+          "hybrid_p50_us": 18,
+          "hybrid_p95_us": 23,
+          "max_bound": 0.0000946452966180893,
+          "max_error_ref": 0.0000832417481271917,
+          "max_independent_residual": 0.0000946452966180871,
+          "max_ref_bound": 9.66776430232197e-10,
+          "max_rounding_allowance": 4.32074623475664e-14,
+          "pcg_p50_us": 50,
+          "pcg_p95_us": 54,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 30,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 138968,
+          "hybrid_edges": 138968,
+          "hybrid_p50_us": 40,
+          "hybrid_p95_us": 55,
+          "max_bound": 0.0000712531633763372,
+          "max_error_ref": 0.0000540015017051007,
+          "max_independent_residual": 0.0000712531633763147,
+          "max_ref_bound": 8.03079614946869e-10,
+          "max_rounding_allowance": 2.24836425519181e-17,
+          "pcg_p50_us": 40,
+          "pcg_p95_us": 56,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 31,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 210848,
+          "hybrid_edges": 210848,
+          "hybrid_p50_us": 59,
+          "hybrid_p95_us": 60,
+          "max_bound": 0.000096182428175074,
+          "max_error_ref": 0.0000506416271520795,
+          "max_independent_residual": 0.0000961824281163076,
+          "max_ref_bound": 9.36136448276943e-10,
+          "max_rounding_allowance": 8.32176260410003e-14,
+          "pcg_p50_us": 59,
+          "pcg_p95_us": 61,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 30,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 237204,
+          "hybrid_edges": 237204,
+          "hybrid_p50_us": 63,
+          "hybrid_p95_us": 68,
+          "max_bound": 0.0000930382350912128,
+          "max_error_ref": 0.0000263808753163876,
+          "max_independent_residual": 0.0000930382350774708,
+          "max_ref_bound": 8.96504749375323e-10,
+          "max_rounding_allowance": 1.37420592483464e-14,
+          "pcg_p50_us": 61,
+          "pcg_p95_us": 67,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 31,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 67088,
+          "hybrid_edges": 15058,
+          "hybrid_p50_us": 13,
+          "hybrid_p95_us": 15,
+          "max_bound": 0.0000936450343245952,
+          "max_error_ref": 0.0000921403609685243,
+          "max_independent_residual": 0.0000936450343243751,
+          "max_ref_bound": 9.18015697962661e-10,
+          "max_rounding_allowance": 2.20133698596026e-16,
+          "pcg_p50_us": 24,
+          "pcg_p95_us": 36,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 33,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 227620,
+          "hybrid_edges": 228855,
+          "hybrid_p50_us": 64,
+          "hybrid_p95_us": 66,
+          "max_bound": 0.000077198023907976,
+          "max_error_ref": 0.000018689296078982,
+          "max_independent_residual": 0.0000771980239075001,
+          "max_ref_bound": 9.01909568110448e-10,
+          "max_rounding_allowance": 9.83994786693532e-16,
+          "pcg_p50_us": 62,
+          "pcg_p95_us": 66,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 30,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 486388,
+          "hybrid_edges": 486388,
+          "hybrid_p50_us": 123,
+          "hybrid_p95_us": 128,
+          "max_bound": 0.0000909996719154391,
+          "max_error_ref": 0.0000050580719434139,
+          "max_independent_residual": 0.0000909996719152468,
+          "max_ref_bound": 8.87926495780391e-10,
+          "max_rounding_allowance": 3.12804524036508e-15,
+          "pcg_p50_us": 123,
+          "pcg_p95_us": 166,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 30,
+          "tested": 6
+        }
+      }
+    },
+    "prop_3_welded": {
+      "edges": 5594,
+      "n": 952,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 279700,
+          "hybrid_edges": 42532,
+          "hybrid_p50_us": 32,
+          "hybrid_p95_us": 41,
+          "max_bound": 0.0000947664363184451,
+          "max_error_ref": 0.0000893749072389355,
+          "max_independent_residual": 0.0000947664363183418,
+          "max_ref_bound": 7.19723041425375e-10,
+          "max_rounding_allowance": 2.863741145262e-14,
+          "pcg_p50_us": 80,
+          "pcg_p95_us": 107,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 69,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 218166,
+          "hybrid_edges": 218166,
+          "hybrid_p50_us": 59,
+          "hybrid_p95_us": 102,
+          "max_bound": 0.0000606088011860935,
+          "max_error_ref": 0.000035599636946413,
+          "max_independent_residual": 0.0000606088011860852,
+          "max_ref_bound": 9.77383560344353e-10,
+          "max_rounding_allowance": 9.14443217328587e-16,
+          "pcg_p50_us": 59,
+          "pcg_p95_us": 99,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 68,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 481084,
+          "hybrid_edges": 481084,
+          "hybrid_p50_us": 120,
+          "hybrid_p95_us": 126,
+          "max_bound": 0.0000924091814656216,
+          "max_error_ref": 0.0000462103153684515,
+          "max_independent_residual": 0.0000924091814284711,
+          "max_ref_bound": 9.47583245616118e-10,
+          "max_rounding_allowance": 6.91830422702537e-14,
+          "pcg_p50_us": 120,
+          "pcg_p95_us": 127,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 68,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 559400,
+          "hybrid_edges": 559400,
+          "hybrid_p50_us": 138,
+          "hybrid_p95_us": 142,
+          "max_bound": 0.0000877987301839603,
+          "max_error_ref": 0.0000243014112922325,
+          "max_independent_residual": 0.0000877987301837346,
+          "max_ref_bound": 6.62428208206273e-10,
+          "max_rounding_allowance": 1.17798159464735e-14,
+          "pcg_p50_us": 139,
+          "pcg_p95_us": 141,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 66,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 117474,
+          "hybrid_edges": 33917,
+          "hybrid_p50_us": 26,
+          "hybrid_p95_us": 27,
+          "max_bound": 0.0000931816896214148,
+          "max_error_ref": 0.0000909891852476112,
+          "max_independent_residual": 0.000093181689621412,
+          "max_ref_bound": 6.23600837155151e-10,
+          "max_rounding_allowance": 5.68449502963767e-14,
+          "pcg_p50_us": 44,
+          "pcg_p95_us": 51,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 67,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 447520,
+          "hybrid_edges": 452944,
+          "hybrid_p50_us": 119,
+          "hybrid_p95_us": 140,
+          "max_bound": 0.0000960233319499153,
+          "max_error_ref": 0.0000248382657469743,
+          "max_independent_residual": 0.000096023331949907,
+          "max_ref_bound": 7.87841342457391e-10,
+          "max_rounding_allowance": 5.53214158510729e-17,
+          "pcg_p50_us": 114,
+          "pcg_p95_us": 134,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 67,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 878258,
+          "hybrid_edges": 878258,
+          "hybrid_p50_us": 184,
+          "hybrid_p95_us": 288,
+          "max_bound": 0.0000889742967131957,
+          "max_error_ref": 0.0000256987371963177,
+          "max_independent_residual": 0.0000889742967131842,
+          "max_ref_bound": 9.15129548375078e-10,
+          "max_rounding_allowance": 3.50853244027172e-15,
+          "pcg_p50_us": 181,
+          "pcg_p95_us": 290,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 66,
+          "tested": 6
+        }
+      }
+    },
+    "prop_4_raw": {
+      "edges": 986,
+      "n": 196,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 30566,
+          "hybrid_edges": 8712,
+          "hybrid_p50_us": 8,
+          "hybrid_p95_us": 12,
+          "max_bound": 0.0000927782627175656,
+          "max_error_ref": 0.0000889295023017148,
+          "max_independent_residual": 0.0000927782627175625,
+          "max_ref_bound": 5.62609543622923e-10,
+          "max_rounding_allowance": 4.06619182768964e-15,
+          "pcg_p50_us": 13,
+          "pcg_p95_us": 19,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 18,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 29580,
+          "hybrid_edges": 29580,
+          "hybrid_p50_us": 13,
+          "hybrid_p95_us": 15,
+          "max_bound": 0.0000853748849946444,
+          "max_error_ref": 0.0000660723557608304,
+          "max_independent_residual": 0.000085374884994643,
+          "max_ref_bound": 6.40301416356787e-10,
+          "max_rounding_allowance": 2.28216358029269e-14,
+          "pcg_p50_us": 13,
+          "pcg_p95_us": 15,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 19,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 56202,
+          "hybrid_edges": 56202,
+          "hybrid_p50_us": 19,
+          "hybrid_p95_us": 20,
+          "max_bound": 0.0000847727080249166,
+          "max_error_ref": 0.0000345326629444809,
+          "max_independent_residual": 0.0000847727079959087,
+          "max_ref_bound": 7.62870020910171e-10,
+          "max_rounding_allowance": 9.00229699541798e-14,
+          "pcg_p50_us": 19,
+          "pcg_p95_us": 20,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 16,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 63104,
+          "hybrid_edges": 63104,
+          "hybrid_p50_us": 20,
+          "hybrid_p95_us": 21,
+          "max_bound": 0.0000706243204107639,
+          "max_error_ref": 0.0000163267405696443,
+          "max_independent_residual": 0.0000706243203845119,
+          "max_ref_bound": 5.48047893835724e-10,
+          "max_rounding_allowance": 5.56222074150382e-14,
+          "pcg_p50_us": 20,
+          "pcg_p95_us": 21,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 17,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 26622,
+          "hybrid_edges": 6356,
+          "hybrid_p50_us": 7,
+          "hybrid_p95_us": 8,
+          "max_bound": 0.0000941597434126313,
+          "max_error_ref": 0.0000941129863219144,
+          "max_independent_residual": 0.0000941597434126288,
+          "max_ref_bound": 2.88323815108391e-10,
+          "max_rounding_allowance": 3.07642366442762e-18,
+          "pcg_p50_us": 12,
+          "pcg_p95_us": 14,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 24,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 52258,
+          "hybrid_edges": 53870,
+          "hybrid_p50_us": 20,
+          "hybrid_p95_us": 22,
+          "max_bound": 0.0000934744178039199,
+          "max_error_ref": 0.0000408237061145125,
+          "max_independent_residual": 0.0000934744178005513,
+          "max_ref_bound": 8.79032854537321e-10,
+          "max_rounding_allowance": 2.88951263090198e-14,
+          "pcg_p50_us": 19,
+          "pcg_p95_us": 20,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 17,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 110432,
+          "hybrid_edges": 110432,
+          "hybrid_p50_us": 32,
+          "hybrid_p95_us": 37,
+          "max_bound": 0.0000934984737587188,
+          "max_error_ref": 0.0000147035891111849,
+          "max_independent_residual": 0.0000934984737542632,
+          "max_ref_bound": 8.94221111089909e-10,
+          "max_rounding_allowance": 4.45561014299212e-15,
+          "pcg_p50_us": 32,
+          "pcg_p95_us": 36,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 18,
+          "tested": 6
+        }
+      }
+    },
+    "prop_4_welded": {
+      "edges": 4496,
+      "n": 750,
+      "records": {
+        "cluster": {
+          "accepted": 6,
+          "baseline_edges": 148368,
+          "hybrid_edges": 32784,
+          "hybrid_p50_us": 25,
+          "hybrid_p95_us": 32,
+          "max_bound": 0.0000941032687043667,
+          "max_error_ref": 0.0000870963216798324,
+          "max_independent_residual": 0.0000941032686767921,
+          "max_ref_bound": 3.85810217374629e-10,
+          "max_rounding_allowance": 2.75746222730411e-14,
+          "pcg_p50_us": 41,
+          "pcg_p95_us": 73,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 150,
+          "tested": 6
+        },
+        "cluster12": {
+          "accepted": 0,
+          "baseline_edges": 139376,
+          "hybrid_edges": 139376,
+          "hybrid_p50_us": 46,
+          "hybrid_p95_us": 56,
+          "max_bound": 0.0000952705736510531,
+          "max_error_ref": 0.0000641582602914151,
+          "max_independent_residual": 0.0000952705736479382,
+          "max_ref_bound": 7.04596576593859e-10,
+          "max_rounding_allowance": 8.0785123599339e-15,
+          "pcg_p50_us": 45,
+          "pcg_p95_us": 56,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 83,
+          "tested": 6
+        },
+        "dense": {
+          "accepted": 0,
+          "baseline_edges": 278752,
+          "hybrid_edges": 278752,
+          "hybrid_p50_us": 75,
+          "hybrid_p95_us": 82,
+          "max_bound": 0.0000975812337403652,
+          "max_error_ref": 0.0000440010699061799,
+          "max_independent_residual": 0.0000975812337108972,
+          "max_ref_bound": 5.95273460305558e-10,
+          "max_rounding_allowance": 5.63019886246595e-14,
+          "pcg_p50_us": 75,
+          "pcg_p95_us": 80,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 73,
+          "tested": 6
+        },
+        "distributed": {
+          "accepted": 0,
+          "baseline_edges": 269760,
+          "hybrid_edges": 269760,
+          "hybrid_p50_us": 70,
+          "hybrid_p95_us": 85,
+          "max_bound": 0.0000817890036450565,
+          "max_error_ref": 0.000041433557848667,
+          "max_independent_residual": 0.0000817890036443667,
+          "max_ref_bound": 7.85697618000984e-10,
+          "max_rounding_allowance": 1.45170605137662e-15,
+          "pcg_p50_us": 71,
+          "pcg_p95_us": 85,
+          "routes": {
+            "pcg:support": 6
+          },
+          "setup_us": 83,
+          "tested": 6
+        },
+        "point": {
+          "accepted": 6,
+          "baseline_edges": 98912,
+          "hybrid_edges": 27509,
+          "hybrid_p50_us": 21,
+          "hybrid_p95_us": 23,
+          "max_bound": 0.0000884494765142932,
+          "max_error_ref": 0.0000857320155272866,
+          "max_independent_residual": 0.0000884494765142905,
+          "max_ref_bound": 6.7545668179456e-10,
+          "max_rounding_allowance": 4.97395771488843e-14,
+          "pcg_p50_us": 35,
+          "pcg_p95_us": 45,
+          "routes": {
+            "local:accepted": 6
+          },
+          "setup_us": 85,
+          "tested": 6
+        },
+        "sparse8": {
+          "accepted": 0,
+          "baseline_edges": 229296,
+          "hybrid_edges": 232872,
+          "hybrid_p50_us": 67,
+          "hybrid_p95_us": 86,
+          "max_bound": 0.0000740609149162027,
+          "max_error_ref": 0.000037983100426539,
+          "max_independent_residual": 0.0000740609149158309,
+          "max_ref_bound": 9.02626720542473e-10,
+          "max_rounding_allowance": 1.24027036470936e-14,
+          "pcg_p50_us": 65,
+          "pcg_p95_us": 82,
+          "routes": {
+            "pcg:locality": 6
+          },
+          "setup_us": 75,
+          "tested": 6
+        },
+        "stiff": {
+          "accepted": 0,
+          "baseline_edges": 503552,
+          "hybrid_edges": 503552,
+          "hybrid_p50_us": 123,
+          "hybrid_p95_us": 182,
+          "max_bound": 0.0000902821030416049,
+          "max_error_ref": 0.0000274019165975236,
+          "max_independent_residual": 0.0000902821030337148,
+          "max_ref_bound": 9.628870455862e-10,
+          "max_rounding_allowance": 1.92998205307895e-13,
+          "pcg_p50_us": 123,
+          "pcg_p95_us": 170,
+          "routes": {
+            "pcg:coupling": 6
+          },
+          "setup_us": 71,
+          "tested": 6
+        }
+      }
+    }
+  },
+  "pairs": 2520,
+  "violations": 0,
+  "groups": {
+    "cluster": {
+      "accepted": 90,
+      "tested": 90,
+      "ratios": {
+        "min": 1.625,
+        "median": 2.35,
+        "max": 3.5240328253223914
+      },
+      "p95_ratios": {
+        "min": 1.2173913043478262,
+        "median": 2.272727272727273,
+        "max": 3.7377326565143822
+      },
+      "max_bound": 0.0000949192380609046,
+      "max_error": 0.0000917333381493684,
+      "max_margin": 4.32074623475664e-14
+    },
+    "cluster12": {
+      "accepted": 0,
+      "tested": 90,
+      "ratios": {
+        "min": 0.9782608695652174,
+        "median": 1,
+        "max": 1.0166666666666666
+      },
+      "p95_ratios": {
+        "min": 0.9705882352941176,
+        "median": 1,
+        "max": 1.0344827586206897
+      },
+      "max_bound": 0.0000975556381740554,
+      "max_error": 0.0000660723557608304,
+      "max_margin": 4.18349098310448e-14
+    },
+    "dense": {
+      "accepted": 0,
+      "tested": 90,
+      "ratios": {
+        "min": 0.9814814814814815,
+        "median": 1,
+        "max": 1.0581717451523547
+      },
+      "p95_ratios": {
+        "min": 0.8888888888888888,
+        "median": 1,
+        "max": 1.0275435637998875
+      },
+      "max_bound": 0.0000975812337403652,
+      "max_error": 0.0000506416271520795,
+      "max_margin": 1.22669601798457e-13
+    },
+    "distributed": {
+      "accepted": 0,
+      "tested": 90,
+      "ratios": {
+        "min": 0.8971428571428571,
+        "median": 1,
+        "max": 1.0175438596491229
+      },
+      "p95_ratios": {
+        "min": 0.9107142857142857,
+        "median": 1,
+        "max": 1.0303030303030303
+      },
+      "max_bound": 0.000097271797447385,
+      "max_error": 0.000041433557848667,
+      "max_margin": 5.56385856441063e-14
+    },
+    "point": {
+      "accepted": 90,
+      "tested": 90,
+      "ratios": {
+        "min": 1.6666666666666667,
+        "median": 1.9375,
+        "max": 2.500861573808156
+      },
+      "p95_ratios": {
+        "min": 1.7272727272727273,
+        "median": 1.9090909090909092,
+        "max": 2.552380952380952
+      },
+      "max_bound": 0.0000949828058358922,
+      "max_error": 0.0000941129863219144,
+      "max_margin": 6.39517329066933e-14
+    },
+    "sparse8": {
+      "accepted": 1,
+      "tested": 90,
+      "ratios": {
+        "min": 0.9473684210526315,
+        "median": 0.9705882352941176,
+        "max": 0.9975983989326217
+      },
+      "p95_ratios": {
+        "min": 0.8648648648648649,
+        "median": 0.9806451612903225,
+        "max": 1.0416666666666667
+      },
+      "max_bound": 0.0000960233319499153,
+      "max_error": 0.0000852224567201968,
+      "max_margin": 6.74985851174988e-14
+    },
+    "stiff": {
+      "accepted": 0,
+      "tested": 90,
+      "ratios": {
+        "min": 0.9503311258278145,
+        "median": 0.9941176470588236,
+        "max": 1.0041044241874673
+      },
+      "p95_ratios": {
+        "min": 0.9340659340659341,
+        "median": 1.004669260700389,
+        "max": 1.296875
+      },
+      "max_bound": 0.000096620180021394,
+      "max_error": 0.0000274019165975236,
+      "max_margin": 1.92998205307895e-13
+    }
+  },
+  "diagnostics": []
+}

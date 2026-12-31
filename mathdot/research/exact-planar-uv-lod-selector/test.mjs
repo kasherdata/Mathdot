@@ -1,0 +1,13 @@
+import {select} from "./select.mjs";
+const scope='authored-static-single-planar-chart-constant-other-attributes',channels=[{key:'uvs',texels:[1024,1024]}];let positions=[],uvs=[],base_indices=[];for(let y=0;y<3;y++)for(let x=0;x<3;x++){positions.push([x,y,0]);uvs.push([x/2+Math.abs(x-y)/16,y/2]);}for(let y=0;y<2;y++)for(let x=0;x<2;x++){let a=y*3+x,b=a+1,c=b+3,d=a+3;base_indices.push(a,b,c,a,c,d);}const correct=[0,2,8,0,8,6],wrong=[0,2,6,2,8,6],row={positions,uvs,base_indices,lods:[{size:0.1,indices:wrong}]};function trial(b,c,opts={}){return select({baseline:b,candidates:c,scope,channels,...opts});}function candidate(indices,extra={}){return {...row,lods:[{size:9,indices}],...extra};}let results=[];function check(label,result,pred){if(!pred(result))throw Error(label+JSON.stringify(result));results.push({label,result});}
+check('exact diagonal correction',trial(row,[candidate(correct)]),r=>r.status==='ok'&&Array.isArray(r.decisions[0].source)&&r.lods[0].size===0.1&&r.decisions[0].selected[0].max===0);
+check('reverse regression',trial({...row,lods:[{size:0.1,indices:correct}]},[candidate(wrong)]),r=>r.status==='ok'&&r.decisions[0].source==='baseline');
+check('same area duplicate hole',trial(row,[candidate([0,2,8,0,2,8])]),r=>r.status==='ok'&&r.decisions[0].source==='baseline'&&r.decisions[0].reasons.some(a=>a[2]==='overlapping triangles'));
+check('mismatched budget',trial(row,[candidate(base_indices)]),r=>r.status==='ok'&&r.decisions[0].source==='baseline');
+check('different authored UVs',trial(row,[candidate(correct,{uvs:uvs.map(u=>[u[0]+1,u[1]])})]),r=>r.status==='ok'&&r.rejectedSourceCount===1);
+check('scope refused',trial(row,[candidate(correct)],{scope:'unknown'}),r=>r.status==='refuse');
+check('warped geometry refused',trial({...row,positions:positions.map((p,i)=>[p[0],p[1],i===4?1:0])},[]),r=>r.status==='refuse');
+check('second active channel blocks improvement',trial({...row,uv2s:positions.map(p=>[p[0]/2+Math.abs(p[0]+p[1]-2)/16,p[1]/2])},[{...candidate(correct),uv2s:positions.map(p=>[p[0]/2+Math.abs(p[0]+p[1]-2)/16,p[1]/2])}],{channels:[...channels,{key:'uv2s',texels:[1024,1024]}]}),r=>r.status==='ok'&&r.decisions[0].source==='baseline');
+check('duplicate position refused',trial({...row,positions:positions.map((p,i)=>i===4?positions[3]:p)},[]),r=>r.status==='refuse');
+check('nonmonotone baseline refused',trial({...row,lods:[{size:.1,indices:wrong},{size:.05,indices:correct}]},[]),r=>r.status==='refuse');
+console.log(JSON.stringify(results,null,2));

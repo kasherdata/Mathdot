@@ -1,0 +1,3 @@
+# Native trusted synthetic binding design verification
+
+Actual native Windows editor SHA256 `0A960090660D62379B97AADF12D3919EE79F07628AFB625110E62CCF6CD82A45`, headless trusted synthetic witness exact source of review c9d4552. All 26 checks pass, 22 records as authored plus bounds and unchanged controls. No errors. This corroborates native Node metadata behavior on trusted fixture only, not authorization to expose GDScript as a generic diagnostic or execute user getters; native proposed design must use qualified native reads, strict subtree path guards and no callback evaluation. Existing test uses only authored synthetic nodes, no game assets. No engine/MCP modifications in this study. `native_results.json` exact output.

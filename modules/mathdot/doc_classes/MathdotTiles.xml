@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotTiles" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Fills a grid with tiles whose sides fit together, and never gets stuck.
+	</brief_description>
+	<description>
+		Generates maps from tiles, such as pipes, roads or rooms, so that sides that touch are always the same. Other generators of this kind (known as wave function collapse) start again when nothing fits. This one takes back its last choice, remembers that it was wrong, and goes on. It either finds a map, or proves that there is none.
+		[codeblock]
+		var tiles = MathdotTiles.new()
+		tiles.add_tile(0, 0, 0, 0, 5.0) # Grass.
+		tiles.add_tile(1, 0, 1, 0) # A road from left to right.
+		tiles.add_tile(0, 1, 0, 1) # A road from top to bottom.
+		tiles.add_tile(1, 1, 0, 0) # A corner.
+		tiles.border = 0 # No road leaves the map.
+		var map = tiles.fill(Vector2i(20, 20), randi())
+		[/codeblock]
+		[b]Note:[/b] It doesn't make sure that all roads are connected.
+	</description>
+	<tutorials>
+		<link title="Karth and Smith: WaveFunctionCollapse is constraint solving in the wild">https://doi.org/10.1145/3102071.3110566</link>
+	</tutorials>
+	<methods>
+		<method name="add_tile">
+			<return type="int" />
+			<param index="0" name="right" type="int" />
+			<param index="1" name="down" type="int" />
+			<param index="2" name="left" type="int" />
+			<param index="3" name="up" type="int" />
+			<param index="4" name="weight" type="float" default="1.0" />
+			<description>
+				Adds a tile, and returns its number. The first four numbers name the kinds of its sides. Two tiles fit if the sides that touch have the same number. Tiles with a higher [param weight] are picked more often. Add a rotated tile as a tile of its own.
+			</description>
+		</method>
+		<method name="clear_cells">
+			<return type="void" />
+			<description>
+				Forgets all tiles set by [method set_cell].
+			</description>
+		</method>
+		<method name="fill">
+			<return type="PackedInt32Array" />
+			<param index="0" name="size" type="Vector2i" />
+			<param index="1" name="seed" type="int" default="0" />
+			<description>
+				Returns the number of the tile in each cell, row by row. Returns an empty array if there is no such map, or if it took more than [member max_steps]. See [method is_impossible].
+			</description>
+		</method>
+		<method name="get_tile_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns how many tiles were added.
+			</description>
+		</method>
+		<method name="is_impossible" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] if the last call to [method fill] proved that there is no such map. If this is [code]false[/code] and there was no map, try another seed.
+			</description>
+		</method>
+		<method name="set_cell">
+			<return type="void" />
+			<param index="0" name="cell" type="Vector2i" />
+			<param index="1" name="tile" type="int" />
+			<description>
+				Requires a certain tile in a cell, such as an entrance. Set it to [code]-1[/code] to allow any tile again.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="border" type="int" setter="set_border" getter="get_border" default="-1">
+			The kind of side that must be at the border of the map. At [code]-1[/code], anything may be there.
+		</member>
+		<member name="max_steps" type="int" setter="set_max_steps" getter="get_max_steps" default="1000000">
+			How many choices to make or take back before giving up.
+		</member>
+	</members>
+</class>

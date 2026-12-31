@@ -1,0 +1,288 @@
+{
+  "flatfix": {
+    "modes": {
+      "A": {
+        "adapter": "AMD Radeon RX 9060 XT",
+        "driver": "vulkan",
+        "renderer": "forward_plus",
+        "size": "(1152.0, 648.0)",
+        "pass": true,
+        "errors": [],
+        "warnings": [
+          "WARNING: environment_set_ssr_roughness_quality has been deprecated and no longer does anything."
+        ],
+        "phase": [
+          {
+            "phase": 0,
+            "count": 120,
+            "gpu_median": 6.711499929428101,
+            "gpu_p95": 7.02799987792969,
+            "cpu_ms": 3.767500042915345,
+            "objects": 8217,
+            "primitives": 24397640,
+            "draw_calls": 7255,
+            "vram_bytes": 2016616640
+          },
+          {
+            "phase": 1,
+            "count": 120,
+            "gpu_median": 7.38100004196167,
+            "gpu_p95": 7.65299987792969,
+            "cpu_ms": 3.874500036239625,
+            "objects": 8710,
+            "primitives": 30854952,
+            "draw_calls": 7735.5,
+            "vram_bytes": 2020871632
+          },
+          {
+            "phase": 2,
+            "count": 120,
+            "gpu_median": 7.32200002670288,
+            "gpu_p95": 7.58799982070923,
+            "cpu_ms": 4.00500011444092,
+            "objects": 8787,
+            "primitives": 31956792.5,
+            "draw_calls": 7902,
+            "vram_bytes": 2021611680
+          }
+        ],
+        "png": [
+          "193c15e0be8e1161e5517dbca656b82c046a56aa0c60ed4fc05401716e866af8",
+          "4b8be4f496afb15255a62a86f31cb98d06712c08196bdcfae4146f101c762fd6",
+          "e35a9dba01ad61c9c2e6f8aeb5594793cb361ff1f8cfe2a6a3761a66626b61aa"
+        ]
+      },
+      "B": {
+        "adapter": "AMD Radeon RX 9060 XT",
+        "driver": "vulkan",
+        "renderer": "forward_plus",
+        "size": "(1152.0, 648.0)",
+        "pass": true,
+        "errors": [],
+        "warnings": [
+          "WARNING: environment_set_ssr_roughness_quality has been deprecated and no longer does anything."
+        ],
+        "phase": [
+          {
+            "phase": 0,
+            "count": 120,
+            "gpu_median": 6.692499876022335,
+            "gpu_p95": 6.99900007247925,
+            "cpu_ms": 3.8014999628067,
+            "objects": 8217,
+            "primitives": 24397640,
+            "draw_calls": 7255,
+            "vram_bytes": 2016616640
+          },
+          {
+            "phase": 1,
+            "count": 120,
+            "gpu_median": 7.38100004196167,
+            "gpu_p95": 7.63800001144409,
+            "cpu_ms": 3.84849989414215,
+            "objects": 8714.5,
+            "primitives": 30864387,
+            "draw_calls": 7736,
+            "vram_bytes": 2020871632
+          },
+          {
+            "phase": 2,
+            "count": 120,
+            "gpu_median": 7.31349992752075,
+            "gpu_p95": 7.46000003814697,
+            "cpu_ms": 3.953500032424925,
+            "objects": 8785.5,
+            "primitives": 31956792.5,
+            "draw_calls": 7900,
+            "vram_bytes": 2021611680
+          }
+        ],
+        "png": [
+          "688c6d27e455e803356093ec1830a559c547d44e6dee3be57bb42b8393054ec1",
+          "06b2e288676f275de52c81a56926c988e0e0a999d5c36d73ada35b25b6429424",
+          "72dba10365e0afe9f462a7b7a9f4b9be5a7128553cd42a5780a05be5e2578717"
+        ]
+      }
+    },
+    "compare": {
+      "B": [
+        {
+          "phase": 0,
+          "rms_codes": 0.5489659102365573,
+          "mean_abs_codes": 0.008585069444444446,
+          "peak_code": 81,
+          "size": [
+            1280,
+            720
+          ],
+          "camera_equal": true
+        },
+        {
+          "phase": 1,
+          "rms_codes": 5.1773358841820265,
+          "mean_abs_codes": 0.5061899594907407,
+          "peak_code": 157,
+          "size": [
+            1280,
+            720
+          ],
+          "camera_equal": true
+        },
+        {
+          "phase": 2,
+          "rms_codes": 3.105385433747255,
+          "mean_abs_codes": 0.2595102719907407,
+          "peak_code": 146,
+          "size": [
+            1280,
+            720
+          ],
+          "camera_equal": true
+        }
+      ]
+    }
+  },
+  "town": {
+    "modes": {
+      "A": {
+        "adapter": "AMD Radeon RX 9060 XT",
+        "driver": "vulkan",
+        "renderer": "forward_plus",
+        "size": "(1152.0, 648.0)",
+        "pass": true,
+        "errors": [],
+        "warnings": [
+          "WARNING: environment_set_ssr_roughness_quality has been deprecated and no longer does anything."
+        ],
+        "phase": [
+          {
+            "phase": 0,
+            "count": 120,
+            "gpu_median": 3.37199997901917,
+            "gpu_p95": 4.75099992752075,
+            "cpu_ms": 0.873000025749207,
+            "objects": 2576,
+            "primitives": 6485851,
+            "draw_calls": 2253,
+            "vram_bytes": 1094306368
+          },
+          {
+            "phase": 1,
+            "count": 120,
+            "gpu_median": 3.351500034332275,
+            "gpu_p95": 3.39400005340576,
+            "cpu_ms": 0.874000012874603,
+            "objects": 2566,
+            "primitives": 6571741,
+            "draw_calls": 2251,
+            "vram_bytes": 1094306368
+          },
+          {
+            "phase": 2,
+            "count": 120,
+            "gpu_median": 3.31599998474121,
+            "gpu_p95": 4.63800001144409,
+            "cpu_ms": 0.880999982357025,
+            "objects": 2559.5,
+            "primitives": 6573071,
+            "draw_calls": 2276,
+            "vram_bytes": 1094306368
+          }
+        ],
+        "png": [
+          "25f4e1bca9811beb983be37c5d10185c332a1030ed114363df6e20f2b66120be",
+          "6f2d25f5dd28e8ea9c207e8cdd3326530a4b331bd9476b48a9a82782622fbb12",
+          "11307f0ae642fb6d99b715497ab09fedb16461a58e1b6b79fc209820c095f17f"
+        ]
+      },
+      "B": {
+        "adapter": "AMD Radeon RX 9060 XT",
+        "driver": "vulkan",
+        "renderer": "forward_plus",
+        "size": "(1152.0, 648.0)",
+        "pass": true,
+        "errors": [],
+        "warnings": [
+          "WARNING: environment_set_ssr_roughness_quality has been deprecated and no longer does anything."
+        ],
+        "phase": [
+          {
+            "phase": 0,
+            "count": 120,
+            "gpu_median": 3.36500000953674,
+            "gpu_p95": 4.75699996948242,
+            "cpu_ms": 0.860500007867813,
+            "objects": 2576,
+            "primitives": 6482559,
+            "draw_calls": 2253,
+            "vram_bytes": 1094664032
+          },
+          {
+            "phase": 1,
+            "count": 120,
+            "gpu_median": 3.3504999876022348,
+            "gpu_p95": 4.72499990463257,
+            "cpu_ms": 0.859000027179718,
+            "objects": 2566,
+            "primitives": 6568449,
+            "draw_calls": 2251,
+            "vram_bytes": 1094664032
+          },
+          {
+            "phase": 2,
+            "count": 120,
+            "gpu_median": 3.32299995422363,
+            "gpu_p95": 4.69500017166138,
+            "cpu_ms": 0.869000017642975,
+            "objects": 2559.5,
+            "primitives": 6575295,
+            "draw_calls": 2276,
+            "vram_bytes": 1094664032
+          }
+        ],
+        "png": [
+          "55c1fdd9ae2f864516c9ab02a4052d674922066b3f68aa680569cbb90fdd5944",
+          "b341bc9d65d2a0eec927c6e034f4d6524aef1dd45dc1643ab2452ac8fcbb5040",
+          "0b08ef6272857c8f87cd8a84a51347a62b863b7229f67bf7ec4376904df69375"
+        ]
+      }
+    },
+    "compare": {
+      "B": [
+        {
+          "phase": 0,
+          "rms_codes": 1.4617013439364899,
+          "mean_abs_codes": 0.04215603298611111,
+          "peak_code": 133,
+          "size": [
+            1280,
+            720
+          ],
+          "camera_equal": true
+        },
+        {
+          "phase": 1,
+          "rms_codes": 1.575123543802435,
+          "mean_abs_codes": 0.04606409143518519,
+          "peak_code": 125,
+          "size": [
+            1280,
+            720
+          ],
+          "camera_equal": true
+        },
+        {
+          "phase": 2,
+          "rms_codes": 1.4890636234013095,
+          "mean_abs_codes": 0.040455005787037035,
+          "peak_code": 132,
+          "size": [
+            1280,
+            720
+          ],
+          "camera_equal": true
+        }
+      ]
+    }
+  }
+}

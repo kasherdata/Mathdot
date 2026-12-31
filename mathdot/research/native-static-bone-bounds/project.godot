@@ -1,0 +1,14 @@
+config_version=5
+
+[application]
+config/name="Mathdot static bone bounds probe"
+run/main_scene="res://probe.tscn"
+
+[display]
+
+window/size/viewport_width=320
+window/size/viewport_height=200
+
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"

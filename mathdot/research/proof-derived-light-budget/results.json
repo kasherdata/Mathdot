@@ -1,0 +1,58 @@
+{
+  "uniform": {
+    "queries": 800,
+    "exactLights": 204800,
+    "leafOnly": 99071,
+    "leafVisits": 204800,
+    "linearKept": 74927,
+    "linearNodes": 124330,
+    "dyKept": 86413,
+    "dyNodes": 142660,
+    "certificates": 120801,
+    "violations": 0,
+    "negativeNaive": 791,
+    "maxError": 0.12464922861216157
+  },
+  "clustered": {
+    "queries": 800,
+    "exactLights": 204800,
+    "leafOnly": 0,
+    "leafVisits": 204800,
+    "linearKept": 0,
+    "linearNodes": 800,
+    "dyKept": 0,
+    "dyNodes": 800,
+    "certificates": 206400,
+    "violations": 0,
+    "negativeNaive": 0,
+    "maxError": 0.017404195903641534
+  },
+  "near": {
+    "queries": 800,
+    "exactLights": 204800,
+    "leafOnly": 199961,
+    "leafVisits": 204800,
+    "linearKept": 196192,
+    "linearNodes": 299248,
+    "dyKept": 197153,
+    "dyNodes": 301602,
+    "certificates": 12497,
+    "violations": 0,
+    "negativeNaive": 800,
+    "maxError": 0.12496737358463587
+  },
+  "mixed": {
+    "queries": 800,
+    "exactLights": 204800,
+    "leafOnly": 1977,
+    "leafVisits": 204800,
+    "linearKept": 416,
+    "linearNodes": 12752,
+    "dyKept": 682,
+    "dyNodes": 13374,
+    "certificates": 216996,
+    "violations": 0,
+    "negativeNaive": 52,
+    "maxError": 0.12454368527364387
+  }
+}

@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in Mathdot is broken
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is Mathdot, an unofficial fork of Godot. Please try the same thing in the official Godot 4.8 first. If it goes wrong there too, the bug is not from Mathdot, and Godot's own bug tracker is the place for it.
+
+  - type: dropdown
+    attributes:
+      label: Does it also happen in official Godot 4.8?
+      options:
+        - No, only in Mathdot
+        - I couldn't try it
+        - Yes, and I think Mathdot should fix it
+    validations:
+      required: true
+
+  - type: input
+    attributes:
+      label: Mathdot version
+      description: The commit you built, and your operating system.
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: What happens, and what should happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Steps to see it
+      description: A small project or script helps the most.
+    validations:
+      required: true

@@ -1,0 +1,391 @@
+{
+  "version": {
+    "build": "official",
+    "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+    "hex": 264192,
+    "major": 4,
+    "minor": 8,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.8-stable (official)",
+    "timestamp": 0
+  },
+  "stats": {
+    "ordinary": {
+      "n": 300,
+      "eligible": 300,
+      "changed": 0,
+      "infinite_far": 0,
+      "old_not_exact": 171,
+      "old_nonfinite": 0,
+      "old_other_changed": 0,
+      "guarded_not_exact": 171,
+      "guarded_nonfinite": 0,
+      "guarded_other_changed": 0,
+      "direct_not_exact": 0,
+      "direct_nonfinite": 0,
+      "direct_other_changed": 0,
+      "reciprocal_not_exact": 0,
+      "reciprocal_nonfinite": 0,
+      "reciprocal_other_changed": 0,
+      "homogeneous_not_exact": 0,
+      "homogeneous_nonfinite": 0,
+      "homogeneous_other_changed": 0
+    },
+    "long-range": {
+      "n": 300,
+      "all_old_nonfinite": 250,
+      "eligible": 300,
+      "changed": 250,
+      "infinite_far": 250,
+      "old_not_exact": 272,
+      "old_nonfinite": 250,
+      "old_other_changed": 0,
+      "guarded_not_exact": 22,
+      "guarded_nonfinite": 0,
+      "guarded_other_changed": 0,
+      "direct_not_exact": 0,
+      "direct_nonfinite": 0,
+      "direct_other_changed": 0,
+      "reciprocal_not_exact": 0,
+      "reciprocal_nonfinite": 0,
+      "reciprocal_other_changed": 0,
+      "homogeneous_not_exact": 0,
+      "homogeneous_nonfinite": 0,
+      "homogeneous_other_changed": 0
+    },
+    "cluster-range": {
+      "n": 300,
+      "all_old_nonfinite": 128,
+      "eligible": 300,
+      "changed": 128,
+      "infinite_far": 128,
+      "old_not_exact": 175,
+      "old_nonfinite": 128,
+      "old_other_changed": 0,
+      "guarded_not_exact": 47,
+      "guarded_nonfinite": 0,
+      "guarded_other_changed": 0,
+      "direct_not_exact": 0,
+      "direct_nonfinite": 0,
+      "direct_other_changed": 0,
+      "reciprocal_not_exact": 0,
+      "reciprocal_nonfinite": 0,
+      "reciprocal_other_changed": 0,
+      "homogeneous_not_exact": 0,
+      "homogeneous_nonfinite": 0,
+      "homogeneous_other_changed": 0
+    },
+    "close": {
+      "n": 300,
+      "eligible": 300,
+      "changed": 0,
+      "infinite_far": 0,
+      "old_not_exact": 206,
+      "old_nonfinite": 0,
+      "old_other_changed": 0,
+      "guarded_not_exact": 206,
+      "guarded_nonfinite": 0,
+      "guarded_other_changed": 0,
+      "direct_not_exact": 0,
+      "direct_nonfinite": 0,
+      "direct_other_changed": 0,
+      "reciprocal_not_exact": 0,
+      "reciprocal_nonfinite": 0,
+      "reciprocal_other_changed": 0,
+      "homogeneous_not_exact": 0,
+      "homogeneous_nonfinite": 0,
+      "homogeneous_other_changed": 0
+    },
+    "huge-constructor": {
+      "n": 300,
+      "all_old_nonfinite": 215,
+      "refused": 204,
+      "refused_changed": 0,
+      "eligible": 96,
+      "changed": 11,
+      "infinite_far": 10,
+      "old_not_exact": 19,
+      "old_nonfinite": 11,
+      "old_other_changed": 0,
+      "guarded_not_exact": 8,
+      "guarded_nonfinite": 0,
+      "guarded_other_changed": 0,
+      "direct_not_exact": 0,
+      "direct_nonfinite": 0,
+      "direct_other_changed": 0,
+      "reciprocal_not_exact": 0,
+      "reciprocal_nonfinite": 0,
+      "reciprocal_other_changed": 0,
+      "homogeneous_not_exact": 0,
+      "homogeneous_nonfinite": 0,
+      "homogeneous_other_changed": 0
+    },
+    "tiny-near": {
+      "n": 300,
+      "all_old_nonfinite": 300,
+      "eligible": 300,
+      "changed": 300,
+      "infinite_far": 300,
+      "old_not_exact": 300,
+      "old_nonfinite": 300,
+      "old_other_changed": 0,
+      "guarded_not_exact": 0,
+      "guarded_nonfinite": 0,
+      "guarded_other_changed": 0,
+      "direct_not_exact": 0,
+      "direct_nonfinite": 0,
+      "direct_other_changed": 0,
+      "reciprocal_not_exact": 0,
+      "reciprocal_nonfinite": 0,
+      "reciprocal_other_changed": 0,
+      "homogeneous_not_exact": 0,
+      "homogeneous_nonfinite": 0,
+      "homogeneous_other_changed": 0
+    },
+    "manual": {
+      "n": 300,
+      "eligible": 300,
+      "changed": 56,
+      "infinite_far": 13,
+      "old_not_exact": 101,
+      "old_nonfinite": 56,
+      "old_other_changed": 0,
+      "guarded_not_exact": 45,
+      "guarded_nonfinite": 0,
+      "guarded_other_changed": 0,
+      "direct_not_exact": 0,
+      "direct_nonfinite": 0,
+      "direct_other_changed": 0,
+      "reciprocal_not_exact": 0,
+      "reciprocal_nonfinite": 0,
+      "reciprocal_other_changed": 0,
+      "homogeneous_not_exact": 0,
+      "homogeneous_nonfinite": 0,
+      "homogeneous_other_changed": 0,
+      "all_old_nonfinite": 56
+    },
+    "represented-infinite": {
+      "n": 1,
+      "all_old_nonfinite": 1,
+      "eligible": 1,
+      "changed": 1,
+      "infinite_far": 1,
+      "old_not_exact": 1,
+      "old_nonfinite": 1,
+      "old_other_changed": 0,
+      "guarded_not_exact": 0,
+      "guarded_nonfinite": 0,
+      "guarded_other_changed": 0,
+      "direct_not_exact": 0,
+      "direct_nonfinite": 0,
+      "direct_other_changed": 0,
+      "reciprocal_not_exact": 0,
+      "reciprocal_nonfinite": 0,
+      "reciprocal_other_changed": 0,
+      "homogeneous_not_exact": 0,
+      "homogeneous_nonfinite": 0,
+      "homogeneous_other_changed": 0
+    },
+    "near-far": {
+      "n": 1,
+      "eligible": 1,
+      "changed": 0,
+      "infinite_far": 0,
+      "old_not_exact": 1,
+      "old_nonfinite": 0,
+      "old_other_changed": 0,
+      "guarded_not_exact": 1,
+      "guarded_nonfinite": 0,
+      "guarded_other_changed": 0,
+      "direct_not_exact": 0,
+      "direct_nonfinite": 0,
+      "direct_other_changed": 0,
+      "reciprocal_not_exact": 0,
+      "reciprocal_nonfinite": 0,
+      "reciprocal_other_changed": 0,
+      "homogeneous_not_exact": 0,
+      "homogeneous_nonfinite": 0,
+      "homogeneous_other_changed": 0
+    },
+    "equal-far": {
+      "n": 1,
+      "all_old_nonfinite": 1,
+      "refused": 1,
+      "refused_changed": 0
+    },
+    "past-far": {
+      "n": 1,
+      "refused": 1,
+      "refused_changed": 0
+    },
+    "zero-near": {
+      "n": 1,
+      "refused": 1,
+      "refused_changed": 0
+    },
+    "negative-near": {
+      "n": 1,
+      "refused": 1,
+      "refused_changed": 0
+    },
+    "reversed": {
+      "n": 1,
+      "refused": 1,
+      "refused_changed": 0
+    },
+    "noncanonical": {
+      "n": 1,
+      "refused": 1,
+      "refused_changed": 0
+    },
+    "zero-b": {
+      "n": 1,
+      "all_old_nonfinite": 1,
+      "refused": 1,
+      "refused_changed": 0
+    },
+    "outside-derived-range": {
+      "n": 1,
+      "refused": 1,
+      "refused_changed": 0
+    },
+    "ortho": {
+      "n": 1,
+      "refused": 1,
+      "refused_changed": 0
+    },
+    "skew": {
+      "n": 1,
+      "refused": 1,
+      "refused_changed": 0
+    },
+    "nonfinite-near": {
+      "n": 1,
+      "all_old_nonfinite": 1,
+      "refused": 1,
+      "refused_changed": 0
+    },
+    "nonfinite-matrix": {
+      "n": 1,
+      "refused": 1,
+      "refused_changed": 0
+    }
+  },
+  "examples": {
+    "long-range": {
+      "input": [
+        -1.0,
+        -0.002526304218918085
+      ],
+      "new": 0.0012631521094590425,
+      "old_bits": [
+        4290772992,
+        4290772992
+      ],
+      "new_bits": [
+        3212836864,
+        3139801178
+      ],
+      "expected_bits": [
+        3212836864,
+        3139801178
+      ]
+    },
+    "cluster-range": {
+      "input": [
+        -1.0,
+        -0.06264878809452057
+      ],
+      "new": 9.999999747378752e-05,
+      "old_bits": [
+        4290772992,
+        4290772992
+      ],
+      "new_bits": [
+        3212836864,
+        3109140247
+      ],
+      "expected_bits": [
+        3212836864,
+        3109140247
+      ]
+    },
+    "huge-constructor": {
+      "input": [
+        -1.0000001192092896,
+        -4503600164241408.0
+      ],
+      "new": 4503599627370496.0,
+      "old_bits": [
+        3212836866,
+        4286578688
+      ],
+      "new_bits": [
+        3212836866,
+        3657433089
+      ],
+      "expected_bits": [
+        3212836866,
+        3657433089
+      ]
+    },
+    "tiny-near": {
+      "input": [
+        -1.0,
+        -1.5777218104420236e-30
+      ],
+      "new": 9.860761315262648e-32,
+      "old_bits": [
+        4290772992,
+        4290772992
+      ],
+      "new_bits": [
+        3212836864,
+        2357198848
+      ],
+      "expected_bits": [
+        3212836864,
+        2357198848
+      ]
+    },
+    "manual": {
+      "input": [
+        -1.0,
+        -7.378697629483821e+19
+      ],
+      "new": 17592186044416.0,
+      "old_bits": [
+        4290772992,
+        4290772992
+      ],
+      "new_bits": [
+        3212836864,
+        3590324224
+      ],
+      "expected_bits": [
+        3212836864,
+        3590324224
+      ]
+    },
+    "represented-infinite": {
+      "input": [
+        -1.0,
+        -0.019999999552965164
+      ],
+      "new": 0.10000000149011612,
+      "old_bits": [
+        4290772992,
+        4290772992
+      ],
+      "new_bits": [
+        3212836864,
+        3192704205
+      ],
+      "expected_bits": [
+        3212836864,
+        3192704205
+      ]
+    }
+  }
+}

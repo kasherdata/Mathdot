@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotSpring" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A spring that behaves the same at any frame rate.
+	</brief_description>
+	<description>
+		Pulls a position to a target, with an exact solution instead of small steps. A stiff spring can't blow up, even if a frame takes a second. Use it for cameras, menus, recoil, doors and anything else that should follow something smoothly.
+		[codeblock]
+		var spring = MathdotSpring.new()
+		func _process(delta):
+			spring.target = player.global_position
+			camera.global_position = spring.advance(delta)
+		[/codeblock]
+		For fewer than three values, leave the other parts of the vectors at 0.
+	</description>
+	<tutorials>
+		<link title="Ryan Juckett: Damped springs">https://www.ryanjuckett.com/damped-springs/</link>
+	</tutorials>
+	<methods>
+		<method name="advance">
+			<return type="Vector3" />
+			<param index="0" name="delta" type="float" />
+			<description>
+				Moves the spring by [param delta] seconds, and returns the new [member position].
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="damping_ratio" type="float" setter="set_damping_ratio" getter="get_damping_ratio" default="1.0">
+			How fast the swinging dies out. At [code]1.0[/code], it arrives as fast as possible without swinging past the target. Lower values bounce, and higher values creep. At [code]0.0[/code], it swings for ever.
+		</member>
+		<member name="frequency" type="float" setter="set_frequency" getter="get_frequency" default="1.0">
+			How many times a second it would swing without damping. Higher values follow faster.
+		</member>
+		<member name="position" type="Vector3" setter="set_position" getter="get_position" default="Vector3(0, 0, 0)">
+			Where the spring is now.
+		</member>
+		<member name="target" type="Vector3" setter="set_target" getter="get_target" default="Vector3(0, 0, 0)">
+			Where the spring rests.
+		</member>
+		<member name="velocity" type="Vector3" setter="set_velocity" getter="get_velocity" default="Vector3(0, 0, 0)">
+			How fast it moves now, in units per second. Add to it for a kick, such as recoil.
+		</member>
+	</members>
+</class>

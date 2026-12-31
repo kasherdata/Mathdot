@@ -1,0 +1,30 @@
+--- a/servers/rendering/renderer_rd/shaders/effects/taa_resolve.glsl
++++ b/servers/rendering/renderer_rd/shaders/effects/taa_resolve.glsl
+@@ -191,10 +191,12 @@
+ 	// Compute the Catmull-Rom weights using the fractional offset that we calculated earlier.
+ 	// These equations are pre-expanded based on our knowledge of where the texels will be located,
+ 	// which lets us avoid having to evaluate a piece-wise function.
+-	vec2 w0 = f * (-0.5f + f * (1.0f - 0.5f * f));
+-	vec2 w1 = 1.0f + f * f * (-2.5f + 1.5f * f);
+-	vec2 w2 = f * (0.5f + f * (2.0f - 1.5f * f));
+-	vec2 w3 = f * f * (-0.5f + 0.5f * f);
++	// Slightly sharper than Catmull-Rom (C = 0.5), because the same read is repeated every frame.
++	const float C = 0.6f;
++	vec2 w0 = -C * f * (1.0f - f) * (1.0f - f);
++	vec2 w1 = 1.0f + f * f * ((C - 3.0f) + (2.0f - C) * f);
++	vec2 w2 = f * (C + f * ((3.0f - 2.0f * C) + (C - 2.0f) * f));
++	vec2 w3 = -C * f * f * (1.0f - f);
+ 
+ 	// Work out weighting factors and sampling offsets that will let us use bilinear filtering to
+ 	// simultaneously evaluate the middle 2 samples from the 4x4 grid.
+@@ -331,6 +333,10 @@
+ 
+ 	// Compute blend factor
+ 	float blend_factor = RPC_16; // We want to be able to accumulate as many jitter samples as we generated, that is, 16.
++	// Reading the history between pixels blurs it a little, every frame. Trust it less when that happens.
++	vec2 between = fract(uv_reprojected * params.resolution - 0.5f);
++	between = 4.0f * between * (1.0f - between);
++	blend_factor = mix(blend_factor, 1.0f / 6.0f, max(between.x, between.y));
+ 	{
+ 		// If re-projected UV is out of screen, converge to current color immediately.
+ 		float factor_screen = any(lessThan(uv_reprojected, vec2(0.0))) || any(greaterThan(uv_reprojected, vec2(1.0))) ? 1.0 : 0.0;

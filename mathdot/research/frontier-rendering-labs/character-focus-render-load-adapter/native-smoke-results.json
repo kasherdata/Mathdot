@@ -1,0 +1,511 @@
+{
+  "failures": [],
+  "final_acceptance": [
+    {
+      "changed": true,
+      "dirty_bypass_exact": true,
+      "failures": [],
+      "game_world_refused": true,
+      "initial_oracle": {
+        "interior_linear_rmse": 0.00124503931431505,
+        "max_rgb_code_error": 0.00392156839370728,
+        "outside_wrong": 0
+      },
+      "moved_oracle": {
+        "interior_linear_rmse": 0.00128294870061167,
+        "max_rgb_code_error": 0.00392156839370728,
+        "outside_wrong": 0
+      },
+      "status": "PASS"
+    }
+  ],
+  "game_world_refused": true,
+  "owner_summary": {
+    "changed_reason": "owned final acceptance movement under real load",
+    "enabled": false,
+    "fast_calls": 101,
+    "placement_revision": 12,
+    "placement_sealed": 12,
+    "placement_validations": 2,
+    "structure_revision": 1,
+    "structure_sealed": 1,
+    "structure_validations": 1
+  },
+  "profiles": [
+    {
+      "combined_sum_proxy_ms": {
+        "count": 24,
+        "maximum": 0.0320000015199184,
+        "median": 0.0320000015199184,
+        "p95": 0.0320000015199184
+      },
+      "expected_samples": 24,
+      "fast_guard_us": {
+        "count": 0
+      },
+      "frame_setup_cpu_ms": {
+        "count": 24,
+        "maximum": 0.017,
+        "median": 0.011,
+        "p95": 0.016
+      },
+      "frame_wall_ms": {
+        "count": 24,
+        "maximum": 33.675,
+        "median": 33.371,
+        "p95": 33.529
+      },
+      "game_draw_calls": {
+        "count": 24,
+        "maximum": 1,
+        "median": 1,
+        "p95": 1
+      },
+      "game_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0320000015199184,
+        "median": 0.0320000015199184,
+        "p95": 0.0320000015199184
+      },
+      "game_render_cpu_ms": {
+        "count": 24,
+        "maximum": 0.120999999344349,
+        "median": 0.0759999975562096,
+        "p95": 0.11599999666214
+      },
+      "game_size": [
+        320,
+        240
+      ],
+      "game_visible_primitives": {
+        "count": 24,
+        "maximum": 108,
+        "median": 108,
+        "p95": 108
+      },
+      "game_world_refused": true,
+      "invalid_samples": 0,
+      "no_revalidation": true,
+      "profile": "real_only",
+      "specialist_pixels": 27968,
+      "status": "MEASURED",
+      "synthetic_canvas_gpu_ms": {
+        "count": 0
+      },
+      "synthetic_crop_gpu_ms": {
+        "count": 0
+      },
+      "synthetic_full_gpu_ms": {
+        "count": 0
+      },
+      "synthetic_sum_proxy_ms": {
+        "count": 0
+      }
+    },
+    {
+      "combined_sum_proxy_ms": {
+        "count": 24,
+        "maximum": 0.0780000006780028,
+        "median": 0.0570000009611249,
+        "p95": 0.0780000006780028
+      },
+      "expected_samples": 24,
+      "fast_guard_us": {
+        "count": 24,
+        "maximum": 10,
+        "median": 8,
+        "p95": 9
+      },
+      "frame_setup_cpu_ms": {
+        "count": 24,
+        "maximum": 0.024,
+        "median": 0.016,
+        "p95": 0.018
+      },
+      "frame_wall_ms": {
+        "count": 24,
+        "maximum": 33.595,
+        "median": 33.34,
+        "p95": 33.574
+      },
+      "game_draw_calls": {
+        "count": 24,
+        "maximum": 1,
+        "median": 1,
+        "p95": 1
+      },
+      "game_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0309999994933605,
+        "median": 0.0219999998807907,
+        "p95": 0.0309999994933605
+      },
+      "game_render_cpu_ms": {
+        "count": 24,
+        "maximum": 0.0439999997615814,
+        "median": 0.0359999984502792,
+        "p95": 0.0410000011324883
+      },
+      "game_size": [
+        320,
+        240
+      ],
+      "game_visible_primitives": {
+        "count": 24,
+        "maximum": 108,
+        "median": 108,
+        "p95": 108
+      },
+      "game_world_refused": true,
+      "invalid_samples": 0,
+      "no_revalidation": true,
+      "profile": "bypass",
+      "specialist_pixels": 27968,
+      "status": "MEASURED",
+      "synthetic_canvas_gpu_ms": {
+        "count": 24,
+        "maximum": 0.00899999961256981,
+        "median": 0.00700000021606684,
+        "p95": 0.00899999961256981
+      },
+      "synthetic_crop_gpu_ms": {
+        "count": 0
+      },
+      "synthetic_full_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0390000008046627,
+        "median": 0.028999999165535,
+        "p95": 0.0390000008046627
+      },
+      "synthetic_sum_proxy_ms": {
+        "count": 24,
+        "maximum": 0.0480000004172325,
+        "median": 0.0350000010803342,
+        "p95": 0.0480000004172325
+      }
+    },
+    {
+      "combined_sum_proxy_ms": {
+        "count": 24,
+        "maximum": 0.140000000596046,
+        "median": 0.114000000059605,
+        "p95": 0.11600000038743
+      },
+      "expected_samples": 24,
+      "fast_guard_us": {
+        "count": 24,
+        "maximum": 11,
+        "median": 6,
+        "p95": 10
+      },
+      "frame_setup_cpu_ms": {
+        "count": 24,
+        "maximum": 0.019,
+        "median": 0.01,
+        "p95": 0.019
+      },
+      "frame_wall_ms": {
+        "count": 24,
+        "maximum": 33.618,
+        "median": 33.353,
+        "p95": 33.606
+      },
+      "game_draw_calls": {
+        "count": 24,
+        "maximum": 1,
+        "median": 1,
+        "p95": 1
+      },
+      "game_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0299999993294477,
+        "median": 0.028999999165535,
+        "p95": 0.028999999165535
+      },
+      "game_render_cpu_ms": {
+        "count": 24,
+        "maximum": 0.0359999984502792,
+        "median": 0.0260000005364418,
+        "p95": 0.0359999984502792
+      },
+      "game_size": [
+        320,
+        240
+      ],
+      "game_visible_primitives": {
+        "count": 24,
+        "maximum": 108,
+        "median": 108,
+        "p95": 108
+      },
+      "game_world_refused": true,
+      "invalid_samples": 0,
+      "no_revalidation": true,
+      "profile": "enhanced",
+      "specialist_pixels": 27968,
+      "status": "MEASURED",
+      "synthetic_canvas_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0359999984502792,
+        "median": 0.0130000002682209,
+        "p95": 0.0140000004321337
+      },
+      "synthetic_crop_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0540000014007092,
+        "median": 0.034000001847744,
+        "p95": 0.0350000001490116
+      },
+      "synthetic_full_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0390000008046627,
+        "median": 0.0379999987781048,
+        "p95": 0.0390000008046627
+      },
+      "synthetic_sum_proxy_ms": {
+        "count": 24,
+        "maximum": 0.118000000715256,
+        "median": 0.0850000008940697,
+        "p95": 0.0860000029206276
+      }
+    },
+    {
+      "combined_sum_proxy_ms": {
+        "count": 24,
+        "maximum": 0.11600000038743,
+        "median": 0.0840000007301569,
+        "p95": 0.115000002086163
+      },
+      "expected_samples": 24,
+      "fast_guard_us": {
+        "count": 24,
+        "maximum": 11,
+        "median": 6,
+        "p95": 10
+      },
+      "frame_setup_cpu_ms": {
+        "count": 24,
+        "maximum": 0.018,
+        "median": 0.011,
+        "p95": 0.018
+      },
+      "frame_wall_ms": {
+        "count": 24,
+        "maximum": 33.678,
+        "median": 33.311,
+        "p95": 33.62
+      },
+      "game_draw_calls": {
+        "count": 24,
+        "maximum": 1,
+        "median": 1,
+        "p95": 1
+      },
+      "game_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0299999993294477,
+        "median": 0.0219999998807907,
+        "p95": 0.028999999165535
+      },
+      "game_render_cpu_ms": {
+        "count": 24,
+        "maximum": 0.0320000015199184,
+        "median": 0.0260000005364418,
+        "p95": 0.0309999994933605
+      },
+      "game_size": [
+        320,
+        240
+      ],
+      "game_visible_primitives": {
+        "count": 24,
+        "maximum": 108,
+        "median": 108,
+        "p95": 108
+      },
+      "game_world_refused": true,
+      "invalid_samples": 0,
+      "no_revalidation": true,
+      "profile": "enhanced",
+      "specialist_pixels": 27968,
+      "status": "MEASURED",
+      "synthetic_canvas_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0140000004321337,
+        "median": 0.00899999961256981,
+        "p95": 0.0130000002682209
+      },
+      "synthetic_crop_gpu_ms": {
+        "count": 24,
+        "maximum": 0.034000001847744,
+        "median": 0.0270000007003546,
+        "p95": 0.034000001847744
+      },
+      "synthetic_full_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0570000000298023,
+        "median": 0.0280000008642673,
+        "p95": 0.0390000008046627
+      },
+      "synthetic_sum_proxy_ms": {
+        "count": 24,
+        "maximum": 0.090000000782311,
+        "median": 0.063000001013279,
+        "p95": 0.0860000029206276
+      }
+    },
+    {
+      "combined_sum_proxy_ms": {
+        "count": 24,
+        "maximum": 0.0829999996349216,
+        "median": 0.0560000007972121,
+        "p95": 0.0779999997466803
+      },
+      "expected_samples": 24,
+      "fast_guard_us": {
+        "count": 24,
+        "maximum": 11,
+        "median": 7,
+        "p95": 10
+      },
+      "frame_setup_cpu_ms": {
+        "count": 24,
+        "maximum": 0.019,
+        "median": 0.013,
+        "p95": 0.017
+      },
+      "frame_wall_ms": {
+        "count": 24,
+        "maximum": 33.568,
+        "median": 33.324,
+        "p95": 33.51
+      },
+      "game_draw_calls": {
+        "count": 24,
+        "maximum": 1,
+        "median": 1,
+        "p95": 1
+      },
+      "game_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0299999993294477,
+        "median": 0.0219999998807907,
+        "p95": 0.0299999993294477
+      },
+      "game_render_cpu_ms": {
+        "count": 24,
+        "maximum": 0.0419999994337559,
+        "median": 0.0320000015199184,
+        "p95": 0.0359999984502792
+      },
+      "game_size": [
+        320,
+        240
+      ],
+      "game_visible_primitives": {
+        "count": 24,
+        "maximum": 108,
+        "median": 108,
+        "p95": 108
+      },
+      "game_world_refused": true,
+      "invalid_samples": 0,
+      "no_revalidation": true,
+      "profile": "bypass",
+      "specialist_pixels": 27968,
+      "status": "MEASURED",
+      "synthetic_canvas_gpu_ms": {
+        "count": 24,
+        "maximum": 0.00899999961256981,
+        "median": 0.00600000005215406,
+        "p95": 0.00899999961256981
+      },
+      "synthetic_crop_gpu_ms": {
+        "count": 0
+      },
+      "synthetic_full_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0549999997019768,
+        "median": 0.0280000008642673,
+        "p95": 0.0390000008046627
+      },
+      "synthetic_sum_proxy_ms": {
+        "count": 24,
+        "maximum": 0.0609999997541308,
+        "median": 0.0340000009164214,
+        "p95": 0.0480000004172325
+      }
+    },
+    {
+      "combined_sum_proxy_ms": {
+        "count": 24,
+        "maximum": 0.0320000015199184,
+        "median": 0.0320000015199184,
+        "p95": 0.0320000015199184
+      },
+      "expected_samples": 24,
+      "fast_guard_us": {
+        "count": 0
+      },
+      "frame_setup_cpu_ms": {
+        "count": 24,
+        "maximum": 0.025,
+        "median": 0.018,
+        "p95": 0.022
+      },
+      "frame_wall_ms": {
+        "count": 24,
+        "maximum": 33.864,
+        "median": 33.369,
+        "p95": 33.722
+      },
+      "game_draw_calls": {
+        "count": 24,
+        "maximum": 1,
+        "median": 1,
+        "p95": 1
+      },
+      "game_gpu_ms": {
+        "count": 24,
+        "maximum": 0.0320000015199184,
+        "median": 0.0320000015199184,
+        "p95": 0.0320000015199184
+      },
+      "game_render_cpu_ms": {
+        "count": 24,
+        "maximum": 0.155000001192093,
+        "median": 0.118000000715256,
+        "p95": 0.143999993801117
+      },
+      "game_size": [
+        320,
+        240
+      ],
+      "game_visible_primitives": {
+        "count": 24,
+        "maximum": 108,
+        "median": 108,
+        "p95": 108
+      },
+      "game_world_refused": true,
+      "invalid_samples": 0,
+      "no_revalidation": true,
+      "profile": "real_only",
+      "specialist_pixels": 27968,
+      "status": "MEASURED",
+      "synthetic_canvas_gpu_ms": {
+        "count": 0
+      },
+      "synthetic_crop_gpu_ms": {
+        "count": 0
+      },
+      "synthetic_full_gpu_ms": {
+        "count": 0
+      },
+      "synthetic_sum_proxy_ms": {
+        "count": 0
+      }
+    }
+  ],
+  "status": "PASS"
+}

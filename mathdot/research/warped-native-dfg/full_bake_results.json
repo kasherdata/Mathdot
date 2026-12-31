@@ -1,0 +1,24 @@
+{
+  "bytes": 65536,
+  "sha256": "a836f50c18221de03c99b7d550937feba42ec2be0867fc5198531c2e4f16ccc8",
+  "bytes_equal": true,
+  "max_error": 0.0002441283862900656,
+  "min_B": 0.306884765625,
+  "max_B": 1,
+  "valid_pairs": 16384,
+  "oracle": {
+    "dim": 128,
+    "count": 16384,
+    "maxInitial": 4.614572834960029e-9,
+    "maxFinal": 4.614572834960029e-9,
+    "fallback": 0,
+    "peak": 1,
+    "worst": {
+      "x": 127,
+      "y": 41,
+      "v": 1,
+      "r": 0.10422220844441688
+    },
+    "wall_ms": 142371
+  }
+}

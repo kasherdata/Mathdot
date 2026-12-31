@@ -1,0 +1,42 @@
+near accepted_hit 7226
+near accepted_miss 6770
+near decided 13996
+near eligible 13996
+near old_false_negative 2149
+near old_false_positive 2075
+near queries 14000
+near unchanged 4
+ordinary queries 10000
+ordinary unchanged 10000
+parallel queries 5000
+parallel unchanged 5000
+rotated_near accepted_hit 5054
+rotated_near accepted_miss 4834
+rotated_near decided 9888
+rotated_near eligible 9888
+rotated_near old_false_negative 1563
+rotated_near old_false_positive 1491
+rotated_near queries 10000
+rotated_near unchanged 112
+rotated_near unchanged_legacy_wrong 21
+threshold accepted_hit 1330
+threshold accepted_miss 1180
+threshold decided 2510
+threshold eligible 2510
+threshold old_false_negative 480
+threshold old_false_positive 414
+threshold queries 5000
+threshold unchanged 2490
+max accepted absolute point error vs exact represented ref 4.7037801564897563e-07 vs strong F64 numeric point 0.0
+control short_false_positive old True near True exact False strong False guard decided False actual dispatch changed? True
+control short_false_negative old False near True exact True strong True guard decided True actual dispatch changed? True
+control short_side_entry old False near True exact True strong True guard decided True actual dispatch changed? True
+control boundary_inward old True near False exact True strong True guard uncertain_interval False actual dispatch changed? False
+control end_entry old True near False exact True strong True guard uncertain_interval False actual dispatch changed? False
+control inside old False near False exact False strong False guard decided False actual dispatch changed? False
+control exact_point_tangent old False near False exact False strong False guard uncertain_interval False actual dispatch changed? False
+control parallel_face_boundary old True near False exact True strong True guard uncertain_parallel_boundary False actual dispatch changed? False
+control near_boundary_entry old False near True exact True strong True guard uncertain_interval False actual dispatch changed? False
+control near_cap_side_tie old False near True exact True strong True guard uncertain_feature_tie False actual dispatch changed? False
+control near_endpoint_entry old False near True exact True strong True guard uncertain_interval False actual dispatch changed? False
+control rotated_nonstructural_zero_denominator near True exact True guard uncertain_denominator False

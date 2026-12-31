@@ -1,0 +1,5 @@
+source,blob_sha,item,coverage
+src/New/Vojta/ShortBasis/Main.lean,9ee97b6f8f327221178c7559f96317bf69935633,relationTangentSpace_le_span_isShort,statement hypotheses and proof beginning inspected; arithmetic theorem not directly transferable
+src/New/Vojta/TangentVectors/Main.lean,28176c2307e259d4a8008f1218126536510f2c4e,short tangent theorem,overview source inspected; no dependency audit
+modules/godot_physics_3d/godot_soft_body_3d.cpp,627fdfb08e0e7d556de861b7666875af8889519f,solve_constraints,existing solver uses positional iterations; no substitution
+modules/jolt_physics/objects/jolt_soft_body_3d.cpp,e00d1dea450a28fe543e6b1054c61c28f4ac3d02,XPBD mapping,source 193–223 inspected; compliance not modeled

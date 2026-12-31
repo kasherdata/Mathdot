@@ -1,0 +1,3 @@
+source,blob_sha,item,coverage
+src/New/ModP/SpectralMeasure/Main.lean,c07c4e82beddc816e365632fd2e15393d3662891,exists_spectralMeasure and overview,source statement and logarithmic measure construction overview inspected; no dependency replay; engineering analogy only
+servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl,2449897c99e8b445f24aef0a15e0639c1e0cc0d0,D_GGX and V_GGX,actual isotropic direct shader functions and call site inspected; reduced math target; no GPU parity test

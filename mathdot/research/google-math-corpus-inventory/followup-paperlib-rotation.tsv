@@ -1,0 +1,7 @@
+source	status	followup
+PaperLib/NumericalAnalysis/LinearAlgebra/UnitaryProcrustes.lean	read-selected-statements-tested-transfer	guarded-proper-rotation; 1280 synthetic matrices; explicit proper rotation objective only
+PaperLib/NumericalAnalysis/TimeIntegration/PadeCayleySymplectic.lean	read-selected-statements-DEFER	linear Hamiltonian symplecticity not general nonlinear integration
+PaperLib/NumericalAnalysis/Approximation/PadeGauss.lean	read-selected-statements-DEFER	A-stability not phase accuracy
+PaperLib/NumericalAnalysis/Approximation/PadeStability.lean	read-selected-statements-DEFER	mixed Padé conditions/scope; actual spring baseline analytic
+PaperLib/Geometry/Euclidean/SignedDistance/Basic.lean	read-selected-statements-DEFER	normal ray C2 eikonal tubular domain only
+PaperLib/Geometry/Euclidean/SignedDistance/Torus.lean	read-selected-statements-DEFER	regular torus parallel levels, no arbitrary mesh distance

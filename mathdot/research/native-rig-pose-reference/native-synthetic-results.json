@@ -1,0 +1,141 @@
+{
+  "eligible_vertices": 6,
+  "fit": {
+    "complete_reference_weights": 6,
+    "heldout_poses": 4,
+    "metrics": {
+      "full": {
+        "heldout_position_error": {
+          "max": 1.95051681900577e-8,
+          "mean": 7.85220016487316e-9,
+          "n": 24,
+          "p95": 1.77440210494024e-8,
+          "rms": 9.740730137001e-9
+        },
+        "heldout_vertex_rms": {
+          "max": 1.34354230270356e-8,
+          "mean": 8.89708559930721e-9,
+          "n": 6,
+          "p95": 1.34354230270356e-8,
+          "rms": 9.740730137001e-9
+        },
+        "low_information_estimate": null,
+        "lower_eigen_estimate": {
+          "max": 0.00148403736332589,
+          "mean": 0.00089674944839648,
+          "n": 6,
+          "p95": 0.00148403736332589,
+          "rms": 0.00101558002444972
+        },
+        "rank_refused": 0,
+        "selected_pose_count": 8,
+        "solved": 6,
+        "train_position_rms": {
+          "max": 2.03111013529042e-8,
+          "mean": 8.47169983010507e-9,
+          "n": 6,
+          "p95": 2.03111013529042e-8,
+          "rms": 1.023089454891e-8
+        },
+        "weight_error": {
+          "max": 1.9229050423777e-7,
+          "mean": 6.38323766659855e-8,
+          "n": 6,
+          "p95": 1.9229050423777e-7,
+          "rms": 8.78694463122612e-8
+        }
+      },
+      "selected": {
+        "heldout_position_error": {
+          "max": 1.92716791377134e-8,
+          "mean": 8.16048897904974e-9,
+          "n": 24,
+          "p95": 1.83479230973113e-8,
+          "rms": 9.959766488603e-9
+        },
+        "heldout_vertex_rms": {
+          "max": 1.38724533791674e-8,
+          "mean": 9.10325627182326e-9,
+          "n": 6,
+          "p95": 1.38724533791674e-8,
+          "rms": 9.959766488603e-9
+        },
+        "low_information_estimate": null,
+        "lower_eigen_estimate": {
+          "max": 0.00141038358307459,
+          "mean": 0.00082677386360911,
+          "n": 6,
+          "p95": 0.00141038358307459,
+          "rms": 0.00094055007902859
+        },
+        "rank_refused": 0,
+        "selected_pose_count": 4,
+        "solved": 6,
+        "train_position_rms": {
+          "max": 2.2932098044569e-8,
+          "mean": 7.45985001461233e-9,
+          "n": 6,
+          "p95": 2.2932098044569e-8,
+          "rms": 1.02588704197593e-8
+        },
+        "weight_error": {
+          "max": 2.59680211560866e-7,
+          "mean": 1.03923101178613e-7,
+          "n": 6,
+          "p95": 2.59680211560866e-7,
+          "rms": 1.33678819901502e-7
+        }
+      },
+      "uniform": {
+        "heldout_position_error": {
+          "max": 2.00277234510256e-8,
+          "mean": 7.82921615159769e-9,
+          "n": 24,
+          "p95": 1.8538226166634e-8,
+          "rms": 9.82813003371728e-9
+        },
+        "heldout_vertex_rms": {
+          "max": 1.34314759926397e-8,
+          "mean": 9.04622808767542e-9,
+          "n": 6,
+          "p95": 1.34314759926397e-8,
+          "rms": 9.82813003371728e-9
+        },
+        "low_information_estimate": null,
+        "lower_eigen_estimate": {
+          "max": 0.00072405997707634,
+          "mean": 0.00042782037807602,
+          "n": 6,
+          "p95": 0.00072405997707634,
+          "rms": 0.00048595237156669
+        },
+        "rank_refused": 0,
+        "selected_pose_count": 4,
+        "solved": 6,
+        "train_position_rms": {
+          "max": 1.56730448538706e-8,
+          "mean": 7.15095730820729e-9,
+          "n": 6,
+          "p95": 1.56730448538706e-8,
+          "rms": 8.41500490263724e-9
+        },
+        "weight_error": {
+          "max": 1.81142484173816e-7,
+          "mean": 9.88165059510677e-8,
+          "n": 6,
+          "p95": 1.81142484173816e-7,
+          "rms": 1.13475021366602e-7
+        }
+      }
+    },
+    "train_poses": 8,
+    "vertices": 6
+  },
+  "invalid_weight_sum": 0,
+  "reference_native_max": 3.00342506420748e-8,
+  "reference_native_rms": 1.45233783801556e-8,
+  "reference_sample_extent_relative_max": 7.82555962971555e-8,
+  "reference_samples": 72,
+  "sampled_vertices": 6,
+  "status": "OK"
+}

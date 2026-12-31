@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[sub_resource type="Animation" id="Animation_xbqy1"]
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig:Root")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 1, 0, 1, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Rig:Root")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.5, 1, 0, 0, 0.38268346, 0.9238795, 1, 1, 0, 0, 0.70710677, 0.70710677)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bddrj"]
+_data = {
+&"Idle": SubResource("Animation_xbqy1")
+}
+
+[sub_resource type="Animation" id="Animation_0w6y2"]
+length = 2.0
+tracks/0/type = "scale_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rig:Tip")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 1, 1, 1, 2, 1, 1, 1.25, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rm27k"]
+_data = {
+&"Wave": SubResource("Animation_0w6y2")
+}
+
+[node name="InventoryFixture" type="Node3D" unique_id=1976354617]
+
+[node name="Rig" type="Skeleton3D" parent="." unique_id=1632505483]
+bones/0/name = "Root"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/name = "Tip"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+bones/1/enabled = true
+bones/1/position = Vector3(1, 0, 0)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=62045052]
+libraries/ = SubResource("AnimationLibrary_bddrj")
+libraries/combat = SubResource("AnimationLibrary_rm27k")

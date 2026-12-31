@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotCrowdFlow" inherits="RefCounted" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A crowd that is so large that it flows like water.
+	</brief_description>
+	<description>
+		Moves thousands of people without moving each of them. It only stores how crowded each cell is. Jams form at doors and clear on their own, nobody gets lost, and it is never fuller than [member jam_density]. Use it for evacuations, streets and armies in the distance, and only make real characters near the camera.
+		[codeblock]
+		var crowd = MathdotCrowdFlow.new()
+		crowd.setup(Vector2i(100, 100), 1.0, walls, exit_cells)
+		crowd.set_density(start)
+		func _physics_process(delta):
+			crowd.advance(delta)
+			draw_crowd(crowd.get_density())
+		[/codeblock]
+	</description>
+	<tutorials>
+		<link title="Jin: Kinematic Wave Models of Network Vehicular Traffic">https://arxiv.org/abs/math/0309060</link>
+	</tutorials>
+	<methods>
+		<method name="advance">
+			<return type="void" />
+			<param index="0" name="delta" type="float" />
+			<description>
+				Moves the crowd by [param delta] seconds.
+			</description>
+		</method>
+		<method name="get_density" qualifiers="const">
+			<return type="PackedFloat64Array" />
+			<description>
+				Returns the number of people per square unit in each cell, row by row.
+			</description>
+		</method>
+		<method name="get_people" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns how many people are still there.
+			</description>
+		</method>
+		<method name="get_people_left" qualifiers="const">
+			<return type="float" />
+			<description>
+				Returns how many people have left through the exits since the last call to [method set_density].
+			</description>
+		</method>
+		<method name="set_density">
+			<return type="void" />
+			<param index="0" name="density" type="PackedFloat64Array" />
+			<description>
+				Sets the number of people per square unit in each cell, row by row. Call [method setup] first.
+			</description>
+		</method>
+		<method name="setup">
+			<return type="void" />
+			<param index="0" name="size" type="Vector2i" />
+			<param index="1" name="cell_size" type="float" />
+			<param index="2" name="walls" type="PackedByteArray" />
+			<param index="3" name="exits" type="PackedInt32Array" />
+			<description>
+				Sets the size of the map in cells, and the length of a cell. [param walls] has one number for each cell, and everything but 0 is a wall. It can be empty. [param exits] lists the numbers of the cells through which people leave. Everyone walks to the nearest exit. Calling this again with the same size keeps the crowd, for example after a door has opened.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="jam_density" type="float" setter="set_jam_density" getter="get_jam_density" default="5.0">
+			The number of people per square unit at which nobody can move anymore.
+		</member>
+		<member name="speed" type="float" setter="set_speed" getter="get_speed" default="1.4">
+			How fast people walk when there is nobody in their way, in units per second. At a door, at most [code]jam_density * speed / 4[/code] people per unit of its width get through in a second.
+		</member>
+	</members>
+</class>

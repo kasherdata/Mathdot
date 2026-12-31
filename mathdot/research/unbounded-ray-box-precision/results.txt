@@ -1,0 +1,31 @@
+Actual official 4.8 and old Mathdot edf98d6e8 same:
+scale=1.0 forward=(1.0,0.0,0.0) backward=(2.0,0.0,0.0) wrong_way=<null> inside=(1.5,0.0,0.0)
+scale=1e-21 /1e-25 /1e-35 forward=<null> backward=<null>
+zero_inside=(1.5,0.0,0.0) zero_outside=<null>
+parallel_outside=<null> tangent=(1.0,1.0,0.0)
+diag ordinary=(1.0,1.0,1.0) diag scaled=<null>
+far disjoint exact miss actual=(0.0,4.0,0.0) far overlapping exact hit (2,2,0) actual=(0.0,2.0,0.0)
+Native held-out:
+k,n,valid,exact_hit,legacy_disagree,fp64_disagree,filter_disagree,outside_point,legacy_class_diff,legacy_inside_diff,legacy_axis_diff,fallbacks,recip_disagree
+0,10000,10000,5025,868,0,0,0,0,0,868,5971,0
+1,10000,10000,5023,5022,0,0,0,5022,0,0,5993,0
+2,10000,10000,5023,864,0,0,0,0,0,864,5933,0
+3,10000,10000,14,0,0,0,0,0,0,0,1001,0
+4,10000,10000,10000,0,0,0,0,0,0,0,33332,0
+5,10000,10000,6666,0,0,0,0,0,0,0,59998,0
+6,10000,10000,176,13,0,0,0,8,4,1,2956,0
+7,10000,10000,0,0,0,0,0,0,0,0,0,0
+8,10000,10000,10000,0,0,0,0,0,0,0,0,0
+9,10000,10000,5000,4875,3375,0,0,4875,0,0,32500,3375
+10,10000,10000,5000,2375,0,0,0,2375,0,0,20250,0
+11,10000,10000,0,0,0,0,0,0,0,0,164,0
+invalid_refused 3/3
+timing0 63.493ms fallbacks0
+timing1 81.433ms fallbacks0
+timing2 106.748ms fallbacks0
+timing3 251.315ms fallbacks3361960
+timing4 299.324ms fallbacks8334020
+exact Fraction queries 9231 classification/inside/axis/sign disagreements 0 point nearest binary32 differences 0 max_abs_output_error 5.6494058510435016e+16 (large coordinate rounding)
+Strict rescue:
+strict_rescue recovered 5022 false 0 old_changed 0 ordinary_miss_changed 0 fallbacks 6021
+invalid_refused 3/3
