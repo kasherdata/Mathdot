@@ -12,7 +12,6 @@ pair('light','7  Edge light by day',4,2,'without','with'),pair('shade','8  In sh
 h=max(p.height for p in P);W=Image.new('RGB',(P[0].width*2+24,(h+16)*4),(60,60,60))
 for i,p in enumerate(P):W.paste(p,((i%2)*(p.width+24),(i//2)*(h+16)))
 print(W.size);D='/mnt/project-files/novel-math/';W.save(D+'hero-aura.png');W.resize((W.width//2,W.height//2),Image.LANCZOS).save('o/sheet_small.png')
-sys.exit()
 os.makedirs('vf',exist_ok=True)
 for i in range(120):
     I=[Image.fromarray(np.clip(load(f'v{k}/{i:03d}.png',2)+.5,0,255).astype(np.uint8)).resize((960,540),Image.BICUBIC) for k in(0,1)]

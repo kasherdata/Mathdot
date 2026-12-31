@@ -1,4 +1,6 @@
-# An aura of quality around the hero
+# Light and movement around the hero
+
+**Read this first.** Asad's "aura of quality" meant something else: a zone around the hero in which the scene itself is drawn finer. That is in [../zone](../zone/README.md). This page took the word too literally and looks at light and effects on or near the hero.
 
 Question from Asad, 2026-12-31: besides sharper shadows, what makes the hero and the target look better, moving along with them?
 
@@ -8,7 +10,7 @@ At a following camera's distance (about 14 m, 40 degree view, 1080p) a character
 
 | | Idea | Noticed? | What Mathdot or Godot has | What is missing | Likely cost |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **A light the hero carries**, with shadows, in the dark | At once. It is the aura itself: things near the hero are lit, and shadows sweep around as they walk | `OmniLight3D` with shadows; `shadow_caster_mask` limits who casts | Nothing in the engine. Light it only in the dark, and give it a source, such as a lantern | One lamp with shadows, drawn again every frame |
+| 1 | **A light the hero carries**, with shadows, in the dark | At once. Things near the hero are lit, and shadows sweep around as they walk | `OmniLight3D` with shadows; `shadow_caster_mask` limits who casts | Nothing in the engine. Light it only in the dark, and give it a source, such as a lantern | One lamp with shadows, drawn again every frame |
 | 2 | **Spells that really light the scene** and cast shadows | At once, even at the edge of the eye | `OmniLight3D`. The fire on `review/claude-cloud-fire-magic` brings its own light | Nothing. Limit shadows to the one or two brightest spells | One more lamp for a short time |
 | 3 | **The world reacts to the walk**: cape, dust, footprints, grass | In motion, yes. The cape most, then dust and prints; the grass least | `MathdotCloth3D` on `review/claude-cloud-cloth`; spring bones for straps and hair; `bending_grass`; particles; `Decal` | Two small pieces: footprints that place and fade themselves, and grass that knows where people stand | Small. Cloth runs on the processor |
 | 4 | **Polished floors that mirror people** | On dark polished floors. In puddles seen from above hardly: water mirrors only about 3 to 4 % at that angle | Screen reflections; traced ones on `review/claude-cloud-reflections-3` | Nothing | Reflections are among the dearest effects |

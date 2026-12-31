@@ -129,7 +129,9 @@ Close relatives: terrain drawn column by column since the 1990s, [shadows on hei
 
 More detail on the hero and the target: see [detail/README.md](detail/README.md). Sharper sun shadows show clearly at a following camera's distance; bigger textures and finer models show only in close-ups.
 
-What else shows at that distance: see [aura/README.md](aura/README.md). Light with shadows that the hero or a spell brings along shows most, then cloth, dust and footprints in motion.
+**A zone of finer scene around the hero:** see [zone/README.md](zone/README.md). Denser grass, debris, raised ground and sharp shadows show clearly by day. The zone needs about 12 m with a soft edge of 4 m, so with a camera from above it is simpler to do it on all visible ground.
+
+Light and movement at that distance: see [aura/README.md](aura/README.md). Light with shadows that the hero or a spell brings along shows most, then cloth, dust and footprints in motion.
 
 ## Known ideas, and which could still help
 
