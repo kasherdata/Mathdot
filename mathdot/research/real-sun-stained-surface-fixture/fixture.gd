@@ -35,6 +35,11 @@ func run_fixture():
     floor_mat.shader = SHADER
     var floor_node = mesh_at(floor_mesh,Vector3.ZERO,floor_mat,false)
     world.add_child(floor_node)
+    var native_clear = StandardMaterial3D.new()
+    native_clear.albedo_color = Color(0.6,0.6,0.6).linear_to_srgb()
+    native_clear.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT
+    native_clear.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+    native_clear.roughness = 1.0
     # Actual glass mesh, shadow OFF. Opaque native shadow must not duplicate the modeled filter.
     # The acceptance camera omits it via render layer 2; the physical panel is present.
     var glass_mat = StandardMaterial3D.new()
@@ -66,10 +71,14 @@ func run_fixture():
     if not validate:
         DirAccess.make_dir_recursive_absolute(out)
     var rows = [
+        ["native_clear",Vector3(0.35,1.0,0.18),Color.WHITE,1.0,false,false,0.0,1],
         ["clear",Vector3(0.35,1.0,0.18),Color.WHITE,1.0,false,false,0.0,1],
         ["colored",Vector3(0.35,1.0,0.18),Color.WHITE,1.0,true,false,0.0,1],
         ["color_blocker",Vector3(0.35,1.0,0.18),Color.WHITE,1.0,true,true,0.0,1],
         ["clear_blocker",Vector3(0.35,1.0,0.18),Color.WHITE,1.0,false,true,0.0,1],
+        ["rotated_clear",Vector3(-0.44,1.0,0.27),Color.WHITE,1.0,false,false,0.0,1],
+        ["warm_clear",Vector3(-0.44,1.0,0.27),Color(1.0,0.57,0.22),1.0,false,false,0.0,1],
+        ["dim_clear",Vector3(-0.44,1.0,0.27),Color.WHITE,0.25,false,false,0.0,1],
         ["rotated",Vector3(-0.44,1.0,0.27),Color.WHITE,1.0,true,false,0.0,1],
         ["warm",Vector3(-0.44,1.0,0.27),Color(1.0,0.57,0.22),1.0,true,false,0.0,1],
         ["dim",Vector3(-0.44,1.0,0.27),Color.WHITE,0.25,true,false,0.0,1],
@@ -83,6 +92,7 @@ func run_fixture():
     assert(glass.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
     assert(blocker.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
     for row in rows:
+        floor_node.material_override = native_clear if row[0] == "native_clear" else floor_mat
         sun.look_at(-Vector3(row[1]).normalized(),Vector3(0,0,1))
         sun.light_color = row[2]
         sun.light_energy = row[3]
