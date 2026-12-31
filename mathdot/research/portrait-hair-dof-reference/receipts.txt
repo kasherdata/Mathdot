@@ -1,0 +1,88 @@
+{
+  "resolution": [
+    640,
+    480
+  ],
+  "lens_mm": 55,
+  "sensor_fit": "VERTICAL",
+  "sensor_height_mm": 32,
+  "vertical_fov_deg": 32.44038739120557,
+  "camera_origin": [
+    0.10000000149011612,
+    -1.5800000429153442,
+    1.559999942779541
+  ],
+  "camera_axis": [
+    -0.06313925981521606,
+    0.9976001977920532,
+    -0.028412645682692528
+  ],
+  "camera_world_matrix": [
+    [
+      0.9980031251907349,
+      -0.0017946779262274504,
+      0.06313925981521606,
+      0.10000000149011612
+    ],
+    [
+      0.06316475570201874,
+      0.028355909511446953,
+      -0.9976001977920532,
+      -1.5800000429153442
+    ],
+    [
+      -2.819745131832363e-11,
+      0.9995962977409363,
+      0.028412645682692528,
+      1.559999942779541
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "focus_axis_distance_m": 1.4857583094853908,
+  "apertures_fstop": [
+    2,
+    1.25
+  ],
+  "units": "meters",
+  "spp": 64,
+  "depth": "Cycles Z pass; distance semantics to be validated from known back wall; inf for transparent sky; first hit no alpha averaging",
+  "subjects": 38,
+  "backdrop_objects": 31,
+  "depth_convention_raw": "axis",
+  "depth_corner_axis_matches": 65774,
+  "depth_corner_ray_matches": 0,
+  "source_alpha_inferred": "premultiplied",
+  "packed_subject_alpha": "premultiplied (empirical composition inference)",
+  "packed_depth": "positive optical-axis meters, first-hit unfiltered; no pixel-coverage averaged depth",
+  "partial_alpha_count": 5019,
+  "partial_composite_rms": {
+    "premul": 0.03045167773962021,
+    "straight": 0.06499775499105453
+  }
+}
+RESULT pinhole 35.83723902399993
+RESULT background 31.123194709000018
+RESULT subject 8.540013962000103
+RESULT aperture_moderate 44.136155932000065
+RESULT aperture_strong 40.453773748
+
+hashes
+aperture_moderate.exr 6485b1411cc3cc7dba6bdc9f83182840ade93528e05282776e45c8da42727856 3581228
+aperture_strong.exr 779d8c494a1fa6c9597214a997b48972127d70de3f752fdbcefaf0e3e6553de5 3580687
+background.exr 88252d88df1cc0c02df768e8b7d276e73d4bb4fa0b0aff6aaa0450e9ac4a9e98 3571697
+background_depth_0001.exr 0673e429f999414b45c57d45b7d3b335c11a2720327fd3a1eff4fca5b303bc57 716644
+pinhole.exr fe6b3c9d86eb7c33c3280f67f91e0fae784b97303d643bdb82936a7ca26c218d 3580496
+pinhole_depth_0001.exr cb256a27cf587e4dffd05f5fecce26839e53ab5e48824b46bf8db8224024ab92 822699
+subject.exr 2f3fa84dbddfdcb94ed2ffff86d75183f7b3686ccc016580713b19238c9c43f3 829989
+subject_depth_0001.exr 05bc45a1fdd3a0b53e43aa913836f75f84b65af0ae8eef3260c3290910da2ad0 248570
+aperture_moderate.png f121c9b38109fd2577eec09035c17c500d90bd0d8c61ae85d8119ad675f11f9a 509482
+aperture_strong.png 1a26c7216ab09f089914b8aa726a35c06f6ca5384339c89e0c1a6d0f7d73b560 511552
+background.png be0a235dbf9e1032d5525eb5f741c0a43ce6461aee59d8404d52129c614a96ea 449157
+pinhole.png 869ef87d8614b3972a8fa3b4aff4981ad3994d185450bcae493baa7231b3e4a7 494372
+subject.png d95eededb80dc97f2c0cdf2730a24673174db5fedb8ad3dbd37a41f3b95b0d0d 266729
+inputs.npz 336cc0ef548f8cee2a32be901fd5c3e4cb5524184d8f0b4f3561b8e1db2e3ec6 15900633
