@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,052 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,083 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -31,3 +31,6 @@ At prior checkpoint 4460280874b9587895b2dfa21d4168f7ee434613, re-fetched TSVs 01
 
 
 29th canonical TSV: `p2-source-statements-29.tsv` blob `76b1910e073c6df1b4d4ac6251cae88297b0edcc`, 30 new distinct selected 2022 works / 60 exact source declaration/body excerpt anchors, prior inventory `ab64ba1096370fdbc68820b97157af87bb5b17d4`. Exact [research intake](https://github.com/kasherdata/Mathdot/tree/9b0594ed0bc9905ffa50c582d67ad8d0ae4cb5be/mathdot/research/public-proof-intake-1052). Prior 1,022 + 30 = 1,052 distinct selected works. No proof verification or native integration.
+
+
+30th canonical TSV: `p2-source-statements-30.tsv` blob `1d8a7fc2da49d1d659dff2b86249b4fe5f9b1cf3`, 31 new distinct selected 2021 works / 62 exact source declaration/body excerpt anchors, prior inventory `06a5884376695e0494405a393e0dbe0d02354924`. Exact [research intake](https://github.com/kasherdata/Mathdot/tree/4b08d892b4034958b25ccca3bc86b0c7f5bc908f/mathdot/research/public-proof-intake-1083). Prior 1,052 + 31 = 1,083 distinct selected works. No full verification/native integration.
