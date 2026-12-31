@@ -65,6 +65,20 @@ func mat(k:String)->ShaderMaterial:
 	m.set_shader_parameter("chart_bounds",ranges)
 	print(JSON.stringify({"kind":k,"actual_texture_bytes":bytes.size(),"bounds_count":T*T,"metadata_bytes":T*T*16+48,"uniform_count":shader.get_shader_uniform_list().size(),"shader_source_sha256":shader.code.sha256_text(),"template_full_triangles":32768}))
 	return m
+func ordinary_mat(k:String)->ShaderMaterial:
+	var dir=get_opt("assets","")
+	var d=JSON.parse_string(FileAccess.get_file_as_string(dir.path_join(k+".ordinary.json")))
+	var path=dir.path_join(k+".ordinary.rgba16")
+	var b=FileAccess.get_file_as_bytes(path)
+	assert(b.size()==M*M*8 and FileAccess.get_sha256(path)==d.sha256)
+	var im=Image.create_from_data(M,M,false,Image.FORMAT_RGBA16,b)
+	assert(im.get_data()==b)
+	var m=ShaderMaterial.new()
+	m.shader=load("res://ordinary.gdshader")
+	m.set_shader_parameter("direct_tex",ImageTexture.create_from_image(im))
+	m.set_shader_parameter("vector_scale",Vector3(d.scale[0],d.scale[1],d.scale[2]))
+	print(JSON.stringify({"ordinary":k,"actual_texture_bytes":b.size(),"uniform_count":m.shader.get_shader_uniform_list().size()}))
+	return m
 func go():
 	for a in OS.get_cmdline_user_args():
 		var p=a.split("=",true,1)
@@ -73,6 +87,8 @@ func go():
 	var mats={}
 	for k in ["ornate","ornate_chip"]:
 		var m=mat(k)
+		var ordinary=ordinary_mat(k)
+		if get_opt("baseline","0")=="1":m=ordinary
 		if m!=null:mats[k]=m
 		else:print("REFUSE ",k," no selected safe fused candidate")
 	if get_opt("action","validate")=="validate":
@@ -125,5 +141,5 @@ func go():
 		await RenderingServer.frame_post_draw
 		print(JSON.stringify({"frame":i,"fps":Performance.get_monitor(Performance.TIME_FPS),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"buffer":Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED),"texture":Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED)}))
 		if i in [0,39,79,119]:
-			assert(root.get_texture().get_image().save_png(get_opt("out","").path_join(k+".fused."+str(view)+"."+str(i)+".png"))==OK)
+			assert(root.get_texture().get_image().save_png(get_opt("out","").path_join(k+(".ordinary." if get_opt("baseline","0")=="1" else ".fused.")+str(view)+"."+str(i)+".png"))==OK)
 	quit()
