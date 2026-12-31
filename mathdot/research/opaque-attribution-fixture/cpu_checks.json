@@ -11,7 +11,9 @@
         "construction": {
           "bad_indices_or_priorities": 0,
           "bad_light_state": 0,
+          "bad_normal_state": 0,
           "bad_plane_state": 0,
+          "bad_uv_state": 0,
           "complement_errors": 0,
           "constructed_indices": 6,
           "constructed_vertices": 4,
@@ -26,6 +28,8 @@
           "logical_fetches_per_fragment": 2,
           "logical_triangles": 2,
           "material_resources": 1,
+          "normal_count": 4,
+          "normal_max_error": 0.0000215798445424298,
           "tex_size": 64,
           "uv_count": 4
         },
@@ -39,7 +43,9 @@
         "construction": {
           "bad_indices_or_priorities": 0,
           "bad_light_state": 0,
+          "bad_normal_state": 0,
           "bad_plane_state": 0,
+          "bad_uv_state": 0,
           "complement_errors": 0,
           "constructed_indices": 98304,
           "constructed_vertices": 16641,
@@ -54,6 +60,8 @@
           "logical_fetches_per_fragment": 2,
           "logical_triangles": 32768,
           "material_resources": 1,
+          "normal_count": 16641,
+          "normal_max_error": 0.0000215798445424298,
           "tex_size": 64,
           "uv_count": 16641
         },
@@ -67,7 +75,9 @@
         "construction": {
           "bad_indices_or_priorities": 0,
           "bad_light_state": 0,
+          "bad_normal_state": 0,
           "bad_plane_state": 0,
+          "bad_uv_state": 0,
           "complement_errors": 0,
           "constructed_indices": 6,
           "constructed_vertices": 4,
@@ -82,6 +92,8 @@
           "logical_fetches_per_fragment": 64,
           "logical_triangles": 16,
           "material_resources": 8,
+          "normal_count": 4,
+          "normal_max_error": 0.0000215798445424298,
           "tex_size": 64,
           "uv_count": 4
         },
@@ -95,7 +107,9 @@
         "construction": {
           "bad_indices_or_priorities": 0,
           "bad_light_state": 0,
+          "bad_normal_state": 0,
           "bad_plane_state": 0,
+          "bad_uv_state": 0,
           "complement_errors": 0,
           "constructed_indices": 6,
           "constructed_vertices": 4,
@@ -110,6 +124,8 @@
           "logical_fetches_per_fragment": 64,
           "logical_triangles": 16,
           "material_resources": 8,
+          "normal_count": 4,
+          "normal_max_error": 0.0000215798445424298,
           "tex_size": 64,
           "uv_count": 4
         },
@@ -123,7 +139,9 @@
         "construction": {
           "bad_indices_or_priorities": 0,
           "bad_light_state": 0,
+          "bad_normal_state": 0,
           "bad_plane_state": 0,
+          "bad_uv_state": 0,
           "complement_errors": 0,
           "constructed_indices": 24,
           "constructed_vertices": 9,
@@ -138,6 +156,8 @@
           "logical_fetches_per_fragment": 0,
           "logical_triangles": 64,
           "material_resources": 1,
+          "normal_count": 9,
+          "normal_max_error": 0.0000215798445424298,
           "tex_size": 64,
           "uv_count": 9
         },
@@ -151,7 +171,9 @@
         "construction": {
           "bad_indices_or_priorities": 0,
           "bad_light_state": 0,
+          "bad_normal_state": 0,
           "bad_plane_state": 0,
+          "bad_uv_state": 0,
           "complement_errors": 0,
           "constructed_indices": 6,
           "constructed_vertices": 4,
@@ -166,6 +188,8 @@
           "logical_fetches_per_fragment": 128,
           "logical_triangles": 2,
           "material_resources": 1,
+          "normal_count": 4,
+          "normal_max_error": 0.0000215798445424298,
           "tex_size": 1024,
           "uv_count": 4
         },
@@ -177,7 +201,9 @@
       }
     ],
     "texture_rgb_complement_total": 3207168,
-    "no_gpu": true
+    "no_gpu": true,
+    "normal_packing_max_error": 0.0000215798445424298,
+    "normal_tolerance": 0.0001
   },
   "standalone_glsl_shaderc": [
     {
