@@ -16,7 +16,7 @@ Godot's screen-space reflections only know what is on the screen, and stop at ro
    - Without SDFGI, only the first step runs, and it fades at the screen's edges like the ordinary effect.
 2. **Resolve**. Each pixel borrows up to ten rays from neighbors on the same surface. Each counts by how much its light matters in this pixel's own highlight, divided by the chance that the ray was drawn.
 3. **Blend over time**. A reflection moves differently from the floor it's on. So the old pixel is looked up twice, once for the floor and once for the mirror image, and the better fit wins. What the neighbors see now limits what the past may add.
-4. **Smooth**. Three passes with growing steps, no wider than the highlight is at that distance. Mirrors stay untouched.
+4. **Smooth**. Three passes with growing steps, no wider than the highlight is at that distance. Mirrors stay untouched. Each pass reads 12 of the 24 neighbors, like the black fields of a chessboard: half the price, and no difference to see.
 
 The scene shader then lays the result over the ordinary reflected light, as it does with screen-space reflections.
 

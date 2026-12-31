@@ -1,5 +1,13 @@
 # All new picture features in one build, third round
 
+> **This branch, `review/claude-cloud-reflections-3`,** is `review/claude-cloud-visible-gi-3` with the two faults from round 3 repaired and cheaper reflections. It will be part of the next combined build, so there's nothing to time here alone.
+>
+> - **Orange specks in the water:** they weren't the traced reflections. The water drew highlights of the lamps as if they were points: hard dots on each wave. Lamps now have a soft highlight (`water_surface.gdshader`). The sun is as before.
+> - **Blue leaves on Vulkan:** `trace_voxels()` in `detail_gi.glsl` left its light unset when a ray met nothing, and one caller used it anyway: for places that the last frame didn't show. So it only happened to what had just come into the picture. Direct3D 12 seems to put 0 there. With a blue value put there on purpose, the same leaves turn blue on the cloud. **Please check on the card:** `--only running-3` with Vulkan.
+> - **Traced reflections, cascade at a hit:** a `switch` with constant numbers, as you found for `sdfgi_integrate.glsl`.
+> - **Traced reflections, cheaper:** smoothing and blending look at every other neighbor, and the smoothing no longer reads the depth buffer. "Trace Reflections" takes 48 % less time on the software driver, in the palace and in the square from above. Pictures: 0.11 of 255 apart on average, as much as two frames in a row. How much the card saves isn't known.
+> - New keys of the square: `mirror=0` (no reflections in the water), `cam=sea`, `night=1`.
+
 > **This branch, `review/claude-cloud-visible-gi-3`,** is `review/claude-cloud-together-3` (7aa5a6e2) plus the third version of the bounced light. It was timed on the PC, and it now has the index mark that the PC's Claude found, so both drivers should give the same picture. Everything below also works here.
 >
 > `--set light3` runs only the bounced light, ten rows and two sheets for each driver. It is worth another run when the PC is free, because four small repairs were taken out since:
