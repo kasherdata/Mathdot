@@ -49,7 +49,7 @@ func coverage_material(d:Dictionary,mode:String,tint:Color,samples:int,size:floa
   return (float(a*16u+b*4u+c)+0.5)/64.0;
  }
  """+helper+"\nvoid fragment(){\n float c=clamp(fixed_alpha>=0.0?fixed_alpha:"+expr+",0.0,1.0);\n"
- if round_count:shader_code+=" float z=c*sample_count; c=(floor(z)+float(ordered_rank(ivec2(FRAGCOORD.xy))<fract(z)))/sample_count;\n"
+ if round_count:shader_code+=" float z=c*sample_count; c=(floor(z)+(ordered_rank(ivec2(FRAGCOORD.xy))<fract(z)?1.0:0.0))/sample_count;\n"
  # No ALPHA_SCISSOR_THRESHOLD, ALPHA_HASH_SCALE, ALPHA_ANTIALIASING_EDGE or ALPHA_TEXTURE_COORDINATE.
  # Native transparent blend + alpha-to-one behavior must be measured; no per-sample count access.
  shader_code+=" ALBEDO=tint; ALPHA=c;\n}"
@@ -89,7 +89,7 @@ func run()->void:
  var samples:=int(opts.samples)
  var size:=float(opts.size)
  var out:String=opts.out
- if out.is_empty() or not out.is_absolute_path() or not samples in [1,4,8] or not test in ["single","constant","overlap","shadow","shadow_clear"]:
+ if out.is_empty() or not out.is_absolute_path() or not (samples in [1,4,8]) or not (test in ["single","constant","overlap","shadow","shadow_clear"]):
   push_error("Provide absolute out dir; samples 1/4/8; test single/constant/overlap/shadow/shadow_clear")
   quit(2);return
  if not ClassDB.class_exists("MathdotCoverageMask"):
@@ -100,7 +100,7 @@ func run()->void:
   push_error("No RenderingDevice, no hardware claim")
   quit(4);return
  var cov:=mode.begins_with("coverage_")
- if cov and not mode in ["coverage_plain","coverage_one","coverage_one_round","coverage_one_manual","coverage_one_opaque_depth","coverage_one_prepass"]:
+ if cov and not (mode in ["coverage_plain","coverage_one","coverage_one_round","coverage_one_manual","coverage_one_opaque_depth","coverage_one_prepass"]):
   push_error("Unknown coverage mode");quit(2);return
  if test=="constant" and not cov:
   push_error("Constant swatches are coverage-mode controls");quit(2);return
