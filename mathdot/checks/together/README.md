@@ -2,10 +2,11 @@
 
 > **This branch, `review/claude-cloud-visible-gi-3`,** is `review/claude-cloud-together-3` (7aa5a6e2) plus the third version of the bounced light. It was timed on the PC, and it now has the index mark that the PC's Claude found, so both drivers should give the same picture. Everything below also works here.
 >
-> `--set light3` runs only the bounced light, ten rows and two sheets for each driver. It is worth another run when the PC is free, because four small repairs were taken out since:
+> `--set light3` runs only the bounced light, ten rows and two sheets for each driver. It is worth another run when the PC is free, because four small repairs were taken out since, and two faults repaired:
 >
 > 1. "Vulkan against Direct3D 12": still below 1 for all rows?
-> 2. "Against a path tracer": `face` 5.5, `hall` 5.2 and `hall-turned` 7.2 on the cloud. With the repairs, the card had 5.7, 7.2 and 7.5.
+> 2. "Against a path tracer": `face` 5.5, `hall` 5.2 and `hall-turned` 5.3 on the cloud. The card had 5.7, 7.2 and 7.5. If the cause was found, `hall` comes down there too: its ceiling and arches were too bright and too blue.
+> 3. Is `new` still as cheap as last time (4.19 ms for `hall` on Direct3D 12, 4.25 ms on Vulkan)?
 
 Branch `review/claude-cloud-together-3`. It holds today's `mathdot-4.8` (ab4874fe) and everything the cloud has published for Mathdot's picture, each off until switched on. It replaces `review/claude-cloud-together-2`.
 
