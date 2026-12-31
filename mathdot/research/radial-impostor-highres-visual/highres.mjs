@@ -34,7 +34,7 @@ function makeHigh(shapeName,view=0){
  label(6,6,shapeName+" VIEW "+(view+1)+" 128 X 128");label(6,17,"TOP SHADED  BOTTOM CAMERA-SPACE NORMALS  CENTERED R16");
  let counts=[],hitsRef=[];
  for(let j=0;j<4;j++){const X=6+j*(res+6);label(X,30,names[j]);let n=0,mismatch=0;
- for(let y=0;y<res;y++)for(let x=0;x<res;x++){let p=add(mul(right,extent*((x+.5)/res-.5)),mul(up,extent*(.5-(y+.5)/res)))),I=renderHit(sh,methods[j],p,k),idx=x+y*res;if(j===0)hitsRef[idx]=!!I;else if(hitsRef[idx]!==!!I)mismatch++;
+ for(let y=0;y<res;y++)for(let x=0;x<res;x++){let p=add(mul(right,extent*((x+.5)/res-.5)),mul(up,extent*(.5-(y+.5)/res))),I=renderHit(sh,methods[j],p,k),idx=x+y*res;if(j===0)hitsRef[idx]=!!I;else if(hitsRef[idx]!==!!I)mismatch++;
  let C=[18,22,29],N=C;if(I){n++;let nl=Math.max(0,dot(I.n,light)),nh=Math.max(0,dot(I.n,halfway)),S=.09+.62*nl+.53*nh**50;C=[1,.79,.58].map(ch=>Math.round(255*Math.sqrt(clamp(ch*S,0,1))));N=[dot(I.n,right),dot(I.n,up),dot(I.n,k)].map(n=>Math.round(clamp(.5+.5*n,0,1)*255))}
  pixel(X+x,41+y,C);pixel(X+x,41+res+6+y,N);}
  counts.push({method:names[j],hits:n,silhouetteMismatch:mismatch});}
