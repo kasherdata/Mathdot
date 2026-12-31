@@ -1,0 +1,89 @@
+bb8f087c9a2e0d39d4b307a480c6625fa29bbdaa83073e72d2938c045f97b454  out/blank0.png
+ed8bbafe075cb60993af94670ffd1e3be0b76c3acea842bff4331190698a9aae  out/blank1.png
+f4f48e27852a3e2557fc6cf4898986216fcb11fdcfd787f0f3dc79f384d19c3d  out/blank2.png
+7aace0885e1cc45832ec96c4f82ff54f8f9087917d42d7089103d4083231865f  out/flat0.png
+010acd6237b1ee8885d990521fe60fbcbc0f4c0755c8dd92b3b7a52d4d3f92a7  out/flat1.png
+0cc15a96f53e0a8c1fc537b5f572b2ad3f1a0c27a35beb3a8f6dbcbc859971cb  out/flat2.png
+48add533aa484361aa499c745857e4bdeac46f03b0b7d4c18982fca234a12d14  out/ref0.png
+68391e3fceb01733d52135150d4691bcd5be7a2508a66943d78b9f015590cac5  out/ref1.png
+17a902ab8d7671ee11be123666f5d7a2b581a1b33b7d8a5b3c11cad02c49207b  out/ref2.png
+f5d3e98d09fe12858d759b5865ca9cb0f724bf536498ad2a076d1355116cb594  out/camera0.npz
+e5cc9cf73dfba24b870e3f911ce60ca18794a5a9ec6948d4aad7dd4a330b0e67  out/camera1.npz
+47d2feb17568e3cd7d3d4f0f8b2da23797c6f6161543f216dc107268c9e029b0  out/camera2.npz
+f23ccc89980123c53fa771a1f874e9ba370d1424b70534ed677a86930af42672  out/textures.npz
+4b861bdaeea0d6d54394e0cf0a1250cbcef48b0e8e467ee9c9945e1b4ef7fe6f  out/sheet0.jpg
+68124d29115d1c26d4876618b0eb686c1db4a631f4651ccc88ec625c566ecc74  out/sheet1.jpg
+f8962ffb243c8dc090d822095a1da045202971b3d625071ec58d6b0714935080  out/sheet2.jpg
+{
+  "resolution": [
+    640,
+    360
+  ],
+  "focal_pixels": 465,
+  "positions": [
+    [
+      0.0,
+      -10.0,
+      3.0
+    ],
+    [
+      2.5,
+      -9.4,
+      3.2
+    ],
+    [
+      -3.6,
+      -9.0,
+      2.6
+    ]
+  ],
+  "target": [
+    0.0,
+    0.0,
+    2.1
+  ],
+  "centers": [
+    -3.0,
+    0.0,
+    3.0
+  ],
+  "room_bounds": [
+    [
+      -1.15,
+      1.15
+    ],
+    [
+      0,
+      2.6
+    ],
+    [
+      0.7,
+      3.4
+    ]
+  ],
+  "face_order": [
+    "back",
+    "left",
+    "right",
+    "floor",
+    "ceiling"
+  ],
+  "aperture": [
+    [
+      -0.78,
+      0.78
+    ],
+    [
+      1.12,
+      2.82
+    ]
+  ],
+  "photo_camera": [
+    0.0,
+    -10.0,
+    3.0
+  ],
+  "subpixel_display": 4,
+  "third_room": "actual protruding chest negative",
+  "color": "linear authored prelit RGB, static, no physical illumination claim"
+}
