@@ -1,0 +1,242 @@
+[
+  {
+    "mode": 0,
+    "bits": 12,
+    "depth_only": false,
+    "spv_bytes": 7840,
+    "sha256": "4415a12636cd5a0bb86991198d4c5764c4fa77a8dd7a6f936516a80913c206f7",
+    "static_image_fetch": 4,
+    "static_loop": 2,
+    "static_branch_conditional": 10
+  },
+  {
+    "mode": 0,
+    "bits": 12,
+    "depth_only": true,
+    "spv_bytes": 4248,
+    "sha256": "18166bd0fe07b068a88fb292d82a190a07e5dafd6325d008033d702322e7484f",
+    "static_image_fetch": 2,
+    "static_loop": 0,
+    "static_branch_conditional": 2
+  },
+  {
+    "mode": 0,
+    "bits": 20,
+    "depth_only": false,
+    "spv_bytes": 8924,
+    "sha256": "0c650077e4b29647038d9d4762c1557730025248eb89d5643c23c978b1af22c7",
+    "static_image_fetch": 4,
+    "static_loop": 2,
+    "static_branch_conditional": 14
+  },
+  {
+    "mode": 0,
+    "bits": 20,
+    "depth_only": true,
+    "spv_bytes": 4848,
+    "sha256": "c06ee4ab839d835cd96e2a090c16a70108f6f5a5501534ff7c2ea689ca285c30",
+    "static_image_fetch": 2,
+    "static_loop": 0,
+    "static_branch_conditional": 4
+  },
+  {
+    "mode": 1,
+    "bits": 12,
+    "depth_only": false,
+    "spv_bytes": 5056,
+    "sha256": "8062eae6e24ce70023c219a51e3b33b827438cb0ddc5da7e749e5e9456a6726f",
+    "static_image_fetch": 3,
+    "static_loop": 0,
+    "static_branch_conditional": 3
+  },
+  {
+    "mode": 1,
+    "bits": 12,
+    "depth_only": true,
+    "spv_bytes": 4248,
+    "sha256": "18166bd0fe07b068a88fb292d82a190a07e5dafd6325d008033d702322e7484f",
+    "static_image_fetch": 2,
+    "static_loop": 0,
+    "static_branch_conditional": 2
+  },
+  {
+    "mode": 1,
+    "bits": 20,
+    "depth_only": false,
+    "spv_bytes": 5656,
+    "sha256": "ef1b566080b7840ce7ab51fa5a173bd78e08439c5301215c1dbeaad263a4cb48",
+    "static_image_fetch": 3,
+    "static_loop": 0,
+    "static_branch_conditional": 5
+  },
+  {
+    "mode": 1,
+    "bits": 20,
+    "depth_only": true,
+    "spv_bytes": 4848,
+    "sha256": "c06ee4ab839d835cd96e2a090c16a70108f6f5a5501534ff7c2ea689ca285c30",
+    "static_image_fetch": 2,
+    "static_loop": 0,
+    "static_branch_conditional": 4
+  },
+  {
+    "mode": 2,
+    "bits": 12,
+    "depth_only": false,
+    "spv_bytes": 3424,
+    "sha256": "fca9b2c73b8aaa2ea7badd10b72741cdc7d54edc82cb163cc890ea174c422502",
+    "static_image_fetch": 2,
+    "static_loop": 2,
+    "static_branch_conditional": 6
+  },
+  {
+    "mode": 2,
+    "bits": 12,
+    "depth_only": true,
+    "spv_bytes": 1516,
+    "sha256": "d953ac3d2cfe64cf50a5e523210eaf968a8a02859d28f6eed38afff4582be9aa",
+    "static_image_fetch": 1,
+    "static_loop": 0,
+    "static_branch_conditional": 0
+  },
+  {
+    "mode": 2,
+    "bits": 20,
+    "depth_only": false,
+    "spv_bytes": 3424,
+    "sha256": "b2f9e979215f38224e61133377c173ef291c7c417d27917150d97416c3b55344",
+    "static_image_fetch": 2,
+    "static_loop": 2,
+    "static_branch_conditional": 6
+  },
+  {
+    "mode": 2,
+    "bits": 20,
+    "depth_only": true,
+    "spv_bytes": 1516,
+    "sha256": "dd82b10e738eeee81eca7a39ec6405e89ecfda630932dacaec415c04afc5f86c",
+    "static_image_fetch": 1,
+    "static_loop": 0,
+    "static_branch_conditional": 0
+  },
+  {
+    "mode": 3,
+    "bits": 12,
+    "depth_only": false,
+    "spv_bytes": 752,
+    "sha256": "84ae1b933aabe8491900ebbf8c0d8c55986114593a80fcfb7c68c3a5c26e923a",
+    "static_image_fetch": 0,
+    "static_loop": 0,
+    "static_branch_conditional": 0
+  },
+  {
+    "mode": 3,
+    "bits": 12,
+    "depth_only": true,
+    "spv_bytes": 740,
+    "sha256": "ff8b76b3e5e51d56d16886cc38e57e7de9b7843a191cbf540d2c3370775c3964",
+    "static_image_fetch": 0,
+    "static_loop": 0,
+    "static_branch_conditional": 0
+  },
+  {
+    "mode": 3,
+    "bits": 20,
+    "depth_only": false,
+    "spv_bytes": 752,
+    "sha256": "b0a8f66bd39c2299cdc1fc8475a674311e73eead392ace21b2be5cf0e0c53748",
+    "static_image_fetch": 0,
+    "static_loop": 0,
+    "static_branch_conditional": 0
+  },
+  {
+    "mode": 3,
+    "bits": 20,
+    "depth_only": true,
+    "spv_bytes": 740,
+    "sha256": "57e363f1b642bf3be5458cd1261f3aa01a470d9e275ebc027b53a4efcc957891",
+    "static_image_fetch": 0,
+    "static_loop": 0,
+    "static_branch_conditional": 0
+  },
+  {
+    "mode": 4,
+    "bits": 12,
+    "depth_only": false,
+    "spv_bytes": 6264,
+    "sha256": "0fc9ac68dea1fb17ac86eca23c404e4b3ae30208884e28715396d65832d8a8f0",
+    "static_image_fetch": 2,
+    "static_loop": 2,
+    "static_branch_conditional": 8
+  },
+  {
+    "mode": 4,
+    "bits": 12,
+    "depth_only": true,
+    "spv_bytes": 3412,
+    "sha256": "e91b434d95a76c79dfe2e63141ac6e3fb09afad39cfa93c19b504c5cc2c4cbf7",
+    "static_image_fetch": 1,
+    "static_loop": 0,
+    "static_branch_conditional": 1
+  },
+  {
+    "mode": 4,
+    "bits": 20,
+    "depth_only": false,
+    "spv_bytes": 7348,
+    "sha256": "cb59d5b437259f5a54cdbe5332f28562c8fa9d33c7384b55ec22d6ff960de3ea",
+    "static_image_fetch": 2,
+    "static_loop": 2,
+    "static_branch_conditional": 12
+  },
+  {
+    "mode": 4,
+    "bits": 20,
+    "depth_only": true,
+    "spv_bytes": 4012,
+    "sha256": "acd18f32ee1c1be84219a9e79c27bdf47ab7c25b4a1c7420e746a2c356fbde17",
+    "static_image_fetch": 1,
+    "static_loop": 0,
+    "static_branch_conditional": 3
+  },
+  {
+    "mode": 5,
+    "bits": 12,
+    "depth_only": false,
+    "spv_bytes": 4200,
+    "sha256": "6a42a7d3bd002a116f6947b8438b2764885a7015c442e63820509a688d89a8eb",
+    "static_image_fetch": 2,
+    "static_loop": 0,
+    "static_branch_conditional": 2
+  },
+  {
+    "mode": 5,
+    "bits": 12,
+    "depth_only": true,
+    "spv_bytes": 3412,
+    "sha256": "e91b434d95a76c79dfe2e63141ac6e3fb09afad39cfa93c19b504c5cc2c4cbf7",
+    "static_image_fetch": 1,
+    "static_loop": 0,
+    "static_branch_conditional": 1
+  },
+  {
+    "mode": 5,
+    "bits": 20,
+    "depth_only": false,
+    "spv_bytes": 4800,
+    "sha256": "3704b61d8f8824c95da237eb1eaa4b18786b6bd796e9b9cc17701b996c80e994",
+    "static_image_fetch": 2,
+    "static_loop": 0,
+    "static_branch_conditional": 4
+  },
+  {
+    "mode": 5,
+    "bits": 20,
+    "depth_only": true,
+    "spv_bytes": 4012,
+    "sha256": "acd18f32ee1c1be84219a9e79c27bdf47ab7c25b4a1c7420e746a2c356fbde17",
+    "static_image_fetch": 1,
+    "static_loop": 0,
+    "static_branch_conditional": 3
+  }
+]
