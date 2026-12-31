@@ -151,7 +151,7 @@ def run():
   mat.node_tree.nodes.get('Principled BSDF').inputs['Sheen Weight'].default_value=she
  def illumination(kind):
   if kind=='rim':
-   front.data.energy=.025;back.data.energy=.30;fill.data.energy=.008
+   front.data.energy=.028;back.data.energy=.15;fill.data.energy=.012
   elif kind=='front':
    front.data.energy=.20;back.data.energy=.015;fill.data.energy=.025
   else:
@@ -161,12 +161,13 @@ def run():
   for mode in ['skin','curved','sheen_0.3']:
    choose(mode);render(scene,out,'preview_'+mode,24,256)
   return
- for kind in ['rim','front']:
+ still=['rim'] if '--rim-only' in args else ['front'] if '--front-only' in args else [] if '--motion-only' in args else ['rim','front']
+ for kind in still:
   illumination(kind)
   for mode in ['smooth','skin','sheen_0.15','sheen_0.3','sheen_0.6','curved','straight']:
-   choose(mode);render(scene,out,kind+'_'+mode,48,384)
+   choose(mode);render(scene,out,kind+'_'+mode,64,384)
  # motion: identical geometry, moving camera and light, fewer samples; keep seed constant.
- for k in range(5):
+ for k in ([] if '--rim-only' in args or '--front-only' in args else range(5)):
   t=(k-2)*.009
   cam.location=(.006+t,-.060,.004+0.003*t);aim(cam,(.006,0,.001))
   back.location=(.025,.022+2*t,.018);aim(back,(.010,0,0));illumination('rim')
@@ -175,6 +176,6 @@ def run():
  # Independent noise control at central pose high-quality same exposure.
  cam.location=(.006,-.060,.004);aim(cam,(.006,0,.001))
  back.location=(.025,.022,.018);aim(back,(.010,0,0));illumination('rim');choose('curved')
- render(scene,out,'rim_curved_repeat',48,384,seed=2041)
+ if 'rim' in still:render(scene,out,'rim_curved_repeat',64,384,seed=2041)
  (out/'geometry.json').write_text(json.dumps({'area_mm2':area,'count':len(P),'length_mm':float(length.mean()*1e3),'diam_um':float(diameter.mean()*1e6),'max_curve_deviation_um':float(np.max(np.linalg.norm(curved-straight,axis=2))*1e6)}))
 if __name__=='__main__':run()
