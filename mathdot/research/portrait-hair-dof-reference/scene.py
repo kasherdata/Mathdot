@@ -138,7 +138,7 @@ for i in range(12):
     uv('small background highlight',(x,1.66,z),(.017,.017,.017),cream,bg)
 # perspective camera: near portrait intended 640x480
 def aim(o,p):o.rotation_euler=(Vector(p)-o.location).to_track_quat('-Z','Y').to_euler()
-bpy.ops.object.camera_add(location=(.10,-1.25,1.56));cam=bpy.context.object;scene.camera=cam;aim(cam,(0,0,1.515));cam.data.lens=55;cam.data.sensor_fit='VERTICAL';cam.data.sensor_height=32
+bpy.ops.object.camera_add(location=(.10,-1.58,1.56));cam=bpy.context.object;scene.camera=cam;aim(cam,(0,0,1.515));cam.data.lens=55;cam.data.sensor_fit='VERTICAL';cam.data.sensor_height=32
 eye=Vector((0,-.096,1.595));axis=cam.rotation_euler.to_matrix()@Vector((0,0,-1));focus=(eye-cam.location).dot(axis);cam.data.dof.focus_distance=focus;cam.data.dof.aperture_blades=0
 def light(name,loc,power,size,c,target):
     d=bpy.data.lights.new(name,'AREA');d.energy=power;d.shape='DISK';d.size=size;d.color=c;o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);o.location=loc;aim(o,target)
@@ -161,6 +161,7 @@ def render(name,ap=None,fg_visible=True,bg_visible=True,transparent=False):
     s.file_format='PNG';s.color_mode='RGBA';s.color_depth='8';bpy.data.images['Render Result'].save_render(os.path.join(OUT,name+'.png'),scene=scene)
     print('RESULT',name,time.monotonic()-ts,flush=True)
 # metadata for camera-axis depth conversion
+bpy.context.view_layer.update()
 meta={'resolution':[640,480],'lens_mm':55,'sensor_fit':'VERTICAL','sensor_height_mm':32,'vertical_fov_deg':math.degrees(2*math.atan(32/(2*55))),'camera_origin':list(cam.location),'camera_axis':list(axis),'camera_world_matrix':[list(r) for r in cam.matrix_world],'focus_axis_distance_m':focus,'apertures_fstop':[2,1.25],'units':'meters','spp':SPP,'depth':'Cycles Z pass; distance semantics to be validated from known back wall; inf for transparent sky; first hit no alpha averaging','subjects':len(fg),'backdrop_objects':len(bg)}
 print('META',json.dumps(meta),flush=True);open(os.path.join(OUT,'metadata.json'),'w').write(json.dumps(meta,indent=2))
 # Save actual source scene before render for reproducibility, paths only temporary.
