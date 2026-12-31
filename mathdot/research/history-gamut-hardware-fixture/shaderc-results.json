@@ -100,6 +100,46 @@
     "loop_merge": 4
   },
   {
+    "fixture": "packet",
+    "mode": 10,
+    "status": 0,
+    "diagnostic": "",
+    "bytes": 6512,
+    "static_instructions": 373,
+    "image_sample_explicit_lod": 0,
+    "loop_merge": 4
+  },
+  {
+    "fixture": "packet",
+    "mode": 11,
+    "status": 0,
+    "diagnostic": "",
+    "bytes": 6068,
+    "static_instructions": 349,
+    "image_sample_explicit_lod": 0,
+    "loop_merge": 4
+  },
+  {
+    "fixture": "packet",
+    "mode": 12,
+    "status": 0,
+    "diagnostic": "",
+    "bytes": 6512,
+    "static_instructions": 373,
+    "image_sample_explicit_lod": 0,
+    "loop_merge": 4
+  },
+  {
+    "fixture": "packet",
+    "mode": 13,
+    "status": 0,
+    "diagnostic": "",
+    "bytes": 6548,
+    "static_instructions": 375,
+    "image_sample_explicit_lod": 0,
+    "loop_merge": 4
+  },
+  {
     "fixture": "frame",
     "mode": 0,
     "status": 0,
@@ -196,6 +236,46 @@
     "diagnostic": "",
     "bytes": 9856,
     "static_instructions": 562,
+    "image_sample_explicit_lod": 1,
+    "loop_merge": 8
+  },
+  {
+    "fixture": "frame",
+    "mode": 10,
+    "status": 0,
+    "diagnostic": "",
+    "bytes": 10280,
+    "static_instructions": 582,
+    "image_sample_explicit_lod": 1,
+    "loop_merge": 8
+  },
+  {
+    "fixture": "frame",
+    "mode": 11,
+    "status": 0,
+    "diagnostic": "",
+    "bytes": 9852,
+    "static_instructions": 559,
+    "image_sample_explicit_lod": 1,
+    "loop_merge": 8
+  },
+  {
+    "fixture": "frame",
+    "mode": 12,
+    "status": 0,
+    "diagnostic": "",
+    "bytes": 10296,
+    "static_instructions": 583,
+    "image_sample_explicit_lod": 1,
+    "loop_merge": 8
+  },
+  {
+    "fixture": "frame",
+    "mode": 13,
+    "status": 0,
+    "diagnostic": "",
+    "bytes": 10332,
+    "static_instructions": 585,
     "image_sample_explicit_lod": 1,
     "loop_merge": 8
   }
