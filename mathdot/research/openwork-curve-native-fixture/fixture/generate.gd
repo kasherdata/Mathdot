@@ -218,7 +218,7 @@ func importer_controls() -> Dictionary:
 					best=ix
 			picked[q].append(compact(source,best))
 	for q in ["low","mid"]:
-		var nm := "official_nearest_"+q+"_attr"
+		var nm: String = "official_nearest_"+q+"_attr"
 		var r:=make_mesh(nm,picked[q],true)
 		rows[nm]=save_reload(nm,r,picked[q],true)
 		targets[q]=rows[nm].native.triangles
