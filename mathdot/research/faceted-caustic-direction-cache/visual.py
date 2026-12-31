@@ -16,7 +16,7 @@ font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',14)
 bold=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',18)
 for f in [9,34]:
     sheet=Image.new('RGB',(W+24,810),(19,23,29));d=ImageDraw.Draw(sheet)
-    d.text((12,8),'Actual moving sun: authored virtual crystal caustics',font=bold,fill='white')
+    d.text((12,8),'Modeled moving sun: virtual crystal caustics',font=bold,fill='white')
     d.text((12,34),'Frame '+str(f)+(' - known blocker; cache refuses; live result' if f==34 else ' - intermediate direction, no baked fixed projection'),font=font,fill=(190,198,207))
     for j,(n,l) in enumerate([('bankref','Live 9 bands / 16 directions, exact footprint'),('banklive3','Live 3 bands / 16 directions'),('bank3','3-layer transported cache (or exact live fallback)'),('bank27','27-layer transported cache (or exact live fallback)')]):
         a=np.fromfile(root/f'{n}-{f}.bin').reshape(H,W,3)
