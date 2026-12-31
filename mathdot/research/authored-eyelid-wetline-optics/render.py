@@ -3,7 +3,7 @@ All modes use the same eyeball pigment/coat, eyelid shape and sparse lashes.
 """
 import bpy,numpy as np,math,sys
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Vector, Matrix
 PI=math.pi;R=.0125
 def globe_z(x,y):return math.sqrt(max(.000001**2,R*R-x*x-y*y))
 def aperture(phi):
@@ -70,7 +70,7 @@ def lashes(mat):
    # Follow lid outward and forward with progressive curl, conservative sparse lashes.
    tangent=np.array([-n[1],n[0]]);splay=.38*(a-.5)+rng.uniform(-.17,.17)
    radial=(n+tangent*splay);radial/=np.linalg.norm(radial)
-   pts=[];rs=[];rad=rng.uniform(.000025,.000044)
+   pts=[];rs=[];rad=rng.uniform(.000037,.000058)
    for j in range(10):
     q=j/9;xy=root[:2]+length*radial*(.44*q+.56*q*q)
     zz=root[2]+length*(.62*q-.20*q*q)
@@ -95,9 +95,9 @@ def wetline(mat,geom=True):
     z=(1-q)*outer[2]+q*inner[2]
     g=globe_z(*xy)+.000012
     if geom:
-     z=max(g,z+.00011*taper*math.sin(PI*q)**.9-.000045*math.sin(2*PI*q))
+     z=max(g+.000010,z+.000026+.000080*taper*(math.sin(PI*q)**2))
      if side==1:z=min(g-.000045,z-.000065)
-    else:z=max(g,z+.000004)
+    else:z=max(g,z-.000014)
     vs.append((xy[0],xy[1],z))
  count=(n+1)*(m+1)
  for i in range(n):
@@ -127,10 +127,10 @@ def skin():
  def noise(k,d):
   n=nt.nodes.new('ShaderNodeTexNoise');link(p.outputs[0],n.inputs['Vector']);n.inputs['Scale'].default_value=k;n.inputs['Detail'].default_value=d;return n.outputs['Fac']
  a=noise(.50,3);f=noise(9.0,2)
- mix=nt.nodes.new('ShaderNodeMixRGB');mix.inputs[1].default_value=(.30,.135,.083,1);mix.inputs[2].default_value=(.49,.265,.19,1);link(a,mix.inputs[0])
+ mix=nt.nodes.new('ShaderNodeMixRGB');mix.inputs[1].default_value=(.23,.099,.061,1);mix.inputs[2].default_value=(.40,.205,.143,1);link(a,mix.inputs[0])
  # subtle lid pigmentation from inner parameter; not painted eyelashes or eyeliner
  sep=nt.nodes.new('ShaderNodeSeparateXYZ');link(tc.outputs['UV'],sep.inputs[0]);n=nt.nodes.new('ShaderNodeMapRange');n.interpolation_type='SMOOTHSTEP';link(sep.outputs['Y'],n.inputs['Value']);n.inputs['From Min'].default_value=.0;n.inputs['From Max'].default_value=.18;n.inputs['To Min'].default_value=.55;n.inputs['To Max'].default_value=0
- p2=nt.nodes.new('ShaderNodeMixRGB');link(n.outputs[0],p2.inputs[0]);link(mix.outputs[0],p2.inputs[1]);p2.inputs[2].default_value=(.42,.145,.116,1);link(p2.outputs[0],b.inputs['Base Color'])
+ p2=nt.nodes.new('ShaderNodeMixRGB');link(n.outputs[0],p2.inputs[0]);link(mix.outputs[0],p2.inputs[1]);p2.inputs[2].default_value=(.33,.109,.087,1);link(p2.outputs[0],b.inputs['Base Color'])
  bump=nt.nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.27;bump.inputs['Distance'].default_value=.000045;link(f,bump.inputs['Height']);link(bump.outputs['Normal'],b.inputs['Normal'])
  return m
 def globe_mat():
@@ -155,17 +155,19 @@ def globe_mat():
  xyz=nt.nodes.new('ShaderNodeSeparateXYZ');link(p.outputs[0],xyz.inputs[0]);x,y,z=[xyz.outputs[i] for i in range(3)]
  r=mathn('SQRT',mathn('ADD',mathn('MULTIPLY',x,x),mathn('MULTIPLY',y,y)));a=mathn('ARCTAN2',y,x)
  n=nt.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=1.8;link(p.outputs[0],n.inputs['Vector'])
- streak=mathn('MULTIPLY',.5,mathn('ADD',1,mathn('SINE',mathn('ADD',mathn('MULTIPLY',a,93),mathn('MULTIPLY',n.outputs['Fac'],9)))))
- iris=mix((.045,.018,.006,1),(.29,.137,.037,1),streak)
- iris=mix(iris,(.12,.053,.015,1),smooth(r,4.7,5.7))
+ streak=mathn('MULTIPLY',.5,mathn('ADD',1,mathn('SINE',mathn('ADD',mathn('MULTIPLY',a,83),mathn('MULTIPLY',n.outputs['Fac'],9)))))
+ iris=mix((.026,.011,.004,1),(.15,.063,.018,1),streak)
+ iris=mix(iris,(.072,.028,.008,1),smooth(r,4.7,5.7))
  iris=mix(iris,(.018,.011,.006,1),smooth(r,5.0,5.55))
- pupil=mathn('SUBTRACT',1,smooth(r,1.95,2.10));iris=mix(iris,(.0025,.0018,.0015,1),pupil)
+ pupil=mathn('SUBTRACT',1,smooth(r,2.20,2.34));iris=mix(iris,(.0025,.0018,.0015,1),pupil)
  irismask=mathn('MULTIPLY',mathn('SUBTRACT',1,smooth(r,5.5,5.78)),mathn('GREATER_THAN',z,0))
  scl=mix((.68,.56,.50,1),(.89,.83,.76,1),n.outputs['Fac']);link(mix(scl,iris,irismask),b.inputs['Base Color'])
  return m
 def water():
- m=bpy.data.materials.new('Clear wetline water IOR1.333');m.use_nodes=True;t=m.node_tree;t.nodes.clear();g=t.nodes.new('ShaderNodeBsdfGlass');g.inputs['IOR'].default_value=1.333;g.inputs['Roughness'].default_value=.012;o=t.nodes.new('ShaderNodeOutputMaterial');t.links.new(g.outputs[0],o.inputs['Surface']);return m
+ m=bpy.data.materials.new('Clear wetline water IOR1.333');m.use_nodes=True;t=m.node_tree;t.nodes.clear();g=t.nodes.new('ShaderNodeBsdfGlass');g.inputs['IOR'].default_value=1.333;g.inputs['Roughness'].default_value=.026;o=t.nodes.new('ShaderNodeOutputMaterial');t.links.new(g.outputs[0],o.inputs['Surface']);return m
 def aim(o,t=(0,0,.009)):o.rotation_euler=(Vector(t)-o.location).to_track_quat('-Z','Y').to_euler()
+def camera_aim(o,t=(0,0,.009)):
+ f=(Vector(t)-o.location).normalized();u=Vector((0,1,0));r=f.cross(u).normalized();u=r.cross(f).normalized();o.rotation_euler=Matrix((r,u,-f)).transposed().to_euler()
 def light(name,loc,power,size,color):
  d=bpy.data.lights.new(name,'AREA');d.shape='DISK';d.energy=power;d.size=size;d.color=color;o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);o.location=loc;aim(o);return o
 def run():
@@ -187,12 +189,12 @@ def run():
  fill=light('Fill',(.023,-.021,.036),.033,.023,(.80,.89,1))
  rim=light('Grazing window',(.032,.017,.024),.065,.014,(.85,.92,1))
  for view in (['front'] if quick else ['front','oblique','grazing']):
-  if view=='front':cam.location=(.003,.002,.085);key.location=(-.026,.022,.055);key.data.energy=.105;fill.data.energy=.027;rim.data.energy=.025
-  elif view=='oblique':cam.location=(.041,.005,.070);key.location=(-.018,.026,.048);key.data.energy=.11;fill.data.energy=.035;rim.data.energy=.04
-  else:cam.location=(-.053,-.010,.057);key.location=(.026,.018,.026);key.data.energy=.065;fill.data.energy=.04;rim.data.energy=.075
-  aim(cam);aim(key)
+  if view=='front':cam.location=(.003,.002,.085);key.location=(-.026,.022,.055);key.data.energy=.066;fill.data.energy=.020;rim.data.energy=.020
+  elif view=='oblique':cam.location=(.041,.005,.070);key.location=(-.018,.026,.048);key.data.energy=.072;fill.data.energy=.025;rim.data.energy=.030
+  else:cam.location=(-.053,-.010,.057);key.location=(.026,.018,.026);key.data.energy=.045;fill.data.energy=.025;rim.data.energy=.050
+  camera_aim(cam);aim(key)
   for mode in ['dry','painted','meniscus']:
    plate.hide_render=False;plate.data.materials[0]=paintedMat if mode=='painted' else dryMat;men.hide_render=mode!='meniscus'
-   res=256 if quick else 384;sc.cycles.samples=24 if quick else 96;sc.cycles.seed=1129;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(view+'_'+mode+'.png'))
+   res=256 if quick else 384;sc.cycles.samples=48 if quick else 192;sc.cycles.seed=1129;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(view+'_'+mode+'.png'))
    bpy.ops.render.render(write_still=True);print('RENDERED',view,mode,flush=True)
 if __name__=='__main__':run()
