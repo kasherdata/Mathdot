@@ -84,7 +84,9 @@ func material(k:String,mode:int)->ShaderMaterial:
 	assert(m.shader!=null)
 	if mode==0 or mode==1:
 		m.set_shader_parameter("packed_tex",ImageTexture.create_from_image(read_image(k,".packed.rgba8",Image.FORMAT_RGBA8,256,int(row.packed.bytes)/1024)))
-	if mode==1:
+	if mode==4 or mode==5:
+		m.set_shader_parameter("packed_tex",ImageTexture.create_from_image(read_image(k,".regular",Image.FORMAT_RG8 if int(row.bits)==12 else Image.FORMAT_RGBA8,M,M)))
+	if mode==1 or mode==5:
 		m.set_shader_parameter("normal_tex",ImageTexture.create_from_image(read_image(k,".normal.rg8",Image.FORMAT_RG8,M,M)))
 	if mode==2:
 		m.set_shader_parameter("direct_tex",ImageTexture.create_from_image(read_image(k,".direct.rgba_half",Image.FORMAT_RGBAH,M,M)))
@@ -111,7 +113,7 @@ func go():
 		for k in ["ornate","ornate_chip"]:
 			var mesh=full(k)
 			var m=material(k,0)
-			for md in [1,2,3]:
+			for md in [1,2,3,4,5]:
 				var mm=material(k,md)
 				assert(mm.shader.code.contains("normal_at"))
 			assert(m.shader.code.contains("normal_at"))
@@ -123,7 +125,7 @@ func go():
 	var mode=int(option("mode","0"))
 	var k=option("kind","ornate")
 	var count=int(option("copies","1"))
-	assert(mode>=0 and mode<=3 and count>=1 and count<=576 and manifest.has(k))
+	assert(mode>=0 and mode<=5 and count>=1 and count<=576 and manifest.has(k))
 	var scene=Node3D.new()
 	root.add_child(scene)
 	root.size=Vector2i(384,384)
