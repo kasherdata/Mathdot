@@ -240,7 +240,7 @@ func run()->void:
         if mode<2 and not save_bytes("visit%d-mask.r32u"%idx,rd.texture_get_data(mask_tex,0),512*512*4):
             fail("Mask readback mismatch")
             return
-    var manifest={"mode":mode,"kind":kind,"explicit":explicit_filter,"base_side":base_side,"mip_levels":mip_levels,"cache_bytes":total_mip_bytes,"timed_repeats":timed_repeats,"mem_before":mem_before,"mem_after":mem_after,"rows":rows,"device":rd.get_device_name(),"vendor":rd.get_device_vendor_name()}
+    var manifest={"source_sha256":FileAccess.get_sha256(input_dir.path_join("kind%d.rg8"%kind)),"cone_sha256":FileAccess.get_sha256(input_dir.path_join("kind%d.cone6"%kind)),"mode":mode,"kind":kind,"explicit":explicit_filter,"base_side":base_side,"mip_levels":mip_levels,"cache_bytes":total_mip_bytes,"timed_repeats":timed_repeats,"mem_before":mem_before,"mem_after":mem_after,"rows":rows,"device":rd.get_device_name(),"vendor":rd.get_device_vendor_name()}
     var f=FileAccess.open(output_dir.path_join("manifest.json"),FileAccess.WRITE)
     if f==null:
         fail("Manifest write failed")
