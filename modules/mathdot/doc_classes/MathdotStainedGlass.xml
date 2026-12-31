@@ -18,15 +18,34 @@
 		[b]The visible window[/b] is a mesh of your own, with [member GeometryInstance3D.cast_shadow] off, or it stops the colored light. An opaque, unshaded material with the same texture is cheapest. The wall needs a real opening. The node keeps the white light of the sun out of it.
 		[b]Haze:[/b] turn on [member ProjectSettings.rendering/mathdot/projectors_in_volumetric_fog], or volumetric fog below the window stays white.
 		[b]Bounced light:[/b] SDFGI doesn't see the projected colors. Give the visible window an emission texture instead, and it lights the room in its colors.
+		[b]Daylight:[/b] with [member follow_daylight], the window also passes on the soft light of the sky, in the average colors of the glass, and stays bright when the sun is somewhere else. Light, visible glass and haze then follow from the same sun and the same sky.
+		[codeblock]
+		glass.follow_daylight = true
+		glass.wall_depth = 0.4 # The glass sits 0.4 meters behind the inner face of the wall.
+		glass.glass_material = pane.material_override # Emission on, with the texture and the operator Multiply.
+		[/codeblock]
+		For a clear skylight, use a node without a texture, with its +Z axis pointing down and [member follow_daylight] on. The real sun shines through it, and the node adds the light of the sky.
 		[b]Note:[/b] The sun lights nothing in the room through the panes anymore, so without a texture the light stays white, but still comes from this node. Things outside, up to 50 meters in front of the window, get the picture as well if the sun reaches them on its way in. Clouds in a sky shader don't dim it. Not available in the Compatibility renderer.
 	</description>
 	<tutorials>
 	</tutorials>
 	<methods>
+		<method name="get_glass_light" qualifiers="const">
+			<return type="Color" />
+			<description>
+				Returns how bright white glass in this window is at the moment, as a linear color that can exceed 1. Multiply it by the color of the glass for a material of your own. Black unless [member follow_daylight] is on.
+			</description>
+		</method>
 		<method name="is_lit" qualifiers="const">
 			<return type="bool" />
 			<description>
 				Returns [code]true[/code] while the sun shines through the window and the camera is near enough. Otherwise the node costs no light.
+			</description>
+		</method>
+		<method name="update_daylight">
+			<return type="void" />
+			<description>
+				Measures the sky again and looks again for what stands outside. The node does it by itself when the sun has turned by 2 degrees. Call it after other changes, such as new weather. Reading the sky back from the graphics card makes that frame a little longer, once for all windows.
 			</description>
 		</method>
 	</methods>
@@ -34,11 +53,26 @@
 		<member name="columns" type="int" setter="set_columns" getter="get_columns" default="1">
 			How many equal windows stand in a row along the local X axis. Use one node for a row instead of several nodes: it needs one light, not one for each window.
 		</member>
+		<member name="daylight_columns" type="int" setter="set_daylight_columns" getter="get_daylight_columns" default="0">
+			How many windows of the row share one area light for the daylight. [code]0[/code] is all of them, which is cheapest and just as exact.
+		</member>
+		<member name="daylight_range" type="float" setter="set_daylight_range" getter="get_daylight_range" default="20.0">
+			How far the daylight reaches, in meters. It fades toward the end: at half of the range it is 12 percent too weak. Use twice the size of the room.
+		</member>
+		<member name="daylight_shadow" type="bool" setter="set_daylight_shadow" getter="has_daylight_shadow" default="false">
+			If [code]true[/code], things in the way stop the daylight. That costs a shadow map for each area light, and Godot measures it from the middle of the light: right near the feet of a person, too weak farther behind. Without it, daylight also shines through inner walls within its range.
+		</member>
 		<member name="energy" type="float" setter="set_energy" getter="get_energy" default="1.0">
 			Makes the light stronger or weaker. At [code]1.0[/code], white glass lets the sun through unchanged.
 		</member>
 		<member name="fog_energy" type="float" setter="set_fog_energy" getter="get_fog_energy" default="1.0">
 			Makes the light in volumetric fog stronger or weaker. The sun's own [member Light3D.light_volumetric_fog_energy] counts too.
+		</member>
+		<member name="follow_daylight" type="bool" setter="set_follow_daylight" getter="is_following_daylight" default="false">
+			If [code]true[/code], the window passes on the light of the sky too, reflects more of a slanting sun, and scatters part of the sunlight. A sun below the horizon gives nothing.
+		</member>
+		<member name="glass_material" type="Material" setter="set_glass_material" getter="get_glass_material">
+			The material of the visible glass, which then gets as bright as the light that it sends into the room. A [BaseMaterial3D] needs emission, with the texture of the glass and [constant BaseMaterial3D.EMISSION_OP_MULTIPLY]. A [ShaderMaterial] gets the [code]vec3[/code] uniform [code]glass_light[/code], to be multiplied by the color of the glass. The saved material doesn't change.
 		</member>
 		<member name="height_above_floor" type="float" setter="set_height_above_floor" getter="get_height_above_floor" default="2.0">
 			How high the middle of the window is above the floor, in meters. There the picture has exactly the right size and softness.
@@ -46,14 +80,29 @@
 		<member name="max_distance" type="float" setter="set_max_distance" getter="get_max_distance" default="60.0">
 			The light turns off when the camera is farther from the window than this, in meters. [code]0.0[/code] keeps it on.
 		</member>
+		<member name="measure_sky" type="bool" setter="set_measure_sky" getter="is_measuring_sky" default="true">
+			If [code]true[/code], the light of the sky is measured in the environment of the scene. If [code]false[/code], or if that environment has neither a sky nor a color, [member sky_color] is used, for example in a level without a sky.
+		</member>
+		<member name="outside_mask" type="int" setter="set_outside_mask" getter="get_outside_mask" default="0">
+			Physics layers of what stands outside. If not 0, the node casts rays to the sun and the sky, up to 500 meters, when the sun has turned by half a degree. What is hit takes away sun and sky. The room itself must not be hit from the outside of the glass.
+		</member>
 		<member name="resolution" type="int" setter="set_resolution" getter="get_resolution" default="512">
 			Width and height of the projected picture, for all [member columns] together. The picture is made again when the sun has turned by half a degree. That takes about 4 milliseconds of processor time at 512, and four times as long at 1024.
+		</member>
+		<member name="scattering" type="float" setter="set_scattering" getter="get_scattering" default="0.25">
+			The share of the light that the glass spreads in all directions: 0 for clear glass, 1 for milky glass. More of it makes the glass glow in the sun, and the picture on the floor weaker.
 		</member>
 		<member name="shadow_caster_mask" type="int" setter="set_shadow_caster_mask" getter="get_shadow_caster_mask" default="4294443007">
 			Which layers cast shadows in this light. Layer 20 never does, because the panes that keep the white light out use it.
 		</member>
 		<member name="size" type="Vector2" setter="set_size" getter="get_size" default="Vector2(1, 2)">
 			Width and height of one window, in meters.
+		</member>
+		<member name="sky_color" type="Color" setter="set_sky_color" getter="get_sky_color" default="Color(0.6, 0.7, 0.85, 1)">
+			The brightness of the sky if it isn't measured.
+		</member>
+		<member name="sky_energy" type="float" setter="set_sky_energy" getter="get_sky_energy" default="1.0">
+			Makes the light of the sky stronger or weaker. At [code]1.0[/code] it is as strong as in nature.
 		</member>
 		<member name="spacing" type="float" setter="set_spacing" getter="get_spacing" default="2.0">
 			Distance between the middles of neighboring windows, in meters.
@@ -63,6 +112,9 @@
 		</member>
 		<member name="texture" type="Texture2D" setter="set_texture" getter="get_texture">
 			The color that the glass lets through, seen from inside the room. Black for lead and frames.
+		</member>
+		<member name="wall_depth" type="float" setter="set_wall_depth" getter="get_wall_depth" default="0.0">
+			How far the glass sits behind the inner face of the wall, in meters. The rim of the opening keeps back a part of the daylight: a fifth for a window of 3 by 5 meters in a wall 0.45 meters thick.
 		</member>
 	</members>
 </class>

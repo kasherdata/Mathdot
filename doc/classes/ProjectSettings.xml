@@ -3340,6 +3340,10 @@
 		<member name="rendering/mathdot/correct_anisotropy_flow" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Lets a material's [member BaseMaterial3D.anisotropy_flowmap] turn the highlight when [member BaseMaterial3D.anisotropy] is negative, too. Godot ignores the flow map then. Where the flow map holds no direction, the mesh's own tangent is used. Only for the Forward+ renderer.
 		</member>
+		<member name="rendering/mathdot/correct_area_light_pictures" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], an [AreaLight3D] with an [member AreaLight3D.area_texture] sends as much light, and in the right average color, as its picture has. Godot averages the picture in sRGB, which makes pictures with dark parts far too dim: a stained glass window with black lead gives a third to a half of its light, and loses most of its blue. Uniform pictures stay the same. Lights that were made brighter by hand to make up for it have to be turned down. It costs nothing while the game runs, only while a picture is added or changed.
+			[b]Note:[/b] Set it before the first such light is drawn. Only affects the Forward+ and Mobile renderers.
+		</member>
 		<member name="rendering/mathdot/correct_clearcoat_probes" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Lets the clearcoat of a material show the surroundings from a [ReflectionProbe] where the [Environment] has no sky reflections, for example indoors. Godot leaves the direction of that reflection empty then, so the whole coat shows one wrong color. Only for the Forward+ renderer.
 		</member>

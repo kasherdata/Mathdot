@@ -1,0 +1,18 @@
+config_version=5
+
+[application]
+
+config/name="Stained glass and daylight"
+run/main_scene="res://probe.tscn"
+
+[display]
+
+window/size/viewport_width=800
+window/size/viewport_height=500
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=2
+viewport/hdr_2d=true
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3

@@ -30,6 +30,7 @@
 
 #include "mathdot_stained_glass.h"
 
+#include "core/config/engine.h"
 #include "core/config/project_settings.h"
 #include "core/object/callable_mp.h"
 #include "core/object/class_db.h"
@@ -39,8 +40,28 @@
 #include "scene/main/scene_tree.h"
 #include "scene/main/viewport.h"
 #include "scene/main/window.h"
+#include "scene/resources/environment.h"
+#include "scene/resources/sky.h"
 #include "scene/resources/3d/world_3d.h"
 #include "servers/rendering/rendering_server.h"
+#ifndef PHYSICS_3D_DISABLED
+#include "servers/physics_3d/physics_server_3d.h"
+#endif
+
+// The last measured skies. Nodes in the same scene share them, because reading one back from the graphics card is slow.
+struct MeasuredSky {
+	RID sky;
+	Vector3 to_sun;
+	Ref<Image> panorama;
+	uint64_t frame = 0;
+};
+static MeasuredSky measured_sky;
+static constexpr int PANORAMA_WIDTH = 64;
+static constexpr uint64_t SKY_WAIT = 12; // Frames until a changed sky has been drawn.
+
+static Vector3 to_vector(const Color &p_color) {
+	return Vector3(p_color.r, p_color.g, p_color.b);
+}
 
 bool MathdotStainedGlass::make_view(const Transform3D &p_glass, const Vector2 &p_size, int p_columns, real_t p_spacing, real_t p_height, const Vector3 &p_sun_direction, real_t p_sun_radius, View &r_view) {
 	const Vector3 along = p_sun_direction.normalized();
@@ -187,6 +208,387 @@ Ref<Image> MathdotStainedGlass::make_picture(const Ref<Image> &p_linear, const T
 	return Image::create_from_data(n, n, false, Image::FORMAT_RGBA8, result);
 }
 
+// Both faces of the sheet reflect, and light goes back and forth between them. The rays don't interfere, because window
+// glass is far thicker than a wavelength, so the sum over all passes is (1 - R) / (1 + R) for each polarization.
+real_t MathdotStainedGlass::glass_transmission(real_t p_cosine) {
+	constexpr real_t INDEX = 1.52;
+	const real_t c = CLAMP(p_cosine, (real_t)0.0, (real_t)1.0);
+	const real_t inside = Math::sqrt(1.0 - (1.0 - c * c) / (INDEX * INDEX));
+	const real_t s = Math::pow((c - INDEX * inside) / (c + INDEX * inside), (real_t)2.0);
+	const real_t p = Math::pow((INDEX * c - inside) / (INDEX * c + inside), (real_t)2.0);
+	constexpr real_t STRAIGHT = 2.0 * INDEX / (INDEX * INDEX + 1.0);
+	return 0.5 * ((1.0 - s) / (1.0 + s) + (1.0 - p) / (1.0 + p)) / STRAIGHT;
+}
+
+Vector3 MathdotStainedGlass::sky_through_glass(const Ref<Image> &p_panorama, const Vector3 &p_outward, const Vector3 &p_to_sun, real_t p_scattering) {
+	const int w = p_panorama->get_width();
+	const int h = p_panorama->get_height();
+	Vector3 sums[2]; // Everything outside, and only what is above the horizon.
+	real_t weights[2] = {};
+	real_t full = 0.0;
+	for (int y = 0; y < h; y++) {
+		const real_t theta = y * Math::PI / h;
+		// The ring around this line of the picture. The first line is the point straight above.
+		const real_t ring = (Math::cos(MAX(theta - 0.5 * Math::PI / h, 0.0)) - Math::cos(theta + 0.5 * Math::PI / h)) * Math::TAU / w;
+		for (int x = 0; x < w; x++) {
+			const real_t phi = x * Math::TAU / w;
+			const Vector3 direction(-Math::sin(phi) * Math::sin(theta), Math::cos(theta), -Math::cos(phi) * Math::sin(theta));
+			const real_t cosine = direction.dot(p_outward);
+			if (cosine <= 0.0) {
+				continue;
+			}
+			const real_t weight = cosine * ring;
+			full += weight;
+			if (direction.dot(p_to_sun) > 0.996) { // 5 degrees.
+				continue;
+			}
+			const Vector3 color = to_vector(p_panorama->get_pixel(x, y)) * glass_transmission(cosine);
+			for (int k = 0; k < (y * 2 < h ? 2 : 1); k++) {
+				sums[k] += color * weight;
+				weights[k] += weight;
+			}
+		}
+	}
+	if (weights[0] <= 0.0) {
+		return Vector3();
+	}
+	// A picture of so few pixels doesn't quite add up to pi.
+	const Vector3 all = sums[0] / weights[0] * (full / Math::PI);
+	const Vector3 above = weights[1] > 0.05 ? sums[1] / weights[1] * (full / Math::PI) : all;
+	return above.lerp(all, p_scattering);
+}
+
+Vector3 MathdotStainedGlass::sun_in_glass(const Vector3 &p_sun_light, real_t p_cosine, real_t p_scattering) {
+	return p_cosine > 0.0 ? p_sun_light * (p_scattering * p_cosine * glass_transmission(p_cosine)) : Vector3();
+}
+
+// The opening in the wall is a short tunnel. This is the share of evenly spread light from one of its ends that leaves
+// through the other: the form factor of two equal rectangles that face each other.
+real_t MathdotStainedGlass::wall_transmission(const Vector2 &p_size, real_t p_depth) {
+	if (p_depth < 1e-3 * MIN(p_size.x, p_size.y)) {
+		return 1.0;
+	}
+	const double x = p_size.x / p_depth, y = p_size.y / p_depth;
+	const double a = Math::sqrt(1.0 + x * x), b = Math::sqrt(1.0 + y * y);
+	const double sum = 0.5 * Math::log(a * a * b * b / (a * a + y * y)) + x * b * Math::atan(x / b) + y * a * Math::atan(y / a) - x * Math::atan(x) - y * Math::atan(y);
+	return CLAMP(sum * 2.0 / (Math::PI * x * y), 0.0, 1.0);
+}
+
+void MathdotStainedGlass::_free_sky_lights() {
+	for (LocalVector<RID> *all : { &sky_light_instances, &sky_lights }) {
+		for (const RID &rid : *all) {
+			RS::get_singleton()->free_rid(rid);
+		}
+		all->clear();
+	}
+	if (sky_picture.is_valid()) {
+		RS::get_singleton()->free_rid(sky_picture);
+		sky_picture = RID();
+	}
+	sky_dirty = true;
+	sky_lit = false;
+}
+
+// Area lights are as good for skylight as Godot has: exact for an evenly bright rectangle, and with a picture that gets
+// softer with distance, as the angle under which the window is seen shrinks.
+void MathdotStainedGlass::_create_sky_lights() {
+	RenderingServer *rs = RS::get_singleton();
+	_free_sky_lights();
+	const int share = daylight_columns > 0 ? MIN(daylight_columns, columns) : columns;
+	const int count = (columns + share - 1) / share;
+	_update_sky_picture();
+	for (int i = 0; i < count; i++) {
+		const int panes = MIN(share, columns - i * share);
+		const RID sky_light = rs->area_light_create();
+		const Vector3 scale = last_glass.basis.get_scale().abs();
+		rs->light_area_set_size(sky_light, Vector2((size.x + spacing * (panes - 1)) * scale.x, size.y * scale.y));
+		rs->light_area_set_normalize_energy(sky_light, false);
+		rs->light_set_param(sky_light, RSE::LIGHT_PARAM_ATTENUATION, 2.0); // Light over distance as in nature.
+		rs->light_set_param(sky_light, RSE::LIGHT_PARAM_RANGE, daylight_range);
+		rs->light_set_shadow(sky_light, daylight_shadow);
+		rs->light_set_shadow_caster_mask(sky_light, shadow_caster_mask);
+		rs->light_set_bake_mode(sky_light, RSE::LIGHT_BAKE_DISABLED);
+		if (sky_picture.is_valid()) {
+			rs->light_area_set_texture(sky_light, sky_picture);
+		}
+		sky_lights.push_back(sky_light);
+		const RID instance = rs->instance_create2(sky_light, get_world_3d()->get_scenario());
+		rs->instance_set_visible(instance, false);
+		sky_light_instances.push_back(instance);
+	}
+	sky_dirty = false;
+	_place_sky_lights();
+}
+
+void MathdotStainedGlass::_place_sky_lights() {
+	const int share = daylight_columns > 0 ? MIN(daylight_columns, columns) : columns;
+	Basis basis = last_glass.basis.orthonormalized();
+	const Vector3 inward = basis.get_column(2);
+	basis = Basis(-basis.get_column(0), basis.get_column(1), -inward); // Area lights shine along -Z.
+	for (uint32_t i = 0; i < sky_light_instances.size(); i++) {
+		const int panes = MIN(share, columns - (int)i * share);
+		const real_t middle = (i * share + (panes - 1) * 0.5 - (columns - 1) * 0.5) * spacing;
+		RS::get_singleton()->instance_set_transform(sky_light_instances[i], Transform3D(basis, last_glass.xform(Vector3(middle, 0, 0)) + inward * (wall_depth + 0.01)));
+	}
+}
+
+// The light of the sky never shows a sharp picture, so the panes are averaged in linear light to a few fields first. Godot
+// averages the pictures of area lights in sRGB, which makes glass between dark gaps too dark. Unless the project corrects
+// that, the light gets stronger to make up for it, which is right from about two meters on.
+void MathdotStainedGlass::_update_sky_picture() {
+	if (source.is_null() && texture.is_valid()) {
+		_read_source();
+	}
+	sky_picture_gain = Vector3(1, 1, 1);
+	const int share = daylight_columns > 0 ? MIN(daylight_columns, columns) : columns;
+	if (source.is_null() && share == 1) {
+		return;
+	}
+	constexpr int ACROSS = 6; // Fields in one window.
+	constexpr int DOWN = 12;
+	constexpr int TEXELS = 128;
+	Vector3 fields[DOWN][ACROSS];
+	for (int y = 0; y < DOWN; y++) {
+		for (int x = 0; x < ACROSS; x++) {
+			if (source.is_null()) {
+				fields[y][x] = Vector3(1, 1, 1);
+				continue;
+			}
+			const int x0 = x * source->get_width() / ACROSS, x1 = MAX(x0 + 1, (x + 1) * source->get_width() / ACROSS);
+			const int y0 = y * source->get_height() / DOWN, y1 = MAX(y0 + 1, (y + 1) * source->get_height() / DOWN);
+			for (int j = y0; j < y1; j++) {
+				for (int i = x0; i < x1; i++) {
+					fields[y][x] += to_vector(source->get_pixel(i, j));
+				}
+			}
+			fields[y][x] /= (x1 - x0) * (y1 - y0);
+		}
+	}
+	const real_t row = size.x + spacing * (share - 1);
+	Vector<uint8_t> bytes;
+	bytes.resize(TEXELS * TEXELS * 4);
+	uint8_t *w = bytes.ptrw();
+	Vector3 linear;
+	Vector3 encoded;
+	for (int y = 0; y < TEXELS; y++) {
+		for (int x = 0; x < TEXELS; x++) {
+			const real_t along = (x + 0.5) / TEXELS * row;
+			const int column = MIN((int)(along / spacing), share - 1);
+			const real_t u = (along - column * spacing) / size.x;
+			Vector3 color;
+			if (u < 1.0) {
+				const real_t fx = CLAMP(u * ACROSS - 0.5, (real_t)0.0, (real_t)(ACROSS - 1));
+				const real_t fy = CLAMP((y + 0.5) / TEXELS * DOWN - 0.5, (real_t)0.0, (real_t)(DOWN - 1));
+				const int ix = MIN((int)fx, ACROSS - 2), iy = MIN((int)fy, DOWN - 2);
+				color = fields[iy][ix].lerp(fields[iy][ix + 1], fx - ix).lerp(fields[iy + 1][ix].lerp(fields[iy + 1][ix + 1], fx - ix), fy - iy);
+			}
+			linear += color;
+			const Color c = Color(color.x, color.y, color.z).linear_to_srgb();
+			encoded += to_vector(c);
+			for (int k = 0; k < 3; k++) {
+				w[(y * TEXELS + x) * 4 + k] = (uint8_t)CLAMP(Math::round(c[k] * 255.0f), 0.0f, 255.0f);
+			}
+			w[(y * TEXELS + x) * 4 + 3] = 255;
+		}
+	}
+	if (GLOBAL_GET_CACHED(bool, "rendering/mathdot/correct_area_light_pictures")) {
+		encoded = Vector3();
+	}
+	const Color mean = Color(encoded.x, encoded.y, encoded.z) / (float)(TEXELS * TEXELS);
+	const Vector3 godot_mean = to_vector(mean.srgb_to_linear());
+	for (int k = 0; k < 3; k++) {
+		sky_picture_gain[k] = godot_mean[k] > 1e-5 ? linear[k] / (TEXELS * TEXELS) / godot_mean[k] : 1.0;
+	}
+	sky_picture = RS::get_singleton()->texture_2d_create(Image::create_from_data(TEXELS, TEXELS, false, Image::FORMAT_RGBA8, bytes));
+}
+
+void MathdotStainedGlass::_set_sky_lit(bool p_lit) {
+	if (sky_lit != p_lit) {
+		sky_lit = p_lit;
+		for (const RID &instance : sky_light_instances) {
+			RS::get_singleton()->instance_set_visible(instance, sky_lit);
+		}
+	}
+}
+
+// p_sun_light is what a white wall in full sun would show, and nothing without a sun.
+void MathdotStainedGlass::_update_daylight(const Vector3 &p_sun_direction, const Vector3 &p_sun_light) {
+	RenderingServer *rs = RS::get_singleton();
+	if (sky_dirty) {
+		_create_sky_lights();
+	}
+	const Vector3 outward = -last_glass.basis.get_column(2).normalized();
+
+	Vector3 sky;
+	bool measured = false;
+	const Ref<Environment> environment = get_world_3d()->get_environment().is_valid() ? get_world_3d()->get_environment() : get_world_3d()->get_fallback_environment();
+	if (measure_sky && environment.is_valid()) {
+		switch (environment->get_background()) {
+			case Environment::BG_SKY: {
+				if (environment->get_sky().is_null()) {
+					break;
+				}
+				const RID rid = environment->get_sky()->get_rid();
+				const uint64_t frame = Engine::get_singleton()->get_frames_drawn();
+				MeasuredSky &shared = measured_sky;
+				if (shared.sky != rid || shared.to_sun.angle_to(-p_sun_direction) > Math::deg_to_rad(2.0)) {
+					if (shared.sky != rid) {
+						shared.panorama.unref();
+					}
+					shared.sky = rid;
+					shared.to_sun = -p_sun_direction;
+					shared.frame = frame + SKY_WAIT;
+				}
+				if (shared.frame > 0 && frame >= shared.frame) {
+					// The sky's own brightness is in the picture already.
+					const Ref<Image> panorama = rs->sky_bake_panorama(rid, 1.0, false, Size2i(PANORAMA_WIDTH, PANORAMA_WIDTH / 2));
+					if (panorama.is_valid()) {
+						shared.panorama = panorama;
+						shared.frame = 0;
+					} else {
+						shared.frame = frame + SKY_WAIT; // Not drawn yet.
+					}
+				}
+				if (shared.panorama.is_valid()) {
+					const Basis turned = Basis::from_euler(environment->get_sky_rotation());
+					if (sky_seen_in != shared.panorama || sky_seen_scattering != scattering || !sky_seen_from.is_equal_approx(turned.xform_inv(outward))) {
+						sky_seen_in = shared.panorama;
+						sky_seen_scattering = scattering;
+						sky_seen_from = turned.xform_inv(outward);
+						sky_seen = sky_through_glass(shared.panorama, sky_seen_from, turned.xform_inv(shared.to_sun), scattering);
+					}
+					sky = sky_seen;
+					measured = true;
+				}
+			} break;
+			case Environment::BG_COLOR:
+			case Environment::BG_CLEAR_COLOR: {
+				const Color color = environment->get_background() == Environment::BG_COLOR ? environment->get_bg_color() : rs->get_default_clear_color();
+				sky = to_vector(color.srgb_to_linear()) * (environment->get_bg_energy_multiplier() * 0.92); // What glass lets through of light from everywhere.
+				measured = true;
+			} break;
+			default:
+				break;
+		}
+	}
+	if (!measured) {
+		sky = to_vector(sky_color.srgb_to_linear());
+	}
+
+	// What covers the sky outside sends some light too.
+	Vector3 wanted = sky * (sky_energy * (0.3 + 0.7 * sky_open));
+	if (!_is_clear()) {
+		wanted += sun_in_glass(p_sun_light, p_sun_direction.dot(-outward), scattering) * (energy * sun_open);
+	}
+	// A cloud, or a sky that was measured again, doesn't make the room jump.
+	const real_t change = 1.0 - Math::exp(-get_process_delta_time() * 4.0);
+	glass_light = sky_lit ? glass_light.lerp(wanted, change) : wanted;
+	if ((glass_light - wanted).abs()[(glass_light - wanted).abs().max_axis_index()] < 1e-3 * wanted[wanted.max_axis_index()]) {
+		glass_light = wanted;
+	}
+	_tell_material();
+
+	const Vector3 light_color = glass_light * sky_picture_gain * wall_transmission(size, wall_depth);
+	const real_t brightest = light_color[light_color.max_axis_index()];
+	if (brightest <= 0.0) {
+		_set_sky_lit(false);
+		return;
+	}
+	const Color color = Color(light_color.x / brightest, light_color.y / brightest, light_color.z / brightest).linear_to_srgb();
+	for (const RID &sky_light : sky_lights) {
+		rs->light_set_color(sky_light, color);
+		// The renderer multiplies by pi, or divides by two pi with physical units.
+		if (GLOBAL_GET_CACHED(bool, "rendering/lights_and_shadows/use_physical_light_units")) {
+			rs->light_set_param(sky_light, RSE::LIGHT_PARAM_INTENSITY, 1.0);
+			rs->light_set_param(sky_light, RSE::LIGHT_PARAM_ENERGY, brightest * Math::TAU);
+		} else {
+			rs->light_set_param(sky_light, RSE::LIGHT_PARAM_ENERGY, brightest / Math::PI);
+		}
+		rs->light_set_param(sky_light, RSE::LIGHT_PARAM_VOLUMETRIC_FOG_ENERGY, fog_energy);
+	}
+	_set_sky_lit(true);
+}
+
+// The visible glass is as bright as the light it sends into the room.
+void MathdotStainedGlass::_tell_material() {
+	if (glass_material.is_null() || (glass_light - told_material).length() <= 1e-3 * told_material.length()) {
+		return;
+	}
+	told_material = glass_light;
+	// Straight to the renderer, so that the editor doesn't save it with the scene.
+	const RID rid = glass_material->get_rid();
+	if (Object::cast_to<BaseMaterial3D>(*glass_material)) {
+		const real_t brightest = MAX(glass_light[glass_light.max_axis_index()], (real_t)1e-6);
+		RS::get_singleton()->material_set_param(rid, SNAME("emission"), Color(glass_light.x / brightest, glass_light.y / brightest, glass_light.z / brightest).linear_to_srgb());
+		RS::get_singleton()->material_set_param(rid, SNAME("emission_energy"), brightest);
+	} else {
+		RS::get_singleton()->material_set_param(rid, SNAME("glass_light"), glass_light);
+	}
+}
+
+// Rays to the sun and the sky, for whatever stands outside. The shadow map knows it too, but not up to the sun, and not
+// for the light that the glass scatters.
+void MathdotStainedGlass::_check_outside() {
+#ifndef PHYSICS_3D_DISABLED
+	const DirectionalLight3D *sun = _find_sun();
+	const Vector3 to_sun = sun ? sun->get_global_transform().basis.get_column(2).normalized() : Vector3(0, 1, 0);
+	const Transform3D glass = get_global_transform();
+	if (!outside_dirty && checked_glass == glass && checked_sun.angle_to(to_sun) < Math::deg_to_rad(0.5)) {
+		return;
+	}
+	PhysicsDirectSpaceState3D *space = get_world_3d()->get_direct_space_state();
+	if (!space) {
+		return;
+	}
+	outside_dirty = false;
+	checked_glass = glass;
+	checked_sun = to_sun;
+	const Vector3 outward = -glass.basis.get_column(2).normalized();
+	const auto is_open = [&](const Vector3 &p_from, const Vector3 &p_direction) {
+		PS3DT::RayParameters ray;
+		ray.from = p_from + outward * 0.05;
+		ray.to = ray.from + p_direction * 500.0;
+		ray.collision_mask = outside_mask;
+		PS3DT::RayResult result;
+		return !space->intersect_ray(ray, result);
+	};
+	const auto on_glass = [&](int p_index) {
+		const int column = p_index % columns;
+		const real_t u = Math::fposmod(0.5 + p_index * 0.7548776662, 1.0);
+		const real_t v = Math::fposmod(0.5 + p_index * 0.5698402910, 1.0);
+		return glass.xform(Vector3((column - (columns - 1) * 0.5) * spacing + (u - 0.5) * size.x, (v - 0.5) * size.y, 0.0));
+	};
+	int open = 0;
+	const int sun_rays = to_sun.dot(outward) > 0.0 ? MAX(16, columns * 4) : 0;
+	for (int i = 0; i < sun_rays; i++) {
+		open += is_open(on_glass(i), to_sun);
+	}
+	sun_open = sun_rays ? open / (real_t)sun_rays : 1.0;
+
+	Vector3 side = Math::abs(outward.y) < 0.9 ? Vector3(0, 1, 0).cross(outward).normalized() : Vector3(1, 0, 0);
+	const Vector3 above = outward.cross(side).normalized();
+	side = above.cross(outward);
+	constexpr int SKY_RAYS = 48;
+	int seen = 0;
+	int total = 0;
+	for (int i = 0; i < SKY_RAYS; i++) { // As many in each direction as the sky counts there.
+		const real_t radius = Math::sqrt((i + 0.5) / SKY_RAYS);
+		const real_t turn = i * 2.39996323;
+		const Vector3 direction = side * (radius * Math::cos(turn)) + above * (radius * Math::sin(turn)) + outward * Math::sqrt(1.0 - radius * radius);
+		if (direction.y > 0.02) {
+			total++;
+			seen += is_open(on_glass(i), direction);
+		}
+	}
+	sky_open = total ? seen / (real_t)total : 1.0;
+#endif
+}
+
+void MathdotStainedGlass::update_daylight() {
+	outside_dirty = true;
+	measured_sky.frame = Engine::get_singleton()->get_frames_drawn() + SKY_WAIT;
+}
+
 void MathdotStainedGlass::_read_source() {
 	Ref<Image> image = texture->get_image();
 	if (image.is_null() || image->is_empty()) {
@@ -238,6 +640,7 @@ void MathdotStainedGlass::_create() {
 	pane_instance = rs->instance_create2(pane_mesh, scenario);
 	rs->instance_geometry_set_cast_shadows_setting(pane_instance, RSE::SHADOW_CASTING_SETTING_SHADOWS_ONLY);
 	rs->instance_set_layer_mask(pane_instance, PANE_LAYER);
+	rs->instance_set_visible(pane_instance, is_visible_in_tree() && !_is_clear());
 	lit = false;
 	placed = false;
 	panes_dirty = true;
@@ -252,6 +655,7 @@ void MathdotStainedGlass::_free_all() {
 		}
 	}
 	lit = false;
+	_free_sky_lights();
 }
 
 // The panes themselves keep the white light of the sun out.
@@ -327,13 +731,16 @@ void MathdotStainedGlass::_update() {
 	}
 	if (!placed || glass != last_glass) {
 		rs->instance_set_transform(pane_instance, glass);
+		sky_dirty = sky_dirty || !last_glass.basis.get_scale().is_equal_approx(glass.basis.get_scale());
 		last_glass = glass;
+		_place_sky_lights();
 		placed = true;
 		picture_dirty = true;
 	}
 
-	if (!is_visible_in_tree() || energy <= 0.0) {
+	if (!is_visible_in_tree() || (energy <= 0.0 && !follow_daylight)) {
 		_set_lit(false);
+		_set_sky_lit(false);
 		return;
 	}
 	if (max_distance > 0.0) {
@@ -341,10 +748,26 @@ void MathdotStainedGlass::_update() {
 		const real_t half_row = (size.x + spacing * (columns - 1)) * 0.5 * glass.basis.get_column(0).length();
 		if (camera && camera->get_global_position().distance_to(glass.origin) > max_distance + half_row) {
 			_set_lit(false);
+			_set_sky_lit(false);
 			return;
 		}
 	}
 	const DirectionalLight3D *sun = _find_sun();
+	if (follow_daylight) {
+		Vector3 sun_direction(0, -1, 0);
+		Vector3 sun_light;
+		if (sun) {
+			sun_direction = -sun->get_global_transform().basis.get_column(2).normalized();
+			if (sun->is_visible_in_tree() && sun_direction.y < 0.0) { // Above the horizon.
+				sun_light = to_vector(sun->get_color().srgb_to_linear()) * (sun->get_param(Light3D::PARAM_ENERGY) * Math::smoothstep((real_t)0.0, (real_t)0.03, -sun_direction.y));
+			}
+		}
+		_update_daylight(sun_direction, sun_light);
+		if (_is_clear() || energy <= 0.0 || sun_open <= 0.0 || sun_direction.y >= 0.0) {
+			_set_lit(false); // The sun itself shines through clear glass.
+			return;
+		}
+	}
 	if (!sun || !sun->is_visible_in_tree() || sun->get_param(Light3D::PARAM_ENERGY) <= 0.0) {
 		_set_lit(false);
 		return;
@@ -376,6 +799,12 @@ void MathdotStainedGlass::_update() {
 
 	Color color = sun->get_color();
 	real_t strength = energy * sun->get_param(Light3D::PARAM_ENERGY);
+	if (follow_daylight) {
+		// Glass reflects more of a slanting sun, and the scattered part is not in the picture. Nothing jumps when the sun
+		// passes the plane of the window.
+		const real_t cosine = direction.dot(glass.basis.get_column(2).normalized());
+		strength *= (1.0 - scattering) * glass_transmission(cosine) * Math::smoothstep((real_t)0.03, (real_t)0.08, cosine) * Math::smoothstep((real_t)0.0, (real_t)0.03, -direction.y);
+	}
 	if (GLOBAL_GET_CACHED(bool, "rendering/lights_and_shadows/use_physical_light_units")) {
 		color *= sun->get_correlated_color();
 		strength *= Math::PI; // Spot lights divide by it, suns don't.
@@ -396,14 +825,16 @@ void MathdotStainedGlass::_notification(int p_what) {
 		case NOTIFICATION_ENTER_WORLD: {
 			_create();
 			set_process_internal(true);
+			set_physics_process_internal(follow_daylight && outside_mask != 0);
 		} break;
 		case NOTIFICATION_EXIT_WORLD: {
 			set_process_internal(false);
+			set_physics_process_internal(false);
 			_free_all();
 		} break;
 		case NOTIFICATION_VISIBILITY_CHANGED: {
 			if (pane_instance.is_valid()) {
-				RS::get_singleton()->instance_set_visible(pane_instance, is_visible_in_tree());
+				RS::get_singleton()->instance_set_visible(pane_instance, is_visible_in_tree() && !_is_clear());
 			}
 		} break;
 		case NOTIFICATION_INTERNAL_PROCESS: {
@@ -411,17 +842,23 @@ void MathdotStainedGlass::_notification(int p_what) {
 				_update();
 			}
 		} break;
+		case NOTIFICATION_INTERNAL_PHYSICS_PROCESS: {
+			_check_outside();
+		} break;
 	}
 }
 
 void MathdotStainedGlass::_texture_changed() {
 	source.unref();
 	picture_dirty = true;
+	sky_dirty = true;
+	notification(NOTIFICATION_VISIBILITY_CHANGED);
 }
 
 void MathdotStainedGlass::_shape_changed() {
 	panes_dirty = true;
 	picture_dirty = true;
+	sky_dirty = true;
 }
 
 void MathdotStainedGlass::set_texture(const Ref<Texture2D> &p_texture) {
@@ -489,9 +926,81 @@ void MathdotStainedGlass::set_sun(const NodePath &p_sun) {
 	sun_id = ObjectID();
 }
 
+void MathdotStainedGlass::set_follow_daylight(bool p_enabled) {
+	if (follow_daylight == p_enabled) {
+		return;
+	}
+	follow_daylight = p_enabled;
+	if (light.is_valid()) {
+		if (!follow_daylight) {
+			_free_sky_lights();
+		}
+		notification(NOTIFICATION_VISIBILITY_CHANGED);
+		set_physics_process_internal(follow_daylight && outside_mask != 0);
+	}
+}
+
+void MathdotStainedGlass::set_sky_energy(real_t p_value) {
+	sky_energy = MAX(p_value, (real_t)0.0);
+}
+
+void MathdotStainedGlass::set_measure_sky(bool p_enabled) {
+	measure_sky = p_enabled;
+}
+
+void MathdotStainedGlass::set_sky_color(Color p_value) {
+	sky_color = p_value;
+}
+
+void MathdotStainedGlass::set_scattering(real_t p_value) {
+	scattering = CLAMP(p_value, (real_t)0.0, (real_t)1.0);
+}
+
+void MathdotStainedGlass::set_daylight_range(real_t p_value) {
+	daylight_range = MAX(p_value, (real_t)0.1);
+	sky_dirty = true;
+}
+
+void MathdotStainedGlass::set_wall_depth(real_t p_value) {
+	wall_depth = MAX(p_value, (real_t)0.0);
+	sky_dirty = true;
+}
+
+void MathdotStainedGlass::set_daylight_columns(int p_value) {
+	daylight_columns = CLAMP(p_value, 0, 64);
+	sky_dirty = true;
+}
+
+void MathdotStainedGlass::set_daylight_shadow(bool p_enabled) {
+	daylight_shadow = p_enabled;
+	sky_dirty = true;
+}
+
+void MathdotStainedGlass::set_outside_mask(uint32_t p_value) {
+	outside_mask = p_value;
+	outside_dirty = true;
+	if (outside_mask == 0) {
+		sun_open = 1.0;
+		sky_open = 1.0;
+	}
+	if (light.is_valid()) {
+		set_physics_process_internal(follow_daylight && outside_mask != 0);
+	}
+}
+
+void MathdotStainedGlass::set_glass_material(const Ref<Material> &p_material) {
+	glass_material = p_material;
+	told_material = Vector3(-1, -1, -1);
+	update_configuration_warnings();
+}
+
 PackedStringArray MathdotStainedGlass::get_configuration_warnings() const {
 	PackedStringArray warnings = Node3D::get_configuration_warnings();
-	if (texture.is_null()) {
+	const BaseMaterial3D *base = Object::cast_to<BaseMaterial3D>(*glass_material);
+	if (base && (!base->get_feature(BaseMaterial3D::FEATURE_EMISSION) || base->get_emission_operator() != BaseMaterial3D::EMISSION_OP_MULTIPLY)) {
+		warnings.push_back(RTR("The glass material needs emission, with the texture of the glass and the operator Multiply."));
+	}
+	if (texture.is_null() && !follow_daylight) {
 		warnings.push_back(RTR("Without a texture, the light keeps the color of the sun."));
 	}
 	return warnings;
@@ -514,8 +1023,29 @@ void MathdotStainedGlass::_bind_methods() {
 	BIND_GLASS_PROPERTY(Variant::FLOAT, max_distance, PROPERTY_HINT_RANGE, "0,200,0.1,or_greater,suffix:m")
 	BIND_GLASS_PROPERTY(Variant::INT, shadow_caster_mask, PROPERTY_HINT_LAYERS_3D_RENDER, "")
 	BIND_GLASS_PROPERTY(Variant::NODE_PATH, sun, PROPERTY_HINT_NODE_PATH_VALID_TYPES, "DirectionalLight3D")
+
+	ADD_GROUP("Daylight", "");
+	ClassDB::bind_method(D_METHOD("set_follow_daylight", "enabled"), &MathdotStainedGlass::set_follow_daylight);
+	ClassDB::bind_method(D_METHOD("is_following_daylight"), &MathdotStainedGlass::is_following_daylight);
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "follow_daylight"), "set_follow_daylight", "is_following_daylight");
+	BIND_GLASS_PROPERTY(Variant::FLOAT, sky_energy, PROPERTY_HINT_RANGE, "0,4,0.01,or_greater")
+	ClassDB::bind_method(D_METHOD("set_measure_sky", "enabled"), &MathdotStainedGlass::set_measure_sky);
+	ClassDB::bind_method(D_METHOD("is_measuring_sky"), &MathdotStainedGlass::is_measuring_sky);
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "measure_sky"), "set_measure_sky", "is_measuring_sky");
+	BIND_GLASS_PROPERTY(Variant::COLOR, sky_color, PROPERTY_HINT_COLOR_NO_ALPHA, "")
+	BIND_GLASS_PROPERTY(Variant::FLOAT, scattering, PROPERTY_HINT_RANGE, "0,1,0.01")
+	BIND_GLASS_PROPERTY(Variant::FLOAT, wall_depth, PROPERTY_HINT_RANGE, "0,2,0.01,or_greater,suffix:m")
+	BIND_GLASS_PROPERTY(Variant::OBJECT, glass_material, PROPERTY_HINT_RESOURCE_TYPE, "BaseMaterial3D,ShaderMaterial")
+	BIND_GLASS_PROPERTY(Variant::FLOAT, daylight_range, PROPERTY_HINT_RANGE, "0.1,50,0.1,or_greater,suffix:m")
+	BIND_GLASS_PROPERTY(Variant::INT, daylight_columns, PROPERTY_HINT_RANGE, "0,64,1")
+	ClassDB::bind_method(D_METHOD("set_daylight_shadow", "enabled"), &MathdotStainedGlass::set_daylight_shadow);
+	ClassDB::bind_method(D_METHOD("has_daylight_shadow"), &MathdotStainedGlass::has_daylight_shadow);
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "daylight_shadow"), "set_daylight_shadow", "has_daylight_shadow");
+	BIND_GLASS_PROPERTY(Variant::INT, outside_mask, PROPERTY_HINT_LAYERS_3D_PHYSICS, "")
 #undef BIND_GLASS_PROPERTY
 
+	ClassDB::bind_method(D_METHOD("update_daylight"), &MathdotStainedGlass::update_daylight);
+	ClassDB::bind_method(D_METHOD("get_glass_light"), &MathdotStainedGlass::get_glass_light);
 	ClassDB::bind_method(D_METHOD("is_lit"), &MathdotStainedGlass::is_lit);
 }
 

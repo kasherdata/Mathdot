@@ -132,6 +132,57 @@ TEST_CASE("[Mathdot][StainedGlass] Only a sun that shines into the room lights i
 	CHECK_FALSE(MathdotStainedGlass::make_view(glass, Vector2(1, 2), 1, 2.0, 2.0, Vector3(0, -1, 0), 0.01, view));
 }
 
+TEST_CASE("[Mathdot][StainedGlass] Glass lets less of a slanting sun through") {
+	CHECK(MathdotStainedGlass::glass_transmission(1.0) == doctest::Approx(1.0));
+	CHECK(MathdotStainedGlass::glass_transmission(0.0) == doctest::Approx(0.0));
+	CHECK(MathdotStainedGlass::glass_transmission(Math::cos(Math::deg_to_rad(60.0))) == doctest::Approx(0.915).epsilon(0.01));
+	real_t last = 0.0;
+	for (int i = 1; i <= 100; i++) {
+		const real_t now = MathdotStainedGlass::glass_transmission(i * 0.01);
+		CHECK(now >= last - 0.001);
+		last = now;
+	}
+}
+
+TEST_CASE("[Mathdot][StainedGlass] The wall keeps back a share of the daylight") {
+	CHECK(MathdotStainedGlass::wall_transmission(Vector2(3, 5), 0.0) == 1.0);
+	CHECK(MathdotStainedGlass::wall_transmission(Vector2(1, 1), 1.0) == doctest::Approx(0.1998).epsilon(0.001)); // Two faces of a cube.
+	CHECK(MathdotStainedGlass::wall_transmission(Vector2(3, 5), 0.45) == doctest::Approx(0.797).epsilon(0.002));
+	CHECK(MathdotStainedGlass::wall_transmission(Vector2(3, 5), 0.45) == doctest::Approx(MathdotStainedGlass::wall_transmission(Vector2(5, 3), 0.45)));
+}
+
+TEST_CASE("[Mathdot][StainedGlass] A window passes on the part of the sky that it sees") {
+	const Ref<Image> even = Image::create_empty(64, 32, false, Image::FORMAT_RGBAF);
+	even->fill(Color(0.5, 1.0, 2.0));
+	const Ref<Image> halves = Image::create_empty(64, 32, false, Image::FORMAT_RGBAF); // Bright above, dark below.
+	halves->fill_rect(Rect2i(0, 0, 64, 16), Color(1, 1, 1));
+	const Vector3 no_sun(0, 0, 0);
+	const Vector3 side(0, 0, -1);
+	for (const Vector3 &outward : { side, Vector3(0, 1, 0), Vector3(1, 0, 0), Vector3(0.6, 0.8, 0) }) {
+		const Vector3 seen = MathdotStainedGlass::sky_through_glass(even, outward, no_sun, 0.5);
+		CHECK(seen.y == doctest::Approx(0.92).epsilon(0.02)); // The reflections of the glass.
+		CHECK(seen.x == doctest::Approx(seen.y * 0.5));
+		CHECK(seen.z == doctest::Approx(seen.y * 2.0));
+	}
+	const real_t up = MathdotStainedGlass::sky_through_glass(halves, Vector3(0, 1, 0), no_sun, 1.0).x;
+	CHECK(MathdotStainedGlass::sky_through_glass(halves, side, no_sun, 1.0).x == doctest::Approx(up * 0.5).epsilon(0.05));
+	CHECK(MathdotStainedGlass::sky_through_glass(halves, side, no_sun, 0.0).x == doctest::Approx(up).epsilon(0.02));
+	CHECK(MathdotStainedGlass::sky_through_glass(halves, Vector3(0, -1, 0), no_sun, 0.5).x < 0.02);
+
+	// The sun's disk has a light of its own.
+	halves->fill_rect(Rect2i(0, 7, 1, 2), Color(5000, 5000, 5000));
+	const real_t theta = 7.5 * Math::PI / 32.0;
+	const Vector3 to_sun(0, Math::cos(theta), -Math::sin(theta));
+	CHECK(MathdotStainedGlass::sky_through_glass(halves, side, to_sun, 0.0).x == doctest::Approx(up).epsilon(0.02));
+}
+
+TEST_CASE("[Mathdot][StainedGlass] Only a sun outside lights up the glass") {
+	const Vector3 sun(1, 0.9, 0.8);
+	CHECK(MathdotStainedGlass::sun_in_glass(sun, -0.5, 0.3) == Vector3());
+	CHECK(MathdotStainedGlass::sun_in_glass(sun, 1.0, 0.3).is_equal_approx(sun * 0.3));
+	CHECK(MathdotStainedGlass::sun_in_glass(sun, 0.01, 0.3).x < 0.001);
+}
+
 TEST_CASE("[Mathdot][StainedGlass] The panes that stop the white sun never stop their own light") {
 	MathdotStainedGlass *glass = memnew(MathdotStainedGlass);
 	glass->set_shadow_caster_mask(0xFFFFFFFF);

@@ -48,7 +48,12 @@ A shader that writes `DEPTH` should put its costly work inside `if (!IN_SHADOW_P
 3. With volumetric fog, turn on `rendering/mathdot/projectors_in_volumetric_fog`, or the haze stays white. It also colors the haze below any other spot light with a projector and a shadow.
 4. With SDFGI, give the visible glass an emission texture. Then the room gets bounced light in the colors of the glass.
 
-[checks/stained-glass](checks/stained-glass/README.md) has pictures and a scene to copy from.
+5. **Turn on `follow_daylight`**, or the room gets nothing from the window unless the sun shines straight in. Real glass always passes on some light from the sky. Set `wall_depth`, and give the node the `glass_material` so that the visible glass is as bright as its light. Also turn on `rendering/mathdot/correct_area_light_pictures`.
+6. Clear skylights get a node of their own without a texture, pointing down, with `follow_daylight` on. White light from above washes out the colors on the floor, as it does in nature. Don't make the colored light stronger to win against it: raise the exposure, or make the skylight smaller.
+
+The glass, the soft light, the picture on the floor and the haze then come from the same sun and sky. Never fake the direction of the sun for one window: people notice when two windows disagree. To light an `AreaLight3D` by hand as strongly as a surface of brightness L, set `area_normalize_energy` off, `area_attenuation` 2 and `light_energy` L / pi.
+
+[checks/stained-glass](checks/stained-glass/README.md) and [checks/stained-glass-daylight](checks/stained-glass-daylight/README.md) have pictures, numbers and scenes to copy from.
 
 ## A finished look for each level
 

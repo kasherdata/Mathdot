@@ -3673,6 +3673,9 @@ void TextureStorage::update_area_light_atlas() {
 		RD::get_singleton()->draw_list_end();
 
 		// Copy blurred mipmaps
+		// Godot averages the pictures as they are stored, in sRGB, and so makes everything with contrast too dark. The
+		// setting averages light instead, in a format that doesn't round it.
+		const bool linear = GLOBAL_GET_CACHED(bool, "rendering/mathdot/correct_area_light_pictures");
 		for (const KeyValue<RID, AreaLightAtlas::Texture> &E : area_light_atlas.textures) {
 			Vector<RID> blur_textures;
 			RID prev_blur_texture;
@@ -3688,11 +3691,11 @@ void TextureStorage::update_area_light_atlas() {
 				Rect2i uv_recti = Rect2i(uv_rect.position * mip_size, uv_rect.size * mip_size);
 				Texture *src_tex = get_texture(E.key);
 
-				if (i == 0 && mip_tex_size.width == src_tex->width && mip_tex_size.height == src_tex->height) {
+				if (i == 0 && !linear && mip_tex_size.width == src_tex->width && mip_tex_size.height == src_tex->height) {
 					prev_blur_texture = src_tex->rd_texture;
 				} else {
 					RD::TextureFormat tf_blur;
-					tf_blur.format = RD::DATA_FORMAT_R8G8B8A8_UNORM;
+					tf_blur.format = linear ? RD::DATA_FORMAT_R16G16B16A16_SFLOAT : RD::DATA_FORMAT_R8G8B8A8_UNORM;
 					tf_blur.width = mip_tex_size.width;
 					tf_blur.height = mip_tex_size.height;
 					tf_blur.texture_type = RD::TEXTURE_TYPE_2D;
@@ -3706,7 +3709,7 @@ void TextureStorage::update_area_light_atlas() {
 						fb_vec.push_back(shared_tex);
 						RID fb = RD::get_singleton()->framebuffer_create(fb_vec);
 						RD::DrawListID rescale_draw_list = RD::get_singleton()->draw_list_begin(fb, RD::DRAW_CLEAR_ALL, cc);
-						copy_effects->copy_to_atlas_fb(src_tex->rd_texture, fb, Rect2(Vector2(0.0, 0.0), Vector2(1.0, 1.0)), rescale_draw_list);
+						copy_effects->copy_to_atlas_fb(linear ? src_tex->rd_texture_srgb : src_tex->rd_texture, fb, Rect2(Vector2(0.0, 0.0), Vector2(1.0, 1.0)), rescale_draw_list);
 						RD::get_singleton()->draw_list_end();
 						prev_blur_texture = blur_tex;
 
@@ -3715,12 +3718,12 @@ void TextureStorage::update_area_light_atlas() {
 						Rect2i copy_rect = Rect2i(Vector2i(0, 0), mip_tex_size);
 
 						if (RendererSceneRenderRD::get_singleton()->_render_buffers_can_be_storage()) {
-							copy_effects->gaussian_blur(prev_blur_texture, blur_tex, copy_rect, mip_tex_size, true);
+							copy_effects->gaussian_blur(prev_blur_texture, blur_tex, copy_rect, mip_tex_size, !linear);
 						} else {
 							copy_effects->gaussian_blur_raster(prev_blur_texture, blur_tex, copy_rect, mip_tex_size);
 						}
 
-						copy_effects->copy_to_fb_rect(blur_tex, mm.fb, uv_recti, false, false, false, false, RID(), false, false, true);
+						copy_effects->copy_to_fb_rect(blur_tex, mm.fb, uv_recti, false, false, false, false, RID(), false, false, !linear);
 						prev_blur_texture = blur_tex;
 					}
 				}

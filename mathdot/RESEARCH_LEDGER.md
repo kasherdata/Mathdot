@@ -23,6 +23,18 @@ Do not enable experimental rendering options by default. F82 metal Fresnel remai
 - **Compare compressed textures as graphics cards blend them, without rounding.** Judged by a decoder that rounds to whole numbers, the better encoder looks worse.
 - Smaller errors in normal maps than Godot's aren't visible on ordinary surfaces, not even shiny ones.
 
+## 2026-12-31 — Stained glass without the sun: soft light from the sky
+
+**REVIEW, not timed yet.** `MathdotStainedGlass.follow_daylight` and the setting `rendering/mathdot/correct_area_light_pictures`, both off. Pictures and numbers: [checks/stained-glass-daylight](checks/stained-glass-daylight/README.md).
+
+- **Average pictures of lights in linear light.** Godot averages the picture of an area light in sRGB. Glass with black lead then gives a quarter to a third of its light, and its color shifts.
+- **A clear window gives the floor the sky, not half sky and half ground:** light that goes down through it came from above the horizon. Only glass that scatters mixes both. This removed an error of 20 to 30 %.
+- **A thick wall keeps back light** by the form factor of two equal facing rectangles. For 3 by 5 m in a wall of 0.45 m it is a fifth.
+- **One textured area light for a whole row of windows** is as exact as one for each, black gaps included.
+- **White light from above doesn't cancel colors, it washes them out.** Right strengths give the right wash by themselves; no extra correction is needed.
+- **Coloring the real sun in each surface's shader** (study `real-sun-stained-surface-fixture`) and projecting the picture with a far lamp agree: 3.0 and 3.2 % from exact.
+- **Compare filtered pictures at a fine scale.** With points 10 cm apart the projected picture seemed 29 % wrong, only because it was averaged over each point and the exact numbers weren't.
+
 ## 2026-12-31 — Stained glass from the sun, with one light for a row of windows
 
 **REVIEW, not timed yet.** Class `MathdotStainedGlass`, setting `rendering/mathdot/projectors_in_volumetric_fog` (off). From the studies `grumbus-stained-glass-transmission` and `-shafts`. Pictures and numbers: [checks/stained-glass](checks/stained-glass/README.md).

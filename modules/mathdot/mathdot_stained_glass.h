@@ -31,13 +31,17 @@
 #pragma once
 
 #include "scene/3d/node_3d.h"
+#include "scene/resources/material.h"
 #include "scene/resources/texture.h"
 
 class DirectionalLight3D;
+class Environment;
 
 // Sunlight that takes on the colors of a window, or of a row of equal windows in one wall.
 // One spot light far away, in the direction of the sun, projects the panes. Their picture is worked out for the angle of
 // the sun, so that its colors fall where parallel rays would put them.
+// With follow_daylight, the glass also passes on the light of the sky, which has no picture: each pane becomes an area
+// light as bright as the sky that it sees, plus the share of the sun that the glass scatters.
 class MathdotStainedGlass : public Node3D {
 	GDCLASS(MathdotStainedGlass, Node3D);
 
@@ -68,6 +72,35 @@ private:
 	real_t max_distance = 60.0;
 	uint32_t shadow_caster_mask = 0xFFFFFFFF & ~PANE_LAYER;
 	NodePath sun_path;
+	bool follow_daylight = false;
+	real_t sky_energy = 1.0;
+	bool measure_sky = true;
+	Color sky_color = Color(0.6, 0.7, 0.85);
+	real_t scattering = 0.25;
+	real_t wall_depth = 0.0;
+	real_t daylight_range = 20.0;
+	int daylight_columns = 0; // Windows that share an area light. 0 is all of them.
+	bool daylight_shadow = false;
+	uint32_t outside_mask = 0;
+	Ref<Material> glass_material;
+
+	LocalVector<RID> sky_lights;
+	LocalVector<RID> sky_light_instances;
+	RID sky_picture;
+	Vector3 sky_picture_gain = Vector3(1, 1, 1); // Takes back what 8 bits and Godot's mipmaps lose.
+	Ref<Image> sky_seen_in;
+	Vector3 sky_seen_from;
+	Vector3 sky_seen;
+	real_t sky_seen_scattering = -1.0;
+	bool sky_dirty = true;
+	bool sky_lit = false;
+	Vector3 glass_light; // Linear, before the color of the glass.
+	Vector3 told_material = Vector3(-1, -1, -1);
+	real_t sun_open = 1.0; // How much of the sun and the sky nothing outside covers.
+	real_t sky_open = 1.0;
+	Vector3 checked_sun;
+	Transform3D checked_glass;
+	bool outside_dirty = true;
 
 	RID light;
 	RID light_instance;
@@ -93,6 +126,15 @@ private:
 	void _update_picture(const View &p_view);
 	void _read_source();
 	void _set_lit(bool p_lit);
+	bool _is_clear() const { return follow_daylight && texture.is_null(); }
+	void _set_sky_lit(bool p_lit);
+	void _free_sky_lights();
+	void _create_sky_lights();
+	void _place_sky_lights();
+	void _update_sky_picture();
+	void _update_daylight(const Vector3 &p_sun_direction, const Vector3 &p_sun_light);
+	void _tell_material();
+	void _check_outside();
 	void _update();
 	void _texture_changed();
 	void _shape_changed();
@@ -105,6 +147,16 @@ protected:
 public:
 	static bool make_view(const Transform3D &p_glass, const Vector2 &p_size, int p_columns, real_t p_spacing, real_t p_height, const Vector3 &p_sun_direction, real_t p_sun_radius, View &r_view);
 	static Ref<Image> make_picture(const Ref<Image> &p_linear, const Transform3D &p_glass, const Vector2 &p_size, int p_columns, real_t p_spacing, const View &p_view, int p_resolution);
+
+	// The share of light that a sheet of glass lets through at this angle, compared with light that hits it straight.
+	static real_t glass_transmission(real_t p_cosine);
+	// The brightness of an evenly lit pane that sends as much light into the room as the sky does. The picture of the sky is
+	// laid out as Godot bakes it, and light within a few degrees of the sun is left out, because the sun has its own light.
+	// What goes straight through the glass counts from above the horizon only: it falls on what stands below the window.
+	static Vector3 sky_through_glass(const Ref<Image> &p_panorama, const Vector3 &p_outward, const Vector3 &p_to_sun, real_t p_scattering);
+	static real_t wall_transmission(const Vector2 &p_size, real_t p_depth);
+	// The brightness of a pane that scatters sunlight. A white wall in full sun has p_sun_light.
+	static Vector3 sun_in_glass(const Vector3 &p_sun_light, real_t p_cosine, real_t p_scattering);
 
 	void set_texture(const Ref<Texture2D> &p_texture);
 	Ref<Texture2D> get_texture() const { return texture; }
@@ -129,6 +181,28 @@ public:
 	void set_sun(const NodePath &p_sun);
 	NodePath get_sun() const { return sun_path; }
 
+#define GLASS_PROPERTY(m_type, m_name) \
+	void set_##m_name(m_type p_value); \
+	m_type get_##m_name() const { return m_name; }
+	GLASS_PROPERTY(real_t, sky_energy)
+	GLASS_PROPERTY(Color, sky_color)
+	GLASS_PROPERTY(real_t, scattering)
+	GLASS_PROPERTY(real_t, wall_depth)
+	GLASS_PROPERTY(real_t, daylight_range)
+	GLASS_PROPERTY(int, daylight_columns)
+	GLASS_PROPERTY(uint32_t, outside_mask)
+#undef GLASS_PROPERTY
+	void set_follow_daylight(bool p_enabled);
+	bool is_following_daylight() const { return follow_daylight; }
+	void set_measure_sky(bool p_enabled);
+	bool is_measuring_sky() const { return measure_sky; }
+	void set_daylight_shadow(bool p_enabled);
+	bool has_daylight_shadow() const { return daylight_shadow; }
+	void set_glass_material(const Ref<Material> &p_material);
+	Ref<Material> get_glass_material() const { return glass_material; }
+
+	void update_daylight();
+	Color get_glass_light() const { return Color(glass_light.x, glass_light.y, glass_light.z); }
 	bool is_lit() const { return lit; }
 	int get_pictures_made() const { return pictures_made; }
 
