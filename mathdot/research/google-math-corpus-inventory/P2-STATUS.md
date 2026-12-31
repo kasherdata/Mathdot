@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,403 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,432 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -204,3 +204,7 @@ Prior canonical pin `80f1b996def7b387182c00acf7764f9fb624c853`. Independently re
 ## 73rd batch
 
 Prior canonical pin `e9ed32564a11ba80f1ff6d5206af7867af196611`. Independently refetched TSV01–72+17 separate IDs exactly2,375,28 unique new rows zero overlap. [Exact conditional radial source receipt](https://github.com/kasherdata/Mathdot/tree/782965f81bc2cddaf9db2106664155111633b3b6/mathdot/research/public-proof-intake-grumbus-2403-conditional-radial), TSV73 blob4516c169dbfc772c7ba1c09fca78c92598f8ba4e,56 actual anchors registerc54aec47c6714b5e454e634b196fe55867fb5b8a,27,131 split lines. **2,403/11,003 cumulative, 8,600 remaining.** Future dedup01–73+17 union. Known invariant radial compression, Frenet/parallel transport scope, trajectory derivative agreement and signed kernel counterexamples. Ordinary native/SVD/filter/integrator controls required; no proof, engine or performance claims.
+
+## 74th batch
+
+Prior canonical pin `97abf4b754ceb074c1a5e6f4c2407bc9b7cef0f2`. Independent refetch TSV01–73+17 separate IDs exactly2,403,29 unique new rows zero overlap. [Exact signed optics source receipt](https://github.com/kasherdata/Mathdot/tree/fe053a923a94b49b7d984e474e2f4732040b8372/mathdot/research/public-proof-intake-grumbus-2432-signed-optics), TSV74 blob ceb60d1d24f05a3a81a43e761aed146744b8215a,58 actual anchors registerbcd5d3188001aadd60adc6914834e5e16cc9e279,29,054 LF split lines. **2,432/11,003 cumulative, 8,571 remaining.** Future dedup01–74+17 union. Conditional signed planar optics correctness, low-rank Gram and analytic triangle moments with ordinary vector/geometry algorithms; no proof/engine/GPU/performance validation.
