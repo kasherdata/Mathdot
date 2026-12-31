@@ -177,6 +177,6 @@ def run():
   elif v=='grazing':cam.location=(.045,-.015,.048);key.location=(-.026,.014,.028);key.data.energy=.065;fill.data.energy=.022;back.data.energy=.014
   else:cam.location=(.028,.044,.032);key.location=(-.018,-.007,.037);key.data.energy=.036;fill.data.energy=.018;back.data.energy=.080
   cam_aim(cam);aim(key)
-  for mode in ['opaque','coat','layered']:
+  for mode in ['opaque','coat','thin_layer','layered']:
    plate.data.materials[0]=mats[mode];sc.cycles.seed=911;sc.cycles.samples=32 if quick else 128;res=256 if quick else 320;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(v+'_'+mode+'.png'));bpy.ops.render.render(write_still=True);print('RENDERED',v,mode,flush=True)
 if __name__=='__main__':run()
