@@ -25,7 +25,7 @@ int main(int argc,char**argv){
  Cam lc=camera({.36,-.48,.49},{0,0,.02},768,510);auto sr=truth(lc);
  // Compare actual same-count grids, linear vs analytic grid-edge positions. Same shape, no extra triangles.
  for(double h:{.009,.0045}){
-  auto M0=extract(h,false,false),M1=extract(h,false,true);printf("root_mesh,%.8g,%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld\n",h,M0.second.tris,M1.second.tris,M0.second.edges_bad,M1.second.edges_bad,M1.second.root_accept,M1.second.root_refuse,M0.second.zero_faces,M1.second.zero_faces);fflush(stdout);
+  auto M0=extract(h,false,false),M1=extract(h,false,true);printf("root_mesh,%.8g,%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld\n",h,M0.second.tris,M1.second.tris,M0.second.edges_bad,M1.second.edges_bad,M1.second.root_accept,M1.second.root_refuse,M0.second.zero_faces,M1.second.zero_faces,M1.second.rollback);fflush(stdout);
   auto s0=raster(M0.first,lc,true),s1=raster(M1.first,lc,true);
   for(int ci=0;ci<3;ci++){
    V eyes[]={{.57,-.72,.28},{.32,-.38,.19},{.59,-.28,.23}},targets[]={{0,0,.01},{.07,-.075,.17},{.14,-.07,.14}};double f[]={290,360,350};Cam c=camera(eyes[ci],targets[ci],W,f[ci]);
