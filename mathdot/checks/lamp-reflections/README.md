@@ -1,6 +1,6 @@
 # Lamps mirrored in polished floors
 
-Off by default. Nothing here is timed on a graphics card yet, and Direct3D 12 is untried.
+Off by default. The switch is timed on a graphics card; the glints were too slow there, and their faster version is not timed yet.
 
 **What was missing.** Next to a path traced picture (Blender Cycles), polished stone looked duller in the engine. Drawn
 apart, nearly all of the difference was the mirror image of lamps and glowing things in the uneven stone. Mirrored people
@@ -16,7 +16,9 @@ and walls hardly count: seen from 40 degrees above, stone mirrors about 5 percen
    loop. The sphere view of GGX is known (Dupuy, Heitz, Belcour, *A Spherical Cap Preserving Parameterization for
    Spherical Distributions*, 2017); the stretching for slanted views is ours and approximate.
 2. Shader piece `glinting_floor` in `MathdotShaders`. One pixel covers several bumps of the normal map. Averaging the
-   bumps first removes their glints. The piece reads eight places in the pixel and adds up their light. It needs the lamp's
+   bumps first removes their glints. The piece reads eight places in the pixel and adds up their light. It works with the
+   slopes of the bumps instead of directions, four at a time, and stops early for a lamp whose mirror image is far from all
+   eight slopes (under a hundredth of what a gray floor scatters). It needs the lamp's
    size, so `light()` has a new value `LIGHT_DISC`: 1 minus the cosine of the lamp's half angle, 0.0 without a size.
    The piece holds its own copy of the formula, so it works without the switch, too.
 
@@ -45,5 +47,23 @@ a second time. A `light_size` also makes a shadowed lamp use soft shadows, which
 Not covered: anisotropic materials, clearcoat, and area lights, which have their own formula.
 
 **Time it:** `godot --path mathdot/checks/lamp-reflections -s floor.gd -- [glints] [plain] [out=picture.png]`, with the
-switch in its `project.godot`. Guess, not measured: the switch under 0.1 ms, the piece 0.2 to 0.6 ms at 1080p when the floor
-fills half the screen under six lamps.
+switch in its `project.godot`. The floor fills nearly the whole picture, under eight lamps.
+
+Radeon RX 9060 XT, 1080p, graphics card milliseconds, middle of three rounds, commit 257d1627b1 (first glint version):
+
+| | Direct3D 12 | Vulkan |
+| --- | ---: | ---: |
+| Lamps without a size | 0.53 | 0.48 |
+| Lamps with a size, switch off | 0.59 | 0.59 |
+| Switch on | 0.70 | 0.69 |
+| Switch on, first glints | 2.10 | 1.96 |
+| Switch off, first glints | 2.10 | 1.97 |
+
+The switch costs 0.10 ms, the first glints 1.4 ms more. The last two rows are the same picture, because the piece has its own
+copy of the formula. Compiles on Direct3D 12 without errors, same look.
+
+**The faster glints** (now in the piece; its functions and the lines to paste have changed): with the software driver, 1080p,
+the extra time over a floor without glints fell from 176 to 26 ms. That shows less work, not what a graphics card needs. Against the first version 0.15 percent of
+the pixels differ by more than 20 of 255. In the Sponza hall the four numbers are 1.08, 1.00, 0.86 and 0.95 (first version 1.06,
+1.04, 0.87, 0.96), and flashes while walking are the same (0.16 percent over 10 frames, 0.09 without glints).
+`fast_glints.py` compares the slope formula with random directions: total light 0.93 to 1.01, for bumps up to 0.3 in slope.

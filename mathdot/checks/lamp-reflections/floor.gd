@@ -29,20 +29,22 @@ func run() -> void:
 		var shader := Shader.new()
 		shader.code = """shader_type spatial;
 uniform sampler2D bumps : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
-varying vec3 glint_normals[8];
+varying mat4 glint_slopes;
+varying vec3 glint_range;
+varying mat3 glint_frame;
 """ + MathdotShaders.get_include("glinting_floor").code + """
 void fragment() {
 	vec2 uv = UV * 8.0;
-	vec3 places[8];
-	mathdot_glint_normals(bumps, uv, 1.0, TANGENT, BINORMAL, NORMAL, places);
-	glint_normals = places;
+	glint_slopes = mathdot_glint_slopes(bumps, uv, vec2(textureSize(bumps, 0)), 1.0);
+	glint_range = mathdot_glint_range(glint_slopes);
+	glint_frame = mat3(TANGENT, BINORMAL, NORMAL);
 	ALBEDO = vec3(0.25);
 	ROUGHNESS = 0.12;
 	NORMAL_MAP = texture(bumps, uv).rgb;
 }
 void light() {
 	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * max(dot(NORMAL, LIGHT), 0.0) / PI;
-	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * SPECULAR_AMOUNT * mathdot_glints(glint_normals, LIGHT, VIEW, ROUGHNESS, LIGHT_DISC, vec3(0.04));
+	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * SPECULAR_AMOUNT * mathdot_glints(glint_slopes, glint_range, glint_frame, LIGHT, VIEW, ROUGHNESS, LIGHT_DISC, vec3(0.04));
 }
 """
 		var material := ShaderMaterial.new()
