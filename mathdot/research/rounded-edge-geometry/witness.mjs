@@ -1,5 +1,5 @@
 // Original deterministic CPU ray reference; no native renderer/GPU.
-const W=96,H=64,add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>mul(a,1/Math.hypot(...a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const W=typeof process!=="undefined"?Number(process.env.BEVEL_W||96):96,H=typeof process!=="undefined"?Number(process.env.BEVEL_H||64):64,add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>mul(a,1/Math.hypot(...a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const objs=[
  {p:[-.54,.48,0],b:[.53,.48,.31],r:.045,c:[.54,.41,.22],metal:.9,rough:.16},
  {p:[.50,.29,.06],b:[.45,.29,.40],r:.035,c:[.46,.34,.24],metal:.05,rough:.35},
@@ -33,5 +33,4 @@ function compare(a,b){let sum=0,sq=0,worst=0,tail=0,mis=0,z=0,k=0;for(let i=0;i<
 function svg(rows){let modes=Object.keys(rows[0]);let s='<svg xmlns="http://www.w3.org/2000/svg" width="'+(W*modes.length)+'" height="'+((H+15)*rows.length)+'" viewBox="0 0 '+W*modes.length+' '+(H+15)*rows.length+'"><rect width="100%" height="100%" fill="#202228"/>';for(let j=0;j<rows.length;j++)for(let i=0;i<modes.length;i++){let im=rows[j][modes[i]],g=new Map();for(let y=0;y<H;y++){for(let x=0;x<W;){let z=(y*W+x)*3,c=im.slice(z,z+3).map(v=>v.toString(16).padStart(2,"0")).join(""),a=x++;while(x<W&&im.slice((y*W+x)*3,(y*W+x)*3+3).map(v=>v.toString(16).padStart(2,"0")).join("")===c)x++;g.set(c,(g.get(c)||"")+"M"+a+" "+y+"h"+(x-a)+"v1h-"+(x-a)+"z")}}s+='<g transform="translate('+i*W+' '+(j*(H+15)+15)+')"><text x="2" y="-3" font-size="10" fill="white">'+modes[i]+'</text>';for(let [c,d] of g)s+='<path fill="#'+c+'" d="'+d+'"/>';s+='</g>'}return s+'</svg>'}
 function run(frame,modes=["hard","normal","1","2","4","8","16"]){let ref=render("ref",frame),images={ref:ref.im},metrics={};for(let m of modes){let z=render(m,frame);metrics[m]=compare(z,ref);images[m]=z.im}return {metrics,images,topology:Object.fromEntries(Object.entries(meshes).map(([k,v])=>[k,v.map(x=>({tri:x.tri,verts:x.verts,badEdges:x.badEdges}))]))}}
 
-// Node reproduction: node witness.mjs FRAME
-if(typeof process!=="undefined"){const a=run(Number(process.argv[2]||0));console.log(JSON.stringify(a));}
+if(typeof process!=="undefined"){const a=run(Number(process.argv[2]||0),process.argv.length>3?process.argv.slice(3):undefined);console.log(JSON.stringify(a));}
