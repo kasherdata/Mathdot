@@ -1,0 +1,2981 @@
+{
+  "anchor": {
+    "width": 256,
+    "height": 256,
+    "format": "RGBAF little-endian float32, row-major top-to-bottom",
+    "channels": [
+      "uint16 packed oct8x2 in exact float; -1 invalid",
+      "UNORM16 weight /65535 float32",
+      "uint16 packed oct8x2 in exact float",
+      "UNORM16 weight /65535 float32"
+    ],
+    "bytes": 1048576,
+    "anchor": {
+      "cam": [
+        0.3282850674645881,
+        -0.3247597903736583,
+        0.8869949227792842
+      ],
+      "r": [
+        0.7032794192004101,
+        0.7109135380122773,
+        0
+      ],
+      "u": [
+        -0.6305766987519476,
+        0.6238052741259276,
+        0.46177917554148284
+      ],
+      "d": [
+        -0.3282850674645881,
+        0.3247597903736583,
+        -0.8869949227792842
+      ]
+    },
+    "phi": -0.78,
+    "theta": 0.48,
+    "span": 2.6,
+    "ior": 2.42,
+    "modelRings": [
+      [
+        0.52,
+        0.36,
+        8,
+        0.39269908169872414
+      ],
+      [
+        0.84,
+        0.16,
+        8,
+        0
+      ],
+      [
+        1,
+        0,
+        16,
+        0
+      ],
+      [
+        0.37,
+        -0.53,
+        8,
+        0.39269908169872414
+      ],
+      [
+        0.025,
+        -0.83,
+        8,
+        0
+      ]
+    ],
+    "stats": {
+      "hit": 26334,
+      "top": 25016.194052850176,
+      "tail": 189.70927680656305,
+      "minTop": 0,
+      "maxTop": 0.9702799886510618,
+      "meanTop": 0.9499580030701822,
+      "meanTail": 0.007203967373227123
+    },
+    "tunedFit": [
+      [
+        0.23632061754316766,
+        0.22174264856792011
+      ],
+      [
+        0.2469904674754035,
+        0.2430653945217484
+      ],
+      [
+        0.2527323318887808,
+        0.26946908731619457
+      ]
+    ],
+    "meanEnv0": [
+      0.24800348735832609,
+      0.2937503632664923,
+      0.3493969776227841
+    ],
+    "notes": "One known orthographic anchor. nearest unfiltered; negative first channel invalid. Two relative interior-exit throughputs, floor quantized. Incoming F computed live, residual broad mean. No local geometry/backing. Artist visible-closeup only."
+  },
+  "views": [
+    {
+      "deg": 0,
+      "stat": {
+        "hits": 26334,
+        "fallback128": 158,
+        "fallback256": 0,
+        "top": 0,
+        "tail": 0,
+        "meanTop": 0.9499580030701822,
+        "meanTail": 0.007203967373227123
+      },
+      "result": [
+        {
+          "style": 0,
+          "rows": [
+            {
+              "sz": 16,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.14964099907483305,
+                  "displayRMS": 0.05808420960458313,
+                  "maxDisplay": 0.389361707033792
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.14115998860280987,
+                  "displayRMS": 0.05626915102626308,
+                  "maxDisplay": 0.34194080728830306
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.14224288339413899,
+                  "displayRMS": 0.0548300339842716,
+                  "maxDisplay": 0.35992699742953277
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.13977834463048913,
+                  "displayRMS": 0.057162114736032436,
+                  "maxDisplay": 0.3217217704577912
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.1726669777334103,
+                  "displayRMS": 0.08392991416981506,
+                  "maxDisplay": 0.46337327892769503
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.01778219636622667,
+                  "displayRMS": 0.00924201216986659,
+                  "maxDisplay": 0.03786709299120894
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.005988971790615144,
+                  "displayRMS": 0.0032640169336466793,
+                  "maxDisplay": 0.022681680805315907
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.0037595431851215576,
+                  "displayRMS": 0.0028531739463838867,
+                  "maxDisplay": 0.02199893399783026
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 32,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.1905226497281171,
+                  "displayRMS": 0.06360261325933862,
+                  "maxDisplay": 0.4490478005052812
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.1838360569087491,
+                  "displayRMS": 0.06528923355955961,
+                  "maxDisplay": 0.4006671154522692
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.18485143508264992,
+                  "displayRMS": 0.0631216115934621,
+                  "maxDisplay": 0.42150744923698763
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.18274210348049166,
+                  "displayRMS": 0.06681097762828966,
+                  "maxDisplay": 0.38354971134653476
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.20946622498271697,
+                  "displayRMS": 0.08406102419814593,
+                  "maxDisplay": 0.5250671335508881
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.03299156806334063,
+                  "displayRMS": 0.015183760153226585,
+                  "maxDisplay": 0.11656741503365864
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.008445855249772776,
+                  "displayRMS": 0.004553955850147462,
+                  "maxDisplay": 0.049424139536038136
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.005613163203941732,
+                  "displayRMS": 0.004204217039895025,
+                  "maxDisplay": 0.049774300468844235
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 64,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.233522003704173,
+                  "displayRMS": 0.06722285197738241,
+                  "maxDisplay": 0.48360719093368704
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.22810212962571105,
+                  "displayRMS": 0.07155626760254599,
+                  "maxDisplay": 0.43525877565488386
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.22905735960184806,
+                  "displayRMS": 0.06891583633194608,
+                  "maxDisplay": 0.4560887617760792
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.22726850686519656,
+                  "displayRMS": 0.07360733769466953,
+                  "maxDisplay": 0.417932989635218
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.24934433986064414,
+                  "displayRMS": 0.08323176106827238,
+                  "maxDisplay": 0.5595600883365881
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.06806575623338315,
+                  "displayRMS": 0.026381019503243973,
+                  "maxDisplay": 0.2963397927550235
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.012095952070712103,
+                  "displayRMS": 0.007266690173017361,
+                  "maxDisplay": 0.13566925519733908
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.008902800364447919,
+                  "displayRMS": 0.007005073753405413,
+                  "maxDisplay": 0.13565697119056763
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 128,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.2654202285834364,
+                  "displayRMS": 0.07073331820423487,
+                  "maxDisplay": 0.4942423729600653
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.26065311176309863,
+                  "displayRMS": 0.07713296489986009,
+                  "maxDisplay": 0.44576502819006925
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.26143468317742324,
+                  "displayRMS": 0.07411752841705146,
+                  "maxDisplay": 0.46702093389557403
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.25988854584419513,
+                  "displayRMS": 0.07956392140387092,
+                  "maxDisplay": 0.428806162762092
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.27952382800586756,
+                  "displayRMS": 0.0828050387002171,
+                  "maxDisplay": 0.5704676669715797
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.1382830535032927,
+                  "displayRMS": 0.03867190668123209,
+                  "maxDisplay": 0.5021773824587555
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.01584601345695603,
+                  "displayRMS": 0.010706223662219896,
+                  "maxDisplay": 0.24932535202774364
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.012822047169530944,
+                  "displayRMS": 0.010516909430873193,
+                  "maxDisplay": 0.24931648786154859
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 256,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.3044332205506607,
+                  "displayRMS": 0.07297831439792259,
+                  "maxDisplay": 0.5093144112547701
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.30028152204769315,
+                  "displayRMS": 0.08130703367501275,
+                  "maxDisplay": 0.46083706648477407
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.3010086840041651,
+                  "displayRMS": 0.07789386129864115,
+                  "maxDisplay": 0.48209297219027886
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.2996342065893682,
+                  "displayRMS": 0.08408966944008066,
+                  "maxDisplay": 0.4438782010567968
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.3168514502730235,
+                  "displayRMS": 0.08141279327737376,
+                  "maxDisplay": 0.5855397052662845
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.20314719075660995,
+                  "displayRMS": 0.05075740904893374,
+                  "maxDisplay": 0.7451859727160106
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.02170744196050208,
+                  "displayRMS": 0.017259424049599577,
+                  "maxDisplay": 0.33319698152053306
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.019000514820162587,
+                  "displayRMS": 0.017135484431447218,
+                  "maxDisplay": 0.3331969872596566
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "style": 1,
+          "rows": [
+            {
+              "sz": 16,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.3012757963949013,
+                  "displayRMS": 0.09206834541291896,
+                  "maxDisplay": 0.43110271655551025
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.23546507974375358,
+                  "displayRMS": 0.05736557403288973,
+                  "maxDisplay": 0.29174105945537376
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.22953858728618265,
+                  "displayRMS": 0.05677237883667657,
+                  "maxDisplay": 0.31786108176545047
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.25914400879996574,
+                  "displayRMS": 0.06731772394862022,
+                  "maxDisplay": 0.3635308861124749
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.33554664966811104,
+                  "displayRMS": 0.12531281384180035,
+                  "maxDisplay": 0.5048260601709007
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.23011747027744497,
+                  "displayRMS": 0.08426858712840185,
+                  "maxDisplay": 0.2767947439115258
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.026549116597023886,
+                  "displayRMS": 0.009441270326848172,
+                  "maxDisplay": 0.048716555596650224
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.007393723123263256,
+                  "displayRMS": 0.0029053539864898224,
+                  "maxDisplay": 0.01667779720090462
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.005818759958738269,
+                  "displayRMS": 0.0026742821602195933,
+                  "maxDisplay": 0.01677501968959838
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 32,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.3544540215243678,
+                  "displayRMS": 0.09198017059865338,
+                  "maxDisplay": 0.4761235760839808
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.29930193575707054,
+                  "displayRMS": 0.06751383250405012,
+                  "maxDisplay": 0.3360178255194055
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.29467805671064273,
+                  "displayRMS": 0.0663370658658168,
+                  "maxDisplay": 0.3636473748602218
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.3183497783280393,
+                  "displayRMS": 0.0718465837591649,
+                  "maxDisplay": 0.4093673483184424
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.384649749655679,
+                  "displayRMS": 0.12300612260327824,
+                  "maxDisplay": 0.5505105591595959
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.2529620837072886,
+                  "displayRMS": 0.085625570089775,
+                  "maxDisplay": 0.35143621658385027
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.05069099151482425,
+                  "displayRMS": 0.015436233181308828,
+                  "maxDisplay": 0.11374117487606145
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.010648770306928249,
+                  "displayRMS": 0.004409546120545667,
+                  "maxDisplay": 0.03687145810540016
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.008607299067294587,
+                  "displayRMS": 0.004209715022379879,
+                  "maxDisplay": 0.03635147522941795
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 64,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.41152841680026936,
+                  "displayRMS": 0.09220348379474147,
+                  "maxDisplay": 0.4916498768406077
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.3645227321857837,
+                  "displayRMS": 0.0765181159829231,
+                  "maxDisplay": 0.3497860903461991
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.36156027811516317,
+                  "displayRMS": 0.07491799585553863,
+                  "maxDisplay": 0.3804091356444099
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.38069444301193656,
+                  "displayRMS": 0.07637151399144956,
+                  "maxDisplay": 0.42597568359134064
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.4381343153317852,
+                  "displayRMS": 0.12059907035581884,
+                  "maxDisplay": 0.567602500993484
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.2762421722756898,
+                  "displayRMS": 0.08693385389317117,
+                  "maxDisplay": 0.35310879942301143
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.1036014871384948,
+                  "displayRMS": 0.028097630399601857,
+                  "maxDisplay": 0.3178476240432333
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.01549757492358431,
+                  "displayRMS": 0.007171682062914874,
+                  "maxDisplay": 0.11190852735895307
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.013279559699253913,
+                  "displayRMS": 0.0070457661298342815,
+                  "maxDisplay": 0.11188844082592919
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 128,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.4539452210562896,
+                  "displayRMS": 0.09298000953107252,
+                  "maxDisplay": 0.5011530674968876
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.41142814143922934,
+                  "displayRMS": 0.08463307769956104,
+                  "maxDisplay": 0.3591096803849714
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.40936041386649713,
+                  "displayRMS": 0.0826353867609338,
+                  "maxDisplay": 0.3901168571769409
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.42611629320938754,
+                  "displayRMS": 0.08091079364440668,
+                  "maxDisplay": 0.43571538711842894
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.47839978591144705,
+                  "displayRMS": 0.11864455962481674,
+                  "maxDisplay": 0.577270944163606
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.29402999819933384,
+                  "displayRMS": 0.08807665016448256,
+                  "maxDisplay": 0.35805290283745883
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.2087551658918564,
+                  "displayRMS": 0.044848015873172886,
+                  "maxDisplay": 0.49099876172225093
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.02125356210118233,
+                  "displayRMS": 0.01148475802982371,
+                  "maxDisplay": 0.317113588609935
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.019154891298243142,
+                  "displayRMS": 0.011391678806609492,
+                  "maxDisplay": 0.31710931324509406
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 256,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.5039795698355068,
+                  "displayRMS": 0.09327123965483253,
+                  "maxDisplay": 0.5096742865570945
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.4658213719198072,
+                  "displayRMS": 0.09172262352055098,
+                  "maxDisplay": 0.40706572581770273
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.46428269197612637,
+                  "displayRMS": 0.08938161468190238,
+                  "maxDisplay": 0.39863807623714786
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.47899071762400197,
+                  "displayRMS": 0.0847863531953621,
+                  "maxDisplay": 0.4442366061786359
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.5262390806489085,
+                  "displayRMS": 0.11611545871930751,
+                  "maxDisplay": 0.585792163223813
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.3149089387401092,
+                  "displayRMS": 0.0886951825324015,
+                  "maxDisplay": 0.3840766431737185
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.3018527438689058,
+                  "displayRMS": 0.05873920958589099,
+                  "maxDisplay": 0.7518922186329476
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.030387646234234445,
+                  "displayRMS": 0.018997917838735022,
+                  "maxDisplay": 0.40706572581770273
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.02849653466500909,
+                  "displayRMS": 0.018931406817261767,
+                  "maxDisplay": 0.40706572397276275
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "deg": 0.5,
+      "stat": {
+        "hits": 26200,
+        "fallback128": 108,
+        "fallback256": 0,
+        "top": 24852.329702241554,
+        "tail": 221.72250967182686,
+        "meanTop": 0.9485622023756318,
+        "meanTail": 0.008462691208848353
+      },
+      "result": [
+        {
+          "style": 0,
+          "rows": [
+            {
+              "sz": 16,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.15119726493457022,
+                  "displayRMS": 0.05862588183537852,
+                  "maxDisplay": 0.3966675631531873
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.14290051690638156,
+                  "displayRMS": 0.05684707645266427,
+                  "maxDisplay": 0.3492950137439156
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.14493564437782094,
+                  "displayRMS": 0.05586741839695475,
+                  "maxDisplay": 0.3671325733857776
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.1419069616659603,
+                  "displayRMS": 0.05790080729776999,
+                  "maxDisplay": 0.32892747209864925
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.17386090140498395,
+                  "displayRMS": 0.08418003470318225,
+                  "maxDisplay": 0.47057864386120285
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.015538131195164956,
+                  "displayRMS": 0.009170252583054619,
+                  "maxDisplay": 0.05754422575679646
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.02189492991863566,
+                  "displayRMS": 0.01232032052115038,
+                  "maxDisplay": 0.06357766303916768
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.014906298674119548,
+                  "displayRMS": 0.009064365258707402,
+                  "maxDisplay": 0.05503309824734759
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.0038051906215012194,
+                  "displayRMS": 0.0030683451014891817,
+                  "maxDisplay": 0.02518278788261563
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 32,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.19482140479061355,
+                  "displayRMS": 0.06398346925334415,
+                  "maxDisplay": 0.4543288929854768
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.18835018366044778,
+                  "displayRMS": 0.06585520764040612,
+                  "maxDisplay": 0.40655617310582676
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.18995607059936687,
+                  "displayRMS": 0.06387219773822232,
+                  "maxDisplay": 0.42562671872279934
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.1875155763020996,
+                  "displayRMS": 0.06748608747534465,
+                  "maxDisplay": 0.38741333070317996
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.21325515222645997,
+                  "displayRMS": 0.08398945834572244,
+                  "maxDisplay": 0.5290739289622135
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.026993170142143263,
+                  "displayRMS": 0.014778023014032486,
+                  "maxDisplay": 0.14975509953902938
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.04081378246279031,
+                  "displayRMS": 0.02001493202563905,
+                  "maxDisplay": 0.17154134445237346
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.026457834206338484,
+                  "displayRMS": 0.014844319255813133,
+                  "maxDisplay": 0.14194724333501396
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.0057599200187958026,
+                  "displayRMS": 0.0045712849182689,
+                  "maxDisplay": 0.0531244302228942
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 64,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.23574392094483754,
+                  "displayRMS": 0.067539696076705,
+                  "maxDisplay": 0.4677816764154701
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.23040671112610023,
+                  "displayRMS": 0.0719936649684136,
+                  "maxDisplay": 0.41940053785632286
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.23193005036173428,
+                  "displayRMS": 0.0695453109771168,
+                  "maxDisplay": 0.44024840415488325
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.22979547710421766,
+                  "displayRMS": 0.07414717140204957,
+                  "maxDisplay": 0.4022774394854022
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.2513428114053584,
+                  "displayRMS": 0.08319376785995132,
+                  "maxDisplay": 0.5438020714701439
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.0708030010031874,
+                  "displayRMS": 0.025082362825503735,
+                  "maxDisplay": 0.3573353581655241
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.10246825536638646,
+                  "displayRMS": 0.03580566805432719,
+                  "maxDisplay": 0.4948794262055739
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.07113869268972263,
+                  "displayRMS": 0.024979496468562675,
+                  "maxDisplay": 0.34340659165182974
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.008677287448769173,
+                  "displayRMS": 0.0069942470074743175,
+                  "maxDisplay": 0.13619810108192587
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 128,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.26885346472525173,
+                  "displayRMS": 0.0708387764783027,
+                  "maxDisplay": 0.49407643333437934
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.2641890396960714,
+                  "displayRMS": 0.07731924686479832,
+                  "maxDisplay": 0.44559830210591184
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.26548203563181455,
+                  "displayRMS": 0.07445093550415369,
+                  "maxDisplay": 0.4668566553118239
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.2636384907972387,
+                  "displayRMS": 0.07982984274770126,
+                  "maxDisplay": 0.42864188417834237
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.2826910279681828,
+                  "displayRMS": 0.08265078279677485,
+                  "maxDisplay": 0.5703033727539236
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.10604775989787348,
+                  "displayRMS": 0.034345664161668094,
+                  "maxDisplay": 0.5611839961053968
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.17989313285131375,
+                  "displayRMS": 0.04846222327596582,
+                  "maxDisplay": 0.5468735276096623
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.10624069623421702,
+                  "displayRMS": 0.0340558861650014,
+                  "maxDisplay": 0.5504776135993621
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.012437151522659796,
+                  "displayRMS": 0.010485161773979169,
+                  "maxDisplay": 0.25135172940888156
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 256,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.3077300827709109,
+                  "displayRMS": 0.07321749299805408,
+                  "maxDisplay": 0.5087733117193712
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.30365510824521874,
+                  "displayRMS": 0.08161548709891506,
+                  "maxDisplay": 0.46029518049090373
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.30487903354327406,
+                  "displayRMS": 0.07833379090191299,
+                  "maxDisplay": 0.4815535336968158
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.30321013261699253,
+                  "displayRMS": 0.08446655806178095,
+                  "maxDisplay": 0.44333876256333427
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.3199393132037708,
+                  "displayRMS": 0.08136323952145798,
+                  "maxDisplay": 0.5850002511389155
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.16621067157074754,
+                  "displayRMS": 0.04470901668085461,
+                  "maxDisplay": 0.7486901496166127
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.23387782674755772,
+                  "displayRMS": 0.05749068098382864,
+                  "maxDisplay": 0.7450643606306913
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.16581720805449116,
+                  "displayRMS": 0.04341219907992257,
+                  "maxDisplay": 0.7450643606306913
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.018498452853903367,
+                  "displayRMS": 0.017993393579961495,
+                  "maxDisplay": 0.3331839660382452
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "style": 1,
+          "rows": [
+            {
+              "sz": 16,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.299989888008339,
+                  "displayRMS": 0.0918329703806503,
+                  "maxDisplay": 0.4346812618026038
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.23463060584914602,
+                  "displayRMS": 0.057682819414606554,
+                  "maxDisplay": 0.29538317532957836
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.2291508194248459,
+                  "displayRMS": 0.05712305087340586,
+                  "maxDisplay": 0.3213494008610275
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.25820883769943115,
+                  "displayRMS": 0.06736087934832018,
+                  "maxDisplay": 0.36700167044111714
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.3341196635805396,
+                  "displayRMS": 0.12487027078261455,
+                  "maxDisplay": 0.5083472172969128
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.22743965522339213,
+                  "displayRMS": 0.08375898679681605,
+                  "maxDisplay": 0.2717097443652332
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.03228270978003081,
+                  "displayRMS": 0.012923116547387243,
+                  "maxDisplay": 0.06772442005441115
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.019670835487281976,
+                  "displayRMS": 0.008684234891049832,
+                  "maxDisplay": 0.05661452273492895
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.006180136717989677,
+                  "displayRMS": 0.003159832794694096,
+                  "maxDisplay": 0.025799455046257636
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 32,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.35623017392419565,
+                  "displayRMS": 0.09146229039875867,
+                  "maxDisplay": 0.4795887060590404
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.30203232198252195,
+                  "displayRMS": 0.06771495016682993,
+                  "maxDisplay": 0.3394820944692122
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.2975965363857523,
+                  "displayRMS": 0.06647441120348246,
+                  "maxDisplay": 0.3670632645425107
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.3207037775895007,
+                  "displayRMS": 0.07163146520834142,
+                  "maxDisplay": 0.4127577873135967
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.3860420948597861,
+                  "displayRMS": 0.12224858329543316,
+                  "maxDisplay": 0.5539744345424689
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.2525069577911351,
+                  "displayRMS": 0.08549209352387037,
+                  "maxDisplay": 0.35041416781307755
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.06359945908173609,
+                  "displayRMS": 0.021289828239459678,
+                  "maxDisplay": 0.15963420498823605
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.039905272210494044,
+                  "displayRMS": 0.015170054145750188,
+                  "maxDisplay": 0.160299332430483
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.0091850904732172,
+                  "displayRMS": 0.004879230195826895,
+                  "maxDisplay": 0.07348890604967162
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 64,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.41192656968823016,
+                  "displayRMS": 0.09152565459897341,
+                  "maxDisplay": 0.4837037760304751
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.3654246978443229,
+                  "displayRMS": 0.07614691407775635,
+                  "maxDisplay": 0.3416578648098323
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.362694569827585,
+                  "displayRMS": 0.07454013894717847,
+                  "maxDisplay": 0.3726694604864329
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.3814520739984039,
+                  "displayRMS": 0.07581647954085863,
+                  "maxDisplay": 0.41826773250182636
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.4383148031152567,
+                  "displayRMS": 0.119849046303818,
+                  "maxDisplay": 0.5598239070281179
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.28376576716958873,
+                  "displayRMS": 0.08873994340750409,
+                  "maxDisplay": 0.39229452606084547
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.14162369933140465,
+                  "displayRMS": 0.037091851823333126,
+                  "maxDisplay": 0.432588383767146
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.09023915811649481,
+                  "displayRMS": 0.024584883137624882,
+                  "maxDisplay": 0.31322567912975674
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.01361427027066958,
+                  "displayRMS": 0.007329142059449359,
+                  "maxDisplay": 0.09980095738887751
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 128,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.45482403580037256,
+                  "displayRMS": 0.09247187539511183,
+                  "maxDisplay": 0.5013043906488812
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.4128644907112196,
+                  "displayRMS": 0.0844646361311588,
+                  "maxDisplay": 0.3592584794282385
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.41097809463433954,
+                  "displayRMS": 0.0824546778442419,
+                  "maxDisplay": 0.390270075104839
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.42736436127302146,
+                  "displayRMS": 0.08056852183438794,
+                  "maxDisplay": 0.4358683471202325
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.4790312196488173,
+                  "displayRMS": 0.11800249766249621,
+                  "maxDisplay": 0.5774245216465241
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.313152084968107,
+                  "displayRMS": 0.09285959202550446,
+                  "maxDisplay": 0.57735467079046
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.25914751203494574,
+                  "displayRMS": 0.05487969069704174,
+                  "maxDisplay": 0.5781159251942948
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.14248725703887813,
+                  "displayRMS": 0.036483322606145216,
+                  "maxDisplay": 0.5781159251942948
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.01946635951005796,
+                  "displayRMS": 0.011531281984734795,
+                  "maxDisplay": 0.2796772963237977
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 256,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.5046177110781364,
+                  "displayRMS": 0.09300574519018111,
+                  "maxDisplay": 0.5095148307194014
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.4669405922104253,
+                  "displayRMS": 0.09183615236021567,
+                  "maxDisplay": 0.406984586958138
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.46564616526488095,
+                  "displayRMS": 0.08949281694124639,
+                  "maxDisplay": 0.3984805151753592
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.4799813402786425,
+                  "displayRMS": 0.08474341134907089,
+                  "maxDisplay": 0.44407878719075267
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.5266584975863285,
+                  "displayRMS": 0.11563858161054921,
+                  "maxDisplay": 0.5856349617170442
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.3624966842053614,
+                  "displayRMS": 0.09776282920036299,
+                  "maxDisplay": 0.7545415298224132
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.3385003211387939,
+                  "displayRMS": 0.06590850079509661,
+                  "maxDisplay": 0.7517365332464725
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.2328972508596028,
+                  "displayRMS": 0.04888441610576967,
+                  "maxDisplay": 0.7517365332464725
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.0288571506541522,
+                  "displayRMS": 0.02043319815026014,
+                  "maxDisplay": 0.406984586958138
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "deg": 2,
+      "stat": {
+        "hits": 25832,
+        "fallback128": 184,
+        "fallback256": 72,
+        "top": 24404.498845351696,
+        "tail": 275.5005037209472,
+        "meanTop": 0.9447390386091552,
+        "meanTail": 0.010665086083963582
+      },
+      "result": [
+        {
+          "style": 0,
+          "rows": [
+            {
+              "sz": 16,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.16008235944814103,
+                  "displayRMS": 0.05996591907515086,
+                  "maxDisplay": 0.41090638291497616
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.15188805659192406,
+                  "displayRMS": 0.05767688790114431,
+                  "maxDisplay": 0.36369237866546517
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.15657690208069852,
+                  "displayRMS": 0.058032041365649815,
+                  "maxDisplay": 0.38104305597070875
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.15178802640713743,
+                  "displayRMS": 0.05897871803699511,
+                  "maxDisplay": 0.3428383936081492
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.18188038934347162,
+                  "displayRMS": 0.0854566504069213,
+                  "maxDisplay": 0.48448844600608837
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.051067343864817774,
+                  "displayRMS": 0.022791914713804356,
+                  "maxDisplay": 0.1236554141809521
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.049445225469844804,
+                  "displayRMS": 0.02336202137837533,
+                  "maxDisplay": 0.13884372268801387
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.05076757885554965,
+                  "displayRMS": 0.02254741452715166,
+                  "maxDisplay": 0.12771576362398457
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.004503326057760232,
+                  "displayRMS": 0.0032996592200732356,
+                  "maxDisplay": 0.021768744287171127
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 32,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.20671636516068703,
+                  "displayRMS": 0.06426868637026219,
+                  "maxDisplay": 0.4677046705184505
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.2004355342941121,
+                  "displayRMS": 0.06564461454274217,
+                  "maxDisplay": 0.4200321335761611
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.20423413602685755,
+                  "displayRMS": 0.06461206310522409,
+                  "maxDisplay": 0.43879320695920804
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.20037437426680788,
+                  "displayRMS": 0.0674274197244323,
+                  "maxDisplay": 0.40058029601405826
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.2242367403169011,
+                  "displayRMS": 0.08451763035957403,
+                  "maxDisplay": 0.5422404803103751
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.09241227248742599,
+                  "displayRMS": 0.03193222867511283,
+                  "maxDisplay": 0.2844993971964936
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.09337443659762026,
+                  "displayRMS": 0.03323851993846445,
+                  "maxDisplay": 0.2777988806093484
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.09252754446688183,
+                  "displayRMS": 0.03176952257689984,
+                  "maxDisplay": 0.2886114671831046
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.006861951185223368,
+                  "displayRMS": 0.005194595191760895,
+                  "maxDisplay": 0.04892254159708842
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 64,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.2465750769171175,
+                  "displayRMS": 0.06744240041074079,
+                  "maxDisplay": 0.4712317502550988
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.24129897585736215,
+                  "displayRMS": 0.07132161424979902,
+                  "maxDisplay": 0.42355921331280966
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.24459692305489814,
+                  "displayRMS": 0.0696787724670716,
+                  "maxDisplay": 0.44232028669585616
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.2412854390209299,
+                  "displayRMS": 0.07357100633905152,
+                  "maxDisplay": 0.4041073757507065
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.26160030484931684,
+                  "displayRMS": 0.08363265964731774,
+                  "maxDisplay": 0.5457675600470235
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.1451713632952982,
+                  "displayRMS": 0.04537943860963878,
+                  "maxDisplay": 0.5340277939343212
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.15701051884707634,
+                  "displayRMS": 0.050595873923909795,
+                  "maxDisplay": 0.5287701805172891
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.14486784977893524,
+                  "displayRMS": 0.044952475746418384,
+                  "maxDisplay": 0.5343360997849986
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.010070273761520672,
+                  "displayRMS": 0.00810173658150455,
+                  "maxDisplay": 0.1214660637547153
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 128,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.2774223608146004,
+                  "displayRMS": 0.0708542168157168,
+                  "maxDisplay": 0.49257905480920045
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.2727300657397168,
+                  "displayRMS": 0.07682483568597272,
+                  "maxDisplay": 0.4441602041695861
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.27565654101803067,
+                  "displayRMS": 0.07464573458132728,
+                  "maxDisplay": 0.46536351437221435
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.27270785388848445,
+                  "displayRMS": 0.07941511343438898,
+                  "maxDisplay": 0.42714874323873936
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.29093175802569265,
+                  "displayRMS": 0.08314651186038405,
+                  "maxDisplay": 0.5688101743184766
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.2073203401851479,
+                  "displayRMS": 0.058639844131026304,
+                  "maxDisplay": 0.5934532181956091
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.23902446648108658,
+                  "displayRMS": 0.06412168504411053,
+                  "maxDisplay": 0.583709127200674
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.2068761868101376,
+                  "displayRMS": 0.0577234842184336,
+                  "maxDisplay": 0.5954776510183573
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.014163786847260426,
+                  "displayRMS": 0.011889324355831262,
+                  "maxDisplay": 0.3331169432013953
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 256,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.3160284046167341,
+                  "displayRMS": 0.07327597697650882,
+                  "maxDisplay": 0.5060457824918447
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.3119145959059642,
+                  "displayRMS": 0.08121961871811943,
+                  "maxDisplay": 0.45756564492315466
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.3144901199858936,
+                  "displayRMS": 0.07853007851650073,
+                  "maxDisplay": 0.4788302420548586
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.31190162177879366,
+                  "displayRMS": 0.08413548184924213,
+                  "maxDisplay": 0.4406154709213836
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.3279920229977405,
+                  "displayRMS": 0.08183981304389405,
+                  "maxDisplay": 0.5822769020011207
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.2924301835324047,
+                  "displayRMS": 0.0701244211916887,
+                  "maxDisplay": 0.7426680599835453
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.2956752777488014,
+                  "displayRMS": 0.07102450586031249,
+                  "maxDisplay": 0.7258126742188862
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.29178358059339377,
+                  "displayRMS": 0.06839417120882267,
+                  "maxDisplay": 0.7447814307513824
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.021547350158105563,
+                  "displayRMS": 0.020316423609426287,
+                  "maxDisplay": 0.3341440492455243
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "style": 1,
+          "rows": [
+            {
+              "sz": 16,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.30818299112053255,
+                  "displayRMS": 0.09304727705801222,
+                  "maxDisplay": 0.4425179627767871
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.24228516765222827,
+                  "displayRMS": 0.057618155328678526,
+                  "maxDisplay": 0.3034799195891493
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.2388843596340557,
+                  "displayRMS": 0.05735025298075924,
+                  "maxDisplay": 0.32887849651058976
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.2673633339850865,
+                  "displayRMS": 0.06839341929221425,
+                  "maxDisplay": 0.37449152956964377
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.3420189320758432,
+                  "displayRMS": 0.1260798346585725,
+                  "maxDisplay": 0.5159520165702524
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.23690977763165358,
+                  "displayRMS": 0.08681332189626138,
+                  "maxDisplay": 0.27497463598368027
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.06285547924749559,
+                  "displayRMS": 0.02240529415487641,
+                  "maxDisplay": 0.1613717898368705
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.061056276002120324,
+                  "displayRMS": 0.020675559147755544,
+                  "maxDisplay": 0.16488311416620455
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.0073035536835820624,
+                  "displayRMS": 0.0033575077510121093,
+                  "maxDisplay": 0.02197234863051256
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 32,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.3651639751988385,
+                  "displayRMS": 0.0925029665966045,
+                  "maxDisplay": 0.4866604969020317
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.3105527570426818,
+                  "displayRMS": 0.06677957363423727,
+                  "maxDisplay": 0.346624543673812
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.30821127969970386,
+                  "displayRMS": 0.06599557919054282,
+                  "maxDisplay": 0.37395672922721823
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.3306210106765677,
+                  "displayRMS": 0.07215083539133074,
+                  "maxDisplay": 0.41959426304192504
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.3946781050901278,
+                  "displayRMS": 0.12354426664879482,
+                  "maxDisplay": 0.560978916894378
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.2712175938379061,
+                  "displayRMS": 0.09038063734794033,
+                  "maxDisplay": 0.38039248476180515
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.12846052824436915,
+                  "displayRMS": 0.03510610875564773,
+                  "maxDisplay": 0.2435462484873432
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.11976075819774269,
+                  "displayRMS": 0.031355068611974256,
+                  "maxDisplay": 0.2504585032971336
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.01100484593586487,
+                  "displayRMS": 0.0055370890155951695,
+                  "maxDisplay": 0.06019019794013625
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 64,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.41806815585986834,
+                  "displayRMS": 0.0926073125592927,
+                  "maxDisplay": 0.4903004069360487
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.3706064216013108,
+                  "displayRMS": 0.0752071005178077,
+                  "maxDisplay": 0.3502644537078292
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.36969866144895164,
+                  "displayRMS": 0.07403709631299867,
+                  "maxDisplay": 0.3775966392612352
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.3881105779056746,
+                  "displayRMS": 0.07628853486936349,
+                  "maxDisplay": 0.4232341730759422
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.4444470809866009,
+                  "displayRMS": 0.12126907630187864,
+                  "maxDisplay": 0.5646188269283949
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.3139752472571284,
+                  "displayRMS": 0.09626833517204927,
+                  "maxDisplay": 0.5476035852296484
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.22112641680458398,
+                  "displayRMS": 0.054822354721269874,
+                  "maxDisplay": 0.5000574669514521
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.1922812415334464,
+                  "displayRMS": 0.04736295735095495,
+                  "maxDisplay": 0.5071233209489733
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.01600321419552447,
+                  "displayRMS": 0.008697935082880933,
+                  "maxDisplay": 0.14531755141603708
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 128,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.4615046491744953,
+                  "displayRMS": 0.09360919963304994,
+                  "maxDisplay": 0.5007778618435497
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.41872076264481317,
+                  "displayRMS": 0.08379234831334496,
+                  "maxDisplay": 0.3595891875152951
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.41837957607211357,
+                  "displayRMS": 0.08218060983675929,
+                  "maxDisplay": 0.38974894431632434
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.4344917232828446,
+                  "displayRMS": 0.08114152371040868,
+                  "maxDisplay": 0.43534601440280984
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.4856868399429543,
+                  "displayRMS": 0.11947350641353216,
+                  "maxDisplay": 0.5769049854739142
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.3714718032737603,
+                  "displayRMS": 0.10403817724095762,
+                  "maxDisplay": 0.5787862141497206
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.34611825366170024,
+                  "displayRMS": 0.07319317786325684,
+                  "maxDisplay": 0.5694747872662306
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.29187666872190937,
+                  "displayRMS": 0.0639524362243205,
+                  "maxDisplay": 0.5694747872662306
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.02212116289169256,
+                  "displayRMS": 0.013248634017919344,
+                  "maxDisplay": 0.3595891875152951
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 256,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.5108404690930441,
+                  "displayRMS": 0.09439124339957941,
+                  "maxDisplay": 0.5082630662501124
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.4723724342476933,
+                  "displayRMS": 0.09156983661805841,
+                  "maxDisplay": 0.4066608620338307
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.472415566031722,
+                  "displayRMS": 0.089569355857135,
+                  "maxDisplay": 0.3972341487228871
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.486556185212287,
+                  "displayRMS": 0.0856031963991472,
+                  "maxDisplay": 0.4428312188093726
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.5328915642017402,
+                  "displayRMS": 0.11728967503807053,
+                  "maxDisplay": 0.584390189880477
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.45185477813291614,
+                  "displayRMS": 0.11137106089348967,
+                  "maxDisplay": 0.7426672095992739
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.43134830197794044,
+                  "displayRMS": 0.08363720969932172,
+                  "maxDisplay": 0.7453241142150258
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.4140946145000931,
+                  "displayRMS": 0.0788018448123016,
+                  "maxDisplay": 0.7514907467209215
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.03326957921665598,
+                  "displayRMS": 0.022846723255794524,
+                  "maxDisplay": 0.4066608620338307
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "deg": 4,
+      "stat": {
+        "hits": 25300,
+        "fallback128": 143,
+        "fallback256": 25,
+        "top": 23919.81564374458,
+        "tail": 275.33665674299186,
+        "meanTop": 0.9454472586460309,
+        "meanTail": 0.010882871808023394
+      },
+      "result": [
+        {
+          "style": 0,
+          "rows": [
+            {
+              "sz": 16,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.177704394637287,
+                  "displayRMS": 0.06354476207625098,
+                  "maxDisplay": 0.4214754674171188
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.16898720957634267,
+                  "displayRMS": 0.06027014411451405,
+                  "maxDisplay": 0.3745087307707279
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.17659759899718774,
+                  "displayRMS": 0.06231248230982533,
+                  "maxDisplay": 0.39110157372806514
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.1695835248126631,
+                  "displayRMS": 0.061750257419472696,
+                  "maxDisplay": 0.35289761220203664
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.19880899836484764,
+                  "displayRMS": 0.08884943598227601,
+                  "maxDisplay": 0.4945459234179813
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.09490257235562916,
+                  "displayRMS": 0.037322519248167735,
+                  "maxDisplay": 0.1950696610511598
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.09406886808631212,
+                  "displayRMS": 0.037004498904468004,
+                  "maxDisplay": 0.21324104630186774
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.09456473344201766,
+                  "displayRMS": 0.036596847338095664,
+                  "maxDisplay": 0.20136844086225364
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.004191927803949406,
+                  "displayRMS": 0.0033114203098294054,
+                  "maxDisplay": 0.024160528690423067
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 32,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.231517544111348,
+                  "displayRMS": 0.06570325019149564,
+                  "maxDisplay": 0.4748343920352063
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.22491025437243453,
+                  "displayRMS": 0.06611310840698681,
+                  "maxDisplay": 0.4273167123335888
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.23128108761511623,
+                  "displayRMS": 0.06650329136353234,
+                  "maxDisplay": 0.4456000302089269
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.22551569373476632,
+                  "displayRMS": 0.06807699848690894,
+                  "maxDisplay": 0.40738815503188697
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.248242650174929,
+                  "displayRMS": 0.08636133971929907,
+                  "maxDisplay": 0.5490473988750524
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.1495880719865461,
+                  "displayRMS": 0.044233940504325255,
+                  "maxDisplay": 0.32933891643789326
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.1497422565316178,
+                  "displayRMS": 0.04479498257938328,
+                  "maxDisplay": 0.3471776700498398
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.1494828762348692,
+                  "displayRMS": 0.0434580320522979,
+                  "maxDisplay": 0.3332448414932238
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.005754642371381029,
+                  "displayRMS": 0.004639596317329947,
+                  "maxDisplay": 0.04037814770824183
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 64,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.2697544467169684,
+                  "displayRMS": 0.06838455897763315,
+                  "maxDisplay": 0.49186019841809553
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.26410957029048127,
+                  "displayRMS": 0.07122899057636523,
+                  "maxDisplay": 0.4434839151129191
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.26963696968178125,
+                  "displayRMS": 0.07080274089163995,
+                  "maxDisplay": 0.4643552933974738
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.26465870183353524,
+                  "displayRMS": 0.0735885500584457,
+                  "maxDisplay": 0.426300560520192
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.2843336904092282,
+                  "displayRMS": 0.08531336501535296,
+                  "maxDisplay": 0.5678710266477285
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.20689866551066288,
+                  "displayRMS": 0.058826600087221785,
+                  "maxDisplay": 0.525388133056266
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.21274438798829817,
+                  "displayRMS": 0.060364341610367724,
+                  "maxDisplay": 0.518336350119851
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.20656350819540115,
+                  "displayRMS": 0.05796354701089638,
+                  "maxDisplay": 0.528063530911778
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.008893546680388725,
+                  "displayRMS": 0.007110379085922178,
+                  "maxDisplay": 0.09857613549688654
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 128,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.3035634110845329,
+                  "displayRMS": 0.07154313166399465,
+                  "maxDisplay": 0.4998535457118054
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.2985608186588021,
+                  "displayRMS": 0.0766380601891368,
+                  "maxDisplay": 0.45137142945110015
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.3035591683259158,
+                  "displayRMS": 0.07552800170871708,
+                  "maxDisplay": 0.4726421845896021
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.2990808118117848,
+                  "displayRMS": 0.07934609698951696,
+                  "maxDisplay": 0.43442741345620006
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.31664175407257056,
+                  "displayRMS": 0.08450515843944448,
+                  "maxDisplay": 0.5760887360167273
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.2702486472956673,
+                  "displayRMS": 0.07050791709080194,
+                  "maxDisplay": 0.5675872655827142
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.2835023743884944,
+                  "displayRMS": 0.07270629808413145,
+                  "maxDisplay": 0.572835170403568
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.2699736124719309,
+                  "displayRMS": 0.0694775294887715,
+                  "maxDisplay": 0.5624123447544429
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.013209615137491448,
+                  "displayRMS": 0.011586906879952294,
+                  "maxDisplay": 0.33294572893655633
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 256,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.34226060062455255,
+                  "displayRMS": 0.07382693195629163,
+                  "maxDisplay": 0.5092367443602196
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.33783332734069305,
+                  "displayRMS": 0.08104299887417597,
+                  "maxDisplay": 0.46086046105504325
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.3423187592993101,
+                  "displayRMS": 0.07927664690789947,
+                  "maxDisplay": 0.48173183933959796
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.3383144097999877,
+                  "displayRMS": 0.08407116548971703,
+                  "maxDisplay": 0.44367710646231606
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.353944057487106,
+                  "displayRMS": 0.08294920319257536,
+                  "maxDisplay": 0.5852475725898527
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.34340364759994807,
+                  "displayRMS": 0.07899171600751327,
+                  "maxDisplay": 0.7144967196389291
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.3419935156518145,
+                  "displayRMS": 0.07818692937564344,
+                  "maxDisplay": 0.7188826827909751
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.34282381918913324,
+                  "displayRMS": 0.07714622272648948,
+                  "maxDisplay": 0.7188135783578882
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.019975917957057932,
+                  "displayRMS": 0.019455504459660454,
+                  "maxDisplay": 0.3343588012375018
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "style": 1,
+          "rows": [
+            {
+              "sz": 16,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.3256786258339865,
+                  "displayRMS": 0.0944846448542522,
+                  "maxDisplay": 0.4532312203028051
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.2605894923184979,
+                  "displayRMS": 0.05880929530248999,
+                  "maxDisplay": 0.31468744282917516
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.2613007710159041,
+                  "displayRMS": 0.05908029268988503,
+                  "maxDisplay": 0.3390945046853082
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.287235314966839,
+                  "displayRMS": 0.07024632061490217,
+                  "maxDisplay": 0.38467732879494776
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.3585450621644575,
+                  "displayRMS": 0.12721353712599834,
+                  "maxDisplay": 0.5262295252252192
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.2584795440461795,
+                  "displayRMS": 0.0904757192958382,
+                  "maxDisplay": 0.31362096647091614
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.11545276479102853,
+                  "displayRMS": 0.03168662778192052,
+                  "maxDisplay": 0.1360586191590445
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.11315597200273864,
+                  "displayRMS": 0.03037844963213669,
+                  "maxDisplay": 0.14431608027666232
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.006875081217118249,
+                  "displayRMS": 0.003586183255216253,
+                  "maxDisplay": 0.026615651367489668
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 32,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.38589313263692177,
+                  "displayRMS": 0.09323088932259953,
+                  "maxDisplay": 0.49083245763701316
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.33202607531405975,
+                  "displayRMS": 0.06577897432804226,
+                  "maxDisplay": 0.3510311447246093
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.33390289057216416,
+                  "displayRMS": 0.06558230588518897,
+                  "maxDisplay": 0.3778260845102077
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.35373406498823806,
+                  "displayRMS": 0.07256081911133481,
+                  "maxDisplay": 0.4234197311870575
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.41444713042826337,
+                  "displayRMS": 0.12444987125966879,
+                  "maxDisplay": 0.564939207536169
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.30331993629772797,
+                  "displayRMS": 0.09428505502928519,
+                  "maxDisplay": 0.40426909096805785
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.1983355244585978,
+                  "displayRMS": 0.045137664660756145,
+                  "maxDisplay": 0.23680809416565002
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.19216828954990173,
+                  "displayRMS": 0.04206098391459428,
+                  "maxDisplay": 0.23643674044956953
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.009408748558375188,
+                  "displayRMS": 0.005029262605142741,
+                  "maxDisplay": 0.04915773302193038
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 64,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.43144094957011436,
+                  "displayRMS": 0.09391309162814844,
+                  "maxDisplay": 0.4940149502334619
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.3835588458390416,
+                  "displayRMS": 0.07435683239453225,
+                  "maxDisplay": 0.35421363732105804
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.3860545812961652,
+                  "displayRMS": 0.0736808431464948,
+                  "maxDisplay": 0.3810085771066566
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.4028592480578595,
+                  "displayRMS": 0.07700529505896425,
+                  "maxDisplay": 0.42660222378350643
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.45742860343363234,
+                  "displayRMS": 0.12285352017831913,
+                  "maxDisplay": 0.5681217001326181
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.35224261066125323,
+                  "displayRMS": 0.10268164793431714,
+                  "maxDisplay": 0.5253777066161567
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.2926443593824657,
+                  "displayRMS": 0.06431413728748746,
+                  "maxDisplay": 0.5273120279044076
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.2766974070814981,
+                  "displayRMS": 0.061296531360982995,
+                  "maxDisplay": 0.536578227310887
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.014268849591772449,
+                  "displayRMS": 0.007571613148033321,
+                  "maxDisplay": 0.1286677210795923
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 128,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.47569867135875515,
+                  "displayRMS": 0.09497565278412413,
+                  "maxDisplay": 0.5053520188908509
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.43256361555185924,
+                  "displayRMS": 0.08307503800723255,
+                  "maxDisplay": 0.3640668040567312
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.4352971043843548,
+                  "displayRMS": 0.08195136630927143,
+                  "maxDisplay": 0.39432977308719874
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.44993544817302855,
+                  "displayRMS": 0.08191446555916049,
+                  "maxDisplay": 0.4399243606603062
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.49951711499770635,
+                  "displayRMS": 0.12112129205740964,
+                  "maxDisplay": 0.5814889889013
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.4148365089343929,
+                  "displayRMS": 0.11055592350394265,
+                  "maxDisplay": 0.5781797804150988
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.40006338695258625,
+                  "displayRMS": 0.08248618732121214,
+                  "maxDisplay": 0.568507832159068
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.37117965021131805,
+                  "displayRMS": 0.07760176912574139,
+                  "maxDisplay": 0.570201813172935
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.02085799799612449,
+                  "displayRMS": 0.01270027964542508,
+                  "maxDisplay": 0.3640668040567312
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            },
+            {
+              "sz": 256,
+              "metrics": [
+                {
+                  "name": "ordinaryFixed",
+                  "linearRMS": 0.523582503666676,
+                  "displayRMS": 0.09585131086987693,
+                  "maxDisplay": 0.5120581165076881
+                },
+                {
+                  "name": "ordinaryMean",
+                  "linearRMS": 0.4845815828615527,
+                  "displayRMS": 0.09103774884884866,
+                  "maxDisplay": 0.4064739233420736
+                },
+                {
+                  "name": "ordinaryBright",
+                  "linearRMS": 0.4874510089350516,
+                  "displayRMS": 0.08944150649642978,
+                  "maxDisplay": 0.4007415020737086
+                },
+                {
+                  "name": "ordinaryFit",
+                  "linearRMS": 0.5003065515892312,
+                  "displayRMS": 0.08643950076188366,
+                  "maxDisplay": 0.44634000930751355
+                },
+                {
+                  "name": "direct",
+                  "linearRMS": 0.5454073767412355,
+                  "displayRMS": 0.11904873784157836,
+                  "maxDisplay": 0.5878881968513903
+                },
+                {
+                  "name": "fixedColor256",
+                  "linearRMS": 0.48938432733449017,
+                  "displayRMS": 0.11699330550737246,
+                  "maxDisplay": 0.7205864943095226
+                },
+                {
+                  "name": "metadata128",
+                  "linearRMS": 0.4815228971364577,
+                  "displayRMS": 0.09198338313287366,
+                  "maxDisplay": 0.7422619700421094
+                },
+                {
+                  "name": "metadata256",
+                  "linearRMS": 0.4755523152651658,
+                  "displayRMS": 0.08975033197571779,
+                  "maxDisplay": 0.7420575974408135
+                },
+                {
+                  "name": "currentTop2Oracle",
+                  "linearRMS": 0.03131811213875428,
+                  "displayRMS": 0.02211443934996136,
+                  "maxDisplay": 0.4064739233420736
+                },
+                {
+                  "name": "ref",
+                  "linearRMS": 0,
+                  "displayRMS": 0,
+                  "maxDisplay": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "motion": [
+    {
+      "style": 0,
+      "a": 0,
+      "b": 0.5,
+      "sz": 128,
+      "deltaRMS": [
+        0.03448413694486821,
+        0.03450560192290692,
+        0.03451843915260822,
+        0.034357947767396584,
+        0.03432801534122135,
+        0.011158734274025693,
+        0
+      ]
+    },
+    {
+      "style": 0,
+      "a": 0,
+      "b": 0.5,
+      "sz": 256,
+      "deltaRMS": [
+        0.04488127796419248,
+        0.0448778348856334,
+        0.0449343939154993,
+        0.0447250819087414,
+        0.04464043767100235,
+        0.021672725327352826,
+        0
+      ]
+    },
+    {
+      "style": 0,
+      "a": 0.5,
+      "b": 2,
+      "sz": 128,
+      "deltaRMS": [
+        0.04581114530676557,
+        0.045837367607129705,
+        0.04586072323805996,
+        0.05806256661271916,
+        0.05740989677169732,
+        0.014004979223931175,
+        0
+      ]
+    },
+    {
+      "style": 0,
+      "a": 0.5,
+      "b": 2,
+      "sz": 256,
+      "deltaRMS": [
+        0.056913882550282666,
+        0.0568936215770952,
+        0.05699545484252845,
+        0.0749249999914143,
+        0.0729330315178732,
+        0.02573925872288004,
+        0
+      ]
+    },
+    {
+      "style": 0,
+      "a": 2,
+      "b": 4,
+      "sz": 128,
+      "deltaRMS": [
+        0.05139498512994773,
+        0.05143413887974454,
+        0.05151377836990738,
+        0.06119418243758767,
+        0.06062852913729142,
+        0.015199444450495153,
+        0
+      ]
+    },
+    {
+      "style": 0,
+      "a": 2,
+      "b": 4,
+      "sz": 256,
+      "deltaRMS": [
+        0.06182111816881299,
+        0.06182225183612708,
+        0.0619849907022811,
+        0.08013718689436461,
+        0.07821789329874822,
+        0.02701704043602255,
+        0
+      ]
+    },
+    {
+      "style": 1,
+      "a": 0,
+      "b": 0.5,
+      "sz": 128,
+      "deltaRMS": [
+        0.03710509296735289,
+        0.0371692240473104,
+        0.037158620404877364,
+        0.03723490847451651,
+        0.036844242668741034,
+        0.012173429650084278,
+        0
+      ]
+    },
+    {
+      "style": 1,
+      "a": 0,
+      "b": 0.5,
+      "sz": 256,
+      "deltaRMS": [
+        0.05028078679568848,
+        0.050323922470435496,
+        0.050300648728893366,
+        0.05065924525889102,
+        0.05000214631388941,
+        0.024187508012317428,
+        0
+      ]
+    },
+    {
+      "style": 1,
+      "a": 0.5,
+      "b": 2,
+      "sz": 128,
+      "deltaRMS": [
+        0.051140437240937864,
+        0.05119719361549823,
+        0.05118840789449037,
+        0.0639051742819083,
+        0.06334424405024874,
+        0.015472036172605655,
+        0
+      ]
+    },
+    {
+      "style": 1,
+      "a": 0.5,
+      "b": 2,
+      "sz": 256,
+      "deltaRMS": [
+        0.06633608294564473,
+        0.06643602542199804,
+        0.06637808036643285,
+        0.08391552040749632,
+        0.0839866885954522,
+        0.028977498937306004,
+        0
+      ]
+    },
+    {
+      "style": 1,
+      "a": 2,
+      "b": 4,
+      "sz": 128,
+      "deltaRMS": [
+        0.057581351988382816,
+        0.057838068687523815,
+        0.057799325724078816,
+        0.06734836373551584,
+        0.06694769491571402,
+        0.01658087933374758,
+        0
+      ]
+    },
+    {
+      "style": 1,
+      "a": 2,
+      "b": 4,
+      "sz": 256,
+      "deltaRMS": [
+        0.071952746020261,
+        0.0721976841339423,
+        0.07209632443528795,
+        0.08894973104066337,
+        0.089673853396646,
+        0.030354927451189565,
+        0
+      ]
+    }
+  ]
+}

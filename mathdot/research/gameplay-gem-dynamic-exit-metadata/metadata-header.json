@@ -1,0 +1,99 @@
+{
+  "width": 256,
+  "height": 256,
+  "format": "RGBAF little-endian float32, row-major top-to-bottom",
+  "channels": [
+    "uint16 packed oct8x2 in exact float; -1 invalid",
+    "UNORM16 weight /65535 float32",
+    "uint16 packed oct8x2 in exact float",
+    "UNORM16 weight /65535 float32"
+  ],
+  "bytes": 1048576,
+  "anchor": {
+    "cam": [
+      0.3282850674645881,
+      -0.3247597903736583,
+      0.8869949227792842
+    ],
+    "r": [
+      0.7032794192004101,
+      0.7109135380122773,
+      0
+    ],
+    "u": [
+      -0.6305766987519476,
+      0.6238052741259276,
+      0.46177917554148284
+    ],
+    "d": [
+      -0.3282850674645881,
+      0.3247597903736583,
+      -0.8869949227792842
+    ]
+  },
+  "phi": -0.78,
+  "theta": 0.48,
+  "span": 2.6,
+  "ior": 2.42,
+  "modelRings": [
+    [
+      0.52,
+      0.36,
+      8,
+      0.39269908169872414
+    ],
+    [
+      0.84,
+      0.16,
+      8,
+      0
+    ],
+    [
+      1,
+      0,
+      16,
+      0
+    ],
+    [
+      0.37,
+      -0.53,
+      8,
+      0.39269908169872414
+    ],
+    [
+      0.025,
+      -0.83,
+      8,
+      0
+    ]
+  ],
+  "stats": {
+    "hit": 26334,
+    "top": 25016.194052850176,
+    "tail": 189.70927680656305,
+    "minTop": 0,
+    "maxTop": 0.9702799886510618,
+    "meanTop": 0.9499580030701822,
+    "meanTail": 0.007203967373227123
+  },
+  "tunedFit": [
+    [
+      0.23632061754316766,
+      0.22174264856792011
+    ],
+    [
+      0.2469904674754035,
+      0.2430653945217484
+    ],
+    [
+      0.2527323318887808,
+      0.26946908731619457
+    ]
+  ],
+  "meanEnv0": [
+    0.24800348735832609,
+    0.2937503632664923,
+    0.3493969776227841
+  ],
+  "notes": "One known orthographic anchor. nearest unfiltered; negative first channel invalid. Two relative interior-exit throughputs, floor quantized. Incoming F computed live, residual broad mean. No local geometry/backing. Artist visible-closeup only."
+}
