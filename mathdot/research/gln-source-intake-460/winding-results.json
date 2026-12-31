@@ -1,0 +1,411 @@
+{
+  "cases": [
+    {
+      "name": "rectangle-0",
+      "triangles": 50,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 256,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "hole-0",
+      "triangles": 42,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 0,
+      "counts": {
+        "q": 256,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "rectangle-1",
+      "triangles": 96,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 396,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "hole-1",
+      "triangles": 88,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 0,
+      "counts": {
+        "q": 396,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "rectangle-2",
+      "triangles": 98,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 400,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "hole-2",
+      "triangles": 90,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 0,
+      "counts": {
+        "q": 400,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "rectangle-3",
+      "triangles": 96,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 396,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "hole-3",
+      "triangles": 88,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 0,
+      "counts": {
+        "q": 396,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "rectangle-4",
+      "triangles": 50,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 256,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "hole-4",
+      "triangles": 42,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 0,
+      "counts": {
+        "q": 256,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "rectangle-5",
+      "triangles": 96,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 396,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "hole-5",
+      "triangles": 88,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 0,
+      "counts": {
+        "q": 396,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "rectangle-6",
+      "triangles": 98,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 400,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "rectangle-7",
+      "triangles": 96,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 396,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "rectangle-8",
+      "triangles": 50,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 256,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "rectangle-9",
+      "triangles": 96,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 396,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "concave-L",
+      "triangles": 40,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 324,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "area-equal-missing-duplicate",
+      "triangles": 72,
+      "chainMatch": false,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 3,
+      "counts": {
+        "q": 324,
+        "skipped": 0,
+        "windingDisagree": 8,
+        "coverageDisagree": 8,
+        "overlap": 4,
+        "missing": 4,
+        "extra": 0
+      }
+    },
+    {
+      "name": "Euler-one-area-equal-overlap-fan",
+      "triangles": 8,
+      "chainMatch": false,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 1,
+      "counts": {
+        "q": 964,
+        "skipped": 4,
+        "windingDisagree": 240,
+        "coverageDisagree": 240,
+        "overlap": 33,
+        "missing": 140,
+        "extra": 100
+      }
+    },
+    {
+      "name": "inverted-pair-cancels-boundary",
+      "triangles": 74,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": false,
+      "signedAreaMatch": true,
+      "chi": 0,
+      "counts": {
+        "q": 324,
+        "skipped": 0,
+        "windingDisagree": 0,
+        "coverageDisagree": 21,
+        "overlap": 21,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "T-junction-valid-coverage-not-shared-edges",
+      "triangles": 6,
+      "chainMatch": true,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": true,
+      "chi": 0,
+      "counts": {
+        "q": 194,
+        "skipped": 2,
+        "windingDisagree": 0,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "name": "wrong-winding-hole",
+      "triangles": 64,
+      "chainMatch": false,
+      "rawEdgeChainMatch": false,
+      "allPositive": true,
+      "signedAreaMatch": false,
+      "chi": 0,
+      "counts": {
+        "q": 324,
+        "skipped": 0,
+        "windingDisagree": 16,
+        "coverageDisagree": 0,
+        "overlap": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    }
+  ],
+  "peerBorder": {
+    "vertices": 100,
+    "distinct": 100,
+    "exactArea2": "2237797683976760",
+    "minExactCornerCross": "2277956175",
+    "minGlobalSupportCross": "2277956175",
+    "globalTests": 9800,
+    "nonpositiveGlobalSupport": 0,
+    "matchesPeerRecordedArea": true,
+    "matchesPeerRecordedMinCorner": true
+  }
+}
