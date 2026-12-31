@@ -18,12 +18,14 @@ func _run() -> void:
 	var attr: bool =a.get("attr","1")=="1"
 	var shadow: bool =a.get("shadow","1")=="1"
 	var path: String=a.get("out","res://generated/device")
+	var mask: bool = a.get("mask","0")=="1"
 	if mode=="render" and DisplayServer.get_name()=="headless":
 		push_error("Render mode requires the actual target graphics backend and window. Headless is structural validation only.")
 		quit(2)
 		return
 	var fix:=Fixture.new()
 	var scene:=fix.make(root,count,attr,shadow,tier)
+	if mask: fix.set_mask_mode(scene)
 	for name in fix.meshes:
 		if fix.meshes[name]==null: checks.append("missing mesh "+name)
 	for i in fix.instances.size():
@@ -55,7 +57,7 @@ func _run() -> void:
 			if obj==null or obj.mesh==null:checks.append("scene reload mesh")
 		node.queue_free()
 		var fh:=FileAccess.open("res://generated/scene_check_%s_%d_%s.json"%[tier,count,"attr" if attr else "raw"],FileAccess.WRITE)
-		fh.store_string(JSON.stringify({"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"display":DisplayServer.get_name(),"tier":tier,"count":count,"attr":attr,"shadow":shadow,"path":rec,"failures":checks},"\t"))
+		fh.store_string(JSON.stringify({"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"display":DisplayServer.get_name(),"tier":tier,"count":count,"attr":attr,"shadow":shadow,"mask":mask,"path":rec,"failures":checks},"\t"))
 		print("SCENE_VALIDATION ",tier," ",count," ",checks.size())
 		quit(0 if checks.is_empty() else 1)
 		return
@@ -88,6 +90,6 @@ func _run() -> void:
 			if im==null or im.is_empty():checks.append("capture empty")
 			else:im.save_png(path+"/frame_%04d.png"%k)
 	var f:=FileAccess.open(path+"/timing.json",FileAccess.WRITE)
-	f.store_string(JSON.stringify({"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"tier":tier,"count":count,"attr":attr,"shadow":shadow,"frames":rows,"failures":checks},"\t"))
+	f.store_string(JSON.stringify({"engine":Engine.get_version_info(),"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"tier":tier,"count":count,"attr":attr,"shadow":shadow,"mask":mask,"frames":rows,"failures":checks},"\t"))
 	print("DEVICE_RESULT ",path," ",checks.size())
 	quit(0 if checks.is_empty() else 1)
