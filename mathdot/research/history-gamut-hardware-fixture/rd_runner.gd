@@ -206,8 +206,8 @@ func run()->void:
  var out_dir:String=opt.out
  var kind:String=opt.kind
  var mode:=int(opt.mode)
- if not input_dir.is_absolute_path() or not out_dir.is_absolute_path() or mode<0 or mode>9 or not (kind in ["packet","frame","bench"]):
-  push_error("Require absolute input/out directories, mode 0..9, valid kind")
+ if not input_dir.is_absolute_path() or not out_dir.is_absolute_path() or mode<0 or mode>13 or not (kind in ["packet","frame","bench"]):
+  push_error("Require absolute input/out directories, mode 0..13, valid kind")
   quit(2)
   return
  rd=RenderingServer.create_local_rendering_device()
