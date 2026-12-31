@@ -139,8 +139,20 @@ func go():
 	var light=DirectionalLight3D.new()
 	scene.add_child(light)
 	light.rotation_degrees=Vector3(-30,-20,0)
-	light.shadow_enabled=true
+	light.shadow_enabled=option("shadow","1")=="1"
 	light.light_energy=1.5
+	if light.shadow_enabled:
+		var receiver=MeshInstance3D.new()
+		var plane=PlaneMesh.new()
+		plane.size=Vector2(side*.8,side*.8)
+		receiver.mesh=plane
+		receiver.rotation.x=PI/2.0
+		receiver.position=Vector3((side-1)*.28,(side-1)*.25,-.065)
+		var rm=StandardMaterial3D.new()
+		rm.albedo_color=Color(.45,.45,.45)
+		rm.cull_mode=BaseMaterial3D.CULL_DISABLED
+		receiver.material_override=rm
+		scene.add_child(receiver)
 	var cam=Camera3D.new()
 	scene.add_child(cam)
 	cam.current=true
