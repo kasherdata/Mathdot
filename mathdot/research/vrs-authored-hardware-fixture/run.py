@@ -2,7 +2,9 @@
 import argparse,json,re,shutil,subprocess,tempfile,pathlib,math
 P=pathlib.Path(__file__).resolve().parent
 def parse_cap(args):
-    lines=[x for x in pathlib.Path(args.capability).read_text(encoding="utf-8-sig",errors="replace").splitlines() if x.startswith("adapter=") and args.adapter.casefold() in x.casefold()]
+    raw=pathlib.Path(args.capability).read_bytes()
+    content=raw.decode("utf-16" if raw.startswith((b"\xff\xfe",b"\xfe\xff")) else "utf-8-sig",errors="replace")
+    lines=[x for x in content.splitlines() if x.startswith("adapter=") and args.adapter.casefold() in x.casefold()]
     if len(lines)!=1: raise SystemExit("Require exactly one matching capability-query adapter line")
     line=lines[0]
     if args.backend=="d3d12":
@@ -27,7 +29,7 @@ def main():
     p.add_argument("--fsr2",action="store_true");p.add_argument("--scale",type=float,default=1.0)
     p.add_argument("--msaa",action="store_true");p.add_argument("--camera",action="store_true")
     p.add_argument("--cap2",action="store_true");p.add_argument("--gpu-index",type=int)
-    p.add_argument("--repeats",type=int,default=1);p.add_argument("--cycles",type=int,default=8)
+    p.add_argument("--repeats",type=int,default=1);p.add_argument("--cycles",type=int,default=8);p.add_argument("--timeout",type=int,default=300)
     p.add_argument("--scenes",nargs="+",choices=["palace","city","registered","unregistered"],default=["palace","city"])
     p.add_argument("--calibration-only",action="store_true")
     p.add_argument("--full-suite",action="store_true",help="include fixed max and coarse-everywhere negative controls")
@@ -67,9 +69,12 @@ def main():
             cmd+=["--",f"mode={mode}",f"scene={scene}",f"tile={tile}",f"maxrate={maxrate}",f"backend={a.backend}","capability_verified=1",f"width={a.width}",f"height={a.height}",f"fsr2={int(fsr)}",f"scale={scale}",f"msaa={int(msaa)}",f"camera={int(camera)}",f"cycles={a.cycles}",f"out={dest.as_posix()}"]
             (dest/"command.json").write_text(json.dumps(cmd,indent=2))
             with (dest/"engine.log").open("w",encoding="utf-8") as log:
-                result=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)
+                result=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=a.timeout)
             if result.returncode or not (dest/"timings.json").exists():raise SystemExit(f"Failed {tag}; inspect engine.log, no fabricated result")
             data=json.loads((dest/"timings.json").read_text())
+            if fsr:
+                log_text=(dest/"engine.log").read_text(encoding="utf-8",errors="replace")
+                if "FSR 3D resolution scaling is not available" in log_text or "Falling back to bilinear scaling" in log_text:raise SystemExit("FSR2 fallback detected; row invalid")
             if data["driver"]!=a.backend or a.adapter.casefold() not in data["adapter"].casefold():raise SystemExit(f"Adapter/backend mismatch: {tag}")
             if mode=="adaptive" and (data["threshold"] is None or abs(data["threshold"]-th)>1e-6):raise SystemExit("Adaptive threshold not loaded; row invalid")
             if not math.isfinite(data["gpu_median_ms"]) or data["gpu_median_ms"]<=0:raise SystemExit("GPU timer unavailable; row invalid")
@@ -77,5 +82,10 @@ def main():
             data.update(tag=tag,rep=rep,requested_threshold=th)
             summary.append(data);(out/"summary.json").write_text(json.dumps(summary,indent=2))
             print(tag,data["gpu_median_ms"],"ms",flush=True)
+            if scene=="calibration" and mode=="calibration":
+                from analyze import compare
+                check=compare(out,summary[0],data)
+                (out/"calibration.json").write_text(json.dumps(check,indent=2))
+                if not check["calibration_pattern_suggested_pass"]:raise SystemExit("Calibration heuristic failed; inspect orientation, rate bins, hardware capture before any other rows")
     print("Inspect calibration before interpreting other rows; run analyze.py.",flush=True)
 if __name__=="__main__": main()
