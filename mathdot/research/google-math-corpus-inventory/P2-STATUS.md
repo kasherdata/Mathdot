@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,199 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,228 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -176,3 +176,7 @@ Prior canonical pin `dffdae9efdeffb9f094f60c450692594cd6304d0`. Independent refe
 ## 66th batch
 
 Prior canonical pin `b03cc1af63a356a45d5be4db7c02eaea7c679449`. Independent refetch TSV01–65+17 IDs exactly2,173,26 unique new rows zero overlap. [Exact finite precision source receipt](https://github.com/kasherdata/Mathdot/tree/c2c549ad3289c6e154de84887a065287859de0fb/mathdot/research/public-proof-intake-grumbus-2199-finite-precision), TSV66 verbatim blob50a6b5cb2e60253647ef8409e5ef0211e14dcc28,52 actual anchors register18ba4762d25943d2aa5d9bc40a3fa5ae12663e99,23,331 split lines. **2,199/11,003 cumulative, 8,804 remaining.** Future dedup01–66+17 union. Conditional mixed precision QR refinement uκ² and structured inverse entries, ordinary Thomas/QR/SVD and actual hardware ranges govern; no hardware limit or proof/implementation/performance claim.
+
+## 67th batch
+
+Prior canonical pin `f02ad3b36585b8fbe552a333fc75ea5537ea8169`. Independently refetched TSV01–66+17 separate IDs exactly2,199,29 unique new rows zero overlap. [Exact structured updates source receipt](https://github.com/kasherdata/Mathdot/tree/04d6060d2d4bd88ec7e6989ec9981fb856b99b11/mathdot/research/public-proof-intake-grumbus-2228-structured-updates), TSV67 blob b74d22fc92663883ebd0d4e403ec5aacc248b450,58 actual anchors registera47a7b606723779a4bcc1f43dd99d767afebb919,23,011 split lines. **2,228/11,003 cumulative, 8,775 remaining.** Future dedup01–67+17 union. Conditional nearest fixed palette margin, signed rank-two fit updates with stable QR comparator, signed convolution not positivity or silhouette, independent interval uncertainty refusal and modeled not measured finite-volume work. No proof verification, implementation/GPU or performance claims.
