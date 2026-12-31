@@ -41,7 +41,7 @@ A shader that writes `DEPTH` should put its costly work inside `if (!IN_SHADOW_P
 
 ## Clothes with living plants
 
-Add `MathdotLivingClothing3D` under the worn `MeshInstance3D`. Leaves and flowers grow, wither, turn to the sun and sway, on plain clothes or with the leaves that are already modeled into them. With `bark` on, call `brace()` when an enemy starts a swing and `hit()` when it lands. The game drives it: set `wind` from its own wind, lower `sunlight` indoors, and change `sap_rate` to let the plants wither. Use it for a few characters near the camera. What it costs and what isn't tested: [checks/living-clothing](checks/living-clothing/README.md).
+Add `MathdotLivingClothing3D` under the worn `MeshInstance3D`. Leaves and flowers grow, wither, turn to the sun and sway, on plain clothes or with the leaves that are already modeled into them. With `bark` on, call `brace()` when an enemy starts a swing and `hit()` when it lands. The game drives it: set `wind` from its own wind, lower `sunlight` indoors, and set `gloom` from the character's state of mind to let the plants wither slowly. `vine_surfaces` turns the cloth underneath into woven vines. Use it for a few characters near the camera. What it costs and what isn't tested: [checks/living-clothing](checks/living-clothing/README.md).
 
 ## A finished look for each level
 

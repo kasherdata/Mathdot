@@ -61,14 +61,14 @@ varying vec3 along_way;
 varying vec3 side_way;
 
 void vertex() {
-	float bend = INSTANCE_CUSTOM.x + INSTANCE_CUSTOM.z * 1.3;
-	float fold = INSTANCE_CUSTOM.y + INSTANCE_CUSTOM.z * 0.8;
+	float bend = INSTANCE_CUSTOM.x + INSTANCE_CUSTOM.z * (0.7 + 0.9 * fract(INSTANCE_CUSTOM.w * 13.0));
+	float fold = INSTANCE_CUSTOM.y + INSTANCE_CUSTOM.z * (0.7 + 0.6 * fract(INSTANCE_CUSTOM.w * 29.0));
 	float dry = INSTANCE_CUSTOM.z;
 	bend = abs(bend) < 0.01 ? 0.01 : bend;
 	place = VERTEX;
 	dryness = INSTANCE_CUSTOM.zw;
 	float turn = bend * VERTEX.y;
-	float x = VERTEX.x * (1.0 - 0.5 * dry);
+	float x = VERTEX.x * (1.0 - 0.2 * dry);
 	float up = abs(x) * sin(fold) + VERTEX.z + dry * 0.07 * sin(VERTEX.y * 17.0 + INSTANCE_CUSTOM.w * 40.0) * (abs(VERTEX.x) * 3.0 + 0.4);
 	vec3 up_way = vec3(0.0, sin(turn), cos(turn));
 	VERTEX = vec3(x * cos(fold), sin(turn) / bend, (cos(turn) - 1.0) / bend) + up_way * up;
@@ -104,9 +104,9 @@ const char *PETAL_FRAGMENT = R"SHADER(
 void fragment() {
 	float lines = sin(place.x * 55.0 / (0.35 + place.y) + sin(place.y * 9.0 + dryness.y * 30.0) * 2.0) * 0.5 + 0.5;
 	vec3 color = COLOR.rgb * mix(0.5, 1.12, smoothstep(0.0, 0.85, place.y)) * (0.92 + 0.1 * lines);
-	color = mix(color, vec3(0.16, 0.08, 0.035), smoothstep(0.12, 0.55, dryness.x) * (0.45 + 0.5 * place.y));
+	color = mix(color, vec3(0.075, 0.03, 0.025), smoothstep(0.08, 0.7, dryness.x) * (0.45 + 0.5 * place.y));
 	vec3 front;
-	glow = mathdot_leaf(color, pow(clamp(color, 0.0, 0.95), vec3(0.4)), 1.0 + dryness.x, front);
+	glow = mathdot_leaf(color, pow(clamp(color, 0.0, 0.95), vec3(mix(0.4, 1.0, smoothstep(0.1, 0.7, dryness.x)))), 1.0 + 2.0 * dryness.x, front);
 	ALBEDO = front;
 	ROUGHNESS = 0.65;
 	SPECULAR = 0.3;
@@ -197,6 +197,105 @@ void fragment() {
 }
 )SHADER";
 
+// The garment as a mat of woven vines, seen from three sides at once in the pose in which it was modeled. Where the
+// sides meet, the higher vine wins, so they grow into each other and no seam shows.
+const char *VINE_SHADER = R"SHADER(shader_type spatial;
+render_mode cull_disabled;
+
+uniform vec3 vine_color : source_color = vec3(0.3, 0.24, 0.14);
+uniform float vine_width = 0.011;
+uniform float withered = 0.0;
+
+varying vec3 rest;
+varying vec3 rest_normal;
+
+void vertex() {
+	rest = CUSTOM0.xyz;
+	rest_normal = CUSTOM1.xyz;
+}
+
+float mathdot_vine_dice(vec2 p) {
+	uvec2 h = uvec2(ivec2(p)) * uvec2(1597334677u, 3812015801u);
+	uint n = (h.x ^ h.y) * 1597334677u;
+	n = (n ^ (n >> 16u)) * 2246822519u;
+	return float((n ^ (n >> 13u)) & 65535u) / 65535.0;
+}
+
+float mathdot_vine_noise(vec2 p) {
+	vec2 cell = floor(p);
+	vec2 f = p - cell;
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mathdot_vine_dice(cell), mathdot_vine_dice(cell + vec2(1.0, 0.0)), f.x), mix(mathdot_vine_dice(cell + vec2(0.0, 1.0)), mathdot_vine_dice(cell + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+// Vines side by side along Y. Returns the height, the slope across and along, and the number of the vine.
+vec4 mathdot_vines(vec2 p, float family) {
+	p.x += (mathdot_vine_noise(p * vec2(0.11, 0.13) + family * 17.0) - 0.5) * 4.5;
+	float number = floor(p.x);
+	float dice = mathdot_vine_dice(vec2(number, family * 7.0 + 3.0));
+	float across = p.x - number - 0.5;
+	float thick = 0.42 + 0.16 * dice;
+	float inside = 1.0 - across * across / (thick * thick);
+	float round_part = sqrt(max(inside, 0.0));
+	// Over one vine and under the next.
+	float turn = PI * (p.y * 0.17 + number * 0.5) + dice * 2.5;
+	float height = inside > 0.0 ? 0.5 * round_part + 0.42 * sin(turn) + 0.12 * dice : -1.0;
+	return vec4(height, -0.55 * across / (thick * thick) / max(round_part, 0.25), 0.42 * 0.17 * PI * cos(turn), number + family * 131.0);
+}
+
+void fragment() {
+	vec3 facing = abs(normalize(rest_normal));
+	float best = -9.0;
+	vec3 slope = vec3(0.0);
+	vec2 along = vec2(0.0);
+	float who = 0.0;
+	for (int side = 0; side < 3; side++) {
+		float seen = facing[side];
+		if (seen < 0.25) {
+			continue;
+		}
+		vec3 u = side == 0 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
+		vec3 v = side == 1 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
+		vec2 flat_place = vec2(dot(rest, u), dot(rest, v)) / vine_width + float(side) * 37.0;
+		// Three directions, none of them straight up, as shoots climb.
+		for (int family = 0; family < 3; family++) {
+			float angle = -0.75 + float(family) * 0.75;
+			float c = cos(angle);
+			float s = sin(angle);
+			vec2 p = vec2(c * flat_place.x + s * flat_place.y, c * flat_place.y - s * flat_place.x);
+			vec4 vine = mathdot_vines(p, float(family + side * 3));
+			float height = vine.x + (seen - 1.0) * 1.6;
+			if (height > best) {
+				best = height;
+				slope = (u * c + v * s) * vine.y + (v * c - u * s) * vine.z;
+				along = vec2(p.x, p.y);
+				who = vine.w;
+			}
+		}
+	}
+	// Farther away than a vine is a pixel wide, only its average color is left.
+	float pixel = max(length(dFdx(rest)), length(dFdy(rest))) / vine_width;
+	float near_enough = clamp(1.6 - pixel * 2.2, 0.0, 1.0);
+	float dice = mathdot_vine_dice(vec2(who, 5.0));
+	float grain = mathdot_vine_noise(vec2(along.x * 7.0, along.y * 0.9) + who);
+	vec3 color = vine_color * (0.65 + 0.7 * dice) * mix(1.0, 0.7 + 0.6 * grain, near_enough);
+	color = mix(color, color * vec3(0.75, 1.15, 0.55), step(0.55, fract(dice * 7.3)) * (1.0 - withered)); // Some are still green.
+	color = mix(color, vec3(dot(color, vec3(0.35, 0.5, 0.15))) * vec3(0.62, 0.52, 0.45), withered * 0.75);
+	float open = smoothstep(-0.15, 0.6, best);
+	ALBEDO = color * mix(0.6, 0.16 + 0.84 * open, near_enough);
+	AO = mix(0.75, 0.35 + 0.65 * open, near_enough);
+	ROUGHNESS = 0.82;
+	SPECULAR = 0.3;
+	vec3 right = dFdx(VERTEX);
+	vec3 below = dFdy(VERTEX);
+	vec3 r1 = cross(below, NORMAL);
+	vec3 r2 = cross(NORMAL, right);
+	float under = dot(right, r1);
+	vec3 bump = (r1 * dot(slope, dFdx(rest)) + r2 * dot(slope, dFdy(rest))) * sign(under) * near_enough * 0.75;
+	NORMAL = normalize(abs(under) * NORMAL - bump);
+}
+)SHADER";
+
 Ref<Material> _make_material(const String &p_code) {
 	Ref<Shader> shader;
 	shader.instantiate();
@@ -223,6 +322,7 @@ struct SharedLooks {
 	Ref<Material> stem;
 	Ref<Material> berry;
 	Ref<Material> bark;
+	Ref<Shader> vines;
 };
 SharedLooks *shared_looks = nullptr;
 int shared_users = 0;
@@ -390,6 +490,8 @@ void _use_shared_looks() {
 	shared_looks->stem = _make_material(STEM_SHADER);
 	shared_looks->berry = _make_material(BERRY_SHADER);
 	shared_looks->bark = _make_material(BARK_SHADER);
+	shared_looks->vines.instantiate();
+	shared_looks->vines->set_code(VINE_SHADER);
 }
 
 void _drop_shared_looks() {
@@ -422,8 +524,10 @@ Vector3 _soften(const Vector3 &p_swing) {
 	return p_swing / Math::sqrt(1.0f + p_swing.length_squared() / (0.9f * 0.9f));
 }
 
-Color _dry_leaf(const Color &p_color, float p_wilt, float p_brown) {
-	return _mix(_mix(p_color, Color(0.33f, 0.24f, 0.035f), _smooth(0.15f, 0.7f, p_wilt)), Color(0.13f, 0.062f, 0.025f), p_brown);
+Color _dry_leaf(const Color &p_color, float p_wilt, float p_brown, float p_seed) {
+	// It dulls to olive, some leaves to ochre, and darkens from there.
+	const Color dull = _mix(Color(0.1f, 0.1f, 0.034f), Color(0.2f, 0.125f, 0.03f), _smooth(0.45f, 1.0f, Math::fposmod(p_seed * 31.7f, 1.0f)));
+	return _mix(_mix(p_color, dull, _smooth(0.05f, 0.95f, p_wilt)), Color(0.05f, 0.026f, 0.018f), p_brown * 1.3f);
 }
 
 } // namespace
@@ -576,8 +680,8 @@ bool MathdotLivingClothing3D::_build() {
 	}
 	_build_plates();
 	_setup_growth();
-	_build_pieces(garment);
 	_make_batches();
+	_build_pieces(garment);
 	built = true;
 	return true;
 }
@@ -1122,6 +1226,10 @@ void MathdotLivingClothing3D::_grow_piece(Piece &r_piece, float p_delta) const {
 	}
 }
 
+bool MathdotLivingClothing3D::_is_vine_surface(int p_surface) const {
+	return vine_surfaces.has(p_surface) && !_is_piece_surface(p_surface);
+}
+
 bool MathdotLivingClothing3D::_is_piece_surface(int p_surface) const {
 	return leaf_surfaces.has(p_surface) || petal_surfaces.has(p_surface) || thorn_surfaces.has(p_surface);
 }
@@ -1153,7 +1261,7 @@ void MathdotLivingClothing3D::_drop_pieces() {
 }
 
 void MathdotLivingClothing3D::_build_pieces(MeshInstance3D *p_garment) {
-	if (leaf_surfaces.is_empty() && petal_surfaces.is_empty() && thorn_surfaces.is_empty()) {
+	if (leaf_surfaces.is_empty() && petal_surfaces.is_empty() && thorn_surfaces.is_empty() && vine_surfaces.is_empty()) {
 		return;
 	}
 	Ref<Mesh> mesh = p_garment->get_mesh();
@@ -1349,11 +1457,29 @@ void MathdotLivingClothing3D::_build_pieces(MeshInstance3D *p_garment) {
 			const int shift = Mesh::ARRAY_FORMAT_CUSTOM_BASE + i * Mesh::ARRAY_FORMAT_CUSTOM_BITS;
 			flags |= format & (uint64_t(Mesh::ARRAY_FORMAT_CUSTOM_MASK) << shift);
 		}
+		if (_is_vine_surface(s) && normals.size() == count) {
+			// The vines need to know where they are on the garment, however it bends.
+			const Vector3 size = p_garment->get_global_basis().get_scale_abs();
+			PackedFloat32Array places, ways;
+			places.resize(count * 3);
+			ways.resize(count * 3);
+			for (int i = 0; i < count; i++) {
+				for (int j = 0; j < 3; j++) {
+					places.write[i * 3 + j] = points[i][j] * size[j];
+					ways.write[i * 3 + j] = normals[i][j];
+				}
+			}
+			arrays[Mesh::ARRAY_CUSTOM0] = places;
+			arrays[Mesh::ARRAY_CUSTOM1] = ways;
+			for (int shift : { Mesh::ARRAY_FORMAT_CUSTOM0_SHIFT, Mesh::ARRAY_FORMAT_CUSTOM1_SHIFT }) {
+				flags = (flags & ~(uint64_t(Mesh::ARRAY_FORMAT_CUSTOM_MASK) << shift)) | (uint64_t(Mesh::ARRAY_CUSTOM_RGB_FLOAT) << shift);
+			}
+		}
 		made->add_surface_from_arrays(mesh->surface_get_primitive_type(s), arrays, mesh->surface_get_blend_shape_arrays(s), mesh->surface_get_lods(s), flags);
 		ERR_FAIL_COND(made->get_surface_count() != s + 1);
 		made->surface_set_material(s, mesh->surface_get_material(s));
 	}
-	if (pieces.is_empty()) {
+	if (pieces.is_empty() && vine_surfaces.is_empty()) {
 		return;
 	}
 	const Vector3 from = growth.get_heart();
@@ -1364,6 +1490,7 @@ void MathdotLivingClothing3D::_build_pieces(MeshInstance3D *p_garment) {
 	}
 	for (Piece &piece : pieces) {
 		piece.far_out = (piece.stalk * to_scale).distance_to(from) / farthest;
+		piece.uneven = MathdotPlantGrowth::get_uneven(piece.stalk * to_scale, piece.seed, piece.far_out);
 	}
 
 	source_mesh = mesh;
@@ -1378,7 +1505,17 @@ void MathdotLivingClothing3D::_build_pieces(MeshInstance3D *p_garment) {
 			// A copy that turns brown when the plant withers.
 			dry_materials[s] = base->duplicate();
 			p_garment->set_surface_override_material(s, dry_materials[s]);
+		} else if (_is_vine_surface(s)) {
+			Ref<ShaderMaterial> vines;
+			vines.instantiate();
+			vines->set_shader(shared_looks->vines);
+			dry_materials[s] = vines;
+			p_garment->set_surface_override_material(s, vines);
 		}
+	}
+	_update_vines(true);
+	if (pieces.is_empty()) {
+		return;
 	}
 	RenderingServer *server = RenderingServer::get_singleton();
 	own_skeleton = server->skeleton_create();
@@ -1423,7 +1560,7 @@ void MathdotLivingClothing3D::_update_pieces(float p_delta, const Vector3 &p_to_
 		}
 		const Vector3 rest = piece.stalk * scale;
 		const Vector2 heard = growth.get_heard(rest.distance_to(growth.get_heart()));
-		if (piece.kind == PIECE_THORN && heard.y == 0.0f && piece.size == 1.0f && !any_bark && growth.sap == 1.0f && piece.wilt == 0.0f) {
+		if (piece.kind == PIECE_THORN && heard.y == 0.0f && piece.size == 1.0f && !any_bark && growth.sap == 1.0f && growth.gloom == 0.0f && piece.wilt == 0.0f) {
 			server->skeleton_bone_set_transform(own_skeleton, bones.size() + i, pose); // A thorn at rest.
 			continue;
 		}
@@ -1436,8 +1573,8 @@ void MathdotLivingClothing3D::_update_pieces(float p_delta, const Vector3 &p_to_
 
 		// The far ends go without sap first. A piece that fell grows back.
 		const float thirst = _smooth(0.0f, 0.42f, 0.42f - growth.sap * (1.25f - 0.55f * piece.far_out) + (growth.sap < 0.999f ? piece.seed * 0.06f : 0.0f));
-		piece.wilt = Math::move_toward(piece.wilt, thirst, p_delta * (thirst > piece.wilt ? 0.3f : 0.22f));
-		piece.brown = CLAMP(piece.brown + p_delta * (piece.wilt > 0.75f ? 0.09f : -0.05f), 0.0f, 1.0f);
+		piece.wilt = growth.get_wither_step(piece.wilt, MAX(thirst, growth.get_gloom(piece.uneven)), piece.seed, p_delta);
+		piece.brown = growth.get_brown_step(piece.wilt, piece.brown, piece.seed, p_delta);
 		dry += MAX(piece.brown, piece.wilt * 0.6f);
 		if (piece.kind != PIECE_THORN && piece.size > 0.3f && piece.brown > 0.55f + piece.seed * 0.45f) {
 			piece.size = 0.0f;
@@ -1448,8 +1585,8 @@ void MathdotLivingClothing3D::_update_pieces(float p_delta, const Vector3 &p_to_
 				bit.angle = piece.seed * 6.0f;
 				bit.spin = piece.seed * 5.0f - 2.5f;
 				bit.seed = piece.seed;
-				bit.size = piece.length;
-				bit.color = piece.kind == PIECE_PETAL ? petal_color.srgb_to_linear() : _dry_leaf(green, 1.0f, piece.brown);
+				bit.size = MIN(piece.length, 0.08f);
+				bit.color = piece.kind == PIECE_PETAL ? _mix(petal_color.srgb_to_linear(), Color(0.07f, 0.012f, 0.014f), piece.brown) : _dry_leaf(green, 1.0f, piece.brown, piece.seed);
 				bits.push_back(bit);
 			}
 		} else if (piece.wilt < 0.3f) {
@@ -1463,7 +1600,7 @@ void MathdotLivingClothing3D::_update_pieces(float p_delta, const Vector3 &p_to_
 
 		const float bark_here = any_bark ? _get_bark_at(rest) : 0.0f;
 		const float fold = MAX(growth.get_fold(rest), bark_here);
-		float size = piece.size * (1.0f - 0.35f * piece.wilt) * (1.0f - 0.75f * bark_here);
+		float size = piece.size * (1.0f - 0.1f * piece.wilt) * (1.0f - 0.75f * bark_here);
 		float narrow = 1.0f;
 		Vector3 new_way = way;
 		Vector3 new_up = up;
@@ -1490,9 +1627,9 @@ void MathdotLivingClothing3D::_update_pieces(float p_delta, const Vector3 &p_to_
 				narrow = 1.0f - 0.6f * MAX(fold, heard.y * 0.35f);
 			}
 			new_way += out * lift + _soften(piece.swing) * 0.8f + Vector3(0, -1, 0) * (0.9f * piece.wilt);
-			narrow *= 1.0f - 0.45f * piece.wilt;
+			narrow *= 1.0f - 0.2f * piece.wilt;
 			// Never deeper into the garment than it was modeled.
-			const float least = MIN(way.dot(out), 0.05f);
+			const float least = MIN(way.dot(out), 0.05f) + 0.4f * piece.wilt;
 			const float into = new_way.normalized().dot(out);
 			if (into < least) {
 				new_way += out * ((least - into) * new_way.length());
@@ -1515,7 +1652,7 @@ void MathdotLivingClothing3D::_update_pieces(float p_delta, const Vector3 &p_to_
 		const Ref<BaseMaterial3D> before = own_overrides[s].is_valid() ? own_overrides[s] : own_mesh->surface_get_material(s);
 		if (material.is_valid() && before.is_valid() && !thorn_surfaces.has(s)) {
 			const Color fresh = before->get_albedo();
-			const Color faded = petal_surfaces.has(s) ? Color(0.62f, 0.42f, 0.3f, 1.0f) : Color(1.9f, 1.25f, 0.45f, 1.0f);
+			const Color faded = petal_surfaces.has(s) ? Color(0.22f, 0.13f, 0.12f, 1.0f) : Color(1.3f, 0.52f, 0.6f, 1.0f);
 			Color now = fresh.lerp(fresh * faded, CLAMP(dry * 1.3f, 0.0f, 1.0f));
 			now.a = fresh.a;
 			if (!material->get_albedo().is_equal_approx(now)) {
@@ -1523,6 +1660,31 @@ void MathdotLivingClothing3D::_update_pieces(float p_delta, const Vector3 &p_to_
 			}
 		}
 	}
+}
+
+void MathdotLivingClothing3D::_update_vines(bool p_all) {
+	if (vine_surfaces.is_empty() || (!p_all && Math::abs(growth.average_wilt - shown_wilt) < 0.004f)) {
+		return;
+	}
+	shown_wilt = growth.average_wilt;
+	for (const Ref<Material> &one : dry_materials) {
+		const Ref<ShaderMaterial> vines = one;
+		if (vines.is_valid() && vines->get_shader() == shared_looks->vines) {
+			vines->set_shader_parameter("withered", shown_wilt);
+			vines->set_shader_parameter("vine_color", vine_color);
+			vines->set_shader_parameter("vine_width", vine_width);
+		}
+	}
+}
+
+void MathdotLivingClothing3D::set_vine_color(const Color &p_color) {
+	vine_color = p_color;
+	_update_vines(true);
+}
+
+void MathdotLivingClothing3D::set_vine_width(float p_width) {
+	vine_width = MAX(p_width, 0.001f);
+	_update_vines(true);
 }
 
 PackedVector3Array MathdotLivingClothing3D::get_piece_stalks() const {
@@ -1634,8 +1796,9 @@ void MathdotLivingClothing3D::_update_nodes(uint32_t p_part) {
 			const float flutter = MIN(air_speed / 9.0f, 1.0f) * 0.4f * sway;
 			up += way.cross(up) * (Math::sin(time * (17.0f + node.seed * 9.0f) + node.seed * 40.0f) * flutter);
 			const float into = way.normalized().dot(frame.normal);
-			if (into < 0.06f) {
-				way += frame.normal * ((0.06f - into) * way.length());
+			const float least = 0.06f + 0.42f * wilt; // Hanging leaves stand off, or they would curl into the garment.
+			if (into < least) {
+				way += frame.normal * ((least - into) * way.length());
 			}
 			const float young = 1.0f - _smooth(1.5f, 9.0f, growth.time - node.born);
 			const float shade = 0.85f + 0.3f * node.seed;
@@ -1643,7 +1806,7 @@ void MathdotLivingClothing3D::_update_nodes(uint32_t p_part) {
 			if (size > 0.0005f) {
 				Color color = _mix(job.green, job.young_green, young) * shade;
 				drawn[i] |= 1;
-				_write_blade(job.leaves + i * 20, frame.position + frame.normal * (radius * 2.0f), size, way, up, 0.5f - heard.y * 0.4f + fold * 0.3f, 0.12f + fold * 1.1f + heard.y * 0.25f, wilt * 0.8f, node.seed, _dry_leaf(color, wilt, node.brown));
+				_write_blade(job.leaves + i * 20, frame.position + frame.normal * (radius * 2.0f), size, way, up, 0.5f - heard.y * 0.4f + fold * 0.3f, 0.12f + fold * 1.1f + heard.y * 0.25f, wilt * 0.8f, node.seed, _dry_leaf(color, wilt, node.brown, node.seed));
 			}
 		}
 	}
@@ -1762,6 +1925,7 @@ void MathdotLivingClothing3D::_finish_update() {
 	const float delta = job.delta;
 	_update_pieces(delta, job.to_sun, job.brightness, job.first, seen);
 	pending_shake = 0.0f;
+	_update_vines(false);
 
 	for (const MathdotPlantGrowth::Fallen &one : growth.fallen) {
 		if (bits.size() > 400 || !seen) {
@@ -1776,7 +1940,7 @@ void MathdotLivingClothing3D::_finish_update() {
 		bit.spin = random.randf() * 5.0f - 2.5f;
 		bit.seed = random.randf();
 		bit.size = one.kind == MathdotPlantGrowth::FALLEN_LEAF ? leaf_size : one.size * 0.95f;
-		bit.color = one.kind == MathdotPlantGrowth::FALLEN_LEAF ? _dry_leaf(job.green, one.brown * 1.4f, one.brown) : petal_color.srgb_to_linear();
+		bit.color = one.kind == MathdotPlantGrowth::FALLEN_LEAF ? _dry_leaf(job.green, one.brown * 1.4f, one.brown, bit.seed) : _mix(petal_color.srgb_to_linear(), Color(0.07f, 0.012f, 0.014f), one.brown * 2.0f);
 		bits.push_back(bit);
 	}
 	growth.fallen.clear();
@@ -2032,12 +2196,12 @@ void MathdotLivingClothing3D::shake(float p_strength) {
 	pending_shake = MAX(pending_shake, p_strength);
 	// Loose leaves and petals come off.
 	for (Piece &piece : pieces) {
-		if (piece.brown > 0.3f && random.randf() < p_strength) {
+		if (piece.brown > 0.3f && !growth.is_staying(piece.seed) && random.randf() < p_strength) {
 			piece.brown = 1.0f;
 		}
 	}
 	for (MathdotPlantGrowth::Node &node : growth.nodes) {
-		if (node.leaf && node.brown > 0.3f && random.randf() < p_strength) {
+		if (node.leaf && node.brown > 0.3f && !growth.is_staying(node.seed) && random.randf() < p_strength) {
 			MathdotPlantGrowth::Fallen one;
 			one.place = node.place;
 			one.brown = node.brown;
@@ -2166,6 +2330,7 @@ LIVING_SETTER(set_bark, bool, bark, _make_dirty)
 LIVING_SETTER(set_leaf_surfaces, const PackedInt32Array &, leaf_surfaces, _make_dirty)
 LIVING_SETTER(set_petal_surfaces, const PackedInt32Array &, petal_surfaces, _make_dirty)
 LIVING_SETTER(set_thorn_surfaces, const PackedInt32Array &, thorn_surfaces, _make_dirty)
+LIVING_SETTER(set_vine_surfaces, const PackedInt32Array &, vine_surfaces, _make_dirty)
 LIVING_SETTER(set_leaf_mesh, const Ref<Mesh> &, leaf_mesh, _update_looks)
 LIVING_SETTER(set_petal_mesh, const Ref<Mesh> &, petal_mesh, _update_looks)
 LIVING_SETTER(set_bark_mesh, const Ref<Mesh> &, bark_mesh, _update_looks)
@@ -2247,9 +2412,17 @@ void MathdotLivingClothing3D::_bind_methods() {
 	LIVING_PROPERTY(PACKED_INT32_ARRAY, petal_surfaces, PROPERTY_HINT_NONE, "")
 	LIVING_PROPERTY(PACKED_INT32_ARRAY, thorn_surfaces, PROPERTY_HINT_NONE, "")
 
+	ADD_GROUP("Woven Vines", "vine_");
+	LIVING_PROPERTY(PACKED_INT32_ARRAY, vine_surfaces, PROPERTY_HINT_NONE, "")
+	LIVING_PROPERTY(COLOR, vine_color, PROPERTY_HINT_COLOR_NO_ALPHA, "")
+	LIVING_PROPERTY(FLOAT, vine_width, PROPERTY_HINT_RANGE, "0.002,0.05,0.0005,or_greater,suffix:m")
+
 	ADD_GROUP("Life", "");
 	LIVING_PROPERTY(FLOAT, sap, PROPERTY_HINT_RANGE, "0,1,0.01")
 	LIVING_PROPERTY(FLOAT, sap_rate, PROPERTY_HINT_RANGE, "-1,1,0.001")
+	LIVING_PROPERTY(FLOAT, gloom, PROPERTY_HINT_RANGE, "0,1,0.01")
+	LIVING_PROPERTY(FLOAT, wither_time, PROPERTY_HINT_RANGE, "1,300,0.1,or_greater,suffix:s")
+	LIVING_PROPERTY(FLOAT, least_leaves, PROPERTY_HINT_RANGE, "0,1,0.01")
 	LIVING_PROPERTY(FLOAT, joy, PROPERTY_HINT_RANGE, "-1,1,0.01")
 	LIVING_PROPERTY(FLOAT, guard, PROPERTY_HINT_RANGE, "0,1,0.01")
 

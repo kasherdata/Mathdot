@@ -10,7 +10,8 @@
 		living.surface = 2 # Only the robe.
 		body.add_child(living)
 		living.grow(30.0) # Start in bloom.
-		living.sap_rate = -0.1 # Wither within some seconds.
+		living.vine_surfaces = PackedInt32Array([2]) # Woven vines instead of cloth.
+		living.gloom = 0.7 # From the character's state of mind.
 
 		# When an enemy starts a swing that lands in 0.4 seconds:
 		living.brace(hit_position, 0.4)
@@ -175,6 +176,9 @@
 		<member name="garment" type="NodePath" setter="set_garment" getter="get_garment" default="NodePath(&quot;&quot;)">
 			The [MeshInstance3D] that is worn. If empty, the parent of this node. The plants grow on the side to which its triangles face.
 		</member>
+		<member name="gloom" type="float" setter="set_gloom" getter="get_gloom" default="0.0">
+			The wearer's gloom, from [code]0.0[/code] to [code]1.0[/code]. The game sets it, and the plants show it: over [member wither_time], in patches from the [member heart] outward, leaves curl, droop and darken. Lower it, and they recover as slowly.
+		</member>
 		<member name="grow_speed" type="float" setter="set_grow_speed" getter="get_grow_speed" default="1.0">
 			How fast everything grows. [code]1.0[/code] covers a robe in about 20 seconds.
 		</member>
@@ -202,6 +206,9 @@
 		<member name="leaf_surfaces" type="PackedInt32Array" setter="set_leaf_surfaces" getter="get_leaf_surfaces" default="PackedInt32Array()">
 			Surfaces of the garment's mesh that are made of modeled leaves. Each leaf that isn't joined to another gets a bone of its own, so it can sway, turn, wither and grow back. With all of that at rest, the garment looks exactly as modeled. The stalk is found from the texture coordinates, which should run along the leaf, and the garment underneath.
 		</member>
+		<member name="least_leaves" type="float" setter="set_least_leaves" getter="get_least_leaves" default="0.85">
+			The share of leaves that never fall by withering, so that the garment doesn't go bare. They curl, droop and darken instead.
+		</member>
 		<member name="most_leaves" type="int" setter="set_most_leaves" getter="get_most_leaves" default="4600">
 			The highest number of leaves. It limits the cost.
 		</member>
@@ -227,7 +234,7 @@
 			The number of places from which shoots start.
 		</member>
 		<member name="sap" type="float" setter="set_sap" getter="get_sap" default="1.0">
-			How much water the plants have, from [code]0.0[/code] to [code]1.0[/code]. Without it, they wither from the tips inward, turn yellow and brown, and fall. With it, they come back.
+			How much water the plants have, from [code]0.0[/code] to [code]1.0[/code]. Without it, they wither from the tips inward, over [member wither_time]. With it, they come back.
 		</member>
 		<member name="sap_rate" type="float" setter="set_sap_rate" getter="get_sap_rate" default="0.04">
 			How much [member sap] changes in a second. Below zero, the plants wither.
@@ -264,6 +271,18 @@
 		</member>
 		<member name="use_vertex_colors" type="bool" setter="set_use_vertex_colors" getter="is_using_vertex_colors" default="false">
 			If [code]true[/code], the colors of the mesh's vertices say how much grows: red for plants, green for flowers, blue for bark.
+		</member>
+		<member name="wither_time" type="float" setter="set_wither_time" getter="get_wither_time" default="30.0">
+			About how many seconds it takes until most plants have withered, by [member gloom] or without [member sap].
+		</member>
+		<member name="vine_color" type="Color" setter="set_vine_color" getter="get_vine_color" default="Color(0.3, 0.24, 0.14, 1)">
+			The color of the woven vines.
+		</member>
+		<member name="vine_surfaces" type="PackedInt32Array" setter="set_vine_surfaces" getter="get_vine_surfaces" default="PackedInt32Array()">
+			Surfaces of the garment that are drawn as woven vines instead of cloth, so that no cloth shows between the leaves. It replaces their material and needs no texture coordinates. The vines dry with the plants.
+		</member>
+		<member name="vine_width" type="float" setter="set_vine_width" getter="get_vine_width" default="0.011">
+			The width of a vine, in meters.
 		</member>
 		<member name="wind" type="Vector3" setter="set_wind" getter="get_wind" default="Vector3(0, 0, 0)">
 			The wind in the world, in meters per second. Set it from the game's own wind.

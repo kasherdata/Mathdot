@@ -124,6 +124,7 @@ public:
 		float wilt = 0.0f;
 		float brown = 0.0f;
 		float shock = 0.0f;
+		float uneven = 0.0f; // How late it feels gloom.
 		float hold = 1.0f;
 		float load = 1.0f;
 		float light = 0.5f; // What the leaf got lately.
@@ -188,12 +189,17 @@ public:
 	float sap_rate = 0.04f;
 	float joy_goal = 0.0f;
 	float guard_goal = 0.0f;
+	float gloom_goal = 0.0f;
+	float wither_time = 30.0f; // Seconds in which all wither.
+	float least_leaves = 0.85f; // The share of leaves that never fall by withering.
 	float sun_follow = 1.0f;
 	float sun_time = 4.0f;
 
 	float sap = 1.0f;
 	float joy = 0.0f;
 	float guard = 0.0f;
+	float gloom = 0.0f;
+	float average_wilt = 0.0f;
 	float time = 0.0f;
 	int deepest = 1;
 
@@ -244,6 +250,12 @@ private:
 public:
 	void setup(const MathdotGarmentSurface *p_surface, const Vector3 &p_heart, float p_spacing, int p_roots, uint64_t p_seed);
 	void restart();
+	// Gloom spreads outward from the heart, in patches, and no two neighbors go together.
+	static float get_uneven(const Vector3 &p_position, float p_seed, float p_far_out);
+	float get_gloom(float p_uneven) const;
+	float get_wither_step(float p_from, float p_to, float p_seed, float p_delta) const;
+	float get_brown_step(float p_wilt, float p_brown, float p_seed, float p_delta) const;
+	bool is_staying(float p_seed) const { return Math::fposmod(p_seed * 57.31f, 1.0f) < least_leaves; }
 	Vector3 get_heart() const { return heart; }
 	int grow_step();
 	void advance(float p_delta, bool p_growing = true);

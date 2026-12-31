@@ -5,7 +5,8 @@
 | What | How |
 | --- | --- |
 | Growth | Shoots climb from a few roots to bare places, put out leaves, then flowers and berries. A cut closes again. |
-| Withering | Set `sap_rate` below zero. The tips go first: leaves droop, turn yellow and brown, and fall. With sap they come back. |
+| Withering | Set `gloom` from the wearer's state of mind, 0 to 1. Over `wither_time` (30 s), in patches from the heart outward, leaves curl, droop and darken. At least `least_leaves` (85 %) of them stay on, so the garment never goes bare. A lack of `sap` does the same from the tips inward. |
+| Woven vines | Name the garment's own surfaces in `vine_surfaces`. They are drawn as a mat of vines, without textures or texture coordinates, so no cloth shows between the leaves. |
 | Sunlight | A leaf turns toward the sun as fast as the light that misses its sides pulls it, so one that faces the sun stays. It never turns into the garment. |
 | Wind and movement | Every leaf and flower is a damped spring at its stalk, solved exactly for each frame, so it can't blow up at a low frame rate. |
 | Moods | `joy` opens flowers. `guard` closes them, folds leaves and grows thorns. Both spread from the heart. |
@@ -17,7 +18,9 @@
 
 In the cloud, on Linux with a software Vulkan driver, 2026-12-30 and 31:
 
-- Six engine tests (`--test --test-case="*LivingClothing*"`): the garment gets covered and nothing leaves it, a cut closes, withering and regrowth, sun at 20 and 120 frames a second, folding, and modeled leaves whose stalks are found and whose mesh is given back.
+- Seven engine tests (`--test --test-case="*LivingClothing*"`): the garment gets covered and nothing leaves it, a cut closes, withering and regrowth, sun at 20 and 120 frames a second, folding, and modeled leaves whose stalks are found and whose mesh is given back.
+- Gloom of 1 for 40 s on the test robe of 2,325 leaves: about 1,990 stayed, and the first brown patches showed after about 10 s.
+- Plants and vines on a robe that `MathdotCloth3D` moves, running and turning, looked at in pictures. That node is on another branch.
 - Pictures and films of each row in the table, looked at by eye.
 - The resting pose of modeled leaves against the same garment without the node: under 0.1 % of the pixels differ, along edges.
 - On a private garment of 3,541 modeled pieces, the stalks of all 2,552 leaves and petals were found within 0.1 mm of the ones that its maker had written down.
@@ -55,6 +58,7 @@ So a single robe close up isn't cheaper for the processor. **The graphics card h
 
 ## Limits
 
+- The vines look woven but are drawn on the garment's surface: its edges stay smooth, and there are no holes to see through. They cost nine strands per pixel at most, which no graphics card has timed yet. Compare `vines=0` with the default.
 - It works on the processor, leaf by leaf. Use it for a few characters near the camera.
 - Plants grow on the side to which the triangles face. If they grow inside, flip the mesh.
 - Plants grow on hidden parts of the garment too, and leaves then come out through the skin. Cut those parts away, or paint them black with `use_vertex_colors`.
@@ -68,7 +72,7 @@ So a single robe close up isn't cheaper for the processor. **The graphics card h
 ```
 bash shot.sh ENGINE show=gown grown=40 quick=1 out=/tmp/gown.png
 bash shot.sh ENGINE show=warrior cam=chest frames=70 quick=1 out=/tmp/bark.png
-bash shot.sh ENGINE show=modeled wither=0.1 frames=540 quick=1 out=/tmp/dry.png
+bash shot.sh ENGINE show=modeled gloom=1 gloom_at=0.1 frames=2400 quick=1 out=/tmp/gloom.png
 ```
 
 All keys are at the top of `project/main.gd`. For the time on a graphics card, open `project` with the engine and `-- people=1 seconds=10`, then again with `living=0`, with `people=9`, and with `show=modeled`. Compare the GPU times that it prints.

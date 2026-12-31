@@ -286,6 +286,8 @@ void MathdotPlantGrowth::restart() {
 	sap = 1.0f;
 	joy = joy_goal;
 	guard = guard_goal;
+	gloom = gloom_goal;
+	average_wilt = 0.0f;
 	deepest = 1;
 	nodes.clear();
 	flowers.clear();
@@ -325,6 +327,7 @@ uint32_t MathdotPlantGrowth::_add_node(const Vector3 &p_position, const Vector3 
 	node.flowers = p_flowers;
 	node.seed = random.randf();
 	node.heart_distance = p_position.distance_to(heart);
+	node.uneven = get_uneven(p_position, node.seed, MIN(node.heart_distance, 1.0f));
 	node.born = time;
 	node.last_position = Vector3(Math::INF, 0, 0); // Not seen yet.
 	if (p_parent != NONE) {
@@ -508,6 +511,7 @@ void MathdotPlantGrowth::advance(float p_delta, bool p_growing) {
 	time += p_delta;
 	guard = _toward(guard, guard_goal, p_delta * (guard_goal > guard ? 3.0f : 0.7f));
 	joy = _toward(joy, joy_goal, p_delta * 0.5f);
+	gloom = _toward(gloom, gloom_goal, p_delta * 2.0f / MAX(wither_time, 0.1f));
 	sap = CLAMP(sap + p_delta * sap_rate, 0.0f, 1.0f);
 	log_debt += p_delta;
 	while (log_debt > 0.05f) {
@@ -534,6 +538,7 @@ void MathdotPlantGrowth::advance(float p_delta, bool p_growing) {
 	}
 
 	const float older = p_delta * pace / USUAL_PACE;
+	float all_wilt = 0.0f;
 	for (Node &node : nodes) {
 		node.stem = MIN(1.0f, node.stem + older * 0.8f);
 		node.grown = MIN(1.0f, node.grown + older * 0.42f);
@@ -541,8 +546,9 @@ void MathdotPlantGrowth::advance(float p_delta, bool p_growing) {
 		node.shock = MAX(0.0f, node.shock - p_delta * 0.13f);
 		// The far ends of the shoots go without first.
 		const float thirst = CLAMP(_smooth(0.0f, 0.42f, 0.42f - sap * (1.25f - 0.55f * node.depth / deepest) + node.seed * 0.06f) + node.shock, 0.0f, 1.0f);
-		node.wilt = _toward(node.wilt, thirst, p_delta * (thirst > node.wilt ? 0.3f : 0.22f));
-		node.brown = CLAMP(node.brown + p_delta * (node.wilt > 0.75f ? 0.09f : -0.05f), 0.0f, 1.0f);
+		node.wilt = get_wither_step(node.wilt, MAX(thirst, get_gloom(node.uneven)), node.seed, p_delta);
+		node.brown = get_brown_step(node.wilt, node.brown, node.seed, p_delta);
+		all_wilt += node.wilt;
 		node.fold = touches.is_empty() ? 0.0f : get_fold(node.position);
 		if (node.leaf && node.brown > 0.55f + node.seed * 0.45f) {
 			_drop(node, FALLEN_LEAF);
@@ -555,7 +561,30 @@ void MathdotPlantGrowth::advance(float p_delta, bool p_growing) {
 			node.born = time;
 		}
 	}
+	average_wilt = nodes.is_empty() ? gloom : all_wilt / nodes.size();
 	_grow_flowers(p_delta);
+}
+
+float MathdotPlantGrowth::get_uneven(const Vector3 &p_position, float p_seed, float p_far_out) {
+	const Vector3 at = p_position * 11.0f;
+	const float patch = 0.5f + 0.5f * Math::sin(at.x + 1.7f * Math::sin(at.y * 0.7f + 2.0f)) * Math::cos(at.y * 0.9f + 1.3f * Math::sin(at.z + 0.6f));
+	return CLAMP(0.42f * patch + 0.3f * p_seed + 0.28f * p_far_out, 0.0f, 1.0f);
+}
+
+float MathdotPlantGrowth::get_gloom(float p_uneven) const {
+	return _smooth(0.0f, 1.0f, gloom * 1.6f - p_uneven * 0.75f);
+}
+
+float MathdotPlantGrowth::get_wither_step(float p_from, float p_to, float p_seed, float p_delta) const {
+	const float own = 0.5f + Math::fposmod(p_seed * 23.7f, 1.0f);
+	return _toward(p_from, p_to, p_delta * own * (p_to > p_from ? 2.0f : 2.6f) / MAX(wither_time, 0.1f));
+}
+
+float MathdotPlantGrowth::get_brown_step(float p_wilt, float p_brown, float p_seed, float p_delta) const {
+	// Leaves that stay darken only so far. The others go on until they fall.
+	const float most = is_staying(p_seed) ? 0.5f : 1.0f;
+	const float brown = p_brown + p_delta * (p_wilt > 0.75f ? 1.6f : -2.0f) / MAX(wither_time, 0.1f);
+	return CLAMP(brown, 0.0f, MAX(most, p_brown > most ? p_brown - p_delta * 0.1f : 0.0f));
 }
 
 void MathdotPlantGrowth::_grow_flowers(float p_delta) {
@@ -596,8 +625,8 @@ void MathdotPlantGrowth::_grow_flowers(float p_delta) {
 		flower.grown = MIN(1.0f, flower.grown + p_delta * pace / USUAL_PACE * 0.3f * (1.0f - flower.wilt));
 		const float want = CLAMP(0.72f + heard.x * 0.5f - heard.y * 0.95f - node.fold * 0.7f, 0.0f, 1.0f) * _smooth(0.55f, 1.0f, flower.grown) * (1.0f - flower.wilt * 0.6f);
 		flower.open = _toward(flower.open, want, p_delta * (want < flower.open ? 1.5f : 0.45f));
-		flower.wilt = _toward(flower.wilt, MAX(node.wilt, MAX(heard.x < -0.3f ? 0.55f : 0.0f, flower.lost > 0.0f ? 0.8f : 0.0f)), p_delta * 0.35f);
-		flower.age += p_delta * (flower.open > 0.3f ? 1.0f : 0.2f) * (heard.x < -0.3f || node.wilt > 0.6f ? 4.0f : 1.0f);
+		flower.wilt = _toward(flower.wilt, MAX(node.wilt, MAX(heard.x < -0.3f ? 0.55f : 0.0f, flower.lost > 0.0f ? 0.8f : 0.0f)), p_delta * (flower.lost > 0.0f || heard.x < -0.3f ? 0.35f : 3.0f / MAX(wither_time, 0.1f)));
+		flower.age += p_delta * (flower.open > 0.3f ? 1.0f : 0.2f) * (node.wilt > 0.3f && is_staying(node.seed) ? 0.0f : (heard.x < -0.3f || node.wilt > 0.6f ? 2.0f : 1.0f));
 		if (flower.age > flower.life) {
 			const int before = int(flower.lost * flower.petals);
 			flower.lost = MIN(1.0f, flower.lost + p_delta * 0.3f);

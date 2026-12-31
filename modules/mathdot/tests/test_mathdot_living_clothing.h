@@ -135,6 +135,8 @@ TEST_CASE("[Mathdot][LivingClothing] Without sap the leaves dry and fall, and wi
 		return sum;
 	};
 	const int before = leaves();
+	plant.wither_time = 4.0f;
+	plant.least_leaves = 0.0f;
 	plant.sap_rate = -0.3f;
 	run(plant, 30.0f);
 	CHECK(plant.sap == 0.0f);
@@ -142,6 +144,39 @@ TEST_CASE("[Mathdot][LivingClothing] Without sap the leaves dry and fall, and wi
 	plant.sap_rate = 0.2f;
 	run(plant, 30.0f);
 	CHECK(leaves() >= before);
+}
+
+TEST_CASE("[Mathdot][LivingClothing] Gloom withers slowly and unevenly, and never lays the garment bare") {
+	MathdotGarmentSurface surface;
+	make_tube(surface);
+	MathdotPlantGrowth plant;
+	plant.setup(&surface, Vector3(0, 0.75, 0), 0.0235f, 6, 7);
+	run(plant, 40.0f);
+	const uint32_t all = plant.nodes.size();
+	auto wilted = [&]() {
+		uint32_t sum = 0;
+		for (const MathdotPlantGrowth::Node &node : plant.nodes) {
+			sum += node.wilt > 0.5f;
+		}
+		return sum;
+	};
+	plant.gloom_goal = 1.0f;
+	run(plant, 5.0f);
+	CHECK(wilted() < all / 10);
+	run(plant, 10.0f);
+	CHECK(wilted() > all / 10);
+	CHECK(wilted() < all * 9 / 10);
+	run(plant, 200.0f);
+	CHECK(wilted() == plant.nodes.size());
+	uint32_t leaves = 0;
+	for (const MathdotPlantGrowth::Node &node : plant.nodes) {
+		leaves += node.leaf;
+	}
+	CHECK(leaves > plant.nodes.size() * 0.8f);
+	CHECK(leaves < plant.nodes.size() * 0.9f);
+	plant.gloom_goal = 0.0f;
+	run(plant, 80.0f);
+	CHECK(wilted() == 0);
 }
 
 TEST_CASE("[Mathdot][LivingClothing] Leaves turn to the sun, at any frame rate, and not into the garment") {
@@ -212,6 +247,7 @@ TEST_CASE("[Mathdot][LivingClothing][SceneTree] Modeled leaves are found by thei
 	MathdotLivingClothing3D *living = memnew(MathdotLivingClothing3D);
 	living->set_plants(false);
 	living->set_leaf_surfaces({ 1 });
+	living->set_vine_surfaces({ 0 });
 	garment->add_child(living);
 	SceneTree::get_singleton()->get_root()->add_child(garment);
 	living->restart(); // Bare from the start.
@@ -228,9 +264,11 @@ TEST_CASE("[Mathdot][LivingClothing][SceneTree] Modeled leaves are found by thei
 		CHECK(nearest < 0.0001f);
 	}
 	CHECK(garment->get_mesh() != mesh);
+	CHECK(garment->get_surface_override_material(0).is_valid());
 	CHECK(living->cut(stalks[1], 0.05f) == 1);
 	garment->remove_child(living);
 	CHECK(garment->get_mesh() == mesh);
+	CHECK(garment->get_surface_override_material(0).is_null());
 	memdelete(living);
 	memdelete(garment);
 }

@@ -69,6 +69,10 @@ private:
 	PackedInt32Array leaf_surfaces;
 	PackedInt32Array petal_surfaces;
 	PackedInt32Array thorn_surfaces;
+	PackedInt32Array vine_surfaces;
+	Color vine_color = Color(0.3f, 0.24f, 0.14f);
+	float vine_width = 0.011f;
+	float shown_wilt = 0.0f;
 
 	NodePath sun_path;
 	float sunlight = 1.0f;
@@ -129,6 +133,7 @@ private:
 		int bone_count = 0;
 		float seed = 0.0f;
 		float length = 0.05f;
+		float uneven = 0.0f;
 		float far_out = 0.0f; // 0 at the heart, 1 at the far end.
 		float size = 1.0f;
 		float wait = 0.0f; // Seconds until it grows.
@@ -272,6 +277,8 @@ private:
 	void _update_looks();
 	MeshInstance3D *_get_garment() const;
 	bool _is_piece_surface(int p_surface) const;
+	bool _is_vine_surface(int p_surface) const;
+	void _update_vines(bool p_all);
 	void _build_pieces(MeshInstance3D *p_garment);
 	void _drop_pieces();
 	void _grow_piece(Piece &r_piece, float p_delta) const;
@@ -357,6 +364,13 @@ public:
 	void set_thorn_surfaces(const PackedInt32Array &p_surfaces);
 	PackedInt32Array get_thorn_surfaces() const { return thorn_surfaces; }
 
+	void set_vine_surfaces(const PackedInt32Array &p_surfaces);
+	PackedInt32Array get_vine_surfaces() const { return vine_surfaces; }
+	void set_vine_color(const Color &p_color);
+	Color get_vine_color() const { return vine_color; }
+	void set_vine_width(float p_width);
+	float get_vine_width() const { return vine_width; }
+
 	void set_flower_amount(float p_amount) { growth.flower_amount = p_amount; }
 	float get_flower_amount() const { return growth.flower_amount; }
 	void set_flower_size(float p_size) { growth.flower_size = MAX(p_size, 0.001f); }
@@ -372,6 +386,12 @@ public:
 	float get_sap() const { return growth.sap; }
 	void set_sap_rate(float p_rate) { growth.sap_rate = p_rate; }
 	float get_sap_rate() const { return growth.sap_rate; }
+	void set_gloom(float p_gloom) { growth.gloom_goal = CLAMP(p_gloom, 0.0f, 1.0f); }
+	float get_gloom() const { return growth.gloom_goal; }
+	void set_wither_time(float p_time) { growth.wither_time = MAX(p_time, 0.1f); }
+	float get_wither_time() const { return growth.wither_time; }
+	void set_least_leaves(float p_share) { growth.least_leaves = CLAMP(p_share, 0.0f, 1.0f); }
+	float get_least_leaves() const { return growth.least_leaves; }
 	void set_joy(float p_joy) { growth.joy_goal = CLAMP(p_joy, -1.0f, 1.0f); }
 	float get_joy() const { return growth.joy_goal; }
 	void set_guard(float p_guard) { growth.guard_goal = CLAMP(p_guard, 0.0f, 1.0f); }

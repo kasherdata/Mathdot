@@ -7,6 +7,8 @@ extends Node3D
 ## model=FILE    your own clothes, a .glb, with leaves=, petals= and thorns= to name their surfaces, such as leaves=2,4
 ## cells=N       cuts leaves out of its cards, with N by N of them in a texture
 ## face=N        turns your own clothes by so many degrees
+## gloom=X       how gloomy the wearer is, 0 to 1, from second gloom_at=N until gloom_end=N
+## vines=0       leaves the robe as cloth, instead of woven vines
 ## mood=X        1 pleased, -1 angry, from second mood_at=N on
 ## move=stand    stand (default), walk, turn, run or stop
 ## cam=front     front (default), side, back, close, game (from high above)
@@ -302,7 +304,8 @@ func make_figure(at: Vector3) -> Dictionary:
 	for side: String in ["l", "r"]:
 		limb(suit, ["arm_" + side, "fore_" + side], [0.068, 0.055])
 		limb(suit, ["thigh_" + side, "shin_" + side, "foot_" + side], [0.09, 0.065, 0.05])
-	suit.surface(mesh, fabric(Color(0.2, 0.17, 0.15), false))
+	# Under a robe of plants the arms are bare, so that nothing there looks like cloth.
+	suit.surface(mesh, fabric(Color(0.2, 0.17, 0.15) if warrior else Color(0.62, 0.42, 0.32), false))
 
 	if not warrior:
 		var robe := Builder.new()
@@ -369,6 +372,8 @@ func make_figure(at: Vector3) -> Dictionary:
 			living.thorn_surfaces = PackedInt32Array([5])
 		if value("cloth", "0") == "1":
 			living.cloth = NodePath("../../Cloth")
+		if value("vines", "1") == "1" and not warrior:
+			living.vine_surfaces = PackedInt32Array([2])
 		for key: String in args:
 			if key.begins_with("set_"):
 				living.set(key.trim_prefix("set_"), str_to_var(args[key]))
@@ -537,6 +542,10 @@ func place(now: float) -> void:
 			living.sap_rate = -0.35
 		if args.has("water") and before < float(args.water) and now >= float(args.water):
 			living.sap_rate = 0.5
+		if args.has("gloom") and before < float(value("gloom_at", "0")) and now >= float(value("gloom_at", "0")):
+			living.gloom = float(args.gloom)
+		if args.has("gloom_end") and before < float(args.gloom_end) and now >= float(args.gloom_end):
+			living.gloom = 0.0
 		if args.has("shake") and before < float(args.shake) and now >= float(args.shake):
 			living.shake(0.6)
 		if args.has("mood") and before < float(value("mood_at", "0")) and now >= float(value("mood_at", "0")):
