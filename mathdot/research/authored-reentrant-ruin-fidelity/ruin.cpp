@@ -105,25 +105,31 @@ vector<double> internal_roots(V a,V b,bool macro=false){
  auto in=intervals(a,b-a,1.,macro);vector<double> roots;for(auto q:in){if(q.first>1e-10&&q.first<1-1e-10)roots.push_back(q.first);if(q.second>1e-10&&q.second<1-1e-10)roots.push_back(q.second);}return roots;
 }
 
-struct MeshStats{long long edges_bad=0,verts=0,tris=0,root_accept=0,root_refuse=0,zero_faces=0;};
+struct MeshStats{long long edges_bad=0,verts=0,tris=0,root_accept=0,root_refuse=0,zero_faces=0,rollback=0;};
 pair<Mesh,MeshStats> extract(double h,bool macro=false,bool rooted=false){
  // Canonical tetrahedra per cell; common grid-edge vertex cache gives exact same vertex on shared faces.
  V origin={-.23537,-.14531,-.29543};int nx=ceil(.50/h),ny=ceil(.31/h),nz=ceil(.59/h);
  int X=nx+1,Y=ny+1,Z=nz+1;size_t count=size_t(X)*Y*Z;vector<float> s(count);auto id=[&](int i,int j,int k){return (i*Y+j)*Z+k;};
  auto p=[&](int n){int k=n%Z,j=n/Z%Y,i=n/(Y*Z);return origin+V{i*h,j*h,k*h};};
  for(size_t i=0;i<count;i++)s[i]=float(field3(p(i),macro).s);
- Mesh m;MeshStats st;unordered_map<uint64_t,int> cache;cache.reserve(800000);
+ Mesh m;MeshStats st;vector<V> linearP;unordered_map<uint64_t,int> cache;cache.reserve(800000);
  const int tet[6][4]={{0,1,3,7},{0,3,2,7},{0,2,6,7},{0,6,4,7},{0,4,5,7},{0,5,1,7}};
- auto vert=[&](int a,int b){if(a>b)swap(a,b);uint64_t key=(uint64_t(a)<<32)|uint32_t(b);auto it=cache.find(key);if(it!=cache.end())return it->second;double t=double(s[a])/(double(s[a])-double(s[b]));if(rooted){auto roots=internal_roots(p(a),p(b),macro);if(roots.size()==1){t=roots[0];st.root_accept++;}else st.root_refuse++;}V q=p(a)+(p(b)-p(a))*t;int k=m.p.size();m.p.push_back({q,0,0});cache[key]=k;return k;};
+ auto vert=[&](int a,int b){if(a>b)swap(a,b);uint64_t key=(uint64_t(a)<<32)|uint32_t(b);auto it=cache.find(key);if(it!=cache.end())return it->second;double t=double(s[a])/(double(s[a])-double(s[b]));double tl=t;if(rooted){auto roots=internal_roots(p(a),p(b),macro);if(roots.size()==1){t=roots[0];st.root_accept++;}else st.root_refuse++;}V q=p(a)+(p(b)-p(a))*t;int k=m.p.size();m.p.push_back({q,0,0});linearP.push_back(p(a)+(p(b)-p(a))*tl);cache[key]=k;return k;};
  for(int i=0;i<nx;i++)for(int j=0;j<ny;j++)for(int k=0;k<nz;k++){
   int v[8]={id(i,j,k),id(i+1,j,k),id(i,j+1,k),id(i+1,j+1,k),id(i,j,k+1),id(i+1,j,k+1),id(i,j+1,k+1),id(i+1,j+1,k+1)};
   int mask=0;for(int a=0;a<8;a++)mask|=(s[v[a]]<0)<<a;if(mask==0||mask==255)continue;
   for(auto tt:tet){int a[4]={v[tt[0]],v[tt[1]],v[tt[2]],v[tt[3]]};int negs=0;V cen0={},cen1={};for(int j=0;j<4;j++){if(s[a[j]]<0){negs++;cen0=cen0+p(a[j]);}else cen1=cen1+p(a[j]);}if(negs==0||negs==4)continue;
    V N=(cen1/(4-negs)-cen0/negs).unit();vector<int> q;for(int u=0;u<4;u++)for(int w=u+1;w<4;w++)if((s[a[u]]<0)!=(s[a[w]]<0))q.push_back(vert(a[u],a[w]));
-   V cen={};for(int x:q)cen=cen+m.p[x].p;cen=cen/q.size();V A=(m.p[q[0]].p-cen).unit(),B=N.cross(A).unit();
-   sort(q.begin(),q.end(),[&](int x,int y){V X=m.p[x].p-cen,Y=m.p[y].p-cen;return atan2(X.dot(B),X.dot(A))<atan2(Y.dot(B),Y.dot(A));});
-   for(int w=1;w+1<(int)q.size();w++){array<int,3> z={q[0],q[w],q[w+1]};V vv=(m.p[z[1]].p-m.p[z[0]].p).cross(m.p[z[2]].p-m.p[z[0]].p);if(vv.len()<1e-16)st.zero_faces++;if(vv.dot(N)<0)swap(z[1],z[2]);m.t.push_back(z);}
+   V cen={};for(int x:q)cen=cen+linearP[x];cen=cen/q.size();V A=(linearP[q[0]]-cen).unit(),B=N.cross(A).unit();
+   sort(q.begin(),q.end(),[&](int x,int y){V X=linearP[x]-cen,Y=linearP[y]-cen;return atan2(X.dot(B),X.dot(A))<atan2(Y.dot(B),Y.dot(A));});
+   for(int w=1;w+1<(int)q.size();w++){array<int,3> z={q[0],q[w],q[w+1]};V vv=(linearP[z[1]]-linearP[z[0]]).cross(linearP[z[2]]-linearP[z[0]]);if(vv.len()<1e-16)st.zero_faces++;if(vv.dot(N)<0)swap(z[1],z[2]);m.t.push_back(z);}
   }
+ }
+ if(rooted){
+  // Keep exactly baseline connectivity/winding. Root vertices remain on canonical edges.
+  // If any moved triangle reverses relative to its nondegenerate linear baseline, rollback
+  // all modified vertices in that triangle globally, then recheck all incident triangles.
+  bool again=true;while(again){again=false;for(auto t:m.t){V A=(linearP[t[1]]-linearP[t[0]]).cross(linearP[t[2]]-linearP[t[0]]),B=(m.p[t[1]].p-m.p[t[0]].p).cross(m.p[t[2]].p-m.p[t[0]].p);if(A.dot(B)<=0||B.len()<1e-16){for(int v:t)if((m.p[v].p-linearP[v]).len()>0){m.p[v].p=linearP[v];st.rollback++;again=true;}}}}
  }
  st.verts=m.p.size();st.tris=m.t.size();unordered_map<uint64_t,pair<int,int>> edges;edges.reserve(m.t.size()*2);
  for(auto t:m.t)for(int j=0;j<3;j++){int a=t[j],b=t[(j+1)%3];auto &q=edges[(uint64_t(min(a,b))<<32)|uint32_t(max(a,b))];q.first++;q.second+=a<b?1:-1;}
