@@ -1,0 +1,170 @@
+{
+  "ordinary:raw": {
+    "all": {
+      "pair_rms_codes": 16.89590523073803,
+      "frac_max_channel_gt5_codes": 0.1573638916015625
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 35.51430018686361,
+      "frac_max_channel_gt5_codes": 0.4574149659863946
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 20.871112955687586,
+      "frac_max_channel_gt5_codes": 0.4780045351473923
+    }
+  },
+  "ordinary:baked": {
+    "all": {
+      "pair_rms_codes": 4.546925337994552,
+      "frac_max_channel_gt5_codes": 0.07220458984375
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 11.048819037182305,
+      "frac_max_channel_gt5_codes": 0.4290249433106576
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 0.8987435590216164,
+      "frac_max_channel_gt5_codes": 0.00018140589569160998
+    }
+  },
+  "ordinary:baked_tuned": {
+    "all": {
+      "pair_rms_codes": 2.7445115315023694,
+      "frac_max_channel_gt5_codes": 0.0571746826171875
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 6.630614536433513,
+      "frac_max_channel_gt5_codes": 0.3398639455782313
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 0.8944609933540406,
+      "frac_max_channel_gt5_codes": 0.0
+    }
+  },
+  "ordinary:coat_view": {
+    "all": {
+      "pair_rms_codes": 0.3144227955093865,
+      "frac_max_channel_gt5_codes": 0.0
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 0.6120483433546526,
+      "frac_max_channel_gt5_codes": 0.0
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 0.45829880306949927,
+      "frac_max_channel_gt5_codes": 0.0
+    }
+  },
+  "light_grazing:raw": {
+    "all": {
+      "pair_rms_codes": 12.46230502063759,
+      "frac_max_channel_gt5_codes": 0.1551055908203125
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 26.910710397334203,
+      "frac_max_channel_gt5_codes": 0.4450793650793651
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 14.105978319089546,
+      "frac_max_channel_gt5_codes": 0.4769160997732426
+    }
+  },
+  "light_grazing:baked": {
+    "all": {
+      "pair_rms_codes": 1.762841475213177,
+      "frac_max_channel_gt5_codes": 0.059814453125
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 4.129143513209887,
+      "frac_max_channel_gt5_codes": 0.35555555555555557
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 1.1890531176967916,
+      "frac_max_channel_gt5_codes": 0.0
+    }
+  },
+  "light_grazing:baked_tuned": {
+    "all": {
+      "pair_rms_codes": 1.2243170462824196,
+      "frac_max_channel_gt5_codes": 0.03814697265625
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 2.7367215325618357,
+      "frac_max_channel_gt5_codes": 0.22675736961451248
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 1.1885571834718194,
+      "frac_max_channel_gt5_codes": 0.0
+    }
+  },
+  "light_grazing:coat_view": {
+    "all": {
+      "pair_rms_codes": 0.6318029820585059,
+      "frac_max_channel_gt5_codes": 0.00128173828125
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 1.3091225936597903,
+      "frac_max_channel_gt5_codes": 0.007619047619047619
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 0.8112959128462673,
+      "frac_max_channel_gt5_codes": 0.0
+    }
+  },
+  "view_grazing:raw": {
+    "all": {
+      "pair_rms_codes": 11.842984700703354,
+      "frac_max_channel_gt5_codes": 0.0788726806640625
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 25.45184476843284,
+      "frac_max_channel_gt5_codes": 0.23056689342403627
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 13.632760329258758,
+      "frac_max_channel_gt5_codes": 0.2382766439909297
+    }
+  },
+  "view_grazing:baked": {
+    "all": {
+      "pair_rms_codes": 3.1140106252996578,
+      "frac_max_channel_gt5_codes": 0.040924072265625
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 7.4737434070205655,
+      "frac_max_channel_gt5_codes": 0.2201360544217687
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 1.3325961681023697,
+      "frac_max_channel_gt5_codes": 0.02312925170068027
+    }
+  },
+  "view_grazing:baked_tuned": {
+    "all": {
+      "pair_rms_codes": 2.027627228093658,
+      "frac_max_channel_gt5_codes": 0.0384674072265625
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 4.75990116578986,
+      "frac_max_channel_gt5_codes": 0.2055328798185941
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 1.3321650210221974,
+      "frac_max_channel_gt5_codes": 0.02312925170068027
+    }
+  },
+  "view_grazing:coat_view": {
+    "all": {
+      "pair_rms_codes": 0.5184237883082278,
+      "frac_max_channel_gt5_codes": 0.0028228759765625
+    },
+    "wood_ROI": {
+      "pair_rms_codes": 1.097237650225929,
+      "frac_max_channel_gt5_codes": 0.016780045351473923
+    },
+    "metal_ROI": {
+      "pair_rms_codes": 0.6243727010698578,
+      "frac_max_channel_gt5_codes": 0.0
+    }
+  }
+}
