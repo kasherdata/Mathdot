@@ -9,10 +9,10 @@ def packed(n,r,B):
     rad=rad+np.linalg.norm(c-dec,axis=-1)+3e-6
     half=rad.astype(np.float16);half=np.where(half.astype(float)<rad,np.nextafter(half,np.float16(np.inf)),half)
     return dec,half.astype(float),xy.nbytes+half.nbytes
-def sparse(kind,mode):
+def sparse(kind,mode,frames=(0,1,2,3,4)):
     src=maps(kind);a=.012 if kind<2 else .018;F0=np.array([.86,.48,.15] if kind<2 else [.72,.78,.87],np.float32);w=24 if kind<2 else 16
     n,r=support(src,2);C={B:packed(n,r,B) for B in [2,4]};prev=None
-    for t in [0,1,2,3,4]:
+    for t in frames:
         L,V=pose(t,mode);x,y=fp(t,w);ref=query(src,L,V,a,F0,x,y,w,8)
         full=query(src,L,V,a,F0,x,y,w,4);out={"reference":ref,"uniform4":full};stats={}
         for B,(c,rad,byt) in C.items():
@@ -41,4 +41,4 @@ def sparse(kind,mode):
                 xx=j%2*W;yy=j//2*(H+22);d.text((xx+4,yy+4),key,fill="white");im.paste(picture(out[key]),(xx,yy+22))
             jpg(im,f"sparse-kind{kind}-{mode}-frame{t}.jpg")
         print(json.dumps(row),flush=True);prev=out
-if __name__=="__main__":sparse(int(sys.argv[1]),sys.argv[2])
+if __name__=="__main__":sparse(int(sys.argv[1]),sys.argv[2],tuple(map(int,sys.argv[3:])) or (0,1,2,3,4))
