@@ -109,6 +109,7 @@ def local_repair(mesh):
  while bad:
   changed=False
   for i in list(bad):
+   if i not in bad:continue
    choices=[]
    for a,b in edges(t[i]):
     key=tuple(sorted((a,b)));nei=ed[key]-{i}
