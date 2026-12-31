@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw,ImageFont
 from author_v3 import generate,triangles
 ROOT=os.path.dirname(__file__);out=sys.argv[1];os.makedirs(out,exist_ok=True);N=int(sys.argv[2]) if len(sys.argv)>2 else 256
 class Stats(C.Structure):_fields_=[(x,C.c_uint64) for x in ('primary','shadow_rays','primary_hits','shadow_hits','node_tests','tri_tests','height_samples')]
-lib=C.CDLL(ROOT+'/tracer.so');mo=C.CDLL(ROOT+'/meshopt.so');mo.simplify.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_void_p,C.c_void_p,C.c_void_p,C.c_size_t,C.POINTER(C.c_float)];mo.simplify.restype=C.c_size_t
+lib=C.CDLL(ROOT+'/tracer_v3.so');mo=C.CDLL(ROOT+'/meshopt.so');mo.simplify.argtypes=[C.c_void_p,C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t,C.c_void_p,C.c_void_p,C.c_void_p,C.c_size_t,C.POINTER(C.c_float)];mo.simplify.restype=C.c_size_t
 lib.set_mesh.argtypes=[C.c_int,C.c_void_p,C.c_void_p,C.c_int];lib.set_mesh.restype=C.c_int;lib.make_top.argtypes=[C.c_int];lib.make_top.restype=C.c_int;lib.set_motif.argtypes=[C.c_int];lib.set_camera.argtypes=[C.c_double]*4
 lib.render.argtypes=[C.c_int,C.c_int,C.c_double,C.c_int,C.c_int,C.c_int,C.c_int,C.c_void_p,C.c_void_p,C.c_void_p,C.c_void_p,C.POINTER(Stats)]
 def display(v):
