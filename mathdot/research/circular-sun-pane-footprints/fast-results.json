@@ -1,0 +1,41 @@
+{
+  "sun": {
+    "queries": 31726,
+    "max_output_delta": 0,
+    "max_bound_delta": 0,
+    "line_count_different": 0,
+    "cell_count_different": 0,
+    "refusal_original": 0,
+    "refusal_fast": 0,
+    "median_ms": {
+      "original": 49.31378849994417,
+      "fast": 16.858134000017344
+    }
+  },
+  "wide": {
+    "queries": 26902,
+    "max_output_delta": 0,
+    "max_bound_delta": 0,
+    "line_count_different": 0,
+    "cell_count_different": 0,
+    "refusal_original": 1,
+    "refusal_fast": 1,
+    "median_ms": {
+      "original": 390.65308249996633,
+      "fast": 184.32444099994427
+    }
+  },
+  "blocker": {
+    "queries": 31028,
+    "max_output_delta": 0,
+    "max_bound_delta": 0,
+    "line_count_different": 0,
+    "cell_count_different": 0,
+    "refusal_original": 0,
+    "refusal_fast": 0,
+    "median_ms": {
+      "original": 44.44705249989056,
+      "fast": 21.227039999871522
+    }
+  }
+}
