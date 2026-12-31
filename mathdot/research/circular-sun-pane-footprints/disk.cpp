@@ -66,15 +66,38 @@ extern "C" void render(int count,const double*PP,const double*NN,double sx,doubl
   double kap=f.s.z-f.rad*std::hypot(f.u.z,f.v.z);if(kap<=1e-4){st[3]=1;sampled(p,n,f,4096,rot,blocker,o);continue;}
   std::vector<Line> lines;
   auto push=[&](Line l){double h=std::hypot(l.a,l.b);if(h>1e-15&&std::abs(l.c)<h+1e-12)lines.push_back(l);};
-  for(auto &a:P){if(a.z<=p.z+1e-10)continue;for(double x:a.x)push(boundary(p,a.z,0,x,f));for(double y:a.y)push(boundary(p,a.z,1,y,f));}
+  for(auto &a:P){if(a.z<=p.z+1e-10)continue;
+#ifdef FAST
+    double dz=a.z-p.z;
+    auto range=[&](const std::vector<double>& edges,int axis){double ss=axis?f.s.y:f.s.x,uu=axis?f.u.y:f.u.x,vv=axis?f.v.y:f.v.x,pp=axis?p.y:p.x;
+       double center=pp+dz*ss/f.s.z,reach=dz*f.rad*std::hypot(uu*f.s.z-ss*f.u.z,vv*f.s.z-ss*f.v.z)/(f.s.z*kap);
+       auto j=std::lower_bound(edges.begin(),edges.end(),center-reach-1e-9);
+       for(;j!=edges.end()&&*j<=center+reach+1e-9;j++)push(boundary(p,a.z,axis,*j,f));};
+    range(a.x,0);range(a.y,1);
+#else
+    for(double x:a.x)push(boundary(p,a.z,0,x,f));for(double y:a.y)push(boundary(p,a.z,1,y,f));
+#endif
+  }
   if(blocker&&p.z<2.65){for(double x:{-.6,.9})push(boundary(p,2.65,0,x,f));for(double y:{.2,3.4})push(boundary(p,2.65,1,y,f));}
   push({f.rad*dot(n,f.u),f.rad*dot(n,f.v),dot(n,f.s)});
   std::vector<Poly> polys={Poly{{-1,-1},{1,-1},{1,1},{-1,1}}};
-  bool fail=false;for(auto l:lines){std::vector<Poly> next;for(auto &x:polys){for(double sg:{1.,-1.}){Poly y=clip(x,l,sg);if(y.size()>=3){auto m=disk(y);if(m.A>1e-13)next.push_back(y);}}}polys=std::move(next);if(polys.size()>256){fail=true;break;}}
+  bool fail=false;for(auto l:lines){std::vector<Poly> next;for(auto &x:polys){for(double sg:{1.,-1.}){Poly y=clip(x,l,sg);if(y.size()>=3){
+#ifdef FAST
+        next.push_back(y);
+#else
+        auto m=disk(y);if(m.A>1e-13)next.push_back(y);
+#endif
+      }}}polys=std::move(next);if(polys.size()>256){fail=true;break;}}
   double sum=0;int nc=0;double hmax=std::sqrt(1+f.rad*f.rad),r=f.rad;
   double q1=r*r/kap+hmax*r/(kap*kap),q2=r*r/kap+2*r*r*r/(kap*kap)+2*hmax*r*r/(kap*kap*kap);
   double B0=hmax,B1=r+4*hmax*r*r,B2=8*r*r*r+hmax*(20*std::pow(r,4)+4*r*r);
-  if(!fail)for(auto &x:polys){auto m=disk(x);if(m.A<=1e-13)continue;sum+=m.A;V2 c=mul(m.M,1/m.A);
+  if(!fail)for(auto &x:polys){
+#ifdef FAST
+    auto m=lines.empty()?Moment{3.14159265358979323846,{0.,0.}}:disk(x);
+#else
+    auto m=disk(x);
+#endif
+    if(m.A<=1e-13)continue;sum+=m.A;V2 c=mul(m.M,1/m.A);
    if(dot(c,c)>1+1e-8){fail=true;break;}
    bool inside=true;for(size_t j=0;j<x.size();j++)if(cross(sub(x[(j+1)%x.size()],x[j]),sub(c,x[j]))< -1e-9)inside=false;
    if(!inside){fail=true;break;}V3 U=raw(f,c),d=norm(U);double T[3];color(p,d,blocker,T);double hu=std::sqrt(dot(U,U)),val=std::max(0.,dot(n,d))/(hu*hu*hu);
