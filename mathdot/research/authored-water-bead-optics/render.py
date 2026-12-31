@@ -143,7 +143,7 @@ def run():
  sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.use_denoising=False;sc.cycles.samples=48;sc.cycles.max_bounces=12;sc.cycles.transmission_bounces=8;sc.cycles.use_adaptive_sampling=True;sc.cycles.adaptive_threshold=.025
  sc.render.threads_mode='FIXED';sc.render.threads=4;sc.render.film_transparent=True;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast'
  sc.world.use_nodes=True;sc.world.node_tree.nodes.get('Background').inputs[0].default_value=(.32,.37,.31,1);sc.world.node_tree.nodes.get('Background').inputs[1].default_value=.32
- ob=leaf();items=droplets();images=texture(items);waterob=capmesh(items,water())
+ ob=leaf();items=droplets();images=texture(items);wm=water();waterob=capmesh(items,wm);lowob=capmesh(items,wm,24,8)
  mats={n:mat(n,images) for n in ['dry','film','bump_beads']};ob.data.materials.append(mats['dry'])
  print('DROPLETS',len(items),'footprint radius_mm',min(q[2] for q in items)*1000,max(q[2] for q in items)*1000,'theta deg',min(q[3] for q in items)*180/PI,max(q[3] for q in items)*180/PI,flush=True)
  cd=bpy.data.cameras.new('Macro camera');cd.type='ORTHO';cd.ortho_scale=.056;cd.clip_start=.001;cd.clip_end=2
@@ -151,7 +151,7 @@ def run():
  key=light('Broad softbox',(-.035,-.025,.055),.12,.026,(1,.93,.80));key.data.shape='RECTANGLE';key.data.size=.014;key.data.size_y=.044;rim=light('Narrow grazing light',(.036,.024,.016),.055,.014,(.80,.90,1));fill=light('Fill',(.01,-.035,.024),.015,.035,(.82,.92,1))
  def render(view,mode,res,spp):
   sc.cycles.samples=spp;sc.cycles.seed=1337;sc.render.resolution_x=res;sc.render.resolution_y=res
-  waterob.hide_render=mode!='geometry';ob.data.materials[0]=mats['dry' if mode=='geometry' else mode]
+  waterob.hide_render=mode!='geometry';lowob.hide_render=mode!='geometry_low';ob.data.materials[0]=mats['dry' if mode in ['geometry','geometry_low'] else mode]
   nm=view+'_'+mode;sc.render.filepath=str(out/(nm+'.png'));bpy.ops.render.render(write_still=True);print('RENDERED',nm,flush=True)
  quick='--quick' in args
  views=['front'] if quick else ['front','oblique','grazing']
@@ -160,6 +160,6 @@ def run():
   elif view=='oblique':cam.location=(-.041,-.037,.065);key.location=(.035,-.018,.055);key.data.energy=.16;rim.data.energy=.035
   else:cam.location=(.045,-.043,.034);key.location=(-.042,.02,.025);key.data.energy=.085;rim.data.energy=.075
   aim(cam);aim(key)
-  for mode in ['dry','film','bump_beads','geometry']:
+  for mode in (['dry','film','bump_beads','geometry'] if quick else ['dry','film','bump_beads','geometry','geometry_low']):
    render(view,mode,256 if quick else 384,24 if quick else 128)
 if __name__=='__main__':run()
