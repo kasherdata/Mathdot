@@ -125,17 +125,23 @@ func go():
 	var mode=int(option("mode","0"))
 	var k=option("kind","ornate")
 	var count=int(option("copies","1"))
-	assert(mode>=0 and mode<=5 and count>=1 and count<=576 and manifest.has(k))
+	assert(mode>=0 and mode<=5 and count>=1 and count<=576 and (manifest.has(k) or k=="mixed"))
 	var scene=Node3D.new()
 	root.add_child(scene)
 	root.size=Vector2i(384,384)
-	var mesh=full(k) if mode==3 else template
-	var mat=material(k,mode)
+	var mesh_by_kind={}
+	var mat_by_kind={}
+	var kinds=["ornate","ornate_chip"] if k=="mixed" else [k]
+	assert(k!="mixed" or count>=2)
+	for kk in kinds:
+		mesh_by_kind[kk]=full(kk) if mode==3 else template
+		mat_by_kind[kk]=material(kk,mode)
 	var side=ceili(sqrt(count))
 	for i in count:
 		var inst=MeshInstance3D.new()
-		inst.mesh=mesh
-		inst.material_override=mat
+		var kk=kinds[i%kinds.size()]
+		inst.mesh=mesh_by_kind[kk]
+		inst.material_override=mat_by_kind[kk]
 		scene.add_child(inst)
 		inst.position=Vector3((i%side)*.56,(i/side)*.50,0)
 	var light=DirectionalLight3D.new()
