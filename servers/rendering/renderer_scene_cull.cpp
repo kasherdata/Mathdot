@@ -1059,6 +1059,19 @@ void RendererSceneCull::instance_set_blend_shape_weight(RID p_instance, int p_sh
 	_instance_queue_update(instance, false, false);
 }
 
+void RendererSceneCull::instance_set_flesh_cage(RID p_instance, RID p_cage) {
+	Instance *instance = instance_owner.get_or_null(p_instance);
+	ERR_FAIL_NULL(instance);
+
+	if (instance->update_item.in_list()) {
+		_update_dirty_instance(instance);
+	}
+
+	if (instance->mesh_instance.is_valid()) {
+		RSG::mesh_storage->mesh_instance_set_flesh_cage(instance->mesh_instance, p_cage);
+	}
+}
+
 void RendererSceneCull::instance_set_surface_override_material(RID p_instance, int p_surface, RID p_material) {
 	Instance *instance = instance_owner.get_or_null(p_instance);
 	ERR_FAIL_NULL(instance);

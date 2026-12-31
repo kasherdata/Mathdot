@@ -463,3 +463,12 @@ The [binary distance and nearest-site checks](checks/periodic-edt/README.md) and
 
 ### SDFGI sampling and directions (brief 138, optional)
 The supplied [geometric repair](research/picture-quality/briefs-135-to-141.md#138-live-bounced-light-equal-areas-and-true-directions) samples equal sphere areas with uniform height, normalizes spherical-harmonic integration to 4π, uses actual unsqueezed directions for sky and probe light, samples texel centers, and estimates/faces unsigned-distance slopes over half a cell. The ambient texture compensates for the changed constant coefficient; spatially varying fog may still look different. Setting `rendering/global_illumination/sdfgi/mathdot_correct_directions` is false by default and captured at renderer startup, preserving incompatible probe history modes. See [checks](checks/picture-quality-138/README.md). This is a geometric bug repair, not a new paper claim.
+
+### Soft bodies of characters (MathdotFlesh3D, optional)
+
+An independent implementation from published methods, without code of others. See [the checks](checks/soft-flesh/README.md).
+
+- Javier Bonet and Richard D. Wood. *Nonlinear Continuum Mechanics for Finite Element Analysis.* Cambridge University Press, 2nd edition, 2008. [doi:10.1017/CBO9780511755446](https://doi.org/10.1017/CBO9780511755446). The nearly incompressible neo-Hookean material.
+- D. P. Flanagan and T. Belytschko. *A uniform strain hexahedron and quadrilateral with orthogonal hourglass control.* International Journal for Numerical Methods in Engineering 17(5), 679–706, 1981. [doi:10.1002/nme.1620170504](https://doi.org/10.1002/nme.1620170504). One strain per cell, and springs against the patterns that it doesn't see.
+- Alex Pentland and John Williams. *Good vibrations: modal dynamics for graphics and animation.* SIGGRAPH 1989. [doi:10.1145/74334.74355](https://doi.org/10.1145/74334.74355). E. L. Wilson, M.-W. Yuan and J. M. Dickens. *Dynamic analysis by direct superposition of Ritz vectors.* Earthquake Engineering & Structural Dynamics 10(6), 813–821, 1982. [doi:10.1002/eqe.4290100606](https://doi.org/10.1002/eqe.4290100606). The version with few vibration shapes, tried on paper only.
+- The test figure is made from the [MakeHuman](https://github.com/makehumancommunity/mpfb2) project's base mesh, targets and skeleton, which are under CC0.

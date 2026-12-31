@@ -1,0 +1,185 @@
+/**************************************************************************/
+/*  test_mathdot_flesh.h                                                  */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
+#pragma once
+
+#include "../mathdot_flesh_body.h"
+
+#include "tests/test_macros.h"
+
+namespace TestMathdotFlesh {
+
+// A round limb of 60 cm along Y with two bones, open at both ends like a sleeve.
+static MathdotFleshBody make_limb(String &r_wrong, float p_scale = 1.0f, float p_cell = 0.02f) {
+	MathdotFleshBody body;
+	const char *names[3] = { "LeftUpperLeg", "LeftLowerLeg", "LeftFoot" };
+	for (int i = 0; i < 3; i++) {
+		MathdotFleshBody::Bone bone;
+		bone.name = names[i];
+		bone.parent = i - 1;
+		bone.rest = Vector3(0, 0.6f - 0.3f * i, 0) * p_scale;
+		body.bones.push_back(bone);
+	}
+	body.name_parts(Dictionary());
+	LocalVector<MathdotFleshBody::Skin> skin;
+	LocalVector<uint32_t> triangles;
+	for (int row = 0; row <= 20; row++) {
+		for (int i = 0; i < 24; i++) {
+			MathdotFleshBody::Skin one;
+			const float angle = Math::TAU * i / 24;
+			one.at = Vector3(Math::cos(angle) * 0.07f, row * 0.03f, Math::sin(angle) * 0.07f) * p_scale;
+			one.bones[0] = row < 10 ? 1 : 0;
+			one.weights[0] = 1.0f;
+			skin.push_back(one);
+			if (row < 20) {
+				const uint32_t a = row * 24 + i;
+				const uint32_t b = row * 24 + (i + 1) % 24;
+				for (const uint32_t v : { a, a + 24, b, b, a + 24, b + 24 }) {
+					triangles.push_back(v);
+				}
+			}
+		}
+	}
+	// Lids.
+	for (int end = 0; end < 2; end++) {
+		for (int i = 1; i < 23; i++) {
+			for (const uint32_t v : { 0, i, i + 1 }) {
+				triangles.push_back(end * 20 * 24 + v);
+			}
+		}
+	}
+	r_wrong = body.build(skin, triangles, p_cell * p_scale);
+	return body;
+}
+
+TEST_CASE("[MathdotFlesh] Knows the bones of the usual skeletons") {
+	const struct {
+		const char *name;
+		MathdotFleshBody::Part part;
+		int side;
+	} known[] = {
+		{ "LeftUpperArm", MathdotFleshBody::PART_UPPER_ARM, 1 },
+		{ "upperarm_r", MathdotFleshBody::PART_UPPER_ARM, -1 },
+		{ "mixamorig:LeftArm", MathdotFleshBody::PART_UPPER_ARM, 1 },
+		{ "mixamorig:LeftForeArm", MathdotFleshBody::PART_FOREARM, 1 },
+		{ "lowerarm_twist_01_l", MathdotFleshBody::PART_FOREARM, 1 },
+		{ "forearm.R", MathdotFleshBody::PART_FOREARM, -1 },
+		{ "mixamorig:RightUpLeg", MathdotFleshBody::PART_THIGH, -1 },
+		{ "mixamorig:RightLeg", MathdotFleshBody::PART_CALF, -1 },
+		{ "LeftLowerLeg", MathdotFleshBody::PART_CALF, 1 },
+		{ "thigh_l", MathdotFleshBody::PART_THIGH, 1 },
+		{ "Hips", MathdotFleshBody::PART_HIPS, 0 },
+		{ "pelvis", MathdotFleshBody::PART_HIPS, 0 },
+		{ "Spine", MathdotFleshBody::PART_BELLY, 0 },
+		{ "UpperChest", MathdotFleshBody::PART_CHEST, 0 },
+		{ "Chest", MathdotFleshBody::PART_RIBS, 0 },
+		{ "LeftShoulder", MathdotFleshBody::PART_SHOULDER, 1 },
+		{ "clavicle_l", MathdotFleshBody::PART_SHOULDER, 1 },
+		{ "Head", MathdotFleshBody::PART_HEAD, 0 },
+		{ "neck_01", MathdotFleshBody::PART_NECK, 0 },
+		{ "LeftHand", MathdotFleshBody::PART_FIRM, 1 },
+		{ "index_01_r", MathdotFleshBody::PART_FIRM, -1 },
+		{ "RightLittleDistal", MathdotFleshBody::PART_FIRM, -1 },
+		{ "ball_l", MathdotFleshBody::PART_FIRM, 1 },
+		{ "LeftToes", MathdotFleshBody::PART_FIRM, 1 },
+	};
+	for (const auto &one : known) {
+		int side = 0;
+		CHECK_MESSAGE(MathdotFleshBody::part_of(one.name, side) == one.part, one.name);
+		CHECK_MESSAGE(side == one.side, one.name);
+	}
+}
+
+TEST_CASE("[MathdotFlesh] A limb is filled, and weighs what it should") {
+	String wrong;
+	const MathdotFleshBody body = make_limb(wrong);
+	REQUIRE(wrong.is_empty());
+	double mass = 0.0;
+	double hold = 0.0;
+	int held = 0;
+	for (const MathdotFleshBody::Point &point : body.points) {
+		mass += point.mass;
+		hold += point.hold;
+		held += point.hold > 0.0f;
+		CHECK(point.mass > 0.0f);
+		CHECK(point.weights.weights[0] + point.weights.weights[1] + point.weights.weights[2] + point.weights.weights[3] == doctest::Approx(1.0));
+	}
+	// 9.2 liters.
+	CHECK(mass == doctest::Approx(1000.0 * Math::PI * 0.07 * 0.07 * 0.6).epsilon(0.12));
+	CHECK(hold > 0.0);
+	CHECK(held < int(body.points.size()));
+	for (const MathdotFleshBody::Cell &cell : body.cells) {
+		CHECK(body.points[cell.points[7]].at.is_equal_approx(body.points[cell.points[0]].at + Vector3(0.02, 0.02, 0.02)));
+	}
+}
+
+TEST_CASE("[MathdotFlesh] The skin follows the cage without edges") {
+	String wrong;
+	const MathdotFleshBody body = make_limb(wrong);
+	REQUIRE(wrong.is_empty());
+	LocalVector<MathdotFleshBody::Follow> follow;
+	for (int i = 0; i < 50; i++) {
+		const Vector3 at = Vector3(Math::cos(i * 0.7f) * 0.07f, 0.05f + i * 0.01f, Math::sin(i * 0.7f) * 0.07f);
+		body.follow(at, follow);
+		REQUIRE(follow.size() > 0);
+		float sum = 0.0f;
+		Vector3 slope;
+		for (const MathdotFleshBody::Follow &one : follow) {
+			CHECK(one.share >= 0.0f);
+			sum += one.share;
+			slope += one.slope;
+		}
+		// If all points of the cage move alike, so does the skin, and it doesn't tilt.
+		CHECK(sum == doctest::Approx(1.0));
+		CHECK(slope.length() < 1e-2f);
+	}
+	// Far from the body, nothing moves.
+	body.follow(Vector3(0.5, 0.3, 0.5), follow);
+	CHECK(follow.is_empty());
+}
+
+TEST_CASE("[MathdotFlesh] A model in centimeters gets the same cage") {
+	String wrong;
+	const MathdotFleshBody small = make_limb(wrong);
+	REQUIRE(wrong.is_empty());
+	const MathdotFleshBody large = make_limb(wrong, 100.0f);
+	REQUIRE(wrong.is_empty());
+	CHECK(Math::abs(int(small.cells.size()) - int(large.cells.size())) < int(small.cells.size()) / 20);
+}
+
+TEST_CASE("[MathdotFlesh] Says what is wrong instead of failing") {
+	MathdotFleshBody body;
+	CHECK(!body.build(LocalVector<MathdotFleshBody::Skin>(), LocalVector<uint32_t>(), 0.0f).is_empty());
+	String wrong;
+	make_limb(wrong, 1.0f, 0.0005f);
+	CHECK(!wrong.is_empty());
+}
+
+} // namespace TestMathdotFlesh

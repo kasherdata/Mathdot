@@ -36,6 +36,24 @@ layout(set = 2, binding = 0, std430) buffer restrict readonly SkeletonData {
 }
 bone_transforms;
 
+#ifdef MODE_FLESH
+// Flesh hangs on the bones in a cage, whose points have moved in the space of the figure at rest. Each point of the skin follows those around it.
+layout(set = 3, binding = 0, std430) buffer restrict readonly FleshData {
+	uint vertex_count;
+	float slope_scale;
+	float to_mesh; // Units of the mesh in one unit of the skeleton.
+	uint pad;
+	vec4 turn[3]; // Rows of the turn from the mesh to the skeleton at rest.
+	uint data[]; // Where the entries of each point start (and end), then the entries.
+}
+flesh;
+
+layout(set = 3, binding = 1, std430) buffer restrict readonly FleshCage {
+	vec4 data[];
+}
+flesh_cage;
+#endif
+
 layout(push_constant, std430) uniform Params {
 	bool has_normal;
 	bool has_tangent;
@@ -358,6 +376,42 @@ void main() {
 		normal = normalize(normal + blend_normal);
 		tangent.rgb = normalize(tangent.rgb + blend_tangent);
 	}
+
+#ifdef MODE_FLESH
+	{
+		vec3 flesh_move = vec3(0.0);
+		vec3 slope_x = vec3(0.0); // How the movement changes along each axis.
+		vec3 slope_y = vec3(0.0);
+		vec3 slope_z = vec3(0.0);
+		vec3 slope_sum = vec3(0.0);
+		uint flesh_end = flesh.data[index + 1];
+		for (uint i = flesh.data[index]; i < flesh_end; i++) {
+			uint at = flesh.vertex_count + 1 + i * 2;
+			uint which = flesh.data[at];
+			uint packed_slope = flesh.data[at + 1];
+			vec3 slope = vec3(uvec3(packed_slope, packed_slope >> 10, packed_slope >> 20) & uvec3(1023)) / 511.0 - 1.0;
+			vec3 moved = flesh_cage.data[which & 0xFFFF].xyz;
+			flesh_move += moved * (float(which >> 16) / 65535.0);
+			slope_x += moved * slope.x;
+			slope_y += moved * slope.y;
+			slope_z += moved * slope.z;
+			slope_sum += slope;
+		}
+		if (flesh_end > flesh.data[index]) {
+			// Rounding must not tilt what has only moved.
+			mat3 change = mat3(1.0) + mat3(slope_x - flesh_move * slope_sum.x, slope_y - flesh_move * slope_sum.y, slope_z - flesh_move * slope_sum.z) * flesh.slope_scale;
+			mat3 to_rest = transpose(mat3(flesh.turn[0].xyz, flesh.turn[1].xyz, flesh.turn[2].xyz));
+			vertex += (flesh_move * to_rest) * flesh.to_mesh;
+			vec3 flesh_normal = to_rest * normal;
+			flesh_normal = mat3(cross(change[1], change[2]), cross(change[2], change[0]), cross(change[0], change[1])) * flesh_normal;
+			vec3 flesh_tangent = change * (to_rest * tangent.xyz);
+			float flesh_length = length(flesh_normal);
+			normal = flesh_length > 1e-6 ? normalize(flesh_normal * to_rest) : normal;
+			flesh_length = length(flesh_tangent);
+			tangent.xyz = flesh_length > 1e-6 ? normalize(flesh_tangent * to_rest) : tangent.xyz;
+		}
+	}
+#endif
 
 	if (params.has_skeleton) {
 		uint skin_offset = params.skin_stride * index;

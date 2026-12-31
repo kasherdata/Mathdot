@@ -1,0 +1,763 @@
+/**************************************************************************/
+/*  mathdot_flesh_body.cpp                                                */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
+#include "mathdot_flesh_body.h"
+
+#include "core/math/geometry_3d.h"
+
+namespace {
+
+// Shear stiffness of soft tissue in pascals: relaxed muscle under a layer of fat.
+const float STIFFNESS[MathdotFleshBody::PART_MAX] = { 5000, 2000, 4000, 2800, 1800, 3500, 2600, 2400, 1300, 2400, 2800, 2600 };
+constexpr float DENSITY = 1000.0f;
+constexpr float HOLD = 60.0f;
+
+const char *PART_NAMES[MathdotFleshBody::PART_MAX] = { "firm", "head", "neck", "shoulder", "chest", "ribs", "belly", "hips", "upper_arm", "forearm", "thigh", "calf" };
+
+bool has(const String &p_name, const char *p_a, const char *p_b = nullptr, const char *p_c = nullptr, const char *p_d = nullptr) {
+	return p_name.contains(p_a) || (p_b && p_name.contains(p_b)) || (p_c && p_name.contains(p_c)) || (p_d && p_name.contains(p_d));
+}
+
+float along_segment(const Vector3 &p_at, const Vector3 &p_from, const Vector3 &p_to) {
+	const Vector3 way = p_to - p_from;
+	return (p_at - p_from).dot(way) / MAX(way.length_squared(), 1e-12f);
+}
+
+float to_segment(const Vector3 &p_at, const Vector3 &p_from, const Vector3 &p_to) {
+	return p_at.distance_to(p_from.lerp(p_to, CLAMP(along_segment(p_at, p_from, p_to), 0.0f, 1.0f)));
+}
+
+} // namespace
+
+void MathdotFleshBody::Weights::add(int p_bone, float p_weight) {
+	if (p_weight <= 0.0f) {
+		return;
+	}
+	int least = 0;
+	for (int i = 0; i < 4; i++) {
+		if (weights[i] > 0.0f && bones[i] == p_bone) {
+			weights[i] += p_weight;
+			return;
+		}
+		if (weights[i] < weights[least]) {
+			least = i;
+		}
+	}
+	if (p_weight > weights[least]) {
+		bones[least] = p_bone;
+		weights[least] = p_weight;
+	}
+}
+
+void MathdotFleshBody::Weights::add(const Weights &p_other, float p_share) {
+	for (int i = 0; i < 4; i++) {
+		add(p_other.bones[i], p_other.weights[i] * p_share);
+	}
+}
+
+void MathdotFleshBody::Weights::normalize() {
+	const float sum = weights[0] + weights[1] + weights[2] + weights[3];
+	if (sum <= 0.0f) {
+		weights[0] = 1.0f;
+		return;
+	}
+	for (float &weight : weights) {
+		weight /= sum;
+	}
+}
+
+int MathdotFleshBody::Weights::strongest() const {
+	int best = 0;
+	for (int i = 1; i < 4; i++) {
+		if (weights[i] > weights[best]) {
+			best = i;
+		}
+	}
+	return bones[best];
+}
+
+float MathdotFleshBody::get_default_stiffness(Part p_part) {
+	return STIFFNESS[p_part];
+}
+
+// Knows the names of Godot's humanoid profile, and of the usual skeletons from Unreal, Mixamo, Blender's Rigify and MakeHuman.
+MathdotFleshBody::Part MathdotFleshBody::part_of(const String &p_name, int &r_side) {
+	const String name = p_name.to_lower().replace("mixamorig", "").replace(":", "").replace(" ", "_").replace("-", "_").replace(".", "_");
+	r_side = 0;
+	if (name.contains("left") || name.ends_with("_l") || name.contains("_l_") || name.begins_with("l_")) {
+		r_side = 1;
+	} else if (name.contains("right") || name.ends_with("_r") || name.contains("_r_") || name.begins_with("r_")) {
+		r_side = -1;
+	}
+	if (has(name, "hand", "finger", "thumb", "wrist") || has(name, "index", "middle", "ring", "little") || has(name, "pinky", "metacarpal", "palm", "weapon")) {
+		return PART_FIRM;
+	}
+	if (has(name, "foot", "toe", "ball", "heel") || has(name, "ankle", "eye", "teeth", "tongue") || has(name, "hair", "skirt", "cape", "cloth")) {
+		return PART_FIRM;
+	}
+	if (has(name, "forearm", "fore_arm", "lowerarm", "lower_arm") || has(name, "elbow")) {
+		return PART_FOREARM;
+	}
+	if (has(name, "clavicle", "collar", "shoulder")) {
+		return PART_SHOULDER;
+	}
+	if (has(name, "arm")) {
+		return PART_UPPER_ARM;
+	}
+	if (has(name, "calf", "shin", "lowerleg", "lower_leg") || has(name, "knee")) {
+		return PART_CALF;
+	}
+	if (has(name, "thigh", "upleg", "upperleg", "upper_leg")) {
+		return PART_THIGH;
+	}
+	if (has(name, "leg")) {
+		return PART_CALF; // Mixamo: UpLeg, then Leg.
+	}
+	if (has(name, "neck")) {
+		return PART_NECK;
+	}
+	if (has(name, "head", "jaw", "skull", "face") || has(name, "cheek")) {
+		return PART_HEAD;
+	}
+	if (has(name, "upperchest", "upper_chest", "breast", "spine_03") || has(name, "spine2", "spine_002", "spine_003", "spine_04") || has(name, "spine_05")) {
+		return PART_CHEST;
+	}
+	if (has(name, "chest", "rib", "spine_02", "spine1") || has(name, "spine_001")) {
+		return PART_RIBS;
+	}
+	if (has(name, "spine", "belly", "stomach", "waist") || has(name, "abdomen")) {
+		return PART_BELLY;
+	}
+	if (has(name, "hip", "pelvis", "butt", "glute")) {
+		return PART_HIPS;
+	}
+	return PART_MAX; // Unknown.
+}
+
+void MathdotFleshBody::name_parts(const Dictionary &p_own) {
+	for (Bone &bone : bones) {
+		int side = 0;
+		Part part = part_of(bone.name, side);
+		if (part == PART_MAX) {
+			// Such as a twist bone without a telling name.
+			part = bone.parent >= 0 ? bones[bone.parent].part : PART_FIRM;
+			side = side == 0 && bone.parent >= 0 ? bones[bone.parent].side : side;
+		}
+		if (p_own.has(bone.name)) {
+			const String own = p_own[bone.name];
+			for (int i = 0; i < PART_MAX; i++) {
+				if (own == PART_NAMES[i]) {
+					part = Part(i);
+				}
+			}
+		}
+		bone.part = part;
+		bone.side = side;
+	}
+}
+
+int MathdotFleshBody::_find(Part p_part, int p_side) const {
+	for (uint32_t i = 0; i < bones.size(); i++) {
+		if (bones[i].part == p_part && (p_side == 0 || bones[i].side == p_side)) {
+			return i;
+		}
+	}
+	return -1;
+}
+
+String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVector<uint32_t> &p_triangles, float p_cell_size) {
+	points.clear();
+	cells.clear();
+	limbs.clear();
+	if (p_skin.is_empty() || p_triangles.is_empty()) {
+		return "There is no skinned mesh on the skeleton.";
+	}
+	AABB box(p_skin[0].at, Vector3());
+	for (const Skin &skin : p_skin) {
+		if (!skin.at.is_finite()) {
+			return "A mesh has broken points.";
+		}
+		box.expand_to(skin.at);
+	}
+	height = box.size.y;
+	if (height <= 0.0f) {
+		return "The figure is flat.";
+	}
+	cell_size = p_cell_size > 0.0f ? p_cell_size : height / 64.0f;
+	if (box.size.x / cell_size > 250 || box.size.y / cell_size > 250 || box.size.z / cell_size > 250) {
+		return "The cells are too small for this figure.";
+	}
+	const float fine = cell_size * 0.5f;
+
+	// ---- Which small cells lie in the body.
+	low = Vector3i((box.position / cell_size).floor()) - Vector3i(2, 2, 2);
+	size = Vector3i((box.get_end() / cell_size).ceil()) + Vector3i(2, 2, 2) - low;
+	const Vector3i fs = size * 2;
+	const uint32_t count = fs.x * fs.y * fs.z;
+	const int32_t step[3] = { fs.y * fs.z, fs.z, 1 };
+	const Vector3 corner = Vector3(low) * cell_size;
+	const auto index_of = [&](const Vector3i &p_cell) { return (p_cell.x * fs.y + p_cell.y) * fs.z + p_cell.z; };
+	const auto cell_of = [&](uint32_t p_index) { return Vector3i(p_index / step[0], p_index / fs.z % fs.y, p_index % fs.z); };
+	const auto inside_grid = [&](const Vector3i &p_cell) { return p_cell.x >= 0 && p_cell.y >= 0 && p_cell.z >= 0 && p_cell.x < fs.x && p_cell.y < fs.y && p_cell.z < fs.z; };
+
+	LocalVector<int32_t> shell_of; // Number of the shell cell, or -1.
+	shell_of.resize(count);
+	for (int32_t &one : shell_of) {
+		one = -1;
+	}
+	struct Shell {
+		Vector3i cell;
+		Weights weights;
+		Vector3 sum;
+		uint32_t samples = 0;
+	};
+	LocalVector<Shell> shell;
+	for (uint32_t t = 0; t + 2 < p_triangles.size(); t += 3) {
+		const Skin *skin[3] = { &p_skin[p_triangles[t]], &p_skin[p_triangles[t + 1]], &p_skin[p_triangles[t + 2]] };
+		const float longest = MAX(skin[0]->at.distance_to(skin[1]->at), MAX(skin[1]->at.distance_to(skin[2]->at), skin[2]->at.distance_to(skin[0]->at)));
+		const int steps = CLAMP(int(Math::ceil(longest / (fine * 0.45f))), 1, 64);
+		for (int i = 0; i <= steps; i++) {
+			for (int j = 0; j + i <= steps; j++) {
+				const float share[3] = { 1.0f - float(i + j) / steps, float(i) / steps, float(j) / steps };
+				const Vector3 at = skin[0]->at * share[0] + skin[1]->at * share[1] + skin[2]->at * share[2];
+				const Vector3i cell = Vector3i(((at - corner) / fine).floor()).clamp(Vector3i(), fs - Vector3i(1, 1, 1));
+				int32_t &which = shell_of[index_of(cell)];
+				if (which < 0) {
+					which = shell.size();
+					shell.push_back(Shell());
+					shell[which].cell = cell;
+				}
+				Shell &one = shell[which];
+				one.sum += at;
+				one.samples++;
+				for (int k = 0; k < 3; k++) {
+					for (int b = 0; b < 8; b++) {
+						one.weights.add(skin[k]->bones[b], skin[k]->weights[b] * share[k]);
+					}
+				}
+			}
+		}
+	}
+	for (Shell &one : shell) {
+		one.weights.normalize();
+	}
+
+	// Air flows in from outside, but not through gaps such as between a shirt and the neck. Then it returns to the surface.
+	enum : uint8_t { CLOSED = 1,
+		AIR = 2 };
+	LocalVector<uint8_t> state;
+	state.resize(count);
+	memset(state.ptr(), 0, count);
+	LocalVector<uint32_t> front;
+	for (const Shell &one : shell) {
+		front.push_back(index_of(one.cell));
+		state[front[front.size() - 1]] = CLOSED;
+	}
+	const auto spread = [&](uint32_t p_from, const auto &p_visit) {
+		const Vector3i cell = cell_of(p_from);
+		for (int axis = 0; axis < 3; axis++) {
+			for (int way = -1; way <= 1; way += 2) {
+				Vector3i next = cell;
+				next[axis] += way;
+				if (inside_grid(next)) {
+					p_visit(uint32_t(index_of(next)));
+				}
+			}
+		}
+	};
+	uint32_t begin = 0;
+	for (int round = 0; round < 2; round++) {
+		const uint32_t end = front.size();
+		for (; begin < end; begin++) {
+			spread(front[begin], [&](uint32_t p_next) {
+				if (!state[p_next]) {
+					state[p_next] = CLOSED;
+					front.push_back(p_next);
+				}
+			});
+		}
+	}
+	front.clear();
+	front.push_back(0);
+	state[0] = AIR;
+	for (uint32_t i = 0; i < front.size(); i++) {
+		spread(front[i], [&](uint32_t p_next) {
+			if (!state[p_next]) {
+				state[p_next] = AIR;
+				front.push_back(p_next);
+			}
+		});
+	}
+	begin = 0;
+	for (int round = 0; round < 2; round++) {
+		const uint32_t end = front.size();
+		for (; begin < end; begin++) {
+			spread(front[begin], [&](uint32_t p_next) {
+				if (state[p_next] != AIR && shell_of[p_next] < 0) {
+					state[p_next] = AIR;
+					front.push_back(p_next);
+				}
+			});
+		}
+	}
+
+	// ---- The nearest place on the skin, for all cells in the body and a few around it.
+	LocalVector<int32_t> nearest;
+	nearest.resize(count);
+	LocalVector<float> distance;
+	distance.resize(count);
+	for (uint32_t i = 0; i < count; i++) {
+		nearest[i] = shell_of[i];
+		distance[i] = shell_of[i] >= 0 ? 0.0f : 1e10f;
+	}
+	front.clear();
+	for (const Shell &one : shell) {
+		front.push_back(index_of(one.cell));
+	}
+	LocalVector<uint32_t> next_front;
+	for (int round = 0; round < 64 && !front.is_empty(); round++) {
+		next_front.clear();
+		for (const uint32_t from : front) {
+			const Vector3i cell = cell_of(from);
+			const Vector3i source = shell[nearest[from]].cell;
+			for (int n = 0; n < 27; n++) {
+				const Vector3i next = cell + Vector3i(n / 9 - 1, n / 3 % 3 - 1, n % 3 - 1);
+				if (n == 13 || !inside_grid(next)) {
+					continue;
+				}
+				const uint32_t to = index_of(next);
+				if (state[to] == AIR && round > 6) {
+					continue;
+				}
+				const float far = Vector3(next - source).length();
+				if (far < distance[to] - 1e-4f) {
+					distance[to] = far;
+					nearest[to] = nearest[from];
+					next_front.push_back(to);
+				}
+			}
+		}
+		SWAP(front, next_front);
+	}
+
+	// ---- Bones, and flesh that lies so thin over them that it can't move.
+	LocalVector<uint32_t> body;
+	for (uint32_t i = 0; i < count; i++) {
+		if (state[i] != AIR || shell_of[i] >= 0) {
+			body.push_back(i);
+		}
+	}
+	const float unit = height / 1.6f; // The sizes below are for a person of 1.6 m.
+	const auto place = [&](uint32_t p_index) { return corner + (Vector3(cell_of(p_index)) + Vector3(0.5f, 0.5f, 0.5f)) * fine; };
+	const auto main_bone = [&](uint32_t p_index) -> const Bone & { return bones[shell[nearest[p_index]].weights.strongest()]; };
+
+	struct Slice {
+		float left = 1e10f;
+		float right = -1e10f;
+		float back = 1e10f;
+	};
+	LocalVector<Slice> slices;
+	slices.resize(size.y);
+	const auto is_trunk = [](Part p_part) { return p_part == PART_CHEST || p_part == PART_RIBS || p_part == PART_BELLY || p_part == PART_HIPS; };
+	const int head = _find(PART_HEAD, 0);
+	const int ribs = _find(PART_RIBS, 0) >= 0 ? _find(PART_RIBS, 0) : _find(PART_CHEST, 0);
+	const int hips = _find(PART_HIPS, 0);
+	float crown = -1e10f;
+	for (const uint32_t i : body) {
+		const Vector3 at = place(i);
+		const Part part = main_bone(i).part;
+		if (is_trunk(part)) {
+			Slice &slice = slices[cell_of(i).y / 2];
+			slice.left = MIN(slice.left, at.x);
+			slice.right = MAX(slice.right, at.x);
+			slice.back = MIN(slice.back, at.z);
+		} else if (part == PART_HEAD) {
+			crown = MAX(crown, at.y);
+		}
+	}
+
+	struct Segment {
+		Part part;
+		int side;
+		Vector3 from;
+		Vector3 to;
+		float radius;
+		float joint; // Around its start.
+	};
+	LocalVector<Segment> segments;
+	const Part chain[2][2] = { { PART_UPPER_ARM, PART_FOREARM }, { PART_THIGH, PART_CALF } };
+	const float thick[2][2] = { { 0.016f, 0.020f }, { 0.022f, 0.022f } };
+	const float joint[2][2] = { { 0.040f, 0.032f }, { 0.0f, 0.052f } };
+	for (int side = -1; side <= 1; side += 2) {
+		for (int limb = 0; limb < 2; limb++) {
+			const int upper = _find(chain[limb][0], side);
+			const int lower = _find(chain[limb][1], side);
+			if (upper < 0 || lower < 0) {
+				continue;
+			}
+			int end = -1; // The hand or foot: the firm bone that hangs on the lower bone, or on one of its twist bones.
+			for (uint32_t i = 0; i < bones.size() && end < 0; i++) {
+				if (bones[i].part == PART_FIRM && bones[i].parent >= 0 && bones[bones[i].parent].part == chain[limb][1] && bones[bones[i].parent].side == side) {
+					end = i;
+				}
+			}
+			segments.push_back({ chain[limb][0], side, bones[upper].rest, bones[lower].rest, thick[limb][0] * unit, joint[limb][0] * unit });
+			if (end >= 0) {
+				segments.push_back({ chain[limb][1], side, bones[lower].rest, bones[end].rest, thick[limb][1] * unit, joint[limb][1] * unit });
+			}
+		}
+	}
+
+	const auto is_core = [&](uint32_t p_index) {
+		const Vector3 at = place(p_index);
+		const float depth = (distance[p_index] + 0.5f) * fine;
+		const Bone &bone = main_bone(p_index);
+		const bool covered = depth > 0.004f * unit;
+		if (bone.part == PART_FIRM) {
+			return true;
+		}
+		for (const Segment &segment : segments) {
+			const bool mine = bone.part == segment.part && bone.side == segment.side;
+			const bool close = mine || bone.side == segment.side || bone.part == PART_HIPS;
+			if (!close) {
+				continue;
+			}
+			const float t = along_segment(at, segment.from, segment.to);
+			if (to_segment(at, segment.from, segment.to) < segment.radius || (covered && at.distance_to(segment.from) < segment.joint)) {
+				return true;
+			}
+			if (mine && covered && segment.part == PART_FOREARM && t > 0.8f) {
+				return true;
+			}
+			// The shin lies right under the skin.
+			if (mine && covered && segment.part == PART_CALF && (t > 0.8f || at.z > Math::lerp(segment.from.z, segment.to.z, CLAMP(t, 0.0f, 1.0f)) + 0.008f * unit)) {
+				return true;
+			}
+		}
+		if (bone.part == PART_SHOULDER) {
+			return depth > 0.015f * unit;
+		}
+		if (bone.part == PART_NECK && head >= 0) {
+			return to_segment(at, bone.rest, bones[head].rest) < 0.035f * unit;
+		}
+		if (bone.part == PART_HEAD && head >= 0) {
+			// The skull lies right under the skin, except in the cheeks.
+			const float up = (at.y - bones[head].rest.y) / MAX(crown - bones[head].rest.y, 1e-6f);
+			const float aside = Math::abs(at.x - bones[head].rest.x);
+			const bool cheek = up > -0.1f && up < 0.42f && aside > 0.02f * unit && at.z > bones[head].rest.z;
+			return depth > (cheek ? 0.024f : (aside < 0.02f * unit ? 0.004f : 0.008f)) * unit;
+		}
+		if (is_trunk(bone.part)) {
+			// Ribs, spine and hip bones, as ovals that follow the outline of the trunk.
+			const Slice &slice = slices[cell_of(p_index).y / 2];
+			const float half = (slice.right - slice.left) * 0.5f;
+			const float middle = (slice.right + slice.left) * 0.5f;
+			float wide = 0.62f * half;
+			float deep = 0.32f * half;
+			float z = slice.back + 0.045f * unit + deep;
+			if (ribs >= 0 && at.y > bones[ribs].rest.y + 0.05f * unit) {
+				wide = 0.82f * half;
+				deep = 0.56f * half;
+				z = slice.back + 0.015f * unit + deep;
+			} else if (hips >= 0 && at.y > bones[hips].rest.y + 0.06f * unit) {
+				wide = 0.035f * unit;
+				deep = 0.03f * unit;
+				z = slice.back + 0.045f * unit;
+			}
+			return Math::pow((at.x - middle) / wide, 2.0f) + Math::pow((at.z - z) / deep, 2.0f) < 1.0f;
+		}
+		return false;
+	};
+
+	// ---- The cage: cubes of eight small cells.
+	const Vector3i ps = size + Vector3i(1, 1, 1);
+	point_at.resize(ps.x * ps.y * ps.z);
+	for (int32_t &one : point_at) {
+		one = -1;
+	}
+	LocalVector<int32_t> cell_at;
+	cell_at.resize(size.x * size.y * size.z);
+	for (int32_t &one : cell_at) {
+		one = -1;
+	}
+	struct Extra {
+		Weights weights;
+		float full = 0.0f;
+		float held = 0.0f;
+	};
+	LocalVector<Extra> extra;
+	LocalVector<Vector3i> coarse;
+	for (const uint32_t i : body) {
+		const Vector3i cell = cell_of(i) / 2;
+		int32_t &which = cell_at[(cell.x * size.y + cell.y) * size.z + cell.z];
+		if (which < 0) {
+			which = cells.size();
+			cells.push_back(Cell());
+			extra.push_back(Extra());
+			coarse.push_back(cell);
+		}
+		// The surface runs through the cells of the shell, so they are about half full.
+		const float full = (shell_of[i] >= 0 ? 0.5f : 1.0f) / 8.0f;
+		const Weights &weights = shell[nearest[i]].weights;
+		float stiffness = 0.0f;
+		for (int b = 0; b < 4; b++) {
+			const Part part = bones[weights.bones[b]].part;
+			cells[which].stiffness[part] += STIFFNESS[part] * weights.weights[b] * full;
+			stiffness += STIFFNESS[part] * weights.weights[b] * full;
+		}
+		extra[which].weights.add(weights, full);
+		extra[which].full += full;
+		if (is_core(i)) {
+			extra[which].held += stiffness;
+		}
+	}
+	for (uint32_t c = 0; c < cells.size(); c++) {
+		for (int k = 0; k < 8; k++) {
+			const Vector3i at = coarse[c] + Vector3i(k >> 2 & 1, k >> 1 & 1, k & 1);
+			int32_t &which = point_at[(at.x * ps.y + at.y) * ps.z + at.z];
+			if (which < 0) {
+				which = points.size();
+				points.push_back(Point());
+				points[which].at = corner + Vector3(at) * cell_size;
+				// Distance from the skin, by the small cells that meet here.
+				const Vector3i around = (at * 2).clamp(Vector3i(1, 1, 1), fs - Vector3i(1, 1, 1));
+				float far = 1e10f;
+				bool in = false;
+				for (int n = 0; n < 8; n++) {
+					const uint32_t small = index_of(around - Vector3i(n >> 2 & 1, n >> 1 & 1, n & 1));
+					if (nearest[small] >= 0) {
+						const Shell &one = shell[nearest[small]];
+						far = MIN(far, points[which].at.distance_to(one.sum / one.samples));
+					}
+					in = in || (state[small] != AIR && shell_of[small] < 0);
+				}
+				points[which].outside = in ? -far : far;
+				points[which].near_skin = far < cell_size * 1.3f;
+			}
+			Point &point = points[which];
+			cells[c].points[k] = which;
+			point.weights.add(extra[c].weights, 1.0f);
+			point.mass += extra[c].full * DENSITY * cell_size * cell_size * cell_size / 8.0f;
+			point.hold += HOLD * extra[c].held * cell_size / 8.0f;
+		}
+	}
+	if (points.size() > 65535) {
+		return "The cage has too many points. Make the cells larger.";
+	}
+	for (Point &point : points) {
+		point.weights.normalize();
+	}
+	_make_limbs(p_skin);
+	_skip_limbs();
+	return String();
+}
+
+// Rounded shapes in place of the skin, for touch between parts of the body.
+void MathdotFleshBody::_make_limbs(const LocalVector<Skin> &p_skin) {
+	const auto measure = [&](int p_bone, const Vector3 &p_from, const Vector3 &p_to, float p_tuck) {
+		// Mean distance of the skin from the bone, near its start and near its end.
+		double sum[2] = {};
+		double total[2] = {};
+		for (const Skin &skin : p_skin) {
+			float weight = 0.0f;
+			for (int i = 0; i < 8; i++) {
+				weight += bones[skin.bones[i]].part == bones[p_bone].part && bones[skin.bones[i]].side == bones[p_bone].side && (bones[p_bone].part != PART_FIRM || skin.bones[i] == p_bone) ? skin.weights[i] : 0.0f;
+			}
+			const float t = along_segment(skin.at, p_from, p_to);
+			if (weight < 0.6f || t < 0.0f || t > 1.0f) {
+				continue;
+			}
+			sum[t > 0.5f] += to_segment(skin.at, p_from, p_to);
+			total[t > 0.5f] += 1.0;
+		}
+		if (total[0] + total[1] < 3.0 || limbs.size() >= 32) {
+			return;
+		}
+		Limb limb;
+		limb.bone = p_bone;
+		limb.radius_from = (total[0] > 0.0 ? sum[0] / total[0] : sum[1] / total[1]) * 0.95;
+		limb.radius_to = (total[1] > 0.0 ? sum[1] / total[1] : sum[0] / total[0]) * 0.95;
+		const Vector3 way = (p_to - p_from).normalized();
+		limb.from = p_from + way * MIN(limb.radius_from * p_tuck, p_from.distance_to(p_to) * 0.4f);
+		limb.to = p_to - way * MIN(limb.radius_to * p_tuck, p_from.distance_to(p_to) * 0.4f);
+		limbs.push_back(limb);
+	};
+	for (uint32_t i = 0; i < bones.size(); i++) {
+		const Part part = bones[i].part;
+		if ((part == PART_UPPER_ARM || part == PART_FOREARM || part == PART_THIGH || part == PART_CALF) && int(i) == _find(part, bones[i].side) && bones[i].side != 0) {
+			// To the first bone of the next part.
+			for (uint32_t j = i + 1; j < bones.size(); j++) {
+				if (bones[j].side == bones[i].side && bones[j].part != part && bones[j].parent >= 0 && bones[bones[j].parent].part == part && bones[bones[j].parent].side == bones[i].side) {
+					measure(i, bones[i].rest, bones[j].rest, 0.0f);
+					break;
+				}
+			}
+		} else if (part == PART_FIRM && bones[i].side != 0 && bones[i].parent >= 0) {
+			// Palms, fingers and feet: from each bone to its longest child, or a little beyond its start if it has none.
+			Vector3 to = bones[i].rest + (bones[i].rest - bones[bones[i].parent].rest) * 0.8f;
+			float longest = 0.0f;
+			for (uint32_t j = i + 1; j < bones.size(); j++) {
+				if (bones[j].parent == int(i) && bones[j].rest.distance_to(bones[i].rest) > longest) {
+					longest = bones[j].rest.distance_to(bones[i].rest);
+					to = bones[j].rest;
+				}
+			}
+			const bool palm = bones[bones[i].parent].part != PART_FIRM;
+			const bool finger = bones[bones[i].parent].part == PART_FIRM && longest == 0.0f;
+			if (palm || finger) {
+				// The last two bones of a finger as one.
+				Vector3 from = bones[i].rest;
+				if (finger && bones[bones[i].parent].part == PART_FIRM) {
+					from = bones[bones[i].parent].rest.lerp(bones[i].rest, 0.5f);
+				}
+				measure(i, from, to, 1.0f);
+			}
+		}
+	}
+	// The trunk: capsules that lie across.
+	const Part trunk[3] = { PART_CHEST, PART_BELLY, PART_HIPS };
+	for (const Part part : trunk) {
+		const int bone = _find(part, 0);
+		if (bone < 0 || limbs.size() >= 32) {
+			continue;
+		}
+		AABB box;
+		bool any = false;
+		for (const Skin &skin : p_skin) {
+			float weight = 0.0f;
+			for (int i = 0; i < 8; i++) {
+				weight += bones[skin.bones[i]].part == part ? skin.weights[i] : 0.0f;
+			}
+			if (weight < 0.7f) {
+				continue;
+			}
+			if (any) {
+				box.expand_to(skin.at);
+			} else {
+				box = AABB(skin.at, Vector3());
+				any = true;
+			}
+		}
+		if (!any) {
+			continue;
+		}
+		Limb limb;
+		limb.bone = bone;
+		const float radius = box.size.z * 0.5f * 0.9f;
+		const Vector3 middle = box.get_center();
+		const float reach = MAX(box.size.x * 0.5f * 0.92f - radius, 0.0f);
+		limb.from = middle - Vector3(reach, 0, 0);
+		limb.to = middle + Vector3(reach, 0, 0);
+		limb.radius_from = radius;
+		limb.radius_to = radius;
+		limbs.push_back(limb);
+	}
+}
+
+// A limb never presses on itself, nor on the part that it grows from.
+void MathdotFleshBody::_skip_limbs() {
+	const auto touches = [&](const Bone &p_a, const Bone &p_b) {
+		if (p_a.part == p_b.part && p_a.side == p_b.side) {
+			return false;
+		}
+		if (p_a.side * p_b.side < 0) {
+			return true;
+		}
+		const Bone *pair[2] = { &p_a, &p_b };
+		for (int i = 0; i < 2; i++) {
+			const Part a = pair[i]->part;
+			const Part b = pair[1 - i]->part;
+			if ((a == PART_UPPER_ARM && (b == PART_FOREARM || b == PART_SHOULDER)) || (a == PART_FIRM && (b == PART_FOREARM || b == PART_CALF)) || (a == PART_THIGH && (b == PART_HIPS || b == PART_CALF))) {
+				return false;
+			}
+			if (a == PART_NECK && (b == PART_HEAD || b == PART_CHEST || b == PART_SHOULDER)) {
+				return false;
+			}
+		}
+		const auto trunk = [](Part p_part) { return p_part >= PART_NECK && p_part <= PART_HIPS; };
+		return !(trunk(p_a.part) && trunk(p_b.part));
+	};
+	for (Point &point : points) {
+		point.skip = 0;
+		const Bone &bone = bones[point.weights.strongest()];
+		for (uint32_t i = 0; i < limbs.size(); i++) {
+			if (!touches(bone, bones[limbs[i].bone])) {
+				point.skip |= 1u << i;
+			}
+		}
+	}
+}
+
+// Smooth shares of the points around (quadratic B-splines), so that the skin shows no edges of cells.
+void MathdotFleshBody::follow(const Vector3 &p_at, LocalVector<Follow> &r_follow) const {
+	r_follow.clear();
+	const Vector3 at = p_at / cell_size - Vector3(low);
+	const Vector3i ps = size + Vector3i(1, 1, 1);
+	const Vector3i base = Vector3i(at.round()) - Vector3i(1, 1, 1);
+	float share[3][3];
+	float slope[3][3];
+	for (int axis = 0; axis < 3; axis++) {
+		const float f = at[axis] - Math::round(at[axis]); // -0.5 to 0.5
+		share[axis][0] = 0.5f * (0.5f - f) * (0.5f - f);
+		share[axis][1] = 0.75f - f * f;
+		share[axis][2] = 0.5f * (0.5f + f) * (0.5f + f);
+		slope[axis][0] = f - 0.5f;
+		slope[axis][1] = -2.0f * f;
+		slope[axis][2] = f + 0.5f;
+	}
+	float sum = 0.0f;
+	Vector3 slope_sum;
+	for (int n = 0; n < 27; n++) {
+		const int i[3] = { n / 9, n / 3 % 3, n % 3 };
+		const Vector3i cell = base + Vector3i(i[0], i[1], i[2]);
+		if (cell.x < 0 || cell.y < 0 || cell.z < 0 || cell.x >= ps.x || cell.y >= ps.y || cell.z >= ps.z) {
+			continue;
+		}
+		const int32_t which = point_at[(cell.x * ps.y + cell.y) * ps.z + cell.z];
+		if (which < 0) {
+			continue;
+		}
+		Follow one;
+		one.point = which;
+		one.share = share[0][i[0]] * share[1][i[1]] * share[2][i[2]];
+		one.slope = Vector3(slope[0][i[0]] * share[1][i[1]] * share[2][i[2]], share[0][i[0]] * slope[1][i[1]] * share[2][i[2]], share[0][i[0]] * share[1][i[1]] * slope[2][i[2]]) / cell_size;
+		sum += one.share;
+		slope_sum += one.slope;
+		r_follow.push_back(one);
+	}
+	if (sum < 0.05f) {
+		r_follow.clear();
+		return;
+	}
+	for (Follow &one : r_follow) {
+		one.share /= sum;
+		one.slope = (one.slope - slope_sum * one.share) / sum;
+	}
+}

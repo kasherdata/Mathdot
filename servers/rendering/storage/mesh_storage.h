@@ -63,6 +63,7 @@ public:
 	virtual void mesh_surface_update_index_region(RID p_mesh, int p_surface, int p_offset, const Vector<uint8_t> &p_data) = 0;
 
 	virtual void mesh_surface_set_material(RID p_mesh, int p_surface, RID p_material) = 0;
+	virtual void mesh_surface_set_flesh(RID p_mesh, int p_surface, const Vector<uint8_t> &p_data) = 0;
 	virtual RID mesh_surface_get_material(RID p_mesh, int p_surface) const = 0;
 
 	virtual RenderingServerTypes::SurfaceData mesh_get_surface(RID p_mesh, int p_surface) const = 0;
@@ -96,6 +97,7 @@ public:
 	virtual void mesh_instance_free(RID p_rid) = 0;
 	virtual void mesh_instance_set_skeleton(RID p_mesh_instance, RID p_skeleton) = 0;
 	virtual void mesh_instance_set_blend_shape_weight(RID p_mesh_instance, int p_shape, float p_weight) = 0;
+	virtual void mesh_instance_set_flesh_cage(RID p_mesh_instance, RID p_cage) = 0;
 	virtual void mesh_instance_check_for_update(RID p_mesh_instance) = 0;
 	virtual void mesh_instance_set_canvas_item_transform(RID p_mesh_instance, const Transform2D &p_transform) = 0;
 	virtual void update_mesh_instances() = 0;

@@ -1,0 +1,222 @@
+/**************************************************************************/
+/*  mathdot_flesh_3d.h                                                    */
+/**************************************************************************/
+/*                         This file is part of:                          */
+/*                             GODOT ENGINE                               */
+/*                        https://godotengine.org                         */
+/**************************************************************************/
+/* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+/* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+/*                                                                        */
+/* Permission is hereby granted, free of charge, to any person obtaining  */
+/* a copy of this software and associated documentation files (the        */
+/* "Software"), to deal in the Software without restriction, including    */
+/* without limitation the rights to use, copy, modify, merge, publish,    */
+/* distribute, sublicense, and/or sell copies of the Software, and to     */
+/* permit persons to whom the Software is furnished to do so, subject to  */
+/* the following conditions:                                              */
+/*                                                                        */
+/* The above copyright notice and this permission notice shall be         */
+/* included in all copies or substantial portions of the Software.        */
+/*                                                                        */
+/* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+/* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+/* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+/* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+/* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+/* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+/* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+/**************************************************************************/
+
+#pragma once
+
+#include "mathdot_flesh_body.h"
+
+#include "scene/3d/node_3d.h"
+#include "servers/rendering/rendering_device.h"
+
+class CollisionShape3D;
+class MeshInstance3D;
+class Skeleton3D;
+
+// The part of a figure's flesh that lives on the graphics card. Used on the rendering thread only.
+class MathdotFleshSolver : public RefCounted {
+	GDCLASS(MathdotFleshSolver, RefCounted);
+
+public:
+	struct Push {
+		uint32_t point_count = 0;
+		uint32_t cell_count = 0;
+		uint32_t shape_count = 0;
+		uint32_t flags = 0;
+		float origin_shift[3] = {};
+		float frame_time = 0.0f;
+		float step_time = 0.0f;
+		float squeeze = 0.0f;
+		float lag = 0.0f;
+		float cell_size = 0.0f;
+		float gravity[3] = {};
+		float scale = 1.0f;
+		float rest_gravity[3] = {};
+		float strength = 1.0f;
+		float limit = 0.0f;
+		float drag = 0.0f;
+		float rub = 0.0f;
+		float pad = 0.0f;
+	};
+	static_assert(sizeof(Push) == 96);
+
+	struct Setup {
+		Vector<uint8_t> points;
+		Vector<uint8_t> point_cells;
+		Vector<uint8_t> cell_points;
+		Vector<uint8_t> stiffness;
+		uint32_t bone_count = 0;
+	};
+
+	enum { MAX_SHAPES = 96,
+		SHAPE_FLOATS = 16 };
+
+private:
+	enum { PIPE_PREPARE,
+		PIPE_CELLS,
+		PIPE_POINTS,
+		PIPE_SHOW,
+		PIPE_MAX };
+	enum { BUFFER_MAX = 9 };
+
+	// Shared by all figures.
+	static inline RID shaders[PIPE_MAX];
+	static inline RID pipelines[PIPE_MAX];
+	static inline int users = 0;
+
+	RID buffers[BUFFER_MAX];
+	RID sets[PIPE_MAX];
+	LocalVector<RID> shown_on;
+	Mutex saved_mutex;
+	Vector<float> saved;
+	bool ready = false;
+	bool joined = false; // Counted in users.
+
+	void _saved(const Vector<uint8_t> &p_data);
+
+public:
+	void create(const Ref<RefCounted> &p_setup);
+	void set_stiffness(const Vector<uint8_t> &p_stiffness);
+	void step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, int p_steps, bool p_save);
+	void show(const PackedInt64Array &p_instances);
+	void free_all();
+	Vector<float> get_saved();
+
+	Setup setup;
+};
+
+class MathdotFlesh3D : public Node {
+	GDCLASS(MathdotFlesh3D, Node);
+
+	NodePath skeleton_path = NodePath("..");
+	bool active = true;
+	float softness = 1.0f;
+	float part_softness[MathdotFleshBody::PART_MAX];
+	float damping = 1.0f;
+	float gravity = 1.0f;
+	float strength = 1.0f;
+	float friction = 0.3f;
+	float limit = 0.12f;
+	float cell_size = 0.0f;
+	bool touch_itself = true;
+	float steps_scale = 1.0f;
+	float fade_begin = 8.0f;
+	float fade_end = 12.0f;
+	float teleport_distance = 1.0f;
+	TypedArray<NodePath> colliders;
+	TypedArray<NodePath> leave_out;
+	Dictionary bone_parts;
+
+	MathdotFleshBody body;
+	Ref<MathdotFleshSolver> solver;
+	ObjectID skeleton_id;
+	LocalVector<ObjectID> meshes;
+	LocalVector<Transform3D> pose; // Bones after all modifiers, in the space of the skeleton.
+	LocalVector<Transform3D> rest_inverse;
+	LocalVector<Vector3> last_heads;
+	Vector3 origin;
+	float built_scale = 1.0f;
+	float stiffest = 0.0f;
+	double waiting = 0.0;
+	bool built = false;
+	bool failed = false;
+	bool stiffness_dirty = false;
+	bool restart = true;
+	bool shown = false;
+	bool saving = false;
+	int build_usec = 0;
+	int last_steps = 0;
+	uint64_t frame_usec = 0;
+
+	Skeleton3D *_get_skeleton() const;
+	void _take_pose();
+	void _build();
+	void _clear();
+	void _hide();
+	Vector<uint8_t> _make_stiffness();
+	bool _give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skeleton);
+	void _find_meshes(Node *p_node, const Skeleton3D *p_skeleton, LocalVector<MeshInstance3D *> &r_meshes) const;
+	float _get_sight(const Skeleton3D *p_skeleton) const;
+	void _before_draw();
+
+protected:
+	static void _bind_methods();
+	void _notification(int p_what);
+
+public:
+	void set_skeleton(const NodePath &p_path);
+	NodePath get_skeleton() const { return skeleton_path; }
+	void set_active(bool p_active);
+	bool is_active() const { return active; }
+	void set_softness(float p_softness);
+	float get_softness() const { return softness; }
+	void set_part_softness(int p_part, float p_softness);
+	float get_part_softness(int p_part) const;
+	void set_damping(float p_damping) { damping = CLAMP(p_damping, 0.0f, 3.0f); }
+	float get_damping() const { return damping; }
+	void set_gravity(float p_gravity) { gravity = p_gravity; }
+	float get_gravity() const { return gravity; }
+	void set_strength(float p_strength) { strength = CLAMP(p_strength, 0.0f, 3.0f); }
+	float get_strength() const { return strength; }
+	void set_friction(float p_friction) { friction = CLAMP(p_friction, 0.0f, 1.0f); }
+	float get_friction() const { return friction; }
+	void set_limit(float p_limit) { limit = MAX(p_limit, 0.0f); }
+	float get_limit() const { return limit; }
+	void set_cell_size(float p_size);
+	float get_cell_size() const { return cell_size; }
+	void set_steps_scale(float p_scale) { steps_scale = CLAMP(p_scale, 0.5f, 8.0f); }
+	float get_steps_scale() const { return steps_scale; }
+	void set_touch_itself(bool p_touch) { touch_itself = p_touch; }
+	bool is_touching_itself() const { return touch_itself; }
+	void set_fade_begin(float p_distance) { fade_begin = MAX(p_distance, 0.0f); }
+	float get_fade_begin() const { return fade_begin; }
+	void set_fade_end(float p_distance) { fade_end = MAX(p_distance, 0.0f); }
+	float get_fade_end() const { return fade_end; }
+	void set_teleport_distance(float p_distance) { teleport_distance = MAX(p_distance, 0.0f); }
+	float get_teleport_distance() const { return teleport_distance; }
+	void set_colliders(const TypedArray<NodePath> &p_colliders) { colliders = p_colliders; }
+	TypedArray<NodePath> get_colliders() const { return colliders; }
+	void set_leave_out(const TypedArray<NodePath> &p_meshes);
+	TypedArray<NodePath> get_leave_out() const { return leave_out; }
+	void set_bone_parts(const Dictionary &p_parts);
+	Dictionary get_bone_parts() const { return bone_parts; }
+
+	void reset();
+	void rebuild();
+	Dictionary get_info() const;
+	void set_saving(bool p_saving) { saving = p_saving; }
+	bool is_saving() const { return saving; }
+	PackedVector3Array get_saved_moves() const;
+	PackedVector3Array get_cage_points() const;
+
+	PackedStringArray get_configuration_warnings() const override;
+
+	MathdotFlesh3D();
+	~MathdotFlesh3D();
+};

@@ -1332,3 +1332,18 @@ The goal was math that nobody has published and that makes frames far cheaper or
 
 - All 248 texts here that hold readings of public proof libraries, in shortened form. [One line for each](https://github.com/kasherdata/Mathdot/blob/review/claude-novel-math/mathdot/research/novel-math-2026-12-31/math-batches-read.md). Only the ground sweep came out of them.
 - The README on the branch also ranks published methods that Mathdot lacks. First: frames made between two real ones, then far sun shadows drawn less often.
+
+## 2026-12-31: Bodies of flesh instead of plastic (MathdotFlesh3D)
+
+**BUILT, off unless a scene has the node. On the branch review/claude-soft-flesh, not merged. Not timed on a graphics card.** For talks and cutscenes. Everything, with a film project, the reference physics and the limits: [checks/soft-flesh](checks/soft-flesh/README.md).
+
+- **Way.** Fill the character with cubes of 1/64 of its height. Give each cube a stiffness and a hold by the bones, worked out from bone names and from how deep it lies. Solve only what is left over after skinning, in the space of the figure at rest, in 5 to 16 explicit steps a frame. The skin reads the cage in the skinning shader with quadratic weights, and with their slopes for the normals. So nothing in the model, its materials or its animation changes, and motion vectors come for free.
+- **Why solve only the rest after skinning.** A figure at rest is exact, a cage of 2.5 cm cells is enough, floating point stays small far from the world's middle, and a bone's hold is a plain spring that can be solved for the end of the step.
+- **Compared with separate finite element physics** (tetrahedra of 1.6 cm, minutes for each clip): 0.91 to 0.93 alike at the surface over four movements, and a fifth to a quarter too small. With 5 cm cells, 0.85 to 0.89 for about a tenth of the work.
+- **What didn't matter:** a resistance against a change of volume of 8 times the shear looks the same as 15 times and needs a third fewer steps.
+- **A recording is small.** 3 seconds of the whole cage fit into 16 shapes with 5 % left over: 185 KB zipped. Playback wasn't built: a cage with cells of half the size wobbles the same to the eye, so a recording would only save work, or bring sharper dents where a hand presses. The finer cage is a setting of the node (12 times the work).
+- **Tried on paper, not built:** 8 or 16 Ritz vectors for each part of the body. 0.93 to 0.95 alike with 16, but no touch, and a second system to look after. A coarser cage does the same job.
+- **Stiffness.** Flesh as firm as 3 to 5 kPa hardly showed any wobble on a shaken arm. 1.3 kPa for the upper arm and 2.4 to 2.8 kPa for hips, belly and legs do.
+- **Traps.** A teleport must keep the last known speed instead of setting it to zero, or the flesh gets kicked in the next frame. Clothes that hide cut-away skin leave gaps: close the filled shape before asking what lies inside. Take a garment's shape into the filling, or the cage misses the body below it.
+- **For other engines:** needs a skinning step in compute (or a vertex shader) that can read one more buffer, and nothing else.
+- Along the way, two missing includes that stopped a Linux build were added: `scene/3d/occluder_instance_3d.h` and `texture_storage.cpp`.

@@ -33,6 +33,7 @@
 
 #include "mathdot_advisor.h"
 #include "mathdot_exact.h"
+#include "mathdot_flesh_3d.h"
 #include "mathdot_graphs.h"
 #include "mathdot_scent_tracker.h"
 #include "mathdot_shaders.h"
@@ -83,6 +84,8 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(MathdotMove);
 	GDREGISTER_CLASS(MathdotSway);
 	GDREGISTER_CLASS(MathdotTreeSway);
+	GDREGISTER_CLASS(MathdotFlesh3D);
+	GDREGISTER_INTERNAL_CLASS(MathdotFleshSolver);
 	GDREGISTER_CLASS(MathdotTracker);
 	GDREGISTER_CLASS(MathdotGait);
 	GDREGISTER_CLASS(MathdotSpin);
