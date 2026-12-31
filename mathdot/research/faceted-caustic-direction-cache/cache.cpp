@@ -47,11 +47,39 @@ Res warp(vector<Cache> const& cs,vector<pair<double,V>>sp,vector<pair<V,double>>
 }
 double L1(Image const&a,Image const&b){double x=0,y=0;for(int i=0;i<W*K;i++)for(int j=0;j<3;j++){x+=abs(a[i][j]-b[i][j]);y+=abs(b[i][j]);}return x/y;}
 double ms(Clock::time_point t){return chrono::duration<double,milli>(Clock::now()-t).count();}
-int main(int argc,char**argv){assert(argc==3);auto sp=spectrum(argv[1],9);V home=norm({.045,-1,-.018});auto hr=disk(home,.25,16);auto t=Clock::now();auto one=build(sp,hr,home,9),nine=build(sp,hr,home,1);cout<<setprecision(10)<<"build_ms "<<ms(t)<<"\n";
+int single_main(int argc,char**argv){assert(argc==3);auto sp=spectrum(argv[1],9);V home=norm({.045,-1,-.018});auto hr=disk(home,.25,16);auto t=Clock::now();auto one=build(sp,hr,home,9),nine=build(sp,hr,home,1);cout<<setprecision(10)<<"build_ms "<<ms(t)<<"\n";
  for(auto &c:{one,nine}){int64_t n=0;for(auto &x:c)n+=x.data.size();cout<<"cache "<<c.size()<<" texels "<<n<<" RGB32F_bytes "<<n*12<<" metadata_home_paths "<<c.size()*c[0].home.size()<<"\n";}
  for(int f=0;f<21;f++){double delta=(f-10)*.004;V d=norm({.045+delta,-1,-.018+delta*.34});bool block=f==18;auto rays=disk(d,.25,16);Stats st;auto t=Clock::now();auto ref=render(sp,rays,false,block,0,st);double live=ms(t);Stats st3;t=Clock::now();auto base3=render(spectrum(argv[1],3),rays,false,block,0,st3);double live3=ms(t);
  cout<<"frame "<<f<<" delta "<<delta<<" blocker "<<block<<" live9_ms "<<live<<" live3_ms "<<live3<<" live3_RMS "<<error(base3,ref);
  for(auto const& c:{one,nine}){t=Clock::now();auto r=warp(c,sp,rays,d,block,.13);double time=ms(t);cout<<" cache"<<c.size()<<" valid "<<r.valid<<" ms "<<time<<" bound "<<(r.flux?r.bound/r.flux:0);if(r.valid){cout<<" RMS "<<error(r.im,ref)<<" L1 "<<L1(r.im,ref);if(f==10||f==14||f==20)save(r.im,string(argv[2])+"/cache"+to_string(c.size())+"-"+to_string(f)+".bin");}}
  if(f==10||f==14||f==18||f==20){save(ref,string(argv[2])+"/live-"+to_string(f)+".bin");save(base3,string(argv[2])+"/live3-"+to_string(f)+".bin");}cout<<"\n";
  }
+}
+
+int main(int argc,char**argv){assert(argc==3);
+ if(string(argv[2]).find("single")!=string::npos)return single_main(argc,argv);
+ auto sp=spectrum(argv[1],9),sp3=spectrum(argv[1],3);
+ struct Anchor{double delta;vector<Cache> one,nine;};vector<Anchor> bank;
+ auto t=Clock::now();
+ for(double delta:{-.04,-.02,0.,.02,.04}){V d=norm({.045+delta,-1,-.018+delta*.34});auto r=disk(d,.25,16);bank.push_back({delta,build(sp,r,d,9),build(sp,r,d,1)});}
+ cout<<setprecision(10)<<"bank_build_ms "<<ms(t)<<"\n";int64_t n1=0,n9=0;
+ for(auto &a:bank){for(auto &c:a.one)n1+=c.data.size();for(auto &c:a.nine)n9+=c.data.size();}
+ cout<<"bank_RGB32F_bytes "<<n1*12<<" "<<n9*12<<" 2160 home ray plans in each bank\n";
+ // Matched source states with half-grid steps deliberately at anchor transition.
+ int accept[2]={};double rms[2]={},tr[2]={},mx[2]={},summs[2]={},boundmax[2]={};int switches=0,last=-1;Image prevR,prev[2];
+ double sum3=0,sum9ms=0,sum3ms=0;
+ for(int f=0;f<41;f++){double delta=(f-20)*.002;bool block=f==34;V d=norm({.045+delta,-1,-.018+delta*.34});auto rays=disk(d,.25,16);int k=0;for(int j=1;j<(int)bank.size();j++)if(abs(bank[j].delta-delta)<abs(bank[k].delta-delta)-1e-12)k=j;if(last>=0&&k!=last)switches++;last=k;
+ Stats st;auto t=Clock::now();auto ref=render(sp,rays,false,block,0,st);double live=ms(t);sum9ms+=live;Stats st3;t=Clock::now();auto c3=render(sp3,rays,false,block,0,st3);sum3ms+=ms(t);sum3+=error(c3,ref);
+ cout<<"bank_frame "<<f<<" delta "<<delta<<" anchor "<<k<<" blocker "<<block;
+ for(int i=0;i<2;i++){t=Clock::now();auto r=warp(i?bank[k].nine:bank[k].one,sp,rays,d,block,.04);double tim=ms(t);summs[i]+=tim+(r.valid?0:live);
+  double bound=r.flux?r.bound/r.flux:0; if(r.valid){accept[i]++;boundmax[i]=max(boundmax[i],bound);}
+  Image cur=r.valid?move(r.im):ref;double e=error(cur,ref);rms[i]+=e;mx[i]=max(mx[i],e);
+  if(!prevR.empty()){double err=0,signal=0;for(int p=0;p<W*K;p++)for(int ch=0;ch<3;ch++){double diff=(cur[p][ch]-prev[i][p][ch])-(ref[p][ch]-prevR[p][ch]);err+=diff*diff;signal+=pow(ref[p][ch]-prevR[p][ch],2);}tr[i]+=sqrt(err/max(1e-30,signal));}
+  prev[i]=cur;cout<<" cache"<<(i?27:3)<<" accepted "<<r.valid<<" bound "<<bound<<" RMS "<<e;
+  if(f==9||f==10||f==11||f==12||f==24||f==34)save(cur,string(argv[2])+"/bank"+to_string(i?27:3)+"-"+to_string(f)+".bin");
+ }
+ if(f==9||f==10||f==11||f==12||f==24||f==34){save(ref,string(argv[2])+"/bankref-"+to_string(f)+".bin");save(c3,string(argv[2])+"/banklive3-"+to_string(f)+".bin");}prevR=move(ref);cout<<"\n";
+ }
+ cout<<"bank_summary live9_ms "<<sum9ms/41<<" live3_ms "<<sum3ms/41<<" live3_RMS "<<sum3/41<<" switches "<<switches<<"\n";
+ for(int i=0;i<2;i++)cout<<"bank"<<(i?27:3)<<" accept "<<accept[i]<<" total_ms_with_fallback "<<summs[i]/41<<" mean_RMS "<<rms[i]/41<<" max_RMS "<<mx[i]<<" motion_residual_over_reference "<<tr[i]/40<<" max_accepted_continuous_bound "<<boundmax[i]<<"\n";
 }
