@@ -6,7 +6,7 @@ from PIL import Image,ImageDraw,ImageFont
 from numpy.ctypeslib import ndpointer
 HERE=Path(__file__).resolve().parent;OUT=Path(sys.argv[1]);OUT.mkdir(exist_ok=True)
 W=256;H=176
-AW=256;AH=256;STEP=4/AW;XMIN=-2.1;YMIN=0.;WALL=4.
+AW=384;AH=256;STEP=4/256;XMIN=-3.2;YMIN=0.;WALL=4.
 MC=np.array([-.50,1.50,1.18]);FX=1.16;FY=1.40;RADIUS=.68;INNER=.12
 F=np.array([.95,.70,.31]);LAMP=125.
 lib=C.CDLL(str(HERE/"aperture.so"));ptr=ndpointer(dtype=np.float64,flags="C_CONTIGUOUS")
@@ -51,7 +51,7 @@ def photons(n,ns,S,tent=True,block=False):
             # Additional opaque rectangle between mirror and matte wall, not represented by aperture path.
             t=(2.75-p[...,2])/np.where(guard,R[...,2],1.)
             b=p+t[...,None]*R
-            mask=(t>0)&(t<T)&(b[...,0]>-.65)&(b[...,0]<-.25)&(b[...,1]>1.0)&(b[...,1]<1.8)
+            mask=(t>0)&(t<T)&(b[...,0]>-1.15)&(b[...,0]<-.65)&(b[...,1]>1.05)&(b[...,1]<1.65)
             power=np.where(mask,0,power)
         E+=float(power.sum());hx=(hit[...,0]-XMIN)/STEP;hy=(hit[...,1]-YMIN)/STEP
         if tent:
