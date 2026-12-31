@@ -62,7 +62,7 @@ It also has the fix for SDFGI's occlusion on Direct3D 12 (light through ceilings
 3. **Are the leaves green on Vulkan** in `running-3-all-on` and on the moving sheet?
 4. **Are the orange specks gone** from the water in `above-12` and `running-3`?
 5. **Are both faults of the bounced light gone, on both drivers?** Two tables in `results.md` tell:
-   - "Brightness in the hall": ceiling and wall with arches. A path tracer has 32 and 61, the cloud 31 and 65.
+   - "Brightness in the hall": ceiling and wall with arches. A path tracer has 32 and 61, the cloud 31 and 65. The arches still get about 30 % too much blue, which is known and not repaired.
    - "Against a path tracer": `face` 5.5, `hall` 5.1 and `hall-turned` 5.4 on the cloud. The card had 5.7, 7.2 and 7.5 before.
 6. "Vulkan against Direct3D 12": below 1 for the `light3` rows?
 7. Anything under Trouble? Trails, flicker or crawling on the moving sheet, or when you watch?
