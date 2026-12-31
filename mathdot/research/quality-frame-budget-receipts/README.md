@@ -8,14 +8,14 @@ Six actual RX9060XT PC retained [palace JPEGs and timings](https://github.com/ka
 
 Use each same-backend full-ray JPEG as an explicit **appearance-preservation target**, not physical truth or actual perceptual score. Measured direct RGB display code difference (0–255), predefined floor lower37% and sphere-band x40–72%, y46–65%. Image bytes fetched read-only via GitHub, actual Git blob hashes independently verified by metric script. Full is zero by definition, not proof best picture. 
 
-|backend|mode|GPU median ms|GPU p95 ms|whole MAE to full|floor MAE|sphere band MAE|floor pixel frames >10 code % (single image)|sphere band >10 %|
+|backend|mode|GPU median ms|GPU p95 ms|whole MAE to full|floor MAE|sphere band MAE|floor pixels >10 code % (single image)|sphere band >10 %|
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 |D3D12|native|3.693|3.834|7.566|13.164|14.626|61.71|49.15|
 |D3D12|quarter|4.956|5.109|1.190|.842|2.295|.138|3.783|
 |D3D12|full|5.685|5.834|0|0|0|0|0|
-|Vulkan|native|3.225|3.401|7.033|12.882|12.175|65.12|48.47|
-|Vulkan|quarter|4.661|4.823|1.035|.796|2.482|.276|5.577|
-|Vulkan|full|5.530|5.690|0|0|0|0|0|
+|Vulkan|native|3.225|3.402|7.033|12.882|12.175|65.12|48.47|
+|Vulkan|quarter|4.661|4.819|1.035|.796|2.482|.276|5.577|
+|Vulkan|full|5.530|5.689|0|0|0|0|0|
 
 Quarter cuts .729/.869 ms over full (D3D12/Vulkan), retains most broad appearance; still 1.263/1.436 ms over native. All three on measured cost/appearance Pareto, with worst backend p95 3.834/5.109/5.834. This supports **try quarter rays for reflective floors first**. If user values close-up chrome/eye-like highlights, full option may be appropriate but require motion and actual path-traced/reference ROI validation. Never force full globally. Old roughness caps .5/.3 saved further time (D3D12 4.64/4.62, Vulkan4.29/4.28; no matching retained pictures), need actual capture before choosing over quarter. A cheaper cap and quarter combination is not yet a measured row. 
 
