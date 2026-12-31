@@ -1,0 +1,678 @@
+[
+  {
+    "which": "moderate",
+    "far_physical_hold": {
+      "far_begin": 1.6257221698760986,
+      "far_transition": -1,
+      "amount": 0.12781634403582973,
+      "near_enabled": false,
+      "near_transition": 1,
+      "matched_reference_background_median": 3.5855774879455566
+    },
+    "metrics": {
+      "practical far physical hold high hex": {
+        "all": {
+          "pixels": 307200,
+          "tone_rms": 0.013954716734588146,
+          "worst1pct_rms": 0.11595090478658676,
+          "mean_code": 2.118681640625,
+          "ge8_code": 17508,
+          "ge16_code": 7306
+        },
+        "subject_interior": {
+          "pixels": 54485,
+          "tone_rms": 0.012346780858933926,
+          "worst1pct_rms": 0.11432421207427979,
+          "mean_code": 1.0638524364503992,
+          "ge8_code": 1624,
+          "ge16_code": 673
+        },
+        "silhouette_6px": {
+          "pixels": 11255,
+          "tone_rms": 0.033885277807712555,
+          "worst1pct_rms": 0.21610011160373688,
+          "mean_code": 6.858462905375388,
+          "ge8_code": 3003,
+          "ge16_code": 1280
+        },
+        "bg_near_edge": {
+          "pixels": 18401,
+          "tone_rms": 0.0146128349006176,
+          "worst1pct_rms": 0.12349994480609894,
+          "mean_code": 2.6432259116352372,
+          "ge8_code": 1175,
+          "ge16_code": 435
+        },
+        "bg_far": {
+          "pixels": 213706,
+          "tone_rms": 0.011618543416261673,
+          "worst1pct_rms": 0.09258311241865158,
+          "mean_code": 2.0645653374261834,
+          "ge8_code": 11008,
+          "ge16_code": 4424
+        },
+        "authored_face_roi": {
+          "pixels": 10361,
+          "tone_rms": 0.014592831954360008,
+          "worst1pct_rms": 0.12908972799777985,
+          "mean_code": 1.3387703889585947,
+          "ge8_code": 345,
+          "ge16_code": 160
+        },
+        "authored_hair_edge_roi": {
+          "pixels": 3808,
+          "tone_rms": 0.053303420543670654,
+          "worst1pct_rms": 0.2578851282596588,
+          "mean_code": 12.471113445378151,
+          "ge8_code": 1850,
+          "ge16_code": 937
+        }
+      },
+      "practical far physical hold high circle": {
+        "all": {
+          "pixels": 307200,
+          "tone_rms": 0.010580590926110744,
+          "worst1pct_rms": 0.09168899059295654,
+          "mean_code": 1.8640625,
+          "ge8_code": 11873,
+          "ge16_code": 4241
+        },
+        "subject_interior": {
+          "pixels": 54485,
+          "tone_rms": 0.01234047207981348,
+          "worst1pct_rms": 0.11424558609724045,
+          "mean_code": 1.0705331742681472,
+          "ge8_code": 1650,
+          "ge16_code": 682
+        },
+        "silhouette_6px": {
+          "pixels": 11255,
+          "tone_rms": 0.034595634788274765,
+          "worst1pct_rms": 0.21547241508960724,
+          "mean_code": 8.035450910706352,
+          "ge8_code": 3735,
+          "ge16_code": 1684
+        },
+        "bg_near_edge": {
+          "pixels": 18401,
+          "tone_rms": 0.00979496818035841,
+          "worst1pct_rms": 0.06594592332839966,
+          "mean_code": 2.8972338459866314,
+          "ge8_code": 1438,
+          "ge16_code": 495
+        },
+        "bg_far": {
+          "pixels": 213706,
+          "tone_rms": 0.005811384879052639,
+          "worst1pct_rms": 0.04110342636704445,
+          "mean_code": 1.682358005858516,
+          "ge8_code": 5181,
+          "ge16_code": 1367
+        },
+        "authored_face_roi": {
+          "pixels": 10361,
+          "tone_rms": 0.01460712868720293,
+          "worst1pct_rms": 0.1292237937450409,
+          "mean_code": 1.3338480841617604,
+          "ge8_code": 339,
+          "ge16_code": 160
+        },
+        "authored_hair_edge_roi": {
+          "pixels": 3808,
+          "tone_rms": 0.05213470011949539,
+          "worst1pct_rms": 0.2538972496986389,
+          "mean_code": 13.036502100840336,
+          "ge8_code": 2074,
+          "ge16_code": 1003
+        }
+      }
+    },
+    "source_layer_composite_vs_actual_pinhole": {
+      "isolated layers": {
+        "all": {
+          "pixels": 307200,
+          "tone_rms": 0.0047146957367658615,
+          "worst1pct_rms": 0.03585865721106529,
+          "mean_code": 1.5086197916666666,
+          "ge8_code": 2275,
+          "ge16_code": 517
+        },
+        "subject_interior": {
+          "pixels": 54485,
+          "tone_rms": 0.007340027019381523,
+          "worst1pct_rms": 0.051557235419750214,
+          "mean_code": 1.5377443333027438,
+          "ge8_code": 1025,
+          "ge16_code": 194
+        },
+        "silhouette_6px": {
+          "pixels": 11255,
+          "tone_rms": 0.01255824789404869,
+          "worst1pct_rms": 0.08090539276599884,
+          "mean_code": 2.7519324744557974,
+          "ge8_code": 803,
+          "ge16_code": 291
+        },
+        "bg_near_edge": {
+          "pixels": 18401,
+          "tone_rms": 0.001509941415861249,
+          "worst1pct_rms": 0.005302670877426863,
+          "mean_code": 0.7659366338785936,
+          "ge8_code": 0,
+          "ge16_code": 0
+        },
+        "bg_far": {
+          "pixels": 213706,
+          "tone_rms": 0.002756406320258975,
+          "worst1pct_rms": 0.009330222383141518,
+          "mean_code": 1.5022835109917363,
+          "ge8_code": 301,
+          "ge16_code": 0
+        },
+        "authored_face_roi": {
+          "pixels": 10361,
+          "tone_rms": 0.011671093292534351,
+          "worst1pct_rms": 0.07015720009803772,
+          "mean_code": 2.2605926068912265,
+          "ge8_code": 389,
+          "ge16_code": 70
+        },
+        "authored_hair_edge_roi": {
+          "pixels": 3808,
+          "tone_rms": 0.01852109469473362,
+          "worst1pct_rms": 0.09673026204109192,
+          "mean_code": 4.328256302521009,
+          "ge8_code": 557,
+          "ge16_code": 224
+        }
+      },
+      "preserved layer": {
+        "all": {
+          "pixels": 307200,
+          "tone_rms": 0.003096164669841528,
+          "worst1pct_rms": 0.021618705242872238,
+          "mean_code": 1.1590625,
+          "ge8_code": 945,
+          "ge16_code": 254
+        },
+        "subject_interior": {
+          "pixels": 54485,
+          "tone_rms": 0,
+          "worst1pct_rms": 0,
+          "mean_code": 0,
+          "ge8_code": 0,
+          "ge16_code": 0
+        },
+        "silhouette_6px": {
+          "pixels": 11255,
+          "tone_rms": 0.010579891502857208,
+          "worst1pct_rms": 0.07582689076662064,
+          "mean_code": 1.3378942692136828,
+          "ge8_code": 644,
+          "ge16_code": 254
+        },
+        "bg_near_edge": {
+          "pixels": 18401,
+          "tone_rms": 0.001509941415861249,
+          "worst1pct_rms": 0.005302670877426863,
+          "mean_code": 0.7659366338785936,
+          "ge8_code": 0,
+          "ge16_code": 0
+        },
+        "bg_far": {
+          "pixels": 213706,
+          "tone_rms": 0.002756406320258975,
+          "worst1pct_rms": 0.009330222383141518,
+          "mean_code": 1.5022835109917363,
+          "ge8_code": 301,
+          "ge16_code": 0
+        },
+        "authored_face_roi": {
+          "pixels": 10361,
+          "tone_rms": 0,
+          "worst1pct_rms": 0,
+          "mean_code": 0,
+          "ge8_code": 0,
+          "ge16_code": 0
+        },
+        "authored_hair_edge_roi": {
+          "pixels": 3808,
+          "tone_rms": 0.01575891487300396,
+          "worst1pct_rms": 0.0881473645567894,
+          "mean_code": 2.283613445378151,
+          "ge8_code": 447,
+          "ge16_code": 190
+        }
+      }
+    },
+    "face_detail": {
+      "practical far physical hold high hex": {
+        "gradient_energy_vs_pinhole": 0.9995219111442566,
+        "gradient_energy_vs_reference": 1.0059738159179688,
+        "gradient_rms_error": 0.006249864120036364
+      },
+      "practical far physical hold high circle": {
+        "gradient_energy_vs_pinhole": 0.9981341361999512,
+        "gradient_energy_vs_reference": 1.0045770406723022,
+        "gradient_rms_error": 0.006236826069653034
+      }
+    },
+    "preserve_pixels": 64601,
+    "cost": {
+      "hex": {
+        "samples_per_output_grid": 147,
+        "half_size": false,
+        "steps": 24,
+        "shader_shape": "hex"
+      },
+      "circle": {
+        "samples_per_half_pixel": 66,
+        "cpu_nontrivial_sample_reads": 26,
+        "tail_skipped_ideal_zero_weight": 40,
+        "shader_shape": "circle",
+        "half_size": true
+      }
+    }
+  },
+  {
+    "which": "strong",
+    "far_physical_hold": {
+      "far_begin": 1.6257221698760986,
+      "far_transition": -1,
+      "amount": 0.20450615045732756,
+      "near_enabled": false,
+      "near_transition": 1,
+      "matched_reference_background_median": 3.5855774879455566
+    },
+    "metrics": {
+      "practical far physical hold high hex": {
+        "all": {
+          "pixels": 307200,
+          "tone_rms": 0.017933089286088943,
+          "worst1pct_rms": 0.13602487742900848,
+          "mean_code": 2.8567936197916666,
+          "ge8_code": 27311,
+          "ge16_code": 11813
+        },
+        "subject_interior": {
+          "pixels": 54485,
+          "tone_rms": 0.013329887762665749,
+          "worst1pct_rms": 0.12194245308637619,
+          "mean_code": 1.2382307056988162,
+          "ge8_code": 1901,
+          "ge16_code": 790
+        },
+        "silhouette_6px": {
+          "pixels": 11255,
+          "tone_rms": 0.03821199759840965,
+          "worst1pct_rms": 0.24887360632419586,
+          "mean_code": 7.8876055086628165,
+          "ge8_code": 3373,
+          "ge16_code": 1564
+        },
+        "bg_near_edge": {
+          "pixels": 18401,
+          "tone_rms": 0.021606508642435074,
+          "worst1pct_rms": 0.1550927311182022,
+          "mean_code": 3.835063311776534,
+          "ge8_code": 1980,
+          "ge16_code": 809
+        },
+        "bg_far": {
+          "pixels": 213706,
+          "tone_rms": 0.016211165115237236,
+          "worst1pct_rms": 0.11567213386297226,
+          "mean_code": 2.8890438265654685,
+          "ge8_code": 19093,
+          "ge16_code": 7996
+        },
+        "authored_face_roi": {
+          "pixels": 10361,
+          "tone_rms": 0.015397944487631321,
+          "worst1pct_rms": 0.13358648121356964,
+          "mean_code": 1.539137148923849,
+          "ge8_code": 397,
+          "ge16_code": 180
+        },
+        "authored_hair_edge_roi": {
+          "pixels": 3808,
+          "tone_rms": 0.05869124457240105,
+          "worst1pct_rms": 0.3033290207386017,
+          "mean_code": 13.414915966386555,
+          "ge8_code": 1946,
+          "ge16_code": 1021
+        }
+      },
+      "practical far physical hold high circle": {
+        "all": {
+          "pixels": 307200,
+          "tone_rms": 0.011540820822119713,
+          "worst1pct_rms": 0.0975799635052681,
+          "mean_code": 2.0352962239583334,
+          "ge8_code": 14269,
+          "ge16_code": 4136
+        },
+        "subject_interior": {
+          "pixels": 54485,
+          "tone_rms": 0.013290328904986382,
+          "worst1pct_rms": 0.1215401366353035,
+          "mean_code": 1.241222354776544,
+          "ge8_code": 1925,
+          "ge16_code": 799
+        },
+        "silhouette_6px": {
+          "pixels": 11255,
+          "tone_rms": 0.03669043630361557,
+          "worst1pct_rms": 0.23758560419082642,
+          "mean_code": 8.388716126166148,
+          "ge8_code": 3958,
+          "ge16_code": 1743
+        },
+        "bg_near_edge": {
+          "pixels": 18401,
+          "tone_rms": 0.011500529944896698,
+          "worst1pct_rms": 0.07060536742210388,
+          "mean_code": 3.3141133634041626,
+          "ge8_code": 2003,
+          "ge16_code": 551
+        },
+        "bg_far": {
+          "pixels": 213706,
+          "tone_rms": 0.006550315767526627,
+          "worst1pct_rms": 0.043600741773843765,
+          "mean_code": 1.818877336153407,
+          "ge8_code": 6493,
+          "ge16_code": 999
+        },
+        "authored_face_roi": {
+          "pixels": 10361,
+          "tone_rms": 0.015360879711806774,
+          "worst1pct_rms": 0.13326212763786316,
+          "mean_code": 1.5308367918154617,
+          "ge8_code": 397,
+          "ge16_code": 176
+        },
+        "authored_hair_edge_roi": {
+          "pixels": 3808,
+          "tone_rms": 0.05607546865940094,
+          "worst1pct_rms": 0.29708632826805115,
+          "mean_code": 13.69905462184874,
+          "ge8_code": 2156,
+          "ge16_code": 1078
+        }
+      },
+      "actual aperture bg + sharp subject": {
+        "all": {
+          "pixels": 307200,
+          "tone_rms": 0.010370614007115364,
+          "worst1pct_rms": 0.09640306979417801,
+          "mean_code": 1.8057584635416666,
+          "ge8_code": 5950,
+          "ge16_code": 2495
+        },
+        "subject_interior": {
+          "pixels": 54485,
+          "tone_rms": 0.014620494097471237,
+          "worst1pct_rms": 0.12603501975536346,
+          "mean_code": 2.0828117830595576,
+          "ge8_code": 2395,
+          "ge16_code": 845
+        },
+        "silhouette_6px": {
+          "pixels": 11255,
+          "tone_rms": 0.03614827245473862,
+          "worst1pct_rms": 0.23661445081233978,
+          "mean_code": 6.900844069302532,
+          "ge8_code": 2851,
+          "ge16_code": 1405
+        },
+        "bg_near_edge": {
+          "pixels": 18401,
+          "tone_rms": 0.0033480296842753887,
+          "worst1pct_rms": 0.029816994443535805,
+          "mean_code": 0.9282104233465572,
+          "ge8_code": 86,
+          "ge16_code": 27
+        },
+        "bg_far": {
+          "pixels": 213706,
+          "tone_rms": 0.002759731374680996,
+          "worst1pct_rms": 0.008780361153185368,
+          "mean_code": 1.5232796458686233,
+          "ge8_code": 227,
+          "ge16_code": 0
+        },
+        "authored_face_roi": {
+          "pixels": 10361,
+          "tone_rms": 0.01869739592075348,
+          "worst1pct_rms": 0.14170268177986145,
+          "mean_code": 2.9030016407682657,
+          "ge8_code": 645,
+          "ge16_code": 216
+        },
+        "authored_hair_edge_roi": {
+          "pixels": 3808,
+          "tone_rms": 0.05554254725575447,
+          "worst1pct_rms": 0.2900032103061676,
+          "mean_code": 12.517069327731093,
+          "ge8_code": 1898,
+          "ge16_code": 1042
+        }
+      },
+      "actual aperture bg + preserved subject": {
+        "all": {
+          "pixels": 307200,
+          "tone_rms": 0.010033829137682915,
+          "worst1pct_rms": 0.09493786841630936,
+          "mean_code": 1.6427799479166667,
+          "ge8_code": 5413,
+          "ge16_code": 2426
+        },
+        "subject_interior": {
+          "pixels": 54485,
+          "tone_rms": 0.01333041861653328,
+          "worst1pct_rms": 0.12194788455963135,
+          "mean_code": 1.2371845462053777,
+          "ge8_code": 1902,
+          "ge16_code": 789
+        },
+        "silhouette_6px": {
+          "pixels": 11255,
+          "tone_rms": 0.03619364649057388,
+          "worst1pct_rms": 0.24149152636528015,
+          "mean_code": 6.746068414038206,
+          "ge8_code": 2837,
+          "ge16_code": 1391
+        },
+        "bg_near_edge": {
+          "pixels": 18401,
+          "tone_rms": 0.0033480296842753887,
+          "worst1pct_rms": 0.029816994443535805,
+          "mean_code": 0.9282104233465572,
+          "ge8_code": 86,
+          "ge16_code": 27
+        },
+        "bg_far": {
+          "pixels": 213706,
+          "tone_rms": 0.002759731374680996,
+          "worst1pct_rms": 0.008780361153185368,
+          "mean_code": 1.5232796458686233,
+          "ge8_code": 227,
+          "ge16_code": 0
+        },
+        "authored_face_roi": {
+          "pixels": 10361,
+          "tone_rms": 0.015398300252854824,
+          "worst1pct_rms": 0.13359175622463226,
+          "mean_code": 1.5394266962648393,
+          "ge8_code": 397,
+          "ge16_code": 180
+        },
+        "authored_hair_edge_roi": {
+          "pixels": 3808,
+          "tone_rms": 0.05585421994328499,
+          "worst1pct_rms": 0.2992251217365265,
+          "mean_code": 12.475840336134453,
+          "ge8_code": 1911,
+          "ge16_code": 1026
+        }
+      }
+    },
+    "source_layer_composite_vs_actual_pinhole": {
+      "isolated layers": {
+        "all": {
+          "pixels": 307200,
+          "tone_rms": 0.0047146957367658615,
+          "worst1pct_rms": 0.03585865721106529,
+          "mean_code": 1.5086197916666666,
+          "ge8_code": 2275,
+          "ge16_code": 517
+        },
+        "subject_interior": {
+          "pixels": 54485,
+          "tone_rms": 0.007340027019381523,
+          "worst1pct_rms": 0.051557235419750214,
+          "mean_code": 1.5377443333027438,
+          "ge8_code": 1025,
+          "ge16_code": 194
+        },
+        "silhouette_6px": {
+          "pixels": 11255,
+          "tone_rms": 0.01255824789404869,
+          "worst1pct_rms": 0.08090539276599884,
+          "mean_code": 2.7519324744557974,
+          "ge8_code": 803,
+          "ge16_code": 291
+        },
+        "bg_near_edge": {
+          "pixels": 18401,
+          "tone_rms": 0.001509941415861249,
+          "worst1pct_rms": 0.005302670877426863,
+          "mean_code": 0.7659366338785936,
+          "ge8_code": 0,
+          "ge16_code": 0
+        },
+        "bg_far": {
+          "pixels": 213706,
+          "tone_rms": 0.002756406320258975,
+          "worst1pct_rms": 0.009330222383141518,
+          "mean_code": 1.5022835109917363,
+          "ge8_code": 301,
+          "ge16_code": 0
+        },
+        "authored_face_roi": {
+          "pixels": 10361,
+          "tone_rms": 0.011671093292534351,
+          "worst1pct_rms": 0.07015720009803772,
+          "mean_code": 2.2605926068912265,
+          "ge8_code": 389,
+          "ge16_code": 70
+        },
+        "authored_hair_edge_roi": {
+          "pixels": 3808,
+          "tone_rms": 0.01852109469473362,
+          "worst1pct_rms": 0.09673026204109192,
+          "mean_code": 4.328256302521009,
+          "ge8_code": 557,
+          "ge16_code": 224
+        }
+      },
+      "preserved layer": {
+        "all": {
+          "pixels": 307200,
+          "tone_rms": 0.003096164669841528,
+          "worst1pct_rms": 0.021618705242872238,
+          "mean_code": 1.1590625,
+          "ge8_code": 945,
+          "ge16_code": 254
+        },
+        "subject_interior": {
+          "pixels": 54485,
+          "tone_rms": 0,
+          "worst1pct_rms": 0,
+          "mean_code": 0,
+          "ge8_code": 0,
+          "ge16_code": 0
+        },
+        "silhouette_6px": {
+          "pixels": 11255,
+          "tone_rms": 0.010579891502857208,
+          "worst1pct_rms": 0.07582689076662064,
+          "mean_code": 1.3378942692136828,
+          "ge8_code": 644,
+          "ge16_code": 254
+        },
+        "bg_near_edge": {
+          "pixels": 18401,
+          "tone_rms": 0.001509941415861249,
+          "worst1pct_rms": 0.005302670877426863,
+          "mean_code": 0.7659366338785936,
+          "ge8_code": 0,
+          "ge16_code": 0
+        },
+        "bg_far": {
+          "pixels": 213706,
+          "tone_rms": 0.002756406320258975,
+          "worst1pct_rms": 0.009330222383141518,
+          "mean_code": 1.5022835109917363,
+          "ge8_code": 301,
+          "ge16_code": 0
+        },
+        "authored_face_roi": {
+          "pixels": 10361,
+          "tone_rms": 0,
+          "worst1pct_rms": 0,
+          "mean_code": 0,
+          "ge8_code": 0,
+          "ge16_code": 0
+        },
+        "authored_hair_edge_roi": {
+          "pixels": 3808,
+          "tone_rms": 0.01575891487300396,
+          "worst1pct_rms": 0.0881473645567894,
+          "mean_code": 2.283613445378151,
+          "ge8_code": 447,
+          "ge16_code": 190
+        }
+      }
+    },
+    "face_detail": {
+      "practical far physical hold high hex": {
+        "gradient_energy_vs_pinhole": 0.9999927282333374,
+        "gradient_energy_vs_reference": 1.0059102773666382,
+        "gradient_rms_error": 0.006644379813224077
+      },
+      "practical far physical hold high circle": {
+        "gradient_energy_vs_pinhole": 0.9971488118171692,
+        "gradient_energy_vs_reference": 1.003049612045288,
+        "gradient_rms_error": 0.006609206087887287
+      },
+      "actual aperture bg + sharp subject": {
+        "gradient_energy_vs_pinhole": 0.9957384467124939,
+        "gradient_energy_vs_reference": 1.0016309022903442,
+        "gradient_rms_error": 0.007907182909548283
+      },
+      "actual aperture bg + preserved subject": {
+        "gradient_energy_vs_pinhole": 1,
+        "gradient_energy_vs_reference": 1.0059176683425903,
+        "gradient_rms_error": 0.006644533947110176
+      }
+    },
+    "preserve_pixels": 64601,
+    "cost": {
+      "hex": {
+        "samples_per_output_grid": 147,
+        "half_size": false,
+        "steps": 24,
+        "shader_shape": "hex"
+      },
+      "circle": {
+        "samples_per_half_pixel": 170,
+        "cpu_nontrivial_sample_reads": 61,
+        "tail_skipped_ideal_zero_weight": 109,
+        "shader_shape": "circle",
+        "half_size": true
+      }
+    }
+  }
+]
