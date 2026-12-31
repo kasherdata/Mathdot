@@ -18,7 +18,7 @@ function ParseScript([string]$Script){
  $Log=Join-Path $Logs ("parse-"+$Script+".txt")
  & $Engine --headless --audio-driver Dummy --path $Here --script ("res://"+$Script) --check-only 2>&1 | Tee-Object -FilePath $Log
  $Code=$LASTEXITCODE
- if($Code -ne 0){throw "Parse refused $Script; see $Log. No hardware run."}
+ if($Code -ne 0 -or (Select-String -Path $Log -Pattern "Parse Error|SCRIPT ERROR|Can.t load script")){throw "Parse refused $Script; see $Log. No hardware run."}
 }
 ParseScript "native_runner.gd"
 ParseScript "rd_runner.gd"
