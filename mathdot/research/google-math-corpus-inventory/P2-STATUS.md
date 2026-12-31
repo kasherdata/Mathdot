@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,670 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,695 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -96,3 +96,7 @@ Prior canonical pin `bc641e8182f41fbf9e5621e05781605085533847`. Independent refe
 ## 46th batch
 
 Prior canonical pin `beae287fc3babb262daa51c0298432ed5bf237f8`. Independently refetched TSV01–45+17 separate IDs exactly1,647, 23 unique new rows zero overlap. [Exact positive guards source receipt](https://github.com/kasherdata/Mathdot/tree/8064331a961a75be887393f9d36ae48c2bf7e980/mathdot/research/public-proof-intake-grumbus-1670-positive-guards), TSV46 blob fbc6e6a5e2c835e9190a53bfda184587fcbdd42f, 46 actual anchors register5f169b53cf1255851f432c33d3d7cb2155ec9eda, 22,281 split source lines received. **1,670/11,003 cumulative, 9,333 remaining**. Future dedup01–46+17 as union. Conditional compression-error bounds and compact offline reference dictionaries, no actual GPU performance or proof validation.
+
+## 47th batch
+
+Prior canonical pin `81ccda6fd33918a0a9fb8ced75224e04aba461b2`. Refetched TSV01–46+17 prior IDs, exactly1,670; 25 distinct new entries zero overlap. [Weathering positive-transport receipt](https://github.com/kasherdata/Mathdot/tree/8c1807da2154ff21b0b3ec7c90b0eae005c2312e/mathdot/research/public-proof-intake-grumbus-1695-positive-weathering), TSV47 blob6f435e2dbfa470420e0e8157e6ddd93ea40dd786,50 actual anchors register581bd982faee37668905c296f1df07dba3db4a6b,25,198 split module lines. **1,695/11,003 cumulative, 9,308 remaining.** Future dedup01–47+17 union. Finite graph uniformized positive diffusion, Poisson tail and symmetric finite-volume conductance conditional offline tools; no actual visible, GPU/FPS or proof verification.
