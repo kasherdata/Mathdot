@@ -211,7 +211,7 @@ func _ready() -> void:
 		Kit.post(self, iron, p, 2.9, 0.05)
 		Kit.box(self, glow(Color(1.0, 0.62, 0.28), 14.0), p + Vector3(0, 3.02, 0), Vector3(0.22, 0.3, 0.22)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var lamp := OmniLight3D.new()
-		lamp.position = p + Vector3(0, 3.0, 0)
+		lamp.position = p + Vector3(0, 3.12, 0) # Well above the top of the post, which would otherwise cast a wide disc.
 		lamp.light_color = Color(1.0, 0.66, 0.36)
 		lamp.light_energy = 3.0
 		lamp.omni_range = 8.0

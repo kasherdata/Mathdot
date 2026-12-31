@@ -361,6 +361,10 @@ void main() {
 
 	vec3 pos_to_uvw = 1.0 / params.grid_size;
 	vec3 uvw_ofs = pos_to_uvw * 0.5;
+#ifdef MATHDOT_DETAILED_BOUNCE
+	// The sides that the surface leans toward, 1 or -1 for each axis. 0 where it faces neither or both.
+	vec3 leaning = vec3((ivec3(valid_aniso) >> ivec3(0, 1, 2)) & 1) - vec3((ivec3(valid_aniso) >> ivec3(3, 4, 5)) & 1);
+#endif
 
 	for (uint i = 0; i < params.light_count; i++) {
 		float attenuation = 1.0;
@@ -438,6 +442,12 @@ void main() {
 		float cell_size = 1.0 / cascades.data[params.cascade].to_cell;
 		ray_pos += sign(direction) * cell_size * 0.48; // go almost to the box edge but remain inside
 		ray_pos += ray_dir * 0.4 * cell_size; //apply a small bias from there
+#ifdef MATHDOT_DETAILED_BOUNCE
+		// In voxels, a surface at an angle is a staircase, and light that comes in flat would be blocked by the next steps. Start in front of them.
+		if (dot(abs(leaning), vec3(1.0)) > 1.5) {
+			ray_pos += normalize(leaning) * cell_size;
+		}
+#endif
 
 		for (uint j = params.cascade; j < params.max_cascades; j++) {
 			//convert to local bounds
@@ -501,7 +511,14 @@ void main() {
 
 			for (int j = 0; j < 6; j++) {
 				if (bool(valid_aniso & (1 << j))) {
+#ifdef MATHDOT_DETAILED_BOUNCE
+					// Where such a surface faces away from the light on one side, it gets less on the others too. How much less depends on its exact
+					// angle, which isn't kept. A quarter fits best between 15 and 45 degrees.
+					vec3 away = min(leaning * direction, vec3(0.0));
+					light_accum[j] += max(0.0, dot(aniso_dir[j], direction) + 0.25 * (away.x + away.y + away.z)) * light;
+#else
 					light_accum[j] += max(0.0, dot(aniso_dir[j], direction)) * light;
+#endif
 				}
 			}
 		}

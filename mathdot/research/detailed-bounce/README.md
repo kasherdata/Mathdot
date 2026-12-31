@@ -57,6 +57,33 @@ So one is left: surfaces at an angle catch light on every side they lean toward 
 
 Tried and left out: letting rays pass closer to voxels (0.65 or 0.8 of a cell). Light from the sky then came through walls at an angle.
 
+## Too bright under polished floors, too dark at an angle
+
+**Reflections counted as light.** On the card, the ceiling and the arches of the test hall got 25 to 28 % too much red light and up to 60 % too much blue. A ray that ends at a visible place takes the color of the last frame. On a polished floor that color is mostly a mirror image of the sky, which only the camera sees, so there the ray takes the light of the voxels. But first a check looks for the place in the voxels, because things that move aren't in them, and a place that isn't found gets the color of the last frame after all. The check failed by mistake in two ways:
+
+- It read the distance of the wrong cascade, the fault described above. The read had no mark in the version that ran on the card.
+- It allowed half a cell of distance. A floor that lies just between two layers of cells is half a cell from the next one, so rounding decided.
+
+Making the check always fail gives the card's error here. Light compared with the path tracer, red, green, blue, 640x360:
+
+| Place | Card, both drivers | Cloud, check always fails | Cloud, before | Cloud, now |
+| --- | --- | --- | --- | --- |
+| Ceiling | 1.28 1.36 1.41 | 1.34 1.50 1.53 | 1.03 1.07 1.04 | 1.01 1.05 1.02 |
+| Wall with the arches | 1.25 1.45 1.60 | 1.71 2.36 2.74 | 1.15 1.35 1.45 | 1.09 1.25 1.31 |
+
+Now the check reads by constant numbers, which works with every driver tried, and allows a whole cell. That this was the card's fault is concluded from the same pattern. It hasn't run on the card yet.
+
+**Sunlight on a staircase.** Turned by 45° against the voxels, the hall lost about a quarter of its light. Taken apart, sky light was the same at both angles, sunlight wasn't. In voxels a wall at an angle is a staircase. A ray toward a low sun started at the wall and ended at the next step, so a whole sunlit garden wall was black. Surfaces that lean toward two or three sides now start that ray one cell in front of themselves. And where such a surface faces away from the light on one side, the other sides get less by a quarter of that, or else it gets too much. The quarter is fitted: 0 and a half were tried too, at 30 and 45°.
+
+| Place, red green blue | Straight | 45°, before | 45°, now | 30°, now |
+| --- | --- | --- | --- | --- |
+| Left wall | 0.99 0.99 0.93 | 0.70 0.72 0.77 | 0.96 0.98 0.93 | 0.97 0.98 0.91 |
+| Far wall | 0.90 0.94 0.98 | 0.61 0.66 0.77 | 0.91 0.99 1.07 | 0.96 1.03 1.11 |
+| Ceiling | 1.01 1.06 1.03 | 0.89 0.94 0.95 | 1.05 1.11 1.08 | 1.04 1.09 1.05 |
+| Floor | 0.96 1.01 1.08 | 0.71 0.76 0.88 | 0.92 0.97 1.00 | 0.91 0.93 0.95 |
+
+Closed rooms leak hardly more than before (0.130 of white at worst, it was 0.127). Lamps at night give the same light at both angles, before and after.
+
 ## The math that is ours: light that remembers its slope
 
 Averaging pixels with different normals usually washes normal maps out. Here a ray adds two numbers instead of one: the light `L`, and `G = L d / dot(d, n)`. For another normal `m` near `n`, the light is `sum of L dot(d, m) / dot(d, n)`, which is `dot(G, m)`. So `G` can be averaged over time and over neighbors with other normals, and the last step turns the average to each pixel's own normal. The scale is `(E + dot(G, normal) - dot(G, n)) / E`, limited to 0.25 to 2.5, and `dot(d, n)` isn't taken below 0.15, so a grazing ray can't blow up. It costs one more texture per pass. The idea of a gradient is from Ward and Heckbert, 1992; carrying it through this filter was worked out here. How much it gains was not measured on its own.
@@ -80,6 +107,25 @@ Measured from the real rays of this effect, 640x360, one ray per pixel, in block
 
 Letting pixels share good rays with their neighbors (ReSTIR GI, Ouyang and others, 2021) was the next idea for noise. Dot's study of 2026-12-30 found no gain worth the risk in its tests, and on the graphics card the light doesn't crawl or flicker as it is. So it is left out.
 
+## To rebuild it in another engine
+
+What it needs: the depth and the normals with roughness of the frame, the lit picture of the last frame, motion vectors, and a rough model of the scene around the camera that rays can end in. Here that model is a set of boxes of 128³ cells around the camera (cascades), each twice as coarse as the one before. For every cell they hold the distance to the next surface, the color of the light it gives back, and how that splits over six directions. An engine with hardware ray tracing or surface caches can put those in its place. Everything else stays the same.
+
+1. **Light the model.** For each cell with a surface: `out = color * (direct + arriving)`, separately for the sides it faces. `direct` is `max(0, side . toLight)` for lights that a ray reaches. `arriving` comes from step 2 of the frame before. That loop is what makes light bounce endlessly.
+2. **Rays from the model.** Each frame a few thousand cells send one ray each, spread by the cosine around one of their sides. The answer goes into a running average (40 rays) of the block of 2x2x2 cells and that side.
+3. **Rays from the picture.** One pixel of four sends one ray per frame, spread by the cosine around its normal. First along the depth buffer, for 8 cells or a quarter of the distance to the camera, whichever is longer, in 20 steps, short ones first. Then through the model, then the sky.
+4. **What a hit is worth.** Visible and dull (roughness above 0.7): the last frame. Visible and glossy (below 0.5): the model, mixed in between. Not visible: the model.
+5. **Average.** Over time, 32 frames, dropped where the depth doesn't fit. Then five passes over 3x3 neighbors with steps of 1, 2, 4, 8 and 16 pixels, weighted by distance from the plane, the angle between the normals to the fourth power, and a radius of about a third of the mean length of the rays.
+6. **Every pixel** takes the average of its neighbors in the coarse picture and turns it to its own normal with the slope (next to `L`, average `G`, see above).
+
+Traps that cost the most time, in any engine with voxels:
+
+- Nine tenths of the light in a deep room has bounced twice or more. A few percent lost per bounce makes it dark. Check each bounce by itself.
+- Turn the whole scene, camera and sun by 45° against the grid. Nothing may change. No path tracer is needed for that.
+- A closed white room in the sun has to be black inside. That finds leaks.
+- Never count what the camera sees on glossy things as light.
+- Textures picked by a number that differs between rays: read them by constant numbers, or compare every driver.
+
 ## Sources
 
 | Idea | From |
@@ -97,8 +143,10 @@ Papers and talks were used for their ideas. All new code was written here. **Unr
 
 ## Known limits
 
-- On the card, the ceiling and the wall with the arches of the test hall got 25 to 28 % too much red light, and up to 60 % too much blue. On the cloud it was 12 to 13 % and up to 36 %. That was with the 4 % shift, which is gone now and made the ceiling 10 % brighter here. The rest isn't explained.
-- A place that stands at 45° to the voxels has about a quarter less light than the same place in line with them.
+- The last two repairs (reflections counted as light, sunlight at an angle) have only run on a computer without a graphics card. Their price isn't measured. They add no rays, but the ones that start further out can be longer.
+- The wall with the arches still gets about 30 % too much blue light. Not explained.
+- A person in the shade of a room at 45° has 0.59 of the right red light on the face, in line with the voxels 0.76. Before it was 0.48.
+- Thin things that face both ways (curtains, leaves) still shade themselves at an angle.
 - When a lamp goes on, the floor of the test hall has about 70 % of the new light at once and 90 % within 50 frames.
 - Off screen, only what SDFGI holds counts: static things, as coarse as its voxels.
 - Voxels hold one color per 10 cm or more. A thin rug on a white floor can count as white where the camera doesn't see it.

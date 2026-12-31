@@ -4,8 +4,9 @@
     python run.py --engine ..\\..\\..\\bin\\godot.windows.editor.x86_64.console.exe
 
 Writes results.md, results.json and pictures to --out. Rows that are done are skipped when it runs again.
-Without --set, it measures what is needed now, the game's camera first. --set more has further rows, --set old
-what was measured on 30 December, --set all everything.
+Without --set, it measures only what should have changed since the last time. --set short has the main view with
+all features, --set more single features from nearer, --set light3 the bounced light, --set old what was measured
+first, --set all everything.
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
@@ -26,6 +27,23 @@ SKIN = "mathdot/skin/real_size=true"
 BLUR = "mathdot/motion_blur/enabled=true"
 SQUARE = [TRACED, HAZE, LAMPS, RAYS + "1", BLUR] + LIGHT
 SQUARE_ON = "sky=atmo water=new fire=new relief=1 leaves=1 look=1 cloth=1 ssao=0"
+
+
+def changed_rows():
+    """What was repaired or made cheaper after 30 December. The other rows of the main view are left out."""
+    names = ("above-1-all-off", "above-2-reflections", "above-3-bounced-light", "above-4-lamp-shadows", "above-11-cloth", "above-12-all-on",
+             "running-1-all-off", "running-3-all-on", "above-13-all-off-1440p", "above-14-all-on-1440p",
+             "cloth-1-six-figures-bones", "cloth-2-six-figures-cloth")
+    lamps = [
+        ("lamps-20-1-no-shadows", "lamp-shadows", "mode=none all=1", [], None),
+        ("lamps-20-2-new", "lamp-shadows", "mode=new all=1", [LAMPS], None),
+        ("lamps-20-5-new-only-full-maps", "lamp-shadows", "mode=new all=1", [LAMPS, "mathdot/lamp_shadows/full_maps=32"], None),
+        ("lamps-20-4-shadow-maps", "lamp-shadows", "mode=maps all=1", [], None),
+    ]
+    # A face in the shade, a hall, and the same hall turned by 45 degrees. All three are compared with a path tracer's pictures.
+    light = [row for row in light3_rows() if row[0].startswith("light3-face") or row[0].startswith("light3-hall")]
+    main_view = [row for row in short_rows() if row[0] in names]
+    return main_view[:-2] + lamps + main_view[-2:] + light
 
 
 def short_rows():
@@ -122,14 +140,14 @@ def light3_rows():
 
 
 def chosen_rows(options):
-    sets = {"short": short_rows(), "more": more_rows(), "old": rows(), "light3": light3_rows()}
-    return sum(sets.values(), []) if options.set == "all" else sets[options.set]
+    sets = {"changed": changed_rows(), "short": short_rows(), "more": more_rows(), "old": rows(), "light3": light3_rows()}
+    return list({row[0]: row for row in sum(sets.values(), [])}.values()) if options.set == "all" else sets[options.set]
 
 
 def chosen_clips(options):
     short = [("moving-running-all-on", "square", "cam=game walk=1 " + SQUARE_ON, SQUARE, None)]
     more = [("moving-square-all-on", "square", SQUARE_ON, SQUARE, None)]
-    return {"short": short, "more": more, "old": clips(), "light3": [c for c in clips() if "light2-walk" in c[0]], "all": short + more + clips()}[options.set]
+    return {"changed": short, "short": short, "more": more, "old": clips(), "light3": [c for c in clips() if "light2-walk" in c[0]], "all": short + more + clips()}[options.set]
 
 
 def reflections_cfg(name):
@@ -371,7 +389,7 @@ def write_report(options, results, moving, compare):
     drivers = list(results)
     head = ["Row"]
     for d in drivers:
-        head += [d + " GPU ms", "over first row", "slowest 5 %", "CPU ms", "whole frame ms", "memory MB"]
+        head += [d + " GPU ms", "over first row", "slowest 5 %", "whole frame ms", "memory MB"]
     lines += ["| " + " | ".join(head + ["Trouble"]) + " |", "|" + " --- |" * (len(head) + 1)]
     for row in chosen_rows(options):
         name = row[0]
@@ -385,7 +403,7 @@ def write_report(options, results, moving, compare):
             base = next((v.get("gpu_ms", -1) for k, v in results[d].items() if k.startswith(group + "-1-")), -1)
             if name.endswith("1440p"):
                 base = next((v.get("gpu_ms", -1) for k, v in results[d].items() if k.startswith(group + "-") and k.endswith("1440p")), -1)
-            cells += ["%.2f" % ms if ms >= 0 else "none", "%+.2f" % (ms - base) if ms >= 0 and base >= 0 else "", "%.2f" % r.get("gpu_ms_worst_5_percent", -1), "%.2f" % r.get("cpu_ms", -1), "%.2f" % r.get("frame_ms", -1), "%.0f" % r.get("video_memory_mb", -1)]
+            cells += ["%.2f" % ms if ms >= 0 else "none", "%+.2f" % (ms - base) if ms >= 0 and base >= 0 else "", "%.2f" % r.get("gpu_ms_worst_5_percent", -1), "%.2f" % r.get("frame_ms", -1), "%.0f" % r.get("video_memory_mb", -1)]
             if r.get("failed"):
                 trouble.append(d + ": no result, exit " + str(r.get("exit")))
             trouble += [d + ": " + e[:110] for e in r.get("errors", [])[:1]]
@@ -423,7 +441,7 @@ def main():
     p.add_argument("--engine", type=Path, required=True)
     p.add_argument("--drivers", nargs="+", default=["d3d12", "vulkan"] if os.name == "nt" else ["vulkan"])
     p.add_argument("--out", type=Path, default=HERE / "results")
-    p.add_argument("--set", choices=("short", "more", "old", "light3", "all"), default="short")
+    p.add_argument("--set", choices=("changed", "short", "more", "old", "light3", "all"), default="changed")
     p.add_argument("--only", default="", help="only rows whose name contains this")
     p.add_argument("--size", default=None, help="for example 1280x720; the default is 1920x1080")
     p.add_argument("--frames", type=int, default=300, help="frames that are measured")

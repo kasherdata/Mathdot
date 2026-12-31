@@ -19,6 +19,9 @@ ROWS = [
     ("8 new, 48 steps, 20 lamps", "new", ON + "mathdot/lamp_shadows/steps=48\n", ["all=1"]),
     ("9 new without small maps, 20 lamps", "new", ON + "mathdot/lamp_shadows/small_maps_per_frame=0\n", ["all=1"]),
     ("0 new, fog, 11 lamps", "new", ON, ["cam=eye", "fog=0.08"]),
+    ("A new, half size only, 20 lamps", "new", ON + "mathdot/lamp_shadows/full_maps=0\n", ["all=1"]),
+    ("B new, full maps only, 20 lamps", "new", ON + "mathdot/lamp_shadows/full_maps=32\n", ["all=1"]),
+    ("C full size, no full maps, 20 lamps", "new", ON + "mathdot/lamp_shadows/full_maps=0\nmathdot/lamp_shadows/half_size=false\n", ["all=1"]),
 ]
 
 

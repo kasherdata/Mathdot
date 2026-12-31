@@ -48,17 +48,17 @@ The first two columns are from an earlier run with 24 frames. SDFGI's occlusion 
 
 Rooms without furniture, against a path tracer's picture of exactly that. Average difference per color, 0 to 255:
 
-| Place | Godot's best, card (Direct3D 12, Vulkan) | New, card, with the index mark | New, cloud, as it is now |
+| Place | Godot's best, card (Direct3D 12, Vulkan) | New, card, with the index mark | New, cloud, as it is now (31 December) |
 | --- | --- | --- | --- |
 | Face in the shade | 12.9, 13.4 | 5.7, 5.7 | 5.5 |
 | Hall | 9.6, 10.5 | 7.2, 7.1 | 5.2 |
-| Hall, all turned by 45° | 15.2, 13.5 | 7.5, 7.2 | 7.2 |
+| Hall, all turned by 45° | 15.2, 13.5 | 7.5, 7.2 | 5.3 (7.2 the day before) |
 
-The card's numbers are from `1eab06ab` plus the mark, measured by the PC's Claude. Since then, four repairs that made no difference were taken out again ([which ones](../../research/detailed-bounce/README.md)). That smaller version was only checked on the cloud.
+The card's numbers are from `1eab06ab` plus the mark, measured by the PC's Claude. Since then, four repairs that made no difference were taken out again ([which ones](../../research/detailed-bounce/README.md)). Then two faults were repaired: reflections counted as light, and sunlight on walls at an angle ([both explained](../../research/detailed-bounce/README.md)). This version was only checked on the cloud.
 
 **The cheaper filter** (45 samples in place of 100): a still picture flickers by 0.31 of 255 with both, and the pictures differ by 0.5 to 0.8.
 
-**Off is off:** against the second version with setting 0, no pixel differs without SDFGI. With it, the difference is 0.005 of 255, the same as between two runs of one engine.
+**Off is off:** against the second version with setting 0, no pixel differs without SDFGI. With it, the difference is 0.005 to 0.007 of 255. Two runs of one engine differ by 0.005.
 
 ## Light that leaks into a closed room
 
@@ -68,10 +68,10 @@ A white room without any opening stands in the sun, so everything inside should 
 | --- | --- | --- | --- | --- |
 | 0°, 10 cm | 0.247 | 0.041 | 0.007 | 0.007 |
 | 0°, 4 cm | 0.301 | 0.075 | 0.014 | 0.014 |
-| 27°, 10 cm | 0.315 | 0.065 | 0.018 | 0.028 |
-| 27°, 4 cm | 0.647 | 0.182 | 0.103 | 0.127 |
-| 45°, 10 cm | 0.358 | 0.083 | 0.031 | 0.055 |
-| 45°, 4 cm | 0.381 | 0.100 | 0.038 | 0.063 |
+| 27°, 10 cm | 0.315 | 0.065 | 0.018 | 0.032 |
+| 27°, 4 cm | 0.647 | 0.182 | 0.103 | 0.130 |
+| 45°, 10 cm | 0.358 | 0.083 | 0.031 | 0.066 |
+| 45°, 4 cm | 0.381 | 0.100 | 0.038 | 0.070 |
 
 The third version leaks more than the second at an angle, because walls at an angle now pass on all of the light they get. SDFGI's occlusion was off for this, because the software driver can't do it. With it, SDFGI may leak less.
 

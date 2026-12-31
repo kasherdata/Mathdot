@@ -160,6 +160,48 @@ struct SH {
 
 shared SH sh_accum[64]; //8x8
 
+#ifdef MODE_PROCESS
+
+// Mathdot: neighboring rays hit different cascades. Indexing the texture arrays with that number reads the wrong cascade
+// for some of them on Direct3D 12, which loses light. nonuniformEXT() doesn't help there, constant indices do.
+#define MATHDOT_READ_CASCADE(m_textures) \
+	switch (p_cascade) { \
+		case 0: \
+			return texture(sampler3D(m_textures[0], linear_sampler), p_uvw); \
+		case 1: \
+			return texture(sampler3D(m_textures[1], linear_sampler), p_uvw); \
+		case 2: \
+			return texture(sampler3D(m_textures[2], linear_sampler), p_uvw); \
+		case 3: \
+			return texture(sampler3D(m_textures[3], linear_sampler), p_uvw); \
+		case 4: \
+			return texture(sampler3D(m_textures[4], linear_sampler), p_uvw); \
+		case 5: \
+			return texture(sampler3D(m_textures[5], linear_sampler), p_uvw); \
+		case 6: \
+			return texture(sampler3D(m_textures[6], linear_sampler), p_uvw); \
+		default: \
+			return texture(sampler3D(m_textures[7], linear_sampler), p_uvw); \
+	}
+
+vec4 read_sdf(uint p_cascade, vec3 p_uvw) {
+	MATHDOT_READ_CASCADE(sdf_cascades)
+}
+
+vec4 read_light(uint p_cascade, vec3 p_uvw) {
+	MATHDOT_READ_CASCADE(light_cascades)
+}
+
+vec4 read_aniso0(uint p_cascade, vec3 p_uvw) {
+	MATHDOT_READ_CASCADE(aniso0_cascades)
+}
+
+vec4 read_aniso1(uint p_cascade, vec3 p_uvw) {
+	MATHDOT_READ_CASCADE(aniso1_cascades)
+}
+
+#endif // MODE_PROCESS
+
 void main() {
 	ivec2 pos = ivec2(gl_GlobalInvocationID.xy);
 	if (any(greaterThanEqual(pos, params.image_size))) { //too large, do nothing
@@ -261,9 +303,9 @@ void main() {
 				if (j == hit_cascade) {
 					float EPSILON = params.mathdot_correct_sdfgi != 0u ? 0.5 / params.grid_size.x : 0.001;
 					vec3 hit_normal = vec3(
-							texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw + vec3(EPSILON, 0.0, 0.0)).r - texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw - vec3(EPSILON, 0.0, 0.0)).r,
-							texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw + vec3(0.0, EPSILON, 0.0)).r - texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw - vec3(0.0, EPSILON, 0.0)).r,
-							texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw + vec3(0.0, 0.0, EPSILON)).r - texture(sampler3D(sdf_cascades[hit_cascade], linear_sampler), uvw - vec3(0.0, 0.0, EPSILON)).r);
+							read_sdf(hit_cascade, uvw + vec3(EPSILON, 0.0, 0.0)).r - read_sdf(hit_cascade, uvw - vec3(EPSILON, 0.0, 0.0)).r,
+							read_sdf(hit_cascade, uvw + vec3(0.0, EPSILON, 0.0)).r - read_sdf(hit_cascade, uvw - vec3(0.0, EPSILON, 0.0)).r,
+							read_sdf(hit_cascade, uvw + vec3(0.0, 0.0, EPSILON)).r - read_sdf(hit_cascade, uvw - vec3(0.0, 0.0, EPSILON)).r);
 					if (params.mathdot_correct_sdfgi != 0u) {
 						// Unsigned distance gradients can vanish or reverse in thin geometry.
 						float slope = dot(hit_normal, hit_normal);
@@ -273,10 +315,10 @@ void main() {
 						hit_normal = normalize(hit_normal);
 					}
 
-					vec3 hit_light = texture(sampler3D(light_cascades[hit_cascade], linear_sampler), uvw).rgb;
-					vec4 aniso0 = texture(sampler3D(aniso0_cascades[hit_cascade], linear_sampler), uvw);
+					vec3 hit_light = read_light(hit_cascade, uvw).rgb;
+					vec4 aniso0 = read_aniso0(hit_cascade, uvw);
 					vec3 hit_aniso0 = aniso0.rgb;
-					vec3 hit_aniso1 = vec3(aniso0.a, texture(sampler3D(aniso1_cascades[hit_cascade], linear_sampler), uvw).rg);
+					vec3 hit_aniso1 = vec3(aniso0.a, read_aniso1(hit_cascade, uvw).rg);
 
 					//one liner magic
 					light.rgb = hit_light * (dot(max(vec3(0.0), (hit_normal * hit_aniso0)), vec3(1.0)) + dot(max(vec3(0.0), (-hit_normal * hit_aniso1)), vec3(1.0)));
