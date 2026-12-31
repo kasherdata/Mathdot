@@ -85,17 +85,18 @@ func go():
 		if p.size()==2:opts[p[0]]=p[1]
 	var mesh=grid()
 	var mats={}
-	for k in ["ornate","ornate_chip"]:
-		var m=mat(k)
-		var ordinary=ordinary_mat(k)
-		if get_opt("baseline","0")=="1":m=ordinary
-		if m!=null:mats[k]=m
-		else:print("REFUSE ",k," no selected safe fused candidate")
 	if get_opt("action","validate")=="validate":
+		for k in ["ornate","ornate_chip"]:
+			var m=mat(k)
+			var ordinary=ordinary_mat(k)
+			if m==null:print("REFUSE ",k," no selected safe fused candidate")
 		quit()
 		return
 	var k=get_opt("kind","ornate")
-	assert(mats.has(k))
+	assert(k in ["ornate","ornate_chip"])
+	var active=ordinary_mat(k) if get_opt("baseline","0")=="1" else mat(k)
+	assert(active!=null)
+	mats[k]=active
 	var scene=Node3D.new()
 	root.add_child(scene)
 	root.size=Vector2i(384,384)
