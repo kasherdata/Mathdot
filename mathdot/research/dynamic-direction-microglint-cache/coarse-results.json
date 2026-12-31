@@ -1,0 +1,422 @@
+[
+  {
+    "kind": 1,
+    "mode": "fast",
+    "frame": 0,
+    "blocks": {
+      "1": {
+        "guard_reads": 1048576,
+        "keep fraction": 0.9004268646240234,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 6291456
+      },
+      "2": {
+        "guard_reads": 262144,
+        "keep fraction": 0.8446769714355469,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 1572864
+      },
+      "4": {
+        "guard_reads": 65536,
+        "keep fraction": 0.6890411376953125,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 393216
+      },
+      "8": {
+        "guard_reads": 16384,
+        "keep fraction": 0.36590576171875,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 98304
+      },
+      "16": {
+        "guard_reads": 4096,
+        "keep fraction": 0.056396484375,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 24576
+      }
+    }
+  },
+  {
+    "kind": 1,
+    "mode": "fast",
+    "frame": 1,
+    "blocks": {
+      "1": {
+        "guard_reads": 1048576,
+        "keep fraction": 0.8804998397827148,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 6291456
+      },
+      "2": {
+        "guard_reads": 262144,
+        "keep fraction": 0.7913398742675781,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 1572864
+      },
+      "4": {
+        "guard_reads": 65536,
+        "keep fraction": 0.5873565673828125,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 393216
+      },
+      "8": {
+        "guard_reads": 16384,
+        "keep fraction": 0.2340087890625,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 98304
+      },
+      "16": {
+        "guard_reads": 4096,
+        "keep fraction": 0.013427734375,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 24576
+      }
+    }
+  },
+  {
+    "kind": 1,
+    "mode": "fast",
+    "frame": 2,
+    "blocks": {
+      "1": {
+        "guard_reads": 1048576,
+        "keep fraction": 0.8065414428710938,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 6291456
+      },
+      "2": {
+        "guard_reads": 262144,
+        "keep fraction": 0.6540565490722656,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 1572864
+      },
+      "4": {
+        "guard_reads": 65536,
+        "keep fraction": 0.3926239013671875,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 393216
+      },
+      "8": {
+        "guard_reads": 16384,
+        "keep fraction": 0.08319091796875,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 98304
+      },
+      "16": {
+        "guard_reads": 4096,
+        "keep fraction": 0.00048828125,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 24576
+      }
+    }
+  },
+  {
+    "kind": 1,
+    "mode": "fast",
+    "frame": 3,
+    "blocks": {
+      "1": {
+        "guard_reads": 1048576,
+        "keep fraction": 0.6264591217041016,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 6291456
+      },
+      "2": {
+        "guard_reads": 262144,
+        "keep fraction": 0.43396759033203125,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 1572864
+      },
+      "4": {
+        "guard_reads": 65536,
+        "keep fraction": 0.1822967529296875,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 393216
+      },
+      "8": {
+        "guard_reads": 16384,
+        "keep fraction": 0.01190185546875,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 98304
+      },
+      "16": {
+        "guard_reads": 4096,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 24576
+      }
+    }
+  },
+  {
+    "kind": 1,
+    "mode": "fast",
+    "frame": 4,
+    "blocks": {
+      "1": {
+        "guard_reads": 1048576,
+        "keep fraction": 0.37444591522216797,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 6291456
+      },
+      "2": {
+        "guard_reads": 262144,
+        "keep fraction": 0.2102813720703125,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 1572864
+      },
+      "4": {
+        "guard_reads": 65536,
+        "keep fraction": 0.05145263671875,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 393216
+      },
+      "8": {
+        "guard_reads": 16384,
+        "keep fraction": 0.000732421875,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 98304
+      },
+      "16": {
+        "guard_reads": 4096,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 24576
+      }
+    }
+  },
+  {
+    "kind": 2,
+    "mode": "fast",
+    "frame": 0,
+    "blocks": {
+      "1": {
+        "guard_reads": 1048576,
+        "keep fraction": 0.105712890625,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 6291456
+      },
+      "2": {
+        "guard_reads": 262144,
+        "keep fraction": 0.011333465576171875,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 1572864
+      },
+      "4": {
+        "guard_reads": 65536,
+        "keep fraction": 0.0000152587890625,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 393216
+      },
+      "8": {
+        "guard_reads": 16384,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 98304
+      },
+      "16": {
+        "guard_reads": 4096,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 24576
+      }
+    }
+  },
+  {
+    "kind": 2,
+    "mode": "fast",
+    "frame": 1,
+    "blocks": {
+      "1": {
+        "guard_reads": 1048576,
+        "keep fraction": 0.1107778549194336,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 6291456
+      },
+      "2": {
+        "guard_reads": 262144,
+        "keep fraction": 0.0128631591796875,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 1572864
+      },
+      "4": {
+        "guard_reads": 65536,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 393216
+      },
+      "8": {
+        "guard_reads": 16384,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 98304
+      },
+      "16": {
+        "guard_reads": 4096,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 24576
+      }
+    }
+  },
+  {
+    "kind": 2,
+    "mode": "fast",
+    "frame": 2,
+    "blocks": {
+      "1": {
+        "guard_reads": 1048576,
+        "keep fraction": 0.12485027313232422,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 6291456
+      },
+      "2": {
+        "guard_reads": 262144,
+        "keep fraction": 0.01752471923828125,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 1572864
+      },
+      "4": {
+        "guard_reads": 65536,
+        "keep fraction": 0.000030517578125,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 393216
+      },
+      "8": {
+        "guard_reads": 16384,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 98304
+      },
+      "16": {
+        "guard_reads": 4096,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 24576
+      }
+    }
+  },
+  {
+    "kind": 2,
+    "mode": "fast",
+    "frame": 3,
+    "blocks": {
+      "1": {
+        "guard_reads": 1048576,
+        "keep fraction": 0.14733600616455078,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 6291456
+      },
+      "2": {
+        "guard_reads": 262144,
+        "keep fraction": 0.02561187744140625,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 1572864
+      },
+      "4": {
+        "guard_reads": 65536,
+        "keep fraction": 0.000091552734375,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 393216
+      },
+      "8": {
+        "guard_reads": 16384,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 98304
+      },
+      "16": {
+        "guard_reads": 4096,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 24576
+      }
+    }
+  },
+  {
+    "kind": 2,
+    "mode": "fast",
+    "frame": 4,
+    "blocks": {
+      "1": {
+        "guard_reads": 1048576,
+        "keep fraction": 0.1771411895751953,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 6291456
+      },
+      "2": {
+        "guard_reads": 262144,
+        "keep fraction": 0.03752899169921875,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 1572864
+      },
+      "4": {
+        "guard_reads": 65536,
+        "keep fraction": 0.000335693359375,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 393216
+      },
+      "8": {
+        "guard_reads": 16384,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 98304
+      },
+      "16": {
+        "guard_reads": 4096,
+        "keep fraction": 0,
+        "incorrect": 0,
+        "upper_underestimate": 0,
+        "metadata_bytes_F16_xy_radius": 24576
+      }
+    }
+  }
+]
