@@ -1,0 +1,238 @@
+{
+  "fitted_front_only": {
+    "ordinary": [
+      0.12468521667321694,
+      1.6177971856966086e-30,
+      0.010123059091373768,
+      0.7814862863128802,
+      0.6207347307319452,
+      0.055529196518145536,
+      0.15924943728369334,
+      1.9191064203887445e-09
+    ],
+    "piece": [
+      0.15311181835424498,
+      0.029443503978214037,
+      0.04021946043778821,
+      0.07018998149558556,
+      8.869270087053776e-19,
+      1.031058454767175e-18,
+      0.20000000000000004
+    ],
+    "piece_overlay": [
+      0.10173284665263538,
+      0.013090734036399956,
+      0.02226607740544974,
+      0.2000000000000002
+    ],
+    "charlie_overlay": [
+      0.2022076559230907,
+      0.026705255386542514,
+      0.04502314914808085,
+      0.3566579340364835
+    ],
+    "charlie": [
+      0.137529071337994,
+      0.011812633282976019,
+      0.022199006780313627,
+      0.688383133954221,
+      0.4519763182498122,
+      0.06169974116233074,
+      0.24621400521836045,
+      0.03490901319307594,
+      0.05549211515978117,
+      0.30000000000000004
+    ]
+  },
+  "poses": [
+    {
+      "pose": "front_left",
+      "input_sha256": "f74629a4c7ce464ecf5f8fcb66a6f648a2a74c4a8f62f6b4ed9e589000a5a492",
+      "mask_pixels": 40572,
+      "models": {
+        "actual_pbr": {
+          "full_rms": 0.0014517790780486004,
+          "cloth_rms_worst1": [
+            0.003983037208070158,
+            0.011991327989969948
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "actual_artist": {
+          "full_rms": 0.005713337751791893,
+          "cloth_rms_worst1": [
+            0.0156167785198762,
+            0.03650419115227306
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.3086364980774919
+        },
+        "ordinary": {
+          "full_rms": 0.0011405879944562866,
+          "cloth_rms_worst1": [
+            0.003123509635513858,
+            0.008925434091802763
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "piece": {
+          "full_rms": 0.0017329074857083758,
+          "cloth_rms_worst1": [
+            0.004758528616484947,
+            0.013161508020889334
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "piece_overlay": {
+          "full_rms": 0.0005434557914117868,
+          "cloth_rms_worst1": [
+            0.0014636293441576966,
+            0.005782033949683163
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "charlie_overlay": {
+          "full_rms": 0.0004277620956055842,
+          "cloth_rms_worst1": [
+            0.0011364080418370729,
+            0.003386159064365022
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "charlie": {
+          "full_rms": 0.001017805447517799,
+          "cloth_rms_worst1": [
+            0.0027838295073882003,
+            0.008452917125669035
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        }
+      }
+    },
+    {
+      "pose": "opposite",
+      "input_sha256": "214582ff48981646460fedbc106c7769b14aaca632add613cdb429531df240d4",
+      "mask_pixels": 40572,
+      "models": {
+        "actual_pbr": {
+          "full_rms": 0.0006632978021765977,
+          "cloth_rms_worst1": [
+            0.0018003519665231945,
+            0.00869628041494614
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "actual_artist": {
+          "full_rms": 0.0056843889014846745,
+          "cloth_rms_worst1": [
+            0.015567328063151895,
+            0.04397653514302385
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.23848959873804595
+        },
+        "ordinary": {
+          "full_rms": 0.0009975482732038662,
+          "cloth_rms_worst1": [
+            0.002728483741090762,
+            0.009726389103368363
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "piece": {
+          "full_rms": 0.0014817582825973426,
+          "cloth_rms_worst1": [
+            0.004066265711948771,
+            0.016320901337072556
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "piece_overlay": {
+          "full_rms": 0.0002618428255329838,
+          "cloth_rms_worst1": [
+            0.0006550658737801426,
+            0.002112287427373398
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "charlie_overlay": {
+          "full_rms": 0.0003055949577621577,
+          "cloth_rms_worst1": [
+            0.0007855517604935765,
+            0.002284625488099392
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "charlie": {
+          "full_rms": 0.0006525241878258591,
+          "cloth_rms_worst1": [
+            0.0017702907212244472,
+            0.004508813957065801
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        }
+      }
+    },
+    {
+      "pose": "grazing",
+      "input_sha256": "37229dac78187a4a16827b646309d86392a48070fed422c3b26253d43c4ca681",
+      "mask_pixels": 39002,
+      "models": {
+        "actual_pbr": {
+          "full_rms": 0.0004738807514429508,
+          "cloth_rms_worst1": [
+            0.0013210022595961603,
+            0.0062103159200187965
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "actual_artist": {
+          "full_rms": 0.003460295141236226,
+          "cloth_rms_worst1": [
+            0.00961050219213009,
+            0.04054335974266716
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.09440541510691759
+        },
+        "ordinary": {
+          "full_rms": 0.0011697015730283992,
+          "cloth_rms_worst1": [
+            0.003279167563339482,
+            0.01616054942846164
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.002435772524485924
+        },
+        "piece": {
+          "full_rms": 0.0016036318478708073,
+          "cloth_rms_worst1": [
+            0.00449797794674912,
+            0.024261095805437217
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 2.5639710784062355e-05
+        },
+        "piece_overlay": {
+          "full_rms": 0.00034746588900699756,
+          "cloth_rms_worst1": [
+            0.0009629250530946028,
+            0.0038358435537206715
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "charlie_overlay": {
+          "full_rms": 0.0004139337944294586,
+          "cloth_rms_worst1": [
+            0.0011514532543925758,
+            0.004940974994631113
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        },
+        "charlie": {
+          "full_rms": 0.0006147236627153575,
+          "cloth_rms_worst1": [
+            0.0017183399931876666,
+            0.007267996268726564
+          ],
+          "fraction_cloth_max_tone_delta_gt_.03": 0.0
+        }
+      }
+    }
+  ]
+}
