@@ -1,5 +1,7 @@
 # All new picture features in one build, fourth round
 
+> **This branch, `review/claude-cloud-clean-edges`,** is `review/claude-cloud-together-4` (6b3ec4b5) plus [clean edges](../clean-edges/README.md), which take the place of TAA. If both should be timed, build this branch in step 1: one build is enough. Everything below also works here, with one more row, `running-4` (23 instead of 22).
+
 Branch `review/claude-cloud-together-4`. It holds today's `mathdot-4.8` (bf6c9467, with the finished picture) and everything the cloud has published for Mathdot's picture, each off until switched on. It replaces `review/claude-cloud-together-3`, `-reflections-3` and `-visible-gi-3`.
 
 **New since round 3:**

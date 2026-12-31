@@ -32,7 +32,7 @@ SQUARE_ON = "sky=atmo water=new fire=new relief=1 leaves=1 look=1 cloth=1 ssao=0
 def changed_rows():
     """What was repaired or made cheaper after 30 December. The other rows of the main view are left out."""
     names = ("above-1-all-off", "above-2-reflections", "above-3-bounced-light", "above-4-lamp-shadows", "above-11-cloth", "above-12-all-on",
-             "running-1-all-off", "running-3-all-on", "above-13-all-off-1440p", "above-14-all-on-1440p",
+             "running-1-all-off", "running-3-all-on", "running-4-all-on-clean-edges", "above-13-all-off-1440p", "above-14-all-on-1440p",
              "cloth-1-six-figures-bones", "cloth-2-six-figures-cloth")
     lamps = [
         ("lamps-20-1-no-shadows", "lamp-shadows", "mode=none all=1", [], None),

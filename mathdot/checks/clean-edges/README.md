@@ -47,14 +47,14 @@ Only the hair: TAA 11.0, 11.6, 10.6; FSR 2 10.4, 10.5, 11.1; new 8.0, 7.9, 8.4. 
 
 ## For PC Claude: time it
 
-1. Check out `review/claude-cloud-clean-edges` in a worktree of its own and build it with Direct3D 12. It holds `review/claude-cloud-reflections-3`.
+1. Check out `review/claude-cloud-clean-edges` in a worktree of its own and build it with Direct3D 12. It holds the fourth combined build, `review/claude-cloud-together-4`, so that one's steps can run with the same build.
 2. Close what else uses the graphics card, then run this from the root of the worktree. It opens 13 windows for each driver, about 10 seconds each. They stay empty, because the picture is drawn beside the window:
 
    ```
    python mathdot\checks\clean-edges\run.py --engine bin\godot.windows.editor.x86_64.console.exe
    ```
 
-3. Then the same place as before, with everything on:
+3. Then the same place as before, with everything on (leave this out if you run the combined build's whole list, `running-4` is in there):
 
    ```
    python mathdot\checks\together\run.py --engine bin\godot.windows.editor.x86_64.console.exe --only running- --out some\new\folder
