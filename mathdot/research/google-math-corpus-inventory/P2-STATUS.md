@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,173 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,199 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -172,3 +172,7 @@ Prior canonical pin `1c44207cdc0531a223af4057a78a180378b2dddd`. Independently re
 ## 65th batch
 
 Prior canonical pin `dffdae9efdeffb9f094f60c450692594cd6304d0`. Independent refetch TSV01–64+17 separate IDs exactly2,147;26 unique new rows zero overlap. [Exact curvature/compact representation receipt](https://github.com/kasherdata/Mathdot/tree/d9611bbf88399f61cc7e79aa6efe0dde51560d00/mathdot/research/public-proof-intake-grumbus-2173-curvature-compact), TSV65 blob297e8f9badb6cd617325eb5629a74bb59ec79f45,52 actual anchors register72662bc6cc30b36dc0c6102f0ffdef1f4cc14a6e,21,770 LF split module lines. **2,173/11,003 cumulative, 8,830 remaining.** Future dedup01–65+17 union. Conditional authored trochoidal curvature ratio and orthonormal representation residual separates irreducible basis error from quantization; ordinary native wave derivatives and codec comparisons. No engine, proof/GPU or performance validation.
+
+## 66th batch
+
+Prior canonical pin `b03cc1af63a356a45d5be4db7c02eaea7c679449`. Independent refetch TSV01–65+17 IDs exactly2,173,26 unique new rows zero overlap. [Exact finite precision source receipt](https://github.com/kasherdata/Mathdot/tree/c2c549ad3289c6e154de84887a065287859de0fb/mathdot/research/public-proof-intake-grumbus-2199-finite-precision), TSV66 verbatim blob50a6b5cb2e60253647ef8409e5ef0211e14dcc28,52 actual anchors register18ba4762d25943d2aa5d9bc40a3fa5ae12663e99,23,331 split lines. **2,199/11,003 cumulative, 8,804 remaining.** Future dedup01–66+17 union. Conditional mixed precision QR refinement uκ² and structured inverse entries, ordinary Thomas/QR/SVD and actual hardware ranges govern; no hardware limit or proof/implementation/performance claim.
