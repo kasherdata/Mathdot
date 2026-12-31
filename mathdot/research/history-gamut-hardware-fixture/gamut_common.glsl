@@ -71,7 +71,10 @@ vec3 clip_history(vec3 C[9],vec3 H,float gamma){
    s+=v;ss+=v*v;
   }
   float m=s/9.0;
- #if MODE == 8
+ #if MODE >= 10
+  // Centered mean already computed in RGB; sum squared centered projections, no cancellation.
+  float sig=sqrt(ss/9.0)*gamma;
+ #elif MODE == 8
   // Exact author variance expression, diagnostic only. Preserve NaN as a reported failure.
   float var=ss/9.0-m*m;
   if(var<0.0)return vec3(uintBitsToFloat(0x7fc00000u));
