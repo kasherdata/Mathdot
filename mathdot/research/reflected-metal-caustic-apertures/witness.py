@@ -18,10 +18,14 @@ def mirror(n):
     G=np.c_[-u/(2*FX),-v/(2*FY),np.ones(len(u))]
     A=(2*RADIUS/n)**2*np.linalg.norm(G,axis=1)
     return np.ascontiguousarray(P),np.ascontiguousarray(norm(G)),np.ascontiguousarray(A)
+def configure(frame):
+    global FX,FY,INNER,LAMP
+    FX,FY,INNER,LAMP=(1.16,1.40,.12,125.) if frame==0 else (.81,.96,.36,320.)
 def src(frame):
     # Entire emitter rectangle faces toward -z; no direct emission toward receiver behind it.
-    cx=.00+frame*.24;cy=1.84-frame*.10
-    return np.array([cx-.12,cy-.085,3.34,cx+.12,cy+.085])
+    if frame==0:cx=0.;cy=1.84;wx=.12;wy=.085
+    else:cx=-.10+(frame-1)*.20;cy=1.70-(frame-1)*.09;wx=.075;wy=.055
+    return np.array([cx-wx,cy-wy,3.34,cx+wx,cy+wy])
 def aperture(n,S):
     P,N,A=mirror(n);out=np.zeros((AH,AW));stats=np.zeros(4)
     maxgrad=RADIUS/(2*min(FX,FY))
@@ -76,7 +80,7 @@ def sample_map(A,x,y):
         out[ok]+=A[jj[ok],ii[ok]]*w[ok]
     return out
 def camera(frame):
-    O=np.array([3.30-frame*.28,1.92+frame*.13,2.43-frame*.20]);target=np.array([-.58,1.45,2.68])
+    O=np.array([3.30,1.92,2.43]) if frame==0 else np.array([2.30-(frame-1)*.15,1.78+(frame-1)*.13,2.30-(frame-1)*.10]);target=np.array([-.58,1.45,2.68]) if frame==0 else np.array([-.80,1.42,2.85])
     f=norm(target-O);r=norm(np.cross(f,[0,1,0]));u=np.cross(r,f)
     X,Y=np.meshgrid((2*(np.arange(W)+.5)/W-1)*.50*W/H,(1-2*(np.arange(H)+.5)/H)*.50)
     return O,norm(f+X[...,None]*r+Y[...,None]*u).reshape(-1,3)
@@ -87,6 +91,13 @@ def render(A,S,frame):
         t=(z-O[axis])/np.where(abs(D[:,axis])>1e-12,D[:,axis],1e-12)
         p=O+t[:,None]*D;ok=(t>0)&(t<depth)&(p[:,1]>=-1e-8)&(p[:,1]<=3.8)&(p[:,2]<=4+1e-8)&(p[:,2]>=-.7)&(p[:,0]>=-3.2-1e-8)&(p[:,0]<=3.8)
         depth[ok]=t[ok];kind[ok]=k;P[ok]=p[ok]
+    # Matte support entirely behind the reflective graph: z <= MC.z-.04, so valid source/reflected outgoing rays cannot hit it.
+    if frame>=1:
+        lo=np.array([MC[0]-.16,.0,MC[2]-.29]);hi=np.array([MC[0]+.16,1.54,MC[2]-.04])
+        with np.errstate(divide="ignore",invalid="ignore"):
+            t0=(lo-O)/D;t1=(hi-O)/D
+        near=np.max(np.minimum(t0,t1),axis=1);far=np.min(np.maximum(t0,t1),axis=1)
+        ok=(near>0)&(near<far)&(near<depth);depth[ok]=near[ok];kind[ok]=4;P[ok]=O+near[ok,None]*D[ok]
     # Exact intersection with authored parabolic cap (including matte border), camera rendering only.
     q=O-MC
     aa=-(D[:,0]**2/(4*FX)+D[:,1]**2/(4*FY))
@@ -105,8 +116,9 @@ def render(A,S,frame):
     joint=(np.minimum(np.mod((u+3.2)*1.4,1),1-np.mod((u+3.2)*1.4,1))<.016)|(np.mod(v*2.2,1)<.018)
     base[joint]*=.55
     # Small ambient and unrelated soft illumination, fixed across all arms.
-    amb=.23+.10*np.maximum(0,1-((u+.5)**2+(v-1.5)**2)/12)
+    amb=(.23 if frame==0 else .12)+.10*np.maximum(0,1-((u+.5)**2+(v-1.5)**2)/12)
     rgb[wall]=base[wall]*amb[wall,None]
+    rgb[kind==4]=[.17,.12,.07]
     qmap=sample_map(A,u,v)
     rgb[kind==0]+=base[kind==0]*LAMP/np.pi*qmap[kind==0,None]*F
     # Visible gold ornament front/back and actual reflected source hit at the camera ray.
@@ -130,7 +142,7 @@ def montage(imgs,path):
         x,y=i%3*W,i//3*(H+24);d.text((x+5,y+6),l,font=ImageFont.load_default(),fill=(245,245,245));z.paste(Image.fromarray(imgs[m]),(x,y+24))
     z.save(path,compress_level=9)
 def scene(frame):
-    S=src(frame);ref,rs=photons(128,40,S,False);dense,ds=aperture(96,S)
+    configure(frame);S=src(frame);ref,rs=photons(128,40,S,False);dense,ds=aperture(96,S)
     a,ast=aperture(32,S);a64,as64=aperture(64,S)
     p,ps=photons(32,6,S,True);p16,p16s=photons(32,16,S,True)
     card,cs=gauss_card(ref)
