@@ -15,11 +15,11 @@ def staged(rec,mode):
             q=r[:,i]<-rad[:,i]-1e-8
             r[q]*=(-rad[q,i]/r[q,i])[:,None]
         return np.maximum(m+r,np.float32(1e-8)),0
-    axes=(YCC if mode==1 else DOP22 if mode in [2,3] else RGB if mode==7 else DOP32).astype(np.float32)
-    anchor=C[4] if mode in [3,5,6,7,8] else m;ray=H-anchor;frac=np.ones(len(H),np.float32);invalid=np.zeros(len(H),bool)
+    axes=(YCC if mode==1 else DOP22 if mode in [2,3,11] else RGB if mode in [7,10] else DOP32).astype(np.float32)
+    anchor=C[4] if mode in [3,5,6,7,8,13] else m;ray=H-anchor;frac=np.ones(len(H),np.float32);invalid=np.zeros(len(H),bool)
     for ax in axes:
         dot=lambda x: (x[...,0]*ax[0]+x[...,1]*ax[1])+x[...,2]*ax[2]
-        o=dot(anchor);den=dot(ray);P=dot(C)
+        o=dot(anchor-m) if mode>=10 else dot(anchor);den=dot(ray);P=dot(C-m) if mode>=10 else dot(C)
         if mode in [6,9]:lo=P.min(0)-np.float32(1e-5);hi=P.max(0)+np.float32(1e-5)
         else:
             a=np.zeros_like(o);q=np.zeros_like(o)
