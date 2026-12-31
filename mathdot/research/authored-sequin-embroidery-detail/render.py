@@ -137,9 +137,9 @@ def aim(o,p):o.rotation_euler=(Vector(p)-o.location).to_track_quat('-Z','Y').to_
 bpy.ops.object.camera_add(); cam=bpy.context.object;scene.camera=cam;cam.data.type='ORTHO'
 def light(name,loc,energy,size,col):
     d=bpy.data.lights.new(name,'AREA');d.energy=energy;d.shape='DISK';d.size=size;d.color=col;o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);o.location=loc;aim(o,(0,0,0));return o
-key=light('key',(.04,-.08,.19),18,.065,(1,.84,.61))
-fill=light('fill',(-.12,.07,.10),7,.12,(.68,.80,1))
-rim=light('rim',(.10,.14,.035),8,.055,(1,.87,.68))
+key=light('key',(.04,-.08,.19),2,.065,(1,.84,.61))
+fill=light('fill',(-.12,.07,.10),1,.12,(.68,.80,1))
+rim=light('rim',(.10,.14,.035),1,.055,(1,.87,.68))
 world=bpy.data.worlds.new('studio');scene.world=world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.18,.18,.18,1);world.node_tree.nodes['Background'].inputs[1].default_value=.3
 scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=48;scene.cycles.use_denoising=False;scene.cycles.max_bounces=5
 scene.render.resolution_x=384;scene.render.resolution_y=384;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG'
