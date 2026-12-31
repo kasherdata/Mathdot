@@ -39,10 +39,10 @@ Call `get_info()` to see the number of cells and steps.
 
 | Movement | Full cage, 2.5 cm (5,800 cells, 16 steps) | Coarse cage, 5 cm (about 1,000 cells, 8 steps) | Farthest that flesh moves, engine and reference |
 | --- | --- | --- | --- |
-| Stomp | alike 0.93, a quarter too small | 0.89 | 44 and 52 mm |
-| Sudden stop after hurrying | 0.93, a quarter too small | 0.89 | 47 and 68 mm |
-| Shaking an arm | 0.91, a fifth too small | 0.87, a third too large | 5 and 6 mm |
-| Fast gesture | 0.92, a fifth too small | 0.85, a sixth too large | 5 and 6 mm |
+| Stomp | alike 0.94, a fifth too small | 0.90 | 69 and 85 mm |
+| Sudden stop after hurrying | 0.93, a fifth too small | 0.90 | 80 and 87 mm |
+| Shaking an arm | 0.92, a fifth too small | 0.82, two thirds too large | 27 and 31 mm |
+| Fast gesture | 0.93, a fifth too small | 0.81, a fifth too large | 11 and 16 mm |
 
 "Alike" is the correlation of all movements over all moments: 1 is the same in shape and timing.
 
@@ -51,12 +51,16 @@ Call `get_info()` to see the number of cells and steps.
 | What | Result |
 | --- | --- |
 | Node there but `active = false` | The same picture, bit for bit, as without the node |
-| 30 and 20 frames a second instead of 60 | Same movement: 0.3 and 0.6 mm apart on average, where the average movement peaks at 7 mm |
-| Teleport by 3 m in the middle of a stomp | The wobble goes on, at most 7 mm off for a moment. It isn't thrown |
+| 30 and 20 frames a second instead of 60 | Same movement: 0.4 and 1.1 mm apart on average, where the average movement peaks at 13 mm |
+| Teleport by 3 m in the middle of a stomp | The wobble goes on, at most 1 mm off. It isn't thrown |
 | Game paused for a second | Flesh stands still, then goes on. Motion vectors are zero meanwhile |
 | Motion vectors | With the bones at rest and only the flesh ringing out, they record its movement. Stiff figure: zero |
 | Three figures that share meshes | Each moves on its own |
 | Processor time | About 0.1 ms per body and frame, on the cloud machine |
+
+## A finer cage, and recordings
+
+With cells of half the size (`cell_size = 0.0126`, 38,000 cells, 28 steps, about 12 times the work) the body wobbles the same to the eye. Only a dent under a pressing hand gets sharper. So a recorded version for cutscenes wasn't built. It would be small: 3 seconds of the whole cage fit into 16 shapes with 5 % left over, 100 to 180 KB zipped. `get_saved_moves()` already gives the data for it.
 
 ## Limits, honestly
 
@@ -83,4 +87,4 @@ The figure is a clothed adult made from [MakeHuman's](https://github.com/makehum
 
 ## A cheaper way that wasn't built
 
-Each part of the body can also be described by its 8 or 16 most useful vibrations (Ritz vectors). `reference/ritz.py` and `live.py` try this on paper: 0.93 to 0.95 alike with 16 for each part. It costs very little, but it can't be touched, and large movements need corrections. A cage with 5 cm cells does nearly as well (0.87 for the stomp) for about a tenth of the full cage's work and needs no second system, so that is the way for crowds.
+Each part of the body can also be described by its 8 or 16 most useful vibrations (Ritz vectors). `reference/ritz.py` and `live.py` try this on paper: 0.93 to 0.95 alike with 16 for each part. It costs very little, but it can't be touched, and large movements need corrections. A cage with 5 cm cells comes close (0.81 to 0.90, and arms move too far) for about a tenth of the full cage's work and needs no second system, so that is the way for crowds.
