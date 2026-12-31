@@ -47,6 +47,7 @@ def run(k):
  q=(hq&4095).astype(np.uint32)
  if b:q|=(((r[...,0]&15)<<12)|((r[...,1]&15)<<16)).astype(np.uint32)
  tex,cross=wordstream(q,12+2*b)
+ regular=q.astype('<u2').tobytes() if b==0 else q.astype('<u4').tobytes()
  # packed result from exact previously archived payload, same arithmetic as shader
  d=decode_float32(u,v,(hq,scale,c,r,rs),12,b);V=(B.astype(np.float32)+d).astype(float)
  # shader base recomputes from q, not uploaded B. Model F32 terms.
@@ -59,7 +60,7 @@ def run(k):
  vd=(base+direct[...,:3].astype(np.float32)).astype(float)
  nd=normal_ring(vd);dp=metrics(P,vd,F)
  # Store actual dense float32 mesh and baseline for native Godot predecoded path.
- row=dict(kind=k,packed=write(k+'.packed.rgba8',tex),cross_vertices=cross,bits=12+2*b,coeff=c.tolist(),scale=float(scale),residual_scale=rs.tolist(),source_file_bytes=len(raw),normal=write(k+'.normal.rg8',qnormal.tobytes()),direct=write(k+'.direct.rgba_half',direct.tobytes()),position=metrics(P,V,F),area_normal_shader_vs_model=ang(nr,ng),area_normal_vs_reference=ang(nr,nref),oct_vs_model=ang(no,ng),oct_vs_reference=ang(no,nref),ordinary_half_position=dp,ordinary_half_normal_vs_ref=ang(nd,nref))
+ row=dict(kind=k,packed=write(k+'.packed.rgba8',tex),regular=write(k+'.regular',regular),cross_vertices=cross,bits=12+2*b,coeff=c.tolist(),scale=float(scale),residual_scale=rs.tolist(),source_file_bytes=len(raw),normal=write(k+'.normal.rg8',qnormal.tobytes()),direct=write(k+'.direct.rgba_half',direct.tobytes()),position=metrics(P,V,F),area_normal_shader_vs_model=ang(nr,ng),area_normal_vs_reference=ang(nr,nref),oct_vs_model=ang(no,ng),oct_vs_reference=ang(no,nref),ordinary_half_position=dp,ordinary_half_normal_vs_ref=ang(nd,nref))
  return row
 rows=[run(k) for k in ['ornate','ornate_chip']]
 open(os.path.join(out,'manifest.json'),'w').write(json.dumps(rows,indent=2))
