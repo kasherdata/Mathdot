@@ -1,0 +1,64 @@
+# Colored shafts through stained glass: visible airborne light, not just the floor
+
+**Quality recommendation:** add colored transmitted volumetric lighting where authored windows project into known indoor haze; ordinary colored light-volume sampling makes the largest appearance difference. Analytic camera-ray interval integration can preserve narrow colored shafts and remove stepping/temporal bands within a narrow homogeneous thin-sheet specialist, at potentially **higher** cost. HOLD general runtime; no source/engine/PC/main/claimed systems changed. Research-only cloud CPU. Main bf41ec6f404134866689e719403b9dfd13d73247, fresh board d0d7b0f985f9839ba715f19f6ef82da83947efba, ledger f67696bf5ccdf2aa0294187ba9ac1fa6fc1423f2 and FAILED_RESULTS c7d37281d2a4489cb4f1eae6caff17fdd07e90d5 read. No changes to Cloud sky/fog/fire/GI/LAMP/etc; different from earlier faster fog filters, phase-function tests and direct floor transmission. Follow-up to already archived [authored stained-glass direct shadows](https://github.com/kasherdata/Mathdot/tree/cd228d69f97f006762f30198f6b45f14277817e9/mathdot/research/stained-glass-transmission).
+
+![Brighter sun and darker ambient, six matched CPU renders of the same hall: no haze, uniform haze, white shafts, conventional colored march, analytic colored shafts, dense reference](shafts-bright-1.png)
+
+Actual original CPU scene renders, **not game/Godot screenshots**, no generated artwork. Six 256×176 panels, same geometry, direct colored shadows, lifted camera path through the hall and same exposure within each comparison. This particular brighter physical-source composition has source amplitude 6.8π instead of 2.4π, diffuse surface direct coefficient changed consistently from 2.4 to 6.8, ambient stone term reduced from .13 to .05, same homogeneous fog and view/light. This makes the thin colored rays visible as diagonal fan-like wisps above the windows' projected floor motifs. The clear-air image has the color only on floor; uniform haze flattens the picture; white shafts lack the color identity; colored 16-step ray march shows actual severe enough stepping bands visible here; analytic piecewise integration renders smooth colored rays and stable aperture edges matching the dense reference. First wider view [normal source](shafts-0.png); second [same normal source](shafts-1.png). Window screen brightness itself is illustrative and identical across arms; no physical source sky model or full path-traced room. The no-haze control has no medium attenuation as expected; all other arms share the same attenuated colored surface result computed from dense source24², specifically isolating added volume scattering differences. Uniform haze comparator is illustrative neutral transmittance .22 with no geometry shadow, not an exact native fog implementation; white shafts keep lead/wall silhouette and remove only pane tint. Strong colored marcher samples **exact** known joint pane products, not a deliberately poor low-resolution shadow map.
+
+## Physical model and cross-lane transfer
+
+References: [PBRT, equation of transfer](https://www.pbr-book.org/3ed-2018/Volume_Scattering/The_Equation_of_Transfer), [transmittance](https://www.pbr-book.org/4ed/Volume_Scattering/Transmittance), [homogeneous volumetric visibility from area lights](https://research.nvidia.com/sites/default/files/pubs/2013-07_Imperfect-Voxelized-Shadow/ivsv.pdf), [colored stochastic shadows](https://research.nvidia.com/publication/2011-02_colored-stochastic-shadow-maps). Established physical base, no code copied. Our specific observation combines prior exact cell-coordinate cuts with the stable exponential integral under known homogeneous medium. Source is finite rectangle of slope coordinates (s,t) as prior, not uniform solid angle sun disk; pane geometry normal-incidence RGB T, slant q=√(1+s²+t²), actual direct source travel direction −(s,t,1)/q. The effective artistic source angular power is specified per equal slope-area element, not a claim of a measured real solar spectrum. HG phase g=.55, sigma_t=.065/m and sigma_s=.052/m, albedo .8, homogeneous convex room and camera inside. For each physical source direction Q=(s,t,1)/q, along the eye ray P(l)=O+lD (D camera-to-scene unit vector), forward scattering phase uses dot(Q,D), since incoming and outgoing propagation directions are −Q and −D. 
+
+Single scattered contribution along camera ray to surface distance L is
+  W_rgb = sigma_s p_HG(dot(Q,D)) ∫_0^L exp[-sigma_t(l+(4−P_z(l))q)] ∏_{z_j>P_z(l)} T_j(x_j(l),y_j(l))^q dl.
+There is no Lambert factor in volume scattering (phase function instead); surface direct has Lambert and exact same light-path extinction. Geometry and extinction are shared between panes and eye/view. For author cells `x_j(l)=O_x+(z_j−O_z)s + l(D_x−D_z s)` and same for y. Each source direction makes both linear in l! Collect crossings of authors' vertical/horizontal cell edges and z layer entry, plus known blocker edges; clip to [0,L], sort and partition. Pane product constant per interval. Exponent has linear optical depth E0+k l with E0=sigma_t(4−O_z)q, k=sigma_t(1−D_z q). Exact interval factor (for exact arithmetic and homogeneous extinction)
+  exp[-min(E0+k a,E0+k b)] * (−expm1(−|k|(b−a)))/|k|.
+Use stable small-|k|Δ limit Δ[1−|k|Δ/2+(|k|Δ)^2/6] when |k|Δ<1e−8; handles signed cancellation and zero slope. All positive contributions and no inventing light behind opaque pane cells. Geometry along each source ray exact, *angular outer quadrature still finite*. In independent 64-node Gauss control 1,100 intervals incl zero, near-zero and negative slope, max abs1.72e−15 and rel1.18e−14 on binary64 model. No shader/device arithmetic certification. Real-valued exact integral assumes constant extinction/scattering everywhere inside room, straight source rays and static pane geometry; no arbitrary fog/volumetric density/in-scattering field.
+
+## Actual CPU evidence
+
+Two matched 256×176 views (45,056 camera rays each), actual previous window grid, camera and finite source shift. C++ original OpenMP CPU ray integrator, independent same-source midpoint march and dense 24×24 source samples with exact along-camera intervals; no GPU/native shader, no path tracer. Rendered images normalized display RGB 0–255. Linear volume metrics before source multiplier and tone mapping. Reference samples finite, not complete physical truth. Actual CPU full runs including all alternatives ~36s and ~54s on cloud, not isolated performance timings, no extrapolation to PC.
+
+| Method | wider (normal source) display RMS code | closer (normal source) | brighter close-up | average work wider / closer |
+|---|---:|---:|---:|---:|
+| illustrative uniform haze |20.818|10.858|28.876|64/64|
+| exact white shafts (color omitted)|4.633|5.739|13.841|1604/2451|
+| colored 8×8 source directions ×16 depth steps|.829|.868|2.321|1024/1024|
+| colored 8×8 ×32 steps|.384|.412|.970|2048/2048|
+| **analytic camera segments ×8×8 source**|**.04369**|**.02433**|**.04143**|1604/2451|
+| analytic ×12×12 source|.02967|.01304|.02566|3616/5515|
+| reference analytic ×24×24 source|0 by definition|0|0|14447/22086|
+
+Analytic8 closer max1 code vs march16 max37 / march32 max17 in brighter composition. Work mean2451, p95 4224, max4992 vs constant steps2048 at 32; not equal-cost since per interval also needs cut enumeration/sort and two pane lookups. Additive surface endpoint work not included, and conventional 3D light-volume/froxel sampling reuses work across rays and frames, unlike this per-pixel research model. Native engine cost may strongly favor standard colored shadow volume. **No claim speed improvement.** Strong established volumetric light-volume sampling, temporal accumulation, adaptive epipolar sampling etc may be better general renderer. This optional method targets nearly exact narrow-beam appearance when fixed-depth stepping is visible; user can choose higher quality and accept cost. 
+   
+On 192 independent sampled pixels/view, **same 8×8 angular directions** ordinary depth-march128 vs analytic RMS2.295e−5/2.972e−5 linear; march512 vs analytic5.365e−6/6.685e−6, confirms convergence independent of analytic line integral. Dense24 vs denser48 angular reference RMS4.142e−7/6.628e−8. Analytic8 vs48 RMS2.430e−6/6.558e−7; tests are not universal angular error bounds. 
+   
+### Actual temporal and broad-source controls
+
+96 heldout camera rays through floor/wall ×12 shifted source poses ×2 angular widths (2,304 ray-frames). Compare same physical bounded model dense24 exact segment. 
+   
+| half source slope width | analytic8 temporal RMS | march16 temporal RMS | march32 temporal RMS | analytic mean/p95/max work |
+|---|---:|---:|---:|---:|
+| .052 |5.39e−7|5.95e−5|2.84e−5|2387/4280/4864|
+| .20 |4.85e−6|5.34e−5|3.55e−5|2354/4200/4848|
+
+Fixed camera source changes; two captured camera poses in the actual image sheets. Not an animation engine or temporal reprojection test. Broad source still admits algebra, but angular8 error worsens ~9×; extra angular directions multiply actual interval workload (12² more costly than 32-depth step). Dense source sampling is finite; choose quality based on measured appearance and motion instead of blanket 8². 
+   
+### Refuse/known medium/occlusion bounds
+
+- Known rectangular extra thin shadow blocker at z=2.65 (not a visible rendered object; source visibility control). Initial smaller blocker first view changes one of192 pixels; second deliberately widened blocker changes33/192. Ignoring it gives max linear volume error .00175 in second control, versus .00000770 when it is explicitly modeled in analytic8 and reference dense24. Unknown geometry cannot be treated as absent; if no certified full shadow ownership over this camera interval and source set, use actual scene shadow map/deep visibility/ray method. No claim arbitrary blockers represented as simple planes.
+- Thin/moderate illustration camera optical depth p95 .678/.602 (source path adds to that), albedo .8, **single scattering only**; even these values do not guarantee negligibility of higher bounces. Bright source does not alter density. Explicit thick sigma_t=.50/m, albedo .92, camera optical depth p95 ~5.20/4.66: physically richer multiple scattering is required; **refuse single-scatter realism**. No multiple-scattering reference computed, no invented error bound.
+- Uniform known homogeneous region only, fixed plane-aligned rectilinear grid/pane products, source distribution matches slope rectangle. Unknown/nonhomogeneous density, refracted/thick/faceted/deformed glass, caustics, oblique pane planes, phase variations, unknown occlusion, point/camera outside defined room, in-scatter/multiple scattering beyond direct source, dynamic geometry not in cut list, numerical boundary or unsupported medium all refuse to ordinary volumetric transport. No sky, rain, fire plume or global fog changes. Do not claim general geometry, physically rendered RGB spectra, or spectral path tracing.
+- Possible practical hybrid: existing colored light-volume/texture projected from actual known window, high-quality beam with ordinary adaptive march/froxels as baseline; special exact per-ray intervals only for narrow authored beams or offline precompute, preserve conventional shadow/medium for anything not certified. Actual device shader, hardware formats/branch divergence/occluder shadow cost and current game FSR/temporal sharpen tested by PC Claude only after owner permission. Important UI: per-window/Environment visible optional detail setting, not engine default. Test real dark palace window/torch angles, motion, scene occlusion and transmittance, high-quality physical reference if author known; measure whole frame/GPU and paired image/temporal ROI. Main quality success is colored shafts, not indiscriminate analytic method.
+
+## Reproduction
+
+Prior source is external sibling branch file at **exact** [receipt pin](https://github.com/kasherdata/Mathdot/blob/cd228d69f97f006762f30198f6b45f14277817e9/mathdot/research/stained-glass-transmission/witness.py) blob d506d84f2cb8d4bbe70baa6fb4df710f6e6bb446; save that source as glass_reference.py in isolated worktree. No duplicate author source.
+```
+c++ -O3 -fopenmp -std=c++17 -shared -fPIC line_integral.cpp -o line_integral.so
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 python witness.py out glass_reference.py 0 1
+OPENBLAS_NUM_THREADS=1 python segment_control.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 python motion.py motion-out glass_reference.py
+```
+Initial frame0 original normal-source receipt archived before brighter composition and widened blocker. The final source produces same normal-source rendered image and core metrics (only extra bright variant and stronger blocker diagnostic differ on rerun). Frame1 both compositions and temporal/stable-integral controls actually completed. Raw numerical JSON and actual PNGs included. No GPU, Godot renderer, PC or engine source modifications.
