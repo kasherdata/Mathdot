@@ -77,4 +77,5 @@ function visual(){
  const X=20+j*245;for(const [i,A] of [rgb,nrgb].entries())svg+='<image x="'+X+'" y="'+(y0+i*(cell+8))+'" width="'+cell+'" height="'+cell+'" image-rendering="pixelated" xlink:href="'+pngData(res,res,A)+'"/>';}
  }}return svg+"</svg>\n";
 }
-\nif(typeof process!=="undefined"&&process.stdout) console.log(process.argv.includes("--visual")?visual():JSON.stringify(run(),null,2));
+
+if(typeof process!=="undefined"&&process.stdout) console.log(process.argv.includes("--visual")?visual():JSON.stringify(run(),null,2));
