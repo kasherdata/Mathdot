@@ -40,7 +40,7 @@
 **Exact exponential moments for authored smooth optical-depth source segments (HOLD).** Light added inside a fog step with smoothly changing density has a closed form; fewer steps for the same error.  
 *From its notes:* Preintegrated emission/absorption is a classical way of reducing slice undersampling; this independent simple moment model is not their GPU texture scheme or a novel theorem. … Multiply by M0 for conservative integrated error bound. … Adaptive GL8 also zero failures and more accurate. … Candidate source-call proxy1,462,039 vs adaptive2,196,224 (−33.4%); independent 3-segment constant midpoint fails1,272 and even8 fails1,011.  
 *Sources:* [cgl.ethz.ch/teaching/scivis_common/Literature/Engel2001.pdf#](https://cgl.ethz.ch/teaching/scivis_common/Literature/Engel2001.pdf#page=1), [diglib.eg.org/items/a1d7b759-0e50-46c9-b67d-0de61e946196](https://diglib.eg.org/items/a1d7b759-0e50-46c9-b67d-0de61e946196)  
-*Where:* [`mathdot/research/authored-optical-source-moments`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/authored-optical-source-moments), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/authored-optical-source-moments`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/authored-optical-source-moments), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="dynamic-diffuse-residual-cv"></a>
 **Dynamic diffuse GI: local signed residual control variate (research only).** Trace only the difference to an old bounced light solution. 44 to 62 times less noise work for small moves, worse after big ones (a lamp moved 2 m).  
@@ -52,19 +52,19 @@
 **Finite solid-angle Henyey–Greenstein scattering (research-only; HOLD).** Fog scattering of a light with a real size, by shrinking the terms of the Henyey-Greenstein series. Keeps energy.  
 *From its notes:* A cheaper 12×24 quadrature max relative error over all cases was 4.26%; this includes refused cases. … Accepted mean order 8.17 averaged including zero-order fast branches (roughly 9.93 for series only), max relative error 0.03044%, mean 0.00165%, zero observed tolerance violations. … Point-direction baseline for same accepted finite-cap queries had mean relative error 59.15%, max 5872%; these broad artificial caps magnify the issue, not typical solar-disk error.  
 *Sources:* [pmc.ncbi.nlm.nih.gov/articles/PMC8051203/](https://pmc.ncbi.nlm.nih.gov/articles/PMC8051203/)  
-*Where:* [`mathdot/research/finite-cone-hg`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/finite-cone-hg), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/finite-cone-hg`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/finite-cone-hg), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="frontier-harmonic-cap"></a>
 **Exact low-order harmonic cap filtering and conservative band omission.** Averages of spherical harmonics over a cone, and when the highest band can be dropped safely.  
 *From its notes:* Inspired by reading the Fischer pairing and harmonic decomposition formal library, an existing mathematical technique appearing in the Riemann proof library. … This is standard spherical harmonic mathematics specialized to a synthetic graphics field, not a transplantation of the Riemann theorem or a new harmonic identity. … 14,400 seeded queries across six families, 5,815 accepted omission (40.38%) vs naive triangle-coefficient bound 2,771 (19.24%).  
 *Sources:* [github.com/leanprover-community/riemann-hypothesis/blob/main](https://github.com/leanprover-community/riemann-hypothesis/blob/main/src/Lib/DiscreteSeries/Theta/FockDualPair.lean)  
-*Where:* [`mathdot/research/frontier-harmonic-cap`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-harmonic-cap), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/frontier-harmonic-cap`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/frontier-harmonic-cap), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="frontier-inverse-quad-probe"></a>
 **Inverse-quadratic scalar probe reconstruction (CPU experimental specialist).** Between light probes, blend the reciprocal of the light: exact for a single point lamp, with a test for when it doesn't fit.  
 *From its notes:* Two seeds, each 61,440 moving queries (8 families ×120 regions ×64). … Holdout isolated single source 120/120 accepted, log RMS .229004/.254542/.314532 baselines versus 6.61e-8 fitted, temporal .009250→3.91e-9, max relative error1.12e-6. … But a deliberate invisible-between-probes perturbation adds 4 sin²(pi x)sin²(pi y)sin²(pi z) relative spike, all 27 probes identical, gate accepts all regions, interior log RMS .537608.  
 *Sources:* [doi 10.1109/TVCG.2005.83](https://doi.org/10.1109/TVCG.2005.83), [gene.greger-weltin.org/professional/publications/irradiance_](https://www.gene.greger-weltin.org/professional/publications/irradiance_volume_ieee.html)  
-*Where:* [`mathdot/research/frontier-inverse-quad-probe`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-inverse-quad-probe), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/frontier-inverse-quad-probe`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/frontier-inverse-quad-probe), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="gln-maxvol-probe-compression"></a>
 **GLn weighted maximum-volume basis — static directional probe fusion candidate.** Store a block of light probes as a few real probes and mixing weights. Not tried on hardware.  
@@ -103,7 +103,7 @@
 *From its notes:* Do not delete simplices or change engine tetrahedralization. … MainTheorems.lean:738 for every integer n≥2 an explicit nested longest-edge descendant family has decreasing diameter→0 but lacks shape regularity, normalized volume, angle bounds and finite similarity classes; n≥3 unique longest edge, n=2 tie. … DiameterBounds.lean:523 scale-dependent volume lower bound; … Exact E_n(a) similar shapes at even descendant index k=0..24 computed from source coordinate formula for n=2..5.  
 *Sources:* [arXiv 2609.29153](https://arxiv.org/abs/2609.29153), [arXiv 2611.13588](https://arxiv.org/abs/2611.13588), [arXiv 2609.38871](https://arxiv.org/abs/2609.38871), [arXiv 2610.38197](https://arxiv.org/abs/2610.38197) and 2 more in the notes  
 *Related:* [flt-lightmap-tetra-dual-basis](#flt-lightmap-tetra-dual-basis)  
-*Where:* [`mathdot/research/google-math-corpus-inventory/tetra-shape-condition`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/google-math-corpus-inventory/tetra-shape-condition), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/google-math-corpus-inventory/tetra-shape-condition`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/google-math-corpus-inventory/tetra-shape-condition), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="google-qmc-lightmapper"></a>
 **Digital nets for lightmap ray generation — research only.** Better spread rays for lightmaps: use the known scrambled Sobol points, not the new construction.  
@@ -117,14 +117,14 @@
 *From its notes:* HOLD renderer default / actual texture integration. … Exact raw linear average of existing second-order lightmap-capture SH diffuse polynomial over a known authored unit-normal texture footprint under one constant orthonormal TBN and constant probe. … Constant moment=1; equivalent first and symmetric second moment with trace1. … Zero observed bound violations and maximum accepted normalized error ~.00414.  
 *Sources:* [graphics.stanford.edu/papers/envmap/envmap.pdf](https://graphics.stanford.edu/papers/envmap/envmap.pdf), [cs.columbia.edu/cg/pdfs/123-normalmap.pdf](https://www.cs.columbia.edu/cg/pdfs/123-normalmap.pdf)  
 *Related:* [joint-sh-packed-independent-review](#joint-sh-packed-independent-review)  
-*Where:* [`mathdot/research/guarded-sh-normal-moments`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/guarded-sh-normal-moments), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/guarded-sh-normal-moments`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/guarded-sh-normal-moments), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="octahedral-solid-angle-downsample"></a>
 **Exact solid-angle octahedral mip hierarchy.** Sky mipmaps weighted by true area on the sphere: 20 % less error over many cases, but 15 of 168 get worse.  
 *From its notes:* A promising opt-in alternative for intermediate probe/sky filtering, not a claim of universal sharper reflections. … At same comparison sample counts and LOD, method4 aggregate RMSE norm across 168 nonconstant channel/scenario statistics is 0.802× method0 (19.8% smaller), 153/168 wins, but 15 regress. … Uniform box method3 0.805×,147 wins, so area has only modest incremental aggregate advantage over actual raster ordinary 2x. … Exact J mixed method1 .981×,143 wins; method2 .979×,142.  
 *Sources:* [activision.com/cdn/research/paper_egsr.pdf](https://www.activision.com/cdn/research/paper_egsr.pdf)  
 *Related:* [gln-oct-spherical-energy](#gln-oct-spherical-energy)  
-*Where:* [`mathdot/research/octahedral-solid-angle-downsample`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/octahedral-solid-angle-downsample), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/octahedral-solid-angle-downsample`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/octahedral-solid-angle-downsample), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="octahedral-solid-angle-filtering"></a>
 **Octahedral reflection mip Jacobian — HOLD general adoption.** The theory of that; no general change advised.  
@@ -136,7 +136,7 @@
 **Solid-angle exact octahedral radiance mip reduction — research-only HOLD.** Exact version of the same; research only.  
 *From its notes:* Isidoro, Angular Extent Filtering with Edge Fixup (SIGGRAPH 2005), ; … Scope guard: explicit authored-cell-mean-linear-radiance metadata (cannot infer from point samples), finite nonnegative ≤65504 values, dimensions =4096, exact 2× chain, integer aligned interior border at every level, 0.5≤interior width fraction≤1, no unsupported format. … Area total 4π error =2.67e−14, child additivity =1.67e−16; normalized source spherical energy delta =3.42e−15.  
 *Sources:* [doi 10.1109/TBME.1983.325207](https://doi.org/10.1109/TBME.1983.325207), [cg.ivd.kit.edu/publications/2013/Dissertation_Engelhardt_201](https://cg.ivd.kit.edu/publications/2013/Dissertation_Engelhardt_2013.pdf), [history.siggraph.org/wp-content/uploads/2023/01/2005-Talks-I](https://history.siggraph.org/wp-content/uploads/2023/01/2005-Talks-Isidoro_Angular-Extent-Filtering-with-Edge-Fixup-for-Seamless-Cubemap-Filtering.pdf)  
-*Where:* [`mathdot/research/octahedral-solid-angle-mips`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/octahedral-solid-angle-mips), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/octahedral-solid-angle-mips`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/octahedral-solid-angle-mips), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="positive-atmosphere-block-transport"></a>
 **Positive spherical multiple-scattering transport: block resolvent with residual certificate.** Sky with many bounces between air layers and ground, solved with a proven leftover error.  
@@ -155,14 +155,14 @@
 **Azimuth-curvature finite-cone HG specialist, complementary to spectral method — RESEARCH/HOLD.** Fog light from a wide lamp: correct the center direction by curvature.  
 *From its notes:* Native environment anisotropy UI nominally -0.9..0.9 (environment.cpp); .97 fixtures intentionally adverse beyond UI. … Retain both as complementary specialists; no claim of new HG theory. … Gate B=.001 Q gives =.1% relative error measured against true positive mean. … Nonuniform counterexample half-cap radiance, normalized to same total, g=.9 theta=.03 rad alpha=.1 degree: numeric uniform guard would pass yet error .555%, so contract check required, not just curvature check.  
 *Sources:* [doi 10.1086/144246](https://doi.org/10.1086/144246), [raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7](https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh/lake-manifest.json), [raw.githubusercontent.com/leanprover-community/mathlib4/56a0](https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/Taylor.lean)  
-*Where:* [`mathdot/research/proof-hg-azimuth-curvature`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-hg-azimuth-curvature), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/proof-hg-azimuth-curvature`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/proof-hg-azimuth-curvature), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="proof-triangular-disk-sampling"></a>
 **Family 090: finite triangular disk sampling, with native SSAO pattern controls.** Sample points on a disc in a triangular pattern, compared with the engine's ambient occlusion pattern. Model only.  
 *From its notes:* 6-sample triangular lowers modeled error 40.27% and temporal error 53.92%, both stronger than golden baseline on pooled set, and no observed individual seed-family RMSE regression vs native. … At10 samples, triangular average only2.71% improvement, adverse radial-ring error 16.05% and69.01% worse than native; golden or radialized stronger in pooled. … At24, triangular saves39.09% spatial and32.69% temporal, golden wins spatial (47.02%), triangular wins temporal.  
 *Sources:* [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026/build/main.tex), [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/090.md)  
 *Related:* [ssao-radial-moment-cubature](#ssao-radial-moment-cubature)  
-*Where:* [`mathdot/research/proof-triangular-disk-sampling`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-triangular-disk-sampling), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/proof-triangular-disk-sampling`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/proof-triangular-disk-sampling), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="ray-sharing-control-variate"></a>
 **Ray sharing without exact hit identity: bounded-support positive and unbiased paired controls (HOLD).** Share light rays between neighbors as a guess and correct with a few own rays, so that the mean stays right.  
@@ -194,7 +194,7 @@
 *From its notes:* Two rings reduce average MAE 39.6% discovery, 39.5% holdout against native raw tap pattern. … Ordinary stratified wins heldout aggregate (43.1% lower error than native). … Two rings also regress heldout small islands (.015433 vs native .010406) and temporal error proxy at several families e.g. slope .001728 vs native .000959, noise .025581 vs .018514. … Worst heldout smooth and radial smooth errors also regress against native.  
 *Sources:* [belcour.github.io/blog/research/publication/2019/06/17/sampl](https://belcour.github.io/blog/research/publication/2019/06/17/sampling-bluenoise.html), [research.nvidia.com/publication/2012-06_scalable-ambient-obs](https://research.nvidia.com/publication/2012-06_scalable-ambient-obscurance)  
 *Related:* [proof-triangular-disk-sampling](#proof-triangular-disk-sampling)  
-*Where:* [`mathdot/research/ssao-radial-moment-cubature`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/ssao-radial-moment-cubature), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/ssao-radial-moment-cubature`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/ssao-radial-moment-cubature), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="stained-glass-shafts"></a>
 **Colored shafts through stained glass: visible airborne light, not just the floor.** Colored light shafts through stained glass in hazy air; ordinary sampling of a colored light already makes the big difference. Built by us as MathdotStainedGlass (branch).  
@@ -216,7 +216,7 @@
 **Positive directional moment subframe: useful exact finite lemma, no general lighting acceleration.** Nine of many directions can carry the same light moments. No use found.  
 *From its notes:* Related arXiv:2101.03658 WLSFrameQuad.lean:275 assumes actual spherical MZ sampling. … We use elementary finite positive Carathéodory elimination for already-authored discrete directional distributions with normalized weights. … Moment vector (1,x,y,z,x²,y²,xy,xz,yz); z²=1−x²−y². … On sharp threshold functions (not polynomial), moment compression has max absolute error .3314 and 1,603 individual regressions vs equal-count systematic resampling.  
 *Sources:* [arXiv 2511.15425](https://arxiv.org/abs/2511.15425), [arXiv 2101.03658](https://arxiv.org/abs/2101.03658), [github.com/google-deepmind/formal-papers-2025/blob/2b76adaae](https://github.com/google-deepmind/formal-papers-2025/blob/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2511.15425/Papers/arxiv_2511_15425/FrameSubsampling.lean#L586), [github.com/google-deepmind/formal-papers-2021/blob/44d59df0a](https://github.com/google-deepmind/formal-papers-2021/blob/44d59df0aa601f2129f6a1eab8d44caedfddbccc/arxiv/2101.03658/Papers/arxiv_2101_03658/WLSFrameQuad.lean#L275)  
-*Where:* [`mathdot/research/google-math-corpus-inventory/positive-directional-subframe`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/google-math-corpus-inventory/positive-directional-subframe), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/google-math-corpus-inventory/positive-directional-subframe`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/google-math-corpus-inventory/positive-directional-subframe), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### Failed (4)
 
@@ -239,10 +239,10 @@
 *Where:* [`mathdot/research/sky-directional-ao-moment-hold`](https://github.com/kasherdata/Mathdot/tree/7a8d675cb95cd73e39e095d379a41c21738c6dec/mathdot/research/sky-directional-ao-moment-hold), branch `review/sky-directional-ao-moment-hold`, commit 7a8d675cb9, 2026-12-29
 
 <a id="true-render-around-hero-2026-12-31"></a>
-**A path-traced circle around the main character.** Path tracing only a circle around the main character, compared with Blender Cycles. From 10 to 14 m away the engine with shadows from every lamp already comes very close (2.6 % of pixels clearly different at night, 52.9 % without lamp shadows). Includes what the engine lacks for ray tracing, denoisers, licenses and estimated cost.  
+**A path-traced circle around the main character.** Path tracing only a circle around the main character, compared with Blender Cycles. From 10 to 14 m away the engine with shadows from every lamp already comes very close (2.6 % of pixels clearly different at night, 52.9 % without lamp shadows). Includes what the engine lacks for ray tracing, denoisers, licenses and estimated cost. Also: splitting triangles to one per pixel shows only on rough ground, and polished floors match with a corrected lamp formula and glints (branch review/claude-lamp-reflections).  
 *From its notes:* Possible, but not worth building for a camera 10 to 14 m away. … Lamp shadows alone remove 95 % of the clearly different pixels at night (52.9 to 2.6 %). … It shows as a dark blotch when the outside lacks lamp shadows (36 %), and could show on polished floors (22 %). … That gives roughly 2.9 ms per million pixels on the RTX 5090 and 19 ms on the RX 9060 XT, everything in that game included, with two bounces.  
 *Sources:* [github.com/NVIDIA-RTX/godot](https://github.com/NVIDIA-RTX/godot), [gpuopen.com/amd-fsr-rayregeneration/](https://gpuopen.com/amd-fsr-rayregeneration/), [github.com/NVIDIA-RTX/NRD](https://github.com/NVIDIA-RTX/NRD), [techspot.com/news/114194-radeon-rx-9070-xt-really-faster-tha](https://www.techspot.com/news/114194-radeon-rx-9070-xt-really-faster-than-rtx.html) and 3 more in the notes  
-*Where:* [`mathdot/research/true-render-around-hero-2026-12-31`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/true-render-around-hero-2026-12-31), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/true-render-around-hero-2026-12-31`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/true-render-around-hero-2026-12-31), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ## Only for Godot
 
@@ -251,31 +251,31 @@
 <a id="c-picture-quality-138"></a>
 **Brief 138 — corrected SDFGI.** SDFGI integrates its probe directions wrongly. Fixed, the error under a white sky falls from 27.7 % to 0.1 % at no cost. Switch.  
 *From its notes:* This is a numerical approximation, not a rendered scene. … The supplied PC and software-renderer brief reports white-sky error 27.7%→0.1% and the SDFGI passes 0.653→0.646 ms on RX 9060 XT. … For the graphical gate, run the supplied research checks/round19/godot/gi.gd after enough frames to converge the probe history, compare to the ordinary sky light, repeat the enabled/disabled and old engine runs with identical settings, and check the 1% white-sky target and actual pass timing.  
-*Where:* [`mathdot/checks/picture-quality-138`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/picture-quality-138), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/checks/picture-quality-138`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/checks/picture-quality-138), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="c-sdfgi-sky-energy"></a>
 **Sky energy in SDFGI.** SDFGI multiplies the sky by the background energy twice. Switch that corrects it.  
 *From its notes:* rendering/global_illumination/sdfgi/mathdot_correct_sky_energy (off by default, restart needed) makes the sky light that SDFGI reads follow Environment.background_energy_multiplier. … The fault: the radiance map of the sky is drawn with the multiplier already in it, and SDFGI multiplies by it again. … The map is also not drawn again when only the multiplier changes. … So SDFGI's sky light carries the multiplier the map happened to be drawn with.  
 *Related:* [sdfgi-linear-bg-color](#sdfgi-linear-bg-color)  
-*Where:* [`mathdot/checks/sdfgi-sky-energy`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/sdfgi-sky-energy), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/checks/sdfgi-sky-energy`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/checks/sdfgi-sky-energy), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="sdfgi-linear-bg-color"></a>
 **Independent SDFGI colored-background linear-light correction.** SDFGI took a colored background without converting it; error fell from .045 to .0003. Part of Mathdot's bounced light repairs.  
 *From its notes:* In the separate SDFGI #138 Vulkan investigation, source review found BG_COLOR passes raw sRGB Color to SDFGI (gi.cpp), but ordinary ambient and BG_CLEAR_COLOR convert to linear. … This is independent of #138 directional/normalization or SKY cached brightness handling. … Guard review for timeline/cost; no merge of #138/#137/#141. … Town A3.366/3.347/3.3225 vs B3.375/3.3535/3.329ms; small pre-existing scene stochastic workload variation (~13k primitives out of6.5M).  
 *Related:* [c/sdfgi-sky-energy](#c-sdfgi-sky-energy)  
-*Where:* [`mathdot/research/sdfgi-linear-bg-color`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/sdfgi-linear-bg-color), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/sdfgi-linear-bg-color`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/sdfgi-linear-bg-color), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### Ran on a graphics card (2)
 
 <a id="sdfgi-bg-color-current-gate"></a>
 **Current-base independent SDFGI BG_COLOR regression — test-only review.** Second check of the background color repair on another build.  
 *From its notes:* Exact base four files: gi.cpp # (L1351–53 conditional, L3519 startup setting), gi.h # (L708 false), rendering_server.cpp # (L3825 restart-required false), ProjectSettings.xml # (L3156 docs). … This feature is not waiting for promotion. … Legacy must visibly miss (max =10 code) and opt-in must match within 2 output codes and reduce mean linear spectral error at least 80%. … Analyzer reports explicit error/timing but no GPU speed claim.  
-*Where:* [`mathdot/research/sdfgi-bg-color-current-gate`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/sdfgi-bg-color-current-gate), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/sdfgi-bg-color-current-gate`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/sdfgi-bg-color-current-gate), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="sdfgi138-vulkan-calibration"></a>
 **#138 SDFGI directional and normalization gate, actual Radeon.** Direction and brightness of SDFGI measured on a Radeon card; the sky was used at the wrong strength.  
 *From its notes:* HOLD combined renderer change; significant physical correctness result and independent sky-cache defect. … 5 history can remain up to4.91% white error, so a 1% criterion cannot generalize. … Excludes probe interpolation/spatial leaks. ray-box-reference.cjs independent cosine-weighted 256×512 and512×1024 ray-box half-space integration, max difference9.35e-5; true visibility at five panel positions [0.76713753,0.30465889,0.70763397,0.98586655,0.68879128].  
-*Where:* [`mathdot/research/sdfgi138-vulkan-calibration`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/sdfgi138-vulkan-calibration), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/sdfgi138-vulkan-calibration`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/sdfgi138-vulkan-calibration), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### Works on paper (10)
 
@@ -289,7 +289,7 @@
 *From its notes:* No renormalization of clamped weights, including exterior BSP selections. … Current setter lightmap_set_probe_capture_data L2164–2177 replaces points/tetrahedra; any persistent geometry map must be versioned to lightmap RID/data revision and invalidated atomically here and on free, not global node number. … Neither cache nor source patch implemented. … Proof finds finite separating subset L63–76, then solves rational linear system L91–108.  
 *Sources:* [github.com/anthropics/fermats-last-theorem/blob/6e837e753555](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_Module_Basis_repr_mem_range_ratCast_of_forall_dual.lean#L136-L144), [github.com/anthropics/fermats-last-theorem/blob/6e837e753555](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_Algebra_isUnit_det_dual_mul_of_bijective.lean#L48-L54), [github.com/anthropics/fermats-last-theorem/blob/6e837e753555](https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_ModularCurve_exists_basis_periodLattice_linearIndependent_real_span_eq_top.lean#L225-L232)  
 *Related:* [google-math-corpus-inventory/tetra-shape-condition](#google-math-corpus-inventory-tetra-shape-condition)  
-*Where:* [`mathdot/research/flt-lightmap-tetra-dual-basis`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/flt-lightmap-tetra-dual-basis), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/flt-lightmap-tetra-dual-basis`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/flt-lightmap-tetra-dual-basis), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="gln-ssil-signed-gauge"></a>
 **GLₙ positive-cone transfer: signed SSIL firefly compression with bounded chroma.** The bright-spot limit in screen-space bounced light can break on negative colors; a safe version keeps the hue.  
@@ -326,45 +326,45 @@
 **SSAO depth quantization: angle/distance intervals and nonworsening visibility projection (HOLD).** Ambient occlusion: treat rounded depth as a small range, so flat walls don't shade themselves.  
 *From its notes:* Raw nearest LOD0 depth storage precision and source tap arithmetic are isolated. … This is not a complete native SSAO or physical ambient-occlusion renderer. … Mean absolute visibility error versus isolated unbiased pre-storage reference: … Projection altered 19.97% overall, 64.87% ordinary contact and 18.98% at z50 /14.55% at z100; tight midpoint only26.04% overall, 0.32% at z50, zero at z100.  
 *Sources:* [research.nvidia.com/publication/2012-06_scalable-ambient-obs](https://research.nvidia.com/publication/2012-06_scalable-ambient-obscurance)  
-*Where:* [`mathdot/research/ssao-depth-interval-visibility-projection`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/ssao-depth-interval-visibility-projection), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/ssao-depth-interval-visibility-projection`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/ssao-depth-interval-visibility-projection), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="ssil-depth-conditioned-history"></a>
 **SSIL surface-conditioned history mip — targeted dynamic indirect-light fidelity research.** Screen-space bounced light mixes near and far surfaces in its blurred history. Built by us as separate_ssil_distances (branch review/claude-ssil-depth, off): false glow behind near lamps is gone.  
 *From its notes:* ssil.glsl:185–215 samples CURRENT depth and normal, projects into PREVIOUS color buffer, reads LOD5 unconditionally, tone maps per sample before weighted averaging. … No previous geometry/provenance bound in this tap's color fetch. … Keep rejection separate for native evaluation only. … All 24 initial, shifted and adversarial scene runs have mean, max and temporal error metrics ≤ native with preserve-stale mode; not a per-pixel theorem, and many runs exactly unchanged by construction.  
 *Sources:* [jcgt.org/published/0008/02/01/](https://jcgt.org/published/0008/02/01/), [docs.unity3d.com/Packages/com.unity.render-pipelines.high-de](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@17.0/manual/Override-Screen-Space-GI.html)  
 *Related:* [c/ssil-distances](#c-ssil-distances)  
-*Where:* [`mathdot/research/ssil-depth-conditioned-history`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/ssil-depth-conditioned-history), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/ssil-depth-conditioned-history`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/ssil-depth-conditioned-history), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="stable-hg-sky-phase"></a>
 **Stable signed Henyey–Greenstein point phase and authored spherical-cap averaging.** Sky and fog glow around the sun stays exact for very sharp glow, also averaged over the sun's disc.  
 *From its notes:* Two distinct ideas: preserve native PhysicalSkyMaterial point phase numerically; separately, average the same normalized angular probability over an explicitly authored circular angular emitter/footprint in a linear scattering model. … The second is not an automatic modification of the existing nonlinear artistic sky. … Exact F32 metadata is essential; stale cap radius +2% at a=.999999 shifts boundary mass .49959→.99637; stale eccentricity .9999 .47977.  
 *Sources:* [articles.adsabs.harvard.edu/pdf/1941ApJ....93...70H](https://articles.adsabs.harvard.edu/pdf/1941ApJ....93...70H), [pbr-book.org/4ed/Volume_Scattering/Phase_Functions](https://www.pbr-book.org/4ed/Volume_Scattering/Phase_Functions)  
-*Where:* [`mathdot/research/stable-hg-sky-phase`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/stable-hg-sky-phase), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/stable-hg-sky-phase`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/stable-hg-sky-phase), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### Record (4)
 
 <a id="c-round19-render-audit"></a>
 **Research update: renderer audit only (#138, #139, #141).** Review of the corrected SDFGI, reflection and spot lamp briefs before they were built as switches.  
 *From its notes:* The archive adds briefs 138–141, and revises brief 137. … No renderer implementation: no core shader patch applied, no change to defaults or integrated F82; … Independent numerical evaluation of 16,384 radial strata gives original hemisphere sampling E[/y/] = 0.462670, E[y²] = 0.297358; proposed equal-solid-angle sampling y=1-u gives 0.5 and 0.3333333330 (uniform hemispheric values 1/2 and 1/3). … The zero-slope fallback -ray_dir is a heuristic, not independently validated geometry.  
-*Where:* [`mathdot/checks/round19-render-audit`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/round19-render-audit), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/checks/round19-render-audit`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/checks/round19-render-audit), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="joint-sh-packed-independent-review"></a>
 **Independent review: packed joint-material diffuse SH projection.** Second check of packed normal moments for baked light, with all rounding included.  
 *From its notes:* Independent challenge of root cross-lane synthesis and exact-F64 joint compression. … Root proof using raw linear B=M1−p v0 is correct on its exact-arithmetic, common-footprint scope. … Exact root narrow stripe ideal2048/2048 accepted, final half2022/2048 (98.7%), recursive R8 880/2048 corrected, naive R8 false accepts768. … Exact offline footprint error term tighter, not an available cheap runtime guarantee.  
 *Related:* [morph-tangent-independent-packed-sign](animation.md#morph-tangent-independent-packed-sign), [guarded-sh-normal-moments](#guarded-sh-normal-moments), [google-l2-sh-positivity-certificate](#google-l2-sh-positivity-certificate)  
-*Where:* [`mathdot/research/joint-sh-packed-independent-review`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/joint-sh-packed-independent-review), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/joint-sh-packed-independent-review`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/joint-sh-packed-independent-review), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-area-gi-smoke"></a>
 **Actual native 3D area light, fog and GI smoke.** Short test scene with an area light, fog and bounced light on a real renderer.  
 *From its notes:* Original authored room with metallic and dielectric spheres, fixed camera, one area light, ambient environment. … Output images + logs + JSON retained in printed temp directory. … Two actual Windows RX9060XT Forward+ Vulkan1.4.367 runs against repaired default editor SHA74658cd7925cbb0f5ed38fe40aca701550cf2e45ba40654b6f925186f08132c0, 5×640x360 captures each, zero shader/error lines. … SDFGI ~.01797, VoxelGI .029097, real voxel bake cells452832 bytes and octree905664 bytes.  
 *Related:* [native-gpu-smoke](tools.md#native-gpu-smoke)  
-*Where:* [`mathdot/research/native-area-gi-smoke`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-area-gi-smoke), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-area-gi-smoke`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-area-gi-smoke), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="picture-quality"></a>
 **Picture improvements for Mathdot: instructions.** Our instructions for seven picture improvements (briefs 135 to 141): textures, TAA, shadows, bounced light, reflections, sky. Most were later built by us or by Cloud Claude.  
 *From its notes:* Read mathdot/HANDOVER.md first and follow its rules for building, testing, options and documentation. … Patches, test scenes and scripts are in checks. … Task: add these improvements in this order, one commit each, on a new branch from mathdot-4.8. … Do that if you can; it may lower the cost.  
 *Sources:* [arXiv 2407.06107](https://arxiv.org/abs/2407.06107), [bigwww.epfl.ch/publications/blu0401.html](https://bigwww.epfl.ch/publications/blu0401.html), [thefundamentaltheor3m.github.io/Sphere-Packing-Lean](https://thefundamentaltheor3m.github.io/Sphere-Packing-Lean), [sebh.github.io/publications/egsr2020.pdf](https://sebh.github.io/publications/egsr2020.pdf) and 1 more in the notes  
-*Where:* [`mathdot/research/picture-quality`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/picture-quality), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/picture-quality`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/picture-quality), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### Failed (2)
 

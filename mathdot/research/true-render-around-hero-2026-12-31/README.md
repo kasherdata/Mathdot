@@ -33,6 +33,27 @@ Share of pixels inside the circle that differ from Cycles by more than 20 of 255
 
 **The edge of the circle.** It can't be seen where both sides agree on the light: the brightness step in the soft edge is 6 to 8 % (median). It shows as a dark blotch when the outside lacks lamp shadows (36 %), and could show on polished floors (22 %). So the outside needs lamp shadows anyway, and then little is left to gain inside.
 
+## Does Cycles look better because it splits triangles?
+
+Cycles can split triangles until each covers about one pixel, and move them by a height texture, but only when told to. **The Cycles pictures above use the same triangles as the engine.** So the scene was drawn again: ground, walls and characters split to about one triangle per pixel at the play camera and really displaced (cobbles 30 mm deep, walls up to 30 mm and characters up to 6 mm, heights worked out from their normal maps), by day with a low sun and at night. 960 x 648 pixels at the scale of 1080p. Share of pixels that differ by more than 20 of 255:
+
+| Compared | Ground, low sun | Ground, night | People | Walls and props |
+| --- | ---: | ---: | ---: | ---: |
+| Cycles, same triangles against split | 30 % | 31 % | 8 to 9 % | 3 to 6 % |
+| Engine, flat ground, against Cycles split | 42 % | 36 % | see below | see below |
+| Engine with relief on the ground, against Cycles split | 24 % | 6 % | | |
+
+Finer geometry shows on rough ground, where stones rise and cast small shadows. On people and walls it hardly shows from 14 m. `deep_relief` in the engine gets most of the same look without extra triangles. People and walls in the engine differ more from Cycles in low sun because their shaded sides are darker; the cause was not looked for.
+
+Two things to know:
+
+- `mathdot_relief_light()` always reads the sharpest mipmap while the view's hit uses a smaller one. From afar that gives false shadows in bands. The test used its own light ray with the same mipmap for both (`rl` in `ground.gd`). Not repaired in the piece yet.
+- The first comparison ran with SDFGI's occlusion on. On this software driver that setting is known to give wrong bounced light, so the later pictures have it off. How much it changed the first table was not checked.
+
+## The polished floor
+
+Nearly all of the difference there is the mirror image of lamps and glowing things in the uneven stone; mirrored people and walls hardly count. Two cheap repairs close it: a corrected formula for lamps with a size (Godot mirrors them twice as wide and far too bright) and a shader piece that keeps the glints of bumps smaller than a pixel. Both are on branch `review/claude-lamp-reflections`, off by default, with numbers and a scene to time in `mathdot/checks/lamp-reflections`. Not timed on a graphics card.
+
 ## Could it run?
 
 **What the engine has** (read in the code): `RenderingDevice` can build acceleration structures and trace rays, through ray queries and through ray tracing pipelines, **only with Vulkan**. In `rendering_device_driver_d3d12.cpp` every one of these functions returns "Ray tracing is not currently supported by the D3D12 driver". Nothing in the renderer uses rays yet.
@@ -80,5 +101,7 @@ If path tracing is wanted later, start with a photo mode or with talks on a card
 ## Run it
 
 `scene.py` (Blender's `bpy` 5.3.1) builds the scene from the public models, `params.py` the lights and camera, `cyc.py` draws in Cycles, `gd.sh` and `render.gd` in the engine, `final.py` compares. Paths are those of the machine it ran on. The models: Sponza, Lantern, Corset, BoomBox and BarramundiFish from Khronos glTF-Sample-Assets, Soldier, Michelle and Xbot from three.js. Their pictures aren't here because Sponza has its own license.
+
+The folder `finer-geometry-and-floor` holds the later scripts: `geo.py`, `cobscene.py` and `tex.py` split and displace, `ground.gd` and `floor.gd` draw in the engine, `cmpf.py` and `flick.py` compare the floor in stills and in motion.
 
 **Found on the way.** Mathdot doesn't compile with `opengl3=no` and the modules CSG, GridMap and others off: `occluder_instance_3d.h` lacks `#include "scene/resources/mesh.h"` and `texture_storage.cpp` lacks `#include "core/config/project_settings.h"`. The usual build isn't affected. Not fixed here.

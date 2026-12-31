@@ -10,7 +10,7 @@
 **Optional finite-state text search (brief 96).** Text search with a finite automaton that can't run out of steps as backtracking does. Optional.  
 *From its notes:* Godot uses a backtracking regular-expression engine, and can exhaust its matching budget before finding a real match. … The existing Mathdot bug fix reports that error but does not recover the match. … A failed compile clears the old automaton. … 100,000-character positive/negative examples took 18.2/22.9 ms from script, and the nested-empty-loop negative took 51.8 ms.  
 *Sources:* [doi 10.1145/363347.363387](https://doi.org/10.1145/363347.363387), [jmeiners.com/efficient-programming-with-components/papers/re](https://www.jmeiners.com/efficient-programming-with-components/papers/regular-expressions.pdf), [swtch.com/~rsc/regexp/regexp1.html](https://swtch.com/~rsc/regexp/regexp1.html)  
-*Where:* [`mathdot/checks/regex-linear`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/regex-linear), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/checks/regex-linear`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/checks/regex-linear), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### On a branch (3)
 
@@ -25,13 +25,13 @@
 **Local owned-project collaboration room (review-only MVP).** A small message room for agents that work on one project.  
 *From its notes:* Blender remains a separate headless asset tool. … This is a prototype room service model, not a native editor class or MCP endpoint. … The trusted local fixture supplies fixed project/session IDs and member names; each member receives a separate in-process capability with its own bound identity. … Torn record/oversize/wrong header fail closed.  
 *Related:* [native-material-mcp-two-client](#native-material-mcp-two-client), [native-owned-scene-authoring](#native-owned-scene-authoring)  
-*Where:* [`mathdot/research/owned-agent-chatroom`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/owned-agent-chatroom), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/owned-agent-chatroom`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/owned-agent-chatroom), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="owned-project-staged-publication"></a>
 **Owned P0 artifact publication and recoverable receipts — research-only.** Save agent results step by step, so a crash leaves nothing half written.  
 *From its notes:* No MCP endpoint, arbitrary path/command/script/remote service. … Cloud-only execution; no PC hardware or game. … The original independent model.js is retained as preliminary simulated CAS vocabulary only: exact source run in hosted V8, 27 assertions, 500 interleaved schedules, zero failures. … A failed write/readback seals; never publish merely because the file exists.  
 *Sources:* [git-scm.com/docs/git-update-ref](https://git-scm.com/docs/git-update-ref), [sqlite.org/atomiccommit.html](https://www.sqlite.org/atomiccommit.html)  
-*Where:* [`mathdot/research/owned-project-staged-publication`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/owned-project-staged-publication), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/owned-project-staged-publication`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/owned-project-staged-publication), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### Works on paper (5)
 
@@ -39,30 +39,30 @@
 **Local agent resource scheduling model.** Model of how several agents share one PC: declare what you read and write, run what doesn't collide.  
 *From its notes:* Pure in-memory scheduling model; it does not import real assets, acquire OS locks, execute commands or mutate Godot. … The local host admits typed jobs against a fixed logical resource catalog and dependency closure with explicit expected revision maps. … Overlapping writes conflict with reads/writes; disjoint work may bypass FIFO. … Cancellation of a staged import in the model doesn't publish a revision, releases locks, and dependent play fails instead of silently using partial data.  
 *Related:* [bosun-mathlab/recoverable-scene-transactions](#bosun-mathlab-recoverable-scene-transactions), [native-import-concurrency](#native-import-concurrency)  
-*Where:* [`mathdot/research/agent-scheduler-model`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/agent-scheduler-model), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/agent-scheduler-model`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/agent-scheduler-model), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="bosun-mathlab-recoverable-scene-transactions"></a>
 **Recoverable scene transactions — small synthetic fixture.** Edits by several agents as safe, repeatable, undoable transactions. Small model.  
 *From its notes:* This independently authored example is a local generic three-cell model, not an engine integration or a service. … It demonstrates durable operation idempotency, invisible staging, atomic publication, and compensating undo without rewinding unrelated edits. … Unknown does not prove either success or failure. … A local MCP host that already validates fixed descriptors, rejects reused request IDs and poisons ambiguous transport failures should keep these safeguards.  
 *Related:* [agent-scheduler-model](#agent-scheduler-model)  
-*Where:* [`mathdot/research/bosun-mathlab/recoverable-scene-transactions`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/bosun-mathlab/recoverable-scene-transactions), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/bosun-mathlab/recoverable-scene-transactions`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/bosun-mathlab/recoverable-scene-transactions), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="frontier-uv-overlap-axis-selector"></a>
 **Conditional exact UV overlap QA: projection-count dispatch (HOLD).** Find overlapping UV triangles faster by picking the best sweep direction; 94 % less work for long diagonals.  
 *From its notes:* For offline validation of UV triangles on a declared integer grid, find pairs whose interiors have positive-area intersection; shared edge/vertex contact is not an overlap. … Intentional UV mirroring/stacking, UV wrap, atlas islands across UDIM, padding and chart identity are not determined here. … BVH 32,824,128; hybrid 23,168,373 (-32.2% vs x/y, -29.4% vs BVH). … Dense hybrid runtime 454 ms vs x/y 396 ms; nested hybrid 1194 vs x/y 1173 and BVH1147; no general replacement.  
 *Sources:* [cs.princeton.edu/courses/archive/spr01/cs598b/papers/cohen95](https://www.cs.princeton.edu/courses/archive/spr01/cs598b/papers/cohen95.pdf), [cs.cornell.edu/courses/cs667/2005sp/readings/gottschalk96.pd](https://www.cs.cornell.edu/courses/cs667/2005sp/readings/gottschalk96.pdf)  
-*Where:* [`mathdot/research/frontier-uv-overlap-axis-selector`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-uv-overlap-axis-selector), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/frontier-uv-overlap-axis-selector`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/frontier-uv-overlap-axis-selector), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="gltf-local-origin-precision-qa"></a>
 **glTF skin asset precision: source-local authoring versus far-origin baked coordinates.** Characters exported far from the origin lose vertices: 24 points became 15 at a million units. Export near the origin.  
 *From its notes:* Actual official Godot 4.8.stable.official.6b1d9928d GLTFDocument import, actual Skeleton3D/Skin/ArrayMesh and actual AnimationPlayer pose; … CPU weighted transform with actual native inputs, not rendered skinning. … Equivalent far-baked representation p_w=T p, J_w=T J, B_w=B T^-1. … Recommend explicit authoring coordinate safety QA, source-local export with separate world placement only, no automatic import/rewrite.  
 *Sources:* [registry.khronos.org/glTF/specs/2.0/glTF-2.0.html](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)  
-*Where:* [`mathdot/research/gltf-local-origin-precision-qa`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/gltf-local-origin-precision-qa), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/gltf-local-origin-precision-qa`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/gltf-local-origin-precision-qa), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="picture-quality-checks"></a>
 **Round eighteen checks: better picture at the same cost.** The test scripts for those seven, among them mipmaps fitted to how the card reads them, and TAA filters.  
 *From its notes:* tex.py, mip.py: brief 135, texels and mipmaps fitted to the card's own read. fit in tex.py is the whole method. … mip2.py: brief 135 against sharpened mipmaps at eleven strengths, written from the maths and not taken from any engine. … taa.py, taa2.py, taa3.py, kern.py: brief 136. kern3.py is the final table (accuracy and steadiness). taa2.py and taa3.py hold the "read the history once" idea, which lost when zooming or turning.  
-*Where:* [`mathdot/research/picture-quality/checks`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/picture-quality/checks), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/picture-quality/checks`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/picture-quality/checks), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### Idea (1)
 
@@ -70,7 +70,7 @@
 **Mathdot offline GPU mathematics workshop (AMD + NVIDIA research proposal).** Plan to use graphics cards for heavy offline math (fitting textures, tables), next to the game renderer.  
 *From its notes:* Research proposal, not a tested GPU implementation. … Keep the real-time renderer on its existing graphical API; a separate offline compute tool can spend seconds or minutes on a mathematical problem and then write ordinary assets, tables or verified reports. … No CUDA or ROCm runtime dependency should be imposed on a shipped game. … Benchmark it where appropriate rather than assume it is faster/slower than either vendor-native SDK.  
 *Sources:* [docs.godotengine.org/en/stable/tutorials/rendering/renderers](https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html), [rocm.docs.amd.com/projects/install-on-windows/en/latest/refe](https://rocm.docs.amd.com/projects/install-on-windows/en/latest/reference/system-requirements.html), [rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/compa](https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/compatibility/compatibilityrad/windows/windows_compatibility.html), [rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_porting_](https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_porting_guide.html) and 2 more in the notes  
-*Where:* [`mathdot/research/offline-gpu-math-workshop`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/offline-gpu-math-workshop), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/offline-gpu-math-workshop`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/offline-gpu-math-workshop), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### Record (1)
 
@@ -87,18 +87,18 @@
 <a id="c-render"></a>
 **Render.** Shared render test scripts, no write-up.  
 *Related:* [c/particles](nature.md#c-particles), [c/bosun-lifting](math.md#c-bosun-lifting)  
-*Where:* [`mathdot/checks/render`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/render), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/checks/render`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/checks/render), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-owned-scene-3d-primitives"></a>
 **Native owned scene 3d primitives.** Agents can build small 3D levels: floors, ramps, walls, a player body, goals, camera and lamp, as one undo step.  
 *From its notes:* MathdotOwnedScene could build 2D rectangles, labels and empty 3D nodes. … Now it can also build a small 3D level: floors, ramps, walls, a player's body, goals, a camera and a light. … Everything still goes through the same single apply, one undo step and one save. … All take kind, name, parent, position (metres, up to 100 each way) and rotation (radians, up to 6.2832 each way).  
-*Where:* [`mathdot/research/native-owned-scene-3d-primitives`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-owned-scene-3d-primitives), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-owned-scene-3d-primitives`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-owned-scene-3d-primitives), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-owned-scene-authoring"></a>
 **Native owned blank project and typed scene authoring pilot — review only.** Agents build a new scene from checked parts, off unless the project turns it on.  
 *From its notes:* Motivated by the Coin Corridor actual MCP component proof: fixed 8-tool catalog could save one pickup move but could not create/select original project or author nodes/UI. … First priority is a real trusted local blank project lifecycle and typed native tree authoring path. … Native build/tests pending by this lane; no PC work. … Project/settings/root/history/typed scene/disk failure seals or refuses; active editor busy/import transient refuses.  
 *Related:* [owned-agent-chatroom](#owned-agent-chatroom)  
-*Where:* [`mathdot/research/native-owned-scene-authoring`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-owned-scene-authoring), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-owned-scene-authoring`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-owned-scene-authoring), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### On a branch (42)
 
@@ -111,13 +111,13 @@
 **Headless preview callback and retained-resource regression.** Editor without a window: preview requests never answered and kept resources in memory. After the repair 515 of 515 answered and about 64 MB less retained in the test.  
 *From its notes:* In the normal headless display driver, EditorResourcePreview.start() returns without starting a worker. … On unmodified code, requests still entered the queue; edited resources remained strongly referenced for the lifetime of the preview singleton and callbacks never fired. … Before: exit 1, 0/515 callbacks, 256 retained refs, 771 failures; … After: exit 0, 515/515 callbacks, 0 retained refs, zero failures; baseline 495009408 B, after 495534314 B.  
 *Related:* [headless-editor-tests](#headless-editor-tests), [headless-save-preview](#headless-save-preview)  
-*Where:* [`mathdot/research/headless-preview-callbacks`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/headless-preview-callbacks), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/headless-preview-callbacks`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/headless-preview-callbacks), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="headless-save-preview"></a>
 **Headless scene save / preview regression.** Saving a scene without a window gave an error from the thumbnail; the repair skips the thumbnail there.  
 *From its notes:* A command-line editor has no rendered viewport to read back. … The previous scene-save path attempted dummy texture readback during thumbnail creation, emitting an error despite saving correctly. … The narrowly scoped fix skips preview generation when in command-line editor mode; it retains the existing native scene-save and dependency behavior. … Stable SHA-256 #: 4/4 but error Parameter "t" is null from dummy rendering texture readback.  
 *Related:* [headless-preview-callbacks](#headless-preview-callbacks)  
-*Where:* [`mathdot/research/headless-save-preview`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/headless-save-preview), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/headless-save-preview`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/headless-save-preview), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="local-readonly-mcp"></a>
 **Local read-only Mathdot MCP prototype.** First tool that lets an agent look at the running editor without changing anything.  
@@ -141,13 +141,13 @@
 **Fixed native animation edit experiment.** Agent tool test: change one animation key with undo.  
 *From its notes:* Original synthetic two-node Skeleton3D/AnimationPlayer scene generated by generate.gd. … One bone ("Root"), two one-second Animation resources ("Rise" and "Control"), each with one native typed position track. … Result marker NATIVE_ANIMATION_EDIT_CHECKS=20 FAILED=0. … Independent second fresh-copy official run: 20/20, exit0, no ERROR.  
 *Related:* [native-animation-mcp-fixture](#native-animation-mcp-fixture), [native-editor-position](#native-editor-position), [native-animation-preview](#native-animation-preview)  
-*Where:* [`mathdot/research/native-animation-fixture`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-animation-fixture), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-animation-fixture`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-animation-fixture), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-animation-inventory"></a>
 **Read-only native animation inventory and candidate eligibility.** Agent tool: list animations and say which may be edited.  
 *From its notes:* This is an independently tested native GDScript inventory for a trusted launcher that has already obtained an authorized animation scope, AnimationPlayer and Skeleton3D. … The fixture itself loads only two exact known original synthetic PackedScene resources by fixed name and SHA-256. … Oversized global structure/labels fail closed, oversized per-track key counts are reported with warnings and no key inspection. … Both duplicate inventory captures compare exactly.  
 *Related:* [native-animation-mcp-fixture](#native-animation-mcp-fixture), [native-animation-fixture](#native-animation-fixture), [native-animation-time-oracle](animation.md#native-animation-time-oracle)  
-*Where:* [`mathdot/research/native-animation-inventory`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-animation-inventory), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-animation-inventory`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-animation-inventory), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-animation-mcp-fixture"></a>
 **Local stdio MCP animation preview fixture.** Agent tool: preview one test animation.  
@@ -159,13 +159,13 @@
 **Native fixed animation preview/inspection fixture.** Agent tool: look at one animation at a chosen time.  
 *From its notes:* This original fixed two-bone Skeleton3D and one-track-pair AnimationPlayer scene is loaded only from its exact known resource path and checked against its fixed SHA-256 before instantiation. … No caller-specified scene, clip, script, property, method, resource path, or arbitrary input. … Actual native official Godot4.8.stable.6b1d9928d: 54/54 checks, exit0, no errors, maximum pose error 1.2287812e-7 (mixed maximum of position distance, time and quaternion dot residual).  
 *Related:* [native-animation-mcp-fixture](#native-animation-mcp-fixture), [native-animation-fixture](#native-animation-fixture), [native-animation-inventory](#native-animation-inventory)  
-*Where:* [`mathdot/research/native-animation-preview`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-animation-preview), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-animation-preview`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-animation-preview), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-animation-regression"></a>
 **Deterministic native animation regression QA.** Agent tool: notice when an animation has changed; small shifts are found, equal ones pass.  
 *From its notes:* Four original tiny fixed two-bone Skeleton3D/AnimationPlayer synthetic scene variants are committed, each with its own exact SHA-256 revision checked before the native load and after the run. … Equivalent rekey adds matching halfway position and rotation keys while preserving the intended motion. … Shifted changes the final root translation by +0.1m. … Equivalent extra rekey no regression: maximum position error 1.3328e-7, time error zero.  
 *Related:* [native-animation-mcp-fixture](#native-animation-mcp-fixture), [native-animation-fixture](#native-animation-fixture)  
-*Where:* [`mathdot/research/native-animation-regression`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-animation-regression), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-animation-regression`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-animation-regression), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-capability-consolidation"></a>
 **Fixture capability negotiation and proposal validation (no write API).** Agent tools say which edits they allow and check a proposal; writes nothing.  
@@ -201,13 +201,13 @@
 **Bounded game diagnostics fixture.** Agent tool: a fixed test run that reports time, errors and checksums.  
 *From its notes:* This is not a generic command or log reader, only an explicitly launched synthetic replay. … GPU timing/memory are null, never fabricated from the headless renderer. … The runner compares only the explicitly scoped elapsed-work median for regression scoring (illustrative 25% threshold, deliberately exceeded by the 10× workload). … Median paired scoped elapsed-time slowdown 10.05x and 8.73x respectively, identical 80 measured process and physics callbacks.  
 *Related:* [native-owned-game-event-log](#native-owned-game-event-log)  
-*Where:* [`mathdot/research/native-game-diagnostics`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-game-diagnostics), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-game-diagnostics`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-game-diagnostics), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-import-asset-proof"></a>
 **Bounded native GLB import and readiness proof.** Agent tools: import a small model and report when it is ready.  
 *From its notes:* Never pass actual game assets to this proof. … No GPU, network, arbitrary input path, external URI resolution or script/method execution interface. … The Python generator authors one embedded GLB: a triangle with 3 UVs, a 2×2 original PNG, a material, one RootJoint bind, normalized skin weights, and one 1-second linear translation clip. … The strict fixture-only gate accepts the exact expected authored JSON and binary payload (not a general-purpose glTF validator).  
 *Related:* [native-import-concurrency](#native-import-concurrency)  
-*Where:* [`mathdot/research/native-import-asset-proof`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-import-asset-proof), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-import-asset-proof`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-import-asset-proof), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-import-concurrency"></a>
 **Native model import concurrency probe (local read-only MCP).** Agent tools: a model import while a game runs and two agents read along.  
@@ -253,50 +253,50 @@
 **Native MCP exported-game class absence.** Proof that the agent tools aren't part of an exported game.  
 *From its notes:* Actual Windows native template built from current-base experimental review # in 639.22 seconds. … The default template intentionally rejected command-line --path overrides. … Do not change that protection for testing. … This is stronger evidence than earlier editor-executable game mode refusal, but not a conclusion about every platform or future service.  
 *Related:* [native-owned-game-event-log](#native-owned-game-event-log)  
-*Where:* [`mathdot/research/native-mcp-export-class-absence`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-mcp-export-class-absence), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-mcp-export-class-absence`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-mcp-export-class-absence), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-microdetail-suite"></a>
 **Fixed synthetic microdetail QA suite.** Runs eight fine-detail tests in one go.  
 *From its notes:* This is a local-only regression runner for eight previously published Mathdot experiments. … It does not modify engine source, set renderer options, launch a service, or accept arbitrary scripts. … A failed required case yields nonzero exit. … Do not regenerate golden reports to make a failure pass; investigate first.  
 *Related:* [native-material-mcp-import-barrier](#native-material-mcp-import-barrier)  
-*Where:* [`mathdot/research/native-microdetail-suite`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-microdetail-suite), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-microdetail-suite`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-microdetail-suite), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-owned-game-event-log"></a>
 **Explicit owned-fixture semantic events and checkpoints — review-only.** Agent tools: a test game reports its events.  
 *From its notes:* It copies only the fixed disposable synthetic fixture and its local adapter/tests, changes two game scripts and adds one read-only optional tool. … No arbitrary introspection, event strings, predicate expression/custom assertion code, RPC process args/path, OS/network controls or general game execution. … Trusted launcher may also explicitly opt into the historical GPU visual flag. … Game-owned checkpoint statuses (pending/passed/failed/indeterminate as appropriate):  
 *Related:* [native-game-diagnostics](#native-game-diagnostics), [native-owned-game-ui-snapshot](#native-owned-game-ui-snapshot), [mcp-owned-coin-scene-acceptance](#mcp-owned-coin-scene-acceptance)  
-*Where:* [`mathdot/research/native-owned-game-event-log`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-owned-game-event-log), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-owned-game-event-log`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-owned-game-event-log), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-owned-game-ui-snapshot"></a>
 **Owned game UI semantic snapshot — fixed disposable profile.** Agent tools: read the buttons and labels of a test game with their places.  
 *From its notes:* No C++ or native engine changes, no production/default enablement. … Original historical fixture was actual native CharacterBody2D/StaticBody2D/Area2D; it did not have a UI. … This is a bounded slice of Signal Lantern wishlist, not general new-project or UI authoring. … A trusted operator may additionally launch with --allow-gpu-visual and request existing start_fixture_live visual=true; the UI snapshot can report capture_context_available only with a real hardware RenderingDevice.  
 *Related:* [native-owned-game-event-log](#native-owned-game-event-log), [native-import-concurrency](#native-import-concurrency), [mcp-owned-coin-scene-acceptance](#mcp-owned-coin-scene-acceptance)  
-*Where:* [`mathdot/research/native-owned-game-ui-snapshot`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-owned-game-ui-snapshot), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-owned-game-ui-snapshot`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-owned-game-ui-snapshot), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-owned-scene-local-host"></a>
 **Fixed local owned-scene host fixture (review-only).** Local adapter for that scene builder.  
 *From its notes:* Companion to native MathdotOwnedScene at # (native fixture and scope). … This adds a local in-process GDScript adapter and isolated test launcher, not a network server or a new globally enabled engine feature. … No retry of mutations after an uncertain error. … Native failures may seal host and clear cached entries/token; responses preserve commit-attempted, rolled-back and disk-write-attempted signals, never silently retry.  
 *Related:* [native-owned-scene-stdio-host](#native-owned-scene-stdio-host)  
-*Where:* [`mathdot/research/native-owned-scene-local-host`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-owned-scene-local-host), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-owned-scene-local-host`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-owned-scene-local-host), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-owned-scene-stdio-host"></a>
 **Bounded local stdio MCP owned-scene fixture (review-only).** The scene builder as a local tool server.  
 *From its notes:* This is an actual local stdio JSON-RPC/MCP client/server fixture over the verified fixed owned-scene adapter, not a general-purpose MCP control bridge. … Parent revision #: native local adapter integration was validated by root in five clean isolated profiles, 154 checks; only explicit save changed the fixed scene. … This new stdio successor still requires its own native test on matching editor build. … Do not run this launcher for an untrusted editor executable or project.  
 *Sources:* [modelcontextprotocol.io/specification/2025-06-18/basic/trans](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports)  
 *Related:* [native-owned-scene-local-host](#native-owned-scene-local-host), [native-material-mcp-fixture](#native-material-mcp-fixture), [native-terrain-mcp-fixture](#native-terrain-mcp-fixture)  
-*Where:* [`mathdot/research/native-owned-scene-stdio-host`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-owned-scene-stdio-host), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-owned-scene-stdio-host`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-owned-scene-stdio-host), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-project-manifest"></a>
 **Trusted project manifest native read-only inventory experiment.** Agent tools: list the files of a project and notice changes.  
 *From its notes:* Launcher generates two original small synthetic projects in isolated temporary directories, with different scene/resource layouts and fixed local allowlisted logical IDs. … Exact manifest SHA-256 is the revision; existing declared file bytes are verified before and after capture. … Explicit planned missing resources report missing; changed or deleted previously-present bytes refuse stale revision. … Unlisted dependencies and unsupported resource types fail closed.  
 *Related:* [native-project-validation-fixture](#native-project-validation-fixture), [native-agent-interface](#native-agent-interface)  
-*Where:* [`mathdot/research/native-project-manifest`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-project-manifest), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-project-manifest`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-project-manifest), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-project-validation-fixture"></a>
 **Native headless fixed-project validation report.** Agent tools: check a project for missing files and broken scripts.  
 *From its notes:* Native report uses a fixed SceneTree validator. … Clean and warning-only projects load/instantiate the exact PackedScene with script and Curve and free it without attaching to the running tree. … Error prerequisites suppress scene load/instantiation. … Native script parse diagnostic is intentional for the broken fixture and explicitly checked; no arbitrary file scan or loading.  
 *Related:* [native-project-manifest](#native-project-manifest)  
-*Where:* [`mathdot/research/native-project-validation-fixture`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-project-validation-fixture), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-project-validation-fixture`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-project-validation-fixture), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-release-mcp-dual-era"></a>
 **Dual-era local release-fixture protocol proof.** Tool server that speaks the old and the new protocol.  
@@ -315,7 +315,7 @@
 **Native release-pack fixture.** Test that packs a small project and checks its content.  
 *From its notes:* A bounded original synthetic Godot project, one fixed Linux export preset, one scene/script and a Curve dependency. … Trusted launcher only: python run.py /absolute/local/godot (or PATH godot). … No arbitrary caller project, profile, command or output arguments. … Then bad named preset and missing preset file in a local temporary copy must fail actual native command with no generated pack.  
 *Related:* [native-release-mcp-fixture](#native-release-mcp-fixture)  
-*Where:* [`mathdot/research/native-release-pack-fixture`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-release-pack-fixture), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-release-pack-fixture`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-release-pack-fixture), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-structural-scene-edit"></a>
 **Native typed scene editing (fixture-only review).** Agent tools: add, move and remove objects in a test scene.  
@@ -326,12 +326,12 @@
 <a id="native-terrain-edit-fixture"></a>
 **Fixture-only heightfield grid edits.** Agent tools: change height values of a small terrain without touching a shared copy.  
 *From its notes:* A Godot 4.8 EditorPlugin test, no native C++ patches or MCP endpoint. … Fixed script-local synthetic scene has two CollisionShape3D nodes sharing one original 4×3 HeightMapShape3D. … Capture snapshots bounded cell arrays, both native shape/node IDs, exact fixture root and editor history version. … Copy-on-write validation preflights and checks postcondition, seals fixture service if postcondition fails; does not claim atomic recovery from arbitrary postcommit errors.  
-*Where:* [`mathdot/research/native-terrain-edit-fixture`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-terrain-edit-fixture), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-terrain-edit-fixture`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-terrain-edit-fixture), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-terrain-mcp-diagnostics"></a>
 **Fixed terrain per-cell diagnostics successor (UNRUN / review only).** The same with clearer refusals.  
 *From its notes:* Ridge Courier challenge observed a legitimate requested terrain row batch x0..3,z1 heights [-.5,0,.5,1] refused with only "no change" because x2 was already .5. … Changed-only explicit resubmit x0,1,3 succeeded, stale request refused, native undo restored original. … Original project, scenes and plugin.cfg bytes preserved. … apply_fixture_terrain: same original bounded atomic transaction, now returns diagnostics on cell validation failures and success.  
-*Where:* [`mathdot/research/native-terrain-mcp-diagnostics`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-terrain-mcp-diagnostics), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-terrain-mcp-diagnostics`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-terrain-mcp-diagnostics), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-terrain-mcp-fixture"></a>
 **Fixed terrain grid local stdio MCP proof.** The same through a local tool server.  
@@ -343,7 +343,7 @@
 **Trusted registered role native editor fixture.** Agent tools: edit objects by their role (target, lamp) instead of by name.  
 *From its notes:* Two original synthetic scenes retain distinct root names (Gallery and Observatory), paths and real hierarchy/mesh types (BoxMesh, SphereMesh). … Internal launcher/test-owned profile registry maps fixed target/control/lamp roles to native nodes, no canonical filename or root rename, caller paths, arbitrary property/method/script/commands, or actual project data. … Protected shared material aliases preserved via COW. … A single native EditorUndoRedoManager action for four fields.  
 *Related:* [native-structural-scene-edit](#native-structural-scene-edit)  
-*Where:* [`mathdot/research/registered-role-edit`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/registered-role-edit), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/registered-role-edit`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/registered-role-edit), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="unified-fixture-studio"></a>
 **Unified local synthetic fixture studio (one MCP endpoint).** Agent tools: one local server for materials, animation and imports.  
@@ -356,31 +356,31 @@
 <a id="c-earlier-tests"></a>
 **Were the earlier tests done correctly?.** Audit of the recorded results: pictures and correctness hold up in a rerun, many speed claims don't (some couldn't have shown a loss under 25 %). 116 checks lack data to verify.  
 *From its notes:* Checked on 2026-12-30 by Claude in the cloud, for the research from before the applied-research batches. … Engine: mathdot-4.8 at 880e4780c3, built on Linux. … Cutout textures, "88.9% less error": that compares with plain mipmaps. … Rows failed where w = dd + aterm was below about 2e-13, and passed above it. w w w drops below the smallest normal 32-bit number there, so the driver most likely computes 1 / (w sqrt(w)) as one over the root of w w w.  
-*Where:* [`mathdot/checks/earlier-tests`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/earlier-tests), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/checks/earlier-tests`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/checks/earlier-tests), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-gpu-paired-fixtures"></a>
 **Quantitative paired real GPU microdetail fixture.** Runner for paired picture and time tests of fine-detail shaders on a Radeon card.  
 *From its notes:* Local fixed experiments; tested on AMD Radeon RX 9060 XT Vulkan 1.4.367 Forward+, native editor Windows SHA # (d58d013 plus tested LTC2 includes). … Only deterministic phase in place of TIME, forced mode branch, and a calibration ramp are inserted in copied shaders. … All sampled shader color predictions within three 8-bit levels (max .00381); no observed accepted raw red envelope flags (includes 3/255 color slack, not a FP32 formal proof).  
-*Where:* [`mathdot/research/native-gpu-paired-fixtures`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-gpu-paired-fixtures), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-gpu-paired-fixtures`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-gpu-paired-fixtures), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-gpu-smoke"></a>
 **Real Vulkan fixture smoke test: LTC2 shader include regression.** Short graphics card test that the area light and other shaders compile and draw.  
 *From its notes:* It rejects shader or script errors independently of process exit and reports retained logs/images/summary path. … Fixed frame cap and process timeout; no arbitrary scene selection, no production project edit. … First non-headless renderer smoke produced images and exited 0, but 120 ERROR lines per scene, all shader parse errors rooted in mathdot_ltc2_uv being undefined in the area-light include (downstream pipeline nulls).  
 *Related:* [native-area-gi-smoke](bounced-light.md#native-area-gi-smoke)  
-*Where:* [`mathdot/research/native-gpu-smoke`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-gpu-smoke), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/native-gpu-smoke`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/native-gpu-smoke), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### Works on paper (8)
 
 <a id="agent-rig-validation"></a>
 **Bounded native rig readiness fixture.** A small, closed test that a rig, its skin and a clip fit together before use.  
 *From its notes:* Working prototype, not an engine feature or importer. … Uses an original two-bone three-vertex mesh, identity mesh/skeleton spaces, direct sibling nodes under one fixture container, one named animation library clip. … No filesystem paths are accepted, and no asset is attached to the SceneTree or played. … Independently rerun on default-only Mathdot 4.8 headless fix gate binary #: all eight fixture reports matched, VALIDATION_FAILURES=0.  
-*Where:* [`mathdot/research/agent-rig-validation`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/agent-rig-validation), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/agent-rig-validation`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/agent-rig-validation), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="bc4-quality-editor-wrapper"></a>
 **BC4 quality editor wrapper (unregistered source review).** Editor tool around the better BC4 search; never registered in the engine.  
 *From its notes:* These dedicated files are deliberately not registered in ClassDB yet. … No shared registration edit, no core/default/import/profile change, no PC/GPU. … Explicit static API MathdotBC4Quality.compress_r8(source: Image, quality_mode: int, exact_node_budget: int=8000000) - Dictionary. … Output creation failure returns native baseline.  
 *Related:* [periodic-uv-editor-authoring-helper](textures.md#periodic-uv-editor-authoring-helper), [native-editor-run-snapshot](#native-editor-run-snapshot)  
-*Where:* [`mathdot/research/bc4-quality-editor-wrapper`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/bc4-quality-editor-wrapper), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/bc4-quality-editor-wrapper`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/bc4-quality-editor-wrapper), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="editor-doc-lifecycle"></a>
 **Deferred editor documentation work after shutdown.** The editor can crash on exit when documentation is still being built. Reproduced and patched in a test.  
@@ -423,7 +423,7 @@
 <a id="agent-game-challenge-plan"></a>
 **Independent miniature game-building challenge: MCP-first, measured source fallback.** Plan for letting several agents each build a small game through Mathdot's agent interface.  
 *From its notes:* Do not start game development until root confirms the renderer backlog is cleared. … A task is not satisfied by simply rerunning old fixture tests. … Independent preview root y=t/tip(cos(pit/2),t+sin(pit/2),0) error =1e-6 on known fixture. … MCP-only component opportunity: native terrain fixed 4×3 height grid read, one editable row z=1 x0..3 with exact expected prior values and heights -0.5,0,.5,1, confirm physics height data/extrema/shared control, stale refusal and undo.  
-*Where:* [`mathdot/research/agent-game-challenge-plan`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/agent-game-challenge-plan), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/agent-game-challenge-plan`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/agent-game-challenge-plan), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="native-agent-interface"></a>
 **Native agent compatibility: initial design and baseline.** First design for agent tools in the engine, with a list of existing ones and their licenses.  
@@ -436,7 +436,7 @@
 **Typed local animation binding diagnostic — design / HOLD.** Agent tools: design for checking which bone an animation track moves.  
 *From its notes:* This is a separate research-only design, not an exposed editor class, MCP endpoint, automation controller or capability grant. … The result is an ephemeral structural-binding report, not a cache readiness or playback/weight/retargeting assertion. … Parent native fixture independently confirmed valid Hand moves x=2, missing OldHand leaves both bone and skeleton node at zero with no warning/error; disabled stays unchanged, node-only transform moves x=2.  
 *Related:* [native-agent-interface](#native-agent-interface), [frontier-rendering-labs/character-focus-authored-cell](speed.md#frontier-rendering-labs-character-focus-authored-cell)  
-*Where:* [`mathdot/research/typed-animation-binding-design`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/typed-animation-binding-design), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/typed-animation-binding-design`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/typed-animation-binding-design), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### Right but tiny (1)
 
@@ -445,32 +445,32 @@
 *From its notes:* Finite binary32 1e20 can give infinite squared length and resulting zero vector; … For native binary32 values, binary64 squares are safely representable (minimum squared magnitude 2^−298, maximum below 2^256, sum below 2^258), so widened normalization is a particularly strong comparator; for native binary64, this approach does not suffice. … When n=(1,1,-1)/sqrt(3), P(n)=-n, cross exactly zero. … It passed these synthetic error tolerances but minimum cross length 1.86e−9.  
 *Sources:* [doi 10.1145/3061665](https://doi.org/10.1145/3061665), [doi 10.1145/355769.355771](https://doi.org/10.1145/355769.355771), [jcgt.org/published/0006/01/01/](https://jcgt.org/published/0006/01/01/)  
 *Related:* [surfacetool-max-normal-scale-qa](geometry.md#surfacetool-max-normal-scale-qa)  
-*Where:* [`mathdot/research/obj-normal-dummy-tangent-qa`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/obj-normal-dummy-tangent-qa), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/obj-normal-dummy-tangent-qa`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/obj-normal-dummy-tangent-qa), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 ### Record (11)
 
 <a id="c-round17-18-integration"></a>
 **Research briefs 133–137: integration scope.** Which of briefs 133 to 137 were taken: wandering, surface flow and offline tools yes, two shaders no.  
 *From its notes:* Reviewed against stable mathdot-4.8 base #. … 133: optional MathdotDeadlineWalk, deadline-conditioned discrete wandering, from review/deadline-walk (14f000f0). … 134: optional MathdotSurfaceFlow, fixed connected genus-zero mesh vorticity, from review/surface-flow (582522dd). … 135: opt-in offline fitted color-texture baker, DDS mip chains and optional BC7, from review/fitted-color-textures (ca8eeb27).  
-*Where:* [`mathdot/checks/round17-18-integration`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/round17-18-integration), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/checks/round17-18-integration`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/checks/round17-18-integration), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="frontier-rendering-labs"></a>
 **Mathdot frontier graphics labs (review only).** Folder of small Godot test projects for the ideas below.  
 *From its notes:* All three actual Godot 4.8 official headless scenes started without script errors. … 512-regions median setup+queries 7.27ms vs dense eigensolution45.95ms, 48-regions .92ms vs .40ms (dense faster). … 512 q=.995 mean midpoint error .00236% vs equal-or-fewer-step Neumann25.28% and truncated Chebyshev239.98%; adversarial synthetic spectra. … Measured JS fixed64 173ms vs grid64 305ms and grid144585ms in one repeated run; excluding shared footprint setup.  
 *Sources:* [doi 10.1145/3072959.3073620](https://doi.org/10.1145/3072959.3073620), [gerard-meurant.fr/mmq_1993.pdf](https://gerard-meurant.fr/mmq_1993.pdf), [homepages.inf.ed.ac.uk/ksubr/Files/Papers/ToG2025SpectralLTO](https://homepages.inf.ed.ac.uk/ksubr/Files/Papers/ToG2025SpectralLTO.pdf), [dlmf.nist.gov/10.12](https://dlmf.nist.gov/10.12) and 7 more in the notes  
 *Related:* [gpu-acceptance-shortlist](speed.md#gpu-acceptance-shortlist), [vrs-breakpoint-challenge](speed.md#vrs-breakpoint-challenge)  
-*Where:* [`mathdot/research/frontier-rendering-labs`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/frontier-rendering-labs), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="frontier-rendering-labs-research"></a>
 **Research.** Scripts behind the demos.  
 *Related:* [c/scent-tracker](physics.md#c-scent-tracker), [c/skinning](animation.md#c-skinning)  
-*Where:* [`mathdot/research/frontier-rendering-labs/research`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/research), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/research`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/frontier-rendering-labs/research), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="graphics-first-handoff"></a>
 **Graphics-first handoff (2026-12-29).** Dots' handoff of 2026-12-29: 9 of 12 hardware tests passed, 3 failed (later shown to be faults of the tests).  
 *From its notes:* Claude handles implementation and PC validation for now. … This document is a research and test queue, not a merge or source reservation. … A 5,049 byte R8 trilinear lookup (33×17×9) represents normalized overlap shape and angle; model max error ~.3552 percentage points vs existing smoothstep ~15.5+ points. … 798,377 interval checks; localized synthetic candidate counts ~42% lane and ~37% subgroup lower (not GPU time).  
 *Sources:* [jcgt.org/published/0008/02/01/](https://jcgt.org/published/0008/02/01/), [docs.godotengine.org/en/stable/tutorials/3d/global_illuminat](https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_sdfgi.html), [docs.unity.com/en-us/engine/6000.5/manual/lighting-overview/](https://docs.unity.com/en-us/engine/6000.5/manual/lighting-overview/lighting/probevolumes/fixissues/troubleshoot-light-leaks), [research.nvidia.com/publication/2024-07_area-restir-resampli](https://research.nvidia.com/publication/2024-07_area-restir-resampling-real-time-defocus-and-antialiasing)  
-*Where:* [`mathdot/research/graphics-first-handoff`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/graphics-first-handoff), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/graphics-first-handoff`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/graphics-first-handoff), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="graphics-gpu-budget-handoff"></a>
 **Graphics research handoff — GPU budget, 2026-12-29 evening.** Long handoff list of rendering ideas with links and commits.  
@@ -482,30 +482,30 @@
 <a id="headless-editor-tests"></a>
 **Headless editor tests.** A test file for the editor without a window; no write-up.  
 *Related:* [periodic-uv-editor-authoring-helper](textures.md#periodic-uv-editor-authoring-helper), [headless-preview-callbacks](#headless-preview-callbacks)  
-*Where:* [`mathdot/research/headless-editor-tests`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/headless-editor-tests), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/headless-editor-tests`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/headless-editor-tests), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="independent-checks"></a>
 **Independent research check — 2026-12-28.** Repeats of other results: stored normal packing holds in 102,604 trials.  
 *From its notes:* Bosun's exact additive ledger and octahedral vector witness were copied without alteration in #. … Independent V8 run of both seeds reproduced 51,302 vectors and 102,604 paired 16/24-bit trials (zero pointwise regression), chart-seam counterexample and signed-zero controls. … The existing unsigned 16+16 format and tangent sign half-range differ from Bosun's nominal budgets. … General point-sampled sky baseline checker was better in all 32 cases, and sharp/impulse had counterexamples.  
-*Where:* [`mathdot/research/independent-checks`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/independent-checks), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/independent-checks`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/independent-checks), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="mcp-challenge-coin-corridor"></a>
 **Coin Corridor — original miniature game / measured MCP-first challenge.** A small test game for agent tools; every step written as source, none through the tools.  
 *From its notes:* This original, synthetic 2D game is one independent agent lane of Mathdot's practical authoring challenge, base main #. … MCP-only phase: actual trusted fixed local stdio playtest host, MCP 2025-11-25 initialize and tools/list, console engine SHA06ED7C976FD01807AF9D14138F8DA2FCC60244ACB1D5FE14F3648A86D2A2404A; paired verified GUI SHA246CBC047FC9BF71BD7B6EAD9DF4B3C090BC674BD1CE9E5BA5D0C01B46C59CA8. … Host SHA72A5BB916835922AD29042A21EF86E6DA5D01E066EF09BAA5F927E5646B28B6E.  
 *Related:* [mcp-game-challenge](#mcp-game-challenge), [native-owned-game-event-log](#native-owned-game-event-log), [mcp-owned-coin-scene-acceptance](#mcp-owned-coin-scene-acceptance)  
-*Where:* [`mathdot/research/mcp-challenge-coin-corridor`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/mcp-challenge-coin-corridor), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/mcp-challenge-coin-corridor`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/mcp-challenge-coin-corridor), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="mcp-game-challenge"></a>
 **Ridge Courier — original miniature MCP challenge.** Another small test game; authoring through the tools was blocked at that time.  
 *From its notes:* Stage A: blocked for original game authoring, successful genuine local stdio MCP fixed-component proof. … Stage B: complete playable source fallback, native headless 16/16 checks, and actual own-game viewport menu/play visual proof. … No part of this original game was authored via MCP. … This is a new isolated synthetic primitive game, not an old fixture renamed, not a primary game project, no assets/audio/saves/network, no editor interaction required.  
 *Related:* [mcp-challenge-coin-corridor](#mcp-challenge-coin-corridor), [native-owned-game-event-log](#native-owned-game-event-log)  
-*Where:* [`mathdot/research/mcp-game-challenge`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/mcp-game-challenge), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/mcp-game-challenge`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/mcp-game-challenge), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="mcp-owned-coin-scene-acceptance"></a>
 **Owned authored coin game: end-to-end acceptance fixture.** Test that a scene built by the agent tools can be played.  
 *From its notes:* Depends on the actual fixed scene-authoring stdio host review/native-owned-scene-stdio-host # (matching native editor from owned-scene authoring review). … This is a new original test game, not the earlier fixed pickup fixture. … If any host/geometry/runtime failure occurs, report it, preserve evidence and do not replace the actual saved artifact with a hand-authored lookalike. … Preserve input timing/route failures rather than editing assertions.  
 *Related:* [native-structural-scene-edit](#native-structural-scene-edit), [native-owned-game-event-log](#native-owned-game-event-log), [mcp-challenge-coin-corridor](#mcp-challenge-coin-corridor)  
-*Where:* [`mathdot/research/mcp-owned-coin-scene-acceptance`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/mcp-owned-coin-scene-acceptance), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
+*Where:* [`mathdot/research/mcp-owned-coin-scene-acceptance`](https://github.com/kasherdata/Mathdot/tree/550a3376b12d4e7916a9717890997a295bb1a25c/mathdot/research/mcp-owned-coin-scene-acceptance), branch `mathdot-4.8`, commit 550a3376b1, 2026-12-31
 
 <a id="visible-quality-routing"></a>
 **Visible-quality first: practical material and geometry acceptance routing.** Dots' list of which visible improvements to test first, by effect.  
