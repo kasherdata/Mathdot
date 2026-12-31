@@ -440,11 +440,10 @@ void GI::SDFGI::create(RID p_env, const Vector3 &p_world_position, uint32_t p_re
 
 	{
 		RD::TextureFormat tf_render = tf_sdf;
-		tf_render.format = RD::DATA_FORMAT_R32_UINT;
-		tf_render.usage_bits |= RD::TEXTURE_USAGE_STORAGE_ATOMIC_BIT; // The upper 16 bits rank surfaces that share a cell.
+		tf_render.format = RD::DATA_FORMAT_R16_UINT;
 		render_albedo = create_clear_texture(tf_render, "SDFGI Render Albedo");
-		tf_render.usage_bits &= ~RD::TEXTURE_USAGE_STORAGE_ATOMIC_BIT;
 
+		tf_render.format = RD::DATA_FORMAT_R32_UINT;
 		render_emission = create_clear_texture(tf_render, "SDFGI Render Emission");
 		render_emission_aniso = create_clear_texture(tf_render, "SDFGI Render Emission Aniso");
 

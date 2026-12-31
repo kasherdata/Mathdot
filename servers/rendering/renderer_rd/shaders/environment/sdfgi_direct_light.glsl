@@ -237,13 +237,9 @@ void main() {
 		{
 			// A surface at an angle adds up the light of two or three faces, by how much it leans toward each. That is right for light from
 			// one direction, but light from all around would count too often.
-			float lean = 1.0;
-			uint axes = (valid_aniso | (valid_aniso >> 3)) & 7u;
-			if ((axes & (axes - 1u)) != 0u) {
-				vec3 away = voxel_normal(uint(params.cascade), positioni, params.grid_size);
-				lean = dot(away, away) > 0.5 ? 1.0 / dot(abs(away), vec3(1.0)) : (axes == 7u ? 0.577 : 0.707);
-				lean = min(1.0, lean * 1.2); // What reading the voxels loses at the steps of such a surface, measured under even light.
-			}
+			// The numbers are 1 / sqrt(2) and 1 / sqrt(3), times 1.2 for what reading the voxels loses at the steps of such a surface.
+			int axes = bitCount((valid_aniso | (valid_aniso >> 3)) & 7u);
+			float lean = axes == 3 ? 0.69 : (axes == 2 ? 0.85 : 1.0);
 			ivec3 world_voxel = cascades.data[params.cascade].probe_world_offset * (BLOCKS * 2 / (params.probe_axis_size - 1)) + positioni;
 			ivec3 block_base = (world_voxel - 1) >> 1;
 			vec3 block_fraction = mix(vec3(0.25), vec3(0.75), equal(world_voxel & 1, ivec3(0)));

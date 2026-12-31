@@ -100,6 +100,9 @@ void DetailGI::init(bool p_sky_is_array) {
 	if (sky_is_array) {
 		defines += "\n#define USE_RADIANCE_OCTMAP_ARRAY\n";
 	}
+	if (RD::get_singleton()->get_device_type() == RenderingDeviceEnums::DEVICE_TYPE_CPU) {
+		defines += "\n#define CONSTANT_CASCADES\n"; // The software driver doesn't read textures right by an index that differs between neighbors.
+	}
 	shader.initialize(modes, defines);
 	shader_version = shader.version_create();
 	for (int i = 0; i < MODE_MAX; i++) {

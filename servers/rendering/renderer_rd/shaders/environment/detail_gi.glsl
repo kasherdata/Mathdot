@@ -4,6 +4,10 @@
 
 #VERSION_DEFINES
 
+#ifndef CONSTANT_CASCADES
+#extension GL_EXT_nonuniform_qualifier : require
+#endif
+
 // Detailed bounced light.
 //
 // SDFGI keeps light in probes that stand more than a meter apart, so it can't show how
@@ -199,19 +203,47 @@ vec3 sky_light(vec3 world_dir) {
 #endif
 }
 
+// Reads one of the cascades where a ray hits. Neighboring rays can hit in different ones, so the index has to be marked as
+// non-uniform. Without that, all of them may read the cascade of one ray, even though the index comes from a loop.
+// The software driver Lavapipe reads the wrong places with that mark. There, each cascade is read by a constant number.
+#ifdef CONSTANT_CASCADES
+#define CASCADE_READER(m_name, m_textures) \
+	vec4 m_name(uint c, vec3 uvw) { \
+		switch (c) { \
+			case 0u: return textureLod(sampler3D(m_textures[0], linear_sampler), uvw, 0.0); \
+			case 1u: return textureLod(sampler3D(m_textures[1], linear_sampler), uvw, 0.0); \
+			case 2u: return textureLod(sampler3D(m_textures[2], linear_sampler), uvw, 0.0); \
+			case 3u: return textureLod(sampler3D(m_textures[3], linear_sampler), uvw, 0.0); \
+			case 4u: return textureLod(sampler3D(m_textures[4], linear_sampler), uvw, 0.0); \
+			case 5u: return textureLod(sampler3D(m_textures[5], linear_sampler), uvw, 0.0); \
+			case 6u: return textureLod(sampler3D(m_textures[6], linear_sampler), uvw, 0.0); \
+			default: return textureLod(sampler3D(m_textures[7], linear_sampler), uvw, 0.0); \
+		} \
+	}
+#else
+#define CASCADE_READER(m_name, m_textures) \
+	vec4 m_name(uint c, vec3 uvw) { \
+		return textureLod(sampler3D(m_textures[nonuniformEXT(c)], linear_sampler), uvw, 0.0); \
+	}
+#endif
+CASCADE_READER(read_sdf, sdf_cascades)
+CASCADE_READER(read_light, light_cascades)
+CASCADE_READER(read_aniso0, aniso0_cascades)
+CASCADE_READER(read_aniso1, aniso1_cascades)
+
 vec3 voxel_light(uint c, vec3 uvw, vec3 ray_dir) {
 	vec2 e = vec2(0.5 / sdfgi.grid_size.x, 0.0);
 	vec3 n = vec3(
-			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.xyy, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.xyy, 0.0).r,
-			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.yxy, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.yxy, 0.0).r,
-			textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw + e.yyx, 0.0).r - textureLod(sampler3D(sdf_cascades[c], linear_sampler), uvw - e.yyx, 0.0).r);
+			read_sdf(c, uvw + e.xyy).r - read_sdf(c, uvw - e.xyy).r,
+			read_sdf(c, uvw + e.yxy).r - read_sdf(c, uvw - e.yxy).r,
+			read_sdf(c, uvw + e.yyx).r - read_sdf(c, uvw - e.yyx).r);
 	float slope = dot(n, n);
 	n = slope > 1e-10 ? n * inversesqrt(slope) : -ray_dir;
 	n = dot(n, ray_dir) > 0.0 ? -n : n;
 
-	vec3 light = textureLod(sampler3D(light_cascades[c], linear_sampler), uvw, 0.0).rgb;
-	vec4 aniso0 = textureLod(sampler3D(aniso0_cascades[c], linear_sampler), uvw, 0.0);
-	vec3 aniso1 = vec3(aniso0.a, textureLod(sampler3D(aniso1_cascades[c], linear_sampler), uvw, 0.0).rg);
+	vec3 light = read_light(c, uvw).rgb;
+	vec4 aniso0 = read_aniso0(c, uvw);
+	vec3 aniso1 = vec3(aniso0.a, read_aniso1(c, uvw).rg);
 	float facing = dot(max(vec3(0.0), n * aniso0.rgb), vec3(1.0)) + dot(max(vec3(0.0), -n * aniso1), vec3(1.0));
 	return light * facing * sdfgi.cascades[c].exposure_normalization * sdfgi.energy;
 }
@@ -332,7 +364,7 @@ bool visible_light(vec3 seen, vec4 surface, out vec3 light) {
 			vec3 p = (world_pos - sdfgi.cascades[c].position) * sdfgi.cascades[c].to_cell;
 			if (all(greaterThan(p, vec3(2.0))) && all(lessThan(p, sdfgi.grid_size - 2.0))) {
 				// Things that move aren't in the voxels.
-				known = textureLod(sampler3D(sdf_cascades[c], linear_sampler), p / sdfgi.grid_size, 0.0).r * 255.0 < 1.5;
+				known = read_sdf(c, p / sdfgi.grid_size).r * 255.0 < 1.5;
 				if (known) {
 					light = voxel_light(c, p / sdfgi.grid_size, world_dir);
 				}
@@ -525,19 +557,14 @@ void main() {
 	}
 	vec3 normal = vec3(0.0);
 	normal[face % 3u] = face < 3u ? 1.0 : -1.0;
-	uint axes = (faces | (faces >> 3)) & 7u;
-	if ((axes & (axes - 1u)) != 0u) {
-		// At an angle, look where the surface looks and not along the grid, or else half of the rays end in the surface itself.
-		vec3 away = voxel_normal(params.cascade, voxel, sdfgi.grid_size);
-		normal = dot(away, normal) > 0.1 ? away : normal;
-	}
+
 
 	vec3 offset = vec3(vec2(pcg2d(uvec2(packed_position & 0x1FFFFFu, face + params.cascade * 8u)) >> 8u) / 16777216.0, 0.0);
 	vec3 r = fract(offset + float(visit & 0xFFFFu) * vec3(0.7548776662, 0.5698402910, 0.0));
 	vec3 dir = cosine_direction(r.xy, normal);
 
 	float to_cell = sdfgi.cascades[params.cascade].to_cell;
-	vec3 origin = sdfgi.cascades[params.cascade].position + (vec3(voxel) + 0.5 + normal * 1.75) / to_cell;
+	vec3 origin = sdfgi.cascades[params.cascade].position + (vec3(voxel) + 0.5 + normal) / to_cell;
 
 	vec3 light;
 	float hit_distance;
