@@ -25,7 +25,7 @@ template<class F> Aff affine(F f){P b=f({0,0}),a=f({1,0}),c=f({0,1});return {b,{
 bool refract(V d,V normal,double n1,double n2,V &t,double &T){double ca=-dot(d,normal),eta=n1/n2,k=1-eta*eta*(1-ca*ca);if(ca<=0||k<=0)return false;double cb=sqrt(k);t=add(mul(d,eta),mul(normal,eta*ca-cb));double rs=(n1*ca-n2*cb)/(n1*ca+n2*cb),rp=(n2*ca-n1*cb)/(n2*ca+n1*cb);T=1-.5*(rs*rs+rp*rp);return true;}
 struct Prism{double x,z,w,h,s,thick;};
 vector<Prism> prisms={{-.60,0,.035,.65,.58,.018},{-.16,0,.039,.65,.42,.016},{.34,0,.040,.65,-.53,.018}};
-const double H=2.8, xmin=-1.0,xmax=1.5,zmin=-.59,zmax=.59;const int W=320,K=160;
+const double H=2.8, xmin=-2.25,xmax=2.55,zmin=-.59,zmax=.59;const int W=600,K=160;
 const double dx=(xmax-xmin)/W,dz=(zmax-zmin)/K;
 using Image=vector<V>;
 struct Stats{double launch=0,accepted=0,transmitted=0,blocked=0,receiver=0;int refused=0;};
@@ -54,7 +54,7 @@ Image render(vector<pair<double,V>> sp,vector<pair<V,double>> rays,bool straight
  auto F=affine([&](P a){return reach(a,0);});double jac=abs(F.a[0]*F.c[1]-F.a[1]*F.c[0]);if(jac<1e-8){st.refused++;continue;}
  double A=area(q); st.accepted+=flux*A*col[1];double ty=flux*T1*T2;st.transmitted+=ty*A*col[1];
  V density=mul(col,ty/jac);Poly footprint;for(auto a:q)footprint.push_back(F(a));raster(im,footprint,density,1,msaa);
- if(blocker){auto B=affine([&](P a){return reach(a,.9);});auto b=boxpre(q,B,{-.28,-.12},{.02,.13});st.blocked+=ty*area(b)*col[1];Poly cut;for(auto a:b)cut.push_back(F(a));raster(im,cut,density,-1,msaa);}
+ if(blocker){auto B=affine([&](P a){return reach(a,.9);});auto b=boxpre(q,B,{-.61,-.12},{-.49,.13});st.blocked+=ty*area(b)*col[1];Poly cut;for(auto a:b)cut.push_back(F(a));raster(im,cut,density,-1,msaa);}
  }for(auto c:im)st.receiver+=c[1]*dx*dz;return im;}
 void save(Image const&im,string file){ofstream f(file,ios::binary);f.write((char*)im.data(),im.size()*sizeof(V));}
 double error(Image const&a,Image const&b){double s=0,d=0;for(int i=0;i<W*K;i++)for(int k=0;k<3;k++){s+=pow(a[i][k]-b[i][k],2);d+=pow(b[i][k],2);}return sqrt(s/d);}
