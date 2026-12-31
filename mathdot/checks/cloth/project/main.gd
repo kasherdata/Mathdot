@@ -13,6 +13,7 @@ extends Node3D
 ## film=FOLDER   saves the last frames, every=N of them, last=N
 ## check=1       prints how far the cloth stretched and how deep it was in the body
 ## seconds=N     times the frame for so long
+## times=1       with that, also how long one figure's cloth takes next to the frame
 
 const HIP := 0.98
 const BONES := {
@@ -393,6 +394,9 @@ func measure(seconds: float) -> void:
 	RenderingServer.viewport_set_measure_render_time(view, true)
 	var gpu: Array[float] = []
 	var cpu: Array[float] = []
+	var times := args.has("times")
+	var cloth: Array[float] = []
+	var waits: Array[float] = []
 	var end := Time.get_ticks_msec() + int((seconds + 1.0) * 1000.0)
 	var camera := get_viewport().get_camera_3d()
 	while Time.get_ticks_msec() < end:
@@ -404,6 +408,19 @@ func measure(seconds: float) -> void:
 		if Time.get_ticks_msec() > end - int(seconds * 1000.0):
 			gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(view))
 			cpu.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
+			if figures[0].has("cloth") and figures[0].cloth.has_method("get_simulation_time"):
+				var wait := 0.0
+				for f in figures:
+					wait += f.cloth.call("get_frame_time")
+				waits.append(wait)
+				if times:
+					cloth.append(figures[0].cloth.call("get_simulation_time")) # Waits until it is done.
+	if not waits.is_empty():
+		waits.sort()
+		print("Cloth of all figures, what the frame waits for: %.3f ms" % waits[waits.size() / 2])
+	if not cloth.is_empty():
+		cloth.sort()
+		print("Cloth of one figure, next to the frame: %.3f ms, %d points move the %d of the mesh" % [cloth[cloth.size() / 2], figures[0].cloth.call("get_simulated_point_count"), figures[0].cloth.call("get_point_count")])
 	gpu.sort()
 	cpu.sort()
 	print("GPU ms per frame: %.3f, CPU ms: %.3f (middle of %d frames), mode %s, %d figures" % [gpu[gpu.size() / 2], cpu[cpu.size() / 2], gpu.size(), value("mode", "cloth"), figures.size()])

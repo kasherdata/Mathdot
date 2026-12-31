@@ -33,20 +33,142 @@
 #include "core/config/engine.h"
 #include "core/config/project_settings.h"
 #include "core/io/image.h"
+#include "core/object/callable_mp.h"
 #include "core/object/class_db.h"
+#include "core/os/os.h"
 #include "core/templates/hash_map.h"
+#include "core/templates/sort_array.h"
+#include "scene/3d/camera_3d.h"
 #include "scene/3d/mesh_instance_3d.h"
 #include "scene/3d/spring_bone_collision_3d.h"
 #include "scene/3d/spring_bone_collision_capsule_3d.h"
 #include "scene/3d/spring_bone_collision_sphere_3d.h"
+#include "scene/main/viewport.h"
 #include "servers/rendering/rendering_server.h"
 
 static uint64_t _edge_key(uint32_t p_a, uint32_t p_b) {
 	return p_a < p_b ? (uint64_t(p_a) << 32) | p_b : (uint64_t(p_b) << 32) | p_a;
 }
 
-static uint32_t _pack_unorm(const Vector2 &p_value) {
-	return uint32_t(CLAMP(p_value.x * 65535.0f, 0.0f, 65535.0f)) | (uint32_t(CLAMP(p_value.y * 65535.0f, 0.0f, 65535.0f)) << 16);
+// Which places of a mesh are next to each other, and how far apart.
+struct MathdotClothNet {
+	struct Edge {
+		uint32_t to = 0;
+		float length = 0.0f;
+	};
+	struct Open {
+		float distance = 0.0f;
+		uint32_t at = 0;
+		_FORCE_INLINE_ bool operator<(const Open &p_other) const { return distance > p_other.distance; } // The nearest on top.
+	};
+	LocalVector<LocalVector<Edge>> edges;
+	LocalVector<Open> open;
+
+	// Walks out from a place along the cloth, as far as p_reach, and tells each place on the way that is
+	// nearer than r_distance says so far.
+	template <typename F>
+	void walk(uint32_t p_from, float p_reach, LocalVector<float> &r_distance, F p_tell) {
+		SortArray<Open> sorter;
+		open.clear();
+		r_distance[p_from] = 0.0f;
+		open.push_back({ 0.0f, p_from });
+		while (!open.is_empty()) {
+			sorter.pop_heap(0, open.size(), open.ptr());
+			const Open now = open[open.size() - 1];
+			open.resize(open.size() - 1);
+			if (now.distance > r_distance[now.at]) {
+				continue;
+			}
+			p_tell(now.at);
+			for (const Edge &edge : edges[now.at]) {
+				const float distance = now.distance + edge.length;
+				if (distance < p_reach && distance < r_distance[edge.to]) {
+					r_distance[edge.to] = distance;
+					open.push_back({ distance, edge.to });
+					sorter.push_heap(0, open.size() - 1, 0, open[open.size() - 1], open.ptr());
+				}
+			}
+		}
+	}
+
+	void find_islands(LocalVector<uint32_t> &r_island) const {
+		r_island.resize(edges.size());
+		for (uint32_t &i : r_island) {
+			i = UINT32_MAX;
+		}
+		LocalVector<uint32_t> next;
+		for (uint32_t i = 0; i < edges.size(); i++) {
+			if (r_island[i] != UINT32_MAX) {
+				continue;
+			}
+			r_island[i] = i;
+			next.push_back(i);
+			while (!next.is_empty()) {
+				const uint32_t from = next[next.size() - 1];
+				next.resize(next.size() - 1);
+				for (const Edge &edge : edges[from]) {
+					if (r_island[edge.to] == UINT32_MAX) {
+						r_island[edge.to] = i;
+						next.push_back(edge.to);
+					}
+				}
+			}
+		}
+	}
+
+	bool has(uint32_t p_from, uint32_t p_to) const {
+		for (const Edge &edge : edges[p_from]) {
+			if (edge.to == p_to) {
+				return true;
+			}
+		}
+		return false;
+	}
+};
+
+static void _find_normals(const LocalVector<Vector3> &p_positions, const LocalVector<uint32_t> &p_triangles, LocalVector<Vector3> &r_normals) {
+	r_normals.resize(p_positions.size());
+	for (Vector3 &normal : r_normals) {
+		normal = Vector3();
+	}
+	for (uint32_t i = 0; i + 2 < p_triangles.size(); i += 3) {
+		const uint32_t a = p_triangles[i], b = p_triangles[i + 1], c = p_triangles[i + 2];
+		const Vector3 normal = (p_positions[c] - p_positions[a]).cross(p_positions[b] - p_positions[a]);
+		r_normals[a] += normal;
+		r_normals[b] += normal;
+		r_normals[c] += normal;
+	}
+	for (Vector3 &normal : r_normals) {
+		normal.normalize();
+	}
+}
+
+// For cloth with an outside and an inside: the nearest place on the other side, or UINT32_MAX.
+static void _find_other_sides(const LocalVector<Vector3> &p_positions, const LocalVector<Vector3> &p_normals, const MathdotClothNet &p_net, const LocalVector<uint32_t> &p_island, LocalVector<uint32_t> &r_other) {
+	const float most = 0.04f;
+	HashMap<Vector3i, LocalVector<uint32_t>> cells;
+	for (uint32_t i = 0; i < p_positions.size(); i++) {
+		cells[Vector3i((p_positions[i] / most).floor())].push_back(i);
+	}
+	r_other.resize(p_positions.size());
+	for (uint32_t i = 0; i < p_positions.size(); i++) {
+		r_other[i] = UINT32_MAX;
+		float best_distance = most;
+		const Vector3i cell = Vector3i((p_positions[i] / most).floor());
+		for (int n = 0; n < 27; n++) {
+			const LocalVector<uint32_t> *list = cells.getptr(cell + Vector3i(n % 3 - 1, (n / 3) % 3 - 1, n / 9 - 1));
+			if (!list) {
+				continue;
+			}
+			for (uint32_t other : *list) {
+				const float distance = p_positions[i].distance_to(p_positions[other]);
+				if (other != i && p_island[other] == p_island[i] && distance < best_distance && p_normals[i].dot(p_normals[other]) < -0.5f && !p_net.has(i, other)) {
+					r_other[i] = other;
+					best_distance = distance;
+				}
+			}
+		}
+	}
 }
 
 void MathdotCloth3D::_make_dirty() {
@@ -54,20 +176,43 @@ void MathdotCloth3D::_make_dirty() {
 }
 
 void MathdotCloth3D::_clear() {
+	_finish_simulation();
+	Skeleton3D *skeleton = ObjectDB::get_instance<Skeleton3D>(skeleton_id);
+	if (skeleton && skeleton->is_connected(SceneStringName(skeleton_updated), callable_mp(this, &MathdotCloth3D::_write_poses))) {
+		skeleton->disconnect(SceneStringName(skeleton_updated), callable_mp(this, &MathdotCloth3D::_write_poses));
+	}
+	skeleton_id = ObjectID();
+	if (RS::get_singleton() && RS::get_singleton()->is_connected("frame_pre_draw", callable_mp(this, &MathdotCloth3D::_before_draw))) {
+		RS::get_singleton()->disconnect("frame_pre_draw", callable_mp(this, &MathdotCloth3D::_before_draw));
+	}
 	MeshInstance3D *mesh_instance = ObjectDB::get_instance<MeshInstance3D>(mesh_instance_id);
 	if (mesh_instance && own_mesh.is_valid() && mesh_instance->get_mesh() == own_mesh) {
 		mesh_instance->set_mesh(source_mesh);
 	}
-	if (mesh_instance && built) {
-		RS::get_singleton()->instance_set_extra_visibility_margin(mesh_instance->get_instance(), mesh_instance->get_extra_cull_margin());
+	if (own_skeleton.is_valid()) {
+		if (mesh_instance) {
+			const Ref<SkinReference> now = mesh_instance->get_skin_reference();
+			RS::get_singleton()->instance_set_extra_visibility_margin(mesh_instance->get_instance(), mesh_instance->get_extra_cull_margin());
+			RS::get_singleton()->instance_attach_skeleton(mesh_instance->get_instance(), now.is_valid() ? now->get_skeleton() : RID());
+		}
+		RS::get_singleton()->free_rid(own_skeleton);
+		own_skeleton = RID();
 	}
+	skin_reference.unref();
 	mesh_instance_id = ObjectID();
 	source_mesh.unref();
 	own_mesh.unref();
 	solver = MathdotClothSolver();
 	points.clear();
 	influences.clear();
-	pieces.clear();
+	places.clear();
+	follows.clear();
+	offsets.clear();
+	offsets_drawn.clear();
+	now = Frame();
+	frame = Frame();
+	spacing = 0.0f;
+	still_frames = 0;
 	bodies.clear();
 	bind_bones.clear();
 	bind_poses.clear();
@@ -78,7 +223,7 @@ void MathdotCloth3D::_clear() {
 bool MathdotCloth3D::_build(MeshInstance3D *p_mesh_instance) {
 	Skeleton3D *skeleton = get_skeleton();
 	source_mesh = p_mesh_instance->get_mesh();
-	Ref<SkinReference> skin_reference = p_mesh_instance->get_skin_reference();
+	skin_reference = p_mesh_instance->get_skin_reference();
 	if (source_mesh.is_null() || skin_reference.is_null() || skin_reference->get_skin().is_null()) {
 		return false;
 	}
@@ -105,43 +250,24 @@ bool MathdotCloth3D::_build(MeshInstance3D *p_mesh_instance) {
 		}
 	}
 
-	// A copy of the mesh for this character alone, that can be written.
-	own_mesh.instantiate();
-	for (int i = 0; i < source_mesh->get_blend_shape_count(); i++) {
-		own_mesh->add_blend_shape(source_mesh->get_blend_shape_name(i));
-	}
-	Ref<ArrayMesh> source_array_mesh = source_mesh;
-	if (source_array_mesh.is_valid()) {
-		own_mesh->set_blend_shape_mode(source_array_mesh->get_blend_shape_mode());
-	}
-
 	HashMap<Vector3i, uint32_t> point_at;
 	LocalVector<int> main_bone;
 	LocalVector<float> loose;
 
 	// All vertices take part in finding the body and the way to what holds the cloth.
 	LocalVector<uint32_t> triangles;
-	LocalVector<LocalVector<Vertex>> all_vertices;
+	LocalVector<LocalVector<uint32_t>> all_vertices; // The place of each vertex.
+	LocalVector<Array> all_arrays;
 
 	for (int s = 0; s < source_mesh->get_surface_count(); s++) {
 		const Array arrays = source_mesh->surface_get_arrays(s);
-		const uint64_t source_format = source_mesh->surface_get_format(s);
-		uint64_t flags = Mesh::ARRAY_FLAG_USE_DYNAMIC_UPDATE | (source_format & Mesh::ARRAY_FLAG_USE_8_BONE_WEIGHTS);
-		for (int i = 0; i < RSE::ARRAY_CUSTOM_COUNT; i++) {
-			const int shift = Mesh::ARRAY_FORMAT_CUSTOM_BASE + i * Mesh::ARRAY_FORMAT_CUSTOM_BITS;
-			flags |= source_format & (uint64_t(Mesh::ARRAY_FORMAT_CUSTOM_MASK) << shift);
-		}
-		own_mesh->add_surface_from_arrays(source_mesh->surface_get_primitive_type(s), arrays, source_mesh->surface_get_blend_shape_arrays(s), source_mesh->surface_get_lods(s), flags);
-		ERR_FAIL_COND_V(own_mesh->get_surface_count() != s + 1, false);
-		own_mesh->surface_set_material(s, source_mesh->surface_get_material(s));
-		all_vertices.push_back(LocalVector<Vertex>());
+		all_arrays.push_back(arrays);
+		all_vertices.push_back(LocalVector<uint32_t>());
 
 		if ((surface >= 0 && s != surface) || source_mesh->surface_get_primitive_type(s) != Mesh::PRIMITIVE_TRIANGLES) {
 			continue;
 		}
 		const PackedVector3Array positions = arrays[Mesh::ARRAY_VERTEX];
-		const PackedVector3Array normals = arrays[Mesh::ARRAY_NORMAL];
-		const PackedFloat32Array tangents = arrays[Mesh::ARRAY_TANGENT];
 		const PackedColorArray colors = arrays[Mesh::ARRAY_COLOR];
 		const PackedVector2Array uvs = arrays[Mesh::ARRAY_TEX_UV];
 		const PackedInt32Array bones = arrays[Mesh::ARRAY_BONES];
@@ -212,15 +338,7 @@ bool MathdotCloth3D::_build(MeshInstance3D *p_mesh_instance) {
 				loose.push_back(p.bone_count == 0 || amount < 0.01f ? 0.0f : MIN(amount, 1.0f));
 			}
 
-			Vertex vertex;
-			vertex.index = i;
-			vertex.point = point;
-			vertex.normal = i < normals.size() ? normals[i] : Vector3(0, 1, 0);
-			if (i * 4 + 3 < tangents.size()) {
-				vertex.tangent = Vector3(tangents[i * 4], tangents[i * 4 + 1], tangents[i * 4 + 2]);
-				vertex.tangent_sign = tangents[i * 4 + 3];
-			}
-			all_vertices[s].push_back(vertex);
+			all_vertices[s].push_back(point);
 		}
 
 		if (indices.is_empty()) {
@@ -230,9 +348,9 @@ bool MathdotCloth3D::_build(MeshInstance3D *p_mesh_instance) {
 			}
 		}
 		for (int i = 0; i + 2 < indices.size(); i += 3) {
-			const uint32_t a = all_vertices[s][indices[i]].point;
-			const uint32_t b = all_vertices[s][indices[i + 1]].point;
-			const uint32_t c = all_vertices[s][indices[i + 2]].point;
+			const uint32_t a = all_vertices[s][indices[i]];
+			const uint32_t b = all_vertices[s][indices[i + 1]];
+			const uint32_t c = all_vertices[s][indices[i + 2]];
 			if (a != b && b != c && c != a) {
 				triangles.push_back(a);
 				triangles.push_back(b);
@@ -262,27 +380,33 @@ bool MathdotCloth3D::_build(MeshInstance3D *p_mesh_instance) {
 	}
 	LocalVector<uint32_t> new_number;
 	new_number.resize(all_count);
-	LocalVector<Point> all_points;
-	SWAP(all_points, points);
+	LocalVector<Point> kept;
+	LocalVector<float> kept_loose;
 	for (uint32_t i = 0; i < all_count; i++) {
 		new_number[i] = UINT32_MAX;
 		if (used[i]) {
-			new_number[i] = points.size();
-			points.push_back(all_points[i]);
-			solver.reach.push_back(loose[i] * reach);
+			new_number[i] = kept.size();
+			kept.push_back(points[i]);
+			kept_loose.push_back(loose[i]);
+			Place place;
+			place.rest = points[i].rest;
+			place.bone_from = points[i].bone_from;
+			place.bone_count = points[i].bone_count;
+			places.push_back(place);
 		}
 	}
-	if (points.is_empty()) {
+	if (kept.is_empty()) {
 		return false;
 	}
-	for (uint32_t t : cloth_triangles) {
-		solver.triangles.push_back(new_number[t]);
+	for (uint32_t &t : cloth_triangles) {
+		t = new_number[t];
 	}
+	_choose_points(kept, kept_loose, cloth_triangles);
 
 	// Links along the edges, and across them against folding.
 	const float bend_give = stiffness >= 1.0f ? 0.0f : 1e-3f * Math::pow(10.0f, (1.0f - CLAMP(stiffness, 0.0f, 1.0f)) * 3.0f - 3.0f);
-	LocalVector<LocalVector<uint32_t>> neighbors;
-	neighbors.resize(points.size());
+	MathdotClothNet net;
+	net.edges.resize(points.size());
 	HashMap<uint64_t, uint32_t> across;
 	const LocalVector<uint32_t> &st = solver.triangles;
 	auto add_link = [&](LocalVector<MathdotClothSolver::Link> &r_links, uint32_t p_a, uint32_t p_b, float p_give) {
@@ -308,8 +432,9 @@ bool MathdotCloth3D::_build(MeshInstance3D *p_mesh_instance) {
 				}
 			} else {
 				across.insert(key, c);
-				neighbors[a].push_back(b);
-				neighbors[b].push_back(a);
+				const float length = points[a].rest.distance_to(points[b].rest);
+				net.edges[a].push_back({ b, length });
+				net.edges[b].push_back({ a, length });
 				add_link(solver.links, a, b, stretch * 1e-4f);
 			}
 		}
@@ -317,61 +442,22 @@ bool MathdotCloth3D::_build(MeshInstance3D *p_mesh_instance) {
 
 	// Which points hang together.
 	LocalVector<uint32_t> island;
-	{
-		island.resize(points.size());
-		for (uint32_t &i : island) {
-			i = UINT32_MAX;
-		}
-		LocalVector<uint32_t> open;
-		for (uint32_t i = 0; i < points.size(); i++) {
-			if (island[i] != UINT32_MAX) {
-				continue;
-			}
-			island[i] = i;
-			open.push_back(i);
-			while (!open.is_empty()) {
-				const uint32_t from = open[open.size() - 1];
-				open.resize(open.size() - 1);
-				for (uint32_t to : neighbors[from]) {
-					if (island[to] == UINT32_MAX) {
-						island[to] = i;
-						open.push_back(to);
-					}
-				}
-			}
-		}
-	}
+	net.find_islands(island);
 
-	// Cloth with an outside and an inside: keep them together.
-	_update_normals(LocalVector<Vector3>(), true);
-	{
-		const float most = 0.04f;
-		HashMap<Vector3i, LocalVector<uint32_t>> cells;
+	LocalVector<Vector3> rest;
+	for (const Point &point : points) {
+		rest.push_back(point.rest);
+	}
+	LocalVector<Vector3> rest_normals;
+	_find_normals(rest, solver.triangles, rest_normals);
+
+	// Cloth with an outside and an inside: keep them together. Fewer points already stand for both.
+	if (spacing <= 0.0f) {
+		LocalVector<uint32_t> other_side;
+		_find_other_sides(rest, rest_normals, net, island, other_side);
 		for (uint32_t i = 0; i < points.size(); i++) {
-			cells[Vector3i((points[i].rest / most).floor())].push_back(i);
-		}
-		for (uint32_t i = 0; i < points.size(); i++) {
-			if (solver.is_held(i)) {
-				continue;
-			}
-			uint32_t best = UINT32_MAX;
-			float best_distance = most;
-			const Vector3i cell = Vector3i((points[i].rest / most).floor());
-			for (int n = 0; n < 27; n++) {
-				const LocalVector<uint32_t> *list = cells.getptr(cell + Vector3i(n % 3 - 1, (n / 3) % 3 - 1, n / 9 - 1));
-				if (!list) {
-					continue;
-				}
-				for (uint32_t other : *list) {
-					const float distance = points[i].rest.distance_to(points[other].rest);
-					if (other != i && island[other] == island[i] && distance < best_distance && points[i].rest_normal.dot(points[other].rest_normal) < -0.5f && !neighbors[i].has(other)) {
-						best = other;
-						best_distance = distance;
-					}
-				}
-			}
-			if (best != UINT32_MAX) {
-				add_link(solver.links, i, best, 0.0f);
+			if (other_side[i] != UINT32_MAX) {
+				add_link(solver.links, i, other_side[i], 0.0f);
 			}
 		}
 	}
@@ -412,11 +498,11 @@ bool MathdotCloth3D::_build(MeshInstance3D *p_mesh_instance) {
 				}
 			}
 			for (const KeyValue<uint32_t, uint32_t> &near_point : nearest) {
-				const bool in_front = (points[i].rest - points[near_point.value].rest).dot(points[near_point.value].rest_normal) > 0.0f;
+				const bool in_front = (points[i].rest - points[near_point.value].rest).dot(rest_normals[near_point.value]) > 0.0f;
 				Vector3i &vote = votes[(uint64_t(island[i]) << 32) | near_point.key];
 				vote.x += in_front ? 1 : -1;
 				vote.y++;
-				vote.z += points[i].rest_normal.dot(points[near_point.value].rest_normal) > 0.0f ? 1 : -1;
+				vote.z += rest_normals[i].dot(rest_normals[near_point.value]) > 0.0f ? 1 : -1;
 			}
 		}
 		for (const KeyValue<uint64_t, Vector3i> &vote : votes) {
@@ -438,65 +524,29 @@ bool MathdotCloth3D::_build(MeshInstance3D *p_mesh_instance) {
 		}
 	}
 
-	// The way along the cloth to the nearest held point (Dijkstra, with a simple queue).
+	// The way along the cloth to the nearest held point.
 	{
-		const uint32_t count = points.size();
-		solver.held_by.resize(count);
-		solver.held_length.resize(count);
-		LocalVector<uint32_t> queue;
-		for (uint32_t i = 0; i < count; i++) {
-			const bool held = solver.is_held(i);
-			solver.held_by[i] = held ? i : UINT32_MAX;
-			solver.held_length[i] = held ? 0.0f : 1e20f;
-			if (held) {
-				queue.push_back(i);
+		solver.held_by.resize(points.size());
+		solver.held_length.resize(points.size());
+		for (uint32_t i = 0; i < points.size(); i++) {
+			solver.held_by[i] = UINT32_MAX;
+			solver.held_length[i] = 1e20f;
+		}
+		for (uint32_t i = 0; i < points.size(); i++) {
+			if (solver.is_held(i)) {
+				net.walk(i, 1e20f, solver.held_length, [&](uint32_t p_at) { solver.held_by[p_at] = i; });
 			}
 		}
-		for (uint32_t at = 0; at < queue.size(); at++) {
-			const uint32_t from = queue[at];
-			for (uint32_t to : neighbors[from]) {
-				const float length = solver.held_length[from] + points[from].rest.distance_to(points[to].rest);
-				if (length < solver.held_length[to] - 1e-6f) {
-					solver.held_length[to] = length;
-					solver.held_by[to] = solver.held_by[from];
-					queue.push_back(to);
-				}
-			}
-		}
-		for (uint32_t i = 0; i < count; i++) {
-			solver.held_length[i] *= 1.02f + stretch * 0.5f;
+		for (float &length : solver.held_length) {
+			length *= 1.02f + stretch * 0.5f;
 		}
 	}
+	solver.layer_edge = MAX(0.05f, spacing * 0.75f);
+	solver.layer_search = MAX(0.12f, spacing * 2.0f);
 
-	// Which vertices to write.
-	for (uint32_t s = 0; s < all_vertices.size(); s++) {
-		Piece piece;
-		piece.surface = s;
-		for (Vertex vertex : all_vertices[s]) {
-			if (new_number[vertex.point] != UINT32_MAX) {
-				vertex.point = new_number[vertex.point];
-				piece.vertices.push_back(vertex);
-			}
-		}
-		if (piece.vertices.is_empty()) {
-			continue;
-		}
-		const RenderingServerTypes::SurfaceData data = RS::get_singleton()->mesh_get_surface(own_mesh->get_rid(), s);
-		piece.vertex_count = data.vertex_count;
-		piece.has_normal = data.format & RSE::ARRAY_FORMAT_NORMAL;
-		piece.has_tangent = data.format & RSE::ARRAY_FORMAT_TANGENT;
-		piece.normal_stride = RS::get_singleton()->mesh_surface_get_format_normal_tangent_stride(data.format, data.vertex_count);
-		piece.normal_offset = RS::get_singleton()->mesh_surface_get_format_offset(data.format, data.vertex_count, RSE::ARRAY_NORMAL);
-		piece.first = piece.vertices[0].index;
-		piece.last = piece.vertices[piece.vertices.size() - 1].index;
-		const uint32_t count = piece.last - piece.first + 1;
-		const uint32_t stride = 3 * sizeof(float);
-		ERR_FAIL_COND_V(RS::get_singleton()->mesh_surface_get_format_vertex_stride(data.format, data.vertex_count) != stride, false);
-		piece.positions = data.vertex_data.slice(piece.first * stride, (piece.first + count) * stride);
-		if (piece.has_normal) {
-			piece.normals = data.vertex_data.slice(piece.normal_offset + piece.first * piece.normal_stride, piece.normal_offset + (piece.first + count) * piece.normal_stride);
-		}
-		pieces.push_back(piece);
+	_make_mesh(all_arrays, all_vertices, new_number);
+	if (own_mesh->get_surface_count() != source_mesh->get_surface_count()) {
+		return false;
 	}
 
 	solver.position.resize(points.size());
@@ -506,13 +556,305 @@ bool MathdotCloth3D::_build(MeshInstance3D *p_mesh_instance) {
 	_find_room();
 	_find_outer_layers();
 
+	_find_sides();
+	offsets.resize_initialized(points.size() * 12);
+	offsets_drawn = offsets;
+	poses.resize(points.size());
+	ends.resize(bodies.size() * 2);
+
+	own_skeleton = RS::get_singleton()->skeleton_create();
+	RS::get_singleton()->skeleton_allocate_data(own_skeleton, bind_bones.size() + points.size());
+	_write_offsets();
+
 	// Other settings of the node, like its materials, stay.
 	p_mesh_instance->set_mesh(own_mesh);
+	RS::get_singleton()->instance_attach_skeleton(p_mesh_instance->get_instance(), own_skeleton);
 	RS::get_singleton()->instance_set_extra_visibility_margin(p_mesh_instance->get_instance(), p_mesh_instance->get_extra_cull_margin() + reach);
+	skeleton_id = skeleton->get_instance_id();
+	skeleton->connect(SceneStringName(skeleton_updated), callable_mp(this, &MathdotCloth3D::_write_poses));
+	RS::get_singleton()->connect("frame_pre_draw", callable_mp(this, &MathdotCloth3D::_before_draw));
 	mesh_instance_id = p_mesh_instance->get_instance_id();
 	built = true;
 	first_frame = true;
+	_write_poses();
 	return true;
+}
+
+// The mesh can have many more vertices than the cloth needs to move well. This spreads fewer points evenly
+// over it, and lets each vertex follow those around it.
+void MathdotCloth3D::_choose_points(const LocalVector<Point> &p_places, const LocalVector<float> &p_loose, const LocalVector<uint32_t> &p_triangles) {
+	const uint32_t count = p_places.size();
+	points.clear();
+	follows.clear();
+	if ((int)count <= most_points) {
+		points = p_places;
+		solver.triangles = p_triangles;
+		for (uint32_t i = 0; i < count; i++) {
+			solver.reach.push_back(p_loose[i] * reach);
+			places[i].follow_from = follows.size();
+			if (p_loose[i] > 0.0f) {
+				follows.push_back({ i, 1.0f });
+			}
+			places[i].follow_count = follows.size() - places[i].follow_from;
+		}
+		return;
+	}
+
+	MathdotClothNet net;
+	net.edges.resize(count);
+	LocalVector<Vector3> rest;
+	for (const Point &place : p_places) {
+		rest.push_back(place.rest);
+	}
+	HashMap<uint64_t, uint32_t> uses;
+	float area = 0.0f;
+	for (uint32_t i = 0; i < p_triangles.size(); i += 3) {
+		for (int j = 0; j < 3; j++) {
+			const uint32_t a = p_triangles[i + j], b = p_triangles[i + (j + 1) % 3];
+			uint32_t &use = uses.insert(_edge_key(a, b), 0, false)->value;
+			if (use++ == 0) {
+				const float length = rest[a].distance_to(rest[b]);
+				net.edges[a].push_back({ b, length });
+				net.edges[b].push_back({ a, length });
+			}
+		}
+	}
+	// An outside and an inside are one cloth.
+	{
+		LocalVector<Vector3> rest_normals;
+		_find_normals(rest, p_triangles, rest_normals);
+		LocalVector<uint32_t> island;
+		net.find_islands(island);
+		LocalVector<uint32_t> other_side;
+		_find_other_sides(rest, rest_normals, net, island, other_side);
+		for (uint32_t i = 0; i < p_triangles.size(); i += 3) {
+			const Vector3 &a = rest[p_triangles[i]];
+			const float all = (rest[p_triangles[i + 1]] - a).cross(rest[p_triangles[i + 2]] - a).length() * 0.5f;
+			area += other_side[p_triangles[i]] == UINT32_MAX ? all : all * 0.5f;
+		}
+		for (uint32_t i = 0; i < count; i++) {
+			if (other_side[i] != UINT32_MAX && !net.has(i, other_side[i])) {
+				const float length = rest[i].distance_to(rest[other_side[i]]) * 0.1f;
+				net.edges[i].push_back({ other_side[i], length });
+				net.edges[other_side[i]].push_back({ i, length });
+			}
+		}
+	}
+
+	// First the corners, then the open edges, then where it is held, and the rest last.
+	LocalVector<uint32_t> order;
+	{
+		LocalVector<Vector3> along; // The sum of the ways to its neighbors on the open edge.
+		LocalVector<int> kind;
+		along.resize(count);
+		kind.resize(count);
+		for (uint32_t i = 0; i < count; i++) {
+			along[i] = Vector3();
+			kind[i] = p_loose[i] > 0.0f ? 3 : 4;
+			for (const MathdotClothNet::Edge &edge : net.edges[i]) {
+				if (p_loose[i] <= 0.0f && p_loose[edge.to] > 0.0f) {
+					kind[i] = 2;
+				}
+			}
+		}
+		for (const KeyValue<uint64_t, uint32_t> &use : uses) {
+			if (use.value == 1) {
+				const uint32_t a = use.key >> 32, b = use.key & 0xffffffff;
+				const Vector3 way = (rest[b] - rest[a]).normalized();
+				along[a] += way;
+				along[b] -= way;
+				kind[a] = 1;
+				kind[b] = 1;
+			}
+		}
+		for (uint32_t i = 0; i < count; i++) {
+			if (kind[i] == 1 && along[i].length_squared() > 0.5f * 0.5f) {
+				kind[i] = 0;
+			}
+		}
+		for (int k = 0; k < 5; k++) {
+			for (uint32_t i = 0; i < count; i++) {
+				if (kind[i] == k) {
+					order.push_back(i);
+				}
+			}
+		}
+	}
+
+	// Each place belongs to the nearest point.
+	LocalVector<uint32_t> chosen;
+	LocalVector<uint32_t> owner;
+	LocalVector<float> distance;
+	owner.resize(count);
+	distance.resize(count);
+	spacing = Math::sqrt(area / (most_points * 1.4f));
+	for (int attempt = 0; attempt < 40; attempt++) {
+		chosen.clear();
+		for (float &d : distance) {
+			d = 1e20f;
+		}
+		for (uint32_t i : order) {
+			if (distance[i] >= spacing) {
+				const uint32_t point = chosen.size();
+				chosen.push_back(i);
+				net.walk(i, spacing, distance, [&](uint32_t p_at) { owner[p_at] = point; });
+			}
+		}
+		if ((int)chosen.size() <= most_points) {
+			break;
+		}
+		spacing *= 1.05f;
+	}
+	for (uint32_t i : chosen) {
+		points.push_back(p_places[i]);
+		solver.reach.push_back(p_loose[i] * reach);
+	}
+
+	// Where three of them meet is a triangle.
+	HashSet<Vector3i> known;
+	for (uint32_t i = 0; i < p_triangles.size(); i += 3) {
+		const uint32_t a = owner[p_triangles[i]], b = owner[p_triangles[i + 1]], c = owner[p_triangles[i + 2]];
+		if (a == b || b == c || c == a) {
+			continue;
+		}
+		const uint32_t low = MIN(a, MIN(b, c)), high = MAX(a, MAX(b, c));
+		const Vector3i key(low, a + b + c - low - high, high);
+		if (!known.has(key)) {
+			known.insert(key);
+			solver.triangles.push_back(a);
+			solver.triangles.push_back(b);
+			solver.triangles.push_back(c);
+		}
+	}
+
+	// Which points each place follows. Those nearer count more, and their weight ends smoothly.
+	LocalVector<LocalVector<Influence>> around;
+	around.resize(count);
+	for (float &d : distance) {
+		d = 1e20f;
+	}
+	const float far = spacing * 1.9f;
+	LocalVector<uint32_t> seen;
+	for (uint32_t k = 0; k < chosen.size(); k++) {
+		seen.clear();
+		net.walk(chosen[k], far, distance, [&](uint32_t p_at) { seen.push_back(p_at); });
+		for (uint32_t i : seen) {
+			const float t = 1.0f - (distance[i] / far) * (distance[i] / far);
+			around[i].push_back({ k, t * t });
+			distance[i] = 1e20f;
+		}
+	}
+	const uint32_t most_follows = 4;
+	auto shorten = [&](LocalVector<Influence> &r_list) {
+		r_list.sort_custom<Heavier>();
+		// One that is dropped takes its weight off the others, so that none comes or goes at once.
+		const float dropped = r_list.size() > most_follows ? r_list[most_follows].weight : 0.0f;
+		r_list.resize(MIN(r_list.size(), most_follows));
+		float sum = 0.0f;
+		for (Influence &influence : r_list) {
+			influence.weight = MAX(influence.weight - dropped, 1e-5f);
+			sum += influence.weight;
+		}
+		for (Influence &influence : r_list) {
+			influence.weight /= sum;
+		}
+	};
+	for (uint32_t i = 0; i < count; i++) {
+		LocalVector<Influence> &list = around[i];
+		places[i].follow_from = follows.size();
+		if (p_loose[i] <= 0.0f) {
+			continue;
+		}
+		shorten(list);
+		// Next to where the cloth is held, not more than it is loose there.
+		float loose = 0.0f;
+		for (const Influence &influence : list) {
+			loose += p_loose[chosen[influence.bind]] * influence.weight;
+		}
+		const float share = loose > p_loose[i] ? p_loose[i] / loose : 1.0f;
+		for (Influence &influence : list) {
+			influence.weight *= share;
+			follows.push_back(influence);
+		}
+		places[i].follow_count = list.size();
+	}
+}
+
+// A copy of the mesh for this character. The graphics card moves it with its bones as always, and each point
+// is one bone more, that holds only what the cloth adds. So nothing of the mesh is sent to it again.
+void MathdotCloth3D::_make_mesh(const LocalVector<Array> &p_arrays, const LocalVector<LocalVector<uint32_t>> &p_vertices, const LocalVector<uint32_t> &p_place) {
+	own_mesh.instantiate();
+	for (int i = 0; i < source_mesh->get_blend_shape_count(); i++) {
+		own_mesh->add_blend_shape(source_mesh->get_blend_shape_name(i));
+	}
+	Ref<ArrayMesh> source_array_mesh = source_mesh;
+	if (source_array_mesh.is_valid()) {
+		own_mesh->set_blend_shape_mode(source_array_mesh->get_blend_shape_mode());
+	}
+	const int wide = 8;
+	for (int s = 0; s < source_mesh->get_surface_count(); s++) {
+		const uint64_t source_format = source_mesh->surface_get_format(s);
+		uint64_t flags = source_format & Mesh::ARRAY_FLAG_USE_8_BONE_WEIGHTS;
+		for (int i = 0; i < RSE::ARRAY_CUSTOM_COUNT; i++) {
+			const int shift = Mesh::ARRAY_FORMAT_CUSTOM_BASE + i * Mesh::ARRAY_FORMAT_CUSTOM_BITS;
+			flags |= source_format & (uint64_t(Mesh::ARRAY_FORMAT_CUSTOM_MASK) << shift);
+		}
+		Array arrays = p_arrays[s];
+		bool is_cloth = false;
+		for (uint32_t point : p_vertices[s]) {
+			is_cloth = is_cloth || p_place[point] != UINT32_MAX;
+		}
+		if (is_cloth) {
+			arrays = arrays.duplicate();
+			const PackedInt32Array bones = arrays[Mesh::ARRAY_BONES];
+			const PackedFloat32Array weights = arrays[Mesh::ARRAY_WEIGHTS];
+			const int count = p_vertices[s].size();
+			const int narrow = bones.size() / count;
+			PackedInt32Array new_bones;
+			PackedFloat32Array new_weights;
+			new_bones.resize_initialized(count * wide);
+			new_weights.resize_initialized(count * wide);
+			int *bone = new_bones.ptrw();
+			float *weight = new_weights.ptrw();
+			for (int i = 0; i < count; i++) {
+				const uint32_t place = p_place[p_vertices[s][i]];
+				const int added = place == UINT32_MAX ? 0 : MIN((int)places[place].follow_count, wide / 2);
+				// Vertices with many bones may have to do without the least of them.
+				LocalVector<Influence> old;
+				float all = 0.0f;
+				for (int k = 0; k < narrow; k++) {
+					if (weights[i * narrow + k] > 0.0f) {
+						old.push_back({ uint32_t(bones[i * narrow + k]), weights[i * narrow + k] });
+						all += weights[i * narrow + k];
+					}
+				}
+				float kept = all;
+				if ((int)old.size() > wide - added) {
+					old.sort_custom<Heavier>();
+					old.resize(wide - added);
+					kept = 0.0f;
+					for (const Influence &influence : old) {
+						kept += influence.weight;
+					}
+				}
+				for (uint32_t k = 0; k < old.size(); k++) {
+					bone[i * wide + k] = old[k].bind;
+					weight[i * wide + k] = old[k].weight * (all / kept);
+				}
+				for (int k = 0; k < added; k++) {
+					const Influence &influence = follows[places[place].follow_from + k];
+					bone[i * wide + old.size() + k] = bind_bones.size() + influence.bind;
+					weight[i * wide + old.size() + k] = influence.weight;
+				}
+			}
+			arrays[Mesh::ARRAY_BONES] = new_bones;
+			arrays[Mesh::ARRAY_WEIGHTS] = new_weights;
+			flags |= Mesh::ARRAY_FLAG_USE_8_BONE_WEIGHTS;
+		}
+		own_mesh->add_surface_from_arrays(source_mesh->surface_get_primitive_type(s), arrays, source_mesh->surface_get_blend_shape_arrays(s), source_mesh->surface_get_lods(s), flags);
+		ERR_FAIL_COND(own_mesh->get_surface_count() != s + 1);
+		own_mesh->surface_set_material(s, source_mesh->surface_get_material(s));
+	}
 }
 
 // One capsule for each larger bone, as wide as the body around it.
@@ -668,7 +1010,7 @@ void MathdotCloth3D::_find_room() {
 		const bool found = _get_body_ends(bodies[j], skeleton, true, ends);
 		const Vector3 axis = ends[1] - ends[0];
 		for (uint32_t i = 0; i < points.size(); i++) {
-			float &room = solver.room[i * bodies.size() + j];
+			float &room = solver.room[j * points.size() + i];
 			room = 0.0f;
 			rest_distance[i * bodies.size() + j] = 1e20f;
 			if (!found) {
@@ -707,128 +1049,233 @@ void MathdotCloth3D::_find_outer_layers() {
 	}
 }
 
-void MathdotCloth3D::_update_poses(MeshInstance3D *p_mesh_instance) {
+// For each point, the two of its neighbors that are farthest apart.
+void MathdotCloth3D::_find_sides() {
+	LocalVector<LocalVector<uint32_t>> around;
+	around.resize(points.size());
+	for (uint32_t i = 0; i < points.size(); i++) {
+		around[i].push_back(i);
+	}
+	for (const MathdotClothSolver::Link &link : solver.links) {
+		around[link.a].push_back(link.b);
+		around[link.b].push_back(link.a);
+	}
+	for (uint32_t i = 0; i < points.size(); i++) {
+		float most = -1.0f;
+		for (uint32_t a : around[i]) {
+			for (uint32_t b : around[i]) {
+				const float distance = points[a].rest.distance_squared_to(points[b].rest);
+				if (a < b && distance > most) {
+					most = distance;
+					points[i].side[0] = a;
+					points[i].side[1] = b;
+				}
+			}
+		}
+	}
+}
+
+// Takes what is needed from the scene. Returns if anything moved since the last time.
+bool MathdotCloth3D::_read_poses() {
 	Skeleton3D *skeleton = get_skeleton();
-	const Transform3D to_world = p_mesh_instance->get_global_transform();
-	LocalVector<Transform3D> poses;
+	bool moved = now.place != now.last_place;
+	now.bind_poses.resize(bind_bones.size());
 	for (uint32_t i = 0; i < bind_bones.size(); i++) {
-		poses.push_back(bind_bones[i] >= 0 ? to_world * skeleton->get_bone_global_pose(bind_bones[i]) * bind_poses[i] : Transform3D());
+		const Transform3D pose = bind_bones[i] >= 0 ? skeleton->get_bone_global_pose(bind_bones[i]) * bind_poses[i] : Transform3D();
+		moved = moved || pose != now.bind_poses[i];
+		now.bind_poses[i] = pose;
 	}
-	for (uint32_t i = 0; i < points.size(); i++) {
-		Point &point = points[i];
-		Transform3D blended(Basis(0, 0, 0, 0, 0, 0, 0, 0, 0), Vector3());
-		for (uint32_t k = 0; k < point.bone_count; k++) {
-			const Influence &influence = influences[point.bone_from + k];
-			const Transform3D &pose = poses[influence.bind];
-			for (int row = 0; row < 3; row++) {
-				blended.basis.rows[row] += pose.basis.rows[row] * influence.weight;
-			}
-			blended.origin += pose.origin * influence.weight;
-		}
-		if (point.bone_count == 0) {
-			blended = to_world;
-		}
-		point.pose = blended;
-		solver.target[i] = blended.xform(point.rest);
-	}
+	ends_before = ends;
 	for (uint32_t j = 0; j < bodies.size(); j++) {
-		Vector3 ends[2];
-		_get_body_ends(bodies[j], skeleton, false, ends);
-		solver.capsules[j].to[0] = to_world.xform(ends[0]);
-		solver.capsules[j].to[1] = to_world.xform(ends[1]);
+		_get_body_ends(bodies[j], skeleton, false, &ends[j * 2]);
+		moved = moved || ends[j * 2] != ends_before[j * 2] || ends[j * 2 + 1] != ends_before[j * 2 + 1];
 	}
+	return moved;
 }
 
-void MathdotCloth3D::_update_normals(const LocalVector<Vector3> &p_positions, bool p_rest) {
-	for (Point &point : points) {
-		(p_rest ? point.rest_normal : point.normal) = Vector3();
+// The bones of the skin as the skeleton leaves them, after all that changes it.
+void MathdotCloth3D::_write_poses() {
+	const uint64_t start = OS::get_singleton()->get_ticks_usec();
+	Skeleton3D *skeleton = ObjectDB::get_instance<Skeleton3D>(skeleton_id);
+	if (!built || !skeleton) {
+		return;
 	}
-	const bool from_rest = p_positions.is_empty();
-	const LocalVector<uint32_t> &t = solver.triangles;
-	for (uint32_t i = 0; i < t.size(); i += 3) {
-		const Vector3 a = from_rest ? points[t[i]].rest : p_positions[t[i]];
-		const Vector3 b = from_rest ? points[t[i + 1]].rest : p_positions[t[i + 1]];
-		const Vector3 c = from_rest ? points[t[i + 2]].rest : p_positions[t[i + 2]];
-		const Vector3 normal = (c - a).cross(b - a);
-		for (int j = 0; j < 3; j++) {
-			Point &point = points[t[i + j]];
-			(p_rest ? point.rest_normal : point.normal) += normal;
+	for (uint32_t i = 0; i < bind_bones.size(); i++) {
+		Transform3D pose;
+		if (bind_bones[i] >= 0 && bind_bones[i] < skeleton->get_bone_count()) {
+			pose = bind_poses[i];
+			const Vector3 scale = skeleton->get_bone_skin_scale(bind_bones[i]);
+			if (scale != Vector3(1, 1, 1)) {
+				pose = pose.scaled(scale);
+			}
+			pose = skeleton->get_bone_global_pose(bind_bones[i]) * pose;
+		}
+		RS::get_singleton()->skeleton_bone_set_transform(own_skeleton, i, pose);
+	}
+	frame_usec += OS::get_singleton()->get_ticks_usec() - start;
+}
+
+// Whether the camera could see it now or very soon.
+bool MathdotCloth3D::_is_in_sight(const Transform3D &p_place) const {
+	const Camera3D *camera = is_inside_tree() ? get_viewport()->get_camera_3d() : nullptr;
+	if (!camera) {
+		return true;
+	}
+	const AABB box = p_place.xform(own_mesh->get_aabb());
+	const float radius = box.size.length() * 0.5f + reach + 1.0f;
+	for (const Plane &plane : camera->get_frustum()) {
+		if (plane.distance_to(box.get_center()) > radius) {
+			return false;
 		}
 	}
-	for (Point &point : points) {
-		(p_rest ? point.rest_normal : point.normal).normalize();
-	}
+	return true;
 }
 
-void MathdotCloth3D::_write(MeshInstance3D *p_mesh_instance) {
-	_update_normals(solver.target, true);
-	_update_normals(solver.position, false);
+_FORCE_INLINE_ Transform3D MathdotCloth3D::_blend(const Point &p_point, const LocalVector<Transform3D> &p_poses) const {
+	if (p_point.bone_count == 0) {
+		return Transform3D();
+	}
+	Transform3D blended(Basis(0, 0, 0, 0, 0, 0, 0, 0, 0), Vector3());
+	for (uint32_t k = 0; k < p_point.bone_count; k++) {
+		const Influence &influence = influences[p_point.bone_from + k];
+		const Transform3D &pose = p_poses[influence.bind];
+		for (int row = 0; row < 3; row++) {
+			blended.basis.rows[row] += pose.basis.rows[row] * influence.weight;
+		}
+		blended.origin += pose.origin * influence.weight;
+	}
+	return blended;
+}
 
-	// The graphics card moves the mesh with its bones. So write where a point has
-	// to be before that, to end up where the cloth is.
-	LocalVector<Transform3D> back;
-	back.resize(points.size());
+// Runs on a thread of its own, and touches nothing but the solver, the offsets and the frame.
+void MathdotCloth3D::_simulate(void *p_userdata) {
+	const uint64_t start = OS::get_singleton()->get_ticks_usec();
+	if (frame.guessed) {
+		// The last step was made for where the body was likely to be. Now it is known where it is. Without
+		// this, each wrong guess would shake the cloth.
+		for (uint32_t i = 0; i < points.size(); i++) {
+			const Vector3 at = frame.last_place.xform(_blend(points[i], known_poses).xform(points[i].rest));
+			const Vector3 shift = at - solver.target_from[i];
+			solver.position[i] += shift;
+			solver.previous[i] += shift;
+			solver.target_from[i] = at;
+		}
+	}
 	for (uint32_t i = 0; i < points.size(); i++) {
-		back[i] = Math::is_zero_approx(points[i].pose.basis.determinant()) ? Transform3D() : points[i].pose.affine_inverse();
+		poses[i] = frame.place * _blend(points[i], frame.bind_poses);
+		solver.target[i] = poses[i].xform(points[i].rest);
 	}
 
-	for (Piece &piece : pieces) {
-		float *positions = (float *)piece.positions.ptrw();
-		uint8_t *normals = piece.has_normal ? piece.normals.ptrw() : nullptr;
-		for (const Vertex &vertex : piece.vertices) {
-			const Point &point = points[vertex.point];
-			const uint32_t at = vertex.index - piece.first;
-			const Vector3 position = solver.is_held(vertex.point) ? point.rest : back[vertex.point].xform(solver.position[vertex.point]);
-			positions[at * 3] = position.x;
-			positions[at * 3 + 1] = position.y;
-			positions[at * 3 + 2] = position.z;
-			if (!normals) {
-				continue;
+	const bool free = !frame.restart && frame.seen;
+	if (frame.restart) {
+		solver.reset();
+		for (MathdotClothSolver::Capsule &capsule : solver.capsules) {
+			capsule.from[0] = capsule.to[0];
+			capsule.from[1] = capsule.to[1];
+		}
+	} else if (!frame.seen) {
+		solver.go_along(frame.delta);
+	} else {
+		if (frame.carried > 0.0f && frame.place != frame.last_place) {
+			// Take the cloth along for a part of the way, and of the turn.
+			const Transform3D moved = frame.place * frame.last_place.affine_inverse();
+			const float share = frame.carried;
+			for (uint32_t i = 0; i < points.size(); i++) {
+				solver.position[i] = solver.position[i].lerp(moved.xform(solver.position[i]), share);
+				solver.previous[i] = solver.previous[i].lerp(moved.xform(solver.previous[i]), share);
+				solver.target_from[i] = solver.target_from[i].lerp(moved.xform(solver.target_from[i]), share);
 			}
-			// Turn what was modeled as much as the cloth has turned.
-			const float together = point.rest_normal.dot(point.normal);
-			Vector3 normal = vertex.normal;
-			Vector3 tangent = vertex.tangent;
-			if (together > -0.999f && together < 0.99999f) {
-				const Quaternion turn(point.rest_normal, point.normal);
-				const Basis &pose = point.pose.basis;
-				const Basis &pose_back = back[vertex.point].basis;
-				// Normals go through the inverse transposed.
-				normal = pose.xform_inv(turn.xform(pose_back.xform_inv(normal))).normalized();
-				tangent = pose_back.xform(turn.xform(pose.xform(tangent))).normalized();
-			}
-			uint32_t packed = _pack_unorm(normal.octahedron_encode());
-			memcpy(normals + at * piece.normal_stride, &packed, 4);
-			if (piece.has_tangent) {
-				packed = _pack_unorm(tangent.octahedron_tangent_encode(vertex.tangent_sign));
-				memcpy(normals + at * piece.normal_stride + 4, &packed, 4);
+			for (MathdotClothSolver::Capsule &capsule : solver.capsules) {
+				for (Vector3 &end : capsule.from) {
+					end = end.lerp(moved.xform(end), share);
+				}
 			}
 		}
-		RS::get_singleton()->mesh_surface_update_vertex_region(own_mesh->get_rid(), piece.surface, piece.first * 3 * sizeof(float), piece.positions);
-		if (normals) {
-			RS::get_singleton()->mesh_surface_update_vertex_region(own_mesh->get_rid(), piece.surface, piece.normal_offset + piece.first * piece.normal_stride, piece.normals);
-		}
+		solver.step(frame.delta);
 	}
 
-	// The skinned mesh is only made again when a bone moves.
-	Ref<SkinReference> skin_reference = p_mesh_instance->get_skin_reference();
-	if (skin_reference.is_valid() && bind_bones.size() > 0 && bind_bones[0] >= 0 && RS::get_singleton()->skeleton_get_bone_count(skin_reference->get_skeleton()) > 0) {
-		Transform3D pose = bind_poses[0];
-		const Vector3 scale = get_skeleton()->get_bone_skin_scale(bind_bones[0]);
-		if (scale != Vector3(1, 1, 1)) {
-			pose = pose.scaled(scale);
-		}
-		RS::get_singleton()->skeleton_bone_set_transform(skin_reference->get_skeleton(), 0, get_skeleton()->get_bone_global_pose(bind_bones[0]) * pose);
+	// Each point carries the mesh around it, moved and turned as the cloth has at that point.
+	if (free) {
+		_find_normals(solver.target, solver.triangles, target_normals);
+		_find_normals(solver.position, solver.triangles, normals);
 	}
+	const Basis back = frame.place.basis.inverse();
+	float *rows = offsets.ptrw();
+	for (uint32_t i = 0; i < points.size(); i++) {
+		if (!free || solver.is_held(i)) {
+			for (int k = 0; k < 12; k++) {
+				rows[i * 12 + k] = 0.0f;
+			}
+			continue;
+		}
+		const Point &point = points[i];
+		Basis turned = poses[i].basis;
+		const Vector3 &n0 = target_normals[i];
+		const Vector3 &n1 = normals[i];
+		const Vector3 a0 = n0.cross(solver.target[point.side[1]] - solver.target[point.side[0]]);
+		const Vector3 a1 = n1.cross(solver.position[point.side[1]] - solver.position[point.side[0]]);
+		const float length0 = a0.length(), length1 = a1.length();
+		if (length0 > 1e-6f && length1 > 1e-6f) {
+			const Vector3 u0 = a0 / length0, u1 = a1 / length1;
+			const Vector3 v0 = u0.cross(n0), v1 = u1.cross(n1);
+			Basis turn;
+			for (int row = 0; row < 3; row++) {
+				turn.rows[row] = n0 * n1[row] + u0 * u1[row] + v0 * v1[row];
+			}
+			turned = turn * turned;
+		}
+		const Vector3 origin = solver.position[i] - turned.xform(point.rest);
+		const Basis added = back * (turned - poses[i].basis);
+		const Vector3 moved = back.xform(origin - poses[i].origin);
+		for (int row = 0; row < 3; row++) {
+			rows[i * 12 + row * 4] = added.rows[row].x;
+			rows[i * 12 + row * 4 + 1] = added.rows[row].y;
+			rows[i * 12 + row * 4 + 2] = added.rows[row].z;
+			rows[i * 12 + row * 4 + 3] = moved[row];
+		}
+	}
+	fastest = solver.get_fastest();
+	simulation_usec = OS::get_singleton()->get_ticks_usec() - start;
+}
+
+void MathdotCloth3D::_finish_simulation() {
+	if (simulating != WorkerThreadPool::INVALID_TASK_ID) {
+		WorkerThreadPool::get_singleton()->wait_for_task_completion(simulating);
+		simulating = WorkerThreadPool::INVALID_TASK_ID;
+	}
+}
+
+void MathdotCloth3D::_write_offsets() {
+	SWAP(offsets, offsets_drawn);
+	RS::get_singleton()->skeleton_bones_set_transforms(own_skeleton, bind_bones.size(), offsets_drawn);
+}
+
+// Only here for a simulation that isn't for the next frame but for this one.
+void MathdotCloth3D::_before_draw() {
+	const uint64_t start = OS::get_singleton()->get_ticks_usec();
+	if (draw_waits) {
+		draw_waits = false;
+		_finish_simulation();
+		_write_offsets();
+	}
+	last_frame_usec = frame_usec + OS::get_singleton()->get_ticks_usec() - start;
+	frame_usec = 0;
 }
 
 void MathdotCloth3D::_process_modification(double p_delta) {
+	const uint64_t start = OS::get_singleton()->get_ticks_usec();
+	_start_frame(p_delta);
+	frame_usec += OS::get_singleton()->get_ticks_usec() - start;
+}
+
+void MathdotCloth3D::_start_frame(double p_delta) {
+	_finish_simulation();
 	Skeleton3D *skeleton = get_skeleton();
 	if (!skeleton || Engine::get_singleton()->is_editor_hint()) {
 		return;
 	}
 	MeshInstance3D *mesh_instance = Object::cast_to<MeshInstance3D>(get_node_or_null(mesh_instance_path));
-	if (built && (!mesh_instance || mesh_instance->get_instance_id() != mesh_instance_id || mesh_instance->get_mesh() != own_mesh)) {
+	if (built && (!mesh_instance || mesh_instance->get_instance_id() != mesh_instance_id || mesh_instance->get_mesh() != own_mesh || mesh_instance->get_skin_reference() != skin_reference)) {
 		dirty = true; // Something else was put in its place.
 	}
 	if (dirty) {
@@ -846,55 +1293,80 @@ void MathdotCloth3D::_process_modification(double p_delta) {
 		first_frame = true;
 		return;
 	}
+	if (p_delta <= 0.0 && !first_frame) {
+		return; // The pose was changed a second time in this frame. The cloth keeps its distance to it.
+	}
 
-	_update_poses(mesh_instance);
-
-	const Transform3D place = mesh_instance->get_global_transform();
-	const Vector3 origin = place.origin;
-	Vector3 carried;
-	if (first_frame || origin.distance_to(last_place.origin) > teleport_distance || p_delta > 0.25) {
-		solver.reset();
-		for (MathdotClothSolver::Capsule &capsule : solver.capsules) {
-			capsule.from[0] = capsule.to[0];
-			capsule.from[1] = capsule.to[1];
-		}
+	now.last_place = now.place;
+	now.place = mesh_instance->get_global_transform();
+	now.delta = p_delta;
+	poses_before = now.bind_poses;
+	const bool moved = _read_poses();
+	const Vector3 origin = now.place.origin;
+	const bool restart = first_frame || origin.distance_to(now.last_place.origin) > teleport_distance || p_delta > 0.25;
+	if (restart) {
 		first_frame = first_frame && p_delta <= 0.0; // It may still be put in its place before the first real frame.
-	} else if (body_motion < 1.0f && place != last_place) {
-		// Take the cloth along for a part of the way, and of the turn.
-		const Transform3D moved = place * last_place.affine_inverse();
-		const float share = 1.0f - body_motion;
-		if (p_delta > 0.0) {
-			carried = (origin - last_place.origin) * (share / p_delta);
+	}
+
+	// Cloth that hangs still, on something that stands still, needs nothing.
+	still_frames = moved || restart || wind != Vector3() || fastest > 2e-5f ? 0 : still_frames + 1;
+	if (still_frames > 10) {
+		return;
+	}
+
+	const bool do_ahead = ahead && !restart && p_delta > 0.0;
+	if (do_ahead) {
+		// What was worked out while the last frame was drawn.
+		_write_offsets();
+	}
+
+	// The step to do now. If it is for the next frame, everything most likely goes on as it did.
+	frame.last_place = restart || do_ahead ? now.place : now.last_place;
+	frame.guessed = do_ahead;
+	frame.place = now.place;
+	frame.bind_poses = now.bind_poses;
+	if (do_ahead) {
+		known_poses = now.bind_poses;
+		for (uint32_t i = 0; i < frame.bind_poses.size(); i++) {
+			Transform3D &pose = frame.bind_poses[i];
+			pose.basis += now.bind_poses[i].basis - poses_before[i].basis;
+			pose.origin += now.bind_poses[i].origin - poses_before[i].origin;
 		}
-		for (uint32_t i = 0; i < points.size(); i++) {
-			solver.position[i] = solver.position[i].lerp(moved.xform(solver.position[i]), share);
-			solver.previous[i] = solver.previous[i].lerp(moved.xform(solver.previous[i]), share);
-			solver.target_from[i] = solver.target_from[i].lerp(moved.xform(solver.target_from[i]), share);
-		}
-		for (MathdotClothSolver::Capsule &capsule : solver.capsules) {
-			for (Vector3 &end : capsule.from) {
-				end = end.lerp(moved.xform(end), share);
+		frame.place = now.place * now.last_place.affine_inverse() * now.place;
+	}
+	frame.delta = p_delta;
+	frame.carried = 1.0f - body_motion;
+	frame.restart = restart;
+	frame.seen = !rest_out_of_sight || _is_in_sight(now.place);
+	for (uint32_t j = 0; j < bodies.size(); j++) {
+		for (int k = 0; k < 2; k++) {
+			const Vector3 &end_now = ends[j * 2 + k];
+			const Vector3 end = do_ahead ? end_now + (end_now - ends_before[j * 2 + k]) : end_now;
+			solver.capsules[j].to[k] = frame.place.xform(end);
+			if (do_ahead) {
+				solver.capsules[j].from[k] = now.place.xform(end_now);
 			}
+			// Between two points the cloth is straight, and a little nearer to a round body than they are.
+			solver.capsules[j].radius[k] = bodies[j].radius[k] + thickness + spacing * spacing / (8.0f * MAX(bodies[j].radius[k], 0.03f));
 		}
 	}
-	last_place = place;
 
 	time += p_delta;
 	const float gust = 1.0f + wind_gusts * (0.5f * Math::sin(time * 1.7 + origin.x * 0.3) + 0.3f * Math::sin(time * 4.1 + origin.z * 0.7) + 0.2f * Math::sin(time * 9.3 + origin.x));
 	solver.gravity = Vector3(GLOBAL_GET_CACHED(Vector3, "physics/3d/default_gravity_vector")) * (float(GLOBAL_GET_CACHED(float, "physics/3d/default_gravity")) * gravity_scale);
-	solver.wind = wind * gust - carried; // The air doesn't come along.
+	solver.wind = wind * gust;
+	if (!restart && p_delta > 0.0) {
+		solver.wind -= (frame.place.origin - frame.last_place.origin) * ((1.0f - body_motion) / p_delta); // The air doesn't come along.
+	}
 	solver.wind_grip = wind_grip;
 	solver.damping = damping;
 	solver.follow = follow;
 	solver.friction = friction;
 	solver.substeps = substeps;
 	solver.layer_distance = thickness;
-	for (uint32_t j = 0; j < bodies.size(); j++) {
-		solver.capsules[j].radius[0] = bodies[j].radius[0] + thickness;
-		solver.capsules[j].radius[1] = bodies[j].radius[1] + thickness;
-	}
-	solver.step(p_delta);
-	_write(mesh_instance);
+
+	simulating = WorkerThreadPool::get_singleton()->add_template_task(this, &MathdotCloth3D::_simulate, (void *)nullptr, true, SNAME("MathdotCloth3D"));
+	draw_waits = !do_ahead;
 }
 
 void MathdotCloth3D::_set_active(bool p_active) {
@@ -927,23 +1399,52 @@ void MathdotCloth3D::reset() {
 }
 
 int MathdotCloth3D::get_point_count() const {
+	return places.size();
+}
+
+int MathdotCloth3D::get_simulated_point_count() const {
 	return points.size();
 }
 
-PackedVector3Array MathdotCloth3D::get_points() const {
+float MathdotCloth3D::get_simulation_time() const {
+	const_cast<MathdotCloth3D *>(this)->_finish_simulation();
+	return simulation_usec * 0.001f;
+}
+
+float MathdotCloth3D::get_frame_time() const {
+	return last_frame_usec * 0.001f;
+}
+
+PackedVector3Array MathdotCloth3D::_get_places(bool p_animated) const {
 	PackedVector3Array result;
-	for (const Vector3 &p : solver.position) {
-		result.push_back(p);
+	if (!built) {
+		return result;
+	}
+	const_cast<MathdotCloth3D *>(this)->_finish_simulation();
+	for (const Place &place : places) {
+		Vector3 at;
+		for (uint32_t k = 0; k < place.bone_count; k++) {
+			const Influence &influence = influences[place.bone_from + k];
+			at += now.bind_poses[influence.bind].xform(place.rest) * influence.weight;
+		}
+		for (uint32_t k = 0; k < (p_animated ? 0 : place.follow_count); k++) {
+			const Influence &influence = follows[place.follow_from + k];
+			const float *rows = offsets_drawn.ptr() + influence.bind * 12;
+			for (int row = 0; row < 3; row++) {
+				at[row] += (rows[row * 4] * place.rest.x + rows[row * 4 + 1] * place.rest.y + rows[row * 4 + 2] * place.rest.z + rows[row * 4 + 3]) * influence.weight;
+			}
+		}
+		result.push_back(now.place.xform(at));
 	}
 	return result;
 }
 
+PackedVector3Array MathdotCloth3D::get_points() const {
+	return _get_places(false);
+}
+
 PackedVector3Array MathdotCloth3D::get_animated_points() const {
-	PackedVector3Array result;
-	for (const Vector3 &p : solver.target) {
-		result.push_back(p);
-	}
-	return result;
+	return _get_places(true);
 }
 
 PackedStringArray MathdotCloth3D::get_configuration_warnings() const {
@@ -1094,6 +1595,31 @@ int MathdotCloth3D::get_substeps() const {
 	return substeps;
 }
 
+void MathdotCloth3D::set_most_points(int p_points) {
+	most_points = MAX(p_points, 8);
+	_make_dirty();
+}
+
+int MathdotCloth3D::get_most_points() const {
+	return most_points;
+}
+
+void MathdotCloth3D::set_simulate_ahead(bool p_enable) {
+	ahead = p_enable;
+}
+
+bool MathdotCloth3D::is_simulating_ahead() const {
+	return ahead;
+}
+
+void MathdotCloth3D::set_rest_out_of_sight(bool p_enable) {
+	rest_out_of_sight = p_enable;
+}
+
+bool MathdotCloth3D::is_resting_out_of_sight() const {
+	return rest_out_of_sight;
+}
+
 void MathdotCloth3D::set_teleport_distance(float p_distance) {
 	teleport_distance = p_distance;
 }
@@ -1183,6 +1709,12 @@ void MathdotCloth3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_body_motion"), &MathdotCloth3D::get_body_motion);
 	ClassDB::bind_method(D_METHOD("set_substeps", "substeps"), &MathdotCloth3D::set_substeps);
 	ClassDB::bind_method(D_METHOD("get_substeps"), &MathdotCloth3D::get_substeps);
+	ClassDB::bind_method(D_METHOD("set_most_points", "points"), &MathdotCloth3D::set_most_points);
+	ClassDB::bind_method(D_METHOD("get_most_points"), &MathdotCloth3D::get_most_points);
+	ClassDB::bind_method(D_METHOD("set_simulate_ahead", "enable"), &MathdotCloth3D::set_simulate_ahead);
+	ClassDB::bind_method(D_METHOD("is_simulating_ahead"), &MathdotCloth3D::is_simulating_ahead);
+	ClassDB::bind_method(D_METHOD("set_rest_out_of_sight", "enable"), &MathdotCloth3D::set_rest_out_of_sight);
+	ClassDB::bind_method(D_METHOD("is_resting_out_of_sight"), &MathdotCloth3D::is_resting_out_of_sight);
 	ClassDB::bind_method(D_METHOD("set_teleport_distance", "distance"), &MathdotCloth3D::set_teleport_distance);
 	ClassDB::bind_method(D_METHOD("get_teleport_distance"), &MathdotCloth3D::get_teleport_distance);
 	ClassDB::bind_method(D_METHOD("set_wind", "wind"), &MathdotCloth3D::set_wind);
@@ -1199,6 +1731,9 @@ void MathdotCloth3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_friction"), &MathdotCloth3D::get_friction);
 	ClassDB::bind_method(D_METHOD("reset"), &MathdotCloth3D::reset);
 	ClassDB::bind_method(D_METHOD("get_point_count"), &MathdotCloth3D::get_point_count);
+	ClassDB::bind_method(D_METHOD("get_simulated_point_count"), &MathdotCloth3D::get_simulated_point_count);
+	ClassDB::bind_method(D_METHOD("get_simulation_time"), &MathdotCloth3D::get_simulation_time);
+	ClassDB::bind_method(D_METHOD("get_frame_time"), &MathdotCloth3D::get_frame_time);
 	ClassDB::bind_method(D_METHOD("get_points"), &MathdotCloth3D::get_points);
 	ClassDB::bind_method(D_METHOD("get_animated_points"), &MathdotCloth3D::get_animated_points);
 
@@ -1222,6 +1757,11 @@ void MathdotCloth3D::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "body_motion", PROPERTY_HINT_RANGE, "0,1,0.01"), "set_body_motion", "get_body_motion");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "substeps", PROPERTY_HINT_RANGE, "1,32,1,or_greater"), "set_substeps", "get_substeps");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "teleport_distance", PROPERTY_HINT_RANGE, "0,10,0.01,or_greater,suffix:m"), "set_teleport_distance", "get_teleport_distance");
+
+	ADD_GROUP("Cost", "");
+	ADD_PROPERTY(PropertyInfo(Variant::INT, "most_points", PROPERTY_HINT_RANGE, "50,20000,1,or_greater"), "set_most_points", "get_most_points");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "simulate_ahead"), "set_simulate_ahead", "is_simulating_ahead");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "rest_out_of_sight"), "set_rest_out_of_sight", "is_resting_out_of_sight");
 
 	ADD_GROUP("Wind", "");
 	ADD_PROPERTY(PropertyInfo(Variant::VECTOR3, "wind", PROPERTY_HINT_NONE, "suffix:m/s"), "set_wind", "get_wind");
