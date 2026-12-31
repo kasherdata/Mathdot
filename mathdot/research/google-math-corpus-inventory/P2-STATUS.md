@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**3,045 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**3,080 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -280,3 +280,7 @@ Prior canonical pin `34f68fe472b21204576d0b6d71796c6e8e37c254`. Independently re
 ## 92nd batch
 
 Prior canonical pin `758567a288f6a8e3554159dcd57d9c9b33c8122e`. Independently refetched TSV01–91+17 IDs exactly3,010;35 unique new rows zero overlap. [Tile authoring source receipt](https://github.com/kasherdata/Mathdot/tree/cdf3f6bf2e6c27c981da639c13eff80c6337bb19/mathdot/research/public-proof-intake-grumbus-3045-tile-authoring), TSV92 source blobd6bed7d5f6d3531356e276a29f5ed444c434f999,70 anchors registeree8ba69a66a489abdb1bcd054a3c646b5966ee7a,28,654 LF split lines. **3,045/11,003 cumulative, 7,958 remaining.** Future dedup01–92+17 union. Constrained lozenge mosaic tiles ordinary bipartite matching with forced/forbidden edges solved160 synthetic positives and rejected160 impossibles; greedy only23/160, standard matching/min-cost matching stronger baseline. No renderer/aesthetic or actual runtime win. Further randomized SVD and Fejer caveats; HOLD optional authored art only, no proof/implementation/device claim.
+
+## 93rd batch
+
+Prior canonical pin `f16f2f3a93e43130d1948244985d8dcbb3000ccc`. Independently refetched TSV01–92+17 IDs exactly3,045;35 unique new rows zero overlap. [Nystrom guard source receipt](https://github.com/kasherdata/Mathdot/tree/980692e44c6e1fd268dd7ed53fd9d1337b6a155a/mathdot/research/public-proof-intake-grumbus-3080-nystrom-guard), TSV93 source blob31c439f0ad98739c498dfcec5cc137689bb9a646,70 anchors register12e0b11d4ff37a470f113564fbc62fd806a6e9bd,28,719 LF split lines. **3,080/11,003 cumulative, 7,923 remaining.** Future dedup01–93+17 union. Fixed-coordinate-sketch adversarial hidden SPD residual shows LOO stays1 while full residual varies .001016–100.00001, not refutation of random-sketch theorem; independent Rademacher probes mean norm error7.23–11.60% at32 and2.71–4.17% at256 with worst14% at256. Exact full/heldout residual ordinary comparator; probes no deterministic certificate. Other Voronoi ghost, TV integer and polynomial methods conventional. HOLD no visual, runtime, proof or implementation claim.
