@@ -16,7 +16,7 @@ $Data=Join-Path $Output "inputs"
 $Logs=Join-Path $Job "logs"
 New-Item -ItemType Directory -Force -Path $Job,$Data,$Logs|Out-Null
 $Scenes=if($Full){@("palette","tint","multi","noise","static","tint_static","thin","hidden_third","palette_shift")}else{@("palette","tint","multi","thin","hidden_third")}
-$Modes=if($Full){@(0,1,2,3,4,5,6,7,9)}else{@(0,1,2,4,5,7)}
+$Modes=if($Full){@(0,1,2,3,4,5,6,7,9,10,11,12,13)}else{@(0,1,2,4,5,7,10,11,12,13)}
 Push-Location $Here
 try{
  & $Python prepare.py --out $Data --scenes $Scenes 2>&1|Tee-Object -FilePath (Join-Path $Logs "prepare.txt")
