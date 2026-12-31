@@ -1,0 +1,26 @@
+# GLn source intake: spectral cumulative error and coupled attenuation
+
+Source-only receipt, public constantterm/gln commit `9924a353b78b2920c20fdf585ae0e302d6206451`, tree `67b01c7c25b2ab0d38bded4db7c131a31dd541ce`. Canonical prior 1552 at `40f7c051fde2aafe28f3454814d6d4a7dff476b1`. Read 80 complete files; retained 50 pure mathematical modules, 100 actual selected proof/term body anchors, 6495 LF-split source lines, all exact tree/content blob matches. Zero overlap against prior conservative tracked source set; proposed 1602 after adoption, not completion denominator. Exclusions not counted. Source excerpt fingerprint FNV1a64 over UTF16 code units joined by LF; exact blob SHA authoritative. Source screening only, no Lean execution or proof validation.
+
+## Actual source
+
+- [TailBounds.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/MaassForms/HardSubspace/SeparatingFlags/Flags/TailBounds.lean), blob `37d425cf4fa2bebab6280e6a87b142f74762c258`, L14–15 expresses tail mass as indicator integral; L17–35 bounds fourth moment by iterating a tail recurrence, layer-cake transformation and integrable power envelope. The recurrence is source-specific, not assumed for optical filters.
+- [ProductDistribution.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/MaassForms/Variety/Degree/ProductDistribution.lean), blob `95ee77f0e03f867cb9df588a7aedf1f1d390d374`, L9–16 bounds mean absolute convolution displacement via triangle and product measure; L26–30 expresses absolute displacement as two positive terms. The product measure is explicitly independent; same-wavelength light transport is not independent.
+- Automorphic/LSeries/AbelSummation.lean L12–40 compares weighted nonnegative sums by converting each term into an interval indicator integral, interchanging finite sum and integral. This motivates, but is not itself, the discrete cumulative-difference identity below.
+
+## Independent standard finite optical guard
+
+Consider an authored finite increasing wavelength grid lambda_i (not an unknown continuous spectrum), exact positive integration masses w_i and decoded nonnegative compressed masses v_i on the same grid (zero if omitted). Let D_i=sum_(j<=i)(w_j-v_j), F_i the known per-wavelength response for a channel. By elementary telescoping summation by parts,
+```
+sum_i (w_i-v_i) F_i
+ = D_N F_N + sum_(i<N) D_i (F_i-F_(i+1)).
+```
+If mass is preserved D_N=0; absolute discrepancy <= sum_(i<N)|D_i| |F_i-F_(i+1)|. If only maximum cumulative discrepancy Dmax is stored, <= Dmax times total variation of actual response. If response has certified wavelength Lipschitz L, <= L sum_(i<N)|D_i|(lambda_(i+1)-lambda_i), the ordinary discrete one-dimensional W1 bound with equal masses. Nonzero total residual has an explicit extra term |D_N F_N|; do not silently assume quantized weights sum unchanged.
+
+For known nonnegative spectral optical depth d_i=sum_j t_j tau_j(lambda_i), q_i>=0 incident and color curve product (or signed sensor curve if using absolute bounds), F_i=q_i exp(-d_i). Adjacent response variation <= |q_i-q_(i+1)| + max(|q_i|,|q_(i+1)|) min(1,|d_i-d_(i+1)|). This follows from triangle and exp(-x) derivative magnitude <=1 on x>=0; physical nonnegative depths only. Thus |d_i-d_(i+1)|<=sum_j t_j |tau_j(lambda_i)-tau_j(lambda_(i+1))| for known thickness/slant controls t_j>=0. All layers share **the same wavelength**. Likewise an independently known joint pairing of original/approximate depth vectors yields weighted error <= average sum_j t_j |tau_j - tau'_j| times max |q| at unchanged wavelength. No use of product measure or independent sampling of layer spectra. Stronger exact local absolute comparisons may be much tighter, especially for smooth thin layers. Unknown high-frequency spectral structure, dispersion/direction change not in metadata, multiple scattering, visibility correlation and color transform are outside scope.
+
+Possible use: certify coarse wavelength binning or common-support positive spectral cubature for a *known* family of virtual glass transmission tables, including heldout continuous thickness ranges if actual variation envelopes known. Unlike previous finite training-node moments, this uses a cumulative measure bound across wavelength, often weak for narrow absorptive features. Compare ordinary RGB, 3/9-band positive model, direct fine spectral table, measured per-asset LUT and prior common-support moment fit at equal memory/read budget. User's real-sun stained-glass fixture already exists (surface only); no volumetric solution, no fake lights and no reconstruction of unknown spectral curves. Require real modeled varying sun, actual scene visibility/provenance and game-size visual A/B before prototype; no current candidate benefit. HOLD.
+
+## Coordination
+
+Fresh main `bf6c9467a24c384a09d6a12cf8eea650d17ce5eb`, ledger `184867dbd58008d5f5c85144749bffd0cbe3bf1d`, failures `c7d37281d2a4489cb4f1eae6caff17fdd07e90d5`, SWARM `166528b06d233a172ccf77c65566c048a87c9843`, Cloud board `2d14e92e0778077b47344d749868113749e1262f` unchanged before archive. Source-only own review, no main/PC/engine/claimed changes, no proof-validation, prototype, visual or GPU measurement.
