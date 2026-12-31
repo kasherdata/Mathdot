@@ -45,7 +45,7 @@ def run(k):
  hq=read_bits(raw[:hbytes],12,nn).reshape(M,M);r=read_bits(raw[hbytes:hbytes+rbytes],b,nn*2).reshape(M,M,2)
  meta=np.frombuffer(raw[hbytes+rbytes:],dtype='<f4');scale=meta[0];c=meta[1:19].reshape(9,2);rs=meta[19:21]
  q=(hq&4095).astype(np.uint32)
- if b:q|=((r[...,0]&15)<<12)|((r[...,1]&15)<<16)
+ if b:q|=(((r[...,0]&15)<<12)|((r[...,1]&15)<<16)).astype(np.uint32)
  tex,cross=wordstream(q,12+2*b)
  # packed result from exact previously archived payload, same arithmetic as shader
  d=decode_float32(u,v,(hq,scale,c,r,rs),12,b);V=(B.astype(np.float32)+d).astype(float)
