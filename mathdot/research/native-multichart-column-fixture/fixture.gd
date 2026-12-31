@@ -376,11 +376,11 @@ func _start() -> void:
 		var mode: String = args[2]
 		var out: String = args[3]
 		var layout: String = args[4] if args.size() > 4 else "seg"
-		if m < 0 or m > 1 or mode not in VISUAL_MODES or layout not in ["seg", "joined"]:
+		if m < 0 or m > 1 or mode not in VISUAL_MODES or layout not in ["seg", "joined"] or (layout == "joined" and mode not in ["repair-low", "repair-high"]):
 			quit(2)
 			return
 		DirAccess.make_dir_recursive_absolute(out)
-		var pack := ResourceLoader.load(NATIVE + "%d-%s.scn" % [m, mode], "PackedScene", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
+		var pack := ResourceLoader.load(NATIVE + "%d-%s-%s.scn" % [m, mode, layout], "PackedScene", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
 		if pack == null:
 			quit(2)
 			return
