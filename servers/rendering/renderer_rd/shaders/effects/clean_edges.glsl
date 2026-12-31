@@ -46,7 +46,7 @@ layout(set = 0, binding = 0) uniform sampler2D source_color;
 layout(set = 0, binding = 1) uniform sampler2D source_depth;
 layout(set = 0, binding = 2) uniform sampler2D source_velocity;
 layout(set = 0, binding = 3) uniform sampler2D last_color; // rgb squeezed, a: how much is in it.
-layout(set = 0, binding = 4) uniform sampler2D last_guide; // xy: motion in pixels, z: one over the distance, w: see below.
+layout(set = 0, binding = 4) uniform sampler2D last_guide; // xy: motion in pixels, z: one over the distance, w: a lock, see below.
 layout(rgba16f, set = 0, binding = 5) uniform restrict writeonly image2D dest_color;
 layout(rgba16f, set = 0, binding = 6) uniform restrict writeonly image2D dest_guide;
 
@@ -199,18 +199,19 @@ void main() {
 
 	// A thin bar or a hair is missed by all samples around in some frames, and memory would lose
 	// it. So where a sample hits something thinner than a pixel, brighter or darker than both
-	// sides, the pixel remembers for a while that its memory is right although nothing shows it.
+	// sides, the pixel remembers for a while that its memory may be brighter, or darker, than
+	// everything around. Above zero is for bright things, below for dark ones.
 	float thin = 0.0;
 	for (int i = 0; i < 4; i++) {
-		float a = around[i].x - around[4].x;
-		float b = around[8 - i].x - around[4].x;
-		if (a * b > 0.0) {
-			thin = max(thin, min(abs(a), abs(b)));
+		float a = around[4].x - around[i].x;
+		float b = around[4].x - around[8 - i].x;
+		if (a * b > 0.0 && min(abs(a), abs(b)) > abs(thin)) {
+			thin = sign(a) * min(abs(a), abs(b));
 		}
 	}
 	// See-through things have no motion of their own. Memory would leave trails, or let sparks fade.
 	float clear = clamp(glass * 4.0, 0.0, 1.0);
-	float lock = clamp(thin / 0.04 - 1.0, 0.0, 1.0) * (1.0 - clear);
+	float lock = sign(thin) * clamp(abs(thin) / 0.04 - 1.0, 0.0, 1.0) * (1.0 - clear);
 
 	// Everything else in the memory that looks like nothing around here is pulled back.
 	if (memory > 0.0) {
@@ -223,12 +224,13 @@ void main() {
 		vec3 away = abs(old - middle) / reach;
 		float most = max(max(away.x, max(away.y, away.z)), 1.0);
 		vec3 pulled = middle + (old - middle) / most;
-		float held = guide.w * (1.0 - clear);
+		float held = (old.x > middle.x ? max(guide.w, 0.0) : max(-guide.w, 0.0)) * (1.0 - clear);
 		float lost = clamp(length(pulled - old) * 8.0, 0.0, 1.0) * (1.0 - held);
 		old = mix(pulled, old, held);
 		lost = max(lost, clear * smoothstep(0.06, 0.2, length(old - color)));
 		memory *= 1.0 - 0.9 * lost;
-		lock = max(lock, (guide.w - 1.0 / 10.0) * (1.0 - clear));
+		float kept = max(abs(guide.w) - 1.0 / 10.0, 0.0) * (1.0 - clear);
+		lock = abs(lock) >= kept ? lock : sign(guide.w) * kept;
 		color = mix(old, color, weight / (memory + weight));
 		memory += weight;
 	} else {
@@ -236,7 +238,7 @@ void main() {
 	}
 
 	imageStore(dest_color, pos, vec4(clamp(from_ycocg(color), vec3(0.0), vec3(0.999)), min(memory, params.longest)));
-	imageStore(dest_guide, pos, vec4(motion, near_here, max(lock, 0.0)));
+	imageStore(dest_guide, pos, vec4(motion, near_here, lock));
 }
 
 #endif // MODE_RESOLVE

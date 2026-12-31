@@ -4,7 +4,8 @@ extends Node3D
 ## Everything is made here by script. run.py starts it; by hand:
 ##   godot --fixed-fps 60 --path project -- cam=above aa=taa out=FOLDER
 ## cam: above = an action RPG's camera that runs along, stand = the same place but the camera
-##   stands still, talk = close to a head that turns while the camera glides
+##   stands still, talk = close to a head that turns while the camera glides, turn = at eye height,
+##   turning fast, with a sky, flat = above without perspective
 ## aa: none, fxaa, smaa, msaa2, msaa4, msaa8, taa, fsr2, or several joined with +
 ## truth=N: N x N pictures of each moment, each moved by a part of a pixel; run.py adds them up
 ## mask=1: a flat color for each kind of thing
@@ -262,6 +263,14 @@ func pose(t: float) -> void:
 		"stand":
 			camera.fov = 40
 			camera.look_at_from_position(Vector3(-1.0, 9.9, 9.9), Vector3(-1.0, 0.0, 0.0))
+		"turn":
+			camera.fov = 60
+			camera.look_at_from_position(Vector3(0.5, 1.6, 7.0), Vector3(0.5, 1.8, 0.0))
+			camera.rotate_y((t - AT) * 1.2)
+		"flat":
+			camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+			camera.size = 10.0
+			camera.look_at_from_position(runner.position + Vector3(0, 9.9, 9.9), runner.position)
 		_:
 			camera.fov = 40
 			camera.look_at_from_position(runner.position + Vector3(0, 9.9, 9.9), runner.position)
@@ -313,6 +322,19 @@ func _ready() -> void:
 	env.ambient_light_color = Color(0.6, 0.68, 0.82)
 	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX if value("mask", "0") == "0" and value("plain", "0") == "0" else Environment.TONE_MAPPER_LINEAR
+	if value("cam", "above") == "turn":
+		var sky := FastNoiseLite.new()
+		sky.frequency = 0.02
+		var clouds := NoiseTexture2D.new()
+		clouds.noise = sky
+		clouds.seamless = true
+		clouds.width = 2048
+		var air := PanoramaSkyMaterial.new()
+		air.panorama = clouds
+		env.sky = Sky.new()
+		env.sky.sky_material = air
+		env.background_mode = Environment.BG_SKY
+		await clouds.changed
 	var world := WorldEnvironment.new()
 	world.environment = env
 	view_root.add_child(world)
@@ -356,6 +378,8 @@ func _ready() -> void:
 			await RenderingServer.frame_post_draw
 			if a.has("out") and i >= warm:
 				save("%03d" % (i - warm))
+	if a.has("shot"):
+		view.get_texture().get_image().save_png(a.shot)
 	if a.has("seconds"):
 		await measure(float(a.seconds))
 	get_tree().quit()
@@ -367,6 +391,10 @@ func add_wall() -> void:
 
 ## Moves the picture by a part of a pixel, without moving the eye.
 func shift(part: Vector2) -> void:
+	if camera.projection == Camera3D.PROJECTION_ORTHOGONAL:
+		camera.h_offset = part.x * camera.size / view.size.y
+		camera.v_offset = part.y * camera.size / view.size.y
+		return
 	var high := 2.0 * camera.near * tan(deg_to_rad(camera.fov) * 0.5)
 	var pixel := high / view.size.y
 	camera.set_frustum(high, part * pixel, camera.near, camera.far)

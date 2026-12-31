@@ -3352,6 +3352,17 @@
 			If [code]true[/code], skies with an [AtmosphereSkyMaterial] also put haze over distant objects and the shadows of their clouds on the ground. Other skies look the same either way. Only used in the Forward+ renderer.
 			[b]Note:[/b] This property is only read when the project starts, because it changes the scene's shaders.
 		</member>
+		<member name="rendering/mathdot/clean_edges/enabled" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], [member rendering/anti_aliasing/quality/use_taa] smooths edges in a different way. While the camera or things move, the picture stays sharper and leaves fewer trails, and thin things, hair and leaves are calmer. Can be changed while the game runs.
+			With this setting, the dots of materials with alpha hash also change from frame to frame, so that they add up to the right opacity. That works with FSR 2 and other temporal upscalers, too.
+			[b]Note:[/b] This setting is only effective when using the Forward+ rendering method, and not in XR.
+		</member>
+		<member name="rendering/mathdot/clean_edges/frames" type="float" setter="" getter="" default="16.0">
+			How many frames the smoothing remembers at most. That only counts where the picture stands still. In motion the memory is shorter by itself.
+		</member>
+		<member name="rendering/mathdot/clean_edges/sharpness" type="float" setter="" getter="" default="0.2">
+			How much fine detail is brought back after smoothing. Higher values look crisper and show more stairs on edges. [code]0.0[/code] turns it off, which saves a little time.
+		</member>
 		<member name="rendering/mathdot/correct_anisotropy_flow" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Lets a material's [member BaseMaterial3D.anisotropy_flowmap] turn the highlight when [member BaseMaterial3D.anisotropy] is negative, too. Godot ignores the flow map then. Where the flow map holds no direction, the mesh's own tangent is used. Only for the Forward+ renderer.
 		</member>
