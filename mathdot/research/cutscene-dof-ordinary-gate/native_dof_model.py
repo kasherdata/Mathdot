@@ -74,7 +74,9 @@ def compose(base,low):
     m=np.clip(np.where(b[...,3]<base[...,3],np.maximum(np.abs(base[...,3]),np.abs(b[...,3])),np.abs(base[...,3]))-DEPTH_GAP,0,1)
     return half(base[...,:3]*(1-m[...,None])+b[...,:3]*m[...,None])
 def native_separable(rgb,coc,max_radius,shape="hex",quality=3):
-    a=pack(rgb,coc);H,W=a.shape[:2];steps=[6,12,12,24][quality];h,w=(H//2,W//2) if quality<=1 else (H,W)
+    a=pack(rgb,coc);H,W=a.shape[:2]
+    if max_radius<=0:return a[...,:3],{"samples_per_output_grid":1,"shader_shape":shape,"half_size":False,"steps":0}
+    steps=[6,12,12,24][quality];h,w=(H//2,W//2) if quality<=1 else (H,W)
     ishalf=quality<=1
     radius=max_radius*.5 if ishalf else max_radius
     phase=.25 if ishalf else .5
@@ -92,6 +94,7 @@ def native_separable(rgb,coc,max_radius,shape="hex",quality=3):
     return out,{"samples_per_output_grid":sample_count,"half_size":ishalf,"steps":steps,"shader_shape":shape}
 def native_circle(rgb,coc,max_radius,quality=3):
     a=pack(rgb,coc);H,W=a.shape[:2];h,w=H//2,W//2
+    if max_radius<=0:return a[...,:3],{"samples_per_half_pixel":0,"shader_shape":"circle","half_size":False}
     center=tex(a,h,w);initial=center[...,3].copy();acc=center.copy();count=1.
     scale=[8.,4.,1.,.5][quality];radius=scale;angle=0.;samples=0;actual=0
     # Source unconditional spiral extends to host cap, irrespective of local blur.
@@ -141,14 +144,20 @@ def evaluate(data,meta,emit=False):
     # Rig must declare linear radiance, depth convention, subject alpha convention.
     if meta.get("depth_convention")!="camera_axis_positive" or meta.get("color_convention")!="scene_linear_rgb":raise ValueError("Need declared axial positive depth and scene-linear RGB")
     focus=float(meta["focus_m"]);focal=float(meta["focal_mm"]);stop=float(meta["fstop"]);fov=float(meta["vertical_fov_deg"])
+    near=float(meta.get("near",.05));far=float(meta.get("far",4000.));depth=np.where(np.isfinite(depth)&(depth>0),np.clip(depth,near,far),far).astype(np.float32)
     radius=float(meta.get("aperture_radius_m",focal*.001/(2*stop)))
     alpha=np.asarray(data["subject_alpha"],np.float32)
     coc,coef=aperture_coc(depth,focus,fov,rgb.shape[0],radius)
-    lit,cap,host=host_physical(depth,focus,focal,stop,float(meta.get("near",.05)),float(meta.get("far",4000.)))
+    raw_lit,raw_cap,raw_host=host_physical(depth,focus,focal,stop,near,far)
+    # Godot Physical always overrides vertical FOV to 24mm sensor height.
+    # Match same composition AND aperture radius with focal/stop adjusted accordingly.
+    godot_focal=12./math.tan(math.radians(fov)/2);godot_stop=godot_focal*.001/(2*radius)
+    lit,cap,host=host_physical(depth,focus,godot_focal,godot_stop,near,far)
+    host.update({"godot_matched_fov_focal_mm":godot_focal,"godot_matched_lens_radius_fstop":godot_stop,"literal_as_if_blender_lens_host":raw_host})
     mat,matcap=physical_matched(depth,focus,coef)
     hold,holdcap,holdparams=practical_hold(depth,alpha,ref,focus,coef,data.get("background_depth"))
     out={"pinhole":rgb};cost={}
-    for label,b,r in [("physical literal",lit,cap),("physical matched",mat,matcap),("practical far hold",hold,holdcap)]:
+    for label,b,r in [("physical camera matched FOV+lens",lit,cap),("physical matched",mat,matcap),("practical far hold",hold,holdcap)]:
         q,c=native_separable(rgb,b,r,"hex",1);out[label+" low hex"]=q;cost[label+" low hex"]=c
         q,c=native_separable(rgb,b,r,"hex",3);out[label+" high hex"]=q;cost[label+" high hex"]=c
         q,c=native_circle(rgb,b,r,3);out[label+" high circle"]=q;cost[label+" high circle"]=c
@@ -158,7 +167,7 @@ def evaluate(data,meta,emit=False):
         subj=data["subject_premult"]
         bg=data["background"]
         if "background_depth" in data:
-            bd=data["background_depth"];bc,_=aperture_coc(bd,focus,fov,rgb.shape[0],radius)
+            bd=np.asarray(data["background_depth"],np.float32);bd=np.where(np.isfinite(bd)&(bd>0),np.clip(bd,near,far),far);bc,_=aperture_coc(bd,focus,fov,rgb.shape[0],radius)
             for label,fun in [("known bg high circle",lambda:native_circle(bg,bc,matcap,3)),("known bg high hex",lambda:native_separable(bg,bc,matcap,"hex",3))]:
                 q,c=fun();out[label+" + sharp subject"]=layer_comp(subj,alpha,q);cost[label+" + sharp subject"]=c
         if "background_dof" in data:
