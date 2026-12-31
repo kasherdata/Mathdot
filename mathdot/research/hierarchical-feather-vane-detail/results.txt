@@ -1,0 +1,47 @@
+Warning: truncated output (original token count: 223746)
+Total output lines: 46
+
+BAKE 22658 fibers 1536 3072 coverage 0.17059834798177084
+GEOMETRY Central tapered rachis curves 1 vertices 800 faces 792
+GEOMETRY Individual barbs curves 410 vertices 54120 faces 52480
+GEOMETRY Individual barbules curves 22248 vertices 266976 faces 222480
+Time: 00:02.80 (Saving: 00:00.29)
+RENDERED front card
+Time: 00:01.91 (Saving: 00:00.02)
+RENDERED front barbs
+Time: 00:02.43 (Saving: 00:00.03)
+RENDERED front hierarchical
+Time: 00:02.60 (Saving: 00:00.03)
+RENDERED oblique card
+Time: 00:01.35 (Saving: 00:00.03)
+RENDERED oblique barbs
+Time: 00:01.88 (Saving: 00:00.02)
+RENDERED oblique hierarchical
+Time: 00:02.99 (Saving: 00:00.02)
+RENDERED rim card
+Time: 00:01.72 (Saving: 00:00.02)
+RENDERED rim barbs
+Time: 00:02.58 (Saving: 00:00.03)
+RENDERED rim hierarchical
+Time: 00:08.65 (Saving: 00:00.05)
+RENDERED macro card
+Time: 00:06.16 (Saving: 00:00.03)
+RENDERED macro barbs
+Time: 00:10.35 (Saving: 00:00.04)
+RENDERED macro hierarchical
+Time: 00:03.95 (Saving: 00:00.03)
+RENDERED macro_rim card
+Time: 00:03.82 (Saving: 00:00.03)
+RENDERED macro_rim barbs
+Time: 00:04.55 (Saving: 00:00.02)
+RENDERED macro_rim hierarchical
+DISPLAY front card mask MAE 0.038969626431265635 coverage 1.0211345494439321 comp RMS 0.04466688737551881
+DISPLAY front barbs mask MAE 0.09356334622745358 coverage 0.7941270390139714 comp RMS 0.060335413455247094
+DISPLAY oblique card mask MAE 0.049745038440908274 coverage 0.9765953956909363 comp RMS 0.04608760610431629
+DISPLAY oblique barbs mask MAE 0.09259763508456817 coverage 0.8065452079620262 comp RMS 0.06538805222860403
+DISPLAY rim card mask MAE 0.04629766963589999 coverage 1.0387058161564349 comp RMS 0.06764305815296906
+DISPLAY rim barbs mask MAE 0.09095029161084187 coverage 0.7966947861326005 comp RMS 0.06494502272318144
+DISPLAY macro card mask MAE 0.11074201115174591 coverage 1.0185276962427072 comp RMS 0.11294610130951128
+DISPLAY macro barbs mask MAE 0.11849789273721828 coverage 0.7923501545268642 comp RMS 0.13769919425811514
+DISPLAY macro_rim card mask MAE 0.32314504123726145 coverage 0.6560151902757188 comp RMS 0.29497811420881725
+DISPLAY macro_rim barbs mask MAE 0.0802606085704449 coverage 0.8909140423802431 comp RMS 0.10623218850555745
