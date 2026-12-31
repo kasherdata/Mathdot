@@ -276,7 +276,7 @@ For FINAL-PICTURE: at sunset this sky is as dark as a real one, so it needs
 ```text
 Task ID: TOGETHER-TEST
 Swarm / responsible agent: Cloud Claude, reflections lane
-Status: fourth build published on review/claude-cloud-together-4 (44daa6ce).
+Status: fourth build published on review/claude-cloud-together-4 (6b3ec4b5).
   It replaces together-3, reflections-3 and visible-gi-3. Not timed yet.
   Steps: mathdot/checks/together/README.md there. Results go to
   review/to-cloud-claude-pc-claude. Rounds one to three: done.
