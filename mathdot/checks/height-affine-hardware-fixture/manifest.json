@@ -1,0 +1,1030 @@
+{
+  "wood": {
+    "asset": "wood_floor-heldout",
+    "profile": "material",
+    "amplitude": 0.02,
+    "height_eps": 0.002,
+    "normal_deg": 2.0,
+    "source_hash": "4b72e1a531c76186c5074cf6133fb8b5fb36602198c9b46b9e010deffe0f2b36",
+    "metadata_words": 89,
+    "mip_base": [
+      0,
+      64,
+      80,
+      84,
+      85,
+      86,
+      87,
+      88
+    ],
+    "routes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_fallback_logical_bytes": 43706,
+    "files": {
+      "code.r8": {
+        "bytes": 21845,
+        "sha256": "5e247aafa2bfa2c6dd4b936921ff5a6647bd09aade44e825063d5bd696ca6092"
+      },
+      "meta.bin": {
+        "bytes": 356,
+        "sha256": "7ff4d27146c9deb73047793372b741d92c58065130470303a569ae99c567342a"
+      },
+      "source.r16": {
+        "bytes": 43690,
+        "sha256": "7721632a1929c311a9945d275cd1157c532d5a87bf021f1493d83db6d09e1dfe"
+      },
+      "decoded.r16": {
+        "bytes": 43690,
+        "sha256": "cb7a5a2c215e9b57b4f4303b91d8df9036dba7c5df54a9fdf2437f9bc46e6fae"
+      },
+      "bc4.bin": {
+        "bytes": 10936,
+        "sha256": "7583fae4419c8486c976c38c45d340893518800019ca1d3d4b235e716e265edc"
+      },
+      "bc4_opt.bin": {
+        "bytes": 10936,
+        "sha256": "d5ba2ae54f95a16e5f8420838813c74bccdd079444f1517c77ccc6f9f3987899"
+      },
+      "bc5.bin": {
+        "bytes": 21872,
+        "sha256": "ad1086220055c413b7d82906d1675e3f1cc8fec802d5b1c63dd0fb4e5a18abfe"
+      },
+      "levels.bin": {
+        "bytes": 64,
+        "sha256": "02c576d9c4f046a86a824a0a554dd5b8ae6d0117638324f4ed44f00fdb6106e9"
+      }
+    },
+    "levels": [
+      {
+        "l": 0,
+        "n": 128,
+        "code_offset": 0,
+        "meta_word_offset": 0,
+        "source": {
+          "height_max": 0.0,
+          "height_rms": 0.0,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 0.0007629510948348211,
+          "height_rms": 0.0003206527536659948,
+          "dx_count_max": 100.0,
+          "dy_count_max": 94.0,
+          "angle_bound_deg": 0.3071734212440052,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.0733501182574197,
+          "height_rms": 0.01834979977586483,
+          "dx_count_max": 6140.0,
+          "dy_count_max": 5737.0,
+          "angle_bound_deg": 18.807493268655893,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.020462348363469902,
+          "height_rms": 0.005802400477960761,
+          "dx_count_max": 2089.0,
+          "dy_count_max": 2393.0,
+          "angle_bound_deg": 7.109561898691909,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.018068861785959543,
+          "height_rms": 0.005490751425636756,
+          "dx_count_max": 2119.1428571428587,
+          "dy_count_max": 2246.142857142855,
+          "angle_bound_deg": 6.911474160820789,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.07408255130846113,
+          "height_rms": 0.018370457900865514,
+          "dx_count_max": 6176.0,
+          "dy_count_max": 5665.0,
+          "angle_bound_deg": 18.757143837339385,
+          "qualifies": false
+        },
+        "opt_objective": 1,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 1,
+        "n": 64,
+        "code_offset": 16384,
+        "meta_word_offset": 64,
+        "source": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 4.7027989093553e-06,
+          "dx_count_max": 1.0,
+          "dy_count_max": 1.0,
+          "angle_bound_deg": 0.0015826114232287882,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 0.0006828412298771648,
+          "height_rms": 0.00030495945065855945,
+          "dx_count_max": 88.25,
+          "dy_count_max": 87.25,
+          "angle_bound_deg": 0.13887640680225447,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.06779964904249637,
+          "height_rms": 0.01725451694018545,
+          "dx_count_max": 6653.0,
+          "dy_count_max": 5245.75,
+          "angle_bound_deg": 9.481170118215223,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.019378957808804456,
+          "height_rms": 0.005559793884168235,
+          "dx_count_max": 2174.25,
+          "dy_count_max": 2104.75,
+          "angle_bound_deg": 3.3864437341048443,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.01805251283392733,
+          "height_rms": 0.005212061318915053,
+          "dx_count_max": 2247.678571428576,
+          "dy_count_max": 2068.03571428571,
+          "angle_bound_deg": 3.4180066513440472,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.06705195696955825,
+          "height_rms": 0.017229842583776793,
+          "dx_count_max": 6680.0,
+          "dy_count_max": 5330.75,
+          "angle_bound_deg": 9.563956370592974,
+          "qualifies": false
+        },
+        "opt_objective": 1,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 2,
+        "n": 32,
+        "code_offset": 20480,
+        "meta_word_offset": 80,
+        "source": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 4.426790994201668e-06,
+          "dx_count_max": 1.0,
+          "dy_count_max": 0.9375,
+          "angle_bound_deg": 0.0007669761480275962,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 0.0005741206988632029,
+          "height_rms": 0.0002733787791314829,
+          "dx_count_max": 69.6875,
+          "dy_count_max": 71.6875,
+          "angle_bound_deg": 0.05594101942077229,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.05812352178225376,
+          "height_rms": 0.013478286410344093,
+          "dx_count_max": 6573.3125,
+          "dy_count_max": 4466.5625,
+          "angle_bound_deg": 4.446779666604496,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.01780918593118181,
+          "height_rms": 0.004743847336244025,
+          "dx_count_max": 1913.5,
+          "dy_count_max": 1906.75,
+          "angle_bound_deg": 1.5114951817874285,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.015008065483002556,
+          "height_rms": 0.004344277438610538,
+          "dx_count_max": 1803.357142857145,
+          "dy_count_max": 1833.0625,
+          "angle_bound_deg": 1.4388078200790921,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.058352407110704205,
+          "height_rms": 0.013469255773126392,
+          "dx_count_max": 6380.0,
+          "dy_count_max": 4405.6875,
+          "angle_bound_deg": 4.33829278416268,
+          "qualifies": false
+        },
+        "opt_objective": 1,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 3,
+        "n": 16,
+        "code_offset": 21504,
+        "meta_word_offset": 84,
+        "source": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 4.487743111686881e-06,
+          "dx_count_max": 0.9375,
+          "dy_count_max": 0.9375,
+          "angle_bound_deg": 0.00037092455231924726,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 0.0002567807278553445,
+          "height_rms": 0.00014720835145390484,
+          "dx_count_max": 31.703125,
+          "dy_count_max": 33.109375,
+          "angle_bound_deg": 0.012824643012946097,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.025408894102388037,
+          "height_rms": 0.007728177385571088,
+          "dx_count_max": 3083.515625,
+          "dy_count_max": 2055.0,
+          "angle_bound_deg": 1.0366970695523758,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.009984168764782177,
+          "height_rms": 0.0032819766303308928,
+          "dx_count_max": 830.453125,
+          "dy_count_max": 814.59375,
+          "angle_bound_deg": 0.3254488700197383,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.006904503046354697,
+          "height_rms": 0.0027774858789391356,
+          "dx_count_max": 789.5044642857101,
+          "dy_count_max": 667.7366071428551,
+          "angle_bound_deg": 0.2892854858347277,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.024068722819867248,
+          "height_rms": 0.007612635533903078,
+          "dx_count_max": 3101.515625,
+          "dy_count_max": 2057.0625,
+          "angle_bound_deg": 1.0412101353387004,
+          "qualifies": false
+        },
+        "opt_objective": 1,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 4,
+        "n": 8,
+        "code_offset": 21760,
+        "meta_word_offset": 85,
+        "source": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 4.099270160334867e-06,
+          "dx_count_max": 0.828125,
+          "dy_count_max": 0.828125,
+          "angle_bound_deg": 0.0001638250106076675,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 9.137531471732662e-05,
+          "height_rms": 5.061047789412462e-05,
+          "dx_count_max": 11.2421875,
+          "dy_count_max": 11.44140625,
+          "angle_bound_deg": 0.002243793691351241,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.008791044384679942,
+          "height_rms": 0.003959787915006887,
+          "dx_count_max": 1096.0859375,
+          "dy_count_max": 870.25390625,
+          "angle_bound_deg": 0.19577552606090734,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.00579526922636759,
+          "height_rms": 0.002594065312207545,
+          "dx_count_max": 409.34765625,
+          "dy_count_max": 393.69921875,
+          "angle_bound_deg": 0.0794470267635919,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.003215625987749217,
+          "height_rms": 0.0014706361653238976,
+          "dx_count_max": 333.09486607142753,
+          "dy_count_max": 284.7193080357174,
+          "angle_bound_deg": 0.06129703410691854,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.00850112296864271,
+          "height_rms": 0.004086458393008365,
+          "dx_count_max": 1052.0859375,
+          "dy_count_max": 816.1875,
+          "angle_bound_deg": 0.18626421119486786,
+          "qualifies": false
+        },
+        "opt_objective": 0,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 5,
+        "n": 4,
+        "code_offset": 21824,
+        "meta_word_offset": 86,
+        "source": {
+          "height_max": 7.495398451209277e-06,
+          "height_rms": 4.6253766703074375e-06,
+          "dx_count_max": 0.755859375,
+          "dy_count_max": 0.8994140625,
+          "angle_bound_deg": 8.217149541589708e-05,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 5.282542248416877e-05,
+          "height_rms": 2.5692533068215946e-05,
+          "dx_count_max": 5.5087890625,
+          "dy_count_max": 4.8994140625,
+          "angle_bound_deg": 0.0005156358987332201,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.004478657039177538,
+          "height_rms": 0.0019094755239019465,
+          "dx_count_max": 469.626953125,
+          "dy_count_max": 280.41796875,
+          "angle_bound_deg": 0.0382567690296245,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.003898426771000229,
+          "height_rms": 0.0021323513403068263,
+          "dx_count_max": 301.373046875,
+          "dy_count_max": 231.5205078125,
+          "angle_bound_deg": 0.02658056454983149,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.0016300267066943984,
+          "height_rms": 0.000903068655816929,
+          "dx_count_max": 110.03487723213766,
+          "dy_count_max": 187.7056361607174,
+          "angle_bound_deg": 0.015218028620898919,
+          "qualifies": true
+        },
+        "BC5_HILO": {
+          "height_max": 0.004167516045815213,
+          "height_rms": 0.001977458128190582,
+          "dx_count_max": 513.626953125,
+          "dy_count_max": 283.0986328125,
+          "angle_bound_deg": 0.04101962603184175,
+          "qualifies": false
+        },
+        "opt_objective": 0,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 6,
+        "n": 2,
+        "code_offset": 21840,
+        "meta_word_offset": 87,
+        "source": {
+          "height_max": 5.628999532692455e-06,
+          "height_rms": 4.334475820289042e-06,
+          "dx_count_max": 0.60498046875,
+          "dy_count_max": 0.07177734375,
+          "angle_bound_deg": 2.1305219605808043e-05,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 5.628999532692455e-06,
+          "height_rms": 4.334475820289042e-06,
+          "dx_count_max": 0.60498046875,
+          "dy_count_max": 0.07177734375,
+          "angle_bound_deg": 2.1305219605808043e-05,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.003604731578307393,
+          "height_rms": 0.0026740398124768753,
+          "dx_count_max": 68.503662109375,
+          "dy_count_max": 169.92822265625,
+          "angle_bound_deg": 0.006407289306321804,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.0033971328834306097,
+          "height_rms": 0.001981681838673211,
+          "dx_count_max": 243.39501953125,
+          "dy_count_max": 169.92822265625,
+          "angle_bound_deg": 0.010380984002948306,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.0003168370491435874,
+          "height_rms": 0.00024859763877447036,
+          "dx_count_max": 37.795019531251455,
+          "dy_count_max": 39.17045898437209,
+          "angle_bound_deg": 0.0019035296009889597,
+          "qualifies": true
+        },
+        "BC5_HILO": {
+          "height_max": 0.0039556890819314105,
+          "height_rms": 0.003209939379785689,
+          "dx_count_max": 181.503662109375,
+          "dy_count_max": 207.92822265625,
+          "angle_bound_deg": 0.009652133490827662,
+          "qualifies": false
+        },
+        "opt_objective": 0,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 7,
+        "n": 1,
+        "code_offset": 21844,
+        "meta_word_offset": 88,
+        "source": {
+          "height_max": 2.9625823152704662e-06,
+          "height_rms": 2.9625823152704662e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 2.9625823152704662e-06,
+          "height_rms": 2.9625823152704662e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.0015076805854576754,
+          "height_rms": 0.0015076805854576754,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.002413888041993305,
+          "height_rms": 0.002413888041993305,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 6.094686552276128e-05,
+          "height_rms": 6.094686552276128e-05,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "BC5_HILO": {
+          "height_max": 2.9625823152704662e-06,
+          "height_rms": 2.9625823152704662e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "opt_objective": 0,
+        "native_fallback_route": 0
+      }
+    ]
+  },
+  "rock": {
+    "asset": "rock_04-heldout",
+    "profile": "fine",
+    "amplitude": 0.1,
+    "height_eps": 0.0005,
+    "normal_deg": 1.0,
+    "source_hash": "384b736e0fa1f3e6ad32efa6568a3c4631343f6833674de6bce229204a7e2ae7",
+    "metadata_words": 89,
+    "mip_base": [
+      0,
+      64,
+      80,
+      84,
+      85,
+      86,
+      87,
+      88
+    ],
+    "routes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_fallback_logical_bytes": 43706,
+    "files": {
+      "code.r8": {
+        "bytes": 21845,
+        "sha256": "13dff06ca15d9371a9d88195b6cab6dab36a3e98884efd62fe1272d898a47a9e"
+      },
+      "meta.bin": {
+        "bytes": 356,
+        "sha256": "f81912ab53d8d39bf941f4973ca50edb4b7fedf2bb08e7c5f450e103162a2c5b"
+      },
+      "source.r16": {
+        "bytes": 43690,
+        "sha256": "ada6cf46c639c17a17197f33e730fdad108f08ba54aef3337d0bd666b2cc8cda"
+      },
+      "decoded.r16": {
+        "bytes": 43690,
+        "sha256": "37280ba5ca35157d7db2e01d50905386276adc8f779319a85601f978b904f291"
+      },
+      "bc4.bin": {
+        "bytes": 10936,
+        "sha256": "e7f871f4cee188dd2a9a47b0d2fc387717844f8bb31429f8dc2486dbf7c86161"
+      },
+      "bc4_opt.bin": {
+        "bytes": 10936,
+        "sha256": "387a8696a4efebd051c2416aa2deb12bac69489dbc1e2f13070815f2801b7afe"
+      },
+      "bc5.bin": {
+        "bytes": 21872,
+        "sha256": "238755591f0aa06db8ac2e5ee12cb113840024df1b983d050a21aa211849e756"
+      },
+      "levels.bin": {
+        "bytes": 64,
+        "sha256": "02c576d9c4f046a86a824a0a554dd5b8ae6d0117638324f4ed44f00fdb6106e9"
+      }
+    },
+    "levels": [
+      {
+        "l": 0,
+        "n": 128,
+        "code_offset": 0,
+        "meta_word_offset": 0,
+        "source": {
+          "height_max": 0.0,
+          "height_rms": 0.0,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 0.000289921416037232,
+          "height_rms": 6.779413220041095e-05,
+          "dx_count_max": 36.0,
+          "dy_count_max": 35.0,
+          "angle_bound_deg": 0.5618827782372069,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.015320057984283207,
+          "height_rms": 0.002791181654096849,
+          "dx_count_max": 1189.0,
+          "dy_count_max": 1105.0,
+          "angle_bound_deg": 18.16471863635224,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.006622415503166247,
+          "height_rms": 0.0021019420000665204,
+          "dx_count_max": 547.0,
+          "dy_count_max": 590.0,
+          "angle_bound_deg": 9.003577785696619,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.005111772335393301,
+          "height_rms": 0.0007524919875105346,
+          "dx_count_max": 466.42857142857247,
+          "dy_count_max": 374.28571428571377,
+          "angle_bound_deg": 6.692457548078708,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.0153505760280766,
+          "height_rms": 0.00269685869369608,
+          "dx_count_max": 1269.0,
+          "dy_count_max": 1055.0,
+          "angle_bound_deg": 18.467746247382085,
+          "qualifies": false
+        },
+        "opt_objective": 0,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 1,
+        "n": 64,
+        "code_offset": 16384,
+        "meta_word_offset": 64,
+        "source": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 4.722776424224724e-06,
+          "dx_count_max": 1.0,
+          "dy_count_max": 1.0,
+          "angle_bound_deg": 0.007913057116143941,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 0.0002937361715114061,
+          "height_rms": 9.977588788565828e-05,
+          "dx_count_max": 35.75,
+          "dy_count_max": 36.25,
+          "angle_bound_deg": 0.28487692507156037,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.01957732509346151,
+          "height_rms": 0.00347831102914675,
+          "dx_count_max": 1417.5,
+          "dy_count_max": 1281.5,
+          "angle_bound_deg": 10.692218847801707,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.00678263523308156,
+          "height_rms": 0.0021704920812889786,
+          "dx_count_max": 571.5,
+          "dy_count_max": 530.25,
+          "angle_bound_deg": 4.362159535802564,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.005585346979258622,
+          "height_rms": 0.001115102477828482,
+          "dx_count_max": 609.1785714285725,
+          "dy_count_max": 484.0,
+          "angle_bound_deg": 4.353456423060916,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.019348439765011063,
+          "height_rms": 0.0033709025138129317,
+          "dx_count_max": 1508.5,
+          "dy_count_max": 1273.0,
+          "angle_bound_deg": 11.044458303313917,
+          "qualifies": false
+        },
+        "opt_objective": 1,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 2,
+        "n": 32,
+        "code_offset": 20480,
+        "meta_word_offset": 80,
+        "source": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 4.414031762982952e-06,
+          "dx_count_max": 1.0,
+          "dy_count_max": 1.0,
+          "angle_bound_deg": 0.0039565285580719705,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 0.00028133821622034025,
+          "height_rms": 0.00012717903460415117,
+          "dx_count_max": 34.125,
+          "dy_count_max": 34.9375,
+          "angle_bound_deg": 0.13663333138335376,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.026379987792782483,
+          "height_rms": 0.004699387111330094,
+          "dx_count_max": 1530.125,
+          "dy_count_max": 1847.6875,
+          "angle_bound_deg": 6.711671778333895,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.009197375448233768,
+          "height_rms": 0.0024404975098564793,
+          "dx_count_max": 918.125,
+          "dy_count_max": 760.625,
+          "angle_bound_deg": 3.3355951653368447,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.006842853873066721,
+          "height_rms": 0.0016544583131681053,
+          "dx_count_max": 884.9285714285688,
+          "dy_count_max": 795.2410714285725,
+          "angle_bound_deg": 3.3285517096350863,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.02708190280003052,
+          "height_rms": 0.004551345117634029,
+          "dx_count_max": 1536.125,
+          "dy_count_max": 2020.6875,
+          "angle_bound_deg": 7.101311875036211,
+          "qualifies": false
+        },
+        "opt_objective": 1,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 3,
+        "n": 16,
+        "code_offset": 21504,
+        "meta_word_offset": 84,
+        "source": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 4.395480245428641e-06,
+          "dx_count_max": 0.9375,
+          "dy_count_max": 0.953125,
+          "angle_bound_deg": 0.0018701418146059006,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 0.00032449263752193483,
+          "height_rms": 0.00018132818835557476,
+          "dx_count_max": 38.875,
+          "dy_count_max": 40.953125,
+          "angle_bound_deg": 0.07898731496045698,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.02543369001297017,
+          "height_rms": 0.00613190316821076,
+          "dx_count_max": 2101.1875,
+          "dy_count_max": 1553.265625,
+          "angle_bound_deg": 3.6551405216637125,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.0073841744869153885,
+          "height_rms": 0.0027811574869680755,
+          "dx_count_max": 711.140625,
+          "dy_count_max": 634.953125,
+          "angle_bound_deg": 1.333595520341235,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.005632486457618067,
+          "height_rms": 0.0021209259241927176,
+          "dx_count_max": 711.140625,
+          "dy_count_max": 597.6808035714275,
+          "angle_bound_deg": 1.2994526221428686,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.023648384451056687,
+          "height_rms": 0.006204154218153322,
+          "dx_count_max": 2062.1875,
+          "dy_count_max": 1553.265625,
+          "angle_bound_deg": 3.6114165027344387,
+          "qualifies": false
+        },
+        "opt_objective": 1,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 4,
+        "n": 8,
+        "code_offset": 21760,
+        "meta_word_offset": 85,
+        "source": {
+          "height_max": 7.5102998397802705e-06,
+          "height_rms": 4.490661454562302e-06,
+          "dx_count_max": 0.8984375,
+          "dy_count_max": 0.8359375,
+          "angle_bound_deg": 0.0008583197903165916,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 0.00017512111848630503,
+          "height_rms": 9.736118119318057e-05,
+          "dx_count_max": 20.06640625,
+          "dy_count_max": 19.83203125,
+          "angle_bound_deg": 0.01973275387697215,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.016058809224078735,
+          "height_rms": 0.005951720811005176,
+          "dx_count_max": 1089.79296875,
+          "dy_count_max": 1277.6015625,
+          "angle_bound_deg": 1.174511527069589,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.00669227321278706,
+          "height_rms": 0.002923441033851892,
+          "dx_count_max": 493.40625,
+          "dy_count_max": 493.45703125,
+          "angle_bound_deg": 0.4880690950434455,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.003989357172830206,
+          "height_rms": 0.0019903079952941017,
+          "dx_count_max": 404.68247767856883,
+          "dy_count_max": 456.74274553571377,
+          "angle_bound_deg": 0.4268089957264027,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.0157841468299382,
+          "height_rms": 0.005576920067058839,
+          "dx_count_max": 1069.1328125,
+          "dy_count_max": 1290.8359375,
+          "angle_bound_deg": 1.172299446236906,
+          "qualifies": false
+        },
+        "opt_objective": 1,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 5,
+        "n": 4,
+        "code_offset": 21824,
+        "meta_word_offset": 86,
+        "source": {
+          "height_max": 6.586413748378729e-06,
+          "height_rms": 4.65278409218576e-06,
+          "dx_count_max": 0.748046875,
+          "dy_count_max": 0.78125,
+          "angle_bound_deg": 0.0003782582933225916,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 7.009613183794918e-05,
+          "height_rms": 4.0944690338998226e-05,
+          "dx_count_max": 7.56640625,
+          "dy_count_max": 7.998046875,
+          "angle_bound_deg": 0.003850304966092733,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.00949675924601358,
+          "height_rms": 0.005280945097432139,
+          "dx_count_max": 1005.2958984375,
+          "dy_count_max": 803.1474609375,
+          "angle_bound_deg": 0.44998252068226213,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.005084651808194095,
+          "height_rms": 0.0018675914643352743,
+          "dx_count_max": 316.84765625,
+          "dy_count_max": 323.4833984375,
+          "angle_bound_deg": 0.15835150864838268,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.002390936311294938,
+          "height_rms": 0.0012822934522993437,
+          "dx_count_max": 201.07993861606883,
+          "dy_count_max": 209.55747767856883,
+          "angle_bound_deg": 0.10156530364074931,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.00800137510013733,
+          "height_rms": 0.005035470146791666,
+          "dx_count_max": 784.56640625,
+          "dy_count_max": 772.1474609375,
+          "angle_bound_deg": 0.38496117900837595,
+          "qualifies": false
+        },
+        "opt_objective": 0,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 6,
+        "n": 2,
+        "code_offset": 21840,
+        "meta_word_offset": 87,
+        "source": {
+          "height_max": 6.8434627012283515e-06,
+          "height_rms": 4.815165021249432e-06,
+          "dx_count_max": 0.40576171875,
+          "dy_count_max": 0.5869140625,
+          "angle_bound_deg": 0.00012476289168691034,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 2.0239811026550697e-05,
+          "height_rms": 1.270787444654024e-05,
+          "dx_count_max": 0.8779296875,
+          "dy_count_max": 1.05908203125,
+          "angle_bound_deg": 0.00024054013363388282,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.005228863721437018,
+          "height_rms": 0.003618139691418657,
+          "dx_count_max": 488.1220703125,
+          "dy_count_max": 139.5869140625,
+          "angle_bound_deg": 0.08877214046336356,
+          "qualifies": false
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.00383212676790074,
+          "height_rms": 0.0022139192535627107,
+          "dx_count_max": 214.40576171875,
+          "dy_count_max": 139.5869140625,
+          "angle_bound_deg": 0.044735113048589674,
+          "qualifies": false
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.0016591775480863473,
+          "height_rms": 0.0009397634288000155,
+          "dx_count_max": 157.69349888392753,
+          "dy_count_max": 139.5869140625,
+          "angle_bound_deg": 0.03682431575691517,
+          "qualifies": false
+        },
+        "BC5_HILO": {
+          "height_max": 0.003947105882114519,
+          "height_rms": 0.0033026057765373654,
+          "dx_count_max": 491.1220703125,
+          "dy_count_max": 209.5869140625,
+          "angle_bound_deg": 0.09336818681381352,
+          "qualifies": false
+        },
+        "opt_objective": 0,
+        "native_fallback_route": 0
+      },
+      {
+        "l": 7,
+        "n": 1,
+        "code_offset": 21844,
+        "meta_word_offset": 88,
+        "source": {
+          "height_max": 3.4478087806134127e-06,
+          "height_rms": 3.4478087806134127e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "decoded_affine": {
+          "height_max": 3.4478087806134127e-06,
+          "height_rms": 3.4478087806134127e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "BC4": {
+          "height_max": 0.00011026096205748837,
+          "height_rms": 0.00011026096205748837,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "BC4_opt_actual": {
+          "height_max": 0.00011026096205748837,
+          "height_rms": 0.00011026096205748837,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "BC4_opt_ideal": {
+          "height_max": 0.00011026096205748837,
+          "height_rms": 0.00011026096205748837,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "BC5_HILO": {
+          "height_max": 3.4478087806134127e-06,
+          "height_rms": 3.4478087806134127e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0,
+          "qualifies": true
+        },
+        "opt_objective": 0,
+        "native_fallback_route": 0
+      }
+    ]
+  }
+}
