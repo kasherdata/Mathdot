@@ -1,0 +1,13 @@
+config_version=5
+[application]
+config/name="Brushed metal direct parity"
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=480
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+reflections/sky_reflections/mathdot_warped_dfg=false
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/screen_space_aa=0
+anti_aliasing/quality/use_taa=false
