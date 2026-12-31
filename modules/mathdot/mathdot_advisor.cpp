@@ -230,7 +230,7 @@ const Feature FEATURES[] = {
 	{ LIVING_CLOTHING, "MathdotLivingClothing3D", false, true, 0,
 			"Clothes that live: leaves and flowers grow, wither and regrow on them, turn to the sun and sway. Leaves that are modeled into the clothes can do it too. Bark can grow where a strike is about to land.",
 			"A few characters near the camera wear plants or wooden armor.",
-			"About 1.5 milliseconds of processor time per character with 2,400 leaves in the cloud, and up to five more draws. Not measured on a graphics card." },
+			"Grown plants: about 0.4 ms on a graphics card and 0.7 ms on the processor for one character with 2,400 leaves. Modeled leaves: 0.1 ms on the processor." },
 	{ MULTIMESH_PAGES, "MathdotTerrain.spatial_pages()", false, false, 0,
 			"Splits one large MultiMesh into nearby groups, so groups out of view aren't drawn.",
 			"A MultiMesh with thousands of copies covers more ground than the camera sees.",

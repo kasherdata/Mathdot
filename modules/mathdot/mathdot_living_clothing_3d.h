@@ -64,6 +64,7 @@ private:
 	Color petal_color = Color(0.72f, 0.12f, 0.17f);
 	Color stem_color = Color(0.36f, 0.34f, 0.2f);
 	float sway = 1.0f;
+	float detail_bias = 1.0f;
 
 	PackedInt32Array leaf_surfaces;
 	PackedInt32Array petal_surfaces;
@@ -149,6 +150,35 @@ private:
 		BATCH_MAX,
 	};
 
+	// How closely the camera looks, so that nothing is done that can't be seen.
+	struct Detail {
+		bool seen = true;
+		float leaves = 1.0f; // The share of leaves that is drawn. Those that are left get larger.
+		float leaf_scale = 1.0f;
+		float leaf_pixels = 1000.0f; // The height of a leaf on the screen.
+	};
+
+	// What all leaves share in one update. They are worked on in parts, on several threads.
+	struct NodeJob {
+		float delta = 0.0f;
+		bool first = false;
+		bool any_bark = false;
+		Vector3 to_sun;
+		float brightness = 0.0f;
+		Vector3 shift;
+		Color green;
+		Color young_green;
+		Color wood;
+		float keep_light = 1.0f;
+		float *leaves = nullptr;
+		float *stems = nullptr;
+	};
+
+	struct Part {
+		MathdotLivingClothing3D *who = nullptr;
+		uint32_t part = 0;
+	};
+
 	struct Batch {
 		MultiMeshInstance3D *node = nullptr;
 		Ref<MultiMesh> multimesh;
@@ -186,6 +216,7 @@ private:
 		float speed_from_place = 0.0f;
 		float keep_speed = 1.0f;
 	};
+	static constexpr uint32_t NODES_IN_PART = 256;
 	static constexpr int SWING_KINDS = 8;
 	SwingStep leaf_steps[SWING_KINDS];
 	SwingStep flower_step;
@@ -201,6 +232,12 @@ private:
 	LocalVector<Bit> bits;
 	Batch batches[BATCH_MAX];
 	RandomPCG random;
+	Detail detail;
+	NodeJob job;
+	AABB seen_box;
+	uint64_t last_frame = UINT64_MAX;
+	static LocalVector<MathdotLivingClothing3D *> everybody; // In the scene.
+	LocalVector<uint8_t> drawn; // For each leaf: 1 if it is drawn, 2 if its stem is.
 
 	LocalVector<int> bind_bones;
 	LocalVector<Transform3D> bind_poses;
@@ -244,9 +281,19 @@ private:
 	void _skin(bool p_points = true);
 	void _read_cloth();
 	Frame _get_frame(const MathdotGarmentSurface::Place &p_place, const Vector2 &p_along) const;
-	bool _is_in_sight() const;
+	bool _is_in_sight(const AABB &p_box) const;
+	Detail _get_detail();
+	void _begin_update(float p_delta);
+	void _update_nodes(uint32_t p_part);
+	void _update_flowers();
+	void _finish_update();
+	void _do_part(uint32_t p_part, Part *p_parts);
+	void _do_flowers(uint32_t p_index, MathdotLivingClothing3D **p_all);
+	static void _update_all(LocalVector<MathdotLivingClothing3D *> &p_all);
+	bool _prepare();
+	bool _is_due();
+	void _keep_drawn(BatchKind p_kind, uint8_t p_bit);
 	void _before_draw();
-	void _update(float p_delta);
 	void _update_bits(float p_delta);
 	Vector3 _get_wind(const Vector3 &p_at) const;
 	float _get_bark_at(const Vector3 &p_rest) const;
@@ -254,6 +301,10 @@ private:
 	static SwingStep _make_step(float p_frequency, float p_damping, float p_delta);
 
 	void _begin(BatchKind p_kind);
+	static void _write(float *p_to, const Vector3 &p_x, const Vector3 &p_y, const Vector3 &p_z, const Vector3 &p_at, const Color &p_color, float p_a, float p_b, float p_c, float p_d);
+	static void _write_blade(float *p_to, const Vector3 &p_at, float p_size, const Vector3 &p_way, const Vector3 &p_normal, float p_bend, float p_fold, float p_wilt, float p_seed, const Color &p_color);
+	static bool _write_stem(float *p_to, const Vector3 &p_from, float p_radius_from, const Vector3 &p_to_end, float p_radius_to, const Color &p_color);
+	float *_make_room(BatchKind p_kind, int p_count);
 	void _put(BatchKind p_kind, const Vector3 &p_x, const Vector3 &p_y, const Vector3 &p_z, const Vector3 &p_at, const Color &p_color, float p_a, float p_b, float p_c, float p_d);
 	void _put_blade(BatchKind p_kind, const Vector3 &p_at, float p_size, const Vector3 &p_way, const Vector3 &p_normal, float p_bend, float p_fold, float p_wilt, float p_seed, const Color &p_color);
 	void _put_stem(const Vector3 &p_from, float p_radius_from, const Vector3 &p_to, float p_radius_to, const Color &p_color);
@@ -339,6 +390,8 @@ public:
 	Vector3 get_wind() const { return wind; }
 	void set_wind_gusts(float p_gusts) { wind_gusts = MAX(p_gusts, 0.0f); }
 	float get_wind_gusts() const { return wind_gusts; }
+	void set_detail_bias(float p_bias) { detail_bias = MAX(p_bias, 0.01f); }
+	float get_detail_bias() const { return detail_bias; }
 	void set_sway(float p_sway) { sway = MAX(p_sway, 0.0f); }
 	float get_sway() const { return sway; }
 

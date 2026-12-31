@@ -35,6 +35,7 @@
 #include "core/config/engine.h"
 #include "core/object/callable_mp.h"
 #include "core/object/class_db.h"
+#include "core/object/worker_thread_pool.h"
 #include "core/os/os.h"
 #include "scene/3d/camera_3d.h"
 #include "scene/3d/light_3d.h"
@@ -56,6 +57,8 @@ const char *BLADE_VERTEX = R"SHADER(
 varying vec3 place;
 varying vec2 dryness;
 varying vec3 glow;
+varying vec3 along_way;
+varying vec3 side_way;
 
 void vertex() {
 	float bend = INSTANCE_CUSTOM.x + INSTANCE_CUSTOM.z * 1.3;
@@ -70,6 +73,8 @@ void vertex() {
 	vec3 up_way = vec3(0.0, sin(turn), cos(turn));
 	VERTEX = vec3(x * cos(fold), sin(turn) / bend, (cos(turn) - 1.0) / bend) + up_way * up;
 	NORMAL = normalize(up_way * max(cos(fold), 0.2) - vec3(sign(x) * sin(fold) * 0.8, 0.0, 0.0));
+	along_way = normalize((MODELVIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+	side_way = normalize((MODELVIEW_MATRIX * vec4(1.0, 0.0, 0.0, 0.0)).xyz);
 }
 )SHADER";
 
@@ -86,7 +91,11 @@ void fragment() {
 	vec3 front;
 	glow = mathdot_leaf(color, mix(lets_through, clamp(COLOR.rgb * 2.0, 0.0, 0.9), dryness.x), 1.0 + rib * 2.0 + vein * 0.8 + dryness.x, front);
 	ALBEDO = front;
-	ROUGHNESS = mix(0.52, 0.85, dryness.x);
+	ROUGHNESS = mix(0.6, 0.85, dryness.x);
+	// The leaf bulges between its veins, or all of it would shine at once.
+	float rows = place.y * 6.5 - middle * 3.2;
+	float bulge = sin(rows * TAU) * 0.1 * clamp(1.5 - fwidth(rows) * 4.0, 0.0, 1.0);
+	NORMAL = normalize(NORMAL + along_way * bulge + side_way * (sign(place.x) * 0.18 * smoothstep(0.0, 0.05, middle)));
 	SPECULAR = 0.35;
 }
 )SHADER";
@@ -107,7 +116,7 @@ void fragment() {
 const char *BLADE_LIGHT = R"SHADER(
 void light() {
 	DIFFUSE_LIGHT += mathdot_leaf_light(NORMAL, LIGHT, glow) * ATTENUATION * LIGHT_COLOR;
-	SPECULAR_LIGHT += mathdot_leaf_gloss(NORMAL, LIGHT, VIEW, ROUGHNESS) * ATTENUATION * LIGHT_COLOR * SPECULAR_AMOUNT;
+	SPECULAR_LIGHT += mathdot_leaf_gloss(NORMAL, LIGHT, VIEW, ROUGHNESS) * ATTENUATION * LIGHT_COLOR * SPECULAR_AMOUNT * 0.5; // Leaves shine less than the wax for which that was made.
 }
 )SHADER";
 
@@ -262,13 +271,15 @@ Ref<Mesh> _make_blade(int p_columns, int p_rows, F p_shape) {
 			uvs.push_back(Vector2(s * 0.5f + 0.5f, 1.0f - t));
 		}
 	}
-	PackedInt32Array indices, half, least;
+	PackedInt32Array indices, half, least, simplest;
 	_add_grid(indices, p_columns, p_rows, 1, 1);
 	_add_grid(half, p_columns, p_rows, 2, 2);
 	_add_grid(least, p_columns, p_rows, p_columns / 2, p_rows / 2);
 	Dictionary lods; // By how far the surface is off, in the size of the blade.
 	lods[0.04f] = half;
 	lods[0.12f] = least;
+	_add_grid(simplest, p_columns, p_rows, p_columns, p_rows / 2);
+	lods[0.25f] = simplest;
 	return _make_mesh(points, normals, uvs, indices, lods);
 }
 
@@ -667,6 +678,9 @@ void MathdotLivingClothing3D::_make_batches() {
 		batch.node->set_physics_interpolation_mode(PHYSICS_INTERPOLATION_MODE_OFF);
 		batch.node->set_visible(false);
 		batch.node->set_multimesh(batch.multimesh);
+		if (i == BATCH_STEM || i == BATCH_BERRY) {
+			batch.node->set_cast_shadows_setting(GeometryInstance3D::SHADOW_CASTING_SETTING_OFF); // Too thin, or hidden in the flower.
+		}
 		add_child(batch.node, false, INTERNAL_MODE_BACK);
 	}
 	_update_looks();
@@ -841,22 +855,42 @@ MathdotLivingClothing3D::SwingStep MathdotLivingClothing3D::_make_step(float p_f
 	return step;
 }
 
-bool MathdotLivingClothing3D::_is_in_sight() const {
+bool MathdotLivingClothing3D::_is_in_sight(const AABB &p_box) const {
+	const float radius = p_box.size.length() * 0.5f + 2.0f; // Its shadow may show although it doesn't.
+	for (const Plane &plane : get_viewport()->get_camera_3d()->get_frustum()) {
+		if (plane.distance_to(p_box.get_center() + origin) > radius) {
+			return false;
+		}
+	}
+	return true;
+}
+
+MathdotLivingClothing3D::Detail MathdotLivingClothing3D::_get_detail() {
+	Detail now;
+	now.seen = is_visible_in_tree();
 	const Camera3D *camera = get_viewport()->get_camera_3d();
-	if (!camera || skinned.is_empty()) {
-		return true;
+	if (!now.seen || !camera || skinned.is_empty()) {
+		return now;
 	}
 	AABB box(skinned[0], Vector3());
 	for (uint32_t i = 0; i < skinned.size(); i += 7) {
 		box.expand_to(skinned[i]);
 	}
-	const float radius = box.size.length() * 0.5f + 2.0f; // Its shadow may show although it doesn't.
-	for (const Plane &plane : camera->get_frustum()) {
-		if (plane.distance_to(box.get_center() + origin) > radius) {
-			return false;
-		}
+	seen_box = box;
+	now.seen = _is_in_sight(box);
+	if (!now.seen) {
+		return now;
 	}
-	return true;
+	const Vector3 eye = camera->get_global_position() - origin;
+	const float distance = MAX(0.05f, eye.distance_to(eye.clamp(box.position, box.position + box.size)));
+	const Projection view = camera->get_camera_projection();
+	const float height = get_viewport()->get_visible_rect().size.y;
+	// How high a meter there is on the screen.
+	const float pixels = height * 0.5f * view.columns[1][1] / (view.is_orthogonal() ? 1.0f : distance) * detail_bias;
+	now.leaf_pixels = leaf_size * pixels;
+	now.leaves = CLAMP(now.leaf_pixels / 14.0f, 0.12f, 1.0f);
+	now.leaf_scale = 1.0f / Math::sqrt(now.leaves);
+	return now;
 }
 
 float MathdotLivingClothing3D::_get_bark_at(const Vector3 &p_rest) const {
@@ -897,46 +931,83 @@ void MathdotLivingClothing3D::_begin(BatchKind p_kind) {
 	batch.write = batch.capacity > 0 ? batch.buffer.ptrw() : nullptr;
 }
 
-void MathdotLivingClothing3D::_put(BatchKind p_kind, const Vector3 &p_x, const Vector3 &p_y, const Vector3 &p_z, const Vector3 &p_at, const Color &p_color, float p_a, float p_b, float p_c, float p_d) {
+LocalVector<MathdotLivingClothing3D *> MathdotLivingClothing3D::everybody;
+
+float *MathdotLivingClothing3D::_make_room(BatchKind p_kind, int p_count) {
 	Batch &batch = batches[p_kind];
-	if (batch.count == batch.capacity) {
-		batch.capacity = MAX(256, batch.capacity * 2);
+	if (batch.count + p_count > batch.capacity) {
+		// Not much more than needed, because all of it goes to the graphics card.
+		batch.capacity = (batch.count + p_count) * 9 / 8 + 32;
 		batch.buffer.resize_initialized(batch.capacity * 20);
 		batch.write = batch.buffer.ptrw();
 	}
-	float *w = batch.write + batch.count * 20;
-	batch.count++;
-	for (int row = 0; row < 3; row++) {
-		w[row * 4] = p_x[row];
-		w[row * 4 + 1] = p_y[row];
-		w[row * 4 + 2] = p_z[row];
-		w[row * 4 + 3] = p_at[row];
-	}
-	w[12] = p_color.r;
-	w[13] = p_color.g;
-	w[14] = p_color.b;
-	w[15] = p_color.a;
-	w[16] = p_a;
-	w[17] = p_b;
-	w[18] = p_c;
-	w[19] = p_d;
+	return batch.write + batch.count * 20;
 }
 
-void MathdotLivingClothing3D::_put_blade(BatchKind p_kind, const Vector3 &p_at, float p_size, const Vector3 &p_way, const Vector3 &p_normal, float p_bend, float p_fold, float p_wilt, float p_seed, const Color &p_color) {
+void MathdotLivingClothing3D::_write(float *p_to, const Vector3 &p_x, const Vector3 &p_y, const Vector3 &p_z, const Vector3 &p_at, const Color &p_color, float p_a, float p_b, float p_c, float p_d) {
+	for (int row = 0; row < 3; row++) {
+		p_to[row * 4] = p_x[row];
+		p_to[row * 4 + 1] = p_y[row];
+		p_to[row * 4 + 2] = p_z[row];
+		p_to[row * 4 + 3] = p_at[row];
+	}
+	p_to[12] = p_color.r;
+	p_to[13] = p_color.g;
+	p_to[14] = p_color.b;
+	p_to[15] = p_color.a;
+	p_to[16] = p_a;
+	p_to[17] = p_b;
+	p_to[18] = p_c;
+	p_to[19] = p_d;
+}
+
+void MathdotLivingClothing3D::_write_blade(float *p_to, const Vector3 &p_at, float p_size, const Vector3 &p_way, const Vector3 &p_normal, float p_bend, float p_fold, float p_wilt, float p_seed, const Color &p_color) {
 	const Vector3 along = p_way.normalized();
 	const Vector3 side = along.cross(p_normal).normalized();
 	const Vector3 up = side.cross(along);
-	_put(p_kind, side * p_size, along * p_size, up * p_size, p_at, p_color, p_bend, p_fold, p_wilt, p_seed);
+	_write(p_to, side * p_size, along * p_size, up * p_size, p_at, p_color, p_bend, p_fold, p_wilt, p_seed);
+}
+
+bool MathdotLivingClothing3D::_write_stem(float *p_to, const Vector3 &p_from, float p_radius_from, const Vector3 &p_to_end, float p_radius_to, const Color &p_color) {
+	const Vector3 way = p_to_end - p_from;
+	const float length = way.length();
+	if (length < 1e-6f) {
+		return false;
+	}
+	const Vector3 side = (way / length).get_any_perpendicular();
+	_write(p_to, side, way, side.cross(way / length), p_from, p_color, p_radius_from, p_radius_to, 0.0f, 0.0f);
+	return true;
+}
+
+void MathdotLivingClothing3D::_put(BatchKind p_kind, const Vector3 &p_x, const Vector3 &p_y, const Vector3 &p_z, const Vector3 &p_at, const Color &p_color, float p_a, float p_b, float p_c, float p_d) {
+	_write(_make_room(p_kind, 1), p_x, p_y, p_z, p_at, p_color, p_a, p_b, p_c, p_d);
+	batches[p_kind].count++;
+}
+
+void MathdotLivingClothing3D::_put_blade(BatchKind p_kind, const Vector3 &p_at, float p_size, const Vector3 &p_way, const Vector3 &p_normal, float p_bend, float p_fold, float p_wilt, float p_seed, const Color &p_color) {
+	_write_blade(_make_room(p_kind, 1), p_at, p_size, p_way, p_normal, p_bend, p_fold, p_wilt, p_seed, p_color);
+	batches[p_kind].count++;
 }
 
 void MathdotLivingClothing3D::_put_stem(const Vector3 &p_from, float p_radius_from, const Vector3 &p_to, float p_radius_to, const Color &p_color) {
-	const Vector3 way = p_to - p_from;
-	const float length = way.length();
-	if (length < 1e-6f) {
-		return;
+	if (_write_stem(_make_room(BATCH_STEM, 1), p_from, p_radius_from, p_to, p_radius_to, p_color)) {
+		batches[BATCH_STEM].count++;
 	}
-	const Vector3 side = (way / length).get_any_perpendicular();
-	_put(BATCH_STEM, side, way, side.cross(way / length), p_from, p_color, p_radius_from, p_radius_to, 0.0f, 0.0f);
+}
+
+// Closes the gaps between those that are drawn.
+void MathdotLivingClothing3D::_keep_drawn(BatchKind p_kind, uint8_t p_bit) {
+	Batch &batch = batches[p_kind];
+	int kept = 0;
+	for (uint32_t i = 0; i < drawn.size(); i++) {
+		if (drawn[i] & p_bit) {
+			if (kept != int(i)) {
+				memcpy(batch.write + kept * 20, batch.write + i * 20, 20 * sizeof(float));
+			}
+			kept++;
+		}
+	}
+	batch.count = kept;
 }
 
 void MathdotLivingClothing3D::_finish_batch(BatchKind p_kind) {
@@ -944,6 +1015,11 @@ void MathdotLivingClothing3D::_finish_batch(BatchKind p_kind) {
 	batch.node->set_visible(batch.count > 0);
 	if (batch.count == 0) {
 		return;
+	}
+	if (batch.capacity > 256 && batch.count < batch.capacity / 2) {
+		batch.capacity = batch.count * 9 / 8 + 32;
+		batch.buffer.resize(batch.capacity * 20);
+		batch.write = batch.buffer.ptrw();
 	}
 	if (batch.multimesh->get_instance_count() != batch.capacity) {
 		batch.multimesh->set_instance_count(batch.capacity);
@@ -984,7 +1060,11 @@ void MathdotLivingClothing3D::_put_flower(const MathdotPlantGrowth::Flower &p_fl
 	color = color * (0.85f + 0.3f * seed_here);
 	const int count = p_flower.petals;
 	const int shown = int(Math::ceil(count * (1.0f - p_flower.lost)));
-	for (int k = 0; k < shown; k++) {
+	// Every second or third petal is enough from afar. Not all flowers change at once.
+	const float height = p_flower.size / MAX(leaf_size, 0.0001f) * detail.leaf_pixels * (0.8f + 0.4f * seed_here);
+	const int step = height > 11.0f ? 1 : (height > 5.0f ? 2 : 3);
+	const float larger = Math::sqrt(float(step));
+	for (int k = 0; k < shown; k += step) {
 		const float f = (k + 0.5f) / count;
 		const float turn = k * 2.399963f + seed_here * 6.0f; // The golden angle.
 		const Vector3 out = across * Math::cos(turn) + other * Math::sin(turn);
@@ -992,7 +1072,7 @@ void MathdotLivingClothing3D::_put_flower(const MathdotPlantGrowth::Flower &p_fl
 		const float tilt = Math::lerp(0.1f + 0.05f * f, Math::lerp(0.22f, 1.4f, f), open) + p_flower.wilt * f * 0.5f;
 		const float c = Math::cos(tilt), s = Math::sin(tilt);
 		const float shade = 0.72f + 0.5f * f;
-		_put_blade(BATCH_PETAL, center + out * (size * 0.13f * f) + axis * (size * 0.15f * (1.0f - f)), size * Math::lerp(0.55f, 1.02f, f), axis * c + out * s, axis * s - out * c, Math::lerp(-0.75f, 0.75f, open * f), Math::lerp(0.75f, 0.22f, open), p_flower.wilt * 0.7f, seed_here, Color(color.r * shade, color.g * shade, color.b * shade));
+		_put_blade(BATCH_PETAL, center + out * (size * 0.13f * f) + axis * (size * 0.15f * (1.0f - f)), size * Math::lerp(0.55f, 1.02f, f) * Math::lerp(larger, 1.0f, f), axis * c + out * s, axis * s - out * c, Math::lerp(-0.75f, 0.75f, open * f), Math::lerp(0.75f, 0.22f, open), p_flower.wilt * 0.7f, seed_here, Color(color.r * shade, color.g * shade, color.b * shade));
 	}
 }
 
@@ -1011,7 +1091,9 @@ void MathdotLivingClothing3D::_swing(Vector3 &r_swing, Vector3 &r_speed, Vector3
 	r_last_position = p_position;
 	r_last_speed = speed;
 	if (pending_shake > 0.0f) {
-		r_speed += Vector3(random.randf() - 0.5f, random.randf() - 0.5f, random.randf() - 0.5f) * (pending_shake * 60.0f);
+		// Its own dice for each leaf, because several threads come here.
+		const uint32_t dice = hash_murmur3_one_float(p_seed, uint32_t(time * 1000.0f));
+		r_speed += Vector3((dice & 1023) / 1023.0f - 0.5f, ((dice >> 10) & 1023) / 1023.0f - 0.5f, ((dice >> 20) & 1023) / 1023.0f - 0.5f) * (pending_shake * 60.0f);
 	}
 	const Vector3 air = _get_wind(p_position) - speed;
 	const float air_speed = air.length();
@@ -1491,7 +1573,84 @@ void MathdotLivingClothing3D::_update_bits(float p_delta) {
 	}
 }
 
-void MathdotLivingClothing3D::_update(float p_delta) {
+void MathdotLivingClothing3D::_update_nodes(uint32_t p_part) {
+	const uint32_t last = MIN((p_part + 1) * NODES_IN_PART, growth.nodes.size());
+	const Vector3 down = Vector3(0, -1, 0);
+	const Vector3 &to_sun = job.to_sun;
+	const float brightness = job.brightness;
+	const float pixels = detail.leaf_pixels / MAX(leaf_size, 0.0001f);
+	for (uint32_t i = p_part * NODES_IN_PART; i < last; i++) {
+		MathdotPlantGrowth::Node &node = growth.nodes[i];
+		drawn[i] = 0;
+		const float radius = MIN(0.006f, (0.03f + 0.018f * Math::sqrt(node.load)) * spacing);
+		const bool stem_shown = radius * 2.0f * pixels > 0.3f;
+		// Far away, fewer and larger leaves cover as much. Each comes and goes slowly.
+		const float turn = Math::fposmod(node.seed * 97.13f, 1.0f);
+		const float shown = detail.leaves >= 1.0f ? 1.0f : _smooth(0.0f, 0.15f, detail.leaves * 1.15f - turn) * detail.leaf_scale;
+		if (shown <= 0.0f && !stem_shown && node.flower == MathdotPlantGrowth::NONE) {
+			node.last_position.x = Math::INF; // It starts anew when it is wanted.
+			continue;
+		}
+		const Frame frame = _get_frame(node.place, node.along);
+
+		// Where the light is for this leaf, and how much of it the leaf gets. The far side of the body lies in shade.
+		node.sun = Vector3(to_sun.dot(frame.side), to_sun.dot(frame.along), to_sun.dot(frame.normal)) * brightness;
+		const float received = brightness * (0.3f + 0.7f * _smooth(-0.3f, 0.5f, to_sun.dot(frame.normal)));
+		node.light += (received - node.light) * (1.0f - job.keep_light);
+		const Vector3 local_sun = Vector3(to_sun.dot(frame.side), to_sun.dot(frame.along), to_sun.dot(frame.normal));
+		MathdotPlantGrowth::turn_to_sun(node.facing, Vector3(0, 0, 1), local_sun, received * (1.0f - node.wilt), growth.sun_follow, growth.sun_time * (0.7f + 0.6f * node.seed), job.delta);
+
+		Vector3 air;
+		_swing(node.swing, node.swing_speed, node.last_position, node.last_speed, frame.position, leaf_size, node.seed, job.delta, job.shift, job.first, &air);
+		const float air_speed = air.length();
+
+		if (!detail.seen) {
+			continue;
+		}
+		const float bark_here = job.any_bark ? _get_bark_at(node.position) : 0.0f;
+		const float wilt = node.wilt;
+		if (node.parent != MathdotPlantGrowth::NONE && stem_shown) {
+			const MathdotPlantGrowth::Node &parent = growth.nodes[node.parent];
+			const float radius_from = MIN(0.006f, (0.03f + 0.018f * Math::sqrt(parent.load)) * spacing);
+			const Frame from = _get_frame(parent.place, parent.along); // It may be another thread's.
+			const Vector3 a = from.position + from.normal * radius_from;
+			const Vector3 b = frame.position + frame.normal * radius;
+			drawn[i] |= 2 * _write_stem(job.stems + i * 20, a, radius_from, a.lerp(b, node.stem), radius * node.stem, _mix(_mix(Color(0.08f, 0.13f, 0.03f), job.wood, _smooth(2.0f, 9.0f, growth.time - node.born)), Color(0.1f, 0.06f, 0.03f), node.brown));
+		}
+		const Vector2 heard = growth.get_heard(node.heart_distance);
+		const float fold = MAX(node.fold, bark_here);
+		const Vector3 facing = frame.side * node.facing.x + frame.along * node.facing.y + frame.normal * node.facing.z;
+		const Vector3 swing = _soften(node.swing);
+		if (node.leaf && shown > 0.0f) {
+			const float lift = CLAMP(0.36f + heard.x * 0.18f - heard.y * 0.3f - fold * 0.3f + node.seed * 0.15f - wilt * 0.2f, 0.04f, 1.0f);
+			Vector3 way = (frame.along + frame.side * (node.side * (0.62f + node.seed * 0.4f)) + frame.normal * lift + down * (0.4f + wilt * 1.6f)).normalized();
+			Vector3 up = (frame.normal + down * -0.12f).normalized();
+			const float awake = (1.0f - fold) * (1.0f - 0.6f * heard.y);
+			const Vector3 goal = frame.normal.lerp(facing, awake).normalized();
+			way = _turn_along(way, frame.normal, goal);
+			up = _turn_along(up, frame.normal, goal);
+			// Dry leaves are stiff and light and rattle more.
+			way += swing * (1.0f + wilt * 0.4f);
+			const float flutter = MIN(air_speed / 9.0f, 1.0f) * 0.4f * sway;
+			up += way.cross(up) * (Math::sin(time * (17.0f + node.seed * 9.0f) + node.seed * 40.0f) * flutter);
+			const float into = way.normalized().dot(frame.normal);
+			if (into < 0.06f) {
+				way += frame.normal * ((0.06f - into) * way.length());
+			}
+			const float young = 1.0f - _smooth(1.5f, 9.0f, growth.time - node.born);
+			const float shade = 0.85f + 0.3f * node.seed;
+			const float size = leaf_size * (0.75f + 0.5f * node.seed) * (0.8f + 0.3f * node.light) * _smooth(0.0f, 1.0f, node.grown) * (1.0f - 0.75f * bark_here) * shown;
+			if (size > 0.0005f) {
+				Color color = _mix(job.green, job.young_green, young) * shade;
+				drawn[i] |= 1;
+				_write_blade(job.leaves + i * 20, frame.position + frame.normal * (radius * 2.0f), size, way, up, 0.5f - heard.y * 0.4f + fold * 0.3f, 0.12f + fold * 1.1f + heard.y * 0.25f, wilt * 0.8f, node.seed, _dry_leaf(color, wilt, node.brown));
+			}
+		}
+	}
+}
+
+// Three steps: what needs the scene, then the leaves on any thread, then the flowers on any thread, and the scene again.
+void MathdotLivingClothing3D::_begin_update(float p_delta) {
 	const uint64_t start = OS::get_singleton()->get_ticks_usec();
 	time += p_delta;
 	const bool first = last_origin == Vector3(Math::INF, 0, 0);
@@ -1513,7 +1672,12 @@ void MathdotLivingClothing3D::_update(float p_delta) {
 		brightness = sunlight * CLAMP(light->get_param(Light3D::PARAM_ENERGY), 0.0f, 1.0f) * _smooth(-0.05f, 0.1f, to_sun.y);
 	}
 
-	const bool seen = is_visible_in_tree() && _is_in_sight();
+	detail = _get_detail();
+	const bool seen = detail.seen;
+	// The meshes are 1 meter large, and the engine doesn't know how small they are drawn.
+	batches[BATCH_LEAF].node->set_lod_bias(leaf_size);
+	batches[BATCH_PETAL].node->set_lod_bias(growth.flower_size);
+	batches[BATCH_BARK].node->set_lod_bias(bark_size);
 	for (int i = 0; i < BATCH_MAX; i++) {
 		_begin(BatchKind(i));
 	}
@@ -1522,91 +1686,57 @@ void MathdotLivingClothing3D::_update(float p_delta) {
 	}
 	flower_step = _make_step(2.6f, 0.16f, p_delta);
 
-	const Vector3 down = Vector3(0, -1, 0);
 	const Vector3 shift = first ? Vector3() : origin - last_origin;
 	const Color green = leaf_color.srgb_to_linear();
-	const Color young_green = young_leaf_color.srgb_to_linear();
-	const Color wood = stem_color.srgb_to_linear();
-	LocalVector<Frame> frames;
-	frames.resize(growth.nodes.size());
+	const uint32_t count = growth.nodes.size();
+	drawn.resize(count);
+	job.delta = p_delta;
+	job.first = first;
+	job.any_bark = any_bark;
+	job.to_sun = to_sun;
+	job.brightness = brightness;
+	job.shift = shift;
+	job.green = green;
+	job.young_green = young_leaf_color.srgb_to_linear();
+	job.wood = stem_color.srgb_to_linear();
+	job.keep_light = Math::exp(-p_delta * 0.2f);
+	job.leaves = seen ? _make_room(BATCH_LEAF, count) : nullptr;
+	job.stems = seen ? _make_room(BATCH_STEM, count) : nullptr;
+	frame_usec = OS::get_singleton()->get_ticks_usec() - start;
+}
 
-	for (uint32_t i = 0; i < growth.nodes.size(); i++) {
-		MathdotPlantGrowth::Node &node = growth.nodes[i];
-		const Frame frame = _get_frame(node.place, node.along);
-		frames[i] = frame;
-
-		// Where the light is for this leaf, and how much of it the leaf gets. The far side of the body lies in shade.
-		node.sun = Vector3(to_sun.dot(frame.side), to_sun.dot(frame.along), to_sun.dot(frame.normal)) * brightness;
-		const float received = brightness * (0.3f + 0.7f * _smooth(-0.3f, 0.5f, to_sun.dot(frame.normal)));
-		node.light += (received - node.light) * (1.0f - Math::exp(-p_delta * 0.2f));
-		const Vector3 local_sun = Vector3(to_sun.dot(frame.side), to_sun.dot(frame.along), to_sun.dot(frame.normal));
-		MathdotPlantGrowth::turn_to_sun(node.facing, Vector3(0, 0, 1), local_sun, received * (1.0f - node.wilt), growth.sun_follow, growth.sun_time * (0.7f + 0.6f * node.seed), p_delta);
-
-		Vector3 air;
-		_swing(node.swing, node.swing_speed, node.last_position, node.last_speed, frame.position, leaf_size, node.seed, p_delta, shift, first, &air);
-		const float air_speed = air.length();
-
-		if (!seen) {
-			continue;
-		}
-		const float bark_here = any_bark ? _get_bark_at(node.position) : 0.0f;
-		const float wilt = node.wilt;
-		const float radius = MIN(0.006f, (0.03f + 0.018f * Math::sqrt(node.load)) * spacing);
-		if (node.parent != MathdotPlantGrowth::NONE) {
-			const MathdotPlantGrowth::Node &parent = growth.nodes[node.parent];
-			const float radius_from = MIN(0.006f, (0.03f + 0.018f * Math::sqrt(parent.load)) * spacing);
-			const Frame &from = frames[node.parent];
-			const Vector3 a = from.position + from.normal * radius_from;
-			const Vector3 b = frame.position + frame.normal * radius;
-			_put_stem(a, radius_from, a.lerp(b, node.stem), radius * node.stem, _mix(_mix(Color(0.08f, 0.13f, 0.03f), wood, _smooth(2.0f, 9.0f, growth.time - node.born)), Color(0.1f, 0.06f, 0.03f), node.brown));
-		}
-		const Vector2 heard = growth.get_heard(node.heart_distance);
-		const float fold = MAX(node.fold, bark_here);
-		const Vector3 facing = frame.side * node.facing.x + frame.along * node.facing.y + frame.normal * node.facing.z;
-		const Vector3 swing = _soften(node.swing);
-		if (node.leaf) {
-			const float lift = CLAMP(0.36f + heard.x * 0.18f - heard.y * 0.3f - fold * 0.3f + node.seed * 0.15f - wilt * 0.2f, 0.04f, 1.0f);
-			Vector3 way = (frame.along + frame.side * (node.side * (0.62f + node.seed * 0.4f)) + frame.normal * lift + down * (0.4f + wilt * 1.6f)).normalized();
-			Vector3 up = (frame.normal + down * -0.12f).normalized();
-			const float awake = (1.0f - fold) * (1.0f - 0.6f * heard.y);
-			const Vector3 goal = frame.normal.lerp(facing, awake).normalized();
-			way = _turn_along(way, frame.normal, goal);
-			up = _turn_along(up, frame.normal, goal);
-			// Dry leaves are stiff and light and rattle more.
-			way += swing * (1.0f + wilt * 0.4f);
-			const float flutter = MIN(air_speed / 9.0f, 1.0f) * 0.4f * sway;
-			up += way.cross(up) * (Math::sin(time * (17.0f + node.seed * 9.0f) + node.seed * 40.0f) * flutter);
-			const float into = way.normalized().dot(frame.normal);
-			if (into < 0.06f) {
-				way += frame.normal * ((0.06f - into) * way.length());
+void MathdotLivingClothing3D::_update_flowers() {
+	const bool seen = detail.seen;
+	const float delta = job.delta;
+	const uint32_t count = growth.nodes.size();
+	if (seen) {
+		_keep_drawn(BATCH_LEAF, 1);
+		_keep_drawn(BATCH_STEM, 2);
+		// Thorns.
+		for (uint32_t i = 0; i < count; i++) {
+			const MathdotPlantGrowth::Node &node = growth.nodes[i];
+			const float angry = node.seed < 0.42f && node.kids > 0 ? growth.get_heard(node.heart_distance).y : 0.0f;
+			if (angry > 0.02f) {
+				const Frame frame = _get_frame(node.place, node.along);
+				const float length = angry * (0.018f + 0.05f * node.seed) * node.stem * (leaf_size / 0.05f);
+				_put_stem(frame.position, length * 0.17f, frame.position + (frame.normal + frame.along * 0.5f).normalized() * length, 0.0f, Color(0.42f, 0.09f, 0.04f));
 			}
-			const float young = 1.0f - _smooth(1.5f, 9.0f, growth.time - node.born);
-			const float shade = 0.85f + 0.3f * node.seed;
-			const float size = leaf_size * (0.75f + 0.5f * node.seed) * (0.8f + 0.3f * node.light) * _smooth(0.0f, 1.0f, node.grown) * (1.0f - 0.75f * bark_here);
-			if (size > 0.0005f) {
-				Color color = _mix(green, young_green, young) * shade;
-				_put_blade(BATCH_LEAF, frame.position + frame.normal * (radius * 2.0f), size, way, up, 0.5f - heard.y * 0.4f + fold * 0.3f, 0.12f + fold * 1.1f + heard.y * 0.25f, wilt * 0.8f, node.seed, _dry_leaf(color, wilt, node.brown));
-			}
-		}
-		if (node.seed < 0.42f && node.kids > 0 && heard.y > 0.02f) {
-			const float length = heard.y * (0.018f + 0.05f * node.seed) * node.stem * (leaf_size / 0.05f);
-			_put_stem(frame.position, length * 0.17f, frame.position + (frame.normal + frame.along * 0.5f).normalized() * length, 0.0f, Color(0.42f, 0.09f, 0.04f));
 		}
 	}
 
 	for (MathdotPlantGrowth::Flower &flower : growth.flowers) {
 		MathdotPlantGrowth::Node &node = growth.nodes[flower.node];
-		const Frame &frame = frames[flower.node];
-		const Vector3 local_sun = Vector3(to_sun.dot(frame.side), to_sun.dot(frame.along), to_sun.dot(frame.normal));
+		const Frame frame = _get_frame(node.place, node.along);
+		const Vector3 local_sun = Vector3(job.to_sun.dot(frame.side), job.to_sun.dot(frame.along), job.to_sun.dot(frame.normal));
 		const Vector3 local_up = Vector3(frame.side.y, frame.along.y, frame.normal.y);
 		const Vector3 rest = (Vector3(0, 0, 1) + local_up * (0.3f - flower.wilt * 1.1f)).normalized();
 		// Flowers turn less than leaves, but they do.
-		MathdotPlantGrowth::turn_to_sun(flower.facing, rest, local_sun, node.light * (1.0f - flower.wilt), growth.sun_follow * 0.8f, growth.sun_time * 1.4f, p_delta);
+		MathdotPlantGrowth::turn_to_sun(flower.facing, rest, local_sun, node.light * (1.0f - flower.wilt), growth.sun_follow * 0.8f, growth.sun_time * 1.4f, delta);
 		// It feels what its leaf feels, but is heavier.
 		const Vector3 push = (_get_wind(frame.position) - node.last_speed) * (0.035f * sway);
 		const Vector3 push_soft = _soften(push);
-		if (p_delta > 0.0f) {
-			flower.swing_speed += (node.swing_speed * 0.25f) * MIN(p_delta * 12.0f, 1.0f);
+		if (delta > 0.0f) {
+			flower.swing_speed += (node.swing_speed * 0.25f) * MIN(delta * 12.0f, 1.0f);
 		}
 		const Vector3 away = flower.swing - push_soft;
 		flower.swing = push_soft + away * flower_step.keep_place + flower.swing_speed * flower_step.place_from_speed;
@@ -1620,10 +1750,17 @@ void MathdotLivingClothing3D::_update(float p_delta) {
 		if (into < 0.2f) {
 			axis = (axis + frame.normal * (0.2f - into)).normalized();
 		}
-		const float bark_here = any_bark ? _get_bark_at(node.position) : 0.0f;
+		const float bark_here = job.any_bark ? _get_bark_at(node.position) : 0.0f;
 		_put_flower(flower, frame, axis, 1.0f - 0.9f * bark_here);
 	}
-	_update_pieces(p_delta, to_sun, brightness, first, seen);
+}
+
+void MathdotLivingClothing3D::_finish_update() {
+	const uint64_t start = OS::get_singleton()->get_ticks_usec();
+	const bool seen = detail.seen;
+	const bool any_bark = job.any_bark;
+	const float delta = job.delta;
+	_update_pieces(delta, job.to_sun, job.brightness, job.first, seen);
 	pending_shake = 0.0f;
 
 	for (const MathdotPlantGrowth::Fallen &one : growth.fallen) {
@@ -1639,7 +1776,7 @@ void MathdotLivingClothing3D::_update(float p_delta) {
 		bit.spin = random.randf() * 5.0f - 2.5f;
 		bit.seed = random.randf();
 		bit.size = one.kind == MathdotPlantGrowth::FALLEN_LEAF ? leaf_size : one.size * 0.95f;
-		bit.color = one.kind == MathdotPlantGrowth::FALLEN_LEAF ? _dry_leaf(green, one.brown * 1.4f, one.brown) : petal_color.srgb_to_linear();
+		bit.color = one.kind == MathdotPlantGrowth::FALLEN_LEAF ? _dry_leaf(job.green, one.brown * 1.4f, one.brown) : petal_color.srgb_to_linear();
 		bits.push_back(bit);
 	}
 	growth.fallen.clear();
@@ -1674,22 +1811,97 @@ void MathdotLivingClothing3D::_update(float p_delta) {
 			plate.broken = false;
 		}
 	}
-	_update_bits(p_delta);
+	_update_bits(delta);
 	for (int i = 0; i < BATCH_MAX; i++) {
 		_finish_batch(BatchKind(i));
 	}
 	last_origin = origin;
-	frame_usec = OS::get_singleton()->get_ticks_usec() - start;
+	frame_usec += OS::get_singleton()->get_ticks_usec() - start;
+}
+
+void MathdotLivingClothing3D::_do_part(uint32_t p_part, Part *p_parts) {
+	p_parts[p_part].who->_update_nodes(p_parts[p_part].part);
+}
+
+void MathdotLivingClothing3D::_do_flowers(uint32_t p_index, MathdotLivingClothing3D **p_all) {
+	p_all[p_index]->_update_flowers();
+}
+
+// All wearers together, so that the other processor cores have to be woken only once for them.
+void MathdotLivingClothing3D::_update_all(LocalVector<MathdotLivingClothing3D *> &p_all) {
+	LocalVector<Part> parts;
+	for (MathdotLivingClothing3D *one : p_all) {
+		const uint32_t count = Math::division_round_up(one->growth.nodes.size(), NODES_IN_PART);
+		for (uint32_t i = 0; i < count; i++) {
+			parts.push_back({ one, i });
+		}
+	}
+	const uint64_t start = OS::get_singleton()->get_ticks_usec();
+	if (p_all.size() > 1 && parts.size() * NODES_IN_PART > 3000) {
+		WorkerThreadPool *pool = WorkerThreadPool::get_singleton();
+		pool->wait_for_group_task_completion(pool->add_template_group_task(p_all[0], &MathdotLivingClothing3D::_do_part, parts.ptr(), parts.size(), -1, true, SNAME("LivingClothingLeaves")));
+		pool->wait_for_group_task_completion(pool->add_template_group_task(p_all[0], &MathdotLivingClothing3D::_do_flowers, p_all.ptr(), p_all.size(), -1, true, SNAME("LivingClothingFlowers")));
+	} else {
+		for (const Part &part : parts) {
+			part.who->_update_nodes(part.part);
+		}
+		for (MathdotLivingClothing3D *one : p_all) {
+			one->_update_flowers();
+		}
+	}
+	const uint64_t each = (OS::get_singleton()->get_ticks_usec() - start) / p_all.size();
+	for (MathdotLivingClothing3D *one : p_all) {
+		one->frame_usec += each;
+		one->_finish_update();
+	}
+}
+
+bool MathdotLivingClothing3D::_is_due() {
+	const uint64_t frame = Engine::get_singleton()->get_process_frames();
+	if (waiting <= 0.0 || !is_inside_tree() || frame == last_frame) {
+		return false;
+	}
+	last_frame = frame;
+	// Out of sight, it only lives on now and then. Modeled pieces have to follow their body.
+	const MeshInstance3D *garment = ObjectDB::get_instance<MeshInstance3D>(garment_id);
+	if (built && !dirty && !plant_dirty && garment && pieces.is_empty() && !detail.seen && waiting < 0.06 && get_viewport()->get_camera_3d()) {
+		const Vector3 there = origin;
+		origin = garment->get_global_position();
+		const bool still = !is_visible_in_tree() || !_is_in_sight(seen_box);
+		origin = there;
+		return !still;
+	}
+	return true;
 }
 
 void MathdotLivingClothing3D::_before_draw() {
-	if (waiting <= 0.0 || !is_inside_tree()) {
-		return;
+	LocalVector<MathdotLivingClothing3D *> due;
+	if (!cloth_path.is_empty()) {
+		// Its cloth has to be done first, so it goes alone.
+		if (_is_due()) {
+			due.push_back(this);
+		}
+	} else {
+		// The first one takes the others along, and they find nothing left to do.
+		for (MathdotLivingClothing3D *one : everybody) {
+			if (one->cloth_path.is_empty() && one->_is_due()) {
+				due.push_back(one);
+			}
+		}
 	}
-	const float delta = MIN(waiting, 0.1);
-	waiting = 0.0;
-	advance(delta);
-	if (!cloth_path.is_empty() && !connected_late) {
+	LocalVector<MathdotLivingClothing3D *> ready;
+	for (MathdotLivingClothing3D *one : due) {
+		const float delta = MIN(one->waiting, 0.1);
+		one->waiting = 0.0;
+		if (one->_prepare()) {
+			one->_begin_update(delta);
+			ready.push_back(one);
+		}
+	}
+	if (!ready.is_empty()) {
+		_update_all(ready);
+	}
+	if (!cloth_path.is_empty() && !connected_late && !due.is_empty()) {
 		// A cloth finishes in the same signal. Go behind it.
 		connected_late = true;
 		const Callable callable = callable_mp(this, &MathdotLivingClothing3D::_before_draw);
@@ -1698,24 +1910,34 @@ void MathdotLivingClothing3D::_before_draw() {
 	}
 }
 
-void MathdotLivingClothing3D::advance(float p_delta) {
-	ERR_FAIL_COND_MSG(!is_inside_tree(), "Add it to the scene first.");
-	ERR_FAIL_COND_MSG(!(p_delta >= 0.0f) || !Math::is_finite(p_delta), "The time can't be negative.");
+bool MathdotLivingClothing3D::_prepare() {
 	if (dirty) {
 		_build();
 	}
 	if (!built) {
-		return;
+		return false;
 	}
 	if (!ObjectDB::get_instance(garment_id)) {
 		_clear();
 		dirty = true;
-		return;
+		return false;
 	}
 	if (plant_dirty) {
 		_setup_growth();
 	}
-	_update(p_delta);
+	return true;
+}
+
+void MathdotLivingClothing3D::advance(float p_delta) {
+	ERR_FAIL_COND_MSG(!is_inside_tree(), "Add it to the scene first.");
+	ERR_FAIL_COND_MSG(!(p_delta >= 0.0f) || !Math::is_finite(p_delta), "The time can't be negative.");
+	if (!_prepare()) {
+		return;
+	}
+	_begin_update(p_delta);
+	LocalVector<MathdotLivingClothing3D *> alone;
+	alone.push_back(this);
+	_update_all(alone);
 }
 
 void MathdotLivingClothing3D::_notification(int p_what) {
@@ -1724,12 +1946,14 @@ void MathdotLivingClothing3D::_notification(int p_what) {
 	}
 	switch (p_what) {
 		case NOTIFICATION_ENTER_TREE: {
+			everybody.push_back(this);
 			last_origin = Vector3(Math::INF, 0, 0);
 			connected_late = false;
 			set_process(true);
 			RenderingServer::get_singleton()->connect("frame_pre_draw", callable_mp(this, &MathdotLivingClothing3D::_before_draw));
 		} break;
 		case NOTIFICATION_EXIT_TREE: {
+			everybody.erase(this);
 			RenderingServer::get_singleton()->disconnect("frame_pre_draw", callable_mp(this, &MathdotLivingClothing3D::_before_draw));
 			_clear();
 			dirty = true;
@@ -2036,6 +2260,7 @@ void MathdotLivingClothing3D::_bind_methods() {
 	LIVING_PROPERTY(FLOAT, sun_time, PROPERTY_HINT_RANGE, "0.1,600,0.1,or_greater,suffix:s")
 	LIVING_PROPERTY(VECTOR3, wind, PROPERTY_HINT_NONE, "suffix:m/s")
 	LIVING_PROPERTY(FLOAT, wind_gusts, PROPERTY_HINT_RANGE, "0,2,0.01")
+	LIVING_PROPERTY(FLOAT, detail_bias, PROPERTY_HINT_RANGE, "0.1,4,0.01,or_greater")
 	LIVING_PROPERTY(FLOAT, sway, PROPERTY_HINT_RANGE, "0,2,0.01")
 
 	ADD_GROUP("Bark", "");

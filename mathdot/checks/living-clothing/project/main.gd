@@ -142,7 +142,7 @@ func fabric(color: Color, both := true) -> StandardMaterial3D:
 
 
 ## A round part of the body between two bones.
-func limb(to: Builder, names: Array, radii: Array, flat := 1.0) -> void:
+func limb(to: Builder, names: Array, radii: Array, flat := 1.0, open := false) -> void:
 	var ids := names.map(func(n: String) -> int: return BONES.keys().find(n))
 	var stops := names.map(rest_of)
 	var from := to.points.size()
@@ -153,7 +153,7 @@ func limb(to: Builder, names: Array, radii: Array, flat := 1.0) -> void:
 				continue
 			var t := step / 8.0
 			var end_low := part == 0 and step == 0
-			var end_high := part == stops.size() - 2 and step == 8
+			var end_high := not open and part == stops.size() - 2 and step == 8
 			var at: Vector3 = stops[part].lerp(stops[part + 1], t)
 			var radius := lerpf(radii[part], radii[part + 1], t)
 			for cap in (4 if end_low or end_high else 1):
@@ -306,7 +306,8 @@ func make_figure(at: Vector3) -> Dictionary:
 
 	if not warrior:
 		var robe := Builder.new()
-		limb(robe, ["hips", "spine", "chest", "neck"], [0.155, 0.142, 0.168, 0.075], 0.74)
+		# Open at the top. Plants would also grow on a part that ends inside the neck, and come out through the skin.
+		limb(robe, ["hips", "spine", "chest", "neck"], [0.155, 0.142, 0.168, 0.075], 0.74, true)
 		var first := robe.points.size()
 		const AROUND := 73
 		const DOWN := 34
@@ -332,7 +333,8 @@ func make_figure(at: Vector3) -> Dictionary:
 						bind[0] = 1.0 - low
 				robe.add(p, Vector2(turn, t), clampf((t - 0.06) / 0.25, 0.0, 1.0), bind)
 		robe.grid(first, AROUND, DOWN, true) # Its outside has to face outward, or the plants grow inside.
-		robe.surface(mesh, fabric(Color(0.13, 0.1, 0.06)))
+		# Not much darker than leaves in the shade, or every gap looks like a hole.
+		robe.surface(mesh, fabric(Color(0.23, 0.25, 0.13)))
 		if value("show", "gown") == "modeled":
 			sew_leaves(robe, mesh)
 
@@ -443,7 +445,7 @@ func _ready() -> void:
 	world.sky.sky_material = sky
 	world.background_mode = Environment.BG_SKY
 	world.ambient_light_energy = 0.8
-	world.tonemap_mode = Environment.TONE_MAPPER_AGX
+	world.tonemap_mode = int(value("tone", str(Environment.TONE_MAPPER_AGX))) as Environment.ToneMapper
 	world.ssao_enabled = true
 	world.ssao_radius = 0.15
 	var environment := WorldEnvironment.new()
@@ -483,6 +485,7 @@ func _ready() -> void:
 	var camera := Camera3D.new()
 	add_child(camera)
 	camera.current = true
+	look(camera, figures[0].root.position)
 	for f in figures:
 		if f.has("living"):
 			if value("bare", "0") == "1":
@@ -493,9 +496,10 @@ func _ready() -> void:
 	var last := int(value("last", "60"))
 	var every := int(value("every", "1"))
 	var rate := float(value("fps", "60"))
-	for i in frames:
+	for i in (0 if DisplayServer.get_name() == "headless" else frames):
 		place(i / rate)
 		if value("quick", "0") == "1" and i < frames - 4: # For one picture: live through the time without drawing it.
+			look(camera, figures[0].root.position)
 			for f in figures:
 				if f.has("living"):
 					f.living.advance(1.0 / rate)
@@ -591,10 +595,10 @@ func make_club() -> void:
 func look(camera: Camera3D, at: Vector3) -> void:
 	var kind := value("cam", "front")
 	var from: Vector3 = {
-		"front": Vector3(-0.9, 1.35, 3.0), "side": Vector3(3.1, 1.2, 0.4), "back": Vector3(1.4, 1.5, -2.7), "close": Vector3(-0.35, 1.3, 1.15), "game": Vector3(5.0, 10.0, 9.0), "chest": Vector3(-0.75, 1.5, 1.7),
+		"front": Vector3(-0.9, 1.35, 3.0), "side": Vector3(3.1, 1.2, 0.4), "back": Vector3(1.4, 1.5, -2.7), "close": Vector3(-0.35, 1.3, 1.15), "game": Vector3(5.0, 10.0, 9.0), "chest": Vector3(-0.75, 1.5, 1.7), "neck": Vector3(-0.2, 1.6, 0.9),
 	}[kind]
-	camera.fov = {"game": 20.0, "close": 32.0, "chest": 34.0}.get(kind, 38.0)
-	var to: Vector3 = {"close": Vector3(0, 0.98, 0), "chest": Vector3(0, 1.17, 0)}.get(kind, Vector3(0, 0.86, 0))
+	camera.fov = {"game": 20.0, "close": 32.0, "chest": 34.0, "neck": 26.0}.get(kind, 38.0)
+	var to: Vector3 = {"close": Vector3(0, 0.98, 0), "chest": Vector3(0, 1.17, 0), "neck": Vector3(0, 1.42, 0)}.get(kind, Vector3(0, 0.86, 0))
 	camera.look_at_from_position(at + from, at + to, Vector3.UP)
 
 
@@ -608,7 +612,12 @@ func measure(seconds: float) -> void:
 	var start := Time.get_ticks_msec()
 	while Time.get_ticks_msec() < start + int((seconds + 1.0) * 1000.0):
 		place(time + 1.0 / 60.0)
-		await RenderingServer.frame_post_draw
+		if DisplayServer.get_name() == "headless": # Nothing is drawn, so only the processor's part is timed.
+			await get_tree().process_frame
+			RenderingServer.emit_signal("frame_pre_draw")
+		else:
+			look(get_viewport().get_camera_3d(), figures[0].root.position)
+			await RenderingServer.frame_post_draw
 		if Time.get_ticks_msec() < start + 1000:
 			continue
 		gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(view))

@@ -22,14 +22,43 @@ In the cloud, on Linux with a software Vulkan driver, 2026-12-30 and 31:
 - The resting pose of modeled leaves against the same garment without the node: under 0.1 % of the pixels differ, along edges.
 - On a private garment of 3,541 modeled pieces, the stalks of all 2,552 leaves and petals were found within 0.1 mm of the ones that its maker had written down.
 
-Processor time of the node in the cloud: about 1.5 ms for a robe with 2,385 leaves and 200 flowers, and about 2.2 ms for that private garment.
+**Not checked:** the Mobile and Compatibility renderers, movement on a graphics card, a real game, and moving cloth since the savings below.
 
-**Not checked:** time on a graphics card, Direct3D 12, the Mobile and Compatibility renderers, a real game.
+## Time
+
+On an RTX card at 1080p, 2026-12-31, one run each of 8 seconds while other programs shared the PC, so less than 0.05 ms means nothing. This is what the living part adds, **before** the savings below:
+
+| | Graphics card, Direct3D 12 | Graphics card, Vulkan | Processor |
+| --- | --- | --- | --- |
+| 1 robe with grown plants | 0.36 ms | 0.33 ms | 0.61 to 0.76 ms |
+| 9 of them | 4.2 ms | 3.6 ms | 7.6 to 7.8 ms |
+| 1 robe with modeled leaves | 0.00 ms | 0.00 ms | 0.10 to 0.12 ms |
+| 9 of them | 0.01 to 0.02 ms | 0.01 to 0.02 ms | 0.88 to 1.03 ms |
+
+Both drivers ran without errors, and their pictures match.
+
+Saved since then, for grown plants:
+
+- The simpler meshes for far leaves only came into use 20 times too far away, because the engine took the leaves for 1 meter long. A robe a few meters away now draws its leaves with a quarter of the triangles, and farther away with an eighth or less.
+- Stems and berries cast no shadow. They are too thin, or hidden in the flower.
+- Far away, fewer and larger leaves cover the robe, and flowers have fewer petals. `detail_bias` moves these distances. Updating them in every second frame was tried and dropped: the legs of a running figure came out through the leaves.
+- All wearers are updated together on all processor cores.
+
+Processor time in the cloud (4 cores, `--headless`, `wind=3`):
+
+| | Before | Close up | Small on the screen |
+| --- | --- | --- | --- |
+| 1 robe | 1.5 ms | 1.6 ms | 0.48 ms |
+| 9 robes | 16 ms | 6.9 ms | 3.4 ms |
+
+So a single robe close up isn't cheaper for the processor. **The graphics card hasn't timed these savings yet.**
 
 ## Limits
 
 - It works on the processor, leaf by leaf. Use it for a few characters near the camera.
 - Plants grow on the side to which the triangles face. If they grow inside, flip the mesh.
+- Plants grow on hidden parts of the garment too, and leaves then come out through the skin. Cut those parts away, or paint them black with `use_vertex_colors`.
+- Give the garment a color not much darker than leaves in the shade. Between the leaves, dark cloth looks like black holes.
 - Bark and plants find their place by the nearest vertex, so a very coarse garment places them roughly.
 - Modeled leaves that share vertices count as one piece. Their garment can't also be moved by `MathdotCloth3D`, because both replace the mesh.
 - The withering color of modeled leaves needs a `BaseMaterial3D`, and changes for the whole surface at once.

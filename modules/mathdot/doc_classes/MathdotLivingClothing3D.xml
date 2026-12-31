@@ -18,7 +18,7 @@
 		damage *= 1.0 - 0.6 * living.hit(hit_position)
 		[/codeblock]
 		Everything here is for the eye. The game decides when plants wither and what bark is worth.
-		[b]Note:[/b] It runs only in the game, not in the editor. It costs processor time for each leaf, so use it for a few characters near the camera, and raise [member spacing] for others.
+		[b]Note:[/b] It runs only in the game, not in the editor. It costs processor time for each leaf, so use it for a few characters near the camera, and raise [member spacing] for others. Plants also grow on parts of the garment that are hidden under the skin, and their leaves come out through it: cut those parts away, or paint them black and set [member use_vertex_colors].
 	</description>
 	<tutorials>
 	</tutorials>
@@ -159,6 +159,9 @@
 		</member>
 		<member name="cloth" type="NodePath" setter="set_cloth" getter="get_cloth" default="NodePath(&quot;&quot;)">
 			A node that moves the garment as cloth, and that has the methods [code]get_points()[/code] and [code]get_animated_points()[/code]. The plants then follow the folds. Modeled pieces follow the bones alone.
+		</member>
+		<member name="detail_bias" type="float" setter="set_detail_bias" getter="get_detail_bias" default="1.0">
+			How finely the plants are drawn from afar. Far away, fewer and larger leaves cover the garment, and flowers have fewer petals. Higher values keep more detail and cost more.
 		</member>
 		<member name="flower_amount" type="float" setter="set_flower_amount" getter="get_flower_amount" default="1.0">
 			How many flowers grow. [code]0.0[/code] is none.
