@@ -1,0 +1,26 @@
+# GLn source intake: localized transition integration
+
+Source-only receipt, public constantterm/gln commit `9924a353b78b2920c20fdf585ae0e302d6206451`, recursive tree `67b01c7c25b2ab0d38bded4db7c131a31dd541ce`. Canonical prior 1702 at `3b5405770efaaef409503df3a239d8b6f7123edc`. Read 69 complete source files, retained 50 pure mathematical modules, 99 actual selected proof/term body anchors, 7279 LF-split lines, all exact tree/content blob matches. Zero overlap against prior conservative tracked source set. Proposed 1752 after adoption, not completion denominator. Exclusions not counted. Excerpt fingerprints FNV1a64 over UTF-16 code units joined by LF; source blobs exact SHA. No Lean execution or proof validation.
+
+## Actual source
+
+- [ParameterIntegrals.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/FormsAsCovers/FormsAtInfinity/DeepTube/ParameterIntegrals.lean), blob `81b9bc52e8aa0ed75432d62567014fb5e832b7b2`, L13–21 integrates an exponentially localized error bound with total 4K. L23–32 replaces a continuous scale response that is near a constant at small exp(x)*a and decays at large exp(x)*a by a threshold step at -log(a), then bounds the integrated discrepancy by 4K. Actual theorem supports signed response but not a general pointwise approximation.
+- [LipschitzFunctionals.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/FormsAsCovers/Correspondence/Recurrences/LipschitzFunctionals.lean), blob `6dd98cdb122461e51442aa92551651b7ce7a209f`, L29–36 normalized positive compact support averaging preserves uniform input error; L43–47 translates a compact Lipschitz function continuously in bounded function space.
+- FormsAtInfinity/ThomForm/Lipschitz.lean L11–22 bounds parameterized response on compact domains using local derivative control and separate farther-distance amplitude bound. L32–42 transports bounded smooth differences across a known parameter interval. Not renderer-specific.
+
+## Independent finite analogue (no implementation)
+
+For a declared scalar smooth transition response F(u) in a log-scale or other parameter u, with far plateaus A on u<0 and B on u>=0, define step H(u) and residual R=F-H. Suppose known certified envelopes |R(u)|<=K_- exp(alpha u) for u<0 and |R(u)|<=K_+ exp(-beta u) for u>=0, alpha,beta>0. Then the signed correction C=integral over R on the real line exists. Any interval [a,b] crossing 0 (a<=0<=b) obeys
+```
+| integral_a^b F - (A*(-a)+B*b+C) |
+ <= K_- exp(alpha*a)/alpha + K_+ exp(-beta*b)/beta.
+```
+This follows by splitting the integral and bounding only omitted residual tails. Contrast source's step-only O(K) bound: known precomputed signed correction removes constant integrated bias; this is ordinary tail arithmetic, not a new theorem. For symmetry F(-u)+F(u)=A+B away from zero, R is odd, so C=0 exactly. For wholly one-sided intervals, the appropriate plateau plus exact exponential interval tail bound is sufficient. Near a transition, use direct integration/LUT where bounds fail. A prefix table of residual integrals only near the transition plus analytic plateaus outside is another standard alternative; table interpolation or C quantization requires its own residual bound.
+
+Optional *known* shutter-average of authored smooth detail/opacity-independent material fade under an affine parameter trajectory u(t) across the shutter: divide the above integral by b-a for constant nonzero slope; use correct normalized time weights, and use direct evaluation for near-zero slope. For non-affine trajectory, constant-speed assumption fails; split with certified parameter-time measure or refuse. For known slowly varying nonnegative weighting J(u), with |J(u)-J(0)|<=L|u| on interval, the residual correction J(0)*C has additional error <= L*(K_-/alpha^2+K_+/beta^2) plus |J(0)| times the omitted-tail bound, provided step-weight integral itself computed correctly. Same model/material support only. An actual sharp moving visibility boundary, unknown geometry, hidden temporal samples, ordinary TAA, discontinuous LOD switch, mixed shading and general camera motion are not accounted for. This is not permission to fabricate unavailable frames or replace AA.
+
+Strong ordinary baseline: exact native easing curve/crossfade and analytic elementary integral (smoothstep polynomial integrates exactly), ordinary prefiltered material LUT and two endpoint reads, standard motion/shutter sampling. If direct integral exists or interval rarely crosses full decay tails, ordinary clearly wins. Potential compression only for a measured large authored response family sharing plateaus and a narrow residual transition, not generic graphics. Compare same stored bytes/runtime reads and actual game-size image/motion quality first, no measured gain or implementation proposal. HOLD.
+
+## Coordination
+
+Fresh main `bf6c9467a24c384a09d6a12cf8eea650d17ce5eb`, ledger `184867dbd58008d5f5c85144749bffd0cbe3bf1d`, failed results `c7d37281d2a4489cb4f1eae6caff17fdd07e90d5`, SWARM `166528b06d233a172ccf77c65566c048a87c9843`, Cloud board `2d14e92e0778077b47344d749868113749e1262f` unchanged before archive. Unique source-only review paths, no PC/main/engine/shared file edits, no prototype/visual/GPU/proof verification claim.
