@@ -1,0 +1,24 @@
+# GLn selected source intake: instantaneous rigid cluster motion residual — HOLD
+
+Upstream pin 9924a353b78b2920c20fdf585ae0e302d6206451, root tree 67b01c7c25b2ab0d38bded4db7c131a31dd541ce. Previous canonical receipt 80d2c55f5b5f4de94f52105e0f9b07854e64998d (4,052). Checked 80 exact module blobs against tree and actual file bodies, selected 50 previously unregistered paths against conservative union of 4,306 path-shaped prior receipt references (not a canonical count). 97 proof-body excerpt anchors; 7,443 LF split lines in selected files, not a claim every line was reviewed. FNV-1a64 over UTF-16 code units of selected excerpt only; source whole-file Git SHA is primary identity. Mechanical lexical markers are not proof certification. No Lean execution, dependency validation or claim of proof validity.
+
+## Ordinary method first
+For proximity-groups of moving points in game simulation, ordinary rigid body aggregates and exact weighted least-squares rigid twist fits are well-known; individually simulated body sleep, collision broad-phase and rigid assembly authoring are better than inferring rigid behavior from a single frame. Actual GLn [RegularSplitting.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/FiniteCovers/Algebraicity/Packing/PackingTheorem/RegularSplitting.lean#L14-L67) uses a quadratic-over-linear tangent lower bound 2ra−r²b≤a²/b, then splits an energy of weighted pieces. Its setting is algebraic packing, not physical energy. Independent mechanical analogy applies standard completion of squares to weighted instantaneous point velocities, not a new rigid body simulation algorithm.
+
+Given positive masses m_i and positions x_i in 2D, centroid c, velocity mean U, centered r_i=x_i−c, w_i=v_i−U, inertia I=Σm_i||r_i||² and signed angular momentum L=Σm_i cross(r_i,w_i). For I>0, best-fit rigid instantaneous velocity U+ω J r_i with J=[0,-1;1,0] and ω=L/I. Residual kinetic energy R=1/2 Σm_i||w_i−ωJr_i||² =1/2 Σm_i||w_i||² − L²/(2I), by square completion; rigid translation-only fit has residual first term. Total kinetic energy = centroid energy + rotational energy L²/(2I) + R. For arbitrary signed L, proof is independent of GLn source's 0≤a≤b conditions. 3D needs full inertia tensor and supported pseudoinverse or rank handling, not scalar divide. A stable implementation should compute direct residual when subtracting nearly equal energies, and also maximum individual residual because weighted energy hides light outliers. This is known physics, only a conditional diagnostic for hypothetical coarsening of explicitly game-authorized coherent point groups; not fire/fluid/rendering or actual engine work.
+
+## Synthetic measured arithmetic
+4×4 grid r before centering, coordinates (column−1.5)/1.5,(row−1.5)/1.5; masses m_i=1+((7i) mod5)/4. Velocities: translation=(1,.5), rotation=(1−2y,.5+2x), shear=(1+y,.5), expansion=(1+x,.5+y), counterrotation=(1−q y,.5+q x) with q=2 if x>0 else−2, single outlier=(1+6*[i=0],.5). JS binary64 direct residual and decomposed energy, no actual asset or simulated timestep.
+
+|case|translation-only residual|rigid rotational energy|rigid residual|maximum point velocity error|
+|---|---:|---:|---:|---:|
+|translation|0.000000|0.000000|0.000000|0.000000|
+|rotation|52.22222|52.22222|7.703720e-32|1.570092e-16|
+|shear|6.527778|3.263889|3.263889|0.7071068|
+|expansion|13.05556|5.900722e-35|13.05556|1.414214|
+|counterrotation|31.09693|0.0009456265|31.09598|2.253861|
+|single_outlier|17.23404|0.6893617|16.54468|5.519679|
+
+Max energy identity arithmetic difference about 7.11e−15. Ordinary rigid projection preserves pure rotation while centroid-only loses52.22 units; shear/expansion/counterrotation retain considerable residual. Pointwise guard remains essential: four unit masses at square corners all moving (1,0), mass1e−6 at center moving (21,0), no rotation: residual only .00019999995 (total kinetic2.0002205), but tiny point error19.999995. Moreover zero residual at one instant does not certify future motion: differential acceleration, independent impacts, internal deformation or authored gameplay interactions can diverge immediately. Real object positions, inertia, collision constraints, authored grouping, and temporal evolution need independent evidence. Standard exact rigid bodies and existing simulation LOD/sleeping remain preferred; HOLD no new feature, no measured runtime or quality advantage.
+
+Coordination: fresh main bf6c9467a24c384a09d6a12cf8eea650d17ce5eb; ledger 184867dbd58008d5f5c85144749bffd0cbe3bf1d; FAILED c7d37281d2a4489cb4f1eae6caff17fdd07e90d5; SWARM 166528b06d233a172ccf77c65566c048a87c9843; Cloud board commit 21a24d76e4cb4ce16e7478375de83f663ee606e0, blob 2d14e92e0778077b47344d749868113749e1262f. No engine/claimed/stopped paths, PC, private assets or main changes. Isolated review source register only.
