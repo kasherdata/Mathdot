@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,147 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,173 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -168,3 +168,7 @@ Prior canonical pin `f54fbfe7d8e554822acd1735fced5cdedee577b1`. Independently re
 ## 64th batch
 
 Prior canonical pin `1c44207cdc0531a223af4057a78a180378b2dddd`. Independently refetched TSV01–63+17 separate IDs exactly2,121;26 unique new rows zero overlap. [Exact residual certificate source receipt](https://github.com/kasherdata/Mathdot/tree/61bbe275e84b1a08faa9b5df017db097c8c9d893/mathdot/research/public-proof-intake-grumbus-2147-residual-certificates), TSV64 blob e1cabb4ff6df806d9840b234a68e447352319ae9,52 actual anchors register64405b211fb5e4b6f33475953d1e56162fca241d,25,468 LF split lines. **2,147/11,003 cumulative, 8,856 remaining.** Future dedup01–64+17 union. Matched Hilbert residual/operator conditions and per-instance graph energy caution, ordinary native soft threshold/move_toward, bit-plane packing not compression, no implementation/proof/GPU or FPS claim.
+
+## 65th batch
+
+Prior canonical pin `dffdae9efdeffb9f094f60c450692594cd6304d0`. Independent refetch TSV01–64+17 separate IDs exactly2,147;26 unique new rows zero overlap. [Exact curvature/compact representation receipt](https://github.com/kasherdata/Mathdot/tree/d9611bbf88399f61cc7e79aa6efe0dde51560d00/mathdot/research/public-proof-intake-grumbus-2173-curvature-compact), TSV65 blob297e8f9badb6cd617325eb5629a74bb59ec79f45,52 actual anchors register72662bc6cc30b36dc0c6102f0ffdef1f4cc14a6e,21,770 LF split module lines. **2,173/11,003 cumulative, 8,830 remaining.** Future dedup01–65+17 union. Conditional authored trochoidal curvature ratio and orthonormal representation residual separates irreducible basis error from quantization; ordinary native wave derivatives and codec comparisons. No engine, proof/GPU or performance validation.
