@@ -6,10 +6,22 @@ def source(kind):
  u,v=np.meshgrid(np.linspace(0,1,M),np.linspace(0,1,M),indexing='ij');e=np.sin(PI*u)**2*np.sin(PI*v)**2
  h=.046*e*(.55+.45*np.cos(2*PI*(5*u+.15*np.sin(2*PI*v))))*(.88+.12*np.cos(6*PI*v))
  kx=-1.8;ky=.25
+ if kind in ('ornate','ornate_chip'):
+  rng=np.random.default_rng(724);z=np.zeros_like(u)
+  for j in range(38):
+   a=rng.integers(3,29);b=rng.integers(-27,28);phase=rng.uniform(0,2*PI)
+   x0=rng.uniform(.1,.9);y0=rng.uniform(.1,.9);width=rng.uniform(.10,.42);win=np.exp(-((u-x0)**2+(v-y0)**2)/width**2)
+   z+=win*np.sin(2*PI*(a*u+b*v)+phase)/4
+  h=.038*e*(.55+.45*np.tanh(1.5*z))
  dx=kx*h;dy=ky*h
  if kind in ('varying','chip','shear','rough'):
   dx=h*(kx+.18*(2*v-1)+.08*(2*u-1)+.06*(2*v-1)**2)
   dy=h*(ky+.12*(2*u-1)-.07*(2*v-1)+.03*(2*u-1)*(2*v-1))
+ if kind in ('ornate','ornate_chip'):
+  dx=h*(kx+.085*(2*v-1)+.06*(2*u-1)+.03*(2*v-1)**2)
+  dy=h*(ky+.07*(2*u-1)-.045*(2*v-1)+.02*(2*u-1)*(2*v-1))
+  if kind=='ornate_chip':
+   dx+=.00035*e*np.sin(2*PI*(27*u+19*v));dy+=.00025*e*np.cos(2*PI*(11*u-29*v))
  if kind=='chip':
   dx+=.0007*e*np.sin(2*PI*(17*u+6*v));dy+=.0005*e*np.cos(2*PI*(7*u-13*v))
   h+=.002*e*np.sin(2*PI*(13*u+5*v))**2
@@ -80,7 +92,7 @@ def candidate(u,v,D,b):
    parts.append((I,b));meta.extend([c.astype(np.float32).tobytes(),s.astype(np.float32).tobytes()])
  out[edge,:2]=edgeQ.reshape(-1,2)
  seam_pre=max(np.max(np.linalg.norm(before[0,0][-1]-before[N//2,0][0],axis=-1)),np.max(np.linalg.norm(before[0,0][:,-1]-before[0,N//2][:,0],axis=-1)),np.max(np.linalg.norm(before[N//2,0][:,-1]-before[N//2,N//2][:,0],axis=-1)),np.max(np.linalg.norm(before[0,N//2][-1]-before[N//2,N//2][0],axis=-1)))
- return out,{**sizes(parts,b''.join(meta)),seam_before=float(seam_pre),seam_after=0.,residual_bits=b}
+ return out,dict(**sizes(parts,b''.join(meta)),seam_before=float(seam_pre),seam_after=0.,residual_bits=b)
 def pca(D,rank,b):
  m=D.reshape(-1,3).mean(0).astype(np.float32).astype(float);X=D-m;_,_,V=np.linalg.svd(X.reshape(-1,3),full_matrices=False);V=V[:rank].astype(np.float32).astype(float)
  q0=X@V.T;Z,q,s=qs(q0,b);return m+Z@V,sizes([(q,b)],m.astype(np.float32).tobytes()+V.astype(np.float32).tobytes()+s.astype(np.float32).tobytes())
@@ -108,10 +120,12 @@ def models(kind):
  for name,Q,z in rows:
   a=metrics(P,Q,F);g=projection(Q,k);a['eligible']=bool(a['eligible'] and g['projected_mu']>.0625);result.append(dict(kind=kind,method=name,**z,**a,**g))
  return (u,v,B,D,P,F,k),model,result
-def run():
- for kind in ['constant','varying','chip','shear','height','rough','bad_cross']:
+def run(families=None):
+ for kind in (families or ['constant','varying','chip','shear','height','rough','bad_cross','ornate','ornate_chip']):
   (u,v,B,D,P,F,k),m,z=models(kind);g=projection(P,k);print(json.dumps(dict(kind=kind,method='source',**g)),flush=True)
   for a in z:print(json.dumps(a),flush=True)
   # Save best qualifying representation by raw (GPU resident) and actual compressed transport.
   np.savez_compressed(kind+'.npz',P=P,F=F,B=B,k=k,**m)
-if __name__=='__main__':run()
+if __name__=='__main__':
+ import sys
+ run(sys.argv[1:] or None)
