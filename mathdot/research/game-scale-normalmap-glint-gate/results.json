@@ -1,0 +1,410 @@
+[
+  {
+    "kind": 1,
+    "pose": 0,
+    "patches": {
+      "32": {
+        "actual_screen_core_diameter": 25.6,
+        "eligible_pixels": 440,
+        "normal_source_footprint": 20,
+        "metrics": {
+          "native limiter": [
+            0.047813666750217323,
+            0.16051085699271253
+          ],
+          "Toksvig": [
+            0.04511268422693735,
+            0.15509409212781633
+          ],
+          "ordinary normal": [
+            0.047816531265838874,
+            0.1605168986985261
+          ],
+          "ordinary16": [
+            0.07730726123342994,
+            0.3725743157427637
+          ],
+          "ordinary64": [
+            0.04029625644202551,
+            0.15114752096532136
+          ],
+          "ordinary64 reactive": [
+            0.04029625644202551,
+            0.15114752096532136
+          ],
+          "candidate": [
+            0.003974520445257968,
+            0.012524912346536994
+          ],
+          "reference": [
+            0,
+            0
+          ]
+        }
+      },
+      "64": {
+        "actual_screen_core_diameter": 51.2,
+        "eligible_pixels": 1900,
+        "normal_source_footprint": 10,
+        "metrics": {
+          "native limiter": [
+            0.06343124704525638,
+            0.2845067555293269
+          ],
+          "Toksvig": [
+            0.060569778852218696,
+            0.27457638498710435
+          ],
+          "ordinary normal": [
+            0.06344622227237083,
+            0.2845956225916403
+          ],
+          "ordinary16": [
+            0.05867917957494663,
+            0.27447576707589066
+          ],
+          "ordinary64": [
+            0.02772216312284094,
+            0.13687096303112153
+          ],
+          "ordinary64 reactive": [
+            0.02772216312284094,
+            0.13687096303112153
+          ],
+          "candidate": [
+            0.0051234152365817525,
+            0.027249400167224182
+          ],
+          "reference": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "sparse_source_shades": 651792,
+    "sparse_omitted_fraction": 0.8446006774902344,
+    "full_frame_srgb_code": {
+      "native limiter": {
+        "changed_ge8": 987,
+        "changed_ge16": 726,
+        "max": 108,
+        "mean_abs": 0.07908950617283951
+      },
+      "Toksvig": {
+        "changed_ge8": 905,
+        "changed_ge16": 664,
+        "max": 101,
+        "mean_abs": 0.0726584603266461
+      },
+      "ordinary normal": {
+        "changed_ge8": 987,
+        "changed_ge16": 726,
+        "max": 108,
+        "mean_abs": 0.0791015625
+      },
+      "ordinary16": {
+        "changed_ge8": 924,
+        "changed_ge16": 639,
+        "max": 100,
+        "mean_abs": 0.0692796746399177
+      },
+      "ordinary64": {
+        "changed_ge8": 648,
+        "changed_ge16": 329,
+        "max": 63,
+        "mean_abs": 0.036140850051440326
+      },
+      "ordinary64 reactive": {
+        "changed_ge8": 648,
+        "changed_ge16": 329,
+        "max": 63,
+        "mean_abs": 0.036140850051440326
+      },
+      "candidate": {
+        "changed_ge8": 18,
+        "changed_ge16": 2,
+        "max": 16,
+        "mean_abs": 0.006789721579218107
+      },
+      "reference": {
+        "changed_ge8": 0,
+        "changed_ge16": 0,
+        "max": 0,
+        "mean_abs": 0
+      }
+    }
+  },
+  {
+    "kind": 1,
+    "pose": 1,
+    "patches": {
+      "32": {
+        "actual_screen_core_diameter": 25.6,
+        "eligible_pixels": 438,
+        "normal_source_footprint": 20,
+        "metrics": {
+          "native limiter": [
+            0.060963058208412545,
+            0.17232599173548147
+          ],
+          "Toksvig": [
+            0.056554074447833655,
+            0.16381817993369877
+          ],
+          "ordinary normal": [
+            0.06096858248174778,
+            0.17234400159069885
+          ],
+          "ordinary16": [
+            0.08091170860991596,
+            0.316911358414458
+          ],
+          "ordinary64": [
+            0.04708856285339249,
+            0.14848601066969871
+          ],
+          "ordinary64 reactive": [
+            0.047006652574437584,
+            0.14848601066969871
+          ],
+          "candidate": [
+            0.005912569806273695,
+            0.02168779659244457
+          ],
+          "reference": [
+            0,
+            0
+          ]
+        }
+      },
+      "64": {
+        "actual_screen_core_diameter": 51.2,
+        "eligible_pixels": 1900,
+        "normal_source_footprint": 10,
+        "metrics": {
+          "native limiter": [
+            0.07538321642090487,
+            0.29618217436227473
+          ],
+          "Toksvig": [
+            0.0707444472082611,
+            0.2820711417791057
+          ],
+          "ordinary normal": [
+            0.07540524047009287,
+            0.29627161217473935
+          ],
+          "ordinary16": [
+            0.07264510186726954,
+            0.30952896948525743
+          ],
+          "ordinary64": [
+            0.035599109041171376,
+            0.13831064424953454
+          ],
+          "ordinary64 reactive": [
+            0.035594893102396066,
+            0.13817375358239603
+          ],
+          "candidate": [
+            0.010317829826598797,
+            0.05203525464998307
+          ],
+          "reference": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "sparse_source_shades": 876032,
+    "sparse_omitted_fraction": 0.7911376953125,
+    "full_frame_srgb_code": {
+      "native limiter": {
+        "changed_ge8": 1298,
+        "changed_ge16": 1046,
+        "max": 108,
+        "mean_abs": 0.11237501607510288
+      },
+      "Toksvig": {
+        "changed_ge8": 1225,
+        "changed_ge16": 948,
+        "max": 101,
+        "mean_abs": 0.09948680234053497
+      },
+      "ordinary normal": {
+        "changed_ge8": 1298,
+        "changed_ge16": 1046,
+        "max": 108,
+        "mean_abs": 0.11242223668981481
+      },
+      "ordinary16": {
+        "changed_ge8": 1195,
+        "changed_ge16": 893,
+        "max": 99,
+        "mean_abs": 0.09578852398405349
+      },
+      "ordinary64": {
+        "changed_ge8": 953,
+        "changed_ge16": 532,
+        "max": 56,
+        "mean_abs": 0.05400330343364197
+      },
+      "ordinary64 reactive": {
+        "changed_ge8": 949,
+        "changed_ge16": 530,
+        "max": 56,
+        "mean_abs": 0.0537280172968107
+      },
+      "candidate": {
+        "changed_ge8": 121,
+        "changed_ge16": 12,
+        "max": 25,
+        "mean_abs": 0.013966250321502057
+      },
+      "reference": {
+        "changed_ge8": 0,
+        "changed_ge16": 0,
+        "max": 0,
+        "mean_abs": 0
+      }
+    }
+  },
+  {
+    "kind": 1,
+    "pose": 2,
+    "patches": {
+      "32": {
+        "actual_screen_core_diameter": 25.6,
+        "eligible_pixels": 434,
+        "normal_source_footprint": 20,
+        "metrics": {
+          "native limiter": [
+            0.033882168363813935,
+            0.09854217249649022
+          ],
+          "Toksvig": [
+            0.027163692941027738,
+            0.08504082138486442
+          ],
+          "ordinary normal": [
+            0.03389123395197232,
+            0.09857064064420028
+          ],
+          "ordinary16": [
+            0.05630635913764452,
+            0.30686547164580347
+          ],
+          "ordinary64": [
+            0.030063022703231114,
+            0.12543951058544808
+          ],
+          "ordinary64 reactive": [
+            0.029959572223934187,
+            0.12543951058544808
+          ],
+          "candidate": [
+            0.005897376716676895,
+            0.024014575546636246
+          ],
+          "reference": [
+            0,
+            0
+          ]
+        }
+      },
+      "64": {
+        "actual_screen_core_diameter": 51.2,
+        "eligible_pixels": 1902,
+        "normal_source_footprint": 10,
+        "metrics": {
+          "native limiter": [
+            0.042190580891223066,
+            0.1734550340305394
+          ],
+          "Toksvig": [
+            0.03514216233906972,
+            0.15383493799771167
+          ],
+          "ordinary normal": [
+            0.042230479249588435,
+            0.1736022690937199
+          ],
+          "ordinary16": [
+            0.05384361805172773,
+            0.32395331730570454
+          ],
+          "ordinary64": [
+            0.029474161850611517,
+            0.1480676183436743
+          ],
+          "ordinary64 reactive": [
+            0.029415321549510848,
+            0.1480676183436743
+          ],
+          "candidate": [
+            0.009322234940780185,
+            0.05036037649564643
+          ],
+          "reference": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "sparse_source_shades": 1452240,
+    "sparse_omitted_fraction": 0.6537590026855469,
+    "full_frame_srgb_code": {
+      "native limiter": {
+        "changed_ge8": 1261,
+        "changed_ge16": 699,
+        "max": 82,
+        "mean_abs": 0.07336074138374486
+      },
+      "Toksvig": {
+        "changed_ge8": 931,
+        "changed_ge16": 521,
+        "max": 71,
+        "mean_abs": 0.053802364647633744
+      },
+      "ordinary normal": {
+        "changed_ge8": 1267,
+        "changed_ge16": 702,
+        "max": 82,
+        "mean_abs": 0.07350240322788065
+      },
+      "ordinary16": {
+        "changed_ge8": 1091,
+        "changed_ge16": 572,
+        "max": 114,
+        "mean_abs": 0.06731047453703703
+      },
+      "ordinary64": {
+        "changed_ge8": 847,
+        "changed_ge16": 328,
+        "max": 61,
+        "mean_abs": 0.044322072723765434
+      },
+      "ordinary64 reactive": {
+        "changed_ge8": 839,
+        "changed_ge16": 325,
+        "max": 61,
+        "mean_abs": 0.04384082433127572
+      },
+      "candidate": {
+        "changed_ge8": 113,
+        "changed_ge16": 12,
+        "max": 24,
+        "mean_abs": 0.0121728716563786
+      },
+      "reference": {
+        "changed_ge8": 0,
+        "changed_ge16": 0,
+        "max": 0,
+        "mean_abs": 0
+      }
+    }
+  }
+]
