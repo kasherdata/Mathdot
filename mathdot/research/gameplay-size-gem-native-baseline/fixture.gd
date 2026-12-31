@@ -180,6 +180,20 @@ func _start() -> void:
 	make_scene(mode)
 	print("DEVICE ",RenderingServer.get_video_adapter_name()," / ",RenderingServer.get_video_adapter_vendor()," / ",RenderingServer.get_video_adapter_api_version()," method ",RenderingServer.get_current_rendering_method())
 	if DisplayServer.get_name()=="headless":
+		get_root().size = Vector2i(1280,720)
+		for frame in 4:
+			pose(frame)
+			var bounds: Array = []
+			for g in gems:
+				var a: Array = g.mesh.surface_get_arrays(0)
+				var lo := Vector2(INF,INF)
+				var hi := Vector2(-INF,-INF)
+				for p in a[Mesh.ARRAY_VERTEX]:
+					var q := camera.unproject_position(g.to_global(p))
+					lo = lo.min(q)
+					hi = hi.max(q)
+				bounds.append({"extent_px":str(hi-lo),"center_px":str((hi+lo)/2.0)})
+			print("PROJECTED native camera geometry only ",frame," ",bounds," viewport=",get_root().size)
 		print("HEADLESS scene shaders parsed only, not rendered")
 		quit(0)
 		return
