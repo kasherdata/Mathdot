@@ -89,8 +89,8 @@ def principled(name,color,rough=.5):
 def hairmat():
  m=bpy.data.materials.new('Author auburn native round hair');m.use_nodes=True;nt=m.node_tree;nt.nodes.clear()
  n=nt.nodes.new('ShaderNodeBsdfHairPrincipled');n.parametrization='MELANIN'
- n.inputs['Melanin'].default_value=.69;n.inputs['Melanin Redness'].default_value=.45
- n.inputs['Roughness'].default_value=.29;n.inputs['Radial Roughness'].default_value=.36;n.inputs['Random Color'].default_value=.24;n.inputs['Random Roughness'].default_value=.08
+ n.inputs['Melanin'].default_value=.85 if STUDIO==2 else .69;n.inputs['Melanin Redness'].default_value=.18 if STUDIO==2 else .45
+ n.inputs['Roughness'].default_value=.36 if STUDIO==2 else .29;n.inputs['Radial Roughness'].default_value=.42 if STUDIO==2 else .36;n.inputs['Random Color'].default_value=.12 if STUDIO==2 else .24;n.inputs['Random Roughness'].default_value=.08
  # Actual per-curve random input for native hair primitive.
  info=nt.nodes.new('ShaderNodeHairInfo');nt.links.new(info.outputs['Random'],n.inputs['Random'])
  o=nt.nodes.new('ShaderNodeOutputMaterial');nt.links.new(n.outputs[0],o.inputs['Surface'])
@@ -106,17 +106,17 @@ def mannequin():
  return m
 def setup():
  clear();mannequin();sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=SAMPLES
- sc.cycles.use_denoising=False;sc.cycles.use_adaptive_sampling=False;sc.cycles.seed=SEED
+ sc.cycles.use_denoising=bool(STUDIO==2);sc.cycles.use_adaptive_sampling=False;sc.cycles.seed=SEED
  sc.cycles.max_bounces=7;sc.cycles.transparent_max_bounces=24;sc.cycles.glossy_bounces=4;sc.cycles.diffuse_bounces=3
  sc.render.resolution_x=RES;sc.render.resolution_y=RES;sc.render.resolution_percentage=100
  sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.film_transparent=bool(MASK)
  sc.render.threads_mode='FIXED';sc.render.threads=4
  w=bpy.data.worlds.new('Neutral studio') if not sc.world else sc.world;sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.095,.105,.12,1);w.node_tree.nodes['Background'].inputs[1].default_value=.55
- sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=-.30 if STUDIO else 0;sc.view_settings.gamma=1
+ sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=-.12 if STUDIO==2 else (-.30 if STUDIO else 0);sc.view_settings.gamma=1
  cam=bpy.data.objects.new('Camera',bpy.data.cameras.new('Camera'));sc.collection.objects.link(cam);sc.camera=cam
  def area(name,power,size,color):
   a=bpy.data.lights.new(name,'AREA');a.energy=power;a.shape='DISK';a.size=size;a.color=color;o=bpy.data.objects.new(name,a);sc.collection.objects.link(o);return o
- return cam,[area('Key',22 if STUDIO else 35,.20,(1,.82,.65)),area('Rim',14 if STUDIO else 28,.16,(.67,.8,1)),area('Fill',7 if STUDIO else 12,.25,(.9,.95,1))]
+ return cam,[area('Key',14 if STUDIO==2 else (22 if STUDIO else 35),.32 if STUDIO==2 else .20,(1,.91,.81) if STUDIO==2 else (1,.82,.65)),area('Rim',7 if STUDIO==2 else (14 if STUDIO else 28),.28 if STUDIO==2 else .16,(.84,.91,1) if STUDIO==2 else (.67,.8,1)),area('Fill',5 if STUDIO==2 else (7 if STUDIO else 12),.32 if STUDIO==2 else .25,(.9,.95,1))]
 def look(o,pos,target):
  o.location=pos;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler()
 def camera_light(cam,lights,view,light):
@@ -152,7 +152,7 @@ def meshobj(name,verts,faces,uvs,mat):
   for li,v in zip(po.loop_indices,values):uv.data[li].uv=v
  return o
 def molded():
- m,n=principled('Strong molded hair texture',(.050,.014,.006),.35);n.inputs['Anisotropic'].default_value=.6;n.inputs['Specular IOR Level'].default_value=.4
+ m,n=principled('Strong molded hair texture',(.018,.007,.0035)if STUDIO==2 else(.050,.014,.006),.40 if STUDIO==2 else .35);n.inputs['Anisotropic'].default_value=.6;n.inputs['Specular IOR Level'].default_value=.4
  nt=m.node_tree;uv=nt.nodes.new('ShaderNodeTexCoord');wave=nt.nodes.new('ShaderNodeTexWave');wave.wave_type='BANDS';wave.bands_direction='X';wave.inputs['Scale'].default_value=90;wave.inputs['Distortion'].default_value=.25
  nt.links.new(uv.outputs['UV'],wave.inputs['Vector']);b=nt.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=.32;b.inputs['Distance'].default_value=.00015;nt.links.new(wave.outputs['Fac'],b.inputs['Height']);nt.links.new(b.outputs['Normal'],n.inputs['Normal'])
  total=0
@@ -189,7 +189,7 @@ def cards():
     # Approximate union of projected individual fiber coverages in this strip.
     tone+=cov*g['tone'][i];spans+=cov
    z=atlas[oy:oy+TH,ox:ox+TW];mass=np.maximum(spans,1e-8);fac=np.where(spans>0,tone/mass,1.)
-   z[:,:,:3]=np.array([.052,.014,.006],np.float32)[None,None,:]*fac[:,:,None];z[:,:,3]=np.minimum(spans,1)
+   z[:,:,:3]=np.array([.018,.007,.0035]if STUDIO==2 else[.052,.014,.006],np.float32)[None,None,:]*fac[:,:,None];z[:,:,3]=np.minimum(spans,1)
    # Accurate author guide transport retained in geometry; alpha source baked at finer texture resolution.
    t=np.linspace(0,1,81);C,A,B,r,tw=frame(g,t);half=r*1.43+.0017;axis=A*np.cos(alpha+tw)[:,None]+B*np.sin(alpha+tw)[:,None]
    base=len(verts)
@@ -198,7 +198,7 @@ def cards():
    for j in range(len(t)-1):
     faces.append((base+2*j,base+2*j+1,base+2*j+3,base+2*j+2));uvs.append([uv(0,t[j]),uv(1,t[j]),uv(1,t[j+1]),uv(0,t[j+1])])
  im=bpy.data.images.new('Authored groom projected coverage atlas',width=AW,height=AH,alpha=True,float_buffer=True);im.colorspace_settings.name='Non-Color';im.pixels.foreach_set(atlas.ravel());im.update()
- m,n=principled('Strong ordinary alpha hair cards',(.052,.014,.006),.34)
+ m,n=principled('Strong ordinary alpha hair cards',(.018,.007,.0035)if STUDIO==2 else(.052,.014,.006),.40 if STUDIO==2 else .34)
  n.inputs['Anisotropic'].default_value=.7;n.inputs['Specular IOR Level'].default_value=.45;n.inputs['Sheen Weight'].default_value=.18
  nt=m.node_tree;tex=nt.nodes.new('ShaderNodeTexImage');tex.image=im;tex.interpolation='Linear';tex.extension='EXTEND';nt.links.new(tex.outputs['Color'],n.inputs['Base Color']);nt.links.new(tex.outputs['Alpha'],n.inputs['Alpha'])
  tangent=nt.nodes.new('ShaderNodeTangent');tangent.direction_type='UV_MAP';tangent.uv_map='AuthorUV';geo=nt.nodes.new('ShaderNodeNewGeometry');cross=nt.nodes.new('ShaderNodeVectorMath');cross.operation='CROSS_PRODUCT';nt.links.new(geo.outputs['Normal'],cross.inputs[0]);nt.links.new(tangent.outputs[0],cross.inputs[1]);nt.links.new(cross.outputs[0],n.inputs['Tangent'])
