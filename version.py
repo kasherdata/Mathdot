@@ -1,9 +1,0 @@
-short_name = "godot"
-name = "Mathdot"
-major = 4
-minor = 8
-patch = 0
-status = "stable"
-module_config = ""
-website = "https://github.com/kasherdata/Mathdot"
-docs = "4.8"
