@@ -18,7 +18,7 @@ for f in range(3):
     sheet=Image.new('RGB',(2*W+24,2*(H+37)+65),(19,23,29));dr=ImageDraw.Draw(sheet)
     dr.text((8,8),['Modeled .25° sun; opaque blockers','Optional 3° sun; opaque blockers','Moved sun + second pane and blockers'][f],font=title,fill='white')
     dr.text((8,33),'Actual CPU joint visibility; same ray budget for all sampling variants.',font=font,fill=(191,200,208))
-    for j,(name,l) in enumerate([('truth','Dense joint reference: 4,096 rays'),('angular','16 ordinary angular joint rays'),('grid','16 tint rays, 1,024 pane lookups'),('analytic','16 tint rays, analytic clipped cells')]):
+    for j,(name,l) in enumerate([('truth','Dense joint reference: 4,096 rays'),('reusable','16 reused angular joint rays'),('grid','16 tint rays, 1,024 pane lookups'),('reusable-analytic','16 tint rays, analytic clipped cells')]):
         x0=8+(j%2)*(W+8);y0=65+(j//2)*(H+37)
         dr.text((x0,y0),l,font=font,fill='white');sheet.paste(Image.fromarray(rgb(raw(name,f))),(x0,y0+22))
     sheet.save(p/f'analytic-scene-{f}.png')
