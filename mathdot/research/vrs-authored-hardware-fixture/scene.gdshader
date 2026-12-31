@@ -20,9 +20,9 @@ void fragment(){
  float ripple=0.0;
  for(int i=1;i<=96;i++){float k=float(i);ripple+=0.000004*sin(p.x*0.002*k+p.y*0.001*k+sin(k*0.7));}
  vec3 col=base+amp*sin(dot(p,freq))+vec3(ripple);
- if(kind==3){vec2 q=UV*2.0-1.0;float a=0.52+0.10*cos(18.0*q.x)*cos(12.0*q.y)+0.16*exp(-80.0*(q.x-0.33)*(q.x-0.33)-20.0*(q.y+0.2)*(q.y+0.2));col=a*vec3(1.0,0.68,0.49)+ripple;}
- if(kind==4){float a=0.33+0.19*sin(3.1*p.x+1.6*p.y);col=a*vec3(1.0,0.78,0.92)+ripple;}
- if(kind==5){float a=0.44+0.24*sin(0.9*p.x-0.82*p.y);col=a*vec3(1.0,0.78,0.92)+ripple;}
+ if(kind==3){vec2 q=UV*2.0-1.0;float a=0.52+0.10*cos(18.0*q.x)*cos(12.0*q.y)+0.16*exp(-80.0*(q.x-0.33)*(q.x-0.33)-20.0*(q.y+0.2)*(q.y+0.2));col=a*vec3(1.0,0.68,0.49)+vec3(ripple);}
+ if(kind==4){float a=0.33+0.19*sin(3.1*p.x+1.6*p.y);col=a*vec3(1.0,0.78,0.92)+vec3(ripple);}
+ if(kind==5){float a=0.44+0.24*sin(0.9*p.x-0.82*p.y);col=a*vec3(1.0,0.78,0.92)+vec3(ripple);}
  if(kind<3 && flash_phase>=6 && flash_phase<=11 && canonical.x<60.0 && canonical.y>80.0){col+=vec3(0.3*sin(2.0*p.x+2.2*p.y+float(flash_phase)));}
  if(calibration){col=vec3(0.42+0.25*sin(1.34*p.x+1.87*p.y));}
  ALBEDO=max(col,vec3(0.0));
