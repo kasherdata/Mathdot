@@ -354,17 +354,17 @@ bool trace_screen(vec3 origin, vec3 dir, float max_distance, float jitter, out f
 	return false;
 }
 
-// The light that a visible place sends toward the origin of the ray. The last frame knows its color best. But what
-// the camera sees on glossy surfaces is mostly a reflection that nobody else gets, so there the voxels are better.
-bool visible_light(vec3 seen, vec4 surface, out vec3 light) {
+// The light that a visible place sends toward the origin of the ray. The last frame knows its color best. But it also shows
+// what shines there, and only the camera gets that. So the light in the voxels, which has no shine, sets a limit for dull
+// surfaces and replaces the last frame for glossy ones. `plain` is that light if `known`, otherwise it's looked up here.
+bool visible_light(vec3 seen, vec4 surface, bool known, vec3 plain, out vec3 light) {
 	light = vec3(0.0);
 	float dull = smoothstep(0.5, 0.7, decode_roughness(surface.w));
-	if (dull < 1.0) {
+	if (!known) {
 		vec3 n = normalize(surface.xyz * 2.0 - 1.0);
 		vec3 squeeze = vec3(1.0, sdfgi.y_mult, 1.0);
 		vec3 world_pos = mat3(scene.cam_transform) * seen * squeeze;
 		vec3 world_dir = mat3(scene.cam_transform) * -n;
-		bool known = false;
 		for (uint c = 0u; c < sdfgi.max_cascades; c++) {
 			vec3 p = (world_pos - sdfgi.cascades[c].position) * sdfgi.cascades[c].to_cell;
 			if (all(greaterThan(p, vec3(2.0))) && all(lessThan(p, sdfgi.grid_size - 2.0))) {
@@ -373,20 +373,25 @@ bool visible_light(vec3 seen, vec4 surface, out vec3 light) {
 				// surface can lie just between two layers of cells.
 				known = read_sdf_anywhere(c, p / sdfgi.grid_size).r * 255.0 < 2.1;
 				if (known) {
-					light = voxel_light(c, p / sdfgi.grid_size, world_dir);
+					plain = voxel_light(c, p / sdfgi.grid_size, world_dir);
 				}
 				break;
 			}
 		}
-		dull = known ? dull : 1.0;
 	}
-	if (dull > 0.0) {
-		vec4 prev = scene.reprojection * vec4(seen, 1.0);
-		vec2 uv = prev.xy / prev.w * 0.5 + 0.5;
-		if (!scene.has_last_frame || prev.w <= 0.0 || any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) {
-			return false;
-		}
-		light = mix(light, textureLod(sampler2D(last_frame, linear_sampler), uv, 0.0).rgb, dull);
+	if (known && dull <= 0.0) {
+		light = plain;
+		return true;
+	}
+	vec4 prev = scene.reprojection * vec4(seen, 1.0);
+	vec2 uv = prev.xy / prev.w * 0.5 + 0.5;
+	if (!scene.has_last_frame || prev.w <= 0.0 || any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) {
+		return false;
+	}
+	light = textureLod(sampler2D(last_frame, linear_sampler), uv, 0.0).rgb;
+	if (known) {
+		// The voxels are coarse, so leave some room above them.
+		light = mix(plain, min(light, plain * 1.6), dull);
 	}
 	return true;
 }
@@ -440,7 +445,7 @@ void main() {
 		if (trace_screen(origin, dir, max(cell * 8.0, -vertex.z * 0.25), r.z, reach, hit_uv)) {
 			hit_distance = reach;
 			ivec2 there = ivec2(hit_uv * vec2(scene.screen_size));
-			if (!visible_light(origin + dir * reach, texelFetch(sampler2D(normal_roughness_buffer, linear_sampler), there, 0), light)) {
+			if (!visible_light(origin + dir * reach, texelFetch(sampler2D(normal_roughness_buffer, linear_sampler), there, 0), false, vec3(0.0), light)) {
 				// Seen, but its color isn't known yet.
 				vec3 world_dir = normalize(to_world * dir * squeeze);
 				float ignored;
@@ -466,7 +471,7 @@ void main() {
 						vec4 seen_surface = texelFetch(sampler2D(normal_roughness_buffer, linear_sampler), there, 0);
 						vec3 seen_normal = normalize(seen_surface.xyz * 2.0 - 1.0);
 						vec3 found;
-						if (dot(seen_normal, dir) < 0.0 && abs(dot(seen - hit, seen_normal)) < cell * 1.5 && distance(seen, hit) < cell * 3.0 && visible_light(seen, seen_surface, found)) {
+						if (dot(seen_normal, dir) < 0.0 && abs(dot(seen - hit, seen_normal)) < cell * 1.5 && distance(seen, hit) < cell * 3.0 && visible_light(seen, seen_surface, true, light, found)) {
 							light = found;
 						}
 					}
