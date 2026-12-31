@@ -1,0 +1,419 @@
+{
+  "summary": {
+    "mean_RGB_RMS": 0.007606751349722517,
+    "mean_coverage_IoU": 0.9964720606803894,
+    "transition_mean_RGB_RMS": 0.0,
+    "transition_motion_RMS": 0.0008321639227991303,
+    "transition_motion_max": 0.005996376276016235,
+    "triangle_mean": 217700.41379310345
+  },
+  "records": [
+    {
+      "alpha": 1.0,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": null
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 1.0,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 1.0,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 1.0,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 0.9870004582963178,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 0.8535740633769038,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 0.597081450921902,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 0.2970250342935531,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 0.06631333400668132,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 0.0,
+      "metric": {
+        "rgb_RMS": 0.014853271655738354,
+        "rgb_p99": 0.061531562358140945,
+        "linear_RGB_RMS": 0.062144819647073746,
+        "coverage_RMS": 0.04237428680062294,
+        "coverage_IoU": 0.9922229647636414,
+        "false_fg": 0,
+        "missing_fg": 10,
+        "motion_error_RMS": 0.003989590797573328
+      },
+      "triangles": 76064
+    },
+    {
+      "alpha": 0.0,
+      "metric": {
+        "rgb_RMS": 0.01721188984811306,
+        "rgb_p99": 0.06567977368831635,
+        "linear_RGB_RMS": 0.07715551555156708,
+        "coverage_RMS": 0.048817504197359085,
+        "coverage_IoU": 0.988640546798706,
+        "false_fg": 0,
+        "missing_fg": 6,
+        "motion_error_RMS": 0.005799050442874432
+      },
+      "triangles": 76064
+    },
+    {
+      "alpha": 0.0,
+      "metric": {
+        "rgb_RMS": 0.01836872100830078,
+        "rgb_p99": 0.08396400511264801,
+        "linear_RGB_RMS": 0.08932483196258545,
+        "coverage_RMS": 0.04532983899116516,
+        "coverage_IoU": 0.9902200698852539,
+        "false_fg": 0,
+        "missing_fg": 6,
+        "motion_error_RMS": 0.006340494379401207
+      },
+      "triangles": 76064
+    },
+    {
+      "alpha": 0.0,
+      "metric": {
+        "rgb_RMS": 0.020383449271321297,
+        "rgb_p99": 0.09057402610778809,
+        "linear_RGB_RMS": 0.07430880516767502,
+        "coverage_RMS": 0.05718696489930153,
+        "coverage_IoU": 0.9851528406143188,
+        "false_fg": 1,
+        "missing_fg": 8,
+        "motion_error_RMS": 0.006491305306553841
+      },
+      "triangles": 76064
+    },
+    {
+      "alpha": 0.0,
+      "metric": {
+        "rgb_RMS": 0.018726596608757973,
+        "rgb_p99": 0.0833057388663292,
+        "linear_RGB_RMS": 0.15128779411315918,
+        "coverage_RMS": 0.037919435650110245,
+        "coverage_IoU": 0.9931631684303284,
+        "false_fg": 0,
+        "missing_fg": 4,
+        "motion_error_RMS": 0.006211835891008377
+      },
+      "triangles": 76064
+    },
+    {
+      "alpha": 0.0,
+      "metric": {
+        "rgb_RMS": 0.025035934522747993,
+        "rgb_p99": 0.09547892957925797,
+        "linear_RGB_RMS": 0.1738949418067932,
+        "coverage_RMS": 0.03396831080317497,
+        "coverage_IoU": 0.9944928884506226,
+        "false_fg": 0,
+        "missing_fg": 4,
+        "motion_error_RMS": 0.006882733665406704
+      },
+      "triangles": 76064
+    },
+    {
+      "alpha": 0.0,
+      "metric": {
+        "rgb_RMS": 0.019495224580168724,
+        "rgb_p99": 0.08219466358423233,
+        "linear_RGB_RMS": 0.14251576364040375,
+        "coverage_RMS": 0.0289534293115139,
+        "coverage_IoU": 0.9958978891372681,
+        "false_fg": 1,
+        "missing_fg": 2,
+        "motion_error_RMS": 0.007025239057838917
+      },
+      "triangles": 76064
+    },
+    {
+      "alpha": 0.0,
+      "metric": {
+        "rgb_RMS": 0.020958976820111275,
+        "rgb_p99": 0.0856349915266037,
+        "linear_RGB_RMS": 0.13086026906967163,
+        "coverage_RMS": 0.025235427543520927,
+        "coverage_IoU": 0.9969311952590942,
+        "false_fg": 0,
+        "missing_fg": 2,
+        "motion_error_RMS": 0.006577678490430117
+      },
+      "triangles": 76064
+    },
+    {
+      "alpha": 0.0,
+      "metric": {
+        "rgb_RMS": 0.023116612806916237,
+        "rgb_p99": 0.08407378196716309,
+        "linear_RGB_RMS": 0.13936655223369598,
+        "coverage_RMS": 0.054259978234767914,
+        "coverage_IoU": 0.9858528971672058,
+        "false_fg": 0,
+        "missing_fg": 10,
+        "motion_error_RMS": 0.007409140467643738
+      },
+      "triangles": 76064
+    },
+    {
+      "alpha": 0.0,
+      "metric": {
+        "rgb_RMS": 0.020458107814192772,
+        "rgb_p99": 0.07703463733196259,
+        "linear_RGB_RMS": 0.07134857028722763,
+        "coverage_RMS": 0.059490811079740524,
+        "coverage_IoU": 0.9849816560745239,
+        "false_fg": 0,
+        "missing_fg": 10,
+        "motion_error_RMS": 0.007505795918405056
+      },
+      "triangles": 76064
+    },
+    {
+      "alpha": 0.0,
+      "metric": {
+        "rgb_RMS": 0.021987004205584526,
+        "rgb_p99": 0.08057607710361481,
+        "linear_RGB_RMS": 0.1517011523246765,
+        "coverage_RMS": 0.04557010531425476,
+        "coverage_IoU": 0.9901336431503296,
+        "false_fg": 0,
+        "missing_fg": 5,
+        "motion_error_RMS": 0.007994785904884338
+      },
+      "triangles": 76064
+    },
+    {
+      "alpha": 0.06631333400668056,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.005996376276016235
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 0.2970250342935525,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 0.5970814509219016,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 0.8535740633769034,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 0.9870004582963178,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 1.0,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 1.0,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 1.0,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    },
+    {
+      "alpha": 1.0,
+      "metric": {
+        "rgb_RMS": 0.0,
+        "rgb_p99": 0.0,
+        "linear_RGB_RMS": 0.0,
+        "coverage_RMS": 0.0,
+        "coverage_IoU": 1.0,
+        "false_fg": 0,
+        "missing_fg": 0,
+        "motion_error_RMS": 0.0
+      },
+      "triangles": 304256
+    }
+  ],
+  "note": "Identical triangle draw count per frame as geomorph. Always fine until the transition completes, then abrupt low geometry; no additional parent vertex streams."
+}
