@@ -6,8 +6,8 @@ H,W,T=48,96,64
 X,Y=np.meshgrid(np.arange(W)+.5,np.arange(H)+.5)
 L=np.array([.299,.587,.114])
 def lum(c):return c@L
-def tm(c):return c/(1+lum(c)[...,None])
-def inv(c):return c/np.maximum(1-lum(c)[...,None],1e-9)
+def tm(c):return c/(1+c)
+def inv(c):return c/np.maximum(1-c,1e-9)
 def nb(c):
     p=np.pad(c,((1,1),(1,1),(0,0)),mode='edge')
     return np.stack([p[i:i+H,j:j+W] for i in range(3) for j in range(3)])
@@ -37,6 +37,8 @@ def frame(name,t):
     ref=np.mean([scene(name,t,X+dx,Y+dy)[0] for dx in np.linspace(-.46875,.46875,16) for dy in np.linspace(-.46875,.46875,16)],0)
     return c,b,a,ref
 def run(name):
+    global rng
+    rng=np.random.default_rng(41)
     methods=['native','current','delta_luma','delta_rgb','alpha_pair','residual_pair','innovation','innovation_guard','oracle_revision']
     hist={};acc={m:[] for m in methods};refs=[];old=None
     for t in range(T):
