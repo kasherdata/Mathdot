@@ -94,6 +94,52 @@ vec3 read_sky(vec3 view_dir, float roughness) {
 	return light * scene_data.sky_color.a;
 }
 
+// What a ray meets in cascade c. Rays that run side by side can end in different cascades, but a
+// graphics card may use one ray's cascade for all of them when it picks a texture with a number that
+// differs. So each cascade is asked by its fixed number. Only the drivers of some cards show the fault:
+// light from the wrong place, for example bright blue where two cascades meet.
+#define LIGHT_AT(m_index)                                                                                                                                                                 \
+	case m_index: {                                                                                                                                                                       \
+		normal = vec3(                                                                                                                                                                    \
+				textureLod(sampler3D(sdf_cascades[m_index], linear_sampler), uvw + ofs.xyy, 0.0).r - textureLod(sampler3D(sdf_cascades[m_index], linear_sampler), uvw - ofs.xyy, 0.0).r,  \
+				textureLod(sampler3D(sdf_cascades[m_index], linear_sampler), uvw + ofs.yxy, 0.0).r - textureLod(sampler3D(sdf_cascades[m_index], linear_sampler), uvw - ofs.yxy, 0.0).r,  \
+				textureLod(sampler3D(sdf_cascades[m_index], linear_sampler), uvw + ofs.yyx, 0.0).r - textureLod(sampler3D(sdf_cascades[m_index], linear_sampler), uvw - ofs.yyx, 0.0).r); \
+		normal = face_ray(normal, dir);                                                                                                                                                   \
+		uvw -= normal * inside; /* The hit is about one voxel in front of the lit ones. */                                                                                                \
+		light = textureLod(sampler3D(light_cascades[m_index], linear_sampler), uvw, 0.0).rgb;                                                                                             \
+		aniso0 = textureLod(sampler3D(aniso0_cascades[m_index], linear_sampler), uvw, 0.0);                                                                                               \
+		aniso1 = textureLod(sampler3D(aniso1_cascades[m_index], linear_sampler), uvw, 0.0).rg;                                                                                            \
+	} break;
+
+// The distances have no sign, so thin walls can give no slope or the wrong one.
+vec3 face_ray(vec3 slope, vec3 dir) {
+	float steep = dot(slope, slope);
+	vec3 normal = steep > 1e-10 ? slope * inversesqrt(steep) : -dir;
+	return dot(normal, dir) > 0.0 ? -normal : normal;
+}
+
+vec3 read_light(uint c, vec3 uvw, vec3 dir, vec3 inside) {
+	vec2 ofs = vec2(0.5 / sdfgi.grid_size.x, 0.0);
+	vec3 normal = -dir;
+	vec3 light = vec3(0.0);
+	vec4 aniso0 = vec4(0.0);
+	vec2 aniso1 = vec2(0.0);
+	switch (c) {
+		LIGHT_AT(0)
+		LIGHT_AT(1)
+		LIGHT_AT(2)
+		LIGHT_AT(3)
+		LIGHT_AT(4)
+		LIGHT_AT(5)
+		LIGHT_AT(6)
+		LIGHT_AT(7)
+	}
+	vec3 positive = aniso0.rgb;
+	vec3 negative = vec3(aniso0.a, aniso1);
+	light *= dot(max(vec3(0.0), normal * positive), vec3(1.0)) + dot(max(vec3(0.0), -normal * negative), vec3(1.0));
+	return light * sdfgi.cascades[c].exposure_normalization * sdfgi.energy;
+}
+
 // Works in SDFGI's space: world orientation, camera at the origin, height scaled by y_mult.
 // Returns true on a hit. "cell" is the size of a voxel there.
 bool trace_sdf(vec3 origin, vec3 dir, float max_distance, out float hit_distance, out float cell, out vec3 light) {
@@ -104,6 +150,10 @@ bool trace_sdf(vec3 origin, vec3 dir, float max_distance, out float hit_distance
 	hit_distance = max_distance;
 	cell = 0.0;
 	light = vec3(0.0);
+
+	uint hit_cascade = SDFGI_MAX_CASCADES;
+	vec3 hit_uvw = vec3(0.0);
+	vec3 hit_inside = vec3(0.0);
 
 	for (uint i = 0; i < sdfgi.max_cascades; i++) {
 		float to_cell = sdfgi.cascades[i].to_cell;
@@ -126,44 +176,32 @@ bool trace_sdf(vec3 origin, vec3 dir, float max_distance, out float hit_distance
 			float distance = textureLod(sampler3D(sdf_cascades[i], linear_sampler), uvw, 0.0).r * 255.0 - 1.0;
 
 			if (distance < 0.05) {
-				const float EPSILON = 0.5;
-				vec3 ofs = vec3(EPSILON, 0.0, 0.0) * pos_to_uvw.x;
-				vec3 normal = vec3(
-						textureLod(sampler3D(sdf_cascades[i], linear_sampler), uvw + ofs.xyz, 0.0).r - textureLod(sampler3D(sdf_cascades[i], linear_sampler), uvw - ofs.xyz, 0.0).r,
-						textureLod(sampler3D(sdf_cascades[i], linear_sampler), uvw + ofs.yxz, 0.0).r - textureLod(sampler3D(sdf_cascades[i], linear_sampler), uvw - ofs.yxz, 0.0).r,
-						textureLod(sampler3D(sdf_cascades[i], linear_sampler), uvw + ofs.yzx, 0.0).r - textureLod(sampler3D(sdf_cascades[i], linear_sampler), uvw - ofs.yzx, 0.0).r);
-				// The distances have no sign, so thin walls can give no slope or the wrong one.
-				float slope = dot(normal, normal);
-				normal = slope > 1e-10 ? normal * inversesqrt(slope) : -dir;
-				normal *= dot(normal, dir) > 0.0 ? -1.0 : 1.0;
-
-				// The hit is about one voxel in front of the lit ones.
-				uvw -= normal * clamp(0.75 + distance, 0.0, 0.75) * pos_to_uvw;
-
-				vec3 hit_light = textureLod(sampler3D(light_cascades[i], linear_sampler), uvw, 0.0).rgb;
-				vec4 aniso0 = textureLod(sampler3D(aniso0_cascades[i], linear_sampler), uvw, 0.0);
-				vec2 aniso1 = textureLod(sampler3D(aniso1_cascades[i], linear_sampler), uvw, 0.0).rg;
-				vec3 positive = aniso0.rgb;
-				vec3 negative = vec3(aniso0.a, aniso1);
-				hit_light *= dot(max(vec3(0.0), normal * positive), vec3(1.0)) + dot(max(vec3(0.0), -normal * negative), vec3(1.0));
-
-				light = hit_light * sdfgi.cascades[i].exposure_normalization * sdfgi.energy;
+				hit_cascade = i;
+				hit_uvw = uvw;
+				hit_inside = clamp(0.75 + distance, 0.0, 0.75) * pos_to_uvw;
 				cell = 1.0 / to_cell;
 				hit_distance = traveled + advance / to_cell;
-				return true;
+				break;
 			}
 
 			advance += max(distance, 0.25);
 			steps++;
 		}
 
+		if (hit_cascade < SDFGI_MAX_CASCADES) {
+			break;
+		}
 		traveled += min(advance, max_advance) / to_cell;
 		if (traveled >= max_distance || steps >= 128) {
 			return false;
 		}
 	}
 
-	return false;
+	if (hit_cascade == SDFGI_MAX_CASCADES) {
+		return false;
+	}
+	light = read_light(hit_cascade, hit_uvw, dir, hit_inside);
+	return true;
 }
 
 float get_cell_size_at(vec3 pos) {

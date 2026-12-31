@@ -221,6 +221,7 @@ bool trace_voxels(vec3 origin, vec3 dir, float start, float leave, out float hit
 	vec3 inv_dir = 1.0 / mix(dir, vec3(1e-6), lessThan(abs(dir), vec3(1e-6)));
 	float t = start;
 	bool first = true;
+	light = vec3(0.0); // Not every caller asks whether there was a hit.
 
 	for (uint c = 0u; c < sdfgi.max_cascades; c++) {
 		float to_cell = sdfgi.cascades[c].to_cell;

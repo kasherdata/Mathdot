@@ -2,7 +2,8 @@ extends Node3D
 ## A square by the sea after rain, late in the day: one place that shows all of Mathdot's new
 ## picture features. Keys, each with what plain Godot does first:
 ##   sky=godot|atmo  water=plain|new  fire=cards|new  relief=0|1  leaves=0|1  look=0|1  ssao=1|0
-##   cam=eye|game    sdfgi=1|0        out=x.png frames=40 (one picture, then quit)
+##   cam=eye|game|sea (low over the water, toward the lamps)    night=0|1    sdfgi=1|0        out=x.png frames=40 (one picture, then quit)
+##   mirror=1|0      the new water's own reflections
 ##   cloth=0|1       the hero's cape and robe: only on bones, or moving
 ##   walk=0|1        the hero runs in a circle and swings a sword, and the game camera goes along
 ## Reflections, bounced light, lamp shadows, haze and motion blur are project settings, see run.py.
@@ -12,10 +13,11 @@ const Kit = preload("res://kit.gd")
 const Fire = preload("res://fire_kit.gd")
 const CAMS := {
 	"eye": [Vector3(-1.5, 3.3, 12.6), Vector3(1.0, 1.5, 0.0), 52.0],
+	"sea": [Vector3(19.0, 0.9, 12.5), Vector3(6.6, 0.9, 0.0), 45.0],
 	"game": [Vector3(9.5, 13.0, 11.5), Vector3(0.0, 0.0, 0.3), 40.0],
 }
 
-var a := { "sky": "godot", "water": "plain", "fire": "cards", "relief": "0", "leaves": "0", "look": "0", "ssao": "1", "sdfgi": "1", "cam": "eye", "cloth": "0", "walk": "0", "clouds": "1500,0" }
+var a := { "sky": "godot", "water": "plain", "fire": "cards", "relief": "0", "leaves": "0", "look": "0", "ssao": "1", "sdfgi": "1", "cam": "eye", "night": "0", "mirror": "1", "cloth": "0", "walk": "0", "clouds": "1500,0" }
 
 var cast: Node3D # The cloth check's script, which makes the hero.
 var hero: Dictionary
@@ -127,6 +129,9 @@ func _ready() -> void:
 	else:
 		env.sky.sky_material = ProceduralSkyMaterial.new()
 		sun.light_color = Color(1.0, 0.8, 0.6)
+	if a.night == "1":
+		sun.visible = false
+		env.background_energy_multiplier = 0.03
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	env.glow_enabled = true
 	env.ssao_enabled = a.ssao == "1" # The detailed bounced light makes these shadows by itself.
@@ -171,6 +176,8 @@ func _ready() -> void:
 		sea = ClassDB.instantiate("MathdotWaterBody3D")
 		for key: Array in [["wind_speed", 7.0], ["wind_direction", 200.0], ["fetch", 6000.0], ["default_depth", 7.0], ["ground_size", Vector2(60, 60)], ["clarity", 4.0]]:
 			sea.set(key[0], key[1])
+		if a.mirror == "0":
+			sea.set("reflections", 0.0)
 		add_child(sea)
 	else:
 		var sheet := PlaneMesh.new()
