@@ -177,12 +177,23 @@ def evaluate(data,meta,emit=False):
     if "subject_premult" in data and "background" in data:
         subj=data["subject_premult"]
         bg=data["background"]
+        out["known independent layers pinhole"]=layer_comp(subj,alpha,bg)
+        # Actual observed full composite + separately rendered known background. Preserve
+        # opaque subject pixels from the full scene; mixed edge correction only where
+        # known-layer pinhole composition agrees sufficiently and subtraction nonnegative.
+        candidate_p=rgb-(1-alpha[...,None])*bg
+        residual=np.max(np.abs(tone(out["known independent layers pinhole"])-tone(rgb)),axis=-1)
+        use=(alpha>.995)|((alpha>.01)&(residual<.015)&(np.min(candidate_p,axis=-1)>=0))
+        use=use&(np.min(candidate_p,axis=-1)>=-1e-6)
+        preserved=np.where(use[...,None],np.maximum(candidate_p,0),subj)
+        out["known layer preserved pinhole"]=layer_comp(preserved,alpha,bg)
         if "background_depth" in data:
             bd=np.asarray(data["background_depth"],np.float32);bd=np.where(np.isfinite(bd)&(bd>0),np.clip(bd,near,far),far);bc,_=aperture_coc(bd,focus,fov,rgb.shape[0],radius)
             for label,fun in [("known bg high circle",lambda:native_circle(bg,bc,matcap,3)),("known bg high hex",lambda:native_separable(bg,bc,matcap,"hex",3))]:
-                q,c=fun();out[label+" + sharp subject"]=layer_comp(subj,alpha,q);cost[label+" + sharp subject"]=c
+                q,c=fun();out[label+" + sharp subject"]=layer_comp(subj,alpha,q);out[label+" + preserved subject"]=layer_comp(preserved,alpha,q);cost[label+" + sharp subject"]=c;cost[label+" + preserved subject"]=c
         if "background_dof" in data:
             out["actual aperture bg + sharp subject"]=layer_comp(subj,alpha,data["background_dof"])
+            out["actual aperture bg + preserved subject"]=layer_comp(preserved,alpha,data["background_dof"])
         if "background_dof" in data and "subject_dof_premult" in data and "subject_dof_alpha" in data:
             out["actual aperture independent layers"]=layer_comp(data["subject_dof_premult"],data["subject_dof_alpha"],data["background_dof"])
     masks=regions(alpha,data.get("hair_mask"),data.get("face_mask"),meta.get("face_rect"),meta.get("hair_rect"))
