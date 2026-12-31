@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,933 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,959 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -136,3 +136,7 @@ Prior canonical pin `990b2e8bf11226011a2dde1e1e4e2d5debdf3b67`. Independently re
 ## 56th batch
 
 Prior canonical pin `7015660651b9a2dda376e12ec8f13edc7d07f7b0`. Independently refetched TSV01–55+17 separate IDs exactly1,906,27 unique new rows zero overlap. [Exact structured memory source receipt](https://github.com/kasherdata/Mathdot/tree/cdbab7951ad7366cb7a245546cf0b2216f63e0ce/mathdot/research/public-proof-intake-grumbus-1933-structured-memory), TSV56 blobff4d69a04f66b22ca5ef0466feb1c4afff60fe50,54 actual body anchors register38dac9f42787a0a1e2a9bd0634035d922949a631,24,205 LF split lines. **1,933/11,003 cumulative, 9,070 remaining.** Future dedup01–56+17 union. Known circular Gaussian spectral damping tail and strict tensor rank structure; sharp highlights need many modes, native FFT/filter, ordinary direct and compression comparators. No proof, native, GPU or performance verification.
+
+## 57th batch
+
+Prior canonical pin `305de558c6254d94f0648170f771f1bc536ba206`. Independently refetched TSV01–56+17 separate IDs exactly1,933; 26 new unique rows, zero overlap. [Exact polynomial response source receipt](https://github.com/kasherdata/Mathdot/tree/3eefc31121f4104015983f26477a54b3db97a4c0/mathdot/research/public-proof-intake-grumbus-1959-polynomial-response), TSV57 verbatim blob4c59a75aafe2523c28529f9a1d6c2da362799099,52 actual anchors registerbcdc974b97c54e4f365c509c9d77edaef1de695a,22,952 LF split lines. **1,959/11,003 cumulative, 9,044 remaining.** Future dedup01–57+17 union. Conditional exact independent Walsh variance, offline Legendre derivative Gram and Jacobi conditioning; ordinary positive Bernstein/native LUT/sampling baseline. No proof verification, performance or implementation claim.
