@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,870 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,905 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -260,3 +260,7 @@ Prior canonical pin `02c89604d804eaf5233f05a6213d74645dd80465`. Independently re
 ## 87th batch
 
 Prior canonical pin `544133446fbf9d95c8f25e90a91c29c62a28c741`. Independently refetched TSV01–86+17 IDs exactly2,835;35 unique new rows zero overlap. [Sparse coefficient source receipt](https://github.com/kasherdata/Mathdot/tree/14d3ea9c952be59e6c67b965649136c7c1338886/mathdot/research/public-proof-intake-grumbus-2870-sparse-coefficients), TSV87 source blob5a550f2449b58570d60d1b63744570c8a4642dd8,70 anchors register292c9ce01a1aef786575bfee0c7f1ac23dade829,32,875 LF split lines. **2,870/11,003 cumulative, 8,133 remaining.** Future dedup01–87+17 union. Transformed-L1 shrinkage matched sparsity in 48 deterministic synthetic cases beat soft threshold but ordinary hard threshold won all (mean MSE .0110758 vs .0115679); conditional CDF morph, piecewise-linear threshold envelope and minimax Hilbert reconstruction with quantile/static hull/SVD baseline. HOLD no rate/timing/visual/practical win, no proof verification, implementation or GPU claim.
+
+## 88th batch
+
+Prior canonical pin `4036d1f25e83e7bae62f46ec193130b35eed7465`. Independently refetched TSV01–87+17 IDs exactly2,870;35 unique new rows zero overlap. [Recursive mask source receipt](https://github.com/kasherdata/Mathdot/tree/c6c8a0a72e3c314dac8552eee61cc19c9cb472fc/mathdot/research/public-proof-intake-grumbus-2905-recursive-mask), TSV88 source blob4c94708298773b232f510fe822722cedff7a3f88,70 anchors registerfcf861b296da625d50954d94b35022d513ccc638,27,450 LF split lines. **2,905/11,003 cumulative, 8,098 remaining.** Future dedup01–88+17 union. Finite authored recursive strip mask exact top-hat via prefix recursion; synthetic 12 levels/4096 leaves 25 vs12289 explicit scalars, 10000 queries Float64 max3.07e−12, separate-round F32 max.000468, sampled SAT max .2471. Work counts not instruction cost, conventional periodic analytic strip/mip first, no real visual, GPU, rate/timing, proof or implementation claim. HOLD only explicitly self-similar authored pattern.
