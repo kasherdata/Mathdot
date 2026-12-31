@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,800 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,827 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -116,3 +116,7 @@ Previous canonical pin `e7ed75ce36771c2d1d24a7df15394cb9e307d547`; independent r
 ## 51st batch
 
 Prior canonical pin `f546d4a821c215e9f5a9041652ace094e7482a63`. Independently refetched TSV01–50+17 IDs exactly1,773; 27 new distinct zero overlap. [Exact positive mixtures source receipt](https://github.com/kasherdata/Mathdot/tree/2ca273bdbb0928b30b848b435663caf6ad17db53/mathdot/research/public-proof-intake-grumbus-1800-positive-mixtures), TSV51 verbatim blob 5dc9e161a896a004d78f631928d121e49378ee59,54 actual anchors registerc4a08e19fd60b4094903ce3c8aad348783047ae4,22,601 LF split lines. **1,800/11,003 cumulative, 9,203 remaining.** Future dedup01–51+17 union. Conditional positive finite optical depth mixture interpolation bound via log-partition variance, ordinary Beer–Lambert strong, signed/zero/unknown media refuse. No proof verification, GPU/performance or implementation claim.
+
+## 52nd batch
+
+Prior canonical pin `9fccd8f9d532840f70dc446f9eb981b919e0b938`. Independently refetched TSV01–51+17 separate IDs exactly1,800; 27 unique new rows zero overlap. [Exact angular filtering source receipt](https://github.com/kasherdata/Mathdot/tree/abf7a5e237b3dd298e1a00a1ade7555ef2ac7027/mathdot/research/public-proof-intake-grumbus-1827-angular-filtering), TSV52 blob52d181cb33ab5776c3a83415f039d928793dda0a,54 actual source anchors register3875eb302af8448851cb610c89f10c537ba5e643,22,997 LF split source lines. **1,827/11,003 cumulative, 9,176 remaining.** Future dedup01–52+17 union. Conditional exact wrapped-Cauchy Fourier moments and angular convolution, ordinary direct quadrature/native anisotropy/FFT and no arbitrary normal distribution claim. No proof/GPU verification or implementation.
