@@ -27,15 +27,15 @@ vec3 clip_history(vec3 C[9],vec3 H,float gamma){
  vec3 mean=vec3(0);
  for(int j=0;j<9;j++)mean+=C[j];
  mean/=9.0;
- #if MODE == 3 || MODE == 5 || MODE == 6 || MODE == 7 || MODE == 8
+ #if MODE == 3 || MODE == 5 || MODE == 6 || MODE == 7 || MODE == 8 || MODE == 13
  vec3 anchor=C[4];
  #else
  vec3 anchor=mean;
  #endif
  vec3 ray=H-anchor;float frac=1.0;
- #if MODE == 1 || MODE == 7
+ #if MODE == 1 || MODE == 7 || MODE == 10
  const int COUNT=3;
- #elif MODE == 2 || MODE == 3
+ #elif MODE == 2 || MODE == 3 || MODE == 11
  const int COUNT=11;
  #else
  const int COUNT=16;
@@ -43,21 +43,33 @@ vec3 clip_history(vec3 C[9],vec3 H,float gamma){
  for(int i=0;i<COUNT;i++){
  #if MODE == 1
   vec3 ax=YCC[i];
- #elif MODE == 7
+ #elif MODE == 7 || MODE == 10
   vec3 ax=AX32[i];
- #elif MODE == 2 || MODE == 3
+ #elif MODE == 2 || MODE == 3 || MODE == 11
   vec3 ax=AX22[i];
  #else
   vec3 ax=AX32[i];
  #endif
-  float origin=dot(anchor,ax);float den=dot(ray,ax);float lo,hi;
+ #if MODE >= 10
+  float origin=dot(anchor-mean,ax);
+ #else
+  float origin=dot(anchor,ax);
+ #endif
+  float den=dot(ray,ax);float lo,hi;
  #if MODE == 6 || MODE == 9
   lo=1e30;hi=-1e30;
   for(int j=0;j<9;j++){float v=dot(C[j],ax);lo=min(lo,v);hi=max(hi,v);}
   lo-=1e-5;hi+=1e-5;
  #else
   float s=0.0,ss=0.0;
-  for(int j=0;j<9;j++){float v=dot(C[j],ax);s+=v;ss+=v*v;}
+  for(int j=0;j<9;j++){
+  #if MODE >= 10
+   float v=dot(C[j]-mean,ax);
+  #else
+   float v=dot(C[j],ax);
+  #endif
+   s+=v;ss+=v*v;
+  }
   float m=s/9.0;
  #if MODE == 8
   // Exact author variance expression, diagnostic only. Preserve NaN as a reported failure.
