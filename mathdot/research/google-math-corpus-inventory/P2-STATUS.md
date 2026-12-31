@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,617 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,647 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -88,3 +88,7 @@ Prior canonical pin `bafa414c6d812e0e830b6366bad5d526c21b139f`. Refetched all42 
 ## 44th batch
 
 Prior canonical pin `3bb1d16c00adb9eeca4dd339d8db1d53df531fe5`. Independently refetched TSV01–43+17 separate IDs exactly1,588; 29 unique new rows, zero overlap. [Exact tensor/working-memory source receipt](https://github.com/kasherdata/Mathdot/tree/07ca9372e2d8c103df1f74d515186595b15d850e/mathdot/research/public-proof-intake-grumbus-1617-tensor-memory), TSV44 verbatim blob c946fbf67dc170fb5b4c1013aacd505045dc7e66, 58 actual anchors register23a44dc8e9d9bd6b2b31467e547713faabb5c498, 24,912 LF-split module lines received. **1,617/11,003 cumulative, 9,386 remaining.** Future dedup01–44+17 as union. Conditional accumulated quantization error/transform basis selection, no measured GPU memory savings or frame-rate/proof validation.
+
+## 45th batch
+
+Prior canonical pin `bc641e8182f41fbf9e5621e05781605085533847`. Independent refetch TSV01–44+17 IDs exactly1,617; 30 unique additional rows zero overlap. [Exact sparse/transport source receipt](https://github.com/kasherdata/Mathdot/tree/bd19dc1f7c09040b284bb6c0f6756d69d07bf04a/mathdot/research/public-proof-intake-grumbus-1647-sparse-transport), TSV45 blob7f6354e698209942bd2b62544f94425da1498984, 60 actual anchors register012d68a18804407474478360b509ae18dc0cd984, 28,090 split source lines received. **1,647/11,003 cumulative, 9,356 remaining**. Future dedup01–45+17 as union. Conditional bounded quadrature, sparse material representation and memory math; no measured performance or proof validation.
