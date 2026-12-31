@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,940 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,975 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -268,3 +268,7 @@ Prior canonical pin `4036d1f25e83e7bae62f46ec193130b35eed7465`. Independently re
 ## 89th batch
 
 Prior canonical pin `a0485cad34f2a5c89d1c4d49cdb200a6d2b33e44`. Independently refetched TSV01–88+17 IDs exactly2,905;35 unique new rows zero overlap. [Complex-step source receipt](https://github.com/kasherdata/Mathdot/tree/374765019ab5b99a7bbd275004bb7a5e85863f59/mathdot/research/public-proof-intake-grumbus-2940-complex-step), TSV89 source blob93350b2dd202dcbe15cd3d990676d93da2005271,70 anchors register7f6bca060be0aa15bfc90dfd2f504f0393e011f6,35,639 LF split lines. **2,940/11,003 cumulative, 8,063 remaining.** Future dedup01–89+17 union. Complex-step smooth synthetic bump normals 4096 sites×6 steps; best central RMS .0037674° vs complex .00002233° but ordinary analytic gradient .00002236° with simpler evaluations; ordinary wins. Conditional other Chebyshev locus, RRQR vs SVD, control variate. HOLD no visible, real GPU, proof or implementation claim.
+
+## 90th batch
+
+Prior canonical pin `73a2d42ef54f05b28c0581c64f743d1e60603981`. Independently refetched TSV01–89+17 IDs exactly2,940;35 unique new rows zero overlap. [Idle filter source receipt](https://github.com/kasherdata/Mathdot/tree/6857e05f7ee629d1c85c75dbc84fd82e845172d4/mathdot/research/public-proof-intake-grumbus-2975-idle-filter), TSV90 source bloba6dd29e5cfcf0ad6ea99bd06d35e8b2fce4e05a3,70 anchors register9e77a76afc437bd178ff8a4cf362bd2ef234adef,34,808 LF split lines. **2,975/11,003 cumulative, 8,028 remaining.** Future dedup01–90+17 union. Standard repeated-pole constant-input idle skip closed form; 1056 synthetic cases, 466176 updates vs7776 structured binary composition count, max Float64 error4.996e−15, F32 bit mismatches446/1056; no bit parity, only unobserved fixed linear state, actual native workload/timing required. Other conditional dual residual, Hough, Gram and splitting controls. HOLD no runtime/visual/proof/engine/GPU claim.
