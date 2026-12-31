@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,195 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,255 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -46,3 +46,6 @@ At prior checkpoint 4460280874b9587895b2dfa21d4168f7ee434613, re-fetched TSVs 01
 
 
 34th canonical TSV: `p2-source-statements-34.tsv` blob `8ca22ed317cf220d968c9439b93d37d6520723b7`, 30 new distinct selected 2016–2017 works / 60 exact source declaration/body excerpt anchors, prior inventory `4b95a31469fe2ab141f9b1305b843c5a632b1c24`. Exact [research intake](https://github.com/kasherdata/Mathdot/tree/b244c79e5005690b3efe861aef422b0375e1e59b/mathdot/research/public-proof-intake-1195). Prior 1,165 + 30 = 1,195 distinct selected works. No full verification/native integration.
+
+
+35th canonical TSV: `p2-source-statements-35.tsv` blob `c00a120b933ed33af5d74477f6cd8c30ca1b8d00`, 60 new distinct selected 2008–2015 works / 120 exact source declaration/body excerpt anchors, prior inventory `de032ceac5c42d9ccdeaba2e089e00d61a9aa125`. Exact [research intake](https://github.com/kasherdata/Mathdot/tree/44ef56572b97f3a5e70a07a4af3623dea39ad5a8/mathdot/research/public-proof-intake-1255). Prior 1,195 + 60 = 1,255 distinct selected works. All unique metadata membership verified, no full verification/native integration. Future deduplicate TSVs 01–35 plus 17 prior distinct IDs as union.
