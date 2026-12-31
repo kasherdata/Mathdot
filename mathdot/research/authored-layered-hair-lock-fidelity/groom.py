@@ -157,6 +157,7 @@ def cards():
   assignment=np.argmin(np.abs(np.sin(g['angle'][:,None]-angles[None,:])),axis=1)
   C,A,B,r,tw=frame(g,trows);half=r*1.43+.0017
   for k,alpha in enumerate(angles):
+   C,A,B,r,tw=frame(g,trows);half=r*1.43+.0017
    idx=l*K+k;ox=(idx%cols)*(TW+2*pad)+pad;oy=(idx//cols)*(TH+2*pad)+pad
    axis=A*np.cos(alpha+tw)[:,None]+B*np.sin(alpha+tw)[:,None]
    spans=np.zeros((TH,TW),np.float32);tone=np.zeros_like(spans)
