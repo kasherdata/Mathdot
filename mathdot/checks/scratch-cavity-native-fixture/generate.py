@@ -1,5 +1,5 @@
 """Reproduce fixed direction finite-light scratch fixture and F32 claim.
-Copy model.py/benchmark.py from review/authored-scratch-cavity-footprint f59a93c into temporary script dir before running.
+Run from fixture directory; model.py and benchmark.py are pinned source copies.
 """
 from model import *
 from benchmark import get_angles,coverage_only,ggx_oracle,norm
@@ -83,7 +83,7 @@ def run():
  for scene in ['retro','spec','ambient']:
   for width in [.025,.12,.5,2.,8.,25.]:
    print('MEDIAN',scene,width,np.median([records[(g.name,scene,width)] for g in catalog()],axis=0),flush=True)
- for name,A in [('input',Q),('expected',E)]:
-  s=base64.b64encode(A.astype('<f4').tobytes()).decode()
-  for j in range(0,len(s),80000):print('BLOB',name,j//80000,s[j:j+80000],flush=True)
+ print('selected physical max error',np.max(abs(M[ok,2,:3]-E[ok,0,:3])),flush=True)
+ if '--write' in sys.argv:
+  Q.astype('<f4').tofile('input.bin');E.astype('<f4').tofile('expected.bin')
 if __name__=='__main__':run()
