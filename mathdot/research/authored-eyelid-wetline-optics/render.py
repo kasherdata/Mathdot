@@ -155,7 +155,7 @@ def globe_mat():
  xyz=nt.nodes.new('ShaderNodeSeparateXYZ');link(p.outputs[0],xyz.inputs[0]);x,y,z=[xyz.outputs[i] for i in range(3)]
  r=mathn('SQRT',mathn('ADD',mathn('MULTIPLY',x,x),mathn('MULTIPLY',y,y)));a=mathn('ARCTAN2',y,x)
  n=nt.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=1.8;link(p.outputs[0],n.inputs['Vector'])
- streak=mathn('MULTIPLY',.5,mathn('ADD',1,mathn('SIN',mathn('ADD',mathn('MULTIPLY',a,93),mathn('MULTIPLY',n.outputs['Fac'],9)))))
+ streak=mathn('MULTIPLY',.5,mathn('ADD',1,mathn('SINE',mathn('ADD',mathn('MULTIPLY',a,93),mathn('MULTIPLY',n.outputs['Fac'],9)))))
  iris=mix((.045,.018,.006,1),(.29,.137,.037,1),streak)
  iris=mix(iris,(.12,.053,.015,1),smooth(r,4.7,5.7))
  iris=mix(iris,(.018,.011,.006,1),smooth(r,5.0,5.55))
