@@ -1288,3 +1288,11 @@ Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far a
 - `nonuniformEXT()` was enough for another shader with the same fault, but not here. Test both drivers after such a change, instead of trusting the qualifier.
 - A real game's hall with SDFGI: 10.4 ms per frame with and without. The floor got at most 4 of 255 brighter.
 - For other engines: never index an array of textures by a per-ray result without checking it on each driver.
+
+### 2026-12-31: Living plant clothing
+
+**FOR REVIEW, off unless a scene has the node.** `MathdotLivingClothing3D`. Results and limits: [checks/living-clothing](checks/living-clothing/README.md). Found while building it:
+
+1. **Leaves that are modeled into clothes don't need a table that says where each is attached.** Vertices that hang together are one leaf, and texture coordinates run along it. Whether they start at the stalk or the tip is settled by a vote: the end closer to the cloth, over all leaves with that texture. One leaf alone is often wrong, and all together weren't once in 2,552. Taking the longest way through each leaf instead was off by 10 to 20 mm, because square cards are longest across their corners.
+2. **One more bone per leaf keeps every material.** The leaf's vertices follow that bone alone, so shadows and motion vectors need nothing extra.
+3. **A leaf's spring can be solved exactly for a frame.** Two exponentials per frame serve all leaves that share a stiffness, and no frame rate can make it unstable.

@@ -60,6 +60,7 @@
 #include "mathdot_shapes.h"
 #include "mathdot_statistics.h"
 #include "mathdot_terrain.h"
+#include "mathdot_living_clothing_3d.h"
 #include "mathdot_tree_sway.h"
 
 #include "core/object/class_db.h"
@@ -83,6 +84,7 @@ void initialize_mathdot_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(MathdotMove);
 	GDREGISTER_CLASS(MathdotSway);
 	GDREGISTER_CLASS(MathdotTreeSway);
+	GDREGISTER_CLASS(MathdotLivingClothing3D);
 	GDREGISTER_CLASS(MathdotTracker);
 	GDREGISTER_CLASS(MathdotGait);
 	GDREGISTER_CLASS(MathdotSpin);
