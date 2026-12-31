@@ -20,7 +20,7 @@ def field(n=N,return_fraction=.08):
     x,z=np.meshgrid(xx,zz); solid=wall(x,z);dx=W/n;dz=H/n
     # Exact front-chart intersection with actual AABB protrusions on rays up/out.
     # User-authored weather direction distribution, not climate measurements.
-    boxes=[(-3.03,3.03,3.40,3.51,.18),(-3.03,3.03,3.8,3.84,.15)]
+    boxes=[(-3.03,3.03,3.40,3.51,.18)]
     boxes += [(c-.86,c+.86,2.60,2.71,.14) for c in CENTERS]
     expo=np.zeros_like(x); count=0
     for el in (35.,55.,75.):
@@ -28,7 +28,8 @@ def field(n=N,return_fraction=.08):
             elev=np.deg2rad(el);azim=np.deg2rad(az)
             # Use q=-y (front distance); x(q)=x+q tan(az); z(q)=z+q tan(el)/cos(az).
             a=np.tan(azim);b=np.tan(elev)/np.cos(azim)
-            hit=np.zeros_like(solid)
+            q=(H-z)/b
+            hit=(q>=0)&(q<=.15)&(x+a*q>=-3)&(x+a*q<=3) # declared coping TOP plane only; no invented thickness
             for xmin,xmax,zmin,zmax,qmax in boxes:
                 qlo=np.maximum(0,(zmin-z)/b);qhi=np.minimum(qmax,(zmax-z)/b)
                 if abs(a)>1e-12:
@@ -63,7 +64,8 @@ def field(n=N,return_fraction=.08):
         dep[k]=retention*f;p=(1-retention)*f
         # neighbor spread along row, zero outside chart.
         out=.86*p;out[1:]+=.07*p[:-1];out[:-1]+=.07*p[1:]
-        exit_mass+=float(.07*(p[0]+p[-1]));p=out
+        exit_mass+=float(.07*(p[0]+p[-1]))
+        exit_mass+=float(out[~solid[k]].sum());p=out*solid[k]
     exit_mass+=float(p.sum())
     deposited=float(dep.sum());residual=incoming-deposited-exit_mass
     assert abs(residual)<=1e-10*max(1,incoming)
