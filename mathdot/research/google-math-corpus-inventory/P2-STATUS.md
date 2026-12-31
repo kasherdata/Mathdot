@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,827 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,854 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -120,3 +120,7 @@ Prior canonical pin `f546d4a821c215e9f5a9041652ace094e7482a63`. Independently re
 ## 52nd batch
 
 Prior canonical pin `9fccd8f9d532840f70dc446f9eb981b919e0b938`. Independently refetched TSV01–51+17 separate IDs exactly1,800; 27 unique new rows zero overlap. [Exact angular filtering source receipt](https://github.com/kasherdata/Mathdot/tree/abf7a5e237b3dd298e1a00a1ade7555ef2ac7027/mathdot/research/public-proof-intake-grumbus-1827-angular-filtering), TSV52 blob52d181cb33ab5776c3a83415f039d928793dda0a,54 actual source anchors register3875eb302af8448851cb610c89f10c537ba5e643,22,997 LF split source lines. **1,827/11,003 cumulative, 9,176 remaining.** Future dedup01–52+17 union. Conditional exact wrapped-Cauchy Fourier moments and angular convolution, ordinary direct quadrature/native anisotropy/FFT and no arbitrary normal distribution claim. No proof/GPU verification or implementation.
+
+## 53rd batch
+
+Prior canonical pin `8c25f709b8d479b058ed77878eaf1a7013ff8e21`. Independently refetched TSV01–52+17 separate IDs exactly1,827; 27 unique rows zero overlap. [Exact spectral bounds source receipt](https://github.com/kasherdata/Mathdot/tree/914f8cd8cef69b49e032dc4a86c8f7bdd66c4d3c/mathdot/research/public-proof-intake-grumbus-1854-spectral-bounds), TSV53 blob7c11cf580c91c643acf5a046ed6db9e697c882ce,54 actual anchors registerbc60def3e0f8f2cddacdee79a0df2f6e95c860c1,25,619 LF split source lines. **1,854/11,003 cumulative, 9,149 remaining.** Future dedup01–53+17 union. Conditional dyadic filtering and spherical polynomial quadrature, native mips/BC/direct angular quadrature strong, no proof validation or GPU measurements.
