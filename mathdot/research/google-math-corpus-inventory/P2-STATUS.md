@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,586 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,622 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -228,3 +228,7 @@ Prior canonical pin `78d75c039a9718845965128608a3715d7593e523`. Independently re
 ## 79th batch
 
 Prior canonical pin `69a5a3d8d69ee54c5d6d83359a5a164af6b4a1ad`. Independently refetched TSV01–78+17 IDs exactly2,553;33 unique new rows zero overlap. [Angular-duality source receipt](https://github.com/kasherdata/Mathdot/tree/c408624225b60c079720ffe64dd4ba522932f5fd/mathdot/research/public-proof-intake-grumbus-2586-angular-duality), TSV79 source blob6b2f9b4bd484cff8eea38871f09b418af507ce44,66 anchors registerfad49ccdf4a2eeddd0686c299eaa41b46a42a539,30,014 LF split lines. **2,586/11,003 cumulative, 8,417 remaining.** Future dedup01–79+17 union. Conditional planar elliptical angular moments, balanced repeated token grammar, sinc footprint for linear phase, Lipschitz cells and PSD tensor blend; ordinary analytic ellipse integral, hardware BC/flat lookup and native filters first. No 3D BRDF, proof verification, implementation, GPU or speed claim.
+
+## 80th batch
+
+Prior canonical pin `0354360d390693e5c2d0c3194f2e48aaa2f5aee3`. Independently refetched TSV01–79+17 IDs exactly2,586;36 unique new rows zero overlap. [Localized Fourier source receipt](https://github.com/kasherdata/Mathdot/tree/5f5cd79e7e1d63ad4d55fb1091388dc68d773853/mathdot/research/public-proof-intake-grumbus-2622-localized-fourier), TSV80 source blob96be2135dc0315213f93bbe1b04a6f02d1119715,72 anchors register0fe5cb163e19f5344b43c2aa5c669cec8d237572,33,708 LF split lines. **2,622/11,003 cumulative, 8,381 remaining.** Future dedup01–80+17 union. Conditional finite authored rectangular Fourier cells clipped-footprint complex-sinc filtering with correct partial overlap, isotropic line intersection angle distribution, 1.5D skyline endpoint predicate; no arbitrary 3D visibility or missing texture recovery. Ordinary mip/EWA and authored native methods first. No proof verification, implementation, GPU or speed claim.
