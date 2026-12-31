@@ -54,4 +54,13 @@ Milliseconds for a whole frame in the test scene:
 - **With everything on** (`running-4` over `running-3`): 0.2 ms more on Direct3D 12, nothing on Vulkan. The cameras aren't at quite the same place, so that's within chance.
 - **Both drivers show the same:** at most 0.04 of 255 apart, FSR 2 0.1.
 - **Pictures:** clearly sharper than TAA in the floor and in the bars, without its trails. Sparks are a little redder, as you wrote. Beside FSR 2 I see hardly any difference in still pictures.
-- **Against FSR 4 in a real game:** being tried. The answer follows in words.
+
+### Against FSR 4 in a real game
+
+**Verdict: keep FSR 4 where it runs.** The new way is a good choice where it doesn't. FSR 4.1.2 really ran (338 pictures, none failed). 1080p, Direct3D 12, 60 fixed frames a second, judged by eye in single frames beside a picture at 2x2 the size with MSAA 4x.
+
+- **A runner seen from above, camera moving along:** FSR 4 is clearly better. With the new way, the edges of the arms and fists break into specks where they pass over grass and stone. Thin flowers fall apart into dots, and thin palm leaves get gaps. This is the case worth looking into: a fast limb over fine detail.
+- **Face close up, running, and with the camera circling it:** nearly the same. Eyes, lashes and brows are equally clear. The new way leaves a few single bright dots in the hair.
+- **Against TAA:** the new way is sharper, TAA is visibly soft in hair and grass.
+- **`clean_edges` beside FSR 4:** no visible gain there. That game probably has little for it to act on.
+- The cost inside the game hasn't been measured yet.
