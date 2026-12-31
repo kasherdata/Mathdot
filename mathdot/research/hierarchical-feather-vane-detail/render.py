@@ -56,7 +56,7 @@ def main():
  args=sys.argv[sys.argv.index('--')+1:];p=Path(args[0]);out=Path(args[1]);out.mkdir(exist_ok=True);quick='--quick' in args
  bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
  sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.use_denoising=False;sc.cycles.use_adaptive_sampling=True;sc.cycles.adaptive_threshold=.03;sc.cycles.max_bounces=10;sc.cycles.transparent_max_bounces=12
- sc.render.threads_mode='FIXED';sc.render.threads=4;sc.render.film_transparent=True;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast'
+ sc.render.threads_mode='FIXED';sc.render.threads=4;sc.render.film_transparent=True;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=.45
  sc.world.use_nodes=True;sc.world.node_tree.nodes.get('Background').inputs[0].default_value=(.26,.29,.35,1);sc.world.node_tree.nodes.get('Background').inputs[1].default_value=.24
  mats=[mat(c,'Keratin pigment %d'%i) for i,c in enumerate(palette)]
  q,b,u=make()
@@ -67,16 +67,17 @@ def main():
  key=light('Large softbox',(-.07,.014,.12),.65,.065,(1,.87,.68),tgt)
  rim=light('Narrow strip',(.065,.075,.035),.30,.032,(.76,.86,1),tgt)
  fill=light('Fill',(.03,-.03,.08),.06,.045,(1,.94,.87),tgt)
- for view in (['front'] if quick else ['front','oblique','rim','macro']):
+ for view in (['front'] if quick else ['front','oblique','rim','macro','macro_rim']):
   cd.ortho_scale=.115
   if view=='front':cam.location=(.015,-.018,.20);key.location=(-.07,.014,.12);key.data.energy=.52;rim.data.energy=.13;tgt=(0,.038,.004)
   elif view=='oblique':cam.location=(.115,-.015,.12);key.location=(.03,.08,.12);key.data.energy=.50;rim.data.energy=.18;tgt=(0,.038,.004)
-  elif view=='rim':cam.location=(-.09,.025,.12);key.location=(-.025,.095,.032);key.data.energy=.25;rim.data.energy=.42;tgt=(0,.038,.004)
-  else:cam.location=(.04,.057,.14);key.location=(-.055,.07,.06);key.data.energy=.32;rim.data.energy=.22;tgt=(.012,.058,.005);cd.ortho_scale=.027
+  elif view=='rim':cam.location=(-.09,.025,.12);key.location=(-.025,.095,-.032);key.data.energy=.33;rim.data.energy=.44;tgt=(0,.038,.004)
+  elif view=='macro':cam.location=(.04,.057,.14);key.location=(-.055,.07,.06);key.data.energy=.40;rim.data.energy=.22;tgt=(.012,.058,.005);cd.ortho_scale=.027
+  else:cam.location=(.12,.04,.035);key.location=(-.045,.08,.027);key.data.energy=.40;rim.data.energy=.25;tgt=(.012,.058,.005);cd.ortho_scale=.027
   aim(cam,tgt);aim(key,tgt);aim(rim,tgt)
   for mode in ['card','barbs','hierarchical']:
    plane.hide_render=mode!='card';barbs.hide_render=mode=='card';ules.hide_render=mode!='hierarchical'
-   res=256 if quick else 384;sc.cycles.samples=24 if quick else 64;sc.cycles.seed=648
+   res=256 if quick else 384;sc.cycles.samples=24 if quick else 128;sc.cycles.seed=648
    sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(view+'_'+mode+'.png'))
    bpy.ops.render.render(write_still=True);print('RENDERED',view,mode,flush=True)
 if __name__=='__main__':main()
