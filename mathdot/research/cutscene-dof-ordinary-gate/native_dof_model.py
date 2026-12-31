@@ -2,7 +2,7 @@
 Native source pinned bf6c9467. No hidden geometry invented.
 """
 import numpy as np, math, json, argparse, pathlib, io, hashlib, base64
-from scipy.ndimage import binary_erosion,binary_dilation,distance_transform_edt
+from scipy.ndimage import binary_erosion,binary_dilation,distance_transform_edt,sobel
 from PIL import Image
 GOLDEN=2.39996323
 DEPTH_GAP=0.
@@ -121,7 +121,7 @@ def crop_metric(a,b,m):
     if not len(d):return None
     n=max(1,int(np.ceil(len(d)*.01)));code=np.max(np.abs(display(a).astype(np.int16)-display(b).astype(np.int16)),axis=-1)[m]
     return {"pixels":len(d),"tone_rms":float(np.sqrt(d.mean())),"worst1pct_rms":float(np.sqrt(np.partition(d,-n)[-n:].mean())),"mean_code":float(code.mean()),"ge8_code":int(np.sum(code>=8)),"ge16_code":int(np.sum(code>=16))}
-def regions(alpha,hair=None,face=None):
+def regions(alpha,hair=None,face=None,face_rect=None,hair_rect=None):
     core=alpha>.9;outer=alpha>.01
     edge=binary_dilation(outer,iterations=3)&~binary_erosion(core,iterations=3)
     face_mask=binary_erosion(core,iterations=6) if face is None else (face>.85)&binary_erosion(core,iterations=2)
@@ -129,9 +129,20 @@ def regions(alpha,hair=None,face=None):
     far_bg=(~outer)&(distance_transform_edt(~outer)>24)
     d={"all":np.ones(alpha.shape,bool),"subject_interior":face_mask,"silhouette_6px":edge,"bg_near_edge":near_bg,"bg_far":far_bg}
     if hair is not None:d["hair"]=hair>.03
+    H,W=alpha.shape;Y,X=np.mgrid[:H,:W]
+    if face_rect is not None:
+        x0,y0,x1,y1=face_rect;d["authored_face_roi"]=(X>=x0)&(X<x1)&(Y>=y0)&(Y<y1)&binary_erosion(core,iterations=2)
+    if hair_rect is not None:
+        x0,y0,x1,y1=hair_rect;d["authored_hair_edge_roi"]=(X>=x0)&(X<x1)&(Y>=y0)&(Y<y1)&edge
     return d
 def metrics(outputs,reference,masks):
     return {k:{m:crop_metric(v,reference,q) for m,q in masks.items()} for k,v in outputs.items()}
+def detail(outputs,reference,pinhole,mask):
+    def grad(a):
+        l=tone(a)@np.array([.2126,.7152,.0722],np.float32)
+        return np.stack((sobel(l,axis=0)/8,sobel(l,axis=1)/8),-1)[mask]
+    r=grad(reference);p=grad(pinhole);ref_energy=float(np.sqrt(np.mean(r*r)));pin_energy=float(np.sqrt(np.mean(p*p)))
+    return {k:{"gradient_energy_vs_pinhole":float(np.sqrt(np.mean(grad(v)**2))/max(pin_energy,1e-10)),"gradient_energy_vs_reference":float(np.sqrt(np.mean(grad(v)**2))/max(ref_energy,1e-10)),"gradient_rms_error":float(np.sqrt(np.mean((grad(v)-r)**2)))} for k,v in outputs.items()}
 def output_jpeg(arr,name):
     im=Image.fromarray(display(arr));f=io.BytesIO();im.save(f,format="JPEG",quality=92,subsampling=0)
     raw=f.getvalue();print(json.dumps({"image":name,"base64":base64.b64encode(raw).decode(),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"size":im.size}),flush=True)
@@ -174,8 +185,8 @@ def evaluate(data,meta,emit=False):
             out["actual aperture bg + sharp subject"]=layer_comp(subj,alpha,data["background_dof"])
         if "background_dof" in data and "subject_dof_premult" in data and "subject_dof_alpha" in data:
             out["actual aperture independent layers"]=layer_comp(data["subject_dof_premult"],data["subject_dof_alpha"],data["background_dof"])
-    masks=regions(alpha,data.get("hair_mask"),data.get("face_mask"))
-    row={"name":meta.get("name","portrait"),"size":list(rgb.shape[:2][::-1]),"host_physical":host,"matched_coefficient_px":coef,"matched_native_amount":coef/64,"practical_far_hold":holdparams,"reference_aperture_radius_m":radius,"actual_depth_coc_range":[float(np.nanmin(coc)),float(np.nanmax(coc))],"subject_coc_p95":float(np.quantile(np.abs(coc[alpha>.5]),.95)),"metrics":metrics(out,ref,masks),"cost":cost}
+    masks=regions(alpha,data.get("hair_mask"),data.get("face_mask"),meta.get("face_rect"),meta.get("hair_rect"))
+    row={"name":meta.get("name","portrait"),"size":list(rgb.shape[:2][::-1]),"host_physical":host,"matched_coefficient_px":coef,"matched_native_amount":coef/64,"practical_far_hold":holdparams,"reference_aperture_radius_m":radius,"actual_depth_coc_range":[float(np.nanmin(coc)),float(np.nanmax(coc))],"subject_coc_p95":float(np.quantile(np.abs(coc[alpha>.5]),.95)),"metrics":metrics(out,ref,masks),"face_detail":detail(out,ref,rgb,masks.get("authored_face_roi",masks["subject_interior"])),"cost":cost}
     if emit:
         for key,v in out.items():output_jpeg(v,key.replace(" ","-")+".jpg")
         output_jpeg(ref,"reference.jpg")
