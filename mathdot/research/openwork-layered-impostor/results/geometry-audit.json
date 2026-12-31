@@ -1,0 +1,29 @@
+{
+  "sampled_parametric_error": {
+    "low": {
+      "matched_vertex_samples": 152128,
+      "max": 0.04281519435635138,
+      "RMS": 0.0035776484162300995,
+      "random_param_samples": 84000,
+      "random_max": 0.03829173735679019,
+      "random_RMS": 0.003312955932195027,
+      "centerline_max": 0.003495738131456743
+    },
+    "mid": {
+      "matched_vertex_samples": 152128,
+      "max": 0.027344717519977912,
+      "RMS": 0.0017735452860641026,
+      "random_param_samples": 84000,
+      "random_max": 0.02437628838629552,
+      "random_RMS": 0.0014022805407595384,
+      "centerline_max": 0.0009083959013815066
+    }
+  },
+  "projection_audit": {
+    "points": 30000,
+    "source_point_comparisons": 1440000,
+    "observed_max_error_minus_bound": 0,
+    "max_ratio": 0.8910688444784355,
+    "proof_scope": "positions within fixed object sphere and centered planar chart, not visibility, silhouette or reflectance"
+  }
+}
