@@ -3723,6 +3723,7 @@ void RenderingServer::init() {
 	GLOBAL_DEF_RST("rendering/mathdot/correct_decal_mipmaps", false);
 	GLOBAL_DEF_RST("rendering/mathdot/correct_primitive_normals", false);
 	GLOBAL_DEF_RST("rendering/mathdot/correct_sheared_objects", false);
+	GLOBAL_DEF_RST("rendering/mathdot/separate_ssil_distances", false);
 	GLOBAL_DEF_RST("rendering/mathdot/exact_bent_normal_occlusion", false);
 	GLOBAL_DEF_RST("rendering/mathdot/exact_color_lut", false);
 	GLOBAL_DEF_RST("rendering/mathdot/taa_reset_offscreen", false);

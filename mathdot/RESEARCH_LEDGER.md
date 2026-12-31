@@ -1288,3 +1288,7 @@ Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far a
 - `nonuniformEXT()` was enough for another shader with the same fault, but not here. Test both drivers after such a change, instead of trusting the qualifier.
 - A real game's hall with SDFGI: 10.4 ms per frame with and without. The floor got at most 4 of 255 brighter.
 - For other engines: never index an array of textures by a per-ray result without checking it on each driver.
+
+### 2026-12-31: SSIL tells near from far in the last frame
+
+**BUILT as a switch, off.** `rendering/mathdot/separate_ssil_distances`. A lantern near the camera no longer makes the wall far behind it glow: false light there falls from 4.76 to 0.37 of 255 on average, real light close to a lamp stays the same. Two averages per 32x32 block instead of one. Easy to see. Not timed, Direct3D 12 not tried. Results: [checks/ssil-distances](checks/ssil-distances/README.md).

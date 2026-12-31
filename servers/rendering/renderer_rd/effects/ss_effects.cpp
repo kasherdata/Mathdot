@@ -108,7 +108,21 @@ SSEffects::SSEffects() {
 		ssil_modes.push_back("\n#define SSIL_BASE\n");
 		ssil_modes.push_back("\n#define ADAPTIVE\n");
 
-		ssil.gather_shader.initialize(ssil_modes, GLOBAL_GET("rendering/mathdot/speed/skip_empty_ssil_samples") ? "\n#define MATHDOT_SSIL_SKIP_EMPTY_SAMPLES\n" : "");
+		ssil.separate_distances = GLOBAL_GET("rendering/mathdot/separate_ssil_distances");
+
+		String ssil_defines;
+		if (GLOBAL_GET("rendering/mathdot/speed/skip_empty_ssil_samples")) {
+			ssil_defines += "\n#define MATHDOT_SSIL_SKIP_EMPTY_SAMPLES\n";
+		}
+		if (ssil.separate_distances) {
+			ssil_defines += "\n#define MATHDOT_SSIL_SEPARATE_DISTANCES\n";
+
+			ssil.history_layers_shader.initialize({ "\n" });
+			ssil.history_layers_shader_version = ssil.history_layers_shader.version_create();
+			ssil.history_layers_pipeline.create_compute_pipeline(ssil.history_layers_shader.version_get_shader(ssil.history_layers_shader_version, 0));
+		}
+
+		ssil.gather_shader.initialize(ssil_modes, ssil_defines);
 
 		ssil.gather_shader_version = ssil.gather_shader.version_create();
 
@@ -422,10 +436,16 @@ void SSEffects::allocate_last_frame_buffer(Ref<RenderSceneBuffersRD> p_render_bu
 
 		RID last_frame_texture = p_render_buffers->create_texture(RB_SCOPE_SSLF, RB_LAST_FRAME, RD::DATA_FORMAT_R16G16B16A16_SFLOAT, RD::TEXTURE_USAGE_SAMPLING_BIT | RD::TEXTURE_USAGE_STORAGE_BIT | RD::TEXTURE_USAGE_CAN_COPY_TO_BIT, RD::TEXTURE_SAMPLES_1, last_frame_size, view_count, mipmaps);
 		RD::get_singleton()->texture_clear(last_frame_texture, Color(0, 0, 0, 0), 0, mipmaps, 0, view_count);
+
+		if (p_use_ssil && ssil.separate_distances) {
+			const Size2i layers_size = RD::get_singleton()->texture_size(p_render_buffers->get_texture_slice(RB_SCOPE_SSLF, RB_LAST_FRAME, 0, 5));
+			RID layers = p_render_buffers->create_texture(RB_SCOPE_SSLF, RB_LAST_FRAME_LAYERS, RD::DATA_FORMAT_R16G16B16A16_SFLOAT, RD::TEXTURE_USAGE_SAMPLING_BIT | RD::TEXTURE_USAGE_STORAGE_BIT | RD::TEXTURE_USAGE_CAN_COPY_TO_BIT, RD::TEXTURE_SAMPLES_1, layers_size, view_count * 3);
+			RD::get_singleton()->texture_clear(layers, Color(0, 0, 0, 0), 0, 1, 0, view_count * 3);
+		}
 	}
 }
 
-void SSEffects::copy_internal_texture_to_last_frame(Ref<RenderSceneBuffersRD> p_render_buffers, CopyEffects &p_copy_effects) {
+void SSEffects::copy_internal_texture_to_last_frame(Ref<RenderSceneBuffersRD> p_render_buffers, CopyEffects &p_copy_effects, const Projection &p_projection) {
 	uint32_t mipmaps = p_render_buffers->get_texture_format(RB_SCOPE_SSLF, RB_LAST_FRAME).mipmaps;
 	for (uint32_t v = 0; v < p_render_buffers->get_view_count(); v++) {
 		for (uint32_t m = 0; m < mipmaps; m++) {
@@ -448,6 +468,36 @@ void SSEffects::copy_internal_texture_to_last_frame(Ref<RenderSceneBuffersRD> p_
 			}
 		}
 	}
+
+	if (mipmaps < 6 || !ssil.separate_distances) {
+		return;
+	}
+
+	UniformSetCacheRD *uniform_set_cache = UniformSetCacheRD::get_singleton();
+	RID nearest_sampler = MaterialStorage::get_singleton()->sampler_rd_get_default(RSE::CANVAS_ITEM_TEXTURE_FILTER_NEAREST, RSE::CANVAS_ITEM_TEXTURE_REPEAT_DISABLED);
+	RID shader = ssil.history_layers_shader.version_get_shader(ssil.history_layers_shader_version, 0);
+	const Size2i layers_size = RD::get_singleton()->texture_size(p_render_buffers->get_texture(RB_SCOPE_SSLF, RB_LAST_FRAME_LAYERS));
+
+	SSILHistoryLayersPushConstant push_constant = {};
+	push_constant.dest_size[0] = layers_size.x;
+	push_constant.dest_size[1] = layers_size.y;
+	push_constant.z_near = p_projection.get_z_near();
+	push_constant.z_far = p_projection.get_z_far();
+	push_constant.orthogonal = p_projection.is_orthogonal();
+
+	RD::get_singleton()->draw_command_begin_label("SSIL Separate Distances");
+	RD::ComputeListID compute_list = RD::get_singleton()->compute_list_begin();
+	RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, ssil.history_layers_pipeline.get_rid());
+	for (uint32_t v = 0; v < p_render_buffers->get_view_count(); v++) {
+		RD::Uniform u_depth(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 0, Vector<RID>{ nearest_sampler, p_render_buffers->get_depth_texture(v) });
+		RD::Uniform u_color(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 1, Vector<RID>{ nearest_sampler, p_render_buffers->get_texture_slice(RB_SCOPE_SSLF, RB_LAST_FRAME, v, 1) });
+		RD::Uniform u_layers(RD::UNIFORM_TYPE_IMAGE, 2, p_render_buffers->get_texture_slice(RB_SCOPE_SSLF, RB_LAST_FRAME_LAYERS, v * 3, 0, 3, 1));
+		RD::get_singleton()->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 0, u_depth, u_color, u_layers), 0);
+		RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(push_constant));
+		RD::get_singleton()->compute_list_dispatch_threads(compute_list, layers_size.x, layers_size.y, 1);
+	}
+	RD::get_singleton()->compute_list_end();
+	RD::get_singleton()->draw_command_end_label();
 }
 
 SSEffects::~SSEffects() {
@@ -503,6 +553,10 @@ SSEffects::~SSEffects() {
 
 		ssil.blur_shader.version_free(ssil.blur_shader_version);
 		ssil.gather_shader.version_free(ssil.gather_shader_version);
+		if (ssil.separate_distances) {
+			ssil.history_layers_pipeline.free();
+			ssil.history_layers_shader.version_free(ssil.history_layers_shader_version);
+		}
 		ssil.interleave_shader.version_free(ssil.interleave_shader_version);
 		ssil.importance_map_shader.version_free(ssil.importance_map_shader_version);
 
@@ -858,7 +912,13 @@ void SSEffects::screen_space_indirect_lighting(Ref<RenderSceneBuffersRD> p_rende
 			u_projection.binding = 1;
 			u_projection.append_id(ssil.projection_uniform_buffer);
 
-			projection_uniform_set = uniform_set_cache->get_cache(shader, 3, u_last_frame, u_projection);
+			if (ssil.separate_distances) {
+				RID nearest_sampler = material_storage->sampler_rd_get_default(RSE::CANVAS_ITEM_TEXTURE_FILTER_NEAREST, RSE::CANVAS_ITEM_TEXTURE_REPEAT_DISABLED);
+				RD::Uniform u_layers(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 2, Vector<RID>{ nearest_sampler, p_render_buffers->get_texture_slice(RB_SCOPE_SSLF, RB_LAST_FRAME_LAYERS, p_view * 3, 0, 3, 1) });
+				projection_uniform_set = uniform_set_cache->get_cache(shader, 3, u_last_frame, u_projection, u_layers);
+			} else {
+				projection_uniform_set = uniform_set_cache->get_cache(shader, 3, u_last_frame, u_projection);
+			}
 		}
 
 		RID gather_uniform_set;

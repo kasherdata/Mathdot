@@ -44,6 +44,7 @@
 #include "servers/rendering/renderer_rd/shaders/effects/ssao_interleave.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/ssil.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/ssil_blur.glsl.gen.h"
+#include "servers/rendering/renderer_rd/shaders/effects/ssil_history_layers.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/ssil_importance_map.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/ssil_interleave.glsl.gen.h"
 #include "servers/rendering/renderer_rd/shaders/effects/subsurface_scattering.glsl.gen.h"
@@ -58,6 +59,7 @@
 #define RB_LINEAR_DEPTH SNAME("linear_depth")
 #define RB_FINAL SNAME("final")
 #define RB_LAST_FRAME SNAME("last_frame")
+#define RB_LAST_FRAME_LAYERS SNAME("last_frame_layers")
 #define RB_DEINTERLEAVED SNAME("deinterleaved")
 #define RB_DEINTERLEAVED_PONG SNAME("deinterleaved_pong")
 #define RB_EDGES SNAME("edges")
@@ -90,7 +92,7 @@ public:
 	/* Last Frame */
 
 	void allocate_last_frame_buffer(Ref<RenderSceneBuffersRD> p_render_buffers, bool p_use_ssil, bool p_use_ssr);
-	void copy_internal_texture_to_last_frame(Ref<RenderSceneBuffersRD> p_render_buffers, CopyEffects &p_copy_effects);
+	void copy_internal_texture_to_last_frame(Ref<RenderSceneBuffersRD> p_render_buffers, CopyEffects &p_copy_effects, const Projection &p_projection);
 
 	/* SS Downsampler */
 
@@ -315,11 +317,24 @@ private:
 		float inv_last_frame_projection_matrix[16];
 	};
 
+	struct SSILHistoryLayersPushConstant {
+		int32_t dest_size[2];
+		float z_near;
+		float z_far;
+		uint32_t orthogonal;
+		uint32_t pad[3];
+	};
+
 	struct SSIL {
 		SSILGatherPushConstant gather_push_constant;
 		SsilShaderRD gather_shader;
 		RID gather_shader_version;
 		RID projection_uniform_buffer;
+
+		bool separate_distances = false;
+		SsilHistoryLayersShaderRD history_layers_shader;
+		RID history_layers_shader_version;
+		PipelineDeferredRD history_layers_pipeline;
 
 		SSILImportanceMapPushConstant importance_map_push_constant;
 		SsilImportanceMapShaderRD importance_map_shader;

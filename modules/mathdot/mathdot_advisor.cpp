@@ -84,6 +84,7 @@ enum FeatureId {
 	CLEARCOAT_PROBES,
 	DECAL_MIPMAPS,
 	FINAL_PICTURE,
+	SSIL_DISTANCES,
 };
 
 struct Feature {
@@ -158,6 +159,10 @@ const Feature FEATURES[] = {
 			"Clearcoat reflects the room through reflection probes where the environment has no sky.",
 			"Indoor scenes with reflection probes and materials with clearcoat, and an environment without sky reflections.",
 			"Practically nothing." },
+	{ SSIL_DISTANCES, "rendering/mathdot/separate_ssil_distances", true, true, 1,
+			"Screen-space indirect light takes the color of the surface it hit, without bright things in front of it or behind it.",
+			"An environment uses SSIL, and bright lamps, doorways or windows stand near walls at another distance.",
+			"One small pass per frame, and up to seven more reads per sample near edges. Not timed on a graphics card yet." },
 	{ DECAL_MIPMAPS, "rendering/mathdot/correct_decal_mipmaps", true, true, 1,
 			"Decals and lamp pictures keep their brightness far away.",
 			"Decals or light projectors with fine, high-contrast pictures are seen from afar.",
@@ -466,6 +471,10 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 			case CLEARCOAT_PROBES: {
 				fits = counts.clearcoats > 0 && counts.probes > 0 && counts.skyless > 0;
 				found = vformat("%d materials with clearcoat, %d reflection probes, %d environments without sky reflections", counts.clearcoats, counts.probes, counts.skyless);
+			} break;
+			case SSIL_DISTANCES: {
+				fits = counts.ssil > 0;
+				found = vformat("%d environments with SSIL", counts.ssil);
 			} break;
 			case DECAL_MIPMAPS: {
 				fits = counts.decals > 0 || counts.projectors > 0;

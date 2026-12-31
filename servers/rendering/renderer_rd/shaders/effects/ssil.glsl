@@ -87,6 +87,9 @@ layout(set = 3, binding = 1) uniform ProjectionConstants {
 	mat4 reprojection;
 }
 projection_constants;
+#ifdef MATHDOT_SSIL_SEPARATE_DISTANCES
+layout(set = 3, binding = 2) uniform sampler2DArray last_frame_layers; // See ssil_history_layers.glsl.
+#endif
 
 layout(push_constant, std430) uniform Params {
 	ivec2 screen_size;
@@ -182,6 +185,40 @@ float calculate_pixel_obscurance(vec3 p_pixel_normal, vec3 p_hit_delta, float p_
 	return max(0, NdotD - 0.05) * falloff_mult;
 }
 
+vec3 load_last_frame(vec2 p_uv, float p_distance) {
+#ifdef MATHDOT_SSIL_SEPARATE_DISTANCES
+	vec2 size = vec2(textureSize(last_frame_layers, 0).xy);
+	vec2 position = clamp(p_uv, vec2(0.0), vec2(1.0)) * size - 0.5;
+	vec2 blend = fract(position);
+	vec2 gather_uv = (floor(position) + 1.0) / size;
+	vec4 near_distances = textureGather(last_frame_layers, vec3(gather_uv, 2.0), 0);
+	vec4 far_distances = textureGather(last_frame_layers, vec3(gather_uv, 2.0), 1);
+
+	// Most places hold a single surface. There, one read of the plain average is enough.
+	if (any(greaterThan(far_distances - near_distances, vec4(0.2)))) {
+		vec4 near_parts = textureGather(last_frame_layers, vec3(gather_uv, 2.0), 2);
+		float target = log2(max(p_distance, 1e-4));
+		vec4 near_off = abs(near_distances - target);
+		vec4 far_off = abs(far_distances - target);
+		vec4 is_far = step(far_off, near_off);
+		vec4 off = max(min(near_off, far_off) - 0.1, 0.0);
+		vec4 weights = vec4((1.0 - blend.x) * blend.y, blend.x * blend.y, blend.x * (1.0 - blend.y), (1.0 - blend.x) * (1.0 - blend.y));
+		weights *= mix(near_parts, 1.0 - near_parts, is_far) * exp(-8.0 * off);
+		float total = dot(weights, vec4(1.0));
+		if (total > 0.01) {
+			ivec2 corner = ivec2(floor(position));
+			ivec2 last = ivec2(size) - 1;
+			vec3 color = texelFetch(last_frame_layers, ivec3(clamp(corner + ivec2(0, 1), ivec2(0), last), int(is_far.x)), 0).rgb * weights.x;
+			color += texelFetch(last_frame_layers, ivec3(clamp(corner + ivec2(1, 1), ivec2(0), last), int(is_far.y)), 0).rgb * weights.y;
+			color += texelFetch(last_frame_layers, ivec3(clamp(corner + ivec2(1, 0), ivec2(0), last), int(is_far.z)), 0).rgb * weights.z;
+			color += texelFetch(last_frame_layers, ivec3(clamp(corner, ivec2(0), last), int(is_far.w)), 0).rgb * weights.w;
+			return color / total;
+		}
+	}
+#endif
+	return textureLod(last_frame, p_uv, 5.0).rgb;
+}
+
 void SSIL_tap_inner(const int p_quality_level, inout vec3 r_color_sum, inout float r_obscurance_sum, inout float r_weight_sum, const vec2 p_sampling_uv, const float p_mip_level, const vec3 p_pix_center_pos, vec3 p_pixel_normal, const float p_fallof_sq, const float p_weight_mod) {
 	// get depth at sample
 	float viewspace_sample_z = textureLod(source_depth_mipmaps, vec3(p_sampling_uv, params.pass), p_mip_level).x;
@@ -228,7 +265,7 @@ void SSIL_tap_inner(const int p_quality_level, inout vec3 r_color_sum, inout flo
 	r_obscurance_sum += obscurance * weight;
 #endif
 
-	vec3 sample_color = textureLod(last_frame, reprojected_sampling_uv, 5.0).rgb;
+	vec3 sample_color = load_last_frame(reprojected_sampling_uv, viewspace_sample_z);
 	// Reduce impact of fireflies by tonemapping before averaging: http://graphicrants.blogspot.com/2013/12/tone-mapping.html
 	sample_color /= (1.0 + dot(sample_color, vec3(0.299, 0.587, 0.114)));
 #ifdef MATHDOT_SSIL_SKIP_EMPTY_SAMPLES

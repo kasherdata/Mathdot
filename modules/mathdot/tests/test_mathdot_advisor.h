@@ -101,6 +101,7 @@ TEST_CASE("[SceneTree][Mathdot][Advisor] Finds the conditions of a scene") {
 
 	result = MathdotAdvisor::scan(root);
 	CHECK(fits(result, ssil));
+	CHECK(fits(result, "rendering/mathdot/separate_ssil_distances"));
 	CHECK_FALSE(fits(result, lamps)); // No shadow yet.
 	CHECK(fits(result, hard_sun));
 	CHECK_FALSE(fits(result, soft_sun));
