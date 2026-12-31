@@ -51,8 +51,8 @@ public:
 	~CleanEdges();
 
 private:
-	class History : public RenderBufferCustomDataRD {
-		GDCLASS(History, RenderBufferCustomDataRD);
+	class CleanEdgesHistory : public RenderBufferCustomDataRD {
+		GDCLASS(CleanEdgesHistory, RenderBufferCustomDataRD);
 
 	public:
 		int newest = 0; // Which of the two pairs of textures holds the last frame.

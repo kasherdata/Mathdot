@@ -73,11 +73,11 @@ void CleanEdges::process(Ref<RenderSceneBuffersRD> p_render_buffers, const Proje
 	PushConstant push_constant = {};
 
 	if (!p_render_buffers->has_custom_data(RB_SCOPE_CLEAN_EDGES)) {
-		Ref<History> fresh;
+		Ref<CleanEdgesHistory> fresh;
 		fresh.instantiate();
 		p_render_buffers->set_custom_data(RB_SCOPE_CLEAN_EDGES, fresh);
 	}
-	Ref<History> history = p_render_buffers->get_custom_data(RB_SCOPE_CLEAN_EDGES);
+	Ref<CleanEdgesHistory> history = p_render_buffers->get_custom_data(RB_SCOPE_CLEAN_EDGES);
 	if (!p_render_buffers->has_texture(RB_SCOPE_CLEAN_EDGES, RB_CE_COLOR(0))) {
 		const uint32_t usage = RD::TEXTURE_USAGE_SAMPLING_BIT | RD::TEXTURE_USAGE_STORAGE_BIT;
 		for (int i = 0; i < 2; i++) {

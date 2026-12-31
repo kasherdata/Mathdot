@@ -42,7 +42,7 @@ def main():
                 project = pathlib.Path(tmp) / "project"
                 shutil.copytree(HERE / "project", project)
                 shutil.copy(HERE.parent / "hair" / "project" / "main.gd", project / "hair.gd")
-                cmd = [a.engine, "--fixed-fps", "60", "--path", str(project), "--rendering-driver", driver, "--", "size=" + SIZES[size],
+                cmd = [a.engine, "--fixed-fps", "60", "--path", str(project), "--rendering-driver", driver, "--audio-driver", "Dummy", "--", "size=" + SIZES[size],
                        "warm=40", "frames=0", "seconds=" + a.seconds, "cache=" + str(out), "shot=" + str(out / f"{driver}-{name}.png")] + extra
                 log = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace", env=dict(os.environ)).stdout
             ms = re.search(r"GPU ms per frame: ([0-9.]+)", log)

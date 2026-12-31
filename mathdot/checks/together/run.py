@@ -47,6 +47,7 @@ def short_rows():
         ("running-1-all-off", "square", run_, [], None),
         ("running-2-motion-blur", "square", run_, [BLUR], None),
         ("running-3-all-on", "square", run_ + SQUARE_ON, SQUARE, None),
+        ("running-4-all-on-clean-edges", "square", run_ + SQUARE_ON, SQUARE + ["mathdot/clean_edges/enabled=true"], None),
         ("above-13-all-off-1440p", "square", game, [], (2560, 1440)),
         ("above-14-all-on-1440p", "square", game + SQUARE_ON, SQUARE, (2560, 1440)),
         ("lamps-20-1-no-shadows", "lamp-shadows", "mode=none all=1", [], None),
