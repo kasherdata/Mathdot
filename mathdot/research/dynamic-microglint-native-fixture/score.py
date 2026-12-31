@@ -2,7 +2,7 @@
 import argparse,pathlib,json,hashlib
 import numpy as np
 from PIL import Image,ImageDraw
-from prepare import assets,draw_mip,mip_chain,pose32
+from prepare import assets,draw_mip,mip_chain,pose32,exact_box_atlas,draw_box
 from study import fp,err,picture
 from dynamic import query
 
@@ -10,7 +10,7 @@ def load_run(directory):
     p=pathlib.Path(directory);m=json.loads((p/"manifest.json").read_text());return p,m
 def cache_levels(p,m,i):
     side=m["base_side"];a=np.fromfile(p/f"visit{i}-cache.rgba16f",dtype="<f2");res=[];off=0
-    while side:
+    for _ in range(m['mip_levels']):
         count=side*side*4;res.append(a[off:off+count].reshape(side,side,4));off+=count;side//=2
     assert off==a.size and a.nbytes==m["cache_bytes"]
     if not np.isfinite(a).all():raise ValueError("Nonfinite native cache")
@@ -46,13 +46,14 @@ def timings(m):
     return {"samples":len(r),"gpu_valid":len(vals),"median_gpu_ms_update_mip_draw":np.median(vals,axis=0).tolist() if len(vals)==len(r) else None,"p95_gpu_ms_update_mip_draw":np.percentile(vals,95,axis=0).tolist() if len(vals)==len(r) else None,"median_gpu_total_ms":float(np.median(np.sum(vals,axis=-1))) if len(vals)==len(r) else None,"median_total_cpu_sync_ms":float(np.median(sync)/1000),"p95_total_cpu_sync_ms":float(np.percentile(sync,95)/1000),"memory":{k:m[k] for k in ["mem_before","mem_after","cache_bytes"]}}
 def compare(full,sparse,uniform4=None,reference8=None,cpu_ref=False,images=None):
     P,M=load_run(full);Q,N=load_run(sparse);assert M["mode"]==0 and N["mode"]==1 and M["kind"]==N["kind"] and M["explicit"]==N["explicit"]
+    assert M["box"]==N["box"]
     assert M["source_sha256"]==N["source_sha256"] and M["cone_sha256"]==N["cone_sha256"]
     kind=M["kind"];w=24 if kind==1 else 16
     runs={"full":(P,M),"sparse":(Q,N)}
     if uniform4:runs["uniform4"]=load_run(uniform4)
     if reference8:runs["reference8"]=load_run(reference8)
     for label,(p,m) in runs.items():
-        assert m["kind"]==kind and m["explicit"]==M["explicit"]
+        assert m["kind"]==kind and m["explicit"]==M["explicit"] and m["box"]==M["box"]
         assert m["source_sha256"]==M["source_sha256"] and m["cone_sha256"]==M["cone_sha256"]
         if label=="uniform4":assert m["mode"]==2
         if label=="reference8":assert m["mode"]==3
@@ -73,15 +74,25 @@ def compare(full,sparse,uniform4=None,reference8=None,cpu_ref=False,images=None)
         nonzero=int(np.sum(om&(bv.max(-1)!=0)))
         mismatch=int(np.sum(np.any((av.view("<u2")!=bv.view("<u2")),axis=-1)&~om))
         row={"visit":i,"pose":t,"actual_skip_fraction":float(omitted.mean()),"actual_shades_full":4194304,"actual_shades_sparse":4*int((~om).sum()),"omitted_above_threshold":omitted_over,"omitted_nonzero":nonzero,"non_omitted_bit_mismatch":mismatch,"broad_wrong_skip":int(omitted.sum()) if kind==2 else 0,"mips":{"full":mip_check(a),"sparse":mip_check(b)}}
-        pred={};actual={};x,y=fp(t,w)
+        pred={};actual={};x,y=fp(t,w);box_checks={}
         for label,(p,m) in runs.items():
             lev=a if label=="full" else b if label=="sparse" else cache_levels(p,m,i)
             act=draw(p,i);actual[label]=act
             # Compare actual raster with actual mips and expected orientation, not assume:
-            oracle=draw_mip([v[..., :3] for v in lev],x,y,w)
-            inv=draw_mip([v[..., :3] for v in lev],x,y[::-1],w)
+            if m["box"]:
+                s=m["base_side"];atlas=np.fromfile(p/f"visit{i}-box.rgba16f",dtype="<f2").reshape(s,s,4)
+                assert np.isfinite(atlas).all() and np.all(atlas[...,3]==1) and np.all(atlas>=0)
+                ideal=exact_box_atlas(lev[0][...,:3],int(w*s/512)).astype(np.float16)
+                bits=atlas[...,:3].view("<u2").astype(np.int32)-ideal.view("<u2").astype(np.int32)
+                box_checks[label]={"beyond_one_half_ulp":int(np.sum(np.abs(bits)>1)),"max_abs":float(np.max(np.abs(atlas[...,:3].astype(float)-ideal.astype(float))))}
+                oracle=draw_box(atlas[...,:3],x,y,w)
+                inv=draw_box(atlas[...,:3],x,y[::-1],w)
+            else:
+                oracle=draw_mip([v[..., :3] for v in lev],x,y,w)
+                inv=draw_mip([v[..., :3] for v in lev],x,y[::-1],w)
             pred[label]={"cpu_from_native_mips_rms":err(act,oracle),"vertical_flip_control_rms":err(act,inv)}
         row["native_draw_sampler_model"]=pred
+        row["box_checks"]=box_checks
         delta=np.abs(actual["sparse"]-actual["full"]);row["sparse_vs_full_hdr_max"]=float(delta.max());row["sparse_vs_full_tone_rms"]=err(actual["sparse"],actual["full"])
         if cpu_ref:
             L,V=pose32(t);truth=query(src,L,V,alpha,F0,x,y,w,8)
@@ -92,12 +103,12 @@ def compare(full,sparse,uniform4=None,reference8=None,cpu_ref=False,images=None)
             keys=list(actual);im=Image.new("RGB",(192*len(keys),166),(18,18,18));d=ImageDraw.Draw(im)
             for j,key in enumerate(keys):d.text((192*j+4,4),key,fill="white");im.paste(picture(actual[key]),(192*j,22))
             im.save(images/f"visit{i}.png")
-        if omitted_over or nonzero or mismatch or row["broad_wrong_skip"] or any(x["beyond_one_half_ulp"] for x in row["mips"].values()) or row["sparse_vs_full_hdr_max"]>.0032 or any(x["cpu_from_native_mips_rms"][0]>.001 for x in pred.values()):
+        if omitted_over or nonzero or mismatch or row["broad_wrong_skip"] or any(x["beyond_one_half_ulp"] for x in row["mips"].values()) or any(x["beyond_one_half_ulp"] for x in box_checks.values()) or row["sparse_vs_full_hdr_max"]>.0032 or any(x["cpu_from_native_mips_rms"][0]>.001 for x in pred.values()):
             failure.append(i)
         rows.append(row)
     repeat={}
     for label,(p,m) in runs.items():
-        keys=["cache.rgba16f","draw.rgba16f"]+(["mask.r32u"] if m["mode"]<2 else [])
+        keys=["cache.rgba16f","draw.rgba16f"]+(["mask.r32u"] if m["mode"]<2 else [])+(["box.rgba16f"] if m["box"] else [])
         repeat[label]={k:hashlib.sha256((p/f"visit0-{k}").read_bytes()).digest()==hashlib.sha256((p/f"visit5-{k}").read_bytes()).digest() for k in keys}
         if not all(repeat[label].values()):failure.append("repeat "+label)
     return {"kind":kind,"paired_exact_gates_failed":failure,"repeat":repeat,"rows":rows,"timings":{k:timings(m) for k,(p,m) in runs.items()}}
