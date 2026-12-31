@@ -172,11 +172,15 @@ def run():
  cd=bpy.data.cameras.new('Fingertip macro');cd.type='ORTHO';cd.ortho_scale=.029;cd.clip_start=.001;cd.clip_end=2;cam=bpy.data.objects.new('Fingertip macro',cd);bpy.context.collection.objects.link(cam);sc.camera=cam
  key=light('Broad softbox',(-.027,.010,.045),.085,.025,(1,.90,.82));key.data.shape='RECTANGLE';key.data.size=.014;key.data.size_y=.028
  fill=light('Fill',(.024,-.018,.027),.021,.023,(.83,.91,1));back=light('Free edge backlight',(.010,.030,-.022),.04,.012,(1,.83,.62))
+ mnee='--mnee' in args
+ if mnee:
+  plate.cycles.is_caustics_caster=True;bed.cycles.is_caustics_receiver=True;finger.cycles.is_caustics_receiver=True
+  for L in [key,fill,back]:L.data.cycles.is_caustics_light=True
  for v in (['front'] if quick else ['front','grazing','edge']):
   if v=='front':cam.location=(.006,.004,.073);key.location=(-.027,.010,.045);key.data.energy=.075;fill.data.energy=.020;back.data.energy=.006
   elif v=='grazing':cam.location=(.045,-.015,.048);key.location=(-.026,.014,.028);key.data.energy=.065;fill.data.energy=.022;back.data.energy=.014
   else:cam.location=(.028,.044,.032);key.location=(-.018,-.007,.037);key.data.energy=.036;fill.data.energy=.018;back.data.energy=.080
   cam_aim(cam);aim(key)
-  for mode in ['opaque','coat','thin_layer','layered']:
-   plate.data.materials[0]=mats[mode];sc.cycles.seed=911;sc.cycles.samples=32 if quick else 128;res=256 if quick else 320;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(v+'_'+mode+'.png'));bpy.ops.render.render(write_still=True);print('RENDERED',v,mode,flush=True)
+  for mode in (['thin_layer','layered'] if quick and mnee else ['opaque','coat','thin_layer','layered']):
+   plate.data.materials[0]=mats[mode];sc.cycles.seed=911;sc.cycles.samples=32 if quick else 128;res=256 if quick else 320;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(v+'_'+mode+'.png'));bpy.ops.render.render(write_still=True);print('RENDERED',v,mode,'mnee',mnee,flush=True)
 if __name__=='__main__':run()
