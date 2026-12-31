@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**3,080 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**3,114 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -284,3 +284,7 @@ Prior canonical pin `758567a288f6a8e3554159dcd57d9c9b33c8122e`. Independently re
 ## 93rd batch
 
 Prior canonical pin `f16f2f3a93e43130d1948244985d8dcbb3000ccc`. Independently refetched TSV01–92+17 IDs exactly3,045;35 unique new rows zero overlap. [Nystrom guard source receipt](https://github.com/kasherdata/Mathdot/tree/980692e44c6e1fd268dd7ed53fd9d1337b6a155a/mathdot/research/public-proof-intake-grumbus-3080-nystrom-guard), TSV93 source blob31c439f0ad98739c498dfcec5cc137689bb9a646,70 anchors register12e0b11d4ff37a470f113564fbc62fd806a6e9bd,28,719 LF split lines. **3,080/11,003 cumulative, 7,923 remaining.** Future dedup01–93+17 union. Fixed-coordinate-sketch adversarial hidden SPD residual shows LOO stays1 while full residual varies .001016–100.00001, not refutation of random-sketch theorem; independent Rademacher probes mean norm error7.23–11.60% at32 and2.71–4.17% at256 with worst14% at256. Exact full/heldout residual ordinary comparator; probes no deterministic certificate. Other Voronoi ghost, TV integer and polynomial methods conventional. HOLD no visual, runtime, proof or implementation claim.
+
+## 94th batch
+
+Prior canonical pin `ee6f9fecdab373fffc581b733348a4dfcdc23245`. Independently refetched TSV01–93+17 IDs exactly3,080;34 unique new rows zero overlap. [Adaptive radix source receipt](https://github.com/kasherdata/Mathdot/tree/34c969c449e313ffe2e0dfebf429efbbc97458fc/mathdot/research/public-proof-intake-grumbus-3114-adaptive-radix), TSV94 source blob9dca50e0d5164a3d522c0f46db17d4457e02daa5,68 anchors register5af0dad7469a71c639d62a65e0fc20b2d9b68546,28,832 LF split lines. **3,114/11,003 cumulative, 7,889 remaining.** Future dedup01–94+17 union. Stable QR sort special-case radix; all12 synthetic n×bit-range exact stable outputs, ordinary adaptive radix equal/better counts all12 (n16384 full32 QR196608 vs ordinary103424); no timing. Conventional weighted geometric median branch junction. HOLD no visual, implementation, proof or hardware claim.
