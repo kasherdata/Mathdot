@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,765 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,800 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -248,3 +248,7 @@ Prior canonical pin `80012314ceeab172daeb6c1c6dc810837214c1b3`. Independently re
 ## 84th batch
 
 Prior canonical pin `43b6da0c76ea46cd29b14a3757b65a5da5ca52b0`. Independently refetched TSV01–83+17 IDs exactly2,731;34 unique new rows zero overlap. [Radial transport source receipt](https://github.com/kasherdata/Mathdot/tree/c9275670b0e177f602bfd8282451df47c59250e9/mathdot/research/public-proof-intake-grumbus-2765-radial-transport), TSV84 source blob007ff85c3ca0e0651c46df2a2fc596cac088c161,68 anchors registerb68c8b46fd11298bd79cbfa01dc5e7a963431a4d,30,735 LF split lines. **2,765/11,003 cumulative, 8,238 remaining.** Future dedup01–84+17 union. Conditional radial scalar max(r,s)^q kernel sorted prefix-suffix exact finite model, 2048 bins versus 4,194,304 direct terms maximum abs1.22e−15 in JS Float64 (count, not timing); exact tree edge-subtree imbalance transport; conditional affine potential and other techniques. Ordinary radial prefix sums/LUT and native methods first, no scene GI, proof verification, implementation, hardware or speed claim.
+
+## 85th batch
+
+Prior canonical pin `cc027a13e585a0d55a43fa006c69ee4223ba4132`. Independently refetched TSV01–84+17 IDs exactly2,765;35 unique new rows zero overlap. [Positive kernel source receipt](https://github.com/kasherdata/Mathdot/tree/e92f46c506783a56dcec12bb9202a3446a0dc59a/mathdot/research/public-proof-intake-grumbus-2800-positive-kernels), TSV85 source blob6f131d8f7fce5585b025e0a3cb01533fa5252f61,70 anchors registeraef55aa1a3e98e96831ed3257f4ce23dd74865a5,34,614 LF split lines. **2,800/11,003 cumulative, 8,203 remaining.** Future dedup01–85+17 union. Truncated Poisson directional kernel positivity source guard, ordinary exact full-kernel minimum minus geometric tail stronger in 5 tested orders; positive kernel/Fejer/native baseline. Additional exact minimax isotonic LUT, QR/PCG bounds, stable-rank counterexample and cubic error. HOLD authored nonnegative directional response only; no proof verification, implementation, actual quality/GPU or speed claim.
