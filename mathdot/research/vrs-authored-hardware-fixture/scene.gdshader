@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, fog_disabled, cull_disabled;
 uniform int kind=0;
 uniform bool city=false;
+uniform bool calibration=false;
 uniform int flash_phase=-1;
 uniform vec2 output_size=vec2(1920.0,1080.0);
 uniform float world_width=227.5555556;
@@ -23,5 +24,6 @@ void fragment(){
  if(kind==4){float a=0.33+0.19*sin(3.1*p.x+1.6*p.y);col=a*vec3(1.0,0.78,0.92)+ripple;}
  if(kind==5){float a=0.44+0.24*sin(0.9*p.x-0.82*p.y);col=a*vec3(1.0,0.78,0.92)+ripple;}
  if(kind<3 && flash_phase>=6 && flash_phase<=11 && canonical.x<60.0 && canonical.y>80.0){col+=vec3(0.3*sin(2.0*p.x+2.2*p.y+float(flash_phase)));}
+ if(calibration){col=vec3(0.42+0.25*sin(1.34*p.x+1.87*p.y));}
  ALBEDO=max(col,vec3(0.0));
 }
