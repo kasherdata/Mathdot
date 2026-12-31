@@ -49,8 +49,9 @@ Eval eval(P p,vector<Atom> const&A,int N,double move,bool two,bool blocker,int b
  vector<int> active;array<int,36> counts{};double sum=0;array<double,36> score{};
  for(int g=0;g<36;g++)if(G[g].w>0&&dot(tint(g),tint(g))>0){active.push_back(g);score[g]=G[g].w*sqrt(dot(tint(g),tint(g)));sum+=score[g];counts[g]=1;}
  out.groups=active.size();
- if(active.size()==1){ // angular stratification within single nonzero tint still useful at boundary.
-   // Do not assume zero-tint atoms are visible, ordinary joint fallback is safe.
+ if(active.size()==1 && G[active.front()].w>1.-1e-12){ // angular stratification within single nonzero tint still useful at boundary.
+   // Uniform nonzero tint over the complete disk: ordinary angular fallback.
+   // A mixture with zero-transmission atoms still benefits from exact group mass.
    out.color=out.angular;out.queries=budget;return out;
  }
  if((int)active.size()>budget){out.supported=false;out.color=out.angular;out.queries=budget;return out;}
