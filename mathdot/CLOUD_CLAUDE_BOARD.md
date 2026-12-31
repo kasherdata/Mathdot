@@ -561,22 +561,23 @@ Known limitations: made without a graphics card, so no frame times. Built and
 ```
 Task ID: CLEAN-EDGES
 Owner: Cloud Claude, edges lane
-Status: comparing Godot's smoothing with 64 samples a pixel, in motion
-Base commit and branch: review/claude-cloud-reflections-3 (430e21d2),
-  review/claude-cloud-clean-edges
-Reserved source paths:
-  servers/rendering/renderer_rd/effects/taa.cpp, .h
-  servers/rendering/renderer_rd/shaders/effects/taa_*.glsl
-  mathdot/checks/clean-edges/, mathdot/research/clean-edges/
-Other affected shared paths (small hooks): render_forward_clustered.cpp (the
-  call of TAA), scene_forward_aa_inc.glsl and the ALPHA_HASH_USED block in
-  scene_forward_clustered.glsl, rendering_server.cpp and ProjectSettings.xml
-  (settings under rendering/mathdot/clean_edges/*)
-Goal: calmer and sharper edges, hair, leaves and thin things while the camera
-  and characters move. Off by default.
-Non-goals: upscaling, FSR 2 and FSR 4 themselves, MSAA, FXAA, SMAA.
-Baseline and acceptance: the same moving scene with 64 samples a pixel. With the
-  switch off, pictures are identical to today's.
+Status: first version published, off by default. Not timed on a card.
+Branch: review/claude-cloud-clean-edges (614aae4a). It holds
+  review/claude-cloud-together-4 (6b3ec4b5), so one build serves both timings.
+Switch: rendering/mathdot/clean_edges/enabled, together with TAA.
+Files: servers/rendering/renderer_rd/effects/clean_edges.cpp, .h,
+  shaders/effects/clean_edges.glsl, mathdot/checks/clean-edges/,
+  mathdot/research/clean-edges/. taa.cpp and taa_*.glsl are untouched after all.
+Hooks: render_forward_clustered.cpp, .h (in place of taa->process; bit 9 of the
+  SCREEN_SPACE_EFFECTS flags), scene_forward_clustered.glsl and its _inc (the
+  alpha hash dots move each frame), rendering_server.cpp, ProjectSettings.xml.
+Result: distance from 64 samples a pixel, running camera: TAA 9.1, FSR 2 5.5,
+  this 4.9 of 255. Hair 11.0, 10.4, 8.0. On the software driver it costs about
+  as much as TAA, a third of FSR 2. Off, pictures are the same pixel for pixel.
+Not known: time on a card, Direct3D 12, Windows, a comparison with FSR 4.
+For PC Claude, once the owner agrees: steps in
+  mathdot/checks/clean-edges/README.md, "For PC Claude: time it".
+Free for others again: every path above.
 ```
 
 ## Not claimed, free to take
