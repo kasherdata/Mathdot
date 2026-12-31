@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/6ad32e86360f/gem-atlas-qa/atlas.py", line 149, in <module>
+    st=time.perf_counter();bank=train(cut,ior,P,G,32,phase);training=time.perf_counter()-st
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/6ad32e86360f/gem-atlas-qa/atlas.py", line 127, in train
+    hit,o,d,n,prev=rays(theta,size,1,P,phase)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/6ad32e86360f/gem-atlas-qa/atlas.py", line 90, in rays
+    vals=point@P[:,:3].T+P[:,3];j=np.argmin(np.linalg.norm(n1[:,None,:]-P[None,:,:3],axis=2),axis=1);vals[np.arange(len(point)),j]=-1
+                                                                                                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: shape mismatch: indexing arrays could not be broadcast together with shapes (442,) (1024,) 
