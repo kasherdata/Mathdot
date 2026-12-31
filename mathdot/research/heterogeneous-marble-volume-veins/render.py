@@ -20,9 +20,9 @@ def geometry():
    r=k/nr;x=r*edge*np.cos(phi);y=r*edge*np.sin(phi)
    if side==1:
     petals=(.5+.5*np.cos(8*phi+.7*r))**3
-    raised=.0028*np.exp(-((r-.49)/.245)**2)*petals
+    raised=.0036*np.exp(-((r-.49)/.245)**2)*petals
     boss=.0017*np.exp(-(r/.18)**2)
-    ring=-.00065*np.exp(-((r-.79)/.020)**2)-.0004*np.exp(-((r-.86)/.018)**2)
+    ring=-.00080*np.exp(-((r-.79)/.020)**2)-.0004*np.exp(-((r-.86)/.018)**2)
     base=.0037*(1-r*r)+.00045
     ripple=.000026*np.sin(1110*x+300*y)*np.sin(900*y+231*x)*(.3+.7*r)
     z=base+raised+boss+ring+ripple
@@ -86,7 +86,7 @@ def material(mode):
  v2=mathn('MULTIPLY',band(phase2,.025,.10),.48)
  vein=mathn('MAXIMUM',v1,v2)
  pale=mix((.72,.69,.62,1),(.90,.88,.81,1),a)
- dark=mix((.20,.17,.13,1),(.43,.38,.30,1),b)
+ dark=mix((.09,.07,.045,1),(.30,.25,.18,1),b)
  col=mix(pale,dark,vein)
  bump=nt.nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.28;bump.inputs['Distance'].default_value=.000055
  link(fine,bump.inputs['Height'])
@@ -104,17 +104,19 @@ def material(mode):
    # Strong surface-pigment control with homogeneous scattering, same boundary geometry.
    link(mix((.99,.99,.98,1),(.52,.44,.35,1),vein),glass.inputs['Color'])
   else:glass.inputs['Color'].default_value=(.99,.99,.98,1)
-  link(glass.outputs[0],out.inputs['Surface'])
+  # Matched near-surface microcrystal diffuse fraction, remaining rough dielectric to volume.
+  coat=nt.nodes.new('ShaderNodeBsdfDiffuse');link(col,coat.inputs['Color']);link(rough,coat.inputs['Roughness']);link(bump.outputs['Normal'],coat.inputs['Normal'])
+  sm=nt.nodes.new('ShaderNodeMixShader');sm.inputs[0].default_value=.12;link(glass.outputs[0],sm.inputs[1]);link(coat.outputs[0],sm.inputs[2]);link(sm.outputs[0],out.inputs['Surface'])
   sc=nt.nodes.new('ShaderNodeVolumeScatter');sc.inputs['Color'].default_value=(.96,.95,.92,1)
   sc.inputs['Anisotropy'].default_value=.10
   ab=nt.nodes.new('ShaderNodeVolumeAbsorption')
   if mode=='volume_veins':
    # Authored heterogeneous RGB medium, not fitted optical coefficients.
-   link(scalar_mix(850.,650.,vein),sc.inputs['Density'])
-   link(scalar_mix(22.,560.,vein),ab.inputs['Density'])
+   link(scalar_mix(650.,800.,vein),sc.inputs['Density'])
+   link(scalar_mix(22.,2300.,vein),ab.inputs['Density'])
    link(mix((.94,.92,.87,1),(.50,.38,.27,1),vein),ab.inputs['Color'])
   else:
-   sc.inputs['Density'].default_value=850.
+   sc.inputs['Density'].default_value=650.
    ab.inputs['Density'].default_value=22.;ab.inputs['Color'].default_value=(.94,.92,.87,1)
   add=nt.nodes.new('ShaderNodeAddShader');link(sc.outputs[0],add.inputs[0]);link(ab.outputs[0],add.inputs[1]);link(add.outputs[0],out.inputs['Volume'])
  return m
@@ -125,8 +127,8 @@ def light(name,loc,energy,size,color):
 def setup():
  bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
  scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.use_denoising=False
- scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.045
- scene.cycles.max_bounces=32;scene.cycles.diffuse_bounces=5;scene.cycles.glossy_bounces=5;scene.cycles.transmission_bounces=8;scene.cycles.volume_bounces=24
+ scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.025
+ scene.cycles.max_bounces=40;scene.cycles.diffuse_bounces=5;scene.cycles.glossy_bounces=5;scene.cycles.transmission_bounces=8;scene.cycles.volume_bounces=32
  scene.cycles.volume_step_rate=.75
  scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGBA';scene.render.image_settings.color_depth='8';scene.render.film_transparent=True
  scene.view_settings.view_transform='AgX';scene.view_settings.look='AgX - Medium High Contrast';scene.view_settings.exposure=0
@@ -148,15 +150,15 @@ def run():
  modes=['opaque','sss_0.45','sss_0.75','surface_volume','volume_veins']
  mats={n:material(n) for n in modes};ob.data.materials.append(mats['opaque'])
  def lightset(k):
-  if k=='front':front.data.energy=1.6;side.data.energy=.12;back.data.energy=.02
-  elif k=='side':front.data.energy=.20;side.data.energy=1.65;back.data.energy=.10
-  else:front.data.energy=.12;side.data.energy=.10;back.data.energy=3.2
+  if k=='front':front.data.energy=.18;side.data.energy=.012;back.data.energy=.003
+  elif k=='side':front.data.energy=.025;side.data.energy=.20;back.data.energy=.012
+  else:front.data.energy=.012;side.data.energy=.012;back.data.energy=.36
  def choose(n):ob.data.materials[0]=mats[n]
  if '--quick' in args:
   for k in ['front','rim']:
    lightset(k)
    for n in ['opaque','sss_0.75','volume_veins']:
-    choose(n);render(scene,out,'preview_'+k+'_'+n,224,16)
+    choose(n);render(scene,out,'preview_'+k+'_'+n,256,32)
   return
  if '--presentation' in args:
   for k in ['front','side','rim']:
