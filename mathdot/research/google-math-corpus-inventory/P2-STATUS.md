@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,228 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,256 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -180,3 +180,7 @@ Prior canonical pin `b03cc1af63a356a45d5be4db7c02eaea7c679449`. Independent refe
 ## 67th batch
 
 Prior canonical pin `f02ad3b36585b8fbe552a333fc75ea5537ea8169`. Independently refetched TSV01–66+17 separate IDs exactly2,199,29 unique new rows zero overlap. [Exact structured updates source receipt](https://github.com/kasherdata/Mathdot/tree/04d6060d2d4bd88ec7e6989ec9981fb856b99b11/mathdot/research/public-proof-intake-grumbus-2228-structured-updates), TSV67 blob b74d22fc92663883ebd0d4e403ec5aacc248b450,58 actual anchors registera47a7b606723779a4bcc1f43dd99d767afebb919,23,011 split lines. **2,228/11,003 cumulative, 8,775 remaining.** Future dedup01–67+17 union. Conditional nearest fixed palette margin, signed rank-two fit updates with stable QR comparator, signed convolution not positivity or silhouette, independent interval uncertainty refusal and modeled not measured finite-volume work. No proof verification, implementation/GPU or performance claims.
+
+## 68th batch
+
+Prior canonical pin `846e3e53e3891df9be72a3e268f2113707039e6e`. Independently refetched TSV01–67+17 separate IDs exactly2,228,28 unique new rows zero overlap. [Exact solver basis source receipt](https://github.com/kasherdata/Mathdot/tree/0d1a76f082012741cd1e432fa656cdad54f5a718/mathdot/research/public-proof-intake-grumbus-2256-solver-basis), TSV68 blob395b65528ad2b543a35f7e68c13dd56f245f04ed,56 actual anchors register8ece95426f5edf0bf7da3dbeaef6d70c7f331677,23,656 split module lines. **2,256/11,003 cumulative, 8,747 remaining.** Future dedup01–68+17 union. Conditional solver updates, restricted block-orthogonal storage and Hilbert-vs-perceptual metric warning; ordinary QR/SVD/native integrator, no proof verification or performance claim.
