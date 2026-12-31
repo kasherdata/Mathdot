@@ -54,10 +54,11 @@ int single_main(int argc,char**argv){assert(argc==3);auto sp=spectrum(argv[1],9)
  for(auto const& c:{one,nine}){t=Clock::now();auto r=warp(c,sp,rays,d,block,.13);double time=ms(t);cout<<" cache"<<c.size()<<" valid "<<r.valid<<" ms "<<time<<" bound "<<(r.flux?r.bound/r.flux:0);if(r.valid){cout<<" RMS "<<error(r.im,ref)<<" L1 "<<L1(r.im,ref);if(f==10||f==14||f==20)save(r.im,string(argv[2])+"/cache"+to_string(c.size())+"-"+to_string(f)+".bin");}}
  if(f==10||f==14||f==18||f==20){save(ref,string(argv[2])+"/live-"+to_string(f)+".bin");save(base3,string(argv[2])+"/live3-"+to_string(f)+".bin");}cout<<"\n";
  }
+ return 0;
 }
 
-int main(int argc,char**argv){assert(argc==3);
- if(string(argv[2]).find("single")!=string::npos)return single_main(argc,argv);
+int main(int argc,char**argv){assert(argc==3 || argc==4);
+ if(argc==4){assert(string(argv[3])=="--single");return single_main(3,argv);}
  auto sp=spectrum(argv[1],9),sp3=spectrum(argv[1],3);
  struct Anchor{double delta;vector<Cache> one,nine;};vector<Anchor> bank;
  auto t=Clock::now();
