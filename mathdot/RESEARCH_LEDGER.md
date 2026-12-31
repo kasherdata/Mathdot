@@ -1,5 +1,7 @@
 # Mathdot research ledger — living notes
 
+**[All research in one place](research/ALL_RESEARCH.md):** every study by Dots, Bosun, Cloud Claude and Claude from all branches, by topic, with the best leads on top. New findings still go in this ledger; that file explains how to add them there.
+
 Last updated: 2026-12-30 UTC. Audience: Mathdot contributors, including independent research and implementation agents. This is a shared record of what we have investigated, what is implementable, why, and which evidence supports each decision. Append new dated entries or update the current status and preserve the previous conclusion. Do not treat a numerical prototype as a native-engine or GPU validation.
 
 See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.md](HANDOVER.md) for build/test instructions. Stable code baseline of this entry: [89525fc](https://github.com/kasherdata/Mathdot/commit/89525fc39150aec3bd2a55d16a9c2389a6f561fb). A docs-only ledger commit does not alter the binary.
@@ -1314,6 +1316,7 @@ The goal was math that nobody has published and that makes frames far cheaper or
 **Learned about detail where the eye is**
 
 - With a character about 170 pixels tall, textures above 512 and models above ten thousand triangles hardly show. A sharper shadow does. Big textures and fine models pay off in close-ups: about one texture dot per pixel is the useful limit.
+- Besides shadows, what shows at that distance is light and movement: a lamp the hero carries in the dark, spells that really light the scene and cast shadows, then cape, dust and footprints. Edge light by day and wide soft darkening in shade are not noticed. [Eight ideas with pictures](https://github.com/kasherdata/Mathdot/blob/review/claude-novel-math/mathdot/research/novel-math-2026-12-31/aura/README.md).
 - Don't assume that players look at their own character. In shooters up to 80 % of the looking time in fights went to enemies and explosions.
 
 **Failed or dropped**

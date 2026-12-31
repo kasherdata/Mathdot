@@ -1,0 +1,16 @@
+// walk: off (rigid cape, nothing reacts) and on. node a2.js off|on
+const on=process.argv[2]=='on',N=+(process.argv[3]||132),ONE=process.argv[4];
+require('./runa.js')(async(g,shot,b)=>{const fs=require('fs');fs.mkdirSync('v'+(on?1:0),{recursive:true});
+await g.evaluate(on=>{const A=api,T=A.T;A.on=on;A.r=-1.18;A.f=new T.Vector3(-Math.sin(A.r),0,-Math.cos(A.r));A.start=new T.Vector3(-3.0,0,.9);A.hero.o.rotation.y=A.r;A.foe.o.position.set(3.0,0,.35);A.foe.o.rotation.y=1.2;A.foe.mx.setTime(1);A.gm.map=A.tx.soil;A.gm.needsUpdate=true;A.grass.visible=true;A.cape.visible=true;A.S.environmentIntensity=.35;A.prints([]);A.U.uPr.value.w=1;A.pr=[];A.pf=[];A.down={};
+ // speed that keeps the planted foot still
+ const y=[];A.hero.o.position.set(0,0,0);for(let i=0;i<40;i++){A.hero.mx.setTime(i/40*1.0333);A.hero.o.updateMatrixWorld(true);y.push(['LeftToeBase','RightToeBase'].map(n=>{const p=A.bone(A.hero,n);return[p.y,p.dot(A.f)];}));}
+ let sp=0,n=0;for(let i=0;i<40;i++)for(const k of[0,1]){const a=y[i][k],b=y[(i+1)%40][k];if(a[0]<.035||a[0]<Math.min(...y.map(q=>q[k][0]))+.012){const v=-(b[1]-a[1])/(1.0333/40);if(v>0){sp+=v;n++;}}}A.sp=sp/n;A.ymin=[0,1].map(k=>Math.min(...y.map(q=>q[k][0])));console.log('speed',A.sp,A.ymin,n);
+ A.step=(i,dt)=>{const t=i*dt;A.setSim(t);A.hero.mx.setTime(t%1.0333333);A.hero.o.position.copy(A.start).addScaledVector(A.f,A.sp*t);A.foe.mx.setTime(t%1.9666);A.S.updateMatrixWorld(true);
+  ['LeftToeBase','RightToeBase'].forEach((n,k)=>{const p=A.bone(A.hero,n),h=A.bone(A.hero,n.replace('ToeBase','Foot'));const d=p.y<A.ymin[k]+.02;if(d&&!A.down[k]&&t>.02){const c=p.clone().lerp(h,.35);A.pr.push({x:c.x,z:c.z,a:Math.atan2(A.f.x,A.f.z),k:1,t,dx:A.f.x,dz:A.f.z});A.dirty=true;for(let q=0;q<9;q++)A.pf.push({p:new T.Vector3(p.x+(Math.random()-.5)*.12,.04,p.z+(Math.random()-.5)*.12),v:new T.Vector3(-A.f.x*.35+(Math.random()-.5)*.5,.18+Math.random()*.28,-A.f.z*.35+(Math.random()-.5)*.5),t,s:.10+Math.random()*.1});}A.down[k]=d;});
+  if(A.on){if(A.dirty){A.prints(A.pr);A.dirty=false;}const F=['LeftFoot','RightFoot'].map(n=>{const b=A.bone(A.hero,n);return{x:b.x,z:b.z,r:.30*Math.max(0,1-b.y*1.6)+.05};}).concat(['LeftFoot','RightFoot'].map(n=>{const b=A.bone(A.foe,n);return{x:b.x,z:b.z,r:.28};}));A.setGrass(F,A.pr.map(q=>({...q,k:Math.max(0,1-(t-q.t)*.35)})),t,true);
+   A.dust.forEach(s=>s.visible=false);A.pf=A.pf.filter(q=>t-q.t<1.1);A.pf.slice(-A.dust.length).forEach((q,i)=>{const a=t-q.t,s=A.dust[i],k=(1-Math.exp(-2.2*a))/2.2;s.visible=true;s.position.copy(q.p).addScaledVector(q.v,k*1.6);s.scale.setScalar(q.s+a*.42);s.material.opacity=.85*Math.pow(1-a/1.1,1.6)*Math.min(1,a*12);});}
+  else if(i==0)A.setGrass([],[],t,true);else A.setGrass([],[],t,true);
+  A.capeStep(A.on,dt,A.f);return[A.hero.o.position.x,A.hero.o.position.z];};
+ if(on)for(let i=-24;i<0;i++){A.hero.mx.setTime(((i/30)%1.0333+1.0333)%1.0333);A.hero.o.position.copy(A.start).addScaledVector(A.f,A.sp*i/30);A.S.updateMatrixWorld(true);A.setSim(i/30);A.capeStep(true,1/30,A.f);}
+},on);
+for(let i=0;i<N;i++){const p=await g.evaluate(i=>api.step(i,1/30),i);if(ONE&&i!=+ONE)continue;await shot({ss:2,cw:480,ch:270,tx:p[0]+.35,tz:p[1]-.1,az:70,el:40,cap:1,far:.35},`v${on?1:0}/${String(i).padStart(3,'0')}.png`);}});
