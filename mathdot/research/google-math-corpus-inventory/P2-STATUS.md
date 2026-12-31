@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**3,114 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**3,132 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -288,3 +288,7 @@ Prior canonical pin `f16f2f3a93e43130d1948244985d8dcbb3000ccc`. Independently re
 ## 94th batch
 
 Prior canonical pin `ee6f9fecdab373fffc581b733348a4dfcdc23245`. Independently refetched TSV01–93+17 IDs exactly3,080;34 unique new rows zero overlap. [Adaptive radix source receipt](https://github.com/kasherdata/Mathdot/tree/34c969c449e313ffe2e0dfebf429efbbc97458fc/mathdot/research/public-proof-intake-grumbus-3114-adaptive-radix), TSV94 source blob9dca50e0d5164a3d522c0f46db17d4457e02daa5,68 anchors register5af0dad7469a71c639d62a65e0fc20b2d9b68546,28,832 LF split lines. **3,114/11,003 cumulative, 7,889 remaining.** Future dedup01–94+17 union. Stable QR sort special-case radix; all12 synthetic n×bit-range exact stable outputs, ordinary adaptive radix equal/better counts all12 (n16384 full32 QR196608 vs ordinary103424); no timing. Conventional weighted geometric median branch junction. HOLD no visual, implementation, proof or hardware claim.
+
+## 95th batch
+
+Prior canonical pin `fac420a7ffffe0aabddaa4a239bb74865effe710`. Independently refetched TSV01–94+17 IDs exactly3,114;18 unique new rows zero overlap. [Four-point source receipt](https://github.com/kasherdata/Mathdot/tree/5293b667b63f76b72a6242b8c3eca653cf320a74/mathdot/research/public-proof-intake-grumbus-3132-four-point), TSV95 source blob9b5a99dc5f9dd5b82826c0a7bf70f68fc81414c8,36 anchors register0bcdb97d924d1e46aedac7b0adb91094fde52ee8,14,773 LF split lines. **3,132/11,003 cumulative, 7,871 remaining.** Future dedup01–95+17 union. Four-point midpoint omega1/16 identical to conventional Catmull-Rom. Synthetic sine RMS linear .00923→.000426, PCHIP .00239; monotone logistic PCHIP .000507 beats four-point .000901, step/pulse overshoots2/4 vs none linear/PCHIP. Ordinary shape-specific native curves first; other boundary bias, piecewise SDF, scaled intervals/exponential ratio. HOLD no novel/practical visual/runtime/proof/implementation claim.
