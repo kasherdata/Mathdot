@@ -143,7 +143,9 @@ def curves(dense=True,matched=False):
   bpy.ops.object.mode_set(mode='EDIT');bpy.ops.curves.select_all(action='SELECT');bpy.ops.curves.curve_type_set(type='POLY');bpy.ops.object.mode_set(mode='OBJECT')
   typ=co.attributes['curve_type'];assert len(typ.data)==len(sizes) and all(x.value==1 for x in typ.data)
  assert len(co.points)==len(arr) and len(co.curves)==len(sizes)
- return dict(curves=len(sizes),points=len(arr),segments=int(sum(x-1 for x in sizes)),radius_m_min=float(rr.min()),radius_m_max=float(rr.max()),native_type=o.type)
+ xyz=np.empty_like(arr);r2=np.empty_like(rr);co.attributes['position'].data.foreach_get('vector',xyz.ravel());co.attributes['radius'].data.foreach_get('value',r2)
+ assert np.array_equal(arr,xyz) and np.array_equal(rr,r2)
+ return dict(readback_exact=True,polyline_verified=bool(CLEAR),curves=len(sizes),points=len(arr),segments=int(sum(x-1 for x in sizes)),radius_m_min=float(rr.min()),radius_m_max=float(rr.max()),native_type=o.type)
 def meshobj(name,verts,faces,uvs,mat):
  me=bpy.data.meshes.new(name);me.from_pydata(verts,[],faces);me.update();o=bpy.data.objects.new(name,me);bpy.context.scene.collection.objects.link(o);me.materials.append(mat)
  uv=me.uv_layers.new(name='AuthorUV')
@@ -208,7 +210,7 @@ def geometry_audit():
  roots=[];interior=0;n=0;near=0;min_distance=1.;segment_fail=0;segment_count=0;segment_min=1.
  for g in GUIDES:
   for i in range(NHAIR):
-   t=np.linspace(0,g['ends'][i],81);p,r=strand(g,i,t);q=p-np.array([0,0,Z0]);scale=np.linalg.norm(q/HEAD,axis=1)
+   t=np.linspace(0,g['ends'][i],81);p,r=strand(g,i,t);p=p.astype(np.float32).astype(float);r=r.astype(np.float32).astype(float);q=p-np.array([0,0,Z0]);scale=np.linalg.norm(q/HEAD,axis=1)
    dist=np.linalg.norm(q,axis=1)*(1-1/scale);roots.append(dist[0]);q=dist[t>=.08];interior+=int(np.count_nonzero(q<0));near+=int(np.count_nonzero(q<-.0005));n+=len(q);min_distance=min(min_distance,float(q.min()))
    A=(p[:-1]-np.array([0,0,Z0]))/HEAD;B=(p[1:]-np.array([0,0,Z0]))/HEAD;d=B-A
    t0=np.clip(-np.sum(A*d,axis=1)/np.maximum(np.sum(d*d,axis=1),1e-30),0,1)
@@ -235,6 +237,8 @@ def make_mask_materials():
     nt.nodes.clear();a=nt.nodes.new('ShaderNodeEmission');a.inputs[0].default_value=(1,1,1,1);out=nt.nodes.new('ShaderNodeOutputMaterial');nt.links.new(a.outputs[0],out.inputs['Surface'])
 if MODES==['audit']:
  geometry_audit();sys.exit(0)
+if MODES==['validate-native']:
+ setup();print(json.dumps(dict(native_readback=curves(True))),flush=True);sys.exit(0)
 for mode in MODES:
  cam,lights=setup();data=curves(mode=='reference',mode=='matched48')if mode in ['curves48','reference','matched48'] else molded()if mode=='molded' else cards()
  print(json.dumps(dict(mode=mode,**data)),flush=True)
