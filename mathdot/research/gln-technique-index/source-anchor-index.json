@@ -342,5 +342,15 @@
       "Public GLn pin 9924a353b78b2920c20fdf585ae0e302d6206451, [ForMathlib/LinearAlgebra/Subspace/Avoidance.lean L11–44](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/Subspace/Avoidance.lean#L11-L44), blob bc4ab2a4161c306e828360bedbf887a1fdd42fa6. Actual proof body: over integral domain, nonzero polynomial of total degree <=N cannot vanish on product grid of N+1 distinct scalars per dimension (distinct casts hypothesis); applies product of finitely many nonzero linear forms in characteristic zero to obtain bounded integer coefficient vector avoiding every zero. That is an existence result and does NOT guarantee useful numerical margin. Independently derive integer lattice residue certificate below. Source path absent earlier 27-study GLn index. Public proof text only; no imports, execution, or verification of anonymous headline claims.",
       "Exact modular residue direction clearance for regular voxel lattice offline solid parity, six of18 cases fully certified, 4.3M checks and 618,649 BigInt comparisons no violations; robust standard parity works too, standard random pool strongest, real asset and runtime pending. HOLD native."
     ]
+  },
+  {
+    "dir": "gln-radial-ornament-footprint",
+    "ref": "67485d3e0d6bbc2020297d23133b9ab41260444c",
+    "sha": "2846745994aff4aa1e00e8fb028de3f902e8b6d2",
+    "err": false,
+    "lines": [
+      "Source inspiration (not verified theorem or integrated proof): [constantterm/gln RadialBumpMoments.lean at exact pin](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/FormsAsCovers/FormsAtInfinity/Patch/RadialBumpMoments.lean), blob 6162fde248a31b3048b68197fc0bf332f954d7ee, lines 26–35 moment scaling, 51–76 radial cancellation and 78–106 signed annular moment-zero construction. New independent engineering analogue, not a theorem deduction from unverified source. Source reviewed textually, Lean not executed.",
+      "Independent finite radial polynomial moment identity, positive isotropic disk; actual CPU rendered ornament and 960 queries, 99 admit interior/exterior, numerical crossing ≤6.45e−6; strong 1024² gather visually close and ordinary prefiltered 1D radial LUT practical fixed-scale; anisotropic reject, HOLD runtime, no theorem verification."
+    ]
   }
 ]
