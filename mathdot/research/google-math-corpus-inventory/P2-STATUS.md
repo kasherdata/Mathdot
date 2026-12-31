@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**960 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**991 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -21,3 +21,7 @@ At previous checkpoint e84fe6000c069b45d77493c49e17b32b3009884b, re-fetched TSVs
 ## 26th batch
 
 At previous checkpoint 9957c0c528bb17b90132877bf0ac2c3a8da8f602, re-fetched TSVs 01–25 and 17 separately tracked IDs, exactly 930 distinct. The 26th canonical TSV is verbatim from [30-work 2025 corpus receipt](https://github.com/kasherdata/Mathdot/blob/fc061c5825f44e8ba90ffb1381105f00a6fccc79/mathdot/research/public-proof-intake-960/p2-source-statements-26.tsv), blob e15d7b775c30bddb22b4f32b7849d36bd91c217e. Verified all 30 new P2 metadata memberships distinct from prior930; actual selected proof-body passages with two anchors each. Two proposals excluded for scope/source. **960/11003 cumulative.** Next deduplicate TSVs 01–26 plus prior 17 IDs as union; no metadata-only increments, execution or proof validation.
+
+## 27th batch
+
+At prior checkpoint 4460280874b9587895b2dfa21d4168f7ee434613, re-fetched TSVs 01–26 plus 17 separately tracked IDs, exactly960 distinct. The 27th TSV is verbatim from [31-work 2024 corpus source receipt](https://github.com/kasherdata/Mathdot/blob/0868ac3377aef268f0f00b81910826fc89ec0290/mathdot/research/public-proof-intake-991/p2-source-statements-27.tsv), blob a7677e8c5aea7e8db0c67adc22a90e4ee3723769. All31 unique P2 metadata memberships verified distinct from prior960; actual selected proof-body excerpts and two anchors each. One candidate with no visible Lean path excluded. **991/11003 cumulative.** Next deduplicate 01–27 plus 17 separate IDs as union. No execution, proof validation, or metadata-only increments.
