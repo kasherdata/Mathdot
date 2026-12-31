@@ -1,0 +1,78 @@
+"""Feature-aligned triangulation of the exact prior authored engraved profile.
+Unconstrained point Delaunay, NOT a guaranteed contour-edge mesh."""
+import numpy as np
+from scipy.spatial import Delaunay,ConvexHull
+import ctypes as C,os,time,json
+K=.045
+def macro(x,y):return .09-K*(x*x+y*y)
+def field(x,y,m=0):
+ r=np.sqrt(x*x+y*y);t=np.arctan2(y,x);q=np.maximum(abs(x),abs(y))
+ if m==1:
+  f=np.minimum(abs(r-(.37+.105*np.cos(5*t+.31))),abs(r-(.61+.052*np.cos(11*t-.42))))
+  f=np.minimum(f,np.minimum(abs(r-.145),abs(r-.215)));f=np.minimum(f,abs(q-(.79+.028*np.cos(19*(x-y)))));f=np.minimum(f,abs(q-.885))
+  return np.minimum(f,np.maximum(abs(np.sin(19*t+.37))*.057,abs(r-.709)-.014))
+ f=np.minimum(abs(r-(.36+.12*np.cos(8*t))),abs(r-(.60+.045*np.cos(16*t))))
+ f=np.minimum(f,np.minimum(abs(r-.16),abs(r-.202)));f=np.minimum(f,abs(q-(.80+.025*np.cos(25*(x+y)))));f=np.minimum(f,abs(q-.88))
+ return np.minimum(f,np.maximum(abs(np.sin(24*t))*.052,abs(r-.705)-.012))
+def shape(f):return np.interp(f,[0,.009,.014,.021,.031],[.001,.001,-.012,-.004,0])
+def height(x,y,m,a=1):return macro(x,y)+a*shape(field(x,y,m))
+# Fixed analytic convex polygon boundary. All actual triangulations use the same boundary vertices.
+B=np.concatenate([np.stack([.83*np.sign(np.cos(q+.785))+.17*np.cos(q+np.linspace(0,np.pi/2,25)),.83*np.sign(np.sin(q+.785))+.17*np.sin(q+np.linspace(0,np.pi/2,25))],axis=1) for q in np.arange(4)*np.pi/2])
+B=B[ConvexHull(B).vertices]
+def inside(q):
+ # strict interior conservative inset to avoid crossing polygon edge chord.
+ return np.sum(np.maximum(abs(q)-.83,0)**2,axis=1)<.1699**2
+def grid(n):
+ x=np.linspace(-1,1,n+1);X,Y=np.meshgrid(x,x);q=np.stack([X,Y],-1).reshape(-1,2);return q[inside(q)]
+def build(q,m,a=1):
+ p=np.concatenate([B,q]);_,i=np.unique(np.round(p,10),axis=0,return_index=True);p=p[np.sort(i)]
+ tri=Delaunay(p).simplices.copy();# CCW by scipy docs, verify.
+ v=p[tri];cross=(v[:,1,0]-v[:,0,0])*(v[:,2,1]-v[:,0,1])-(v[:,1,1]-v[:,0,1])*(v[:,2,0]-v[:,0,0]);flip=cross<0;tri[flip]=tri[flip][:,[0,2,1]]
+ assert np.min(abs(cross))>1e-15 and len(np.unique(tri))==len(p)
+ hull=ConvexHull(p).vertices;assert set(hull)==set(range(len(B)))
+ x,y=p.T;z=height(x,y,m,a);step=2/512
+ dx=(height(x+step,y,m,a)-height(x-step,y,m,a))/(2*step);dy=(height(x,y+step,m,a)-height(x,y-step,m,a))/(2*step)
+ ns=np.stack([-dx,-dy,np.ones_like(z)],axis=1);ns/=np.linalg.norm(ns,axis=1,keepdims=True)
+ vs=np.concatenate([p,z[:,None],ns],axis=1).astype(np.float32)
+ return vs,tri.astype(np.uint32)
+def contour_points(m,spacing):
+ n=768;x=np.linspace(-1,1,n+1);X,Y=np.meshgrid(x,x);F=field(X,Y,m)
+ rows=[]
+ for level in [.003,.009,.011,.014,.021,.026,.031]:
+  pts=[]
+  for axis in (0,1):
+   if axis==0:
+    aa,bb=F[:-1,:],F[1:,:];ix,iy=np.where((aa-level)*(bb-level)<0);u=(level-aa[ix,iy])/(bb[ix,iy]-aa[ix,iy]);q=np.stack([x[iy],x[ix]+2/n*u],1)
+   else:
+    aa,bb=F[:,:-1],F[:,1:];ix,iy=np.where((aa-level)*(bb-level)<0);u=(level-aa[ix,iy])/(bb[ix,iy]-aa[ix,iy]);q=np.stack([x[iy]+2/n*u,x[ix]],1)
+   pts.append(q)
+  q=np.concatenate(pts);q=q[inside(q)]
+  # each profile level gets independent spatial bins, so no narrow groove lost
+  # just because its opposite profile edge shares a bin. Select closest to bin midpoint.
+  bins=np.floor((q+1)/spacing).astype(np.int32);center=(bins+.5)*spacing-1;d=np.sum((q-center)**2,axis=1)
+  order=np.argsort(d,kind='stable');_,ix=np.unique(bins[order],axis=0,return_index=True)
+  rows.append(q[order[ix]])
+ # Macro curvature requires modest uniform interior coverage; high frequency geometry allocated at profile curves.
+ return np.concatenate([grid(48),*rows])
+def meshopt(fine,target,m,lib):
+ v,f=fine;p=np.ascontiguousarray(v[:,:3]);attr=np.concatenate([v[:,3:],(v[:,:2]+1)*.5,field(v[:,0],v[:,1],m)[:,None]*10],axis=1).astype(np.float32);attr=np.ascontiguousarray(attr);idx=f.ravel().copy();dst=np.empty_like(idx);lock=np.zeros(len(v),np.uint8);lock[:len(B)]=1
+ w=np.array([.35,.35,.35,.2,.2,.1],np.float32);err=C.c_float()
+ n=lib.simplify(dst.ctypes.data,idx.ctypes.data,len(idx),p.ctypes.data,len(v),attr.ctypes.data,w.ctypes.data,lock.ctypes.data,target*3,C.byref(err))
+ assert n>=3 and n%3==0
+ t=dst[:n].reshape(-1,3);assert set(np.unique(t))>=set(range(len(B)))
+ # actual triangulation boundary edge count & exact XY domain coverage; reject inverted facets.
+ q=v[t,:2].astype(float);cr=(q[:,1,0]-q[:,0,0])*(q[:,2,1]-q[:,0,1])-(q[:,1,1]-q[:,0,1])*(q[:,2,0]-q[:,0,0])
+ ed=np.sort(np.concatenate([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]]),axis=1);ue,counts=np.unique(ed,axis=0,return_counts=True);outer=ue[counts==1];expected=np.sort(np.stack([np.arange(len(B)),np.roll(np.arange(len(B)),-1)],1),axis=1)
+ audit=dict(error=float(err.value),inverted=int(np.count_nonzero(cr<=0)),border_same=set(map(tuple,outer))==set(map(tuple,expected)),nonmanifold=int(np.count_nonzero(counts>2)))
+ return (v,t),audit
+def triangles(mesh):v,t=mesh;return np.ascontiguousarray(v[t],np.float32)
+def generate(m,lib,spacing=.014):
+ t=time.time();fine=build(grid(512),m);base=build(grid(96),m,0)
+ adaptive=build(contour_points(m,spacing),m)
+ target=len(adaptive[1]);# ordinary near-matched uniform mesh at same fixed authored boundary
+ n0=int(np.sqrt(target/2));n=min(range(max(8,n0-4),n0+9),key=lambda k:abs(2*(len(grid(k))+len(B))-len(B)-2-target));uniform=build(grid(n),m)
+ # target exact adaptive count; meshopt locked border and normal/UV/material-distance attrs
+ simplified,audit=meshopt(fine,target,m,lib)
+ meshes=[base,uniform,fine,simplified,adaptive]
+ stats={'motif':m,'boundary_vertices':len(B),'uniform_n':n,'contour_spacing':spacing,'triangles':[len(x[1]) for x in meshes],'vertex_count':[len(np.unique(x[1])) for x in meshes],'meshopt':audit,'setup_seconds':time.time()-t}
+ return meshes,stats
