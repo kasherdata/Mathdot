@@ -1316,6 +1316,7 @@ The goal was math that nobody has published and that makes frames far cheaper or
 **Learned about detail where the eye is**
 
 - With a character about 170 pixels tall, textures above 512 and models above ten thousand triangles hardly show. A sharper shadow does. Big textures and fine models pay off in close-ups: about one texture dot per pixel is the useful limit.
+- Besides shadows, what shows at that distance is light and movement: a lamp the hero carries in the dark, spells that really light the scene and cast shadows, then cape, dust and footprints. Edge light by day and wide soft darkening in shade are not noticed. [Eight ideas with pictures](https://github.com/kasherdata/Mathdot/blob/review/claude-novel-math/mathdot/research/novel-math-2026-12-31/aura/README.md).
 - Don't assume that players look at their own character. In shooters up to 80 % of the looking time in fights went to enemies and explosions.
 
 **Failed or dropped**
