@@ -1,0 +1,7686 @@
+{
+  "rows": [
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2991,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1703,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1024,
+        "recordTransfersLower": 2048
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2944,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1577,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 4,
+        "items": 956,
+        "recordTransfersLower": 1912
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 889,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 382,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1024,
+        "recordTransfersLower": 2048
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 889,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 365,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 4,
+        "items": 956,
+        "recordTransfersLower": 1912
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 929,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 382,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1024,
+        "recordTransfersLower": 2048
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1409,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 348,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 4,
+        "items": 956,
+        "recordTransfersLower": 1912
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2777,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1611,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1024,
+        "recordTransfersLower": 2048
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2672,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1492,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 4,
+        "items": 956,
+        "recordTransfersLower": 1912
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1638,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1131,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1024,
+        "recordTransfersLower": 2048
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1628,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1167,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 4,
+        "items": 956,
+        "recordTransfersLower": 1912
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2282,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1346,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1024,
+        "recordTransfersLower": 2048
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2077,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1296,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 4,
+        "items": 956,
+        "recordTransfersLower": 1912
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3053,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1725,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 8,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2947,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1574,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 8,
+        "items": 1912,
+        "recordTransfersLower": 3824
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 889,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 382,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 8,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 889,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 365,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 8,
+        "items": 1912,
+        "recordTransfersLower": 3824
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 929,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 382,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 8,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1409,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 348,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 8,
+        "items": 1912,
+        "recordTransfersLower": 3824
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2890,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1704,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 8,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2949,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1574,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 8,
+        "items": 1912,
+        "recordTransfersLower": 3824
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1635,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1128,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 8,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1628,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1169,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 8,
+        "items": 1912,
+        "recordTransfersLower": 3824
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 256,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2449,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1435,
+        "recordTransfers": 1024
+      },
+      "radix": {
+        "passes": 8,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 2,
+      "n": 239,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2217,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 2048,
+        "localCompareNetworkProxy": 14336
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1357,
+        "recordTransfers": 956
+      },
+      "radix": {
+        "passes": 8,
+        "items": 1912,
+        "recordTransfersLower": 3824
+      },
+      "bitonic": {
+        "comparisons": 4608,
+        "globalStages": 1,
+        "localStages": 35,
+        "dispatches": 3,
+        "recordTransfersUpper": 1536
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 7019,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3938,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6965,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3786,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 1905,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 1020,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 1905,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 1003,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 2129,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 1020,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 3475,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 969,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6570,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3743,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6465,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3559,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 3403,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 2518,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 3392,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 2555,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 5318,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3117,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 5311,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3058,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 7037,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3960,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6978,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3787,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 1905,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 1020,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 1905,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 1003,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 2129,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 1020,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 3475,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 969,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6974,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3895,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6896,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3756,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 3385,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 2500,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 3377,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 2542,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 512,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 5877,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3301,
+        "recordTransfers": 3072
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 4,
+      "n": 495,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 5843,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 28672
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 3207,
+        "recordTransfers": 2970
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 3,
+        "localStages": 42,
+        "dispatches": 6,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 16965,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 8911,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 16881,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 8719,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 3937,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 2552,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 3937,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 2535,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 6313,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 2552,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 9179,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 2484,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 16009,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 8440,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 15857,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 8235,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 6897,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5512,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 6890,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5554,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 13352,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 7090,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 13305,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 7018,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 16955,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 8924,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 16938,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 8746,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 3937,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 2552,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 3937,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 2535,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 6313,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 2552,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 9179,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 2484,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 16861,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 8843,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 16767,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 8636,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 6897,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5512,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 6889,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5550,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1024,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 14324,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 7452,
+        "recordTransfers": 8192
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 128,
+      "k": 8,
+      "n": 1007,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 14267,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 57344
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 7352,
+        "recordTransfers": 8056
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 6,
+        "localStages": 49,
+        "dispatches": 10,
+        "recordTransfersUpper": 20480
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 6627,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 3948,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 6561,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 3774,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1785,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 766,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1785,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 749,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1829,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 766,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2729,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 732,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 5545,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 3556,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 5372,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 3341,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3285,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 2266,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3277,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 2486,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 4024,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 2779,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 4,
+        "items": 2048,
+        "recordTransfersLower": 4096
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3708,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 2791,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 4,
+        "items": 1980,
+        "recordTransfersLower": 3960
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 6545,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 3944,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 6602,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 3800,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1785,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 766,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1785,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 749,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 1829,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 766,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 2729,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 732,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 6422,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 3916,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 6476,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 3752,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3283,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 2264,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3275,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 2484,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 512,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 4871,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 3008,
+        "recordTransfers": 2048
+      },
+      "radix": {
+        "passes": 8,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 2,
+      "n": 495,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 4790,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 4096,
+        "localCompareNetworkProxy": 36864
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 2948,
+        "recordTransfers": 1980
+      },
+      "radix": {
+        "passes": 8,
+        "items": 3960,
+        "recordTransfersLower": 7920
+      },
+      "bitonic": {
+        "comparisons": 11520,
+        "globalStages": 1,
+        "localStages": 44,
+        "dispatches": 3,
+        "recordTransfersUpper": 3072
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 15108,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 8897,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 15095,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 8734,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 3825,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 2044,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 3825,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 2027,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 4073,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 2044,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6695,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 1993,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 13224,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 7872,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 13207,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 7825,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6837,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 5056,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6826,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 5257,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 10643,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 6413,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 10544,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 6417,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 15119,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 8913,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 15087,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 8715,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 3825,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 2044,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 3825,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 2027,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 4073,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 2044,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6695,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 1993,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 14860,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 8812,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 14983,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 8672,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6813,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 5032,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 6806,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 5243,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1024,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 11616,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 6862,
+        "recordTransfers": 6144
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 4,
+      "n": 1007,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 11209,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 73728
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 6799,
+        "recordTransfers": 6042
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 3,
+        "localStages": 52,
+        "dispatches": 6,
+        "recordTransfersUpper": 12288
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 34322,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 19854,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 34368,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 19705,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 7905,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5112,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 7905,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5095,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 8977,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5112,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 14708,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5044,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 30492,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 17682,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 30435,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 17704,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 13969,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 11176,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 13961,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 11379,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 23844,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 14532,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 23430,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 14522,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 34297,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 19882,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 34334,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 19681,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 7905,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5112,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 7905,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5095,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 8977,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5112,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 14708,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 5044,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 34146,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 19691,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 33937,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 19410,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 14057,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 11264,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 14046,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 11463,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2048,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 26378,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 15432,
+        "recordTransfers": 16384
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 256,
+      "k": 8,
+      "n": 2031,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 26387,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 147456
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 15348,
+        "recordTransfers": 16248
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 6,
+        "localStages": 60,
+        "dispatches": 10,
+        "recordTransfersUpper": 40960
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 14272,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 8891,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 14256,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 8721,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3577,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1534,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3577,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1517,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3625,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1534,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 5361,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1500,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 10109,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 7343,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 11093,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 7181,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 6617,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 4574,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 6607,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 5125,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 9159,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 5662,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4096,
+        "recordTransfersLower": 8192
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 8530,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 5780,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 4,
+        "items": 4028,
+        "recordTransfersLower": 8056
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 14379,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 8918,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 14158,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 8730,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3577,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1534,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3577,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1517,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 3625,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1534,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 5361,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 1500,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 13028,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 8480,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 12435,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 8311,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 6613,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 4570,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 6602,
+        "cutWindow": 2,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 5127,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1024,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 9751,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 6155,
+        "recordTransfers": 4096
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 2,
+      "n": 1007,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 7,
+        "cpuComparisons": 9089,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 8192,
+        "localCompareNetworkProxy": 92160
+      },
+      "merge": {
+        "passes": 2,
+        "comparisons": 6145,
+        "recordTransfers": 4028
+      },
+      "radix": {
+        "passes": 8,
+        "items": 8056,
+        "recordTransfersLower": 16112
+      },
+      "bitonic": {
+        "comparisons": 28160,
+        "globalStages": 1,
+        "localStages": 54,
+        "dispatches": 3,
+        "recordTransfersUpper": 6144
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 32334,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 19862,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 32353,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 19677,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 7665,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 4092,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 7665,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 4075,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 7937,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 4092,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 13107,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 4041,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 25847,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 16483,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 25987,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 16285,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 13737,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 10164,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 13726,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 10739,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 20783,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 13029,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8192,
+        "recordTransfersLower": 16384
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 20812,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 13138,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 4,
+        "items": 8124,
+        "recordTransfersLower": 16248
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 32387,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 19868,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 32337,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 19629,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 7665,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 4092,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 7665,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 4075,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 7937,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 4092,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 13107,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 4041,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 30539,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 19015,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 30554,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 18827,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 13641,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 10068,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 13632,
+        "cutWindow": 4,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 10616,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2048,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 22934,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 14023,
+        "recordTransfers": 12288
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 4,
+      "n": 2031,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 15,
+        "cpuComparisons": 22876,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 16384,
+        "localCompareNetworkProxy": 184320
+      },
+      "merge": {
+        "passes": 3,
+        "comparisons": 13995,
+        "recordTransfers": 12186
+      },
+      "radix": {
+        "passes": 8,
+        "items": 16248,
+        "recordTransfersLower": 32496
+      },
+      "bitonic": {
+        "comparisons": 67584,
+        "globalStages": 3,
+        "localStages": 63,
+        "dispatches": 6,
+        "recordTransfersUpper": 24576
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 72925,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 43816,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 73042,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 43617,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16316,
+        "recordTransfersLower": 32632
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 15841,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 10232,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 15841,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 10215,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16316,
+        "recordTransfersLower": 32632
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 17025,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 10232,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 28416,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 10164,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16316,
+        "recordTransfersLower": 32632
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 59306,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 36691,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 59572,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 36662,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16316,
+        "recordTransfersLower": 32632
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 28033,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 22424,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 28022,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 22963,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16316,
+        "recordTransfersLower": 32632
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 46991,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 29474,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16384,
+        "recordTransfersLower": 32768
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 46937,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 29570,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 4,
+        "items": 16316,
+        "recordTransfersLower": 32632
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 72822,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 43806,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 72822,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 43580,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32632,
+        "recordTransfersLower": 65264
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 15841,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 10232,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 15841,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 10215,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32632,
+        "recordTransfersLower": 65264
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 17025,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 10232,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 28416,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 10164,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32632,
+        "recordTransfersLower": 65264
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 69724,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 42022,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 69666,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 41841,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32632,
+        "recordTransfersLower": 65264
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 27697,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 22088,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 27689,
+        "cutWindow": 8,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 22697,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32632,
+        "recordTransfersLower": 65264
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4096,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 51062,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 31456,
+        "recordTransfers": 32768
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 8,
+      "n": 4079,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 31,
+        "cpuComparisons": 51052,
+        "cutWindow": 64,
+        "pass": 4,
+        "recordTransfers": 32768,
+        "localCompareNetworkProxy": 368640
+      },
+      "merge": {
+        "passes": 4,
+        "comparisons": 31424,
+        "recordTransfers": 32632
+      },
+      "radix": {
+        "passes": 8,
+        "items": 32632,
+        "recordTransfersLower": 65264
+      },
+      "bitonic": {
+        "comparisons": 159744,
+        "globalStages": 6,
+        "localStages": 72,
+        "dispatches": 10,
+        "recordTransfersUpper": 81920
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 163469,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 95717,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": false,
+      "kind": 0,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 163564,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 95598,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32700,
+        "recordTransfersLower": 65400
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 32193,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 24560,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": false,
+      "kind": 1,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 32193,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 24543,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32700,
+        "recordTransfersLower": 65400
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 36865,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 24560,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": false,
+      "kind": 2,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 56249,
+        "cutWindow": 32,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 24475,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32700,
+        "recordTransfersLower": 65400
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 134997,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 80981,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": false,
+      "kind": 3,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 135520,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 80587,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32700,
+        "recordTransfersLower": 65400
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 56353,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 48720,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": false,
+      "kind": 4,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 56341,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 49295,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32700,
+        "recordTransfersLower": 65400
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 99714,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 65774,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32768,
+        "recordTransfersLower": 65536
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": false,
+      "kind": 5,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 100334,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 65861,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 4,
+        "items": 32700,
+        "recordTransfersLower": 65400
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 163646,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 95798,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65536,
+        "recordTransfersLower": 131072
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": true,
+      "kind": 0,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 163579,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 95610,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65400,
+        "recordTransfersLower": 130800
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 32193,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 24560,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65536,
+        "recordTransfersLower": 131072
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": true,
+      "kind": 1,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 32193,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 24543,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65400,
+        "recordTransfersLower": 130800
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 36865,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 24560,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65536,
+        "recordTransfersLower": 131072
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": true,
+      "kind": 2,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 56249,
+        "cutWindow": 32,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 24475,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65400,
+        "recordTransfersLower": 130800
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 156530,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 91933,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65536,
+        "recordTransfersLower": 131072
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": true,
+      "kind": 3,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 155786,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 91725,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65400,
+        "recordTransfersLower": 130800
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 56289,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 48656,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65536,
+        "recordTransfersLower": 131072
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": true,
+      "kind": 4,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 56280,
+        "cutWindow": 16,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 49217,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65400,
+        "recordTransfersLower": 130800
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8192,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 109899,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 69745,
+        "recordTransfers": 81920
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65536,
+        "recordTransfersLower": 131072
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    },
+    {
+      "b": 512,
+      "k": 16,
+      "n": 8175,
+      "wide": true,
+      "kind": 5,
+      "lift": {
+        "calls": 63,
+        "cpuComparisons": 110383,
+        "cutWindow": 256,
+        "pass": 4,
+        "recordTransfers": 65536,
+        "localCompareNetworkProxy": 737280
+      },
+      "merge": {
+        "passes": 5,
+        "comparisons": 69693,
+        "recordTransfers": 81750
+      },
+      "radix": {
+        "passes": 8,
+        "items": 65400,
+        "recordTransfersLower": 130800
+      },
+      "bitonic": {
+        "comparisons": 372736,
+        "globalStages": 10,
+        "localStages": 81,
+        "dispatches": 15,
+        "recordTransfersUpper": 245760
+      }
+    }
+  ],
+  "bad": 0,
+  "refused": 2
+}
