@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,521 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,553 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -220,3 +220,7 @@ Prior canonical pin `9effea0e07a4b0f23b8793be0fee3f1188858bb4`. Independently re
 ## 77th batch
 
 Prior canonical pin `4a4b61c113a660a9aea3059372e646a100e4235a`. Independently refetched TSV01–76+17 separate IDs exactly2,489;32 unique new rows zero overlap. [Positive products source receipt](https://github.com/kasherdata/Mathdot/tree/521c0c63315c46af71025ceeb521822065b647e5/mathdot/research/public-proof-intake-grumbus-2521-positive-products), TSV77 source blob2857469a98d9b07d0eb3eadd86d2104679eac38d,64 source anchors registercc534fe2401a0a516328de1abcfef185432edc04,28,060 LF split lines. **2,521/11,003 cumulative, 8,482 remaining.** Future dedup01–77+17 union. Conditional positive opacity products, valid periodic spectral covariance, spectral tail bounds, ordinary exponential/SVD/native methods first. No proof verification, implementation or performance claim.
+
+## 78th batch
+
+Prior canonical pin `78d75c039a9718845965128608a3715d7593e523`. Independently refetched TSV01–77+17 separate IDs exactly2,521;32 unique new rows zero overlap. [Moment-mixture source receipt](https://github.com/kasherdata/Mathdot/tree/8d408ecf945aca9d8686740c34ad9abccb496162/mathdot/research/public-proof-intake-grumbus-2553-moment-mixtures), TSV78 source blob1793d64827982a5e6f8e896beef62fe77e5453b6,64 anchors registerf305d6c1f04686080649b944442e242b5729268f,29,456 LF split lines. **2,553/11,003 cumulative, 8,450 remaining.** Future dedup01–78+17 union. Conditional homogeneous decoder scaling, exact covariance mixture, uniform complete graph mean reduction, stable quadratic roots and fractional temporal variance. Ordinary per-channel calibration, Chan/Welford, native integrators first. No proof verification, implementation, GPU or speed claim.
