@@ -24,7 +24,7 @@ vec3 oct_dir(float packed){
 }
 // Panorama generated in exactly this object-local direction convention.
 vec3 env_read(vec3 d){
-  vec2 uv=vec2(mod(atan(d.x,-d.z)+2.0*PI,2.0*PI)/(2.0*PI),acos(clamp(d.y,-1.0,1.0))/PI);
+  vec2 uv=vec2(mod(atan(d.x,-d.z)+2.0*PI,2.0*PI)/(2.0*PI),clamp(acos(clamp(d.y,-1.0,1.0))/PI,0.5/512.0,1.0-0.5/512.0));
   return textureLod(env_map,uv,0.0).rgb;
 }
 float entry_fresnel(float c){
