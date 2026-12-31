@@ -1,0 +1,104 @@
+6d04f8442172d55a6a489af3efbe8cd6dc47d0a6494479a505464678de1f26aa  weather_facade/assets/Diffuse.png
+3a8f65bc373028e0bc1dec54cc2f1ffc213e169984d6f976f1cb49f7565eeb21  weather_facade/assets/Rough.png
+db029b8cdb754eb503f0d29dd70ef4ea2615fafb9010bf25e6e9d065190f08e4  weather_facade/assets/nor_gl.png
+11c62bd1cf9dbf5c5122eef3ff0719d3648bd3018c03fa622e938b4512737ae2  weather_facade/maps/aged_base.png
+04736a27b8615b4bbf5cf07ff826ca86f790143190069ff5a6436d5f16348e2d  weather_facade/maps/aged_rough.png
+e534f2586339901baf83c0cac60c50c7b57a9f11bd8bd11cea0b28d12ba8513e  weather_facade/maps/manual_base.png
+8ae9c07ac287ede94a36c5aad5769f62390e73a37affaa3a42e3923eea5029c6  weather_facade/maps/manual_rough.png
+26eb41d3d5567e6f41bc88a7e2fd108e1c88c0cf8b88532d7c4fba5fdf1d9eb3  weather_facade/maps/normal.png
+e202db8c37856d0defc7d28e650a212da1f248be99b151acbc364c8f91c09b48  weather_facade/maps/site_base.png
+aef0b4742c33b312127397dee8d8836492e865e55fe3dc739b55d4425851d685  weather_facade/maps/site_rough.png
+bcc875cf2cfbad79a7971df539262d435ac3a32315b10a4271079bfac599ed64  weather_facade/out/aged.png
+1f26a063758b534b488d00d3d10494fc706609bafbce7637a9b55f5e9d6f7202  weather_facade/out/manual.png
+17ce72ad3e172ada7b317b5d2e97fda93f756b2b1b7046b2ed5bf3786c39a46b  weather_facade/out/site.png
+9b0e51bc3160e97b939db07100a64f455ae1d8ccc12c7aea7e46b554d4eb1cbd  weather_facade/out/sheet.jpg
+RESULT aged 15.920966521000082
+RESULT manual 12.214629609999974
+RESULT site 15.069176260999939
+META {"wall_width": 6, "wall_height": 3.8, "wall_thickness": 0.35, "arch_centers": [-2, 0, 2], "arch_radius": 0.65, "spring": 1.6, "geom_vertex_count": 1812, "geom_face_count": 453, "texture_size": [512, 512], "modes": ["aged", "manual", "site"], "resolution": [640, 360], "spp": 48, "seed": 278}
+{
+  "aged": {
+    "means": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "p95": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maxima": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "valid_wall_pixels": 167674
+  },
+  "manual": {
+    "means": [
+      0.051642045174024404,
+      0.036369440771682776,
+      0.03350564162673543
+    ],
+    "p95": [
+      0.23797366858941488,
+      0.2937032495237764,
+      0.23925848623590223
+    ],
+    "maxima": [
+      0.6039215974084605,
+      0.916785198184432,
+      0.3494313185585283
+    ],
+    "valid_wall_pixels": 167674
+  },
+  "site": {
+    "means": [
+      0.05164204517404331,
+      0.03636944077168559,
+      0.03350564162677924
+    ],
+    "p95": [
+      0.10616043205575997,
+      0.24359653011976798,
+      0.08268097045646527
+    ],
+    "maxima": [
+      0.1151738162319816,
+      0.916785198184432,
+      0.08268097045646527
+    ],
+    "valid_wall_pixels": 167674,
+    "dose_match_scales": [
+      0.15713166738049722,
+      1.4592557060240665,
+      0.08268097045646527
+    ],
+    "dose_match_max_abs_error": 4.381217610927024e-14
+  }
+}{
+  "n": 512,
+  "return_fraction": 0.08,
+  "incoming": 8.709308326111728,
+  "deposited": 5.799917302927707,
+  "exit_mass": 2.9093910231840234,
+  "conservation_residual": -2.220446049250313e-15,
+  "backflow_mass": 0.057791999999999996,
+  "solid_pixels": 167674,
+  "mean_mask": 0.2757724967796709,
+  "min_mask": 0.07546835916909554,
+  "max_mask": 0.6534137467324801
+}{
+  "n": 512,
+  "return_fraction": 0.0,
+  "incoming": 8.651516326111729,
+  "deposited": 5.744269604768304,
+  "exit_mass": 2.9072467213434265,
+  "conservation_residual": -1.7763568394002505e-15,
+  "backflow_mass": 0.0,
+  "solid_pixels": 167674,
+  "mean_mask": 0.2742700805898135,
+  "min_mask": 0.07546835916909554,
+  "max_mask": 0.6532779136259556
+}
