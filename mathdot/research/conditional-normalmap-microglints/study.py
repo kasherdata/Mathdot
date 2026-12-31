@@ -193,6 +193,7 @@ def conditional(ps,tile,cluster,L,alpha,F0,x,y,w,S,tol=.005):
     ok=(np.max(hi-lo,axis=-1)<=tol)&~bad
     # Reference comparison ideal sampled vs cone support bounds; do not certify hardware.
     vio=int(np.sum((tile[ok]<lo[ok]-2e-5)|(tile[ok]>hi[ok]+2e-5)))
+    rep_vio=int(np.sum((mean[ok]<lo[ok]-2e-5)|(mean[ok]>hi[ok]+2e-5)))
     actual=np.where(ok[...,None],mean,tile)
     tx0=np.ceil((x-w/2)/TILE).astype(int);ty0=np.ceil((y-w/2)/TILE).astype(int)
     tx1=np.floor((x+w/2)/TILE).astype(int);ty1=np.floor((y+w/2)/TILE).astype(int)
@@ -207,9 +208,24 @@ def conditional(ps,tile,cluster,L,alpha,F0,x,y,w,S,tol=.005):
     # Fixed-light cache separate: can reuse actual tile response once per pose.
     K=cluster[2].shape[1]
     dense_work=(w*S)**2
+    def boundary_axis(centers):
+        chosen=np.zeros(N*S,bool)
+        for q in centers:
+            a=q-w/2;b=q+w/2
+            left=min(b,np.ceil(a/TILE)*TILE)
+            right=max(a,np.floor(b/TILE)*TILE)
+            for u,v in ((a,left),(right,b)):
+                if v>u:
+                    ids=np.arange(int(np.floor(u*S)),int(np.ceil(v*S)))
+                    chosen[ids%(N*S)]=True
+        return chosen
+    bx=boundary_axis(x[0]);by=boundary_axis(y[:,0])
+    Q=TILE*S;bcx=bx.reshape(c,Q).sum(1);bcy=by.reshape(c,Q).sum(1)
+    cached_boundaries=bcx[None,:]*Q+bcy[:,None]*Q-bcy[:,None]*bcx[None,:]
+    cached_raw=int(np.where(ok,cached_boundaries,Q*Q).sum())
     modeled_work=dense_work-good*(TILE*S)**2+nfull*K
     unguarded=full+box(sat(mean-tile),tx0,ty0,tx1,ty1)*TILE*TILE/(w*w)
-    return full+full_delta,unguarded,ok,{"accepted_tiles":int(ok.sum()),"tile_count":int(ok.size),"admitted_full_tiles_per_pixel":float(good.mean()),"full_tiles_per_pixel":float(nfull.mean()),"raw_dense_samples_per_pixel":dense_work,"candidate_logical_samples_per_pixel":float(modeled_work.mean()),"interval_violations_vs_finite_dense_ref":vio,"metadata_bytes":int(cluster[3]),"cached_raw_tile_samples":int((~ok).sum()*(TILE*S)**2),"cached_group_evals":int(ok.size*K)}
+    return full+full_delta,unguarded,ok,{"accepted_tiles":int(ok.sum()),"tile_count":int(ok.size),"admitted_full_tiles_per_pixel":float(good.mean()),"full_tiles_per_pixel":float(nfull.mean()),"raw_dense_samples_per_pixel":dense_work,"candidate_logical_samples_per_pixel":float(modeled_work.mean()),"interval_violations_vs_finite_dense_ref":vio,"representative_interval_violations":rep_vio,"cached_unique_raw_samples_plus_groups":cached_raw+ok.size*K,"cached_full_source_samples":(N*S)**2,"cached_boundary_axis_fraction":[float(bx.mean()),float(by.mean())],"metadata_bytes":int(cluster[3]),"cached_raw_tile_samples":int((~ok).sum()*(TILE*S)**2),"cached_group_evals":int(ok.size*K)}
 def moments(src,x,y,w,S=4,nearest=False):
     q=(np.arange(N*S,dtype=np.float32)+.5)/S
     ps=np.zeros((N*S+1,N*S+1,8),np.float64)
