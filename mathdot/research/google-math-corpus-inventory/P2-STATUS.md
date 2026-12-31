@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,746 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,773 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -108,3 +108,7 @@ Prior canonical pin `56d4a0b76718c873f663f18afb92bdef95cf90f1`. Independently re
 ## 49th batch
 
 Prior canonical pin `f7720b52a7b63d325dba4100b9313debecf665bc`. Independently refetched TSV01–48+17 separate IDs exactly1,719; 27 unique new rows zero overlap. [Exact cross-domain source receipt](https://github.com/kasherdata/Mathdot/tree/eba0794df5b28b77ae6f72c1ab0236889a30b66d/mathdot/research/public-proof-intake-grumbus-1746-cross-domain), TSV49 verbatim blobc920b4151d1cc19ad78189ee4566e122d9b6babe,54 actual anchors register3ad2aeb68d19ab74ced423d59ae9dd69118766fc,25,040 LF-split module lines. **1,746/11,003 cumulative, 9,257 remaining.** Future dedup01–49+17 union. Known basis Gram domain transfer and conservation/rank caution, no approval of novel method, measured rendering, FPS or proof verification.
+
+## 50th batch
+
+Previous canonical pin `e7ed75ce36771c2d1d24a7df15394cb9e307d547`; independent refetch TSV01–49+17 IDs exact1,746, 27 new distinct zero overlap. [Exact local approximation source receipt](https://github.com/kasherdata/Mathdot/tree/fd14d8432f13d043925e0fc7d7129cb6553dccf8/mathdot/research/public-proof-intake-grumbus-1773-local-approximation), TSV50 blob d5ff9665fcf33dc365793fa068d9a3fbdc058412; 54 selected actual anchors register66fb35a78b679aa115021d3c408a371c124e9ac4,20,753 LF split module lines. **1,773/11,003 cumulative, 9,230 remaining.** Future dedup01–50+17 union. Known smooth authored LUT error/variation and subspace fit residual bounds conditional; no measured graphics/FPS/proof verification.
