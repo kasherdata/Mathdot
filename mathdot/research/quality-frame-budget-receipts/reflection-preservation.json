@@ -1,0 +1,112 @@
+{
+  "d3d12": {
+    "full_sha": "7bf0e02f6df83a72379ae301d463164395374f59",
+    "size": [
+      1280,
+      720
+    ],
+    "targets": {
+      "native": {
+        "sha": "37561ae4e71f182c0518a20ec584ac5df0207925",
+        "regions": {
+          "whole": {
+            "MAE_code": 7.566349826388889,
+            "RMSE_code": 16.425277216112896,
+            "P95_max_channel_code": 51,
+            "pixels_over_10_pct": 30.05154079861111
+          },
+          "floor": {
+            "MAE_code": 13.164477996254682,
+            "RMSE_code": 21.118033445623833,
+            "P95_max_channel_code": 68,
+            "pixels_over_10_pct": 61.71202013108614
+          },
+          "sphere_band": {
+            "MAE_code": 14.625684864276408,
+            "RMSE_code": 26.50726182419817,
+            "P95_max_channel_code": 69,
+            "pixels_over_10_pct": 49.14960826655721
+          }
+        }
+      },
+      "quarter": {
+        "sha": "08ccc68cb4327137c3cdcfa6dd73f1ae16a6f228",
+        "regions": {
+          "whole": {
+            "MAE_code": 1.1899327256944445,
+            "RMSE_code": 2.3782595200918273,
+            "P95_max_channel_code": 5,
+            "pixels_over_10_pct": 0.7196180555555556
+          },
+          "floor": {
+            "MAE_code": 0.8416227762172285,
+            "RMSE_code": 1.4865328006734841,
+            "P95_max_channel_code": 4,
+            "pixels_over_10_pct": 0.13810861423220974
+          },
+          "sphere_band": {
+            "MAE_code": 2.2945883080803573,
+            "RMSE_code": 5.462288558056146,
+            "P95_max_channel_code": 9,
+            "pixels_over_10_pct": 3.7834847322113756
+          }
+        }
+      }
+    }
+  },
+  "vulkan": {
+    "full_sha": "7b853d4cce4fbc7f2fe4c9d291374b02f0467858",
+    "size": [
+      1280,
+      720
+    ],
+    "targets": {
+      "native": {
+        "sha": "509bd1568ee9552d8df4a5fad3d4ee4d2edb9fad",
+        "regions": {
+          "whole": {
+            "MAE_code": 7.033120659722222,
+            "RMSE_code": 14.102887092169842,
+            "P95_max_channel_code": 41,
+            "pixels_over_10_pct": 31.175130208333336
+          },
+          "floor": {
+            "MAE_code": 12.88213366104869,
+            "RMSE_code": 19.583839044390764,
+            "P95_max_channel_code": 58,
+            "pixels_over_10_pct": 65.11967462546816
+          },
+          "sphere_band": {
+            "MAE_code": 12.175027810992331,
+            "RMSE_code": 20.815403405251903,
+            "P95_max_channel_code": 61,
+            "pixels_over_10_pct": 48.471436474934414
+          }
+        }
+      },
+      "quarter": {
+        "sha": "c929ca23c4836799ea933adb1b88f6c94301c2bc",
+        "regions": {
+          "whole": {
+            "MAE_code": 1.0350947627314815,
+            "RMSE_code": 2.363789483727269,
+            "P95_max_channel_code": 5,
+            "pixels_over_10_pct": 0.7374131944444444
+          },
+          "floor": {
+            "MAE_code": 0.7962585830212234,
+            "RMSE_code": 1.543981711547455,
+            "P95_max_channel_code": 4,
+            "pixels_over_10_pct": 0.2756320224719101
+          },
+          "sphere_band": {
+            "MAE_code": 2.4819421888292017,
+            "RMSE_code": 6.387457407554761,
+            "P95_max_channel_code": 11,
+            "pixels_over_10_pct": 5.577070654792712
+          }
+        }
+      }
+    }
+  }
+}
