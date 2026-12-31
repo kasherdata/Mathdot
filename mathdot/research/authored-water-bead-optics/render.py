@@ -110,8 +110,8 @@ def mat(mode,images):
  vein=mathn('MULTIPLY',mathn('SUBTRACT',1,smooth(vein,.028,.105)),.74)
  pattern=mathn('MAXIMUM',main,vein)
  shade=mathn('ADD',mathn('MULTIPLY',a,.75),mathn('MULTIPLY',b,.25))
- color=mix((.012,.072,.013,1),(.065,.26,.035,1),shade)
- mm=nt.nodes.new('ShaderNodeMixRGB');link(pattern,mm.inputs[0]);link(color,mm.inputs[1]);mm.inputs[2].default_value=(.12,.29,.045,1);color=mm.outputs[0]
+ color=mix((.009,.041,.005,1),(.042,.15,.018,1),shade)
+ mm=nt.nodes.new('ShaderNodeMixRGB');link(pattern,mm.inputs[0]);link(color,mm.inputs[1]);mm.inputs[2].default_value=(.075,.18,.024,1);color=mm.outputs[0]
  grain=mathn('ADD',mathn('MULTIPLY',fine,.25),mathn('MULTIPLY',pattern,.75))
  bump=nt.nodes.new('ShaderNodeBump');link(grain,bump.inputs['Height']);bump.inputs['Distance'].default_value=.000045;bump.inputs['Strength'].default_value=.7
  bs=nt.nodes.new('ShaderNodeBsdfPrincipled');link(color,bs.inputs['Base Color']);bs.inputs['IOR'].default_value=1.46;bs.inputs['Roughness'].default_value=.37
@@ -142,13 +142,13 @@ def run():
  bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
  sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.use_denoising=False;sc.cycles.samples=48;sc.cycles.max_bounces=12;sc.cycles.transmission_bounces=8;sc.cycles.use_adaptive_sampling=True;sc.cycles.adaptive_threshold=.025
  sc.render.threads_mode='FIXED';sc.render.threads=4;sc.render.film_transparent=True;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast'
- sc.world.use_nodes=True;sc.world.node_tree.nodes.get('Background').inputs[0].default_value=(.23,.34,.29,1);sc.world.node_tree.nodes.get('Background').inputs[1].default_value=.22
+ sc.world.use_nodes=True;sc.world.node_tree.nodes.get('Background').inputs[0].default_value=(.32,.37,.31,1);sc.world.node_tree.nodes.get('Background').inputs[1].default_value=.32
  ob=leaf();items=droplets();images=texture(items);waterob=capmesh(items,water())
  mats={n:mat(n,images) for n in ['dry','film','bump_beads']};ob.data.materials.append(mats['dry'])
  print('DROPLETS',len(items),'footprint radius_mm',min(q[2] for q in items)*1000,max(q[2] for q in items)*1000,'theta deg',min(q[3] for q in items)*180/PI,max(q[3] for q in items)*180/PI,flush=True)
  cd=bpy.data.cameras.new('Macro camera');cd.type='ORTHO';cd.ortho_scale=.056;cd.clip_start=.001;cd.clip_end=2
  cam=bpy.data.objects.new('Macro camera',cd);bpy.context.collection.objects.link(cam);sc.camera=cam
- key=light('Broad softbox',(-.035,-.025,.055),.16,.026,(1,.93,.80));rim=light('Narrow grazing light',(.036,.024,.016),.055,.014,(.80,.90,1));fill=light('Fill',(.01,-.035,.024),.015,.035,(.82,.92,1))
+ key=light('Broad softbox',(-.035,-.025,.055),.12,.026,(1,.93,.80));key.data.shape='RECTANGLE';key.data.size=.014;key.data.size_y=.044;rim=light('Narrow grazing light',(.036,.024,.016),.055,.014,(.80,.90,1));fill=light('Fill',(.01,-.035,.024),.015,.035,(.82,.92,1))
  def render(view,mode,res,spp):
   sc.cycles.samples=spp;sc.cycles.seed=1337;sc.render.resolution_x=res;sc.render.resolution_y=res
   waterob.hide_render=mode!='geometry';ob.data.materials[0]=mats['dry' if mode=='geometry' else mode]
@@ -156,10 +156,10 @@ def run():
  quick='--quick' in args
  views=['front'] if quick else ['front','oblique','grazing']
  for view in views:
-  if view=='front':cam.location=(.014,-.023,.09);key.location=(-.035,-.025,.055);key.data.energy=.16;rim.data.energy=.045
+  if view=='front':cam.location=(.014,-.023,.09);key.location=(-.035,-.025,.055);key.data.energy=.10;rim.data.energy=.045
   elif view=='oblique':cam.location=(-.041,-.037,.065);key.location=(.035,-.018,.055);key.data.energy=.16;rim.data.energy=.035
   else:cam.location=(.045,-.043,.034);key.location=(-.042,.02,.025);key.data.energy=.085;rim.data.energy=.075
   aim(cam);aim(key)
   for mode in ['dry','film','bump_beads','geometry']:
-   render(view,mode,256 if quick else 384,24 if quick else 64)
+   render(view,mode,256 if quick else 384,24 if quick else 128)
 if __name__=='__main__':run()
