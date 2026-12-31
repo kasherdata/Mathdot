@@ -56,6 +56,19 @@ def practical_hold(depth,subject_alpha,depth_ref,focus,coefficient,bg_depth=None
     transition=max(.001,far-end)
     x=smooth(end,end+transition,depth)*blur
     return x.astype(np.float32),blur,{"far_begin":end,"far_transition":transition,"amount":blur/64.,"near_enabled":False,"matched_reference_background_median":far}
+def practical_far_physical_hold(depth,subject_alpha,focus,coefficient,bg_depth=None):
+    # Existing CameraAttributesPractical: far negative transition, near disabled with
+    # positive transition, far_begin protected subject depth, amount independently matched
+    # to lens radius at real background median. No renderer change.
+    z=depth[(subject_alpha>.5)&np.isfinite(depth)&(depth>0)]
+    begin=max(focus,float(np.quantile(z,.99))) if len(z) else focus
+    bg=depth[(subject_alpha<.01)&np.isfinite(depth)&(depth>begin)] if bg_depth is None else bg_depth[np.isfinite(bg_depth)&(bg_depth>begin)]
+    med=float(np.median(bg)) if len(bg) else begin+1
+    target=max(0.,coefficient*(med-focus)/med)
+    scale=target/max(1e-6,(med-begin)/med)
+    if scale>64:raise ValueError("Far-only matching amount > native practical maximum")
+    radius=np.where(depth>begin,scale*(depth-begin)/np.maximum(depth,1e-6),0.)
+    return radius.astype(np.float32),scale,{"far_begin":begin,"far_transition":-1,"amount":scale/64.,"near_enabled":False,"near_transition":1.0,"matched_reference_background_median":med}
 def pack(rgb,coc):
     return half(np.concatenate((rgb,coc[...,None]),axis=-1))
 def weighted_dir(a,H,W,dx,dy,max_radius,steps,phase=.5):
@@ -167,8 +180,9 @@ def evaluate(data,meta,emit=False):
     host.update({"godot_matched_fov_focal_mm":godot_focal,"godot_matched_lens_radius_fstop":godot_stop,"literal_as_if_blender_lens_host":raw_host})
     mat,matcap=physical_matched(depth,focus,coef)
     hold,holdcap,holdparams=practical_hold(depth,alpha,ref,focus,coef,data.get("background_depth"))
+    phyhold,phyholdcap,phyholdparams=practical_far_physical_hold(depth,alpha,focus,coef,data.get("background_depth"))
     out={"pinhole":rgb};cost={}
-    for label,b,r in [("physical camera matched FOV+lens",lit,cap),("physical matched",mat,matcap),("practical far hold",hold,holdcap)]:
+    for label,b,r in [("physical camera matched FOV+lens",lit,cap),("physical matched",mat,matcap),("practical far hold",hold,holdcap),("practical far physical hold",phyhold,phyholdcap)]:
         q,c=native_separable(rgb,b,r,"hex",1);out[label+" low hex"]=q;cost[label+" low hex"]=c
         q,c=native_separable(rgb,b,r,"hex",3);out[label+" high hex"]=q;cost[label+" high hex"]=c
         q,c=native_circle(rgb,b,r,3);out[label+" high circle"]=q;cost[label+" high circle"]=c
@@ -198,7 +212,7 @@ def evaluate(data,meta,emit=False):
             out["actual aperture independent layers"]=layer_comp(data["subject_dof_premult"],data["subject_dof_alpha"],data["background_dof"])
     masks=regions(alpha,data.get("hair_mask"),data.get("face_mask"),meta.get("face_rect"),meta.get("hair_rect"))
     source_layer_checks={k:metrics({k:v},rgb,masks)[k] for k,v in out.items() if k in ("known independent layers pinhole","known layer preserved pinhole")}
-    row={"source_layer_composite_vs_actual_pinhole":source_layer_checks,"name":meta.get("name","portrait"),"size":list(rgb.shape[:2][::-1]),"host_physical":host,"matched_coefficient_px":coef,"matched_native_amount":coef/64,"practical_far_hold":holdparams,"reference_aperture_radius_m":radius,"actual_depth_coc_range":[float(np.nanmin(coc)),float(np.nanmax(coc))],"subject_coc_p95":float(np.quantile(np.abs(coc[alpha>.5]),.95)),"metrics":metrics(out,ref,masks),"face_detail":detail(out,ref,rgb,masks.get("authored_face_roi",masks["subject_interior"])),"cost":cost}
+    row={"source_layer_composite_vs_actual_pinhole":source_layer_checks,"name":meta.get("name","portrait"),"size":list(rgb.shape[:2][::-1]),"host_physical":host,"matched_coefficient_px":coef,"matched_native_amount":coef/64,"practical_far_hold":holdparams,"practical_far_physical_hold":phyholdparams,"reference_aperture_radius_m":radius,"actual_depth_coc_range":[float(np.nanmin(coc)),float(np.nanmax(coc))],"subject_coc_p95":float(np.quantile(np.abs(coc[alpha>.5]),.95)),"metrics":metrics(out,ref,masks),"face_detail":detail(out,ref,rgb,masks.get("authored_face_roi",masks["subject_interior"])),"cost":cost}
     if emit:
         for key,v in out.items():output_jpeg(v,key.replace(" ","-")+".jpg")
         output_jpeg(ref,"reference.jpg")
