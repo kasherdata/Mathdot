@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,315 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,345 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -192,3 +192,7 @@ Prior canonical pin `380a5d268c75f9592e2667763d1b889002a20034`. Independently re
 ## 70th batch
 
 Prior canonical pin `44654ff565be0e57c366240ff31ce9a5ada72980`. Independently refetched TSV01–69+17 separate IDs exactly2,285;30 unique new rows zero overlap. [Exact fading structure source receipt](https://github.com/kasherdata/Mathdot/tree/f80b3b215ae69f01781910da63761ac30fab38e9/mathdot/research/public-proof-intake-grumbus-2315-fading-structure), TSV70 verbatim blob ea801b7b562a4d8e801dac8eacc4260e654ec89a,60 actual anchors register038e94fac43577ac7f5a38ff07f1e85ac5f303f9,29,745 split module lines. **2,315/11,003 cumulative, 8,688 remaining.** Future dedup01–70+17 union. Conditional harmonic graph extension and linear causal filter recurrence/fading history; ordinary stable exact methods strong, no nonlinear super-res, positivity or physics extrapolation. No proof/GPU/engine/performance validation.
+
+## 71st batch
+
+Prior canonical pin `810215ee08a72770daa40e515c718ced0f85f382`. Independently refetched TSV01–70+17 separately tracked IDs exactly2,315;30 unique new rows zero overlap. [Exact residual moments source receipt](https://github.com/kasherdata/Mathdot/tree/52d8966a301cd6f42c443547e3773aedcb5b3965/mathdot/research/public-proof-intake-grumbus-2345-residual-moments), TSV71 verbatim blob95338220f029c666bfea8ab415cefdbbc492290a,60 actual anchors register853c0c76a3353776e10eac1b0e72622b5eadd93c,29,104 split lines. **2,345/11,003 cumulative, 8,658 remaining.** Future dedup01–71+17 union. Conditional Gaussian polynomial Fourier moments, averaged-Jacobian residual and finite-difference regularity guards; ordinary analytic/FFT/convex projection and precision baseline. No proof verification, engine, native GPU or performance claim.
