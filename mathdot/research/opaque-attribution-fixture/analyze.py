@@ -34,9 +34,10 @@ def compare(root,rows):
     effect_change=A[0]["prepass"]!=B[0]["prepass"] and ("forced" in A[0]["prepass"] or "forced" in B[0]["prepass"])
     # Deliberately strict display-code parity proxy. Any discrepancy is reported, not hidden.
     bound=max(1.,va["max_code"],vb["max_code"])
-    near_parity=all(x["max_code"]<=bound and x["mae_code"]<=max(.1,va["mae_code"],vb["mae_code"]) for x in ab)
+    within_repeat_noise=all(x["max_code"]<=bound and x["mae_code"]<=max(.1,va["mae_code"],vb["mae_code"]) for x in ab)
+    near_parity=all(x["max_code"]<=1. and x["mae_code"]<=.1 for x in ab)
     marker_ok=all(r["attribution_valid"] and r["opaque_marker_seen"] for r in rows)
-    return {"factor":rows[0]["factor"],"rep":rows[0]["rep"],"A_config":A[0]["requested"],"B_config":B[0]["requested"],"A_engine_counters":engine_counts(A[0]),"B_engine_counters":engine_counts(B[0]),"A_A_visual_noise":va,"B_B_visual_noise":vb,"AB_visual":ab,"near_parity":near_parity,"effect_change_diagnostic_not_parity":effect_change,"attribution_valid":marker_ok,"metrics":metrics,"warning":"Public engine counters are not pixel/vertex shader invocations; actual pipeline counters need external capture. Pass marker intervals are not exclusive hardware execution times."}
+    return {"factor":rows[0]["factor"],"rep":rows[0]["rep"],"A_config":A[0]["requested"],"B_config":B[0]["requested"],"A_engine_counters":engine_counts(A[0]),"B_engine_counters":engine_counts(B[0]),"A_A_visual_noise":va,"B_B_visual_noise":vb,"AB_visual":ab,"near_parity":near_parity,"within_repeat_noise":within_repeat_noise,"effect_change_diagnostic_not_parity":effect_change,"attribution_valid":marker_ok,"metrics":metrics,"warning":"Public engine counters are not pixel/vertex shader invocations; actual pipeline counters need external capture. Pass marker intervals are not exclusive hardware execution times."}
 def main():
     p=argparse.ArgumentParser();p.add_argument("out");a=p.parse_args();root=pathlib.Path(a.out)
     rows=json.loads((root/"summary.json").read_text());groups={}
