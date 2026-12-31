@@ -1,0 +1,13 @@
+; Standalone synthetic native author fixture, never user project.
+config_version=5
+[application]
+config/name="Mathdot authored engraved inlay local-repair fixture"
+[display]
+window/size/viewport_width=256
+window/size/viewport_height=256
+window/size/window_width_override=256
+window/size/window_height_override=256
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
