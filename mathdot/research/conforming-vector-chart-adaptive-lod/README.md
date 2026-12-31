@@ -1,0 +1,59 @@
+# Conforming adaptive vector-overhang triangulation (research only)
+
+**Broad triangle reduction HOLD; conditional exact planar-region allocation passes original localized synthetic author fixtures.** User priority is quality; do not lower detail unconditionally. Cloud Claude board blob f76a70a36bbc23cbae8fa59f1650c40594c8b953 checked. No engine, PC, production/shared files or main changes. Original authored 129×129 chart from [certified oblique vector displacement](https://github.com/kasherdata/Mathdot/tree/3db4299611f2bb3ba0bb899276cbf3d4c4d073db/mathdot/research/certified-oblique-vector-displacement). Separate from scalar height and prior codec work: **actual triangle reduction**, not source byte compression.
+
+## Conformity and source certificate
+
+Original geometry consists of 16,641 parameter-grid vertices, 32,768 triangles, 0.44×0.38 m physical parameter rectangle, actual 3D vector overhangs. Canonical diagonal orientation in each source cell. The adaptive binary rectangle split ranks worst sampled position and source face normal errors, chooses direction by child max and mean score; tests actual isotropic quadtree, uniform anisotropic axis grid selected by directional second-difference strength, ordinary error-driven global Delaunay, and pinned real meshoptimizer simplification (locked/unlocked border, normal attributes). To eliminate hanging seams, every leaf uses union of **all canonical source-grid points of adjacent rectangle boundaries**, then a conforming local Delaunay or original canonical diagonal at a unit cell. The actual output topology is independently verified with positive integer parameter triangle area, total doubled area 32768, paired oppositely oriented internal edge incidences, exactly full exterior rectangle boundary length512. The continuous partition can be understood via winding/degree: paired edges cancel and outside boundary winds once, nonnegative triangle orientation makes coverage count one at all non-edge interior query points. Explicit dropped, flipped and duplicate triangle controls refuse.
+
+For the actual candidate triangles, construct source/target piecewise affine overlay. On each common cell, error is affine, so Euclidean maximum is attained at overlay polygon vertices: original integer lattice vertices inside candidate triangles, candidate vertices and candidate edge intersections with source vertical/horizontal/diagonal (u−v integer) edges. Candidate edge crossings implemented via Python Fraction rational t; source and coarse positions interpolated from exact represented binary64 dyadics. Compare exact squared error to rational eps². This is **continuous source-relative positional error**, not only samples. For positive-area overlap source fine triangle/target coarse triangle pairs, exact integer SAT tests all edges and counts overlap, then compare signed normal dot against conservative exact rational cos² threshold (lower pi, alternating upper cosine polynomial through x^8). For exact eligible candidates sym(J projected)−μI positive definite at every candidate triangle, μ=1/16, with exact rational dyadic Jacobian. This sufficient oblique projection strong monotonicity gives injection on original convex domain, hence no self-intersection of certified single chart. Rough and known noninjective bad_cross source controls refuse (1606/9216 failed original source triangles). Ordinary native meshopt outputs may fold the *original parameter mapping* after simplifying physical geometry; this guard refuses and says **nothing about actual physical self-intersection** of those native LODs. It is not a visibility, material/collision/contact proof for arbitrary unrelated shapes. Keep exact geometry for unsupported chart topology, grazing or contact unless independently certified; no hidden detail recovery.
+
+Public math cross-lane context: [arXiv:2604.04026v1, quadratic saddle approximation, Theorems 1.1–1.4](https://arxiv.org/pdf/2604.04026). Its larger ~27% discontinuous density improvement does not apply to a watertight surface, because independent offset triangles produce gaps. Continuous parallelogram special case only ~3.2% asymptotic improvement and general continuous optimality conjectural, no finite charts guaranteed. Here actual shared-edge conformity is mandatory; no independent offsets. This work does not implement or claim the theorem's optimum.
+
+## Broad author detail results (quality first)
+
+93 topology rows, 138 overlay/eligibility rows, 1080 actual CPU perspective moving-view raster comparisons (3 source families × 5 requested budgets × 4 cameras ×3 poses ×6 alternatives). Reference is true full author geometry, normals retained at source selected vertices; no unrealistically perfect recovery of hidden detail. Actual isotropic quad sometimes has MORE triangles at nominal leaf budget, explicitly report counts. Strong native simplifier uses actual normal attributes, requested count matched within one when possible; lock boundary can refuse to reach tiny budgets because outer edge preserved. Ordinary meshopt source pin 6b1d9928daae3867beddb1110a99468b4b09cf34 with MIT header ff69785b52cc5ee481315925787546d9deeb30d8, allocator 058fbf3129cae10f91df463789e5b295e5fac093, simplifier 85c502524f439be82198dc451caba27a62b720de. Code wrappers from prior branch and no engine modifications.
+
+At largest tested broad ornate budget:
+| method | actual triangles | mean common depth RMS mm | mean smooth normal P95 ° | mean shading RMS |
+|---|---:|---:|---:|---:|
+| anisotropic tiles | 5860 | 5.317 | 62.008 | .218 |
+| ordinary Delaunay | 5860 | 4.558 | 70.329 | .270 |
+| native meshopt free | 5859 | 4.470 | 38.456 | .155 |
+| native meshopt locked | 5860 | 4.689 | 40.583 | .160 |
+| ordinary quadtree (higher actual count) | 6984 | 4.491 | 58.363 | .219 |
+| uniform directional grid | 5832 | 7.448 | 86.043 | .243 |
+
+For ornate_chip, adaptive5805 depth5.344mm, smooth60.046°, shading.214 vs native free5804 depth4.645mm, smooth38.821°, shading.155. Broad source true max position and facet angle at 5860 anisotropic17.10mm/167.09°; Delaunay17.10mm/171.58°. These severe errors do not merit quality mode. No broad nonseparable ornate/chip candidate passes even 1mm/20° across all overlaps, hence reject broad reduction at tested budgets. Constant separable overhang 6218 anisotropic exact 1mm/20°/μ certificate, 123,871 exact vertices and 52,002 normal pairs zero fails, but native6218 visual shade .006 vs adaptive .008, and strict .08mm/2° fails. Native physical LOD may win rendering, but chart certification refuses any non-positive original parameter triangles. Preserve fine triangles particularly high-frequency carved detail and close/grazing images. Not a universal lower-triangle algorithm.
+
+## Exact selective localized author geometry
+
+Test a different known author surface: original ornate field multiplied by smooth compact-support mask (>2 islands for chip). This makes genuinely exactly base-flat regions outside detail. **Not** reconstructing or changing original source; localized author shape is deliberately separate. Coarsen only whole rectangles for which **every original source vertex equals known base and every original source smooth normal equals plane normal**. Refining all active cells plus the source-normal halo keeps author shading around the edge of relief; otherwise large triangles would smear bent vertex normals over formerly flat interiors. Across genuinely flat rectangles, affine geometric field and uniform smooth normals agree everywhere, up to represented-coordinate rounding. All canonical shared vertices retained, no actual fine detail deleted. 
+
+| source | original | actual hybrid | savings | exact overlay points / positive normal pairs | strict certificate |
+|---|---:|---:|---:|---:|---|
+| localized |32768|8058|75.4%|99,187 / 35,620|1e−12m /1° /μ=1/16 zero failures|
+| localized_chip |32768|9166|72.0%|109,272 /36,200|same, zero failures|
+| original all-over ornate |32768|32768|0%|294,912 /32,768|same, original intact|
+
+Exact active source vertex counts 3059/3399/16641. Shape support and all retained source normals explicit, do not approximate non-flat region. Full original source projection guard also independently exact. Comparison to actual native and ordinary Delaunay/uniform at equal real triangle count:
+| localized / method | triangles | moving mask error % | mean depth RMS mm | mean smooth-normal P95 ° | shade RMS |
+|---|---:|---:|---:|---:|---:|
+| flat hybrid |8058|0|0 (rounded)|.000001|0|
+| native free |8057|0|.000054|.000052|.000010|
+| Delaunay |8055|.025412|1.018234|.775677|.022933|
+| uniform |8052|.236521|3.152462|9.926405|.069801|
+| localized_chip flat hybrid |9166|0|0|.000001|0|
+| native free |9165|0|.000042|.000110|.000011|
+| Delaunay |9163|.033906|.656703|1.019092|.024880|
+| uniform |9150|.250235|4.333108|10.243898|.065242|
+
+Native has essentially exact visual quality here too; we offer a conservative deterministic certificate and exact chart topology, **not a large practical advantage over meshopt**. Native chart orientation refusal is distinct from physical validity and not evidence of a rendering defect. Delaunay continuous max facet errors ~143.51°/147.19° despite mild pixel averages, illustrating why a quality guard matters. Additional 120 actual moving raster comparisons across two localized assets (12 views/poses ×5 methods) archived. Source normals are at selected retained vertices, no new texture-only/POM recovery or artist-specified arbitrary smooth normals. No GPU timings.
+
+## Contact negative and conservative specialist bound
+
+For exact source map P(x) with oblique q=L(P) strong monotone μ, q difference ≥ μ||x−y||; z(x) piecewise affine on original convex rectangle has global rational Lz bound (max absolute derivative axis sum). For *identical source chart shifted by known d=(kx,ky,1) times δ*, q remains equal for paired points, and for arbitrary source parameter pair δ≤|Δz|+(Lz/μ)||L||·||ΔP||. Thus separation ≥ δ/(1+Lz ||L||/μ), use rational ||L|| upper 1+|kx|+|ky|. If lower bound > 2eps, two independently bounded approximations cannot touch; otherwise refuse or use actual contact/high resolution. For localized δ1mm lower bound ~4.038µm (chip3.072µm); δ10µm lower 40.38nm/30.72nm both >2e−12m, δ1e−13m refuses. Conservative example only for same shifted chart; arbitrary different meshes/animation need separate source distance certificate. Fine region geometry retained explicitly; proximity to external geometry not assumed safe. Grazing can amplify a tiny position error into a different visible layer, hence actual CPU moving view controls and no blanket approximate reduction at grazing.
+
+## Reproduction
+
+Copy original study.py and guard.py, render.py, native.cpp, raster.cpp from previous pinned review/certified-oblique-vector-displacement branch into scratch. Compile native.cpp using exact public MIT Godot meshoptimizer header/simplifier/allocator above; compile raster.cpp -O3 C++17. Add adaptive.py, overlay_guard.py, flat_hybrid.py, localized_delaunay.py, negatives.py from this branch. `python adaptive.py OUTPUT` emits actual chart and native meshes/camera inputs; `python overlay_guard.py OUTPUT` exact eligible cases and refusals; `python flat_hybrid.py OUTPUT`, `python localized_delaunay.py OUTPUT`, `python negatives.py`. Raster executable group three camera-frame files per asset/budget/camera. Raw raster columns after filename: frame, method, triangle count, reference pixels, silhouette union discrepancy, temporal mask difference, common visible depth RMS metres, flat normal p95°, smooth normal p95°, shade RMS. All raw rows archived, broad raster gzip/base64 decode then gunzip. No engine feature merge proposed. Primary recommendation: **retain dense genuine detail, only remove demonstrably flat regions if worthwhile; compare native meshopt already excellent and never substitute quality for unvalidated frame gain**.
