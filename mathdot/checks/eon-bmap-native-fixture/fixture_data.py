@@ -1,6 +1,6 @@
 """Regenerate actual native BC7 payload or use archived exact bytes; create device readback fixture."""
 from bc7 import *
-import hashlib
+import hashlib,base64
 NAMES2=['original','binary_boundary','smooth_control']
 COLORS=[(1.,1.,1.),(.98,.99,.995),(.85,.85,.85),(.6,.3,.1),(.12,.08,.04)]
 BSCALE=1/(1+AL)
