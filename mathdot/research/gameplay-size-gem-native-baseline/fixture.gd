@@ -1,6 +1,6 @@
 extends SceneTree
 const MODES = ["glossy", "metal-glossy", "native-refract-low", "native-refract-high", "simple-refract", "mask"]
-const PIXELS = [8.0, 16.0, 24.0, 32.0]
+const PIXELS = [4.0, 8.0, 16.0, 24.0, 32.0]
 var gems: Array[MeshInstance3D] = []
 var props: Array[Node3D] = []
 var world_env: Environment
@@ -109,13 +109,13 @@ func make_scene(mode: String) -> void:
 	box(Vector3(0,0.36,-0.1),Vector3(1.9,0.045,0.06),gold)
 	# 720p 55deg vertical FOV, center distance 3 => conventional
 	# perspective scale f_y=720/(2*tan(55/2)) px. Diameter
-	# p*3/f_y = 3.47,6.94,10.4,13.9 cm for 8..32px.
+	# p*3/f_y = 1.74,3.47,6.94,10.4,13.9 cm for 4..32px.
 	var focal := 720.0/(2.0*tan(deg_to_rad(55.0)*0.5))
 	var mesh := mesh_cut()
 	var mat := material(mode)
-	for i in 4:
+	for i in PIXELS.size():
 		var s: float = PIXELS[i]*3.0/(2.0*focal)
-		var pos := Vector3((float(i)-1.5)*0.43,0,0)
+		var pos := Vector3((float(i)-2.0)*0.38,0,0)
 		var ring := TorusMesh.new()
 		ring.inner_radius = 0.88
 		ring.outer_radius = 1.16
@@ -161,7 +161,7 @@ func pose(frame: int) -> void:
 	var t := float(frame)/3.0
 	camera.position = Vector3(0.09*sin(TAU*t),0.04*sin(PI*t),3.0)
 	camera.look_at(Vector3.ZERO,Vector3.UP)
-	for i in 4:
+	for i in PIXELS.size():
 		gems[i].rotation = Vector3(0.12+0.30*t,0.08+0.48*t,0.19+0.5*t)
 	var a := Vector3(-0.7+0.9*t,0.6,1.0).normalized()
 	var b := Vector3(0.8,-0.25,0.65).normalized()
