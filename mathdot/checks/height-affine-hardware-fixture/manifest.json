@@ -1026,5 +1026,167 @@
         "native_fallback_route": 0
       }
     ]
+  },
+  "clamp": {
+    "asset": "synthetic-clamp-control",
+    "profile": "fine",
+    "amplitude": 0.1,
+    "height_eps": 0.0005,
+    "normal_deg": 1.0,
+    "source_hash": "92a847851344e4551ef587d88d38069ea954cfaf3d32def1d23e95e3d3e81c68",
+    "metadata_words": 89,
+    "mip_base": [
+      0,
+      64,
+      80,
+      84,
+      85,
+      86,
+      87,
+      88
+    ],
+    "routes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_fallback_logical_bytes": 43706,
+    "files": {
+      "code.r8": {
+        "bytes": 21845,
+        "sha256": "6ed582f38a2442699d8472c248d8cdd466bbc1d7b526ddffdee0ba469b3e4bfd"
+      },
+      "meta.bin": {
+        "bytes": 356,
+        "sha256": "7af2f1548e76f86ec990dbd7ed37f6e0bafd5603f6c884ca30eeffcd143f76ce"
+      },
+      "source.r16": {
+        "bytes": 43690,
+        "sha256": "5d188da59448a07f94846a547f6e0cbcad9aaa1ff6e4909a174cc048b14a99ff"
+      },
+      "decoded.r16": {
+        "bytes": 43690,
+        "sha256": "1072cf399e21a27677146c4e9165b4f31f672829451684b59e0847a79314b7ba"
+      },
+      "bc4.bin": {
+        "bytes": 10936,
+        "sha256": "7c4868a4cd4862b8bf3527b09d82fb4de2c37e21d20be2c73dd77fe4bf5598ce"
+      },
+      "bc4_opt.bin": {
+        "bytes": 10936,
+        "sha256": "b3ce9afef6835731387b7173010e032a39e06557884af4fb3f5caf167395d092"
+      },
+      "bc5.bin": {
+        "bytes": 21872,
+        "sha256": "a9a1e243c2d289a661d2332ae1aff32edb7e795188fb06e98ae1f857dd331460"
+      },
+      "levels.bin": {
+        "bytes": 64,
+        "sha256": "02c576d9c4f046a86a824a0a554dd5b8ae6d0117638324f4ed44f00fdb6106e9"
+      }
+    },
+    "levels": [
+      {
+        "l": 0,
+        "n": 128,
+        "clamp_flags": 64,
+        "decoded_affine": {
+          "height_max": 1.5259021896696422e-05,
+          "height_rms": 1.0789757857428054e-05,
+          "dx_count_max": 1.0,
+          "dy_count_max": 1.0,
+          "angle_bound_deg": 0.015826114232287882
+        }
+      },
+      {
+        "l": 1,
+        "n": 64,
+        "clamp_flags": 0,
+        "decoded_affine": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 7.629510948348211e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0
+        }
+      },
+      {
+        "l": 2,
+        "n": 32,
+        "clamp_flags": 0,
+        "decoded_affine": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 7.629510948348211e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0
+        }
+      },
+      {
+        "l": 3,
+        "n": 16,
+        "clamp_flags": 0,
+        "decoded_affine": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 7.629510948348211e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0
+        }
+      },
+      {
+        "l": 4,
+        "n": 8,
+        "clamp_flags": 0,
+        "decoded_affine": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 7.629510948348211e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0
+        }
+      },
+      {
+        "l": 5,
+        "n": 4,
+        "clamp_flags": 0,
+        "decoded_affine": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 7.629510948348211e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0
+        }
+      },
+      {
+        "l": 6,
+        "n": 2,
+        "clamp_flags": 0,
+        "decoded_affine": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 7.629510948348211e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0
+        }
+      },
+      {
+        "l": 7,
+        "n": 1,
+        "clamp_flags": 0,
+        "decoded_affine": {
+          "height_max": 7.629510948348211e-06,
+          "height_rms": 7.629510948348211e-06,
+          "dx_count_max": 0.0,
+          "dy_count_max": 0.0,
+          "angle_bound_deg": 0.0
+        }
+      }
+    ]
   }
 }

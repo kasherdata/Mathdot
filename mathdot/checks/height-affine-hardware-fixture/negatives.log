@@ -1,0 +1,27 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CPU VALIDATED 32 hashes, native image formats/mips, metadata/level records. No GPU sampling.
+ERROR: Unsupported candidate address/size; clamp and NPOT intentionally refuse
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] die (res://rd_probe.gd:20)
+       [1] run (res://rd_probe.gd:164)
+EXIT=2
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CPU VALIDATED 32 hashes, native image formats/mips, metadata/level records. No GPU sampling.
+ERROR: Unsupported candidate address/size; clamp and NPOT intentionally refuse
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] die (res://rd_probe.gd:20)
+       [1] run (res://rd_probe.gd:164)
+EXIT=2
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CPU VALIDATED 32 hashes, native image formats/mips, metadata/level records. No GPU sampling.
+ERROR: Refusing native GPU collection in dummy headless display
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] die (res://rd_probe.gd:20)
+       [1] run (res://rd_probe.gd:166)
+EXIT=2
