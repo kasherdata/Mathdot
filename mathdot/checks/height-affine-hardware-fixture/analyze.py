@@ -18,6 +18,9 @@ if mode=='rd':
    amp=.1 if receipt['profile']=='fine' else .02;scale=amp*np.tan(np.radians(75))*128
    d['pom_shift_texels_affine_vs_decoded']=stat((p[:,32]-p[:,33])*scale);d['pom_shift_texels_affine_vs_source']=stat((p[:,32]-p[:,34])*scale)
   out['groups'][str(tag)]=d
+ if receipt.get('case')=='clamp':
+  base=a[(a[:,3]==0)&(a[:,2]==0)]
+  out['clamp_guard_base']={'rows':len(base),'interior_should_be_zero':int(np.sum(base[:,36]!=0)),'all_fallback':bool(np.all(base[:,36]==0))}
  out['recommendation']='Inspect actual device filters: point count errors must be zero; source height and normal errors at each tag must satisfy declared material budget with explicit quantization margin. No exact native continuous filter claim. Matched 8tap and actual textureGrad compare different shapes.'
  for b in receipt.get('bench',[]):
   b['median_submit_sync_wall_ms']=statistics.median(x['submit_sync_wall_ms'] for x in b['trials'])
