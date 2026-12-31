@@ -10,6 +10,9 @@ SAMPLES=int(args[2])if len(args)>2 else 32
 RES=int(args[3])if len(args)>3 else 384
 VIEWS=[int(x)for x in args[4].split(',')]if len(args)>4 else [0,1]
 LIGHTS=[int(x)for x in args[5].split(',')]if len(args)>5 else [0,1]
+DENSITY=int(args[6])if len(args)>6 else 128
+ROOTED=int(args[7])if len(args)>7 else 0
+STUDIO=int(args[8])if len(args)>8 else 0
 RNG=np.random.default_rng(82391)
 HEAD=np.array([.086,.080,.105]);Z0=.205
 def unit(x):
@@ -46,7 +49,7 @@ def frame(g,t):
  r=np.interp(t,g['t'],g['radius']);tw=np.interp(t,g['t'],g['twist'])
  return C,A,B,r,tw
 GUIDES=[make_guide(s,j)for s in [-1,1]for j in range(9)]
-NHAIR=128
+NHAIR=DENSITY
 for g in GUIDES:
  # deterministic low-discrepancy disk distribution; varying fiber length, taper and loose outer strands.
  j=np.arange(NHAIR);g['angle']=j*2.399963229728653+RNG.uniform(-.12,.12,NHAIR)
@@ -55,12 +58,17 @@ for g in GUIDES:
  g['phase']=RNG.uniform(0,TAU,NHAIR)
  g['radius_scale']=.8+.4*RNG.random(NHAIR)
  g['tone']=.72+.56*RNG.random(NHAIR)
- g['loose']=np.where(j>119,.22+.16*RNG.random(NHAIR),0.)
+ g['loose']=np.where(j>NHAIR-9,.22+.16*RNG.random(NHAIR),0.)
 def strand(g,i,t):
  C,A,B,r,tw=frame(g,t);theta=g['angle'][i]+tw+.12*np.sin(TAU*(3.1*t)+g['phase'][i])
  amp=r*(g['amount'][i]+g['loose'][i]*ss(t/.4));amp+=.00042*np.sin(TAU*(5*t)+g['phase'][i])*ss(t/.12)
  q=C+A*(amp*np.cos(theta))[:,None]+B*(amp*np.sin(theta))[:,None]
- rad=.00013*g['radius_scale'][i]*(1-.72*ss((t/g['ends'][i]-.80)/.20))
+ rad=.00013*(128/NHAIR)*g['radius_scale'][i]*(1-.72*ss((t/g['ends'][i]-.80)/.20))
+ if ROOTED:
+  a=np.array([0.]);C0,A0,B0,r0,tw0=frame(g,a);th0=g['angle'][i]+tw0+.12*np.sin(g['phase'][i]);q0=(C0+A0*(r0*g['amount'][i]*np.cos(th0))[:,None]+B0*(r0*g['amount'][i]*np.sin(th0))[:,None])[0]
+  rel=q0-np.array([0,0,Z0]);anchor=np.array([0,0,Z0])+rel/np.linalg.norm(rel/HEAD)
+  anchor-=unit(rel/HEAD**2)*.00018
+  q+=(anchor-q0)[None,:]*(1-ss(t/.075))[:,None]
  return q,rad
 def clear():
  bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
@@ -81,7 +89,7 @@ def hairmat():
  return m
 def mannequin():
  m,_=principled('Neutral matte mannequin',(.36,.32,.28),.72)
- bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=32,radius=1,location=(0,0,Z0));o=bpy.context.object;o.name='Neutral head form';o.scale=HEAD; o.data.materials.append(m)
+ bpy.ops.mesh.primitive_uv_sphere_add(segments=128 if ROOTED else 64,ring_count=64 if ROOTED else 32,radius=1,location=(0,0,Z0));o=bpy.context.object;o.name='Neutral head form';o.scale=HEAD; o.data.materials.append(m)
  for p in o.data.polygons:p.use_smooth=True
  bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=.047,depth=.09,location=(0,0,.093));o=bpy.context.object;o.name='Swatch support';o.data.materials.append(m)
  for p in o.data.polygons:p.use_smooth=True
@@ -96,26 +104,26 @@ def setup():
  sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.film_transparent=False
  sc.render.threads_mode='FIXED';sc.render.threads=4
  w=bpy.data.worlds.new('Neutral studio') if not sc.world else sc.world;sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.095,.105,.12,1);w.node_tree.nodes['Background'].inputs[1].default_value=.55
- sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=0;sc.view_settings.gamma=1
+ sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=-.30 if STUDIO else 0;sc.view_settings.gamma=1
  cam=bpy.data.objects.new('Camera',bpy.data.cameras.new('Camera'));sc.collection.objects.link(cam);sc.camera=cam
  def area(name,power,size,color):
   a=bpy.data.lights.new(name,'AREA');a.energy=power;a.shape='DISK';a.size=size;a.color=color;o=bpy.data.objects.new(name,a);sc.collection.objects.link(o);return o
- return cam,[area('Key',35,.20,(1,.82,.65)),area('Rim',28,.16,(.67,.8,1)),area('Fill',12,.25,(.9,.95,1))]
+ return cam,[area('Key',22 if STUDIO else 35,.20,(1,.82,.65)),area('Rim',14 if STUDIO else 28,.16,(.67,.8,1)),area('Fill',7 if STUDIO else 12,.25,(.9,.95,1))]
 def look(o,pos,target):
  o.location=pos;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler()
 def camera_light(cam,lights,view,light):
- eye=[(.075,-.62,.233),(.30,-.43,.251),(.34,-.37,.21)][view]
- aim=[(0,0,.175),(.052,-.005,.185),(.078,-.01,.16)][view]
- cam.data.lens=[60,64,70][view];look(cam,eye,aim)
+ eye=[(.075,-.62,.233),(.30,-.43,.251),(.30,-.34,.185),(.14,-.40,.48)][view]
+ aim=[(0,0,.175),(.052,-.005,.185),(.100,-.01,.135),(0,0,.27)][view]
+ cam.data.lens=[60,64,78,76][view];look(cam,eye,aim)
  key=[(-.31,-.35,.44),(.30,-.34,.40)][light]
  look(lights[0],key,(0,0,.20));look(lights[1],(.23,.22,.39),(0,0,.19));look(lights[2],(.22,-.25,.09),(0,0,.17))
-def curves(dense=True):
+def curves(dense=True,matched=False):
  ids=list(range(NHAIR))if dense else list(np.linspace(0,NHAIR-1,48,dtype=int))
  p=[];rad=[];sizes=[]
  for g in GUIDES:
   for i in ids:
    t=np.linspace(0,g['ends'][i],81);q,r=strand(g,i,t)
-   p.append(q);rad.append(r*(1 if dense else 1.9));sizes.append(len(t))
+   p.append(q);rad.append(r*(1 if dense else (NHAIR/48 if matched else 1.9*NHAIR/128)));sizes.append(len(t))
  co=bpy.data.hair_curves.new('Original author native hair curves');co.add_curves(sizes)
  arr=np.concatenate(p).astype(np.float32);rr=np.concatenate(rad).astype(np.float32)
  co.attributes['position'].data.foreach_set('vector',arr.ravel())
@@ -185,7 +193,7 @@ def cards():
  meshobj('Author projected hair cards',verts,faces,uvs,m)
  return dict(triangles=len(faces)*2,cards=len(GUIDES)*K,atlas_width=AW,atlas_height=AH,atlas_rgba8_proxy=AW*AH*4)
 for mode in MODES:
- cam,lights=setup();data=curves(mode=='reference')if mode in ['curves48','reference'] else molded()if mode=='molded' else cards()
+ cam,lights=setup();data=curves(mode=='reference',mode=='matched48')if mode in ['curves48','reference','matched48'] else molded()if mode=='molded' else cards()
  print(json.dumps(dict(mode=mode,**data)),flush=True)
  for view in VIEWS:
   for light in LIGHTS:
