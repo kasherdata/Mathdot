@@ -1,0 +1,10 @@
+{"kind": "ornate", "method": "coarse_lod_normal_mismatch", "stride": 2, "p95": 64.14168165125747, "max": 149.09972566037376, "over2": 2820}
+{"kind": "ornate", "method": "coarse_lod_normal_mismatch", "stride": 4, "p95": 118.71289593994328, "max": 158.87344413880112, "over2": 763}
+{"kind": "ornate", "method": "coarse_lod_normal_mismatch", "stride": 8, "p95": 96.08919179405112, "max": 153.4579797076778, "over2": 192}
+{"kind": "ornate", "method": "hard_seam_minimax", "angle_deg": 45.0, "single_vertex_refuse": true}
+{"kind": "ornate", "method": "director_singular_controls", "dots": [4.4580634020849104e-17, -1.0000000000000002, 1.0000000000000002], "positive_dot_margin": 0.0625, "refusal": [true, true, false]}
+{"kind": "ornate_chip", "method": "coarse_lod_normal_mismatch", "stride": 2, "p95": 63.18020207814892, "max": 148.68897404046731, "over2": 2824}
+{"kind": "ornate_chip", "method": "coarse_lod_normal_mismatch", "stride": 4, "p95": 118.11623241177838, "max": 157.84660367126878, "over2": 763}
+{"kind": "ornate_chip", "method": "coarse_lod_normal_mismatch", "stride": 8, "p95": 93.83576870691118, "max": 153.27080986631577, "over2": 192}
+{"kind": "ornate_chip", "method": "hard_seam_minimax", "angle_deg": 45.0, "single_vertex_refuse": true}
+{"kind": "ornate_chip", "method": "director_singular_controls", "dots": [4.4580634020849104e-17, -1.0000000000000002, 1.0000000000000002], "positive_dot_margin": 0.0625, "refusal": [true, true, false]}
