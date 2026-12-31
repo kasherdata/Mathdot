@@ -116,6 +116,11 @@ TEST_CASE("[SceneTree][Mathdot][Advisor] Finds the conditions of a scene") {
 	CHECK(fits(result, soft_sun));
 	CHECK_FALSE(fits(result, hard_sun));
 
+	const String lamp_size = "rendering/mathdot/correct_lamp_size_reflections";
+	CHECK_FALSE(fits(result, lamp_size));
+	lamp->set_param(Light3D::PARAM_SIZE, 0.1);
+	CHECK(fits(MathdotAdvisor::scan(root), lamp_size));
+
 	ProjectSettings::get_singleton()->set_setting(method, "mobile");
 	CHECK_FALSE(fits(MathdotAdvisor::scan(root), ssil));
 

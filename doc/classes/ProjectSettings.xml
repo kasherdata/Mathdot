@@ -3343,6 +3343,9 @@
 		<member name="rendering/mathdot/correct_clearcoat_probes" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Lets the clearcoat of a material show the surroundings from a [ReflectionProbe] where the [Environment] has no sky reflections, for example indoors. Godot leaves the direction of that reflection empty then, so the whole coat shows one wrong color. Only for the Forward+ renderer.
 		</member>
+		<member name="rendering/mathdot/correct_lamp_size_reflections" type="bool" setter="" getter="" default="false">
+			[b]Mathdot:[/b] Mirrors a light with a [member Light3D.light_size] above [code]0[/code] in glossy surfaces as big and as bright as a real glowing ball. Godot draws it about twice as wide and far too bright. Lights without a size stay the same. Anisotropic materials and clearcoats keep the old way. Only for the Forward+ renderer.
+		</member>
 		<member name="rendering/mathdot/correct_cutout_coverage" type="bool" setter="" getter="" default="false">
 			[b]Mathdot:[/b] Makes [b]Preserve Alpha Test Coverage[/b] of imported textures, and of [method Image.generate_mipmaps], read the right texels. Godot steps through the picture one texel too short per row, so the small mipmaps of leaves and fences get too thick or too thin. Those are the ones seen from far away. Works with every renderer. Read when mipmaps are made: import the affected textures again after changing it.
 		</member>

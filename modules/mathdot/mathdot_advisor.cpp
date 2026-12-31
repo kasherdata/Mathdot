@@ -82,6 +82,7 @@ enum FeatureId {
 	TREE_SWAY,
 	ANISOTROPY_FLOW,
 	CLEARCOAT_PROBES,
+	LAMP_SIZE_REFLECTIONS,
 	DECAL_MIPMAPS,
 	FINAL_PICTURE,
 };
@@ -158,6 +159,10 @@ const Feature FEATURES[] = {
 			"Clearcoat reflects the room through reflection probes where the environment has no sky.",
 			"Indoor scenes with reflection probes and materials with clearcoat, and an environment without sky reflections.",
 			"Practically nothing." },
+	{ LAMP_SIZE_REFLECTIONS, "rendering/mathdot/correct_lamp_size_reflections", true, true, 1,
+			"Lamps with a size are mirrored in polished floors as big and as bright as a real glowing ball. Godot draws them twice as wide and far too bright.",
+			"Omni or spot lights have a light_size and shine on polished stone, metal or wet ground.",
+			"Dims such reflections: lamps that were tuned with the old ones need another look. A few more operations per pixel and lamp with a size." },
 	{ DECAL_MIPMAPS, "rendering/mathdot/correct_decal_mipmaps", true, true, 1,
 			"Decals and lamp pictures keep their brightness far away.",
 			"Decals or light projectors with fine, high-contrast pictures are seen from afar.",
@@ -268,6 +273,7 @@ struct Counts {
 	int clearcoats = 0;
 	int skyless = 0;
 	int projectors = 0;
+	int sized_lamps = 0;
 };
 
 void count_environment(const Ref<Environment> &p_environment, HashSet<ObjectID> &r_seen, Counts &r_counts) {
@@ -339,6 +345,7 @@ void count_nodes(Node *p_root, Counts &r_counts) {
 			r_counts.lamps++;
 			r_counts.projectors += Object::cast_to<Light3D>(node)->get_projector().is_valid();
 			r_counts.shadowed_lamps += Object::cast_to<Light3D>(node)->has_shadow();
+			r_counts.sized_lamps += Object::cast_to<Light3D>(node)->get_param(Light3D::PARAM_SIZE) > 0.0 && Object::cast_to<Light3D>(node)->get_param(Light3D::PARAM_SPECULAR) > 0.0;
 		} else if (Decal *decal = Object::cast_to<Decal>(node)) {
 			r_counts.decals++;
 			r_counts.decals_with_maps += decal->get_texture(Decal::TEXTURE_NORMAL).is_valid() || decal->get_texture(Decal::TEXTURE_ORM).is_valid();
@@ -466,6 +473,10 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 			case CLEARCOAT_PROBES: {
 				fits = counts.clearcoats > 0 && counts.probes > 0 && counts.skyless > 0;
 				found = vformat("%d materials with clearcoat, %d reflection probes, %d environments without sky reflections", counts.clearcoats, counts.probes, counts.skyless);
+			} break;
+			case LAMP_SIZE_REFLECTIONS: {
+				fits = counts.sized_lamps > 0;
+				found = vformat("%d lamps with a size", counts.sized_lamps);
 			} break;
 			case DECAL_MIPMAPS: {
 				fits = counts.decals > 0 || counts.projectors > 0;

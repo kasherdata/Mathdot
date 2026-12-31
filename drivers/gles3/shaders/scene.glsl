@@ -1657,6 +1657,7 @@ void light_compute(vec3 N, vec3 L, vec3 V, float A, vec3 light_color, bool is_di
 	vec3 light = L;
 	vec3 view = V;
 	bool is_area = false;
+	float light_disc_highp = A;
 	vec3 area_diffuse = vec3(1.0);
 	vec3 area_specular = vec3(1.0);
 	vec3 area_diffuse_tex_color = vec3(1.0);
@@ -1930,6 +1931,7 @@ void light_process_area(uint idx, vec3 vertex, vec3 eye_vec, vec3 normal, vec3 f
 	vec3 view = eye_vec;
 
 	bool is_area = true;
+	float light_disc_highp = 0.0;
 	vec3 area_diffuse = vec3(ltc_diffuse);
 	vec3 area_specular = ltc_specular * fresnel_color;
 	float attenuation = light_attenuation_ltc;

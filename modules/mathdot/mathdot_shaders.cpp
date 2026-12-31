@@ -410,6 +410,79 @@ float mathdot_leaf_gloss(vec3 normal, vec3 light, vec3 view, float roughness) {
 	return a2 / (PI * d * d) * shadowed * mix(0.04, 1.0, edge) * n_l;
 }
 )SHADER" },
+	{ "glinting_floor",
+			"Polished stone, marble and wet ground sparkle around lamps, as in a slow offline renderer, without flicker from single bright pixels.",
+			"Glossy floors with a normal map, seen from a few meters away, under lamps with a light_size.",
+			"Eight reads of the normal map per pixel, and about eight short formulas per pixel and lamp. Put it on the floor only.",
+			R"SHADER(// Tiny lamp glints on polished floors. From afar one pixel covers several bumps of the normal map. Averaging the bumps
+// first turns their glints into a dull patch; this adds up the light of eight places in the pixel instead.
+//   varying vec3 glint_normals[8];
+//   void fragment() {
+//       vec3 places[8];
+//       mathdot_glint_normals(normal_texture, UV, 1.0, TANGENT, BINORMAL, NORMAL, places);
+//       glint_normals = places;
+//       NORMAL_MAP = texture(normal_texture, UV).rgb; // As usual, along with ALBEDO and ROUGHNESS.
+//   }
+//   void light() {
+//       DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * max(dot(NORMAL, LIGHT), 0.0) / PI;
+//       SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * SPECULAR_AMOUNT *
+//               mathdot_glints(glint_normals, LIGHT, VIEW, ROUGHNESS, LIGHT_DISC, vec3(0.04));
+//   }
+// The last value is the color of the mirror image: 0.04 for stone and water, the metal's color for metals.
+// Lamps need a light_size above 0, as big as the glowing part. Glowing meshes that such a lamp stands for should not
+// show up in screen-space reflections a second time.
+
+// The normal map at eight places spread over the pixel, in view space. `strength` works like NORMAL_MAP_DEPTH.
+void mathdot_glint_normals(sampler2D normal_map, vec2 uv, float strength, vec3 tangent, vec3 binormal, vec3 normal, out vec3 normals[8]) {
+	vec2 dx = dFdx(uv);
+	vec2 dy = dFdy(uv);
+	for (int i = 0; i < 8; i++) {
+		// An even spread over the pixel (R2 sequence).
+		vec2 place = fract(vec2(0.7548777, 0.5698403) * float(i) + 0.5) - 0.5;
+		vec3 bump;
+		bump.xy = textureGrad(normal_map, uv + dx * place.x + dy * place.y, dx * 0.35, dy * 0.35).xy * 2.0 - 1.0;
+		bump.z = sqrt(max(0.0, 1.0 - dot(bump.xy, bump.xy)));
+		bump.xy *= strength;
+		normals[i] = normalize(tangent * bump.x + binormal * bump.y + normal * bump.z);
+	}
+}
+
+// How much a glossy surface mirrors of a round lamp, exact and without a loop: seen from the mirror direction,
+// the gloss is an evenly covered sphere, and the lamp a circle on it.
+float mathdot_round_lamp(vec3 normal, vec3 light, vec3 view, vec3 halfway, float alpha, float disc) {
+	float n_h = max(dot(normal, halfway), 0.001);
+	vec3 tilt = cross(normal, halfway);
+	float tilt2 = dot(tilt, tilt) / (n_h * n_h);
+	float v_h = clamp(dot(view, halfway), 0.001, 1.0);
+	float alpha2 = max(alpha * alpha, 0.00000001);
+	float edge = max(1.0 - disc, 0.01);
+	float size2 = 1.0 / (edge * edge) - 1.0;
+	vec3 mirrored = reflect(-view, normal);
+	float m_l = max(dot(mirrored, light), 0.01);
+	vec3 away = cross(mirrored, light);
+	float stretch2 = dot(away, away) / (m_l * m_l * max(tilt2, 0.000000001));
+	stretch2 = mix(4.0 * v_h, clamp(stretch2, 4.0 * v_h * v_h, 4.0), tilt2 / (tilt2 + alpha2));
+	float lobe2 = stretch2 * alpha2;
+	float q = lobe2 + stretch2 * tilt2 - size2;
+	float r = sqrt(q * q + 4.0 * lobe2 * size2);
+	float share = q > 0.0 ? 2.0 * lobe2 / (r * (r + q)) : 0.5 * (1.0 - q / r) / size2;
+	return share * mix(4.0 * v_h, stretch2, lobe2 / (lobe2 + size2)) / (PI * n_h * n_h * n_h * n_h);
+}
+
+vec3 mathdot_glints(vec3 normals[8], vec3 light, vec3 view, float roughness, float disc, vec3 mirror_color) {
+	vec3 halfway = normalize(light + view);
+	float alpha = roughness * roughness;
+	float sum = 0.0;
+	for (int i = 0; i < 8; i++) {
+		float n_l = max(dot(normals[i], light), 0.0);
+		float n_v = max(dot(normals[i], view), 0.0001);
+		float shadowed = 0.5 / mix(2.0 * n_l * n_v, n_l + n_v, alpha);
+		sum += n_l > 0.0 ? mathdot_round_lamp(normals[i], light, view, halfway, alpha, disc) * shadowed * n_l : 0.0;
+	}
+	float edge = clamp(1.0 - dot(light, halfway), 0.0, 1.0); // Rounding can pass 1.0 with the lamp in front of the eye.
+	return mix(mirror_color, vec3(1.0), edge * edge * edge * edge * edge) * sum / 8.0;
+}
+)SHADER" },
 	{ "deep_relief",
 			"Gives flat walls and floors real depth from a height texture, without steps or missed edges.",
 			"Brick, carvings, cobbles and scales seen up close at a slant.",
