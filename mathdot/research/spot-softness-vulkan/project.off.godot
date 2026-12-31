@@ -1,8 +1,0 @@
-config_version=5
-[application]
-config/name="Mathdot Spot Softness Probe off"
-[rendering]
-renderer/rendering_method="forward_plus"
-lights_and_shadows/positional_shadow/correct_spot_softness=false
-lights_and_shadows/positional_shadow/soft_shadow_filter_quality=5
-rendering_device/driver.windows="vulkan"

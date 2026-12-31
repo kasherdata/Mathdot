@@ -1,8 +1,0 @@
-Mathdot v4.8.stable.custom_build.80acbce3d (2026-12-30 01:15:52 UTC) - https://github.com/kasherdata/Mathdot
-Vulkan 1.4.367 - Forward Mobile - Using Device #0: AMD - AMD Radeon RX 9060 XT
-
-ERROR: Attempted to free invalid ID: 2911987826688
-   at: _free_internal (servers\rendering\rendering_device.cpp:7885)
-   GDScript backtrace (most recent call first):
-       [0] _run (res://run.gd:93)
-ANISO_GGX_FP16_GPU_RESULT={"alpha_zero":12,"diagnostic_inputs_changed":0,"diagnostics":[0,10,0,8,0],"failures":[],"ordinary_max_rel":0.00146716791314899,"promoted_max_rel":0.0,"promoted_wide_max_rel":0.000000473478456815142,"raw_D_invalid":202,"raw_G_invalid":0,"raw_invalid_on_rescue":112,"raw_total_invalid":201,"strict_counts":[4,162,121,78,0]}
