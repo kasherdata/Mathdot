@@ -1,0 +1,46 @@
+DROPLET MESH 41580 vertices 44064 faces
+DROPLET MESH 10476 vertices 11664 faces
+DROPLETS 54 footprint radius_mm 0.25 1.65 theta deg 62.01442810302083 83.78358376709176
+Time: 00:06.55 (Saving: 00:00.28)
+RENDERED front_dry
+Time: 00:06.39 (Saving: 00:00.04)
+RENDERED front_film
+Time: 00:07.17 (Saving: 00:00.02)
+RENDERED front_bump_beads
+Time: 00:07.75 (Saving: 00:00.02)
+RENDERED front_geometry
+Time: 00:07.27 (Saving: 00:00.02)
+RENDERED front_geometry_low
+Time: 00:05.53 (Saving: 00:00.02)
+RENDERED oblique_dry
+Time: 00:04.83 (Saving: 00:00.03)
+RENDERED oblique_film
+Time: 00:06.24 (Saving: 00:00.02)
+RENDERED oblique_bump_beads
+Time: 00:07.33 (Saving: 00:00.02)
+RENDERED oblique_geometry
+Time: 00:06.83 (Saving: 00:00.02)
+RENDERED oblique_geometry_low
+Time: 00:04.51 (Saving: 00:00.04)
+RENDERED grazing_dry
+Time: 00:04.41 (Saving: 00:00.03)
+RENDERED grazing_film
+Time: 00:05.25 (Saving: 00:00.02)
+RENDERED grazing_bump_beads
+Time: 00:05.89 (Saving: 00:00.02)
+RENDERED grazing_geometry
+Time: 00:06.11 (Saving: 00:00.03)
+RENDERED grazing_geometry_low
+LOD DISPLAY RGB front rmse 0.012959036816651363 mae 0.002195210421190853 pixels delta>.1 0.005008482106793764
+LOD DISPLAY RGB oblique rmse 0.015577315447768322 mae 0.0029628238896777987 pixels delta>.1 0.008840590723712542
+LOD DISPLAY RGB grazing rmse 0.019214338847988496 mae 0.004456141678411194 pixels delta>.1 0.013024602026049204
+
+Calculated, independent cap_qa.py run:
+capillary length mm 2.711855058257797
+Bond numbers range 0.008647713576491895 0.41495753909770017 Bo <=.1 count 33 of 54
+vol microliter range 0.01714516808213831 7.072637422203852 total 68.72337592220963
+Leaf tangent plane rim deviation max um 102.74984405245796 median um 3.2467360522111566 nominal inset35um; projection approx
+TESSELLATION 48 16 max radial sampled um 4.942128053173208 certificate um 6.592741859054813 max angle deg 9.07198801939601 violations 0
+TESSELLATION 24 8 max radial sampled um 19.39484424832704 certificate um 25.910237605929762 max angle deg 18.030121294183317 violations 0
+TESSELLATION 12 4 max radial sampled um 73.89638836219224 certificate um 98.75216168129177 max angle deg 35.37110267303591 violations 0
+RIM negative min um 0.0739644970262537 positive max um 102.74984405245796 below inset 0 positive > .035 5
