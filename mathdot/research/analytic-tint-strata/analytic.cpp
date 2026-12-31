@@ -133,4 +133,12 @@ int main(int argc,char**argv){assert(argc==2);string out=argv[1];cout<<setprecis
   for(int i=0;i<36;i++){mRMS+=pow(a[i]-b[i],2);mMax=max(mMax,abs(a[i]-b[i]));mN++;}zmax=max(zmax,abs(z-f.Z));
  }cout<<"mass_controls valid "<<valid<<" class_mass_RMS "<<sqrt(mRMS/mN)<<" class_mass_max "<<mMax<<" exact_normalizer_dense_delta "<<zmax<<"\n";
 
+ long gtests=0,gsamples=0,gfail=0;double gz=0;
+ for(int i=0;i<180;i++){V s=norm({.35+.04*rand01(i+899),1,.11+.08*rand01(i+900)});Sun f=makeSun(s,5);P p={-.70+.65*(rand01(i+77)-.5),-.85+1.7*rand01(i+951)};bool two=true;auto o=planA(p,f,two);if(!o.valid)continue;array<vector<int>,36> G;for(int j=0;j<(int)o.cells.size();j++)if(dot(tint(o.cells[j].id),tint(o.cells[j].id))>0)G[o.cells[j].id].push_back(j);
+  for(int k=0;k<36;k++)if(G[k].size()>1){double a=0;V2 m={};for(int j:G[k]){a+=o.cells[j].A;m=add(m,o.cells[j].M);}if(a<.01)continue;m=mul(m,1/a);V2 sum={},sq={};int n=0;StatA st;
+   for(int j=0;j<2048;j++){V2 q;if(!sampleGroup(o,G[k],p,f,two,k,mix(uint64_t(i*551+j)+uint64_t(k)*801371),st,q,false)){gfail++;continue;}assert(colorID(p,norm(rawdir(f,q)),two)==k);sum=add(sum,q);sq=add(sq,{q.x*q.x,q.y*q.y});n++;gsamples++;}
+   if(n<2)continue;gtests++;double zx=abs(sum.x/n-m.x)/sqrt(max(1e-30,(sq.x/n-pow(sum.x/n,2))/n)),zy=abs(sum.y/n-m.y)/sqrt(max(1e-30,(sq.y/n-pow(sum.y/n,2))/n));gz=max({gz,zx,zy});
+  }
+ }cout<<"union_group_controls groups "<<gtests<<" accepted "<<gsamples<<" capped "<<gfail<<" centroid_max_standard_errors "<<gz<<"\n";
+
 }
