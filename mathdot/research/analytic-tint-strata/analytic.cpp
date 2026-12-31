@@ -1,6 +1,8 @@
 // Original combination of own pinned research disk.cpp and joint.cpp.
 // Neither source nor native renderer modified. See README.
+#define P disk_panes
 #include "disk.cpp"
+#undef P
 #define main former_joint_main
 #include "joint.cpp"
 #undef main
@@ -75,9 +77,9 @@ V analytic(P p,Sun f,bool two,bool block,double shift,int B,uint64_t seed,StatA&
  }
  V total={};for(auto const&a:draws){st.vis++;if(visible(p,a.d,shift,block))total=add(total,mul(tint(a.id),a.w));}return total;
 }
-V discrete(P p,vector<Atom> const&A,bool two,bool block,double shift,int B,uint64_t seed){
+V discrete(P p,Sun f,vector<Atom> const&A,bool two,bool block,double shift,int B,uint64_t seed){
  array<Group,36> G;for(int i=0;i<(int)A.size();i++){int k=colorID(p,A[i].d,two);G[k].w+=A[i].w;G[k].atoms.push_back(i);}vector<int> ids;array<int,36> n{};array<double,36>s{};for(int k=0;k<36;k++)if(G[k].w>0&&dot(tint(k),tint(k))>0){ids.push_back(k);n[k]=1;s[k]=G[k].w*sqrt(dot(tint(k),tint(k)));}
- if(ids.empty())return {};if(ids.size()>size_t(B))return {}; // no observed overflow in test, tracked separately analytic.
+ if(ids.empty())return {};if(ids.size()>size_t(B))return angularContinuous(p,f,two,block,shift,B,seed);
  // Same uniform path ordinary discrete angular sampling; no oracle visibility.
  if(ids.size()==1&&G[ids[0]].w>1.-1e-12){V out={};int N=sqrt(A.size()),nr=4,na=B/nr;vector<Group> a(B);for(int i=0;i<(int)A.size();i++){int j=(A[i].r*nr/N)*na+A[i].a*na/N;a[j].atoms.push_back(i);a[j].w+=A[i].w;}for(int j=0;j<B;j++){int i=pick(a[j],A,rand01(seed+j*1717));if(visible(p,A[i].d,shift,block))out=add(out,mul(tint(ids[0]),a[j].w));}return out;}
  for(int j=ids.size();j<B;j++){int best=ids[0];double x=-1;for(int k:ids){double m=s[k]*s[k]/(n[k]*(n[k]+1.));if(m>x){x=m;best=k;}}n[best]++;}
@@ -91,7 +93,7 @@ int main(int argc,char**argv){assert(argc==2);string out=argv[1];cout<<setprecis
   auto t=Clock::now();for(int k=0;k<W*H;k++)ordinary[k]=angularContinuous(positions[k],sun,two,true,move,16,12345+uint64_t(k)*73471);double oa=ms(t);
   t=Clock::now();StatA st;for(int k=0;k<W*H;k++)candidate[k]=analytic(positions[k],sun,two,true,move,16,12345+uint64_t(k)*73471,st);double ca=ms(t);
   t=Clock::now();StatA stw;for(int k=0;k<W*H;k++)whole[k]=analytic(positions[k],sun,two,true,move,16,12345+uint64_t(k)*73471,stw,true);double cw=ms(t);
-  t=Clock::now();for(int k=0;k<W*H;k++)grid[k]=discrete(positions[k],A,two,true,move,16,12345+uint64_t(k)*73471);double cg=ms(t);
+  t=Clock::now();for(int k=0;k<W*H;k++)grid[k]=discrete(positions[k],sun,A,two,true,move,16,12345+uint64_t(k)*73471);double cg=ms(t);
   for(int k=0;k<W*H;k++)truth[k]=refonly(positions[k],R,two,move);
   cout<<"scene "<<f<<" RMS angular "<<rms(ordinary,truth)<<" analytic "<<rms(candidate,truth)<<" whole "<<rms(whole,truth)<<" grid "<<rms(grid,truth)<<" CPU_ms angular "<<oa<<" analytic "<<ca<<" whole "<<cw<<" grid "<<cg<<" lines "<<st.lines<<" cells "<<st.cells<<" attempts "<<st.attempts<<" actual_vis "<<st.vis<<" uniform "<<st.uniform<<" fallback "<<st.fallback<<" membership "<<st.membership<<" whole_attempts "<<stw.attempts<<" whole_fallback "<<stw.fallback<<"\n";
   save(truth,out+"/truth-"+to_string(f)+".bin");save(ordinary,out+"/angular-"+to_string(f)+".bin");save(candidate,out+"/analytic-"+to_string(f)+".bin");save(grid,out+"/grid-"+to_string(f)+".bin");
@@ -102,7 +104,7 @@ int main(int argc,char**argv){assert(argc==2);string out=argv[1];cout<<setprecis
   for(int i=0;i<160;i++){P p={-.70+(i%2?.04:-.04)+.18*(rand01(i+17)-.5),-.85+1.7*rand01(i+951)};bool two=frame>=5;auto z=refonly(p,ref,two,move);auto a=angularContinuous(p,f,two,true,move,16,999+i*117),b=analytic(p,f,two,true,move,16,999+i*117,sa[0]);auto a2=angularContinuous(p,f,two,true,move,32,999+i*117),b2=analytic(p,f,two,true,move,32,999+i*117,sa[1]);for(int k=0;k<3;k++){e[0][0]+=pow(a[k]-z[k],2);e[0][1]+=pow(b[k]-z[k],2);e[1][0]+=pow(a2[k]-z[k],2);e[1][1]+=pow(b2[k]-z[k],2);}T.push_back(z);A.push_back(a);B.push_back(b);
   if(i<12){auto o=planA(p,f,two);if(o.valid){massmax=max(massmax,abs(o.sum-acos(-1)));check++;for(auto &c:o.cells)if(c.A>.01&&dot(tint(c.id),tint(c.id))>0){V2 sum={};V2 sq={};StatA st;int n=2048;for(int j=0;j<n;j++){V2 q;bool ok=sampleCell(c,mix(uint64_t(frame*1000+i*77+j)+uint64_t(c.id)*719371),st,q);assert(ok);assert(inside(c.p,q)&&dot(q,q)<=1);assert(colorID(p,norm(rawdir(f,q)),two)==c.id);sum=add(sum,q);sq=add(sq,{q.x*q.x,q.y*q.y});samples++;}V2 m=mul(c.M,1/c.A);double zx=abs(sum.x/n-m.x)/sqrt(max(1e-30,(sq.x/n-pow(sum.x/n,2))/n)),zy=abs(sum.y/n-m.y)/sqrt(max(1e-30,(sq.y/n-pow(sum.y/n,2))/n));meanMaxZ=max({meanMaxZ,zx,zy});}}}
   }
-  if(frame)for(int i=0;i<160;i++)for(int k=0;k<3;k++){double d=T[i][k]-prevT[i][k];motion[0]+=pow((A[i][k]-prevA[i][k])-d,2);motion[1]+=pow((B[i][k]-prevB[i][k])-d,2);}prevT=move(T);prevA=move(A);prevB=move(B);
+  if(frame)for(int i=0;i<160;i++)for(int k=0;k<3;k++){double d=T[i][k]-prevT[i][k];motion[0]+=pow((A[i][k]-prevA[i][k])-d,2);motion[1]+=pow((B[i][k]-prevB[i][k])-d,2);}prevT=std::move(T);prevA=std::move(A);prevB=std::move(B);
  }
  cout<<"motion16 angular "<<sqrt(e[0][0]/(9*160*3))<<" analytic "<<sqrt(e[0][1]/(9*160*3))<<" motion32 angular "<<sqrt(e[1][0]/(9*160*3))<<" analytic "<<sqrt(e[1][1]/(9*160*3))<<" temporal angular "<<sqrt(motion[0]/(8*160*3))<<" analytic "<<sqrt(motion[1]/(8*160*3))<<"\n";
  cout<<"controls valid_plans "<<check<<" area_sum_max "<<massmax<<" membership_samples "<<samples<<" centroid_max_standard_errors "<<meanMaxZ<<" motion16_attempts "<<sa[0].attempts<<" fallback "<<sa[0].fallback<<" motion32_attempts "<<sa[1].attempts<<" fallback "<<sa[1].fallback<<"\n";
