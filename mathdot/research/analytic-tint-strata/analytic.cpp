@@ -108,4 +108,10 @@ int main(int argc,char**argv){assert(argc==2);string out=argv[1];cout<<setprecis
  }
  cout<<"motion16 angular "<<sqrt(e[0][0]/(9*160*3))<<" analytic "<<sqrt(e[0][1]/(9*160*3))<<" motion32 angular "<<sqrt(e[1][0]/(9*160*3))<<" analytic "<<sqrt(e[1][1]/(9*160*3))<<" temporal angular "<<sqrt(motion[0]/(8*160*3))<<" analytic "<<sqrt(motion[1]/(8*160*3))<<"\n";
  cout<<"controls valid_plans "<<check<<" area_sum_max "<<massmax<<" membership_samples "<<samples<<" centroid_max_standard_errors "<<meanMaxZ<<" motion16_attempts "<<sa[0].attempts<<" fallback "<<sa[0].fallback<<" motion32_attempts "<<sa[1].attempts<<" fallback "<<sa[1].fallback<<"\n";
+ double mRMS=0,mMax=0,zmax=0;long mN=0;int valid=0;
+ for(int k=0;k<180;k++){V s=norm({.30+.12*rand01(k+123),1,.08+.14*rand01(k+173)});Sun f=makeSun(s,k%2?3:.25);P p={-.70+.6*(rand01(k+77)-.5),-.85+1.7*rand01(k+951)};bool two=k%3==0;auto o=planA(p,f,two);if(!o.valid)continue;valid++;array<double,36>a{},b{};for(auto &c:o.cells)a[c.id]+=c.A/acos(-1);double z=0;int N=128;
+  for(int r=0;r<N;r++)for(int j=0;j<N;j++){double rho=sqrt((r+.5)/N),phi=2*acos(-1)*(j+.5)/N;V2 q={rho*cos(phi),rho*sin(phi)};b[colorID(p,norm(rawdir(f,q)),two)]+=1./(N*N);z+=wgeom(f,q)*acos(-1)/(N*N);}
+  for(int i=0;i<36;i++){mRMS+=pow(a[i]-b[i],2);mMax=max(mMax,abs(a[i]-b[i]));mN++;}zmax=max(zmax,abs(z-f.Z));
+ }cout<<"mass_controls valid "<<valid<<" class_mass_RMS "<<sqrt(mRMS/mN)<<" class_mass_max "<<mMax<<" exact_normalizer_dense_delta "<<zmax<<"\n";
+
 }
