@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,345 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,375 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -196,3 +196,7 @@ Prior canonical pin `44654ff565be0e57c366240ff31ce9a5ada72980`. Independently re
 ## 71st batch
 
 Prior canonical pin `810215ee08a72770daa40e515c718ced0f85f382`. Independently refetched TSV01–70+17 separately tracked IDs exactly2,315;30 unique new rows zero overlap. [Exact residual moments source receipt](https://github.com/kasherdata/Mathdot/tree/52d8966a301cd6f42c443547e3773aedcb5b3965/mathdot/research/public-proof-intake-grumbus-2345-residual-moments), TSV71 verbatim blob95338220f029c666bfea8ab415cefdbbc492290a,60 actual anchors register853c0c76a3353776e10eac1b0e72622b5eadd93c,29,104 split lines. **2,345/11,003 cumulative, 8,658 remaining.** Future dedup01–71+17 union. Conditional Gaussian polynomial Fourier moments, averaged-Jacobian residual and finite-difference regularity guards; ordinary analytic/FFT/convex projection and precision baseline. No proof verification, engine, native GPU or performance claim.
+
+## 72nd batch
+
+Prior canonical pin `80f1b996def7b387182c00acf7764f9fb624c853`. Independently refetched TSV01–71+17 separate IDs exactly2,345;30 unique new rows zero overlap. [Exact discrete energy source receipt](https://github.com/kasherdata/Mathdot/tree/e0550586dcd6e0f08009a3b97e0acd4924a14344/mathdot/research/public-proof-intake-grumbus-2375-discrete-energy), TSV72 verbatim blob3583a34e9323d55f6bff11781ef4f2a66645ad0f,60 actual anchors register37b318beb1f2b568d96a47f079edef8b3977f765,28,378 split lines. **2,375/11,003 cumulative, 8,628 remaining.** Future dedup01–72+17 union. Conditional Störmer-Verlet modified energy, strict linear modal condition, subnormal product and control variate counterexample limits; native integrator/ordinary methods, no contact or actual GPU performance/proof claims.
