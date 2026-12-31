@@ -491,10 +491,11 @@ void SSEffects::copy_internal_texture_to_last_frame(Ref<RenderSceneBuffersRD> p_
 	for (uint32_t v = 0; v < p_render_buffers->get_view_count(); v++) {
 		RD::Uniform u_depth(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 0, Vector<RID>{ nearest_sampler, p_render_buffers->get_depth_texture(v) });
 		RD::Uniform u_color(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 1, Vector<RID>{ nearest_sampler, p_render_buffers->get_texture_slice(RB_SCOPE_SSLF, RB_LAST_FRAME, v, 1) });
-		RD::Uniform u_layers(RD::UNIFORM_TYPE_IMAGE, 2, p_render_buffers->get_texture_slice(RB_SCOPE_SSLF, RB_LAST_FRAME_LAYERS, v * 3, 0, 3, 1));
-		RD::get_singleton()->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 0, u_depth, u_color, u_layers), 0);
+		RD::Uniform u_average(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 2, Vector<RID>{ nearest_sampler, p_render_buffers->get_texture_slice(RB_SCOPE_SSLF, RB_LAST_FRAME, v, 5) });
+		RD::Uniform u_layers(RD::UNIFORM_TYPE_IMAGE, 3, p_render_buffers->get_texture_slice(RB_SCOPE_SSLF, RB_LAST_FRAME_LAYERS, v * 3, 0, 3, 1));
+		RD::get_singleton()->compute_list_bind_uniform_set(compute_list, uniform_set_cache->get_cache(shader, 0, u_depth, u_color, u_average, u_layers), 0);
 		RD::get_singleton()->compute_list_set_push_constant(compute_list, &push_constant, sizeof(push_constant));
-		RD::get_singleton()->compute_list_dispatch_threads(compute_list, layers_size.x, layers_size.y, 1);
+		RD::get_singleton()->compute_list_dispatch_threads(compute_list, layers_size.x * 8, layers_size.y * 8, 1); // One group for each block.
 	}
 	RD::get_singleton()->compute_list_end();
 	RD::get_singleton()->draw_command_end_label();
@@ -913,8 +914,8 @@ void SSEffects::screen_space_indirect_lighting(Ref<RenderSceneBuffersRD> p_rende
 			u_projection.append_id(ssil.projection_uniform_buffer);
 
 			if (ssil.separate_distances) {
-				RID nearest_sampler = material_storage->sampler_rd_get_default(RSE::CANVAS_ITEM_TEXTURE_FILTER_NEAREST, RSE::CANVAS_ITEM_TEXTURE_REPEAT_DISABLED);
-				RD::Uniform u_layers(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 2, Vector<RID>{ nearest_sampler, p_render_buffers->get_texture_slice(RB_SCOPE_SSLF, RB_LAST_FRAME_LAYERS, p_view * 3, 0, 3, 1) });
+				RID linear_sampler = material_storage->sampler_rd_get_default(RSE::CANVAS_ITEM_TEXTURE_FILTER_LINEAR, RSE::CANVAS_ITEM_TEXTURE_REPEAT_DISABLED);
+				RD::Uniform u_layers(RD::UNIFORM_TYPE_SAMPLER_WITH_TEXTURE, 2, Vector<RID>{ linear_sampler, p_render_buffers->get_texture_slice(RB_SCOPE_SSLF, RB_LAST_FRAME_LAYERS, p_view * 3, 0, 3, 1) });
 				projection_uniform_set = uniform_set_cache->get_cache(shader, 3, u_last_frame, u_projection, u_layers);
 			} else {
 				projection_uniform_set = uniform_set_cache->get_cache(shader, 3, u_last_frame, u_projection);

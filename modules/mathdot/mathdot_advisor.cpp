@@ -162,7 +162,7 @@ const Feature FEATURES[] = {
 	{ SSIL_DISTANCES, "rendering/mathdot/separate_ssil_distances", true, true, 1,
 			"Screen-space indirect light takes the color of the surface it hit, without bright things in front of it or behind it.",
 			"An environment uses SSIL, and bright lamps, doorways or windows stand near walls at another distance.",
-			"One small pass per frame, and up to seven more reads per sample near edges. Not timed on a graphics card yet." },
+			"One small pass per frame, and more reads per sample near edges. An earlier, slower version cost 0.24 to 0.49 ms at 1080p; this one is not timed yet." },
 	{ DECAL_MIPMAPS, "rendering/mathdot/correct_decal_mipmaps", true, true, 1,
 			"Decals and lamp pictures keep their brightness far away.",
 			"Decals or light projectors with fine, high-contrast pictures are seen from afar.",

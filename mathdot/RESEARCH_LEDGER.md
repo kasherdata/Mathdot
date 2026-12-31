@@ -1291,4 +1291,4 @@ Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far a
 
 ### 2026-12-31: SSIL tells near from far in the last frame
 
-**BUILT as a switch, off.** `rendering/mathdot/separate_ssil_distances`. A lantern near the camera no longer makes the wall far behind it glow: false light there falls from 4.76 to 0.37 of 255 on average, real light close to a lamp stays the same. Two averages per 32x32 block instead of one. Easy to see. Not timed, Direct3D 12 not tried. Results: [checks/ssil-distances](checks/ssil-distances/README.md).
+**BUILT as a switch, off.** `rendering/mathdot/separate_ssil_distances`. A lantern near the camera no longer makes the wall far behind it glow: false light there falls from 4.76 to 0.43 of 255 on average, real light close to a lamp stays the same. Two averages per 32x32 block instead of one. Easy to see. The first version cost 0.24 to 0.49 ms at 1080p on a graphics card and gave the same picture on Direct3D 12 and Vulkan. The present one reads far less and is not timed yet. Results: [checks/ssil-distances](checks/ssil-distances/README.md).

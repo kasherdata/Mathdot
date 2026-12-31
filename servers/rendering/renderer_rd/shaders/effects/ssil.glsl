@@ -187,36 +187,48 @@ float calculate_pixel_obscurance(vec3 p_pixel_normal, vec3 p_hit_delta, float p_
 
 vec3 load_last_frame(vec2 p_uv, float p_distance) {
 #ifdef MATHDOT_SSIL_SEPARATE_DISTANCES
+	// Most places hold a single surface. There, the plain average is enough.
+	vec4 average = textureLod(last_frame_layers, vec3(p_uv, 0.0), 0.0);
+	if (average.a == 0.0) {
+		return average.rgb;
+	}
+
+	// Next to an edge, blend only the group of the surface that was hit.
+	float target = log2(max(p_distance, 1e-4));
+	vec4 near = textureLod(last_frame_layers, vec3(p_uv, 1.0), 0.0);
+	vec4 far = textureLod(last_frame_layers, vec3(p_uv, 2.0), 0.0);
+	vec4 closest = abs(near.a - target) < abs(far.a - target) ? near : far;
+	if (abs(closest.a - target) < 0.1) {
+		return closest.rgb;
+	}
+
+	// The blend holds another surface too. Look at the four blocks one by one.
 	vec2 size = vec2(textureSize(last_frame_layers, 0).xy);
 	vec2 position = clamp(p_uv, vec2(0.0), vec2(1.0)) * size - 0.5;
 	vec2 blend = fract(position);
 	vec2 gather_uv = (floor(position) + 1.0) / size;
-	vec4 near_distances = textureGather(last_frame_layers, vec3(gather_uv, 2.0), 0);
-	vec4 far_distances = textureGather(last_frame_layers, vec3(gather_uv, 2.0), 1);
-
-	// Most places hold a single surface. There, one read of the plain average is enough.
-	if (any(greaterThan(far_distances - near_distances, vec4(0.2)))) {
-		vec4 near_parts = textureGather(last_frame_layers, vec3(gather_uv, 2.0), 2);
-		float target = log2(max(p_distance, 1e-4));
-		vec4 near_off = abs(near_distances - target);
-		vec4 far_off = abs(far_distances - target);
-		vec4 is_far = step(far_off, near_off);
-		vec4 off = max(min(near_off, far_off) - 0.1, 0.0);
-		vec4 weights = vec4((1.0 - blend.x) * blend.y, blend.x * blend.y, blend.x * (1.0 - blend.y), (1.0 - blend.x) * (1.0 - blend.y));
-		weights *= mix(near_parts, 1.0 - near_parts, is_far) * exp(-8.0 * off);
-		float total = dot(weights, vec4(1.0));
-		if (total > 0.01) {
-			ivec2 corner = ivec2(floor(position));
-			ivec2 last = ivec2(size) - 1;
-			vec3 color = texelFetch(last_frame_layers, ivec3(clamp(corner + ivec2(0, 1), ivec2(0), last), int(is_far.x)), 0).rgb * weights.x;
-			color += texelFetch(last_frame_layers, ivec3(clamp(corner + ivec2(1, 1), ivec2(0), last), int(is_far.y)), 0).rgb * weights.y;
-			color += texelFetch(last_frame_layers, ivec3(clamp(corner + ivec2(1, 0), ivec2(0), last), int(is_far.z)), 0).rgb * weights.z;
-			color += texelFetch(last_frame_layers, ivec3(clamp(corner, ivec2(0), last), int(is_far.w)), 0).rgb * weights.w;
-			return color / total;
-		}
+	vec4 near_off = abs(textureGather(last_frame_layers, vec3(gather_uv, 1.0), 3) - target);
+	vec4 far_off = abs(textureGather(last_frame_layers, vec3(gather_uv, 2.0), 3) - target);
+	vec4 near_parts = textureGather(last_frame_layers, vec3(gather_uv, 0.0), 3) - 1.0; // Negative for a single surface.
+	vec4 is_near = vec4(lessThan(near_off, far_off));
+	vec4 off = max(min(near_off, far_off) - 0.1, 0.0);
+	vec4 weights = vec4((1.0 - blend.x) * blend.y, blend.x * blend.y, blend.x * (1.0 - blend.y), (1.0 - blend.x) * (1.0 - blend.y));
+	weights *= mix(mix(1.0 - near_parts, near_parts, is_near), vec4(1.0), lessThan(near_parts, vec4(0.0))) * exp(-8.0 * off);
+	float total = dot(weights, vec4(1.0));
+	if (total <= 0.01) {
+		return average.rgb;
 	}
-#endif
+	ivec2 corner = ivec2(floor(position));
+	ivec2 last = ivec2(size) - 1;
+	ivec4 layers = 2 - ivec4(is_near);
+	vec3 color = texelFetch(last_frame_layers, ivec3(clamp(corner + ivec2(0, 1), ivec2(0), last), layers.x), 0).rgb * weights.x;
+	color += texelFetch(last_frame_layers, ivec3(clamp(corner + ivec2(1, 1), ivec2(0), last), layers.y), 0).rgb * weights.y;
+	color += texelFetch(last_frame_layers, ivec3(clamp(corner + ivec2(1, 0), ivec2(0), last), layers.z), 0).rgb * weights.z;
+	color += texelFetch(last_frame_layers, ivec3(clamp(corner, ivec2(0), last), layers.w), 0).rgb * weights.w;
+	return color / total;
+#else
 	return textureLod(last_frame, p_uv, 5.0).rgb;
+#endif
 }
 
 void SSIL_tap_inner(const int p_quality_level, inout vec3 r_color_sum, inout float r_obscurance_sum, inout float r_weight_sum, const vec2 p_sampling_uv, const float p_mip_level, const vec3 p_pix_center_pos, vec3 p_pixel_normal, const float p_fallof_sq, const float p_weight_mod) {
