@@ -1,6 +1,6 @@
 # Detailed bounced light
 
-Status: third version, off by default. Looks are checked against a path tracer, on a computer without a graphics card. The second version was timed on a Radeon RX 9060 XT, one ray per four pixels, 1080p: a whole frame took 0.2 to 0.5 ms more than SDFGI with SSAO and SSIL on Vulkan, and 0.04 to 0.11 ms more on Direct3D 12. The third version does less work and isn't timed yet.
+Status: third version, off by default. Looks are checked against a path tracer, on a computer without a graphics card. The second version was timed on a Radeon RX 9060 XT, one ray per four pixels, 1080p: a whole frame took 0.2 to 0.5 ms more than SDFGI with SSAO and SSIL on Vulkan, and 0.04 to 0.11 ms more on Direct3D 12. The third version takes 0.4 to 0.5 ms less than SDFGI with SSAO and SSIL on Direct3D 12, and between 0.3 ms less and 0.1 ms more on Vulkan.
 
 ## The problem
 
@@ -33,19 +33,27 @@ The first version got the first bounce right, within a few percent, and still le
 
 And one in the scene shader: without a bent normal map, Godot dims all reflections of surroundings where the ambient light is dark, as if something was in the way. That made leather, dark wood and cloth flat and dead in dim rooms. Surfaces that get this light skip it.
 
-## Why Vulkan was darker than Direct3D 12 (third version)
+## Why Vulkan was darker than Direct3D 12
 
-The card showed the same room with up to half of the light missing on Vulkan, on a face in the shade. Against a path tracer Direct3D 12 was right, within about 10 % nearly everywhere (ceiling and arches are too bright on both). Halving only the later bounces gave Vulkan's picture here, in every place compared.
+On Vulkan, a face in the shade had less than half of its light. The cause was found by the PC's Claude: rays of neighboring pixels hit in different cascades of SDFGI, and the shader read the textures of the cascade by an index that wasn't marked as non-uniform. The index is a loop counter, but the compiler may move the code of the hit behind the loop. Then the card can read one cascade for all rays that run together. With the mark (`nonuniformEXT`), the drivers' pictures on the card are 0.2 to 0.6 of 255 apart, before it was up to 9.8, and both are as close to the path tracer as Direct3D 12 was. It costs nothing measurable.
 
-The likely cause: the walls and floors of the test hall lie exactly on the edges of voxels. Whether a point there counts to one voxel or the next is decided by the last bit of a rounded number. On Vulkan the surface was probably scattered over two layers of voxels that shade each other. Moving each point by a random 2 % of a cell brings the same dark face here (0.38 of the red light, the card had 0.41). That it is what happens on the card is concluded from this, not seen there.
+The software driver Lavapipe reads the wrong places with that mark. On a processor, each cascade is read by a constant number instead. In SDFGI's own `sdfgi_integrate.glsl`, on Direct3D 12, the mark wasn't enough and only constant numbers helped (`mathdot-4.8`, bf6c9467). For this shader the mark was measured on both drivers in the four reads of the light at a hit. One more read got it afterwards, the distance next to a hit on the screen, and that one was only checked on the cloud.
 
-| Changed | Why |
-| --- | --- |
-| Surfaces go 4 % of a cell inward before they pick their voxel | All of a wall ends up in one layer, whatever the rounding |
-| Where surfaces share a voxel, the one on top gives the color | Before, it was the one drawn last, which differs between drivers and runs |
-| Surfaces at an angle catch light on every side they lean toward (cosine above 0.3) | SDFGI keeps only the closest of six directions. The hall turned by 45° against the voxels had half of its light |
-| Light from all around is weighted by 1 / (abs x + abs y + abs z) of the direction such a surface faces, times 1.2 | The sum over two or three sides is right for sunlight, but counts light from all around up to 1.7 times. The 1.2 makes up for what reading the voxels loses at the steps, measured under even light |
-| Rays from voxels at an angle leave around the surface's own direction, and all start 1.75 cells out | Fewer of them end in the wall they come from |
+**A wrong turn, for the record.** The first explanation here was that walls exactly on the edge of a voxel get scattered over two layers by rounding. A random 2 % shift gave Vulkan's dark face on the cloud, so it looked right. The card said no. Afterwards every repair made on the way was switched off in turn and compared with the path tracer. Difference from its picture, 0 to 255, 320x180:
+
+| Without | Face | Hall | Hall turned by 45° |
+| --- | --- | --- | --- |
+| nothing, all repairs on | 6.38 | 5.33 | 6.65 |
+| going 4 % of a voxel inward | 6.01 | 5.31 | 7.09 |
+| the surface on top giving the color of a shared voxel | 6.43 | 5.33 | 6.68 |
+| the same, with walls and floors drawn after cloth | 6.37 | 5.36 | 6.70 |
+| rays that start 1.75 cells out, not 1 | 6.40 | 5.29 | 6.82 |
+| rays around the direction a surface really faces | 6.39 | 5.34 | 6.70 |
+| **light on every side that a surface leans toward** | 6.30 | 5.30 | **10.53** |
+| all of them | 6.18 | 5.30 | 10.95 |
+| **kept: only the bold one, simplified** | 6.13 | 5.29 | 7.44 |
+
+So one is left: surfaces at an angle catch light on every side they lean toward (cosine above 0.3), where SDFGI keeps only the closest of six directions. The sum over two or three sides is right for sunlight but counts light from all around up to 1.7 times, so that part is weighted by 0.85 for two and 0.69 for three (1 / sqrt(2) and 1 / sqrt(3), times 1.2 for what reading the voxels loses at the steps, measured under even light). Without the weight the turned hall comes a little closer still, but by that measurement a white room could then gain light at every bounce. With it, a hall of 89 % white doesn't.
 
 Tried and left out: letting rays pass closer to voxels (0.65 or 0.8 of a cell). Light from the sky then came through walls at an angle.
 
@@ -89,8 +97,8 @@ Papers and talks were used for their ideas. All new code was written here. **Unr
 
 ## Known limits
 
-- The third version isn't timed, and that both drivers now have the same brightness needs a look on a card.
-- A place that stands at 45° to the voxels still has about a fifth less light than the same place in line with them, in the darkest spot measured (a face in the shade) 44 % less.
+- On the card, the ceiling and the wall with the arches of the test hall got 25 to 28 % too much red light, and up to 60 % too much blue. On the cloud it was 12 to 13 % and up to 36 %. That was with the 4 % shift, which is gone now and made the ceiling 10 % brighter here. The rest isn't explained.
+- A place that stands at 45° to the voxels has about a quarter less light than the same place in line with them.
 - When a lamp goes on, the floor of the test hall has about 70 % of the new light at once and 90 % within 50 frames.
 - Off screen, only what SDFGI holds counts: static things, as coarse as its voxels.
 - Voxels hold one color per 10 cm or more. A thin rug on a white floor can count as white where the camera doesn't see it.
