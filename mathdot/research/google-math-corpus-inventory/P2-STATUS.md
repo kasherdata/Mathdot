@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,835 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,870 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -256,3 +256,7 @@ Prior canonical pin `cc027a13e585a0d55a43fa006c69ee4223ba4132`. Independently re
 ## 86th batch
 
 Prior canonical pin `02c89604d804eaf5233f05a6213d74645dd80465`. Independently refetched TSV01–85+17 IDs exactly2,800;35 unique new rows zero overlap. [Guarded fitting source receipt](https://github.com/kasherdata/Mathdot/tree/f3a7c3556ae7f385e70ce85c16dfabbec0915e29/mathdot/research/public-proof-intake-grumbus-2835-guarded-fitting), TSV86 source blob6814407d00ede78807debb3295f7a284debabc39,70 anchors register50b43169496f4d6932237e7f23291358fe3fc358,30,341 LF split lines. **2,835/11,003 cumulative, 8,168 remaining.** Future dedup01–86+17 union. Conditional multi-Gabor truncated Gram exact winner gap guard (synthetic 231 admits/57 refresh, no mismatch, but naive refresh cost dominates cached full Gram); Rippa SPD leave-one-out only conditioned successful pivot, stable QR and block holdouts first. Other analytical stripe/feature/convolution leads. No real texture, speed, proof verification, implementation or GPU claim, HOLD.
+
+## 87th batch
+
+Prior canonical pin `544133446fbf9d95c8f25e90a91c29c62a28c741`. Independently refetched TSV01–86+17 IDs exactly2,835;35 unique new rows zero overlap. [Sparse coefficient source receipt](https://github.com/kasherdata/Mathdot/tree/14d3ea9c952be59e6c67b965649136c7c1338886/mathdot/research/public-proof-intake-grumbus-2870-sparse-coefficients), TSV87 source blob5a550f2449b58570d60d1b63744570c8a4642dd8,70 anchors register292c9ce01a1aef786575bfee0c7f1ac23dade829,32,875 LF split lines. **2,870/11,003 cumulative, 8,133 remaining.** Future dedup01–87+17 union. Transformed-L1 shrinkage matched sparsity in 48 deterministic synthetic cases beat soft threshold but ordinary hard threshold won all (mean MSE .0110758 vs .0115679); conditional CDF morph, piecewise-linear threshold envelope and minimax Hilbert reconstruction with quantile/static hull/SVD baseline. HOLD no rate/timing/visual/practical win, no proof verification, implementation or GPU claim.
