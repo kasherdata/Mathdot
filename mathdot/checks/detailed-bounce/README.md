@@ -50,11 +50,11 @@ Rooms without furniture, against a path tracer's picture of exactly that. Averag
 
 | Place | Godot's best, card (Direct3D 12, Vulkan) | New, card, with the index mark | New, cloud, as it is now (31 December) |
 | --- | --- | --- | --- |
-| Face in the shade | 12.9, 13.4 | 5.7, 5.7 | 5.5 |
-| Hall | 9.6, 10.5 | 7.2, 7.1 | 5.2 |
-| Hall, all turned by 45° | 15.2, 13.5 | 7.5, 7.2 | 5.3 (7.2 the day before) |
+| Face in the shade | 12.9, 13.4 | 5.7, 5.7 | 5.4 |
+| Hall | 9.6, 10.5 | 7.2, 7.1 | 4.7 |
+| Hall, all turned by 45° | 15.2, 13.5 | 7.5, 7.2 | 4.9 |
 
-The card's numbers are from `1eab06ab` plus the mark, measured by the PC's Claude. Since then, four repairs that made no difference were taken out again ([which ones](../../research/detailed-bounce/README.md)). Then two faults were repaired: reflections counted as light, and sunlight on walls at an angle ([both explained](../../research/detailed-bounce/README.md)). This version was only checked on the cloud.
+The card's numbers are from `1eab06ab` plus the mark, measured by the PC's Claude. Since then, four repairs that made no difference were taken out again ([which ones](../../research/detailed-bounce/README.md)). Then two faults were repaired: reflections counted as light, and sunlight on walls at an angle ([both explained](../../research/detailed-bounce/README.md)). The card then had 4.8, 4.9 and 4.9 on Direct3D 12, 4.8, 5.0 and 5.1 on Vulkan. Last, shine that only the camera gets was taken out of the light. The last column has all of it and was only checked on the cloud, where it was 5.5, 5.2 and 5.3 before that.
 
 **The cheaper filter** (45 samples in place of 100): a still picture flickers by 0.31 of 255 with both, and the pictures differ by 0.5 to 0.8.
 

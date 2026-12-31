@@ -2,6 +2,8 @@
 
 > **This branch, `review/claude-cloud-clean-edges`,** is `review/claude-cloud-together-4` (6b3ec4b5) plus [clean edges](../clean-edges/README.md), which take the place of TAA. If both should be timed, build this branch in step 1: one build is enough. Everything below also works here, with one more row, `running-4` (23 instead of 22).
 
+> **This branch, `review/claude-cloud-arches`,** is `review/claude-cloud-clean-edges` (614aae4a) plus one repair of the bounced light: the wall with the arches no longer gets too much blue ([why](../../research/detailed-bounce/README.md#shine-that-only-the-camera-gets)). To check it, `--set light3` is enough: `hall` and `hall-turned` should be as close to the path tracer as before or closer (4.7 and 4.9 on the cloud), and `new` should cost the same as last time.
+
 Branch `review/claude-cloud-together-4`. It holds today's `mathdot-4.8` (bf6c9467, with the finished picture) and everything the cloud has published for Mathdot's picture, each off until switched on. It replaces `review/claude-cloud-together-3`, `-reflections-3` and `-visible-gi-3`.
 
 **New since round 3:**
@@ -64,7 +66,7 @@ It also has the fix for SDFGI's occlusion on Direct3D 12 (light through ceilings
 3. **Are the leaves green on Vulkan** in `running-3-all-on` and on the moving sheet?
 4. **Are the orange specks gone** from the water in `above-12` and `running-3`?
 5. **Are both faults of the bounced light gone, on both drivers?** Two tables in `results.md` tell:
-   - "Brightness in the hall": ceiling and wall with arches. A path tracer has 32 and 61, the cloud 31 and 65. The arches still get about 30 % too much blue, which is known and not repaired.
+   - "Brightness in the hall": ceiling and wall with arches. A path tracer has 32 and 61, the cloud 31 and 65. On this branch the blue on the arches is repaired.
    - "Against a path tracer": `face` 5.5, `hall` 5.1 and `hall-turned` 5.4 on the cloud. The card had 5.7, 7.2 and 7.5 before.
 6. "Vulkan against Direct3D 12": below 1 for the `light3` rows?
 7. Anything under Trouble? Trails, flicker or crawling on the moving sheet, or when you watch?
