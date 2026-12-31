@@ -8,7 +8,7 @@ s.render.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=a['spp']; c.use_
 c.max_bounces=c.diffuse_bounces=c.transmission_bounces=c.glossy_bounces=a.get('b',16); c.transparent_max_bounces=32; c.sample_clamp_indirect=a.get("clamp",10); c.pixel_filter_type='BLACKMAN_HARRIS'; c.filter_width=1.2; s.cycles_curves.shape='THICK' if a.get('thick') else 'RIBBONS'
 s.render.threads_mode='FIXED'; s.render.threads=a['t']; s.render.resolution_x,s.render.resolution_y=1920,1080; s.render.resolution_percentage=int(100*a['res'])
 if 'border' in a: s.render.use_border=True; s.render.border_min_x,s.render.border_max_x,s.render.border_min_y,s.render.border_max_y=a['border']
-K=P['cam']; y,p=math.radians(K['yaw']),math.radians(K['pitch']); d=Vector((math.sin(y)*math.cos(p),-math.cos(y)*math.cos(p),math.sin(p))); T=Vector(K['t'])
+P['cam'].update(a.get('cam',{})); K=P['cam']; y,p=math.radians(K['yaw']),math.radians(K['pitch']); d=Vector((math.sin(y)*math.cos(p),-math.cos(y)*math.cos(p),math.sin(p))); T=Vector(K['t'])
 cam=bpy.data.objects.new('cam',bpy.data.cameras.new('cam')); s.collection.objects.link(cam); s.camera=cam; cam.data.sensor_fit='VERTICAL'; cam.data.angle_y=math.radians(K['fov']); cam.data.clip_start=.02; cam.location=T+d*K['dist']; cam.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler()
 w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; nt=w.node_tree; tx=nt.nodes.new('ShaderNodeTexEnvironment'); tx.image=bpy.data.images.load('/tmp/w/sky.exr'); tx.image.colorspace_settings.name='Linear Rec.709'
 bg=[n for n in nt.nodes if n.type=='BACKGROUND'][0]; nt.links.new(tx.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=L['sky']
@@ -19,7 +19,7 @@ for q in L['lamps']:
 O=bpy.data.objects; bs=lambda n:[q for q in bpy.data.materials[n].node_tree.nodes if q.type=='BSDF_PRINCIPLED'][0]
 for n in ('cloth','hair','cards','lash','pearl','inner'): bs(n).inputs['Roughness'].default_value=dict(cloth=.75,pearl=.2,inner=.4).get(n,.45)
 if a['sss']:
-    b=bs('skin'); b.subsurface_method='RANDOM_WALK'; b.inputs['Subsurface Weight'].default_value=1; b.inputs['Subsurface Radius'].default_value=(3.67,1.37,.68); b.inputs['Subsurface Scale'].default_value=.001
+    b=bs('skin'); b.subsurface_method='RANDOM_WALK'; b.inputs['Subsurface Weight'].default_value=1; b.inputs['Subsurface Radius'].default_value=tuple(a.get('mm',(3.67,1.37,.68))); b.inputs['Subsurface Scale'].default_value=.001
 if a['hair']=='strands':
     O['hair'].hide_render=False; O['cards'].hide_render=True
     # what is left of the painted shape: dark core, 11 mm further in

@@ -23,6 +23,8 @@ Do not enable experimental rendering options by default. F82 metal Fresnel remai
 - **A hair light needs strands to work on.** On a closed hair shape with painted strands it smears the highlight, and by lamp light it is further from Cycles than an ordinary shader.
 - **Real strands as thin ribbons need nothing new in the engine but light from lamps through hair.** Coverage below one pixel goes into alpha hash and TAA.
 - **Godot's lamps never shine through skin as the sun does.** `light_transmittance_bias` is divided by 100 for the sun only, and the spot lamp reads its depth without regard for reversed Z. Repaired for real-size skin only, so other pictures stay the same.
+- **Measured distances of light in skin are not Burley's d, but about three times it.** Taken as d, they blur red three times too far. A face hides that, the folds of an ear don't.
+- **An eye needs to know its lids.** Four numbers and two corners describe the opening well enough (off by 0.03 of the eyeball's radius on one face), and give both the darkening and a sharp enough lid shadow where shadow maps are too coarse.
 - **Light through thin things needs care at the outline that the lamp sees.** A filtered texel mixes near and far, so somewhere the measured thickness is zero and a bright line appears. Reading two texels further inside, along the normal, removes it without more reads.
 
 ## 2026-12-30 — Relief that writes depth: where its cost comes from

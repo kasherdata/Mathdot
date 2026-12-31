@@ -19,7 +19,7 @@ func go():
 	if a.get("only","")=="sky": L.sun=0; L.lamps=[]
 	vp.use_hdr_2d=true; vp.use_taa=true; vp.positional_shadow_atlas_size=8192; vp.positional_shadow_atlas_16_bits=false
 	vp.set_positional_shadow_atlas_quadrant_subdiv(0,Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_1);vp.set_positional_shadow_atlas_quadrant_subdiv(1,Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_1)
-	RenderingServer.directional_shadow_atlas_set_size(8192,false)
+	RenderingServer.directional_shadow_atlas_set_size(int(a.get("sunmap","8192")),false)
 	var d=GLTFDocument.new(); var st=GLTFState.new(); d.append_from_file("/tmp/w/char.glb",st); var n=d.generate_scene(st); root.add_child(n)
 	var skin=a.get("skin","godot"); var hair=a.get("hair","godot"); var eyes=a.get("eyes","paint")
 	for m in n.find_children("*","MeshInstance3D",true,false):
@@ -29,7 +29,7 @@ func go():
 				if a.has("skinshader"):
 					m.material_override=sh(f(a.skinshader),{"albedo":tex("head_c.png"),"nrm":tex("head_n.png",false),"orm":tex("head_orm.png",false)})
 				else:
-					t.subsurf_scatter_enabled=skin!="none"; t.subsurf_scatter_skin_mode=true; t.subsurf_scatter_strength=float(a.get("strength","1")); t.subsurf_scatter_transmittance_enabled=skin!="none"; t.subsurf_scatter_transmittance_depth=.00825 if skin=="new" else float(a.get("depth","0.1"))
+					t.subsurf_scatter_enabled=skin!="none"; t.subsurf_scatter_skin_mode=true; t.subsurf_scatter_strength=float(a.get("strength","1")); t.subsurf_scatter_transmittance_enabled=skin!="none" and not has_opt("notrans"); t.subsurf_scatter_transmittance_depth=float(a.get("depth","0.1"))
 			"hair","cards":
 				if hair=="none" or hair=="strands": m.visible=false
 				t.cull_mode=BaseMaterial3D.CULL_DISABLED
@@ -43,8 +43,16 @@ func go():
 				t.roughness=.08; m.visible=eyes=="paint"
 	if eyes=="new":
 		var e=ClassDB.instantiate("MathdotEyeMaterial"); e.set("eye_radius",.0151); e.set("iris_texture",tex("iris.png")); e.set("iris_color",Color.WHITE); e.set("pupil_size",.3333); e.set("iris_size",.36); e.set("cornea_bulge",.55); e.set("sclera_color",Color(.74,.70,.67))
+		if has_opt("lids"):
+			await process_frame
+			var E=Node3D.new(); root.add_child(E); E.position=Vector3(-.0302,1.6127,.0297)
+			var t0=Time.get_ticks_msec(); var L2=load("/tmp/w/fit_lids.gd").fit(n.find_child("skin",true,false),E,.0151); print("LIDS ",L2," ms ",Time.get_ticks_msec()-t0)
+			E.position.x=.0302; print("LIDS other ",load("/tmp/w/fit_lids.gd").fit(n.find_child("skin",true,false),E,.0151))
+			var R2=load("/tmp/w/fit_lids.gd").fit(n.find_child("skin",true,false),E,.0151); e=[e,e.duplicate()]
+			for z in L2.settings: e[0].set(z,L2.settings[z]); e[1].set(z,R2.settings[z])
+			for z in e: z.set("lid_shadow",float(a.lids)); z.set("lid_turn",Quaternion.from_euler(Vector3(0,deg_to_rad(float(a.get("turn","0"))),0)) if not has_opt("noturn") else Quaternion.IDENTITY)
 		var b=SphereMesh.new(); b.radius=.0151; b.height=.0302; b.radial_segments=128; b.rings=64
-		for x in [-.0302,.0302]: var q=MeshInstance3D.new(); q.mesh=b; q.material_override=e; q.position=Vector3(x,1.6127,.0297); root.add_child(q)
+		for x in [-.0302,.0302]: var q=MeshInstance3D.new(); q.mesh=b; q.material_override=e if not e is Array else e[int(x>0)]; q.position=Vector3(x,1.6127,.0297); q.rotation.y=deg_to_rad(float(a.get('turn','0'))); root.add_child(q)
 	if hair=="strands": strands()
 	var e=Environment.new(); var we=WorldEnvironment.new(); we.environment=e; root.add_child(we)
 	var im=Image.new(); im.load("/tmp/w/sky.exr"); im.generate_mipmaps(); var sk=Sky.new(); var pm=PanoramaSkyMaterial.new(); pm.panorama=ImageTexture.create_from_image(im); sk.sky_material=pm; e.sky=sk; e.background_mode=Environment.BG_SKY; e.background_energy_multiplier=L.sky; e.ambient_light_source=Environment.AMBIENT_SOURCE_SKY; e.tonemap_mode=Environment.TONE_MAPPER_LINEAR; e.tonemap_exposure=.1
@@ -56,6 +64,7 @@ func go():
 		if has_opt("spot"): o.spot_range=40; o.spot_attenuation=2; o.spot_angle=30; o.look_at_from_position(v(q.p),v([0,.03,1.6]))
 		else: o.omni_range=40; o.omni_attenuation=2
 		o.light_size=0.0 if has_opt("hard") else q.r; o.shadow_enabled=true; o.shadow_normal_bias=.3; o.shadow_bias=.01
+	if a.has("cam"): var q=JSON.parse_string(a.cam); for z in q: P.cam[z]=q[z]
 	var K=P.cam; var y=deg_to_rad(K.yaw); var p=deg_to_rad(K.pitch); var c=Camera3D.new(); root.add_child(c); c.fov=K.fov; c.near=.05; c.far=50; var T=v(K.t); c.look_at_from_position(T+v([sin(y)*cos(p),-cos(y)*cos(p),sin(p)])*K.dist,T); c.current=true
 	vp.scaling_3d_scale=float(a.get("scale","1"))
 	for i in int(a.get("frames","20")): await process_frame

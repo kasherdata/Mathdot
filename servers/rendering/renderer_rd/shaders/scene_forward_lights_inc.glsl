@@ -33,7 +33,7 @@ half D_GGX(half NoH, half roughness, hvec3 n, hvec3 h) {
 hvec3 SSS_skin(half NdotL, half transmittance_depth, half transmittance_z, half transmittance_boost, hvec4 transmittance_color, hvec3 light_color) {
 	if (bool(implementation_data.ss_effects_flags & SCREEN_SPACE_EFFECTS_FLAGS_REAL_SKIN)) {
 		// How far red, green and blue light goes in skin, in meters.
-		hvec3 through = hvec3(exp(-abs(float(transmittance_z)) / vec3(0.0075, 0.0018, 0.0008)));
+		hvec3 through = hvec3(exp(-abs(float(transmittance_z)) / vec3(0.0042, 0.0015, 0.0009)));
 		return through * transmittance_color.a * light_color * clamp(half(0.3) + transmittance_boost - NdotL, half(0.0), half(1.0)) * half(0.8 / M_PI);
 	}
 	half scale = half(8.25) / transmittance_depth;
