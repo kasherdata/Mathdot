@@ -5,7 +5,7 @@ const REGIONS: Array[Rect2] = [Rect2(0,0,72,128),Rect2(72,0,64,128),Rect2(136,0,
 const AMP: Array[float] = [0.025,0.055,0.10]
 const FRAMES: int = 18
 var opt: Dictionary = {}
-var view: Window
+var view: SubViewport
 var camera: Camera3D
 var world_width: float
 var out_size: Vector2i
@@ -85,17 +85,19 @@ func add_mesh(kind: int,r: Rect2,z: float,circle: bool=false) -> MeshInstance3D:
  m.shader=shader_resource
  m.set_shader_parameter("kind",kind)
  m.set_shader_parameter("city",scene_kind=="city")
+ m.set_shader_parameter("calibration",scene_kind=="calibration")
  m.set_shader_parameter("output_size",Vector2(out_size))
  m.set_shader_parameter("world_width",world_width)
  n.material_override=m
  mats.append(m)
  place(n,r,z)
- root.add_child(n)
+ view.add_child(n)
  return n
 
 func best_rate(id: int) -> Vector2i:
  var fx: float = [0.04,0.025,0.16][id]
  var fy: float = [0.025,0.04,0.05][id]
+ if scene_kind=="calibration": return Vector2i.ONE
  if scene_kind=="city":
   fx=[0.26,0.025,0.39][id]
   fy=[0.025,0.35,0.05][id]
@@ -150,7 +152,8 @@ func make_map(frame: int) -> void:
    elif mode=="calibration":
     # Intentionally unprotected asymmetric quadrants: detect encoding/orientation and ignored VRS.
     if x<img.get_width()/2 and y<img.get_height()/2: rate=Vector2i(maximum,maximum)
-    if x>=img.get_width()/2 and y>=img.get_height()/2: rate=Vector2i(2,1)
+    if x>=img.get_width()/2 and y<img.get_height()/2: rate=Vector2i(1,2)
+    if x<img.get_width()/2 and y>=img.get_height()/2: rate=Vector2i(2,1)
    else:
     var id: int=-1
     for j in range(REGIONS.size()):
@@ -186,7 +189,10 @@ func median(a: Array[float]) -> float:
 
 func _run() -> void:
  opt=parse()
- view=root
+ view=SubViewport.new()
+ view.own_world_3d=true
+ view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+ root.add_child(view)
  mode=str(opt.get("mode","off"))
  scene_kind=str(opt.get("scene","palace"))
  tile_size=int(opt.get("tile","0"))
@@ -200,7 +206,7 @@ func _run() -> void:
   fail("Invalid target dimensions or rate capability");return
  if not ["off","adaptive","static","fixed","guard","coarse","calibration"].has(mode):
   fail("Unknown mode");return
- if not ["palace","city","registered","unregistered"].has(scene_kind):
+ if not ["palace","city","registered","unregistered","calibration"].has(scene_kind):
   fail("Unknown scene");return
  if fsr and msaa:
   fail("FSR2 and MSAA rows are separate");return
@@ -212,6 +218,8 @@ func _run() -> void:
   fail("Pass externally verified hardware tile size 8 or16");return
  if mode!="off" and str(opt.get("capability_verified","0"))!="1":
   fail("External adapter capability and pinned driver tile compatibility required");return
+ if mode!="off" and RenderingServer.get_current_rendering_driver_name()!=str(opt.get("backend","")):
+  fail("Actual backend differs from externally verified backend");return
  if mode!="off" and str(opt.get("backend",""))=="d3d12" and tile_size==16:
   fail("Pinned D3D12 driver min16/max8 mismatch: do not interpret map before independent fix");return
  input_size=Vector2i(maxi(1,int(float(out_size.x)*scale)),maxi(1,int(float(out_size.y)*scale)))
@@ -228,7 +236,7 @@ func _run() -> void:
  camera.projection=Camera3D.PROJECTION_ORTHOGONAL
  camera.size=128.0
  camera.position=Vector3(0,0,5)
- root.add_child(camera)
+ view.add_child(camera)
  camera.current=true
  var env_node:=WorldEnvironment.new()
  var env:=Environment.new()
@@ -236,19 +244,23 @@ func _run() -> void:
  env.background_color=Color(0.1,0.12,0.15)
  env.tonemap_mode=Environment.TONE_MAPPER_LINEAR
  env_node.environment=env
- root.add_child(env_node)
+ view.add_child(env_node)
  shader_resource=load("res://scene.gdshader") as Shader
  for j in range(3): add_mesh(j,REGIONS[j],0)
  for j in range(3): objects.append(add_mesh(j+3,rect_at(j,0),0.1+float(j)*0.1,j==0))
  if mode=="adaptive":
   # A fresh process + project override ensures cached C++ threshold is initialized correctly.
-  view.vrs_mode=Viewport.VRS_ADAPTIVE
+  if not ClassDB.class_get_integer_constant_list("Viewport").has("VRS_ADAPTIVE"):
+   fail("Target engine lacks VRS_ADAPTIVE; build pinned Mathdot rather than stock Godot");return
+  view.set("vrs_mode",ClassDB.class_get_integer_constant("Viewport","VRS_ADAPTIVE"))
   view.vrs_update_mode=Viewport.VRS_UPDATE_ALWAYS
  elif mode!="off":
   img=Image.create(ceili(float(input_size.x)/float(tile_size)),ceili(float(input_size.y)/float(tile_size)),false,Image.FORMAT_RGBA8)
   view.vrs_mode=Viewport.VRS_TEXTURE
   view.vrs_update_mode=Viewport.VRS_UPDATE_ALWAYS if mode=="guard" else Viewport.VRS_UPDATE_ONCE
   make_map(0)
+ var setup_ms:=median(map_cost)
+ var setup_work:=median(rate_work)
  RenderingServer.viewport_set_measure_render_time(view.get_viewport_rid(),true)
  for k in range(54):
   set_frame(k%FRAMES)
@@ -257,12 +269,14 @@ func _run() -> void:
  rate_work.clear()
  var times: Array[float]=[]
  var cycles:=int(opt.get("cycles","8"))
+ if cycles<1:
+  fail("cycles must be positive");return
  for k in range(cycles*FRAMES):
   set_frame(k%FRAMES)
   await RenderingServer.frame_post_draw
   times.append(RenderingServer.viewport_get_measured_render_time_gpu(view.get_viewport_rid()))
  var map_ms:=median(map_cost)
- var work:=median(rate_work)
+ var work:=median(rate_work) if not rate_work.is_empty() else setup_work
  var out_dir:=str(opt.get("out","user://vrs_acceptance"))
  DirAccess.make_dir_recursive_absolute(out_dir)
  # Separate readback cycle; timings above never include PNG readback.
@@ -270,11 +284,13 @@ func _run() -> void:
   set_frame(k)
   await RenderingServer.frame_post_draw
   var pic:=view.get_texture().get_image()
-  if pic==null or pic.is_empty():
+  if pic==null or pic.is_empty() or pic.get_size()!=out_size:
    fail("No rendered image; headless dummy is not a hardware test");return
-  pic.save_png(out_dir+"/frame_%02d.png"%k)
+  if pic.save_png(out_dir+"/frame_%02d.png"%k)!=OK:
+   fail("PNG write failed");return
+  if img!=null and mode=="guard": img.save_png(out_dir+"/map_%02d.png"%k)
  var rd:=RenderingServer.get_rendering_device()
- var data: Dictionary={"mode":mode,"scene":scene_kind,"tile":tile_size,"maxrate":maximum,"width":out_size.x,"height":out_size.y,"input_assumed":str(input_size),"fsr2_requested":fsr,"scale":scale,"msaa":msaa,"camera":camera_motion,"threshold":ProjectSettings.get_setting("rendering/vrs/adaptive_threshold"),"adapter":RenderingServer.get_video_adapter_name(),"driver":OS.get_current_rendering_driver_name(),"gpu_median_ms":median(times),"gpu_ms":times,"map_cpu_median_ms":map_ms,"rate_map_area_proxy":work,"rd_tile_binding":rd!=null and rd.has_method("vrs_get_texel_size")}
+ var data: Dictionary={"mode":mode,"scene":scene_kind,"tile":tile_size,"maxrate":maximum,"width":out_size.x,"height":out_size.y,"input_assumed":str(input_size),"fsr2_requested":fsr,"scale":scale,"msaa":msaa,"camera":camera_motion,"threshold":ProjectSettings.get_setting("rendering/vrs/adaptive_threshold"),"adapter":RenderingServer.get_video_adapter_name(),"driver":RenderingServer.get_current_rendering_driver_name(),"gpu_median_ms":median(times),"gpu_ms":times,"map_cpu_median_ms":map_ms,"map_setup_cpu_ms":setup_ms,"rate_map_area_proxy":work,"rd_tile_binding":rd!=null and rd.has_method("vrs_get_texel_size")}
  if img!=null:
   img.save_png(out_dir+"/map_last.png")
   data["rate_map_size"]=str(img.get_size())
