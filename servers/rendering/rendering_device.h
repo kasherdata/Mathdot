@@ -1313,6 +1313,8 @@ private:
 	/****************/
 	/**** SCREEN ****/
 	/****************/
+	SafeFlag low_latency_enabled;
+	bool low_latency_active = false; // What the driver was told last.
 	HashMap<DisplayServerEnums::WindowID, RDD::SwapChainID> screen_swap_chains;
 	HashMap<DisplayServerEnums::WindowID, RDD::FramebufferID> screen_framebuffers;
 
@@ -1966,6 +1968,13 @@ public:
 
 	String get_device_vendor_name() const;
 	String get_device_name() const;
+
+	String low_latency_get_name() const;
+	bool low_latency_is_supported() const;
+	void low_latency_set_enabled(bool p_enabled);
+	bool low_latency_is_enabled() const;
+	void low_latency_wait(); // For the main loop, right before it reads input.
+
 	RenderingDeviceEnums::DeviceType get_device_type() const;
 	String get_device_api_name() const;
 	String get_device_api_version() const;

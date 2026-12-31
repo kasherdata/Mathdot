@@ -8104,6 +8104,30 @@ String RenderingDevice::get_device_name() const {
 	return device.name;
 }
 
+String RenderingDevice::low_latency_get_name() const {
+	return driver != nullptr ? driver->low_latency_get_name() : String();
+}
+
+bool RenderingDevice::low_latency_is_supported() const {
+	return !low_latency_get_name().is_empty();
+}
+
+void RenderingDevice::low_latency_set_enabled(bool p_enabled) {
+	low_latency_enabled.set_to(p_enabled);
+}
+
+bool RenderingDevice::low_latency_is_enabled() const {
+	return low_latency_enabled.is_set();
+}
+
+void RenderingDevice::low_latency_wait() {
+	const bool enabled = low_latency_enabled.is_set();
+	if (enabled || low_latency_active) { // Once more after it was switched off, so that the driver knows.
+		driver->low_latency_wait(enabled);
+		low_latency_active = enabled;
+	}
+}
+
 RenderingDeviceEnums::DeviceType RenderingDevice::get_device_type() const {
 	return RenderingDeviceEnums::DeviceType(device.type);
 }
@@ -8639,6 +8663,11 @@ Error RenderingDevice::initialize(RenderingContextDriver *p_context, DisplayServ
 	device = context->device_get(device_index);
 	err = driver->initialize(device_index, frame_count);
 	ERR_FAIL_COND_V_MSG(err != OK, FAILED, "Failed to initialize driver for device.");
+
+	if (is_main_instance) {
+		driver->low_latency_initialize();
+		low_latency_enabled.set_to(GLOBAL_GET("rendering/rendering_device/low_latency/enabled"));
+	}
 
 	if (is_main_instance) {
 		// Only the singleton instance with a display should print this information.
@@ -9494,6 +9523,11 @@ void RenderingDevice::_bind_methods() {
 
 	ClassDB::bind_method(D_METHOD("get_device_vendor_name"), &RenderingDevice::get_device_vendor_name);
 	ClassDB::bind_method(D_METHOD("get_device_name"), &RenderingDevice::get_device_name);
+
+	ClassDB::bind_method(D_METHOD("low_latency_get_name"), &RenderingDevice::low_latency_get_name);
+	ClassDB::bind_method(D_METHOD("low_latency_is_supported"), &RenderingDevice::low_latency_is_supported);
+	ClassDB::bind_method(D_METHOD("low_latency_set_enabled", "enabled"), &RenderingDevice::low_latency_set_enabled);
+	ClassDB::bind_method(D_METHOD("low_latency_is_enabled"), &RenderingDevice::low_latency_is_enabled);
 	ClassDB::bind_method(D_METHOD("get_device_pipeline_cache_uuid"), &RenderingDevice::get_device_pipeline_cache_uuid);
 
 	ClassDB::bind_method(D_METHOD("get_memory_usage", "type"), &RenderingDevice::get_memory_usage);

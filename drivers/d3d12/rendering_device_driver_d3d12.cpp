@@ -46,6 +46,15 @@
 #include <guiddef.h>
 #endif
 
+#ifdef __MINGW32__
+// AMD's header gives its interface an ID in a way that only Microsoft's compiler reads.
+namespace AMD::AntiLag2DX12 {
+struct IAmdExtAntiLagApi;
+}
+__CRT_UUID_DECL(AMD::AntiLag2DX12::IAmdExtAntiLagApi, 0x44085fbe, 0xe839, 0x40c5, 0xbf, 0x38, 0x0e, 0xbc, 0x5a, 0xb4, 0xd0, 0xa6)
+#endif
+#include "thirdparty/amd-antilag2/ffx_antilag2_dx12.h"
+
 using Microsoft::WRL::ComPtr;
 
 // Mesa may define this.
@@ -69,6 +78,10 @@ using Microsoft::WRL::ComPtr;
 
 // Tracks additional information and prints information about the allocation of descriptor heaps.
 #define D3D12_DESCRIPTOR_HEAP_VERBOSE 0
+
+struct RenderingDeviceDriverD3D12::LowLatency {
+	AMD::AntiLag2DX12::Context anti_lag;
+};
 
 static const D3D12_RANGE VOID_RANGE = {};
 
@@ -6162,6 +6175,25 @@ const RDD::FragmentDensityMapCapabilities &RenderingDeviceDriverD3D12::get_fragm
 	return fdm_capabilities;
 }
 
+void RenderingDeviceDriverD3D12::low_latency_initialize() {
+	// Fails on every card and driver that doesn't know Anti-Lag 2, which is no error.
+	low_latency = memnew(LowLatency);
+	if (AMD::AntiLag2DX12::Initialize(&low_latency->anti_lag, device.Get()) != S_OK) {
+		memdelete(low_latency);
+		low_latency = nullptr;
+	}
+}
+
+String RenderingDeviceDriverD3D12::low_latency_get_name() const {
+	return low_latency != nullptr ? "AMD Radeon Anti-Lag 2" : "";
+}
+
+void RenderingDeviceDriverD3D12::low_latency_wait(bool p_enabled) {
+	if (low_latency != nullptr) {
+		AMD::AntiLag2DX12::Update(&low_latency->anti_lag, p_enabled, 0);
+	}
+}
+
 String RenderingDeviceDriverD3D12::get_api_name() const {
 	return "D3D12";
 }
@@ -6198,6 +6230,11 @@ RenderingDeviceDriverD3D12::RenderingDeviceDriverD3D12(RenderingContextDriverD3D
 }
 
 RenderingDeviceDriverD3D12::~RenderingDeviceDriverD3D12() {
+	if (low_latency != nullptr) {
+		AMD::AntiLag2DX12::DeInitialize(&low_latency->anti_lag);
+		memdelete(low_latency);
+	}
+
 	rtv_descriptor_heap_pool.free(null_rtv_alloc);
 
 	{
