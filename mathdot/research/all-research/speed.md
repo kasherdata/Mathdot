@@ -9,7 +9,7 @@
 <a id="c-spatial-pages"></a>
 **Spatial pages validation.** Split big crowds of instances into spatial pages: 63 to 69 % fewer instances to test, but 25 to 44 times more batches. Only for the right scenes.  
 *From its notes:* This creates a disposable project and calls the actual GDScript helper, actual Mesh, MultiMesh, MultiMeshInstance3D and Camera3D APIs. … A real Camera3D produces six frustum planes for each of 36 views. … At 64-unit cells, instance candidates fell 69.3% (clustered) and 62.6% (dispersed), with visible batch counts rising 25.1× and 44.4×. … Both runs passed 1,225,850 assertions, zero failures.  
-*Where:* [`mathdot/checks/spatial-pages`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/checks/spatial-pages), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/checks/spatial-pages`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/spatial-pages), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 ### Works on paper (28)
 
@@ -17,41 +17,41 @@
 **Conservative support-proxy selection via mean width.** Pick the tightest culling volume (sphere, box or slabs) by its mean width.  
 *From its notes:* Research prompted by the support-function arithmetic in OpenAI's extended Riemann hypothesis preprint section “Additive sharing and its normalization” (minimum of finite support functions) and companion tensor geometry. … Use only safe single-plane rejection, not exact intersection/hull. … Timing worker hosted V8 and root Node are materially different: root medians per576k queries AABB19ms, OBB23, sphere11, selected35, combined38, triple35; worker had217/425/137/288/528/598 ms.  
 *Sources:* [github.com/openai/math/blob/main/preprints/The-extended-Riem](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex), [github.com/openai/math/blob/main/preprints/Euclidean-geometr](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex)  
-*Where:* [`mathdot/research/frontier-conservative-support-proxy`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-conservative-support-proxy), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-conservative-support-proxy`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-conservative-support-proxy), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rotation-cap-cull"></a>
 **Exact ideal-arithmetic rotated-plane sphere support.** Exact culling limit for a sphere that may turn by up to an angle.  
 *From its notes:* Independent synthetic study only, no integration. … Consider a sphere with center c relative to a rotation pivot and radius r, inward unit plane normal n, unchanged plane offset b, a normal allowed to rotate by angle theta in [0,pi], and independent translation within radius T. … Put d=dot(c,n), t=norm(c×n), L=hypot(d,t). … Numerical sample grid is only a lower reference; constructed witness and ideal-arithmetic derivation explain the exact support.  
-*Where:* [`mathdot/research/frontier-rotation-cap-cull`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rotation-cap-cull), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rotation-cap-cull`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rotation-cap-cull), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-tensor-dynamic-replay"></a>
 **Bounded adaptive cache order: measured-data replay (HOLD).** Replay of measured data to choose a memory order per frame; gains shrink to about 7 %.  
 *From its notes:* The three required CSV inputs are the prior independently measured synthetic CPU benchmark tables in the fixed adjacent frontier-tensor-fast-selector directory. … Policy starts with v1, waits eight stable frames, then probes usable A/B/B/A frames; chooses alternative only if both paired comparisons agree and average gain exceeds max(5%, .05 ms). … Recheck after 64 frames; cancel incomplete probe on change of generation. … 256-frame −9.39% (with reuse −10.02% and one trace regress).  
-*Where:* [`mathdot/research/frontier-tensor-dynamic-replay`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-tensor-dynamic-replay), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-tensor-dynamic-replay`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-tensor-dynamic-replay), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-tensor-fast-selector"></a>
 **Fast source-locality routing without advance workload identity.** A detector of about .01 ms picks a tile order by where the source data lies: 6.6 ms instead of 7.2 to 8.2 on a processor.  
 *From its notes:* Original CPU follow-up to frontier-tensor-native-workload. … No real renderer or actual GPU inference. … Choose source-layer Morton only if distinct sources ≥1024 and fewer than 25% sampled pairs have same source layer and Manhattan coordinate distance ≤3; otherwise row. … Exploratory refinement v2 adds coordinate-only unique count and near-neighbor rate ignoring layer (distance ≤8); veto source when coordinate count≥2048 and ≥75% near, intended to reject local-scatter family6.  
 *Related:* [frontier-tensor-native-workload](#frontier-tensor-native-workload), [frontier-tensor-tile-geometry](#frontier-tensor-tile-geometry)  
-*Where:* [`mathdot/research/frontier-tensor-fast-selector`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-tensor-fast-selector), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-tensor-fast-selector`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-tensor-fast-selector), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-tensor-native-workload"></a>
 **Actual C++ synthetic tile-local pixel gather and ordering.** Order of small tiles measured in real C++: grouping by where the source data lies helps scattered reads, not ordinary ones.  
 *From its notes:* Independent practical CPU follow-up to proof-inspired shared input geometry and finite-cache models; ordinary Morton and source sorting are established ordering tools, not new tensor theorem applications. … 1024² destination, 3 source layers, 16×16 uniquely written output tiles. … Fixed five-tap integer filter, clamped within source tile (not a general image filter). … Each mapping determines which input tile/layer is read.  
 *Related:* [frontier-tensor-fast-selector](#frontier-tensor-fast-selector)  
-*Where:* [`mathdot/research/frontier-tensor-native-workload`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-tensor-native-workload), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-tensor-native-workload`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-tensor-native-workload), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-tensor-output-tradeoff"></a>
 **Output-locality tradeoffs in dependency-aware tile scheduling.** The same with writes counted: some of the gain disappears.  
 *From its notes:* Synthetic CPU cache model / research only. … This follow-up to Mathdot's frontier-tensor-tile-geometry experiment asks whether the earlier input-locality gains survive when output writes also have a cost. … 32×32 output tiles per view, six consecutive synthetic frames per seed. … Source ordering can lose despite read gains: warped at weight4 is 45.6% more total cost than output Morton, and disjoint view 26.8% worse.  
-*Where:* [`mathdot/research/frontier-tensor-output-tradeoff`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-tensor-output-tradeoff), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-tensor-output-tradeoff`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-tensor-output-tradeoff), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-tensor-tile-geometry"></a>
 **Input dependency geometry for synthetic render-tile cache scheduling.** Cache model: warped or shared inputs miss 28 % less with a source-based tile order.  
 *From its notes:* This original experiment borrows only the conceptual idea that shared information can have a geometric cost from the OpenAI November 24 2026 tensor-geometry paper, . … Synthetic 32×32 output tiles, each with read-only 3×3 clamped input footprint, and a unique per-output-view auxiliary dependency for 2-view cases. … Overlap lookahead usually loses to simpler source sorting and took ~3.9–13.6ms versus layer-source Morton ~.17–.47ms in this small run.  
 *Sources:* [github.com/openai/math/blob/main/preprints/Euclidean-geometr](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex)  
 *Related:* [frontier-tensor-fast-selector](#frontier-tensor-fast-selector)  
-*Where:* [`mathdot/research/frontier-tensor-tile-geometry`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-tensor-tile-geometry), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-tensor-tile-geometry`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-tensor-tile-geometry), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="google-cluster-affine-lights"></a>
 **Bounded affine clusters of far diffuse point lights.** Replace a group of far, weak lamps by one term plus slope, with an error limit. Diffuse light only.  
@@ -71,13 +71,13 @@
 *From its notes:* Synthetic CPU/V8 experiment, no engine/game edits, no GPU/elapsed-time tests, not general frame generation or arbitrary-video interpolation. … Accept the midpoint of the remaining bracket only when radius ≤1/255. … Overall accepted 295,279/491,520 (60.0747%); refused 196,241 (39.9253%). … Accepted max error .003899316 below 1/255 (.003921569), mean absolute error .000113444; zero observed bracket or target-ID violations, with 1e-10 comparison slack.  
 *Sources:* [microsoft.com/en-us/research/publication/layered-depth-image](https://www.microsoft.com/en-us/research/publication/layered-depth-images/), [openaccess.thecvf.com/content_cvpr_2018/papers_backup/Jiang_](https://openaccess.thecvf.com/content_cvpr_2018/papers_backup/Jiang_Super_SloMo_High_CVPR_2018_paper.pdf), [jianghz.me/projects/superslomo/](https://jianghz.me/projects/superslomo/)  
 *Related:* [planar-mirror-guarded-keyframe](reflections.md#planar-mirror-guarded-keyframe)  
-*Where:* [`mathdot/research/guarded-frame-interpolation`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/guarded-frame-interpolation), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/guarded-frame-interpolation`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/guarded-frame-interpolation), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="guarded-frame-pregate"></a>
 **Cached derivative / source pre-gate for visibility-guarded affine interpolation (research HOLD).** Cheap first test for that, from stored slopes, before any color is read. Processor model only.  
 *From its notes:* This follow-up is a synthetic V8 CPU research artifact, not engine or GPU code, not general frame generation, and not an actual performance measurement. … error bound r = (Hxx α(1−α) + Hyy β(1−β))/2, … Strict loses 959 accepted tuning points vs the cached-both mask (0 gains), below the 99.8% requirement. … Chosen pre2 preserves the exact pixel-level accepted mask against cached-both (not just equal counts): 396,522 accept / 614,400 (64.5381%), 217,878 refuse (35.4619%).  
 *Sources:* [microsoft.com/en-us/research/publication/layered-depth-image](https://www.microsoft.com/en-us/research/publication/layered-depth-images/), [openaccess.thecvf.com/content_cvpr_2018/papers_backup/Jiang_](https://openaccess.thecvf.com/content_cvpr_2018/papers_backup/Jiang_Super_SloMo_High_CVPR_2018_paper.pdf)  
-*Where:* [`mathdot/research/guarded-frame-pregate`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/guarded-frame-pregate), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/guarded-frame-pregate`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/guarded-frame-pregate), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="guarded-projected-ellipsoid"></a>
 **Guarded projected affine ellipsoid support (research only).** Tight screen area of an ellipsoid, 47 to 76 % of its box, for work limited to a region around particles or characters.  
@@ -88,7 +88,7 @@
 <a id="lanczos-coefficient-traversal"></a>
 **Lanczos image filter traversal and coefficient reuse (research only, HOLD).** Image resizing: compute weights once per row and walk memory in order, with the same result.  
 *From its notes:* The mathematical separability of the current image resampler makes two apparent optimizations possible: hoist the tap-weight sum (same per destination coordinate), and change the loop traversal to walk contiguous rows, keeping each pixel's tap order and division. … The experiment rejects both as general exact substitutions because ordinary fused compiler modes change represented outputs and measured time gains are not universal. … Do not disable vectorization or fusion globally.  
-*Where:* [`mathdot/research/lanczos-coefficient-traversal`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/lanczos-coefficient-traversal), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/lanczos-coefficient-traversal`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/lanczos-coefficient-traversal), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="ordered-skin-transform-cache"></a>
 **Ordered packed skin-transform cache (research only, HOLD GPU).** Reuse the mixed bone transform for neighboring vertices with equal weights. Sometimes slower.  
@@ -113,47 +113,47 @@
 **Per-pose bone-factor preparation (research only).** Volume-keeping skinning: do the costly bone math once per bone, not per vertex. More memory traffic; untimed.  
 *From its notes:* The optional existing RD keep-volume path redoes an identical nonlinear bone factorization per positive vertex influence. … This study factors that work out to the immutable pose's bone palette, without changing the vertex traversal order, weights, antipodal orientation rule, or the existing quality model. … Partial buffer raw read+write traffic proxy increases 3.84MB→5.13MB and 19.2MB→25.63MB; full cache nearly doubles it. … No demonstrated cross-architecture break-even.  
 *Sources:* [github.com/openai/math/tree/main/preprints/Euclidean-geometr](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026), [raw.githubusercontent.com/openai/math/main/preprints/Euclide](https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/protocol.tex), [raw.githubusercontent.com/openai/math/main/preprints/Euclide](https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/compressor.tex), [users.cs.utah.edu/~ladislav/kavan08geometric/kavan08geometri](https://users.cs.utah.edu/~ladislav/kavan08geometric/kavan08geometric.html)  
-*Where:* [`mathdot/research/proof-bone-factor-palette`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-bone-factor-palette), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-bone-factor-palette`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-bone-factor-palette), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="proof-derived-light-budget"></a>
 **Conservative aggregate light-budget prototype (CPU only / HOLD).** Prove that a group of lamps is too weak to matter and skip it.  
 *From its notes:* Familiar log-domain bound arithmetic; proof-specific scale parameters not transferred. … Candidate application: a conservative dyadic branch budget for positive light contributions. … Naive per-light cutoff independently demonstrated aggregate error. … Dyadic loses selection tightness against exact tree.  
 *Sources:* [arXiv 2612.09198](https://arxiv.org/abs/2612.09198), [github.com/lsernau/grh-lean](https://github.com/lsernau/grh-lean), [raw.githubusercontent.com/lsernau/grh-lean/main/grh/GUIDE.md](https://raw.githubusercontent.com/lsernau/grh-lean/main/grh/GUIDE.md), [raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7](https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Magnitudes.lean) and 2 more in the notes  
 *Related:* [google-cluster-affine-lights](#google-cluster-affine-lights)  
-*Where:* [`mathdot/research/proof-derived-light-budget`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-derived-light-budget), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-derived-light-budget`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-derived-light-budget), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="proof-dynamic-landmark-envelope"></a>
 **Joint proof-lane dynamic landmark envelope repair and exact pruning — RESEARCH/HOLD.** Path search estimates that stay right after the map changes.  
 *From its notes:* Joint follow-up between the OpenAI proof inventory lane proof-landmark-envelope-pruning and the Alpöge/Claude dependency inventory lane proof-versioned-landmark-potentials. … Static block pair bound M_ij(B)=max_{v in B}(p_i(v)−p_j(v)). … Query delta compared to repaired full reduces read+build proxy32.6% with exact same searches, but loses against interval-only overall, rebuilt-pair in query regime, repaired fixed4, and especially fresh best4 on this fixture.  
 *Sources:* [github.com/openai/math/blob/main/preprints/The-extended-Riem](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf), [raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7](https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh/lake-manifest.json), [raw.githubusercontent.com/leanprover-community/mathlib4/56a0](https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/MetricSpace/Pseudo/Defs.lean#L193-L225), [microsoft.com/en-us/research/wp-content/uploads/2005/01/soda](https://www.microsoft.com/en-us/research/wp-content/uploads/2005/01/soda05.pdf)  
 *Related:* [proof-versioned-landmark-potentials](#proof-versioned-landmark-potentials), [proof-landmark-envelope-pruning](#proof-landmark-envelope-pruning)  
-*Where:* [`mathdot/research/proof-dynamic-landmark-envelope`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-dynamic-landmark-envelope), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-dynamic-landmark-envelope`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-dynamic-landmark-envelope), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="proof-landmark-envelope-pruning"></a>
 **Exact block dominance pruning of directed graph landmark potentials (proof transfer VIII).** Path search: skip landmarks that can't win in a whole block.  
 *From its notes:* Aggregate full ALT compared Manhattan node expansions 284643→51868; prior established ALT benefit not attributed to new pruning. … Heldout random/rooms/serpentine/open pair worse proxy than fixed4, mixed slightly worse, simple open Manhattan wins. … Setup pair extrema ~440k–590k comparisons per grid plus 16 Dijkstra full scans, interval setup O(VP), pair setup O(VP²), pair table BP²4 =36,864 bytes vs full potential array NP4=147,456 bytes at this grid; scaling memory important.  
 *Sources:* [github.com/openai/math/blob/main/preprints/The-extended-Riem](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf), [4unitmaths.com/erh-openai.pdf#page=75](https://4unitmaths.com/erh-openai.pdf#page=75), [microsoft.com/en-us/research/wp-content/uploads/2005/01/soda](https://www.microsoft.com/en-us/research/wp-content/uploads/2005/01/soda05.pdf)  
 *Related:* [proof-dynamic-landmark-envelope](#proof-dynamic-landmark-envelope)  
-*Where:* [`mathdot/research/proof-landmark-envelope-pruning`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-landmark-envelope-pruning), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-landmark-envelope-pruning`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-landmark-envelope-pruning), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="proof-temporal-projection-threshold"></a>
 **Temporal certified projected-area threshold reuse (joint with prior normal-tree research).** Reuse the decision whether an object is big enough on screen while it provably can't change.  
 *From its notes:* It does not supply finite projected-area threshold certificates or prove bounding boxes optimal for all render directions. … Convex support/polar geometry is conceptual inspiration. … sphere slow 9.50% (541/600 admitted; global 0), zoom 2.57% (586/600; global 493), cuts 9.66%; medium/fast tight threshold 80.8/81.8%, random 99.9% with bypass. … flattened fast 7.18% (568/600 vs global331), zoom 3.05%, cuts2.67%; slow global already admits599/600, no substantial benefit.  
 *Sources:* [github.com/openai/math/blob/main/preprints/The-symmetric-Mah](https://github.com/openai/math/blob/main/preprints/The-symmetric-Mahler-conjecture-and-its-equality-cases-September-22-2026/paper.pdf), [github.com/openai/math/blob/main/preprints/Planar-Graph-Metr](https://github.com/openai/math/blob/main/preprints/Planar-Graph-Metrics-Embed-into-L1-with-Constant-Distortion-September-23-2026/paper.pdf), [github.com/openai/math/blob/main/preprints/Counterexamples-t](https://github.com/openai/math/blob/main/preprints/Counterexamples-to-the-duality-conjecture-for-metric-entropy-September-24-2026/main.pdf), [github.com/openai/math/blob/main/lean/docs/127.md](https://github.com/openai/math/blob/main/lean/docs/127.md) and 1 more in the notes  
-*Where:* [`mathdot/research/proof-temporal-projection-threshold`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-temporal-projection-threshold), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-temporal-projection-threshold`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-temporal-projection-threshold), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="proof-versioned-landmark-potentials"></a>
 **Versioned feasible landmark potentials after map edits — RESEARCH/HOLD.** Correct path search estimates after map edits by versions.  
 *From its notes:* Actual default estimate is Euclidean distance times lowest point weight; arc cost is distance times destination weight, lines347,386,400,416–444. … Closed nodes are not reopened, so consistency matters, not just plausible heuristic size. … Transfer standard difference-of-distance lower bounds; no GRH consequence or assertion of direct use by main proof. … 8×784×4=25,088 bytes for original int32 fields, extra working copies for local/fresh.  
 *Sources:* [microsoft.com/en-us/research/wp-content/uploads/2005/01/soda](https://www.microsoft.com/en-us/research/wp-content/uploads/2005/01/soda05.pdf), [raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7](https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh/lake-manifest.json), [raw.githubusercontent.com/leanprover-community/mathlib4/56a0](https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/MetricSpace/Pseudo/Defs.lean)  
 *Related:* [proof-dynamic-landmark-envelope](#proof-dynamic-landmark-envelope)  
-*Where:* [`mathdot/research/proof-versioned-landmark-potentials`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-versioned-landmark-potentials), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-versioned-landmark-potentials`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-versioned-landmark-potentials), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="sparse-room-portal-quotient"></a>
 **Sparse room portal quotient — exact integer graph research (HOLD).** Path search over rooms joined by few doors, exact on a small graph of doors.  
 *From its notes:* Source transfer: Anthropic mathematics corpus register identifies Alman and Vassilevska Williams, Truly Subquadratic 3SUM and Truly Subcubic APSP via Triangles in Sparse Lopsided Graphs, §1 and §3.4 (the sparse lopsided thin-product reduction). … Sparse bottleneck dimensions motivated this engineering test; we do not implement or claim their algebraic exponent. … Single-door selected work 81.4% lower than ALT; two-door 28.5% lower but loses 170/434 queries.  
 *Sources:* [arXiv 2610.06783](https://arxiv.org/abs/2610.06783), [arXiv 1404.0977](https://arxiv.org/abs/1404.0977)  
-*Where:* [`mathdot/research/sparse-room-portal-quotient`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/sparse-room-portal-quotient), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/sparse-room-portal-quotient`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/sparse-room-portal-quotient), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="sss-positive-kernel-aggregation"></a>
 **Exact positive-kernel aggregation for small-support separable subsurface scattering.** Skin blur: samples that fall into the same pixel need one read.  
@@ -218,7 +218,7 @@
 *From its notes:* Independent elementary candidate: choose extremal corner for each coordinate according to normal sign and endpoint order; evaluate distances with original distance_to (normal.dot(p)-d) and same operation order. … If both extrema finite, all other corners lie between, since IEEE rounded multiplication by fixed finite sign and rounded addition/subtraction in same association are monotone. … Code sizes O3 legacy false/early/product 426/376/247 bytes, O2 266/269/247.  
 *Sources:* [github.com/openai/math/blob/main/preprints/A-nine-dimensiona](https://github.com/openai/math/blob/main/preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026/paper.pdf), [github.com/openai/math/blob/main/preprints/The-affine-Bernst](https://github.com/openai/math/blob/main/preprints/The-affine-Bernstein-theorem-in-dimensions-three-through-nine-September-24-2026/main.pdf), [github.com/openai/math/blob/main/preprints/Tangent-flow-uniq](https://github.com/openai/math/blob/main/preprints/Tangent-flow-uniqueness-2026-09-24/paper.pdf), [github.com/openai/math/blob/main/preprints/Bi-Lipschitz-Coor](https://github.com/openai/math/blob/main/preprints/Bi-Lipschitz-Coordinates-at-Regular-Points-of-Noncollapsed-RCD-Spaces-September-25-2026/paper.pdf) and 3 more in the notes  
 *Related:* [frontier-rendering-labs/character-focus-placement-fast](#frontier-rendering-labs-character-focus-placement-fast)  
-*Where:* [`mathdot/research/proof-aabb-plane-extrema`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-aabb-plane-extrema), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-aabb-plane-extrema`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-aabb-plane-extrema), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 ## Only for Godot
 
@@ -227,13 +227,13 @@
 <a id="c-adaptive-shading"></a>
 **Shading rates on Direct3D 12.** Variable rate shading did nothing on Direct3D 12 because of three driver-layer faults; all fixed. On a Radeon RX 9060 XT it now saves about as much as on Vulkan.  
 *From its notes:* Viewport.vrs_mode had no effect on Direct3D 12, neither with a texture nor adaptive. … Three faults in the driver, all corrected: … The Direct3D 12 column for now was repeated on a quiet PC, with the same result within 0.002 ms. … Making the rates costs about 0.13 ms at this size.  
-*Where:* [`mathdot/checks/adaptive-shading`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/checks/adaptive-shading), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/checks/adaptive-shading`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/adaptive-shading), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="c-applied-research-1"></a>
 **Applied research, batch 1.** Eleven engine switches from this research: skip SSIL samples without effect, skip unused sun shadow reads, narrow shadow blend, correct sheared objects and more. All off gives pixel-equal pictures in 12 scenes. Two paid off when timed and are on by default.  
 *From its notes:* Eleven changes from the research, built into the Forward+ renderer. … Each has its own setting under rendering/. … Worth switching on: soft_sun_shadow_blend 0.1 for a sun with a light size. … A speedup becomes the default only if it gains somewhere and loses nowhere.  
 *Related:* [smaa-corner-endpoint-reads](#smaa-corner-endpoint-reads)  
-*Where:* [`mathdot/checks/applied-research-1`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/checks/applied-research-1), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/checks/applied-research-1`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/applied-research-1), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="decal-zero-weight-companion-samples"></a>
 **Clustered decals: skip exactly zero-weight companion texture samples.** Skip a decal's normal and roughness reads where its alpha is exactly zero. Same picture.  
@@ -251,7 +251,7 @@
 **Native static skeletal bounds factoring — review-only, UNRUN.** Optional: keep the unmoving part of the bounds of animated characters (rd_static_bone_bounds, off). Exact; no steady whole-frame gain in a later check.  
 *From its notes:* Narrow extension of the F32 parity/cost witness, base 0e7158da engine source. … Startup setting rendering/mathdot/rd_static_bone_bounds defaults false. … Cache memory 24 bytes per bone in single precision, 48 in double, up to 96/192 KiB per surface plus vector allocator overhead, default-off empty vector field does add object footprint. … For exact underlying native parity compile tests=yes, run --verbose.  
 *Related:* [skinned-bounds-factor-cache](#skinned-bounds-factor-cache), [native-static-bone-bounds-performance](#native-static-bone-bounds-performance)  
-*Where:* [`mathdot/research/native-static-bone-bounds`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/native-static-bone-bounds), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/native-static-bone-bounds`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-static-bone-bounds), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="sscs-exact-lit-range"></a>
 **Screen-space contact shadow exact fully-lit scan rejection (research HOLD).** Contact shadows: skip groups of pixels that are provably lit. Same picture; needs contact shadows on. Built as skip_lit_contact_shadow_groups (off).  
@@ -284,65 +284,65 @@
 **Character Focus: calibrated actual-GPU pressure.** Its first load test on the Radeon gave no clear answer: the load was too small.  
 *From its notes:* Prior actual Radeon runs (reported by benchmark operator): all three passed, 2x/base procedural RMSE .113625, normal .381295, motion .176883→.020119, root composite exact; but all cost proxies 1 ms and all modes had zero deadline misses, so this did not establish actual adaptive pressure behavior. … Calibration starts with 2 iterations, uses fixed coarse ladder and ≤5 integer bisections, refuses over 45ms sum GPU or 750ms post-draw elapsed (after four startup frames).  
 *Related:* [frontier-rendering-labs/character-focus-adaptive-pressure-large](#frontier-rendering-labs-character-focus-adaptive-pressure-large), [frontier-rendering-labs/character-focus-render-load-adapter](#frontier-rendering-labs-character-focus-render-load-adapter)  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-adaptive-pressure`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-adaptive-pressure), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-adaptive-pressure`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-adaptive-pressure), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-adaptive-pressure-large"></a>
 **Character Focus: second bounded pressure attempt (larger viewport).** Second, larger load test for it.  
 *From its notes:* Prior actual Radeon runs (reported by benchmark operator): all three passed, 2x/base procedural RMSE .113625, normal .381295, motion .176883→.020119, root composite exact; but all cost proxies 1 ms and all modes had zero deadline misses, so this did not establish actual adaptive pressure behavior. … Locked calibration: low background steps=2; choose measured portrait workload with 1x sum ≤9.5ms, 2x ≤12.5ms, ≥3ms total difference and ≥2.5ms portrait difference.  
 *Related:* [frontier-rendering-labs/character-focus-adaptive-pressure](#frontier-rendering-labs-character-focus-adaptive-pressure), [frontier-rendering-labs/character-focus-render-load-adapter](#frontier-rendering-labs-character-focus-render-load-adapter)  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-adaptive-pressure-large`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-adaptive-pressure-large), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-adaptive-pressure-large`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-adaptive-pressure-large), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-alpha-crop-guard"></a>
 **Native binary hair cutout and narrow typed guard.** The same for cutout hair, with a strict guard at the edges.  
 *From its notes:* Preregistered review-only sibling to the passed opaque perspective crop. … All earlier failures and passes stand separately. … Independent specialist fixture uses spatially bounded native 4× only for conservative projected authored hair-card support and retains baseline elsewhere, not a retuning of these failed 2× results. … Require containment in fixed 128×96 ROI and native 4× dimensions ≤256×192, area ≤49,152 pixels, the prior native 2× crop extent/budget, or refuse.  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-alpha-crop-guard`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-alpha-crop-guard), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-alpha-crop-guard`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-alpha-crop-guard), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-gpu-acceptance"></a>
 **Character Focus: bounded actual-GPU acceptance.** Picture test on a Radeon passed: fine pattern error falls to 11 %, normal detail to 38 %, flicker from .177 to .020.  
 *From its notes:* This sibling adds an automated fixture without changing the engine or original demo. … Fixed 256×192 output, 1× and 2× native bilinear 3D scaling; static same-camera reference rendered at actual 1024×768, native 1× (not unsupported 4× scaling). … 2× procedural linear screenshot RMSE ≤85% of 1×, normal-map error ≤110% of baseline; procedural phase-to-phase residual versus reference also emitted (diagnostic, not a hard gate). … No threshold tuning to convert failure into success.  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-gpu-acceptance`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-gpu-acceptance), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-gpu-acceptance`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-gpu-acceptance), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-gpu-composite"></a>
 **GPU-resident specialist compositing prototype.** Pasting without going through the processor; exact outside the crop.  
 *From its notes:* Existing mipmapped and custom world-shader exclusions remain. … Full native 256×192 3D SubViewport and conservative projected local native4× crop textures are sampled directly by a CanvasItem ShaderMaterial in a third 256×192 2D SubViewport. … Candidate local native extent/area remains =256×192/49152 pixels, plus one 256×192 output canvas pass. … B full1×+bounded local4×+GPU canvas composite, 24 settled / 24 measured frames, cap30, final static scene only.  
 *Related:* [frontier-rendering-labs/character-focus-revision-seal](#frontier-rendering-labs-character-focus-revision-seal), [frontier-rendering-labs/character-focus-placement-fast](#frontier-rendering-labs-character-focus-placement-fast)  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-gpu-composite`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-gpu-composite), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-gpu-composite`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-gpu-composite), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-perspective-crop-heldout"></a>
 **Perspective shared-world local crop: distinct held-out native test.** Test with a perspective camera, planned before the run.  
 *From its notes:* Preregistered research only; production HOLD. … Earlier two orthographic tests failed their original saturated-average class gate; independent orthographic heldout passed with ROI .299555 and zero unanimous control errors. … Also require native 1× crop-vs-full-image registration RMSE ≤.01 all phases. … Native fixed 256×192 baseline, local 128×96 crop rendered natively at 2× axis, full native 1024×768 test-only reference.  
 *Related:* [frontier-rendering-labs/character-focus-world-crop-heldout](#frontier-rendering-labs-character-focus-world-crop-heldout), [frontier-rendering-labs/character-focus-placement-fast](#frontier-rendering-labs-character-focus-placement-fast)  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-perspective-crop-heldout`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-perspective-crop-heldout), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-perspective-crop-heldout`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-perspective-crop-heldout), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-revision-seal"></a>
 **Character focus revision seal.** Safety wrapper; pasting costs about .013 ms, all of it .087 ms in the small test.  
 *From its notes:* Previous GPU composite test actual Radeon PASS all eight phases plus one-draw motion, one RGB code max interior, byte-exact exterior; native canvas pass .013ms, enabled sum GPU proxy .087ms vs bypass .035/.049ms. … Remaining static per-frame full manifest/property guard median 3809µs p95 5583µs. … Full camera, exact local frustum, bounded pixel area, 4× display-linear GPU box average, no-mip binary authored alpha-cutout recipe unchanged. … Explicit unowned create call must refuse.  
 *Related:* [frontier-rendering-labs/character-focus-gpu-composite](#frontier-rendering-labs-character-focus-gpu-composite)  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-revision-seal`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-revision-seal), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-revision-seal`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-revision-seal), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-rid-only"></a>
 **RenderingServer-only isolated synthetic viewport/composite smoke.** Smallest version with the low-level server only: 99 % less local error, exact outside.  
 *From its notes:* The root SceneTree/window already exists as fixture runner only. … Actual GPU canvas shader samples integer baseline/crop texels, 4×4 local average in display-linear sRGB decode/encode, exterior baseline texel untouched. … Compare actual output to full native4× reference: aggregate ≥15% local ROI error reduction, at least 31 unanimous red/green/magenta samples each, 61 mixed per phase; zero unanimous class errors, mixed color-edge RMSE nonregression.  
 *Related:* [native-material-mcp-fixture](tools.md#native-material-mcp-fixture), [native-terrain-mcp-fixture](tools.md#native-terrain-mcp-fixture)  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-rid-only`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-rid-only), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-rid-only`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-rid-only), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-world-crop"></a>
 **Character Focus: opaque shared-world crop correctness experiment.** First shared-world test failed its own color rule at saturated edges.  
 *From its notes:* The 256×192 orthographic baseline is rendered at native 1×. … Explicit native 256×192 crop texture = 2× per local axis. … Compare to a 4×4 linearized average of the 4× full screenshot. … Report candidate and baseline disagreements in both groups, candidate failures whose 3×3 reference neighborhood is unanimous, raw 2× subpixel qualification counts (zero/mixed/all), histogram and raw linear RGB examples including the four native local samples and sixteen full-reference samples.  
 *Related:* [frontier-rendering-labs/character-focus-world-crop-heldout](#frontier-rendering-labs-character-focus-world-crop-heldout)  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-world-crop`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-world-crop), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-world-crop`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-world-crop), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-world-crop-heldout"></a>
 **Independent held-out shared-world opaque crop test.** Independent repeat of that test with a corrected rule.  
 *From its notes:* Prior ../character-focus-world-crop/test.gd and diagnose.gd both failed their original saturated-average color gate; retain those failures unchanged. … Candidate is still baseline full native 1× plus local 128×96 crop rendered at 2× through the same World3D and orthographic registered camera. … Report their actual display-linear RGB error relative to 4× reference and require aggregate RMSE nonregression against 1×. … Keep original ≥15% aggregate ROI RMSE reduction (ratio ≤.85).  
 *Related:* [frontier-rendering-labs/character-focus-world-crop](#frontier-rendering-labs-character-focus-world-crop), [frontier-rendering-labs/character-focus-perspective-crop-heldout](#frontier-rendering-labs-character-focus-perspective-crop-heldout)  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-world-crop-heldout`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-world-crop-heldout), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-world-crop-heldout`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-world-crop-heldout), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="native-static-bone-bounds-performance"></a>
 **Native static skeletal bounds: uninstrumented performance fixture — UNRUN.** Speed test for that with 96 characters of 64 bones.  
 *From its notes:* Only test assets added, no engine/timing instrumentation. … Parent engine review # (exact uninstrumented FP guard). … Resource readback samples are approximate metadata coverage; upper cache payload is authored live surface bone records 24 bytes single precision (48 double); actual memory monitor MEMORY_STATIC may be unavailable (0), and it is allocator-wide rather than precise per-surface memory. … Don't hide negative workloads or failed arms.  
 *Related:* [native-static-bone-bounds](#native-static-bone-bounds), [skinned-bounds-factor-cache](#skinned-bounds-factor-cache)  
-*Where:* [`mathdot/research/native-static-bone-bounds-performance`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/native-static-bone-bounds-performance), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/native-static-bone-bounds-performance`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-static-bone-bounds-performance), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="quality-frame-budget-receipts"></a>
 **Quality versus frame budget: actual PC receipts, not an automatic optimizer.** Six real settings of traced reflections compared by picture error and time on a Radeon card. Advice: a few measured presets, no automatic optimizer.  
@@ -362,31 +362,31 @@
 *From its notes:* This checks actual current Godot/Mathdot source, not a claim of new mathematical invention. … Clustered forward methods reduce per-fragment light operations by organizing lights spatially; see Olsson, Billeter and Assarsson, Clustered Deferred and Forward Shading, HPG 2012, and Filament's public clustered forward rendering notes. … 298,377 exhaustive checks for all valid pairs 0≤a≤b≤256 across9 words: 204,928 erroneous baseline word masks, 3,310,880 extra bits, zero missing bits.  
 *Sources:* [diglib.eg.org/items/6342d4d6-5220-4376-a5c6-a153058f4a3c](https://diglib.eg.org/items/6342d4d6-5220-4376-a5c6-a153058f4a3c), [google.github.io/filament/Filament.md.html](https://google.github.io/filament/Filament.md.html)  
 *Related:* [forward-cluster-packed-occupancy](#forward-cluster-packed-occupancy), [formal-math-minplus-frontier](math.md#formal-math-minplus-frontier), [ltc-texture-mip-endpoint](#ltc-texture-mip-endpoint)  
-*Where:* [`mathdot/research/forward-cluster-exact-range`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/forward-cluster-exact-range), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/forward-cluster-exact-range`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/forward-cluster-exact-range), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="forward-cluster-packed-occupancy"></a>
 **Conditional 32-bit clustered depth-list encoding (research only).** Store two depth intervals per light word in the same 32 bits: 7 to 13 % fewer candidates than one range.  
 *From its notes:* Independent cross-lane extension of exact Forward+ range clip research, based on existing cluster storage at commit2d19cc1ad9dba91e749861890afaf864251eeff7. … Small local volumes with ≤32 can already have narrow contiguous ranges, so exact bitset saves little in that case (0.21–0.34% model). … Recommendation: exact≤32 is mathematically simplest conditional format; ≤256 two-interval option next if actual interior gaps substantial; ≤1024 word-gap as specialist only.  
 *Sources:* [diglib.eg.org/items/6342d4d6-5220-4376-a5c6-a153058f4a3c](https://diglib.eg.org/items/6342d4d6-5220-4376-a5c6-a153058f4a3c)  
 *Related:* [forward-cluster-exact-range](#forward-cluster-exact-range)  
-*Where:* [`mathdot/research/forward-cluster-packed-occupancy`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/forward-cluster-packed-occupancy), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/forward-cluster-packed-occupancy`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/forward-cluster-packed-occupancy), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-mip-cost-probe"></a>
 **Mip-dependent cutout and bounded cost accounting probe.** Cutouts at coarse mipmaps differ between the fine and the normal picture; measures how much.  
 *From its notes:* Separate explicit research shader samples textureGrad(hair_tex, UV, dFdx(UV)scale, dFdy(UV)scale) with scale=1 at full/crop1× and scale=4 at full/crop4×; for smooth UV and locally affine projection, this multiplies pixel footprint by 4 to approximate the original baseline footprint. … Phase0 additionally captures same shader at native4× footprint=1 and compares footprint=4 to isolate effect, and compares native StandardMaterial4× vs explicit unscaled for diagnostics.  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-mip-cost-probe`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-mip-cost-probe), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-mip-cost-probe`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-mip-cost-probe), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-placement-fast"></a>
 **Character focus placement fast.** Faster placement of the crop with cached corners.  
 *From its notes:* Previous revision-seal fixture native PASS, unchanged fast guard 5µs median/p95 10µs vs matched full 3511µs, structural reseal 3895µs, placement ticket 10µs, placement geometry 1533µs median/max3816µs. … The last figure included expensive independent projection diagnostics. … Require rectangle contained in same ROI and same prior native4× =256×192 and =49152 native pixels. … Exit0 PASS, exit1 failure, exit2 unsupported.  
 *Related:* [frontier-rendering-labs/character-focus-gpu-composite](#frontier-rendering-labs-character-focus-gpu-composite), [proof-aabb-plane-extrema](#proof-aabb-plane-extrema), [frontier-rendering-labs/character-focus-perspective-crop-heldout](#frontier-rendering-labs-character-focus-perspective-crop-heldout)  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-placement-fast`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-placement-fast), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-placement-fast`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-placement-fast), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-render-load-adapter"></a>
 **Same-process real renderer load adapter for synthetic Character Focus workload.** Measures it next to a real game's load.  
 *From its notes:* It is a candidate stress/compatibility fixture, not a claim real hair/material/world eligibility. … Synthetic native pixel limits remain = prior 49,152 local4× plus 256×192 baseline and canvas. … JSON FOCUS_REAL_LOAD_PROBE=, exit0 only correctness PASS, exit1 failure, exit2 unsupported. … Print FOCUS_REAL_LOAD_SEAL_DIAGNOSTIC= only on seal failure.  
 *Related:* [frontier-rendering-labs/character-focus-adaptive-pressure-large](#frontier-rendering-labs-character-focus-adaptive-pressure-large), [frontier-rendering-labs/character-focus-adaptive-pressure](#frontier-rendering-labs-character-focus-adaptive-pressure)  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-render-load-adapter`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-render-load-adapter), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-render-load-adapter`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-render-load-adapter), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="glow-dark-tile-certificate"></a>
 **Glow first-pass dark-workgroup certificate — exact output GPU work hypothesis.** Skip glow work in tiles that are provably too dark. Same picture; gain depends on the scene.  
@@ -411,7 +411,7 @@
 **Mixed-level HZ depth certificate — rectangular/odd viewport buffers (HOLD).** Occlusion test with odd picture sizes from depth levels of mixed size, without overlap. More culling still to be checked by eye.  
 *From its notes:* Public visibility research: Greene, Kass and Miller, Hierarchical Z-Buffer Visibility (SIGGRAPH 1993, paper). … No proprietary code, engine changes, PC, assets, or GPU. … 117,000 queries across 13 dimensions including 1×23,17×1,31×47,107×61,181×102,511×287,512×256; ten independent procedural workload types: all near, all far, wall silhouette, 0.6% holes, gradients, crowded wall patterns, dense noise, thin slits, small and large bounds. … 55.79% fewer reads (61.79% with center probe).  
 *Sources:* [cs.princeton.edu/courses/archive/spr01/cs598b/papers/greene9](https://www.cs.princeton.edu/courses/archive/spr01/cs598b/papers/greene93.pdf)  
-*Where:* [`mathdot/research/hzb-mixed-level-certificate`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/hzb-mixed-level-certificate), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/hzb-mixed-level-certificate`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/hzb-mixed-level-certificate), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="ltc-texture-mip-endpoint"></a>
 **Textured area-light LTC mip endpoints: selected integer-LOD fetch only.** Textured area lights: read one mipmap instead of two at the ends of the range. Same picture; not timed.  
@@ -441,7 +441,7 @@
 <a id="primitive-azimuth-grid-cache"></a>
 **Primitive azimuth grid cache (research only).** Compute the sines of round primitives once: 2 to 2.5 times faster to build. Only when meshes are made.  
 *From its notes:* A cache only helps when generating/rebuilding the primitive, not when drawing an already generated mesh. … This is loop-invariant mathematics, not a new theorem or claimed RH consequence. … Observed isolated array generation 1.58–2.64× (no-FMA), 1.59–2.23× (FMA), noisy shared CPU, not whole engine FPS or even complete primitive update. … Temporary storage 12 bytes(m+1) plus container metadata, compared with 48 bytes/vertex emitted plus indices.  
-*Where:* [`mathdot/research/primitive-azimuth-grid-cache`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/primitive-azimuth-grid-cache), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/primitive-azimuth-grid-cache`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/primitive-azimuth-grid-cache), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="skin-destination-epochs-hardware-fixture"></a>
 **Native-shaped skin destination epoch hardware acceptance.** Prepared graphics card test for skinning only the vertices whose bones moved. Not run.  
@@ -454,7 +454,7 @@
 *From its notes:* Important exact guard: interval min/max union is associative over real endpoints, but engine reconstructs endpoints from rounded position+size. … Witness included where float32 size differs by 8 depending on association. … Thus no tree reduction or prefix reassociation; keep ordered merges. … Stale surface generation negative control returns wrong min even under identity animated rows.  
 *Sources:* [doi 10.1016/j.cag.2006.02.011](https://doi.org/10.1016/j.cag.2006.02.011)  
 *Related:* [native-static-bone-bounds](#native-static-bone-bounds), [native-static-bone-bounds-performance](#native-static-bone-bounds-performance)  
-*Where:* [`mathdot/research/skinned-bounds-factor-cache`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/skinned-bounds-factor-cache), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/skinned-bounds-factor-cache`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/skinned-bounds-factor-cache), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="sprite-billboard-cull-envelope"></a>
 **Sprite3D billboarding and nonuniform-transform frustum envelope.** Sprites that face the camera can vanish at the screen edge when scaled unevenly, because their box is too small.  
@@ -513,13 +513,13 @@
 
 <a id="frontier-rendering-labs-character-focus"></a>
 **Character focus.** Draw the hero in a separate, finer small picture and paste it into the frame. Test project.  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-rendering-labs-character-focus-authored-cell"></a>
 **Future in-scene Character Focus: styled receipt + closed authored render cell.** Design for using it in a real scene. Not built.  
 *From its notes:* Cloud-only research; no PC/GPU use, actual scene integration HOLD. … The isolated native raw-RID synthetic compositor passed all four phases (99.03% local error reduction, exact exterior/registration, one code max interior, cleanup). … No generic full-world scan implementation exists in current Mathdot. … Exact positive-depth projected support plus conservative bounds and prior pixel cap (full256×192 and local4× =256×192 native extent for initial controlled trial).  
 *Related:* [typed-animation-binding-design](tools.md#typed-animation-binding-design)  
-*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-authored-cell`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/character-focus-authored-cell), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/character-focus-authored-cell`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-rendering-labs/character-focus-authored-cell), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="transfer-worker-staging-highwater-audit"></a>
 **Initial asset upload staging high-water memory: source-only HOLD.** Loading buffers stay at their largest size after loading. True in the code; matters only when memory is tight.  
@@ -532,28 +532,28 @@
 **Cylinder mesh azimuth and side-normal reuse (review only).** Reuse sine and cosine when building cylinders. Startup only, and hard to keep bit-equal.  
 *From its notes:* CylinderMesh::create_mesh_array L1075–1279. … This is a distinct extension of the previous capsule/sphere azimuth cache, not an engine patch. … The prototype uses 24 bytes per cached angle including unused u and normal slots; a narrower angle-only production variant could omit both, but not measured here. … Approximately 1.42–4.09× median source→candidate ratio in second batch, not stable universal benefit.  
 *Related:* [gradient-stop-transform-cache](#gradient-stop-transform-cache)  
-*Where:* [`mathdot/research/cylinder-azimuth-normal-cache`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/cylinder-azimuth-normal-cache), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/cylinder-azimuth-normal-cache`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/cylinder-azimuth-normal-cache), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="gradient-stop-transform-cache"></a>
 **Reuse transformed gradient stops per texture update (review only).** Reuse converted colors when building gradient textures.  
 *From its notes:* MIT Björn Ottosson), author Oklab color space: linear transform, cube-root nonlinearity, linear transform, inverse cubic. … Two candidates: per-update full transformed stop snapshot (16 bytes per stop extra, skip constant/sRGB and ≤1 stop), and strong last-interval cache (4 transformed Color, one interval index, ~68 bytes, no persistent resource state). … no-FMA two rounds median ms source987/1123, full snapshot351/350 (~2.8–3.2×), last interval409/429 (~2.4–2.6×).  
 *Sources:* [bottosson.github.io/posts/oklab/](https://bottosson.github.io/posts/oklab/)  
 *Related:* [cylinder-azimuth-normal-cache](#cylinder-azimuth-normal-cache)  
-*Where:* [`mathdot/research/gradient-stop-transform-cache`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/gradient-stop-transform-cache), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/gradient-stop-transform-cache`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/gradient-stop-transform-cache), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="nav-rounded-sqrt-cutoff"></a>
 **Exact rounded-square-root navigation threshold cutoff (review only).** Compare squared distances in navigation with exactly the same result. Tiny.  
 *From its notes:* Defaults1,1,5 real_t in header; setters L596–610,L698–704 early-return on approximate equality. core/math/vector3.h L335–341 distance_to uses (other-this).length, distance_squared_to uses same difference length_squared. … Existing Math::sqrt(float) in math_funcs.h L153–155. … Strong plain square comparator is faster sometimes but changes decisions, not exact semantics. … Earlier timing rounds varied (branchless ~9–12ms, sqrt~12–15ms), shared CPU scheduling/branch variance substantial.  
 *Sources:* [standards.ieee.org/ieee/754/6210/](https://standards.ieee.org/ieee/754/6210/)  
 *Related:* [proof-rounded-sleep-threshold](#proof-rounded-sleep-threshold)  
-*Where:* [`mathdot/research/nav-rounded-sqrt-cutoff`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/nav-rounded-sqrt-cutoff), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/nav-rounded-sqrt-cutoff`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/nav-rounded-sqrt-cutoff), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="proof-rounded-sleep-threshold"></a>
 **Cached exact binary32 rounded-sqrt threshold for angular sleep test (HOLD).** Compare squared spin for sleep with exactly the same result. Tiny.  
 *From its notes:* Its Mathlib.Analysis.Real.Sqrt lines213–217 formalizes Real.sqrt_lt and Real.sqrt_lt': for positive threshold, the exact real square-root comparison transforms to a squared comparison. … This highlights a translation trap: floating point rounded sqrt is not that real operation. … Thus compare s to b=m², with corresponding tie. … Adversarial distribution deliberately concentrates at rounded boundaries, not game failure frequency.  
 *Sources:* [raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7](https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh/lake-manifest.json), [raw.githubusercontent.com/leanprover-community/mathlib4/56a0](https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Real/Sqrt.lean)  
 *Related:* [nav-rounded-sqrt-cutoff](#nav-rounded-sqrt-cutoff)  
-*Where:* [`mathdot/research/proof-rounded-sleep-threshold`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-rounded-sleep-threshold), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-rounded-sleep-threshold`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-rounded-sleep-threshold), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="smaa-corner-endpoint-reads"></a>
 **SMAA corner pattern: suppress exactly zero-weight endpoint reads.** SMAA: skip two reads that have no effect. Tiny.  
@@ -580,7 +580,7 @@
 <a id="real-game-gpu-benchmark"></a>
 **Real game gpu benchmark.** Plan for fair speed tests in a full game. Not measured there.  
 *From its notes:* Use only isolated local checkout at exact #; do not redistribute game assets, alter normal saves or checkout, or contact external presence services. … Fix renderer Vulkan Forward+, resolution and exact settings incl VSync disabled, rendering scale, AA, GI/weather and frame cap. … A GPU medians across replicate/position 6.645–7.352ms, B 6.632–7.365ms. … A GPU medians 3.319–3.3685ms, B 3.319–3.382ms.  
-*Where:* [`mathdot/research/real-game-gpu-benchmark`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/real-game-gpu-benchmark), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/real-game-gpu-benchmark`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/real-game-gpu-benchmark), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 ### Failed (3)
 
@@ -588,7 +588,7 @@
 **Crowd neighbor lists (110) and timer wheels (112): workload disposition.** Crowd neighbor lists and timer wheels: faster in large synthetic loads only, and they change behavior. Not built.  
 *From its notes:* Both ideas can save time in some large synthetic workloads, but neither tested candidate preserves the current engine's behavior or wins consistently. … These checks extend the original research by measuring real engine workloads, including the end-to-end RVO neighbor-plus-velocity calculation and difficult correctness cases. … All 40,815,450 expected avoidance callbacks were observed; … Moving 10,000-agent scenarios include roughly 1.5 ms per physics frame in script position updates.  
 *Sources:* [doi 10.1103/PhysRev.159.98](https://doi.org/10.1103/PhysRev.159.98), [doi 10.1145/41457.37504](https://doi.org/10.1145/41457.37504), [cs.columbia.edu/~nahum/w6998/papers/sosp87-timing-wheels.pdf](https://www.cs.columbia.edu/~nahum/w6998/papers/sosp87-timing-wheels.pdf)  
-*Where:* [`mathdot/checks/workload-performance`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/checks/workload-performance), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/checks/workload-performance`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/workload-performance), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="opaque-group-order-prepass-hold"></a>
 **Opaque group ordering: prepass removes the main promised gain.** Draw order by groups: with a depth prepass most of the gain is gone.  
@@ -600,4 +600,4 @@
 **Shared SH rotation operator for the RGB lightmap capture loop — HOLD.** Prepare the rotation of baked light once for three colors: slower for single captures.  
 *From its notes:* Source identifies John Hable's implementation as public domain; benchmark copies only that explicit current function, adapts rows and real_t to standalone C++ templates. … 1 capture baseline3.70ms vs prep6.13ms, checkedcache4.85ms. … K64 baseline5.05ms vs prep3.06ms but checked6.09ms; … K1 baseline3.49ms vs prepped4.69ms, checked6.40ms, no-cache5.07ms;  
 *Sources:* [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026/build/sections/01-introduction.tex#L39-L140)  
-*Where:* [`mathdot/research/proof-sh-rotation-shared-operator`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-sh-rotation-shared-operator), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-sh-rotation-shared-operator`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-sh-rotation-shared-operator), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31

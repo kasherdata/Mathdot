@@ -85,13 +85,13 @@
 *From its notes:* This low-priority shared environment field is not a weather simulation. … In a horizontally periodic 256m authored domain, model a temperature anomaly T in degrees Celsius with prescribed spatially uniform wind W(t) [m/s] and scalar diffusivity D(t)=0 [m²/s]. … Smooth selected110/120 and modal work 384,000 -90,000 (-76.56%); dense60 selected, 384,000-234,400 (-38.96%); slow diffusion and invalid metadata selected0. … Full sum used when finite-bound policy fails for supported field.  
 *Sources:* [math.mit.edu/classes/18.306/Notes/LectureTopics306.pdf](https://math.mit.edu/classes/18.306/Notes/LectureTopics306.pdf), [research.autodesk.com/app/uploads/2023/03/realtime-fluid-dyn](https://www.research.autodesk.com/app/uploads/2023/03/realtime-fluid-dynamics-for.pdf_recpiqfORriEwf7FN.pdf)  
 *Related:* [gln-balanced-spectral-wind](#gln-balanced-spectral-wind)  
-*Where:* [`mathdot/research/environment-spectral-field`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/environment-spectral-field), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/environment-spectral-field`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/environment-spectral-field), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="finite-source-droplet-reflection"></a>
 **Finite-source external reflection from sparse spherical-cap droplets (HOLD).** Highlights of sparse round drops under a lamp with size.  
 *From its notes:* Combines earlier guarded sessile-drop coverage (research/spherical-cap-droplet-coverage, review #) with finite-solid-angle source integration (research/finite-cone-hg) to derive a directional external reflection model. … This is geometrical optics, not HG, a shadow feature or a new theorem. … Accepted positive max relative error 0.001904%, mean 0.0003632% versus GL128x256, zero observed 1% guard violations; … First-moment alternative max 0.002387%, mean 0.0003787%, not an improvement.  
 *Sources:* [pubmed.ncbi.nlm.nih.gov/20332982/](https://pubmed.ncbi.nlm.nih.gov/20332982/), [philiplaven.com/Publications/AO-50-28-F29.pdf](https://www.philiplaven.com/Publications/AO-50-28-F29.pdf), [pmc.ncbi.nlm.nih.gov/articles/PMC6930299/](https://pmc.ncbi.nlm.nih.gov/articles/PMC6930299/)  
-*Where:* [`mathdot/research/finite-source-droplet-reflection`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/finite-source-droplet-reflection), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/finite-source-droplet-reflection`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/finite-source-droplet-reflection), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="foliage-coverage-bonferroni"></a>
 **Correlated distant foliage coverage and depth moments (specialist,HOLD runtime).** Coverage of overlapping far leaves with an upper and lower limit from overlaps of two and three. Too costly at runtime.  
@@ -141,7 +141,7 @@
 **Guarded variable-density transmittance footprint metadata (HOLD).** Light through uneven fog or smoke within one pixel: average the light that gets through, not the thickness.  
 *From its notes:* For a finite footprint distribution of optical thickness τ≥0, the physically relevant transmission through that mixture under density/path-scale multiplier s≥0 is the weighted arithmetic mean T(s)=E exp(-s τ), not exp(-s E τ). … Store a=min τ, b=max τ, μ=E τ, v=Var τ, or valid conservative lower/upper support in place of exact extrema. … 5,083 accepted (88.25%) and 677 refused at radius .0025; worst observed absolute error .002041376, accepted mean 4.64844e-5.  
 *Sources:* [doi 10.1216/RMJ-1974-4-2-207](https://doi.org/10.1216/RMJ-1974-4-2-207), [doi 10.1016/j.laa.2010.03.035](https://doi.org/10.1016/j.laa.2010.03.035), [github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/An](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Analysis/MeanValueAndTaylor.lean)  
-*Where:* [`mathdot/research/guarded-transmittance-footprint`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/guarded-transmittance-footprint), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/guarded-transmittance-footprint`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/guarded-transmittance-footprint), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="layered-leaf-angular-transport"></a>
 **Layered foliage optical transport: certified ballistic angular cache + local backlight.** Light through layers of leaves by direction from a small cache; accurate where it applies, cost too high so far.  
@@ -160,7 +160,7 @@
 **Local plane-wave envelope specialist (HOLD; visual displacement only).** Sum many water waves through groups that move together: about 2 times faster when waves are clustered, little otherwise. Looks only.  
 *From its notes:* Read Lean family scope and comparator definitions/statement. … The half-wave uses Fourier multiplication by a unit complex phase determined by wavevector norm; its local-smoothing theorem controls a continuous-space-time Lp norm of Schwartz data with a Sobolev cost and unknown constant. … Clustered median direct around481ms to227ms (~2.1x); mixed ~502ms to468ms modest/variable; wide candidate ~535ms slower than direct499ms; dispersed overhead also present.  
 *Sources:* [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/079.md), [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/LocalSmoothing.lean#L20-L95), [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/333.md), [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/SurfaceImmersion.lean)  
-*Where:* [`mathdot/research/local-wave-envelope-specialist`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/local-wave-envelope-specialist), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/local-wave-envelope-specialist`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/local-wave-envelope-specialist), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="obstacle-wind-projection"></a>
 **Fixed-obstacle wind driver: preprojected modes and compact curl-preserving streamfunction.** Wind that flows around walls: solve once for a few basic winds, then mix them live; 48 % less data with one value per corner.  
@@ -192,21 +192,21 @@
 *From its notes:* Source inspiration: OpenAI Math family 376, official selected Lean scope, selected BalancedBoxRouting.lean lines 65–92, challenge contains sorry. … This statement concerns smooth compactly supported divergence-free flow routing finite disjoint rational boxes by positive diagonal determinant-one affine maps, not the other finite-computation claims. … Yoshida fourth order composes such steps with coefficients w,1−2w,w, w=1/(2−∛2), including negative intermediate time.  
 *Sources:* [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/376.md), [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/BalancedBoxRouting.lean#L65-L92)  
 *Related:* [proof-spectral-shear-wind](#proof-spectral-shear-wind)  
-*Where:* [`mathdot/research/proof-periodic-incompressible-shear`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-periodic-incompressible-shear), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-periodic-incompressible-shear`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-periodic-incompressible-shear), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="proof-reversible-binding-flow"></a>
 **Exact isolated reversible surface binding — source triage 149 / 363 / 364 / 351.** Stains or wetness that bind and let go, solved exactly for any time step.  
 *From its notes:* Not stepwise positivity/accuracy of arbitrary integrators, arbitrary zero rates or time-varying systems. … Does not imply classical/small perturbation gas solver nonuniqueness. … 300 coupled cases, independent RK1024/2048 agreement 1.57e−12, no positivity failure, but worst state error .154/.0206/.00151 at 1/4/16 splits. … Changed rates within a step produce .558 scalar error in explicit counterexample.  
 *Sources:* [github.com/openai/math/blob/main/preprints/Uniform-Permanenc](https://github.com/openai/math/blob/main/preprints/Uniform-Permanence-in-Weakly-Reversible-Mass-Action-Systems-October-5-2026/permanence.pdf), [github.com/openai/math/blob/main/preprints/Nonuniqueness-wit](https://github.com/openai/math/blob/main/preprints/Nonuniqueness-with-local-conservation-for-the-hard-sphere-Boltzmann-equation-October-5-2026/paper.pdf), [github.com/openai/math/blob/main/preprints/The-Boltzmann-Gra](https://github.com/openai/math/blob/main/preprints/The-Boltzmann-Grad-limit-for-stable-radial-potentials-on-regular-kinetic-intervals-September-23-2026/paper.pdf), [github.com/openai/math/blob/main/preprints/Bounded-scalar-cu](https://github.com/openai/math/blob/main/preprints/Bounded-scalar-curvature-and-smooth-extension-of-four-dimensional-Ricci-flow-September-24-2026/paper.pdf)  
 *Related:* [reversible-local-reaction-etd](#reversible-local-reaction-etd)  
-*Where:* [`mathdot/research/proof-reversible-binding-flow`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-reversible-binding-flow), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-reversible-binding-flow`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-reversible-binding-flow), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="proof-spectral-shear-wind"></a>
 **Volume-preserving spectral shear wind / particle advection — opt-in fidelity research, HOLD.** Turbulent wind from sliding waves that keeps volume; particles don't bunch up.  
 *From its notes:* Native turbulence already has analytic noise slope for weak turbulence, and uses normalized finite-difference curl for strong turbulence. … Lines1203–1240 mix directions with existing velocities then explicit position update. … High-frequency gust at30Hz: Euler RMS endpoint error .02762 world units, mean absolute volume-deviation11.05%, worst52.33%; … RK2 RMS .000653, mean volume-deviation .1802%, worst1.083%;  
 *Sources:* [doi 10.1145/1275808.1276435](https://doi.org/10.1145/1275808.1276435), [doi 10.1093/imanum/drt070](https://doi.org/10.1093/imanum/drt070), [doi 10.1137/0705041](https://doi.org/10.1137/0705041), [raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7](https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh/lake-manifest.json) and 2 more in the notes  
 *Related:* [proof-periodic-incompressible-shear](#proof-periodic-incompressible-shear), [gln-balanced-spectral-wind](#gln-balanced-spectral-wind)  
-*Where:* [`mathdot/research/proof-spectral-shear-wind`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-spectral-shear-wind), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/proof-spectral-shear-wind`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/proof-spectral-shear-wind), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="quadratic-caustic-pushforward"></a>
 **Fold-aware quadratic caustic pushforward: higher-order ray maps, source-domain integration.** Light patterns under water from curved instead of flat light patches, also where light folds over itself.  
@@ -226,7 +226,7 @@
 *From its notes:* Weakly reversible finite reaction graph, positive constant rates and positive initial amounts imply claimed global bounded long-time positive solution, with network/state-dependent epsilon. … No integrator, explicit numerical epsilon, atmospheric realism or speed theorem. … No working method failures; positive states, invariant drift =1e-13. … Hosted V8 coarse Date.now timings, 3 alternating passes per case, summed medians 26ms ETD2 vs143ms midpoint (~5.5x) on these 12 cases.  
 *Sources:* [doi 10.1006/jcph.2002.6995](https://doi.org/10.1006/jcph.2002.6995), [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/149.md), [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/MassAction.lean), [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/LiebThirring.lean) and 2 more in the notes  
 *Related:* [proof-reversible-binding-flow](#proof-reversible-binding-flow)  
-*Where:* [`mathdot/research/reversible-local-reaction-etd`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/reversible-local-reaction-etd), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/reversible-local-reaction-etd`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/reversible-local-reaction-etd), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="shallow-water-conservative-caustics"></a>
 **Bounded shallow-water caustic transport (research-only).** Light patterns under shallow water that keep the total light, with a limit against folding.  
@@ -240,7 +240,7 @@
 *From its notes:* 3–4 specifies the spherical cap and its contact angle, radius and volume. … Evaporation-driven liquid flow in sessile droplets (2022) explains the small capillary/Bond number regime in which the shape can be approximated by a spherical cap. … If c=-s, front hemisphere is fully included: A=pi. … The ordinary contact-footprint area projected by mu can systematically underestimate: worst relative error 1 at exact side view (zero flat projection, nonzero cap).  
 *Sources:* [pmc.ncbi.nlm.nih.gov/articles/PMC6930299/](https://pmc.ncbi.nlm.nih.gov/articles/PMC6930299/), [pmc.ncbi.nlm.nih.gov/articles/PMC9682619/](https://pmc.ncbi.nlm.nih.gov/articles/PMC9682619/)  
 *Related:* [native-droplet-coverage-fixture](materials.md#native-droplet-coverage-fixture)  
-*Where:* [`mathdot/research/spherical-cap-droplet-coverage`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/spherical-cap-droplet-coverage), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/spherical-cap-droplet-coverage`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/spherical-cap-droplet-coverage), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="terrain-puddle-volume-coverage"></a>
 **Rain puddles: positive exact terrain volume, conservative compact stage curves, shared-edge shoreline mesh.** Rain fills hollows of a terrain by true volume, with small tables from water level to amount.  
@@ -260,7 +260,7 @@
 *From its notes:* Public non-graphics primary research: Laín, García and Gandini, "Analytical Solutions of the Riccati Differential Equation: Particle Deposition in a Viscous Stagnant Fluid," Mathematics 11(15), 3262 (2023), DOI 10.3390/math11153262. … With threshold epsilon=.001, define a new continuous piecewise model: speed at/below threshold unchanged; above threshold decays to no lower than epsilon (exact cutoff). … Heldout pure stiff: legacy final velocity RMS error 1.000498;  
 *Sources:* [doi 10.3390/math11153262](https://doi.org/10.3390/math11153262)  
 *Related:* [gln-particle-drag-displacement](#gln-particle-drag-displacement), [native-visual-particle-drag](#native-visual-particle-drag)  
-*Where:* [`mathdot/research/visual-particle-quadratic-drag`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/visual-particle-quadratic-drag), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/visual-particle-quadratic-drag`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/visual-particle-quadratic-drag), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="wetness-enthalpy-relaxation"></a>
 **Cheap local wetness/temperature cues with conservative phase relaxation.** Wetness and dew on surfaces from temperature and air, cheap and keeping water and heat.  
@@ -296,20 +296,20 @@
 <a id="c-particles"></a>
 **Particles.** Test for particle changes. Scripts only, no write-up.  
 *Related:* [c/skinning](animation.md#c-skinning), [c/render](tools.md#c-render), [c/bosun-lifting](math.md#c-bosun-lifting)  
-*Where:* [`mathdot/checks/particles`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/checks/particles), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/checks/particles`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/particles), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 ### On a branch (2)
 
 <a id="c-living-clothing"></a>
 **Living plant clothing.** Plants that grow, wither and heal on a character's clothes and follow the bones, sun and wind.  
 *From its notes:* MathdotLivingClothing3D lets plants live on what a character wears. … It does nothing unless a scene has the node. … The resting pose of modeled leaves against the same garment without the node: under 0.1 % of the pixels differ, along edges. … On an RTX card at 1080p, 2026-12-31, one run each of 8 seconds while other programs shared the PC, so less than 0.05 ms means nothing.  
-*Where:* [`mathdot/checks/living-clothing`](https://github.com/kasherdata/Mathdot/tree/36168b099c9db46e3c760c7be8976e5239a67132/mathdot/checks/living-clothing), branch `review/claude-living-plant-clothing`, commit 36168b099c, 2026-12-31
+*Where:* [`mathdot/checks/living-clothing`](https://github.com/kasherdata/Mathdot/tree/420d0afafd040bf1e952829e6f5c8032d3e74468/mathdot/checks/living-clothing), branch `review/claude-living-plant-clothing`, commit 420d0afafd, 2026-12-31
 
 <a id="native-visual-particle-drag"></a>
 **Review-native opt-in pure quadratic drag visual particle fixture.** Optional particles with air drag that grows with the square of speed, exact for any step.  
 *From its notes:* Parent c0c02008 contains CPU/emulated numerical research. … This successor adds unbuilt native shader generation and an actual particle buffer observable fixture. … Per-step guard requires zero force and controlled displacement, damping =100, 0=DELTA=.25, finite bounded velocity components via component comparison. … Fixture must fail rather than adapt if scheduling, particle initialization, no-mesh AABB, exact active count, or other assumptions do not hold.  
 *Related:* [gln-particle-drag-displacement](#gln-particle-drag-displacement), [visual-particle-quadratic-drag](#visual-particle-quadratic-drag)  
-*Where:* [`mathdot/research/native-visual-particle-drag`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/native-visual-particle-drag), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/native-visual-particle-drag`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/native-visual-particle-drag), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 ### Works on paper (2)
 

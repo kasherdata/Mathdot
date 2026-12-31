@@ -62,12 +62,12 @@
 **Multiple reprojection path consistency (synthetic).** Check old frames over several paths: 18 % more wrong pixels rejected for 1.4 % fewer good ones.  
 *From its notes:* Original toy conceptually inspired by exchange/path agreement in Alpöge's Riemann hypothesis remark and community proof guide, not a consequence of the theorem or use of arithmetic theta lifting. … Multiple-path validity checks and forward/backward consistency are established ideas.  
 *Sources:* [alpo.ge/remark.pdf](https://alpo.ge/remark.pdf), [github.com/leanprover-community/riemann-hypothesis/blob/main](https://github.com/leanprover-community/riemann-hypothesis/blob/main/GUIDE.md)  
-*Where:* [`mathdot/research/frontier-multipath-reprojection`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-multipath-reprojection), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-multipath-reprojection`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-multipath-reprojection), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-reprojection-image-patches"></a>
 **Gram conditioning and multiple-path synthetic image registration.** Trust an old frame only if small picture patches agree over several paths. Rejects, doesn't correct.  
 *From its notes:* Original benign frame-history reliability experiment extending frontier-multipath-reprojection's abstract tuples to actual analytic synthetic image patches. … The conceptual prompt is consistency of alternate transformation paths and Gram information highlighted in the Riemann proof research note, not a use of the proof or a new optical-flow theorem. … The combined filter accepts 470 fewer wrong matches (51.25%) and 24 fewer good matches (4.70%) than the tuned basic filter.  
-*Where:* [`mathdot/research/frontier-reprojection-image-patches`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-reprojection-image-patches), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-reprojection-image-patches`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-reprojection-image-patches), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="guarded-2d-detail-reconstruction"></a>
 **Guarded 2D chart reconstruction: integrated cubic and Peano bounds.** Rebuild fine shading from fewer samples as pixel averages, with an error limit. Tighter limits in 76 % of the tested pixels.  
@@ -138,7 +138,7 @@
 **Direct clip-delta motion vectors — accurate but mostly below output quantization.** More exact motion vectors for tiny movements; mostly below what the format stores.  
 *From its notes:* Public joint proof source screens, coordinated with both lanes: … Exact algebra identity, not proven stable evaluation. … Pixel error at 3840×2160 to evaluate scale; not rendered pixels. … Stronger same-input rounded double/cross reduce some pre-half error but cannot recover lost clip delta.  
 *Sources:* [github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L9390-L9445), [github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/GramSection.lean#L116-L132)  
-*Where:* [`mathdot/research/direct-clip-delta-motion`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/direct-clip-delta-motion), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/direct-clip-delta-motion`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/direct-clip-delta-motion), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 ### Record (1)
 
@@ -161,7 +161,6 @@
 **Literature-led AA review: local rank-one history color projection (HOLD).** TAA: limit old colors along their main direction. No steady gain in nine scenes.  
 *From its notes:* VRS chroma/history samples allocation rather than history color support. … This study is specifically local color geometry from already available nine samples—not another jitter/mip/visibility/phase-history or FSR4 method. … Cost: 2 ×9 farthest squared distances, 9 projection dots, 9 perpendicular residual norms plus reductions/sqrt/rcp, then output projection. … With 160FPS/6.25ms total frame, don't assume paper's +0.2ms is trivial on target.  
 *Sources:* [doi 10.1145/3681758.3697996](https://doi.org/10.1145/3681758.3697996), [developer.download.nvidia.com/gameworks/events/GDC2016/msalv](https://developer.download.nvidia.com/gameworks/events/GDC2016/msalvi_temporal_supersampling.pdf), [webpages.tuni.fi/vga/publications/k_DOP_Clipping.html](https://webpages.tuni.fi/vga/publications/k_DOP_Clipping.html), [webpages.tuni.fi/vga/publications/k_DOP_clipping__supplement](https://webpages.tuni.fi/vga/publications/k_DOP_clipping__supplementary_material.pdf) and 5 more in the notes  
-*Related:* [virtual-fiber-lantern-transport](materials.md#virtual-fiber-lantern-transport)  
 *Where:* [`mathdot/research/rank-one-history-gamut`](https://github.com/kasherdata/Mathdot/tree/125e8b04ddbc1e5166519b9251b8649b864b1333/mathdot/research/rank-one-history-gamut), branch `review/rank-one-history-gamut`, commit 125e8b04dd, 2026-12-30
 
 <a id="reactive-temporal-innovation"></a>
@@ -219,4 +218,4 @@
 **Round 18 renderer review (#136 and #137) — do not ship yet.** Review that held back the first sharper TAA and sun shadow versions until they were measured.  
 *From its notes:* The supplied research archive reports moving-image and sun-shadow improvements in its own running 4.9-dev build, but the scene's input photographs and compiled binaries are absent. … No independent native graphical timings or image parity results were obtained. … No shader has been changed in this review. … The prose assertion that a still camera is identical requires actual zero fractional history displacement, including moving objects, jitter, and finite precision.  
 *Sources:* [registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.60.html](https://registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.60.html)  
-*Where:* [`mathdot/checks/round18-render-audit`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/checks/round18-render-audit), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/checks/round18-render-audit`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/round18-render-audit), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31

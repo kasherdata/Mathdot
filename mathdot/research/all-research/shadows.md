@@ -9,7 +9,7 @@
 <a id="c-applied-research-5"></a>
 **Applied research, batch 5.** Relief mapping hands the found hit position to the shadow lookup, so shadows bend over stones. Against real geometry the error falls from 2.78 to 1.51 of 255. Nearly free; writing depth costs more.  
 *From its notes:* The shader piece deep_relief gives flat surfaces depth from a height texture. … Until now, shadows and things that touch the surface still saw it as flat. … That one, the glow of the sun and brushed metal are in FAILED_RESULTS.md. … On a Radeon RX 9060 XT with Direct3D 12, the same table reads 2.71 and 4.16 %, 2.32 and 3.49 %, 1.45 and 2.12 %.  
-*Where:* [`mathdot/checks/applied-research-5`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/checks/applied-research-5), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/checks/applied-research-5`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/checks/applied-research-5), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 ### On a branch (2)
 
@@ -58,20 +58,20 @@
 *From its notes:* Restrict emitter to a uniformly weighted unit disk in a common projection plane, with a finite set of circular blockers whose coordinates/radii are already provided. … Visibility = 1 − clipped union area / pi. … Exact max discrepancy to quadrature4.082e-6 (reference discretization); eight analytic invariants incl concentric, disjoint, nested/duplicate, full cover, tangent: zero observed error. … Exact is a useful authored low-capacity specialist, not robust faster at n=8 here.  
 *Sources:* [doi 10.1145/1186822.1073327](https://doi.org/10.1145/1186822.1073327), [diglib7.eg.org/items/b4d101ec-840e-4269-b549-ef16ea70d8f9](https://diglib7.eg.org/items/b4d101ec-840e-4269-b549-ef16ea70d8f9)  
 *Related:* [frontier-weighted-disk](#frontier-weighted-disk)  
-*Where:* [`mathdot/research/frontier-disk-visibility`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-disk-visibility), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-disk-visibility`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-disk-visibility), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-sg-cap"></a>
 **Spherical-Gaussian cap visibility (CPU research prototype).** Share of a soft light lobe hidden behind a round blocker, in one integral.  
 *From its notes:* Normalized spherical Gaussian / von Mises–Fisher lobe of concentration k. … Radial variable t=k(1-r·w) has a truncated exponential density; azimuth is uniform. … Remaining 24-point Gauss–Legendre estimate is empirical not a certified global error bound. … Warmed repeated CPU scalar medians root run 71.5→62ms (Bessel16 110ms); worker 431.5→389ms; timings host/build-dependent, include routing and per-query setup, exclude common precomputed weights.  
 *Sources:* [doi 10.1111/j.1467-8659.2012.03052.x](https://doi.org/10.1111/j.1467-8659.2012.03052.x), [doi 10.1145/3072959.3073694](https://doi.org/10.1145/3072959.3073694), [cs.dartmouth.edu/~wjarosz/publications/belcour18integrating.](https://cs.dartmouth.edu/~wjarosz/publications/belcour18integrating.html), [yusuketokuyoshi.com/papers/2025/A_Numerically_Stable_Impleme](https://yusuketokuyoshi.com/papers/2025/A_Numerically_Stable_Implementation_of_the_von_Mises-Fisher_Distribution_on_S2.pdf)  
 *Related:* [frontier-weighted-disk](#frontier-weighted-disk)  
-*Where:* [`mathdot/research/frontier-sg-cap`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-sg-cap), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-sg-cap`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-sg-cap), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="frontier-weighted-disk"></a>
 **Radially weighted circular visibility (restricted CPU follow-up).** Share of an unevenly bright round lamp behind round blockers. Fast for one blocker only.  
 *From its notes:* In a plane disk emitter, let radial weight w(t)=c0+c1t+c2t², t=x²+y², nonnegative on [0,1]. … Green field F=(-y,x)g(t), g=c0/2+c1t/4+c2t²/6 has curl w. … Worst analytic error ≤4.66e-6 vs discretized oracle. … Worker observed small-set speedup, but root alternating high-resolution repeated CPU timings show analytic faster only n1 and slower n4+; sum category medians weighted256 35.68ms vs weighted analytic95.28ms.  
 *Related:* [frontier-disk-visibility](#frontier-disk-visibility), [frontier-sg-cap](#frontier-sg-cap)  
-*Where:* [`mathdot/research/frontier-weighted-disk`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-weighted-disk), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/frontier-weighted-disk`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/frontier-weighted-disk), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="gln-nearest-pcf-pushforward"></a>
 **GL_n proof-technique transfer: finite nearest-shadow texel pushforward.** Several shadow samples that land in one texel need one read, weighted.  
@@ -84,7 +84,7 @@
 **Guarded adaptive visibility (HOLD).** Shadow of a lamp made of many points: stop tracing once the unknown share is small. 12 to 58 % fewer rays in the model, slightly larger error.  
 *From its notes:* No GPU timing or physical irradiance claim. … Let V be exactly known visible mass and U unknown mass. … This is probabilistic NOT a deterministic error bound: the result includes a real accepted error above tolerance. … Gated work proxy −58.26% vs fixed CP; −11.76% vs ungated, at slightly larger error and more rays.  
 *Sources:* [doi 10.1214/20-AOS1991](https://doi.org/10.1214/20-AOS1991), [doi 10.1093/biomet/26.4.404](https://doi.org/10.1093/biomet/26.4.404), [doi 10.1145/1399504.1360632](https://doi.org/10.1145/1399504.1360632)  
-*Where:* [`mathdot/research/guarded-adaptive-visibility`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/guarded-adaptive-visibility), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/guarded-adaptive-visibility`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/guarded-adaptive-visibility), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="joint-glass-shadow-sampling"></a>
 **Joint finite-sun colored glass transmission and opaque visibility.** Colored glass and solid blockers in front of a wide sun must be sampled together, spread by tint. Visible quality chance; no speed claim.  
@@ -141,12 +141,12 @@
 **Follow-up to #141: bounded blocker search.** Soft spot light shadows: smaller search for blockers. Real Vulkan tests show no steady win.  
 *From its notes:* Current opt-in candidate is not a consistent winner (see actual Vulkan results). … Source concept: Fernando, Percentage-Closer Soft Shadows (SIGGRAPH 2005), average blocker depth assumes approximately parallel planes, not a complete solution to multilayer area visibility. … Near single half-plane base→wide RMS .081304→.018583, adjacent-step error .03791→.01916, false fully lit610→0; middle/far identical .011595/.004250. … Relevance-only proposal fails close contact .704921.  
 *Sources:* [download.nvidia.com/developer/presentations/2005/SIGGRAPH/PC](https://download.nvidia.com/developer/presentations/2005/SIGGRAPH/PCSS.pdf)  
-*Where:* [`mathdot/research/spot-blocker-search-bound`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/spot-blocker-search-bound), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/spot-blocker-search-bound`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/spot-blocker-search-bound), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 <a id="spot-softness-vulkan"></a>
 **Perspective spotlight softness (#141) — actual Radeon GPU gate.** Softer spot light shadows measured on a Radeon card: better in part, one edge still about a quarter too narrow, and slower.  
 *From its notes:* No new engine code in the default branch. … This isolated build tests the existing optional reviewed change, not soft sun #137. … B2 remains 27% too narrow: search radius s is smaller than the final filtering radius 3s, causing truncated lit-side penumbra; measured 10% crossing -1.038, 90% +.4624 versus symmetric ±1.0306. … Positive S=.5 B4 .221→.301ms, B6 .223→.269ms.  
-*Where:* [`mathdot/research/spot-softness-vulkan`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/spot-softness-vulkan), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
+*Where:* [`mathdot/research/spot-softness-vulkan`](https://github.com/kasherdata/Mathdot/tree/f6dff9adf60c166de90031d4b39b08d1daa41fdc/mathdot/research/spot-softness-vulkan), branch `mathdot-4.8`, commit f6dff9adf6, 2026-12-31
 
 ### Works on paper (2)
 
