@@ -15,6 +15,16 @@ See [SOURCES.md](SOURCES.md) for existing numbered engine changes and [HANDOVER.
 
 Do not enable experimental rendering options by default. F82 metal Fresnel remains opt-in/off by default. Brief 137 (alternative smoother sun shadows) is **HOLD**: physical-GPU results were worse in some conditions; do not implement pending a corrected design and explicit review. Other renderer-only ideas require actual device fidelity/performance tests. Report negative results, exact versions and whether numbers come from standalone, native or GPU runs.
 
+## 2026-12-31 — Skin and hair in a talk, against Cycles
+
+**REVIEW**, branch `review/claude-talk-skin-hair`, on top of `review/claude-cloud-arches`. Pictures, numbers and scripts: [checks/talk-skin-hair](checks/talk-skin-hair/README.md). Software Vulkan only, nothing timed.
+
+- **Real-size skin and wet eyes nearly close the gap of the face.** What is left is the hair, and there its shape: in Cycles, cards in place of strands change the picture more than three times as much as leaving out all scattering in the skin.
+- **A hair light needs strands to work on.** On a closed hair shape with painted strands it smears the highlight, and by lamp light it is further from Cycles than an ordinary shader.
+- **Real strands as thin ribbons need nothing new in the engine but light from lamps through hair.** Coverage below one pixel goes into alpha hash and TAA.
+- **Godot's lamps never shine through skin as the sun does.** `light_transmittance_bias` is divided by 100 for the sun only, and the spot lamp reads its depth without regard for reversed Z. Repaired for real-size skin only, so other pictures stay the same.
+- **Light through thin things needs care at the outline that the lamp sees.** A filtered texel mixes near and far, so somewhere the measured thickness is zero and a bright line appears. Reading two texels further inside, along the normal, removes it without more reads.
+
 ## 2026-12-30 — Relief that writes depth: where its cost comes from
 
 **STABLE, merged on 2026-12-30.** Better lines in the shader piece `deep_relief`, and `render_mode depth_only_behind`. Numbers: [checks/applied-research-5](checks/applied-research-5/README.md).
