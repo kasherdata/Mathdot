@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,905 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,940 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -264,3 +264,7 @@ Prior canonical pin `544133446fbf9d95c8f25e90a91c29c62a28c741`. Independently re
 ## 88th batch
 
 Prior canonical pin `4036d1f25e83e7bae62f46ec193130b35eed7465`. Independently refetched TSV01–87+17 IDs exactly2,870;35 unique new rows zero overlap. [Recursive mask source receipt](https://github.com/kasherdata/Mathdot/tree/c6c8a0a72e3c314dac8552eee61cc19c9cb472fc/mathdot/research/public-proof-intake-grumbus-2905-recursive-mask), TSV88 source blob4c94708298773b232f510fe822722cedff7a3f88,70 anchors registerfcf861b296da625d50954d94b35022d513ccc638,27,450 LF split lines. **2,905/11,003 cumulative, 8,098 remaining.** Future dedup01–88+17 union. Finite authored recursive strip mask exact top-hat via prefix recursion; synthetic 12 levels/4096 leaves 25 vs12289 explicit scalars, 10000 queries Float64 max3.07e−12, separate-round F32 max.000468, sampled SAT max .2471. Work counts not instruction cost, conventional periodic analytic strip/mip first, no real visual, GPU, rate/timing, proof or implementation claim. HOLD only explicitly self-similar authored pattern.
+
+## 89th batch
+
+Prior canonical pin `a0485cad34f2a5c89d1c4d49cdb200a6d2b33e44`. Independently refetched TSV01–88+17 IDs exactly2,905;35 unique new rows zero overlap. [Complex-step source receipt](https://github.com/kasherdata/Mathdot/tree/374765019ab5b99a7bbd275004bb7a5e85863f59/mathdot/research/public-proof-intake-grumbus-2940-complex-step), TSV89 source blob93350b2dd202dcbe15cd3d990676d93da2005271,70 anchors register7f6bca060be0aa15bfc90dfd2f504f0393e011f6,35,639 LF split lines. **2,940/11,003 cumulative, 8,063 remaining.** Future dedup01–89+17 union. Complex-step smooth synthetic bump normals 4096 sites×6 steps; best central RMS .0037674° vs complex .00002233° but ordinary analytic gradient .00002236° with simpler evaluations; ordinary wins. Conditional other Chebyshev locus, RRQR vs SVD, control variate. HOLD no visible, real GPU, proof or implementation claim.
