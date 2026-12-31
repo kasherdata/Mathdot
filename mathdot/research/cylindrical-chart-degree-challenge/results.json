@@ -1,0 +1,689 @@
+{
+  "synthetic": {
+    "cases": 80,
+    "triangles": 3920,
+    "generic": 31794,
+    "edge": 206,
+    "fail": 0,
+    "min": "80"
+  },
+  "negative": {
+    "counts": {
+      "old": 11940,
+      "chord": 10464,
+      "center": 10126,
+      "total": 100000
+    },
+    "oldOnly": {
+      "v": [
+        [
+          "16",
+          "7",
+          "19"
+        ],
+        [
+          "-13",
+          "0",
+          "23"
+        ],
+        [
+          "17",
+          "6",
+          "39"
+        ]
+      ],
+      "j": [
+        "-1492",
+        "2596",
+        "-908"
+      ],
+      "old": "2596",
+      "chord": "-24476",
+      "center3": "196"
+    },
+    "chordOnly": {
+      "v": [
+        [
+          "16",
+          "4",
+          "37"
+        ],
+        [
+          "-8",
+          "16",
+          "10"
+        ],
+        [
+          "18",
+          "-6",
+          "23"
+        ]
+      ],
+      "j": [
+        "984",
+        "5664",
+        "-2916"
+      ],
+      "old": "-576",
+      "chord": "69120",
+      "center3": "3732"
+    },
+    "centerOnly": {
+      "v": [
+        [
+          "16",
+          "7",
+          "19"
+        ],
+        [
+          "-13",
+          "0",
+          "23"
+        ],
+        [
+          "17",
+          "6",
+          "39"
+        ]
+      ],
+      "j": [
+        "-1492",
+        "2596",
+        "-908"
+      ],
+      "old": "2596",
+      "chord": "-24476",
+      "center3": "196"
+    }
+  },
+  "fine": [
+    {
+      "k": 0,
+      "m": 0,
+      "V": 66049,
+      "F": 131072,
+      "fail": 0,
+      "zero": 0,
+      "wedge": 0,
+      "min": "76588700936376965660672",
+      "denomExp": 31,
+      "zMono": true,
+      "ends": [
+        "-1331439872",
+        "1331439872"
+      ],
+      "bottomU": true,
+      "topU": true
+    },
+    {
+      "k": 1,
+      "m": 0,
+      "V": 66049,
+      "F": 131072,
+      "fail": 0,
+      "zero": 0,
+      "wedge": 0,
+      "min": "76588700936376965660672",
+      "denomExp": 31,
+      "zMono": true,
+      "ends": [
+        "-1331439872",
+        "1331439872"
+      ],
+      "bottomU": true,
+      "topU": true
+    },
+    {
+      "k": 2,
+      "m": 0,
+      "V": 66049,
+      "F": 131072,
+      "fail": 0,
+      "zero": 0,
+      "wedge": 0,
+      "min": "76588700936376965660672",
+      "denomExp": 31,
+      "zMono": true,
+      "ends": [
+        "-1331439872",
+        "1331439872"
+      ],
+      "bottomU": true,
+      "topU": true
+    },
+    {
+      "k": 3,
+      "m": 0,
+      "V": 66049,
+      "F": 131072,
+      "fail": 0,
+      "zero": 0,
+      "wedge": 0,
+      "min": "76588700936376965660672",
+      "denomExp": 31,
+      "zMono": true,
+      "ends": [
+        "-1331439872",
+        "1331439872"
+      ],
+      "bottomU": true,
+      "topU": true
+    },
+    {
+      "k": 0,
+      "m": 1,
+      "V": 66049,
+      "F": 131072,
+      "fail": 0,
+      "zero": 0,
+      "wedge": 0,
+      "min": "76649642431734897180672",
+      "denomExp": 31,
+      "zMono": true,
+      "ends": [
+        "-1331439872",
+        "1331439872"
+      ],
+      "bottomU": true,
+      "topU": true
+    },
+    {
+      "k": 1,
+      "m": 1,
+      "V": 66049,
+      "F": 131072,
+      "fail": 0,
+      "zero": 0,
+      "wedge": 0,
+      "min": "76649642431734897180672",
+      "denomExp": 31,
+      "zMono": true,
+      "ends": [
+        "-1331439872",
+        "1331439872"
+      ],
+      "bottomU": true,
+      "topU": true
+    },
+    {
+      "k": 2,
+      "m": 1,
+      "V": 66049,
+      "F": 131072,
+      "fail": 0,
+      "zero": 0,
+      "wedge": 0,
+      "min": "76649642431734897180672",
+      "denomExp": 31,
+      "zMono": true,
+      "ends": [
+        "-1331439872",
+        "1331439872"
+      ],
+      "bottomU": true,
+      "topU": true
+    },
+    {
+      "k": 3,
+      "m": 1,
+      "V": 66049,
+      "F": 131072,
+      "fail": 0,
+      "zero": 0,
+      "wedge": 0,
+      "min": "76649642431734897180672",
+      "denomExp": 31,
+      "zMono": true,
+      "ends": [
+        "-1331439872",
+        "1331439872"
+      ],
+      "bottomU": true,
+      "topU": true
+    }
+  ],
+  "seam": {
+    "n": 2056,
+    "fail": 0
+  },
+  "peer": {
+    "fineCompare": [
+      {
+        "m": 0,
+        "k": 0,
+        "peer": 7.658870093637696e+22,
+        "actual": "76588700936376965660672",
+        "match": true
+      },
+      {
+        "m": 0,
+        "k": 1,
+        "peer": 7.658870093637696e+22,
+        "actual": "76588700936376965660672",
+        "match": true
+      },
+      {
+        "m": 0,
+        "k": 2,
+        "peer": 7.658870093637696e+22,
+        "actual": "76588700936376965660672",
+        "match": true
+      },
+      {
+        "m": 0,
+        "k": 3,
+        "peer": 7.658870093637696e+22,
+        "actual": "76588700936376965660672",
+        "match": true
+      },
+      {
+        "m": 1,
+        "k": 0,
+        "peer": 7.66496424317349e+22,
+        "actual": "76649642431734897180672",
+        "match": true
+      },
+      {
+        "m": 1,
+        "k": 1,
+        "peer": 7.66496424317349e+22,
+        "actual": "76649642431734897180672",
+        "match": true
+      },
+      {
+        "m": 1,
+        "k": 2,
+        "peer": 7.66496424317349e+22,
+        "actual": "76649642431734897180672",
+        "match": true
+      },
+      {
+        "m": 1,
+        "k": 3,
+        "peer": 7.66496424317349e+22,
+        "actual": "76649642431734897180672",
+        "match": true
+      }
+    ],
+    "low": [
+      {
+        "m": 0,
+        "k": 0,
+        "type": "repair_audit",
+        "ok": true,
+        "tri": 16384,
+        "min": 1.5889157722154438e+21
+      },
+      {
+        "m": 0,
+        "k": 0,
+        "type": "chart_repaired",
+        "ok": true,
+        "tri": 16384,
+        "min": 661659837990699000
+      },
+      {
+        "m": 0,
+        "k": 1,
+        "type": "repair_audit",
+        "ok": true,
+        "tri": 16384,
+        "min": 85490182621888510
+      },
+      {
+        "m": 0,
+        "k": 1,
+        "type": "chart_repaired",
+        "ok": true,
+        "tri": 16384,
+        "min": 85490182621888510
+      },
+      {
+        "m": 0,
+        "k": 2,
+        "type": "repair_audit",
+        "ok": true,
+        "tri": 16384,
+        "min": 786046581975044000000
+      },
+      {
+        "m": 0,
+        "k": 2,
+        "type": "chart_repaired",
+        "ok": true,
+        "tri": 16384,
+        "min": 661659837990699000
+      },
+      {
+        "m": 0,
+        "k": 3,
+        "type": "repair_audit",
+        "ok": true,
+        "tri": 16384,
+        "min": 31148638304128600000
+      },
+      {
+        "m": 0,
+        "k": 3,
+        "type": "chart_repaired",
+        "ok": true,
+        "tri": 16384,
+        "min": 85490182621888510
+      },
+      {
+        "m": 1,
+        "k": 0,
+        "type": "repair_audit",
+        "ok": true,
+        "tri": 16384,
+        "min": 386393569529692160
+      },
+      {
+        "m": 1,
+        "k": 0,
+        "type": "chart_repaired",
+        "ok": true,
+        "tri": 16384,
+        "min": 386393569529692160
+      },
+      {
+        "m": 1,
+        "k": 1,
+        "type": "repair_audit",
+        "ok": true,
+        "tri": 16384,
+        "min": 635984907201413100
+      },
+      {
+        "m": 1,
+        "k": 1,
+        "type": "chart_repaired",
+        "ok": true,
+        "tri": 16384,
+        "min": 158239203246342140
+      },
+      {
+        "m": 1,
+        "k": 2,
+        "type": "repair_audit",
+        "ok": true,
+        "tri": 16384,
+        "min": 5552107520
+      },
+      {
+        "m": 1,
+        "k": 2,
+        "type": "chart_repaired",
+        "ok": true,
+        "tri": 16384,
+        "min": 434349871603384300
+      },
+      {
+        "m": 1,
+        "k": 3,
+        "type": "repair_audit",
+        "ok": true,
+        "tri": 16384,
+        "min": 155964743071825920
+      },
+      {
+        "m": 1,
+        "k": 3,
+        "type": "chart_repaired",
+        "ok": true,
+        "tri": 16384,
+        "min": 635984907201413100
+      }
+    ],
+    "high": [
+      {
+        "m": 0,
+        "k": 0,
+        "type": "high",
+        "ok": true,
+        "tri": 24576,
+        "min": 636753841050465600000
+      },
+      {
+        "m": 0,
+        "k": 1,
+        "type": "high",
+        "ok": true,
+        "tri": 24576,
+        "min": 393398808821753450000
+      },
+      {
+        "m": 0,
+        "k": 2,
+        "type": "high",
+        "ok": true,
+        "tri": 24576,
+        "min": 655479159197506100000
+      },
+      {
+        "m": 0,
+        "k": 3,
+        "type": "high",
+        "ok": true,
+        "tri": 24576,
+        "min": 408978255913515100000
+      },
+      {
+        "m": 1,
+        "k": 0,
+        "type": "high",
+        "ok": true,
+        "tri": 24576,
+        "min": 219561355518483170000
+      },
+      {
+        "m": 1,
+        "k": 1,
+        "type": "high",
+        "ok": true,
+        "tri": 24576,
+        "min": 424678244615251950000
+      },
+      {
+        "m": 1,
+        "k": 2,
+        "type": "high",
+        "ok": true,
+        "tri": 24576,
+        "min": 424561099376095400000
+      },
+      {
+        "m": 1,
+        "k": 3,
+        "type": "high",
+        "ok": true,
+        "tri": 24576,
+        "min": 469945065623896000000
+      }
+    ],
+    "old": [
+      {
+        "m": 0,
+        "k": 0,
+        "neg": 166,
+        "boundary": {
+          "positive_denominators": true,
+          "bottom_u_monotone": true,
+          "top_u_monotone": true,
+          "right_v_monotone": false,
+          "left_v_monotone": false,
+          "right_u_one": true,
+          "left_u_minus_one": true,
+          "top_bottom_separated": true
+        }
+      },
+      {
+        "m": 0,
+        "k": 1,
+        "neg": 213,
+        "boundary": {
+          "positive_denominators": true,
+          "bottom_u_monotone": true,
+          "top_u_monotone": true,
+          "right_v_monotone": false,
+          "left_v_monotone": false,
+          "right_u_one": true,
+          "left_u_minus_one": true,
+          "top_bottom_separated": true
+        }
+      },
+      {
+        "m": 0,
+        "k": 2,
+        "neg": 159,
+        "boundary": {
+          "positive_denominators": true,
+          "bottom_u_monotone": true,
+          "top_u_monotone": true,
+          "right_v_monotone": false,
+          "left_v_monotone": false,
+          "right_u_one": true,
+          "left_u_minus_one": true,
+          "top_bottom_separated": true
+        }
+      },
+      {
+        "m": 0,
+        "k": 3,
+        "neg": 202,
+        "boundary": {
+          "positive_denominators": true,
+          "bottom_u_monotone": true,
+          "top_u_monotone": true,
+          "right_v_monotone": false,
+          "left_v_monotone": false,
+          "right_u_one": true,
+          "left_u_minus_one": true,
+          "top_bottom_separated": true
+        }
+      },
+      {
+        "m": 1,
+        "k": 0,
+        "neg": 200,
+        "boundary": {
+          "positive_denominators": true,
+          "bottom_u_monotone": true,
+          "top_u_monotone": true,
+          "right_v_monotone": false,
+          "left_v_monotone": false,
+          "right_u_one": true,
+          "left_u_minus_one": true,
+          "top_bottom_separated": true
+        }
+      },
+      {
+        "m": 1,
+        "k": 1,
+        "neg": 180,
+        "boundary": {
+          "positive_denominators": true,
+          "bottom_u_monotone": true,
+          "top_u_monotone": true,
+          "right_v_monotone": false,
+          "left_v_monotone": false,
+          "right_u_one": true,
+          "left_u_minus_one": true,
+          "top_bottom_separated": true
+        }
+      },
+      {
+        "m": 1,
+        "k": 2,
+        "neg": 198,
+        "boundary": {
+          "positive_denominators": true,
+          "bottom_u_monotone": true,
+          "top_u_monotone": true,
+          "right_v_monotone": false,
+          "left_v_monotone": false,
+          "right_u_one": true,
+          "left_u_minus_one": true,
+          "top_bottom_separated": true
+        }
+      },
+      {
+        "m": 1,
+        "k": 3,
+        "neg": 162,
+        "boundary": {
+          "positive_denominators": true,
+          "bottom_u_monotone": true,
+          "top_u_monotone": true,
+          "right_v_monotone": false,
+          "left_v_monotone": false,
+          "right_u_one": true,
+          "left_u_minus_one": true,
+          "top_bottom_separated": true
+        }
+      }
+    ]
+  },
+  "global": {
+    "torusFan": {
+      "query": 324,
+      "twice": 324,
+      "once": 0,
+      "V": 9,
+      "E": 16,
+      "F": 8,
+      "chi": 1,
+      "allLocalPositive": true,
+      "boundaryInjective": false
+    },
+    "duplicate": {
+      "one": 1,
+      "two": 2
+    },
+    "seams": {
+      "sameUV": [
+        1,
+        0
+      ],
+      "A": {
+        "world": [
+          1,
+          1,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "material": 0
+      },
+      "gap": {
+        "world": [
+          2,
+          2,
+          0
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "material": 0
+      },
+      "shade": {
+        "world": [
+          1,
+          1,
+          0
+        ],
+        "normal": [
+          0,
+          1,
+          0
+        ],
+        "material": 1
+      }
+    }
+  }
+}
