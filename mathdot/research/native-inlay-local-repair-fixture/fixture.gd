@@ -287,7 +287,7 @@ func _start() -> void:
 		write_json(NATIVE + "native-results.json", {"godot": Engine.get_version_info(), "records": results, "failures": failures})
 		print("NATIVE_RESULT records=", results.size(), " failures=", failures.size())
 		quit(0 if failures.is_empty() else 1)
-	elif action == "capture":
+	elif action in ["capture", "mask"]:
 		if args.size() < 4 or DisplayServer.get_name() == "headless":
 			push_error("capture needs graphical display and motif mode output path")
 			quit(2)
@@ -305,6 +305,17 @@ func _start() -> void:
 			return
 		var scene := pack.instantiate() as Node3D
 		get_root().add_child(scene)
+		if action == "mask":
+			var flat := StandardMaterial3D.new()
+			flat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			flat.albedo_color = Color.WHITE
+			(scene.get_node("Inlay") as MeshInstance3D).material_override = flat
+			var env := (scene.get_node("Environment") as WorldEnvironment).environment
+			env.background_mode = Environment.BG_COLOR
+			env.background_color = Color.BLACK
+			env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+			(scene.get_node("Light0") as DirectionalLight3D).visible = false
+			(scene.get_node("Light1") as DirectionalLight3D).visible = false
 		var poses: Array = []
 		for close in [true, false]:
 			for i in (3 if close else 8):
@@ -315,8 +326,8 @@ func _start() -> void:
 					await RenderingServer.frame_post_draw
 				var img := get_root().get_texture().get_image()
 				var name := "close" if close else "motion"
-				check(img != null and img.save_png(out.path_join("%d-%s-%s-%d.png" % [m, mode, name, i])) == OK, "capture")
-		write_json(out.path_join("%d-%s-poses.json" % [m, mode]), poses)
+				check(img != null and img.save_png(out.path_join("%d-%s-%s-%d%s.png" % [m, mode, name, i, "-mask" if action == "mask" else ""])) == OK, "capture")
+		write_json(out.path_join("%d-%s-poses%s.json" % [m, mode, "-mask" if action == "mask" else ""]), poses)
 		quit(0 if failures.is_empty() else 1)
 	else:
 		quit(2)
