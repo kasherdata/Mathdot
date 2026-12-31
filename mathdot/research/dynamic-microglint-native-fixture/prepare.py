@@ -103,6 +103,56 @@ def selftest(kind):
         if prev is not None:row["temporal"]={k:float(np.sqrt(np.mean(((tone(v)-tone(ref))-(tone(prev[k])-tone(prev["ref"])))**2))) for k,v in out.items()}
         prev={**out,"ref":ref};print(json.dumps(row),flush=True);rows.append(row)
     return rows
+def box_axis_segment(a,W,axis):
+    # GPU-shaped float32 row/column segment32 with actual order, no global prefix.
+    v=np.asarray(a,np.float32)
+    if axis==0:v=v.transpose(1,0,2)
+    N=v.shape[1];out=np.empty_like(v)
+    for k in range(0,N,32):
+        acc=np.zeros((N,v.shape[2]),np.float32)
+        for j in range(W):acc+=v[:,(k+j)%N]
+        for j in range(min(32,N-k)):
+            i=k+j;out[:,i]=np.maximum(acc,0)/np.float32(W)
+            if j<31 and i+1<N:
+                acc-=v[:,i];acc+=v[:,(i+W)%N]
+    if axis==0:out=out.transpose(1,0,2)
+    return out
+def box_atlas(a,W):
+    return box_axis_segment(box_axis_segment(a,W,1),W,0).astype(np.float16)
+def exact_box_atlas(a,W):
+    def axis(v):
+        N=v.shape[1];ex=np.concatenate((v,v[:,:W-1]),axis=1).astype(np.float64)
+        cs=np.zeros((v.shape[0],ex.shape[1]+1,v.shape[2]),np.float64);cs[:,1:]=np.cumsum(ex,axis=1,dtype=np.float64)
+        return (cs[:,W:W+N]-cs[:,:N])/W
+    return axis(axis(a).transpose(1,0,2)).transpose(1,0,2)
+def draw_box(atlas,x,y,w):
+    N=atlas.shape[0];W=w*N/512
+    return sample_level(atlas,(x*N/512-W*.5+.5)/N,(y*N/512-W*.5+.5)/N)
+def box_selftest(kind,frames=(0,1,2,3,4)):
+    raw,packed=assets(kind);n4=source_grid(raw,4);src=raw.astype(np.float32)*(2/255)-1
+    F0=np.array([.86,.48,.15] if kind==1 else [.72,.78,.87],np.float32);a=np.float32(.012 if kind==1 else .018);w=24 if kind==1 else 16
+    W=2*w;prev=None
+    for t in frames:
+        L,V=pose32(t);u32=block_upper(packed,L,V,a,np.float32);u64=block_upper(packed,L,V,np.float64(a),np.float64);ok=u32<=np.float32(.003*.999)
+        rgb4=shade32(n4,L,V,a,F0)
+        full=(np.float32(.25)*(rgb4[::2,::2]+rgb4[::2,1::2]+rgb4[1::2,::2]+rgb4[1::2,1::2])).astype(np.float16)
+        mask=np.repeat(np.repeat(ok,2,0),2,1)
+        sparse=np.where(mask[...,None] if kind==1 else False,np.float16(0),full)
+        x,y=fp(t,w);ref=baseline_draw_cpu(src,L,V,a,F0,x,y,w,8)
+        out={};stats={}
+        for label,raw_field in [("full",full),("sparse",sparse)]:
+            atlas=box_atlas(raw_field,W);exact=exact_box_atlas(raw_field,W)
+            exact_h=exact.astype(np.float16)
+            bits=atlas.view("<u2").astype(np.int32)-exact_h.view("<u2").astype(np.int32)
+            out[label]=draw_box(atlas,x,y,w)
+            out[label+" exact atlas"]=draw_box(exact,x,y,w)
+            from adaptive_cache import cache_val
+            direct=cache_val(raw_field.astype(np.float32),x,y,w,2)
+            stats[label]={"max_abs_half_atlas":float(np.max(np.abs(atlas.astype(float)-exact_h.astype(float)))),"more_than_one_half_ulp":int(np.sum(np.abs(bits)>1)),"max_exact_bilinear_vs_direct_box":float(np.max(np.abs(out[label+" exact atlas"]-direct))),"max_quantized_bilinear_vs_direct_box":float(np.max(np.abs(out[label]-direct)))}
+        row={"kind":kind,"pose":t,"stats":stats,"metrics":{k:err(v,ref) for k,v in out.items()},"f32_accepted_above_ideal_point003":int(np.sum(ok&(u64>.003))),"shade_count":int(4*mask.size-4*mask.sum()) if kind==1 else int(4*mask.size)}
+        if prev is not None:row["temporal"]={k:float(np.sqrt(np.mean(((tone(v)-tone(ref))-(tone(prev[k])-tone(prev["ref"])))**2))) for k,v in out.items()}
+        prev={**out,"ref":ref};print(json.dumps(row),flush=True)
+
 def prepare(path):
     path=pathlib.Path(path);path.mkdir(parents=True,exist_ok=True);meta={}
     for kind in [1,2]:
@@ -111,6 +161,7 @@ def prepare(path):
             (path/name).write_bytes(b);meta[name]={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
     (path/"input-manifest.json").write_text(json.dumps(meta,indent=2))
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--out");p.add_argument("--selftest",type=int,choices=[1,2]);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--out");p.add_argument("--selftest",type=int,choices=[1,2]);p.add_argument("--box-test",type=int,choices=[1,2]);args=p.parse_args()
     if args.out:prepare(args.out)
     if args.selftest:selftest(args.selftest)
+    if args.box_test:box_selftest(args.box_test,(0,1,2,3,4) if args.box_test==1 else (1,4))
