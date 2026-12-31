@@ -71,7 +71,7 @@ Making the check always fail gives the card's error here. Light compared with th
 | Ceiling | 1.28 1.36 1.41 | 1.34 1.50 1.53 | 1.03 1.07 1.04 | 1.01 1.05 1.02 |
 | Wall with the arches | 1.25 1.45 1.60 | 1.71 2.36 2.74 | 1.15 1.35 1.45 | 1.09 1.25 1.31 |
 
-Now the check reads by constant numbers, which works with every driver tried, and allows a whole cell. That this was the card's fault is concluded from the same pattern. It hasn't run on the card yet.
+Now the check reads by constant numbers, which works with every driver tried, and allows a whole cell. That this was the card's fault was concluded from the same pattern, and a run on the card confirmed it: the ceiling is right there now (30 and 32 on the two drivers, 32 is right).
 
 **Sunlight on a staircase.** Turned by 45° against the voxels, the hall lost about a quarter of its light. Taken apart, sky light was the same at both angles, sunlight wasn't. In voxels a wall at an angle is a staircase. A ray toward a low sun started at the wall and ended at the next step, so a whole sunlit garden wall was black. Surfaces that lean toward two or three sides now start that ray one cell in front of themselves. And where such a surface faces away from the light on one side, the other sides get less by a quarter of that, or else it gets too much. The quarter is fitted: 0 and a half were tried too, at 30 and 45°.
 
@@ -83,6 +83,31 @@ Now the check reads by constant numbers, which works with every driver tried, an
 | Floor | 0.96 1.01 1.08 | 0.71 0.76 0.88 | 0.92 0.97 1.00 | 0.91 0.93 0.95 |
 
 Closed rooms leak hardly more than before (0.130 of white at worst, it was 0.127). Lamps at night give the same light at both angles, before and after.
+
+## Shine that only the camera gets
+
+The wall with the arches still came out too blue, and by how much depended on the size of the picture: 31 to 33 % at 640x360 and below, 21 % at 720p, 16 % at 1080p on the cloud. The card at 1080p had 4 % (Direct3D 12) and 13 % (Vulkan).
+
+A ray that ends at a visible place takes its color from the last frame. That color holds two things: the light that the stone sends everywhere, and its shine, which goes to the camera only. Even rough stone in the sun has a white shine when the camera looks toward the sun, and white on brown stone means extra blue. The wall counted it. Switched off one at a time, light on the wall compared with the path tracer, 320x180:
+
+| Without | Arches, red green blue |
+| --- | --- |
+| nothing | 1.08 1.27 1.33 |
+| the depth buffer | 1.08 1.29 1.34 |
+| light straight from the sky | 1.07 1.26 1.31 |
+| the average over neighbors | 1.12 1.30 1.38 |
+| colors from the last frame, where the voxels know the place | 0.91 1.00 0.98 |
+| anything that shines in the whole scene | 0.90 0.96 0.93 |
+
+The voxels hold no shine, but they are coarse. So the last frame stays the source of the color, and the voxel's light times 1.6 is its upper limit, for each color by itself. A ray that ended in a voxel already has that light, so only hits in the depth buffer look it up.
+
+The ceiling then lost light (0.92 0.93 0.88), because some shine does arrive there. Dull stone sends about 4 % of the light on without coloring it, most of it forward, which voxels can't tell. They now send a quarter of that, 1 %, in all directions. With the whole 4 % the ceiling got 20 % too much blue. Both numbers (1.6 and 1 %) are fitted in this hall. In four other views of the test place, with their own path traced pictures, the whole picture is as close as before, within 0.15 of 255 either way.
+
+| Place, red green blue | Before, 720p | Now, 720p | Now, 480x270 | Now, 45°, 480x270 |
+| --- | --- | --- | --- | --- |
+| Wall with the arches | 1.05 1.17 1.21 | 1.01 1.01 1.02 | 1.04 1.06 1.06 | 1.00 1.00 1.00 |
+| Ceiling | 0.99 1.03 1.01 | 0.98 0.99 0.96 | 1.01 1.00 0.96 | 1.02 1.02 0.99 |
+| Floor | 0.96 1.00 1.07 | 0.96 1.01 1.08 | 1.00 1.03 1.10 | 0.95 1.00 1.01 |
 
 ## The math that is ours: light that remembers its slope
 
@@ -111,10 +136,10 @@ Letting pixels share good rays with their neighbors (ReSTIR GI, Ouyang and other
 
 What it needs: the depth and the normals with roughness of the frame, the lit picture of the last frame, motion vectors, and a rough model of the scene around the camera that rays can end in. Here that model is a set of boxes of 128³ cells around the camera (cascades), each twice as coarse as the one before. For every cell they hold the distance to the next surface, the color of the light it gives back, and how that splits over six directions. An engine with hardware ray tracing or surface caches can put those in its place. Everything else stays the same.
 
-1. **Light the model.** For each cell with a surface: `out = color * (direct + arriving)`, separately for the sides it faces. `direct` is `max(0, side . toLight)` for lights that a ray reaches. `arriving` comes from step 2 of the frame before. That loop is what makes light bounce endlessly.
+1. **Light the model.** For each cell with a surface: `out = (color + 1 % white) * (direct + arriving)`, separately for the sides it faces. `direct` is `max(0, side . toLight)` for lights that a ray reaches. `arriving` comes from step 2 of the frame before. That loop is what makes light bounce endlessly.
 2. **Rays from the model.** Each frame a few thousand cells send one ray each, spread by the cosine around one of their sides. The answer goes into a running average (40 rays) of the block of 2x2x2 cells and that side.
 3. **Rays from the picture.** One pixel of four sends one ray per frame, spread by the cosine around its normal. First along the depth buffer, for 8 cells or a quarter of the distance to the camera, whichever is longer, in 20 steps, short ones first. Then through the model, then the sky.
-4. **What a hit is worth.** Visible and dull (roughness above 0.7): the last frame. Visible and glossy (below 0.5): the model, mixed in between. Not visible: the model.
+4. **What a hit is worth.** Visible and dull (roughness above 0.7): the last frame, but at most 1.6 times what the model has there, because the frame also holds shine that only the camera gets. Visible and glossy (below 0.5): the model, mixed in between. Not visible: the model.
 5. **Average.** Over time, 32 frames, dropped where the depth doesn't fit. Then five passes over 3x3 neighbors with steps of 1, 2, 4, 8 and 16 pixels, weighted by distance from the plane, the angle between the normals to the fourth power, and a radius of about a third of the mean length of the rays.
 6. **Every pixel** takes the average of its neighbors in the coarse picture and turns it to its own normal with the slope (next to `L`, average `G`, see above).
 
@@ -123,7 +148,7 @@ Traps that cost the most time, in any engine with voxels:
 - Nine tenths of the light in a deep room has bounced twice or more. A few percent lost per bounce makes it dark. Check each bounce by itself.
 - Turn the whole scene, camera and sun by 45° against the grid. Nothing may change. No path tracer is needed for that.
 - A closed white room in the sun has to be black inside. That finds leaks.
-- Never count what the camera sees on glossy things as light.
+- Never count what the camera sees on glossy things as light. Even rough stone shines toward a camera that looks into the sun. Compare pictures of different sizes: the light may not depend on that.
 - Textures picked by a number that differs between rays: read them by constant numbers, or compare every driver.
 
 ## Sources
@@ -143,8 +168,8 @@ Papers and talks were used for their ideas. All new code was written here. **Unr
 
 ## Known limits
 
-- The last two repairs (reflections counted as light, sunlight at an angle) have only run on a computer without a graphics card. Their price isn't measured. They add no rays, but the ones that start further out can be longer.
-- The wall with the arches still gets about 30 % too much blue light. Not explained.
+- The limit for shine has only run on a computer without a graphics card. Its price isn't measured. The repairs before it (mirror images, sunlight at an angle) were confirmed on the card on 2026-12-31.
+- Light that SDFGI doesn't know (lamps left out of global illumination) now hardly bounces from places the camera sees.
 - A person in the shade of a room at 45° has 0.59 of the right red light on the face, in line with the voxels 0.76. Before it was 0.48.
 - Thin things that face both ways (curtains, leaves) still shade themselves at an angle.
 - When a lamp goes on, the floor of the test hall has about 70 % of the new light at once and 90 % within 50 frames.
