@@ -40,6 +40,8 @@
 // Needs no graphics card.
 class MathdotFleshBody {
 public:
+	static constexpr uint32_t MAX_POINTS = (1 << 18) - 1; // The skin counts them with 18 bits.
+
 	enum Part {
 		PART_FIRM, // Hands, feet and everything unknown. Doesn't move.
 		PART_HEAD,

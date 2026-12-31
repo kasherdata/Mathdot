@@ -211,7 +211,7 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 		return "The figure is flat.";
 	}
 	cell_size = p_cell_size > 0.0f ? p_cell_size : height / 64.0f;
-	if (box.size.x / cell_size > 250 || box.size.y / cell_size > 250 || box.size.z / cell_size > 250) {
+	if (box.size.x / cell_size > 400 || box.size.y / cell_size > 400 || box.size.z / cell_size > 400) {
 		return "The cells are too small for this figure.";
 	}
 	const float fine = cell_size * 0.5f;
@@ -560,7 +560,7 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 					in = in || (state[part_cell] != AIR && shell_of[part_cell] < 0);
 				}
 				points[which].outside = in ? -apart : apart;
-				points[which].near_skin = apart < cell_size * 1.3f;
+				points[which].near_skin = apart < MAX(cell_size * 1.3f, height * 0.0115f); // In very small cells a thinner layer would let single points poke through.
 			}
 			Point &point = points[which];
 			cells[c].points[k] = which;
@@ -569,7 +569,7 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 			point.hold += HOLD * extra[c].held * cell_size / 8.0f;
 		}
 	}
-	if (points.size() > 65535) {
+	if (points.size() > MAX_POINTS) {
 		return "The cage has too many points. Make the cells larger.";
 	}
 	for (Point &point : points) {

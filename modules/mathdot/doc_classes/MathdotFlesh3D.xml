@@ -161,7 +161,10 @@
 			If a bone moves farther than this in one frame, the character was put somewhere else, and the flesh doesn't feel it.
 		</member>
 		<member name="touch_cell_size" type="float" setter="set_touch_cell_size" getter="get_touch_cell_size" default="0.0">
-			Size of finer cells in meters that work only where something touches the body, and for half a second after that. The rest of the body keeps [member cell_size]. With [code]0.0[/code] there are none. Use [code]0.0126[/code] where a hand presses into skin in a close view: with the usual cells alone, flesh gives way there but shows no dents beside the fingers. The cage takes about a second longer to build, so set this before the view opens.
+			Size of finer cells in meters that work only where something touches the body, and for half a second after that. The rest of the body keeps [member cell_size]. With [code]0.0[/code] there are none. Use [code]0.0084[/code] where a hand presses into skin in a close view, so that flesh dents under the fingers and rises between them. With the usual cells alone, it gives way but hardly shows a dent. Only hands, feet and [member colliders] wake the fine cells. The cage takes about 2 seconds longer to build, so set this before the view opens.
+		</member>
+		<member name="touch_skin_size" type="float" setter="set_touch_skin_size" getter="get_touch_skin_size" default="0.005">
+			Only with [member touch_cell_size]: longest edge in meters of the skin's triangles where flesh can move. Longer ones are split in what is drawn, because dents can't be seen in larger triangles. The meshes themselves don't change, and look the same at rest. Meshes with blend shapes are left as they are. With [code]0.0[/code] nothing is split.
 		</member>
 		<member name="touch_itself" type="bool" setter="set_touch_itself" getter="is_touching_itself" default="true">
 			Whether arms, hands, legs and trunk press into each other.

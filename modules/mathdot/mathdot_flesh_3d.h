@@ -33,6 +33,7 @@
 #include "mathdot_flesh_body.h"
 
 #include "scene/3d/node_3d.h"
+#include "scene/resources/mesh.h"
 #include "servers/rendering/rendering_device.h"
 
 class CollisionShape3D;
@@ -63,8 +64,10 @@ public:
 		float drag = 0.0f;
 		float rub = 0.0f;
 		float margin = 0.0f;
+		float bend = 1.0f;
+		float pad[3] = {};
 	};
-	static_assert(sizeof(Push) == 96);
+	static_assert(sizeof(Push) == 112);
 
 	struct Setup {
 		Vector<uint8_t> points;
@@ -165,6 +168,7 @@ class MathdotFlesh3D : public Node {
 	float limit = 0.12f;
 	float cell_size = 0.0f;
 	float touch_cell_size = 0.0f;
+	float touch_skin_size = 0.005f;
 	bool touch_itself = true;
 	float steps_scale = 1.0f;
 	float fade_begin = 8.0f;
@@ -179,6 +183,7 @@ class MathdotFlesh3D : public Node {
 	Ref<MathdotFleshSolver> solver;
 	ObjectID skeleton_id;
 	LocalVector<ObjectID> meshes;
+	LocalVector<Ref<Mesh>> fine_skins; // Drawn instead of the figure's own.
 	LocalVector<Transform3D> pose; // Bones after all modifiers, in the space of the skeleton.
 	LocalVector<Transform3D> rest_inverse;
 	LocalVector<Vector3> last_heads;
@@ -205,6 +210,7 @@ class MathdotFlesh3D : public Node {
 	void _fill_setup(const MathdotFleshBody &p_body, float p_scale, MathdotFleshSolver::Setup &r_setup) const;
 	Vector<uint8_t> _make_stiffness(const MathdotFleshBody &p_body, float &r_stiffest) const;
 	int _get_steps(int p_cage, float p_frame, MathdotFleshSolver::Push &r_push) const;
+	static void _set_base(const MeshInstance3D *p_mesh, const Ref<Mesh> &p_drawn);
 	bool _give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skeleton);
 	void _find_meshes(Node *p_node, const Skeleton3D *p_skeleton, LocalVector<MeshInstance3D *> &r_meshes) const;
 	float _get_sight(const Skeleton3D *p_skeleton) const;
@@ -237,6 +243,12 @@ public:
 	float get_cell_size() const { return cell_size; }
 	void set_touch_cell_size(float p_size);
 	float get_touch_cell_size() const { return touch_cell_size; }
+	// The same mesh with shorter edges, where the skin can move. At rest it looks the same. Null if no edge is longer.
+	// p_moves tells for each point of a surface whether flesh moves it.
+	static Ref<ArrayMesh> refine_mesh(const Ref<Mesh> &p_mesh, const LocalVector<LocalVector<bool>> &p_moves, float p_longest);
+
+	void set_touch_skin_size(float p_size);
+	float get_touch_skin_size() const { return touch_skin_size; }
 	void set_steps_scale(float p_scale) { steps_scale = CLAMP(p_scale, 0.5f, 8.0f); }
 	float get_steps_scale() const { return steps_scale; }
 	void set_touch_itself(bool p_touch) { touch_itself = p_touch; }

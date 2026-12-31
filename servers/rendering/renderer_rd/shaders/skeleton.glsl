@@ -390,8 +390,8 @@ void main() {
 			uint which = flesh.data[at];
 			uint packed_slope = flesh.data[at + 1];
 			vec3 slope = vec3(uvec3(packed_slope, packed_slope >> 10, packed_slope >> 20) & uvec3(1023)) / 511.0 - 1.0;
-			vec3 moved = flesh_cage.data[which & 0xFFFF].xyz;
-			flesh_move += moved * (float(which >> 16) / 65535.0);
+			vec3 moved = flesh_cage.data[which & 0x3FFFF].xyz;
+			flesh_move += moved * (float(which >> 18) / 16383.0);
 			slope_x += moved * slope.x;
 			slope_y += moved * slope.y;
 			slope_z += moved * slope.z;

@@ -37,7 +37,7 @@ struct Shape {
 	vec4 a; // Capsule: start and radius. Otherwise: rows of the matrix from the world into the shape.
 	vec4 b; // Capsule: end and radius.
 	vec4 c; // Capsule: start at rest, in units of the skeleton. w: kind.
-	vec4 d; // Capsule: end at rest. Otherwise: half size.
+	vec4 d; // Capsule: end at rest. w: 0 for a stranger, 1 for a limb of the body, 2 for its hands and feet. Otherwise: half size.
 };
 
 // A second cage of finer cells can lie in the first one (PATCH). It works only where something touches the body. There it feels
@@ -213,6 +213,9 @@ layout(push_constant, std430) uniform Params {
 	float drag;
 	float rub;
 	float margin; // Meters from a shape within which fine cells work.
+
+	float bend; // Resistance of a cell against bending, compared with exact elasticity.
+	float pad[3];
 }
 params;
 
@@ -382,7 +385,9 @@ void main() {
 				out_way = vec4(local.x * shape.a.xyz + local.y * shape.b.xyz + local.z * shape.c.xyz, gap);
 			}
 #ifdef PATCH
-			if (out_way.w < min(params.margin, before - CLOSER) && out_way.w > -0.12) {
+			// Arms and legs of the body itself are too blunt to need fine cells. Hands and feet do.
+			bool blunt = kind == 0 && shape.d.w == 1.0;
+			if (!blunt && out_way.w < min(params.margin, before - CLOSER) && out_way.w > -0.12) {
 				awake_time = AWAKE_TIME;
 			}
 #endif
@@ -484,10 +489,15 @@ void main() {
 	mat3 cofactor = mat3(cross(d[1], d[2]), cross(d[2], d[0]), cross(d[0], d[1]));
 	float volume = dot(d[0], cofactor[0]);
 	float spread = w[0].x + w[1].y + w[2].z;
-	mat3 stress = d + cofactor * (params.squeeze * (volume - 1.0) - 1.0 / max(volume, 0.2)) + w + transpose(w) + mat3(spread / 3.0);
+	float squeeze = params.squeeze;
+#ifdef PATCH
+	// A cell that is torn far out of shape resists ever harder, more than the steps can follow. So its resistance stops growing.
+	squeeze *= min(1.0, 4.5 / max(dot(cofactor[0], cofactor[0]) + dot(cofactor[1], cofactor[1]) + dot(cofactor[2], cofactor[2]), 1e-6));
+#endif
+	mat3 stress = d + cofactor * (squeeze * (volume - 1.0) - 1.0 / max(volume, 0.2)) + w + transpose(w) + mat3(spread / 3.0);
 	float stiffness = cell_stiffness.data[c];
 	stress *= -stiffness * h * h * 0.25;
-	float bend_scale = -stiffness * h / 64.0;
+	float bend_scale = -stiffness * h / 64.0 * params.bend;
 	for (uint i = 0; i < 8; i++) {
 		vec3 s = vec3((i & 4) != 0 ? 1.0 : -1.0, (i & 2) != 0 ? 1.0 : -1.0, (i & 1) != 0 ? 1.0 : -1.0);
 		vec3 bent = 3.0 * (bend[0] * (s.x * s.y) + bend[1] * (s.y * s.z) + bend[2] * (s.z * s.x)) + 1.5 * bend[3] * (s.x * s.y * s.z);

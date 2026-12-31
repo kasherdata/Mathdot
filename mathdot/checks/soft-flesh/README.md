@@ -19,7 +19,7 @@ That is all for a humanoid with the usual bone names (Godot, Unreal, Mixamo, Rig
 | Let a table, a chair or a hand of someone else press in | Put its `CollisionShape3D` nodes into `colliders` |
 | Keep armor, long hair or a wide skirt stiff | List those meshes in `leave_out` |
 | Many characters, or small ones on the screen | `cell_size = 0.05`, `touch_itself = false` |
-| A close view of a hand that presses into skin | `touch_cell_size = 0.0126`: fine cells that work only where something touches. Without them, the flesh gives way but shows hardly any dent |
+| A close view of a hand that presses into skin | `touch_cell_size = 0.0084`: fine cells that work only where something touches, so that the skin dents and rises between the fingers. Without them, the flesh gives way but shows hardly any dent. `0.0126` is cheaper and rises less |
 | A cut to another pose | Call `reset()` |
 | Only for talks and cutscenes | `active = false` in between, or leave `fade_end` at 12 m |
 
@@ -29,7 +29,7 @@ Call `get_info()` to see the number of cells and steps.
 
 1. The meshes are filled with cubes once, at the start (about 0.3 s for this figure, on one processor core). The names of the bones tell where flesh is thick and where bone lies under the skin. Hands, feet, joints, skull and shins are held firmly.
 2. How the bones speed up and slow down, and gravity seen from the turned limb, pull at the corners of the cubes.
-3. The graphics card moves the corners in small steps, 12 per frame for the usual cage and 29 for fine cells (at 60 frames a second and `softness` 1.7; stiffer flesh needs more). Each cube resists bending weakly and a change of volume 8 times as much.
+3. The graphics card moves the corners in small steps, 12 per frame for the usual cage and 64 for fine cells of 8.4 mm (at 60 frames a second and `softness` 1.7; stiffer flesh needs more). Each cube resists bending weakly and a change of volume 8 times as much. Fine cells hold their volume more strongly (20 times), so that flesh that is pushed aside rises beside the hand.
 4. Up to three planes per corner keep it out of rounded shapes for the body's own limbs, with rods for each palm and finger, and out of the listed colliders.
 5. The skinning shader adds the movement of the cage to each vertex before the bones turn it, and bends the normals along. So shadows, TAA, FSR and motion blur see it like any other skinning.
 
@@ -67,9 +67,10 @@ In the first film the hand sank into the forearm. The animation pushed it 3 cm d
 | Stiff | 12.5 mm | 526 |
 | Full cage, 2.5 cm | 7.9 mm | 131 |
 | Finer cage everywhere, 1.26 cm | 6.1 mm | 37 |
-| Fine cells only where something touches | 6.1 mm | 37 |
+| Fine cells of 1.26 cm where something touches (at 2616f507) | 6.1 mm | 37 |
+| Fine cells of 8.4 mm where something touches | 9.2 mm | 128 |
 
-What is left lies mostly under the ball of the thumb and the palm, out of sight. When a limb passes right through another one, the flesh lets go of it instead of being dragged along.
+The last row reaches deeper because flesh that keeps its volume doesn't give way as far where it is thin over the bone. What is left lies mostly under the ball of the thumb and the palm, out of sight. When a limb passes right through another one, the flesh lets go of it instead of being dragged along.
 
 **For your own animations:** the hand has to lie on the skin of the unpressed arm, or up to 1 cm inside. Flesh can't hide a hand that goes down to the bone.
 
@@ -87,22 +88,41 @@ Times from a Radeon RX 9060 XT at 1080p with Direct3D 12, 60 steps a second and 
 
 So the fine cage cost 30 times the usual one. An earlier version of this page said 12 times and 28 steps. That was from before the flesh got its final stiffness, and the film project added a fifth more steps (`steps_scale` 1.2). By cells and steps it is 22 times. The rest is probably that its data no longer fit into the memory close to the processor.
 
-With `touch_cell_size`, both cages work together. The usual one moves the whole body. The fine one goes along with it, and wakes in blocks of 64 cells within 3 cm of anything that touches. Half a second after the last touch it goes back to sleep, and what is left of a dent fades. Cells at work, out of 38,358, on average and at most:
+With `touch_cell_size`, both cages work together. The usual one moves the whole body. The fine one goes along with it, and wakes in blocks of 64 cells within 4 cm of a hand, a foot or a listed collider. Other limbs are too blunt to need it: before this, the armpits kept thousands of cells awake all the time. Half a second after the last touch it goes back to sleep, and what is left of a dent fades. Cells of 8.4 mm at work, out of 120,506, on average and at most:
 
 | Squeezed forearm | Leaning on a table | Sitting down | Stomp | Shaking an arm |
 | --- | --- | --- | --- | --- |
-| 6,500 and 6,800 | 7,900 and 10,700 | 12,000 and 17,000 | 6,900 and 9,600 | 2,500 and 3,600 |
+| 1,900 and 2,500 | 2,900 and 5,200 | 13,300 and 22,500 | 3,200 and 5,400 | 250 and 830 |
 
-Hands that hang beside the hips also wake cells. **This is not timed on a graphics card yet.** By cells and steps, the squeezed forearm should cost about a sixth of the fine cage.
+Hands that hang beside the hips also wake cells. **This is not timed on a graphics card yet.** By cells and steps, the squeezed forearm should cost about twice as much as the usual cage, and sitting down 13 times as much. For a figure that sits down on a chair in full view, leave fine cells off.
 
 Why six figures cost more than twice as much as three: the engine sorts all work by what depends on what, so it mixed the steps of all figures, and the card needed all their data at hand at once. Now each figure is finished before the next one starts, and the data that each small step reads are smaller. This explanation comes from reading the code. Only a new timing can confirm it.
+
+## Flesh that rises between the fingers
+
+Asad compared the squeezed forearm with a film from Unreal, where the flesh rose between the fingers and ours sank everywhere. Three things were missing, found by measuring our own cage and skin:
+
+1. **The skin was too coarse to show it.** The forearm of this figure has 446 triangles with edges of 12 mm, as wide as a finger's dent. Where one was darkened, the shade stretched into a smudge. With `touch_cell_size`, the engine now splits long edges of the drawn skin until none is longer than `touch_skin_size` (5 mm), only where flesh can move. At rest it looks the same. The model and its file stay as they are, and `touch_skin_size = 0` switches this off.
+2. **Cells of 1.26 cm are as wide as the gaps between fingers,** so the flesh in a gap went down together with the fingers.
+3. **Volume was held too weakly.** Flesh that is pressed down has to go somewhere.
+
+How far the skin of the forearm moves outward in the middle of the squeeze:
+
+| | Highest place | Free skin close to the hand, on average | Its highest 2 % |
+| --- | --- | --- | --- |
+| Usual cage | 3.0 mm | sinks by 0.4 mm | 2.2 mm |
+| Fine cells before, 1.26 cm | 2.8 mm | 0.0 mm | 1.8 mm |
+| Fine cells now, 8.4 mm | 5.3 mm | rises by 0.1 mm | 4.2 mm |
+
+Fine cells also resist bending 3 times as much as exact elasticity would. Without that, hard creases appeared beside the fingers. And their resistance to a change of volume stops growing in cells that are torn far out of shape. Without that, the forearms broke when the figure leaned on a table.
 
 Everything but touched places wobbles the same to the eye with fine cells. So a recorded version for cutscenes wasn't built. It would be small: 3 seconds of the whole cage fit into 16 shapes with 5 % left over, 100 to 180 KB zipped. `get_saved_moves()` already gives the data for it.
 
 ## Limits, honestly
 
 - Fine cells (`touch_cell_size`) and the changes that came with them are not timed on a real graphics card yet.
-- Building fine cells takes about a second more at the start, on one processor core.
+- Building fine cells of 8.4 mm and the finer skin takes about 2 seconds more at the start, on one processor core. Do it before the view opens.
+- Meshes with blend shapes (most faces) keep their own triangles.
 - Flesh gives way but never pushes back. The arm bones don't stop at a table, so the animation has to put them there.
 - Touch uses rounded limbs instead of the exact skin. A finger leaves a dent of its own only with `touch_cell_size`, because the usual cells are 2.5 cm wide. A few millimeters of overlap remain.
 - Skin doesn't wrinkle or slide over muscle, and muscles don't bulge when they tense.
@@ -120,7 +140,7 @@ python figure/build_figure.py MPFB_FOLDER project/woman.glb && python figure/add
 g++ -O3 -fno-math-errno -fopenmp reference/tissue.cpp -o WORK/tissue
 ./shot.sh ENGINE show=soft soft=1 touch=0 clip=stomp to=3 moves=WORK/stomp.mv && python reference/engine.py project/woman.glb WORK stomp WORK/stomp.mv
 ./shot.sh ENGINE show=soft clip=press to=3 moves=WORK/press.mv && python reference/gap.py project/woman.glb press WORK/press.mv 1.4
-./shot.sh ENGINE show=soft clip=press fine=0.0126 awake=1     # how many fine cells work
+./shot.sh ENGINE show=soft clip=press fine=0.0084 awake=1     # how many fine cells work
 ```
 
 The figure is a clothed adult made from [MakeHuman's](https://github.com/makehumancommunity/mpfb2) data, which is under CC0. The movements are our own.

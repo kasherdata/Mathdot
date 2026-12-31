@@ -52,11 +52,13 @@
 namespace {
 
 constexpr float SQUEEZE = 8.0f; // Resistance against a change of volume, compared with shear.
+constexpr float TOUCH_SQUEEZE = 20.0f; // For fine cells, so that flesh pushed aside rises beside the hand.
+constexpr float TOUCH_BEND = 3.0f; // Keeps creases out of the skin where fine cells are pressed hard.
 constexpr float LAG = 0.012f; // Seconds. Flesh dampens a vibration by pi * its frequency * this.
-constexpr int MAX_STEPS = 48;
+constexpr int MAX_STEPS = 128;
 constexpr float LONGEST_FRAME = 0.05f;
 constexpr float FIRM = 4e5f; // Newtons per meter and kilogram. Whatever bone holds like this moves by less than a tenth of a millimeter.
-constexpr float TOUCH_MARGIN = 0.03f; // Meters.
+constexpr float TOUCH_MARGIN = 0.04f; // Meters.
 
 template <typename T>
 Vector<uint8_t> as_bytes(const T *p_data, uint32_t p_count) {
@@ -568,14 +570,250 @@ void MathdotFlesh3D::_build() {
 	build_usec = OS::get_singleton()->get_ticks_usec() - start;
 }
 
+Ref<ArrayMesh> MathdotFlesh3D::refine_mesh(const Ref<Mesh> &p_mesh, const LocalVector<LocalVector<bool>> &p_moves, float p_longest) {
+	Ref<ArrayMesh> fine;
+	fine.instantiate();
+	bool any = false;
+	for (int s = 0; s < p_mesh->get_surface_count(); s++) {
+		Array arrays = p_mesh->surface_get_arrays(s);
+		const uint64_t format = p_mesh->surface_get_format(s);
+		uint64_t flags = format & (uint64_t(Mesh::ARRAY_FLAG_USE_8_BONE_WEIGHTS) | Mesh::ARRAY_FLAG_USE_2D_VERTICES);
+		for (int i = 0; i < 4; i++) {
+			flags |= format & (uint64_t(Mesh::ARRAY_FORMAT_CUSTOM_MASK) << (Mesh::ARRAY_FORMAT_CUSTOM_BASE + i * Mesh::ARRAY_FORMAT_CUSTOM_BITS));
+		}
+		if (p_mesh->surface_get_primitive_type(s) == Mesh::PRIMITIVE_TRIANGLES && s < int(p_moves.size()) && !p_moves[s].is_empty()) {
+			LocalVector<Vector3> at;
+			for (const Vector3 &one : Vector<Vector3>(arrays[Mesh::ARRAY_VERTEX])) {
+				at.push_back(one);
+			}
+			const uint32_t before = at.size();
+			LocalVector<bool> moves(p_moves[s]);
+			LocalVector<Vector2i> parents; // Of each new point.
+			LocalVector<uint32_t> triangles;
+			const Vector<int> index = arrays[Mesh::ARRAY_INDEX];
+			for (int i = 0; i < (index.is_empty() ? int(before) : index.size()) / 3 * 3; i++) {
+				triangles.push_back(index.is_empty() ? i : index[i]);
+			}
+			for (int round = 0; round < 4; round++) {
+				HashMap<uint64_t, uint32_t> middles;
+				const auto middle_of = [&](uint32_t p_a, uint32_t p_b) -> int {
+					// Both triangles at an edge have to decide alike, so only the edge itself counts.
+					if ((!moves[p_a] && !moves[p_b]) || at[p_a].distance_to(at[p_b]) <= p_longest) {
+						return -1;
+					}
+					const uint64_t key = uint64_t(MIN(p_a, p_b)) << 32 | MAX(p_a, p_b);
+					const HashMap<uint64_t, uint32_t>::Iterator known = middles.find(key);
+					if (known) {
+						return known->value;
+					}
+					const uint32_t which = at.size();
+					at.push_back((at[p_a] + at[p_b]) * 0.5f);
+					moves.push_back(moves[p_a] || moves[p_b]);
+					parents.push_back(Vector2i(p_a, p_b));
+					middles.insert(key, which);
+					return which;
+				};
+				LocalVector<uint32_t> next;
+				const auto add = [&](uint32_t p_a, uint32_t p_b, uint32_t p_c) {
+					next.push_back(p_a);
+					next.push_back(p_b);
+					next.push_back(p_c);
+				};
+				for (uint32_t t = 0; t < triangles.size(); t += 3) {
+					uint32_t v[3] = { triangles[t], triangles[t + 1], triangles[t + 2] };
+					int m[3] = { middle_of(v[0], v[1]), middle_of(v[1], v[2]), middle_of(v[2], v[0]) };
+					const int split = (m[0] >= 0) + (m[1] >= 0) + (m[2] >= 0);
+					// Turned until the first edge is split, and the last one is not (if there is such an edge).
+					for (int i = 0; i < 3 && split > 0 && split < 3 && !(m[0] >= 0 && m[2] < 0); i++) {
+						const uint32_t first = v[0];
+						const int first_middle = m[0];
+						v[0] = v[1];
+						v[1] = v[2];
+						v[2] = first;
+						m[0] = m[1];
+						m[1] = m[2];
+						m[2] = first_middle;
+					}
+					if (split == 0) {
+						add(v[0], v[1], v[2]);
+					} else if (split == 1) {
+						add(v[0], m[0], v[2]);
+						add(m[0], v[1], v[2]);
+					} else if (split == 2) {
+						add(m[0], v[1], m[1]);
+						add(v[0], m[0], m[1]);
+						add(v[0], m[1], v[2]);
+					} else {
+						add(v[0], m[0], m[2]);
+						add(m[0], v[1], m[1]);
+						add(m[2], m[1], v[2]);
+						add(m[0], m[1], m[2]);
+					}
+				}
+				const bool same = next.size() == triangles.size();
+				SWAP(triangles, next);
+				if (same) {
+					break;
+				}
+			}
+			if (!parents.is_empty()) {
+				any = true;
+				const auto mix = [&](auto p_array, auto p_mix) {
+					// p_array holds several numbers for each point.
+					const int each = p_array.size() / before;
+					if (each == 0) {
+						return p_array;
+					}
+					p_array.resize(at.size() * each);
+					auto *data = p_array.ptrw();
+					for (uint32_t i = 0; i < parents.size(); i++) {
+						p_mix(data + parents[i].x * each, data + parents[i].y * each, data + (before + i) * each, each);
+					}
+					return p_array;
+				};
+				const auto half = [](const auto *p_a, const auto *p_b, auto *r_to, int p_each) {
+					for (int i = 0; i < p_each; i++) {
+						r_to[i] = (p_a[i] + p_b[i]) * 0.5f;
+					}
+				};
+				const auto half_bytes = [](const uint8_t *p_a, const uint8_t *p_b, uint8_t *r_to, int p_each) {
+					for (int i = 0; i < p_each; i++) {
+						r_to[i] = (p_a[i] + p_b[i] + 1) / 2;
+					}
+				};
+				arrays[Mesh::ARRAY_VERTEX] = mix(Vector<Vector3>(arrays[Mesh::ARRAY_VERTEX]), half);
+				arrays[Mesh::ARRAY_NORMAL] = mix(Vector<Vector3>(arrays[Mesh::ARRAY_NORMAL]), [](const Vector3 *p_a, const Vector3 *p_b, Vector3 *r_to, int) {
+					const Vector3 sum = *p_a + *p_b;
+					*r_to = sum.length_squared() > 1e-12f ? sum.normalized() : *p_a;
+				});
+				arrays[Mesh::ARRAY_TANGENT] = mix(Vector<float>(arrays[Mesh::ARRAY_TANGENT]), [](const float *p_a, const float *p_b, float *r_to, int) {
+					const Vector3 sum = Vector3(p_a[0] + p_b[0], p_a[1] + p_b[1], p_a[2] + p_b[2]).normalized();
+					r_to[0] = sum.x;
+					r_to[1] = sum.y;
+					r_to[2] = sum.z;
+					r_to[3] = p_a[3];
+				});
+				arrays[Mesh::ARRAY_COLOR] = mix(Vector<Color>(arrays[Mesh::ARRAY_COLOR]), half);
+				arrays[Mesh::ARRAY_TEX_UV] = mix(Vector<Vector2>(arrays[Mesh::ARRAY_TEX_UV]), half);
+				arrays[Mesh::ARRAY_TEX_UV2] = mix(Vector<Vector2>(arrays[Mesh::ARRAY_TEX_UV2]), half);
+				for (int i = 0; i < 4; i++) {
+					Variant &custom = arrays[Mesh::ARRAY_CUSTOM0 + i];
+					const uint32_t kind = format >> (Mesh::ARRAY_FORMAT_CUSTOM_BASE + i * Mesh::ARRAY_FORMAT_CUSTOM_BITS) & Mesh::ARRAY_FORMAT_CUSTOM_MASK;
+					if (custom.get_type() == Variant::PACKED_FLOAT32_ARRAY) {
+						custom = mix(Vector<float>(custom), half);
+					} else if (custom.get_type() == Variant::PACKED_BYTE_ARRAY && (kind == Mesh::ARRAY_CUSTOM_RGBA8_UNORM || kind == Mesh::ARRAY_CUSTOM_RGBA8_SNORM)) {
+						custom = mix(Vector<uint8_t>(custom), half_bytes);
+					} else if (custom.get_type() == Variant::PACKED_BYTE_ARRAY) {
+						custom = mix(Vector<uint8_t>(custom), [](const uint8_t *p_a, const uint8_t *, uint8_t *r_to, int p_each) { memcpy(r_to, p_a, p_each); });
+					}
+				}
+				// The heaviest bones of both ends.
+				Vector<int> bones = arrays[Mesh::ARRAY_BONES];
+				Vector<float> weights = arrays[Mesh::ARRAY_WEIGHTS];
+				const int each = bones.size() / before;
+				bones.resize(at.size() * each);
+				weights.resize(at.size() * each);
+				int *bone = bones.ptrw();
+				float *weight = weights.ptrw();
+				for (uint32_t i = 0; i < parents.size(); i++) {
+					LocalVector<Pair<float, int>> sums;
+					for (int end = 0; end < 2; end++) {
+						for (int b = 0; b < each; b++) {
+							const int from = (end ? parents[i].y : parents[i].x) * each + b;
+							if (weight[from] <= 0.0f) {
+								continue;
+							}
+							bool found = false;
+							for (Pair<float, int> &one : sums) {
+								if (one.second == bone[from]) {
+									one.first += weight[from];
+									found = true;
+								}
+							}
+							if (!found) {
+								sums.push_back({ weight[from], bone[from] });
+							}
+						}
+					}
+					sums.sort_custom<PairSort<float, int>>();
+					float total = 0.0f;
+					for (int b = 0; b < each && b < int(sums.size()); b++) {
+						total += sums[sums.size() - 1 - b].first;
+					}
+					for (int b = 0; b < each; b++) {
+						const int to = (before + i) * each + b;
+						const bool used = b < int(sums.size());
+						bone[to] = used ? sums[sums.size() - 1 - b].second : 0;
+						weight[to] = used ? sums[sums.size() - 1 - b].first / total : 0.0f;
+					}
+				}
+				arrays[Mesh::ARRAY_BONES] = bones;
+				arrays[Mesh::ARRAY_WEIGHTS] = weights;
+				Vector<int> all;
+				all.resize(triangles.size());
+				memcpy(all.ptrw(), triangles.ptr(), triangles.size() * sizeof(int));
+				arrays[Mesh::ARRAY_INDEX] = all;
+			}
+		}
+		for (int i = 0; i < arrays.size(); i++) {
+			// Empty lists would count as given.
+			if (arrays[i].is_array() && Variant(arrays[i]).call("size") == Variant(0)) {
+				arrays[i] = Variant();
+			}
+		}
+		fine->add_surface_from_arrays(p_mesh->surface_get_primitive_type(s), arrays, TypedArray<Array>(), Dictionary(), flags);
+		fine->surface_set_material(s, p_mesh->surface_get_material(s));
+	}
+	return any ? fine : Ref<ArrayMesh>();
+}
+
+// What is drawn. The node keeps its own mesh.
+void MathdotFlesh3D::_set_base(const MeshInstance3D *p_mesh, const Ref<Mesh> &p_drawn) {
+	RS::get_singleton()->instance_set_base(p_mesh->get_instance(), p_drawn->get_rid());
+	for (int s = 0; s < p_drawn->get_surface_count(); s++) {
+		const Ref<Material> material = p_mesh->get_surface_override_material(s);
+		if (material.is_valid()) {
+			RS::get_singleton()->instance_set_surface_override_material(p_mesh->get_instance(), s, material->get_rid());
+		}
+	}
+}
+
 // Tells a mesh which points of the cage each of its points follows.
 bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skeleton) {
 	LocalVector<int> bind_bones;
 	LocalVector<Transform3D> to_rest;
 	get_binds(p_mesh, p_skeleton, bind_bones, to_rest);
-	const Ref<Mesh> mesh = p_mesh->get_mesh();
+	Ref<Mesh> mesh = p_mesh->get_mesh();
 	if (bind_bones.is_empty()) {
 		return false;
+	}
+	if (!touch_body.points.is_empty() && touch_skin_size > 0.0f && mesh->get_blend_shape_count() == 0) {
+		// Dents can't be seen in skin whose triangles are as large as the dents.
+		LocalVector<LocalVector<bool>> moves;
+		moves.resize(mesh->get_surface_count());
+		LocalVector<MathdotFleshBody::Follow> around;
+		for (int s = 0; s < mesh->get_surface_count(); s++) {
+			if (!(mesh->surface_get_format(s) & Mesh::ARRAY_FORMAT_BONES)) {
+				continue;
+			}
+			const Array arrays = mesh->surface_get_arrays(s);
+			const Vector<Vector3> at = arrays[Mesh::ARRAY_VERTEX];
+			for (const Vector3 &one : at) {
+				body.follow(to_rest[0].xform(one), around);
+				bool any = false;
+				for (const MathdotFleshBody::Follow &point : around) {
+					const MathdotFleshBody::Point &of = body.points[point.point];
+					any = any || of.hold < of.mass * FIRM * built_scale * built_scale;
+				}
+				moves[s].push_back(any);
+			}
+		}
+		const Ref<ArrayMesh> fine = refine_mesh(mesh, moves, touch_skin_size / built_scale / MAX(to_rest[0].basis.get_uniform_scale(), 1e-9f));
+		if (fine.is_valid()) {
+			mesh = fine;
+			fine_skins.push_back(fine);
+			_set_base(p_mesh, fine);
+		}
 	}
 	const Basis turn = to_rest[0].basis.orthonormalized();
 	const float to_mesh = 1.0f / MAX(to_rest[0].basis.get_uniform_scale(), 1e-9f);
@@ -618,8 +856,8 @@ bool MathdotFlesh3D::_give_mesh(MeshInstance3D *p_mesh, const Skeleton3D *p_skel
 				continue;
 			}
 			for (const MathdotFleshBody::Follow &one : follow) {
-				const uint32_t share = CLAMP(int(Math::round(one.share * 65535.0f)), 0, 65535);
-				entries.push_back(one.point | share << 16);
+				const uint32_t share = CLAMP(int(Math::round(one.share * 16383.0f)), 0, 16383);
+				entries.push_back(one.point | share << 18);
 				uint32_t packed = 0;
 				for (int k = 0; k < 3; k++) {
 					packed |= uint32_t(CLAMP(int(Math::round((one.slope[k] / slope_scale + 1.0f) * 511.0f)), 0, 1022)) << (k * 10);
@@ -674,7 +912,7 @@ Vector<uint8_t> MathdotFlesh3D::_make_stiffness(const MathdotFleshBody &p_body, 
 
 int MathdotFlesh3D::_get_steps(int p_cage, float p_frame, MathdotFleshSolver::Push &r_push) const {
 	// The longest step that stays stable: sound must not cross half a cell, nor must friction inside turn a movement around.
-	const float sound = r_push.cell_size / Math::sqrt(stiffest[p_cage] * (SQUEEZE + 2.0f) / 1000.0f);
+	const float sound = r_push.cell_size / Math::sqrt(stiffest[p_cage] * (r_push.squeeze + 2.0f) / 1000.0f);
 	const float thick = r_push.cell_size * r_push.cell_size / MAX(stiffest[p_cage] * r_push.lag / 1000.0f, 1e-9f);
 	const float longest = 1.0f / (1.0f / (0.65f * sound) + 1.0f / (0.15f * thick));
 	r_push.step_time = longest;
@@ -799,7 +1037,7 @@ void MathdotFlesh3D::_before_draw() {
 			const Vector3 a = bone.xform(limb.from);
 			const Vector3 b = (Transform3D(to_world.basis, Vector3()) * pose[limb.bone_to] * rest_inverse[limb.bone_to]).xform(limb.to);
 			add_shape({ float(a.x), float(a.y), float(a.z), limb.radius_from * built_scale, float(b.x), float(b.y), float(b.z), limb.radius_to * built_scale,
-					float(limb.from.x), float(limb.from.y), float(limb.from.z), 0.0f, float(limb.to.x), float(limb.to.y), float(limb.to.z), 1.0f });
+					float(limb.from.x), float(limb.from.y), float(limb.from.z), 0.0f, float(limb.to.x), float(limb.to.y), float(limb.to.z), body.bones[limb.bone].part == MathdotFleshBody::PART_FIRM ? 2.0f : 1.0f });
 		}
 	} else {
 		// The first 32 places belong to the body.
@@ -886,6 +1124,8 @@ void MathdotFlesh3D::_before_draw() {
 	if (!touch_body.points.is_empty()) {
 		pushes[1].point_count = touch_body.moving_points;
 		pushes[1].cell_count = touch_body.moving_cells;
+		pushes[1].squeeze = TOUCH_SQUEEZE;
+		pushes[1].bend = TOUCH_BEND;
 		pushes[1].cell_size = touch_body.cell_size * built_scale;
 		last_steps[1] = _get_steps(1, frame, pushes[1]);
 	}
@@ -915,6 +1155,15 @@ void MathdotFlesh3D::_clear() {
 	const Callable take = callable_mp(this, &MathdotFlesh3D::_take_pose);
 	if (skeleton && skeleton->is_connected("skeleton_updated", take)) {
 		skeleton->disconnect("skeleton_updated", take);
+	}
+	if (!fine_skins.is_empty()) {
+		for (const ObjectID id : meshes) {
+			const MeshInstance3D *mesh = ObjectDB::get_instance<MeshInstance3D>(id);
+			if (mesh && mesh->get_mesh().is_valid()) {
+				_set_base(mesh, mesh->get_mesh());
+			}
+		}
+		fine_skins.clear();
 	}
 	meshes.clear();
 	built = false;
@@ -975,6 +1224,11 @@ void MathdotFlesh3D::set_cell_size(float p_size) {
 
 void MathdotFlesh3D::set_touch_cell_size(float p_size) {
 	touch_cell_size = MAX(p_size, 0.0f);
+	rebuild();
+}
+
+void MathdotFlesh3D::set_touch_skin_size(float p_size) {
+	touch_skin_size = MAX(p_size, 0.0f);
 	rebuild();
 }
 
@@ -1094,6 +1348,7 @@ void MathdotFlesh3D::_bind_methods() {
 	ADD_GROUP("Cage", "");
 	BIND_PROPERTY(Variant::FLOAT, cell_size, PROPERTY_HINT_RANGE, "0,0.1,0.001,suffix:m");
 	BIND_PROPERTY(Variant::FLOAT, touch_cell_size, PROPERTY_HINT_RANGE, "0,0.1,0.001,suffix:m");
+	BIND_PROPERTY(Variant::FLOAT, touch_skin_size, PROPERTY_HINT_RANGE, "0,0.1,0.001,suffix:m");
 	BIND_PROPERTY(Variant::FLOAT, steps_scale, PROPERTY_HINT_RANGE, "0.5,8,0.1");
 	BIND_PROPERTY(Variant::ARRAY, leave_out, PROPERTY_HINT_TYPE_STRING, vformat("%d/%d:%s", Variant::NODE_PATH, PROPERTY_HINT_NODE_PATH_VALID_TYPES, "MeshInstance3D"));
 	BIND_PROPERTY(Variant::DICTIONARY, bone_parts, PROPERTY_HINT_NONE, "");

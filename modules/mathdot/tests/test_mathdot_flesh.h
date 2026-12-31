@@ -30,6 +30,7 @@
 
 #pragma once
 
+#include "../mathdot_flesh_3d.h"
 #include "../mathdot_flesh_body.h"
 
 #include "tests/test_macros.h"
@@ -206,6 +207,70 @@ TEST_CASE("[MathdotFlesh] A model in centimeters gets the same cage") {
 	const MathdotFleshBody big = make_limb(wrong, 100.0f);
 	REQUIRE(wrong.is_empty());
 	CHECK(Math::abs(int(little.cells.size()) - int(big.cells.size())) < int(little.cells.size()) / 20);
+}
+
+TEST_CASE("[SceneTree][MathdotFlesh] Finer skin has no gaps and the same shape") {
+	// A strip whose first half can move.
+	PackedVector3Array at;
+	PackedInt32Array bones;
+	PackedFloat32Array weights;
+	PackedInt32Array index;
+	LocalVector<LocalVector<bool>> moves;
+	moves.resize(1);
+	for (int i = 0; i < 9; i++) {
+		for (int side = 0; side < 2; side++) {
+			at.push_back(Vector3(i * 0.013f + side * 0.004f, side * 0.017f, 0));
+			bones.append_array({ i, i + 1, 0, 0 });
+			weights.append_array({ 0.75f, 0.25f, 0, 0 });
+			moves[0].push_back(i < 5);
+		}
+		if (i > 0) {
+			index.append_array({ i * 2 - 2, i * 2, i * 2 - 1, i * 2, i * 2 + 1, i * 2 - 1 });
+		}
+	}
+	Array arrays;
+	arrays.resize(Mesh::ARRAY_MAX);
+	arrays[Mesh::ARRAY_VERTEX] = at;
+	arrays[Mesh::ARRAY_BONES] = bones;
+	arrays[Mesh::ARRAY_WEIGHTS] = weights;
+	arrays[Mesh::ARRAY_INDEX] = index;
+	Ref<ArrayMesh> mesh;
+	mesh.instantiate();
+	mesh->add_surface_from_arrays(Mesh::PRIMITIVE_TRIANGLES, arrays);
+	CHECK(MathdotFlesh3D::refine_mesh(mesh, moves, 0.1f).is_null());
+	const Ref<ArrayMesh> fine = MathdotFlesh3D::refine_mesh(mesh, moves, 0.005f);
+	REQUIRE(fine.is_valid());
+	arrays = fine->surface_get_arrays(0);
+	at = arrays[Mesh::ARRAY_VERTEX];
+	index = arrays[Mesh::ARRAY_INDEX];
+	weights = arrays[Mesh::ARRAY_WEIGHTS];
+	CHECK(index.size() > 16 * 3 * 4);
+	float area = 0.0f;
+	HashMap<Vector2i, int> edges; // How many triangles share each one.
+	for (int i = 0; i < index.size(); i += 3) {
+		const Vector3 cross = (at[index[i + 1]] - at[index[i]]).cross(at[index[i + 2]] - at[index[i]]);
+		CHECK(cross.z > 0.0f); // None is turned around.
+		area += cross.z * 0.5f;
+		for (int k = 0; k < 3; k++) {
+			const int a = index[i + k];
+			const int b = index[i + (k + 1) % 3];
+			edges[Vector2i(MIN(a, b), MAX(a, b))]++;
+			if (at[a].x < 0.045f && at[b].x < 0.045f) {
+				CHECK(at[a].distance_to(at[b]) <= 0.00501f);
+			}
+		}
+	}
+	CHECK(area == doctest::Approx(8 * 0.013 * 0.017));
+	for (const KeyValue<Vector2i, int> &edge : edges) {
+		// Only the border has a triangle on one side alone.
+		const Vector3 middle = (at[edge.key.x] + at[edge.key.y]) * 0.5f;
+		const float along = middle.x - middle.y * (0.004f / 0.017f);
+		const bool border = middle.y < 1e-5f || middle.y > 0.017f - 1e-5f || along < 1e-5f || along > 0.104f - 1e-5f;
+		CHECK(edge.value == (border ? 1 : 2));
+	}
+	for (int i = 0; i < weights.size(); i += 4) {
+		CHECK(weights[i] + weights[i + 1] + weights[i + 2] + weights[i + 3] == doctest::Approx(1.0).epsilon(0.001));
+	}
 }
 
 TEST_CASE("[MathdotFlesh] Says what is wrong instead of failing") {

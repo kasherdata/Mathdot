@@ -8,7 +8,8 @@ extends Node3D
 ## film=FOLDER    saves every frame. every=N, from=SECONDS, to=SECONDS
 ## speed=X        plays slower or faster
 ## cell=X         size of the cage's cells in meters (0 is automatic). steps=X more steps
-## fine=X         size of the cells where something touches, for example 0.0126. awake=1 prints how many of them work
+## fine=X         size of the cells where something touches, for example 0.0084. awake=1 prints how many of them work
+## skin=X         longest edge of the skin with fine cells, 0.005 if left out. 0 leaves it as it is
 ## soft=X         softness, 1.7 if left out. gravity=X, damping=X
 ## moves=FILE     writes how far the cage has moved in each frame
 ## hop=SECONDS    the figure is moved 3 m aside at that time. pause=SECONDS stops the tree for a second
@@ -110,6 +111,7 @@ func add_figure(at: Vector3, soft: bool, label := "") -> void:
 		flesh.name = "Flesh"
 		flesh.cell_size = float(value("cell", "0"))
 		flesh.touch_cell_size = float(value("fine", "0"))
+		flesh.touch_skin_size = float(value("skin", "0.005"))
 		flesh.steps_scale = float(value("steps", "1"))
 		flesh.active = value("show", "both") != "off"
 		flesh.softness = float(value("soft", "1.7"))
