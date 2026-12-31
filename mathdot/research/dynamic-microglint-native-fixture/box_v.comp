@@ -1,0 +1,19 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(set=0,binding=0) uniform sampler2D input_texture;
+layout(set=0,binding=1,rgba16f) uniform writeonly image2D output_texture;
+layout(push_constant,std430) uniform Params { ivec4 config; } p; // window, side, unused, unused
+ivec2 pos(int i,int line) { return ivec2(line,i); }
+vec3 read_at(int i,int line) { return texelFetch(input_texture,pos(i&(p.config.y-1),line),0).rgb; }
+void main(){
+ ivec2 g=ivec2(gl_GlobalInvocationID.xy);
+ int start=g.x*32,line=g.y,N=p.config.y,W=p.config.x;
+ if(start>=N||line>=N||W<=0||W>N)return;
+ vec3 sum=vec3(0.0);
+ for(int j=0;j<W;j++)sum+=read_at(start+j,line);
+ for(int s=0;s<32&&start+s<N;s++){
+  int k=start+s;
+  imageStore(output_texture,pos(k,line),vec4(max(sum,vec3(0.0))/float(W),1.0));
+  if(s<31&&k+1<N){sum-=read_at(k,line);sum+=read_at(k+W,line);}
+ }
+}
