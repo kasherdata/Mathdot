@@ -1,0 +1,153 @@
+{
+  "inverse": {
+    "cases": 4096,
+    "max_position_error": 1.1102230246251565e-15,
+    "quad_outside": 0
+  },
+  "scale1": {
+    "after_warmup_median_seconds": {
+      "aperture": 0.02122496600031809,
+      "photon16": 0.07504783400008819
+    },
+    "receipts": {
+      "aperture": {
+        "metrics": {
+          "rms": 0.000043212116574629106,
+          "mae": 0.000007183230298735745,
+          "max": 0.0008307892702910631,
+          "energy": 0.003611658690197756,
+          "relative_L2": 0.05343755660305796
+        },
+        "stats": {
+          "mirror_points": 596,
+          "refused": 0,
+          "pixel_boxes": 104320,
+          "covered": 95631,
+          "energy": 0.003611658690197763
+        }
+      },
+      "photon16": {
+        "metrics": {
+          "rms": 0.00004176458630932927,
+          "mae": 0.000007000251816237235,
+          "max": 0.0007785114244185931,
+          "energy": 0.0036116516548190766,
+          "relative_L2": 0.051647491995761796
+        },
+        "stats": {
+          "mirror_points": 596,
+          "rays": 152576,
+          "guard_refused": 0,
+          "emitted_power": 0.0036116516548190766,
+          "wall_power": 0.0036116516548190766
+        }
+      }
+    }
+  },
+  "scale3": {
+    "after_warmup_median_seconds": {
+      "aperture": 0.08599454799968953,
+      "photon16": 0.06142449199978728
+    },
+    "receipts": {
+      "aperture": {
+        "metrics": {
+          "rms": 0.0001674590983572098,
+          "mae": 0.000040902638098270724,
+          "max": 0.002176348632901441,
+          "energy": 0.032257736774327854,
+          "relative_L2": 0.033603530329296034
+        },
+        "stats": {
+          "mirror_points": 596,
+          "refused": 0,
+          "pixel_boxes": 851460,
+          "covered": 772033,
+          "energy": 0.03225773677432732
+        }
+      },
+      "photon16": {
+        "metrics": {
+          "rms": 0.0007887985411924896,
+          "mae": 0.00017809525035812756,
+          "max": 0.013893448774199527,
+          "energy": 0.03225862122990633,
+          "relative_L2": 0.1582859095904423
+        },
+        "stats": {
+          "mirror_points": 596,
+          "rays": 152576,
+          "guard_refused": 0,
+          "emitted_power": 0.03225862122990633,
+          "wall_power": 0.03225862122990633
+        }
+      }
+    }
+  },
+  "scale6": {
+    "after_warmup_median_seconds": {
+      "aperture": 0.3251948590000211,
+      "photon16": 0.052175476999764214
+    },
+    "receipts": {
+      "aperture": {
+        "metrics": {
+          "rms": 0.0004658089364976174,
+          "mae": 0.00015478290807949418,
+          "max": 0.0040342392237936175,
+          "energy": 0.12579069078262145,
+          "relative_L2": 0.031442759262990914
+        },
+        "stats": {
+          "mirror_points": 596,
+          "refused": 0,
+          "pixel_boxes": 3538975,
+          "covered": 3068859,
+          "energy": 0.125790690782619
+        }
+      },
+      "photon16": {
+        "metrics": {
+          "rms": 0.001979235485662559,
+          "mae": 0.0006835888741777376,
+          "max": 0.020933584735474672,
+          "energy": 0.1258060480577816,
+          "relative_L2": 0.133601182854883
+        },
+        "stats": {
+          "mirror_points": 596,
+          "rays": 152576,
+          "guard_refused": 0,
+          "emitted_power": 0.1258060480577816,
+          "wall_power": 0.1258060480577816
+        }
+      }
+    }
+  },
+  "motion": {
+    "frames": 8,
+    "aperture32_spatial": {
+      "rms": 0.0000436059029087681,
+      "relative_L2": 0.05611774449346663
+    },
+    "photon16_spatial": {
+      "rms": 0.000042498965976873223,
+      "relative_L2": 0.05469319415117873
+    },
+    "aperture32_temporal": {
+      "rms": 0.00005322894738644036,
+      "relative_L2": 0.2173113697906006
+    },
+    "photon16_temporal": {
+      "rms": 0.00005110113746940499,
+      "relative_L2": 0.20862441822704642
+    }
+  },
+  "grazing_negative": {
+    "mirror_points": 596,
+    "refused": 596,
+    "pixel_boxes": 0,
+    "covered": 0,
+    "energy": 0
+  }
+}
