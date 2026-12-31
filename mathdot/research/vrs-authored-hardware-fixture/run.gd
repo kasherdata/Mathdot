@@ -14,6 +14,7 @@ var tile_size: int
 var maximum: int
 var scene_kind: String
 var mode: String
+var selftest_only: bool=false
 var camera_motion: bool
 var objects: Array[MeshInstance3D] = []
 var mats: Array[ShaderMaterial] = []
@@ -171,10 +172,11 @@ func make_map(frame: int) -> void:
    var lo: Vector2=(g.position-margin-Vector2(shift,0))*to_tile
    var hi: Vector2=(g.end+margin-Vector2(shift,0))*to_tile
    fill_indices(floori(lo.x),floori(lo.y),ceili(hi.x),ceili(hi.y),Vector2i.ONE)
- if tex==null:
-  tex=ImageTexture.create_from_image(img)
-  view.vrs_texture=tex
- else: tex.update(img)
+ if not selftest_only:
+  if tex==null:
+   tex=ImageTexture.create_from_image(img)
+   view.vrs_texture=tex
+  else: tex.update(img)
  map_cost.append(float(Time.get_ticks_usec()-t0)/1000.0)
 
 func decode(c: Color) -> Vector2i:
@@ -247,6 +249,7 @@ func _run() -> void:
  var scale:=float(opt.get("scale","1"))
  var fsr:=str(opt.get("fsr2","0"))=="1"
  var selftest:=str(opt.get("selftest","0"))=="1"
+ selftest_only=selftest
  var msaa:=str(opt.get("msaa","0"))=="1"
  camera_motion=str(opt.get("camera","0"))=="1"
  out_size=Vector2i(int(opt.get("width","1920")),int(opt.get("height","1080")))
@@ -314,7 +317,7 @@ func _run() -> void:
   view.vrs_update_mode=Viewport.VRS_UPDATE_ALWAYS if mode=="guard" else Viewport.VRS_UPDATE_ONCE
   make_map(0)
  var setup_ms:=median(map_cost)
-  RenderingServer.viewport_set_measure_render_time(view.get_viewport_rid(),true)
+ RenderingServer.viewport_set_measure_render_time(view.get_viewport_rid(),true)
  for k in range(54):
   set_frame(k%FRAMES)
   await RenderingServer.frame_post_draw
