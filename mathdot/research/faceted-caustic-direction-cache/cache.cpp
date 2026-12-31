@@ -68,9 +68,9 @@ int main(int argc,char**argv){assert(argc==3 || argc==4);
  cout<<"bank_RGB32F_bytes "<<n1*12<<" "<<n9*12<<" 2160 home ray plans in each bank\n";
  // Matched source states with half-grid steps deliberately at anchor transition.
  int accept[2]={};double rms[2]={},tr[2]={},mx[2]={},summs[2]={},boundmax[2]={};int switches=0,last=-1;Image prevR,prev[2];
- double sum3=0,sum9ms=0,sum3ms=0;
+ double sum3=0,sum9ms=0,sum3ms=0,sum8ms=0,sum12ms=0,sum8err=0,sum12err=0;
  for(int f=0;f<41;f++){double delta=(f-20)*.002;bool block=f==34;V d=norm({.045+delta,-1,-.018+delta*.34});auto rays=disk(d,.25,16);int k=0;for(int j=1;j<(int)bank.size();j++)if(abs(bank[j].delta-delta)<abs(bank[k].delta-delta)-1e-12)k=j;if(last>=0&&k!=last)switches++;last=k;
- Stats st;auto t=Clock::now();auto ref=render(sp,rays,false,block,0,st);double live=ms(t);sum9ms+=live;Stats st3;t=Clock::now();auto c3=render(sp3,rays,false,block,0,st3);sum3ms+=ms(t);sum3+=error(c3,ref);
+ Stats st;auto t=Clock::now();auto ref=render(sp,rays,false,block,0,st);double live=ms(t);sum9ms+=live;Stats st3;t=Clock::now();auto c3=render(sp3,rays,false,block,0,st3);sum3ms+=ms(t);sum3+=error(c3,ref);Stats st8,st12;t=Clock::now();auto c8=render(sp,disk(d,.25,8),false,block,0,st8);sum8ms+=ms(t);sum8err+=error(c8,ref);t=Clock::now();auto c12=render(sp,disk(d,.25,12),false,block,0,st12);sum12ms+=ms(t);sum12err+=error(c12,ref);
  cout<<"bank_frame "<<f<<" delta "<<delta<<" anchor "<<k<<" blocker "<<block;
  for(int i=0;i<2;i++){t=Clock::now();auto r=warp(i?bank[k].nine:bank[k].one,sp,rays,d,block,.04);double tim=ms(t);summs[i]+=tim+(r.valid?0:live);
   double bound=r.flux?r.bound/r.flux:0; if(r.valid){accept[i]++;boundmax[i]=max(boundmax[i],bound);}
@@ -81,6 +81,7 @@ int main(int argc,char**argv){assert(argc==3 || argc==4);
  }
  if(f==9||f==10||f==11||f==12||f==24||f==34){save(ref,string(argv[2])+"/bankref-"+to_string(f)+".bin");save(c3,string(argv[2])+"/banklive3-"+to_string(f)+".bin");}prevR=move(ref);cout<<"\n";
  }
+ cout<<"live9x8_ms "<<sum8ms/41<<" mean_RMS "<<sum8err/41<<" live9x12_ms "<<sum12ms/41<<" mean_RMS "<<sum12err/41<<"\n";
  cout<<"bank_summary live9_ms "<<sum9ms/41<<" live3_ms "<<sum3ms/41<<" live3_RMS "<<sum3/41<<" switches "<<switches<<"\n";
  for(int i=0;i<2;i++)cout<<"bank"<<(i?27:3)<<" accept "<<accept[i]<<" total_ms_with_fallback "<<summs[i]/41<<" mean_RMS "<<rms[i]/41<<" max_RMS "<<mx[i]<<" motion_residual_over_reference "<<tr[i]/40<<" max_accepted_continuous_bound "<<boundmax[i]<<"\n";
 }
