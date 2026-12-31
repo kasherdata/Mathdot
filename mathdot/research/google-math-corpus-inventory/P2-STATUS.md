@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,255 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,315 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -49,3 +49,7 @@ At prior checkpoint 4460280874b9587895b2dfa21d4168f7ee434613, re-fetched TSVs 01
 
 
 35th canonical TSV: `p2-source-statements-35.tsv` blob `c00a120b933ed33af5d74477f6cd8c30ca1b8d00`, 60 new distinct selected 2008–2015 works / 120 exact source declaration/body excerpt anchors, prior inventory `de032ceac5c42d9ccdeaba2e089e00d61a9aa125`. Exact [research intake](https://github.com/kasherdata/Mathdot/tree/44ef56572b97f3a5e70a07a4af3623dea39ad5a8/mathdot/research/public-proof-intake-1255). Prior 1,195 + 60 = 1,255 distinct selected works. All unique metadata membership verified, no full verification/native integration. Future deduplicate TSVs 01–35 plus 17 prior distinct IDs as union.
+
+## 36th batch
+
+Previous canonical pin 6223009219c5475fd84fb0c37d0f632c1a4368be, exact prior union1255 (TSV01–35 +17 separate IDs). Batch36 new60 actual selected source statement/body works, all unique and matching P2 metadata membership, zero overlap. Source pins Google DeepMind formal-papers-2021 44d59df0aa601f2129f6a1eab8d44caedfddbccc and formal-papers-2020 de9e00702beb677229bd1134aabfdf49be910caf. Canonical TSV36 verbatim from [research receipt](https://github.com/kasherdata/Mathdot/blob/31491b32f7faf9d948ea4326b86f1f6221ab4ff1/mathdot/research/public-proof-intake-1315/p2-source-statements-36.tsv), blob c2edcfe17c9604b3bc280187b22c6420a9a41acb. 120 exact body-start anchors, nine proposed exclusions, no count for unavailable paths, no proof verification or Lean execution. **1,315/11,003 cumulative, 9,688 remaining.** Future dedup TSV01–36 and prior17 separate IDs as union.
