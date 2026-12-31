@@ -335,7 +335,18 @@
         "selftest_only": true,
         "tile": 16
       }
-    ]
+    ],
+    "final_fullres": {
+      "command": "godot --headless --path . --script run.gd -- selftest=1 mode=guard scene=registered width=1920 height=1080 tile=8 maxrate=4 camera=1",
+      "exit_code": 0,
+      "checked": 583200,
+      "eligible": 357918,
+      "mismatch": 0,
+      "all_seven_rate_bins": "PASS",
+      "rate_map_size": "(240, 135)"
+    },
+    "total_including_final": 870480,
+    "cases_including_final": 26
   },
   "python": {
     "python_ast": "pass",
