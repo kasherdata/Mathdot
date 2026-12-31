@@ -214,7 +214,10 @@ TEST_CASE("[Mathdot][LivingClothing][SceneTree] Modeled leaves are found by thei
 	living->set_leaf_surfaces({ 1 });
 	garment->add_child(living);
 	SceneTree::get_singleton()->get_root()->add_child(garment);
+	living->restart(); // Bare from the start.
 	living->advance(0.02f);
+	CHECK(living->cut(stalks[1], 0.05f) == 0);
+	living->grow(30.0f);
 	REQUIRE(living->get_piece_count() == 3);
 	const PackedVector3Array found = living->get_piece_stalks();
 	for (const Vector3 &stalk : stalks) {

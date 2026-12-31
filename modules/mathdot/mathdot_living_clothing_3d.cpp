@@ -1745,6 +1745,9 @@ void MathdotLivingClothing3D::_notification(int p_what) {
 }
 
 void MathdotLivingClothing3D::restart() {
+	if (is_inside_tree() && dirty) {
+		_build();
+	}
 	if (built && !plant_dirty) {
 		growth.restart();
 		if (!plants) {
