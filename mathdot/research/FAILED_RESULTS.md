@@ -116,3 +116,16 @@ In PhysicalSkyMaterial, the largest difference is 1 of 255 for the exact formula
 ### anisotropic-ggx-half-product
 
 This is about right results, not speed. Only the Mobile renderer uses half precision, so Forward+ gains nothing. With the Radeon's order of multiplying forced on the software driver, only highlights on brushed metal with a roughness of 0.05 changed: their soft rim turned hard white. At 0.09 and above nothing could be seen. **When to look again:** a Mobile game with polished, brushed metal. Then compute `D` in full precision and end it with `saturateHalf`, as `D_GGX` does.
+
+### ssr-plane-guided-resolve
+
+2026-12-31. Built and compared in Forward+ at 960x540, half-size SSR against full size. **Dropped: it can't be seen, and in one scene it was worse.** The study compared depth alone, but Godot's shader also compares normals and roughness, and that already separates a floor from the people, pillars and rails in front of it.
+
+| Scene | Pixels that change by more than 8 of 255 | Distance to full size there, off and on |
+| --- | --- | --- |
+| Hall with pillars, rail and figure | 131 of 518,400 | 62.8, 21.8 |
+| Polished tables and rails | 791 | 27.1, 10.2 |
+| Plain floor | 222, all at the far edge | 70.1, 21.5 |
+| Wet stepping stones above water | 1,445 | 39.8, 53.4, with black holes where no sample fits |
+
+The changes are edges one pixel wide. The study's depth slope of 0 where both sides disagree also gave black lines beside thin rails; taking the smaller slope repaired that. Tried once, on Vulkan, with still pictures. The code is kept in `checks/ssr-edges/clean_reflection_edges.patch`. **When to look again:** flat surfaces that face the same way at different heights, seen from far away, with visible flicker while moving.
