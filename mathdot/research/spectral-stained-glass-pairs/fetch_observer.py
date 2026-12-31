@@ -1,7 +1,7 @@
 # Fetch explicitly licensed official CIE observer only, not glass or sunlight spectra.
 import urllib.request,hashlib,sys
 from pathlib import Path
-url="https://files.cie.co.at/CIE_xyz_1931_2deg.csv"
+url="https://files.cie.co.at/Publications-datasets/CIE_xyz_1931_2deg.csv"
 p=Path(sys.argv[1])
 with urllib.request.urlopen(url,timeout=20) as r:b=r.read()
 assert hashlib.md5(b).hexdigest()=="17cca777db64b17170f06f67ce9d3ab7"
