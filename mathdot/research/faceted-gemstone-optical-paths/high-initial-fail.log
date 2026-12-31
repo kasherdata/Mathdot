@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/6ad32e86360f/gem-qa/gem_high.py", line 160, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/6ad32e86360f/gem-qa/gem_high.py", line 141, in main
+    for k in modes:vals[k]+=v[k][:,None]*sensor[i]
+                            ~^^^
+KeyError: 96
