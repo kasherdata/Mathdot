@@ -1,0 +1,2700 @@
+{
+  "render_n": 256,
+  "AA_rays_per_pixel": 4,
+  "top_steps": 512,
+  "geometry": {
+    "virtual_plate_size": 2,
+    "grid": 180,
+    "paint_flakes": 133,
+    "max_substrate_micro_at_vertices": 0.003700005491880792,
+    "conservative_min_bottom_clearance": 0.0003,
+    "bottom_margin_range": [
+      0.00460530560077398,
+      0.006384461186448004
+    ],
+    "macro_triangles": 63094,
+    "base_triangles": 63094,
+    "noncurl_triangles": 100774,
+    "curled_triangles": 100774,
+    "flake_authoring": [
+      {
+        "seed": 2,
+        "center": [
+          -0.6505918277749281,
+          -0.9497498504196362
+        ],
+        "paint_coverage_weather": 0.48064257459427734,
+        "curl_virtual_units": 0.0017871552048465923,
+        "thickness": 0.0034334315494831897,
+        "points": 12,
+        "attached_style": true
+      },
+      {
+        "seed": 4,
+        "center": [
+          -0.3519508943706246,
+          -0.9070362418752729
+        ],
+        "paint_coverage_weather": 0.4498354918352324,
+        "curl_virtual_units": 0.008006230818959256,
+        "thickness": 0.003131064155076975,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 8,
+        "center": [
+          0.09282162820055961,
+          -0.9210144310113446
+        ],
+        "paint_coverage_weather": 0.33413161695517757,
+        "curl_virtual_units": 0.002424793032165515,
+        "thickness": 0.0031914507817454745,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 13,
+        "center": [
+          0.8152168306960427,
+          -0.9185618237568051
+        ],
+        "paint_coverage_weather": 0.47153459546359977,
+        "curl_virtual_units": 0.028551620586322626,
+        "thickness": 0.0027692543590093466,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 15,
+        "center": [
+          -0.8887789306549849,
+          -0.8099704615514968
+        ],
+        "paint_coverage_weather": 0.511394172491767,
+        "curl_virtual_units": 0.025643484598230286,
+        "thickness": 0.0031157615066052208,
+        "points": 12,
+        "attached_style": false
+      },
+      {
+        "seed": 16,
+        "center": [
+          -0.8002776575603853,
+          -0.7483787250544979
+        ],
+        "paint_coverage_weather": 0.45159120440279255,
+        "curl_virtual_units": 0.0052538731402945755,
+        "thickness": 0.0030945007955120976,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 18,
+        "center": [
+          -0.5510317849273321,
+          -0.7522300627659957
+        ],
+        "paint_coverage_weather": 0.48347114813346453,
+        "curl_virtual_units": 0.021589458532599363,
+        "thickness": 0.001906263827129223,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 19,
+        "center": [
+          -0.4140373422695933,
+          -0.771560178431273
+        ],
+        "paint_coverage_weather": 0.40308319765515493,
+        "curl_virtual_units": 0.004443589059363282,
+        "thickness": 0.0020176020982554752,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 20,
+        "center": [
+          -0.30688629271356493,
+          -0.7794568031603546
+        ],
+        "paint_coverage_weather": 0.39898031321454663,
+        "curl_virtual_units": 0.016328970204298222,
+        "thickness": 0.00220007753719196,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 22,
+        "center": [
+          -0.014430486104109503,
+          -0.8126078498024418
+        ],
+        "paint_coverage_weather": 0.35359619013940125,
+        "curl_virtual_units": 0.026110483580704422,
+        "thickness": 0.002715127671881509,
+        "points": 21,
+        "attached_style": false
+      },
+      {
+        "seed": 24,
+        "center": [
+          0.2680426574894869,
+          -0.80792626405339
+        ],
+        "paint_coverage_weather": 0.395199267030959,
+        "curl_virtual_units": 0.0011532981862563238,
+        "thickness": 0.002493664139364433,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 27,
+        "center": [
+          0.6862911166361516,
+          -0.8219952610656579
+        ],
+        "paint_coverage_weather": 0.3844376923420003,
+        "curl_virtual_units": 0.02013269884328822,
+        "thickness": 0.002141683004823321,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 30,
+        "center": [
+          -0.932090515337936,
+          -0.7116605617841701
+        ],
+        "paint_coverage_weather": 0.4750069246343533,
+        "curl_virtual_units": 0.025291512445415373,
+        "thickness": 0.003933037114651043,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 31,
+        "center": [
+          -0.7983138054039968,
+          -0.6163299023111494
+        ],
+        "paint_coverage_weather": 0.5404473699334466,
+        "curl_virtual_units": 0.02875653633634991,
+        "thickness": 0.002725459985441919,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 32,
+        "center": [
+          -0.6562393880610081,
+          -0.6505992205805701
+        ],
+        "paint_coverage_weather": 0.5163702372586887,
+        "curl_virtual_units": 0.0023249418155169574,
+        "thickness": 0.0038910941508198916,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 33,
+        "center": [
+          -0.49623784629770085,
+          -0.6392162618199082
+        ],
+        "paint_coverage_weather": 0.4228782685015951,
+        "curl_virtual_units": 0.002044886467751302,
+        "thickness": 0.0019804985022421036,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 36,
+        "center": [
+          -0.10793504133637118,
+          -0.7118840959174866
+        ],
+        "paint_coverage_weather": 0.29922929696717504,
+        "curl_virtual_units": 0.00272761572813668,
+        "thickness": 0.0020080775928142604,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 37,
+        "center": [
+          0.003879371095645979,
+          -0.647905621374984
+        ],
+        "paint_coverage_weather": 0.3895591714041806,
+        "curl_virtual_units": 0.0011837230311079951,
+        "thickness": 0.0020592470342117924,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 38,
+        "center": [
+          0.11262957051078282,
+          -0.6202578247867021
+        ],
+        "paint_coverage_weather": 0.35923796782212675,
+        "curl_virtual_units": 0.0131628421716579,
+        "thickness": 0.0035647966737180855,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 39,
+        "center": [
+          0.2508802022396115,
+          -0.6565912130965783
+        ],
+        "paint_coverage_weather": 0.26514628207586266,
+        "curl_virtual_units": 0.0017831538855633817,
+        "thickness": 0.0025814573149882773,
+        "points": 24,
+        "attached_style": true
+      },
+      {
+        "seed": 40,
+        "center": [
+          0.4150050574184091,
+          -0.637410187908697
+        ],
+        "paint_coverage_weather": 0.35708875114762895,
+        "curl_virtual_units": 0.02352605272271187,
+        "thickness": 0.0026331086314303844,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 41,
+        "center": [
+          0.5432754929838944,
+          -0.7152222640339204
+        ],
+        "paint_coverage_weather": 0.45201422691027454,
+        "curl_virtual_units": 0.0031512396931960922,
+        "thickness": 0.001962637760766626,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 43,
+        "center": [
+          0.8085164839854896,
+          -0.6378718446773731
+        ],
+        "paint_coverage_weather": 0.5249220148220275,
+        "curl_virtual_units": 0.0042932851095796535,
+        "thickness": 0.0023642011473402223,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 44,
+        "center": [
+          0.930346603567658,
+          -0.6727162440279946
+        ],
+        "paint_coverage_weather": 0.597499439589527,
+        "curl_virtual_units": 0.023358880030408594,
+        "thickness": 0.0020569397213539473,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 45,
+        "center": [
+          -0.9340017549381603,
+          -0.5636693595741666
+        ],
+        "paint_coverage_weather": 0.584604161710028,
+        "curl_virtual_units": 0.027765285513463373,
+        "thickness": 0.003813489738922151,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 47,
+        "center": [
+          -0.6920248724113707,
+          -0.5085672130538673
+        ],
+        "paint_coverage_weather": 0.3511287374756591,
+        "curl_virtual_units": 0.005143138409135401,
+        "thickness": 0.0032202932903944346,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 48,
+        "center": [
+          -0.5501528905306636,
+          -0.523930906354764
+        ],
+        "paint_coverage_weather": 0.3398253661173606,
+        "curl_virtual_units": 0.026508404368972168,
+        "thickness": 0.0029372815699826678,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 49,
+        "center": [
+          -0.41823079004952385,
+          -0.49309689373876486
+        ],
+        "paint_coverage_weather": 0.3141122819584051,
+        "curl_virtual_units": 0.003594551519250389,
+        "thickness": 0.0027727271685544356,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 51,
+        "center": [
+          -0.1509810912488311,
+          -0.5886632864921844
+        ],
+        "paint_coverage_weather": 0.30769974353386503,
+        "curl_virtual_units": 0.002917081780565044,
+        "thickness": 0.002273694337537691,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 52,
+        "center": [
+          0.011227337504686352,
+          -0.5197690684100563
+        ],
+        "paint_coverage_weather": 0.43892313506125946,
+        "curl_virtual_units": 0.016729348260820433,
+        "thickness": 0.004018988404105292,
+        "points": 21,
+        "attached_style": false
+      },
+      {
+        "seed": 54,
+        "center": [
+          0.26242982652951086,
+          -0.519921015637878
+        ],
+        "paint_coverage_weather": 0.29324064062726535,
+        "curl_virtual_units": 0.0051003209600536566,
+        "thickness": 0.0032661875937948005,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 56,
+        "center": [
+          0.5278786562368438,
+          -0.5419285922541649
+        ],
+        "paint_coverage_weather": 0.369754751989133,
+        "curl_virtual_units": 0.02076144129527253,
+        "thickness": 0.004045295857054888,
+        "points": 24,
+        "attached_style": false
+      },
+      {
+        "seed": 57,
+        "center": [
+          0.6909121780416893,
+          -0.5562211508209838
+        ],
+        "paint_coverage_weather": 0.34302090764165144,
+        "curl_virtual_units": 0.013022700606875187,
+        "thickness": 0.0038893905715565932,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 58,
+        "center": [
+          0.8020289158171101,
+          -0.5282959601498476
+        ],
+        "paint_coverage_weather": 0.3736463977790105,
+        "curl_virtual_units": 0.004788148474483903,
+        "thickness": 0.00409190634534425,
+        "points": 12,
+        "attached_style": true
+      },
+      {
+        "seed": 59,
+        "center": [
+          0.9214174649668928,
+          -0.5255720047319762
+        ],
+        "paint_coverage_weather": 0.41805391942067427,
+        "curl_virtual_units": 0.022844215747837716,
+        "thickness": 0.0020329425138563813,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 61,
+        "center": [
+          -0.7723394131680323,
+          -0.3954980235253735
+        ],
+        "paint_coverage_weather": 0.37973399154505594,
+        "curl_virtual_units": 0.022814098456741476,
+        "thickness": 0.004021117861156714,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 62,
+        "center": [
+          -0.6294956407674032,
+          -0.3986240181299973
+        ],
+        "paint_coverage_weather": 0.35361313272349115,
+        "curl_virtual_units": 0.002304832659549027,
+        "thickness": 0.003117450737722326,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 66,
+        "center": [
+          -0.14041555028572328,
+          -0.42769345534281733
+        ],
+        "paint_coverage_weather": 0.4707503347013132,
+        "curl_virtual_units": 0.002728786654754709,
+        "thickness": 0.0031704272432929396,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 67,
+        "center": [
+          0.02310782185972006,
+          -0.40157008827507334
+        ],
+        "paint_coverage_weather": 0.47813026609466114,
+        "curl_virtual_units": 0.004823683582174252,
+        "thickness": 0.003906458589410332,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 68,
+        "center": [
+          0.15081249359635093,
+          -0.4339328840283626
+        ],
+        "paint_coverage_weather": 0.4636437228987211,
+        "curl_virtual_units": 0.004004229999345993,
+        "thickness": 0.0028486150237705355,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 71,
+        "center": [
+          0.5420095820605975,
+          -0.3784953960143945
+        ],
+        "paint_coverage_weather": 0.3858118772750039,
+        "curl_virtual_units": 0.0012911208261935877,
+        "thickness": 0.002762363166281925,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 72,
+        "center": [
+          0.6554443538744634,
+          -0.437676188339631
+        ],
+        "paint_coverage_weather": 0.36737608156021945,
+        "curl_virtual_units": 0.011956507624689881,
+        "thickness": 0.002861752251816411,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 73,
+        "center": [
+          0.8018947439677566,
+          -0.43970594800475826
+        ],
+        "paint_coverage_weather": 0.33618016428545905,
+        "curl_virtual_units": 0.0010138015716069562,
+        "thickness": 0.0032929429523243445,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 74,
+        "center": [
+          0.9359844071563458,
+          -0.37186035540150997
+        ],
+        "paint_coverage_weather": 0.4637825530221221,
+        "curl_virtual_units": 0.020397432168852703,
+        "thickness": 0.002171459243336884,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 75,
+        "center": [
+          -0.9426751454731367,
+          -0.2942064784456748
+        ],
+        "paint_coverage_weather": 0.4846439475095261,
+        "curl_virtual_units": 0.019086022768280076,
+        "thickness": 0.002575498704427067,
+        "points": 12,
+        "attached_style": false
+      },
+      {
+        "seed": 76,
+        "center": [
+          -0.8363700669350486,
+          -0.2835461624642382
+        ],
+        "paint_coverage_weather": 0.4695909085808233,
+        "curl_virtual_units": 0.025741052385011422,
+        "thickness": 0.0033279355259248555,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 78,
+        "center": [
+          -0.5317839121686248,
+          -0.2778767760496754
+        ],
+        "paint_coverage_weather": 0.3161799163091419,
+        "curl_virtual_units": 0.02773900674576495,
+        "thickness": 0.002107906802685375,
+        "points": 24,
+        "attached_style": false
+      },
+      {
+        "seed": 80,
+        "center": [
+          -0.27427979728260243,
+          -0.2523091108681329
+        ],
+        "paint_coverage_weather": 0.4017845147810042,
+        "curl_virtual_units": 0.021233425832218558,
+        "thickness": 0.0028237720461886176,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 81,
+        "center": [
+          -0.12097551009566478,
+          -0.26189833292883263
+        ],
+        "paint_coverage_weather": 0.5952024521027804,
+        "curl_virtual_units": 0.01947869106642163,
+        "thickness": 0.0035986387291228094,
+        "points": 21,
+        "attached_style": false
+      },
+      {
+        "seed": 82,
+        "center": [
+          -0.012578131008997035,
+          -0.3052886056615533
+        ],
+        "paint_coverage_weather": 0.6954429291717571,
+        "curl_virtual_units": 0.0015691294575095097,
+        "thickness": 0.0033765498171543346,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 84,
+        "center": [
+          0.27139543110188635,
+          -0.29121542917743987
+        ],
+        "paint_coverage_weather": 0.5377614178108946,
+        "curl_virtual_units": 0.022524754005979884,
+        "thickness": 0.0028981454197917417,
+        "points": 21,
+        "attached_style": false
+      },
+      {
+        "seed": 85,
+        "center": [
+          0.43768600633888416,
+          -0.24452421741773228
+        ],
+        "paint_coverage_weather": 0.5232379761151067,
+        "curl_virtual_units": 0.014514923549723387,
+        "thickness": 0.004001627683470778,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 86,
+        "center": [
+          0.5712505547798937,
+          -0.2451706034170921
+        ],
+        "paint_coverage_weather": 0.35699822313809854,
+        "curl_virtual_units": 0.024787751085876917,
+        "thickness": 0.0022968969726956125,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 87,
+        "center": [
+          0.653098389986092,
+          -0.2992087621332326
+        ],
+        "paint_coverage_weather": 0.4157494230180069,
+        "curl_virtual_units": 0.0020306583879427867,
+        "thickness": 0.0026330571305435207,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 89,
+        "center": [
+          0.9140476636497377,
+          -0.22507128576106677
+        ],
+        "paint_coverage_weather": 0.4538020693116648,
+        "curl_virtual_units": 0.02521497399750929,
+        "thickness": 0.0023372921604470093,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 91,
+        "center": [
+          -0.7751655732542984,
+          -0.14316528348467436
+        ],
+        "paint_coverage_weather": 0.49599218823487196,
+        "curl_virtual_units": 0.017640464568831823,
+        "thickness": 0.003054432294437119,
+        "points": 21,
+        "attached_style": false
+      },
+      {
+        "seed": 92,
+        "center": [
+          -0.6209617361142603,
+          -0.1586188374456376
+        ],
+        "paint_coverage_weather": 0.2796274881153519,
+        "curl_virtual_units": 0.026525193835052207,
+        "thickness": 0.0020700956223153187,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 93,
+        "center": [
+          -0.509710444505288,
+          -0.15721532080032594
+        ],
+        "paint_coverage_weather": 0.2944367994816695,
+        "curl_virtual_units": 0.0037640556622156804,
+        "thickness": 0.0031560150405350396,
+        "points": 12,
+        "attached_style": true
+      },
+      {
+        "seed": 95,
+        "center": [
+          -0.23420698867222514,
+          -0.1217425344498985
+        ],
+        "paint_coverage_weather": 0.485197379319055,
+        "curl_virtual_units": 0.0020249143315004573,
+        "thickness": 0.003544326507783192,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 96,
+        "center": [
+          -0.08495043130689704,
+          -0.12195958002620122
+        ],
+        "paint_coverage_weather": 0.6705435374724308,
+        "curl_virtual_units": 0.004629985132068359,
+        "thickness": 0.002899686497899968,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 97,
+        "center": [
+          0.025701431196263252,
+          -0.16001549101653365
+        ],
+        "paint_coverage_weather": 0.7316164037993108,
+        "curl_virtual_units": 0.0038366045049227165,
+        "thickness": 0.002262913186842278,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 99,
+        "center": [
+          0.25672344981075357,
+          -0.14576879057278047
+        ],
+        "paint_coverage_weather": 0.5669644832645243,
+        "curl_virtual_units": 0.017896995844907497,
+        "thickness": 0.0037018497416080494,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 100,
+        "center": [
+          0.40281640231740307,
+          -0.13741922660848413
+        ],
+        "paint_coverage_weather": 0.4466511345369619,
+        "curl_virtual_units": 0.004870565343301126,
+        "thickness": 0.0038362704553529135,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 101,
+        "center": [
+          0.5689153248261546,
+          -0.1562668166068994
+        ],
+        "paint_coverage_weather": 0.4050150907485869,
+        "curl_virtual_units": 0.004373103624214187,
+        "thickness": 0.0034826177675728806,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 102,
+        "center": [
+          0.6911919001028847,
+          -0.07681447402977651
+        ],
+        "paint_coverage_weather": 0.5291331173233026,
+        "curl_virtual_units": 0.0038883049470895678,
+        "thickness": 0.002344569748245486,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 103,
+        "center": [
+          0.7530248145387608,
+          -0.16426375938760318
+        ],
+        "paint_coverage_weather": 0.5392524649990859,
+        "curl_virtual_units": 0.013207790827663771,
+        "thickness": 0.0030247931520569387,
+        "points": 24,
+        "attached_style": false
+      },
+      {
+        "seed": 106,
+        "center": [
+          -0.7800076087159352,
+          0.029775492800328013
+        ],
+        "paint_coverage_weather": 0.6667139140126777,
+        "curl_virtual_units": 0.013112281328397167,
+        "thickness": 0.0040030516174358695,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 107,
+        "center": [
+          -0.6662497750769626,
+          -0.02877835399350947
+        ],
+        "paint_coverage_weather": 0.4437648737827363,
+        "curl_virtual_units": 0.0022367395686806874,
+        "thickness": 0.0022622864015843513,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 108,
+        "center": [
+          -0.5323456738355641,
+          -0.03203693638227729
+        ],
+        "paint_coverage_weather": 0.26344192168655045,
+        "curl_virtual_units": 0.0010807076325363599,
+        "thickness": 0.003454712411058633,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 109,
+        "center": [
+          -0.35916365451005683,
+          0.027485458972281683
+        ],
+        "paint_coverage_weather": 0.15923668515330824,
+        "curl_virtual_units": 0.018925475450621256,
+        "thickness": 0.0028734488533690263,
+        "points": 24,
+        "attached_style": false
+      },
+      {
+        "seed": 110,
+        "center": [
+          -0.2400492702954929,
+          0.03939203418017395
+        ],
+        "paint_coverage_weather": 0.40924472940587847,
+        "curl_virtual_units": 0.005899529816893516,
+        "thickness": 0.0035025261719414252,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 111,
+        "center": [
+          -0.1235228507827777,
+          -0.00120142770524833
+        ],
+        "paint_coverage_weather": 0.5801218321802778,
+        "curl_virtual_units": 0.010909349145880603,
+        "thickness": 0.0030449498525096158,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 112,
+        "center": [
+          0.030074869666954777,
+          -0.012076626898456764
+        ],
+        "paint_coverage_weather": 0.8034996380022649,
+        "curl_virtual_units": 0.0016968300642138182,
+        "thickness": 0.0029303793265366305,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 116,
+        "center": [
+          0.5512114422743483,
+          -0.031436969514654856
+        ],
+        "paint_coverage_weather": 0.6946680610455929,
+        "curl_virtual_units": 0.019718733165992444,
+        "thickness": 0.002305635188726743,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 122,
+        "center": [
+          -0.6614796994696515,
+          0.10955632960964697
+        ],
+        "paint_coverage_weather": 0.5954364702546912,
+        "curl_virtual_units": 0.01621520065427339,
+        "thickness": 0.0035668817600456675,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 123,
+        "center": [
+          -0.5232403045134163,
+          0.09810090584294794
+        ],
+        "paint_coverage_weather": 0.18404834005308474,
+        "curl_virtual_units": 0.005836909683897478,
+        "thickness": 0.0034898807988177952,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 124,
+        "center": [
+          -0.45644080402422016,
+          0.15630825028317843
+        ],
+        "paint_coverage_weather": 0.09238708822319933,
+        "curl_virtual_units": 0.01377406963444789,
+        "thickness": 0.0029232688950256063,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 126,
+        "center": [
+          -0.14503202064587184,
+          0.1229613346061
+        ],
+        "paint_coverage_weather": 0.3772743132820277,
+        "curl_virtual_units": 0.01555982075144766,
+        "thickness": 0.002625650723508584,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 127,
+        "center": [
+          -0.004045087920003465,
+          0.13942457650206255
+        ],
+        "paint_coverage_weather": 0.6107198083476862,
+        "curl_virtual_units": 0.005559651623688291,
+        "thickness": 0.002081757322395426,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 130,
+        "center": [
+          0.40375272760421926,
+          0.1468733436284789
+        ],
+        "paint_coverage_weather": 0.6052358132751945,
+        "curl_virtual_units": 0.017686125130030296,
+        "thickness": 0.0029329771289956933,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 131,
+        "center": [
+          0.552517246773354,
+          0.13995741349060464
+        ],
+        "paint_coverage_weather": 0.43634945052442525,
+        "curl_virtual_units": 0.0034666658523299964,
+        "thickness": 0.0038359112627132396,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 132,
+        "center": [
+          0.690563408399414,
+          0.15040062754024627
+        ],
+        "paint_coverage_weather": 0.4447113204233422,
+        "curl_virtual_units": 0.010914959057720636,
+        "thickness": 0.0034864550294084616,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 133,
+        "center": [
+          0.7998095009337753,
+          0.11946616451092643
+        ],
+        "paint_coverage_weather": 0.4023294008321787,
+        "curl_virtual_units": 0.00329536447430778,
+        "thickness": 0.0024657752868283717,
+        "points": 12,
+        "attached_style": true
+      },
+      {
+        "seed": 134,
+        "center": [
+          0.9146052194410678,
+          0.09967061069370585
+        ],
+        "paint_coverage_weather": 0.42259719701458354,
+        "curl_virtual_units": 0.029834715749676933,
+        "thickness": 0.002597875370749547,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 137,
+        "center": [
+          -0.6369460632673679,
+          0.22386913600406133
+        ],
+        "paint_coverage_weather": 0.5681802215175936,
+        "curl_virtual_units": 0.003074664278132357,
+        "thickness": 0.0028364548380284925,
+        "points": 24,
+        "attached_style": true
+      },
+      {
+        "seed": 138,
+        "center": [
+          -0.5216701520064704,
+          0.3026709494881161
+        ],
+        "paint_coverage_weather": 0.3288202431917852,
+        "curl_virtual_units": 0.005748010575329948,
+        "thickness": 0.003702764912701091,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 140,
+        "center": [
+          -0.3223125658679641,
+          0.22220783765863855
+        ],
+        "paint_coverage_weather": 0.3485649765019484,
+        "curl_virtual_units": 0.015296934411821771,
+        "thickness": 0.0028693240377641697,
+        "points": 21,
+        "attached_style": false
+      },
+      {
+        "seed": 142,
+        "center": [
+          0.03035735470122979,
+          0.25906304969413146
+        ],
+        "paint_coverage_weather": 0.4042297248319399,
+        "curl_virtual_units": 0.0049109281196758545,
+        "thickness": 0.002300894296983347,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 143,
+        "center": [
+          0.18264691593507318,
+          0.2259463953661771
+        ],
+        "paint_coverage_weather": 0.5187627170878273,
+        "curl_virtual_units": 0.0027825850965541134,
+        "thickness": 0.0031881214279547666,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 145,
+        "center": [
+          0.36021483149935724,
+          0.24666094866826152
+        ],
+        "paint_coverage_weather": 0.4257646289204021,
+        "curl_virtual_units": 0.0018953371011706456,
+        "thickness": 0.0035268421933000314,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 146,
+        "center": [
+          0.532540932000984,
+          0.2823690275522179
+        ],
+        "paint_coverage_weather": 0.3165117351651587,
+        "curl_virtual_units": 0.0021286233068990024,
+        "thickness": 0.004039609445127069,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 147,
+        "center": [
+          0.6553103446656551,
+          0.2651430505601726
+        ],
+        "paint_coverage_weather": 0.4394110805865634,
+        "curl_virtual_units": 0.0023558993596917246,
+        "thickness": 0.003961579801359789,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 152,
+        "center": [
+          -0.6427785604811838,
+          0.3859791010679497
+        ],
+        "paint_coverage_weather": 0.535107409587924,
+        "curl_virtual_units": 0.022402912471804166,
+        "thickness": 0.0031195683212804685,
+        "points": 21,
+        "attached_style": false
+      },
+      {
+        "seed": 153,
+        "center": [
+          -0.4815211364804675,
+          0.4170300757062703
+        ],
+        "paint_coverage_weather": 0.3309106674491082,
+        "curl_virtual_units": 0.02882437542909028,
+        "thickness": 0.0038852744293412294,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 154,
+        "center": [
+          -0.4071968839393838,
+          0.33545199545865473
+        ],
+        "paint_coverage_weather": 0.3120475956411672,
+        "curl_virtual_units": 0.004936304858987768,
+        "thickness": 0.003035837234329615,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 157,
+        "center": [
+          -0.03956147579523802,
+          0.3506978845223003
+        ],
+        "paint_coverage_weather": 0.2860552141277985,
+        "curl_virtual_units": 0.0029406706033102033,
+        "thickness": 0.00354777848813432,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 158,
+        "center": [
+          0.13170898989076463,
+          0.38284838873792465
+        ],
+        "paint_coverage_weather": 0.34147712853155565,
+        "curl_virtual_units": 0.003838953082919196,
+        "thickness": 0.003794616352602227,
+        "points": 24,
+        "attached_style": true
+      },
+      {
+        "seed": 160,
+        "center": [
+          0.3646311838782201,
+          0.4588549195143517
+        ],
+        "paint_coverage_weather": 0.17634601709553085,
+        "curl_virtual_units": 0.003521546134760512,
+        "thickness": 0.0022702812901623823,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 162,
+        "center": [
+          0.6769907452517866,
+          0.38923823894906917
+        ],
+        "paint_coverage_weather": 0.4760936539274994,
+        "curl_virtual_units": 0.009433496910148633,
+        "thickness": 0.003344478585935594,
+        "points": 21,
+        "attached_style": false
+      },
+      {
+        "seed": 165,
+        "center": [
+          -0.9265808012885242,
+          0.5457057804686576
+        ],
+        "paint_coverage_weather": 0.6735354838941948,
+        "curl_virtual_units": 0.0202096028435197,
+        "thickness": 0.003977386869903645,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 167,
+        "center": [
+          -0.6656848258339659,
+          0.5078780509371889
+        ],
+        "paint_coverage_weather": 0.49121440371907565,
+        "curl_virtual_units": 0.003812289129855502,
+        "thickness": 0.0026417703350786795,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 168,
+        "center": [
+          -0.5579916162416009,
+          0.5088537473672461
+        ],
+        "paint_coverage_weather": 0.4127813247304223,
+        "curl_virtual_units": 0.016661059328664886,
+        "thickness": 0.003639211912380774,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 169,
+        "center": [
+          -0.4447323813891063,
+          0.5328793002096662
+        ],
+        "paint_coverage_weather": 0.29670694159214983,
+        "curl_virtual_units": 0.0024688506127450785,
+        "thickness": 0.002676562831174762,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 170,
+        "center": [
+          -0.25556234055542865,
+          0.5296248065410837
+        ],
+        "paint_coverage_weather": 0.2074234273768707,
+        "curl_virtual_units": 0.013322596373985446,
+        "thickness": 0.002648887847698847,
+        "points": 21,
+        "attached_style": false
+      },
+      {
+        "seed": 172,
+        "center": [
+          -0.018462545438035657,
+          0.48363167773385696
+        ],
+        "paint_coverage_weather": 0.2360469450279679,
+        "curl_virtual_units": 0.0169568578276263,
+        "thickness": 0.0030472897861259845,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 173,
+        "center": [
+          0.11453648330246674,
+          0.5489276810763046
+        ],
+        "paint_coverage_weather": 0.2563562219728718,
+        "curl_virtual_units": 0.002296108240411413,
+        "thickness": 0.002214485760451677,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 174,
+        "center": [
+          0.24500513380511557,
+          0.5200187852161138
+        ],
+        "paint_coverage_weather": 0.30489336237910714,
+        "curl_virtual_units": 0.0013223634918400299,
+        "thickness": 0.0019229134669357735,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 177,
+        "center": [
+          0.6869958782096439,
+          0.5663896067611052
+        ],
+        "paint_coverage_weather": 0.4302083352261655,
+        "curl_virtual_units": 0.002639121522472085,
+        "thickness": 0.002908900956927533,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 178,
+        "center": [
+          0.8200739053910756,
+          0.5542333192756544
+        ],
+        "paint_coverage_weather": 0.8192932165107305,
+        "curl_virtual_units": 0.00507059523965484,
+        "thickness": 0.0028113790302014123,
+        "points": 12,
+        "attached_style": true
+      },
+      {
+        "seed": 179,
+        "center": [
+          0.9295121659739624,
+          0.5207423276030695
+        ],
+        "paint_coverage_weather": 0.6695544102982534,
+        "curl_virtual_units": 0.01952283841009784,
+        "thickness": 0.002725224556102585,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 181,
+        "center": [
+          -0.8335395920301959,
+          0.6035327495790543
+        ],
+        "paint_coverage_weather": 0.7803548547442425,
+        "curl_virtual_units": 0.02341749817051883,
+        "thickness": 0.003759402259003778,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 182,
+        "center": [
+          -0.6190020990302632,
+          0.6455223057845123
+        ],
+        "paint_coverage_weather": 0.4227559982183813,
+        "curl_virtual_units": 0.011834067312893909,
+        "thickness": 0.0029316681691610226,
+        "points": 21,
+        "attached_style": false
+      },
+      {
+        "seed": 183,
+        "center": [
+          -0.4981434677865763,
+          0.7155666007526876
+        ],
+        "paint_coverage_weather": 0.3637246965260133,
+        "curl_virtual_units": 0.0018843657872313472,
+        "thickness": 0.00257671695821349,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 184,
+        "center": [
+          -0.3765141990076672,
+          0.6237408306425873
+        ],
+        "paint_coverage_weather": 0.3334217504601201,
+        "curl_virtual_units": 0.0032464881296823843,
+        "thickness": 0.0032024089951726755,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 186,
+        "center": [
+          -0.18787129636205482,
+          0.6281889967131546
+        ],
+        "paint_coverage_weather": 0.409250948354674,
+        "curl_virtual_units": 0.005364185091538962,
+        "thickness": 0.0029579759460630533,
+        "points": 12,
+        "attached_style": true
+      },
+      {
+        "seed": 187,
+        "center": [
+          0.0026647288134506153,
+          0.654118691068471
+        ],
+        "paint_coverage_weather": 0.3524111757346228,
+        "curl_virtual_units": 0.002286581567948211,
+        "thickness": 0.0029295529679483055,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 188,
+        "center": [
+          0.1588187021579445,
+          0.7261711012381826
+        ],
+        "paint_coverage_weather": 0.36631483773294665,
+        "curl_virtual_units": 0.017405331945918985,
+        "thickness": 0.003998256403892675,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 189,
+        "center": [
+          0.2614560285314313,
+          0.673960321208941
+        ],
+        "paint_coverage_weather": 0.38722240001689967,
+        "curl_virtual_units": 0.01726487763842783,
+        "thickness": 0.002176927347008922,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 190,
+        "center": [
+          0.39942830985230154,
+          0.611384626643121
+        ],
+        "paint_coverage_weather": 0.2917365813175826,
+        "curl_virtual_units": 0.005906829265468112,
+        "thickness": 0.0021153765880738942,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 191,
+        "center": [
+          0.5428091311545252,
+          0.6866745279104729
+        ],
+        "paint_coverage_weather": 0.45750292183630814,
+        "curl_virtual_units": 0.0021773928526873437,
+        "thickness": 0.004045951284190305,
+        "points": 21,
+        "attached_style": true
+      },
+      {
+        "seed": 196,
+        "center": [
+          -0.7760122020170797,
+          0.7768820205092072
+        ],
+        "paint_coverage_weather": 0.4505301743125333,
+        "curl_virtual_units": 0.0021327855325960323,
+        "thickness": 0.002326036044431786,
+        "points": 24,
+        "attached_style": true
+      },
+      {
+        "seed": 198,
+        "center": [
+          -0.5438630819530018,
+          0.8412502347384899
+        ],
+        "paint_coverage_weather": 0.3904134145763529,
+        "curl_virtual_units": 0.005865073806030402,
+        "thickness": 0.0037499986457117944,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 199,
+        "center": [
+          -0.36969410518343127,
+          0.7743994603955716
+        ],
+        "paint_coverage_weather": 0.4424129101675087,
+        "curl_virtual_units": 0.00387209984167831,
+        "thickness": 0.0026127312738616925,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 200,
+        "center": [
+          -0.26164495920357683,
+          0.7995978402907148
+        ],
+        "paint_coverage_weather": 0.4837342496360027,
+        "curl_virtual_units": 0.0019305980409705995,
+        "thickness": 0.002912192013903022,
+        "points": 15,
+        "attached_style": true
+      },
+      {
+        "seed": 202,
+        "center": [
+          -0.01683311435428913,
+          0.8210302721667776
+        ],
+        "paint_coverage_weather": 0.5538738190477412,
+        "curl_virtual_units": 0.018748785634991227,
+        "thickness": 0.002063905977527856,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 204,
+        "center": [
+          0.28720029987206247,
+          0.8299761171252314
+        ],
+        "paint_coverage_weather": 0.5133033106873661,
+        "curl_virtual_units": 0.003896750739008013,
+        "thickness": 0.002100611341331115,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 206,
+        "center": [
+          0.5233634798788205,
+          0.835203470507102
+        ],
+        "paint_coverage_weather": 0.4903508597538615,
+        "curl_virtual_units": 0.027493695646673824,
+        "thickness": 0.0029418467533598213,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 208,
+        "center": [
+          0.7642655018602706,
+          0.8397019975932642
+        ],
+        "paint_coverage_weather": 0.5061548789241728,
+        "curl_virtual_units": 0.004370228042637147,
+        "thickness": 0.002611701394418046,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 209,
+        "center": [
+          0.8820759356375708,
+          0.761226962053463
+        ],
+        "paint_coverage_weather": 0.5205805248890056,
+        "curl_virtual_units": 0.017923571052513965,
+        "thickness": 0.002564249470509864,
+        "points": 18,
+        "attached_style": false
+      },
+      {
+        "seed": 211,
+        "center": [
+          -0.8154700148929278,
+          0.933927465818301
+        ],
+        "paint_coverage_weather": 0.5132177829272431,
+        "curl_virtual_units": 0.02999464740427456,
+        "thickness": 0.0033403733788404067,
+        "points": 15,
+        "attached_style": false
+      },
+      {
+        "seed": 214,
+        "center": [
+          -0.4354332695593934,
+          0.8936611910235208
+        ],
+        "paint_coverage_weather": 0.5034723752391315,
+        "curl_virtual_units": 0.0033040527329916344,
+        "thickness": 0.003288276321995994,
+        "points": 18,
+        "attached_style": true
+      },
+      {
+        "seed": 218,
+        "center": [
+          0.14741624822880153,
+          0.8985585236896209
+        ],
+        "paint_coverage_weather": 0.5038495811937036,
+        "curl_virtual_units": 0.015517649160035132,
+        "thickness": 0.0020598940918628078,
+        "points": 21,
+        "attached_style": false
+      },
+      {
+        "seed": 222,
+        "center": [
+          0.6954090197102839,
+          0.9391393582816896
+        ],
+        "paint_coverage_weather": 0.47475497442123554,
+        "curl_virtual_units": 0.004413317607468469,
+        "thickness": 0.0020440523802848143,
+        "points": 15,
+        "attached_style": true
+      }
+    ]
+  },
+  "BVH_nodes": [
+    32767,
+    37707,
+    37707
+  ],
+  "setup_CPU_seconds": {
+    "author_seconds": 2.3879539949998616,
+    "BVH0_seconds": 0.07455407699990246,
+    "BVH1_seconds": 0.1339087510000354,
+    "BVH2_seconds": 0.1335912049999024,
+    "top_seconds": 0.8750292939998872
+  },
+  "topmap": {
+    "map_size": 768,
+    "occupied_fraction": 0.976104736328125,
+    "top_relative_height_min": -0.004350451827049254,
+    "top_relative_height_max": 0.036514632403850555,
+    "height_r16_range": [
+      -0.012,
+      0.06
+    ],
+    "baked_top_material_fractions": [
+      0.3218621148003472,
+      0.18763224283854166,
+      0.4666103786892361,
+      0.0,
+      0.0
+    ],
+    "normal_map": "analytic macro tangent relative; CPU renderer world normals"
+  },
+  "audit": {
+    "rays": 128,
+    "BVH_brute_shared_hits": 99,
+    "BVH_disagreement": 0,
+    "BVH_max_t_delta": 0.0,
+    "top384_768_shared": 103,
+    "top_hit_disagreement": 0,
+    "top_max_t_delta": 1.8589047767747502e-07
+  },
+  "views": {
+    "0": {
+      "Flat painted PBR": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 0,
+          "primary_hits": 194444,
+          "shadow_hits": 0,
+          "node_tests": 3843642,
+          "tri_tests": 1516073,
+          "height_samples": 0,
+          "seconds_CPU": 0.2733962050001537,
+          "coverage": 0.7417449951171875,
+          "material_visibility": [
+            0.24939346313476562,
+            0.13170623779296875,
+            0.3606452941894531,
+            0.0,
+            0.0
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.018555210903286934,
+            "p99": 0.08711636811494827,
+            "max": 0.3032204210758209
+          },
+          "coverage": {
+            "rms": 0.02174907922744751,
+            "p99": 0.0,
+            "max": 1.0
+          },
+          "false_foreground": 5,
+          "missing_foreground": 49,
+          "common_depth": {
+            "rms": 0.007423937786370516,
+            "p99": 0.018153799697756767,
+            "max": 0.03500843048095703
+          },
+          "material_fraction": {
+            "rms": 0.08511009812355042,
+            "p99": 0.5,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 2282,
+          "edge_RMS": 0.016728806539398074,
+          "reference_edge_RMS": 0.015069588522590664
+        }
+      },
+      "Normal-mapped PBR": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 0,
+          "primary_hits": 194444,
+          "shadow_hits": 0,
+          "node_tests": 3843642,
+          "tri_tests": 1516073,
+          "height_samples": 0,
+          "seconds_CPU": 0.28698489799990057,
+          "coverage": 0.7417449951171875,
+          "material_visibility": [
+            0.24939346313476562,
+            0.13170623779296875,
+            0.3606452941894531,
+            0.0,
+            0.0
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.01694522053003311,
+            "p99": 0.08108290284872055,
+            "max": 0.6038091778755188
+          },
+          "coverage": {
+            "rms": 0.02174907922744751,
+            "p99": 0.0,
+            "max": 1.0
+          },
+          "false_foreground": 5,
+          "missing_foreground": 49,
+          "common_depth": {
+            "rms": 0.007423937786370516,
+            "p99": 0.018153799697756767,
+            "max": 0.03500843048095703
+          },
+          "material_fraction": {
+            "rms": 0.08511009812355042,
+            "p99": 0.5,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 2282,
+          "edge_RMS": 0.018160540330569644,
+          "reference_edge_RMS": 0.015069588522590664
+        }
+      },
+      "Strong heightfield + shadow": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 393469,
+          "primary_hits": 196880,
+          "shadow_hits": 25479,
+          "node_tests": 0,
+          "tri_tests": 0,
+          "height_samples": 157076796,
+          "seconds_CPU": 10.81606758199996,
+          "coverage": 0.75103759765625,
+          "material_visibility": [
+            0.2542076110839844,
+            0.132537841796875,
+            0.3642921447753906,
+            0.0,
+            0.0
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.010421236976981163,
+            "p99": 0.04668143391609192,
+            "max": 0.40927016735076904
+          },
+          "coverage": {
+            "rms": 0.08610379695892334,
+            "p99": 0.25,
+            "max": 1.0
+          },
+          "false_foreground": 573,
+          "missing_foreground": 1,
+          "common_depth": {
+            "rms": 0.0011427311692386866,
+            "p99": 0.005532972514629364,
+            "max": 0.02297830581665039
+          },
+          "material_fraction": {
+            "rms": 0.06311344355344772,
+            "p99": 0.25,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 1007,
+          "edge_RMS": 0.015700354089437964,
+          "reference_edge_RMS": 0.015069588522590664
+        }
+      },
+      "Raised flat flakes + shadow": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 388096,
+          "primary_hits": 194602,
+          "shadow_hits": 15939,
+          "node_tests": 12450860,
+          "tri_tests": 6461088,
+          "height_samples": 0,
+          "seconds_CPU": 1.089041060999989,
+          "coverage": 0.7423477172851562,
+          "material_visibility": [
+            0.24636077880859375,
+            0.13051986694335938,
+            0.36067962646484375,
+            0.0,
+            0.004787445068359375
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.009790469892323017,
+            "p99": 0.04696054011583328,
+            "max": 0.23085719347000122
+          },
+          "coverage": {
+            "rms": 0.004580484237521887,
+            "p99": 0.0,
+            "max": 0.5
+          },
+          "false_foreground": 0,
+          "missing_foreground": 4,
+          "common_depth": {
+            "rms": 0.0022835631389170885,
+            "p99": 0.010741795413196087,
+            "max": 0.03496408462524414
+          },
+          "material_fraction": {
+            "rms": 0.04777377098798752,
+            "p99": 0.25,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 827,
+          "edge_RMS": 0.015028399227968545,
+          "reference_edge_RMS": 0.015069588522590664
+        }
+      },
+      "Curled flakes, no shadow": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 0,
+          "primary_hits": 194616,
+          "shadow_hits": 0,
+          "node_tests": 5030372,
+          "tri_tests": 3539172,
+          "height_samples": 0,
+          "seconds_CPU": 0.5093991310000092,
+          "coverage": 0.742401123046875,
+          "material_visibility": [
+            0.24646377563476562,
+            0.130035400390625,
+            0.36110687255859375,
+            1.1444091796875e-05,
+            0.00478363037109375
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.010278220288455486,
+            "p99": 0.047061819583177567,
+            "max": 0.43453487753868103
+          },
+          "coverage": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "false_foreground": 0,
+          "missing_foreground": 0,
+          "common_depth": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "material_fraction": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "dominant_visible_material_disagreement": 0,
+          "edge_RMS": 0.01623673210274894,
+          "reference_edge_RMS": 0.015069588522590664
+        }
+      },
+      "Actual curled-layer reference": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 387804,
+          "primary_hits": 194616,
+          "shadow_hits": 23924,
+          "node_tests": 13623222,
+          "tri_tests": 7457101,
+          "height_samples": 0,
+          "seconds_CPU": 1.247099131000141,
+          "coverage": 0.742401123046875,
+          "material_visibility": [
+            0.24646377563476562,
+            0.130035400390625,
+            0.36110687255859375,
+            1.1444091796875e-05,
+            0.00478363037109375
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "coverage": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "false_foreground": 0,
+          "missing_foreground": 0,
+          "common_depth": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "material_fraction": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "dominant_visible_material_disagreement": 0,
+          "edge_RMS": 0.015069588522590664,
+          "reference_edge_RMS": 0.015069588522590664
+        }
+      }
+    },
+    "1": {
+      "Flat painted PBR": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 0,
+          "primary_hits": 102027,
+          "shadow_hits": 0,
+          "node_tests": 2486692,
+          "tri_tests": 901073,
+          "height_samples": 0,
+          "seconds_CPU": 0.25068933500006096,
+          "coverage": 0.3892021179199219,
+          "material_visibility": [
+            0.13073348999023438,
+            0.0724334716796875,
+            0.18603515625,
+            0.0,
+            0.0
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.026344548910856247,
+            "p99": 0.13401862978935242,
+            "max": 0.27727481722831726
+          },
+          "coverage": {
+            "rms": 0.06322818249464035,
+            "p99": 0.0,
+            "max": 1.0
+          },
+          "false_foreground": 47,
+          "missing_foreground": 292,
+          "common_depth": {
+            "rms": 0.02172723598778248,
+            "p99": 0.05955742299556732,
+            "max": 0.1125941276550293
+          },
+          "material_fraction": {
+            "rms": 0.17178064584732056,
+            "p99": 1.0,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 6122,
+          "edge_RMS": 0.013263555512270849,
+          "reference_edge_RMS": 0.0119976008399918
+        }
+      },
+      "Normal-mapped PBR": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 0,
+          "primary_hits": 102027,
+          "shadow_hits": 0,
+          "node_tests": 2486692,
+          "tri_tests": 901073,
+          "height_samples": 0,
+          "seconds_CPU": 0.26058067600024515,
+          "coverage": 0.3892021179199219,
+          "material_visibility": [
+            0.13073348999023438,
+            0.0724334716796875,
+            0.18603515625,
+            0.0,
+            0.0
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.02657626010477543,
+            "p99": 0.13373565673828125,
+            "max": 0.30124977231025696
+          },
+          "coverage": {
+            "rms": 0.06322818249464035,
+            "p99": 0.0,
+            "max": 1.0
+          },
+          "false_foreground": 47,
+          "missing_foreground": 292,
+          "common_depth": {
+            "rms": 0.02172723598778248,
+            "p99": 0.05955742299556732,
+            "max": 0.1125941276550293
+          },
+          "material_fraction": {
+            "rms": 0.17178064584732056,
+            "p99": 1.0,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 6122,
+          "edge_RMS": 0.01352522455893604,
+          "reference_edge_RMS": 0.0119976008399918
+        }
+      },
+      "Strong heightfield + shadow": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 224294,
+          "primary_hits": 113449,
+          "shadow_hits": 24807,
+          "node_tests": 0,
+          "tri_tests": 0,
+          "height_samples": 97893001,
+          "seconds_CPU": 7.277010063000034,
+          "coverage": 0.4327735900878906,
+          "material_visibility": [
+            0.13915252685546875,
+            0.07548141479492188,
+            0.2181396484375,
+            0.0,
+            0.0
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.015574762597680092,
+            "p99": 0.0740475133061409,
+            "max": 0.23424050211906433
+          },
+          "coverage": {
+            "rms": 0.19646631181240082,
+            "p99": 1.0,
+            "max": 1.0
+          },
+          "false_foreground": 2621,
+          "missing_foreground": 26,
+          "common_depth": {
+            "rms": 0.006470497697591782,
+            "p99": 0.030632469803094864,
+            "max": 0.07558012008666992
+          },
+          "material_fraction": {
+            "rms": 0.12632204592227936,
+            "p99": 0.75,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 1971,
+          "edge_RMS": 0.012754140527763556,
+          "reference_edge_RMS": 0.0119976008399918
+        }
+      },
+      "Raised flat flakes + shadow": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 201150,
+          "primary_hits": 102433,
+          "shadow_hits": 12342,
+          "node_tests": 7246375,
+          "tri_tests": 3907877,
+          "height_samples": 0,
+          "seconds_CPU": 0.5331178940000427,
+          "coverage": 0.3907508850097656,
+          "material_visibility": [
+            0.1196441650390625,
+            0.06810760498046875,
+            0.1866912841796875,
+            0.0,
+            0.016307830810546875
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.01429444644600153,
+            "p99": 0.06994239240884781,
+            "max": 0.2709961533546448
+          },
+          "coverage": {
+            "rms": 0.046404704451560974,
+            "p99": 0.0,
+            "max": 1.0
+          },
+          "false_foreground": 8,
+          "missing_foreground": 162,
+          "common_depth": {
+            "rms": 0.01044244971126318,
+            "p99": 0.049901317805051804,
+            "max": 0.10366964340209961
+          },
+          "material_fraction": {
+            "rms": 0.10841866582632065,
+            "p99": 0.5,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 2838,
+          "edge_RMS": 0.01205936437226481,
+          "reference_edge_RMS": 0.0119976008399918
+        }
+      },
+      "Curled flakes, no shadow": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 0,
+          "primary_hits": 103067,
+          "shadow_hits": 0,
+          "node_tests": 3678783,
+          "tri_tests": 2548926,
+          "height_samples": 0,
+          "seconds_CPU": 0.351193978000083,
+          "coverage": 0.3931694030761719,
+          "material_visibility": [
+            0.1208648681640625,
+            0.06858444213867188,
+            0.18648147583007812,
+            0.00244140625,
+            0.014797210693359375
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.009479622356593609,
+            "p99": 0.0454854741692543,
+            "max": 0.18648168444633484
+          },
+          "coverage": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "false_foreground": 0,
+          "missing_foreground": 0,
+          "common_depth": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "material_fraction": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "dominant_visible_material_disagreement": 0,
+          "edge_RMS": 0.012889669708161928,
+          "reference_edge_RMS": 0.0119976008399918
+        }
+      },
+      "Actual curled-layer reference": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 201399,
+          "primary_hits": 103067,
+          "shadow_hits": 18680,
+          "node_tests": 8106080,
+          "tri_tests": 4614720,
+          "height_samples": 0,
+          "seconds_CPU": 0.5846116469997469,
+          "coverage": 0.3931694030761719,
+          "material_visibility": [
+            0.1208648681640625,
+            0.06858444213867188,
+            0.18648147583007812,
+            0.00244140625,
+            0.014797210693359375
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "coverage": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "false_foreground": 0,
+          "missing_foreground": 0,
+          "common_depth": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "material_fraction": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "dominant_visible_material_disagreement": 0,
+          "edge_RMS": 0.0119976008399918,
+          "reference_edge_RMS": 0.0119976008399918
+        }
+      }
+    },
+    "2": {
+      "Flat painted PBR": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 0,
+          "primary_hits": 262144,
+          "shadow_hits": 0,
+          "node_tests": 5123007,
+          "tri_tests": 2052116,
+          "height_samples": 0,
+          "seconds_CPU": 0.31231316499997774,
+          "coverage": 1.0,
+          "material_visibility": [
+            0.2379913330078125,
+            0.18902206420898438,
+            0.5729866027832031,
+            0.0,
+            0.0
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.03482048213481903,
+            "p99": 0.15193144977092743,
+            "max": 0.284402072429657
+          },
+          "coverage": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "false_foreground": 0,
+          "missing_foreground": 0,
+          "common_depth": {
+            "rms": 0.010907932184636593,
+            "p99": 0.02603723853826523,
+            "max": 0.03985023498535156
+          },
+          "material_fraction": {
+            "rms": 0.21339087188243866,
+            "p99": 1.0,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 8803,
+          "edge_RMS": 0.013211827108751364,
+          "reference_edge_RMS": 0.010530658974407706
+        }
+      },
+      "Normal-mapped PBR": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 0,
+          "primary_hits": 262144,
+          "shadow_hits": 0,
+          "node_tests": 5123007,
+          "tri_tests": 2052116,
+          "height_samples": 0,
+          "seconds_CPU": 0.31156885099971987,
+          "coverage": 1.0,
+          "material_visibility": [
+            0.2379913330078125,
+            0.18902206420898438,
+            0.5729866027832031,
+            0.0,
+            0.0
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.03436608240008354,
+            "p99": 0.14944741129875183,
+            "max": 0.6833626627922058
+          },
+          "coverage": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "false_foreground": 0,
+          "missing_foreground": 0,
+          "common_depth": {
+            "rms": 0.010907932184636593,
+            "p99": 0.02603723853826523,
+            "max": 0.03985023498535156
+          },
+          "material_fraction": {
+            "rms": 0.21339087188243866,
+            "p99": 1.0,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 8803,
+          "edge_RMS": 0.014192089260868145,
+          "reference_edge_RMS": 0.010530658974407706
+        }
+      },
+      "Strong heightfield + shadow": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 523663,
+          "primary_hits": 262144,
+          "shadow_hits": 33120,
+          "node_tests": 0,
+          "tri_tests": 0,
+          "height_samples": 192277534,
+          "seconds_CPU": 11.71517502100005,
+          "coverage": 1.0,
+          "material_visibility": [
+            0.220458984375,
+            0.1809844970703125,
+            0.5985565185546875,
+            0.0,
+            0.0
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.01534486748278141,
+            "p99": 0.07733828574419022,
+            "max": 0.2356061488389969
+          },
+          "coverage": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "false_foreground": 0,
+          "missing_foreground": 0,
+          "common_depth": {
+            "rms": 0.0025544357486069202,
+            "p99": 0.012547453865408897,
+            "max": 0.03668975830078125
+          },
+          "material_fraction": {
+            "rms": 0.11005126684904099,
+            "p99": 0.75,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 2911,
+          "edge_RMS": 0.011254357631835557,
+          "reference_edge_RMS": 0.010530658974407706
+        }
+      },
+      "Raised flat flakes + shadow": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 520090,
+          "primary_hits": 262144,
+          "shadow_hits": 24794,
+          "node_tests": 15885666,
+          "tri_tests": 7957370,
+          "height_samples": 0,
+          "seconds_CPU": 1.0756937490000382,
+          "coverage": 1.0,
+          "material_visibility": [
+            0.22384262084960938,
+            0.18173599243164062,
+            0.5754585266113281,
+            0.0,
+            0.018962860107421875
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.01714789867401123,
+            "p99": 0.0872788354754448,
+            "max": 0.2608083486557007
+          },
+          "coverage": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "false_foreground": 0,
+          "missing_foreground": 0,
+          "common_depth": {
+            "rms": 0.003978698514401913,
+            "p99": 0.019378863275051117,
+            "max": 0.039769887924194336
+          },
+          "material_fraction": {
+            "rms": 0.11888901889324188,
+            "p99": 0.75,
+            "max": 1.0
+          },
+          "dominant_visible_material_disagreement": 3435,
+          "edge_RMS": 0.010639347822147031,
+          "reference_edge_RMS": 0.010530658974407706
+        }
+      },
+      "Curled flakes, no shadow": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 0,
+          "primary_hits": 262144,
+          "shadow_hits": 0,
+          "node_tests": 7569754,
+          "tri_tests": 5645708,
+          "height_samples": 0,
+          "seconds_CPU": 0.5969656100000975,
+          "coverage": 1.0,
+          "material_visibility": [
+            0.22179412841796875,
+            0.18271255493164062,
+            0.5762367248535156,
+            0.00040435791015625,
+            0.01885223388671875
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.014615599066019058,
+            "p99": 0.08062750846147537,
+            "max": 0.20391876995563507
+          },
+          "coverage": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "false_foreground": 0,
+          "missing_foreground": 0,
+          "common_depth": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "material_fraction": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "dominant_visible_material_disagreement": 0,
+          "edge_RMS": 0.01183140529435671,
+          "reference_edge_RMS": 0.010530658974407706
+        }
+      },
+      "Actual curled-layer reference": {
+        "stats": {
+          "primary": 262144,
+          "shadow_rays": 519379,
+          "primary_hits": 262144,
+          "shadow_hits": 36290,
+          "node_tests": 18735702,
+          "tri_tests": 10035463,
+          "height_samples": 0,
+          "seconds_CPU": 1.2440865240000676,
+          "coverage": 1.0,
+          "material_visibility": [
+            0.22179412841796875,
+            0.18271255493164062,
+            0.5762367248535156,
+            0.00040435791015625,
+            0.01885223388671875
+          ]
+        },
+        "metrics": {
+          "linear_RGB": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "coverage": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "false_foreground": 0,
+          "missing_foreground": 0,
+          "common_depth": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "material_fraction": {
+            "rms": 0.0,
+            "p99": 0.0,
+            "max": 0.0
+          },
+          "dominant_visible_material_disagreement": 0,
+          "edge_RMS": 0.010530658974407706,
+          "reference_edge_RMS": 0.010530658974407706
+        }
+      }
+    }
+  },
+  "temporal": {
+    "Flat painted PBR": {
+      "motion_rgb_error_to_ref": {
+        "rms": 0.011189727112650871,
+        "p99": 0.053980596363544464,
+        "max": 0.2085426300764084
+      },
+      "motion_rgb_RMS": {
+        "rms": 0.009245478548109531,
+        "p99": 0.04392818361520767,
+        "max": 0.13038696348667145
+      },
+      "phase1_CPU": {
+        "primary": 262144,
+        "shadow_rays": 0,
+        "primary_hits": 102030,
+        "shadow_hits": 0,
+        "node_tests": 2486774,
+        "tri_tests": 900994,
+        "height_samples": 0,
+        "seconds_CPU": 0.21604464799975176,
+        "coverage": 0.38921356201171875,
+        "material_visibility": [
+          0.13069534301757812,
+          0.07229995727539062,
+          0.18621826171875,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Normal-mapped PBR": {
+      "motion_rgb_error_to_ref": {
+        "rms": 0.01123238168656826,
+        "p99": 0.054018255323171616,
+        "max": 0.20931661128997803
+      },
+      "motion_rgb_RMS": {
+        "rms": 0.009304282255470753,
+        "p99": 0.043847426772117615,
+        "max": 0.13469696044921875
+      },
+      "phase1_CPU": {
+        "primary": 262144,
+        "shadow_rays": 0,
+        "primary_hits": 102030,
+        "shadow_hits": 0,
+        "node_tests": 2486774,
+        "tri_tests": 900994,
+        "height_samples": 0,
+        "seconds_CPU": 0.2449330170002213,
+        "coverage": 0.38921356201171875,
+        "material_visibility": [
+          0.13069534301757812,
+          0.07229995727539062,
+          0.18621826171875,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Strong heightfield + shadow": {
+      "motion_rgb_error_to_ref": {
+        "rms": 0.007056649774312973,
+        "p99": 0.03575277701020241,
+        "max": 0.14155623316764832
+      },
+      "motion_rgb_RMS": {
+        "rms": 0.009597537107765675,
+        "p99": 0.044337399303913116,
+        "max": 0.16297751665115356
+      },
+      "phase1_CPU": {
+        "primary": 262144,
+        "shadow_rays": 224285,
+        "primary_hits": 113453,
+        "shadow_hits": 24526,
+        "node_tests": 0,
+        "tri_tests": 0,
+        "height_samples": 97958041,
+        "seconds_CPU": 6.627534436999667,
+        "coverage": 0.4327888488769531,
+        "material_visibility": [
+          0.13911819458007812,
+          0.07543563842773438,
+          0.21823501586914062,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Raised flat flakes + shadow": {
+      "motion_rgb_error_to_ref": {
+        "rms": 0.00697728805243969,
+        "p99": 0.03627834841609001,
+        "max": 0.13039769232273102
+      },
+      "motion_rgb_RMS": {
+        "rms": 0.009017547592520714,
+        "p99": 0.04294326528906822,
+        "max": 0.13959872722625732
+      },
+      "phase1_CPU": {
+        "primary": 262144,
+        "shadow_rays": 201202,
+        "primary_hits": 102421,
+        "shadow_hits": 12317,
+        "node_tests": 7244803,
+        "tri_tests": 3904821,
+        "height_samples": 0,
+        "seconds_CPU": 0.574641261999659,
+        "coverage": 0.3907051086425781,
+        "material_visibility": [
+          0.11971664428710938,
+          0.06810760498046875,
+          0.18670272827148438,
+          0.0,
+          0.016178131103515625
+        ]
+      }
+    },
+    "Curled flakes, no shadow": {
+      "motion_rgb_error_to_ref": {
+        "rms": 0.004085521213710308,
+        "p99": 0.01998506486415863,
+        "max": 0.0928097516298294
+      },
+      "motion_rgb_RMS": {
+        "rms": 0.009148750454187393,
+        "p99": 0.04379451274871826,
+        "max": 0.1237451434135437
+      },
+      "phase1_CPU": {
+        "primary": 262144,
+        "shadow_rays": 0,
+        "primary_hits": 103063,
+        "shadow_hits": 0,
+        "node_tests": 3677974,
+        "tri_tests": 2547246,
+        "height_samples": 0,
+        "seconds_CPU": 0.34372942500021963,
+        "coverage": 0.3931541442871094,
+        "material_visibility": [
+          0.1206512451171875,
+          0.0686798095703125,
+          0.18648910522460938,
+          0.00246429443359375,
+          0.01486968994140625
+        ]
+      }
+    },
+    "Actual curled-layer reference": {
+      "motion_rgb_error_to_ref": {
+        "rms": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "motion_rgb_RMS": {
+        "rms": 0.009068410843610764,
+        "p99": 0.04324072599411011,
+        "max": 0.13048270344734192
+      },
+      "phase1_CPU": {
+        "primary": 262144,
+        "shadow_rays": 201352,
+        "primary_hits": 103063,
+        "shadow_hits": 18648,
+        "node_tests": 8098370,
+        "tri_tests": 4604033,
+        "height_samples": 0,
+        "seconds_CPU": 0.6427097860000686,
+        "coverage": 0.3931541442871094,
+        "material_visibility": [
+          0.1206512451171875,
+          0.0686798095703125,
+          0.18648910522460938,
+          0.00246429443359375,
+          0.01486968994140625
+        ]
+      }
+    }
+  },
+  "material_label_order": [
+    "exposed bronze",
+    "oxide",
+    "paint top",
+    "paint underside",
+    "paint edge"
+  ]
+}
