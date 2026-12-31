@@ -1,0 +1,28 @@
+ref 0 flux 0.0740128595274 accepted 0.0731705082719 transmitted 0.0651319761105 blocked 0 captured 0.0651319761105 refused 0
+straight 0 relative_XYZ_RMS 1.47985453779 transmitted 0.0651295256589 blocked 0 captured 0.0651295256589 refused 0
+rgb 0 relative_XYZ_RMS 0.0793400623701 transmitted 0.065135620222 blocked 0 captured 0.065135620222 refused 0
+nine 0 relative_XYZ_RMS 0.0304248179703 transmitted 0.0651294272535 blocked 0 captured 0.0651294272535 refused 0
+thirtyone 0 relative_XYZ_RMS 0.0281391086647 transmitted 0.0651295277937 blocked 0 captured 0.0651295277937 refused 0
+msaa 0 relative_XYZ_RMS 0.0311562410517 transmitted 0.0651294272535 blocked 0 captured 0.0653436003106 refused 0
+densecheck 0 relative_XYZ_RMS 0.00425872041833 transmitted 0.0651317237724 blocked 0 captured 0.0651317237724 refused 0
+ref 1 flux 0.0735394341756 accepted 0.071338413162 transmitted 0.0632695125481 blocked 0 captured 0.0632695125481 refused 0
+straight 1 relative_XYZ_RMS 1.4885345443 transmitted 0.0632650258731 blocked 0 captured 0.0632650258731 refused 0
+rgb 1 relative_XYZ_RMS 0.0853367885284 transmitted 0.0632711481507 blocked 0 captured 0.0632711481507 refused 0
+nine 1 relative_XYZ_RMS 0.0275292959589 transmitted 0.063264923685 blocked 0 captured 0.063264923685 refused 0
+thirtyone 1 relative_XYZ_RMS 0.0245616042193 transmitted 0.0632650277911 blocked 0 captured 0.0632650277911 refused 0
+msaa 1 relative_XYZ_RMS 0.0312821159913 transmitted 0.063264923685 blocked 0 captured 0.0633276930912 refused 0
+densecheck 1 relative_XYZ_RMS 0.00377018921703 transmitted 0.0632688706637 blocked 0 captured 0.0632688706637 refused 0
+ref 2 flux 0.0740128595274 accepted 0.0731705082719 transmitted 0.0651319761105 blocked 0.00871308802188 captured 0.0564188880886 refused 0
+straight 2 relative_XYZ_RMS 1.49810099613 transmitted 0.0651295256589 blocked 0.00770506436366 captured 0.0574244612952 refused 0
+rgb 2 relative_XYZ_RMS 0.083765109201 transmitted 0.065135620222 blocked 0.00871361732226 captured 0.0564220028998 refused 0
+nine 2 relative_XYZ_RMS 0.0314345497601 transmitted 0.0651294272535 blocked 0.00871292071859 captured 0.0564165065349 refused 0
+thirtyone 2 relative_XYZ_RMS 0.0290147313212 transmitted 0.0651295277937 blocked 0.00871293157475 captured 0.056416596219 refused 0
+msaa 2 relative_XYZ_RMS 0.0321469575556 transmitted 0.0651294272535 blocked 0.00871292071859 captured 0.0566472296599 refused 0
+densecheck 2 relative_XYZ_RMS 0.00444530159078 transmitted 0.0651317237724 blocked 0.00871307159443 captured 0.056418652178 refused 0
+{
+  "good": 5167,
+  "TIR_or_up": 492,
+  "side_refused": 341,
+  "max_position": 1.1320634748253781e-14,
+  "max_direction": 5.125396027766235e-16
+}
