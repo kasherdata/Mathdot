@@ -52,6 +52,16 @@ bool sampleCell(Cell const& c,uint64_t seed,StatA&st,V2&out,bool whole=false){
  for(int k=0;k<128;k++){uint64_t x=mix(seed+0x9e3779b97f4a7c15ULL*(k+1));V2 q={lo.x+(hi.x-lo.x)*rand01(x),lo.y+(hi.y-lo.y)*rand01(x^0x6618b4d92ULL)};st.attempts++;if(dot(q,q)<=1&&inside(c.p,q)){out=q;return true;}}
  return false;
 }
+
+bool sampleGroup(PlanA const& R,vector<int>const&G,P p,Sun f,bool two,int id,uint64_t seed,StatA&st,V2&out,bool whole){
+ // Each proposal has a constant acceptance density over the UNION,
+ // not a per-cell capped secondary rejection following an area draw.
+ double total=0;vector<double> box;for(int i:G){auto &c=R.cells[i];double a=(c.hi.x-c.lo.x)*(c.hi.y-c.lo.y);box.push_back(a);total+=a;}
+ for(int k=0;k<128;k++){uint64_t x=mix(seed+0x9e3779b97f4a7c15ULL*(k+1));V2 q;st.attempts++;
+  if(whole){double rho=sqrt(rand01(x)),phi=2*acos(-1)*rand01(x^0x6618b4d92ULL);q={rho*cos(phi),rho*sin(phi)};if(colorID(p,norm(rawdir(f,q)),two)==id){out=q;return true;}continue;}
+  double t=rand01(x)*total;int j=(int)G.size()-1;for(int u=0;u<(int)G.size();u++){t-=box[u];if(t<=0){j=u;break;}}auto &c=R.cells[G[j]];double a=rand01(x^0x6618b4d92ULL),b=rand01(x^0xdc0fd7719ULL);q={c.lo.x+(c.hi.x-c.lo.x)*a,c.lo.y+(c.hi.y-c.lo.y)*b};if(dot(q,q)<=1&&inside(c.p,q)){out=q;return true;}
+ }return false;
+}
 V angularContinuous(P p,Sun f,bool two,bool block,double shift,int B,uint64_t seed){
  V total={};int nr=4,na=B/nr;
  // Continuous equal-area angular strata; importance weight exact cosine Jacobian.
@@ -78,7 +88,7 @@ V analytic(P p,Sun f,bool two,bool block,double shift,int B,uint64_t seed,StatA&
  // on numerical membership/128-candidate refusal discard plan and use
  // independent ordinary RNG. No visibility-dependent acceptance.
  struct Draw{V d;double w;int id;};vector<Draw> draws;
- for(int k:ids)for(int j=0;j<n[k];j++){uint64_t base=mix(seed^mix(uint64_t(k+5)*0x9e3779b97f4a7c15ULL+j));double t=rand01(base)*M[k];int cell=G[k].back();for(int i:G[k]){t-=R.cells[i].A;if(t<=0){cell=i;break;}}V2 q;if(!sampleCell(R.cells[cell],base^0xacc987654ULL,st,q,whole))return fallback();
+ for(int k:ids)for(int j=0;j<n[k];j++){uint64_t base=mix(seed^mix(uint64_t(k+5)*0x9e3779b97f4a7c15ULL+j));V2 q;if(!sampleGroup(R,G[k],p,f,two,k,base^0xacc987654ULL,st,q,whole))return fallback();
    V d=norm(rawdir(f,q));if(colorID(p,d,two)!=k){st.membership++;return fallback();}
    draws.push_back({d,M[k]*wgeom(f,q)/(f.Z*n[k]),k});
  }
