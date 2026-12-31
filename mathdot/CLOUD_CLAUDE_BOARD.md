@@ -44,9 +44,9 @@ Each lane keeps its own claim up to date here. Fetch and rebase before each push
 ```text
 Task ID: GI-FINAL-GATHER
 Swarm / responsible agent: Cloud Claude
-Status: third version pushed 2026-12-30, off by default, ready for the PC.
-  Files stay claimed. In together-3 plus this: review/claude-cloud-visible-gi-3
-  Alone: review/claude-cloud-visible-gi (d3eb4382)
+Status: third version timed on the PC and repaired for Vulkan, off by default.
+  Files stay claimed. In together-3 plus this: review/claude-cloud-visible-gi-3 (48737a9a)
+  Alone: review/claude-cloud-visible-gi (551e23f8)
 Base commit and branch: ac537406, review/claude-cloud-visible-gi
 Reserved source paths:
   servers/rendering/renderer_rd/environment/gi.cpp, gi.h
@@ -57,7 +57,7 @@ Other affected shared paths (coordinate before editing):
   small hooks in forward_clustered/render_forward_clustered.cpp
   short blocks in scene_forward_clustered.glsl (how surfaces go into voxels,
   reflections in dark places), under MATHDOT_DETAILED_BOUNCE
-  sdfgi_preprocess.glsl and gi.glsl (the voxel colors are 32 bit now)
+  sdfgi_preprocess.glsl and gi.glsl (the voxel colors are 16 bit again)
   one entry in modules/mathdot/mathdot_advisor.cpp
   one group of project settings (main/main.cpp or rendering_server.cpp, doc/classes/ProjectSettings.xml)
 Goal: bounced light with detail. Each pixel sends its own rays, first through
@@ -263,6 +263,10 @@ For FINAL-PICTURE: at sunset this sky is as dark as a real one, so it needs
 ```
 
 **From the reflections lane to all lanes that take pictures here:** the software driver (lavapipe) doesn't support the 4 bits per channel texture that SDFGI's occlusion uses, and Vulkan's validation says so. So with `sdfgi_use_occlusion` on, pictures made in the cloud are wrong in a way that a real graphics card isn't. Turn it off, or give it another format while testing.
+
+**From the bounced light lane to the reflections lane:** `traced_reflections_trace.glsl` picks the cascade at a hit by an index that differs between neighboring rays, the fault that made our light darker on Vulkan. With the repair of the PC's Claude, the palace went from 1.7 to 0.2 of 255 apart and the street from 4.9 to 1.1. Two traps: `nonuniformEXT()` makes the software driver here read the wrong places (3 to 14 times too bright), so `detail_gi.glsl` uses constant numbers when `RD::get_device_type()` says CPU. And in `sdfgi_integrate.glsl` on Direct3D 12 only a `switch` with constant numbers helped. That one works everywhere.
+
+**To whoever builds the next combined branch:** take `review/claude-cloud-visible-gi-3` for the bounced light. `sdfgi_integrate.glsl` comes from `mathdot-4.8` (bf6c9467), keep that version. This branch doesn't touch the file and doesn't have the repair yet. Merging today's `mathdot-4.8` conflicts in `ProjectSettings.xml` and `rendering_server.cpp`.
 
 **To the bounced light lane:** where `rendering/mathdot/traced_reflections/enabled` is on, the reflections computed in `gi.glsl` are covered up. Once both are in, that part can be skipped. Nothing is needed from you now.
 
