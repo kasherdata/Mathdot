@@ -60,17 +60,17 @@ dust+=.12*np.exp(-(zz/.20)**2)
 pattern=.85+.15*np.sin(5.9*xx+2*zz)*np.sin(4.7*zz+1)
 manual=np.stack([np.clip(runoff*pattern,0,1),np.clip(damp*pattern,0,1),np.clip(dust*pattern,0,1)],axis=-1)
 manual*=mask[...,None];np.savez_compressed(OUT/'manual.npz',runoff=manual[:,:,0].astype(np.float32),damp=manual[:,:,1].astype(np.float32),dust=manual[:,:,2].astype(np.float32))
-def fit_mean(a,target):
- # Same mean dose over valid wall, preserve support and capped mask range. This
+def fit_mean(a,target,cap):
+ # Same mean dose over valid wall, preserve support and cap at ordinary artist maximum. This
  # prevents a candidate from claiming simply more dirt or saturation as a method win.
  a=np.clip(a,0,1)*mask
  if np.mean(a[mask])<1e-8:return a,0.
  lo,hi=0.,32.
  for i in range(48):
   mid=(lo+hi)/2
-  if np.mean(np.minimum(1,a[mask]*mid))<target:lo=mid
+  if np.mean(np.minimum(cap,a[mask]*mid))<target:lo=mid
   else:hi=mid
- scale=(lo+hi)/2;return np.minimum(1,a*scale),scale
+ scale=(lo+hi)/2;return np.minimum(cap,a*scale),scale
 receipts={}
 def bake(name,vals):
  run,wet,dus=np.moveaxis(vals,-1,0)
@@ -83,8 +83,8 @@ def bake(name,vals):
 bake('aged',np.zeros_like(manual));bake('manual',manual)
 if len(sys.argv)>3:
  c=np.load(sys.argv[3]);fields=[];scales=[]
- for i,k in enumerate(['runoff','damp','dust']):
-  a=np.asarray(c[k],dtype=float);assert a.shape==(N,N) and np.isfinite(a).all();v,s=fit_mean(a,float(np.mean(manual[:,:,i][mask])));fields.append(v);scales.append(s)
+ for i,k in enumerate(['flow','damp','shelter']):
+  a=np.asarray(c[k],dtype=float);assert a.shape==(N,N) and np.isfinite(a).all();v,s=fit_mean(a,float(np.mean(manual[:,:,i][mask])),float(np.max(manual[:,:,i][mask])));fields.append(v);scales.append(s)
  candidate=np.stack(fields,axis=-1);bake('site',candidate);receipts['site']['dose_match_scales']=scales
  # record if support insufficient, do not silently claim equal dose
  receipts['site']['dose_match_max_abs_error']=float(np.max(np.abs(candidate[mask].mean(axis=0)-manual[mask].mean(axis=0))))
