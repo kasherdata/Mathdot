@@ -506,12 +506,17 @@ Known limitations: Forward+ only; see-through things have no motion of their
 ```
 Task ID: CHEAPER-CLOTH-AND-LAMPS
 Owner: Cloud Claude, gap lane
-Status: cloth done, 9ae7b86bd0 on review/claude-cloud-cheaper, from
-  review/claude-cloud-visible-gi-3. Lamp shadows are next on the same branch.
+Status: done. Ready to merge: review/claude-cloud-cheaper at b671054bc6, from
+  review/claude-cloud-visible-gi-3 (cloth is 9ae7b86bd0). Nothing of it is being
+  worked on now.
 Cloth result, six figures: a frame waits 0.3 ms for them on the server here,
   it was 52 to 54 ms. Each figure takes about 2 ms on another core. Not timed on
   Windows. Adds one method to the rendering server, skeleton_bones_set_transforms.
-To time it: mathdot/checks/cloth/README.md, last section.
+Lamp shadows result: the eight brightest lamps get shadow maps by themselves, the
+  rest run at half size: 54 ms instead of 248 ms on a processor at 960 x 540. No
+  graphics card has timed it. New settings lamp_shadows/full_maps and half_size.
+To time them: last section of mathdot/checks/cloth/README.md and of
+  mathdot/checks/lamp-shadows/README.md.
 Shared paths in use: scene/3d/mathdot_cloth_*, mathdot/checks/cloth/,
   mathdot/research/cloth/; after that effects/lamp_shadows.*,
   shaders/effects/lamp_shadows_*, light_storage.cpp, renderer_scene_cull.cpp
