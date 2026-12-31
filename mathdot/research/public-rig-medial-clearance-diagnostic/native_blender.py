@@ -12,7 +12,7 @@ for path in args[1:]:
  for a in arm:
   ad=a.animation_data;print('ACTION',a.name,'active',ad.action.name if ad and ad.action else None,'tracks',[(t.name,t.mute,[(s.action.name,s.frame_start,s.frame_end,s.action_frame_start,s.action_frame_end) for s in t.strips]) for t in ad.nla_tracks] if ad else [],flush=True)
  # Cesium single clip, Fox first active imported clip (parity chooses nearest explicit reference).
- for frame in [0,1]:
+ for frame in [0,1,12,24]:
   sc.frame_set(frame);d=bpy.context.evaluated_depsgraph_get();vs=[]
   for ob in objs:
    ev=ob.evaluated_get(d);me=ev.to_mesh();vs.extend([tuple(ev.matrix_world@v.co) for v in me.vertices]);ev.to_mesh_clear()
