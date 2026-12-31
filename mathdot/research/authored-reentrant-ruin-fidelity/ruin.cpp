@@ -80,16 +80,41 @@ Fval field3(V p,bool macro=false,bool base=false){
   if(s<o.s)o={s,n,i,id};
  }return o;
 }
-struct MeshStats{long long edges_bad=0,verts=0,tris=0;};
-pair<Mesh,MeshStats> extract(double h,bool macro=false){
+
+vector<pair<double,double>> intervals(V e,V d,double maxt,bool macro=false){
+ vector<pair<double,double>> result;
+ for(auto &b:blocks){
+  double lo,hi;V na,nz;if(!clipblock(b,e,d,lo,hi,na,nz))continue;lo=max(lo,0.);hi=min(hi,maxt);if(lo>=hi)continue;
+  vector<pair<double,double>> cut;
+  V p0=e+d*lo,p1=e+d*hi;
+  for(auto&c:b.cuts){
+   if(macro&&!c.macro)continue;
+   double rr=max({c.r.x,c.r.y,c.r.z});
+   if(max(p0.x,p1.x)<c.c.x-rr||min(p0.x,p1.x)>c.c.x+rr||max(p0.y,p1.y)<c.c.y-rr||min(p0.y,p1.y)>c.c.y+rr||max(p0.z,p1.z)<c.c.z-rr||min(p0.z,p1.z)>c.c.z+rr)continue;
+   double a,z;if(clipcut(c,e,d,a,z)&&z>lo&&a<hi)cut.push_back({max(a,lo),min(z,hi)});
+  }
+  sort(cut.begin(),cut.end());double cur=lo;
+  for(auto[a,b]:cut){if(a>cur)result.push_back({cur,a});cur=max(cur,b);}
+  if(cur<hi)result.push_back({cur,hi});
+ }
+ sort(result.begin(),result.end());vector<pair<double,double>> merged;
+ for(auto x:result){if(merged.empty()||x.first>merged.back().second)merged.push_back(x);else merged.back().second=max(merged.back().second,x.second);}
+ return merged;
+}
+vector<double> internal_roots(V a,V b,bool macro=false){
+ auto in=intervals(a,b-a,1.,macro);vector<double> roots;for(auto q:in){if(q.first>1e-10&&q.first<1-1e-10)roots.push_back(q.first);if(q.second>1e-10&&q.second<1-1e-10)roots.push_back(q.second);}return roots;
+}
+
+struct MeshStats{long long edges_bad=0,verts=0,tris=0,root_accept=0,root_refuse=0,zero_faces=0;};
+pair<Mesh,MeshStats> extract(double h,bool macro=false,bool rooted=false){
  // Canonical tetrahedra per cell; common grid-edge vertex cache gives exact same vertex on shared faces.
  V origin={-.23537,-.14531,-.29543};int nx=ceil(.50/h),ny=ceil(.31/h),nz=ceil(.59/h);
  int X=nx+1,Y=ny+1,Z=nz+1;size_t count=size_t(X)*Y*Z;vector<float> s(count);auto id=[&](int i,int j,int k){return (i*Y+j)*Z+k;};
  auto p=[&](int n){int k=n%Z,j=n/Z%Y,i=n/(Y*Z);return origin+V{i*h,j*h,k*h};};
  for(size_t i=0;i<count;i++)s[i]=float(field3(p(i),macro).s);
- Mesh m;unordered_map<uint64_t,int> cache;cache.reserve(800000);
+ Mesh m;MeshStats st;unordered_map<uint64_t,int> cache;cache.reserve(800000);
  const int tet[6][4]={{0,1,3,7},{0,3,2,7},{0,2,6,7},{0,6,4,7},{0,4,5,7},{0,5,1,7}};
- auto vert=[&](int a,int b){if(a>b)swap(a,b);uint64_t key=(uint64_t(a)<<32)|uint32_t(b);auto it=cache.find(key);if(it!=cache.end())return it->second;double t=double(s[a])/(double(s[a])-double(s[b]));V q=p(a)+(p(b)-p(a))*t;int k=m.p.size();m.p.push_back({q,0,0});cache[key]=k;return k;};
+ auto vert=[&](int a,int b){if(a>b)swap(a,b);uint64_t key=(uint64_t(a)<<32)|uint32_t(b);auto it=cache.find(key);if(it!=cache.end())return it->second;double t=double(s[a])/(double(s[a])-double(s[b]));if(rooted){auto roots=internal_roots(p(a),p(b),macro);if(roots.size()==1){t=roots[0];st.root_accept++;}else st.root_refuse++;}V q=p(a)+(p(b)-p(a))*t;int k=m.p.size();m.p.push_back({q,0,0});cache[key]=k;return k;};
  for(int i=0;i<nx;i++)for(int j=0;j<ny;j++)for(int k=0;k<nz;k++){
   int v[8]={id(i,j,k),id(i+1,j,k),id(i,j+1,k),id(i+1,j+1,k),id(i,j,k+1),id(i+1,j,k+1),id(i,j+1,k+1),id(i+1,j+1,k+1)};
   int mask=0;for(int a=0;a<8;a++)mask|=(s[v[a]]<0)<<a;if(mask==0||mask==255)continue;
@@ -97,10 +122,10 @@ pair<Mesh,MeshStats> extract(double h,bool macro=false){
    V N=(cen1/(4-negs)-cen0/negs).unit();vector<int> q;for(int u=0;u<4;u++)for(int w=u+1;w<4;w++)if((s[a[u]]<0)!=(s[a[w]]<0))q.push_back(vert(a[u],a[w]));
    V cen={};for(int x:q)cen=cen+m.p[x].p;cen=cen/q.size();V A=(m.p[q[0]].p-cen).unit(),B=N.cross(A).unit();
    sort(q.begin(),q.end(),[&](int x,int y){V X=m.p[x].p-cen,Y=m.p[y].p-cen;return atan2(X.dot(B),X.dot(A))<atan2(Y.dot(B),Y.dot(A));});
-   for(int w=1;w+1<(int)q.size();w++){array<int,3> z={q[0],q[w],q[w+1]};V vv=(m.p[z[1]].p-m.p[z[0]].p).cross(m.p[z[2]].p-m.p[z[0]].p);if(vv.dot(N)<0)swap(z[1],z[2]);m.t.push_back(z);}
+   for(int w=1;w+1<(int)q.size();w++){array<int,3> z={q[0],q[w],q[w+1]};V vv=(m.p[z[1]].p-m.p[z[0]].p).cross(m.p[z[2]].p-m.p[z[0]].p);if(vv.len()<1e-16)st.zero_faces++;if(vv.dot(N)<0)swap(z[1],z[2]);m.t.push_back(z);}
   }
  }
- MeshStats st;st.verts=m.p.size();st.tris=m.t.size();unordered_map<uint64_t,pair<int,int>> edges;edges.reserve(m.t.size()*2);
+ st.verts=m.p.size();st.tris=m.t.size();unordered_map<uint64_t,pair<int,int>> edges;edges.reserve(m.t.size()*2);
  for(auto t:m.t)for(int j=0;j<3;j++){int a=t[j],b=t[(j+1)%3];auto &q=edges[(uint64_t(min(a,b))<<32)|uint32_t(max(a,b))];q.first++;q.second+=a<b?1:-1;}
  for(auto q:edges)st.edges_bad+=q.second.first!=2||q.second.second!=0;
  return {move(m),st};
@@ -131,6 +156,7 @@ void metric(string tag,int tris,Img const&r,Img const&a,vector<V>const&C,vector<
  double p95=0;if(ang.size()){int i=.95*(ang.size()-1);nth_element(ang.begin(),ang.begin()+i,ang.end());p95=ang[i];}
  printf("%d %d %s %d %lld %.9g %.9g %.9g %.9g %.9g\n",ci,fr,tag.c_str(),tris,ref,double(diff)/max(1LL,uni),sqrt(depth/max(1LL,both)),p95,sqrt(sh/max(1LL,both)),sqrt(im/r.a.size()));fflush(stdout);
 }
+ #ifndef RUIN_NO_MAIN
 int main(int argc,char**argv){
  string out=argv[1];make_blocks();vector<pair<Mesh,MeshStats>> meshes;for(double h:{.009,.0045,.00225}){auto m=extract(h);printf("mesh %.8g %lld %lld %lld\n",h,m.second.verts,m.second.tris,m.second.edges_bad);fflush(stdout);meshes.push_back(move(m));}
  Cam lc=camera({.36,-.48,.49},{0,0,.02},768,510);auto sr=truth(lc,false,false,true),sb=truth(lc,true,true,true),sm=truth(lc,true,false,true);vector<Img> shadows;for(auto&m:meshes)shadows.push_back(raster(m.first,lc,true));
@@ -151,3 +177,5 @@ int main(int argc,char**argv){
   if(fr==1)save(out+"/view"+to_string(ci)+".ref.ppm",Rc,W);
  }
 }
+
+#endif
