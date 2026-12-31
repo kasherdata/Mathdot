@@ -27,7 +27,8 @@ def select(k):
  if not candidates:
   print(json.dumps(dict(kind=k,method='select',safe=False,fallback='stored oct normals')),flush=True);return
  # Choose lowest maximum error subject to practical metadata budget; larger tex count identical.
- z,mb,d0,q,row=min(candidates,key=lambda a:(a[0],a[1]))
+ best=min(a[0] for a in candidates)
+ z,mb,d0,q,row=min([a for a in candidates if a[0]<=best+.1],key=lambda a:(a[1],a[0]))
  b=q.astype('<u4').tobytes();d0['selected']=row;d0['sha256']=hashlib.sha256(b).hexdigest()
  open(os.path.join(OUT,k+'.fused.rgba8'),'wb').write(b);json.dump(d0,open(os.path.join(OUT,k+'.fused.json'),'w'))
  print(json.dumps(dict(kind=k,method='select',safe=True,selection=row,sha256=d0['sha256'])),flush=True)
