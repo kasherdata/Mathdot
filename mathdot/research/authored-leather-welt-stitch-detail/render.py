@@ -149,13 +149,16 @@ def run():
  ob,W,S,mats=setup(p);sc=bpy.context.scene;cd=bpy.data.cameras.new('Satchel detail camera');cd.type='ORTHO';cd.clip_start=.005;cd.clip_end=10
  cam=bpy.data.objects.new('Matched satchel camera',cd);bpy.context.collection.objects.link(cam);sc.camera=cam
  key=light('Warm softbox',(-.38,.28,.52),10,.30,(1,.88,.71),(0,0,.05));rim=light('Grazing cool strip',(.34,.09,.20),6,.19,(.76,.87,1),(0,0,.05));fill=light('Fill',(.12,-.30,.33),2.5,.25,(1,.94,.87),(0,0,.05))
- for view in (['front','macro_rim'] if quick else ['front','grazing','macro','macro_rim']):
-  if view=='front':t=(0,.015,.04);cam.location=(.09,.025,.75);cd.ortho_scale=.34;key.location=(-.38,.28,.52);key.data.energy=10;rim.data.energy=4
+ motion='--motion' in args
+ for view in (['move'+str(i) for i in range(5)] if motion else ['front','macro_rim'] if quick else ['front','grazing','macro','macro_rim']):
+  if view.startswith('move'):
+   j=int(view[-1]);a=(8+14*j)*PI/180;t=(-.105,-.036,.048);cam.location=Vector(t)+Vector((-.45*math.sin(a),.01,.45*math.cos(a)));cd.ortho_scale=.110;key.location=(-.18,.12,.24);key.data.energy=2.2;rim.data.energy=1.8
+  elif view=='front':t=(0,.015,.04);cam.location=(.09,.025,.75);cd.ortho_scale=.34;key.location=(-.38,.28,.52);key.data.energy=10;rim.data.energy=4
   elif view=='grazing':t=(0,.01,.035);cam.location=(.59,.13,.48);cd.ortho_scale=.34;key.location=(-.38,.28,.27);key.data.energy=8;rim.data.energy=6
-  elif view=='macro':t=(-.105,-.036,.048);cam.location=(-.06,-.01,.50);cd.ortho_scale=.105;key.location=(-.20,.12,.24);key.data.energy=3.5;rim.data.energy=3
-  else:t=(-.106,-.038,.048);cam.location=(-.38,.01,.24);cd.ortho_scale=.105;key.location=(.03,-.06,.10);key.data.energy=1.8;rim.data.energy=3
+  elif view=='macro':t=(-.105,-.036,.048);cam.location=(-.06,-.01,.50);cd.ortho_scale=.105;key.location=(-.20,.12,.24);key.data.energy=2.0;rim.data.energy=1.8
+  else:t=(-.106,-.038,.048);cam.location=(-.38,.01,.24);cd.ortho_scale=.105;key.location=(.03,-.06,.10);key.data.energy=.75;rim.data.energy=1.2
   cam_aim(cam,t);aim(key,t);aim(rim,t)
-  for n in ['paint','hybrid','full']:
+  for n in (['paint','full'] if motion else ['paint','hybrid','full']):
    ob.data.materials[0]=mats[n];W.hide_render=n=='paint';S.hide_render=n!='full'
-   res=256 if quick else 384;sc.cycles.samples=24 if quick else 64;sc.cycles.seed=1741;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(view+'_'+n+'.png'));bpy.ops.render.render(write_still=True);print('RENDERED',view,n,flush=True)
+   res=256 if (quick or motion) else 384;sc.cycles.samples=24 if quick else 48 if motion else 64;sc.cycles.seed=1741;sc.render.resolution_x=res;sc.render.resolution_y=res;sc.render.filepath=str(out/(view+'_'+n+'.png'));bpy.ops.render.render(write_still=True);print('RENDERED',view,n,flush=True)
 if __name__=='__main__':run()
