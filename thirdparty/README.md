@@ -28,6 +28,10 @@ Files extracted from upstream source:
 - `ffx_antilag2_dx12.h`
 - `LICENSE.txt`, the terms at the top of that file
 
+Patches:
+
+- `0001-clang-cast.patch`: a cast that Clang for MinGW accepts too
+
 
 ## amd-fsr
 
