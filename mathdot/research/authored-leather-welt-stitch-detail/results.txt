@@ -1,0 +1,73 @@
+BAKE 2048 1024 stitches 140 pitch_mm 4.886868482973491 welt_len 0.7240469377057099 seam_len 0.6841615876162888
+WELT geometry 8856 8856
+STITCH geometry 140 11200 10360
+Time: 00:14.02 (Saving: 00:00.68)
+RENDERED front paint
+Time: 00:10.18 (Saving: 00:00.03)
+RENDERED front hybrid
+Time: 00:07.36 (Saving: 00:00.04)
+RENDERED front full
+Time: 00:07.31 (Saving: 00:00.04)
+RENDERED grazing paint
+Time: 00:10.00 (Saving: 00:00.03)
+RENDERED grazing hybrid
+Time: 00:08.67 (Saving: 00:00.15)
+RENDERED grazing full
+Time: 00:12.00 (Saving: 00:00.04)
+RENDERED macro paint
+Time: 00:11.48 (Saving: 00:00.04)
+RENDERED macro hybrid
+Time: 00:10.15 (Saving: 00:00.04)
+RENDERED macro full
+Time: 00:13.42 (Saving: 00:00.06)
+RENDERED macro_rim paint
+Time: 00:18.48 (Saving: 00:00.12)
+RENDERED macro_rim hybrid
+Time: 00:16.07 (Saving: 00:00.03)
+RENDERED macro_rim full
+WELT geometry 8856 8856
+STITCH geometry 140 11200 10360
+Time: 00:04.14 (Saving: 00:00.33)
+RENDERED move0 paint
+Time: 00:04.21 (Saving: 00:00.01)
+RENDERED move0 full
+Time: 00:06.18 (Saving: 00:00.02)
+RENDERED move1 paint
+Time: 00:05.20 (Saving: 00:00.02)
+RENDERED move1 full
+Time: 00:06.54 (Saving: 00:00.03)
+RENDERED move2 paint
+Time: 00:05.17 (Saving: 00:00.01)
+RENDERED move2 full
+Time: 00:04.94 (Saving: 00:00.01)
+RENDERED move3 paint
+Time: 00:05.36 (Saving: 00:00.06)
+RENDERED move3 full
+Time: 00:06.40 (Saving: 00:00.03)
+RENDERED move4 paint
+Time: 00:06.11 (Saving: 00:00.02)
+RENDERED move4 full
+DISPLAY front paint vs actual rms 0.020622952831493284 MAE 0.005266362854616402 fraction maxchannel>.1 0.022212453454695903
+DISPLAY front hybrid vs actual rms 0.009752611124651787 MAE 0.001443918485888356 fraction maxchannel>.1 0.003736553578816715
+DISPLAY grazing paint vs actual rms 0.025162896927283393 MAE 0.0055357405981994465 fraction maxchannel>.1 0.025319249566451207
+DISPLAY grazing hybrid vs actual rms 0.014392870049444492 MAE 0.0019808980925913903 fraction maxchannel>.1 0.007189027274160492
+DISPLAY macro paint vs actual rms 0.030675180406578482 MAE 0.008509026029706178 fraction maxchannel>.1 0.04109480574324324
+DISPLAY macro hybrid vs actual rms 0.020628799662572236 MAE 0.0028190184669964076 fraction maxchannel>.1 0.009440104166666666
+DISPLAY macro_rim paint vs actual rms 0.05012615104954077 MAE 0.009570534123661038 fraction maxchannel>.1 0.03152126736111111
+DISPLAY macro_rim hybrid vs actual rms 0.027327553609495486 MAE 0.0029386942855846037 fraction maxchannel>.1 0.00958251953125
+ORBIT matched frame 0 RMS 0.022376181689055433
+ORBIT matched frame 1 RMS 0.02118919483392173
+ORBIT matched frame 2 RMS 0.026735974581106083
+ORBIT matched frame 3 RMS 0.03518563680053359
+ORBIT matched frame 4 RMS 0.03935806656586454
+
+INDEPENDENT CALCULATED METRIC/GEOMETRY QA
+WELT+STITCH 140 arclength pitch mm 4.886868482973491 center chord mm min/median/max 4.508855690355149 4.890479812555308 5.252727810455331
+STITCH length mm base min/median/max 2.6821216218008637 3.2571949677163046 3.670644239682478 arch median 4.188193064316545
+radius mm range 0.3402900756126814 0.4591662783559773 endpoint support extent min -0.5891662783559772 max height 1.5131085581551722 nearest welt path sampled mm 4.259736101666546 combined radius max mm 2.759166278355977
+METRIC heldout 12000 constant / local abs width error mm median p95 max
+[0.01708197 0.25268824 1.57908551]
+[0.00016422 0.00920678 0.12645715]
+MIN local singular value range m/UV 0.09344495605417295 0.137412060450921
+ORTHO span m 0.34 thread diameter pixels range 0.7686552296192332 1.0371755934629132 welt diameter px 5.195294117647058 pitch px 5.519286757240648
+ORTHO span m 0.105 thread diameter pixels range 2.488978838767041 3.3584733502608626 welt diameter px 16.822857142857146 pitch px 17.871976166303053
