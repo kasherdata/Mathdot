@@ -1297,3 +1297,11 @@ Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far a
 - **Root motion at the ends.** The mixer took "time minus step" for the previous time and started over at the other end, as for a repeating animation. A ping-pong animation has no such jump: its motion is the pose now minus the pose before, however often it turned. AnimationPlayer was wrong by up to two steps at every turn, AnimationTree by the length of the whole clip. Both now hand the real previous time to the mixer. This covers fades, blending, local root motion, custom timelines, position, turn and scale. MrRenter's patch covered one unblended AnimationPlayer.
 - Tests: `tests/scene/test_fork_animation_pingpong.cpp`, 8 cases; 6 of them fail without the repair. Repeating animations move as before.
 - For other engines: store the previous phase. It can't be worked out from the folded phase and the step.
+
+### 2026-12-31: Four ideas of our own
+
+**RESEARCH**, [novel-math-2026-12-31](research/novel-math-2026-12-31/README.md). Standalone processor tests only.
+
+- Worn ground from every route people might take: one matrix, factored once, gives the wear between all pairs of doors and roads. No cost per frame.
+- Relief with sloped tiles: 12 to 53 % fewer reads than flat min/max tiles. Needs timing on a graphics card.
+- Two failed, see [FAILED_RESULTS.md](research/FAILED_RESULTS.md).

@@ -116,3 +116,10 @@ In PhysicalSkyMaterial, the largest difference is 1 of 255 for the exact formula
 ### anisotropic-ggx-half-product
 
 This is about right results, not speed. Only the Mobile renderer uses half precision, so Forward+ gains nothing. With the Radeon's order of multiplying forced on the software driver, only highlights on brushed metal with a roughness of 0.05 changed: their soft rim turned hard white. At 0.09 and above nothing could be seen. **When to look again:** a Mobile game with polished, brushed metal. Then compute `D` in full precision and end it with `saturateHalf`, as `D_GGX` does.
+
+## Added 2026-12-31: two ideas of our own that didn't work
+
+Numbers and code: [novel-math-2026-12-31](novel-math-2026-12-31/README.md).
+
+- **Pixels that remember their random directions**, to need fewer rays for soft shadows and bounced light. Correcting with the remembered directions made the noise worse, and even perfect knowledge would save only 12 to 29 % of it.
+- **Tilted tiles to skip sun shadow reads:** dropped before building, because sun shadows are too small a part of the frame.
