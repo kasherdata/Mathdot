@@ -54,15 +54,15 @@ static Line boundary(V3 p,double z,int axis,double edge,const Frame&f){
 }
 static double radical(unsigned n){double x=0,w=.5;while(n){x+=w*(n&1);n>>=1;w*=.5;}return x;}
 static void sampled(V3 p,V3 n,const Frame&f,int ns,double rot,bool block,double *out){
- out[0]=out[1]=out[2]=0;double one=2*std::pow(std::sin(std::atan(f.rad)/2),2);
+ out[0]=out[1]=out[2]=0;if(ns==1){sample(p,n,f.s,block,out);return;}double one=2*std::pow(std::sin(std::atan(f.rad)/2),2);
  for(int j=0;j<ns;j++){double cos=1-one*((j+.5)/ns),s=std::sqrt(std::max(0.,1-cos*cos)),phi=6.283185307179586*std::fmod(radical(j)+rot,1.);V3 d=add(mul(f.s,cos),add(mul(f.u,s*std::cos(phi)),mul(f.v,s*std::sin(phi))));double C[3];sample(p,n,d,block,C);for(int k=0;k<3;k++)out[k]+=C[k]/ns;}
 }
 extern "C" void render(int count,const double*PP,const double*NN,double sx,double sy,double alpha,int ns,double rot,int blocker,const double*match,double*out,double*stats,double*bounds){
- Frame f=frame(sx,sy,alpha);
+ Frame f=frame(sx,sy,alpha);std::vector<V3> sample_dirs;if(ns>0){if(ns==1)sample_dirs.push_back(f.s);else{double one=2*std::pow(std::sin(alpha/2),2);for(int j=0;j<ns;j++){double co=1-one*((j+.5)/ns),ss=std::sqrt(std::max(0.,1-co*co)),phi=6.283185307179586*std::fmod(radical(j)+rot,1.);sample_dirs.push_back(add(mul(f.s,co),add(mul(f.u,ss*std::cos(phi)),mul(f.v,ss*std::sin(phi)))));}}}
  #pragma omp parallel for schedule(dynamic,16)
  for(int i=0;i<count;i++){
   V3 p={PP[3*i],PP[3*i+1],PP[3*i+2]},n={NN[3*i],NN[3*i+1],NN[3*i+2]};double *o=out+3*i,*st=stats+4*i,*bo=bounds+3*i;o[0]=o[1]=o[2]=0;bo[0]=bo[1]=bo[2]=0;
-  if(ns!=0){int k=ns<0?std::max(1,int(match[i])):ns;sampled(p,n,f,k,rot,blocker,o);st[0]=k;continue;}
+  if(ns!=0){if(ns>0){for(auto d:sample_dirs){double C[3];sample(p,n,d,blocker,C);for(int k=0;k<3;k++)o[k]+=C[k]/ns;}st[0]=ns;}else{int k=std::max(1,int(match[i]));sampled(p,n,f,k,rot,blocker,o);st[0]=k;}continue;}
   double kap=f.s.z-f.rad*std::hypot(f.u.z,f.v.z);if(kap<=1e-4){st[3]=1;sampled(p,n,f,4096,rot,blocker,o);continue;}
   std::vector<Line> lines;
   auto push=[&](Line l){double h=std::hypot(l.a,l.b);if(h>1e-15&&std::abs(l.c)<h+1e-12)lines.push_back(l);};
@@ -84,6 +84,7 @@ extern "C" void render(int count,const double*PP,const double*NN,double sx,doubl
    nc++;
   }
   if(std::abs(sum-3.14159265358979323846)>1e-8||fail){st[3]=1;sampled(p,n,f,4096,rot,blocker,o);bo[0]=bo[1]=bo[2]=1;}
+  for(int k=0;k<3;k++)bo[k]+=std::abs(3.14159265358979323846-sum)*f.scale+1e-10;
   st[0]=nc;st[1]=lines.size();st[2]=sum;
  }
 }
