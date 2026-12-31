@@ -6,6 +6,7 @@ import numpy as np,math
 RX=.0073;RZ=.0056;ETA=1/1.50
 rng=np.random.default_rng(9224)
 def ray(x,h,angle):
+ if abs(x)>=.00605 or not .00030<h<.00060 or abs(angle)>=math.pi/2:return None
  z=RZ*math.sqrt(1-(x/RX)**2);P=np.array([x,z+h])
  N=np.array([x/RX**2,z/RZ**2]);N/=np.linalg.norm(N);T=np.array([N[1],-N[0]])
  si=ETA*math.sin(angle);co=math.sqrt(1-si*si);D=-co*N+si*T
@@ -34,7 +35,24 @@ def run():
   print('PARALLAX',k,'accept',len(good),'of',len(rows),'zero error um mean/p95/max',*(np.array([e0.mean(),np.quantile(e0,.95),e0.max()])*1e6),'local plane um mean/p95/max',*(np.array([ep.mean(),np.quantile(ep,.95),ep.max()])*1e6),'actual path mm range',path.min()*1e3,path.max()*1e3)
   print('PIXELS at macro 29mm/320 mean error',e0.mean()/.000090625,ep.mean()/.000090625)
  # Positive ray root and base equation check for random known points, and singular edge refusal.
- good=[q for rows in metrics.values() for _,_,_,q in rows if q is not None]
+ good=[(x,h,a,q) for rows in metrics.values() for x,h,a,q in rows if q is not None]
+ # Independent numerical ray root between entry point and closest approach.
+ from scipy.optimize import brentq
+ dif=[]
+ for x,h,a,q in good[::17]:
+  z=RZ*math.sqrt(1-(x/RX)**2);P=np.array([x,z+h]);N=np.array([x/RX**2,z/RZ**2]);N/=np.linalg.norm(N);T=np.array([N[1],-N[0]])
+  st=ETA*math.sin(a);D=-math.sqrt(1-st*st)*N+st*T
+  f=lambda t: ((P[0]+t*D[0])/RX)**2+((P[1]+t*D[1])/RZ)**2-1
+  minimum=-np.dot(P/np.array([RX,RZ]),D/np.array([RX,RZ]))/np.dot(D/np.array([RX,RZ]),D/np.array([RX,RZ]))
+  root=brentq(f,0,minimum,xtol=1e-15);dif.append(abs(root-q[2]))
+ print('INDEPENDENT brentq',len(dif),'max path error um',max(dif)*1e6)
+ print('REFUSE outside/overthick/reverse',ray(.0062,.0004,0),ray(0,.001,0),ray(0,.0004,1.7))
+ # Authored sinusoidal pigment test; same fixed local footprint model for all candidates.
+ for pitch in [.00020,.00050,.0010]:
+  X=np.array([x for x,_,_,q in good]);E=np.array([q[0] for _,_,_,q in good]);Q=np.array([q[1] for _,_,_,q in good])
+  for width in [.000090625,.0005]:
+   amplitude=.10*np.sinc(width/pitch);A=amplitude*np.sin(2*np.pi*E/pitch);B=amplitude*np.sin(2*np.pi*X/pitch);C=amplitude*np.sin(2*np.pi*Q/pitch)
+   print('AUTHORED PIGMENT pitch mm/footprint mm',pitch*1000,width*1000,'zero/plane RMS',np.sqrt(np.mean((A-B)**2)),np.sqrt(np.mean((A-C)**2)))
  for h in [.00036,.000535]:
   for a in [0,60,80]:
    q=ray(0.,h,a*math.pi/180);print('CENTER',h*1e3,a,'intersection x mm',q[0]*1e3,'plane x mm',q[1]*1e3)
