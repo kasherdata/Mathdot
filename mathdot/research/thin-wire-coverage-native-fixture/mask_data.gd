@@ -2,8 +2,9 @@ extends RefCounted
 # Read only original synthetic fixture packets and exact native module output.
 static func digest(data: PackedByteArray) -> String:
  var h:=HashingContext.new()
- assert(h.start(HashingContext.HASH_SHA256)==OK)
- assert(h.update(data)==OK)
+ var start_err:=h.start(HashingContext.HASH_SHA256)
+ var update_err:=h.update(data)
+ assert(start_err==OK and update_err==OK)
  return h.finish().hex_encode()
 static func packet(v: Dictionary) -> PackedByteArray:
  var raw:=Marshalls.base64_to_raw(str(v.gzip_base64)).decompress(int(v.bytes),FileAccess.COMPRESSION_GZIP)
@@ -31,9 +32,11 @@ static func alpha_image(d: Dictionary, mode: String, bc3: bool=false) -> Image:
   ProjectSettings.set_setting("rendering/mathdot/correct_cutout_coverage",false)
   ProjectSettings.set_setting("rendering/mathdot/match_filtered_cutout_area",mode=="area")
   # Dynamic call permits static parse on official Godot; actual Mathdot extension required.
-  assert(im.call("generate_mipmaps",false,mode!="plain",float(d.threshold))==OK)
+  var mip_err=im.call("generate_mipmaps",false,mode!="plain",float(d.threshold))
+  assert(mip_err==OK)
  if bc3:
-  assert(im.compress(Image.COMPRESS_S3TC)==OK)
+  var bc_err:=im.compress(Image.COMPRESS_S3TC)
+  assert(bc_err==OK)
   assert(im.get_format()==Image.FORMAT_DXT5,"native BC3 result unavailable; do not silently decode")
  print("alpha ",d.kind," ",mode," bc3=",bc3," bytes=",im.get_data().size()," SHA=",digest(im.get_data()))
  return im
