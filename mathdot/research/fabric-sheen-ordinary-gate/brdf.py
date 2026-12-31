@@ -101,6 +101,28 @@ def charlie_shade(g,albedo,roughness,specular,anisotropy,sheen_rgb,sheen_roughne
     S=np.clip(1-maxc*np.maximum(E_l,E_v),0,1)
     term=charlie_nl(g["nl"],g["nv"],g["nh"],sheen_roughness)
     return base*S[...,None]+term[...,None]*c*np.asarray(light_rgb)*np.asarray(visibility)[...,None]+common*S[...,None]
+def mathdot_piece_nl(g,fuzz):
+    # Current merged MathdotShaders cloth_sheen source, mathdot_shaders.cpp.
+    # One power, direct fuzzy lobe only, documented custom light() replaces native base.
+    nl=np.clip(g["nl"],0,1);nv=np.clip(np.abs(g["nv"]),.001,1);nh=np.clip(g["nh"],0,1)
+    q=1/np.clip(float(fuzz),.2,1.)
+    D=(2+q)*np.maximum(1-nh*nh,1e-5)**(.5*q)/(2*math.pi)
+    return D*nl/(4*np.maximum(nl+nv-nl*nv,1e-20))
+def mathdot_piece_shade(g,albedo,sheen_rgb,fuzz,visibility=1.,light_rgb=(1,1,1),ambient=0.):
+    # Documented example: Lambert diffuse plus additive sheen, not native PBR+sheen.
+    nl=np.clip(g["nl"],0,1);albedo=np.asarray(albedo,float);c=np.asarray(sheen_rgb,float)
+    vis=np.asarray(visibility,float)[...,None];light=np.asarray(light_rgb,float)
+    return (albedo*nl[...,None]/math.pi+mathdot_piece_nl(g,fuzz)[...,None]*c)*light*vis+albedo*np.asarray(ambient,float)
+def piece_reflectance(fuzz,mu,nu=128,phi_n=512):
+    x,w=leggauss(nu);lmu=(x+1)/2;w=w/2;ph=(np.arange(phi_n)+.5)*2*math.pi/phi_n
+    xx=np.sqrt(1-lmu*lmu)[:,None]*np.cos(ph)[None,:];yy=np.sqrt(1-lmu*lmu)[:,None]*np.sin(ph)[None,:]
+    out=[]
+    for v in np.asarray(mu,float):
+        vx=np.sqrt(max(0,1-v*v));hz=lmu[:,None]+v;nh=hz/np.maximum(np.sqrt((xx+vx)**2+yy**2+hz**2),1e-20)
+        q=mathdot_piece_nl({"nl":lmu[:,None],"nv":v,"nh":nh},fuzz)
+        out.append(np.sum(q*w[:,None])*2*math.pi/phi_n)
+    return np.asarray(out)
+
 def tone(a):
     a=np.maximum(np.asarray(a,float),0);return a/(1+a)
 def metrics(a,b,mask=None):
@@ -118,7 +140,9 @@ def numeric_controls(table):
         worst=max(worst,float(np.max(np.abs(ref-val))));worstE=max(worstE,float(np.max(ref)))
     nv=rng.uniform(.002,1,10000);nl=rng.uniform(.002,1,10000);nh=rng.uniform(0,1,10000)
     a=charlie_nl(nl,nv,nh,.4)/nl;b=charlie_nl(nv,nl,nh,.4)/nv
-    return {"table_shape":list(table.values.shape),"table_max":float(table.values.max()),"independent_max_reflectance":worstE,
+    pmax=0.;pmu=np.r_[np.geomspace(.0001,.1,45),np.linspace(.1,1,45)]
+    for fuzz in [.2,.3,.5,.7,1.]:pmax=max(pmax,float(piece_reflectance(fuzz,pmu).max()))
+    return {"existing_piece_independent_white_sheen_max":pmax,"table_shape":list(table.values.shape),"table_max":float(table.values.max()),"independent_max_reflectance":worstE,
         "dense_quadrature_lookup_abs_error":worst,"reciprocity_max_relative":float(np.max(np.abs(a-b)/np.maximum(1,np.abs(a))))}
 if __name__=="__main__":
     t=SheenTable();print(json.dumps(numeric_controls(t),indent=2))
