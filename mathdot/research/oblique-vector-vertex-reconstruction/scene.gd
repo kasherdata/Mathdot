@@ -77,15 +77,15 @@ func full(k:String)->ArrayMesh:
 	return mesh
 func material(k:String,mode:int)->ShaderMaterial:
 	var row=manifest[k]
-	var packed=read_image(k,".packed.rgba8",Image.FORMAT_RGBA8,256,int(row.packed.bytes)/1024)
-	var normal=read_image(k,".normal.rg8",Image.FORMAT_RG8,M,M)
-	var direct=read_image(k,".direct.rgba_half",Image.FORMAT_RGBAH,M,M)
 	var m=ShaderMaterial.new()
 	m.shader=load("res://vertex.gdshader")
 	assert(m.shader!=null)
-	m.set_shader_parameter("packed_tex",ImageTexture.create_from_image(packed))
-	m.set_shader_parameter("normal_tex",ImageTexture.create_from_image(normal))
-	m.set_shader_parameter("direct_tex",ImageTexture.create_from_image(direct))
+	if mode==0 or mode==1:
+		m.set_shader_parameter("packed_tex",ImageTexture.create_from_image(read_image(k,".packed.rgba8",Image.FORMAT_RGBA8,256,int(row.packed.bytes)/1024)))
+	if mode==1:
+		m.set_shader_parameter("normal_tex",ImageTexture.create_from_image(read_image(k,".normal.rg8",Image.FORMAT_RG8,M,M)))
+	if mode==2:
+		m.set_shader_parameter("direct_tex",ImageTexture.create_from_image(read_image(k,".direct.rgba_half",Image.FORMAT_RGBAH,M,M)))
 	var c=PackedVector2Array()
 	for v in row.coeff:c.append(Vector2(v[0],v[1]))
 	m.set_shader_parameter("coeff",c)
@@ -111,6 +111,9 @@ func go():
 		for k in ["ornate","ornate_chip"]:
 			var mesh=full(k)
 			var m=material(k,0)
+			for md in [1,2,3]:
+				var mm=material(k,md)
+				assert(mm.shader.code.contains("normal_at"))
 			assert(m.shader.code.contains("normal_at"))
 			var p=dir.path_join(k+".native.res")
 			assert(ResourceSaver.save(mesh,p)==OK)
