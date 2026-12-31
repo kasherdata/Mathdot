@@ -352,5 +352,15 @@
       "Source inspiration (not verified theorem or integrated proof): [constantterm/gln RadialBumpMoments.lean at exact pin](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/FormsAsCovers/FormsAtInfinity/Patch/RadialBumpMoments.lean), blob 6162fde248a31b3048b68197fc0bf332f954d7ee, lines 26–35 moment scaling, 51–76 radial cancellation and 78–106 signed annular moment-zero construction. New independent engineering analogue, not a theorem deduction from unverified source. Source reviewed textually, Lean not executed.",
       "Independent finite radial polynomial moment identity, positive isotropic disk; actual CPU rendered ornament and 960 queries, 99 admit interior/exterior, numerical crossing ≤6.45e−6; strong 1024² gather visually close and ordinary prefiltered 1D radial LUT practical fixed-scale; anisotropic reject, HOLD runtime, no theorem verification."
     ]
+  },
+  {
+    "dir": "gln-source-intake-312",
+    "ref": "c0ebc856e5f178a8594025f42861b79170a48a0b",
+    "sha": "0333bae2d9bc621e63bf5218a78a7faa640cfac8",
+    "err": false,
+    "lines": [
+      "Public GLn pin 9924a353b78b2920c20fdf585ae0e302d6206451, GaussianModel/AllRanks/Families/FourierMotzkin.lean L18–40,55–75,92–104 finite rational inequality elimination/positive feasibility defects. Actual source screened textually; no Lean proof verification. Exact selected paths and anchors in archived TSV.",
+      "Independent finite cloud correction: 3D coarse mean operator Kronecker of SPD tridiagonal; unique exact un-clipped solution inadmissible on 243150/524288 densities, residual mean ≤6.66e−16. Warm start improves early residual but final density RMS slightly worse. HOLD quality/runtime; no GPU. Sixth dedicated intake 312 modules/618 anchors, distinct path reference lower bound410."
+    ]
   }
 ]
