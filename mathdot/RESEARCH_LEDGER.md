@@ -1288,3 +1288,12 @@ Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far a
 - `nonuniformEXT()` was enough for another shader with the same fault, but not here. Test both drivers after such a change, instead of trusting the qualifier.
 - A real game's hall with SDFGI: 10.4 ms per frame with and without. The floor got at most 4 of 255 brighter.
 - For other engines: never index an array of textures by a per-ray result without checking it on each driver.
+
+### 2026-12-30: Simplified models look closer to the original when their points may move
+
+**MEASURED on the processor, not built.** Thinning rings along their own curves (Dots, `review/nested-curve-lod-geomorph`) and Godot's use of meshoptimizer come out about even at the same triangle count: Dots' way is up to 14% closer at 76,064 and 38,032 triangles, 7 to 12% worse at 19,016. `meshopt_simplifyWithUpdate`, already in `thirdparty/meshoptimizer` and unused by Godot, beats both: the difference from the full model falls by 33 to 49% on the ring ornament, and by 10 to 53% on a scanned bunny, a teapot and a turned column.
+
+- Why: choosing only among points on a round surface puts every flat face inside it, so round things shrink. Moved points balance inside and outside.
+- Cost: every level needs its own points instead of sharing one set. Texture coordinates and skin weights must be carried along.
+- For a new engine: store points per level (or per cluster) from the start, and let the simplifier move them.
+- Numbers and code: `mathdot/checks/ring-simplification/`.
