@@ -1,0 +1,4 @@
+/workspace/scratch/6ad32e86360f/normal-qa/optimize.py:18: RuntimeWarning: overflow encountered in divide
+  q0=np.rint((z-ql)/span*qmax).astype(np.int32);qref=np.rint(np.clip((chart_encode(ref,r,typ).astype(np.float32)-ql)/span*qmax,0,qmax)).astype(np.int32)
+/workspace/scratch/6ad32e86360f/normal-qa/optimize.py:18: RuntimeWarning: overflow encountered in multiply
+  q0=np.rint((z-ql)/span*qmax).astype(np.int32);qref=np.rint(np.clip((chart_encode(ref,r,typ).astype(np.float32)-ql)/span*qmax,0,qmax)).astype(np.int32)
