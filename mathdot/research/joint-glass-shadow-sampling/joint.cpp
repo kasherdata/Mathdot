@@ -25,15 +25,18 @@ V tint(int k){V a=palette[k/6],b=palette[k%6];for(int i=0;i<3;i++)a[i]*=b[i];ret
 bool visible(P p,V d,double move,bool blocker){if(!blocker)return true;double x=p[0]+d[0]/d[1],z=p[1]+d[2]/d[1];bool b1=x>=-.35+move&&x<=.28+move&&z>=-.57&&z<=.57;double x2=p[0]+1.4*d[0]/d[1],z2=p[1]+1.4*d[2]/d[1];bool b2=x2>=-.83&&x2<=-.77&&z2>=-.35+move&&z2<=.60+move;return !(b1||b2);}
 struct Group{double w=0;vector<int> atoms;};
 int pick(Group const&g,vector<Atom> const&A,double u){double t=u*g.w,s=0;for(int i:g.atoms){s+=A[i].w;if(s>=t)return i;}return g.atoms.back();}
-struct Eval{V truth={},mu={},product={},angular={},color={},mid={},lo={},hi={},looseLo={},looseHi={};double v=0;int groups=0,queries=0;bool supported=true,gate=false,looseGate=false;};
+struct Eval{V truth={},mu={},product={},angular={},color={},cv={},mid={},lo={},hi={},looseLo={},looseHi={};double v=0;int groups=0,queries=0;bool supported=true,gate=false,looseGate=false;};
 double maxdiff(V a,V b){double e=0;for(int k=0;k<3;k++)e=max(e,abs(a[k]-b[k]));return e;}
 Eval eval(P p,vector<Atom> const&A,int N,double move,bool two,bool blocker,int budget,uint64_t seed){
- Eval out;array<Group,36> G;int nr=budget==16?4:4,na=budget/nr;vector<Group> angular(nr*na);vector<int> ids(A.size());
- for(int i=0;i<(int)A.size();i++){auto a=A[i];int id=colorID(p,a.d,two);ids[i]=id;auto &g=G[id];g.w+=a.w;g.atoms.push_back(i);int j=(a.r*nr/N)*na+(a.a*na/N);angular[j].w+=a.w;angular[j].atoms.push_back(i);V c=tint(id);out.mu=add(out.mu,mul(c,a.w));if(visible(p,a.d,move,blocker)){out.truth=add(out.truth,mul(c,a.w));out.v+=a.w;}}
+ Eval out;array<Group,36> G;int nr=budget==16?4:4,na=budget/nr;vector<Group> angular(nr*na),paired(nr*(na/2));vector<V> cm(paired.size());vector<int> ids(A.size());
+ for(int i=0;i<(int)A.size();i++){auto a=A[i];int id=colorID(p,a.d,two);ids[i]=id;auto &g=G[id];g.w+=a.w;g.atoms.push_back(i);int j=(a.r*nr/N)*na+(a.a*na/N);angular[j].w+=a.w;angular[j].atoms.push_back(i);V c=tint(id);int pairidx=(a.r*nr/N)*(na/2)+(a.a*(na/2)/N);paired[pairidx].w+=a.w;paired[pairidx].atoms.push_back(i);cm[pairidx]=add(cm[pairidx],mul(c,a.w));out.mu=add(out.mu,mul(c,a.w));if(visible(p,a.d,move,blocker)){out.truth=add(out.truth,mul(c,a.w));out.v+=a.w;}}
  out.product=mul(out.mu,out.v); // exact visibility marginal ORACLE only.
  // Strong ordinary joint angular stratification, actual color and actual
  // opaque visibility from the same sampled direction; no marginal oracle.
  for(int j=0;j<(int)angular.size();j++){auto &g=angular[j];int i=pick(g,A,rand01(seed+0x9e3779b97f4a7c15ULL*(j+1)));if(visible(p,A[i].d,move,blocker))out.angular=add(out.angular,mul(tint(ids[i]),g.w));}
+ // Cross-fit unbiased two-ray control variate. Exact authored local color
+ // means are known; independent paired directions supply actual opaque visibility.
+ for(int j=0;j<(int)paired.size();j++){auto &g=paired[j];int i=pick(g,A,rand01(seed^mix(111111ULL+j*2))),k=pick(g,A,rand01(seed^mix(111112ULL+j*2)));double a=visible(p,A[i].d,move,blocker),b=visible(p,A[k].d,move,blocker);V x=tint(ids[i]),y=tint(ids[k]);out.cv=add(out.cv,add(mul(cm[j],.5*(a+b)),mul(add(x,mul(y,-1)),.5*g.w*(a-b))));}
  // Tight deterministic interval conditional on actual exact v. For each
  // channel rearrange visibility mass to lowest/highest available tint.
  // The sampled geometry's visibility is NOT used beyond oracle total.
@@ -59,25 +62,25 @@ Eval eval(P p,vector<Atom> const&A,int N,double move,bool two,bool blocker,int b
 }
 using Image=vector<V>;
 void save(Image const&im,string p){ofstream f(p,ios::binary);f.write((char*)im.data(),im.size()*sizeof(V));}
-struct Stats{double E[4]={},count=0,peak=0,errgate=0;long gate=0,loose=0,query=0,active=0,fallback=0,partial=0,partialgate=0,partialloose=0;};
+struct Stats{double E[5]={},count=0,peak=0,errgate=0;long gate=0,loose=0,query=0,active=0,fallback=0,partial=0,partialgate=0,partialloose=0,negativeCV=0,upperCV=0;};
 void accum(Stats& s,Eval const&e){
- V vals[]={e.product,e.angular,e.color,e.mid};for(int k=0;k<4;k++)for(int j=0;j<3;j++)s.E[k]+=pow(vals[k][j]-e.truth[j],2);
- s.count++;s.peak=max(s.peak,maxdiff(e.truth,e.product));s.gate+=e.gate;s.loose+=e.looseGate;s.query+=e.queries;s.active+=e.groups;s.fallback+=!e.supported;if(e.v>1e-9&&e.v<1-1e-9){s.partial++;s.partialgate+=e.gate;s.partialloose+=e.looseGate;}if(e.gate)s.errgate=max(s.errgate,maxdiff(e.mid,e.truth));}
-void stats(Stats const&s){cout<<" queries "<<s.count<<" oracle_product/angular/color/oracle_mid_RMS ";for(double x:s.E)cout<<sqrt(x/(3*s.count))<<" ";cout<<" product_max "<<s.peak<<" gate "<<s.gate<<" loose_gate "<<s.loose<<" partial "<<s.partial<<" partial_gate "<<s.partialgate<<" partial_loose "<<s.partialloose<<" gate_max "<<s.errgate<<" mean_visibility_queries "<<s.query/s.count<<" mean_classes "<<s.active/s.count<<" class_fallback "<<s.fallback;}
+ V vals[]={e.product,e.angular,e.color,e.mid,e.cv};for(int k=0;k<5;k++)for(int j=0;j<3;j++)s.E[k]+=pow(vals[k][j]-e.truth[j],2);
+ s.count++;s.negativeCV+=min({e.cv[0],e.cv[1],e.cv[2]})<-1e-12;s.upperCV+=(e.cv[0]>e.mu[0]+1e-12||e.cv[1]>e.mu[1]+1e-12||e.cv[2]>e.mu[2]+1e-12);s.peak=max(s.peak,maxdiff(e.truth,e.product));s.gate+=e.gate;s.loose+=e.looseGate;s.query+=e.queries;s.active+=e.groups;s.fallback+=!e.supported;if(e.v>1e-9&&e.v<1-1e-9){s.partial++;s.partialgate+=e.gate;s.partialloose+=e.looseGate;}if(e.gate)s.errgate=max(s.errgate,maxdiff(e.mid,e.truth));}
+void stats(Stats const&s){cout<<" queries "<<s.count<<" oracle_product/angular/color/oracle_mid/crossfit_RMS ";for(double x:s.E)cout<<sqrt(x/(3*s.count))<<" ";cout<<" product_max "<<s.peak<<" gate "<<s.gate<<" loose_gate "<<s.loose<<" partial "<<s.partial<<" partial_gate "<<s.partialgate<<" partial_loose "<<s.partialloose<<" gate_max "<<s.errgate<<" mean_visibility_queries "<<s.query/s.count<<" mean_classes "<<s.active/s.count<<" class_fallback "<<s.fallback<<" crossfit_negative "<<s.negativeCV<<" crossfit_above_pane_mean "<<s.upperCV;}
 int main(int argc,char**argv){assert(argc==2);string out=argv[1];cout<<setprecision(11);
  // Actual receiver image, finite directional disk and known moving blockers.
- for(int f=0;f<3;f++){double a=f?3:.25;V s=norm(f==2?V{.39,1,.11}:V{.35,1,.18});double move=f==2?.16:0.;bool two=f==2;auto A=disk(s,a,32);const int W=256,H=176;Image truth(W*H),product(W*H),angular(W*H),color(W*H),oracle(W*H),bound(W*H);Stats st;
- for(int j=0;j<H;j++)for(int i=0;i<W;i++){P p={-2.5+5*(i+.5)/W,-2+4*(j+.5)/H};int k=j*W+i;auto e=eval(p,A,32,move,two,true,16,12345+uint64_t(k)*73471);truth[k]=e.truth;product[k]=e.product;angular[k]=e.angular;color[k]=e.color;oracle[k]=e.gate?e.mid:e.angular;bound[k]={maxdiff(e.lo,e.hi),0,0};accum(st,e);}
- cout<<"scene "<<f;stats(st);cout<<"\n";save(truth,out+"/truth-"+to_string(f)+".bin");save(product,out+"/product-"+to_string(f)+".bin");save(angular,out+"/angular-"+to_string(f)+".bin");save(color,out+"/color-"+to_string(f)+".bin");save(oracle,out+"/oracle-"+to_string(f)+".bin");save(bound,out+"/bound-"+to_string(f)+".bin");
+ for(int f=0;f<3;f++){double a=f?3:.25;V s=norm(f==2?V{.39,1,.11}:V{.35,1,.18});double move=f==2?.16:0.;bool two=f==2;auto A=disk(s,a,32);const int W=256,H=176;Image truth(W*H),product(W*H),angular(W*H),color(W*H),oracle(W*H),bound(W*H),cv(W*H);Stats st;
+ for(int j=0;j<H;j++)for(int i=0;i<W;i++){P p={-2.5+5*(i+.5)/W,-2+4*(j+.5)/H};int k=j*W+i;auto e=eval(p,A,32,move,two,true,16,12345+uint64_t(k)*73471);truth[k]=e.truth;product[k]=e.product;angular[k]=e.angular;color[k]=e.color;oracle[k]=e.gate?e.mid:e.angular;bound[k]={maxdiff(e.lo,e.hi),0,0};cv[k]=e.cv;accum(st,e);}
+ cout<<"scene "<<f;stats(st);cout<<"\n";save(truth,out+"/truth-"+to_string(f)+".bin");save(product,out+"/product-"+to_string(f)+".bin");save(angular,out+"/angular-"+to_string(f)+".bin");save(color,out+"/color-"+to_string(f)+".bin");save(oracle,out+"/oracle-"+to_string(f)+".bin");save(bound,out+"/bound-"+to_string(f)+".bin");save(cv,out+"/crossfit-"+to_string(f)+".bin");
  }
  // Motion and edge-rich probes, multiple independent seed repeats, compare
  // discrete reference convergence (not continuum proof), real visibility oracle.
- Stats a16,a32;double conv=0,tmA=0,tmC=0;vector<V> prevR,prevA,prevC;
- for(int frame=0;frame<9;frame++){double m=-.08+.02*frame;V s=norm({.35+.004*frame,1,.18-.002*frame});auto A=disk(s,3,32),B=disk(s,3,64);vector<V> R,U,C;
+ Stats a16,a32;double conv=0,tmA=0,tmC=0,tmV=0;vector<V> prevR,prevA,prevC,prevV;
+ for(int frame=0;frame<9;frame++){double m=-.08+.02*frame;V s=norm({.35+.004*frame,1,.18-.002*frame});auto A=disk(s,3,32),B=disk(s,3,64);vector<V> R,U,C,VV;
  for(int i=0;i<200;i++){double z=-.85+1.7*rand01(i+951);double x=-.70+(i%2?.04:-.04)+.18*(rand01(i+17)-.5);P p={x,z};
- auto e=eval(p,A,32,m,frame>=5,true,16,999+i*117);auto e2=eval(p,A,32,m,frame>=5,true,32,999+i*117);accum(a16,e);accum(a32,e2);R.push_back(e.truth);U.push_back(e.angular);C.push_back(e.color);
+ auto e=eval(p,A,32,m,frame>=5,true,16,999+i*117);auto e2=eval(p,A,32,m,frame>=5,true,32,999+i*117);accum(a16,e);accum(a32,e2);R.push_back(e.truth);U.push_back(e.angular);C.push_back(e.color);VV.push_back(e.cv);
  if(i<24){auto e4=eval(p,B,64,m,frame>=5,true,16,999+i*117);conv=max(conv,maxdiff(e.truth,e4.truth));}
  }
- if(frame)for(int i=0;i<200;i++)for(int k=0;k<3;k++){double d=R[i][k]-prevR[i][k];tmA+=pow((U[i][k]-prevA[i][k])-d,2);tmC+=pow((C[i][k]-prevC[i][k])-d,2);}prevR=R;prevA=U;prevC=C;
- }cout<<"motion16";stats(a16);cout<<"\nmotion32";stats(a32);cout<<"\nref_convergence_max "<<conv<<" temporal_RMS_angular "<<sqrt(tmA/(8*200*3))<<" color "<<sqrt(tmC/(8*200*3))<<"\n";
+ if(frame)for(int i=0;i<200;i++)for(int k=0;k<3;k++){double d=R[i][k]-prevR[i][k];tmA+=pow((U[i][k]-prevA[i][k])-d,2);tmC+=pow((C[i][k]-prevC[i][k])-d,2);tmV+=pow((VV[i][k]-prevV[i][k])-d,2);}prevR=R;prevA=U;prevC=C;prevV=VV;
+ }cout<<"motion16";stats(a16);cout<<"\nmotion32";stats(a32);cout<<"\nref_convergence_max "<<conv<<" temporal_RMS_angular "<<sqrt(tmA/(8*200*3))<<" color "<<sqrt(tmC/(8*200*3))<<" crossfit "<<sqrt(tmV/(8*200*3))<<"\n";
 }
