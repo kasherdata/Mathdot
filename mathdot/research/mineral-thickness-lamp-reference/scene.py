@@ -33,7 +33,8 @@ def slabmat(thick,mode):
     # Common practical material mapping from measured diffuse attenuation length, not exact random-walk σ conversion.
     p.inputs['Subsurface Scale'].default_value=.01
     p.inputs['Subsurface Radius'].default_value=tuple(DMFP/.01)
-    p.inputs['Subsurface IOR'].default_value=1.01 # near-index-matched bulk comparator
+    p.inputs['IOR'].default_value=1.01 # near-index-matched bulk comparator
+    if p.inputs.get('Subsurface IOR') is not None:p.inputs['Subsurface IOR'].default_value=1.01
     p.inputs['Subsurface Anisotropy'].default_value=0
  if mode in ['pbr','sss']:base=p.outputs['BSDF']
  if mode=='sheet':
