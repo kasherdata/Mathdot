@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,285 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,315 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -188,3 +188,7 @@ Prior canonical pin `846e3e53e3891df9be72a3e268f2113707039e6e`. Independently re
 ## 69th batch
 
 Prior canonical pin `380a5d268c75f9592e2667763d1b889002a20034`. Independently refetched TSV01–68+17 separate IDs exactly2,256,29 unique new entries zero overlap. [Exact oscillatory basis source receipt](https://github.com/kasherdata/Mathdot/tree/7e93e243cd1d1a09f2495ddaa7531dd134aebf19/mathdot/research/public-proof-intake-grumbus-2285-oscillatory-basis), TSV69 blob e18afd733494f2ed3b3a29bcde8cf05462f7e81e,58 actual anchors register c7a5dee96d376bdad4947d45be90b94bc8189cb2,26,653 split lines. **2,285/11,003 cumulative, 8,718 remaining.** Future dedup01–69+17 union. Finite known oscillatory quadrature Filon/Levin standard, Procrustes basis alignment rotates coefficients jointly, smooth Hermite defect not arbitrary global animation guarantee. No proof verification, engine or hardware/performance claim.
+
+## 70th batch
+
+Prior canonical pin `44654ff565be0e57c366240ff31ce9a5ada72980`. Independently refetched TSV01–69+17 separate IDs exactly2,285;30 unique new rows zero overlap. [Exact fading structure source receipt](https://github.com/kasherdata/Mathdot/tree/f80b3b215ae69f01781910da63761ac30fab38e9/mathdot/research/public-proof-intake-grumbus-2315-fading-structure), TSV70 verbatim blob ea801b7b562a4d8e801dac8eacc4260e654ec89a,60 actual anchors register038e94fac43577ac7f5a38ff07f1e85ac5f303f9,29,745 split module lines. **2,315/11,003 cumulative, 8,688 remaining.** Future dedup01–70+17 union. Conditional harmonic graph extension and linear causal filter recurrence/fading history; ordinary stable exact methods strong, no nonlinear super-res, positivity or physics extrapolation. No proof/GPU/engine/performance validation.
