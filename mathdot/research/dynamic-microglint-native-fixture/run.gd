@@ -23,6 +23,7 @@ var cache_tex: RID
 var mask_tex: RID
 var out_tex: RID
 var sampler: RID
+var nearest_sampler: RID
 var update_shader: RID
 var update_pipeline: RID
 var update_set: RID
@@ -175,7 +176,7 @@ func run()->void:
         fail("Generated source/metadata sizes invalid")
         return
     var mem_before={"textures":rd.get_memory_usage(RenderingDevice.MEMORY_TEXTURES),"buffers":rd.get_memory_usage(RenderingDevice.MEMORY_BUFFERS)}
-    source_tex=tex2d(512,512,RenderingDevice.DATA_FORMAT_R8G8_UNORM,RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT,1,raw)
+    source_tex=tex2d(512,512,RenderingDevice.DATA_FORMAT_R8G8_UNORM,RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT|RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT,1,raw)
     metadata=remember(rd.storage_buffer_create(meta.size(),meta))
     var usage=RenderingDevice.TEXTURE_USAGE_STORAGE_BIT|RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT|RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT
     cache_tex=tex2d(base_side,base_side,RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT,usage,mip_levels)
@@ -183,6 +184,12 @@ func run()->void:
     out_tex=tex2d(192,144,RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT,RenderingDevice.TEXTURE_USAGE_COLOR_ATTACHMENT_BIT|RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT)
     if not source_tex.is_valid() or not metadata.is_valid() or not cache_tex.is_valid() or not mask_tex.is_valid() or not out_tex.is_valid():
         fail("Texture/buffer format or allocation unsupported")
+        return
+    if not rd.sampler_is_format_supported_for_filter(RenderingDevice.DATA_FORMAT_R8G8_UNORM,RenderingDevice.SAMPLER_FILTER_LINEAR) or not rd.sampler_is_format_supported_for_filter(RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT,RenderingDevice.SAMPLER_FILTER_LINEAR):
+        fail("Required actual linear source/cache format filtering unsupported")
+        return
+    if rd.texture_get_data(source_tex,0)!=raw or rd.buffer_get_data(metadata)!=meta:
+        fail("Source texture or packed metadata upload/readback mismatch")
         return
     var state=RDSamplerState.new()
     state.mag_filter=RenderingDevice.SAMPLER_FILTER_LINEAR
@@ -192,6 +199,11 @@ func run()->void:
     state.repeat_v=RenderingDevice.SAMPLER_REPEAT_MODE_REPEAT
     state.max_lod=32.0
     sampler=remember(rd.sampler_create(state))
+    var nearest=RDSamplerState.new()
+    nearest.mag_filter=RenderingDevice.SAMPLER_FILTER_NEAREST
+    nearest.min_filter=RenderingDevice.SAMPLER_FILTER_NEAREST
+    nearest.mip_filter=RenderingDevice.SAMPLER_FILTER_NEAREST
+    nearest_sampler=remember(rd.sampler_create(nearest))
     for i in range(mip_levels):
         var slice=remember(rd.texture_create_shared_from_slice(RDTextureView.new(),cache_tex,0,i,1,RenderingDevice.TEXTURE_SLICE_2D))
         if not slice.is_valid():
@@ -208,7 +220,7 @@ func run()->void:
     mip_pipeline=remember(rd.compute_pipeline_create(mip_shader))
     update_set=uset(update_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[sampler,source_tex]),uniform(RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER,1,[metadata]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,2,[slices[0]]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,3,[mask_tex])])
     for i in range(1,mip_levels):
-        mip_sets.append(uset(mip_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[sampler,slices[i-1]]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,1,[slices[i]])]))
+        mip_sets.append(uset(mip_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[nearest_sampler,slices[i-1]]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,1,[slices[i]])]))
     framebuffer=remember(rd.framebuffer_create([out_tex]))
     var blend=RDPipelineColorBlendState.new()
     var attach=RDPipelineColorBlendStateAttachment.new()
@@ -231,10 +243,10 @@ func run()->void:
             return
         box_h_pipe=remember(rd.compute_pipeline_create(h_shader))
         box_v_pipe=remember(rd.compute_pipeline_create(v_shader))
-        box_h_set=uset(h_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[sampler,cache_tex]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,1,[box_h])])
-        box_v_set=uset(v_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[sampler,box_h]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,1,[box_v])])
+        box_h_set=uset(h_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[nearest_sampler,cache_tex]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,1,[box_h])])
+        box_v_set=uset(v_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[nearest_sampler,box_h]),uniform(RenderingDevice.UNIFORM_TYPE_IMAGE,1,[box_v])])
     draw_set=uset(draw_shader,[uniform(RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE,0,[sampler,box_v if use_box==1 else cache_tex])])
-    if not update_pipeline.is_valid() or not mip_pipeline.is_valid() or not draw_pipeline.is_valid() or not update_set.is_valid() or not draw_set.is_valid() or not sampler.is_valid() or not framebuffer.is_valid() or not rd.render_pipeline_is_valid(draw_pipeline):
+    if not update_pipeline.is_valid() or not mip_pipeline.is_valid() or not draw_pipeline.is_valid() or not update_set.is_valid() or not draw_set.is_valid() or not sampler.is_valid() or not nearest_sampler.is_valid() or not framebuffer.is_valid() or not rd.render_pipeline_is_valid(draw_pipeline):
         fail("Native pipeline/descriptor creation failed")
         return
     for s in mip_sets:
