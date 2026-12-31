@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,022 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,052 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -28,3 +28,6 @@ At prior checkpoint 4460280874b9587895b2dfa21d4168f7ee434613, re-fetched TSVs 01
 
 
 28th canonical TSV: `p2-source-statements-28.tsv` blob `51960cca1c50ca8ed91d274af6cdd26e7b0d8e13`, 31 new distinct selected 2023 works / 62 exact source declaration/body excerpt anchors, prior inventory `35d3d2bbf6247c8b5300c7af2c99bce65848ee69`. Exact archived [research intake](https://github.com/kasherdata/Mathdot/tree/7fc4a129522d908bbff1855e049a30f59815e042/mathdot/research/public-proof-intake-1022). Prior 991 + 31 = 1,022 distinct selected works. No full proof verification, no Lean execution or production claim.
+
+
+29th canonical TSV: `p2-source-statements-29.tsv` blob `76b1910e073c6df1b4d4ac6251cae88297b0edcc`, 30 new distinct selected 2022 works / 60 exact source declaration/body excerpt anchors, prior inventory `ab64ba1096370fdbc68820b97157af87bb5b17d4`. Exact [research intake](https://github.com/kasherdata/Mathdot/tree/9b0594ed0bc9905ffa50c582d67ad8d0ae4cb5be/mathdot/research/public-proof-intake-1052). Prior 1,022 + 30 = 1,052 distinct selected works. No proof verification or native integration.
