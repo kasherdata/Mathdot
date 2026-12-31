@@ -1,0 +1,116 @@
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <cstring>
+#include <limits>
+#include <numeric>
+#include <random>
+#include <vector>
+using namespace std;
+constexpr double PI=3.141592653589793,ZMIN=-.02,ZMAX=.18;
+struct V{double x,y,z;V operator+(V b)const{return{x+b.x,y+b.y,z+b.z};}V operator-(V b)const{return{x-b.x,y-b.y,z-b.z};}V operator*(double s)const{return{x*s,y*s,z*s};}V operator/(double s)const{return{x/s,y/s,z/s};}double at(int i)const{return i==0?x:i==1?y:z;}};
+static V cross(V a,V b){return{a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};}static double dot(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;}static V norm(V a){double v=sqrt(dot(a,a));return v>1e-15?a/v:V{0,0,1};}static V prod(V a,V b){return{a.x*b.x,a.y*b.y,a.z*b.z};}
+static V mix(V a,V b,double t){return a*(1-t)+b*t;}static double sat(double x){return clamp(x,0.,1.);}static double sm(double x){x=sat(x);return x*x*(3-2*x);}static double lin(double x){return x<=.04045?x/12.92:pow((x+.055)/1.055,2.4);}static V srgb(double a,double b,double c){return{lin(a),lin(b),lin(c)};}
+static V minv(V a,V b){return{min(a.x,b.x),min(a.y,b.y),min(a.z,b.z)};}static V maxv(V a,V b){return{max(a.x,b.x),max(a.y,b.y),max(a.z,b.z)};}
+struct Ray{V o,d;};struct Box{V lo{1e30,1e30,1e30},hi{-1e30,-1e30,-1e30};void add(V v){lo=minv(lo,v);hi=maxv(hi,v);}void add(Box b){add(b.lo);add(b.hi);}};
+struct Tri{V p[3],n[3],center;Box box;int id;};
+struct Node{Box box;int l=-1,r=-1,first=0,count=0;};
+struct Mesh{vector<Tri> t;vector<int> ids;vector<Node> nodes;};
+struct Hit{double t=1e100;V p{},n{},gn{};int id=-1;bool ok=false;};
+struct Mat{V col;double rough,metal;int label;};
+struct Surface{V p,n,gn,col;double rough,metal,t;int label;bool ok;};
+struct Stats{uint64_t primary=0,shadow_rays=0,primary_hits=0,shadow_hits=0,node_tests=0,tri_tests=0,height_samples=0;};
+static Mesh mesh[3];static int mapN=0;
+struct Top{float h,nx,ny,nz,r,g,b,rough,metal,mask,label;};static_assert(sizeof(Top)==11*sizeof(float));static vector<Top> top;
+static int build(Mesh&m,int lo,int hi){
+ Node n;Box centroid;for(int i=lo;i<hi;i++){auto&t=m.t[m.ids[i]];n.box.add(t.box);centroid.add(t.center);}int k=m.nodes.size();m.nodes.push_back(n);if(hi-lo<=6){m.nodes[k].first=lo;m.nodes[k].count=hi-lo;return k;}
+ V d=centroid.hi-centroid.lo;int axis=d.x>d.y?(d.x>d.z?0:2):(d.y>d.z?1:2),mid=(lo+hi)/2;nth_element(m.ids.begin()+lo,m.ids.begin()+mid,m.ids.begin()+hi,[&](int a,int b){return m.t[a].center.at(axis)<m.t[b].center.at(axis);});int l=build(m,lo,mid),r=build(m,mid,hi);m.nodes[k].l=l;m.nodes[k].r=r;return k;
+}
+extern "C" int set_mesh(int which,const float* data,const int*ids,int n){
+ if(which<0||which>2||n<1||n>2000000)return -1;auto&m=mesh[which];m={};m.t.resize(n);m.ids.resize(n);iota(m.ids.begin(),m.ids.end(),0);
+ for(int i=0;i<n;i++){Tri&t=m.t[i];for(int j=0;j<3;j++){const float *v=data+18*i+6*j;t.p[j]={v[0],v[1],v[2]};t.n[j]=norm({v[3],v[4],v[5]});t.box.add(t.p[j]);}t.center=(t.p[0]+t.p[1]+t.p[2])/3.;t.id=ids[i];}
+ m.nodes.reserve(n*2);build(m,0,n);return m.nodes.size();
+}
+static bool clip(double o,double d,double lo,double hi,double &a,double&b){if(abs(d)<1e-15)return o>=lo&&o<=hi;double u=(lo-o)/d,v=(hi-o)/d;if(u>v)swap(u,v);a=max(a,u);b=min(b,v);return a<=b;}
+static bool boxhit(Box b,Ray r,double t0,double t1,double &dist){for(int i=0;i<3;i++)if(!clip(r.o.at(i),r.d.at(i),b.lo.at(i)-1e-10,b.hi.at(i)+1e-10,t0,t1))return false;dist=t0;return true;}
+static bool triHit(const Tri&t,Ray r,double t0,double t1,Hit&h,bool shadow){
+ V e1=t.p[1]-t.p[0],e2=t.p[2]-t.p[0],p=cross(r.d,e2);double det=dot(e1,p);if(abs(det)<1e-14)return false;double inv=1/det;V s=r.o-t.p[0];double u=dot(s,p)*inv;if(u<0||u>1)return false;V q=cross(s,e1);double v=dot(r.d,q)*inv;if(v<0||u+v>1)return false;double z=dot(e2,q)*inv;if(z<t0||z>t1||z>=h.t)return false;
+ h.t=z;h.ok=true;if(!shadow){h.p=r.o+r.d*z;h.gn=norm(cross(e1,e2));h.n=norm(t.n[0]*(1-u-v)+t.n[1]*u+t.n[2]*v);if(dot(h.n,h.gn)<0)h.n=h.n*-1;h.id=t.id;}return true;
+}
+static Hit trace(int which,Ray r,double t0,double t1,Stats *st=nullptr,bool shadow=false){
+ Hit h;auto &m=mesh[which];int stack[128],sp=0;stack[sp++]=0;
+ while(sp){int k=stack[--sp];auto&n=m.nodes[k];double v;if(st)st->node_tests++;if(!boxhit(n.box,r,t0,min(t1,h.t),v))continue;
+  if(n.count){for(int i=0;i<n.count;i++){if(st)st->tri_tests++;if(triHit(m.t[m.ids[n.first+i]],r,t0,t1,h,shadow)&&shadow)return h;}}
+  else{double l,r0;bool a=boxhit(m.nodes[n.l].box,r,t0,min(t1,h.t),l),b=boxhit(m.nodes[n.r].box,r,t0,min(t1,h.t),r0);if(a&&b){if(l<r0){stack[sp++]=n.r;stack[sp++]=n.l;}else{stack[sp++]=n.l;stack[sp++]=n.r;}}else if(a)stack[sp++]=n.l;else if(b)stack[sp++]=n.r;}
+ }
+ return h;
+}
+static uint32_t hsh(int x,int y,uint32_t s){uint32_t h=uint32_t(x)*0x9e3779b1u^uint32_t(y)*0x85ebca77u^s;h^=h>>16;h*=0x7feb352du;h^=h>>15;h*=0x846ca68bu;h^=h>>16;return h;}
+static double noise(double x,double y,double f,uint32_t s){x*=f;y*=f;int i=int(floor(x)),j=int(floor(y));double u=sm(x-i),v=sm(y-j);auto z=[&](int a,int b){return double(hsh(a,b,s)&0xffffff)/16777215.;};return (1-v)*((1-u)*z(i,j)+u*z(i+1,j))+v*((1-u)*z(i,j+1)+u*z(i+1,j+1));}
+static double weather(double x,double y){return .62*noise(x,y,2.3,791)+.25*noise(x,y,7,193)+.13*noise(x,y,21,911);}
+static Mat material(V p,int id){
+ double x=p.x,y=p.y,a=noise(x,y,18,912),b=noise(x,y,67,311),c=noise(x,y,157,77),w=weather(x,y);
+ if(id==0){
+  double ox=sm((w+.12*(a-.5)-.43)/.14),green=sm((w+.18*(b-.5)-.48)/.14);
+  V bronze=mix({.76,.43,.17},{.43,.22,.075},.32*a+.10*b);
+  V oxide=mix(srgb(.32,.20,.10),srgb(.16,.42,.34),green);oxide=oxide*(.72+.42*a+.22*c);
+  return {mix(bronze,oxide,ox),.17+.11*a+.51*ox,1-ox,ox>.5?1:0};
+ }
+ if(id==1){V deep=srgb(.26,.035,.023),warm=srgb(.55,.14,.065);double m=sm((.57*a+.28*b+.15*c-.25)/.58);V color=mix(deep,warm,m);double speck=sm((noise(x,y,112,94)-.72)/.28);color=mix(color,srgb(.53,.34,.15),.26*speck);return {color,.42+.29*a+.08*b,0,2};}
+ if(id==2)return {srgb(.19+.12*a,.095+.06*b,.039),.75+.15*b,0,3};
+ return {srgb(.40+.16*a,.15+.08*b,.065+.035*c),.67+.18*b,0,4};
+}
+static double bump(V p,int id){return (id==0?.00014:.00026)*(noise(p.x,p.y,180,66)-.5)+.00013*(noise(p.x,p.y,91,321)-.5);}
+static Surface actual(Hit h){
+ if(!h.ok)return {};Mat m=material(h.p,h.id);V n=h.n;if(abs(n.z)>.35){double s=.0007,gx=(bump(h.p+V{s,0,0},h.id)-bump(h.p-V{s,0,0},h.id))/(2*s),gy=(bump(h.p+V{0,s,0},h.id)-bump(h.p-V{0,s,0},h.id))/(2*s);V q=norm(n+V{-gx*abs(n.z),-gy*abs(n.z),0});if(dot(q,h.gn)>0)n=q;}
+ return {h.p,n,h.gn,m.col,m.rough,m.metal,h.t,m.label,true};
+}
+extern "C" int make_top(int n){if(n<128||n>2048||mesh[2].nodes.empty())return -1;mapN=n;top.resize(size_t(n)*n);for(int j=0;j<n;j++)for(int i=0;i<n;i++){Ray r{{-1+(i+.5)*2/n,-1+(j+.5)*2/n,1},{0,0,-1}};Surface s=actual(trace(2,r,0,2));Top z={};if(s.ok)z={(float)s.p.z,(float)s.n.x,(float)s.n.y,(float)s.n.z,(float)s.col.x,(float)s.col.y,(float)s.col.z,(float)s.rough,(float)s.metal,1.f,(float)s.label};top[size_t(j)*n+i]=z;}return 0;}
+extern "C" void copy_top(float*p){memcpy(p,top.data(),top.size()*sizeof(Top));}
+static bool topSample(double x,double y,Top&o){
+ o={};if(abs(x)>1||abs(y)>1)return false;double u=(x+1)*mapN*.5-.5,v=(y+1)*mapN*.5-.5;int i=floor(u),j=floor(v);double fx=u-i,fy=v-j,ws[4]={(1-fx)*(1-fy),fx*(1-fy),(1-fx)*fy,fx*fy};int ix[4]={i,i+1,i,i+1},iy[4]={j,j,j+1,j+1};float *q=(float*)&o;double cov=0,best=-1;int label=0;for(int k=0;k<4;k++){const Top&z=top[size_t(clamp(iy[k],0,mapN-1))*mapN+clamp(ix[k],0,mapN-1)];double w=ws[k]*z.mask;cov+=w;if(w>best){best=w;label=int(z.label);}const float*p=(const float*)&z;for(int c=0;c<9;c++)q[c]+=float(w*p[c]);}if(cov<.5)return false;for(int c=0;c<9;c++)q[c]/=float(cov);o.mask=cov;o.label=label;return true;
+}
+static Surface fromTop(Ray r,double t,Top h,V gn,bool flat){V p=r.o+r.d*t,n=flat?gn:norm({h.nx,h.ny,h.nz});return {p,n,gn,{h.r,h.g,h.b},h.rough,h.metal,t,int(h.label),true};}
+static Surface macroSurface(Ray r,bool flat,Stats*st){Hit h=trace(0,r,0,100,st);if(!h.ok)return {};Top t;if(!topSample(h.p.x,h.p.y,t))return {};return fromTop(r,h.t,t,h.n,flat);}
+static bool topInside(Ray r,double t,Top&h,Stats*st){if(st)st->height_samples++;V p=r.o+r.d*t;return topSample(p.x,p.y,h)&&p.z<=h.h;}
+static Surface heightSurface(Ray r,double t0,double t1,int steps,Stats*st){
+ double a=t0,b=t1;if(!clip(r.o.x,r.d.x,-1,1,a,b)||!clip(r.o.y,r.d.y,-1,1,a,b)||!clip(r.o.z,r.d.z,ZMIN,ZMAX,a,b))return{};Top h;
+ if(topInside(r,a,h,st))return fromTop(r,a,h,{0,0,1},false);double last=a;
+ for(int i=1;i<=steps;i++){double t=a+(b-a)*i/steps;if(topInside(r,t,h,st)){double l=last,u=t;Top tmp;for(int j=0;j<12;j++){double m=(l+u)*.5;if(topInside(r,m,tmp,st))u=m;else l=m;}if(topInside(r,u,h,st))return fromTop(r,u,h,{0,0,1},false);if(topInside(r,t,h,st))return fromTop(r,t,h,{0,0,1},false);return{};}last=t;}return{};
+}
+static V environment(V r,double rough,double phase){
+ V k=norm({-.43+phase*.05,-.50,.78}),f=norm({.71,.38,.55});double a=.13+.48*rough,b=.24+.38*rough;
+ double x=exp((dot(r,k)-1)/max(.01,a*a))*.16/(a*a),y=exp((dot(r,f)-1)/max(.01,b*b))*.13/(b*b);
+ return V{.12,.145,.17}+V{1.1,.88,.68}*x+V{.45,.62,.94}*y;
+}
+static V shade(Surface h,V vv,int mode,double phase,int steps,Stats&st){
+ V n=h.n,gn=h.gn;if(dot(n,vv)<0)n=n*-1;if(dot(gn,vv)<0)gn=gn*-1;double nv=max(1e-5,dot(n,vv)),rough=clamp(h.rough,.09,1.),a2=pow(rough,4);
+ V F0=mix({.04,.04,.04},h.col,h.metal);double f=pow(1-nv,5);V Fenv=mix(F0,{1,1,1},f),R=n*(2*dot(n,vv))-vv;
+ V c=h.col*(.16*(1-h.metal))+prod(Fenv,environment(R,rough,phase))*.57;
+ V Lbase[2]={norm({-.43+phase*.045,-.50,.78}),norm({.72,.38+.02*phase,.55})};
+ V Lcolor[2]={{2.9,2.5,2.05},{1.25,1.55,2.2}};
+ bool shadow=(mode==2||mode==3||mode==5);
+ for(int i=0;i<2;i++){
+  V L=Lbase[i];double nl=max(0.,dot(n,L));if(nl<1e-7)continue;bool oc=false;
+  if(shadow){st.shadow_rays++;Ray r{h.p+gn*.00055+L*.00045,L};oc=mode==2?heightSurface(r,.0004,10,max(160,steps/2),&st).ok:trace(mode==3?1:2,r,.0004,10,&st,true).ok;if(oc)st.shadow_hits++;}
+  if(oc)continue;
+  V H=norm(L+vv);double nh=max(0.,dot(n,H)),vh=sat(dot(vv,H));double D=a2/(PI*pow(max(1e-6,nh*nh*(a2-1)+1),2));
+  double vis=.5/max(1e-6,nl*sqrt(nv*nv*(1-a2)+a2)+nv*sqrt(nl*nl*(1-a2)+a2));V F=mix(F0,{1,1,1},pow(1-vh,5));V kd=prod(V{1,1,1}-F,h.col)*((1-h.metal)/PI);
+  c=c+prod(kd+F*(D*vis),Lcolor[i])*nl;
+ }
+ return c;
+}
+static Ray camera(int view,double phase,double u,double v){
+ double e=(view==0?68.:view==1?20.:45.)*PI/180.,az=-.85;V vv={cos(e)*cos(az),cos(e)*sin(az),sin(e)},right=norm(cross({0,0,1},vv)),up=norm(cross(vv,right));
+ double sx=view==0?2.18:view==1?2.76:.91,sy=view==0?2.03:view==1?1.24:.76;V c={view==2?.12:0,view==2?.03:0,.065};c=c+V{phase*.004,phase*.003,0};return{c+vv*4+right*((u-.5)*sx)+up*((.5-v)*sy),vv*-1};
+}
+extern "C" void render(int mode,int view,double phase,int width,int height,int aa,int steps,float*rgb,float*coverage,float*depth,float*labels,Stats*st){
+ *st={};for(int y=0;y<height;y++)for(int x=0;x<width;x++){V color{};double d=0,cv=0,lab[5]={};for(int j=0;j<aa;j++)for(int i=0;i<aa;i++){Ray r=camera(view,phase,(x+(i+.5)/aa)/width,(y+(j+.5)/aa)/height);st->primary++;Surface h;if(mode<2)h=macroSurface(r,mode==0,st);else if(mode==2)h=heightSurface(r,0,100,steps,st);else h=actual(trace(mode==3?1:2,r,0,100,st));if(h.ok){st->primary_hits++;cv++;d+=h.t;if(h.label>=0&&h.label<5)lab[h.label]++;color=color+shade(h,r.d*-1,mode,phase,steps,*st);}else color=color+V{.026,.031,.041};}size_t k=size_t(y)*width+x;double w=1./(aa*aa);color=color*w;rgb[k*3]=color.x;rgb[k*3+1]=color.y;rgb[k*3+2]=color.z;coverage[k]=cv*w;depth[k]=cv?d/cv:0;for(int i=0;i<5;i++)labels[k*5+i]=lab[i]*w;}
+}
+extern "C" void audit(int n,double*out){
+ mt19937 rng(4127);uniform_real_distribution<double>U(0,1);int common=0,diff=0,topCommon=0,topDiff=0;double worst=0,topWorst=0;
+ for(int i=0;i<n;i++){Ray r=camera(i%3,0,U(rng),U(rng));Hit a=trace(2,r,0,100),b;for(const Tri&t:mesh[2].t)triHit(t,r,0,100,b,false);if(a.ok!=b.ok)diff++;else if(a.ok){common++;worst=max(worst,abs(a.t-b.t));if(abs(a.t-b.t)>1e-10)diff++;}
+ if(mapN){Surface h=heightSurface(r,0,100,384,nullptr),j=heightSurface(r,0,100,768,nullptr);if(h.ok!=j.ok)topDiff++;else if(h.ok){topCommon++;topWorst=max(topWorst,abs(h.t-j.t));}}}
+ out[0]=common;out[1]=diff;out[2]=worst;out[3]=topCommon;out[4]=topDiff;out[5]=topWorst;
+}
