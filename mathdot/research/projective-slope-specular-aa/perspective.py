@@ -31,6 +31,13 @@ def one(kind,k):
     xy=np.array([[-3.2,-3.1],[5.2,-3.0],[-3.1,5.4]])
     if kind=="boundary":xy=np.array([[-.4,-.4],[2.,-.4],[-.4,2.]])
     z=rng.uniform(2.0,6.0,3)
+    inv=np.linalg.inv(np.column_stack((xy,np.ones(3))))
+    if kind=="point":
+        zcenter=1/((np.array([0.,0.,1.])@inv)@(1/z))
+        center_world=np.array([off[0]/f*zcenter,off[1]/f*zcenter,-zcenter])
+        Lp=center_world+np.array([.02,.01,.08])
+        L=unit(Lp-center_world);H0=unit(L+V0)
+        T=unit(np.cross([0.,1.,0.],H0));B=np.cross(H0,T)
     if kind=="high_curvature":A=rng.uniform(.7,1.4)
     else:A=rng.uniform(.07,.24)
     tilt=rng.uniform(-.05,.05,2)
@@ -38,7 +45,6 @@ def one(kind,k):
     if kind=="normal_map":
         # Actual per-ray sinusoidal shading normal variation, not recoverable from vertex normals.
         pass
-    inv=np.linalg.inv(np.column_stack((xy,np.ones(3))))
     Ncoeff=inv@(nvert/z[:,None]);wcoeff=inv@(1/z)
     alpha=float(rng.choice([.003,.006,.012,.03,.06]))
     F0=np.array([.77,.43,.17])
@@ -57,7 +63,6 @@ def one(kind,k):
         if kind=="point":
             zz=1/den
             pos3=np.column_stack((pos*zz[:,None],-zz))
-            Lp=np.array([.7,.4,-.9])
             Ls=unit(Lp-pos3)
             if not actual:Ls=np.broadcast_to(L,V.shape)
         val=brdf(qn,alpha,F0,Ls,V)
