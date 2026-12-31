@@ -91,6 +91,23 @@ func make(parent: Node, count: int, use_compress: bool, shadow: bool, tier: Stri
 	update(0.0,tier)
 	return n
 
+func set_mask_mode(scene: Node3D) -> void:
+	# Separate silhouettes, same mesh/camera transforms; no shadow receiver or sky.
+	var mask_material:=StandardMaterial3D.new()
+	mask_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	mask_material.albedo_color=Color.WHITE
+	mask_material.cull_mode=BaseMaterial3D.CULL_BACK
+	for obj in instances:
+		obj.material_override=mask_material
+	scene.get_node("ShadowReceiver").visible=false
+	sun.visible=false
+	var e:=world.environment
+	e.background_mode=Environment.BG_COLOR
+	e.background_color=Color.BLACK
+	e.tonemap_mode=Environment.TONE_MAPPER_LINEAR
+	e.ambient_light_source=Environment.AMBIENT_SOURCE_DISABLED
+	e.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED
+
 func choose(d: float, prev: String) -> String:
 	# Delayed abrupt authored thresholds, with directional hysteresis. Example only, not universal optimization.
 	if prev=="fine":
