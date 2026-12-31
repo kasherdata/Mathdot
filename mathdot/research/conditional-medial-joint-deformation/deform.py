@@ -65,6 +65,34 @@ def pose(P,s,w,a,T,mode='dqs',offset=0.):
  n=np.stack([-np.sin(th),np.cos(th)],1);t=np.stack([np.cos(th),np.sin(th)],1)
  C=s[:,None]*t+tr[:,:2];out=P.copy();out[:,:,:2]=C[:,None,:]+n[:,None,:]*P[:,:,1,None]
  if mode=='dqs':return out,True,None
+ # Endpoint-constrained authored sweep baseline/candidate, independent of reference interior.
+ if mode in ['hermite3','hermite5','hermite5average']:
+  w2=2*w;u0=np.clip((s+w)/w2,0,1)
+  A=np.array([-w,0]);B=np.array([w,0])@R.T+T
+  M0=w2*np.array([1.,0.]);M1=w2*R[:,0]
+  # Coefficients from endpoint positions, tangents, and (quintic only) zero endpoint acceleration.
+  if mode=='hermite3':
+   co=np.array([A,M0,3*(B-A)-2*M0-M1,2*(A-B)+M0+M1])
+  else:
+   D=B-A-M0;E=M1-M0
+   co=np.array([A,M0,[0.,0.],10*D-4*E,-15*D+7*E,6*D-3*E])
+  C=sum(v[None,:]*u0[:,None]**j for j,v in enumerate(co))
+  d=sum(j*v[None,:]*u0[:,None]**(j-1)/w2 for j,v in enumerate(co) if j>=1)
+  dd=sum(j*(j-1)*v[None,:]*u0[:,None]**(j-2)/w2**2 for j,v in enumerate(co) if j>=2)
+  left=s<-w;right=s>w
+  C[left]=np.column_stack([s[left],np.zeros(left.sum())]);d[left]=[1,0];dd[left]=0
+  C[right]=s[right,None]*R[:,0]+T;d[right]=R[:,0];dd[right]=0
+  lam=np.linalg.norm(d,axis=1);u=d/np.maximum(lam[:,None],1e-12);nn=np.column_stack([-u[:,1],u[:,0]])
+  k=(d[:,0]*dd[:,1]-d[:,1]*dd[:,0])/np.maximum(lam,1e-12)**3
+  if np.any(lam<.35) or np.any(lam>2.5):return out,False,'stretch'
+  y=P[:,:,1];z=P[:,:,2]
+  if mode=='hermite5average':yy=y/np.sqrt(lam[:,None]);zz=z/np.sqrt(lam[:,None])
+  else:
+   disc=1-2*k[:,None]*y/lam[:,None]
+   if np.min(disc)<.10:return out,False,float(np.min(disc))
+   yy=2*y/lam[:,None]/(1+np.sqrt(disc));zz=z
+  out[:,:,:2]=C[:,None,:]+nn[:,None,:]*yy[:,:,None];out[:,:,2]=zz
+  return out,True,float(np.min(lam))
  # Independent candidate: extract the actual posed DQ section-axis curve,
  # align each section to its tangent rather than the blended frame, correct mean axial stretch.
  dC=np.gradient(C,s,axis=0,edge_order=2);lam=np.linalg.norm(dC,axis=1);u=dC/np.maximum(lam[:,None],1e-12);nn=np.column_stack([-u[:,1],u[:,0]])
@@ -110,7 +138,7 @@ def run():
    if R is None:print('REFUSE reference',kind,adeg,disc);continue
    print('REFERENCE',kind,adeg,'disc',disc,'vol_pct',100*(volume(R)/volume(P)-1))
    for off in [0.,.70*(max(P[:,:,1].ravel()) if kind=='shoulder' else max(P[:,:,1].ravel()))]:
-    for mode in ['lbs','dqs','average','jacobian']:
+    for mode in ['lbs','dqs','average','jacobian','hermite3','hermite5','hermite5average']:
      Q,ok,detail=pose(P,s,w,a,T,mode,off)
      print('POSE',kind,adeg,'offset_mm',round(off*1000,3),mode,ok,detail,json.dumps(measures(P,Q,R,s,w)))
 if __name__=='__main__':run()
