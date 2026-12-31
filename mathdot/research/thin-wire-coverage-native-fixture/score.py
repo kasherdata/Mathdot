@@ -43,11 +43,27 @@ def cpu():
    modes[mode]={"swatches":vals,"mask_count_violations":viol,"half_overlap_union":float(np.mean(union)),"half_mask_intersection":float(np.mean(over))}
   out[str(n)]=modes
  return out
+def mask_packet(kind):
+ d=json.loads((Path(__file__).parent/"data"/(kind+".json")).read_text())
+ v=d["alpha"];raw=gzip.decompress(base64.b64decode(v["gzip_base64"]))
+ assert len(raw)==v["bytes"] and hashlib.sha256(raw).hexdigest()==v["sha256"]
+ return np.frombuffer(raw,np.uint8).reshape(256,256)/255.,float(d["threshold"])
+def bilinear(a,u,v):
+ x=u*256-.5;y=v*256-.5;ix=np.floor(x).astype(int);iy=np.floor(y).astype(int);fx=x-ix;fy=y-iy
+ return ((a[iy%256,ix%256]*(1-fx)+a[iy%256,(ix+1)%256]*fx)*(1-fy)+(a[(iy+1)%256,ix%256]*(1-fx)+a[(iy+1)%256,(ix+1)%256]*fx)*fy)
+def wire_reference(kind,w,h,size,frame):
+ a,T=mask_packet(kind);Y,X=np.mgrid[:h,:w];R=np.zeros((h,w),float)
+ cx=w/2-(frame*.7549)%1;cy=h/2-(frame*.5698)%1;c=np.cos(.12);s=np.sin(.12)
+ for dy in range(8):
+  for dx in range(8):
+   px=X+(dx+.5)/8-cx;py=Y+(dy+.5)/8-cy;u=(c*px+s*py)/size+.5;v=(-s*px+c*py)/size+.5
+   R+=((u>=0)&(u<1)&(v>=0)&(v<1)&(bilinear(a,2*u,2*v)>=T))/64
+ return R
 def rd_frames(root):
  res={};manifest_files=list(root.glob("*.manifest.json"))
  for path in manifest_files:
   m=json.loads(path.read_text());n,w,h=m["samples"],m["width"],m["height"];mode,test=m["mode"],m["test"]
-  rows=[]
+  rows=[];wire_errors=[]
   for name in m["files"]:
    a=np.fromfile(root/(name+".samples.f32"),"<f4");assert a.size==w*h*n*8;v=a.reshape(h,w,n,8)
    r=np.fromfile(root/(name+".resolved.rgba16f"),"<f2").astype(float).reshape(h,w,4)
@@ -84,8 +100,13 @@ def rd_frames(root):
      rr["inner_union"]=float((depth[8:56,8:56]<.9).mean())
    else:
     rr.update(color_sum=float(r[...,0].sum()),sample_depth_coverage=float((depth<.9).mean()),selected_depth_error=float(np.max(abs(depth[depth<.9]-.2))) if np.any(depth<.9) else 0.)
+    if test in ["wire","shadow_proxy"]:
+     size=float(re.search(r"-size([^-]+)-",name).group(1));frame=int(re.search(r"-f(\d+)$",name).group(1))
+     truth=wire_reference(m["kind"],w,h,size,frame);cov=(depth<.9).mean(2);e=r[...,0]-truth
+     rr.update(reference_area=float(truth.sum()),reference_appearance_ratio=float(r[...,0].sum()/max(truth.sum(),1e-12)),reference_mask_ratio=float(cov.sum()/max(truth.sum(),1e-12)),reference_appearance_rms=float(np.sqrt(np.mean(e*e))),reference_mask_rms=float(np.sqrt(np.mean((cov-truth)**2))))
+     wire_errors.append(e)
    rows.append(rr)
-  res[path.name]={"manifest":m,"frames":rows}
+  res[path.name]={"manifest":m,"frames":rows,"wire_temporal_residual":float(np.sqrt(np.mean(np.diff(np.array(wire_errors),axis=0)**2))) if len(wire_errors)>1 else None}
  # Exact draw-order parity for explicit/hard pairs when both saved. Hardware blend path not assumed.
  pairs=[]
  for name,a in res.items():
