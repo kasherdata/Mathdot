@@ -2,7 +2,7 @@ from PIL import Image,ImageDraw
 import numpy as np
 from pathlib import Path
 import sys
-p=Path(sys.argv[1]);r=384;views=['front','oblique','rim','macro','macro_rim'];modes=['card','barbs','hierarchical']
+p=Path(sys.argv[1]);r=384;views=['front','oblique','rim']+(['macro','macro_rim'] if (p/'macro_card.png').exists() else []);modes=['card','barbs','hierarchical']
 im=Image.new('RGB',(3*r,len(views)*(r+26)),(24,24,29));d=ImageDraw.Draw(im)
 for j,v in enumerate(views):
  arr=[]
@@ -16,6 +16,7 @@ for j,v in enumerate(views):
   aa=a[:,:,:3]*A[:,:,None]+bg*(1-A[:,:,None]);bb=b[:,:,:3]*B[:,:,None]+bg*(1-B[:,:,None]);mask=(np.maximum(A,B)>.05)
   print('DISPLAY',v,modes[k],'mask MAE',np.mean(abs(A[mask]-B[mask])),'coverage',np.sum(A)/np.sum(B),'comp RMS',np.sqrt(np.mean((aa[mask]-bb[mask])**2)))
 im.save(p/'presentation.jpg',quality=85)
+if len(views)==3:sys.exit(0)
 # Separate actual macro sheet for user if detail comparison needs higher practical display magnification.
 im2=Image.new('RGB',(3*r,2*(r+26)),(24,24,29));d=ImageDraw.Draw(im2)
 for j,v in enumerate(['macro','macro_rim']):
