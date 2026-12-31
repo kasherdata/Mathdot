@@ -1288,3 +1288,7 @@ Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far a
 - `nonuniformEXT()` was enough for another shader with the same fault, but not here. Test both drivers after such a change, instead of trusting the qualifier.
 - A real game's hall with SDFGI: 10.4 ms per frame with and without. The floor got at most 4 of 255 brighter.
 - For other engines: never index an array of textures by a per-ray result without checking it on each driver.
+
+### 2026-12-31: area light reflections read at the right angle
+
+**BUILT as a switch, off.** `rendering/mathdot/correct_area_light_angles`. The LTC table's rows follow `sqrt(1 - cos(angle))`, but the shader indexes them by the angle, up to about 4 degrees off. Against exact GGX, the reflections on a floor go from 46 % off to 25 %. They get longer and brighter; easy to see. Not timed, Direct3D 12 not tried. Results: [checks/area-light-angles](checks/area-light-angles/README.md).

@@ -5459,6 +5459,9 @@ RenderForwardClustered::RenderForwardClustered() {
 		if (GLOBAL_GET("rendering/mathdot/exact_bent_normal_occlusion")) {
 			defines += "\n#define MATHDOT_EXACT_BENT_OCCLUSION\n";
 		}
+		if (GLOBAL_GET("rendering/mathdot/correct_area_light_angles")) {
+			defines += "\n#define MATHDOT_CORRECT_AREA_LIGHT_ANGLES\n";
+		}
 		if (GLOBAL_GET("rendering/mathdot/correct_anisotropy_flow")) {
 			defines += "\n#define MATHDOT_CORRECT_ANISOTROPY_FLOW\n";
 		}

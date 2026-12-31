@@ -84,6 +84,7 @@ enum FeatureId {
 	CLEARCOAT_PROBES,
 	DECAL_MIPMAPS,
 	FINAL_PICTURE,
+	AREA_LIGHT_ANGLES,
 };
 
 struct Feature {
@@ -158,6 +159,10 @@ const Feature FEATURES[] = {
 			"Clearcoat reflects the room through reflection probes where the environment has no sky.",
 			"Indoor scenes with reflection probes and materials with clearcoat, and an environment without sky reflections.",
 			"Practically nothing." },
+	{ AREA_LIGHT_ANGLES, "rendering/mathdot/correct_area_light_angles", true, true, 1,
+			"Reflections of area lights sit where they belong and have the right width. Godot reads its table at an angle up to 4 degrees off.",
+			"AreaLight3D shines on polished floors, metal or wet ground.",
+			"Changes such reflections a little. A square root instead of an arc cosine." },
 	{ DECAL_MIPMAPS, "rendering/mathdot/correct_decal_mipmaps", true, true, 1,
 			"Decals and lamp pictures keep their brightness far away.",
 			"Decals or light projectors with fine, high-contrast pictures are seen from afar.",
@@ -268,6 +273,7 @@ struct Counts {
 	int clearcoats = 0;
 	int skyless = 0;
 	int projectors = 0;
+	int area_lights = 0;
 };
 
 void count_environment(const Ref<Environment> &p_environment, HashSet<ObjectID> &r_seen, Counts &r_counts) {
@@ -339,6 +345,8 @@ void count_nodes(Node *p_root, Counts &r_counts) {
 			r_counts.lamps++;
 			r_counts.projectors += Object::cast_to<Light3D>(node)->get_projector().is_valid();
 			r_counts.shadowed_lamps += Object::cast_to<Light3D>(node)->has_shadow();
+		} else if (Object::cast_to<AreaLight3D>(node)) {
+			r_counts.area_lights++;
 		} else if (Decal *decal = Object::cast_to<Decal>(node)) {
 			r_counts.decals++;
 			r_counts.decals_with_maps += decal->get_texture(Decal::TEXTURE_NORMAL).is_valid() || decal->get_texture(Decal::TEXTURE_ORM).is_valid();
@@ -466,6 +474,10 @@ TypedArray<Dictionary> MathdotAdvisor::scan(Node *p_root) {
 			case CLEARCOAT_PROBES: {
 				fits = counts.clearcoats > 0 && counts.probes > 0 && counts.skyless > 0;
 				found = vformat("%d materials with clearcoat, %d reflection probes, %d environments without sky reflections", counts.clearcoats, counts.probes, counts.skyless);
+			} break;
+			case AREA_LIGHT_ANGLES: {
+				fits = counts.area_lights > 0;
+				found = vformat("%d area lights", counts.area_lights);
 			} break;
 			case DECAL_MIPMAPS: {
 				fits = counts.decals > 0 || counts.projectors > 0;
