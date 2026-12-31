@@ -4271,6 +4271,15 @@
 				[b]Note:[/b] In 2D, for this setting to have an effect, set [member CanvasItem.texture_filter] to [constant CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC] or [constant CanvasItem.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC] on the [CanvasItem] node displaying the texture (or in [CanvasTexture]). However, anisotropic filtering is rarely useful in 2D, so only enable it for textures in 2D if it makes a meaningful visual difference.
 			</description>
 		</method>
+		<method name="viewport_set_before_2d_callback">
+			<return type="void" />
+			<param index="0" name="viewport" type="RID" />
+			<param index="1" name="callback" type="Callable" />
+			<description>
+				Sets a function that is called on the rendering thread in every frame of the viewport, after its 3D picture is finished (with tone mapping and upscaling) and before anything 2D is drawn on it. It gets one argument, the [RID] of the viewport's texture; use [method texture_get_rd_texture] on it. Useful for work that needs the picture without the user interface, such as frame generation. An empty [Callable] removes it.
+				[b]Note:[/b] It isn't called when the viewport has no active 3D camera, or when its [Environment] uses [constant ENV_BG_CANVAS].
+			</description>
+		</method>
 		<method name="viewport_set_canvas_cull_mask">
 			<return type="void" />
 			<param index="0" name="viewport" type="RID" />

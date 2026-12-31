@@ -463,3 +463,7 @@ The [binary distance and nearest-site checks](checks/periodic-edt/README.md) and
 
 ### SDFGI sampling and directions (brief 138, optional)
 The supplied [geometric repair](research/picture-quality/briefs-135-to-141.md#138-live-bounced-light-equal-areas-and-true-directions) samples equal sphere areas with uniform height, normalizes spherical-harmonic integration to 4π, uses actual unsqueezed directions for sky and probe light, samples texel centers, and estimates/faces unsigned-distance slopes over half a cell. The ambient texture compensates for the changed constant coefficient; spatially varying fog may still look different. Setting `rendering/global_illumination/sdfgi/mathdot_correct_directions` is false by default and captured at renderer startup, preserving incompatible probe history modes. See [checks](checks/picture-quality-138/README.md). This is a geometric bug repair, not a new paper claim.
+
+### Frame generation (review branch, optional plugin)
+
+The engine only gained two general doors: a plugin may make the swap chain of a window (Direct3D 12), and may take the finished 3D picture before the interface is drawn. No maker's code is included. The plugin in [the check](checks/frame-generation/README.md) follows AMD's public documentation of [FSR frame generation](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK) (headers under the MIT license, signed libraries under the license that comes with them and not part of this repository).

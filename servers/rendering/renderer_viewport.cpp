@@ -418,6 +418,10 @@ void RendererViewport::_draw_viewport(Viewport *p_viewport) {
 			RSG::texture_storage->render_target_do_clear_request(p_viewport->render_target);
 		}
 		_draw_3d(p_viewport);
+		if (p_viewport->before_2d_callback.is_valid()) {
+			RENDER_TIMESTAMP("Callback Before 2D");
+			p_viewport->before_2d_callback.call(RSG::texture_storage->render_target_get_texture(p_viewport->render_target));
+		}
 	}
 
 	if (can_draw_2d) {
@@ -1492,6 +1496,12 @@ void RendererViewport::viewport_set_use_taa(RID p_viewport, bool p_use_taa) {
 	}
 
 	_configure_3d_render_buffers(viewport);
+}
+
+void RendererViewport::viewport_set_before_2d_callback(RID p_viewport, const Callable &p_callback) {
+	Viewport *viewport = viewport_owner.get_or_null(p_viewport);
+	ERR_FAIL_NULL(viewport);
+	viewport->before_2d_callback = p_callback;
 }
 
 void RendererViewport::viewport_set_use_debanding(RID p_viewport, bool p_use_debanding) {

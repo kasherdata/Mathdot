@@ -493,6 +493,10 @@ public:
 	// Android uses this with Swappy library. Some implementations or platforms may ignore this hint.
 	virtual void swap_chain_set_max_fps(SwapChainID p_swap_chain, int p_max_fps) {}
 
+	// Lets a plugin make the swap chains, to stand between the engine and the monitor. The pointer is to a struct that each driver
+	// defines (for Direct3D 12 in drivers/d3d12/swap_chain_provider_d3d12.h), 0 goes back to the plain ones.
+	virtual Error swap_chain_set_provider(uint64_t p_provider) { return ERR_UNAVAILABLE; }
+
 	// Wait until all rendering associated to the swap chain is finished before deleting it.
 	virtual void swap_chain_free(SwapChainID p_swap_chain) = 0;
 

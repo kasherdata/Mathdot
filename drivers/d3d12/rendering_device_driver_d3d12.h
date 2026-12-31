@@ -56,6 +56,7 @@ class Pool;
 
 struct IDXGIAdapter;
 struct IDXGISwapChain3;
+struct MathdotSwapChainProviderD3D12;
 
 // Design principles:
 // - D3D12 structs are zero-initialized and fields not requiring a non-zero value are omitted (except in cases where expresivity reasons apply).
@@ -560,7 +561,12 @@ private:
 		TightLocalVector<FramebufferID> framebuffers;
 		RDD::DataFormat data_format = DATA_FORMAT_MAX;
 		RDD::ColorSpace color_space = COLOR_SPACE_MAX;
+		const MathdotSwapChainProviderD3D12 *provider = nullptr; // The one that made it, null for a plain swap chain.
+		uint32_t provider_generation = 0;
 	};
+
+	const MathdotSwapChainProviderD3D12 *swap_chain_provider = nullptr;
+	uint32_t swap_chain_provider_generation = 0; // Goes up with every change, so that every window gets a new swap chain.
 
 	void _swap_chain_release(SwapChain *p_swap_chain);
 	void _swap_chain_release_buffers(SwapChain *p_swap_chain);
@@ -575,6 +581,7 @@ public:
 	virtual DataFormat swap_chain_get_format(SwapChainID p_swap_chain) override;
 	virtual ColorSpace swap_chain_get_color_space(SwapChainID p_swap_chain) override;
 	virtual bool swap_chain_get_hdr_output_supported(SwapChainID p_swap_chain) override;
+	virtual Error swap_chain_set_provider(uint64_t p_provider) override;
 	virtual void swap_chain_free(SwapChainID p_swap_chain) override;
 
 	/*********************/

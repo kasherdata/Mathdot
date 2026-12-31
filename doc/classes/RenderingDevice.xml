@@ -997,6 +997,14 @@
 				[b]Note:[/b] Only the main [RenderingDevice] returned by [method RenderingServer.get_rendering_device] has a width. If called on a local [RenderingDevice], this method prints an error and returns [constant INVALID_ID].
 			</description>
 		</method>
+		<method name="screen_set_swap_chain_provider">
+			<return type="int" enum="Error" />
+			<param index="0" name="provider" type="int" />
+			<description>
+				Lets a native plugin make the swap chains of the windows, so that it can stand between the engine and the monitor, as frame generation has to. [param provider] is the address of a struct in memory that the plugin fills in and never frees. For Direct3D 12 it is described in [code]drivers/d3d12/swap_chain_provider_d3d12.h[/code]; other drivers return [constant ERR_UNAVAILABLE]. Every window gets a new swap chain at its next frame. [code]0[/code] goes back to the engine's own.
+				[b]Warning:[/b] A wrong address crashes the engine.
+			</description>
+		</method>
 		<method name="set_resource_name">
 			<return type="void" />
 			<param index="0" name="id" type="RID" />

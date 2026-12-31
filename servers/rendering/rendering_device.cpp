@@ -5621,6 +5621,13 @@ bool RenderingDevice::screen_get_hdr_output_supported(DisplayServerEnums::Window
 	return driver->swap_chain_get_hdr_output_supported(it->value);
 }
 
+Error RenderingDevice::screen_set_swap_chain_provider(uint64_t p_provider) {
+	_THREAD_SAFE_METHOD_
+
+	ERR_FAIL_COND_V_MSG(this != singleton, ERR_UNAVAILABLE, "Only the main RenderingDevice has screens.");
+	return driver->swap_chain_set_provider(p_provider);
+}
+
 Error RenderingDevice::screen_free(DisplayServerEnums::WindowID p_screen) {
 	_THREAD_SAFE_METHOD_
 
@@ -9416,6 +9423,7 @@ void RenderingDevice::_bind_methods() {
 
 	ClassDB::bind_method(D_METHOD("screen_get_width", "screen"), &RenderingDevice::screen_get_width, DEFVAL(DisplayServerEnums::MAIN_WINDOW_ID));
 	ClassDB::bind_method(D_METHOD("screen_get_height", "screen"), &RenderingDevice::screen_get_height, DEFVAL(DisplayServerEnums::MAIN_WINDOW_ID));
+	ClassDB::bind_method(D_METHOD("screen_set_swap_chain_provider", "provider"), &RenderingDevice::screen_set_swap_chain_provider);
 	ClassDB::bind_method(D_METHOD("screen_get_framebuffer_format", "screen"), &RenderingDevice::screen_get_framebuffer_format, DEFVAL(DisplayServerEnums::MAIN_WINDOW_ID));
 
 	ClassDB::bind_method(D_METHOD("draw_list_begin_for_screen", "screen", "clear_color"), &RenderingDevice::draw_list_begin_for_screen, DEFVAL(DisplayServerEnums::MAIN_WINDOW_ID), DEFVAL(Color()));

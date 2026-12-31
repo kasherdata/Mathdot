@@ -35,6 +35,7 @@
 #include "core/os/os.h"
 #include "drivers/d3d12/d3d12_hooks.h"
 #include "drivers/d3d12/rendering_context_driver_d3d12.h"
+#include "drivers/d3d12/swap_chain_provider_d3d12.h"
 
 #include <drivers/d3d12/godot_d3d12ma.h>
 #include <drivers/d3d12/godot_nir.h>
@@ -2668,6 +2669,9 @@ Error RenderingDeviceDriverD3D12::command_queue_execute_and_present(CommandQueue
 	bool any_present_failed = false;
 	for (uint32_t i = 0; i < p_swap_chains.size(); i++) {
 		SwapChain *swap_chain = (SwapChain *)(p_swap_chains[i].id);
+		if (swap_chain->provider != nullptr && swap_chain->provider->before_present != nullptr) {
+			swap_chain->provider->before_present(swap_chain->provider->user, swap_chain->d3d_swap_chain.Get());
+		}
 		res = swap_chain->d3d_swap_chain->Present(swap_chain->sync_interval, swap_chain->present_flags);
 		if (!SUCCEEDED(res)) {
 			print_verbose(vformat("D3D12: Presenting swapchain failed with error 0x%08ux.", (uint64_t)res));
@@ -2841,7 +2845,12 @@ void RenderingDeviceDriverD3D12::_swap_chain_release(SwapChain *p_swap_chain) {
 		p_swap_chain->render_pass = RenderPassID();
 	}
 
+	if (p_swap_chain->provider != nullptr && p_swap_chain->provider->before_release != nullptr) {
+		p_swap_chain->provider->before_release(p_swap_chain->provider->user, p_swap_chain->d3d_swap_chain.Get());
+	}
+	p_swap_chain->provider = nullptr;
 	p_swap_chain->d3d_swap_chain.Reset();
+	p_swap_chain->color_space = COLOR_SPACE_MAX; // The next one starts with the default again.
 }
 
 void RenderingDeviceDriverD3D12::_swap_chain_release_buffers(SwapChain *p_swap_chain) {
@@ -2942,8 +2951,8 @@ Error RenderingDeviceDriverD3D12::swap_chain_resize(CommandQueueID p_cmd_queue, 
 	RDD::ColorSpace new_color_space;
 	_determine_swap_chain_format(swap_chain, new_data_format, new_color_space);
 
-	if (swap_chain->d3d_swap_chain != nullptr && (creation_flags != swap_chain->creation_flags || new_data_format != swap_chain->data_format)) {
-		// The swap chain must be recreated if the creation flags or data format are different.
+	if (swap_chain->d3d_swap_chain != nullptr && (creation_flags != swap_chain->creation_flags || new_data_format != swap_chain->data_format || swap_chain->provider_generation != swap_chain_provider_generation)) {
+		// The swap chain must be recreated if the creation flags, data format or provider are different.
 		_swap_chain_release(swap_chain);
 	}
 
@@ -2961,6 +2970,9 @@ Error RenderingDeviceDriverD3D12::swap_chain_resize(CommandQueueID p_cmd_queue, 
 	DXGI_SWAP_CHAIN_DESC1 swap_chain_desc = {};
 	if (swap_chain->d3d_swap_chain != nullptr) {
 		_swap_chain_release_buffers(swap_chain);
+		if (swap_chain->provider != nullptr && swap_chain->provider->before_resize != nullptr) {
+			swap_chain->provider->before_resize(swap_chain->provider->user, swap_chain->d3d_swap_chain.Get());
+		}
 		res = swap_chain->d3d_swap_chain->ResizeBuffers(p_desired_framebuffer_count, surface->width, surface->height, DXGI_FORMAT_UNKNOWN, creation_flags);
 		ERR_FAIL_COND_V(!SUCCEEDED(res), ERR_UNAVAILABLE);
 	} else {
@@ -2997,12 +3009,26 @@ Error RenderingDeviceDriverD3D12::swap_chain_resize(CommandQueueID p_cmd_queue, 
 				res = context_driver->dxgi_factory_get()->CreateSwapChainForHwnd(command_queue->d3d_queue.Get(), surface->hwnd, &swap_chain_desc, nullptr, nullptr, swap_chain_1.GetAddressOf());
 			}
 		} else {
-			res = context_driver->dxgi_factory_get()->CreateSwapChainForHwnd(command_queue->d3d_queue.Get(), surface->hwnd, &swap_chain_desc, nullptr, nullptr, swap_chain_1.GetAddressOf());
+			if (swap_chain_provider != nullptr) {
+				ComPtr<IDXGISwapChain3> provided;
+				if (swap_chain_provider->create(swap_chain_provider->user, context_driver->dxgi_factory_get(), command_queue->d3d_queue.Get(), surface->hwnd, &swap_chain_desc, provided.GetAddressOf()) == S_OK && provided.Get() != nullptr) {
+					swap_chain->d3d_swap_chain = provided;
+					swap_chain->provider = swap_chain_provider;
+				}
+			}
+			if (swap_chain->provider == nullptr) {
+				res = context_driver->dxgi_factory_get()->CreateSwapChainForHwnd(command_queue->d3d_queue.Get(), surface->hwnd, &swap_chain_desc, nullptr, nullptr, swap_chain_1.GetAddressOf());
+			} else {
+				res = S_OK;
+			}
 		}
 
 		ERR_FAIL_COND_V(!SUCCEEDED(res), ERR_CANT_CREATE);
 
-		swap_chain_1.As(&swap_chain->d3d_swap_chain);
+		if (swap_chain->provider == nullptr) {
+			swap_chain_1.As(&swap_chain->d3d_swap_chain);
+		}
+		swap_chain->provider_generation = swap_chain_provider_generation;
 		ERR_FAIL_NULL_V(swap_chain->d3d_swap_chain, ERR_CANT_CREATE);
 
 		res = context_driver->dxgi_factory_get()->MakeWindowAssociation(surface->hwnd, DXGI_MWA_NO_ALT_ENTER | DXGI_MWA_NO_WINDOW_CHANGES);
@@ -3109,7 +3135,7 @@ RDD::FramebufferID RenderingDeviceDriverD3D12::swap_chain_acquire_framebuffer(Co
 	DEV_ASSERT(p_swap_chain.id != 0);
 
 	const SwapChain *swap_chain = (const SwapChain *)(p_swap_chain.id);
-	if (context_driver->surface_get_needs_resize(swap_chain->surface)) {
+	if (context_driver->surface_get_needs_resize(swap_chain->surface) || swap_chain->provider_generation != swap_chain_provider_generation) {
 		r_resize_required = true;
 		return FramebufferID();
 	}
@@ -3137,6 +3163,20 @@ RDD::ColorSpace RenderingDeviceDriverD3D12::swap_chain_get_color_space(SwapChain
 bool RenderingDeviceDriverD3D12::swap_chain_get_hdr_output_supported(SwapChainID p_swap_chain) {
 	// Our minimum supported version of D3D12 requires support for our HDR colorspaces.
 	return true;
+}
+
+Error RenderingDeviceDriverD3D12::swap_chain_set_provider(uint64_t p_provider) {
+	const MathdotSwapChainProviderD3D12 *provider = (const MathdotSwapChainProviderD3D12 *)p_provider;
+	if (provider != nullptr) {
+		ERR_FAIL_COND_V_MSG(provider->version != MATHDOT_SWAP_CHAIN_PROVIDER_VERSION, ERR_INVALID_PARAMETER, vformat("The swap chain provider has version %d, this engine needs %d.", provider->version, MATHDOT_SWAP_CHAIN_PROVIDER_VERSION));
+		ERR_FAIL_NULL_V(provider->create, ERR_INVALID_PARAMETER);
+	}
+	if (provider != swap_chain_provider) {
+		// Swap chains that exist keep the provider that made them until they are replaced, at the next frame of their window.
+		swap_chain_provider = provider;
+		swap_chain_provider_generation++;
+	}
+	return OK;
 }
 
 void RenderingDeviceDriverD3D12::swap_chain_free(SwapChainID p_swap_chain) {

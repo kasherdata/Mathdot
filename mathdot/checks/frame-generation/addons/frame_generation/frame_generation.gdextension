@@ -1,0 +1,15 @@
+[configuration]
+
+entry_symbol = "frame_generation_init"
+compatibility_minimum = "4.8"
+
+[libraries]
+
+windows.x86_64 = "bin/frame_generation.dll"
+
+[dependencies]
+
+windows.x86_64 = {
+	"bin/amd_fidelityfx_loader_dx12.dll": "",
+	"bin/amd_fidelityfx_framegeneration_dx12.dll": ""
+}
