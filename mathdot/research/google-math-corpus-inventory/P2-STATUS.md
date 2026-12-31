@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**1,719 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**1,746 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -104,3 +104,7 @@ Prior canonical pin `81ccda6fd33918a0a9fb8ced75224e04aba461b2`. Refetched TSV01�
 ## 48th batch
 
 Prior canonical pin `56d4a0b76718c873f663f18afb92bdef95cf90f1`. Independently refetched TSV01–47+17 separate IDs exactly1,695; 24 unique new rows, zero overlap. [Exact optical/decoder source receipt](https://github.com/kasherdata/Mathdot/tree/24b9f9a54d1386e1ddf00cadd463bde92dd7e891/mathdot/research/public-proof-intake-grumbus-1719-optical-decoder), TSV48 verbatim blob957a0f66a3cbe2552dd42392a72210d603f27977,48 actual anchors register5439067bfe3556ffb46d6a5c520f638394cf1dad,22,411 LF-split module lines. **1,719/11,003 cumulative, 9,284 remaining.** Future dedup01–48+17 union. Optical angular ring budget via square-root weights and bounded decoder Lipschitz preflight conditional domain/normalization, no proof, implementation or FPS claim.
+
+## 49th batch
+
+Prior canonical pin `f7720b52a7b63d325dba4100b9313debecf665bc`. Independently refetched TSV01–48+17 separate IDs exactly1,719; 27 unique new rows zero overlap. [Exact cross-domain source receipt](https://github.com/kasherdata/Mathdot/tree/eba0794df5b28b77ae6f72c1ab0236889a30b66d/mathdot/research/public-proof-intake-grumbus-1746-cross-domain), TSV49 verbatim blobc920b4151d1cc19ad78189ee4566e122d9b6babe,54 actual anchors register3ad2aeb68d19ab74ced423d59ae9dd69118766fc,25,040 LF-split module lines. **1,746/11,003 cumulative, 9,257 remaining.** Future dedup01–49+17 union. Known basis Gram domain transfer and conservation/rank caution, no approval of novel method, measured rendering, FPS or proof verification.
