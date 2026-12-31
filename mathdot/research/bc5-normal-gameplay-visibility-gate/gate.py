@@ -70,9 +70,9 @@ def render(name,q,size,rough,angle):
     u,v=np.meshgrid((np.arange(size)+.5)/size,(np.arange(size)+.5)/size)
     return shade(norm(sample(a,u,v)),cols[names.index(name)],rough,angle)
 for rough in roughs:
-    sheet=Image.new('RGB',(560,4*155+30),'#252525');d=ImageDraw.Draw(sheet);d.text((4,4),'Roughness %.2f | native -> exact | 128px, 64px, 32px (1:1)'%rough,fill='white')
+    sheet=Image.new('RGB',(560,4*172+30),'#252525');d=ImageDraw.Draw(sheet);d.text((4,4),'Roughness %.2f | native -> exact | 128px, 64px, 32px (1:1)'%rough,fill='white')
     for j,name in enumerate(names):
-      y=30+j*155;d.text((4,y),name,fill='white');x=4
+      y=30+j*172;d.text((4,y),name,fill='white');x=4
       for size in sizes:
         for q in tiers[:2]:
           d.text((x,y+17),'native' if q==tiers[0] else 'exact',fill='white')
