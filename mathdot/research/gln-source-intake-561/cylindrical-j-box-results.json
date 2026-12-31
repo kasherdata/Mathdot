@@ -1,0 +1,428 @@
+{
+  "caseN": 3360,
+  "mismatches": 0,
+  "intervalViolation": 0,
+  "centerViolation": 0,
+  "rows": [
+    {
+      "kind": 0,
+      "scale": 0,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 0,
+      "scale": 1,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 0,
+      "scale": 4,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 0,
+      "scale": 16,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 0,
+      "scale": 64,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 79,
+      "centerPass": 79,
+      "unionCheap": 79,
+      "exactAdditional": 1
+    },
+    {
+      "kind": 0,
+      "scale": 256,
+      "cases": 80,
+      "cornersPass": 69,
+      "intervalPass": 67,
+      "centerPass": 66,
+      "unionCheap": 67,
+      "exactAdditional": 2
+    },
+    {
+      "kind": 0,
+      "scale": 1024,
+      "cases": 80,
+      "cornersPass": 23,
+      "intervalPass": 8,
+      "centerPass": 3,
+      "unionCheap": 8,
+      "exactAdditional": 15
+    },
+    {
+      "kind": 1,
+      "scale": 0,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 1,
+      "scale": 1,
+      "cases": 80,
+      "cornersPass": 40,
+      "intervalPass": 37,
+      "centerPass": 37,
+      "unionCheap": 37,
+      "exactAdditional": 3
+    },
+    {
+      "kind": 1,
+      "scale": 4,
+      "cases": 80,
+      "cornersPass": 11,
+      "intervalPass": 4,
+      "centerPass": 4,
+      "unionCheap": 4,
+      "exactAdditional": 7
+    },
+    {
+      "kind": 1,
+      "scale": 16,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 1,
+      "scale": 64,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 1,
+      "scale": 256,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 1,
+      "scale": 1024,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 2,
+      "scale": 0,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 2,
+      "scale": 1,
+      "cases": 80,
+      "cornersPass": 23,
+      "intervalPass": 4,
+      "centerPass": 4,
+      "unionCheap": 4,
+      "exactAdditional": 19
+    },
+    {
+      "kind": 2,
+      "scale": 4,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 2,
+      "scale": 16,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 2,
+      "scale": 64,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 2,
+      "scale": 256,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 2,
+      "scale": 1024,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 3,
+      "scale": 0,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 3,
+      "scale": 1,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 3,
+      "scale": 4,
+      "cases": 80,
+      "cornersPass": 78,
+      "intervalPass": 78,
+      "centerPass": 78,
+      "unionCheap": 78,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 3,
+      "scale": 16,
+      "cases": 80,
+      "cornersPass": 78,
+      "intervalPass": 76,
+      "centerPass": 76,
+      "unionCheap": 76,
+      "exactAdditional": 2
+    },
+    {
+      "kind": 3,
+      "scale": 64,
+      "cases": 80,
+      "cornersPass": 70,
+      "intervalPass": 66,
+      "centerPass": 65,
+      "unionCheap": 66,
+      "exactAdditional": 4
+    },
+    {
+      "kind": 3,
+      "scale": 256,
+      "cases": 80,
+      "cornersPass": 56,
+      "intervalPass": 44,
+      "centerPass": 37,
+      "unionCheap": 44,
+      "exactAdditional": 12
+    },
+    {
+      "kind": 3,
+      "scale": 1024,
+      "cases": 80,
+      "cornersPass": 12,
+      "intervalPass": 1,
+      "centerPass": 0,
+      "unionCheap": 1,
+      "exactAdditional": 11
+    },
+    {
+      "kind": 4,
+      "scale": 0,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 4,
+      "scale": 1,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 4,
+      "scale": 4,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 4,
+      "scale": 16,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 79,
+      "centerPass": 79,
+      "unionCheap": 79,
+      "exactAdditional": 1
+    },
+    {
+      "kind": 4,
+      "scale": 64,
+      "cases": 80,
+      "cornersPass": 60,
+      "intervalPass": 27,
+      "centerPass": 23,
+      "unionCheap": 27,
+      "exactAdditional": 33
+    },
+    {
+      "kind": 4,
+      "scale": 256,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 4,
+      "scale": 1024,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 5,
+      "scale": 0,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 5,
+      "scale": 1,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 5,
+      "scale": 4,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 80,
+      "centerPass": 80,
+      "unionCheap": 80,
+      "exactAdditional": 0
+    },
+    {
+      "kind": 5,
+      "scale": 16,
+      "cases": 80,
+      "cornersPass": 80,
+      "intervalPass": 78,
+      "centerPass": 78,
+      "unionCheap": 78,
+      "exactAdditional": 2
+    },
+    {
+      "kind": 5,
+      "scale": 64,
+      "cases": 80,
+      "cornersPass": 62,
+      "intervalPass": 52,
+      "centerPass": 45,
+      "unionCheap": 52,
+      "exactAdditional": 10
+    },
+    {
+      "kind": 5,
+      "scale": 256,
+      "cases": 80,
+      "cornersPass": 16,
+      "intervalPass": 1,
+      "centerPass": 0,
+      "unionCheap": 1,
+      "exactAdditional": 15
+    },
+    {
+      "kind": 5,
+      "scale": 1024,
+      "cases": 80,
+      "cornersPass": 0,
+      "intervalPass": 0,
+      "centerPass": 0,
+      "unionCheap": 0,
+      "exactAdditional": 0
+    }
+  ]
+}
