@@ -9,7 +9,7 @@
 <a id="c-final-picture"></a>
 **Final picture: metering, local exposure, glow, tone curve.** One optional chain for metering, local exposure (bilateral grid), glow and tone curve, set per level. Takes back most of the hue shift that per-channel tone curves cause.  
 *From its notes:* Everything that happens between the lit scene and the screen, as one optional chain. … It is set per level, in the group Mathdot Look of an Environment, or for the whole project with rendering/mathdot/final_picture/look. … The darkest 10 % and the brightest 12.5 % are left out. … Three separate channels push orange to yellow and blue to cyan, so 60 % of the hue is taken back from the scene, in Oklab.  
-*Where:* [`mathdot/checks/final-picture`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/checks/final-picture), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/checks/final-picture`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/checks/final-picture), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="c-motion-blur"></a>
 **Motion blur.** Motion blur from the engine's motion vectors with a tile maximum, so moving things streak over their edges. Compared with 64 added-up pictures.  
@@ -52,32 +52,32 @@
 **Circular depth-of-field: moment-balanced disk cubature (HOLD).** Lens sample points with balanced moments: more even blur disks at the same count.  
 *From its notes:* No renderer, default, engine configuration, or game changes. … CPU float64 mathematical witness, not a native shader/GPU benchmark. … The candidate is not a general postprocess replacement. … These are interior pixels, constant abs CoC≥4 so composite RGB mix=1; no border, exact shader FP32/FP16, odd dimension, raster differences, or TAA claims.  
 *Sources:* [doi 10.1080/10867651.1997.10487479](https://doi.org/10.1080/10867651.1997.10487479), [graphics.pixar.com/library/DistributedRayTracing/paper.pdf](https://graphics.pixar.com/library/DistributedRayTracing/paper.pdf), [developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-28-practical-post-process-depth-field)  
-*Where:* [`mathdot/research/circular-bokeh-moment-cubature`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/circular-bokeh-moment-cubature), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/circular-bokeh-moment-cubature`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/circular-bokeh-moment-cubature), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="frontier-fourier-shutter"></a>
 **Guarded Fourier shutter sampling for authored periodic materials.** Motion blur of periodic patterns from their waves instead of many samples.  
 *From its notes:* Inspiration Alpöge–Claude Lean Fourier translation/inversion lemmas; independent classical Fourier translation phase and midpoint quadrature, not proof-specific results. … Root reran node run.cjs: 1000 synthetic 8-mode scenes, 762 accepted, zero observed violations 1e-7, max accepted error .00099982. … Fast-linear 200/200 accepted mean error6.945e-6 at15.99 nominal trig vs midpoint8 mean .02756 at64 trig with175 failures, midpoint16 137 failures.  
 *Sources:* [github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/An](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/Analysis/FourierTransforms.lean)  
-*Where:* [`mathdot/research/frontier-fourier-shutter`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/frontier-fourier-shutter), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/frontier-fourier-shutter`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-fourier-shutter), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="frontier-hdr-exposure-consensus"></a>
 **Registered-reference exposure consensus (CPU HDR temporal experiment).** Steadier exposure by agreeing over several points in time. Needs a known reference.  
 *From its notes:* Define synthetic log luminance as scene base b_i + global nuisance exposure g(t), plus localized effects and/or composition changes. … Also compare tile consensus with fixed EMA, spread-adaptive gain and innovation-adaptive gain. … These last adaptive choices failed to beat trained fixed alpha=1 on stable-reference scope. … 7 families ×20 training shots ×96 frames =13,440 training frames; independent seed, 7×40×96 =26,880 held-out frames, 8 luminance probes per frame.  
 *Sources:* [research-information.bris.ac.uk/en/publications/photographic](https://research-information.bris.ac.uk/en/publications/photographic-tone-reproduction-for-digital-images/), [cgl.ethz.ch/publications/papers/paperAyd14b.php](https://cgl.ethz.ch/publications/papers/paperAyd14b.php)  
-*Where:* [`mathdot/research/frontier-hdr-exposure-consensus`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/frontier-hdr-exposure-consensus), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/frontier-hdr-exposure-consensus`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-hdr-exposure-consensus), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="frontier-shutter-coverage"></a>
 **Analytic shutter coverage for moving strips (CPU research).** Exact coverage of a moving thin strip over the shutter time: 85 to 93 % less error than one middle sample.  
 *From its notes:* A screen-space opaque 1D strip with known ordered boundaries covers one unit pixel by clamp(right,0,1)-clamp(left,0,1). … Integrate a linear boundary over shutter time exactly from two endpoints. … Split each quadratic at real roots of x=0 and x=1, integrate the clipped polynomial over each interval. … Gauss8 .00134698/.00223851; two-endpoint chord2 .04933175/.00988245; hybrid .00017845/.00011994 (84.6% / 93.0% lower than midpoint).  
 *Sources:* [doi 10.1145/2010324.1964949](https://doi.org/10.1145/2010324.1964949), [doi 10.1111/cgf.12985](https://doi.org/10.1111/cgf.12985), [radiantflux.net/papers/tvcg17/](https://radiantflux.net/papers/tvcg17/)  
 *Related:* [proof-guarded-spacetime-spectral](textures.md#proof-guarded-spacetime-spectral), [proof-linear-shutter-harmonics](#proof-linear-shutter-harmonics)  
-*Where:* [`mathdot/research/frontier-shutter-coverage`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/frontier-shutter-coverage), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/frontier-shutter-coverage`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-shutter-coverage), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="google-math-corpus-inventory-radial-diffraction-profile"></a>
 **Guarded radial diffraction pupil profile (Zernike–Bessel transfer).** Glare rings of a round lens with small errors, from a short series.  
 *From its notes:* Not a replacement for geometric depth-of-field, not a game camera simulation. … WavefrontSWRF.lean:653 exact radial Zernike Fourier identity, :182 normalization counterexample, :707 original printed Fourier formula counterexample. … Correct radial exponent sign and area normalization matter. … Near Airy zeros absolute error bound permits large relative error; physical energy and finite pixel integration need separate checks.  
 *Sources:* [arXiv 2506.16847](https://arxiv.org/abs/2506.16847), [arXiv 2607.28860](https://arxiv.org/abs/2607.28860), [arXiv 2608.29086](https://arxiv.org/abs/2608.29086), [github.com/google-deepmind/formal-papers-2025/blob/2b76adaae](https://github.com/google-deepmind/formal-papers-2025/blob/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2506.16847/Papers/arxiv_2506_16847/WavefrontSWRF.lean#L653)  
-*Where:* [`mathdot/research/google-math-corpus-inventory/radial-diffraction-profile`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/google-math-corpus-inventory/radial-diffraction-profile), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/google-math-corpus-inventory/radial-diffraction-profile`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/google-math-corpus-inventory/radial-diffraction-profile), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="lens-aperture-correlated-visibility"></a>
 **Correlated finite-aperture lens visibility, disk/iris moments and targeted bokeh shading.** Depth blur where near and far edges hide each other at the same lens point; targeted extra samples only there. Not for general live use.  
@@ -100,27 +100,27 @@
 **Bounded positive power-law blur tails (HOLD).** Wide soft glare tail as positive blurs with a limit on what is cut off.  
 *From its notes:* Lines 49–73 (lintegral_formalDegree_mul_decay_le) and 94–125 (formalDegree_mul_volume_ball_le) bound integrated decay and ball volume respectively. … Local tap counts versus safe global: localized 2,470,400→867,024 (64.9% less); far-ring 2,470,400→1,183,004 (52.1% less); smooth 2,230,400→1,911,116 (14.3% less); randomHDR equal (no benefit); constant and lowcontrast already use radius1 globally. … Fixed radius8 fails 2,549 queries, max error up to 3.94.  
 *Sources:* [raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7](https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean), [scixplorer.org/abs/1969A%26A.....3..455M/abstract](https://scixplorer.org/abs/1969A%26A.....3..455M/abstract), [ned.ipac.caltech.edu/level5/Stetson/Stetson2_2_1.html](https://ned.ipac.caltech.edu/level5/Stetson/Stetson2_2_1.html)  
-*Where:* [`mathdot/research/proof-cut-psf-tail`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/proof-cut-psf-tail), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/proof-cut-psf-tail`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-cut-psf-tail), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="proof-guarded-chirp-shutter"></a>
 **Authored quadratic-phase shutter integration (077/079/080 public math intake).** Motion blur of a pattern that speeds up, by formula.  
 *From its notes:* Actual p.1 Theorem1.1: compact smooth positively curved 2D surface in R³, definite second fundamental form, smooth boundary allowed, diagonal L^p extension bound for 3p∞ with surface- and p-dependent constant. … It is not a pointwise or temporal reconstruction guarantee for a moving textured polygon. … Almost everywhere continuum limit does not bound fixed discrete temporal error. … Candidate worst absolute error 4.87e−5; chosen branch counts and controls in results.json.  
 *Sources:* [github.com/openai/math/blob/main/preprints/Diagonal-Fourier-](https://github.com/openai/math/blob/main/preprints/Diagonal-Fourier-extension-for-positively-curved-surfaces-in-three-dimensions-September-24-2026/Diagonal-Fourier-extension-for-positively-curved-surfaces-in-three-dimensions-September-24-2026.pdf), [github.com/openai/math/blob/main/preprints/Critical-local-sm](https://github.com/openai/math/blob/main/preprints/Critical-local-smoothing-for-the-three-dimensional-wave-equation-September-24-2026/paper.pdf), [github.com/openai/math/blob/main/preprints/Endpoint-converge](https://github.com/openai/math/blob/main/preprints/Endpoint-convergence-for-the-planar-Schrodinger-equation-September-24-2026/paper.pdf)  
-*Where:* [`mathdot/research/proof-guarded-chirp-shutter`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/proof-guarded-chirp-shutter), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/proof-guarded-chirp-shutter`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-guarded-chirp-shutter), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="proof-linear-shutter-harmonics"></a>
 **Analytic shutter average of authored finite harmonic radiance (HOLD).** Average of repeating light over the shutter time by formula.  
 *From its notes:* Bounds on position and frequency are combined in a specialized Bessel/automorphic construction. … FillingData.lean lines 10–21 and 30–34 assemble this structure to control Fourier decay of translated integrals. … Guarded analytic result zero observed violations, max error 3.613e-7 due to permitted midpoint. … Adaptive GL8 zero observed violations, max error ≤6.67e-16; always more accurate in these synthetic smooth tracks, but computes more.  
 *Sources:* [raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7](https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/RealBandLimits.lean), [raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7](https://raw.githubusercontent.com/lsernau/grh-lean/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/FillingData.lean)  
 *Related:* [proof-guarded-spacetime-spectral](textures.md#proof-guarded-spacetime-spectral), [shutter-visibility-polynomials](#shutter-visibility-polynomials), [frontier-shutter-coverage](#frontier-shutter-coverage)  
-*Where:* [`mathdot/research/proof-linear-shutter-harmonics`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/proof-linear-shutter-harmonics), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/proof-linear-shutter-harmonics`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-linear-shutter-harmonics), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="proof-tetrahedral-lut-two-line"></a>
 **Two-line tetrahedral 3D color-LUT sampling (explicit authored quality mode, review only).** Color tables read by tetrahedra from two line reads: smoother grays with fewer table entries.  
 *From its notes:* 3D is one textureLod(source_color_correction,color,0.0).rgb; … 25,200 arbitrary randomized LUT queries across nine dimension sets (1×1×1, degeneracy/noncube, 2³, non-power-of-two,17³,33³) and four formats: F32, modeled half, UNORM8, modeled SRGB8 decode per texel before filtering. … Model nearest phase quantization Q=16,256 (4/8 fractional bits) and F32 normalized coordinate rounding: max arbitrary high-contrast random LUT output error .0296331 / .00182680.  
 *Sources:* [journal.smpte.org/conferences/SMPTE%202018/13/](https://journal.smpte.org/conferences/SMPTE%202018/13/), [journal.smpte.org/periodicals/SMPTE%20Motion%20Imaging%20Jou](https://journal.smpte.org/periodicals/SMPTE%20Motion%20Imaging%20Journal/129/2/17/), [developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-](https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-20-fast-third-order-texture-filtering), [developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-](https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color) and 1 more in the notes  
 *Related:* [authored-hue-sector-lut](#authored-hue-sector-lut)  
-*Where:* [`mathdot/research/proof-tetrahedral-lut-two-line`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/proof-tetrahedral-lut-two-line), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/proof-tetrahedral-lut-two-line`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-tetrahedral-lut-two-line), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="sharp-subject-dof-real-edge-band"></a>
 **Sharp-subject DoF: capture only the real hidden background needed by the blur.** Sharp person, blurred background: draw the hidden background only in the band the blur needs (about 42 % of it).  
@@ -160,7 +160,7 @@
 *From its notes:* Actual Mathdot tonemap.glsl lines456–465 uses 1D per-channel correction or a single hardware 3D texture sample. … In a LUT cell, if the three integer lower cell indices differ, channel order is fixed throughout the interior; the function is affine there. … Order and grid-aligned knot families maximum guarded errors 7.394e−6 and7.108e−6 versus trilinear33 .001856/.002083; modeled RGB16 storage 4,374 vs215,622 bytes (49.3× smaller; excludes actual GPU padding and format overhead).  
 *Sources:* [journal.smpte.org/periodicals/SMPTE%20Motion%20Imaging%20Jou](https://journal.smpte.org/periodicals/SMPTE%20Motion%20Imaging%20Journal/129/2/17/), [docs.acescentral.com/clf/specification/](https://docs.acescentral.com/clf/specification/)  
 *Related:* [proof-tetrahedral-lut-two-line](#proof-tetrahedral-lut-two-line)  
-*Where:* [`mathdot/research/authored-hue-sector-lut`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/authored-hue-sector-lut), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/authored-hue-sector-lut`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/authored-hue-sector-lut), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 ### Record (1)
 
@@ -201,14 +201,14 @@
 *From its notes:* This is a visible image/exposure arithmetic investigation, not a renderer patch or a native GPU finding. … Thus a 1920×1080 frame's successive valid allocated extents are (240,135),(30,16),(3,2),(1,1), covering only 1536×1024=75.85% of image in this arithmetic model. … Nominal support 720p 56.89% compute, 0.868% raster; … At 64×64 ideal compute coverage full, odd and common resolutions reveal asymmetry if arithmetic reaches display; any failed controls invalidate receipt.  
 *Sources:* [doi 10.1137/0914050](https://doi.org/10.1137/0914050)  
 *Related:* [gln-luminance-finite-coverage](#gln-luminance-finite-coverage)  
-*Where:* [`mathdot/research/auto-exposure-coverage-arithmetic`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/auto-exposure-coverage-arithmetic), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/auto-exposure-coverage-arithmetic`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/auto-exposure-coverage-arithmetic), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="focus-centered-physical-dof"></a>
 **Focus-centered physical perspective DOF circle of confusion.** Compute lens blur from the distance to the focus plane, which avoids lost digits far away.  
 *From its notes:* Narrow Forward+ compute blur-size generation candidate. … This is elementary reversed-Z algebra and compensated focus coordinate evaluation, not a new optical model or a replacement for the bokeh gather. … For represented r∈[0,1], finite 0nf, perspective z reciprocal is linear: 1/z=(1−r)/f+r/n. … Source ordinary max raw error .188px; within ideal /C/≤32, ordinary .000677, long-range .369845, macro 3.06414, public practical 12.0965; split ≤4.19e−6 each.  
 *Sources:* [godotengine.org/article/introducing-reverse-z/](https://godotengine.org/article/introducing-reverse-z/), [developer.nvidia.com/blog/visualizing-depth-precision/](https://developer.nvidia.com/blog/visualizing-depth-precision/)  
 *Related:* [frontier-skinny-barycentric](math.md#frontier-skinny-barycentric)  
-*Where:* [`mathdot/research/focus-centered-physical-dof`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/focus-centered-physical-dof), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/focus-centered-physical-dof`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/focus-centered-physical-dof), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="gln-luminance-finite-coverage"></a>
 **Auto-exposure luminance reduction: finite pixel measure and complete footprints.** Auto exposure ignores picture edges and reads only a corner of each tile; full coverage for the same number of samples.  

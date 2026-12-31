@@ -23,13 +23,13 @@
 **Authored angular critical Fresnel integration (research only).** Average glass reflection over a cone right across the total-reflection angle, by splitting there. Three times fewer operations than an adaptive method.  
 *From its notes:* Promising optional smooth, lossless dielectric interface angular averaging in explicitly authored optical work. … GCC14.2 -O3 -std=c++17 -fno-fast-math -ffp-contract=off. … Hybrid 70,696 nodes vs adaptive ν196,956 (2.79x fewer), adaptive z185,532 (2.62x fewer); direct adaptive1,789,524, often cap reached because difficult endpoint; not sole comparator. … Timings 10 repeated dataset evaluations on cloud: hybrid8.46ms, ν-adaptive24.12ms, z-adaptive19.44ms, direct adaptive254.57ms.  
 *Sources:* [pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_T](https://www.pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission), [asidi.cswp.cs.technion.ac.il/wp-content/uploads/sites/142/20](https://asidi.cswp.cs.technion.ac.il/wp-content/uploads/sites/142/2023/03/P103_Math.Comp_.Gauss-Legendre.pdf)  
-*Where:* [`mathdot/research/authored-angular-critical-fresnel`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/authored-angular-critical-fresnel), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/authored-angular-critical-fresnel`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/authored-angular-critical-fresnel), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="authored-slab-internal-reflection"></a>
 **Authored dielectric slab: shifted internal reflection/transmission.** Light that bounces inside a glass slab shifts the picture behind it; grouped by texel cells. Optional.  
 *From its notes:* Explicit opt-in authored slab and periodic fixed-LOD background texture, cloud CPU proof of concept. … Not a general screen refraction replacement, no actual GPU/PC or engine/default edits. … At TIR from higher-index exterior into lower-index slab, no interior path; external R=1. … Sample savings against shared-polarization baseline, selecting smaller of counts without charging plan creation: ordinary19.2%, grazing33.5%, thin80.3%, thick5.4%, axial32.8%.  
 *Sources:* [doi 10.1016/S0030401897001387](https://doi.org/10.1016/S0030401897001387), [nano-optics.ac.nz/planar/articles/fresnel.html](https://nano-optics.ac.nz/planar/articles/fresnel.html), [dlmf.nist.gov/18.22#T1](https://dlmf.nist.gov/18.22#T1), [dlmf.nist.gov/3.5](https://dlmf.nist.gov/3.5)  
-*Where:* [`mathdot/research/authored-slab-internal-reflection`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/authored-slab-internal-reflection), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/authored-slab-internal-reflection`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/authored-slab-internal-reflection), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="closeup-gem-dynamic-exit-native"></a>
 **Close-up faceted gem — four-read authored directional material.** Close-up faceted gem from a small precomputed texture with four reads per pixel; the two largest exits carry 95 % of the light. For close-ups only.  
@@ -110,7 +110,7 @@
 *From its notes:* Follows the prior rectangular-prism-fold study (review #) which refused nonplanar partial side reflection. … The present experiment addresses one precisely authored periodic subdomain without generalizing to arbitrary rays or gemstones. … Scalar averaged Fresnel powers underestimated coefficient 5.189e-4 as 7.7166e-5 (85.13% relative); another 1.037e-8 case underestimated 98.96%. … Group same-axis counts together and ignore actual ordering: 2.9387e-6 became 2.8103e-5 (856% over).  
 *Sources:* [pubmed.ncbi.nlm.nih.gov/21691348/](https://pubmed.ncbi.nlm.nih.gov/21691348/), [degruyterbrill.com/document/doi/10.1515/aot-2011-0002/html](https://www.degruyterbrill.com/document/doi/10.1515/aot-2011-0002/html)  
 *Related:* [weighted-hair-transmission](characters.md#weighted-hair-transmission), [two-interface-polarization](#two-interface-polarization)  
-*Where:* [`mathdot/research/periodic-prism-polarization`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/periodic-prism-polarization), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/periodic-prism-polarization`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/periodic-prism-polarization), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="planar-mirror-guarded-keyframe"></a>
 **Authored planar mirrors: exact virtual view, cropped render and bounded keyframe reprojection.** Flat mirrors: draw only the visible part of the mirrored view, and reuse it between frames for parts that provably didn't change.  
@@ -124,19 +124,19 @@
 *From its notes:* Measurement of the reflection–polarization pattern of the flat water surface under a clear sky at sunset (2001) measures full-sky and reflected polarization patterns; … Liu & Voss, Polarized radiance distribution measurement of skylight II (1997) measures I,Q,U, neutral lines and wavelength dependence. … Gate for unpolarized no-op: B=f P /Rs-Rp//2; if B=.001, orientation correction can be dropped with absolute normalized incident-energy error =.001.  
 *Sources:* [pubmed.ncbi.nlm.nih.gov/24514848/](https://pubmed.ncbi.nlm.nih.gov/24514848/), [sciencedirect.com/science/article/pii/S0034425700001966](https://www.sciencedirect.com/science/article/pii/S0034425700001966), [pubmed.ncbi.nlm.nih.gov/18264425/](https://pubmed.ncbi.nlm.nih.gov/18264425/)  
 *Related:* [thin-film-phase-footprint](materials.md#thin-film-phase-footprint)  
-*Where:* [`mathdot/research/polarized-skylight-dielectric`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/polarized-skylight-dielectric), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/polarized-skylight-dielectric`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/polarized-skylight-dielectric), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="proof-confocal-reflection-pruning"></a>
 **Public AI math intake 147 / 139 / 350 / 334 — analytic specular ellipse pruning.** Rays in an elliptic mirror room: skip targets that can't be reached.  
 *From its notes:* Bounded strictly convex planar smooth boundary with positive curvature; continuous collar of individually smooth closed convex caustics implies ellipse. … The definition states tangency preserves under ideal specular reflection. … Circular control avoids 2,500,544 (43.6%) across the whole set. … Zero observed false rejects; at aspect12 mixed/rim circular control excluded nothing while ellipse excludes 50.7%/48.8% of segment tests.  
 *Sources:* [github.com/openai/math/blob/main/preprints/Rigidity-of-Smoot](https://github.com/openai/math/blob/main/preprints/Rigidity-of-Smooth-Billiards-with-a-Continuous-Caustic-Collar-September-24-2026/paper.pdf), [github.com/openai/math/blob/main/preprints/Subpolynomial-que](https://github.com/openai/math/blob/main/preprints/Subpolynomial-query-complexity-for-well-conditioned-log-concave-sampling-September-26-2026/article.pdf), [github.com/openai/math/blob/main/preprints/Sharp-nodal-lengt](https://github.com/openai/math/blob/main/preprints/Sharp-nodal-length-on-smooth-surfaces-September-23-2026/paper.pdf), [github.com/openai/math/blob/main/preprints/A-Smooth-Metric-w](https://github.com/openai/math/blob/main/preprints/A-Smooth-Metric-with-No-Local-Isometric-Immersion-into-Three-Space-September-24-2026/paper.pdf)  
-*Where:* [`mathdot/research/proof-confocal-reflection-pruning`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/proof-confocal-reflection-pruning), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/proof-confocal-reflection-pruning`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-confocal-reflection-pruning), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="rectangular-prism-reflection-fold"></a>
 **Guarded folded paths for specular internal reflection in straight dielectric prisms (HOLD).** Reflections inside a straight glass bar by unfolding it into mirrored copies.  
 *From its notes:* 5 explicitly unfolds rectangular optical mixing rods into repeated mirror images. … Analytical light-ray tracing in two-dimensional objects for light-extraction problems in light-emitting diodes (Applied Optics 47, 2008) studies multiple reflections in planar polygons and parallels. … Partial leakage counterexample: after five planar side bounces with eta=1.2699, correct first-end power 2.4987e-5; naive scalar-mean Fresnel repeated product 3.5868e-6 (85.65% relative underestimate).  
 *Sources:* [degruyterbrill.com/document/doi/10.1515/aot-2011-0002/html](https://www.degruyterbrill.com/document/doi/10.1515/aot-2011-0002/html), [pubmed.ncbi.nlm.nih.gov/18157281/](https://pubmed.ncbi.nlm.nih.gov/18157281/)  
-*Where:* [`mathdot/research/rectangular-prism-reflection-fold`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/rectangular-prism-reflection-fold), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/rectangular-prism-reflection-fold`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/rectangular-prism-reflection-fold), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="reflected-metal-caustic-apertures"></a>
 **Gold ornaments that cast their own reflected light patterns.** A polished gold ring throws a ring of warm light on the wall. Attractive offline pictures; not for general live use.  
@@ -153,7 +153,7 @@
 **Higher-quality spectral dispersion at authored angular edges (HOLD, explicit opt-in).** Rainbow edges of glass with exact positions of the color borders.  
 *From its notes:* Wyman, Sloan & Shirley, Simple Analytic Approximations to the CIE XYZ Color Matching Functions, JCGT 2 (2013) Eq.4 Table 1 multi-lobe piecewise Gaussian approximation, not exact CIE observer table nor a perceptual DeltaE study. … Error function polynomial approximation A&S 7.1.26, published absolute approximation bound 1.5e-7; ordinary binary64 arithmetic itself not enclosed. … The error function approximation has known absolute bound, lifted to each antiderivative difference.  
 *Sources:* [opg.optica.org/josa/abstract.cfm?uri=josa-55-10-1205](https://opg.optica.org/josa/abstract.cfm?uri=josa-55-10-1205), [jcgt.org/published/0002/02/01/](https://www.jcgt.org/published/0002/02/01/)  
-*Where:* [`mathdot/research/spectral-dispersion-edge-integration`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/spectral-dispersion-edge-integration), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/spectral-dispersion-edge-integration`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/spectral-dispersion-edge-integration), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="two-interface-polarization"></a>
 **Two-interface polarization correlation in virtual glass.** Light through two glass surfaces: ignoring polarization is off by at most 2.3 % of the light.  
@@ -179,7 +179,7 @@
 **Frontier rendering follow-up (CPU research, HOLD).** Many-bounce reflections as a sparse linear system: only easy cases pay off.  
 *From its notes:* Convex interpolation table usually loses on this fixture. … At 8 floats, rho=.995, aggregate RMSE .0165383→.0091023 (-45.0%), temporal RMSE .0105636→.0054116 (-48.8%), worst absolute .9766802→.2407932 (-75.3%). … All 60 query values under 1% and all fallback/reference statuses successful, but the refined policy loses in modeled arithmetic on both one-query (47.35M vs warm 30.66M / heavy MG 22.74M) and four-query (47.35M vs warm33.80M / heavy28.44M), worst regret 3.58×/3.28×.  
 *Sources:* [doi 10.1137/S1064827596304563](https://doi.org/10.1137/S1064827596304563), [doi 10.1002/nla.741](https://doi.org/10.1002/nla.741), [doi 10.1145/2897824.2925915](https://doi.org/10.1145/2897824.2925915), [doi 10.1111/cgf.12830](https://doi.org/10.1111/cgf.12830) and 6 more in the notes  
-*Where:* [`mathdot/research/frontier-rendering-followup`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/frontier-rendering-followup), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-followup`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-followup), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="game-size-gem-baseline-acceptance"></a>
 **Game-size gemstone ordinary-first CPU acceptance.** Small gems at game size: ordinary glossy material is enough.  
@@ -219,7 +219,7 @@
 **SSR exact cone radius and nested R8 mip-level encoding.** Screen reflections: finer steps for the stored blur level at no extra memory. Built as even_reflection_blur.  
 *From its notes:* Two separate opportunities: algebraically simpler existing cone radius, and better use of existing one-byte mip level storage under the same SSR trace policy. … For 960×540 actual half1080p buffer M=9: simple bound5.26683, tight3.89388 vs observed3.89021, select k=3,S≈4.66667. … Ideal F32 quantizer fixed14 RMS .01131→nested .003796 (66.4% lower), tight nonnested .003180 but11995 individually worse than fixed14; nested tiny F32 differences≤1e−6, not exact bit guarantee.  
 *Related:* [ssr-cone-radius-algebra](speed.md#ssr-cone-radius-algebra), [ssr-normalized-separable-filter](#ssr-normalized-separable-filter)  
-*Where:* [`mathdot/research/ssr-cone-nested-mip`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/ssr-cone-nested-mip), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/ssr-cone-nested-mip`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/ssr-cone-nested-mip), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 ### Works on paper (5)
 
@@ -227,7 +227,7 @@
 **Reflection-probe box exit: zero-direction robustness and comparative study.** Reflection probes: a division by zero when the ray runs along an axis; a safe form.  
 *From its notes:* Source-faithful CPU scalar reproduction (not Vulkan or GLES execution). … This is established parallax-box geometry, not a new lighting effect or proof transplant. … This is not formally certified across all FP32 values, and is slower than the simple guarded division comparator. … LDBL independent ray/face reference and angular error via atan2 of cross magnitude/dot.  
 *Sources:* [seblagarde.wordpress.com/2012/09/29/image-based-lighting-app](https://seblagarde.wordpress.com/2012/09/29/image-based-lighting-approaches-and-parallax-corrected-cubemap/#parallaxcorrection)  
-*Where:* [`mathdot/research/reflection-probe-box-exit`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/reflection-probe-box-exit), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/reflection-probe-box-exit`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/reflection-probe-box-exit), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="reflection-sky-probe-direction-consistency"></a>
 **Identical sky/local probe direction consistency (REVIEW).** Sky and local probes bend rough reflections by different rules, up to 27 degrees apart.  
@@ -251,14 +251,14 @@
 <a id="ssr-scaled-residual-encoding"></a>
 **SSR inverse-tone residual representation: CPU compositing witness.** Screen reflections: store very bright values so that half precision keeps them.  
 *From its notes:* Existing artistic filtering is the reference, not a claim of correct physical HDR reflection integration. … Clamp not valid for arbitrary signed/out-of-range sources. q relative error per half storage round ≤2⁻¹¹ for normal q; positive weighted averaging propagates relative error without cancellation (for fixed weights). … Normalized error = max absolute channel error / max(1e−8,max channel reference magnitude); finite-only statistics never hide count of nonfinite.  
-*Where:* [`mathdot/research/ssr-scaled-residual-encoding`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/ssr-scaled-residual-encoding), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/ssr-scaled-residual-encoding`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/ssr-scaled-residual-encoding), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 ### Idea (1)
 
 <a id="frontier-rendering-labs-reflection-cavity"></a>
 **Reflection cavity.** Small demo of reflections inside a cavity. No write-up.  
 *Related:* [frontier-rendering-labs/procedural-veins](materials.md#frontier-rendering-labs-procedural-veins)  
-*Where:* [`mathdot/research/frontier-rendering-labs/reflection-cavity`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/frontier-rendering-labs/reflection-cavity), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/frontier-rendering-labs/reflection-cavity`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/frontier-rendering-labs/reflection-cavity), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 ### Right but tiny (1)
 
@@ -279,4 +279,4 @@
 *From its notes:* When the camera moves past armor, a wet floor, or a thin silhouette, rough or sharp scene reflections can jump across the edge into a neighboring object. … Thin geometry RMSE .258534 → .062506 (75.8% less); wrong-donor alpha .133450 → .011412 (91.4% less). … Fastguard output metrics exactly matched guarded for this fixture; raw-depth pre-gate bypassed gradient reads in 97.97% parallel, 83.32% thin, 0.30% slanted, 2.15% curved, 0% steep, 100% normal/roughness/indistinguishable.  
 *Sources:* [microsoft.com/en-us/research/publication/joint-bilateral-ups](https://www.microsoft.com/en-us/research/publication/joint-bilateral-upsampling/), [h3.gd/stochastic-ssr/](https://h3.gd/stochastic-ssr/), [research.nvidia.com/labs/rtr/publication/schied2017spatiotem](https://research.nvidia.com/labs/rtr/publication/schied2017spatiotemporal/)  
 *Related:* [c/ssr-edges](#c-ssr-edges)  
-*Where:* [`mathdot/research/ssr-plane-guided-resolve`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/ssr-plane-guided-resolve), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/ssr-plane-guided-resolve`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/ssr-plane-guided-resolve), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31

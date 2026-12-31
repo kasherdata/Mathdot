@@ -237,13 +237,19 @@ def ledger_index():
                        ('mathdot/research/FAILED_RESULTS.md', 'Failed results')):
         t = git('show', 'origin/%s:%s' % (MAIN, path)).decode('utf8', 'replace').splitlines()
         out += ['## ' + name, '']
+        slugs = collections.Counter()
         for i, l in enumerate(t):
-            m = re.match(r'(##+) (.+)', l)
-            if not m or PRIVATE.search(l):
+            m = re.match(r'(#+) (.+)', l)
+            if not m:
+                continue
+            slug = re.sub(r'[^\w\- ]', '', plain(m.group(2)).strip().lower()).replace(' ', '-')  # as GitHub names headings
+            slugs[slug] += 1
+            slug += '-%d' % (slugs[slug] - 1) if slugs[slug] > 1 else ''
+            if m.group(1) == '#' or PRIVATE.search(l):
                 continue
             lead = next((plain(x).strip('- ') for x in t[i + 1:i + 8] if len(x) > 40 and not x.startswith(('#', '|', '```'))), '')
             lead = '' if PRIVATE.search(lead) else re.split(r'(?<=[.!?]) (?=[A-Z])', lead)[0][:260]
-            out.append('%s- [%s](%s/blob/%s/%s#L%d)%s' % ('  ' if len(m.group(1)) > 2 else '', plain(m.group(2)).replace('[', '(').replace(']', ')'), URL, MAIN, path, i + 1, ': ' + lead if lead else ''))
+            out.append('%s- [%s](%s/blob/%s/%s#%s)%s' % ('  ' if len(m.group(1)) > 2 else '', plain(m.group(2)).replace('[', '(').replace(']', ')'), URL, MAIN, path, slug, ': ' + lead if lead else ''))
         out.append('')
     write('ledgers.md', '\n'.join(out))
 

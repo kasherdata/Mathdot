@@ -6,10 +6,10 @@ Start with [the technique index](https://github.com/kasherdata/Mathdot/tree/f34f
 
 ## Public proof papers (Google formal papers) (78)
 
-- [Google/DeepMind mathematics corpus inventory — phase 1](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/google-math-corpus-inventory), branch `mathdot-4.8`
-- [Formal papers index](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/google-math-corpus-inventory/formal-papers-index), branch `mathdot-4.8`
-- [Systematic metadata prioritization of the 24,834 pinned Google formalized works](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/google-math-corpus-inventory/metadata-survey), branch `mathdot-4.8`
-- [Paperlib index](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/google-math-corpus-inventory/paperlib-index), branch `mathdot-4.8`
+- [Google/DeepMind mathematics corpus inventory — phase 1](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/google-math-corpus-inventory), branch `mathdot-4.8`
+- [Formal papers index](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/google-math-corpus-inventory/formal-papers-index), branch `mathdot-4.8`
+- [Systematic metadata prioritization of the 24,834 pinned Google formalized works](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/google-math-corpus-inventory/metadata-survey), branch `mathdot-4.8`
+- [Paperlib index](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/google-math-corpus-inventory/paperlib-index), branch `mathdot-4.8`
 - [Source intake 1,022 / 11,003](https://github.com/kasherdata/Mathdot/tree/7fc4a129522d908bbff1855e049a30f59815e042/mathdot/research/public-proof-intake-1022): sampling lit surfaces with few weighted measurements, limits for the normal distribution, branch `review/public-proof-intake-1022`
 - [Selected Google P2 intake 1,052 / 11,003](https://github.com/kasherdata/Mathdot/tree/9b0594ed0bc9905ffa50c582d67ad8d0ae4cb5be/mathdot/research/public-proof-intake-1052): balanced random sampling with corrections, branch `review/public-proof-intake-1052`
 - [Google P2 source intake: 1,083 / 11,003](https://github.com/kasherdata/Mathdot/tree/4b08d892b4034958b25ccca3bc86b0c7f5bc908f/mathdot/research/public-proof-intake-1083): fitting conics and rotations, branch `review/public-proof-intake-1083`
@@ -180,30 +180,30 @@ Start with [the technique index](https://github.com/kasherdata/Mathdot/tree/f34f
 
 - [OpenAI deeper actual source body intake — families 092, 360, 379](https://github.com/kasherdata/Mathdot/tree/49da7b6a52b362ab878715bba39f941dc20eaf81/mathdot/research/openai-body-intake-finite-092-360-379), branch `review/openai-body-intake-finite-092-360-379`
 - [Deeper public manuscript source screen: Fourier, transport and geometry](https://github.com/kasherdata/Mathdot/tree/6096a839c2f50a9444501bf96c39a8c705727cb5/mathdot/research/openai-deep-body-intake-2026-12-30), branch `review/openai-deep-body-intake-2026-12-30`
-- [Pinned OpenAI public mathematics corpus inventory and review queue](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/public-math-collections/openai-2026-12-25), branch `mathdot-4.8`
+- [Pinned OpenAI public mathematics corpus inventory and review queue](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/public-math-collections/openai-2026-12-25), branch `mathdot-4.8`
 
 ## Anthropic and joint lists (3)
 
 - [Deeper Anthropic / Alpöge selected body intake — kernels, decay, chain composition](https://github.com/kasherdata/Mathdot/tree/75be4f0c9b1d2907159ab2823003fc14abf4f57a/mathdot/research/anthropic-deeper-kernel-chain-body-screen), branch `review/anthropic-deeper-kernel-chain-body-screen`
-- [Anthropic public mathematics corpus register — dated research snapshot](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/anthropic-math-corpus-register), branch `mathdot-4.8`
-- [Cross-lab mathematical result inventory and practical verification audit (research only)](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/cross-lab-formal-math-audit), branch `mathdot-4.8`
+- [Anthropic public mathematics corpus register — dated research snapshot](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/anthropic-math-corpus-register), branch `mathdot-4.8`
+- [Cross-lab mathematical result inventory and practical verification audit (research only)](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/cross-lab-formal-math-audit), branch `mathdot-4.8`
 
 ## Other collections (17)
 
-- [FLT analytic source screen: Poitou positive kernel is not a superior mip filter](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/flt-positive-kernel-screen), branch `mathdot-4.8`
+- [FLT analytic source screen: Poitou positive kernel is not a superior mip filter](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/flt-positive-kernel-screen), branch `mathdot-4.8`
 - [Gameplay-scale optics and applied-math transfer screen (source only)](https://github.com/kasherdata/Mathdot/tree/9792d15ce1e620c9b1a958f696dfc8129f508a6f/mathdot/research/gameplay-optics-literature-screen), branch `review/gameplay-optics-literature-screen`
-- [Golden library diagram, chain decomposition and algebraic invariant screen](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/golden-diagram-chain-screen), branch `mathdot-4.8`
-- [Selected Golden Library invariants and representation technique screen](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/golden-invariants-representation-screen), branch `mathdot-4.8`
-- [Golden Library selected locality, geometry, and reduction screen](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/golden-locality-geometry-screen), branch `mathdot-4.8`
-- [GRH source screen 15: Congruences / Galois representations, first-order and Selmer](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/grh-congruence-selmer-screen), branch `mathdot-4.8`
-- [Direct GRH core-input source screening](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/grh-core-inputs-screen), branch `mathdot-4.8`
-- [Direct GRH coverage: core reduction and final statements](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/grh-core-reduction-screen), branch `mathdot-4.8`
-- [Direct GRH source coverage: derivative foundations and sharpness](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/grh-derivative-foundations-screen), branch `mathdot-4.8`
-- [GRH source screen 14: finish Determinant and OneLift](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/grh-determinant-onelift-screen), branch `mathdot-4.8`
-- [Direct GRH source screen: elementary divisors and spanning foundations](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/grh-divisor-spanning-screen), branch `mathdot-4.8`
+- [Golden library diagram, chain decomposition and algebraic invariant screen](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/golden-diagram-chain-screen), branch `mathdot-4.8`
+- [Selected Golden Library invariants and representation technique screen](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/golden-invariants-representation-screen), branch `mathdot-4.8`
+- [Golden Library selected locality, geometry, and reduction screen](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/golden-locality-geometry-screen), branch `mathdot-4.8`
+- [GRH source screen 15: Congruences / Galois representations, first-order and Selmer](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/grh-congruence-selmer-screen), branch `mathdot-4.8`
+- [Direct GRH core-input source screening](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/grh-core-inputs-screen), branch `mathdot-4.8`
+- [Direct GRH coverage: core reduction and final statements](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/grh-core-reduction-screen), branch `mathdot-4.8`
+- [Direct GRH source coverage: derivative foundations and sharpness](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/grh-derivative-foundations-screen), branch `mathdot-4.8`
+- [GRH source screen 14: finish Determinant and OneLift](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/grh-determinant-onelift-screen), branch `mathdot-4.8`
+- [Direct GRH source screen: elementary divisors and spanning foundations](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/grh-divisor-spanning-screen), branch `mathdot-4.8`
 - [GRH supporting Lib proof-body intake 1: 46 explicit modules](https://github.com/kasherdata/Mathdot/tree/0c79d0519dc43bdbc01e2ce50d84df5258c857a1/mathdot/research/grh-lib-intake-46), branch `review/grh-lib-intake-46`
-- [GRH source screen 16: finish New/ source module triage](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/grh-new-source-completion-screen), branch `mathdot-4.8`
-- [GRH source screen 13 — finish Spanning; six Determinant modules](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/grh-spanning-completion-screen), branch `mathdot-4.8`
-- [Direct GRH source screen: upper-bound kernels, objects and seesaw](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/grh-upperbound-seesaw-screen), branch `mathdot-4.8`
+- [GRH source screen 16: finish New/ source module triage](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/grh-new-source-completion-screen), branch `mathdot-4.8`
+- [GRH source screen 13 — finish Spanning; six Determinant modules](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/grh-spanning-completion-screen), branch `mathdot-4.8`
+- [Direct GRH source screen: upper-bound kernels, objects and seesaw](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/grh-upperbound-seesaw-screen), branch `mathdot-4.8`
 - [Positive quadrature, stability and practical rendering source screen](https://github.com/kasherdata/Mathdot/tree/a7ec5194e008b1d4c0252388142ac66e853491c9/mathdot/research/public-math-positive-quadrature-source-screen), branch `review/public-math-positive-quadrature-source-screen`
-- [Tao v2: finite-transfer screening (research only)](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/tao-v2-finite-transfer-screen), branch `mathdot-4.8`
+- [Tao v2: finite-transfer screening (research only)](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/tao-v2-finite-transfer-screen), branch `mathdot-4.8`

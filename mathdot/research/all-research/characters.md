@@ -10,7 +10,7 @@
 **Sparse tangent grooming from strokes (brief 132).** Brush a few strokes on a mesh and get a smooth direction field for hair or brushed metal over the whole surface. Offline tool; reports unavoidable swirl points.  
 *From its notes:* This review creates an optional offline tool, not a runtime rendering change. … MathdotGroom.solve(vertices, triangle_indices, stroke_vertices, stroke_vectors) returns a Dictionary with ok and either error or a PackedVector3Array directions and diagnostics. … No mesh, skeleton or shader is altered by the call. … Unwelded import seams, boundaries, disconnected components, duplicate strokes and invalid projections return an error; weld/remesh explicitly upstream if appropriate.  
 *Sources:* [doi 10.1145/2461912.2462005](https://doi.org/10.1145/2461912.2462005), [cs.cmu.edu/~kmcrane/Projects/GloballyOptimalDirectionFields/](https://www.cs.cmu.edu/~kmcrane/Projects/GloballyOptimalDirectionFields/)  
-*Where:* [`mathdot/checks/groom-directions`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/checks/groom-directions), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/checks/groom-directions`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/checks/groom-directions), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 ### On a branch (8)
 
@@ -129,7 +129,7 @@
 *From its notes:* 19 (1992) derives the photon diffusion dipole and compares it with Monte Carlo, phantoms and tissue measurements. … Exact survival S(X)=exp(-a X)/(1+X), a=kappa z. … Tail fraction =.001 for 16/40, refused 24/40, worst omitted mass fraction 72.63%. … Near-field caveat: synthetic mixture mass within first 1 mm ranges 16.85%–73.84%; many samples fall in near-field region where a diffusion approximation cannot be assumed physically validated by cited study.  
 *Sources:* [pubmed.ncbi.nlm.nih.gov/1518476/](https://pubmed.ncbi.nlm.nih.gov/1518476/), [pubmed.ncbi.nlm.nih.gov/20725319/](https://pubmed.ncbi.nlm.nih.gov/20725319/)  
 *Related:* [gln-skin-transmission-profile](#gln-skin-transmission-profile)  
-*Where:* [`mathdot/research/dipole-competing-survival-sampling`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/dipole-competing-survival-sampling), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/dipole-competing-survival-sampling`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/dipole-competing-survival-sampling), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="enamel-diffuse-port-transport"></a>
 **Enamel-like layered dielectric: reciprocal diffuse port, spatial transfer, curved-shell extension.** Teeth: light that enters, wanders and leaves the enamel, reduced to a small transfer; 1 to 6 % off.  
@@ -168,7 +168,7 @@
 *From its notes:* MultipleRHS.lean:376 global minimizer equivalence for varying RHS/model matrices; :480 derivative column. … Errata.lean:106,148 QR complement projector identity and derivative counterexample. … Worst heldout error among 167 admitted profiles 3.170%; … No shared admission exceeded 5% NRMSE or independent+2 points in this finite suite.  
 *Sources:* [arXiv 2401.02301](https://arxiv.org/abs/2401.02301), [doi 10.3390/math11132839](https://doi.org/10.3390/math11132839), [github.com/google-deepmind/formal-papers-2024/blob/386f845dc](https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2401.02301/Papers/arxiv_2401_02301/MultipleRHS.lean#L376), [github.com/google-deepmind/formal-papers-2024/blob/386f845dc](https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2401.02301/Papers/arxiv_2401_02301/Errata.lean#L106)  
 *Related:* [skin](#skin)  
-*Where:* [`mathdot/research/google-math-corpus-inventory/variable-projection-rgb-profile`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/google-math-corpus-inventory/variable-projection-rgb-profile), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/google-math-corpus-inventory/variable-projection-rgb-profile`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/google-math-corpus-inventory/variable-projection-rgb-profile), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="hair-correlated-strip-profiles"></a>
 **Coherent hair/fur strand coverage: correlated exact strip profiles (research only).** Gaps and overlaps of parallel strands in one pixel by exact strips, instead of averaged coverage, for clean fur edges.  
@@ -213,7 +213,7 @@
 **Braid topology certificates for authored strand assets.** Check offline that a braid or rope keeps its crossings between versions.  
 *From its notes:* Cloud-only research, no native tests or engine edits. … Proposed offline asset QA for structured hair braids, ribbons, ropes, cables: detect unintended change of authored crossing topology between versions of a monotonically parameterized strand bundle. … Recommend cached pair signature for repeated asset validation, optional B3 difference disproof if tied; exact reduced word fallback or explicit UNKNOWN; not an engine hot-path optimization.  
 *Sources:* [github.com/formal-math-library/quantum-topology/blob/4934c65](https://github.com/formal-math-library/quantum-topology/blob/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf/library/Canon/Braid/Artin/Statements.lean), [github.com/formal-math-library/quantum-topology/blob/4934c65](https://github.com/formal-math-library/quantum-topology/blob/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf/library/Canon/Braid/Artin/Proofs.lean), [github.com/formal-math-library/quantum-topology/blob/4934c65](https://github.com/formal-math-library/quantum-topology/blob/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf/library/Canon/Garside/WordProblem/Statements.lean), [github.com/formal-math-library/quantum-topology/blob/4934c65](https://github.com/formal-math-library/quantum-topology/blob/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf/library/Canon/Garside/LeftCanonicalForm/Statements.lean) and 1 more in the notes  
-*Where:* [`mathdot/research/proof-authored-braid-topology`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/proof-authored-braid-topology), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/proof-authored-braid-topology`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/proof-authored-braid-topology), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="scene-hair-conic-tile-culling"></a>
 **Dense curve-lock conic tile culling: scene-scaled follow-up.** Hair locks: which screen tiles each touches, with tests along the diagonals too.  
@@ -225,14 +225,14 @@
 **Shared-variance Gaussian diffusion profile with projected surface metric (CPU research).** Light spread in skin as a mix of round blurs measured along the real surface.  
 *From its notes:* Burley, Extending the Disney BRDF to a BSDF with Integrated Subsurface Scattering, ; … Jimenez et al., Separable Subsurface Scattering, ; d'Eon & Luebke, Advanced Techniques for Realistic Real-Time Skin Rendering, . … For any bounded [0,1] image on a homogeneous plane, convolution error is ≤ total variation (TV) between normalized blur kernels. … Values below are transfer error vs prescribed target, not measured perceived skin color or ground-truth radiative transport.  
 *Sources:* [seanet.com/~myandper/abstract/memo1504.htm](https://www.seanet.com/~myandper/abstract/memo1504.htm), [blog.selfshadow.com/publications/s2015-shading-course/burley](https://blog.selfshadow.com/publications/s2015-shading-course/burley/s2015_pbs_disney_bsdf_notes.pdf), [cg.tuwien.ac.at/research/publications/2015/Jimenez_SSS_2015/](https://www.cg.tuwien.ac.at/research/publications/2015/Jimenez_SSS_2015/Jimenez_SSS_2015-paper.pdf), [research.nvidia.com/publication/2007-08_advanced-techniques-](https://research.nvidia.com/publication/2007-08_advanced-techniques-realistic-real-time-skin-rendering)  
-*Where:* [`mathdot/research/shared-variance-sss-profile`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/shared-variance-sss-profile), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/shared-variance-sss-profile`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/shared-variance-sss-profile), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 <a id="weighted-hair-transmission"></a>
 **A two-path energy approximation for refractive round fibers (HOLD).** Hair light with two paths of polarization instead of an average.  
 *From its notes:* Weighted two-node: mean relative error 0.000434%, worst 0.01183%, zero observed guard tolerance violations. … Fresnel-weighted mean path: mean 0.19380%, worst 2.88770%. … Direct GL4: mean 0.04968%, worst 0.33949%. … Unguarded stress case eta=1.02, z=.75, tau=10 loses 58.53% of transmission even though exact T=.0002904; eta=1.5219, z=.363, tau≈95 loses 96.26% relatively but transmitted power is practically negligible (~7.84e-36).  
 *Sources:* [pubmed.ncbi.nlm.nih.gov/20706415/](https://pubmed.ncbi.nlm.nih.gov/20706415/), [pubmed.ncbi.nlm.nih.gov/19859243/](https://pubmed.ncbi.nlm.nih.gov/19859243/), [pubmed.ncbi.nlm.nih.gov/14664225/](https://pubmed.ncbi.nlm.nih.gov/14664225/)  
 *Related:* [periodic-prism-polarization](reflections.md#periodic-prism-polarization), [two-interface-polarization](reflections.md#two-interface-polarization)  
-*Where:* [`mathdot/research/weighted-hair-transmission`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/weighted-hair-transmission), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/weighted-hair-transmission`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/weighted-hair-transmission), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
 
 ### Failed (2)
 
@@ -256,4 +256,4 @@
 **Skin diffuse-scattering boundary isolation — CPU research handoff.** Skin blur should not leak between different surfaces that touch on screen; filter test.  
 *From its notes:* This is an original synthetic filter study, not a native GPU result or proof of photorealism. … Close-up skin should soften diffuse shadow boundaries while preserving surface identity and specular highlights. … The primary 90 conditions use two-pass 64×64 synthetic diffuse charts, 3 subpixel contour phases and 3 sample scales per scenario. … The oval worst-case error is 98.96% lower than existing filter; corresponding mean RMSE across nine cases drops .020067 → .00011687 (99.42%).  
 *Sources:* [iryoku.com/separable-sss/](https://www.iryoku.com/separable-sss/), [blog.selfshadow.com/publications/s2015-shading-course/burley](https://blog.selfshadow.com/publications/s2015-shading-course/burley/s2015_pbs_disney_bsdf_notes.pdf)  
-*Where:* [`mathdot/research/skin-sss-surface-provenance`](https://github.com/kasherdata/Mathdot/tree/85ba657a9c8e609fac4b16327bbf8cd98685cd1a/mathdot/research/skin-sss-surface-provenance), branch `mathdot-4.8`, commit 85ba657a9c, 2026-12-31
+*Where:* [`mathdot/research/skin-sss-surface-provenance`](https://github.com/kasherdata/Mathdot/tree/4c31b20833b62d44bf4229f33135c1d2d6ee414a/mathdot/research/skin-sss-surface-provenance), branch `mathdot-4.8`, commit 4c31b20833, 2026-12-31
