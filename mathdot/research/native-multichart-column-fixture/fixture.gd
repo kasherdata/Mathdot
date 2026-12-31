@@ -367,7 +367,7 @@ func _start() -> void:
 		write_json(NATIVE + "native-results.json", {"godot": Engine.get_version_info(), "records": results, "failures": failures})
 		print("NATIVE_RESULT records=", results.size(), " failures=", failures.size())
 		quit(0 if failures.is_empty() else 1)
-	elif action in ["capture", "mask"]:
+	elif action in ["capture", "mask", "seam-mask"]:
 		if args.size() < 4 or DisplayServer.get_name() == "headless":
 			push_error("capture needs graphical display and motif mode output path")
 			quit(2)
@@ -386,11 +386,18 @@ func _start() -> void:
 			return
 		var scene := pack.instantiate() as Node3D
 		get_root().add_child(scene)
-		if action == "mask":
-			var flat := StandardMaterial3D.new()
-			flat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			flat.albedo_color = Color.WHITE
-			(scene.get_node("Inlay") as MeshInstance3D).material_override = flat
+		if action in ["mask", "seam-mask"]:
+			if action == "mask":
+				var flat := StandardMaterial3D.new()
+				flat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				flat.albedo_color = Color.WHITE
+				(scene.get_node("Inlay") as MeshInstance3D).material_override = flat
+			else:
+				var shader := Shader.new()
+				shader.code = "shader_type spatial; render_mode unshaded, cull_back; varying vec3 wpos; void vertex(){ wpos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; } void fragment(){ ALBEDO=vec3(1.0-step(0.012,abs(abs(wpos.x)-abs(wpos.y)))); }"
+				var sm := ShaderMaterial.new()
+				sm.shader = shader
+				(scene.get_node("Inlay") as MeshInstance3D).material_override = sm
 			var env := (scene.get_node("Environment") as WorldEnvironment).environment
 			env.background_mode = Environment.BG_COLOR
 			env.background_color = Color.BLACK
@@ -407,8 +414,8 @@ func _start() -> void:
 					await RenderingServer.frame_post_draw
 				var img := get_root().get_texture().get_image()
 				var name := "close" if close else "motion"
-				check(img != null and img.save_png(out.path_join("%d-%s-%s-%s-%d%s.png" % [m, mode, layout, name, i, "-mask" if action == "mask" else ""])) == OK, "capture")
-		write_json(out.path_join("%d-%s-%s-poses%s.json" % [m, mode, layout, "-mask" if action == "mask" else ""]), poses)
+				check(img != null and img.save_png(out.path_join("%d-%s-%s-%s-%d%s.png" % [m, mode, layout, name, i, "-mask" if action == "mask" else ("-seam" if action == "seam-mask" else "")])) == OK, "capture")
+		write_json(out.path_join("%d-%s-%s-poses%s.json" % [m, mode, layout, "-mask" if action == "mask" else ("-seam" if action == "seam-mask" else "")]), poses)
 		quit(0 if failures.is_empty() else 1)
 	else:
 		quit(2)
