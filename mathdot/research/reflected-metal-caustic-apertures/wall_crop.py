@@ -1,8 +1,11 @@
 # Lossless orthographic receiver crop, same wall material/illumination as perspective scene.
 import numpy as np,sys
 from PIL import Image,ImageDraw,ImageFont
+from pathlib import Path
+args=sys.argv[:];sys.argv[1]=str(Path(args[1]).parent)
 from witness import configure,sample_map,F,AW,AH,STEP,XMIN,YMIN
 import witness as w
+sys.argv=args
 frame=int(sys.argv[2]);configure(frame)
 A=np.load(sys.argv[1])
 X,Y=np.meshgrid(np.linspace(-2.30,-.08,256),np.linspace(2.15,.55,176))
