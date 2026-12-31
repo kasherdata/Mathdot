@@ -32,7 +32,7 @@ def run(O,D,L,N,center,half,res,steps,kind,st,ss,g,block=False):
     return out,surface,work
 def metric(a,b):
     e=a-b;return {"rms":float(np.sqrt(np.mean(e*e))),"mae":float(np.mean(abs(e))),"max":float(np.max(abs(e)))}
-def surface_rgb(P,K,surf):
+def surface_rgb(P,K,surf,light=2.4,ambient=.13):
     tile=(np.floor((P[:,0]+4)*1.5)+np.floor((P[:,2]+6)*1.5))%2
     floor=np.where(tile[:,None]>0,np.array([.60,.51,.39]),np.array([.73,.65,.53]))
     seam=(np.minimum(np.mod((P[:,0]+4)*1.5,1),1-np.mod((P[:,0]+4)*1.5,1))<.021)|(np.minimum(np.mod((P[:,2]+6)*1.5,1),1-np.mod((P[:,2]+6)*1.5,1))<.021)
@@ -40,7 +40,7 @@ def surface_rgb(P,K,surf):
     wall=np.tile([.52,.46,.37],(len(P),1));joint=np.mod(P[:,1]*2.1,1)<.026;wall[joint]*=.64
     base=np.where((K==0)[:,None],floor,wall)
     S=surf.copy();S[K==1]=0;S[K<0]=0
-    rgb=base*(.13+2.4*S)
+    rgb=base*(ambient+light*S)
     T=glass.lookup(glass.PANES[0],P[:,0],P[:,1]);gl=(K==1)&np.any(T>0,axis=1)
     rgb[gl]=1.65*T[gl]**.82+.035
     rgb[K<0]=[.035,.045,.06]
@@ -65,10 +65,15 @@ def scene(frame):
     _,clear_srf,_=run(O,D,L,N,center,half,24,0,3,0.,0.,g)
     methods={"uniform":(8,0,3),"white":(8,0,2),"march16":(8,16,0),"march32":(8,32,0),"analytic":(8,0,0),"analytic12":(12,0,0)}
     rows={};imgs={"no_haze":display(surface_rgb(P,K,clear_srf)),"reference":display(surf+source*ref)}
+    # Brighter sun with physically consistent direct and volume power, darker ambient room.
+    bs=6.8*np.pi;bsurf=surface_rgb(P,K,srf,6.8,.05)*np.exp(-st*L[:,None])
+    bright={"no_haze":display(surface_rgb(P,K,clear_srf,6.8,.05)),"reference":display(bsurf+bs*ref)}
     for name,(n,steps,kind) in methods.items():
         a,b,w=run(O,D,L,N,center,half,n,steps,kind,st,ss,g)
         im=display(surf+source*a);imgs[name]=im
+        bright[name]=display(bsurf+bs*a)
         rows[name]={"linear":metric(a,ref),"display":metric(im.astype(float),imgs["reference"].astype(float)),"work_mean":float(w.mean()),"work_p95":float(np.quantile(w,.95)),"work_max":int(w.max())}
+        rows[name]["bright_display"]=metric(bright[name].astype(float),bright["reference"].astype(float))
         if name=="analytic":candidate=a
     rows["reference_work"]={"mean":float(work.mean()),"p95":float(np.quantile(work,.95)),"max":int(work.max())}
     # Actual independent tiny-step path verification at same angular sample directions.
@@ -86,9 +91,9 @@ def scene(frame):
     thick,_,_=run(O,D[ids],L[ids],N[ids],center,half,24,0,0,.50,.46,.55)
     rows["thick"]={"sigma_t":.50,"albedo":.92,"camera_tau_p95":float(np.quantile(.50*L[ids],.95)),"single_scatter_max":float(thick.max()),"status":"REFUSE physical realism claim; multiple scattering omitted"}
     rows["thin"]={"sigma_t":st,"albedo":ss/st,"camera_tau_p95":float(np.quantile(st*L,.95)),"source":source,"g":g}
-    return rows,imgs
+    return rows,imgs,bright
 if __name__=="__main__":
     for f in [int(x) for x in sys.argv[3:]] or [0,1]:
-        t=time.monotonic();r,i=scene(f);montage(i,OUT/("shafts-"+str(f)+".png"))
+        t=time.monotonic();r,i,b=scene(f);montage(i,OUT/("shafts-"+str(f)+".png"));montage(b,OUT/("shafts-bright-"+str(f)+".png"))
         (OUT/("results-"+str(f)+".json")).write_text(json.dumps(r,indent=2))
         print("FRAME",f,"seconds",time.monotonic()-t,json.dumps(r),flush=True)
