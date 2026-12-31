@@ -12,6 +12,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 SWITCH = "mathdot/correct_area_light_angles"
+SAME_LAMP = "energy=%f" % (1.5 / np.pi)  # Godot's lamp gives 2 pi times its energy, the reference 3.
 
 
 def picture(name, on, *extra):
@@ -31,10 +32,10 @@ def picture(name, on, *extra):
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, ".gdignore"), "w").close()
 linear = lambda c: np.where(c / 255 <= 0.04045, c / 255 / 12.92, ((c / 255 + 0.055) / 1.055) ** 2.4)[300:, :, 0]
-off, on, truth = linear(picture("strips_off", False)), linear(picture("strips_on", True)), linear(picture("strips_truth", False, "mode=truth", "frames=2"))
+off, on, truth = linear(picture("strips_off", False, SAME_LAMP)), linear(picture("strips_on", True, SAME_LAMP)), linear(picture("strips_truth", False, "mode=truth", "frames=2"))
 seen = (truth > 0.01) & (truth < 0.95) & (off < 0.95) & (on < 0.95)
 for name, image in (("off", off), ("on", on)):
-    scale = np.median(truth[seen] / np.maximum(image[seen], 1e-4))  # The lamp's brightness has another unit.
-    print("switch %s: %.0f %% away from the reference on average" % (name, 100 * np.abs(scale * image - truth)[seen].sum() / truth[seen].sum()))
+    print("switch %s: %.0f %% away from the reference on average" % (name, 100 * np.abs(image - truth)[seen].sum() / truth[seen].sum()))
+    print("    brightness against the reference: %.2f near the lamp, %.2f far from it" % tuple(image[rows][seen[rows]].sum() / truth[rows][seen[rows]].sum() for rows in (slice(0, 30), slice(120, None))))
 for on in (False, True):
     picture("hall_" + ("on" if on else "off"), on, "case=hall", "energy=2")
