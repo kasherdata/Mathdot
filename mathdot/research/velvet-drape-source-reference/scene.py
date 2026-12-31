@@ -12,7 +12,7 @@ def mat(name,c,r,m=0,em=0):
     if em:p.inputs['Emission Color'].default_value=(*c,1);p.inputs['Emission Strength'].default_value=em
     return a
 BASE=(.135,.013,.023);ROUGH=.66;SPEC=.35;SHEEN=(.72,.105,.17);SW=.65;SR=.45
-modes=['pbr','artist','sheen']
+modes=['pbr','artist','sheen','lambert']
 def clothmat(mode):
     m=mat('burgundy drape '+mode,BASE,ROUGH);n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF');p.inputs['Specular IOR Level'].default_value=SPEC
     # Artist-tuned ordinary PBR: stronger directional anisotropy and broad facing tint,
@@ -28,6 +28,9 @@ def clothmat(mode):
         mix=n.new('ShaderNodeMixRGB');mix.blend_type='MIX';mix.inputs[1].default_value=(*BASE,1);mix.inputs[2].default_value=(.32,.045,.065,1);l.new(sq.outputs[0],mix.inputs[0]);l.new(mix.outputs[0],p.inputs['Base Color'])
     if mode=='sheen':
         p.inputs['Sheen Weight'].default_value=SW;p.inputs['Sheen Roughness'].default_value=SR;p.inputs['Sheen Tint'].default_value=(*SHEEN,1)
+    if mode=='lambert':
+        diff=n.new('ShaderNodeBsdfDiffuse');diff.inputs['Color'].default_value=(1,1,1,1);diff.inputs['Roughness'].default_value=0
+        l.new(diff.outputs['BSDF'],n.get('Material Output').inputs['Surface'])
     # Actual AOV world position encoded by built-in pass; explicit N/T and coverage in shader.
     geo=n.new('ShaderNodeNewGeometry');tan=n.new('ShaderNodeTangent');tan.direction_type='UV_MAP';tan.uv_map='cloth_uv'
     for name,socket in [('cloth_normal',geo.outputs['Normal']),('cloth_tangent',tan.outputs['Tangent'])]:
@@ -78,11 +81,11 @@ sun=bpy.data.lights.new('single key','SUN');sun.energy=2.5;sun.angle=math.radian
 world=bpy.data.worlds.new('minimal ambient');scene.world=world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.15,.17,.20,1);world.node_tree.nodes['Background'].inputs[1].default_value=.035
 scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=SPP;scene.cycles.seed=119;scene.cycles.use_denoising=False;scene.cycles.max_bounces=3;scene.cycles.diffuse_bounces=1;scene.cycles.glossy_bounces=1
 scene.render.resolution_x=640;scene.render.resolution_y=480;scene.render.resolution_percentage=100;scene.view_settings.view_transform='AgX'
-vl=bpy.context.view_layer;vl.use_pass_z=True;vl.use_pass_position=True
+vl=bpy.context.view_layer;vl.use_pass_z=True;vl.use_pass_position=True;vl.use_pass_diffuse_direct=True
 for name,typ in [('cloth_normal','COLOR'),('cloth_tangent','COLOR'),('cloth_coverage','VALUE')]:
  a=vl.aovs.add();a.name=name;a.type=typ
 scene.use_nodes=True;nodes=scene.node_tree.nodes;nodes.clear();rl=nodes.new('CompositorNodeRLayers');co=nodes.new('CompositorNodeComposite');scene.node_tree.links.new(rl.outputs['Image'],co.inputs[0])
-passnames=['Depth','Position','cloth_normal','cloth_tangent','cloth_coverage'];files={}
+passnames=['Depth','Position','cloth_normal','cloth_tangent','cloth_coverage','DiffDir'];files={}
 for name in passnames:
     node=nodes.new('CompositorNodeOutputFile');node.base_path=OUT;node.format.file_format='OPEN_EXR';node.format.color_mode='RGB' if name not in ['Depth','cloth_coverage'] else 'BW';node.format.color_depth='32';scene.node_tree.links.new(rl.outputs[name],node.inputs[0]);files[name]=node
 def setup(camx,lightdir):
@@ -92,7 +95,7 @@ def setup(camx,lightdir):
 def render(label,mode):
     ob.data.materials[0]=mats[modes.index(mode)]
     # pass AOVs identical geometry for all modes; retain only PBR data.
-    for name,node in files.items():node.mute=mode!='pbr';node.file_slots[0].path=label+'_'+name+'_'
+    for name,node in files.items():node.mute=mode!='lambert' if name=='DiffDir' else mode!='pbr';node.file_slots[0].path=label+'_'+name+'_'
     s=scene.render.image_settings;s.file_format='OPEN_EXR';s.color_mode='RGBA';s.color_depth='32';scene.render.filepath=os.path.join(OUT,label+'_'+mode+'.exr')
     start=time.monotonic();bpy.ops.render.render(write_still=True)
     s.file_format='PNG';s.color_mode='RGBA';s.color_depth='8';bpy.data.images['Render Result'].save_render(os.path.join(OUT,label+'_'+mode+'.png'),scene=scene)
