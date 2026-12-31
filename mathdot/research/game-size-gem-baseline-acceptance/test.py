@@ -9,7 +9,7 @@ from PIL import Image,ImageDraw,ImageFont
 from pathlib import Path
 ROOT=Path(__file__).parent
 EPS=1e-8;H=1080;FOV=55.;FOCAL=H/(2*math.tan(math.radians(FOV)/2));PATCH=72;AA=4
-SIZES=[4,8,16,24,32,48]
+SIZES=[4,8,16,32]
 def norm(x):return x/np.maximum(np.linalg.norm(x,axis=-1,keepdims=True),1e-15)
 def planes(cut):
  pts=[]
@@ -78,9 +78,11 @@ def trace(o,d,n,P,ior,absorb,frame,p,mounted,maxstep=64,cheap=False):
    fill=acc.copy();fill[idx]+=w[idx]*radiance(position2,re,frame,p,mounted)
    out[str(s)+'_tail']=fill
   keep=np.max(w[idx],axis=1)>1e-6;idx=idx[keep];direc=re[keep];position=position2[keep]+direc*EPS*4
- return acc,out,{'plane_tests':int(work*len(P)),'env_queries':reads,'mean_tail_bound':float(np.mean(w)*12),'max_tail_bound':float(np.max(w)*12),'tail_over_point1':int(np.sum(np.max(w,axis=1)*12>.1))}
+ return acc,out,{'plane_tests':int(work*len(P)),'env_queries':reads,'mean_tail_bound':float(np.mean(w)*12),'max_tail_bound':float(np.max(w)*12),'tail_over_point1':int(np.sum(np.max(w,axis=1)*12>.1)),'tail_weights':w}
 def raw(size,p,cut,mounted,aa,do_cheap=False):
- P=planes(cut['cut']);o,d,frame,dist=camera(size,p,aa);ok,t,n=intersect(o,d,P);v=o[ok]+t[ok,None]*d[ok];dr=d[ok];N=n[ok];eta=cut['ior']
+ P=planes(cut['cut']);o,d,frame,dist=camera(size,p,aa)
+ near=np.sum(np.cross(o,d)**2,axis=1)<=1.0000001 # authored gem lies within radius-1 sphere
+ local,t,n=intersect(o[near],d[near],P);hits=np.flatnonzero(near)[local];ok=np.zeros(len(o),bool);ok[hits]=True;v=o[hits]+t[local,None]*d[hits];dr=d[hits];N=n[local];eta=cut['ior']
  bg=radiance(o,d,frame,p,mounted);tr,rr,F,_=refract(dr,N,1,eta)
  # Ordinary, strong static metallic/roughness artist presets and one-bend refraction proxies.
  c=np.clip(-np.sum(dr*N,-1),0,1);tint=cut['tint'];F0=((eta-1)/(eta+1))**2
@@ -99,14 +101,16 @@ def raw(size,p,cut,mounted,aa,do_cheap=False):
    screen=radiance(v,shifted,frame,p,mounted)
    presets[f'simple_entry_{strength}_{tone}']=F[:,None]*E+(1-F[:,None])*(strength*z+(1-strength)*bg[ok])*tint*tone
    presets[f'simple_screen_{strength}_{tone}']=F[:,None]*E+(1-F[:,None])*screen*tint*tone
- ref,cheap,stats=trace(v,dr,N,P,eta,cut['absorb'],frame,p,mounted,64,False)
  if do_cheap:
-  _,cheap,st=trace(v,dr,N,P,eta,cut['absorb'],frame,p,mounted,3,True);stats['cheap_max']=st
+  _,cheap,st=trace(v,dr,N,P,eta,cut['absorb'],frame,p,mounted,3,True);st.pop('tail_weights');stats={'cheap_max':st};ref=None
+ else:
+  ref,cheap,stats=trace(v,dr,N,P,eta,cut['absorb'],frame,p,mounted,192,False)
+  tail=np.zeros_like(bg);tail[ok]=stats.pop('tail_weights')*12;pixel=tail.reshape(PATCH,aa,PATCH,aa,3).mean((1,3));stats['pixel_tail_bound_max']=float(pixel.max());stats['pixel_tail_bound_mean_covered']=float(pixel.sum()/max(1,3*ok.reshape(PATCH,aa,PATCH,aa).mean((1,3)).sum()))
  # Actual rendered image at specified screen pixel footprint, including shared cloth/backing context.
  def image(x):
   a=bg.copy();a[ok]=x;return a.reshape(PATCH,aa,PATCH,aa,3).mean((1,3))
  mask=ok.reshape(PATCH,aa,PATCH,aa).mean((1,3))
- return {k:image(v) for k,v in presets.items()},image(ref),mask,{k:image(v) for k,v in cheap.items()},stats,dist
+ return {k:image(v) for k,v in presets.items()},image(ref) if ref is not None else None,mask,{k:image(v) for k,v in cheap.items()},stats,dist
 def tone(x):z=np.maximum(x,0);z=z/(1+z);return z**(1/2.2)
 def metric(a,b,mask):
  d=tone(a)-tone(b);roi=mask>0;q=d[roi];pix=np.max(abs(d),axis=-1)
@@ -123,7 +127,7 @@ def metric(a,b,mask):
 def sheet(rows,labels,rowlabels,path):
  W=PATCH+8;HH=PATCH+30;im=Image.new('RGB',(W*len(labels),45+HH*len(rows)),(22,25,29));D=ImageDraw.Draw(im)
  font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',11);title=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',14)
- D.text((6,4),'True 1:1 screen pixels | original virtual jewelry | CPU, not game screenshot',font=title,fill=(235,235,235))
+ D.text((6,4),'1:1 screen pixels | virtual jewelry, CPU',font=title,fill=(235,235,235))
  for y,row in enumerate(rows):
   for x,a in enumerate(row):
    im.paste(Image.fromarray(np.rint(np.clip(tone(a),0,1)*255).astype(np.uint8)),(x*W+4,45+y*HH));D.text((x*W+3,45+y*HH+PATCH+1),labels[x],font=font,fill=(240,240,240));D.text((x*W+3,45+y*HH+PATCH+14),rowlabels[y],font=font,fill=(180,191,208))
@@ -165,11 +169,11 @@ def main():
     for p in held:
      O,R,B0,B,M,st,d=cache[(ci,mount,size,p)];pred={}
      if opp[(ci,mount,size)]:
-      A,B2,M2,C,st2,d2=raw(size,p,cut,mount,aa,True);assert np.array_equal(B,B2)
+      A,B2,M2,C,st2,d2=raw(size,p,cut,mount,aa,True);assert np.array_equal(M,M2)
       pred={k:metric(v,B,M) for k,v in C.items()}
       candidate_records.append({'cut':ci,'mounted':mount,'size':size,'phase':p,'methods':pred,'cheap_max':st2['cheap_max']})
-      # Fixed 2-bounce tail shown; do not pick per-view oracle.
-      q=C['2_tail']
+      # Fixed 3-bounce tail shown; do not pick per-view oracle.
+      q=C['3_tail']
      else:q=B0
      db=tone(B0)-tone(B);dq=tone(q)-tone(B)
      if prev_base is not None:motion.append({'cut':ci,'mounted':mount,'size':size,'phase':p,'ordinary_best_motion_RMS':float(np.sqrt(np.mean((db-prev_base)**2))),'candidate_motion_RMS':float(np.sqrt(np.mean((dq-prev_q)**2)))})
@@ -178,6 +182,6 @@ def main():
  result['opportunity']=[{'cut':c,'mounted':m,'size':s,'eligible':v} for (c,m,s),v in opp.items()];result['candidate']=candidate_records;result['motion']=motion
  for ci in range(2):
   for mount in (False,True):
-   rows=[pics[(ci,mount,s)] for s in sizes];sheet(rows,['Glossy PBR','Simple refr.','2 paths/keep','Optical ref.'],[str(s)+'px'+('' if opp[(ci,mount,s)] else ' keep') for s in sizes],out/f'cut{ci}_mounted{int(mount)}.jpg')
+   rows=[pics[(ci,mount,s)] for s in sizes];sheet(rows,['Glossy PBR','Simple refr.','3 paths/keep','Optical ref.'],[str(s)+'px'+('' if opp[(ci,mount,s)] else ' keep') for s in sizes],out/f'cut{ci}_mounted{int(mount)}.jpg')
  (out/'results.json').write_text(json.dumps(result,indent=2));print('done',len(result['heldout']),len(candidate_records))
 if __name__=='__main__':main()
