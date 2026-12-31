@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,121 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,147 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -164,3 +164,7 @@ Prior canonical pin `3314ce6f50e3fa605054b96a3863b1b29a265b5b`. Independent refe
 ## 63rd batch
 
 Prior canonical pin `f54fbfe7d8e554822acd1735fced5cdedee577b1`. Independently refetched TSV01–62+17 separately tracked IDs exactly2,095;26 unique new rows zero overlap. [Exact weighted approximation source receipt](https://github.com/kasherdata/Mathdot/tree/4dfbab8283ecec98bb54f51126fec5e797162675/mathdot/research/public-proof-intake-grumbus-2121-weighted-approximation), TSV63 blobd6cdf9692cc722510aaa0e795d7321841e9edbd0,52 actual body anchors register1c383dd03838118d6b6ee0335f0b467112213b02,22,598 LF split module lines. **2,121/11,003 cumulative, 8,882 remaining.** Future dedup01–63+17 union. Known diagonal weighted sparse fitting and static chain special case, native direct method, actual precision and material equivalence guards. No implementation, proof/native GPU or performance validation.
+
+## 64th batch
+
+Prior canonical pin `1c44207cdc0531a223af4057a78a180378b2dddd`. Independently refetched TSV01–63+17 separate IDs exactly2,121;26 unique new rows zero overlap. [Exact residual certificate source receipt](https://github.com/kasherdata/Mathdot/tree/61bbe275e84b1a08faa9b5df017db097c8c9d893/mathdot/research/public-proof-intake-grumbus-2147-residual-certificates), TSV64 blob e1cabb4ff6df806d9840b234a68e447352319ae9,52 actual anchors register64405b211fb5e4b6f33475953d1e56162fca241d,25,468 LF split lines. **2,147/11,003 cumulative, 8,856 remaining.** Future dedup01–64+17 union. Matched Hilbert residual/operator conditions and per-instance graph energy caution, ordinary native soft threshold/move_toward, bit-plane packing not compression, no implementation/proof/GPU or FPS claim.
