@@ -104,6 +104,31 @@ Games seen from above often have a camera that only follows. Three things came o
 - **Models as a few pictures with depth: dropped by the sums.** At a fixed distance a model never needs more triangles than it has pixels. A 2 m statue is about 200 pixels tall, and an ordinary simplified mesh of some ten thousand triangles already reaches that. Layered pictures (Shade 1998, Jeschke 2002) would save nearly nothing on the card, and must also be made to work with light, shadows and cutaways.
 - **Things that no allowed camera place can ever see** could be left out of the main picture ahead of time and kept for shadows. Known ([baked visibility](https://docs.unity3d.com/2019.4/Documentation/Manual/OcclusionCulling.html)); worth it only if a count shows many such objects.
 
+## Raised ground from one height per pixel: works, but not worth it
+
+Two source texts gave the idea: sight lines over a skyline, and sums with a running maximum.
+
+On level ground every raised point moves on the screen along a line to one fixed spot, the point straight below the camera. So one pass along these lines, carrying the highest row so far, finds what each pixel sees. No steps per pixel, one height per pixel, however many layers the ground material blends. The shadow of the bumps works the same way along lines toward the sun.
+
+`ground_sweep.cpp`, cobbles, 1920 x 1080, compared with an exact ray cast. Mean error of the color, 0 to 255:
+
+| Camera and height | Flat | Relief, 4 steps | Relief, 8 steps | Relief, 16 steps | Sweep |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 15 m, 45 degrees down, 6 cm | 21.0 | 2.6 | 1.2 | 0.5 | 3.4 |
+| 10 m, 38 degrees down, 12 cm | 41.4 | 12.8 | 5.8 | 2.4 | 4.9 |
+| 3.5 m, 25 degrees down, 6 cm | 32.7 | 11.6 | 7.2 | 4.1 | 8.2 |
+| Heights read per pixel | 1 | 6 | 10 | 19 | 1, and 8 reads of a screen buffer |
+
+![Flat, exact, relief with 8 steps, sweep](ground-sweep.jpg)
+
+**FAIL as a speedup.** Ordinary relief with 8 steps, shadow included, is as good or better for about 10 cheap reads. The sweep's own weak spot is the sun shadow, which misses bumps thinner than a few pixels. **When to look again:** ground whose height is very costly to work out, such as many blended layers.
+
+Close relatives: terrain drawn column by column since the 1990s, [shadows on height fields by line sweeps](https://diglib.eg.org/handle/10.2312/CGF.v29i2pp723-731) (Timonen and Westerholm 2010), and [relief marched in the finished picture](https://www.patreon.com/TechArtAlex/posts/screen-space-171617266), which also reads the height only once per pixel. We didn't find the sweep used for relief on a game's ground.
+
+## Detail where the eye is
+
+More detail on the hero and the target: see [detail/README.md](detail/README.md). Sharper sun shadows show clearly at a following camera's distance; bigger textures and finer models show only in close-ups.
+
 ## Known ideas, and which could still help
 
 "Already published" only means that we may not call an idea new. It is no reason to leave it out of Mathdot.
@@ -116,7 +141,7 @@ Frame times to compare with, Radeon RX 9060 XT, Direct3D 12, 1080p, village squa
 
 | | Idea | What it could bring | Cheapest test |
 | --- | --- | --- | --- |
-| 1 | **In-between frames**, made from two real ones and their motion (AMD FSR Frame Generation 4.0 and others) | The only published idea here that raises the shown frame rate dramatically, and it helps even where the processor is the limit. Controls don't respond faster, and thin moving things, spells and text can smear. Needs a good real frame rate first. Not in the engine; whether the game's FSR plugin offers it has to be looked up there | No code: switch on AMD's own version in the driver (Fluid Motion Frames) and play the city for five minutes. It knows nothing about the game's motion, so built in properly it should look better |
+| 1 | **In-between frames**, made from two real ones and their motion (AMD FSR Frame Generation 4.0 and others) | The only published idea here that raises the shown frame rate dramatically, and it helps even where the processor is the limit. Controls don't respond faster, and thin moving things, spells and text can smear. Needs a good real frame rate first. Not in the engine. It needs three things: a hook where the Direct3D 12 driver creates and presents the swapchain (`rendering_device_driver_d3d12.cpp`), AMD's frame generation library, and the interface drawn into its own picture | No code: switch on AMD's own version in the driver (Fluid Motion Frames) and play the city for five minutes. It knows nothing about the game's motion, so built in properly it should look better |
 | 2 | **Far sun shadows drawn less often.** Each frame draws the shadow maps for near ground and only one of the far ones; the others keep their picture and their matrix | Today every shadow map of the sun is culled and drawn again in every frame (`renderer_scene_cull.cpp`, "Directional Shadows"). Saves processor time and card time where many objects cast shadows, so it fits the city. Shadows of people far away would move in small steps | Switch the sun's shadow off in the city and read processor and card time. That is the most it could ever save. Go on only if it is over 0.7 ms |
 | 3 | **Smoke, fire and spells at half size**, blended back with the depth buffer | Transparent things are drawn at full internal size today. Helps only heavy fights, where many layers overlap. Soft effects lose little, thin sparks lose a lot and should stay at full size | Hide all particles in the heaviest fight and compare |
 | 4 | **Resolution that follows the load** | Holds a steady frame rate in fights instead of dropping. Godot only has a fixed scale. No gain where the processor is the limit | A script of a few lines that changes `scaling_3d_scale`, if the FSR plugin allows it without a flash |
@@ -168,6 +193,6 @@ Sources: [Nehab 2007](https://gfx.cs.princeton.edu/pubs/Nehab_2007_ARS/NehEtAl07
 
 ## What was read
 
-Both ledgers (138 entries on the main one, most by heading and opening lines, and all 23 of Bosun's), `FAILED_RESULTS.md`, a short summary of each of the 729 graphics studies, about 25 studies in more depth, and only the titles of about 94 tooling studies and 223 math source batches. So a useful theorem inside one of those batches could have been missed.
+Both ledgers (138 entries on the main one, most by heading and opening lines, and all 23 of Bosun's), `FAILED_RESULTS.md`, a short summary of each of the 729 graphics studies, about 25 studies in more depth, all 248 texts with readings of public proof libraries in shortened form ([one line for each](math-batches-read.md)), and only the titles of about 94 tooling studies. The original papers and proofs behind the texts were not read.
 
-**Verdict.** None of our own ideas raises frame rates dramatically. The large savings that are left are known ones: rendering at a lower size in front of FSR where that isn't used yet, frames made between two real ones, and fewer sun shadow maps.
+**Verdict.** None of our own ideas raises frame rates dramatically, and reading the math batches one by one didn't change that. The large savings that are left are known ones: rendering at a lower size in front of FSR where that isn't used yet, frames made between two real ones, and fewer sun shadow maps.

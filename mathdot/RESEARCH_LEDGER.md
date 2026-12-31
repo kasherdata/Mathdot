@@ -1298,15 +1298,34 @@ Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far a
 - Tests: `tests/scene/test_fork_animation_pingpong.cpp`, 8 cases; 6 of them fail without the repair. Repeating animations move as before.
 - For other engines: store the previous phase. It can't be worked out from the folded phase and the step.
 
-### 2026-12-31: Four ideas of our own
+## 2026-12-31 — Our own ideas for new graphics math, good and failed
 
-**RESEARCH**, [novel-math-2026-12-31](research/novel-math-2026-12-31/README.md). Standalone processor tests only.
+**RESEARCH.** Nothing here is in the engine, and nothing was timed on a graphics card. Each idea was compared with an exact picture and the best usual method in small stand-alone programs. Everything, code included, is on the branch [review/claude-novel-math](https://github.com/kasherdata/Mathdot/tree/review/claude-novel-math/mathdot/research/novel-math-2026-12-31). The ideas don't depend on Mathdot; other engines can use them.
 
-- Worn ground from every route people might take: one matrix, factored once, gives the wear between all pairs of doors and roads. No cost per frame.
-- Relief with sloped tiles: 12 to 53 % fewer reads than flat min/max tiles. Needs timing on a graphics card.
-- Two failed, see [FAILED_RESULTS.md](research/FAILED_RESULTS.md).
-- The README also ranks published methods that Mathdot lacks. First: frames made between two real ones, and drawing far sun shadows less often. Reusing last frame's colors is not worth it in front of an upscaler: rendering fewer pixels was as good or better in every test.
-- Dots' environment-refraction-layered-trace used planes in 4 x 4 tiles before our sloped tiles did.
-- **Relief that knows how a surface bends**, read from the change of the smoothed normal: outline errors on a carved pillar fall from about 90 % to 2 %, with no extra texture reads. A small step beyond curved relief of 2005; not built.
-- **Every pixel as two tiny displaced triangles:** failed, and already published.
-- **Camera that never turns:** one sun shadow map for the depths that are really seen may replace four. Settings only, not measured.
+The goal was math that nobody has published and that makes frames far cheaper or the picture clearly better. **No idea made frames dramatically cheaper.** These are the results, one by one.
+
+**Worked on paper**
+
+- **Worn ground from every route people might take.** Give each door, gate and road a weight. One sparse matrix describes how people wander over the open ground. Factor it once, and it gives the wear between all pairs of places together, so paths appear where they would really form, wide at gates and thin elsewhere. Baked per level, no cost per frame. A tool is in `mathdot/tools/worn-ground` on the branch. Close to known work on trails.
+- **Relief that knows how a surface bends.** Relief mapping treats the surface as flat, so carved pillars keep a smooth outline. The change of the smoothed normal from pixel to pixel gives the bend, and the search can follow it. Wrong outline pixels on a carved pillar fell from about 90 % to 2 %, with no extra texture reads. Only for close-ups and round shapes. A small step beyond curved relief of 2005.
+- **Relief with sloped tiles.** Store a tilted slab per tile instead of a lowest and highest value. 12 to 53 % fewer texture reads than flat tiles. Needs a time run before anyone builds it.
+- **A box of sun shadow for the hero and the target.** A camera that only follows never sees the ground of the first sun shadow map, so that map can cover a few meters around the hero instead, at 2 to 4 mm per step. Shadow boxes for characters are known; giving them the unused map is our addition. In pictures it removes nearly all shadow error at the hero. Settings alone, one map of 8192 that ends at 40 m, get most of the way. [Details](https://github.com/kasherdata/Mathdot/blob/review/claude-novel-math/mathdot/research/novel-math-2026-12-31/detail/README.md).
+
+**Learned about detail where the eye is**
+
+- With a character about 170 pixels tall, textures above 512 and models above ten thousand triangles hardly show. A sharper shadow does. Big textures and fine models pay off in close-ups: about one texture dot per pixel is the useful limit.
+- Don't assume that players look at their own character. In shooters up to 80 % of the looking time in fights went to enemies and explosions.
+
+**Failed or dropped**
+
+- **Raised ground by one sweep along screen lines,** one height per pixel instead of many steps. It works, but ordinary relief with 8 steps is as good or better. Look again only for ground whose height is very costly to work out.
+- **Every pixel as two tiny displaced triangles.** Three times the error of ordinary relief, holes at outlines, and already published.
+- **Pixels that remember their random directions,** to need fewer rays. Even perfect knowledge would save only 12 to 29 % of the noise.
+- **Reusing finished colors of the last frame** in front of an upscaler. No better than simply rendering fewer pixels.
+- **Sloped tiles to skip sun shadow reads.** Dropped: sun shadow reads are too small a part of the frame.
+- **Models as a few pictures with depth** for a camera that never turns. Dropped by the sums: a simplified mesh already has a triangle for nearly every pixel.
+
+**Read for it**
+
+- All 248 texts here that hold readings of public proof libraries, in shortened form. [One line for each](https://github.com/kasherdata/Mathdot/blob/review/claude-novel-math/mathdot/research/novel-math-2026-12-31/math-batches-read.md). Only the ground sweep came out of them.
+- The README on the branch also ranks published methods that Mathdot lacks. First: frames made between two real ones, then far sun shadows drawn less often.

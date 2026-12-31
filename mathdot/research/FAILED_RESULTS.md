@@ -126,3 +126,4 @@ Numbers and code: [novel-math-2026-12-31](novel-math-2026-12-31/README.md).
 - **Every pixel of the finished picture as two tiny displaced triangles:** three times the error of ordinary relief in the material, holes at outlines, and already published.
 - **Reusing finished colors of the last frame in front of an upscaler:** no better than rendering fewer pixels.
 - **Models as a few pictures with depth for a camera that never turns:** dropped by the sums; a simplified mesh already has a triangle for nearly every pixel.
+- **Raised ground by one sweep along screen lines,** with one height per pixel: it works, but ordinary relief with 8 steps is as good or better. Look again only for ground whose height is very costly to work out.

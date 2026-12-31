@@ -1,0 +1,33 @@
+<script type="importmap">{"imports":{"three":"/npm/package/build/three.module.js","three/addons/":"/npm/package/examples/jsm/","mo":"/npm/mo/package/meshopt_simplifier.module.js"}}</script>
+<script type="module">
+import * as T from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'; import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'; import {MeshoptSimplifier as MS} from 'mo'; import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+const R=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});document.body.append(R.domElement);R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;
+const L=new GLTFLoader(),S=new T.Scene();const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.35;S.background=new T.Color(.3,.35,.4);
+await MS.ready;MS.useExperimentalFeatures=true;
+const G=u=>L.loadAsync(u);
+const [sol,cor,hel]=await Promise.all([G('/dl/Soldier.glb'),G('/dl/Corset.glb'),G('/dl/SciFiHelmet.gltf')]);
+// hero: soldier walking pose
+const hero=sol.scene;S.add(hero);const mix=new T.AnimationMixer(hero);const clip=sol.animations.find(a=>/walk/i.test(a.name))||sol.animations[0];mix.clipAction(clip).play();mix.setTime(.25);
+const C=cor.scene;C.scale.setScalar(.95/.0578);C.position.set(1.3,.0,-.6);S.add(C);
+const H=hel.scene;H.scale.setScalar(.34/2.9);H.position.set(-1.1,.17,.3);H.rotation.y=.5;S.add(H);
+// ground: worn stone made in a canvas
+function noise(n,seed){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;x.fillStyle='#8a8378';x.fillRect(0,0,n,n);for(let j=0;j<8;j++)for(let i=0;i<8;i++){const v=110+r()*50;x.fillStyle=`rgb(${v},${v*.95},${v*.86})`;const q=n/8;x.fillRect((i+(j%2)*.5)*q+3,j*q+3,q-6,q-6);if(j%2&&i==7)x.fillRect(-q/2+3,j*q+3,q-6,q-6);}for(let i=0;i<n*20;i++){x.fillStyle=`rgba(${r()*255|0},${r()*240|0},${r()*220|0},.05)`;const z=1+r()*5;x.fillRect(r()*n,r()*n,z,z);}return c;}
+const gt=new T.CanvasTexture(noise(2048,7));gt.wrapS=gt.wrapT=T.RepeatWrapping;gt.repeat.set(20,20);gt.colorSpace=T.SRGBColorSpace;gt.anisotropy=16;
+const gr=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshStandardMaterial({map:gt,roughness:.85}));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;S.add(gr);
+const meshes=[];S.traverse(o=>{if(o.isMesh&&o!==gr){o.castShadow=o.receiveShadow=true;o.frustumCulled=false;const m=o.material;for(const k of['map','normalMap','roughnessMap','metalnessMap','aoMap'])if(m[k])m[k].anisotropy=16;meshes.push({o,geo:o.geometry,maps:{map:m.map,normalMap:m.normalMap,roughnessMap:m.roughnessMap,metalnessMap:m.metalnessMap,aoMap:m.aoMap}});}});
+const sun=new T.DirectionalLight(0xfff0dd,3.2);sun.castShadow=true;S.add(sun,sun.target);
+const cache=new Map();
+function shrink(t,n){if(!t||!n||t.image.width<=n)return t;const k=t.uuid+n;if(cache.has(k))return cache.get(k);let w=t.image.width,src=t.image;while(w>n){w/=2;const c=document.createElement('canvas');c.width=c.height=w;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.drawImage(src,0,0,w,w);src=c;}const q=t.clone();q.source=new T.Source(src);q.needsUpdate=true;cache.set(k,q);return q;}
+function simp(g,ratio){if(ratio>=1)return g;const k=g.uuid+ratio;if(cache.has(k))return cache.get(k);let b=g;if(!b.index||b.index.count==b.attributes.position.count){b=g.clone();b.deleteAttribute('tangent');b=mergeVertices(b,1e-4);};const idx=new Uint32Array(b.index.array),n=b.attributes.position.count,p=new Float32Array(n*3),N=new Float32Array(n*5);for(let i=0;i<n;i++)for(let a=0;a<3;a++){p[3*i+a]=b.attributes.position.getComponent(i,a);N[5*i+a]=b.attributes.normal.getComponent(i,a);}for(let i=0;i<n;i++){N[5*i+3]=b.attributes.uv.getX(i);N[5*i+4]=b.attributes.uv.getY(i);}
+ const [r,e]=MS.simplifyWithAttributes(idx,p,3,N,5,[.3,.3,.3,1.5,1.5],null,Math.floor(idx.length*ratio/3)*3,1);const q=b.clone();q.setIndex(new T.BufferAttribute(r,1));q.tris=r.length/3;cache.set(k,q);return q;}
+window.info=()=>meshes.map(m=>{const g=m.geo,p=g.attributes.position,u=g.attributes.uv,ix=g.index,v=[0,1,2].map(()=>new T.Vector3());let A=0,U=0;const n=ix?ix.count:p.count;m.o.updateWorldMatrix(true,false);const s=new T.Vector3();m.o.matrixWorld.decompose(new T.Vector3(),new T.Quaternion(),s);for(let i=0;i<n;i+=3){const id=[0,1,2].map(k=>ix?ix.getX(i+k):i+k);id.forEach((q,k)=>v[k].fromBufferAttribute(p,q));A+=v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0])).length()/2;const a=id.map(q=>[u.getX(q),u.getY(q)]);U+=Math.abs((a[1][0]-a[0][0])*(a[2][1]-a[0][1])-(a[2][0]-a[0][0])*(a[1][1]-a[0][1]))/2;}return [m.o.name,n/3,'area m2',A*s.x*s.x,'uv fill',U,'tex',m.maps.map?.image.width]});
+// o: D,pitch(deg),H lines,ss,cw,ch crop,tx,ty target; tex; tri; sm shadow mm per texel; sr pcf radius; sunN jitter; t time
+window.shot=async o=>{mix.setTime(o.t??.25);for(const m of meshes){m.o.geometry=simp(m.geo,o.tri??1);for(const k in m.maps)if(m.maps[k])m.o.material[k]=shrink(m.maps[k],o.tex);}
+ const W=Math.round(o.H*16/9),cam=new T.PerspectiveCamera(o.fov??40,W/o.H,.05,100),p=o.pitch*Math.PI/180,ty=o.ty??.8,tx=o.tx??0,tz=o.tz??0;cam.position.set(tx,ty+Math.sin(p)*o.D,tz+Math.cos(p)*o.D);cam.lookAt(tx,ty,tz);const s=o.ss??8,cw=o.cw,ch=o.ch;cam.setViewOffset(W*s,o.H*s,Math.round((W-cw)/2+(o.ox??0))*s+(o.jx??0),Math.round((o.H-ch)/2+(o.oy??0))*s+(o.jy??0),cw*s,ch*s);
+ R.setPixelRatio(1);R.setSize(cw*s,ch*s,false);
+ const res=o.sres??1024,span=(o.sm??4)*res/1000;R.shadowMap.type=o.soft===0?T.BasicShadowMap:T.PCFShadowMap;const c=sun.shadow.camera;c.left=c.bottom=-span/2;c.right=c.top=span/2;c.near=1;c.far=60;c.updateProjectionMatrix();if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}sun.shadow.mapSize.set(res,res);sun.shadow.radius=o.sr??1;sun.shadow.bias=-.0002;sun.shadow.normalBias=.004+(o.sm??4)*.0006;
+ const el=(o.el??38)*Math.PI/180,az=(o.az??205)*Math.PI/180;const d=new T.Vector3(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az));const j=o.sj;if(j){const u=new T.Vector3(0,1,0).cross(d).normalize(),v=d.clone().cross(u);d.addScaledVector(u,j[0]).addScaledVector(v,j[1]).normalize();}
+ sun.target.position.set(tx+(o.sx??0),.6,tz);sun.position.copy(sun.target.position).addScaledVector(d,30);R.shadowMap.needsUpdate=true;for(const m of [...meshes.map(m=>m.o.material),gr.material])m.needsUpdate=true;
+ R.render(S,cam);return {tris:R.info.render.triangles};};
+window.ready=1;
+</script>
