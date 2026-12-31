@@ -176,7 +176,7 @@ def run():
    choose(mode);render(scene,out,kind+'_'+mode,64,384)
  # motion: identical geometry, moving camera and light, fewer samples; keep seed constant.
  for k in ([] if '--rim-only' in args or '--front-only' in args else range(5)):
-  t=(k-2)*.009
+  t=(k-2)*.0025
   cam.location=(.006+t,-.060,.004+0.003*t);aim(cam,(.006,0,.001))
   back.location=(.025,.022+2*t,.018);aim(back,(.010,0,0));illumination('rim')
   for mode in ['skin','sheen_0.3','curved','straight']:
