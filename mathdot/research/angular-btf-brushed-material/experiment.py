@@ -171,13 +171,13 @@ def run():
  # Actual independently rendered high-res CPU reference and same-source high-res analytic normal baseline.
  # BTF predictions reconstructed from 64² captures, bilinear spatial reconstruction clearly labeled.
  N=128 if pilot else 256;Mhi=maps(N,4).astype(np.float16).astype(np.float32);panels=[];hi=[]
- labels=['High-res aniso PBR','Cropped pure PCA 64²','Half-vector PCA 64²','Residual BTF 64²','Actual fine geometry']
+ labels=['High-res aniso PBR','Low-res aniso PBR','Standard log-PCA','Half-vector log-PCA','Residual BTF','Actual fine geometry']
  for i,group,V,L,pred,R in renders[:3]:
   ref,st=capture(V,L,N,2);base=pbr(Mhi,V,L,g)
-  pics=[base,sample_image(pred['ordinary_pca'][0],N),sample_image(pred['half_pca'][0],N),sample_image(pred['half_residual'][0],N),ref]
+  pics=[base,sample_image(pred['aniso'][0],N),sample_image(pred['ordinary_logpca'][0],N),sample_image(pred['half_logpca'][0],N),sample_image(pred['half_residual'][0],N),ref]
   panels.append(pics);hi.append({'i':i,'group':group,'metrics':[metric(a,ref) for a in pics],'capture':st})
  if panels:sheet(panels,labels,[z['group']+' '+str(z['i']) for z in hi],out/'comparison.jpg',N,'Original brushed bronze | directional CPU capture, heldout angles')
  payload={k:{q:m['bytes'] if isinstance(m,dict) else m.nbytes for q,m in a.items()} for k,a in models.items()}
- result={'n':n,'AA':aa*aa,'triangles':len(a) if False else len(ids),'nodes':nodes,'mat_maps_bytes':M.nbytes,'gain_candidates':gs,'gain_scores':scores,'gain':g,'angular_grid_count':{k:len(v) for k,v in tables.items()},'valid_count':{k:int(v.sum()) for k,v in valid.items()},'capture_stats':stat,'payload_bytes_without_shared_fallback_maps':payload,'statistics':stats,'heldout':summary,'hi':hi}
+ result={'n':n,'AA':aa*aa,'triangles':len(ids),'nodes':nodes,'mat_maps_bytes':M.nbytes,'gain_candidates':gs,'gain_scores':scores,'gain':g,'angular_grid_count':{k:len(v) for k,v in tables.items()},'valid_count':{k:int(v.sum()) for k,v in valid.items()},'capture_stats':stat,'payload_bytes_without_shared_fallback_maps':payload,'statistics':stats,'heldout':summary,'hi':hi}
  (out/'results.json').write_text(json.dumps(result,indent=2))
 if __name__=='__main__':run()
