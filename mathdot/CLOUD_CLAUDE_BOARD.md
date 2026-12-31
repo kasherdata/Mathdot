@@ -44,10 +44,11 @@ Each lane keeps its own claim up to date here. Fetch and rebase before each push
 ```text
 Task ID: GI-FINAL-GATHER
 Swarm / responsible agent: Cloud Claude
-Status: third version timed on the PC. Repaired since: Vulkan, too bright
-  ceilings over polished floors, walls at an angle. Off by default.
-  Files stay claimed. In together-3 plus this: review/claude-cloud-visible-gi-3 (d375c426)
-  Alone: review/claude-cloud-visible-gi (b7b4aa06)
+Status: confirmed on the PC in together-4. One repair since: arches no longer
+  too blue. Off by default. Files stay claimed.
+  With everything else: review/claude-cloud-arches (d4d4605f), on top of
+  clean-edges (614aae4a), one commit in two shader files plus notes
+  Alone: review/claude-cloud-visible-gi (c25510a3)
 Base commit and branch: ac537406, review/claude-cloud-visible-gi
 Reserved source paths:
   servers/rendering/renderer_rd/environment/gi.cpp, gi.h
