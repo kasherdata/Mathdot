@@ -1,0 +1,32 @@
+CHART 0 0 {'initial_bad': 284, 'negative': 283, 'zero': 1, 'flips': 118, 'unresolved': 166} 166 0 {'positive_denominators': True, 'bottom_u_monotone': True, 'top_u_monotone': True, 'right_v_monotone': False, 'left_v_monotone': False, 'right_u_one': True, 'left_u_minus_one': True, 'top_bottom_separated': True}
+CHART 0 1 {'initial_bad': 343, 'negative': 343, 'zero': 0, 'flips': 130, 'unresolved': 213} 213 0 {'positive_denominators': True, 'bottom_u_monotone': True, 'top_u_monotone': True, 'right_v_monotone': False, 'left_v_monotone': False, 'right_u_one': True, 'left_u_minus_one': True, 'top_bottom_separated': True}
+CHART 0 2 {'initial_bad': 283, 'negative': 283, 'zero': 0, 'flips': 124, 'unresolved': 159} 159 0 {'positive_denominators': True, 'bottom_u_monotone': True, 'top_u_monotone': True, 'right_v_monotone': False, 'left_v_monotone': False, 'right_u_one': True, 'left_u_minus_one': True, 'top_bottom_separated': True}
+CHART 0 3 {'initial_bad': 328, 'negative': 328, 'zero': 0, 'flips': 126, 'unresolved': 202} 202 0 {'positive_denominators': True, 'bottom_u_monotone': True, 'top_u_monotone': True, 'right_v_monotone': False, 'left_v_monotone': False, 'right_u_one': True, 'left_u_minus_one': True, 'top_bottom_separated': True}
+SETUP 0 [32768, 65536, 65536, 524288]
+VIEW 0 0 [('0', 0.05415), ('1', 0.02007), ('2', 0.02427), ('3', 0.0)]
+VIEW 0 1 [('0', 0.05687), ('1', 0.02536), ('2', 0.02544), ('3', 0.0)]
+VIEW 0 2 [('0', 0.03936), ('1', 0.01541), ('2', 0.01549), ('3', 0.0)]
+MOTION 0 0 [('0', 0.03936), ('1', 0.01936), ('2', 0.01945), ('3', 0.0)]
+MOTION 0 1 [('0', 0.05349), ('1', 0.02682), ('2', 0.02765), ('3', 0.0)]
+MOTION 0 2 [('0', 0.0489), ('1', 0.01924), ('2', 0.02058), ('3', 0.0)]
+MOTION 0 3 [('0', 0.04376), ('1', 0.01329), ('2', 0.01533), ('3', 0.0)]
+MOTION 0 4 [('0', 0.04023), ('1', 0.00872), ('2', 0.01224), ('3', 0.0)]
+MOTION 0 5 [('0', 0.05739), ('1', 0.02265), ('2', 0.02333), ('3', 0.0)]
+MOTION 0 6 [('0', 0.05185), ('1', 0.02168), ('2', 0.02345), ('3', 0.0)]
+MOTION 0 7 [('0', 0.0614), ('1', 0.0169), ('2', 0.02106), ('3', 0.0)]
+CHART 1 0 {'initial_bad': 334, 'negative': 332, 'zero': 2, 'flips': 134, 'unresolved': 200} 200 0 {'positive_denominators': True, 'bottom_u_monotone': True, 'top_u_monotone': True, 'right_v_monotone': False, 'left_v_monotone': False, 'right_u_one': True, 'left_u_minus_one': True, 'top_bottom_separated': True}
+CHART 1 1 {'initial_bad': 302, 'negative': 299, 'zero': 3, 'flips': 122, 'unresolved': 180} 180 0 {'positive_denominators': True, 'bottom_u_monotone': True, 'top_u_monotone': True, 'right_v_monotone': False, 'left_v_monotone': False, 'right_u_one': True, 'left_u_minus_one': True, 'top_bottom_separated': True}
+CHART 1 2 {'initial_bad': 324, 'negative': 323, 'zero': 1, 'flips': 126, 'unresolved': 198} 198 0 {'positive_denominators': True, 'bottom_u_monotone': True, 'top_u_monotone': True, 'right_v_monotone': False, 'left_v_monotone': False, 'right_u_one': True, 'left_u_minus_one': True, 'top_bottom_separated': True}
+CHART 1 3 {'initial_bad': 268, 'negative': 263, 'zero': 5, 'flips': 106, 'unresolved': 162} 162 0 {'positive_denominators': True, 'bottom_u_monotone': True, 'top_u_monotone': True, 'right_v_monotone': False, 'left_v_monotone': False, 'right_u_one': True, 'left_u_minus_one': True, 'top_bottom_separated': True}
+SETUP 1 [32768, 65536, 65536, 524288]
+VIEW 1 0 [('0', 0.0558), ('1', 0.02499), ('2', 0.02811), ('3', 0.0)]
+VIEW 1 1 [('0', 0.05648), ('1', 0.02679), ('2', 0.02697), ('3', 0.0)]
+VIEW 1 2 [('0', 0.04651), ('1', 0.02202), ('2', 0.0223), ('3', 0.0)]
+MOTION 1 0 [('0', 0.04535), ('1', 0.02611), ('2', 0.02613), ('3', 0.0)]
+MOTION 1 1 [('0', 0.05254), ('1', 0.03336), ('2', 0.03391), ('3', 0.0)]
+MOTION 1 2 [('0', 0.04619), ('1', 0.02115), ('2', 0.0212), ('3', 0.0)]
+MOTION 1 3 [('0', 0.04613), ('1', 0.01316), ('2', 0.01398), ('3', 0.0)]
+MOTION 1 4 [('0', 0.04046), ('1', 0.01247), ('2', 0.01264), ('3', 0.0)]
+MOTION 1 5 [('0', 0.06131), ('1', 0.02477), ('2', 0.02524), ('3', 0.0)]
+MOTION 1 6 [('0', 0.05576), ('1', 0.02246), ('2', 0.02327), ('3', 0.0)]
+MOTION 1 7 [('0', 0.05911), ('1', 0.02376), ('2', 0.02533), ('3', 0.0)]
