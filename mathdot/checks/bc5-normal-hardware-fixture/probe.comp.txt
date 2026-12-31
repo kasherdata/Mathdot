@@ -1,0 +1,34 @@
+#version 450
+layout(local_size_x=64) in;
+layout(set=0,binding=0) uniform sampler2D repeat_tex;
+layout(set=0,binding=1) uniform sampler2D clamp_tex;
+layout(set=0,binding=2) uniform sampler2D aniso_tex;
+layout(set=0,binding=3,std430) buffer Out { vec4 rows[]; };
+const uint POINT=21845u,COUNT=34133u;
+uint hash(uint x){x ^= x>>16; x*=0x7feb352du; x ^= x>>15; x*=0x846ca68bu;return x^(x>>16);}
+float rand01(uint x){return float(hash(x)&0xffffffu)/16777216.0;}
+void main(){
+ uint i=gl_GlobalInvocationID.x;if(i>=COUNT)return;uint t=i;int lod=0,n=128;vec2 uv;float l=0.0;float tag=0.0;
+ if(i<POINT){
+  while(t>=uint(n*n)){t-=uint(n*n);n=max(n/2,1);lod++;}
+  uv=(vec2(t%uint(n),t/uint(n))+.5)/float(n);l=float(lod);
+ }else{
+  uv=vec2(rand01(i*11u+3u),rand01(i*13u+7u));l=7.0*rand01(i*17u+1u);tag=1.0;
+  if(i>=POINT+4096u){tag=2.0;uv=(floor(uv*32.0)*4.0+vec2(.13,-.21))/128.0;}
+  if(i>=POINT+8192u){tag=3.0;uv=(uv*1.6)-.3;}
+  if(i>=POINT+10240u){tag=4.0;uv=(floor(uv*128.0)+vec2(.501,.499))/128.0;}
+  lod=int(floor(l));n=max(1,128>>lod);
+ }
+ ivec2 p=ivec2(clamp(floor(uv*float(n)),vec2(0),vec2(n-1)));
+ vec2 point=texelFetch(repeat_tex,p,lod).rg;
+ vec2 v=textureLod(repeat_tex,uv,l).rg;
+ vec2 c=textureLod(clamp_tex,uv,l).rg;
+ float theta=rand01(i*23u+7u)*6.28318530718;float s=exp2(l)/128.0;
+ vec2 dx=vec2(cos(theta),sin(theta))*s*8.0,dy=vec2(-sin(theta),cos(theta))*s;
+ vec2 a=textureGrad(aniso_tex,uv,dx,dy).rg;
+ vec2 m=textureLod(repeat_tex,uv+vec2(.37,-.21)/128.0,l).rg;
+ rows[i*4u+0u]=vec4(uv,l,tag);
+ rows[i*4u+1u]=vec4(point,v);
+ rows[i*4u+2u]=vec4(c,a);
+ rows[i*4u+3u]=vec4(m,vec2(0));
+}
