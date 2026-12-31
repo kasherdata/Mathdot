@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,095 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,121 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -160,3 +160,7 @@ Prior canonical pin `c7f48e7bd97d86242f8592024dc4edccb3fed541`. Independently re
 ## 62nd batch
 
 Prior canonical pin `3314ce6f50e3fa605054b96a3863b1b29a265b5b`. Independent refetch TSV01–61+17 separate IDs exactly2,069,26 unique new rows no overlap. [Exact sparse dynamics source receipt](https://github.com/kasherdata/Mathdot/tree/82e29522505de2d44e6c4fc309cfae73493da104/mathdot/research/public-proof-intake-grumbus-2095-sparse-dynamics), TSV62 blob a285b5b41a060f171d81d818068dbdd46e26cab9,52 actual anchors registerc28c4470d198c9aee30cef065134cda37c12e401,24,290 LF lines. **2,095/11,003 cumulative, 8,908 remaining.** Future dedup01–62+17 union. Conditional additive pyramid commutation, sparse matvec padding/locality and native projection controls, no nonlinear BRDF/normal/alpha surrogate, actual sorting/physics workloads required. No proof, implementation, native GPU or performance claim.
+
+## 63rd batch
+
+Prior canonical pin `f54fbfe7d8e554822acd1735fced5cdedee577b1`. Independently refetched TSV01–62+17 separately tracked IDs exactly2,095;26 unique new rows zero overlap. [Exact weighted approximation source receipt](https://github.com/kasherdata/Mathdot/tree/4dfbab8283ecec98bb54f51126fec5e797162675/mathdot/research/public-proof-intake-grumbus-2121-weighted-approximation), TSV63 blobd6cdf9692cc722510aaa0e795d7321841e9edbd0,52 actual body anchors register1c383dd03838118d6b6ee0335f0b467112213b02,22,598 LF split module lines. **2,121/11,003 cumulative, 8,882 remaining.** Future dedup01–63+17 union. Known diagonal weighted sparse fitting and static chain special case, native direct method, actual precision and material equivalence guards. No implementation, proof/native GPU or performance validation.
