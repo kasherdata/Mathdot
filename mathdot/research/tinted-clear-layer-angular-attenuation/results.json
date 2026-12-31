@@ -1,0 +1,5661 @@
+{
+  "cases": [
+    {
+      "eta": 1.15,
+      "name": "thinWarm",
+      "tau": [
+        0.05,
+        0.12,
+        0.22
+      ],
+      "qmax": 2.025037084548935,
+      "fit": {
+        "staticT": [
+          0.877199434598228,
+          0.7305668836831484,
+          0.5631488307560641
+        ],
+        "entryT": [
+          0.9365892560766608,
+          0.8547320537356429,
+          0.750432429174049
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.009326437115963572,
+              "linearRMS": 0.013335044492377723,
+              "maxDisplay": 0.036684344052949014,
+              "maxRelativeAttenuation": 0.3726834043073961
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.006588666417177249,
+              "linearRMS": 0.009434099480118661,
+              "maxDisplay": 0.021722604311479987,
+              "maxRelativeAttenuation": 0.17161572382219095
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.008107907096537923,
+              "linearRMS": 0.012240223175884758,
+              "maxDisplay": 0.019781169403005838,
+              "maxRelativeAttenuation": 0.11933565458503191
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.009268853108022078,
+              "linearRMS": 0.01314693180919263,
+              "maxDisplay": 0.03228778504248714,
+              "maxRelativeAttenuation": 0.25184709867434096
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003129783870108606,
+              "linearRMS": 0.00046065534394344927,
+              "maxDisplay": 0.0010381808942855342,
+              "maxRelativeAttenuation": 0.00685303522375158
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.014674649624849262,
+              "linearRMS": 0.018322816265898673,
+              "maxDisplay": 0.036684344052949014,
+              "maxRelativeAttenuation": 0.3726834043073961
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.013086326005064873,
+              "linearRMS": 0.01688860249481475,
+              "maxDisplay": 0.021722604311479987,
+              "maxRelativeAttenuation": 0.17161572382219095
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.008343226161901113,
+              "linearRMS": 0.01051109869744177,
+              "maxDisplay": 0.019781169403005838,
+              "maxRelativeAttenuation": 0.11933565458503191
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.014200813875383756,
+              "linearRMS": 0.01911838449471785,
+              "maxDisplay": 0.03228778504248714,
+              "maxRelativeAttenuation": 0.25184709867434096
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.000334978903862497,
+              "linearRMS": 0.00037473834079097807,
+              "maxDisplay": 0.0010381808942855342,
+              "maxRelativeAttenuation": 0.00685303522375158
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.008513473916272829,
+              "linearRMS": 0.013457648513575827,
+              "maxDisplay": 0.036684344052949014,
+              "maxRelativeAttenuation": 0.3726834043073961
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005697300131141175,
+              "linearRMS": 0.008955597302902607,
+              "maxDisplay": 0.021722604311479987,
+              "maxRelativeAttenuation": 0.17161572382219095
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.010883883469670378,
+              "linearRMS": 0.016811949529139773,
+              "maxDisplay": 0.019781169403005838,
+              "maxRelativeAttenuation": 0.11933565458503191
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.008945410095599085,
+              "linearRMS": 0.012433498897178688,
+              "maxDisplay": 0.03228778504248714,
+              "maxRelativeAttenuation": 0.25184709867434096
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00044417440914774995,
+              "linearRMS": 0.0006736613483895231,
+              "maxDisplay": 0.0010381808942855342,
+              "maxRelativeAttenuation": 0.00685303522375158
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.010968254195481095,
+              "linearRMS": 0.016571342599474216,
+              "maxDisplay": 0.036684344052949014,
+              "maxRelativeAttenuation": 0.3726834043073961
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005497258338426783,
+              "linearRMS": 0.0083530659130141,
+              "maxDisplay": 0.021722604311479987,
+              "maxRelativeAttenuation": 0.17161572382219095
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.008717365701937376,
+              "linearRMS": 0.01390361486387441,
+              "maxDisplay": 0.019781169403005838,
+              "maxRelativeAttenuation": 0.11933565458503191
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0010571632273195354,
+              "linearRMS": 0.0016335862125531823,
+              "maxDisplay": 0.03228778504248714,
+              "maxRelativeAttenuation": 0.25184709867434096
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003368445101655802,
+              "linearRMS": 0.0005333685686253764,
+              "maxDisplay": 0.0010381808942855342,
+              "maxRelativeAttenuation": 0.00685303522375158
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.00988977364434944,
+              "linearRMS": 0.014493024205240288,
+              "maxDisplay": 0.036684344052949014,
+              "maxRelativeAttenuation": 0.3726834043073961
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0057287565451154335,
+              "linearRMS": 0.008441845635771212,
+              "maxDisplay": 0.021722604311479987,
+              "maxRelativeAttenuation": 0.17161572382219095
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.008088201034877346,
+              "linearRMS": 0.012617867838525958,
+              "maxDisplay": 0.019781169403005838,
+              "maxRelativeAttenuation": 0.11933565458503191
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.005816466608738767,
+              "linearRMS": 0.008642801228221166,
+              "maxDisplay": 0.03228778504248714,
+              "maxRelativeAttenuation": 0.25184709867434096
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003066272006490217,
+              "linearRMS": 0.00047172180743390666,
+              "maxDisplay": 0.0010381808942855342,
+              "maxRelativeAttenuation": 0.00685303522375158
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.15,
+      "name": "amber",
+      "tau": [
+        0.12,
+        0.45,
+        1.2
+      ],
+      "qmax": 2.025037084548935,
+      "fit": {
+        "staticT": [
+          0.7305668836831484,
+          0.3108693447419845,
+          0.04661007356694814
+        ],
+        "entryT": [
+          0.8547320537356429,
+          0.5575565843409845,
+          0.21589366263729864
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.02039585202459085,
+              "linearRMS": 0.014387194174459121,
+              "maxDisplay": 0.057268124291027234,
+              "maxRelativeAttenuation": 5.0131336882789945
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.014493020343445658,
+              "linearRMS": 0.01020837622237948,
+              "maxDisplay": 0.039354132962302196,
+              "maxRelativeAttenuation": 1.4521691801910712
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.019366235185508486,
+              "linearRMS": 0.013423630303200809,
+              "maxDisplay": 0.05310695885256911,
+              "maxRelativeAttenuation": 0.8495087381926231
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.020016447727986372,
+              "linearRMS": 0.014087046561964207,
+              "maxDisplay": 0.06539650653798165,
+              "maxRelativeAttenuation": 2.4048495759986426
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0032078861471519057,
+              "linearRMS": 0.001395361732766127,
+              "maxDisplay": 0.01284210664092894,
+              "maxRelativeAttenuation": 0.2877912803403048
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.02689762673961911,
+              "linearRMS": 0.018849972762416328,
+              "maxDisplay": 0.057268124291027234,
+              "maxRelativeAttenuation": 5.0131336882789945
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.02506449589295246,
+              "linearRMS": 0.01768629459791292,
+              "maxDisplay": 0.039354132962302196,
+              "maxRelativeAttenuation": 1.4521691801910712
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.014676924774367665,
+              "linearRMS": 0.010572605204226763,
+              "maxDisplay": 0.05310695885256911,
+              "maxRelativeAttenuation": 0.8495087381926231
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.029035151549463158,
+              "linearRMS": 0.020834296275382372,
+              "maxDisplay": 0.06539650653798165,
+              "maxRelativeAttenuation": 2.4048495759986426
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.002436485802859894,
+              "linearRMS": 0.0009740921732173884,
+              "maxDisplay": 0.01284210664092894,
+              "maxRelativeAttenuation": 0.2877912803403048
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.02059010740368498,
+              "linearRMS": 0.015043478259593417,
+              "maxDisplay": 0.057268124291027234,
+              "maxRelativeAttenuation": 5.0131336882789945
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.013448069327351831,
+              "linearRMS": 0.00989518050440952,
+              "maxDisplay": 0.039354132962302196,
+              "maxRelativeAttenuation": 1.4521691801910712
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.02696547233139881,
+              "linearRMS": 0.018656427813317535,
+              "maxDisplay": 0.05310695885256911,
+              "maxRelativeAttenuation": 0.8495087381926231
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.018084345601982976,
+              "linearRMS": 0.01260620019584984,
+              "maxDisplay": 0.06539650653798165,
+              "maxRelativeAttenuation": 2.4048495759986426
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.004702975505571818,
+              "linearRMS": 0.0020637017436461198,
+              "maxDisplay": 0.01284210664092894,
+              "maxRelativeAttenuation": 0.2877912803403048
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.025362059525957062,
+              "linearRMS": 0.018214600575293605,
+              "maxDisplay": 0.057268124291027234,
+              "maxRelativeAttenuation": 5.0131336882789945
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.012779426572099278,
+              "linearRMS": 0.00930486557691028,
+              "maxDisplay": 0.039354132962302196,
+              "maxRelativeAttenuation": 1.4521691801910712
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.023060275896703338,
+              "linearRMS": 0.01604327690963857,
+              "maxDisplay": 0.05310695885256911,
+              "maxRelativeAttenuation": 0.8495087381926231
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.002634101504394821,
+              "linearRMS": 0.0018424011503690688,
+              "maxDisplay": 0.06539650653798165,
+              "maxRelativeAttenuation": 2.4048495759986426
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.003966830316429927,
+              "linearRMS": 0.001813824147057397,
+              "maxDisplay": 0.01284210664092894,
+              "maxRelativeAttenuation": 0.2877912803403048
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.022048426201295955,
+              "linearRMS": 0.015686953523438817,
+              "maxDisplay": 0.057268124291027234,
+              "maxRelativeAttenuation": 5.0131336882789945
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0128936470025655,
+              "linearRMS": 0.00917417840152001,
+              "maxDisplay": 0.039354132962302196,
+              "maxRelativeAttenuation": 1.4521691801910712
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.020465592148264218,
+              "linearRMS": 0.014167757151786071,
+              "maxDisplay": 0.05310695885256911,
+              "maxRelativeAttenuation": 0.8495087381926231
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.01346279490949787,
+              "linearRMS": 0.00940218544815662,
+              "maxDisplay": 0.06539650653798165,
+              "maxRelativeAttenuation": 2.4048495759986426
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0034066104855961627,
+              "linearRMS": 0.0015089474755103913,
+              "maxDisplay": 0.01284210664092894,
+              "maxRelativeAttenuation": 0.2877912803403048
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.15,
+      "name": "blue",
+      "tau": [
+        1.2,
+        0.5,
+        0.1
+      ],
+      "qmax": 2.025037084548935,
+      "fit": {
+        "staticT": [
+          0.04661007356694814,
+          0.2734193386806476,
+          0.7697153947723114
+        ],
+        "entryT": [
+          0.21589366263729864,
+          0.5228951507526616,
+          0.8773342548722884
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.02079024672703201,
+              "linearRMS": 0.013690655341074606,
+              "maxDisplay": 0.059506118608537384,
+              "maxRelativeAttenuation": 5.0131336882789945
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.014773439281496291,
+              "linearRMS": 0.009720394564519586,
+              "maxDisplay": 0.039354132962302196,
+              "maxRelativeAttenuation": 1.4521691801910712
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.01975470628743918,
+              "linearRMS": 0.012813789433534995,
+              "maxDisplay": 0.05310695885256911,
+              "maxRelativeAttenuation": 0.8495087381926231
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.020388549865328696,
+              "linearRMS": 0.013394248883290312,
+              "maxDisplay": 0.06539650653798165,
+              "maxRelativeAttenuation": 2.4048495759986426
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0032701751122207207,
+              "linearRMS": 0.0014477810370738917,
+              "maxDisplay": 0.01284210664092894,
+              "maxRelativeAttenuation": 0.2877912803403048
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0273185629302518,
+              "linearRMS": 0.01776929020515411,
+              "maxDisplay": 0.059506118608537384,
+              "maxRelativeAttenuation": 5.0131336882789945
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.025495765785056405,
+              "linearRMS": 0.01673310215289936,
+              "maxDisplay": 0.039354132962302196,
+              "maxRelativeAttenuation": 1.4521691801910712
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.01487559078831947,
+              "linearRMS": 0.009919439427839146,
+              "maxDisplay": 0.05310695885256911,
+              "maxRelativeAttenuation": 0.8495087381926231
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.029587020787193004,
+              "linearRMS": 0.019862725897521107,
+              "maxDisplay": 0.06539650653798165,
+              "maxRelativeAttenuation": 2.4048495759986426
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.002516786625055613,
+              "linearRMS": 0.001008699300623319,
+              "maxDisplay": 0.01284210664092894,
+              "maxRelativeAttenuation": 0.2877912803403048
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.021004716164514308,
+              "linearRMS": 0.014408443697109254,
+              "maxDisplay": 0.059506118608537384,
+              "maxRelativeAttenuation": 5.0131336882789945
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.01371219317770011,
+              "linearRMS": 0.00945871989022697,
+              "maxDisplay": 0.039354132962302196,
+              "maxRelativeAttenuation": 1.4521691801910712
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.02751889098349345,
+              "linearRMS": 0.01784684995007228,
+              "maxDisplay": 0.05310695885256911,
+              "maxRelativeAttenuation": 0.8495087381926231
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0183930338753834,
+              "linearRMS": 0.011853038557129915,
+              "maxDisplay": 0.06539650653798165,
+              "maxRelativeAttenuation": 2.4048495759986426
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.004790237674062259,
+              "linearRMS": 0.0021414686898597684,
+              "maxDisplay": 0.01284210664092894,
+              "maxRelativeAttenuation": 0.2877912803403048
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.025859225771529024,
+              "linearRMS": 0.017395208243649412,
+              "maxDisplay": 0.059506118608537384,
+              "maxRelativeAttenuation": 5.0131336882789945
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.013024709287300125,
+              "linearRMS": 0.00891041842745371,
+              "maxDisplay": 0.039354132962302196,
+              "maxRelativeAttenuation": 1.4521691801910712
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.02353723987617577,
+              "linearRMS": 0.015452962368874317,
+              "maxDisplay": 0.05310695885256911,
+              "maxRelativeAttenuation": 0.8495087381926231
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0026871244870841507,
+              "linearRMS": 0.0017682798754141448,
+              "maxDisplay": 0.06539650653798165,
+              "maxRelativeAttenuation": 2.4048495759986426
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.004031842762272421,
+              "linearRMS": 0.0018829148933679253,
+              "maxDisplay": 0.01284210664092894,
+              "maxRelativeAttenuation": 0.2877912803403048
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.022476030059533726,
+              "linearRMS": 0.01493726665214365,
+              "maxDisplay": 0.059506118608537384,
+              "maxRelativeAttenuation": 5.0131336882789945
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.013142127193598347,
+              "linearRMS": 0.008743806218876706,
+              "maxDisplay": 0.039354132962302196,
+              "maxRelativeAttenuation": 1.4521691801910712
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.020886081586152745,
+              "linearRMS": 0.013581730010974293,
+              "maxDisplay": 0.05310695885256911,
+              "maxRelativeAttenuation": 0.8495087381926231
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.013728379487134344,
+              "linearRMS": 0.008964389245212648,
+              "maxDisplay": 0.06539650653798165,
+              "maxRelativeAttenuation": 2.4048495759986426
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.003466598809313524,
+              "linearRMS": 0.001566383210441134,
+              "maxDisplay": 0.01284210664092894,
+              "maxRelativeAttenuation": 0.2877912803403048
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.15,
+      "name": "dark",
+      "tau": [
+        0.5,
+        1.5,
+        3
+      ],
+      "qmax": 2.025037084548935,
+      "fit": {
+        "staticT": [
+          0.2734193386806476,
+          0.022159824862389103,
+          0.0005991964798960132
+        ],
+        "entryT": [
+          0.5228951507526616,
+          0.14886176427272732,
+          0.024478490147392905
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 2400,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.018694259300662083,
+              "linearRMS": 0.011495360248511163,
+              "maxDisplay": 0.059506118608537384,
+              "maxRelativeAttenuation": 112.2718336862693
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.013284447181137988,
+              "linearRMS": 0.008165254802830443,
+              "maxDisplay": 0.03893118232226772,
+              "maxRelativeAttenuation": 9.642924113525824
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.018200807309072076,
+              "linearRMS": 0.010803904210849917,
+              "maxDisplay": 0.04937600078168489,
+              "maxRelativeAttenuation": 3.652013526185708
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.018331345556203124,
+              "linearRMS": 0.011198824113942327,
+              "maxDisplay": 0.05915259908072645,
+              "maxRelativeAttenuation": 20.391676613975434
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0036050627698836417,
+              "linearRMS": 0.0012760115972074613,
+              "maxDisplay": 0.014343228600738667,
+              "maxRelativeAttenuation": 3.4995275294092014
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 2400,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.023758991510931075,
+              "linearRMS": 0.014691135615661148,
+              "maxDisplay": 0.059506118608537384,
+              "maxRelativeAttenuation": 112.2718336862693
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.022196112117864455,
+              "linearRMS": 0.013920124092978327,
+              "maxDisplay": 0.03893118232226772,
+              "maxRelativeAttenuation": 9.642924113525824
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.012936708656102143,
+              "linearRMS": 0.008129458281185917,
+              "maxDisplay": 0.04937600078168489,
+              "maxRelativeAttenuation": 3.652013526185708
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.02587043325925685,
+              "linearRMS": 0.01672537337073818,
+              "maxDisplay": 0.05915259908072645,
+              "maxRelativeAttenuation": 20.391676613975434
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.002140420138006481,
+              "linearRMS": 0.0008939748216096101,
+              "maxDisplay": 0.014343228600738667,
+              "maxRelativeAttenuation": 3.4995275294092014
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 2400,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.019431892011905372,
+              "linearRMS": 0.012212255979175588,
+              "maxDisplay": 0.059506118608537384,
+              "maxRelativeAttenuation": 112.2718336862693
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.012653244119867622,
+              "linearRMS": 0.007989488343064502,
+              "maxDisplay": 0.03893118232226772,
+              "maxRelativeAttenuation": 9.642924113525824
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.025520832018175697,
+              "linearRMS": 0.01509425837559279,
+              "maxDisplay": 0.04937600078168489,
+              "maxRelativeAttenuation": 3.652013526185708
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.016398924550612846,
+              "linearRMS": 0.009725435924153368,
+              "maxDisplay": 0.05915259908072645,
+              "maxRelativeAttenuation": 20.391676613975434
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.005359214600235071,
+              "linearRMS": 0.0018868113127035462,
+              "maxDisplay": 0.014343228600738667,
+              "maxRelativeAttenuation": 3.4995275294092014
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 2400,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.02373463594497403,
+              "linearRMS": 0.014671189215481481,
+              "maxDisplay": 0.059506118608537384,
+              "maxRelativeAttenuation": 112.2718336862693
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.012085306061838068,
+              "linearRMS": 0.0075297543029278075,
+              "maxDisplay": 0.03893118232226772,
+              "maxRelativeAttenuation": 9.642924113525824
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.0223018713461153,
+              "linearRMS": 0.01317992222768837,
+              "maxDisplay": 0.04937600078168489,
+              "maxRelativeAttenuation": 3.652013526185708
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0025257464618635658,
+              "linearRMS": 0.001497819741939598,
+              "maxDisplay": 0.05915259908072645,
+              "maxRelativeAttenuation": 20.391676613975434
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.004812052001393235,
+              "linearRMS": 0.0016578140110692736,
+              "maxDisplay": 0.014343228600738667,
+              "maxRelativeAttenuation": 3.4995275294092014
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 2400,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.02035774533529066,
+              "linearRMS": 0.012550800362527068,
+              "maxDisplay": 0.059506118608537384,
+              "maxRelativeAttenuation": 112.2718336862693
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.011969826229910139,
+              "linearRMS": 0.007349401694139666,
+              "maxDisplay": 0.03893118232226772,
+              "maxRelativeAttenuation": 9.642924113525824
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.01949847075072296,
+              "linearRMS": 0.01151900394469486,
+              "maxDisplay": 0.04937600078168489,
+              "maxRelativeAttenuation": 3.652013526185708
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.012534612065159849,
+              "linearRMS": 0.007530651246908572,
+              "maxDisplay": 0.05915259908072645,
+              "maxRelativeAttenuation": 20.391676613975434
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.003974796523213828,
+              "linearRMS": 0.0013785404453021224,
+              "maxDisplay": 0.014343228600738667,
+              "maxRelativeAttenuation": 3.4995275294092014
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.15,
+      "name": "clear",
+      "tau": [
+        0,
+        0,
+        0
+      ],
+      "qmax": 2.025037084548935,
+      "fit": {
+        "staticT": [
+          1,
+          1,
+          1
+        ],
+        "entryT": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.33,
+      "name": "thinWarm",
+      "tau": [
+        0.05,
+        0.12,
+        0.22
+      ],
+      "qmax": 1.5167594537280469,
+      "fit": {
+        "staticT": [
+          0.8881701354897097,
+          0.7524105969206105,
+          0.5938378711035809
+        ],
+        "entryT": [
+          0.942427787944369,
+          0.8674160460359298,
+          0.7706087665628876
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.004910458354948329,
+              "linearRMS": 0.007058217185015045,
+              "maxDisplay": 0.016808473019517378,
+              "maxRelativeAttenuation": 0.15744321371612374
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0034691244640393127,
+              "linearRMS": 0.004991668404043713,
+              "maxDisplay": 0.009902980167385722,
+              "maxRelativeAttenuation": 0.07584534841961037
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.003793300107533456,
+              "linearRMS": 0.005705809257227972,
+              "maxDisplay": 0.0098755393644962,
+              "maxRelativeAttenuation": 0.05848395563802263
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.00489507629226973,
+              "linearRMS": 0.007021331607578671,
+              "maxDisplay": 0.01615135314554672,
+              "maxRelativeAttenuation": 0.11966804677921661
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00007368733948107085,
+              "linearRMS": 0.0001066485376904823,
+              "maxDisplay": 0.00026858587100908604,
+              "maxRelativeAttenuation": 0.001677789025470231
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.007009828227430117,
+              "linearRMS": 0.008555911903205288,
+              "maxDisplay": 0.016808473019517378,
+              "maxRelativeAttenuation": 0.15744321371612374
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.006137699461579939,
+              "linearRMS": 0.007733873139165707,
+              "maxDisplay": 0.009902980167385722,
+              "maxRelativeAttenuation": 0.07584534841961037
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.004512884916326183,
+              "linearRMS": 0.005626306325050763,
+              "maxDisplay": 0.0098755393644962,
+              "maxRelativeAttenuation": 0.05848395563802263
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.006724278045560911,
+              "linearRMS": 0.008775976999557126,
+              "maxDisplay": 0.01615135314554672,
+              "maxRelativeAttenuation": 0.11966804677921661
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00009581997095760269,
+              "linearRMS": 0.00010974968235522173,
+              "maxDisplay": 0.00026858587100908604,
+              "maxRelativeAttenuation": 0.001677789025470231
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.004594368488632071,
+              "linearRMS": 0.007298144866137877,
+              "maxDisplay": 0.016808473019517378,
+              "maxRelativeAttenuation": 0.15744321371612374
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0031949819092165887,
+              "linearRMS": 0.0050066103010929265,
+              "maxDisplay": 0.009902980167385722,
+              "maxRelativeAttenuation": 0.07584534841961037
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.005004243286176331,
+              "linearRMS": 0.007789107998391823,
+              "maxDisplay": 0.0098755393644962,
+              "maxRelativeAttenuation": 0.05848395563802263
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.004918402951289493,
+              "linearRMS": 0.0070177816790754025,
+              "maxDisplay": 0.01615135314554672,
+              "maxRelativeAttenuation": 0.11966804677921661
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00010067383283073016,
+              "linearRMS": 0.00015203101496209505,
+              "maxDisplay": 0.00026858587100908604,
+              "maxRelativeAttenuation": 0.001677789025470231
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.006018394751981888,
+              "linearRMS": 0.009144041202417217,
+              "maxDisplay": 0.016808473019517378,
+              "maxRelativeAttenuation": 0.15744321371612374
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0030226955150750327,
+              "linearRMS": 0.004612745273357086,
+              "maxDisplay": 0.009902980167385722,
+              "maxRelativeAttenuation": 0.07584534841961037
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.0039622304772531855,
+              "linearRMS": 0.00631564837597764,
+              "maxDisplay": 0.0098755393644962,
+              "maxRelativeAttenuation": 0.05848395563802263
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0006224410046668788,
+              "linearRMS": 0.0009789853449977766,
+              "maxDisplay": 0.01615135314554672,
+              "maxRelativeAttenuation": 0.11966804677921661
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0000762605697787243,
+              "linearRMS": 0.00011887042523542313,
+              "maxDisplay": 0.00026858587100908604,
+              "maxRelativeAttenuation": 0.001677789025470231
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.005321523731150446,
+              "linearRMS": 0.007832162119801209,
+              "maxDisplay": 0.016808473019517378,
+              "maxRelativeAttenuation": 0.15744321371612374
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0031044513744546767,
+              "linearRMS": 0.004604592319612238,
+              "maxDisplay": 0.009902980167385722,
+              "maxRelativeAttenuation": 0.07584534841961037
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.00369189497382076,
+              "linearRMS": 0.005750175407382994,
+              "maxDisplay": 0.0098755393644962,
+              "maxRelativeAttenuation": 0.05848395563802263
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.003208561992871577,
+              "linearRMS": 0.004841755716115698,
+              "maxDisplay": 0.01615135314554672,
+              "maxRelativeAttenuation": 0.11966804677921661
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00007006507635680277,
+              "linearRMS": 0.00010610035851420213,
+              "maxDisplay": 0.00026858587100908604,
+              "maxRelativeAttenuation": 0.001677789025470231
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.33,
+      "name": "amber",
+      "tau": [
+        0.12,
+        0.45,
+        1.2
+      ],
+      "qmax": 1.5167594537280469,
+      "fit": {
+        "staticT": [
+          0.7524105969206105,
+          0.34500753445149746,
+          0.0594518434684502
+        ],
+        "entryT": [
+          0.8674160460359298,
+          0.5873734199395623,
+          0.24382748710604865
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.011424254789440176,
+              "linearRMS": 0.008196214598120746,
+              "maxDisplay": 0.03599182119514974,
+              "maxRelativeAttenuation": 1.2649888351858565
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.008098020512384164,
+              "linearRMS": 0.005803288802996389,
+              "maxDisplay": 0.019510939336184946,
+              "maxRelativeAttenuation": 0.5049879850636229
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.009395241047412673,
+              "linearRMS": 0.0066866928490238115,
+              "maxDisplay": 0.027193331578550306,
+              "maxRelativeAttenuation": 0.36345724551655034
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.011342762237147735,
+              "linearRMS": 0.00812105545026922,
+              "maxDisplay": 0.03508554273871364,
+              "maxRelativeAttenuation": 0.8525064693151326
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0008447499962276919,
+              "linearRMS": 0.0003805363402138814,
+              "maxDisplay": 0.0036817183433835443,
+              "maxRelativeAttenuation": 0.059246632356565
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.01347900963076959,
+              "linearRMS": 0.009625068197278912,
+              "maxDisplay": 0.03599182119514974,
+              "maxRelativeAttenuation": 1.2649888351858565
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.01230247948529657,
+              "linearRMS": 0.008802251733546276,
+              "maxDisplay": 0.019510939336184946,
+              "maxRelativeAttenuation": 0.5049879850636229
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.008679207878662283,
+              "linearRMS": 0.006273038186582894,
+              "maxDisplay": 0.027193331578550306,
+              "maxRelativeAttenuation": 0.36345724551655034
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.014261573637430466,
+              "linearRMS": 0.010290655673190608,
+              "maxDisplay": 0.03508554273871364,
+              "maxRelativeAttenuation": 0.8525064693151326
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0008049857178328067,
+              "linearRMS": 0.0003599109379419452,
+              "maxDisplay": 0.0036817183433835443,
+              "maxRelativeAttenuation": 0.059246632356565
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.011871462157585081,
+              "linearRMS": 0.008668217101464185,
+              "maxDisplay": 0.03599182119514974,
+              "maxRelativeAttenuation": 1.2649888351858565
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.008041760229265633,
+              "linearRMS": 0.005885332549397057,
+              "maxDisplay": 0.019510939336184946,
+              "maxRelativeAttenuation": 0.5049879850636229
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.012982882734628666,
+              "linearRMS": 0.009221856503914065,
+              "maxDisplay": 0.027193331578550306,
+              "maxRelativeAttenuation": 0.36345724551655034
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.011019962152925498,
+              "linearRMS": 0.007846465516279048,
+              "maxDisplay": 0.03508554273871364,
+              "maxRelativeAttenuation": 0.8525064693151326
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0012138225460771334,
+              "linearRMS": 0.0005487443084582784,
+              "maxDisplay": 0.0036817183433835443,
+              "maxRelativeAttenuation": 0.059246632356565
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.014854481337653406,
+              "linearRMS": 0.010753091385820786,
+              "maxDisplay": 0.03599182119514974,
+              "maxRelativeAttenuation": 1.2649888351858565
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.007508771770564238,
+              "linearRMS": 0.0054716905413735644,
+              "maxDisplay": 0.019510939336184946,
+              "maxRelativeAttenuation": 0.5049879850636229
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.010765230148583124,
+              "linearRMS": 0.007685906704131863,
+              "maxDisplay": 0.027193331578550306,
+              "maxRelativeAttenuation": 0.36345724551655034
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0016457217575238127,
+              "linearRMS": 0.0011760273991795137,
+              "maxDisplay": 0.03508554273871364,
+              "maxRelativeAttenuation": 0.8525064693151326
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0009934392566194243,
+              "linearRMS": 0.00046331435568984443,
+              "maxDisplay": 0.0036817183433835443,
+              "maxRelativeAttenuation": 0.059246632356565
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.012648796281274233,
+              "linearRMS": 0.009113478648714961,
+              "maxDisplay": 0.03599182119514974,
+              "maxRelativeAttenuation": 1.2649888351858565
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0074560698879934315,
+              "linearRMS": 0.005369426325096979,
+              "maxDisplay": 0.019510939336184946,
+              "maxRelativeAttenuation": 0.5049879850636229
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.009623223192753237,
+              "linearRMS": 0.006846035599440161,
+              "maxDisplay": 0.027193331578550306,
+              "maxRelativeAttenuation": 0.36345724551655034
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.007929488355431225,
+              "linearRMS": 0.005658767981382632,
+              "maxDisplay": 0.03508554273871364,
+              "maxRelativeAttenuation": 0.8525064693151326
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0008637598745297475,
+              "linearRMS": 0.00039329614012800437,
+              "maxDisplay": 0.0036817183433835443,
+              "maxRelativeAttenuation": 0.059246632356565
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.33,
+      "name": "blue",
+      "tau": [
+        1.2,
+        0.5,
+        0.1
+      ],
+      "qmax": 1.5167594537280469,
+      "fit": {
+        "staticT": [
+          0.0594518434684502,
+          0.3066644801409888,
+          0.7889155336776581
+        ],
+        "entryT": [
+          0.24382748710604865,
+          0.5537729499903283,
+          0.8882091722548618
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.01165802249320437,
+              "linearRMS": 0.007902545136536751,
+              "maxDisplay": 0.03599182119514974,
+              "maxRelativeAttenuation": 1.2649888351858565
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.008264391356428858,
+              "linearRMS": 0.0055965357300065775,
+              "maxDisplay": 0.019510939336184946,
+              "maxRelativeAttenuation": 0.5049879850636229
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.009590290818729634,
+              "linearRMS": 0.006457144464070122,
+              "maxDisplay": 0.027193331578550306,
+              "maxRelativeAttenuation": 0.36345724551655034
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.011575126768439801,
+              "linearRMS": 0.007825202641692,
+              "maxDisplay": 0.03508554273871364,
+              "maxRelativeAttenuation": 0.8525064693151326
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0008594408139675925,
+              "linearRMS": 0.0003948271268056079,
+              "maxDisplay": 0.0036817183433835443,
+              "maxRelativeAttenuation": 0.059246632356565
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.013714636777564033,
+              "linearRMS": 0.009228475842203527,
+              "maxDisplay": 0.03599182119514974,
+              "maxRelativeAttenuation": 1.2649888351858565
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.012532506062034841,
+              "linearRMS": 0.008457346833362805,
+              "maxDisplay": 0.019510939336184946,
+              "maxRelativeAttenuation": 0.5049879850636229
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.008830410702530305,
+              "linearRMS": 0.006004721149359759,
+              "maxDisplay": 0.027193331578550306,
+              "maxRelativeAttenuation": 0.36345724551655034
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.01454478324353785,
+              "linearRMS": 0.00993826447740382,
+              "maxDisplay": 0.03508554273871364,
+              "maxRelativeAttenuation": 0.8525064693151326
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0008264908819606947,
+              "linearRMS": 0.0003736955932382866,
+              "maxDisplay": 0.0036817183433835443,
+              "maxRelativeAttenuation": 0.059246632356565
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.012119063214723447,
+              "linearRMS": 0.008389019201928869,
+              "maxDisplay": 0.03599182119514974,
+              "maxRelativeAttenuation": 1.2649888351858565
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.00820850756443707,
+              "linearRMS": 0.005686177599994917,
+              "maxDisplay": 0.019510939336184946,
+              "maxRelativeAttenuation": 0.5049879850636229
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.013256610089321452,
+              "linearRMS": 0.008920257498045285,
+              "maxDisplay": 0.027193331578550306,
+              "maxRelativeAttenuation": 0.36345724551655034
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.011243182620534685,
+              "linearRMS": 0.0075150108511161965,
+              "maxDisplay": 0.03508554273871364,
+              "maxRelativeAttenuation": 0.8525064693151326
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0012336389879107784,
+              "linearRMS": 0.0005693015817253362,
+              "maxDisplay": 0.0036817183433835443,
+              "maxRelativeAttenuation": 0.059246632356565
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.015161426974245164,
+              "linearRMS": 0.01038992115276516,
+              "maxDisplay": 0.03599182119514974,
+              "maxRelativeAttenuation": 1.2649888351858565
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.007662435096042207,
+              "linearRMS": 0.005294592192494591,
+              "maxDisplay": 0.019510939336184946,
+              "maxRelativeAttenuation": 0.5049879850636229
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.010989383827577448,
+              "linearRMS": 0.007467200565337489,
+              "maxDisplay": 0.027193331578550306,
+              "maxRelativeAttenuation": 0.36345724551655034
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0016802410539105968,
+              "linearRMS": 0.0011402609660328042,
+              "maxDisplay": 0.03508554273871364,
+              "maxRelativeAttenuation": 0.8525064693151326
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0010081321900681367,
+              "linearRMS": 0.00048024773755496496,
+              "maxDisplay": 0.0036817183433835443,
+              "maxRelativeAttenuation": 0.059246632356565
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.012908997788894032,
+              "linearRMS": 0.00879001867328366,
+              "maxDisplay": 0.03599182119514974,
+              "maxRelativeAttenuation": 1.2649888351858565
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.007609561863916922,
+              "linearRMS": 0.005180831745449316,
+              "maxDisplay": 0.019510939336184946,
+              "maxRelativeAttenuation": 0.5049879850636229
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.009824248736266162,
+              "linearRMS": 0.006628246633640508,
+              "maxDisplay": 0.027193331578550306,
+              "maxRelativeAttenuation": 0.36345724551655034
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.008096154171623206,
+              "linearRMS": 0.005462178592421808,
+              "maxDisplay": 0.03508554273871364,
+              "maxRelativeAttenuation": 0.8525064693151326
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0008774723384573798,
+              "linearRMS": 0.00040791703300705834,
+              "maxDisplay": 0.0036817183433835443,
+              "maxRelativeAttenuation": 0.059246632356565
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.33,
+      "name": "dark",
+      "tau": [
+        0.5,
+        1.5,
+        3
+      ],
+      "qmax": 1.5167594537280469,
+      "fit": {
+        "staticT": [
+          0.3066644801409888,
+          0.029575040563512987,
+          0.0009383436015171744
+        ],
+        "entryT": [
+          0.5537729499903283,
+          0.1719739531542871,
+          0.030632394642227556
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.01049784562527344,
+              "linearRMS": 0.006750112050965071,
+              "maxDisplay": 0.03261378431756298,
+              "maxRelativeAttenuation": 7.406471534571832
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.00743083980271609,
+              "linearRMS": 0.0047808609004054555,
+              "maxDisplay": 0.01811254428209924,
+              "maxRelativeAttenuation": 1.8993915800684484
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.008773442981078914,
+              "linearRMS": 0.00552319378955819,
+              "maxDisplay": 0.02518149763200242,
+              "maxRelativeAttenuation": 1.170720013493375
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.010379714721634672,
+              "linearRMS": 0.006676268062264221,
+              "maxDisplay": 0.030152693401401087,
+              "maxRelativeAttenuation": 3.6708867037223776
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.000945676464955403,
+              "linearRMS": 0.00034897169975445203,
+              "maxDisplay": 0.004177980678279597,
+              "maxRelativeAttenuation": 0.5117158870412324
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.011917187658972763,
+              "linearRMS": 0.007837247329961227,
+              "maxDisplay": 0.03261378431756298,
+              "maxRelativeAttenuation": 7.406471534571832
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.010912310456993868,
+              "linearRMS": 0.00719798460700552,
+              "maxDisplay": 0.01811254428209924,
+              "maxRelativeAttenuation": 1.8993915800684484
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.007670641746306414,
+              "linearRMS": 0.005090179101908275,
+              "maxDisplay": 0.02518149763200242,
+              "maxRelativeAttenuation": 1.170720013493375
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.012731370111558268,
+              "linearRMS": 0.008502354055233903,
+              "maxDisplay": 0.030152693401401087,
+              "maxRelativeAttenuation": 3.6708867037223776
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0007476003736749043,
+              "linearRMS": 0.00032862220696431503,
+              "maxDisplay": 0.004177980678279597,
+              "maxRelativeAttenuation": 0.5117158870412324
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.011215260552697611,
+              "linearRMS": 0.007191703968324903,
+              "maxDisplay": 0.03261378431756298,
+              "maxRelativeAttenuation": 7.406471534571832
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.007547317400733506,
+              "linearRMS": 0.004866235923074324,
+              "maxDisplay": 0.01811254428209924,
+              "maxRelativeAttenuation": 1.8993915800684484
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.012235725683377245,
+              "linearRMS": 0.007642684186021433,
+              "maxDisplay": 0.02518149763200242,
+              "maxRelativeAttenuation": 1.170720013493375
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.010008727357864573,
+              "linearRMS": 0.006372114635777641,
+              "maxDisplay": 0.030152693401401087,
+              "maxRelativeAttenuation": 3.6708867037223776
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0013857930307219588,
+              "linearRMS": 0.0005034939661606222,
+              "maxDisplay": 0.004177980678279597,
+              "maxRelativeAttenuation": 0.5117158870412324
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.01389522357643392,
+              "linearRMS": 0.008891967302318868,
+              "maxDisplay": 0.03261378431756298,
+              "maxRelativeAttenuation": 7.406471534571832
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.007073826001074376,
+              "linearRMS": 0.004535920047213984,
+              "maxDisplay": 0.01811254428209924,
+              "maxRelativeAttenuation": 1.8993915800684484
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.01034058011052977,
+              "linearRMS": 0.0064217964035680735,
+              "maxDisplay": 0.02518149763200242,
+              "maxRelativeAttenuation": 1.170720013493375
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0015662589389843417,
+              "linearRMS": 0.0009786429826400007,
+              "maxDisplay": 0.030152693401401087,
+              "maxRelativeAttenuation": 3.6708867037223776
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0011973395233910381,
+              "linearRMS": 0.0004273981617851096,
+              "maxDisplay": 0.004177980678279597,
+              "maxRelativeAttenuation": 0.5117158870412324
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.011693061283082232,
+              "linearRMS": 0.007510447201793991,
+              "maxDisplay": 0.03261378431756298,
+              "maxRelativeAttenuation": 7.406471534571832
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.006915539303838049,
+              "linearRMS": 0.004427474939214243,
+              "maxDisplay": 0.01811254428209924,
+              "maxRelativeAttenuation": 1.8993915800684484
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.009111715448125978,
+              "linearRMS": 0.005683119210574413,
+              "maxDisplay": 0.02518149763200242,
+              "maxRelativeAttenuation": 1.170720013493375
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.007363604274226081,
+              "linearRMS": 0.004668858684512939,
+              "maxDisplay": 0.030152693401401087,
+              "maxRelativeAttenuation": 3.6708867037223776
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0010038539412239287,
+              "linearRMS": 0.00036144171555736455,
+              "maxDisplay": 0.004177980678279597,
+              "maxRelativeAttenuation": 0.5117158870412324
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.33,
+      "name": "clear",
+      "tau": [
+        0,
+        0,
+        0
+      ],
+      "qmax": 1.5167594537280469,
+      "fit": {
+        "staticT": [
+          1,
+          1,
+          1
+        ],
+        "entryT": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.5,
+      "name": "thinWarm",
+      "tau": [
+        0.05,
+        0.12,
+        0.22
+      ],
+      "qmax": 1.3416407864998738,
+      "fit": {
+        "staticT": [
+          0.8929826758614522,
+          0.7621710574381082,
+          0.6079097071065817
+        ],
+        "entryT": [
+          0.9449776060105644,
+          0.8730240875474781,
+          0.7796856463386949
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0032474004748433796,
+              "linearRMS": 0.00460417888243994,
+              "maxDisplay": 0.010506537945160321,
+              "maxRelativeAttenuation": 0.09700816541306681
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0022944469332138,
+              "linearRMS": 0.0032558730177489293,
+              "maxDisplay": 0.006175038771730312,
+              "maxRelativeAttenuation": 0.04738157584190844
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.0024167080812045575,
+              "linearRMS": 0.0035578674304221087,
+              "maxDisplay": 0.006433974947166299,
+              "maxRelativeAttenuation": 0.038292237218847676
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.00324012162560869,
+              "linearRMS": 0.004591276275071793,
+              "maxDisplay": 0.010537848617145018,
+              "maxRelativeAttenuation": 0.07750487942843948
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00003094537448293828,
+              "linearRMS": 0.00004366215610523364,
+              "maxDisplay": 0.00011673230464026574,
+              "maxRelativeAttenuation": 0.0007239649145558329
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0044327091563984185,
+              "linearRMS": 0.005296110353673962,
+              "maxDisplay": 0.010506537945160321,
+              "maxRelativeAttenuation": 0.09700816541306681
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0038477008779909455,
+              "linearRMS": 0.004740704749652304,
+              "maxDisplay": 0.006175038771730312,
+              "maxRelativeAttenuation": 0.04738157584190844
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.0030026711472505505,
+              "linearRMS": 0.0036748998748922976,
+              "maxDisplay": 0.006433974947166299,
+              "maxRelativeAttenuation": 0.038292237218847676
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.004240719700535632,
+              "linearRMS": 0.0053921034245505055,
+              "maxDisplay": 0.010537848617145018,
+              "maxRelativeAttenuation": 0.07750487942843948
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.000042889318705067066,
+              "linearRMS": 0.00004887778393311792,
+              "maxDisplay": 0.00011673230464026574,
+              "maxRelativeAttenuation": 0.0007239649145558329
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0030767858084619604,
+              "linearRMS": 0.004808553248083654,
+              "maxDisplay": 0.010506537945160321,
+              "maxRelativeAttenuation": 0.09700816541306681
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0021701324530733887,
+              "linearRMS": 0.003336356907281289,
+              "maxDisplay": 0.006175038771730312,
+              "maxRelativeAttenuation": 0.04738157584190844
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.003117788517913026,
+              "linearRMS": 0.004775229964772295,
+              "maxDisplay": 0.006433974947166299,
+              "maxRelativeAttenuation": 0.038292237218847676
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.003308413974084339,
+              "linearRMS": 0.004687760668133921,
+              "maxDisplay": 0.010537848617145018,
+              "maxRelativeAttenuation": 0.07750487942843948
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00004089208745200457,
+              "linearRMS": 0.00006055622524733405,
+              "maxDisplay": 0.00011673230464026574,
+              "maxRelativeAttenuation": 0.0007239649145558329
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.004048471931067027,
+              "linearRMS": 0.006060317769092155,
+              "maxDisplay": 0.010506537945160321,
+              "maxRelativeAttenuation": 0.09700816541306681
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0020350058990897387,
+              "linearRMS": 0.00305678273746203,
+              "maxDisplay": 0.006175038771730312,
+              "maxRelativeAttenuation": 0.04738157584190844
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.002481799825839775,
+              "linearRMS": 0.0038703299931604385,
+              "maxDisplay": 0.006433974947166299,
+              "maxRelativeAttenuation": 0.038292237218847676
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.000435029188704926,
+              "linearRMS": 0.0006753141659840118,
+              "maxDisplay": 0.010537848617145018,
+              "maxRelativeAttenuation": 0.07750487942843948
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.000031292724370436393,
+              "linearRMS": 0.000047474645557469893,
+              "maxDisplay": 0.00011673230464026574,
+              "maxRelativeAttenuation": 0.0007239649145558329
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.003546932321452573,
+              "linearRMS": 0.005144275442762283,
+              "maxDisplay": 0.010506537945160321,
+              "maxRelativeAttenuation": 0.09700816541306681
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0020764887159095908,
+              "linearRMS": 0.0030364333414340263,
+              "maxDisplay": 0.006175038771730312,
+              "maxRelativeAttenuation": 0.04738157584190844
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.0023274150139172027,
+              "linearRMS": 0.00354621048836988,
+              "maxDisplay": 0.006433974947166299,
+              "maxRelativeAttenuation": 0.038292237218847676
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.002164725586548426,
+              "linearRMS": 0.0032270304421267463,
+              "maxDisplay": 0.010537848617145018,
+              "maxRelativeAttenuation": 0.07750487942843948
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00002902982040570307,
+              "linearRMS": 0.000042805036801226835,
+              "maxDisplay": 0.00011673230464026574,
+              "maxRelativeAttenuation": 0.0007239649145558329
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.5,
+      "name": "amber",
+      "tau": [
+        0.12,
+        0.45,
+        1.2
+      ],
+      "qmax": 1.3416407864998738,
+      "fit": {
+        "staticT": [
+          0.7621710574381082,
+          0.3615845931372475,
+          0.06682827442904818
+        ],
+        "entryT": [
+          0.8730240875474781,
+          0.6013190443826376,
+          0.2585116524047774
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0076493860252080294,
+              "linearRMS": 0.005536834770122705,
+              "maxDisplay": 0.025170631176420072,
+              "maxRelativeAttenuation": 0.672423766660137
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005417629130272293,
+              "linearRMS": 0.003917798309670543,
+              "maxDisplay": 0.01303834590063399,
+              "maxRelativeAttenuation": 0.29322224178992
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.005969582205592113,
+              "linearRMS": 0.004303298180632035,
+              "maxDisplay": 0.017357927349163305,
+              "maxRelativeAttenuation": 0.2274845608680176
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.007621802060129481,
+              "linearRMS": 0.005506829814305046,
+              "maxDisplay": 0.022927368410811833,
+              "maxRelativeAttenuation": 0.502561470682829
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003610347128021836,
+              "linearRMS": 0.00016770934634742946,
+              "maxDisplay": 0.0016174736531694434,
+              "maxRelativeAttenuation": 0.024109270683021582
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.00866288436659379,
+              "linearRMS": 0.006221450004107665,
+              "maxDisplay": 0.025170631176420072,
+              "maxRelativeAttenuation": 0.672423766660137
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.007814788910855063,
+              "linearRMS": 0.005616547943589936,
+              "maxDisplay": 0.01303834590063399,
+              "maxRelativeAttenuation": 0.29322224178992
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.005938325431784701,
+              "linearRMS": 0.004295153026323299,
+              "maxDisplay": 0.017357927349163305,
+              "maxRelativeAttenuation": 0.2274845608680176
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.009046804478254613,
+              "linearRMS": 0.006538363938661021,
+              "maxDisplay": 0.022927368410811833,
+              "maxRelativeAttenuation": 0.502561470682829
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003753544736056846,
+              "linearRMS": 0.00017746302349613895,
+              "maxDisplay": 0.0016174736531694434,
+              "maxRelativeAttenuation": 0.024109270683021582
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.00802128733542169,
+              "linearRMS": 0.005877826301251125,
+              "maxDisplay": 0.025170631176420072,
+              "maxRelativeAttenuation": 0.672423766660137
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005513486136757498,
+              "linearRMS": 0.004044499876950106,
+              "maxDisplay": 0.01303834590063399,
+              "maxRelativeAttenuation": 0.29322224178992
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.008090938519009074,
+              "linearRMS": 0.0058266941431943595,
+              "maxDisplay": 0.017357927349163305,
+              "maxRelativeAttenuation": 0.2274845608680176
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.007622347043333087,
+              "linearRMS": 0.005488481353287522,
+              "maxDisplay": 0.022927368410811833,
+              "maxRelativeAttenuation": 0.502561470682829
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0005060269819255537,
+              "linearRMS": 0.0002350773458162485,
+              "maxDisplay": 0.0016174736531694434,
+              "maxRelativeAttenuation": 0.024109270683021582
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.010097619598468085,
+              "linearRMS": 0.007357592320668955,
+              "maxDisplay": 0.025170631176420072,
+              "maxRelativeAttenuation": 0.672423766660137
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005105820129740893,
+              "linearRMS": 0.0037350030625194213,
+              "maxDisplay": 0.01303834590063399,
+              "maxRelativeAttenuation": 0.29322224178992
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.006661855893373122,
+              "linearRMS": 0.004816703031001137,
+              "maxDisplay": 0.017357927349163305,
+              "maxRelativeAttenuation": 0.2274845608680176
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.001153507251888441,
+              "linearRMS": 0.0008339864095111985,
+              "maxDisplay": 0.022927368410811833,
+              "maxRelativeAttenuation": 0.502561470682829
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0004111366265054752,
+              "linearRMS": 0.00019503756690641773,
+              "maxDisplay": 0.0016174736531694434,
+              "maxRelativeAttenuation": 0.024109270683021582
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.008532273008320233,
+              "linearRMS": 0.006195907503841489,
+              "maxDisplay": 0.025170631176420072,
+              "maxRelativeAttenuation": 0.672423766660137
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005045388998413698,
+              "linearRMS": 0.003662405774929458,
+              "maxDisplay": 0.01303834590063399,
+              "maxRelativeAttenuation": 0.29322224178992
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.006013941811347669,
+              "linearRMS": 0.00433714203029257,
+              "maxDisplay": 0.017357927349163305,
+              "maxRelativeAttenuation": 0.2274845608680176
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.00540252200855646,
+              "linearRMS": 0.0039009092772342964,
+              "maxDisplay": 0.022927368410811833,
+              "maxRelativeAttenuation": 0.502561470682829
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003620299795980847,
+              "linearRMS": 0.00016893503518737032,
+              "maxDisplay": 0.0016174736531694434,
+              "maxRelativeAttenuation": 0.024109270683021582
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.5,
+      "name": "blue",
+      "tau": [
+        1.2,
+        0.5,
+        0.1
+      ],
+      "qmax": 1.3416407864998738,
+      "fit": {
+        "staticT": [
+          0.06682827442904818,
+          0.32300416372522045,
+          0.7974499511160817
+        ],
+        "entryT": [
+          0.2585116524047774,
+          0.5683345526406249,
+          0.8930005325396394
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.007807339369432841,
+              "linearRMS": 0.005369174439759548,
+              "maxDisplay": 0.025170631176420072,
+              "maxRelativeAttenuation": 0.672423766660137
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005530098687032409,
+              "linearRMS": 0.003799535488123666,
+              "maxDisplay": 0.01303834590063399,
+              "maxRelativeAttenuation": 0.29322224178992
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.006094549911486868,
+              "linearRMS": 0.004176782824422304,
+              "maxDisplay": 0.017357927349163305,
+              "maxRelativeAttenuation": 0.2274845608680176
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.007780531274224867,
+              "linearRMS": 0.005337880254438859,
+              "maxDisplay": 0.022927368410811833,
+              "maxRelativeAttenuation": 0.502561470682829
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003672213960846613,
+              "linearRMS": 0.00017387303767768596,
+              "maxDisplay": 0.0016174736531694434,
+              "maxRelativeAttenuation": 0.024109270683021582
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.008816376463526737,
+              "linearRMS": 0.006010092386515538,
+              "maxDisplay": 0.025170631176420072,
+              "maxRelativeAttenuation": 0.672423766660137
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.00796202597681918,
+              "linearRMS": 0.005433393597091148,
+              "maxDisplay": 0.01303834590063399,
+              "maxRelativeAttenuation": 0.29322224178992
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.006045731676613501,
+              "linearRMS": 0.004145711065996603,
+              "maxDisplay": 0.017357927349163305,
+              "maxRelativeAttenuation": 0.2274845608680176
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.009226229774962798,
+              "linearRMS": 0.006348640799094286,
+              "maxDisplay": 0.022927368410811833,
+              "maxRelativeAttenuation": 0.502561470682829
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003847261009331158,
+              "linearRMS": 0.00018413155574338697,
+              "maxDisplay": 0.0016174736531694434,
+              "maxRelativeAttenuation": 0.024109270683021582
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.00819040993296987,
+              "linearRMS": 0.00571434534195562,
+              "maxDisplay": 0.025170631176420072,
+              "maxRelativeAttenuation": 0.672423766660137
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005629458576818379,
+              "linearRMS": 0.0039269732229370935,
+              "maxDisplay": 0.01303834590063399,
+              "maxRelativeAttenuation": 0.29322224178992
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.008262931289302083,
+              "linearRMS": 0.005663087280048653,
+              "maxDisplay": 0.017357927349163305,
+              "maxRelativeAttenuation": 0.2274845608680176
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0077808098397624354,
+              "linearRMS": 0.0052990822665558044,
+              "maxDisplay": 0.022927368410811833,
+              "maxRelativeAttenuation": 0.502561470682829
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00051410866136582,
+              "linearRMS": 0.00024368290049016483,
+              "maxDisplay": 0.0016174736531694434,
+              "maxRelativeAttenuation": 0.024109270683021582
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.010308688811834093,
+              "linearRMS": 0.007145452696979662,
+              "maxDisplay": 0.025170631176420072,
+              "maxRelativeAttenuation": 0.672423766660137
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005211848581413534,
+              "linearRMS": 0.003630904025230081,
+              "maxDisplay": 0.01303834590063399,
+              "maxRelativeAttenuation": 0.29322224178992
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.006801611058492003,
+              "linearRMS": 0.004695343963632956,
+              "maxDisplay": 0.017357927349163305,
+              "maxRelativeAttenuation": 0.2274845608680176
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.001177958241773032,
+              "linearRMS": 0.0008120422369720195,
+              "maxDisplay": 0.022927368410811833,
+              "maxRelativeAttenuation": 0.502561470682829
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00041720183893131533,
+              "linearRMS": 0.00020199670030852,
+              "maxDisplay": 0.0016174736531694434,
+              "maxRelativeAttenuation": 0.024109270683021582
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.008709667586088132,
+              "linearRMS": 0.006009761810031223,
+              "maxDisplay": 0.025170631176420072,
+              "maxRelativeAttenuation": 0.672423766660137
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005150607405290233,
+              "linearRMS": 0.0035531832341579397,
+              "maxDisplay": 0.01303834590063399,
+              "maxRelativeAttenuation": 0.29322224178992
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.006140523682448103,
+              "linearRMS": 0.004216873937028148,
+              "maxDisplay": 0.017357927349163305,
+              "maxRelativeAttenuation": 0.2274845608680176
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.005517440228062489,
+              "linearRMS": 0.0037858897950773037,
+              "maxDisplay": 0.022927368410811833,
+              "maxRelativeAttenuation": 0.502561470682829
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003677409086459256,
+              "linearRMS": 0.0001750734688795067,
+              "maxDisplay": 0.0016174736531694434,
+              "maxRelativeAttenuation": 0.024109270683021582
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.5,
+      "name": "dark",
+      "tau": [
+        0.5,
+        1.5,
+        3
+      ],
+      "qmax": 1.3416407864998738,
+      "fit": {
+        "staticT": [
+          0.32300416372522045,
+          0.034096642737178946,
+          0.001202601170125886
+        ],
+        "entryT": [
+          0.5683345526406249,
+          0.1846527626037016,
+          0.03467854048436705
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.007010930127119827,
+              "linearRMS": 0.004611109875280958,
+              "maxDisplay": 0.022471543507520036,
+              "maxRelativeAttenuation": 2.767791224441664
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0049576600790989436,
+              "linearRMS": 0.003263250623145283,
+              "maxDisplay": 0.011809536566999318,
+              "maxRelativeAttenuation": 0.9410799119154454
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.005527970599805523,
+              "linearRMS": 0.0035896859753579524,
+              "maxDisplay": 0.015779992728866987,
+              "maxRelativeAttenuation": 0.6693219186851224
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.006956286039034798,
+              "linearRMS": 0.00458190028117988,
+              "maxDisplay": 0.019697105975377494,
+              "maxRelativeAttenuation": 1.7674553371874648
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00039775408371598456,
+              "linearRMS": 0.00015454780060739754,
+              "maxDisplay": 0.0018171063240391971,
+              "maxRelativeAttenuation": 0.18606785769854994
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.007673606223000211,
+              "linearRMS": 0.005144380903625518,
+              "maxDisplay": 0.022471543507520036,
+              "maxRelativeAttenuation": 2.767791224441664
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.006944110701409232,
+              "linearRMS": 0.004656445191588046,
+              "maxDisplay": 0.011809536566999318,
+              "maxRelativeAttenuation": 0.9410799119154454
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.005262778517684456,
+              "linearRMS": 0.003545771647214705,
+              "maxDisplay": 0.015779992728866987,
+              "maxRelativeAttenuation": 0.6693219186851224
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.008085163153888245,
+              "linearRMS": 0.005458209707321188,
+              "maxDisplay": 0.019697105975377494,
+              "maxRelativeAttenuation": 1.7674553371874648
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003569024838340827,
+              "linearRMS": 0.00016268797158554732,
+              "maxDisplay": 0.0018171063240391971,
+              "maxRelativeAttenuation": 0.18606785769854994
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.007526214474371063,
+              "linearRMS": 0.00491805499998118,
+              "maxDisplay": 0.022471543507520036,
+              "maxRelativeAttenuation": 2.767791224441664
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005138576391281889,
+              "linearRMS": 0.0033760331001821595,
+              "maxDisplay": 0.011809536566999318,
+              "maxRelativeAttenuation": 0.9410799119154454
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.007562636741134829,
+              "linearRMS": 0.004872705329233563,
+              "maxDisplay": 0.015779992728866987,
+              "maxRelativeAttenuation": 0.6693219186851224
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.006918797584090735,
+              "linearRMS": 0.004533077598016407,
+              "maxDisplay": 0.019697105975377494,
+              "maxRelativeAttenuation": 1.7674553371874648
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0005693834218752594,
+              "linearRMS": 0.00021682494911089812,
+              "maxDisplay": 0.0018171063240391971,
+              "maxRelativeAttenuation": 0.18606785769854994
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.00939081004420467,
+              "linearRMS": 0.006144098798793414,
+              "maxDisplay": 0.022471543507520036,
+              "maxRelativeAttenuation": 2.767791224441664
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.004772486896647045,
+              "linearRMS": 0.0031243286039278075,
+              "maxDisplay": 0.011809536566999318,
+              "maxRelativeAttenuation": 0.9410799119154454
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.006318462771703075,
+              "linearRMS": 0.004049396289119331,
+              "maxDisplay": 0.015779992728866987,
+              "maxRelativeAttenuation": 0.6693219186851224
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0010870860628594207,
+              "linearRMS": 0.000699666538349037,
+              "maxDisplay": 0.019697105975377494,
+              "maxRelativeAttenuation": 1.7674553371874648
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.000482652205748583,
+              "linearRMS": 0.0001810124207883738,
+              "maxDisplay": 0.0018171063240391971,
+              "maxRelativeAttenuation": 0.18606785769854994
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.007858021060557222,
+              "linearRMS": 0.005162272638245332,
+              "maxDisplay": 0.022471543507520036,
+              "maxRelativeAttenuation": 2.767791224441664
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.004657139621656072,
+              "linearRMS": 0.0030525397268996,
+              "maxDisplay": 0.011809536566999318,
+              "maxRelativeAttenuation": 0.9410799119154454
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.005633949544588939,
+              "linearRMS": 0.003629207763653537,
+              "maxDisplay": 0.015779992728866987,
+              "maxRelativeAttenuation": 0.6693219186851224
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.004991547719239886,
+              "linearRMS": 0.0032532491149100105,
+              "maxDisplay": 0.019697105975377494,
+              "maxRelativeAttenuation": 1.7674553371874648
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00041196969303434295,
+              "linearRMS": 0.0001560935414582937,
+              "maxDisplay": 0.0018171063240391971,
+              "maxRelativeAttenuation": 0.18606785769854994
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.5,
+      "name": "clear",
+      "tau": [
+        0,
+        0,
+        0
+      ],
+      "qmax": 1.3416407864998738,
+      "fit": {
+        "staticT": [
+          1,
+          1,
+          1
+        ],
+        "entryT": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.62,
+      "name": "thinWarm",
+      "tau": [
+        0.05,
+        0.12,
+        0.22
+      ],
+      "qmax": 1.2710672359268558,
+      "fit": {
+        "staticT": [
+          0.8951169986058716,
+          0.7665318791699777,
+          0.6142629020531516
+        ],
+        "entryT": [
+          0.9461062300851173,
+          0.8755180633030858,
+          0.783749259682684
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0025599144070765313,
+              "linearRMS": 0.0035800286573372466,
+              "maxDisplay": 0.008085441396583848,
+              "maxRelativeAttenuation": 0.07458296938289725
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0018088878540816716,
+              "linearRMS": 0.00253157610993978,
+              "maxDisplay": 0.004743681767540142,
+              "maxRelativeAttenuation": 0.036620938136455096
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.0018793351942814087,
+              "linearRMS": 0.0027161607297186644,
+              "maxDisplay": 0.005042517885022191,
+              "maxRelativeAttenuation": 0.03026398044098275
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0025552449335728665,
+              "linearRMS": 0.003572972882358253,
+              "maxDisplay": 0.008272035218015672,
+              "maxRelativeAttenuation": 0.06098284317132288
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.000019062309641072556,
+              "linearRMS": 0.000026370783527285452,
+              "maxDisplay": 0.00007283977279887166,
+              "maxRelativeAttenuation": 0.0004534030795486909
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.003424565693698312,
+              "linearRMS": 0.004037943940629312,
+              "maxDisplay": 0.008085441396583848,
+              "maxRelativeAttenuation": 0.07458296938289725
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.00296071975406271,
+              "linearRMS": 0.003596569317078397,
+              "maxDisplay": 0.004743681767540142,
+              "maxRelativeAttenuation": 0.036620938136455096
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.002374699314664182,
+              "linearRMS": 0.00286975921903136,
+              "maxDisplay": 0.005042517885022191,
+              "maxRelativeAttenuation": 0.03026398044098275
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.003275171905801946,
+              "linearRMS": 0.00409773811255395,
+              "maxDisplay": 0.008272035218015672,
+              "maxRelativeAttenuation": 0.06098284317132288
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00002710395821250471,
+              "linearRMS": 0.00003068227685007117,
+              "maxDisplay": 0.00007283977279887166,
+              "maxRelativeAttenuation": 0.0004534030795486909
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0024431455688775734,
+              "linearRMS": 0.0037541907280406947,
+              "maxDisplay": 0.008085441396583848,
+              "maxRelativeAttenuation": 0.07458296938289725
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0017335745491015753,
+              "linearRMS": 0.0026182480567956317,
+              "maxDisplay": 0.004743681767540142,
+              "maxRelativeAttenuation": 0.036620938136455096
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.0023916944649660372,
+              "linearRMS": 0.0036023916776361355,
+              "maxDisplay": 0.005042517885022191,
+              "maxRelativeAttenuation": 0.03026398044098275
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.002626868383586844,
+              "linearRMS": 0.0036798584587160762,
+              "maxDisplay": 0.008272035218015672,
+              "maxRelativeAttenuation": 0.06098284317132288
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00002471869125682341,
+              "linearRMS": 0.000035958967509713286,
+              "maxDisplay": 0.00007283977279887166,
+              "maxRelativeAttenuation": 0.0004534030795486909
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.003216886280378605,
+              "linearRMS": 0.004741992472846868,
+              "maxDisplay": 0.008085441396583848,
+              "maxRelativeAttenuation": 0.07458296938289725
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.001617586841729491,
+              "linearRMS": 0.0023914924380220894,
+              "maxDisplay": 0.004743681767540142,
+              "maxRelativeAttenuation": 0.036620938136455096
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.0019135895653260235,
+              "linearRMS": 0.0029252602609620044,
+              "maxDisplay": 0.005042517885022191,
+              "maxRelativeAttenuation": 0.03026398044098275
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0003517818721707478,
+              "linearRMS": 0.0005375037234049585,
+              "maxDisplay": 0.008272035218015672,
+              "maxRelativeAttenuation": 0.06098284317132288
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.000019051573486211073,
+              "linearRMS": 0.0000282741857155148,
+              "maxDisplay": 0.00007283977279887166,
+              "maxRelativeAttenuation": 0.0004534030795486909
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0028057094998567922,
+              "linearRMS": 0.004010292549148382,
+              "maxDisplay": 0.008085441396583848,
+              "maxRelativeAttenuation": 0.07458296938289725
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0016450534194694388,
+              "linearRMS": 0.0023706080617962554,
+              "maxDisplay": 0.004743681767540142,
+              "maxRelativeAttenuation": 0.036620938136455096
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.0018017352943265079,
+              "linearRMS": 0.002692194655343786,
+              "maxDisplay": 0.005042517885022191,
+              "maxRelativeAttenuation": 0.03026398044098275
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.001721227678804966,
+              "linearRMS": 0.002529163576909527,
+              "maxDisplay": 0.008272035218015672,
+              "maxRelativeAttenuation": 0.06098284317132288
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.000017774530031145984,
+              "linearRMS": 0.00002565731427173942,
+              "maxDisplay": 0.00007283977279887166,
+              "maxRelativeAttenuation": 0.0004534030795486909
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.62,
+      "name": "amber",
+      "tau": [
+        0.12,
+        0.45,
+        1.2
+      ],
+      "qmax": 1.2710672359268558,
+      "fit": {
+        "staticT": [
+          0.7665318791699777,
+          0.3692475595886248,
+          0.07049477323652453
+        ],
+        "entryT": [
+          0.8755180633030858,
+          0.607657436051453,
+          0.26550851819955873
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.006019003552777709,
+              "linearRMS": 0.004375267706970876,
+              "maxDisplay": 0.02006924750860642,
+              "maxRelativeAttenuation": 0.4893193219216127
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.004261575656604397,
+              "linearRMS": 0.003095201143317155,
+              "maxDisplay": 0.010347618586344032,
+              "maxRelativeAttenuation": 0.2203767131183851
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.004598275028274348,
+              "linearRMS": 0.0033339510691802504,
+              "maxDisplay": 0.013282288902893485,
+              "maxRelativeAttenuation": 0.17659844985752235
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.006004910635429118,
+              "linearRMS": 0.004357740925191376,
+              "maxDisplay": 0.017792845306782573,
+              "maxRelativeAttenuation": 0.3811073110616128
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00022127916058253678,
+              "linearRMS": 0.00010473413884929478,
+              "maxDisplay": 0.0009986226430050982,
+              "maxRelativeAttenuation": 0.014748939232193326
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0067235619337805,
+              "linearRMS": 0.0048397261825725135,
+              "maxDisplay": 0.02006924750860642,
+              "maxRelativeAttenuation": 0.4893193219216127
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.006028303905698783,
+              "linearRMS": 0.004341158573969044,
+              "maxDisplay": 0.010347618586344032,
+              "maxRelativeAttenuation": 0.2203767131183851
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.004735594360463311,
+              "linearRMS": 0.003426950655375287,
+              "maxDisplay": 0.013282288902893485,
+              "maxRelativeAttenuation": 0.17659844985752235
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.006974644070585647,
+              "linearRMS": 0.005045055458407577,
+              "maxDisplay": 0.017792845306782573,
+              "maxRelativeAttenuation": 0.3811073110616128
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00023995856756638663,
+              "linearRMS": 0.00011655617662090959,
+              "maxDisplay": 0.0009986226430050982,
+              "maxRelativeAttenuation": 0.014748939232193326
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.006330683980117284,
+              "linearRMS": 0.004650366458896788,
+              "maxDisplay": 0.02006924750860642,
+              "maxRelativeAttenuation": 0.4893193219216127
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.004381132100888883,
+              "linearRMS": 0.003220142517619822,
+              "maxDisplay": 0.010347618586344032,
+              "maxRelativeAttenuation": 0.2203767131183851
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.006148796616747845,
+              "linearRMS": 0.004456822267370792,
+              "maxDisplay": 0.013282288902893485,
+              "maxRelativeAttenuation": 0.17659844985752235
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.006077910953268257,
+              "linearRMS": 0.004400247062845803,
+              "maxDisplay": 0.017792845306782573,
+              "maxRelativeAttenuation": 0.3811073110616128
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00030527014872381306,
+              "linearRMS": 0.0001442206814270194,
+              "maxDisplay": 0.0009986226430050982,
+              "maxRelativeAttenuation": 0.014748939232193326
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.00798943379901842,
+              "linearRMS": 0.005841895545197323,
+              "maxDisplay": 0.02006924750860642,
+              "maxRelativeAttenuation": 0.4893193219216127
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.004039446904018819,
+              "linearRMS": 0.0029620319315428146,
+              "maxDisplay": 0.010347618586344032,
+              "maxRelativeAttenuation": 0.2203767131183851
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.00505658829546442,
+              "linearRMS": 0.0036771965054481306,
+              "maxDisplay": 0.013282288902893485,
+              "maxRelativeAttenuation": 0.17659844985752235
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0009242557797151153,
+              "linearRMS": 0.0006719994982506925,
+              "maxDisplay": 0.017792845306782573,
+              "maxRelativeAttenuation": 0.3811073110616128
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00024752315299527566,
+              "linearRMS": 0.00011879464379348863,
+              "maxDisplay": 0.0009986226430050982,
+              "maxRelativeAttenuation": 0.014748939232193326
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0067316129009621604,
+              "linearRMS": 0.004907531776182073,
+              "maxDisplay": 0.02006924750860642,
+              "maxRelativeAttenuation": 0.4893193219216127
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.003984891975813542,
+              "linearRMS": 0.002904303579571879,
+              "maxDisplay": 0.010347618586344032,
+              "maxRelativeAttenuation": 0.2203767131183851
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.004594401099529074,
+              "linearRMS": 0.0033341374152051685,
+              "maxDisplay": 0.013282288902893485,
+              "maxRelativeAttenuation": 0.17659844985752235
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.004276080371008313,
+              "linearRMS": 0.0031049399651374436,
+              "maxDisplay": 0.017792845306782573,
+              "maxRelativeAttenuation": 0.3811073110616128
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0002196970703500907,
+              "linearRMS": 0.00010414781907898178,
+              "maxDisplay": 0.0009986226430050982,
+              "maxRelativeAttenuation": 0.014748939232193326
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.62,
+      "name": "blue",
+      "tau": [
+        1.2,
+        0.5,
+        0.1
+      ],
+      "qmax": 1.2710672359268558,
+      "fit": {
+        "staticT": [
+          0.07049477323652453,
+          0.33059560181300546,
+          0.8012549697916005
+        ],
+        "entryT": [
+          0.26550851819955873,
+          0.5749744357908513,
+          0.8951284655241408
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0061434579532814075,
+              "linearRMS": 0.004253450574564117,
+              "maxDisplay": 0.02006924750860642,
+              "maxRelativeAttenuation": 0.4893193219216127
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.004350192138553489,
+              "linearRMS": 0.003009212792668494,
+              "maxDisplay": 0.010347618586344032,
+              "maxRelativeAttenuation": 0.2203767131183851
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.004694743279523529,
+              "linearRMS": 0.0032432647746441453,
+              "maxDisplay": 0.013282288902893485,
+              "maxRelativeAttenuation": 0.17659844985752235
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.006130340028858182,
+              "linearRMS": 0.00423508024118615,
+              "maxDisplay": 0.017792845306782573,
+              "maxRelativeAttenuation": 0.3811073110616128
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00022510349183847258,
+              "linearRMS": 0.00010853242304566942,
+              "maxDisplay": 0.0009986226430050982,
+              "maxRelativeAttenuation": 0.014748939232193326
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0068424829732458056,
+              "linearRMS": 0.004690672414487914,
+              "maxDisplay": 0.02006924750860642,
+              "maxRelativeAttenuation": 0.4893193219216127
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.006141473454770662,
+              "linearRMS": 0.004212162079963573,
+              "maxDisplay": 0.010347618586344032,
+              "maxRelativeAttenuation": 0.2203767131183851
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.004821738161756534,
+              "linearRMS": 0.0033194481556121304,
+              "maxDisplay": 0.013282288902893485,
+              "maxRelativeAttenuation": 0.17659844985752235
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.007112126250265708,
+              "linearRMS": 0.00491007442702896,
+              "maxDisplay": 0.017792845306782573,
+              "maxRelativeAttenuation": 0.3811073110616128
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00024581556889208516,
+              "linearRMS": 0.00012086940120535161,
+              "maxDisplay": 0.0009986226430050982,
+              "maxRelativeAttenuation": 0.014748939232193326
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0064648833332929005,
+              "linearRMS": 0.004530069731361024,
+              "maxDisplay": 0.02006924750860642,
+              "maxRelativeAttenuation": 0.4893193219216127
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.004473797542919215,
+              "linearRMS": 0.0031334889675170515,
+              "maxDisplay": 0.010347618586344032,
+              "maxRelativeAttenuation": 0.2203767131183851
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.00627998872882293,
+              "linearRMS": 0.004340730483855964,
+              "maxDisplay": 0.013282288902893485,
+              "maxRelativeAttenuation": 0.17659844985752235
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.006204900721717651,
+              "linearRMS": 0.004263128033344637,
+              "maxDisplay": 0.017792845306782573,
+              "maxRelativeAttenuation": 0.3811073110616128
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003101777197419131,
+              "linearRMS": 0.00014942873019864282,
+              "maxDisplay": 0.0009986226430050982,
+              "maxRelativeAttenuation": 0.014748939232193326
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.008157115703822179,
+              "linearRMS": 0.0056861247061429955,
+              "maxDisplay": 0.02006924750860642,
+              "maxRelativeAttenuation": 0.4893193219216127
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.004123785070446481,
+              "linearRMS": 0.0028853484756194907,
+              "maxDisplay": 0.010347618586344032,
+              "maxRelativeAttenuation": 0.2203767131183851
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.0051632003156887015,
+              "linearRMS": 0.0035897330633337258,
+              "maxDisplay": 0.013282288902893485,
+              "maxRelativeAttenuation": 0.17659844985752235
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0009439478084575575,
+              "linearRMS": 0.0006554979558365217,
+              "maxDisplay": 0.017792845306782573,
+              "maxRelativeAttenuation": 0.3811073110616128
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00025123902072071003,
+              "linearRMS": 0.00012298554240967432,
+              "maxDisplay": 0.0009986226430050982,
+              "maxRelativeAttenuation": 0.014748939232193326
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.00687191630923036,
+              "linearRMS": 0.004771848551166484,
+              "maxDisplay": 0.02006924750860642,
+              "maxRelativeAttenuation": 0.4893193219216127
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.004068284182977705,
+              "linearRMS": 0.0028244931755887054,
+              "maxDisplay": 0.010347618586344032,
+              "maxRelativeAttenuation": 0.2203767131183851
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.0046914507293348735,
+              "linearRMS": 0.003247780264550635,
+              "maxDisplay": 0.013282288902893485,
+              "maxRelativeAttenuation": 0.17659844985752235
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0043673399289427565,
+              "linearRMS": 0.0030205536395136144,
+              "maxDisplay": 0.017792845306782573,
+              "maxRelativeAttenuation": 0.3811073110616128
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00022321239298510426,
+              "linearRMS": 0.00010788566159811241,
+              "maxDisplay": 0.0009986226430050982,
+              "maxRelativeAttenuation": 0.014748939232193326
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.62,
+      "name": "dark",
+      "tau": [
+        0.5,
+        1.5,
+        3
+      ],
+      "qmax": 1.2710672359268558,
+      "fit": {
+        "staticT": [
+          0.33059560181300546,
+          0.03640613143382194,
+          0.001355025171031804
+        ],
+        "entryT": [
+          0.5749744357908513,
+          0.1908039083295258,
+          0.036810666538814825
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.005500779625620232,
+              "linearRMS": 0.003660659323038113,
+              "maxDisplay": 0.017677615841805855,
+              "maxRelativeAttenuation": 1.779870904017789
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0038890576575162238,
+              "linearRMS": 0.0025899207011900317,
+              "maxDisplay": 0.009235232710133962,
+              "maxRelativeAttenuation": 0.6672944862914381
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.004234388355851381,
+              "linearRMS": 0.0027926935259778977,
+              "maxDisplay": 0.01189020834548793,
+              "maxRelativeAttenuation": 0.50165677452373
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.00546733999134549,
+              "linearRMS": 0.003643663026735324,
+              "maxDisplay": 0.015428331918240723,
+              "maxRelativeAttenuation": 1.2416539004728508
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0002409188198925996,
+              "linearRMS": 0.00009681758461671913,
+              "maxDisplay": 0.001108512400231687,
+              "maxRelativeAttenuation": 0.10887034105421672
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.005962220576500308,
+              "linearRMS": 0.004026847297696207,
+              "maxDisplay": 0.017677615841805855,
+              "maxRelativeAttenuation": 1.779870904017789
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.005361370758881469,
+              "linearRMS": 0.0036193645080303868,
+              "maxDisplay": 0.009235232710133962,
+              "maxRelativeAttenuation": 0.6672944862914381
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.004202692374875664,
+              "linearRMS": 0.0028482372086363994,
+              "maxDisplay": 0.01189020834548793,
+              "maxRelativeAttenuation": 0.50165677452373
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.00623514682017201,
+              "linearRMS": 0.0042295401898802916,
+              "maxDisplay": 0.015428331918240723,
+              "maxRelativeAttenuation": 1.2416539004728508
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00023035089499270336,
+              "linearRMS": 0.0001072127240594231,
+              "maxDisplay": 0.001108512400231687,
+              "maxRelativeAttenuation": 0.10887034105421672
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.005904343618847831,
+              "linearRMS": 0.0039050800411859275,
+              "maxDisplay": 0.017677615841805855,
+              "maxRelativeAttenuation": 1.779870904017789
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.004060810160703328,
+              "linearRMS": 0.002698836400034111,
+              "maxDisplay": 0.009235232710133962,
+              "maxRelativeAttenuation": 0.6672944862914381
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.005712295160250764,
+              "linearRMS": 0.0037412738087963765,
+              "maxDisplay": 0.01189020834548793,
+              "maxRelativeAttenuation": 0.50165677452373
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.005509455080349237,
+              "linearRMS": 0.0036585032610156974,
+              "maxDisplay": 0.015428331918240723,
+              "maxRelativeAttenuation": 1.2416539004728508
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.0003394124857477397,
+              "linearRMS": 0.00013345645707818048,
+              "maxDisplay": 0.001108512400231687,
+              "maxRelativeAttenuation": 0.10887034105421672
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.0073931778306017305,
+              "linearRMS": 0.004898353577447319,
+              "maxDisplay": 0.017677615841805855,
+              "maxRelativeAttenuation": 1.779870904017789
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.0037531978813330376,
+              "linearRMS": 0.002487071997088069,
+              "maxDisplay": 0.009235232710133962,
+              "maxRelativeAttenuation": 0.6672944862914381
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.004753631401753183,
+              "linearRMS": 0.0030994879121853,
+              "maxDisplay": 0.01189020834548793,
+              "maxRelativeAttenuation": 0.50165677452373
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.0008648727518294047,
+              "linearRMS": 0.0005656307134731313,
+              "maxDisplay": 0.015428331918240723,
+              "maxRelativeAttenuation": 1.2416539004728508
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00028517459970808063,
+              "linearRMS": 0.00011058361474710523,
+              "maxDisplay": 0.001108512400231687,
+              "maxRelativeAttenuation": 0.10887034105421672
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0.006177350136371249,
+              "linearRMS": 0.004107453619239121,
+              "maxDisplay": 0.017677615841805855,
+              "maxRelativeAttenuation": 1.779870904017789
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0.003663323932865411,
+              "linearRMS": 0.002431512407955484,
+              "maxDisplay": 0.009235232710133962,
+              "maxRelativeAttenuation": 0.6672944862914381
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0.004272835876978796,
+              "linearRMS": 0.0027995113536911395,
+              "maxDisplay": 0.01189020834548793,
+              "maxRelativeAttenuation": 0.50165677452373
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0.003934611337023641,
+              "linearRMS": 0.002600889015876707,
+              "maxDisplay": 0.015428331918240723,
+              "maxRelativeAttenuation": 1.2416539004728508
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0.00024617473685376804,
+              "linearRMS": 0.00009652528506292971,
+              "maxDisplay": 0.001108512400231687,
+              "maxRelativeAttenuation": 0.10887034105421672
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eta": 1.62,
+      "name": "clear",
+      "tau": [
+        0,
+        0,
+        0
+      ],
+      "qmax": 1.2710672359268558,
+      "fit": {
+        "staticT": [
+          1,
+          1,
+          1
+        ],
+        "entryT": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rows": [
+        {
+          "kind": "diffuse",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "grazing",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "frontal",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "mirrorlike",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        },
+        {
+          "kind": "broadSpec",
+          "points": 27648,
+          "negativeLinearEntry": 0,
+          "boundViol": 0,
+          "metrics": [
+            {
+              "name": "constantTint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyTrained",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyMidpoint",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "viewOnlyDouble",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "linearEntry",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            },
+            {
+              "name": "exact",
+              "displayRMS": 0,
+              "linearRMS": 0,
+              "maxDisplay": 0,
+              "maxRelativeAttenuation": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "1.15": {
+      "aggregate": [
+        {
+          "name": "constantTint",
+          "mean": 0.019604648307434417,
+          "max": 0.0273185629302518,
+          "maxPix": 0.059506118608537384
+        },
+        {
+          "name": "viewOnlyTrained",
+          "mean": 0.01338070685055549,
+          "max": 0.025495765785056405,
+          "maxPix": 0.039354132962302196
+        },
+        {
+          "name": "viewOnlyMidpoint",
+          "mean": 0.01768531417014677,
+          "max": 0.02751889098349345,
+          "maxPix": 0.05310695885256911
+        },
+        {
+          "name": "viewOnlyDouble",
+          "mean": 0.014148335930180413,
+          "max": 0.029587020787193004,
+          "maxPix": 0.06539650653798165
+        },
+        {
+          "name": "linearEntry",
+          "mean": 0.0028711789342051107,
+          "max": 0.005359214600235071,
+          "maxPix": 0.014343228600738667
+        },
+        {
+          "name": "exact",
+          "mean": 0,
+          "max": 0,
+          "maxPix": 0
+        }
+      ],
+      "negativeLinear": 12000,
+      "boundViolations": 0
+    },
+    "1.33": {
+      "aggregate": [
+        {
+          "name": "constantTint",
+          "mean": 0.010845665184797817,
+          "max": 0.015161426974245164,
+          "maxPix": 0.03599182119514974
+        },
+        {
+          "name": "viewOnlyTrained",
+          "mean": 0.007324664475904267,
+          "max": 0.012532506062034841,
+          "maxPix": 0.019510939336184946
+        },
+        {
+          "name": "viewOnlyMidpoint",
+          "mean": 0.00865166944534966,
+          "max": 0.013256610089321452,
+          "maxPix": 0.027193331578550306
+        },
+        {
+          "name": "viewOnlyDouble",
+          "mean": 0.00778787158447157,
+          "max": 0.01454478324353785,
+          "maxPix": 0.03508554273871364
+        },
+        {
+          "name": "linearEntry",
+          "mean": 0.0007611351363511776,
+          "max": 0.0013857930307219588,
+          "maxPix": 0.004177980678279597
+        },
+        {
+          "name": "exact",
+          "mean": 0,
+          "max": 0,
+          "maxPix": 0
+        }
+      ],
+      "negativeLinear": 0,
+      "boundViolations": 0
+    },
+    "1.5": {
+      "aggregate": [
+        {
+          "name": "constantTint",
+          "mean": 0.007230390705966992,
+          "max": 0.010308688811834093,
+          "maxPix": 0.025170631176420072
+        },
+        {
+          "name": "viewOnlyTrained",
+          "mean": 0.004863745055139191,
+          "max": 0.00796202597681918,
+          "maxPix": 0.01303834590063399
+        },
+        {
+          "name": "viewOnlyMidpoint",
+          "mean": 0.005483608612024559,
+          "max": 0.008262931289302083,
+          "maxPix": 0.017357927349163305
+        },
+        {
+          "name": "viewOnlyDouble",
+          "mean": 0.00518789214177714,
+          "max": 0.009226229774962798,
+          "maxPix": 0.022927368410811833
+        },
+        {
+          "name": "linearEntry",
+          "mean": 0.0003230146447011111,
+          "max": 0.0005693834218752594,
+          "maxPix": 0.0018171063240391971
+        },
+        {
+          "name": "exact",
+          "mean": 0,
+          "max": 0,
+          "maxPix": 0
+        }
+      ],
+      "negativeLinear": 0,
+      "boundViolations": 0
+    },
+    "1.62": {
+      "aggregate": [
+        {
+          "name": "constantTint",
+          "mean": 0.005683112283867893,
+          "max": 0.008157115703822179,
+          "maxPix": 0.02006924750860642
+        },
+        {
+          "name": "viewOnlyTrained",
+          "mean": 0.003817323287121816,
+          "max": 0.006141473454770662,
+          "maxPix": 0.010347618586344032
+        },
+        {
+          "name": "viewOnlyMidpoint",
+          "mean": 0.0042160836809439755,
+          "max": 0.00627998872882293,
+          "maxPix": 0.013282288902893485
+        },
+        {
+          "name": "viewOnlyDouble",
+          "mean": 0.004077908865145273,
+          "max": 0.007112126250265708,
+          "maxPix": 0.017792845306782573
+        },
+        {
+          "name": "linearEntry",
+          "mean": 0.00019695094471095187,
+          "max": 0.0003394124857477397,
+          "maxPix": 0.001108512400231687
+        },
+        {
+          "name": "exact",
+          "mean": 0,
+          "max": 0,
+          "maxPix": 0
+        }
+      ],
+      "negativeLinear": 0,
+      "boundViolations": 0
+    }
+  },
+  "equalTransmittedIrradianceControl": {
+    "q02": 1.3206763594884359,
+    "q09": 1.0450995214374263,
+    "entry02": 0.20498640248478628,
+    "entry09": 0.28532698924078015,
+    "relativeDiff": 0.3919312977940408
+  }
+}
