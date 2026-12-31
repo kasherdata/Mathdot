@@ -23,7 +23,7 @@ layout(set=0,binding=2) uniform sampler2D direct_tex;
 layout(set=0,binding=3,std140) uniform Params { vec2 coeff[9];float height_scale;vec2 residual_scale;};
 '''
 c=init();o=optinit();setopt(o,2);rows=[]
-for mode in range(4):
+for mode in range(6):
  for bits in [12,20]:
   for depth_only in [False,True]:
    body='''void main(){
@@ -31,7 +31,7 @@ for mode in range(4):
     vec3 p=mode==3?in_pos:point_at(q);
     gl_Position=vec4(p,1.0);
     '''
-   body+=('norm=vec3(0);' if depth_only else 'norm=mode==3?in_norm:(mode==1?oct_normal(q):normal_at(q,p));')+'}'
+   body+=('norm=vec3(0);' if depth_only else 'norm=mode==3?in_norm:((mode==1||mode==5)?oct_normal(q):normal_at(q,p));')+'}'
    s=(header+f'const int mode={mode}; const int bits_per_vertex={bits};\n'+helper+body).encode()
    r=comp(c,s,len(s),0,b'oblique.vert',b'main',o);assert status(r)==0,err(r).decode()
    a=C.string_at(data(r),length(r));w=struct.unpack('<'+'I'*(len(a)//4),a);i=5;ops={}
