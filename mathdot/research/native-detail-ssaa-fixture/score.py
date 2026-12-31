@@ -50,7 +50,7 @@ def main():
     iref=4 if a.reference=="ssaa4" else 8
     frames=sorted(x.name for x in (root/"one").glob("*.png"))
     if len(frames)<2: raise ValueError("not enough frames")
-    fac={"ssaa2":2,"ssaa4":4,"ref8":8}
+    fac={"ssaa2":2,"ssaa2_taa":2,"ssaa4":4,"ref8":8}
     # Center-left fixed medallion region; human motion/near-edge visual review still required.
     region=(slice(int(h*.12),int(h*.86)),slice(int(w*.20),int(w*.60)))
     out=root/("scores-vs-"+a.reference)

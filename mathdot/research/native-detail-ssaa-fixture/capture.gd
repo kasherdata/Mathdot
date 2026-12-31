@@ -55,7 +55,20 @@ func face_vertex(r: float, a: float) -> Dictionary:
 func push_vertex(st: SurfaceTool, r: float, a: float) -> void:
 	var d := face_vertex(r,a)
 	st.set_normal(d.n)
+	st.set_uv(Vector2(0.5+0.5*r*cos(a)/0.89,0.5+0.5*r*sin(a)/0.89))
 	st.add_vertex(d.p)
+
+func enamel_texture() -> ImageTexture:
+	var im := Image.create_empty(512,512,false,Image.FORMAT_RGBA8)
+	for y in range(512):
+		for x in range(512):
+			var u:float=(float(x)+0.5)/512.0
+			var w:float=(float(y)+0.5)/512.0
+			var wave:float=0.5+0.5*sin(TAU*(39.0*u+7.0*sin(TAU*4.0*w)))*sin(TAU*(32.0*w+3.0*sin(TAU*5.0*u)))
+			var micro:float=0.82+0.18*cos(TAU*(117.0*u+99.0*w))
+			im.set_pixel(x,y,Color(0.70+0.28*wave,0.78+0.20*wave,0.90+0.10*wave)*Color(micro,micro,micro,1.0))
+	im.generate_mipmaps()
+	return ImageTexture.create_from_image(im)
 
 func build_face() -> void:
 	var st := SurfaceTool.new()
@@ -113,6 +126,15 @@ func build() -> void:
 		"msaa8": v.msaa_3d = Viewport.MSAA_8X
 		"smaa": v.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA
 		"native2": v.scaling_3d_scale = 2.0
+		"native2_taa":
+			v.scaling_3d_scale = 2.0
+			v.use_taa = true
+		"msaa8_taa":
+			v.msaa_3d = Viewport.MSAA_8X
+			v.use_taa = true
+		"ssaa2_taa":
+			v.size *= 2
+			v.use_taa = true
 		"ssaa2": v.size *= 2
 		"ssaa4": v.size *= 4
 		"ref8": v.size *= 8
@@ -141,6 +163,8 @@ func build() -> void:
 	camera.current = true
 	material_gold = mat(Color(0.91,0.62,0.18),0.83,0.22)
 	material_blue = mat(Color(0.07,0.25,0.41),0.32,0.27)
+	material_blue.albedo_texture = enamel_texture()
+	material_blue.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	material_floor = mat(Color(0.18,0.21,0.25),0.08,0.68)
 	var back := BoxMesh.new()
 	back.size = Vector3(7,5,0.1)
@@ -212,7 +236,7 @@ func run() -> void:
 			"bench": bench=pair[1]=="1"
 	if output.is_empty() or width<64 or height<64 or width>1920 or height>1080 or frame_count<2 or frame_count>32:
 		push_error("Bad fixture arguments"); quit(2); return
-	if mode not in ["one","taa","msaa4","msaa8","smaa","native2","ssaa2","ssaa4","ref8"]:
+	if mode not in ["one","taa","msaa4","msaa8","smaa","native2","native2_taa","msaa8_taa","ssaa2","ssaa2_taa","ssaa4","ref8"]:
 		push_error("Unknown mode"); quit(2); return
 	if RenderingServer.get_current_rendering_method()!="forward_plus":
 		push_error("Use explicit --rendering-method forward_plus"); quit(2); return
@@ -239,6 +263,9 @@ func run() -> void:
 		var img := v.get_texture().get_image()
 		if img==null or img.is_empty() or img.get_size()!=v.size:
 			push_error("Invalid capture frame"); quit(3); return
+		if img.get_format() not in [Image.FORMAT_RGB8,Image.FORMAT_RGBA8]:
+			push_error("Expected ordinary 8-bit display capture, refusing unknown transfer")
+			quit(3); return
 		var name := output.path_join("%03d.png"%i)
 		var status := img.save_png(name)
 		if status!=OK:
