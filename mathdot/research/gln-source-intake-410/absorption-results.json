@@ -1,0 +1,182 @@
+[
+  {
+    "mode": 0,
+    "s": 0.5,
+    "exactOperatorNorm": 1.4312877870777863e-16,
+    "exactNonnegativeMax": 1.4280351805603298e-16,
+    "commutatorBound": 0,
+    "lipschitzBound": 0,
+    "observedWorst": 6.661338147750939e-16,
+    "admit1pct": true
+  },
+  {
+    "mode": 0,
+    "s": 1.5,
+    "exactOperatorNorm": 2.374921059979576e-16,
+    "exactNonnegativeMax": 2.2014487123818952e-16,
+    "commutatorBound": 0,
+    "lipschitzBound": 0,
+    "observedWorst": 4.996003610813204e-16,
+    "admit1pct": true
+  },
+  {
+    "mode": 0,
+    "s": 3,
+    "exactOperatorNorm": 1.9304974069823055e-16,
+    "exactNonnegativeMax": 1.8206991730076907e-16,
+    "commutatorBound": 0,
+    "lipschitzBound": 0,
+    "observedWorst": 6.661338147750939e-16,
+    "admit1pct": true
+  },
+  {
+    "mode": 1,
+    "s": 0.5,
+    "exactOperatorNorm": 0.00015450353869975666,
+    "exactNonnegativeMax": 0.00007744742404553972,
+    "commutatorBound": 0.0004896965847449421,
+    "lipschitzBound": 0.0004903197937025787,
+    "observedWorst": 0.00006438458672297642,
+    "admit1pct": true
+  },
+  {
+    "mode": 1,
+    "s": 1.5,
+    "exactOperatorNorm": 0.000627333376598025,
+    "exactNonnegativeMax": 0.0003177362570057082,
+    "commutatorBound": 0.002619819913527899,
+    "lipschitzBound": 0.002638628614118318,
+    "observedWorst": 0.00023121904522405146,
+    "admit1pct": true
+  },
+  {
+    "mode": 1,
+    "s": 3,
+    "exactOperatorNorm": 0.0011953778097089254,
+    "exactNonnegativeMax": 0.0006254274221133483,
+    "commutatorBound": 0.005279880565026301,
+    "lipschitzBound": 0.005433687975423457,
+    "observedWorst": 0.00047148733930996167,
+    "admit1pct": true
+  },
+  {
+    "mode": 2,
+    "s": 0.5,
+    "exactOperatorNorm": 0.0014008810513528218,
+    "exactNonnegativeMax": 0.0007047286052785431,
+    "commutatorBound": 0.004811807680386596,
+    "lipschitzBound": 0.004817773478725056,
+    "observedWorst": 0.0005863935536060683,
+    "admit1pct": true
+  },
+  {
+    "mode": 2,
+    "s": 1.5,
+    "exactOperatorNorm": 0.005673413137663426,
+    "exactNonnegativeMax": 0.0029012284233251168,
+    "commutatorBound": 0.02574246533065561,
+    "lipschitzBound": 0.025926579184799133,
+    "observedWorst": 0.002073193349141522,
+    "admit1pct": false
+  },
+  {
+    "mode": 2,
+    "s": 3,
+    "exactOperatorNorm": 0.010736893801051552,
+    "exactNonnegativeMax": 0.005726078157983374,
+    "commutatorBound": 0.0518792720902371,
+    "lipschitzBound": 0.053390212175569975,
+    "observedWorst": 0.004343848921645188,
+    "admit1pct": false
+  },
+  {
+    "mode": 3,
+    "s": 0.5,
+    "exactOperatorNorm": 0.01293713688372225,
+    "exactNonnegativeMax": 0.0068671566992156005,
+    "commutatorBound": 0.05403099611330994,
+    "lipschitzBound": 0.05509988513481057,
+    "observedWorst": 0.005849571203206005,
+    "admit1pct": false
+  },
+  {
+    "mode": 3,
+    "s": 1.5,
+    "exactOperatorNorm": 0.03926369470325771,
+    "exactNonnegativeMax": 0.025707841099114517,
+    "commutatorBound": 0.2646884729035025,
+    "lipschitzBound": 0.29651695774601783,
+    "observedWorst": 0.02036228851288302,
+    "admit1pct": false
+  },
+  {
+    "mode": 3,
+    "s": 3,
+    "exactOperatorNorm": 0.05041892996644262,
+    "exactNonnegativeMax": 0.05018167976131384,
+    "commutatorBound": 0.39646018110958725,
+    "lipschitzBound": 0.6106128839780087,
+    "observedWorst": 0.04193223688600539,
+    "admit1pct": false
+  },
+  {
+    "mode": 4,
+    "s": 0.5,
+    "exactOperatorNorm": 0.03596435779153741,
+    "exactNonnegativeMax": 0.03595645655333567,
+    "commutatorBound": 0.3688322080879072,
+    "lipschitzBound": 0.739488382293076,
+    "observedWorst": 0.03411329453295758,
+    "admit1pct": false
+  },
+  {
+    "mode": 4,
+    "s": 1.5,
+    "exactOperatorNorm": 0.08009193517241958,
+    "exactNonnegativeMax": 0.07751934260457263,
+    "commutatorBound": 1.2685046368279476,
+    "lipschitzBound": 3.9795154721209736,
+    "observedWorst": 0.06757685543782882,
+    "admit1pct": false
+  },
+  {
+    "mode": 4,
+    "s": 3,
+    "exactOperatorNorm": 0.09783160687786317,
+    "exactNonnegativeMax": 0.08415782970904252,
+    "commutatorBound": 1.4983100533991132,
+    "lipschitzBound": 8.194955990841736,
+    "observedWorst": 0.0720627146833997,
+    "admit1pct": false
+  },
+  {
+    "mode": 5,
+    "s": 0.5,
+    "exactOperatorNorm": 0.016507449475429106,
+    "exactNonnegativeMax": 0.016507449264871125,
+    "commutatorBound": 0.2772480918845896,
+    "lipschitzBound": 0.30916566633998416,
+    "observedWorst": 0.01559068901849936,
+    "admit1pct": false
+  },
+  {
+    "mode": 5,
+    "s": 1.5,
+    "exactOperatorNorm": 0.027279048857139648,
+    "exactNonnegativeMax": 0.027279048857139648,
+    "commutatorBound": 0.8252838638458939,
+    "lipschitzBound": 1.6637577845826792,
+    "observedWorst": 0.02446839360591191,
+    "admit1pct": false
+  },
+  {
+    "mode": 5,
+    "s": 3,
+    "exactOperatorNorm": 0.027304202034044676,
+    "exactNonnegativeMax": 0.027304202034044676,
+    "commutatorBound": 0.8294570650279451,
+    "lipschitzBound": 3.4261512286089,
+    "observedWorst": 0.02364412208448241,
+    "admit1pct": false
+  }
+]
