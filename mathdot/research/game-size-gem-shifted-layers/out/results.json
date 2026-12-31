@@ -1,0 +1,1438 @@
+{
+  "train": [
+    0.2,
+    1.25,
+    2.3,
+    3.35,
+    4.4,
+    5.45
+  ],
+  "hold": [
+    0.73,
+    2.85,
+    4.95,
+    5.87
+  ],
+  "ordinary": "gloss_0.0_0.18_1.0",
+  "gloss": "gloss_0.0_0.18_1.0",
+  "refra": "refract_0.65_1",
+  "mean": [
+    0.2514245036088657,
+    0.27133875144753233,
+    0.2988504520195303
+  ],
+  "size": 24,
+  "maps_bytes_float16": {
+    "static": 3456,
+    "2layers": 6912,
+    "3layers": 10368
+  },
+  "summary": {
+    "16": {
+      "gloss": 0.11249444759850372,
+      "refract": 0.13592646468400382,
+      "ordinary": 0.11249444759850372,
+      "mean": 0.11012640014964004,
+      "static": 0.10337882287094656,
+      "2layers": 0.10315302677657767,
+      "3layers": 0.10051753527917823
+    },
+    "32": {
+      "gloss": 0.11633905574833137,
+      "refract": 0.1561960474947726,
+      "ordinary": 0.11633905574833137,
+      "mean": 0.11792613688021336,
+      "static": 0.1136886612524863,
+      "2layers": 0.11218041564266659,
+      "3layers": 0.11032647557624241
+    },
+    "64": {
+      "gloss": 0.1172108562339166,
+      "refract": 0.15632950071851498,
+      "ordinary": 0.1172108562339166,
+      "mean": 0.122066987943535,
+      "static": 0.1204451442359438,
+      "2layers": 0.11980969340697897,
+      "3layers": 0.11842742519748814
+    },
+    "128": {
+      "gloss": 0.12195257713100419,
+      "refract": 0.15677573734475306,
+      "ordinary": 0.12195257713100419,
+      "mean": 0.13389948841264057,
+      "static": 0.13391730416197448,
+      "2layers": 0.13531965837809615,
+      "3layers": 0.1348699956111603
+    }
+  },
+  "rows": [
+    {
+      "size": 16,
+      "phase": 0.73,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.089311854396366,
+          "whole_patch_RMS": 0.04016275963156552,
+          "roi_p99": 0.31170289406541185,
+          "changed_10codes": 101,
+          "largest_connected_change": 68,
+          "gem_coverage_pixels": 167.0,
+          "mean_luminance": 0.4762452726945997
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.11100777090081917,
+          "whole_patch_RMS": 0.049919223490077935,
+          "roi_p99": 0.3699068478130278,
+          "changed_10codes": 131,
+          "largest_connected_change": 131,
+          "gem_coverage_pixels": 167.0,
+          "mean_luminance": 0.452154850327077
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.089311854396366,
+          "whole_patch_RMS": 0.04016275963156552,
+          "roi_p99": 0.31170289406541185,
+          "changed_10codes": 101,
+          "largest_connected_change": 68,
+          "gem_coverage_pixels": 167.0,
+          "mean_luminance": 0.4762452726945997
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.09066982355414162,
+          "whole_patch_RMS": 0.04077342648244932,
+          "roi_p99": 0.2655769219219428,
+          "changed_10codes": 130,
+          "largest_connected_change": 129,
+          "gem_coverage_pixels": 167.0,
+          "mean_luminance": 0.5257911771664997
+        },
+        "static": {
+          "roi_RGB_RMS": 0.09181774939349259,
+          "whole_patch_RMS": 0.04128963869047388,
+          "roi_p99": 0.26200442145848724,
+          "changed_10codes": 116,
+          "largest_connected_change": 114,
+          "gem_coverage_pixels": 167.0,
+          "mean_luminance": 0.5206289936641266
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.09106630530750688,
+          "whole_patch_RMS": 0.04095172085855801,
+          "roi_p99": 0.25669439467335914,
+          "changed_10codes": 124,
+          "largest_connected_change": 121,
+          "gem_coverage_pixels": 167.0,
+          "mean_luminance": 0.5267481982446592
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.08847846688968942,
+          "whole_patch_RMS": 0.03978799256019718,
+          "roi_p99": 0.25159343849595317,
+          "changed_10codes": 123,
+          "largest_connected_change": 122,
+          "gem_coverage_pixels": 167.0,
+          "mean_luminance": 0.5264375604681014
+        }
+      },
+      "tail_mean": 0.02978292860928374,
+      "tail_max": 5.493693791097159
+    },
+    {
+      "size": 16,
+      "phase": 2.85,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.09347106340307958,
+          "whole_patch_RMS": 0.04086205013778859,
+          "roi_p99": 0.3130325623646695,
+          "changed_10codes": 118,
+          "largest_connected_change": 92,
+          "gem_coverage_pixels": 158.5,
+          "mean_luminance": 0.4159899462755075
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.11988458109836007,
+          "whole_patch_RMS": 0.05240905137094625,
+          "roi_p99": 0.3742392084649954,
+          "changed_10codes": 156,
+          "largest_connected_change": 156,
+          "gem_coverage_pixels": 158.5,
+          "mean_luminance": 0.38561319239568265
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.09347106340307958,
+          "whole_patch_RMS": 0.04086205013778859,
+          "roi_p99": 0.3130325623646695,
+          "changed_10codes": 118,
+          "largest_connected_change": 92,
+          "gem_coverage_pixels": 158.5,
+          "mean_luminance": 0.4159899462755075
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.09839373141446872,
+          "whole_patch_RMS": 0.043014056328470746,
+          "roi_p99": 0.2439638346482976,
+          "changed_10codes": 157,
+          "largest_connected_change": 157,
+          "gem_coverage_pixels": 158.5,
+          "mean_luminance": 0.4762601871408485
+        },
+        "static": {
+          "roi_RGB_RMS": 0.09137096410070597,
+          "whole_patch_RMS": 0.03994396533310563,
+          "roi_p99": 0.2629956507650846,
+          "changed_10codes": 131,
+          "largest_connected_change": 131,
+          "gem_coverage_pixels": 158.5,
+          "mean_luminance": 0.4656752379619088
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.09548776115501431,
+          "whole_patch_RMS": 0.0417436749064826,
+          "roi_p99": 0.24536614049213817,
+          "changed_10codes": 139,
+          "largest_connected_change": 137,
+          "gem_coverage_pixels": 158.5,
+          "mean_luminance": 0.4708251466898197
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.09246522928252515,
+          "whole_patch_RMS": 0.04042233711037653,
+          "roi_p99": 0.23847875075226113,
+          "changed_10codes": 136,
+          "largest_connected_change": 136,
+          "gem_coverage_pixels": 158.5,
+          "mean_luminance": 0.46836477514525365
+        }
+      },
+      "tail_mean": 0.04780357028295353,
+      "tail_max": 5.897226161947759
+    },
+    {
+      "size": 16,
+      "phase": 4.95,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.12777783972292886,
+          "whole_patch_RMS": 0.059171549381456114,
+          "roi_p99": 0.41382692948335287,
+          "changed_10codes": 145,
+          "largest_connected_change": 145,
+          "gem_coverage_pixels": 175.0,
+          "mean_luminance": 0.42432315834835926
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.1498965808196617,
+          "whole_patch_RMS": 0.06941432844157287,
+          "roi_p99": 0.4511182914843958,
+          "changed_10codes": 179,
+          "largest_connected_change": 179,
+          "gem_coverage_pixels": 175.0,
+          "mean_luminance": 0.3953562561673219
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.12777783972292886,
+          "whole_patch_RMS": 0.059171549381456114,
+          "roi_p99": 0.41382692948335287,
+          "changed_10codes": 145,
+          "largest_connected_change": 145,
+          "gem_coverage_pixels": 175.0,
+          "mean_luminance": 0.42432315834835926
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.12289142685676852,
+          "whole_patch_RMS": 0.05690874214637413,
+          "roi_p99": 0.3521719562448638,
+          "changed_10codes": 165,
+          "largest_connected_change": 165,
+          "gem_coverage_pixels": 175.0,
+          "mean_luminance": 0.48237401230134735
+        },
+        "static": {
+          "roi_RGB_RMS": 0.10857640277532474,
+          "whole_patch_RMS": 0.05027971980440471,
+          "roi_p99": 0.3407852269532891,
+          "changed_10codes": 144,
+          "largest_connected_change": 144,
+          "gem_coverage_pixels": 175.0,
+          "mean_luminance": 0.47442720952769896
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.10565643928753884,
+          "whole_patch_RMS": 0.048927538830894575,
+          "roi_p99": 0.3128375858201863,
+          "changed_10codes": 147,
+          "largest_connected_change": 143,
+          "gem_coverage_pixels": 175.0,
+          "mean_luminance": 0.48142186594765185
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.10296004123371182,
+          "whole_patch_RMS": 0.04767888686635946,
+          "roi_p99": 0.31839271314551226,
+          "changed_10codes": 147,
+          "largest_connected_change": 142,
+          "gem_coverage_pixels": 175.0,
+          "mean_luminance": 0.482176521420514
+        }
+      },
+      "tail_mean": 0.04029936617487383,
+      "tail_max": 5.825831457810111
+    },
+    {
+      "size": 16,
+      "phase": 5.87,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.13941703287164045,
+          "whole_patch_RMS": 0.06539238481689635,
+          "roi_p99": 0.4042764527164625,
+          "changed_10codes": 146,
+          "largest_connected_change": 144,
+          "gem_coverage_pixels": 182.5,
+          "mean_luminance": 0.427159306478864
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.16291692591717435,
+          "whole_patch_RMS": 0.07641481168639007,
+          "roi_p99": 0.4513676121865646,
+          "changed_10codes": 181,
+          "largest_connected_change": 181,
+          "gem_coverage_pixels": 182.5,
+          "mean_luminance": 0.39749986681613075
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.13941703287164045,
+          "whole_patch_RMS": 0.06539238481689635,
+          "roi_p99": 0.4042764527164625,
+          "changed_10codes": 146,
+          "largest_connected_change": 144,
+          "gem_coverage_pixels": 182.5,
+          "mean_luminance": 0.427159306478864
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.12855061877318127,
+          "whole_patch_RMS": 0.060295584822878306,
+          "roi_p99": 0.3505852275765104,
+          "changed_10codes": 163,
+          "largest_connected_change": 158,
+          "gem_coverage_pixels": 182.5,
+          "mean_luminance": 0.48590436801248826
+        },
+        "static": {
+          "roi_RGB_RMS": 0.12175017521426297,
+          "whole_patch_RMS": 0.0571058940586243,
+          "roi_p99": 0.3378191506313145,
+          "changed_10codes": 151,
+          "largest_connected_change": 147,
+          "gem_coverage_pixels": 182.5,
+          "mean_luminance": 0.4781094066712627
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.12040160135625066,
+          "whole_patch_RMS": 0.05647335685093361,
+          "roi_p99": 0.3508479474116302,
+          "changed_10codes": 143,
+          "largest_connected_change": 138,
+          "gem_coverage_pixels": 182.5,
+          "mean_luminance": 0.48554240103322116
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.11816640371078652,
+          "whole_patch_RMS": 0.05542495622467308,
+          "roi_p99": 0.33706466643677796,
+          "changed_10codes": 150,
+          "largest_connected_change": 150,
+          "gem_coverage_pixels": 182.5,
+          "mean_luminance": 0.4870604254678633
+        }
+      },
+      "tail_mean": 0.02369034344712033,
+      "tail_max": 5.907706460590593
+    },
+    {
+      "size": 16,
+      "phase": 2.85,
+      "changed_env": true,
+      "metrics": {
+        "ordinary": {
+          "roi_RGB_RMS": 0.08388196519289898,
+          "whole_patch_RMS": 0.03503460037806698,
+          "roi_p99": 0.33668226379641597,
+          "changed_10codes": 141,
+          "largest_connected_change": 141,
+          "gem_coverage_pixels": 157.0,
+          "mean_luminance": 0.4143656529719573
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.12651832410422462,
+          "whole_patch_RMS": 0.05284233524215887,
+          "roi_p99": 0.2850605280566416,
+          "changed_10codes": 149,
+          "largest_connected_change": 149,
+          "gem_coverage_pixels": 157.0,
+          "mean_luminance": 0.48009696228225346
+        },
+        "static": {
+          "roi_RGB_RMS": 0.12697289564762526,
+          "whole_patch_RMS": 0.053032194079271934,
+          "roi_p99": 0.2914517404867864,
+          "changed_10codes": 142,
+          "largest_connected_change": 142,
+          "gem_coverage_pixels": 157.0,
+          "mean_luminance": 0.467199743072595
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.1361677004050387,
+          "whole_patch_RMS": 0.056872546525587785,
+          "roi_p99": 0.31678640113129497,
+          "changed_10codes": 149,
+          "largest_connected_change": 149,
+          "gem_coverage_pixels": 157.0,
+          "mean_luminance": 0.470442626546475
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.1361719541451301,
+          "whole_patch_RMS": 0.056874323165940335,
+          "roi_p99": 0.33472906744526754,
+          "changed_10codes": 138,
+          "largest_connected_change": 137,
+          "gem_coverage_pixels": 157.0,
+          "mean_luminance": 0.4677943939864011
+        }
+      },
+      "tail_mean": 0.03787936227285561,
+      "tail_max": 5.437490883070587
+    },
+    {
+      "size": 32,
+      "phase": 0.73,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.09623210816379593,
+          "whole_patch_RMS": 0.05515114973919119,
+          "roi_p99": 0.3777221697125998,
+          "changed_10codes": 450,
+          "largest_connected_change": 442,
+          "gem_coverage_pixels": 668.75,
+          "mean_luminance": 0.47927027721891574
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.13497371530161803,
+          "whole_patch_RMS": 0.0773541775764093,
+          "roi_p99": 0.48050629077752605,
+          "changed_10codes": 568,
+          "largest_connected_change": 545,
+          "gem_coverage_pixels": 668.75,
+          "mean_luminance": 0.44663745618194334
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.09623210816379593,
+          "whole_patch_RMS": 0.05515114973919119,
+          "roi_p99": 0.3777221697125998,
+          "changed_10codes": 450,
+          "largest_connected_change": 442,
+          "gem_coverage_pixels": 668.75,
+          "mean_luminance": 0.47927027721891574
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.09854862277025844,
+          "whole_patch_RMS": 0.05647875698350699,
+          "roi_p99": 0.31866549503218716,
+          "changed_10codes": 496,
+          "largest_connected_change": 487,
+          "gem_coverage_pixels": 668.75,
+          "mean_luminance": 0.5313794166553425
+        },
+        "static": {
+          "roi_RGB_RMS": 0.1008351342144302,
+          "whole_patch_RMS": 0.057789169250722965,
+          "roi_p99": 0.3139383229028748,
+          "changed_10codes": 456,
+          "largest_connected_change": 424,
+          "gem_coverage_pixels": 668.75,
+          "mean_luminance": 0.524264720608069
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.10152298520467054,
+          "whole_patch_RMS": 0.058183380431220275,
+          "roi_p99": 0.27196795568894805,
+          "changed_10codes": 508,
+          "largest_connected_change": 489,
+          "gem_coverage_pixels": 668.75,
+          "mean_luminance": 0.5305958156388739
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.09833095803004199,
+          "whole_patch_RMS": 0.056354012125375164,
+          "roi_p99": 0.2712355672887943,
+          "changed_10codes": 490,
+          "largest_connected_change": 484,
+          "gem_coverage_pixels": 668.75,
+          "mean_luminance": 0.5306107540727564
+        }
+      },
+      "tail_mean": 0.0471041225496928,
+      "tail_max": 6.054908750026087
+    },
+    {
+      "size": 32,
+      "phase": 2.85,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.10261157029461533,
+          "whole_patch_RMS": 0.05765364018465552,
+          "roi_p99": 0.39406495054710866,
+          "changed_10codes": 535,
+          "largest_connected_change": 534,
+          "gem_coverage_pixels": 637.25,
+          "mean_luminance": 0.4148209736922013
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.14523628077250503,
+          "whole_patch_RMS": 0.08160288600373376,
+          "roi_p99": 0.46696663339337546,
+          "changed_10codes": 652,
+          "largest_connected_change": 652,
+          "gem_coverage_pixels": 637.25,
+          "mean_luminance": 0.3732283791857835
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.10261157029461533,
+          "whole_patch_RMS": 0.05765364018465552,
+          "roi_p99": 0.39406495054710866,
+          "changed_10codes": 535,
+          "largest_connected_change": 534,
+          "gem_coverage_pixels": 637.25,
+          "mean_luminance": 0.4148209736922013
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.11311979770540671,
+          "whole_patch_RMS": 0.06355782389786484,
+          "roi_p99": 0.3298552014975694,
+          "changed_10codes": 616,
+          "largest_connected_change": 616,
+          "gem_coverage_pixels": 637.25,
+          "mean_luminance": 0.47750550814833187
+        },
+        "static": {
+          "roi_RGB_RMS": 0.10792361600141666,
+          "whole_patch_RMS": 0.06063828188680515,
+          "roi_p99": 0.2853755471467869,
+          "changed_10codes": 544,
+          "largest_connected_change": 542,
+          "gem_coverage_pixels": 637.25,
+          "mean_luminance": 0.4644563278118671
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.11089507901226157,
+          "whole_patch_RMS": 0.062307836877118515,
+          "roi_p99": 0.2952264934803934,
+          "changed_10codes": 548,
+          "largest_connected_change": 541,
+          "gem_coverage_pixels": 637.25,
+          "mean_luminance": 0.46950290591906985
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.10778049782176187,
+          "whole_patch_RMS": 0.06055786908335609,
+          "roi_p99": 0.28954708896018133,
+          "changed_10codes": 543,
+          "largest_connected_change": 533,
+          "gem_coverage_pixels": 637.25,
+          "mean_luminance": 0.46675472130329604
+        }
+      },
+      "tail_mean": 0.06875798517890819,
+      "tail_max": 6.489015469372065
+    },
+    {
+      "size": 32,
+      "phase": 4.95,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.12624663121001728,
+          "whole_patch_RMS": 0.07430430113192955,
+          "roi_p99": 0.42118403241162894,
+          "changed_10codes": 575,
+          "largest_connected_change": 574,
+          "gem_coverage_pixels": 701.0,
+          "mean_luminance": 0.4258262992585592
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.165300150842219,
+          "whole_patch_RMS": 0.09728982126185275,
+          "roi_p99": 0.4893274627848136,
+          "changed_10codes": 704,
+          "largest_connected_change": 704,
+          "gem_coverage_pixels": 701.0,
+          "mean_luminance": 0.38833984081708167
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.12624663121001728,
+          "whole_patch_RMS": 0.07430430113192955,
+          "roi_p99": 0.42118403241162894,
+          "changed_10codes": 575,
+          "largest_connected_change": 574,
+          "gem_coverage_pixels": 701.0,
+          "mean_luminance": 0.4258262992585592
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.1261471650318681,
+          "whole_patch_RMS": 0.07424575885810568,
+          "roi_p99": 0.3573969984835128,
+          "changed_10codes": 665,
+          "largest_connected_change": 665,
+          "gem_coverage_pixels": 701.0,
+          "mean_luminance": 0.4869674110995872
+        },
+        "static": {
+          "roi_RGB_RMS": 0.11516410545180807,
+          "whole_patch_RMS": 0.06778151851707746,
+          "roi_p99": 0.31549708519356756,
+          "changed_10codes": 578,
+          "largest_connected_change": 575,
+          "gem_coverage_pixels": 701.0,
+          "mean_luminance": 0.4763896347164907
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.1083875185974569,
+          "whole_patch_RMS": 0.0637930592176389,
+          "roi_p99": 0.281830773264916,
+          "changed_10codes": 575,
+          "largest_connected_change": 562,
+          "gem_coverage_pixels": 701.0,
+          "mean_luminance": 0.483066441861881
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.10801859212716645,
+          "whole_patch_RMS": 0.06357592214806912,
+          "roi_p99": 0.2939786415561245,
+          "changed_10codes": 564,
+          "largest_connected_change": 543,
+          "gem_coverage_pixels": 701.0,
+          "mean_luminance": 0.4831101394308443
+        }
+      },
+      "tail_mean": 0.02712999714208146,
+      "tail_max": 6.136754565324692
+    },
+    {
+      "size": 32,
+      "phase": 5.87,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.14026591332489688,
+          "whole_patch_RMS": 0.08417280459862671,
+          "roi_p99": 0.4429565563062032,
+          "changed_10codes": 598,
+          "largest_connected_change": 595,
+          "gem_coverage_pixels": 729.25,
+          "mean_luminance": 0.426903232160198
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.17927404306274827,
+          "whole_patch_RMS": 0.10758136911976361,
+          "roi_p99": 0.5257890210029458,
+          "changed_10codes": 731,
+          "largest_connected_change": 731,
+          "gem_coverage_pixels": 729.25,
+          "mean_luminance": 0.3910092470609396
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.14026591332489688,
+          "whole_patch_RMS": 0.08417280459862671,
+          "roi_p99": 0.4429565563062032,
+          "changed_10codes": 598,
+          "largest_connected_change": 595,
+          "gem_coverage_pixels": 729.25,
+          "mean_luminance": 0.426903232160198
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.13388896201332023,
+          "whole_patch_RMS": 0.0803460311227289,
+          "roi_p99": 0.3815120384765398,
+          "changed_10codes": 666,
+          "largest_connected_change": 664,
+          "gem_coverage_pixels": 729.25,
+          "mean_luminance": 0.48808240764189315
+        },
+        "static": {
+          "roi_RGB_RMS": 0.13083178934229028,
+          "whole_patch_RMS": 0.07851143858514771,
+          "roi_p99": 0.3734130186988737,
+          "changed_10codes": 593,
+          "largest_connected_change": 575,
+          "gem_coverage_pixels": 729.25,
+          "mean_luminance": 0.4769732241419137
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.12791607975627736,
+          "whole_patch_RMS": 0.07676173726832575,
+          "roi_p99": 0.36505470426145104,
+          "changed_10codes": 612,
+          "largest_connected_change": 608,
+          "gem_coverage_pixels": 729.25,
+          "mean_luminance": 0.4847057783796013
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.12717585432599932,
+          "whole_patch_RMS": 0.07631753205107235,
+          "roi_p99": 0.37229555935728365,
+          "changed_10codes": 592,
+          "largest_connected_change": 588,
+          "gem_coverage_pixels": 729.25,
+          "mean_luminance": 0.4855968628397678
+        }
+      },
+      "tail_mean": 0.03343863789516425,
+      "tail_max": 6.160459721004996
+    },
+    {
+      "size": 32,
+      "phase": 2.85,
+      "changed_env": true,
+      "metrics": {
+        "ordinary": {
+          "roi_RGB_RMS": 0.08182823832902278,
+          "whole_patch_RMS": 0.04493199574435672,
+          "roi_p99": 0.2779771751194171,
+          "changed_10codes": 591,
+          "largest_connected_change": 591,
+          "gem_coverage_pixels": 638.0,
+          "mean_luminance": 0.4143563270957232
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.12453108882224757,
+          "whole_patch_RMS": 0.06838018839538859,
+          "roi_p99": 0.27877891924091824,
+          "changed_10codes": 616,
+          "largest_connected_change": 616,
+          "gem_coverage_pixels": 638.0,
+          "mean_luminance": 0.48010940195126134
+        },
+        "static": {
+          "roi_RGB_RMS": 0.12954097179862767,
+          "whole_patch_RMS": 0.07113112187716925,
+          "roi_p99": 0.32049780843765646,
+          "changed_10codes": 569,
+          "largest_connected_change": 568,
+          "gem_coverage_pixels": 638.0,
+          "mean_luminance": 0.4647172803262503
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.13467536263774257,
+          "whole_patch_RMS": 0.07395042279386944,
+          "roi_p99": 0.34116507974784843,
+          "changed_10codes": 568,
+          "largest_connected_change": 568,
+          "gem_coverage_pixels": 638.0,
+          "mean_luminance": 0.46877722313028336
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.13458144626550375,
+          "whole_patch_RMS": 0.07389885318753386,
+          "roi_p99": 0.333608240806626,
+          "changed_10codes": 561,
+          "largest_connected_change": 559,
+          "gem_coverage_pixels": 638.0,
+          "mean_luminance": 0.4652152458429821
+        }
+      },
+      "tail_mean": 0.04527094983243919,
+      "tail_max": 6.047204280374139
+    },
+    {
+      "size": 64,
+      "phase": 0.73,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.10026590243372309,
+          "whole_patch_RMS": 0.06732425683412581,
+          "roi_p99": 0.3900241714947468,
+          "changed_10codes": 1795,
+          "largest_connected_change": 1765,
+          "gem_coverage_pixels": 2682.5,
+          "mean_luminance": 0.48145591457856546
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.13824688036247748,
+          "whole_patch_RMS": 0.09282685593133096,
+          "roi_p99": 0.4884127433695093,
+          "changed_10codes": 2180,
+          "largest_connected_change": 2116,
+          "gem_coverage_pixels": 2682.5,
+          "mean_luminance": 0.4483664056879202
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.10026590243372309,
+          "whole_patch_RMS": 0.06732425683412581,
+          "roi_p99": 0.3900241714947468,
+          "changed_10codes": 1795,
+          "largest_connected_change": 1765,
+          "gem_coverage_pixels": 2682.5,
+          "mean_luminance": 0.48145591457856546
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.10414557848742095,
+          "whole_patch_RMS": 0.06992929305015166,
+          "roi_p99": 0.3282829233604242,
+          "changed_10codes": 2028,
+          "largest_connected_change": 2000,
+          "gem_coverage_pixels": 2682.5,
+          "mean_luminance": 0.5342166909800365
+        },
+        "static": {
+          "roi_RGB_RMS": 0.10816480198782027,
+          "whole_patch_RMS": 0.07262802939667289,
+          "roi_p99": 0.3237450451775345,
+          "changed_10codes": 1890,
+          "largest_connected_change": 1862,
+          "gem_coverage_pixels": 2682.5,
+          "mean_luminance": 0.5254179802433622
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.10938249584239626,
+          "whole_patch_RMS": 0.07344565863872753,
+          "roi_p99": 0.2896197407480388,
+          "changed_10codes": 1982,
+          "largest_connected_change": 1952,
+          "gem_coverage_pixels": 2682.5,
+          "mean_luminance": 0.5319775555791656
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.10721753639765948,
+          "whole_patch_RMS": 0.07199198114563088,
+          "roi_p99": 0.2886213167449414,
+          "changed_10codes": 1958,
+          "largest_connected_change": 1912,
+          "gem_coverage_pixels": 2682.5,
+          "mean_luminance": 0.5315397095851987
+        }
+      },
+      "tail_mean": 0.04890287662881079,
+      "tail_max": 6.537532759586995
+    },
+    {
+      "size": 64,
+      "phase": 2.85,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.10323730186225384,
+          "whole_patch_RMS": 0.06757912409345758,
+          "roi_p99": 0.3921976198473288,
+          "changed_10codes": 2164,
+          "largest_connected_change": 2156,
+          "gem_coverage_pixels": 2546.0,
+          "mean_luminance": 0.4164313353550725
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.14484155019029565,
+          "whole_patch_RMS": 0.09481325952569854,
+          "roi_p99": 0.4588630216576123,
+          "changed_10codes": 2542,
+          "largest_connected_change": 2542,
+          "gem_coverage_pixels": 2546.0,
+          "mean_luminance": 0.3740123318199701
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.10323730186225384,
+          "whole_patch_RMS": 0.06757912409345758,
+          "roi_p99": 0.3921976198473288,
+          "changed_10codes": 2164,
+          "largest_connected_change": 2156,
+          "gem_coverage_pixels": 2546.0,
+          "mean_luminance": 0.4164313353550725
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.11684816505574672,
+          "whole_patch_RMS": 0.07648879333296756,
+          "roi_p99": 0.3258308484226795,
+          "changed_10codes": 2410,
+          "largest_connected_change": 2410,
+          "gem_coverage_pixels": 2546.0,
+          "mean_luminance": 0.48030331197862774
+        },
+        "static": {
+          "roi_RGB_RMS": 0.11548015653308272,
+          "whole_patch_RMS": 0.07559329513564574,
+          "roi_p99": 0.31688319790558017,
+          "changed_10codes": 2172,
+          "largest_connected_change": 2162,
+          "gem_coverage_pixels": 2546.0,
+          "mean_luminance": 0.465783411831645
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.11765847648758392,
+          "whole_patch_RMS": 0.07701922308867289,
+          "roi_p99": 0.3083313215764258,
+          "changed_10codes": 2200,
+          "largest_connected_change": 2178,
+          "gem_coverage_pixels": 2546.0,
+          "mean_luminance": 0.4704138000946287
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.11503881137643851,
+          "whole_patch_RMS": 0.0753043906546985,
+          "roi_p99": 0.3062699564381107,
+          "changed_10codes": 2146,
+          "largest_connected_change": 2128,
+          "gem_coverage_pixels": 2546.0,
+          "mean_luminance": 0.4671978161342833
+        }
+      },
+      "tail_mean": 0.05914088176445842,
+      "tail_max": 6.665465810100335
+    },
+    {
+      "size": 64,
+      "phase": 4.95,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.12548320156382903,
+          "whole_patch_RMS": 0.08615501482787183,
+          "roi_p99": 0.43159781616958015,
+          "changed_10codes": 2334,
+          "largest_connected_change": 2327,
+          "gem_coverage_pixels": 2809.75,
+          "mean_luminance": 0.4269087898386187
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.16382803426272713,
+          "whole_patch_RMS": 0.11248204178108037,
+          "roi_p99": 0.5002835693579027,
+          "changed_10codes": 2760,
+          "largest_connected_change": 2760,
+          "gem_coverage_pixels": 2809.75,
+          "mean_luminance": 0.38828972796847777
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.12548320156382903,
+          "whole_patch_RMS": 0.08615501482787183,
+          "roi_p99": 0.43159781616958015,
+          "changed_10codes": 2334,
+          "largest_connected_change": 2327,
+          "gem_coverage_pixels": 2809.75,
+          "mean_luminance": 0.4269087898386187
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.1299901958724093,
+          "whole_patch_RMS": 0.08924945421613807,
+          "roi_p99": 0.3671730151014823,
+          "changed_10codes": 2626,
+          "largest_connected_change": 2625,
+          "gem_coverage_pixels": 2809.75,
+          "mean_luminance": 0.48933861166285664
+        },
+        "static": {
+          "roi_RGB_RMS": 0.12329577620640925,
+          "whole_patch_RMS": 0.08465315910730749,
+          "roi_p99": 0.33019795887236203,
+          "changed_10codes": 2267,
+          "largest_connected_change": 2237,
+          "gem_coverage_pixels": 2809.75,
+          "mean_luminance": 0.4774711477844482
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.11813972134452651,
+          "whole_patch_RMS": 0.08111308380206537,
+          "roi_p99": 0.31623506937002394,
+          "changed_10codes": 2358,
+          "largest_connected_change": 2327,
+          "gem_coverage_pixels": 2809.75,
+          "mean_luminance": 0.48400192136375075
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.1187413626543106,
+          "whole_patch_RMS": 0.08152616232827069,
+          "roi_p99": 0.32295112615025123,
+          "changed_10codes": 2265,
+          "largest_connected_change": 2211,
+          "gem_coverage_pixels": 2809.75,
+          "mean_luminance": 0.48396651037351707
+        }
+      },
+      "tail_mean": 0.036634862333714456,
+      "tail_max": 6.510399978169312
+    },
+    {
+      "size": 64,
+      "phase": 5.87,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.1398570190758604,
+          "whole_patch_RMS": 0.09793012106650249,
+          "roi_p99": 0.4672560604221928,
+          "changed_10codes": 2454,
+          "largest_connected_change": 2452,
+          "gem_coverage_pixels": 2916.75,
+          "mean_luminance": 0.4285184498667718
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.17840153805855968,
+          "whole_patch_RMS": 0.12491960958390332,
+          "roi_p99": 0.5345689230210786,
+          "changed_10codes": 2841,
+          "largest_connected_change": 2837,
+          "gem_coverage_pixels": 2916.75,
+          "mean_luminance": 0.39190035396275863
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.1398570190758604,
+          "whole_patch_RMS": 0.09793012106650249,
+          "roi_p99": 0.4672560604221928,
+          "changed_10codes": 2454,
+          "largest_connected_change": 2452,
+          "gem_coverage_pixels": 2916.75,
+          "mean_luminance": 0.4285184498667718
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.13728401235856308,
+          "whole_patch_RMS": 0.09612846062074984,
+          "roi_p99": 0.4014171918994069,
+          "changed_10codes": 2659,
+          "largest_connected_change": 2659,
+          "gem_coverage_pixels": 2916.75,
+          "mean_luminance": 0.4907205086476185
+        },
+        "static": {
+          "roi_RGB_RMS": 0.13483984221646295,
+          "whole_patch_RMS": 0.09441701360504327,
+          "roi_p99": 0.37874068882002726,
+          "changed_10codes": 2383,
+          "largest_connected_change": 2305,
+          "gem_coverage_pixels": 2916.75,
+          "mean_luminance": 0.4780369590270248
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.13405807995340924,
+          "whole_patch_RMS": 0.09386961116809768,
+          "roi_p99": 0.37430429092321504,
+          "changed_10codes": 2449,
+          "largest_connected_change": 2442,
+          "gem_coverage_pixels": 2916.75,
+          "mean_luminance": 0.48583691154456526
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.132711990361544,
+          "whole_patch_RMS": 0.092927057711941,
+          "roi_p99": 0.3705619022820017,
+          "changed_10codes": 2414,
+          "largest_connected_change": 2396,
+          "gem_coverage_pixels": 2916.75,
+          "mean_luminance": 0.4864820055581221
+        }
+      },
+      "tail_mean": 0.0353076614999441,
+      "tail_max": 6.53335325157348
+    },
+    {
+      "size": 64,
+      "phase": 2.85,
+      "changed_env": true,
+      "metrics": {
+        "ordinary": {
+          "roi_RGB_RMS": 0.08284853142015083,
+          "whole_patch_RMS": 0.05361544607501801,
+          "roi_p99": 0.30636420867338365,
+          "changed_10codes": 2347,
+          "largest_connected_change": 2343,
+          "gem_coverage_pixels": 2548.0,
+          "mean_luminance": 0.41441292009170255
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.12523951682946363,
+          "whole_patch_RMS": 0.08104878198719909,
+          "roi_p99": 0.2862573216301515,
+          "changed_10codes": 2455,
+          "largest_connected_change": 2455,
+          "gem_coverage_pixels": 2548.0,
+          "mean_luminance": 0.48015785335475064
+        },
+        "static": {
+          "roi_RGB_RMS": 0.12774339846555757,
+          "whole_patch_RMS": 0.08266916956120948,
+          "roi_p99": 0.32046806657589305,
+          "changed_10codes": 2266,
+          "largest_connected_change": 2257,
+          "gem_coverage_pixels": 2548.0,
+          "mean_luminance": 0.4642825120782694
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.13327370626120388,
+          "whole_patch_RMS": 0.08624810951721222,
+          "roi_p99": 0.3261676355511598,
+          "changed_10codes": 2277,
+          "largest_connected_change": 2274,
+          "gem_coverage_pixels": 2548.0,
+          "mean_luminance": 0.46829826351148657
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.13271681896218981,
+          "whole_patch_RMS": 0.08588771977416738,
+          "roi_p99": 0.33111601891769443,
+          "changed_10codes": 2272,
+          "largest_connected_change": 2265,
+          "gem_coverage_pixels": 2548.0,
+          "mean_luminance": 0.4646956049036468
+        }
+      },
+      "tail_mean": 0.0530353287616271,
+      "tail_max": 6.605291047675218
+    },
+    {
+      "size": 128,
+      "phase": 0.73,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.10784664864393524,
+          "whole_patch_RMS": 0.0786019497730251,
+          "roi_p99": 0.41749419514907543,
+          "changed_10codes": 7504,
+          "largest_connected_change": 7344,
+          "gem_coverage_pixels": 10711.0,
+          "mean_luminance": 0.4859206601098303
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.14106783026936956,
+          "whole_patch_RMS": 0.10281456724752996,
+          "roi_p99": 0.5021710011694426,
+          "changed_10codes": 8138,
+          "largest_connected_change": 7846,
+          "gem_coverage_pixels": 10711.0,
+          "mean_luminance": 0.4524696696693086
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.10784664864393524,
+          "whole_patch_RMS": 0.0786019497730251,
+          "roi_p99": 0.41749419514907543,
+          "changed_10codes": 7504,
+          "largest_connected_change": 7344,
+          "gem_coverage_pixels": 10711.0,
+          "mean_luminance": 0.4859206601098303
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.11760073843526533,
+          "whole_patch_RMS": 0.08571102998553126,
+          "roi_p99": 0.3506268873175655,
+          "changed_10codes": 8174,
+          "largest_connected_change": 8105,
+          "gem_coverage_pixels": 10711.0,
+          "mean_luminance": 0.5393995868376166
+        },
+        "static": {
+          "roi_RGB_RMS": 0.12207066604324457,
+          "whole_patch_RMS": 0.08896885050892497,
+          "roi_p99": 0.3486322323699479,
+          "changed_10codes": 7635,
+          "largest_connected_change": 7488,
+          "gem_coverage_pixels": 10711.0,
+          "mean_luminance": 0.5296748894764518
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.124890614954825,
+          "whole_patch_RMS": 0.09102411588339525,
+          "roi_p99": 0.3255977778216514,
+          "changed_10codes": 8062,
+          "largest_connected_change": 7928,
+          "gem_coverage_pixels": 10711.0,
+          "mean_luminance": 0.5361383169005867
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.12364425336545987,
+          "whole_patch_RMS": 0.09011572927817259,
+          "roi_p99": 0.3200900210284353,
+          "changed_10codes": 7889,
+          "largest_connected_change": 7715,
+          "gem_coverage_pixels": 10711.0,
+          "mean_luminance": 0.5352041128786205
+        }
+      },
+      "tail_mean": 0.045579242490587764,
+      "tail_max": 6.363724678351378
+    },
+    {
+      "size": 128,
+      "phase": 2.85,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.11140112210324485,
+          "whole_patch_RMS": 0.07911552191796735,
+          "roi_p99": 0.4251809610924105,
+          "changed_10codes": 8917,
+          "largest_connected_change": 8898,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.41756828071234375
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.14755293934023192,
+          "whole_patch_RMS": 0.10479003789219998,
+          "roi_p99": 0.49400443662209065,
+          "changed_10codes": 9692,
+          "largest_connected_change": 9687,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.37404606103862986
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.11140112210324485,
+          "whole_patch_RMS": 0.07911552191796735,
+          "roi_p99": 0.4251809610924105,
+          "changed_10codes": 8917,
+          "largest_connected_change": 8898,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.41756828071234375
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.13212906439448432,
+          "whole_patch_RMS": 0.09383621720088456,
+          "roi_p99": 0.3538949411636089,
+          "changed_10codes": 9791,
+          "largest_connected_change": 9788,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.48272593717872336
+        },
+        "static": {
+          "roi_RGB_RMS": 0.13126167926891769,
+          "whole_patch_RMS": 0.09322021239215841,
+          "roi_p99": 0.3424118655708997,
+          "changed_10codes": 8899,
+          "largest_connected_change": 8821,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.4671444487769648
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.1356946460285226,
+          "whole_patch_RMS": 0.09636844350697703,
+          "roi_p99": 0.339947256699809,
+          "changed_10codes": 8889,
+          "largest_connected_change": 8796,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.47145070607790246
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.13345222589555839,
+          "whole_patch_RMS": 0.0947759080295121,
+          "roi_p99": 0.34241262524402316,
+          "changed_10codes": 8743,
+          "largest_connected_change": 8675,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.4680061405146252
+        }
+      },
+      "tail_mean": 0.06570020128088377,
+      "tail_max": 6.506891808466339
+    },
+    {
+      "size": 128,
+      "phase": 4.95,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.1283553665813226,
+          "whole_patch_RMS": 0.09566095194780576,
+          "roi_p99": 0.4651359706508289,
+          "changed_10codes": 9668,
+          "largest_connected_change": 9639,
+          "gem_coverage_pixels": 11200.0,
+          "mean_luminance": 0.42847458131086613
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.16235476739529256,
+          "whole_patch_RMS": 0.12100009540667096,
+          "roi_p99": 0.528870077445244,
+          "changed_10codes": 10447,
+          "largest_connected_change": 10432,
+          "gem_coverage_pixels": 11200.0,
+          "mean_luminance": 0.38884381489836
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.1283553665813226,
+          "whole_patch_RMS": 0.09566095194780576,
+          "roi_p99": 0.4651359706508289,
+          "changed_10codes": 9668,
+          "largest_connected_change": 9639,
+          "gem_coverage_pixels": 11200.0,
+          "mean_luminance": 0.42847458131086613
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.1409955844392635,
+          "whole_patch_RMS": 0.10508147954492945,
+          "roi_p99": 0.39893228705970524,
+          "changed_10codes": 10430,
+          "largest_connected_change": 10423,
+          "gem_coverage_pixels": 11200.0,
+          "mean_luminance": 0.4919530880214723
+        },
+        "static": {
+          "roi_RGB_RMS": 0.1382931124196955,
+          "whole_patch_RMS": 0.10306737563256682,
+          "roi_p99": 0.3690864062638723,
+          "changed_10codes": 9107,
+          "largest_connected_change": 8899,
+          "gem_coverage_pixels": 11200.0,
+          "mean_luminance": 0.4789014764613638
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.13559981163032256,
+          "whole_patch_RMS": 0.10106010687353167,
+          "roi_p99": 0.3604218755402845,
+          "changed_10codes": 9464,
+          "largest_connected_change": 9388,
+          "gem_coverage_pixels": 11200.0,
+          "mean_luminance": 0.4852550362798347
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.1371948072240028,
+          "whole_patch_RMS": 0.10224882847441102,
+          "roi_p99": 0.36247146316089873,
+          "changed_10codes": 9155,
+          "largest_connected_change": 8903,
+          "gem_coverage_pixels": 11200.0,
+          "mean_luminance": 0.4850228703123078
+        }
+      },
+      "tail_mean": 0.04165302552612426,
+      "tail_max": 6.386572736842194
+    },
+    {
+      "size": 128,
+      "phase": 5.87,
+      "changed_env": false,
+      "metrics": {
+        "gloss": {
+          "roi_RGB_RMS": 0.14020717119551404,
+          "whole_patch_RMS": 0.10651294675112066,
+          "roi_p99": 0.4782965545391805,
+          "changed_10codes": 9951,
+          "largest_connected_change": 9920,
+          "gem_coverage_pixels": 11637.0,
+          "mean_luminance": 0.42973377851753175
+        },
+        "refract": {
+          "roi_RGB_RMS": 0.17612741237411825,
+          "whole_patch_RMS": 0.13380092855205794,
+          "roi_p99": 0.5703282329189195,
+          "changed_10codes": 10912,
+          "largest_connected_change": 10892,
+          "gem_coverage_pixels": 11637.0,
+          "mean_luminance": 0.39199135049033484
+        },
+        "ordinary": {
+          "roi_RGB_RMS": 0.14020717119551404,
+          "whole_patch_RMS": 0.10651294675112066,
+          "roi_p99": 0.4782965545391805,
+          "changed_10codes": 9951,
+          "largest_connected_change": 9920,
+          "gem_coverage_pixels": 11637.0,
+          "mean_luminance": 0.42973377851753175
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.14487256638154913,
+          "whole_patch_RMS": 0.11005716624279092,
+          "roi_p99": 0.41658183934778364,
+          "changed_10codes": 10717,
+          "largest_connected_change": 10703,
+          "gem_coverage_pixels": 11637.0,
+          "mean_luminance": 0.49314161643713145
+        },
+        "static": {
+          "roi_RGB_RMS": 0.14404375891604018,
+          "whole_patch_RMS": 0.10942753564195966,
+          "roi_p99": 0.411806924601632,
+          "changed_10codes": 9428,
+          "largest_connected_change": 9134,
+          "gem_coverage_pixels": 11637.0,
+          "mean_luminance": 0.47931339395621814
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.1450935608987144,
+          "whole_patch_RMS": 0.11022505192965276,
+          "roi_p99": 0.3963602366185152,
+          "changed_10codes": 9894,
+          "largest_connected_change": 9840,
+          "gem_coverage_pixels": 11637.0,
+          "mean_luminance": 0.4868385067822293
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.14518869595962025,
+          "whole_patch_RMS": 0.11029732437898633,
+          "roi_p99": 0.39079961084870396,
+          "changed_10codes": 9702,
+          "largest_connected_change": 9612,
+          "gem_coverage_pixels": 11637.0,
+          "mean_luminance": 0.4874030557647591
+        }
+      },
+      "tail_mean": 0.03177537767077497,
+      "tail_max": 6.341044254444604
+    },
+    {
+      "size": 128,
+      "phase": 2.85,
+      "changed_env": true,
+      "metrics": {
+        "ordinary": {
+          "roi_RGB_RMS": 0.08055135104541347,
+          "whole_patch_RMS": 0.05720644513121709,
+          "roi_p99": 0.281696874700272,
+          "changed_10codes": 9293,
+          "largest_connected_change": 9285,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.41445187307836934
+        },
+        "mean": {
+          "roi_RGB_RMS": 0.12387727551066854,
+          "whole_patch_RMS": 0.08797591191872661,
+          "roi_p99": 0.2873816344121185,
+          "changed_10codes": 9808,
+          "largest_connected_change": 9804,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.480130398939424
+        },
+        "static": {
+          "roi_RGB_RMS": 0.12709232888583616,
+          "whole_patch_RMS": 0.09025919794824049,
+          "roi_p99": 0.32651984163175884,
+          "changed_10codes": 8995,
+          "largest_connected_change": 8949,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.46465653297105386
+        },
+        "2layers": {
+          "roi_RGB_RMS": 0.13154639927025258,
+          "whole_patch_RMS": 0.09342241656282393,
+          "roi_p99": 0.3162726749093512,
+          "changed_10codes": 9031,
+          "largest_connected_change": 8998,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.4682801197937033
+        },
+        "3layers": {
+          "roi_RGB_RMS": 0.13150193498653173,
+          "whole_patch_RMS": 0.09339083864918295,
+          "roi_p99": 0.32712658699666713,
+          "changed_10codes": 8962,
+          "largest_connected_change": 8847,
+          "gem_coverage_pixels": 10170.0,
+          "mean_luminance": 0.46490948474741545
+        }
+      },
+      "tail_mean": 0.06570020128088377,
+      "tail_max": 6.506891808466339
+    }
+  ]
+}
