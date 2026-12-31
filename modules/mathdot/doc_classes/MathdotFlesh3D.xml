@@ -86,7 +86,7 @@
 			Names of bones that the node doesn't know, and what they are: [code]"head"[/code], [code]"neck"[/code], [code]"shoulder"[/code], [code]"chest"[/code], [code]"ribs"[/code], [code]"belly"[/code], [code]"hips"[/code], [code]"upper_arm"[/code], [code]"forearm"[/code], [code]"thigh"[/code], [code]"calf"[/code] or [code]"firm"[/code], for example [code]{ "Bone.012": "belly" }[/code]. Left and right are read from the name.
 		</member>
 		<member name="cell_size" type="float" setter="set_cell_size" getter="get_cell_size" default="0.0">
-			Size of the cells in meters. With [code]0.0[/code] it is 1/64 of the character's height, 2.5 cm for an adult, which gives about 6,000 cells. The work grows with about the fourth power of smaller cells.
+			Size of the cells in meters. With [code]0.0[/code] it is 1/64 of the character's height, 2.5 cm for an adult, which gives about 6,000 cells. The work grows with about the fourth power of smaller cells. Use about half of the automatic size where a hand presses into skin in a close view. Larger cells give way there, but show no dents beside the fingers.
 		</member>
 		<member name="colliders" type="NodePath[]" setter="set_colliders" getter="get_colliders" default="[]">
 			[CollisionShape3D] nodes that press into the flesh, such as a table or a chair. Boxes, spheres, capsules, cylinders (with round ends) and world boundaries work. They count without scale.
@@ -115,8 +115,8 @@
 		<member name="skeleton" type="NodePath" setter="set_skeleton" getter="get_skeleton" default="NodePath(&quot;..&quot;)">
 			The character's [Skeleton3D].
 		</member>
-		<member name="softness" type="float" setter="set_softness" getter="get_softness" default="1.0">
-			Softness of the whole body. At [code]1.0[/code], it is that of relaxed muscle under a layer of fat. At [code]2.0[/code], flesh moves about twice as far and slower. Lower it for tense or slim people. Very stiff flesh costs more.
+		<member name="softness" type="float" setter="set_softness" getter="get_softness" default="1.7">
+			Softness of the whole body. At [code]1.0[/code], it is that of relaxed muscle under a layer of fat, true to life. The default is a little softer, because that is easier to see. At [code]2.0[/code], flesh moves about twice as far as at [code]1.0[/code], and slower. Lower it for tense or slim people. Very stiff flesh costs more.
 		</member>
 		<member name="softness_belly" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
 			Softness of the belly, compared with a usual body. It is multiplied with [member softness].

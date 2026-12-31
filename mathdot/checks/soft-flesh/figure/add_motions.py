@@ -1,4 +1,4 @@
-"""python add_motions.py woman.glb    adds the four movements to the file, 60 frames a second."""
+"""python add_motions.py woman.glb    puts the movements into the file in place of older ones."""
 import sys
 import numpy as np
 from scipy.spatial.transform import Rotation as R
@@ -6,9 +6,14 @@ from glb import Glb
 from motions import CLIPS, bake
 
 g = Glb(sys.argv[1])
+old = [s["input"] for a in g.json.get("animations", []) for s in a["samplers"]]
+if old:  # Movements are the last things in the file.
+	g.json["accessors"], cut = g.json["accessors"][:min(old)], g.json["accessors"][min(old)]["bufferView"]
+	g.blob = g.blob[:g.json["bufferViews"][cut]["byteOffset"]]
+	g.json["bufferViews"] = g.json["bufferViews"][:cut]
 g.json["animations"] = []
 for clip in CLIPS:
-	t, turn, place = bake(clip, g.names, g.parents, g.heads)
+	t, turn, place = bake(clip, g.names, g.parents, g.heads, g.surfaces()["Skin"])
 	t, turn, place = t[::2], turn[::2], place[::2]
 	time = g.add(t, "SCALAR", True)
 	samplers, channels = [], []

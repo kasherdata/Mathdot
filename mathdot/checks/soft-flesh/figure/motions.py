@@ -1,6 +1,7 @@
 """The four movements of the test figure, as functions of time. Used by add_motions.py and by the comparison with real tissue physics."""
 import numpy as np
 from scipy.interpolate import PchipInterpolator
+from scipy.spatial import cKDTree
 from scipy.spatial.transform import Rotation as R
 
 FPS = 120
@@ -101,20 +102,15 @@ def lean():
 
 
 def press():
-	"""Holds one forearm out and presses the other hand into it, slides a little, and lets go."""
-	k = curve([(0, 0), (0.2, 0), (0.9, 1), (3.1, 1), (3.8, 0), (4, 0)])
-	deep = curve([(0, 0.10), (1.0, 0.10), (1.35, 0.056), (2.2, 0.050), (2.5, 0.062), (2.75, 0.10), (4, 0.10)])
-	slide = curve([(0, 0), (1.4, 0), (1.9, 0.03), (2.3, -0.01), (4, 0)])
+	"""One forearm is held out. The other hand takes hold of it with the other hand, squeezes twice, and lets go."""
+	# How far the hand is from the skin of the unpressed arm, in meters. Below zero it presses.
+	gap = curve([(0, 0.07), (0.3, 0.07), (0.7, 0.002), (0.85, 0.0), (1.15, -0.013), (1.6, -0.013), (1.85, -0.001), (2.15, -0.013), (2.6, -0.013), (2.85, 0.0), (3.3, 0.07), (4, 0.07)])
 	def pose(t):
-		o, w = 0 * k(t), k(t)
-		elbow = np.concatenate([o + 0.25, o + 1.00, o + 0.21], 1)
-		hand = np.concatenate([o + 0.12, o + 1.03, o + 0.43], 1)
-		spot = elbow * 0.5 + hand * 0.5
-		# The palm lies about 7 cm beyond the wrist, along the other forearm's way.
-		way = np.array([0.93, -0.05, 0.36]) / np.linalg.norm([0.93, -0.05, 0.36])
-		wrist = spot - way * 0.075 + np.array([0, 1, 0]) * (deep(t) + 0.012) + (hand - elbow) * slide(t) * 3
-		other = np.concatenate([o - 0.42, o + 1.12, o + 0.30], 1)
-		return {"reach Left": (elbow, hand, w), "reach Right": (other * [-1, 1, 1], wrist * [-1, 1, 1], w), "hand Right": (np.tile(way, (len(t), 1)), w), "lean": np.concatenate([w * 0.06, -0.05 * w, o], 1)}
+		o = np.zeros((len(t), 1))
+		w = o + 1
+		elbow = np.concatenate([o + 0.32, o + 0.95, o + 0.16], 1)
+		hand = np.concatenate([o + 0.07, o + 1.06, o + 0.36], 1)
+		return {"reach Left": (elbow, hand, w), "grip Right": (gap(t)[:, 0], w), "lean": np.concatenate([w * 0.06, -0.05 * w, o], 1)}
 	return 4.0, pose
 
 
@@ -134,11 +130,125 @@ TABLE, STOOL = 0.93, 0.44  # Heights of their tops.
 CLIPS = {"shake": shake, "gesture": gesture, "stomp": stomp, "stop": stop, "lean": lean, "press": press, "sit": sit}
 
 
-def bake(clip, names, parents, heads):
-	"""Turns and places of all bones, in the space of the figure: times, rotation matrices [frame, bone, 3, 3], positions [frame, bone, 3]."""
+class Grip:
+	"""A hand that takes hold of the other forearm. It is laid on the real skin of the arm, and each finger closes until it touches."""
+
+	def __init__(self, names, heads, skin, side, gap, k, elbow, arm):
+		self.side, self.gap, self.k, self.n = side, gap, k, len(gap)
+		i = {b: j for j, b in enumerate(names)}
+		other = "Left" if side == "Right" else "Right"
+		at, _, tri, bones, weights = skin
+		at, tri = at.astype(float), tri.reshape(-1, 3)
+		self.elbow, self.arm = elbow, arm
+		# Everything is worked out once, in the space of the resting arm that is held.
+		start, end = heads[i[other + "LowerArm"]], heads[i[other + "Hand"]]
+		share = lambda *b: (weights * np.isin(bones, [i[x] for x in b])).sum(1)
+		normal = np.zeros_like(at)
+		c = np.cross(at[tri[:, 1]] - at[tri[:, 0]], at[tri[:, 2]] - at[tri[:, 0]])
+		for j in range(3):
+			np.add.at(normal, tri[:, j], c)
+		normal /= np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-12)
+		held = share(other + "LowerArm", other + "UpperArm", other + "Hand") > 0.7
+		tree, q, qn = cKDTree(at[held]), at[held], normal[held]
+
+		def outside(x):
+			_, near = tree.query(x, 3)
+			return np.einsum("nki,nki->nk", x[:, None] - q[near], qn[near]).mean(1)
+
+		middle = self.arm[self.n // 2].inv()
+		f = (end - start) / np.linalg.norm(end - start)
+		across = middle.apply([0.95, 0.0, 0.3])
+		across -= f * (across @ f)
+		across /= np.linalg.norm(across)
+		up = np.cross(f, across)
+		up *= np.sign(up @ middle.apply([0, 1, 0]))
+		joint = lambda b: heads[i[side + b]]
+		wrist = joint("Hand")
+		d = joint("MiddleProximal") - wrist
+		length = np.linalg.norm(d)
+		d /= length
+		wide = joint("IndexProximal") - joint("LittleProximal")
+		palm = np.cross(d, wide)
+		palm *= np.sign(palm @ (joint("MiddleDistal") - joint("MiddleProximal") - d * (d @ (joint("MiddleDistal") - joint("MiddleProximal")))))
+		palm /= np.linalg.norm(palm)
+		frame = lambda a, b: np.stack([a, b, np.cross(a, b)], 1)
+		self.hand = R.from_matrix(frame(across, -up) @ frame(d, palm).T)
+		axis = np.cross(across, -up)
+		palm_skin = at[share(side + "Hand", side + "ThumbMetacarpal") > 0.6] - wrist
+		base = start + (end - start) * 0.36 + across * (0.024 - length)
+		chains = [(["%s%s%s" % (side, x, y) for y in ("Proximal", "Intermediate", "Distal")], axis, 80) for x in ("Index", "Middle", "Ring", "Little")]
+		thumb = self.hand.apply(joint("ThumbDistal") - joint("ThumbProximal"))
+		a = np.cross(thumb, -up)
+		chains.append(([side + "ThumbProximal", side + "ThumbDistal"], a / np.linalg.norm(a), 50))
+		self.gaps = np.array([-0.013, 0.0, 0.07])
+		self.places, self.curls, self.axes = [], {b: [] for c in chains for b in c[0]}, {b: c[1] for c in chains for b in c[0]}
+		last = {}
+		for gap in (0.0, -0.013):
+			h = 0.12
+			while outside(base + up * h + self.hand.apply(palm_skin)).min() > gap:
+				h -= 0.0005
+			place = base + up * h
+			self.places.insert(0, place)
+			for chain, axis, most in chains:
+				# Every pose of the finger, by how far it is bent at the knuckle and in each joint after it.
+				skins = [at[share(b) > 0.5][::3] - heads[i[b]] for b in chain]
+				best = 1e9
+				for first in range(-60, 72, 4):
+					for more in range(-8, most, 4):
+						# Pressing bends a finger only a little further. It must not end up on the other side of the arm.
+						if chain[0] in last and max(abs(first - last[chain[0]][0]), abs(more - last[chain[0]][1])) > 16:
+							continue
+						root, touch = place + self.hand.apply(heads[i[chain[0]]] - wrist), []
+						for j, b in enumerate(chain):
+							turn = R.from_rotvec(axis * np.radians(first + more * j)) * self.hand
+							touch.append(outside(root + turn.apply(skins[j])).min() - gap * 0.6)
+							if touch[-1] < -0.003:
+								break
+							if j + 1 < len(chain):
+								root = root + turn.apply(heads[i[chain[j + 1]]] - heads[i[b]])
+						if len(touch) < len(chain):
+							continue
+						near = last.get(chain[0], (0, 15))
+						bad = sum(min(x, 0.03) ** 2 for x in touch) + 1e-8 * ((first - near[0]) ** 2 + (more - near[1]) ** 2)
+						if bad < best:
+							best, found = bad, (first, more)
+				last[chain[0]] = found
+				for j, b in enumerate(chain):
+					self.curls[b].insert(0, found[0] + found[1] * j)
+		self.places.append(base + up * (h + 0.082))
+		for chain, axis, most in chains:  # A little open, on the way.
+			for j, b in enumerate(chain):
+				self.curls[b].append(self.curls[b][1] * 0.6 - 8)
+		self.start, self.low, self.wrist = start, joint("LowerArm"), wrist
+
+	def between(self, values):
+		values = np.array(values, float).reshape(len(self.gaps), -1)
+		return np.stack([np.interp(self.gap, self.gaps, v) for v in values.T], 1)
+
+	def reach(self):
+		mirror = [1.0 if self.side == "Left" else -1.0, 1, 1]
+		wrist = self.elbow + self.arm.apply(self.between(self.places) - self.start)
+		return np.tile([0.46, 1.08, 0.12], (self.n, 1)), wrist * mirror, self.k
+
+	def close(self, turn, extra):
+		low = turn[self.side + "LowerArm"]
+		way = (self.wrist - self.low) / np.linalg.norm(self.wrist - self.low)
+		q = (low.inv() * self.arm * self.hand).as_quat()
+		q *= np.sign(q[:, 3:])
+		twist = 2 * np.arctan2(q[:, :3] @ way, q[:, 3])[:, None]
+		turn[self.side + "LowerArm"] = low = low * R.from_rotvec(way * twist * 0.6 * self.k)
+		mix = lambda a, b: a * R.from_rotvec((a.inv() * b).as_rotvec() * self.k)
+		turn[self.side + "Hand"] = mix(low, self.arm * self.hand)
+		for b, angles in self.curls.items():
+			extra[b] = mix(turn[self.side + "Hand"], self.arm * R.from_rotvec(self.axes[b] * np.radians(self.between(angles))) * self.hand)
+
+
+def bake(clip, names, parents, heads, skin=None):
+	"""skin is Glb.surfaces()["Skin"], needed when a hand takes hold of an arm. Turns and places of all bones, in the space of the figure: times, rotation matrices [frame, bone, 3, 3], positions [frame, bone, 3]."""
 	length, pose_at = CLIPS[clip]()
 	t = np.arange(round(length * FPS) + 1) / FPS
 	pose, n, i = pose_at(t), len(t), {b: k for k, b in enumerate(names)}
+	extra = {}
 	turn = {b: R.identity(n) for b in names}  # In the space of the figure. Every bone rests unturned.
 	lean = pose.get("lean", np.zeros((n, 3)))
 	for b, share in (("Hips", 0.15), ("Spine", 0.45), ("Chest", 0.75), ("UpperChest", 1.0), ("Neck", 0.7), ("Head", 0.45)):
@@ -148,11 +258,15 @@ def bake(clip, names, parents, heads):
 	for s, sign in SIDES:
 		mirror = np.array([sign, 1, 1])
 		u, f = pose.get("arm " + s, (np.tile(HANG_U, (n, 1)), np.tile(HANG_F, (n, 1))))
+		reaches = pose.get("reach " + s)
 		chest, up, low, hand = turn["UpperChest"], heads[i[s + "UpperArm"]], heads[i[s + "LowerArm"]], heads[i[s + "Hand"]]
 		turn[s + "Shoulder"] = chest
-		if "reach " + s in pose:
+		if "grip " + s in pose:
+			grip = Grip(names, heads, skin, s, *pose["grip " + s], *held)
+			reaches = grip.reach()
+		if reaches:
 			# Elbow and hand go to places in the world. The bones keep their length.
-			elbow, wrist, k = pose["reach " + s]
+			elbow, wrist, k = reaches
 			top = place["Hips"] + turn["Hips"].apply(heads[i["Spine"]] - heads[i["Hips"]])
 			for a, b in (("Spine", "Chest"), ("Chest", "UpperChest"), ("UpperChest", s + "UpperArm")):
 				top = top + turn[a].apply(heads[i[b]] - heads[i[a]])
@@ -171,6 +285,10 @@ def bake(clip, names, parents, heads):
 		turn[s + "UpperArm"] = chest * between(np.tile(low - up, (n, 1)), u * mirror)
 		turn[s + "LowerArm"] = chest * between(np.tile(hand - low, (n, 1)), f * mirror)
 		turn[s + "Hand"] = turn[s + "LowerArm"]
+		if reaches:
+			held = top + turn[s + "UpperArm"].apply(low - up), turn[s + "LowerArm"]  # Where this forearm is, for the other hand.
+		if "grip " + s in pose:
+			grip.close(turn, extra)
 		if "hand " + s in pose:
 			way, k = pose["hand " + s]
 			rest = heads[i[s + "MiddleProximal"]] - hand
@@ -197,5 +315,5 @@ def bake(clip, names, parents, heads):
 		if b not in place:
 			place[b] = place[names[p]] + turn[names[p]].apply(heads[i[b]] - heads[p])
 		if p >= 0 and ("Thumb" in b or b.endswith(("Proximal", "Intermediate", "Distal"))):
-			turn[b] = turn[names[p]]
+			turn[b] = extra.get(b, turn[names[p]])
 	return t, np.stack([turn[b].as_matrix() for b in names], 1), np.stack([place[b] for b in names], 1)

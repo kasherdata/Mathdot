@@ -133,6 +133,7 @@ layout(push_constant, std430) uniform Params {
 params;
 
 #define FLAG_RESTART 1u // Forget everything.
+#define PRESS 28.0
 #define FLAG_JUMPED 2u // Moved to another place, which is not a movement.
 
 #ifdef MODE_PREPARE
@@ -242,7 +243,14 @@ void main() {
 			float gap = out_way.w + p.outside;
 			if (gap < 0.03 && gap > -0.12) {
 				vec3 normal = out_way.xyz * turn;
-				add_wall(s.walls, vec4(normal, dot(normal, s.moved.xyz) - gap), s.moved.xyz);
+				float way = dot(normal, s.moved.xyz) - gap;
+				// The skin lies between points at its surface and deeper ones, which give way less. So those outside go a little too far.
+				way += way > 0.0 ? min(way * min(params.cell_size * PRESS, 0.7), 0.006) : 0.0;
+				if (kind == 0 && way > 0.04) {
+					// A limb that passes right through another one must not drag its flesh along.
+					way = max(0.12 - 2.0 * way, 0.0);
+				}
+				add_wall(s.walls, vec4(normal, way), s.moved.xyz);
 			}
 		}
 	}

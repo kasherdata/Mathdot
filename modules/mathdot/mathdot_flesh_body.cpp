@@ -356,9 +356,9 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 				if (state[to] == AIR && round > 6) {
 					continue;
 				}
-				const float far = Vector3(next - source).length();
-				if (far < distance[to] - 1e-4f) {
-					distance[to] = far;
+				const float apart = Vector3(next - source).length();
+				if (apart < distance[to] - 1e-4f) {
+					distance[to] = apart;
 					nearest[to] = nearest[from];
 					next_front.push_back(to);
 				}
@@ -413,7 +413,7 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 	};
 	LocalVector<Segment> segments;
 	const Part chain[2][2] = { { PART_UPPER_ARM, PART_FOREARM }, { PART_THIGH, PART_CALF } };
-	const float thick[2][2] = { { 0.016f, 0.020f }, { 0.022f, 0.022f } };
+	const float thick[2][2] = { { 0.016f, 0.014f }, { 0.022f, 0.022f } };
 	const float joint[2][2] = { { 0.040f, 0.032f }, { 0.0f, 0.052f } };
 	for (int side = -1; side <= 1; side += 2) {
 		for (int limb = 0; limb < 2; limb++) {
@@ -548,18 +548,18 @@ String MathdotFleshBody::build(const LocalVector<Skin> &p_skin, const LocalVecto
 				points[which].at = corner + Vector3(at) * cell_size;
 				// Distance from the skin, by the small cells that meet here.
 				const Vector3i around = (at * 2).clamp(Vector3i(1, 1, 1), fs - Vector3i(1, 1, 1));
-				float far = 1e10f;
+				float apart = 1e10f;
 				bool in = false;
 				for (int n = 0; n < 8; n++) {
-					const uint32_t small = index_of(around - Vector3i(n >> 2 & 1, n >> 1 & 1, n & 1));
-					if (nearest[small] >= 0) {
-						const Shell &one = shell[nearest[small]];
-						far = MIN(far, points[which].at.distance_to(one.sum / one.samples));
+					const uint32_t part_cell = index_of(around - Vector3i(n >> 2 & 1, n >> 1 & 1, n & 1));
+					if (nearest[part_cell] >= 0) {
+						const Shell &one = shell[nearest[part_cell]];
+						apart = MIN(apart, points[which].at.distance_to(one.sum / one.samples));
 					}
-					in = in || (state[small] != AIR && shell_of[small] < 0);
+					in = in || (state[part_cell] != AIR && shell_of[part_cell] < 0);
 				}
-				points[which].outside = in ? -far : far;
-				points[which].near_skin = far < cell_size * 1.3f;
+				points[which].outside = in ? -apart : apart;
+				points[which].near_skin = apart < cell_size * 1.3f;
 			}
 			Point &point = points[which];
 			cells[c].points[k] = which;
@@ -602,6 +602,7 @@ void MathdotFleshBody::_make_limbs(const LocalVector<Skin> &p_skin) {
 		}
 		Limb limb;
 		limb.bone = p_bone;
+		limb.bone_to = p_bone;
 		limb.radius_from = (total[0] > 0.0 ? sum[0] / total[0] : sum[1] / total[1]) * 0.95;
 		limb.radius_to = (total[1] > 0.0 ? sum[1] / total[1] : sum[0] / total[0]) * 0.95;
 		const Vector3 way = (p_to - p_from).normalized();
@@ -609,37 +610,121 @@ void MathdotFleshBody::_make_limbs(const LocalVector<Skin> &p_skin) {
 		limb.to = p_to - way * MIN(limb.radius_to * p_tuck, p_from.distance_to(p_to) * 0.4f);
 		limbs.push_back(limb);
 	};
+	// A hand: rods side by side for the palm, and one for each finger.
+	const auto make_hand = [&](int p_hand) {
+		const uint32_t first = limbs.size();
+		for (uint32_t i = p_hand + 1; i < bones.size(); i++) {
+			if (bones[i].parent != p_hand) {
+				continue;
+			}
+			int last = i;
+			for (uint32_t j = i + 1; j < bones.size(); j++) {
+				if (bones[j].parent == last) {
+					last = j;
+				}
+			}
+			if (last == int(i)) {
+				continue; // A place to hold a sword, or the like.
+			}
+			Limb palm;
+			palm.bone = p_hand;
+			palm.bone_to = p_hand;
+			palm.from = bones[p_hand].rest.lerp(bones[i].rest, 0.3f);
+			palm.to = bones[i].rest;
+			Limb finger;
+			finger.bone = i;
+			finger.bone_to = last;
+			finger.from = bones[i].rest;
+			finger.to = bones[last].rest + (bones[last].rest - bones[bones[last].parent].rest) * 0.7f; // Up to the tip.
+			limbs.push_back(palm);
+			limbs.push_back(finger);
+		}
+		// How thick each of them is. The nearest rod gets each point of the skin.
+		LocalVector<LocalVector<float>> distances; // Two for each: near its start and near its end.
+		distances.resize((limbs.size() - first) * 2);
+		LocalVector<bool> own;
+		own.resize_initialized(bones.size());
+		own[p_hand] = true;
+		for (uint32_t i = p_hand + 1; i < bones.size(); i++) {
+			own[i] = bones[i].parent >= 0 && own[bones[i].parent];
+		}
+		for (const Skin &skin : p_skin) {
+			float weight = 0.0f;
+			for (int i = 0; i < 8; i++) {
+				weight += own[skin.bones[i]] ? skin.weights[i] : 0.0f;
+			}
+			if (weight < 0.9f) {
+				continue;
+			}
+			float nearest = 1e10f;
+			int which = -1;
+			for (uint32_t i = first; i < limbs.size(); i++) {
+				const float t = along_segment(skin.at, limbs[i].from, limbs[i].to);
+				const float distance = to_segment(skin.at, limbs[i].from, limbs[i].to);
+				if (distance < nearest && t > -0.15f && t < 1.0f) {
+					nearest = distance;
+					which = (i - first) * 2 + (t > 0.5f);
+				}
+			}
+			if (which >= 0) {
+				distances[which].push_back(nearest);
+			}
+		}
+		float longest = 0.0f;
+		for (uint32_t i = first; i < limbs.size(); i += 2) {
+			longest = MAX(longest, limbs[i].from.distance_to(limbs[i].to));
+		}
+		uint32_t kept = first;
+		const uint32_t rods = limbs.size() - first;
+		for (uint32_t i = 0; i < rods; i++) {
+			Limb limb = limbs[first + i];
+			if (i % 2 == 0 && limb.from.distance_to(limb.to) < longest * 0.6f) {
+				continue; // The root of the thumb lies in the palm.
+			}
+			LocalVector<float> &start = distances[i * 2];
+			LocalVector<float> &end = distances[i * 2 + 1];
+			if (start.size() + end.size() < 4 || kept >= 29) { // The trunk needs the last three.
+				continue;
+			}
+			// Palms are wider than thick, so the thin half counts.
+			const float share = i % 2 == 0 ? 0.5f : 0.7f;
+			start.sort();
+			end.sort();
+			limb.radius_from = start.is_empty() ? end[uint32_t(end.size() * share)] : start[uint32_t(start.size() * share)];
+			limb.radius_to = end.is_empty() ? limb.radius_from : end[uint32_t(end.size() * share)];
+			// Skin of a neighbor can lie beside the end of a bent finger.
+			limb.radius_to = MIN(limb.radius_to, limb.radius_from);
+			limb.radius_from = MIN(limb.radius_from, limb.radius_to * 1.5f);
+			limbs[kept++] = limb;
+		}
+		limbs.resize(kept);
+	};
+	LocalVector<int> hands;
 	for (uint32_t i = 0; i < bones.size(); i++) {
 		const Part part = bones[i].part;
 		if ((part == PART_UPPER_ARM || part == PART_FOREARM || part == PART_THIGH || part == PART_CALF) && int(i) == _find(part, bones[i].side) && bones[i].side != 0) {
 			// To the first bone of the next part.
 			for (uint32_t j = i + 1; j < bones.size(); j++) {
 				if (bones[j].side == bones[i].side && bones[j].part != part && bones[j].parent >= 0 && bones[bones[j].parent].part == part && bones[bones[j].parent].side == bones[i].side) {
+					if (part == PART_FOREARM) {
+						hands.push_back(j);
+					}
 					measure(i, bones[i].rest, bones[j].rest, 0.0f);
 					break;
 				}
 			}
-		} else if (part == PART_FIRM && bones[i].side != 0 && bones[i].parent >= 0) {
-			// Palms, fingers and feet: from each bone to its longest child, or a little beyond its start if it has none.
-			Vector3 to = bones[i].rest + (bones[i].rest - bones[bones[i].parent].rest) * 0.8f;
-			float longest = 0.0f;
+		} else if (part == PART_FIRM && bones[i].side != 0 && bones[i].parent >= 0 && bones[bones[i].parent].part == PART_CALF) {
+			// A foot, with its toes.
 			for (uint32_t j = i + 1; j < bones.size(); j++) {
-				if (bones[j].parent == int(i) && bones[j].rest.distance_to(bones[i].rest) > longest) {
-					longest = bones[j].rest.distance_to(bones[i].rest);
-					to = bones[j].rest;
+				if (bones[j].parent == int(i)) {
+					measure(i, bones[i].rest, bones[j].rest + (bones[j].rest - bones[i].rest) * 0.8f, 1.0f);
+					break;
 				}
-			}
-			const bool palm = bones[bones[i].parent].part != PART_FIRM;
-			const bool finger = bones[bones[i].parent].part == PART_FIRM && longest == 0.0f;
-			if (palm || finger) {
-				// The last two bones of a finger as one.
-				Vector3 from = bones[i].rest;
-				if (finger && bones[bones[i].parent].part == PART_FIRM) {
-					from = bones[bones[i].parent].rest.lerp(bones[i].rest, 0.5f);
-				}
-				measure(i, from, to, 1.0f);
 			}
 		}
+	}
+	for (const int hand : hands) {
+		make_hand(hand);
 	}
 	// The trunk: capsules that lie across.
 	const Part trunk[3] = { PART_CHEST, PART_BELLY, PART_HIPS };
@@ -648,28 +733,38 @@ void MathdotFleshBody::_make_limbs(const LocalVector<Skin> &p_skin) {
 		if (bone < 0 || limbs.size() >= 32) {
 			continue;
 		}
+		// The belly blends into its neighbors, and little skin belongs to it alone. So take what lies between it and the bone above.
+		float top = bones[bone].rest.y;
+		for (uint32_t i = bone + 1; i < bones.size() && part == PART_BELLY; i++) {
+			if (bones[i].side == 0 && bones[i].part != PART_BELLY) {
+				top = bones[i].rest.y;
+				break;
+			}
+		}
 		AABB box;
-		bool any = false;
+		uint32_t count = 0;
 		for (const Skin &skin : p_skin) {
 			float weight = 0.0f;
 			for (int i = 0; i < 8; i++) {
-				weight += bones[skin.bones[i]].part == part ? skin.weights[i] : 0.0f;
+				const Part of = bones[skin.bones[i]].part;
+				const bool belongs = part == PART_BELLY ? of >= PART_CHEST && of <= PART_HIPS && skin.at.y > bones[bone].rest.y && skin.at.y < top : of == part;
+				weight += belongs ? skin.weights[i] : 0.0f;
 			}
 			if (weight < 0.7f) {
 				continue;
 			}
-			if (any) {
+			if (count++ > 0) {
 				box.expand_to(skin.at);
 			} else {
 				box = AABB(skin.at, Vector3());
-				any = true;
 			}
 		}
-		if (!any) {
+		if (count < 8) {
 			continue;
 		}
 		Limb limb;
 		limb.bone = bone;
+		limb.bone_to = bone;
 		const float radius = box.size.z * 0.5f * 0.9f;
 		const Vector3 middle = box.get_center();
 		const float reach = MAX(box.size.x * 0.5f * 0.92f - radius, 0.0f);

@@ -167,11 +167,11 @@ TEST_CASE("[MathdotFlesh] The skin follows the cage without edges") {
 
 TEST_CASE("[MathdotFlesh] A model in centimeters gets the same cage") {
 	String wrong;
-	const MathdotFleshBody small = make_limb(wrong);
+	const MathdotFleshBody little = make_limb(wrong);
 	REQUIRE(wrong.is_empty());
-	const MathdotFleshBody large = make_limb(wrong, 100.0f);
+	const MathdotFleshBody big = make_limb(wrong, 100.0f);
 	REQUIRE(wrong.is_empty());
-	CHECK(Math::abs(int(small.cells.size()) - int(large.cells.size())) < int(small.cells.size()) / 20);
+	CHECK(Math::abs(int(little.cells.size()) - int(big.cells.size())) < int(little.cells.size()) / 20);
 }
 
 TEST_CASE("[MathdotFlesh] Says what is wrong instead of failing") {

@@ -103,6 +103,7 @@ public:
 		float radius_from = 0.0f;
 		float radius_to = 0.0f;
 		int bone = 0;
+		int bone_to = 0; // Moves the other end. The same bone, except for fingers.
 	};
 
 	// One thing that a point of a mesh follows.

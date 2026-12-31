@@ -633,7 +633,7 @@ void MathdotFlesh3D::_before_draw() {
 		for (const MathdotFleshBody::Limb &limb : body.limbs) {
 			const Transform3D bone = Transform3D(to_world.basis, Vector3()) * pose[limb.bone] * rest_inverse[limb.bone];
 			const Vector3 a = bone.xform(limb.from);
-			const Vector3 b = bone.xform(limb.to);
+			const Vector3 b = (Transform3D(to_world.basis, Vector3()) * pose[limb.bone_to] * rest_inverse[limb.bone_to]).xform(limb.to);
 			add_shape({ float(a.x), float(a.y), float(a.z), limb.radius_from * built_scale, float(b.x), float(b.y), float(b.z), limb.radius_to * built_scale,
 					float(limb.from.x), float(limb.from.y), float(limb.from.z), 0.0f, float(limb.to.x), float(limb.to.y), float(limb.to.z), 1.0f });
 		}
@@ -649,8 +649,8 @@ void MathdotFlesh3D::_before_draw() {
 		}
 	}
 	while (shapes.size() < 32 * MathdotFleshSolver::SHAPE_FLOATS && !colliders.is_empty()) {
-		const float far = -1000.0f;
-		add_shape({ 0, 0, 0, far, 0, 0, 0, far, 0, 0, 0, 0, 0, 0, 0, 0 });
+		const float unused = -1000.0f; // The radius of a shape that touches nothing.
+		add_shape({ 0, 0, 0, unused, 0, 0, 0, unused, 0, 0, 0, 0, 0, 0, 0, 0 });
 	}
 	for (int i = 0; i < colliders.size(); i++) {
 		const CollisionShape3D *collider = Object::cast_to<CollisionShape3D>(get_node_or_null(colliders[i]));
@@ -844,6 +844,7 @@ Dictionary MathdotFlesh3D::get_info() const {
 	for (const MathdotFleshBody::Limb &limb : body.limbs) {
 		Dictionary one;
 		one["bone"] = body.bones[limb.bone].name;
+		one["bone_to"] = body.bones[limb.bone_to].name;
 		one["from"] = limb.from;
 		one["to"] = limb.to;
 		one["radius_from"] = limb.radius_from;

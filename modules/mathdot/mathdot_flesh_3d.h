@@ -116,7 +116,7 @@ class MathdotFlesh3D : public Node {
 
 	NodePath skeleton_path = NodePath("..");
 	bool active = true;
-	float softness = 1.0f;
+	float softness = 1.7f;
 	float part_softness[MathdotFleshBody::PART_MAX];
 	float damping = 1.0f;
 	float gravity = 1.0f;

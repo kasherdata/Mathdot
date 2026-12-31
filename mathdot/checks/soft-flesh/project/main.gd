@@ -3,12 +3,12 @@ extends Node3D
 ##
 ## clip=NAME      shake, gesture, stomp, stop, lean, press or sit
 ## show=both      both (stiff on the left, soft on the right), soft, stiff, or off (the node is there, but not active)
-## third=softer   a third picture beside them: softer (softness 1.7) or fine (cells of half the size)
-## cam=NAME       auto (default), body, arm, belly, legs, face
+## third=softer   a third picture beside them: softer (softness 1.7, give soft=1 to the other) or fine (cells of half the size)
+## cam=NAME       auto (default), body, arm, belly, legs, face, press2 (the hand from the other side)
 ## film=FOLDER    saves every frame. every=N, from=SECONDS, to=SECONDS
 ## speed=X        plays slower or faster
 ## cell=X         size of the cage's cells in meters (0 is automatic). steps=X more steps
-## soft=X         softness. gravity=X, damping=X
+## soft=X         softness, 1.7 if left out. gravity=X, damping=X
 ## moves=FILE     writes how far the cage has moved in each frame
 ## hop=SECONDS    the figure is moved 3 m aside at that time. pause=SECONDS stops the tree for a second
 ## people=N       this many soft figures, for timing. seconds=N prints the frame times
@@ -37,7 +37,8 @@ const VIEWS := {
 	"stomp": [Vector3(-1.0, 0.95, 2.3), Vector3(-0.03, 0.66, 0.05), 20.0],
 	"stop": [Vector3(1.9, 1.05, 1.7), Vector3(0, 0.78, 0.03), 22.0],
 	"lean": [Vector3(1.05, 1.0, 1.05), Vector3(0.1, 0.98, 0.36), 32.0],
-	"press": [Vector3(1.0, 1.42, 1.05), Vector3(0.14, 1.02, 0.34), 18.0],
+	"press": [Vector3(0.62, 1.40, 0.80), Vector3(0.150, 1.068, 0.265), 9.6],
+	"press2": [Vector3(0.10, 1.22, 1.10), Vector3(0.165, 1.068, 0.26), 8.8],
 	"sit": [Vector3(1.8, 0.75, 0.9), Vector3(0, 0.58, -0.12), 34.0],
 	"arm": [Vector3(0.6, 1.33, 1.7), Vector3(0.33, 1.26, 0.05), 11.5],
 	"face": [Vector3(0.25, 1.5, 0.75), Vector3(0, 1.47, 0.05), 28.0],
@@ -109,7 +110,7 @@ func add_figure(at: Vector3, soft: bool, label := "") -> void:
 		flesh.cell_size = float(value("cell", "0"))
 		flesh.steps_scale = float(value("steps", "1"))
 		flesh.active = value("show", "both") != "off"
-		flesh.softness = float(value("soft", "1"))
+		flesh.softness = float(value("soft", "1.7"))
 		flesh.gravity = float(value("gravity", "1"))
 		flesh.damping = float(value("damping", "1"))
 		if label == "Softer":
@@ -155,6 +156,8 @@ func _ready() -> void:
 
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-42, 62, 0)
+	if clip == "press":
+		sun.rotation_degrees = Vector3(-24, 88, 0) # Light along the arm shows the dents.
 	sun.light_energy = 1.25
 	sun.light_color = Color(1.0, 0.95, 0.88)
 	sun.shadow_enabled = true
@@ -172,7 +175,7 @@ func _ready() -> void:
 	world.environment.background_color = Color(0.13, 0.145, 0.17)
 	world.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	world.environment.ambient_light_color = Color(0.55, 0.62, 0.72)
-	world.environment.ambient_light_energy = 0.75
+	world.environment.ambient_light_energy = 0.75 if clip != "press" else 0.5
 	world.environment.tonemap_mode = Environment.TONE_MAPPER_AGX
 	add_child(world)
 	var ground := MeshInstance3D.new()
