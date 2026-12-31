@@ -1,5 +1,6 @@
 """Sequential PC-only runner. Requires explicit externally queried adapter capability; never edits source project."""
 import argparse,json,re,shutil,subprocess,tempfile,pathlib,math
+from analyze import compare
 P=pathlib.Path(__file__).resolve().parent
 def parse_cap(args):
     raw=pathlib.Path(args.capability).read_bytes()
@@ -83,7 +84,6 @@ def main():
             summary.append(data);(out/"summary.json").write_text(json.dumps(summary,indent=2))
             print(tag,data["gpu_median_ms"],"ms",flush=True)
             if scene=="calibration" and mode=="calibration":
-                from analyze import compare
                 check=compare(out,summary[0],data)
                 (out/"calibration.json").write_text(json.dumps(check,indent=2))
                 if not check["calibration_pattern_suggested_pass"]:raise SystemExit("Calibration heuristic failed; inspect orientation, rate bins, hardware capture before any other rows")
