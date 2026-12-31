@@ -15,6 +15,7 @@ ROOTED=int(args[7])if len(args)>7 else 0
 STUDIO=int(args[8])if len(args)>8 else 0
 MASK=int(args[9])if len(args)>9 else 0
 SEED=int(args[10])if len(args)>10 else 1742
+CLEAR=int(args[11])if len(args)>11 else 0
 RNG=np.random.default_rng(82391)
 HEAD=np.array([.086,.080,.105]);Z0=.205
 def unit(x):
@@ -71,6 +72,11 @@ def strand(g,i,t):
   rel=q0-np.array([0,0,Z0]);anchor=np.array([0,0,Z0])+rel/np.linalg.norm(rel/HEAD)
   anchor-=unit(rel/HEAD**2)*.00018
   q+=(anchor-q0)[None,:]*(1-ss(t/.075))[:,None]
+ if CLEAR:
+  rel=q-np.array([0,0,Z0]);level=np.linalg.norm(rel/HEAD,axis=1);length=np.linalg.norm(rel,axis=1)
+  target=1+(rad+.0004)/min(HEAD);x=length*(target/level-1);eps=.00005
+  corr=np.where(x<=-eps,0,np.where(x>=eps,x,(x+eps)**2/(4*eps)))*ss(t/.075)
+  q+=unit(rel)*corr[:,None]
  return q,rad
 def clear():
  bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
@@ -129,6 +135,8 @@ def curves(dense=True,matched=False):
  co=bpy.data.hair_curves.new('Original author native hair curves');co.add_curves(sizes)
  arr=np.concatenate(p).astype(np.float32);rr=np.concatenate(rad).astype(np.float32)
  co.attributes['position'].data.foreach_set('vector',arr.ravel())
+ if CLEAR:
+  typ=co.attributes.get('curve_type')or co.attributes.new('curve_type','INT','CURVE');typ.data.foreach_set('value',np.ones(len(sizes),dtype=np.int32))
  a=co.attributes.get('radius')or co.attributes.new('radius','FLOAT','POINT');a.data.foreach_set('value',rr)
  # Explicit polyline curve primitive; no inferred interpolation geometry or source private assets.
  o=bpy.data.objects.new('Dense native groom' if dense else '48-fiber production curve groom',co);bpy.context.scene.collection.objects.link(o);co.materials.append(hairmat())
@@ -195,12 +203,16 @@ def cards():
  meshobj('Author projected hair cards',verts,faces,uvs,m)
  return dict(triangles=len(faces)*2,cards=len(GUIDES)*K,atlas_width=AW,atlas_height=AH,atlas_rgba8_proxy=AW*AH*4)
 def geometry_audit():
- roots=[];interior=0;n=0;near=0;min_distance=1.
+ roots=[];interior=0;n=0;near=0;min_distance=1.;segment_fail=0;segment_count=0;segment_min=1.
  for g in GUIDES:
   for i in range(NHAIR):
    t=np.linspace(0,g['ends'][i],81);p,r=strand(g,i,t);q=p-np.array([0,0,Z0]);scale=np.linalg.norm(q/HEAD,axis=1)
    dist=np.linalg.norm(q,axis=1)*(1-1/scale);roots.append(dist[0]);q=dist[t>=.08];interior+=int(np.count_nonzero(q<0));near+=int(np.count_nonzero(q<-.0005));n+=len(q);min_distance=min(min_distance,float(q.min()))
- print(json.dumps(dict(audit='root_contact_analytic_ellipsoid',density=NHAIR,rooted=ROOTED,roots=len(roots),root_floating=int(np.count_nonzero(np.array(roots)>0)),root_signed_min_m=float(min(roots)),root_signed_max_m=float(max(roots)),root_after_emergence_points=n,after_emergence_inside=interior,after_emergence_inside_gt_half_mm=near,min_after_emergence_m=min_distance)),flush=True)
+   A=(p[:-1]-np.array([0,0,Z0]))/HEAD;B=(p[1:]-np.array([0,0,Z0]))/HEAD;d=B-A
+   t0=np.clip(-np.sum(A*d,axis=1)/np.maximum(np.sum(d*d,axis=1),1e-30),0,1)
+   lev=np.linalg.norm(A+d*t0[:,None],axis=1);lb=min(HEAD)*(lev-1)-np.maximum(r[:-1],r[1:]);ok=t[:-1]>=.08
+   segment_fail+=int(np.count_nonzero(lb[ok]<0));segment_count+=int(ok.sum());segment_min=min(segment_min,float(lb[ok].min()))
+ print(json.dumps(dict(audit='root_contact_analytic_ellipsoid',density=NHAIR,rooted=ROOTED,roots=len(roots),root_floating=int(np.count_nonzero(np.array(roots)>0)),root_signed_min_m=float(min(roots)),root_signed_max_m=float(max(roots)),root_after_emergence_points=n,after_emergence_inside=interior,after_emergence_inside_gt_half_mm=near,min_after_emergence_m=min_distance,clear=CLEAR,polyline_segment_count=segment_count,polyline_clearance_fail=segment_fail,min_fiber_clearance_lower_m=segment_min)),flush=True)
 def make_mask_materials():
  # Hair-only actual Cycles coverage: silhouette/part mask; neutral scalp is a holdout,
  # cards keep their own alpha texture and transparent rays; native fibers remain actual curves.
