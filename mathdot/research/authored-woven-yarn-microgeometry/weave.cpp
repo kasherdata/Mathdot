@@ -7,12 +7,12 @@
 #include <limits>
 #include <random>
 using namespace std;
-constexpr double PI=3.141592653589793, W=16., CROSS=.40, A=.135, EMBOSS=.055, ZMIN=-.24,ZMAX=.30;
+constexpr double PI=3.141592653589793, W=16., CROSS=.40, A=.135, EMBOSS=.055, ZMIN=-.26,ZMAX=.32;
 struct V{double x,y,z;V operator+(V b)const{return {x+b.x,y+b.y,z+b.z};}V operator-(V b)const{return{x-b.x,y-b.y,z-b.z};}V operator*(double s)const{return{x*s,y*s,z*s};}V operator/(double s)const{return{x/s,y/s,z/s};}};
 static double dot(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;}static V cross(V a,V b){return{a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};}static V norm(V a){double d=sqrt(dot(a,a));return d>1e-12?a/d:V{0,0,1};}
 static V prod(V a,V b){return{a.x*b.x,a.y*b.y,a.z*b.z};}static double clamp01(double x){return clamp(x,0.,1.);}static double lin(double v){return v<=.04045?v/12.92:pow((v+.055)/1.055,2.4);}
 static V srgb(double r,double g,double b){return{lin(r),lin(g),lin(b)};}
-struct Ray{V o,d;};struct Segment{double x0,x1,z0,m;};
+struct Ray{V o,d;};struct Segment{double x0,x1,z0,m;double co[7]{},cm[7]{},zo[7]{},zm[7]{};};
 struct Fiber{double off,rw,rz;};
 struct Geom{vector<Segment> seg[2][16];vector<Fiber> fibers;int q;};
 struct Hit{double t=1e100;V p{},n{},tangent{},color{};int family=-1,lane=-1,fiber=-1;bool ok=false;};
@@ -27,9 +27,21 @@ static bool warp_top(int i,int j){bool satin=((i+2*j)%5)!=0;return motif(i,j)?!s
 static double zcross(int f,int lane,int c){int i=f==0?c:lane,j=f==0?lane:c;bool over=f==0?warp_top(i,j):!warp_top(i,j);return (motif(i,j)?EMBOSS:0)+(over?A:-A);}
 static double smooth(double x){x=clamp01(x);return x*x*x*(x*(x*6-15)+10);}
 static void make(Geom &g,int nf,int q){
- g.q=q;if(nf==1)g.fibers.push_back({0,.385,.09});else for(int k=0;k<nf;k++){double o=(k-(nf-1)*.5)*(nf==3?.18:.09);g.fibers.push_back({o,nf==3?.205:.115,.09*sqrt(max(.1,1-(o/.43)*(o/.43)))});}
+ g.q=q;
+ if(nf==1)g.fibers.push_back({0,.385,.10});
+ else if(nf==3)for(int k=0;k<3;k++){double o=(k-1)*.18;g.fibers.push_back({o,.205,.095*sqrt(max(.1,1-(o/.43)*(o/.43)))});}
+ else{g.fibers.push_back({0,.145,.085});for(int k=0;k<6;k++)g.fibers.push_back({0,.145,.075});}
  for(int f=0;f<2;f++)for(int j=0;j<16;j++){
-  auto &s=g.seg[f][j];auto add=[&](double x0,double x1,double z0,double z1){if(x1>x0)s.push_back({x0,x1,z0,(z1-z0)/(x1-x0)});};
+  auto &s=g.seg[f][j];
+  auto at=[&](int k,double u){if(nf!=7)return array<double,2>{g.fibers[k].off,0};if(k==0)return array<double,2>{0,0};double th=2*PI*u/2.6+2*PI*(k-1)/6+j*.37+f*.81;return array<double,2>{.24*cos(th),.035*sin(th)};};
+  auto add=[&](double x0,double x1,double z0,double z1){
+   if(x1<=x0)return;int pieces=nf==7?max(1,(int)ceil((x1-x0)/.07)):1;
+   for(int p=0;p<pieces;p++){
+    double a=double(p)/pieces,b=double(p+1)/pieces;Segment v{x0+a*(x1-x0),x0+b*(x1-x0),z0+a*(z1-z0),(z1-z0)/(x1-x0)};double len=v.x1-v.x0;
+    for(int k=0;k<nf;k++){auto c=at(k,v.x0),d=at(k,v.x1);v.co[k]=c[0];v.cm[k]=(d[0]-c[0])/len;v.zo[k]=c[1];v.zm[k]=(d[1]-c[1])/len;}
+    s.push_back(v);
+   }
+  };
   for(int i=0;i<16;i++){double z0=zcross(f,j,i);double start=i==0?0:i+.5-CROSS,end=i==15?W:i+.5+CROSS;add(start,end,z0,z0);
    if(i<15){double next=i+1.5-CROSS,z1=zcross(f,j,i+1);for(int k=0;k<q;k++){double a=double(k)/q,b=double(k+1)/q;add(end+a*(next-end),end+b*(next-end),z0+(z1-z0)*smooth(a),z0+(z1-z0)*smooth(b));}}
   }
@@ -55,15 +67,15 @@ static Hit trace(const Geom &g,Ray r,double t0,double t1,Stats *st){
    for(;it!=segs.end()&&it->x0<=U;it++){
     auto &s=*it;double sa=aa,sb=min(bb,hit.t);if(!clip(oa,da,s.x0,s.x1,sa,sb))continue;
     for(int k=0;k<(int)g.fibers.size();k++){
-     const auto &fi=g.fibers[k];double fa=sa,fb=sb,c=center+fi.off;if(!clip(ob,db,c-fi.rw,c+fi.rw,fa,fb))continue;
+     const auto &fi=g.fibers[k];double fa=sa,fb=sb,cm=s.cm[k],zm=s.m+s.zm[k];double co=ob-center-s.co[k]-cm*(oa-s.x0),cd=db-cm*da;if(!clip(co,cd,-fi.rw,fi.rw,fa,fb))continue;
      if(st)st->ellipse_tests++;
      // Stable local ray origin at clipped segment entry, then quadratic in nonnegative tau.
-     double u=(ob+db*fa-c)/fi.rw,v=(r.o.z+r.d.z*fa-(s.z0+s.m*(oa+da*fa-s.x0)))/fi.rz;
-     double du=db/fi.rw,dv=(r.d.z-s.m*da)/fi.rz,Q=du*du+dv*dv,B=2*(u*du+v*dv),C=u*u+v*v-1,dt;
+     double u=(co+cd*fa)/fi.rw,v=(r.o.z+r.d.z*fa-(s.z0+s.zo[k]+zm*(oa+da*fa-s.x0)))/fi.rz;
+     double du=cd/fi.rw,dv=(r.d.z-zm*da)/fi.rz,Q=du*du+dv*dv,B=2*(u*du+v*dv),C=u*u+v*v-1,dt;
      if(C<=0)dt=0;else if(Q<1e-22)continue;else{double D=B*B-4*Q*C;if(D<0)continue;double sq=sqrt(max(0.,D));double root=-.5*(B+copysign(sq,B));double x=root/Q,y=abs(root)>1e-22?C/root:(-B+sq)/(2*Q);if(x>y)swap(x,y);if(y<0)continue;dt=max(0.,x);}
      double t=fa+dt;if(t>fb+1e-10||t>=hit.t)continue;
-     V p=r.o+r.d*t;double along=f==0?p.x:p.y,across=f==0?p.y:p.x;double dz=p.z-(s.z0+s.m*(along-s.x0));double gy=(across-c)/(fi.rw*fi.rw),gz=dz/(fi.rz*fi.rz),ga=-s.m*gz;
-     V nn=f==0?V{ga,gy,gz}:V{gy,ga,gz};V tt=f==0?V{1,0,s.m}:V{0,1,s.m};
+     V p=r.o+r.d*t;double along=f==0?p.x:p.y,across=f==0?p.y:p.x;double dz=p.z-(s.z0+s.zo[k]+zm*(along-s.x0));double localc=center+s.co[k]+cm*(along-s.x0);double gy=(across-localc)/(fi.rw*fi.rw),gz=dz/(fi.rz*fi.rz),ga=-zm*gz-cm*gy;
+     V nn=f==0?V{ga,gy,gz}:V{gy,ga,gz};V tt=f==0?V{1,cm,zm}:V{cm,1,zm};
      if(abs(along)<1e-8&&dt==0)nn=f==0?V{-1,0,0}:V{0,-1,0};if(abs(along-W)<1e-8&&dt==0)nn=f==0?V{1,0,0}:V{0,1,0};
      hit={t,p,norm(nn),norm(tt),yarncolor(f,j,k,along,g.fibers.size()),f,j,k,true};
     }
@@ -74,7 +86,7 @@ static Hit trace(const Geom &g,Ray r,double t0,double t1,Stats *st){
 }
 static bool inside(const Geom &g,V p){
  if(p.x<0||p.x>W||p.y<0||p.y>W||p.z<ZMIN||p.z>ZMAX)return false;
- for(int f=0;f<2;f++){double a=f==0?p.x:p.y,b=f==0?p.y:p.x;int j=min(15,max(0,(int)floor(b)));auto &s=g.seg[f][j];auto it=lower_bound(s.begin(),s.end(),a,[](const Segment&v,double x){return v.x1<x;});if(it==s.end())continue;for(const auto &z:g.fibers){double y=(b-j-.5-z.off)/z.rw,v=(p.z-it->z0-it->m*(a-it->x0))/z.rz;if(y*y+v*v<=1)return true;}}
+ for(int f=0;f<2;f++){double a=f==0?p.x:p.y,b=f==0?p.y:p.x;int j=min(15,max(0,(int)floor(b)));auto &s=g.seg[f][j];auto it=lower_bound(s.begin(),s.end(),a,[](const Segment&v,double x){return v.x1<x;});if(it==s.end())continue;for(int k=0;k<(int)g.fibers.size();k++){const auto &z=g.fibers[k];double t=a-it->x0;double y=(b-j-.5-it->co[k]-it->cm[k]*t)/z.rw,v=(p.z-it->z0-it->zo[k]-(it->m+it->zm[k])*t)/z.rz;if(y*y+v*v<=1)return true;}}
  return false;
 }
 extern "C" int setup(int m){

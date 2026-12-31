@@ -7,7 +7,7 @@ lib=C.CDLL(str(ROOT/'weave.so'))
 class Stats(C.Structure):_fields_=[(x,C.c_uint64) for x in ('rays','shadow_rays','hits','shadow_hits','ellipse_tests','height_samples')]
 lib.setup.argtypes=[C.c_int];lib.setup.restype=C.c_int;lib.copy_top.argtypes=[C.c_void_p];lib.geomstats.argtypes=[C.c_void_p];lib.audit.argtypes=[C.c_int,C.c_void_p]
 lib.render.argtypes=[C.c_int,C.c_int,C.c_double,C.c_int,C.c_int,C.c_int,C.c_int,C.c_void_p,C.c_void_p,C.c_void_p,C.POINTER(Stats)]
-MODE=['flat pattern','native normal map','strong heightfield + shadow','smooth yarn, no shadow','smooth yarn + shadow','3-fiber physical bundle','7-fiber geometric reference']
+MODE=['flat pattern','normal map (CPU)','strong heightfield + shadow','smooth yarn, no shadow','smooth yarn + shadow','3-lobe yarn bundle','twisted 7-lobe reference']
 def srgb(x):
  x=np.clip(x,0,1);return np.where(x<=.0031308,12.92*x,1.055*x**(1/2.4)-.055)
 def display(x):return np.rint(srgb(x/(1+x))*255).astype(np.uint8)
@@ -36,15 +36,15 @@ def maps(m,out):
  Image.fromarray(np.concatenate((rgb,alpha[...,None]),-1)).save(out/'top-albedo-rgba.png')
  nr=np.rint(np.clip((a[:,:,1:4]+1)*.5,0,1)*255).astype(np.uint8);nr[~mask]=[128,128,255]
  Image.fromarray(nr).save(out/'top-normal.png')
- h=np.rint(np.clip((a[:,:,0]+.24)/.54,0,1)*65535).astype(np.uint16);h[~mask]=0;Image.fromarray(h).save(out/'top-height-r16.png')
+ h=np.rint(np.clip((a[:,:,0]+.26)/.58,0,1)*65535).astype(np.uint16);h[~mask]=0;Image.fromarray(h).save(out/'top-height-r16.png')
  Image.fromarray(alpha).save(out/'top-mask.png')
- return {'map_n':m,'occupied_fraction':float(mask.mean()),'height_range':[float(a[:,:,0][mask].min()),float(a[:,:,0][mask].max())],'height_export_min':-.24,'height_export_max':.30,'native_maps':'source projected from actual geometric reference, height and mask both required; no source artist asset'}
+ return {'map_n':m,'occupied_fraction':float(mask.mean()),'height_range':[float(a[:,:,0][mask].min()),float(a[:,:,0][mask].max())],'height_export_min':-.26,'height_export_max':.32,'native_maps':'source projected from actual geometric reference, height and mask both required; no source artist asset'}
 def pilot():
  t=time.perf_counter();assert lib.setup(512)==0;print('SETUP',time.perf_counter()-t,flush=True)
  for mode in [0,1,2,6]:render(mode,3,0,n=96,aa=1,steps=384)
  audit=np.zeros(7,np.float64);lib.audit(96,audit.ctypes.data);print('AUDIT',audit.tolist(),flush=True)
 def run():
- n=256;aa=2;m=768;steps=512;out=ROOT/'results';out.mkdir(exist_ok=True)
+ n=256;aa=2;m=768;steps=512;out=ROOT/'results-twisted';out.mkdir(exist_ok=True)
  t=time.perf_counter();assert lib.setup(m)==0;setup_seconds=time.perf_counter()-t;print('SETUP',setup_seconds,flush=True)
  topinfo=maps(m,out);g=np.zeros(9,np.uint64);lib.geomstats(g.ctypes.data);audit=np.zeros(7,np.float64);lib.audit(256,audit.ctypes.data);print('AUDIT',audit.tolist(),flush=True)
  # Same rendering in all modes; top raycast unusually strong baseline and explicit CPU hit shadows.
