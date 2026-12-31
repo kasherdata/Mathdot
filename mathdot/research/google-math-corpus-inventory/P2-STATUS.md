@@ -1,6 +1,6 @@
 # P2 source-intake checkpoint
 
-**2,553 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
+**2,586 distinct selected works / 11,003**: actual selected source statements and body excerpts screened; not full proof verification, no Lean execution. At previous inventory pin 3c3e15ce3e12c49592bf9f50a8b8b77f60054e39, source-statements-01 through -21 were fetched and deduplicated to 822 rows. Seventeen later individual source receipts bring count to839. They are:
 
 2505.21546, 2608.16123, 2609.26537, 2606.23841, 2507.09165, 2607.15141, 2510.09612, 2607.01346, 2606.21391, 2607.23887, 2209.06574, 2504.09139, 2510.27302, 2608.22219, 2606.09785, 2308.14493, 2112.14162.
 
@@ -224,3 +224,7 @@ Prior canonical pin `4a4b61c113a660a9aea3059372e646a100e4235a`. Independently re
 ## 78th batch
 
 Prior canonical pin `78d75c039a9718845965128608a3715d7593e523`. Independently refetched TSV01–77+17 separate IDs exactly2,521;32 unique new rows zero overlap. [Moment-mixture source receipt](https://github.com/kasherdata/Mathdot/tree/8d408ecf945aca9d8686740c34ad9abccb496162/mathdot/research/public-proof-intake-grumbus-2553-moment-mixtures), TSV78 source blob1793d64827982a5e6f8e896beef62fe77e5453b6,64 anchors registerf305d6c1f04686080649b944442e242b5729268f,29,456 LF split lines. **2,553/11,003 cumulative, 8,450 remaining.** Future dedup01–78+17 union. Conditional homogeneous decoder scaling, exact covariance mixture, uniform complete graph mean reduction, stable quadratic roots and fractional temporal variance. Ordinary per-channel calibration, Chan/Welford, native integrators first. No proof verification, implementation, GPU or speed claim.
+
+## 79th batch
+
+Prior canonical pin `69a5a3d8d69ee54c5d6d83359a5a164af6b4a1ad`. Independently refetched TSV01–78+17 IDs exactly2,553;33 unique new rows zero overlap. [Angular-duality source receipt](https://github.com/kasherdata/Mathdot/tree/c408624225b60c079720ffe64dd4ba522932f5fd/mathdot/research/public-proof-intake-grumbus-2586-angular-duality), TSV79 source blob6b2f9b4bd484cff8eea38871f09b418af507ce44,66 anchors registerfad49ccdf4a2eeddd0686c299eaa41b46a42a539,30,014 LF split lines. **2,586/11,003 cumulative, 8,417 remaining.** Future dedup01–79+17 union. Conditional planar elliptical angular moments, balanced repeated token grammar, sinc footprint for linear phase, Lipschitz cells and PSD tensor blend; ordinary analytic ellipse integral, hardware BC/flat lookup and native filters first. No 3D BRDF, proof verification, implementation, GPU or speed claim.
