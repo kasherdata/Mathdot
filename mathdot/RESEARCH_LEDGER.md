@@ -1307,3 +1307,6 @@ Same room, SDFGI alone, average picture on Vulkan and Direct3D 12, and how far a
 - Two failed, see [FAILED_RESULTS.md](research/FAILED_RESULTS.md).
 - The README also ranks published methods that Mathdot lacks. First: frames made between two real ones, and drawing far sun shadows less often. Reusing last frame's colors is not worth it in front of an upscaler: rendering fewer pixels was as good or better in every test.
 - Dots' environment-refraction-layered-trace used planes in 4 x 4 tiles before our sloped tiles did.
+- **Relief that knows how a surface bends**, read from the change of the smoothed normal: outline errors on a carved pillar fall from about 90 % to 2 %, with no extra texture reads. A small step beyond curved relief of 2005; not built.
+- **Every pixel as two tiny displaced triangles:** failed, and already published.
+- **Camera that never turns:** one sun shadow map for the depths that are really seen may replace four. Settings only, not measured.

@@ -1,4 +1,4 @@
-# Four ideas of our own, 2026-12-31
+# Ideas of our own, 2026-12-31
 
 **RESEARCH.** Standalone tests on a processor. Nothing here has run in the engine or on a graphics card. "Found nothing like it" means a handful of web searches, not a proof that it is new.
 
@@ -64,6 +64,46 @@ Choosing helps only the narrow sun, and there simply letting each surface keep i
 
 The same tiles over the shadow map could prove in one or two reads that a pixel is fully lit. But narrowing the blend between shadow maps, which removes many of these reads, saved only 3.5 % of a sunny frame in a real game (`checks/applied-research-1`). There is too little left to win.
 
+## Relief that knows how a surface bends
+
+Relief for ordinary materials (`review/claude-cloud-relief`) treats every surface as flat, so a carved pillar keeps a smooth outline. The bend can be read for free: a mesh with smoothed normals already tells how the normal changes from pixel to pixel (`dFdx`, `dFdy`). From that follows the bend `K` along the ray, and the height of the ray above the surface becomes `-c t + K t² / 2` instead of `-c t`. A ray that never gets deep enough comes out again, and the pixel is discarded.
+
+Tested in `pixel_triangles.cpp` against an exact picture of the displaced scene, a 0.84 m pillar with 4.5 cm of carving, 32 steps, 480 x 270:
+
+| Pillar mesh | Wrong outline pixels, relief today | With the bend | Wrong pixels on the whole pillar, today | With the bend |
+| --- | ---: | ---: | ---: | ---: |
+| 12 flat sides | 89 % | 2 % | 12.7 % | 11.5 % |
+| 20 flat sides | 89 % | 1 % | 8.2 % | 4.7 % |
+| 32 flat sides | 90 % | 2 % | 7.0 % | 2.1 % |
+
+![Really modeled, relief today, relief that knows the bend](relief-bend.jpg)
+
+No extra texture reads and no extra data in the mesh; a few instructions more. Not built, not timed. From a high camera 10 to 15 m away the gain is two or three pixels along the outline, so it matters mostly in close-ups. It does nothing for sharp corners of houses, where the normals don't bend.
+
+**Not new in the main:** curved relief with bend values stored in every vertex is [Oliveira and Policarpo 2005](https://www.inf.ufrgs.br/~oliveira/pubs_files/Oliveira_Policarpo_RP-351_Jan_2005.pdf) (from memory, not opened again). Taking the bend from the change of the smoothed normal instead is our part. A short search found nobody who does it, but it's a small step.
+
+## Every pixel as two tiny triangles: failed
+
+The finished picture already holds one surface point per pixel. Push each one out by the height map, join neighbors by triangles and draw those again: four million triangles at 1080p for one fixed price, whatever the scene. Same tests, picture error out of 255 and share of clearly wrong pixels, pillar with 20 sides, seen from standing height:
+
+| Method | Mean error | Wrong pixels |
+| --- | ---: | ---: |
+| Relief in the material, 32 steps | 1.1 | 1.8 % |
+| with the bend | 0.8 | 1.3 % |
+| Pixel triangles, shading done after the push | 3.5 | 5.0 % |
+| Pixel triangles, finished picture pushed | 5.6 | 9.1 % |
+| Screen pass of 2008 (Lobel) | 8.0 | 12.6 % |
+
+It beats the older screen pass but loses clearly to a search inside the material, tears holes (1.7 to 3.9 % of pixels), and flattens stones that lean away from the camera, because one pixel holds only one point. It's also not new: [a Unity developer](https://discussions.unity.com/t/screen-space-displacement-mapping-no-tesselation-progress/728248?page=2) drew such a grid years ago, and [this demo](https://github.com/mfagerlund/parallax-mapping-demo) has it as mode 6.
+
+## If the camera never turns
+
+Games seen from above often have a camera that only follows. Three things came out of that:
+
+- **Sun shadow maps for the depths that are really seen.** The engine always starts the first map right at the camera (`renderer_scene_cull.cpp`, `distances[0] = min_distance`). A camera 15 m away that looks down 45 degrees with a 40 degree view sees level ground only from about 11 to 24 m, so a map for the first 10 m draws objects that no pixel ever reads. One single map (mode Orthogonal) for the first 40 m is 62 m wide, 15 mm per step at 4096, while one pixel at the hero is about 10 mm. That can be sharper than four maps that share the same texture, and every object is drawn into one map instead of up to four, which saves work on the processor too. Known math, no engine change, only settings; not measured. `camera_shadow.py` does the sums for any camera. Views in other directions, such as talks and wide views, need the old settings back.
+- **Models as a few pictures with depth: dropped by the sums.** At a fixed distance a model never needs more triangles than it has pixels. A 2 m statue is about 200 pixels tall, and an ordinary simplified mesh of some ten thousand triangles already reaches that. Layered pictures (Shade 1998, Jeschke 2002) would save nearly nothing on the card, and must also be made to work with light, shadows and cutaways.
+- **Things that no allowed camera place can ever see** could be left out of the main picture ahead of time and kept for shadows. Known ([baked visibility](https://docs.unity3d.com/2019.4/Documentation/Manual/OcclusionCulling.html)); worth it only if a count shows many such objects.
+
 ## Known ideas, and which could still help
 
 "Already published" only means that we may not call an idea new. It is no reason to leave it out of Mathdot.
@@ -125,3 +165,9 @@ Reusing finished colors is worse than rendering half the pixels (67 % internal s
 **Where it would ghost:** behind the shadows of moving people and leaves, around torches and spell flashes (the light stays a frame or more), in highlights and reflections on polished floors when the camera moves, on water, and where the cutaway opens a house.
 
 Sources: [Nehab 2007](https://gfx.cs.princeton.edu/pubs/Nehab_2007_ARS/NehEtAl07.pdf), [Mueller 2021](https://arbook.icg.tugraz.at/schmalstieg/Schmalstieg_396.pdf), [FSR SDK](https://gpuopen.com/amd-fsr-sdk/), [Ray Regeneration](https://gpuopen.com/amd-fsr-rayregeneration/), [Therrien 2023](https://arxiv.org/abs/2301.11376), [scrolling shadow maps, 2012](https://advances.realtimerendering.com/s2012/insomniac/Acton-CSM_Scrolling(Siggraph2012).pdf), [shadows in Cyberpunk 2077](https://history.siggraph.org/wp-content/uploads/2022/06/2021-Talks-Dybisz_Shadows-Optimizations-in-Cyberpunk-2077.pdf).
+
+## What was read
+
+Both ledgers (138 entries on the main one, most by heading and opening lines, and all 23 of Bosun's), `FAILED_RESULTS.md`, a short summary of each of the 729 graphics studies, about 25 studies in more depth, and only the titles of about 94 tooling studies and 223 math source batches. So a useful theorem inside one of those batches could have been missed.
+
+**Verdict.** None of our own ideas raises frame rates dramatically. The large savings that are left are known ones: rendering at a lower size in front of FSR where that isn't used yet, frames made between two real ones, and fewer sun shadow maps.

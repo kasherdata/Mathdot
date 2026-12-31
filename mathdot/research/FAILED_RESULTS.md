@@ -123,3 +123,6 @@ Numbers and code: [novel-math-2026-12-31](novel-math-2026-12-31/README.md).
 
 - **Pixels that remember their random directions**, to need fewer rays for soft shadows and bounced light. Correcting with the remembered directions made the noise worse, and even perfect knowledge would save only 12 to 29 % of it.
 - **Tilted tiles to skip sun shadow reads:** dropped before building, because sun shadows are too small a part of the frame.
+- **Every pixel of the finished picture as two tiny displaced triangles:** three times the error of ordinary relief in the material, holes at outlines, and already published.
+- **Reusing finished colors of the last frame in front of an upscaler:** no better than rendering fewer pixels.
+- **Models as a few pictures with depth for a camera that never turns:** dropped by the sums; a simplified mesh already has a triangle for nearly every pixel.
