@@ -38,6 +38,8 @@ Both only touch materials that already use `specular_hair`, or skin with `real_s
 
 ![Ears before and after, with sun, omni and spot](pictures/ears-sun-omni-spot.jpg)
 
+**Keep `Transmittance Depth` at 0.1.** With real-size skin the way through comes from the shadow map, and the depth is only used where there is none. At 0.00825, as in `r.gd`, a lamp without shadows sends a third of its red light through the whole head. Here every lamp had shadows.
+
 ## Not known yet
 
 - **Nothing is timed.** All pictures come from software Vulkan. Six reads per lamp should cost about as much as the soft shadow they replace. The strands are drawn again into each shadow map, so they only make sense for one or two characters in a talk.
