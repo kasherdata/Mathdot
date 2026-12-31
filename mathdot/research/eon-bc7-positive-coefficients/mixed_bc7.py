@@ -52,9 +52,21 @@ def run_mix(engine,write=False):
   bad+=np.count_nonzero(D>targets[key]+1e-12)
   assert np.max(abs(D-P))<1e-12
  print('FINAL_MIXED blocks',sum(counts.values()),'updates',total,'decoded overshoot',bad,flush=True)
+ # Imported global lower-bound loss certificate for unit projected directional radiance.
+ for j,name in enumerate(NAMES):
+  for mode,compressed in [('all',['U','m','T']),('Tonly',['T']),('Uonly',['U']),('monly',['m'])]:
+   bounds=[]
+   for k in range(LEVELS):
+    D=[]
+    for n in ['U','m','T']:
+     key=f'{j}-{n}-{k}';A=targets[key];P=current[key] if n in compressed else packed[n][j][k][...,:3].astype(float)
+     D.append(np.max(A-P,axis=(0,1)))
+    bounds.append(float(np.max(D[0]+np.sqrt(2)*D[1]+AL*AL*D[2])/PI))
+   print('LOSS_CERT',name,mode,'per mip',','.join('%.6g'%x for x in bounds),'global',max(bounds),flush=True)
  V0=build_decoded(std);F0=std.copy();F0.update(safe);V1=build_decoded(F0);F1=std.copy();F1.update(current);V2=build_decoded(F1)
  rng=np.random.default_rng(337);violation=0
  labels=['half9','nativeBC9','safe6mode','mixedBC9','mixedUhalf','mixedmhalf','mixedThalf','mixedTonly','mixedUonly','mixedmonly','ordinarySplit','ordinaryUncompressed','bc6']
+ print('MIX_COLUMNS',','.join(labels),flush=True)
  for j,name in enumerate(NAMES):
   for lod in [0.,.4,1.2,2.5,4.1,6.5,7.,-1.]:
    R=[];P=[]
@@ -74,8 +86,8 @@ def run_mix(engine,write=False):
       fn(blend(['U','m']))[0],fn(blend(['m','T']))[0],fn(blend(['U','T']))[0],fn(split)[2],fn(O)[2],fn(A)[1]])
     P.append(p);R.append(ref)
    R,P=np.array(R),np.array(P);n=lambda a,b:np.linalg.norm(a-b)/max(np.linalg.norm(b),1e-30)
-   print('MIX_PROFILE',name,lod,'L2',dict(zip(labels,[n(P[:,k],R) for k in range(len(labels))])),
-    'motion',dict(zip(labels,[n(np.diff(P[:,k],axis=0),np.diff(R,axis=0)) for k in range(len(labels))])) if lod>=0 else {},flush=True)
+   print('MIX_PROFILE',name,lod,'L2',','.join('%.7g'%n(P[:,k],R) for k in range(len(labels))),
+    'motion',','.join('%.7g'%n(np.diff(P[:,k],axis=0),np.diff(R,axis=0)) for k in range(len(labels))) if lod>=0 else {},flush=True)
  print('FINAL_MIX directional exact h overshoot',violation,flush=True)
  if write:
   out=Path('bc7-mix-generated');out.mkdir(exist_ok=True)
