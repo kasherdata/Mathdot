@@ -13,6 +13,8 @@ LIGHTS=[int(x)for x in args[5].split(',')]if len(args)>5 else [0,1]
 DENSITY=int(args[6])if len(args)>6 else 128
 ROOTED=int(args[7])if len(args)>7 else 0
 STUDIO=int(args[8])if len(args)>8 else 0
+MASK=int(args[9])if len(args)>9 else 0
+SEED=int(args[10])if len(args)>10 else 1742
 RNG=np.random.default_rng(82391)
 HEAD=np.array([.086,.080,.105]);Z0=.205
 def unit(x):
@@ -98,10 +100,10 @@ def mannequin():
  return m
 def setup():
  clear();mannequin();sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=SAMPLES
- sc.cycles.use_denoising=False;sc.cycles.use_adaptive_sampling=False;sc.cycles.seed=1742
+ sc.cycles.use_denoising=False;sc.cycles.use_adaptive_sampling=False;sc.cycles.seed=SEED
  sc.cycles.max_bounces=7;sc.cycles.transparent_max_bounces=24;sc.cycles.glossy_bounces=4;sc.cycles.diffuse_bounces=3
  sc.render.resolution_x=RES;sc.render.resolution_y=RES;sc.render.resolution_percentage=100
- sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.film_transparent=False
+ sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.film_transparent=bool(MASK)
  sc.render.threads_mode='FIXED';sc.render.threads=4
  w=bpy.data.worlds.new('Neutral studio') if not sc.world else sc.world;sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.095,.105,.12,1);w.node_tree.nodes['Background'].inputs[1].default_value=.55
  sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.view_settings.exposure=-.30 if STUDIO else 0;sc.view_settings.gamma=1
@@ -192,9 +194,37 @@ def cards():
  tangent=nt.nodes.new('ShaderNodeTangent');tangent.direction_type='UV_MAP';tangent.uv_map='AuthorUV';geo=nt.nodes.new('ShaderNodeNewGeometry');cross=nt.nodes.new('ShaderNodeVectorMath');cross.operation='CROSS_PRODUCT';nt.links.new(geo.outputs['Normal'],cross.inputs[0]);nt.links.new(tangent.outputs[0],cross.inputs[1]);nt.links.new(cross.outputs[0],n.inputs['Tangent'])
  meshobj('Author projected hair cards',verts,faces,uvs,m)
  return dict(triangles=len(faces)*2,cards=len(GUIDES)*K,atlas_width=AW,atlas_height=AH,atlas_rgba8_proxy=AW*AH*4)
+def geometry_audit():
+ roots=[];interior=0;n=0;near=0;min_distance=1.
+ for g in GUIDES:
+  for i in range(NHAIR):
+   t=np.linspace(0,g['ends'][i],81);p,r=strand(g,i,t);q=p-np.array([0,0,Z0]);scale=np.linalg.norm(q/HEAD,axis=1)
+   dist=np.linalg.norm(q,axis=1)*(1-1/scale);roots.append(dist[0]);q=dist[t>=.08];interior+=int(np.count_nonzero(q<0));near+=int(np.count_nonzero(q<-.0005));n+=len(q);min_distance=min(min_distance,float(q.min()))
+ print(json.dumps(dict(audit='root_contact_analytic_ellipsoid',density=NHAIR,rooted=ROOTED,roots=len(roots),root_floating=int(np.count_nonzero(np.array(roots)>0)),root_signed_min_m=float(min(roots)),root_signed_max_m=float(max(roots)),root_after_emergence_points=n,after_emergence_inside=interior,after_emergence_inside_gt_half_mm=near,min_after_emergence_m=min_distance)),flush=True)
+def make_mask_materials():
+ # Hair-only actual Cycles coverage: silhouette/part mask; neutral scalp is a holdout,
+ # cards keep their own alpha texture and transparent rays; native fibers remain actual curves.
+ for o in bpy.context.scene.objects:
+  if o.type not in ['MESH','CURVES']:continue
+  for m in list(o.data.materials):
+   nt=m.node_tree; tex=next((n for n in nt.nodes if n.bl_idname=='ShaderNodeTexImage'),None)
+   is_head=o.name.startswith('Neutral') or o.name.startswith('Swatch support')
+   if is_head:
+    nt.nodes.clear();a=nt.nodes.new('ShaderNodeHoldout');b=nt.nodes.new('ShaderNodeOutputMaterial');nt.links.new(a.outputs[0],b.inputs['Surface'])
+   elif tex is not None:
+    for n in list(nt.nodes):
+     if n!=tex:nt.nodes.remove(n)
+    a=nt.nodes.new('ShaderNodeEmission');a.inputs[0].default_value=(1,1,1,1);a.inputs[1].default_value=1
+    tr=nt.nodes.new('ShaderNodeBsdfTransparent');mix=nt.nodes.new('ShaderNodeMixShader');out=nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(tex.outputs['Alpha'],mix.inputs[0]);nt.links.new(tr.outputs[0],mix.inputs[1]);nt.links.new(a.outputs[0],mix.inputs[2]);nt.links.new(mix.outputs[0],out.inputs['Surface'])
+   else:
+    nt.nodes.clear();a=nt.nodes.new('ShaderNodeEmission');a.inputs[0].default_value=(1,1,1,1);out=nt.nodes.new('ShaderNodeOutputMaterial');nt.links.new(a.outputs[0],out.inputs['Surface'])
+if MODES==['audit']:
+ geometry_audit();sys.exit(0)
 for mode in MODES:
  cam,lights=setup();data=curves(mode=='reference',mode=='matched48')if mode in ['curves48','reference','matched48'] else molded()if mode=='molded' else cards()
  print(json.dumps(dict(mode=mode,**data)),flush=True)
+ if MASK:make_mask_materials()
  for view in VIEWS:
   for light in LIGHTS:
    camera_light(cam,lights,view,light);sc=bpy.context.scene;sc.render.filepath=str(OUT/f'{mode}.v{view}.l{light}.png')
