@@ -23,15 +23,3 @@ float block_frames(float alpha, float tag) {
 	float frames = alpha - tag;
 	return frames >= 1.0 && frames < BLOCK_MAX_FRAMES ? frames : 0.0;
 }
-
-// Where the surface in a voxel faces, going by the distances around it. Zero for thin sheets, which are open on both sides.
-vec3 voxel_normal(uint cascade, ivec3 voxel, vec3 grid_size) {
-	vec3 center = (vec3(voxel) + 0.5) / grid_size;
-	vec2 e = vec2(1.5 / grid_size.x, 0.0);
-	vec3 n = vec3(
-			textureLod(sampler3D(sdf_cascades[cascade], linear_sampler), center + e.xyy, 0.0).r - textureLod(sampler3D(sdf_cascades[cascade], linear_sampler), center - e.xyy, 0.0).r,
-			textureLod(sampler3D(sdf_cascades[cascade], linear_sampler), center + e.yxy, 0.0).r - textureLod(sampler3D(sdf_cascades[cascade], linear_sampler), center - e.yxy, 0.0).r,
-			textureLod(sampler3D(sdf_cascades[cascade], linear_sampler), center + e.yyx, 0.0).r - textureLod(sampler3D(sdf_cascades[cascade], linear_sampler), center - e.yyx, 0.0).r) * 255.0;
-	float slope = dot(n, n);
-	return slope > 0.25 ? n * inversesqrt(slope) : vec3(0.0);
-}
