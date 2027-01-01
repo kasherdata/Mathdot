@@ -350,3 +350,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +8 proposed150/495,2040 selected lines; calculated accumulated rotation error .01061° at 2rad/s60Hz vs2.71624° at8rad/s30Hz, exact ordinary exp preferred. HOLD.
 ## 2027-01-01 — [GLn phase histogram cancellation](gln-phase-histogram-cancellation/README.md)
 - +12 explicit1071 lines, no canonical increment. Calculated 2η+π|m|/B bound fails for m=B; direct moments/mips stronger. HOLD.
+
+## 2027-01-01 — [Google P2 next32 multifidelity lighting](google-p2-control-variate-32/README.md)
+- +32 proposed3609/11003,29314 lines. Calculated cost ratio .2 requires correlation>.408; ordinary control variates/MIS HOLD.
+## 2027-01-01 — [GRH Lib gamma extinction](grh-lib-gamma-extinction/README.md)
+- +8 proposed158/495,1804 lines; calculated gamma T=.3333 vs mean-density .1353, same moments binary T=.5092. Existing prior art and distribution uncertainty HOLD.
+## 2027-01-01 — [GLn graph-cut remote light](gln-remote-light-cut/README.md)
+- +12 explicit1138 lines no canonical increment. Calculated cut bound .4/.004 for ρ=.95/.5; no pixel-specific guarantee, ordinary portal/visibility HOLD.
