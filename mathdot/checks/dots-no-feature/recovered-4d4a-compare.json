@@ -1,0 +1,1146 @@
+{
+  "scope": "headless CPU + exact software Forward+ pixels; NOT GPU timing",
+  "passed": false,
+  "scenes": {
+    "empty": {
+      "picture_differences": {
+        "base1-base2": {
+          "changed_pixels": 0,
+          "max_code": 0,
+          "rms_code": 0.0
+        },
+        "combined1-combined2": {
+          "changed_pixels": 0,
+          "max_code": 0,
+          "rms_code": 0.0
+        },
+        "base1-combined1": {
+          "changed_pixels": 0,
+          "max_code": 0,
+          "rms_code": 0.0
+        },
+        "base2-combined2": {
+          "changed_pixels": 0,
+          "max_code": 0,
+          "rms_code": 0.0
+        }
+      },
+      "repeatable_pixels": true,
+      "exact_pixels": true,
+      "cpu": {
+        "geo_ratio": 0.9937694856656205,
+        "ci90": [
+          0.9803042686512448,
+          1.007419657571087
+        ],
+        "ratios": [
+          1.0027589404741204,
+          0.9967032650355898,
+          1.015165937666069,
+          0.9868357066439346,
+          0.9664042937827731,
+          0.995430118411995
+        ]
+      },
+      "equivalence_3pct": true,
+      "no_slowdown_3pct": true,
+      "rss_peak_differences_kib": [
+        876.0,
+        128.0,
+        -468.0,
+        -328.0,
+        2340.0,
+        1960.0
+      ],
+      "rss_margin_kib": 1382.6000000000001,
+      "rss_gate": false,
+      "nodes_equal": true,
+      "static_supported": true,
+      "static_differences_bytes": [
+        673624.0,
+        673624.0,
+        673624.0,
+        673624.0,
+        673624.0,
+        673624.0
+      ],
+      "static_growth_bytes": {
+        "base": [
+          892.0,
+          892.0,
+          892.0,
+          892.0,
+          892.0,
+          892.0
+        ],
+        "combined": [
+          892.0,
+          892.0,
+          892.0,
+          892.0,
+          892.0,
+          892.0
+        ]
+      },
+      "static_margin_bytes": 1048576,
+      "static_gate": true,
+      "runs": {
+        "base": [
+          {
+            "frame_usec": 5.751,
+            "block_usec": [
+              34632,
+              34651,
+              34418,
+              34421,
+              34408
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.26,
+              "system": 0.06,
+              "rss_peak_kib": 137744.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395022.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399106.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399998.0,
+              "static_peak_bytes": 47277239.0
+            }
+          },
+          {
+            "frame_usec": 5.7835,
+            "block_usec": [
+              34800,
+              34552,
+              34543,
+              34725,
+              34885
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.25,
+              "system": 0.08,
+              "rss_peak_kib": 138508.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395022.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399106.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399998.0,
+              "static_peak_bytes": 47277239.0
+            }
+          },
+          {
+            "frame_usec": 5.707966666666667,
+            "block_usec": [
+              34486,
+              34336,
+              34220,
+              34194,
+              34003
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.25,
+              "system": 0.07,
+              "rss_peak_kib": 139020.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395022.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399106.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399998.0,
+              "static_peak_bytes": 47277239.0
+            }
+          },
+          {
+            "frame_usec": 5.826366666666667,
+            "block_usec": [
+              34761,
+              34735,
+              34760,
+              35747,
+              34788
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.25,
+              "system": 0.07,
+              "rss_peak_kib": 138944.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395022.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399106.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399998.0,
+              "static_peak_bytes": 47277239.0
+            }
+          },
+          {
+            "frame_usec": 5.937266666666667,
+            "block_usec": [
+              36611,
+              35447,
+              35614,
+              35464,
+              34982
+            ],
+            "time": {
+              "elapsed": 0.35,
+              "user": 0.26,
+              "system": 0.06,
+              "rss_peak_kib": 137904.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395022.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399106.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399998.0,
+              "static_peak_bytes": 47277239.0
+            }
+          },
+          {
+            "frame_usec": 5.762366666666667,
+            "block_usec": [
+              34494,
+              34524,
+              34514,
+              35040,
+              34299
+            ],
+            "time": {
+              "elapsed": 0.35,
+              "user": 0.25,
+              "system": 0.07,
+              "rss_peak_kib": 138012.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395022.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399106.0,
+              "static_peak_bytes": 47277239.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1569.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46399998.0,
+              "static_peak_bytes": 47277239.0
+            }
+          }
+        ],
+        "combined": [
+          {
+            "frame_usec": 5.766866666666667,
+            "block_usec": [
+              34631,
+              34769,
+              34500,
+              34497,
+              34609
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.25,
+              "system": 0.07,
+              "rss_peak_kib": 138620.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068646.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47072730.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47073622.0,
+              "static_peak_bytes": 47950863.0
+            }
+          },
+          {
+            "frame_usec": 5.764433333333334,
+            "block_usec": [
+              34633,
+              34744,
+              34525,
+              34509,
+              34522
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.25,
+              "system": 0.07,
+              "rss_peak_kib": 138636.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068646.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47072730.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47073622.0,
+              "static_peak_bytes": 47950863.0
+            }
+          },
+          {
+            "frame_usec": 5.794533333333334,
+            "block_usec": [
+              34661,
+              34650,
+              34656,
+              34750,
+              35119
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.26,
+              "system": 0.06,
+              "rss_peak_kib": 138552.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068646.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47072730.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47073622.0,
+              "static_peak_bytes": 47950863.0
+            }
+          },
+          {
+            "frame_usec": 5.749666666666666,
+            "block_usec": [
+              34789,
+              34513,
+              34439,
+              34467,
+              34282
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.25,
+              "system": 0.07,
+              "rss_peak_kib": 138616.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068646.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47072730.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47073622.0,
+              "static_peak_bytes": 47950863.0
+            }
+          },
+          {
+            "frame_usec": 5.7378,
+            "block_usec": [
+              34381,
+              34334,
+              34999,
+              34301,
+              34119
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.25,
+              "system": 0.08,
+              "rss_peak_kib": 140244.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068646.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47072730.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47073622.0,
+              "static_peak_bytes": 47950863.0
+            }
+          },
+          {
+            "frame_usec": 5.736033333333333,
+            "block_usec": [
+              34577,
+              34268,
+              34237,
+              34320,
+              34679
+            ],
+            "time": {
+              "elapsed": 0.35,
+              "user": 0.26,
+              "system": 0.06,
+              "rss_peak_kib": 139972.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068646.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "warm": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47072730.0,
+              "static_peak_bytes": 47950863.0
+            },
+            "end": {
+              "nodes": 2.0,
+              "objects": 1588.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47073622.0,
+              "static_peak_bytes": 47950863.0
+            }
+          }
+        ]
+      },
+      "no_regression_gate": false
+    },
+    "simple": {
+      "picture_differences": {
+        "base1-base2": {
+          "changed_pixels": 0,
+          "max_code": 0,
+          "rms_code": 0.0
+        },
+        "combined1-combined2": {
+          "changed_pixels": 0,
+          "max_code": 0,
+          "rms_code": 0.0
+        },
+        "base1-combined1": {
+          "changed_pixels": 0,
+          "max_code": 0,
+          "rms_code": 0.0
+        },
+        "base2-combined2": {
+          "changed_pixels": 0,
+          "max_code": 0,
+          "rms_code": 0.0
+        }
+      },
+      "repeatable_pixels": true,
+      "exact_pixels": true,
+      "cpu": {
+        "geo_ratio": 1.014944136634011,
+        "ci90": [
+          1.002092274667824,
+          1.0279608240959865
+        ],
+        "ratios": [
+          1.0244322031401891,
+          1.015007465373062,
+          1.0101621634220386,
+          1.0408872449700797,
+          1.001811940281227,
+          0.997974368860525
+        ]
+      },
+      "equivalence_3pct": true,
+      "no_slowdown_3pct": true,
+      "rss_peak_differences_kib": [
+        660.0,
+        1724.0,
+        916.0,
+        2420.0,
+        -660.0,
+        960.0
+      ],
+      "rss_margin_kib": 1387.74,
+      "rss_gate": false,
+      "nodes_equal": true,
+      "static_supported": true,
+      "static_differences_bytes": [
+        673624.0,
+        673624.0,
+        673624.0,
+        673624.0,
+        673624.0,
+        673624.0
+      ],
+      "static_growth_bytes": {
+        "base": [
+          892.0,
+          892.0,
+          892.0,
+          892.0,
+          892.0,
+          892.0
+        ],
+        "combined": [
+          892.0,
+          892.0,
+          892.0,
+          892.0,
+          892.0,
+          892.0
+        ]
+      },
+      "static_margin_bytes": 1048576,
+      "static_gate": true,
+      "runs": {
+        "base": [
+          {
+            "frame_usec": 5.6578333333333335,
+            "block_usec": [
+              33972,
+              33811,
+              33949,
+              33975,
+              34028
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.25,
+              "system": 0.07,
+              "rss_peak_kib": 139092.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395026.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46975750.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46976642.0,
+              "static_peak_bytes": 47277243.0
+            }
+          },
+          {
+            "frame_usec": 5.6483,
+            "block_usec": [
+              33935,
+              33804,
+              33785,
+              33977,
+              33948
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.24,
+              "system": 0.08,
+              "rss_peak_kib": 138288.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395026.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46975750.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46976642.0,
+              "static_peak_bytes": 47277243.0
+            }
+          },
+          {
+            "frame_usec": 5.720566666666667,
+            "block_usec": [
+              34204,
+              34123,
+              34795,
+              34170,
+              34325
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.25,
+              "system": 0.07,
+              "rss_peak_kib": 138456.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395026.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46975750.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46976642.0,
+              "static_peak_bytes": 47277243.0
+            }
+          },
+          {
+            "frame_usec": 5.659466666666667,
+            "block_usec": [
+              34008,
+              34026,
+              33906,
+              33954,
+              33890
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.26,
+              "system": 0.06,
+              "rss_peak_kib": 137452.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395026.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46975750.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46976642.0,
+              "static_peak_bytes": 47277243.0
+            }
+          },
+          {
+            "frame_usec": 5.7581,
+            "block_usec": [
+              34590,
+              34615,
+              34535,
+              34534,
+              34469
+            ],
+            "time": {
+              "elapsed": 0.35,
+              "user": 0.25,
+              "system": 0.07,
+              "rss_peak_kib": 139652.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395026.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46975750.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46976642.0,
+              "static_peak_bytes": 47277243.0
+            }
+          },
+          {
+            "frame_usec": 5.792433333333333,
+            "block_usec": [
+              34601,
+              34788,
+              34660,
+              34833,
+              34891
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.26,
+              "system": 0.06,
+              "rss_peak_kib": 139200.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1567.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46395026.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46975750.0,
+              "static_peak_bytes": 47277243.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 46976642.0,
+              "static_peak_bytes": 47277243.0
+            }
+          }
+        ],
+        "combined": [
+          {
+            "frame_usec": 5.7960666666666665,
+            "block_usec": [
+              34542,
+              35752,
+              34932,
+              34374,
+              34282
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.25,
+              "system": 0.07,
+              "rss_peak_kib": 139752.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068650.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47649374.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47650266.0,
+              "static_peak_bytes": 47950867.0
+            }
+          },
+          {
+            "frame_usec": 5.733066666666667,
+            "block_usec": [
+              34383,
+              34433,
+              34518,
+              34347,
+              34311
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.24,
+              "system": 0.08,
+              "rss_peak_kib": 140012.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068650.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47649374.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47650266.0,
+              "static_peak_bytes": 47950867.0
+            }
+          },
+          {
+            "frame_usec": 5.7787,
+            "block_usec": [
+              34724,
+              34736,
+              34685,
+              34585,
+              34631
+            ],
+            "time": {
+              "elapsed": 0.35,
+              "user": 0.25,
+              "system": 0.08,
+              "rss_peak_kib": 139372.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068650.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47649374.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47650266.0,
+              "static_peak_bytes": 47950867.0
+            }
+          },
+          {
+            "frame_usec": 5.890866666666667,
+            "block_usec": [
+              35508,
+              35216,
+              35302,
+              35246,
+              35454
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.25,
+              "system": 0.08,
+              "rss_peak_kib": 139872.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068650.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47649374.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47650266.0,
+              "static_peak_bytes": 47950867.0
+            }
+          },
+          {
+            "frame_usec": 5.768533333333333,
+            "block_usec": [
+              35464,
+              34342,
+              34610,
+              34344,
+              34296
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.24,
+              "system": 0.08,
+              "rss_peak_kib": 138992.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068650.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47649374.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47650266.0,
+              "static_peak_bytes": 47950867.0
+            }
+          },
+          {
+            "frame_usec": 5.7807,
+            "block_usec": [
+              34708,
+              34719,
+              34664,
+              34526,
+              34804
+            ],
+            "time": {
+              "elapsed": 0.34,
+              "user": 0.26,
+              "system": 0.07,
+              "rss_peak_kib": 140160.0
+            },
+            "before": {
+              "nodes": 1.0,
+              "objects": 1586.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47068650.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "warm": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47649374.0,
+              "static_peak_bytes": 47950867.0
+            },
+            "end": {
+              "nodes": 9.0,
+              "objects": 1605.0,
+              "orphans": 0.0,
+              "resources": 1.0,
+              "static_bytes": 47650266.0,
+              "static_peak_bytes": 47950867.0
+            }
+          }
+        ]
+      },
+      "no_regression_gate": false
+    }
+  }
+}

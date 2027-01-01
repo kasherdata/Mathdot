@@ -38,3 +38,8 @@ Actual local **stock headless** baseline constructed 181 ordinary geometry insta
 
 ## Native baseline receipt
 [Native baseline and observed defects](NATIVE_BASELINE.md) records the successful actual software Forward+ render, source/asset hashes, all 15 decoded PNG hashes and the combined native suite result. The next capture uses only ordinary, stable sky processing and a readable moon/lantern baseline, before actual architectural geometry repair. The no-feature A/B is a separate test of engine additions being unused, not a real GPU performance measurement.
+
+
+## Whole architecture repair — matched material comparison
+
+Accepted standalone helper at 2fa1e7f66a28d3e9671ab5b14fe8564209b32ac8 (native run 53132038979, artifact 18399632738 SHA-256 28795ab629590a6155ba5071b0d29b70cb5a7871d2eb529c3a29bb91f8b527e2): 160,927 legacy and 108,537 architecture checks, zero failures, 20 real 960×540 Forward+ views. Plain test-material geometry visibly differed at 14 m, but was not a real normal-map comparison. This harbor uses the identical licensed ordinary material baseline, corrected closed walls/roof, through openings, supported stairs/arch and restricted physical stone detail on hero lower walls. Relief is clipped around the door surround and corners. Two extra low-sun camera positions are shared by both variants. Compare ordinary 17 images with relief 17 images; this is not an automatic visual pass. Stock parser and dry geometry only before hosted validation: A 165 objects, 50 structural parts 7,580 triangles; B 169 objects, same structural parts, plus 14,898 relief triangles (4,688,448 estimated bytes). No builder refusals. No new renderer setting, light, texture mip change or gameplay asset. Native hosted run pending for this exact commit.

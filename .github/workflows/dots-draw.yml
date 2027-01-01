@@ -27,7 +27,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential clang lld ccache time pkg-config xvfb xauth mesa-vulkan-drivers vulkan-tools libx11-dev libxcursor-dev libxinerama-dev libxi-dev libxrandr-dev libgl1-mesa-dev libasound2-dev libpulse-dev libudev-dev libwayland-dev libxkbcommon-dev
           python3 -m venv "$RUNNER_TEMP/dots-venv"
-          "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard
+          "$RUNNER_TEMP/dots-venv/bin/pip" install scons zstandard Pillow
           echo "$RUNNER_TEMP/dots-venv/bin" >> "$GITHUB_PATH"
           echo "/usr/lib/ccache" >> "$GITHUB_PATH"
           export CCACHE_DIR="$RUNNER_TEMP/dots-ccache"
@@ -52,6 +52,10 @@ jobs:
           "$DOTS_ENGINE" --headless --version | tee artifacts/version.txt
           python3 mathdot/checks/dots-all/test_runner.py | tee artifacts/runner-regression.log
           python3 mathdot/checks/dots-all/run.py --engine "$DOTS_ENGINE" --output "$PWD/artifacts/combined" --timeout 600 --total-timeout 5400 2>&1 | tee artifacts/combined.log
+      - name: Native physical masonry regression
+        run: |
+          set -euo pipefail
+          "$DOTS_ENGINE" --headless --path modules/mathdot_masonry/demo -s res://test_architecture.gd 2>&1 | tee artifacts/masonry-architecture.log
       - name: No-feature native base build and matched A/B
         run: |
           set -euo pipefail
@@ -75,27 +79,47 @@ jobs:
           set -euo pipefail
           # Official Blender includes its matching Python and NumPy; distro package did not see system NumPy.
           archive="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
-          curl --fail --location --retry 2 --max-time 240 --output "$archive" https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          curl --fail --location --max-time 240 --output "$archive" https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
           echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $archive" | sha256sum -c -
           tar -xf "$archive" -C "$RUNNER_TEMP"
           export PATH="$RUNNER_TEMP/blender-4.3.2-linux-x64:$PATH"
-          python3 -m pip install Pillow
           blender --version | sed -n '1,5p' | tee artifacts/showcase-blender-version.log
           blender -b --python-exit-code 1 --python-expr 'import numpy as np; print("BLENDER_NUMPY", np.__version__)' 2>&1 | tee artifacts/showcase-blender-dependency.log
           python3 modules/mathdot_dots_showcase/demo/fetch_public_assets.py 2>&1 | tee artifacts/showcase-assets.log
           cp modules/mathdot_dots_showcase/demo/rocketbox_source/source_manifest.json artifacts/showcase-avatar-source.json
-      - name: Native ordinary harbor showcase and pictures
+      - name: Native matched ordinary and physical harbor masonry
         run: |
           set -euo pipefail
-          "$DOTS_ENGINE" --headless --path modules/mathdot_dots_showcase/demo -- --check 2>&1 | tee artifacts/showcase-map.log
+          mkdir -p modules/mathdot_dots_showcase/demo/addons/mathdot_masonry
+          cp modules/mathdot_masonry/demo/addons/mathdot_masonry/{masonry_architecture,masonry_baker}.gd modules/mathdot_dots_showcase/demo/addons/mathdot_masonry/
+          "$DOTS_ENGINE" --headless --path modules/mathdot_dots_showcase/demo -- --check 2>&1 | tee artifacts/showcase-map-ordinary.log
+          "$DOTS_ENGINE" --headless --path modules/mathdot_dots_showcase/demo -- --check --masonry-relief 2>&1 | tee artifacts/showcase-map-relief.log
           "$DOTS_ENGINE" --headless --path modules/mathdot_dots_showcase/demo --script res://verify_avatar.gd -- "$PWD/modules/mathdot_dots_showcase/demo/assets/avatar/rocketbox_f018.glb" 2>&1 | tee artifacts/showcase-avatar.log
           export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-xdg"
           mkdir -p "$XDG_RUNTIME_DIR"
           chmod 700 "$XDG_RUNTIME_DIR"
-          export DOTS_ARTIFACT_DIR="$PWD/artifacts/showcase-pictures"
-          mkdir -p "$DOTS_ARTIFACT_DIR"
-          xvfb-run -a -s "-screen 0 960x540x24" timeout 1800 "$DOTS_ENGINE" --path modules/mathdot_dots_showcase/demo --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --capture 2>&1 | tee artifacts/showcase-render.log
-          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 15
+          for mode in ordinary relief; do
+            export DOTS_ARTIFACT_DIR="$PWD/artifacts/showcase-pictures/$mode"
+            mkdir -p "$DOTS_ARTIFACT_DIR"
+            flags=()
+            if [ "$mode" = relief ]; then flags+=(--masonry-relief); fi
+            xvfb-run -a -s "-screen 0 960x540x24" timeout 1800 "$DOTS_ENGINE" --path modules/mathdot_dots_showcase/demo --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --capture --architecture-motion "${flags[@]}" 2>&1 | tee "artifacts/showcase-render-$mode.log"
+            test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 17
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          root = Path("artifacts/showcase-pictures")
+          a = sorted(p.name for p in (root/"ordinary").glob("*.png"))
+          b = sorted(p.name for p in (root/"relief").glob("*.png"))
+          assert len(a)==17 and a==b
+          for name in a:
+              for mode in ("ordinary","relief"):
+                  with Image.open(root/mode/name) as image:
+                      assert image.size==(960,540)
+                      image.verify()
+          print("MATCHED_MASONRY_IMAGES",len(a)*2)
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -2,6 +2,12 @@ extends Node3D
 ## Ordinary Forward+ shared environment. Feature toggles added in their own
 ## later repair stages; no renderer changes or performance claims here.
 const ASSET_ROOT := "res://assets/"
+const Arch = preload("res://addons/mathdot_masonry/masonry_architecture.gd")
+var masonry_relief:=false
+var architecture_parts:=0
+var architecture_triangles:=0
+var relief_triangles:=0
+var relief_payload:=0
 var materials:Dictionary={}
 var meshes:Dictionary={}
 var instances:Dictionary={}
@@ -78,38 +84,93 @@ func lamp(pos:Vector3,energy:float,indoor:bool=false)->OmniLight3D:
 	else:stage_lamps.append(l)
 	return l
 
-func wall_with_opening(center:Vector3,width:float,height:float,door:float,mat:Material)->void:
-	var side:float=(width-door)*.5
-	box("DoorWallLeft",center+Vector3(-(door+side)*.5,height*.5,0),Vector3(side,height,.45),mat)
-	box("DoorWallRight",center+Vector3((door+side)*.5,height*.5,0),Vector3(side,height,.45),mat)
-	box("DoorWallTop",center+Vector3(0,2.3+(height-2.3)*.5,0),Vector3(door,height-2.3,.45),mat)
-	for sign_x in [-1.0,1.0]:
-		box("DoorPost",center+Vector3(sign_x*(door*.5+.06),1.18,.25),Vector3(.19,2.36,.25),materials.wood)
-	box("DoorLintel",center+Vector3(0,2.38,.25),Vector3(door+.36,.23,.25),materials.wood)
+func architecture(name_s:String,result:Dictionary,t:=Transform3D.IDENTITY)->Node3D:
+	if not result.get("ok",false):
+		missing.append(name_s+": "+str(result.get("error","architecture refused")));return null
+	var n:=Arch.add_to(self,result,name_s,t)
+	if n==null:missing.append(name_s+": assembly refused");return null
+	architecture_parts+=result.parts.size();geometry_count+=result.parts.size();architecture_triangles+=int(result.triangles)
+	return n
 
 func window(pos:Vector3,w:float,h:float)->void:
 	box("DarkRecess",pos,Vector3(w,h,.10),materials.window)
 	for x in [-w*.5,w*.5,0.0]:box("WindowWood",pos+Vector3(x,0,.09),Vector3(.085,h+.16,.14),materials.wood)
-	for y in [-h*.5,h*.5,0.0]:box("WindowCross",pos+Vector3(0,y,.09),Vector3(w+.16,.085,.14),materials.wood)
-	box("Sill",pos+Vector3(0,-h*.5-.09,.20),Vector3(w+.28,.15,.45),materials.stone)
+	# Split crossbars at jambs/mullion, so their visible faces do not overlap.
+	for y in [-h*.5,h*.5,0.0]:
+		for sx in [-1.0,1.0]:box("WindowCross",pos+Vector3(sx*w*.25,y,.09),Vector3(w*.5-.085,.085,.14),materials.wood)
+	box("Sill",pos+Vector3(0,-h*.5-.13,.20),Vector3(w+.28,.15,.45),materials.stone)
+
+# Explicit front/side/back relief charts leave physical clearance for separate
+# jamb and quoin trim. Temporary chart source meshes are never rendered in
+# either final comparison: only detail children are moved onto the house.
+func hero_wall_relief(lower:Node3D, w:float, d:float, opening:Rect2, t:Transform3D)->Dictionary:
+	var corner:=.50
+	var trim:=.245
+	var thick:=.45
+	var expanded:=Rect2(opening.position.x-trim,0,opening.size.x+2*trim,opening.size.y+trim)
+	var front:=Arch.wall_panel(w-2*corner,2.8,thick,expanded,materials.stone)
+	var back:=Arch.wall_panel(w-2*corner,2.8,thick,Rect2(),materials.stone)
+	var side:=Arch.wall_panel(d-2*corner,2.8,thick,Rect2(),materials.stone)
+	for r in [front,back,side]:
+		if not r.get("ok",false):return r
+	var parts:Array=[]
+	parts.append_array(Arch.placed(front.parts,Transform3D(Basis.IDENTITY,Vector3(0,0,(d-thick)*.5)),"ReliefFront"))
+	parts.append_array(Arch.placed(back.parts,Transform3D(Basis(Vector3.UP,PI),Vector3(0,0,-(d-thick)*.5)),"ReliefBack"))
+	parts.append_array(Arch.placed(side.parts,Transform3D(Basis(Vector3.UP,PI*.5),Vector3((w-thick)*.5,0,0)),"ReliefRight"))
+	parts.append_array(Arch.placed(side.parts,Transform3D(Basis(Vector3.UP,-PI*.5),Vector3(-(w-thick)*.5,0,0)),"ReliefLeft"))
+	var mask:=Arch.add_to(self,Arch.complete(parts),"TemporaryReliefCharts",t)
+	if mask==null:return {"ok":false,"error":"Relief chart assembly refused"}
+	var settings:={"wall":{"style":0,"width":.48,"height":.30,"depth":.07,"gap":.025,"missing":.02,"wear":.28,"seed":34,"grain":0.0,"res":64}}
+	var fit:=Arch.bake_relief(mask,settings,60000,96*1048576)
+	if fit.get("ok",false):
+		var moved:=0
+		for chart in mask.get_children():
+			for child in chart.get_children():
+				if child.has_meta("mathdot_masonry_bake"):
+					child.reparent(lower,true)
+					moved+=1
+		if moved!=int(fit.patches):
+			fit={"ok":false,"error":"Relief chart installation count mismatch"}
+	# No temporary chart geometry remains in final viewport.
+	mask.free()
+	return fit
 
 func house(cx:float,cz:float,w:float,d:float,hero:bool)->void:
 	var front:=cz+d*.5
-	wall_with_opening(Vector3(cx,0,front),w,2.8,1.6 if hero else 1.2,materials.stone)
-	box("HouseBack",Vector3(cx,1.4,cz-d*.5),Vector3(w,2.8,.45),materials.stone)
-	for sx in [-1.0,1.0]:box("HouseSide",Vector3(cx+sx*w*.5,1.4,cz),Vector3(.45,2.8,d),materials.stone)
-	box("Floor",Vector3(cx,.08,cz),Vector3(w-.3,.16,d-.3),materials.wood)
-	box("UpperFloor",Vector3(cx,2.85,cz),Vector3(w+.20,.25,d+.20),materials.wood)
-	box("UpperFront",Vector3(cx,4.0,front),Vector3(w,2.3,.4),materials.half_timber)
-	box("UpperBack",Vector3(cx,4.0,cz-d*.5),Vector3(w,2.3,.4),materials.half_timber)
-	for sx in [-1.0,1.0]:box("UpperSide",Vector3(cx+sx*w*.5,4.0,cz),Vector3(.4,2.3,d),materials.plaster)
+	var t:=Transform3D(Basis.IDENTITY,Vector3(cx,0,cz))
+	var door_w:=1.6 if hero else 1.2
+	var opening:=Rect2(-door_w*.5,0,door_w,2.3)
+	var lower:=architecture("LowerStone",Arch.walls(w,d,2.8,.45,opening,materials.stone,materials.stone,materials.stone),t)
+	box("Floor",Vector3(cx,.0325,cz),Vector3(w-.9,.095,d-.9),materials.wood)
+	box("Threshold",Vector3(cx,.0325,front-.225),Vector3(door_w,.095,.45),materials.wood)
+	box("UpperFloor",Vector3(cx,2.875,cz),Vector3(w+.20,.15,d+.20),materials.wood)
+	var upper_base:=2.95
+	var upper_h:=5.15-upper_base
+	var upper:=Arch.walls(w,d,upper_h,.4,Rect2(),materials.half_timber,materials.plaster,materials.half_timber)
+	if not upper.get("ok",false):
+		missing.append("UpperWall: "+str(upper.get("error","refused")));return
+	# Replace solid front with two adjoining half-panels and through apertures.
+	var upper_parts:Array=upper.parts.slice(1)
 	for sx in [-1.0,1.0]:
-		window(Vector3(cx+sx*w*.25,3.96,front+.25),1.0,1.18)
-		box("CornerBeam",Vector3(cx+sx*(w*.5-.15),4.0,front+.25),Vector3(.16,2.3,.18),materials.wood)
-		box("RoofPlane",Vector3(cx,5.5,cz+sx*d*.25),Vector3(w+.7,.26,d*.61+.65),materials.roof,Vector3(sx*32.0,0,0))
-	box("RoofRidge",Vector3(cx,6.27,cz),Vector3(w+.65,.23,.38),materials.roof)
-	box("Eave",Vector3(cx,5.10,front+.1),Vector3(w+.45,.20,.22),materials.wood)
+		var win_open:=Rect2(-.5,3.96-.59-upper_base,1.0,1.18)
+		var panel:=Arch.wall_panel(w*.5,upper_h,.4,win_open,materials.half_timber)
+		if not panel.get("ok",false):
+			missing.append("UpperWindow: "+str(panel.get("error","refused")));return
+		upper_parts.append_array(Arch.placed(panel.parts,Transform3D(Basis.IDENTITY,Vector3(sx*w*.25,0,(d-.4)*.5)),"Window%s"%str(sx)))
+	architecture("UpperWall",Arch.complete(upper_parts),Transform3D(Basis.IDENTITY,Vector3(cx,upper_base,cz)))
+	architecture("PitchedRoof",Arch.roof(w,d,5.15,32,.20,.35,.4,materials.roof,materials.plaster,materials.roof,17),t)
+	# Seat decorative backs 5mm inside structural faces, not coplanar with them.
+	architecture("DoorFrame",Arch.door_frame(opening,d*.5-.005,.22,.34,.08,.018,materials.stone,21),t)
+	architecture("LowerQuoins",Arch.corner_quoins(w,d,2.8,.33,.075,.018,materials.stone,23),t)
+	for sx in [-1.0,1.0]:
+		window(Vector3(cx+sx*w*.25,3.96,front-.04),1.0,1.18)
+		box("CornerBeam",Vector3(cx+sx*(w*.5-.15),upper_base+upper_h*.5,front+.07),Vector3(.16,upper_h,.18),materials.wood)
 	if hero:
+		if masonry_relief and lower!=null:
+			var fit:=hero_wall_relief(lower,w,d,opening,t)
+			if not fit.get("ok",false):missing.append("Hero relief: "+str(fit.get("error","refused")))
+			else:
+				relief_triangles=int(fit.triangles);relief_payload=int(fit.estimated_bytes);geometry_count+=int(fit.patches)
 		box("TavernSign",Vector3(cx+1.9,2.55,front+.8),Vector3(.8,.55,.10),materials.wood,Vector3(0,0,-8))
 		box("SignArm",Vector3(cx+1.9,2.92,front+.4),Vector3(.15,.15,1.0),materials.wood)
 		prop("wooden_lantern_01",Vector3(cx-1.25,1.95,front+.55),.48,0);lamp(Vector3(cx-1.25,2.2,front+.65),2.0)
@@ -124,7 +185,7 @@ func hill()->void:
 		for i in range(steps+1):
 			var x:=6.0+16.0*i/steps;var z:=-25.5+14.0*j/steps
 			var distance_to_plateau:=maxf(maxf(absf(x-14)-4.6,absf(z+18.5)-3.6),0.0)
-			var y:=1.7*(1.0-smoothstep(0,3.0,distance_to_plateau))
+			var y:=-.015+1.715*(1.0-smoothstep(0,3.0,distance_to_plateau))
 			points.append(Vector3(x,y,z))
 	for j in steps:
 		for i in steps:
@@ -145,23 +206,24 @@ func build_terrain()->void:
 			box("Bollard",Vector3(x+.7,.35,z),Vector3(.22,.9,.22),materials.wood)
 	# Backdrop hillside and ruin, not a terrain renderer replacement.
 	hill()
-	for i in 8:box("HillStair",Vector3(13.5,.19+i*.21,-9.2-i*.55),Vector3(2.4,.38+i*.42,.65),materials.stone)
+	architecture("HillStairs",Arch.staircase(2.4,5.2,1.725,8,.6,materials.stone),Transform3D(Basis.IDENTITY,Vector3(13.5,0,-9.2)))
 	prop("coast_land_rocks_02",Vector3(20,-.4,12.7),4.0,18.0)
 	prop("boulder_01",Vector3(8.0,.1,-13.0),2.1,25)
 	prop("boulder_01",Vector3(20,.1,-11.7),1.5,-30)
 
 func build_ruin()->void:
-	var centre:=Vector3(14,1.7,-18.5)
+	# Raise pavement top 25mm off hill plateau; stair landing meets the edge.
+	var centre:=Vector3(14,1.725,-18.5)
 	box("RuinPaving",centre+Vector3(0,-.06,0),Vector3(9,.12,7),materials.stone)
 	for x in [-4.0,4.0]:box("RuinedSide",centre+Vector3(x,1.3,0),Vector3(.65,2.6,6.0),materials.stone)
+	var arch_t:=Transform3D(Basis.IDENTITY,centre+Vector3(0,0,2.7))
+	architecture("RuinArch",Arch.arch(1.30,2.05,.65,.72,13,.02,materials.stone,materials.stone,17),arch_t)
 	for sx in [-1.0,1.0]:
-		box("ArchPier",centre+Vector3(sx*1.6,1.05,2.7),Vector3(.65,2.1,.72),materials.stone)
-		for j in 4:
-			if j==3 and sx==1.0:continue
-			box("BrokenCrenellation",centre+Vector3(sx*(2.5+j*.45),2.6,2.7),Vector3(.38,.7+float(j%2)*.4,.7),materials.stone)
-	for i in 11:
-		var a:=PI*float(i)/10.0;var p:=centre+Vector3(cos(a)*1.62,2.05+sin(a)*1.62,2.7)
-		box("ArchVoussoir",p,Vector3(.47,.62,.77),materials.stone,Vector3(0,0,rad_to_deg(a)-90))
+		architecture("RuinWing",Arch.wall_panel(1.725,1.6,.65,Rect2(),materials.stone),Transform3D(Basis.IDENTITY,centre+Vector3(sx*2.8125,0,2.7)))
+		for j in 3:
+			if j==2 and sx==1.0:continue
+			var h:=.28+float(j%2)*.16
+			box("BrokenCap",centre+Vector3(sx*(2.20+j*.52),1.6+h*.5,2.7),Vector3(.42,h,.63),materials.stone)
 	for i in 6:prop("boulder_01",centre+Vector3(-3.2+float(i)*1.2,0,-1.9+float(i%2)*.55),.35+float(i%3)*.18,float(i)*27)
 
 func build_cellar()->void:
@@ -227,6 +289,7 @@ func set_light(mode:String,cellar:bool=false)->void:
 		sky_material.sky_top_color=Color(.015,.023,.06);sky_material.sky_horizon_color=Color(.05,.065,.12)
 
 func _ready()->void:
+	masonry_relief="--masonry-relief" in OS.get_cmdline_user_args()
 	materials={"cobble":material("cobblestone_floor_01",2.4),"stone":material("rough_plaster_brick_04",2.0),"half_timber":material("wood_inlaid_stone_wall",3.0),"wood":material("wood_plank_wall",1.5),"roof":material("clay_roof_tiles_02",1.5),"rock":material("rock_3",2.5),"plaster":material("rough_plaster_brick_04",3.0),"window":color_material(Color(.06,.10,.12),.32),"water":color_material(Color(.06,.18,.21),.22,.1)}
 	build_terrain();house(0,-6,8,7,true);house(-9,-6.5,6.8,6.2,false);house(9,-6.7,6.2,5.6,false)
 	build_ruin();build_cellar()
@@ -240,6 +303,8 @@ func _ready()->void:
 		prop("wooden_lantern_01",Vector3(x,2.05,10.0),.43,0);lamp(Vector3(x,2.3,10.0),1.8)
 	build_avatar();build_lighting();set_light("noon");var target:=Vector3(0,.8,-1);camera.position=target+Vector3(.55,.65,.8).normalized()*14;camera.look_at(target)
 	print("SHOWCASE_MAP geometry=",geometry_count," assets=",instances," missing=",missing)
+	print("SHOWCASE_ARCHITECTURE parts=",architecture_parts," triangles=",architecture_triangles," relief_enabled=",masonry_relief," relief_triangles=",relief_triangles," relief_payload=",relief_payload)
+	if architecture_parts<=0 or architecture_triangles<=0 or (masonry_relief and relief_triangles<=0) or (not masonry_relief and relief_triangles!=0):missing.append("Architecture/relief integration mode invalid")
 	if not missing.is_empty():push_error("Missing public showcase assets");get_tree().quit(2);return
 	if "--check" in OS.get_cmdline_user_args():
 		if geometry_count<100 or instances.size()!=8:push_error("Showcase asset coverage");get_tree().quit(2);return
@@ -259,10 +324,13 @@ func capture()->void:
 		["cellar",Vector3(-15,-3.8,-18),Vector3(.4,.15,.8),3.2],
 		["face",Vector3(-.4,1.55,1.0),Vector3(.3,.08,.95),1.8],
 		["quay",Vector3(7,.2,11),Vector3(-.45,.65,.7),14.0]]
-	# Three fixed times of day for outside, one lamp-lit cellar, face and quay; 15 stills.
+	# Preserve 15 baseline views; add two gameplay-movement viewpoints in low sun only.
+	if "--architecture-motion" in OS.get_cmdline_user_args():
+		views.append(["street_motion_1",Vector3(0,.8,-1),Vector3(.55,.65,.8).rotated(Vector3.UP,.08),14.0])
+		views.append(["street_motion_2",Vector3(0,.8,-1),Vector3(.55,.65,.8).rotated(Vector3.UP,.16),14.0])
 	for view in views:
 		var label:String=view[0];var at:Vector3=view[1]
-		var modes:Array=["night"] if label=="cellar" else ["low_sun"] if label=="face" or label=="quay" else ["noon","low_sun","night"]
+		var modes:Array=["night"] if label=="cellar" else ["low_sun"] if label=="face" or label=="quay" or label.begins_with("street_motion") else ["noon","low_sun","night"]
 		for mode in modes:
 			set_light(mode,label=="cellar");camera.position=at+(view[2] as Vector3).normalized()*float(view[3]);camera.look_at(at)
 			for j in 5:
