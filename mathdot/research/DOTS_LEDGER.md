@@ -584,3 +584,15 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [anthropic-formal-math-footprint-trace](anthropic-formal-math-footprint-trace/README.md)
 - +8 distinct Anthropic formal-math source bodies,614 lines, corpus6480 total (targeted source screen); exact ordinary PSD gate wins over trace-power; REJECT.
+
+## 2027-01-01 — [gln-3d-incompressible-tube-sweep](gln-3d-incompressible-tube-sweep/README.md)
+- +12 explicit1222 lines canonical unchanged; calculated 3D circular sweep local volume preserved, same silhouette, material shear remains; HOLD.
+
+## 2027-01-01 — [grh-lib-overlap-aware-stamp-cache](grh-lib-overlap-aware-stamp-cache/README.md)
+- +8 proposed374/495,1999 lines; calculated tile writes lower in dense overlap but tests cost more; direct scissor sparse wins, HOLD.
+
+## 2027-01-01 — [google-p2-sparse-exponential-curve-32](google-p2-sparse-exponential-curve-32/README.md)
+- +32 proposed4473/11003,29105 lines; calculated exact sparse exponential tree useful vs dense scans in limited updates, ordinary truncated radius stronger sparse; HOLD.
+
+## 2027-01-01 — [anthropic-formal-math-local-sdf-blend](anthropic-formal-math-local-sdf-blend/README.md)
+- +12 Anthropic formal-math selected files,1080 lines, total20/6480; calculated local polynomial smoother avoids LSE off-band inflation; REJECT general upgrade.
