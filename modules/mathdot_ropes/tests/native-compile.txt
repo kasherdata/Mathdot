@@ -1,7 +1,0 @@
-Linux separate GNU++17 module translation-unit compilation (no full engine link):
-g++ -O2 -std=gnu++17 -fno-exceptions -fPIE -ffp-contract=off -Wall -Wextra -Wno-unused-parameter -Wshadow -DDEBUG_ENABLED -DTHREADS_ENABLED -DUNIX_ENABLED -DLINUXBSD_ENABLED -I. -Ithirdparty/linuxbsd_headers -Iplatform/linuxbsd -c MODULE/mathdot_rope.cpp -o mathdot_rope.o
-g++ (same flags) -c MODULE/register_types.cpp -o register_types.o
-ar rcs libmodule_mathdot_ropes.a mathdot_rope.o register_types.o
-Both compilations finished with no diagnostics. Archive SHA256:
-eccc89c2035f2ac2ec5bf70a3e5301f310a480a614a780fea21aa9707ab1a7db
-Native ClassDB runtime, worker scheduler and graphical output not executed.

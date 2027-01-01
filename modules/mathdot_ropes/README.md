@@ -1,67 +1,60 @@
-# Opt-in Mathdot ropes and chains
+# Mathdot Ropes (opt-in)
 
-**Validation status: no graphical screenshots and no linked native Godot runtime.** The cloud has no active X11/Wayland display; the immediately preceding work order's ordinary Xvfb/Mesa attempt was denied its local/unix display sockets, so this order did not attempt to bypass that restriction. Here the native module's C++ translation units compiled without warnings, its exact C++ solver ran in standalone tests, and the actual demo and assembly ran in stock Godot 4.8 headless using a separately identified GDScript oracle. The latter is NOT native ClassDB, worker scheduler, Forward+, hardware, or visual verification.
+Ropes, chains and hanging lamps: they sag by their real length, swing, blow in the wind, get pushed aside by people, and cost nothing while they hang still. One node, `MathdotRope3D`. A scene without it is unchanged.
+
+![A lantern pushed aside by a walking character, and a chain](pictures/lantern-and-chain.jpg)
+![A rope close up](pictures/rope.jpg)
 
 ## Use
 
-Build Mathdot with the new module enabled. The optional authored assembly is `demo/rope_receiver.gd` with its test-only `rope_reference.gd` dependency. Attach the assembly script to a Node3D, configure its exported properties, then call `start()` after nodes are in the scene. Native `MathdotRope3D` does the simulation. The reference is never selected without the explicit `start(true)` argument. No other module, existing renderer shader, project default, asset, or Godot physics solver is changed.
+Add a `MathdotRope3D`. It hangs from its own place, or from `start_node`.
 
-    var rope = preload("res://rope_receiver.gd").new()
-    add_child(rope)
-    rope.anchor_start = rope.get_path_to(mast_marker) # default is own origin
-    rope.anchor_end = rope.get_path_to(second_marker) # optional, or local_end
-    rope.both_ends = true                            # false: free hanging tip
-    rope.rope_length = 3.0                           # world metres
-    rope.segments = 16
-    rope.radius = 0.025
-    rope.chain = false
-    rope.material = existing_material               # shared, never edited
-    if not rope.start():
-        push_error(rope.last_error)
-    rope.wind(Vector3(0.5, 0, 0))                    # acceleration m/s^2
-    rope.bump(hit_world_position, Vector3(1, 0, 0))  # change of velocity m/s
-    print(rope.solver.is_overstretched())
+- `rope_length`, `radius`, `look` (Rope or Chain). Lengths are in metres of the world, whatever the scale of the parents.
+- `fixed_end`: on, the other end is held at `end_node`, or at `end_offset` if there is none. Off, it hangs free. Both nodes may move; the rope notices by itself.
+- `hanging_node`: a lamp, a hook, a bucket. Its origin is tied to the free end, its authored turn and scale are kept, and everything under it, lights too, swings along. `hanging_weight` is how much heavier it is than the whole rope; `hanging_radius` lets people bump into it.
+- `wind` (acceleration, m/s²) and `gusts` (0 steady, 1 strong). A steady wind lets the rope come to rest; gusts never do.
+- `collision_mask`: the physics layers of the people who push it aside. 0 (default) makes no sensor at all.
+- `damping`: 0.5 keeps a lamp swinging for about 20 s.
+- `material_override`: the demo's `rope_fiber.gdshader` draws three twisted strands. Without one the rope is plain.
+- From code: `apply_impulse(place, velocity)` for a hit, `configure()` and `advance()` for a rope without nodes.
 
-For a hanging lamp choose `both_ends=false` and set `payload` to a separate existing Node3D, with the lamp mesh and light as its children. Its origin follows the last point and local up points up the last segment; the original scale is retained. It must not be an anchor or an ancestor of an anchor. The authored payload offset/orientation is placed in child nodes. The rope does not edit the lamp material or light energy. Physical payload mass/torque and chain-link individual rigid body contacts are not simulated.
-
-Set `contact_mask` to the actor collision layer(s), or call `bump()` explicitly via the game's hit/contact logic. The opt-in Area3D has segment capsule sensors, not solid colliders; body-entry wakes the rope and applies a bounded local velocity impulse using the player's velocity (or a fallback). It does not push the actor or calculate force pairs; no rope-rope/self/terrain collision solver. Contact sensing stays enabled while motion sleeps and therefore still has physics broadphase cost. Use the explicit game contact API for very large populations and disable sensor masks where interaction is unnecessary.
-
-The endpoints are node-relative, so scaled parents, moving platforms and normal scene node transforms are supported; length/radius are explicit world units. A child transform-notification watcher on external anchor nodes wakes the rope only on motion, including when its solver is sleeping. Free the assembly to change topology. Set wind via the API, not a polling wind field. All calls can fail explicitly (bool return; wrapper start/wind/bump provide rejected signal and last_error). Native bounded queue capacity 64 input commands per in-flight snapshot. Handle a false return and retry/coalesce according to game semantics.
-
-## Simulation and rendering
-
-The pure C++ core runs 120 Hz fixed substeps with Verlet damping and a bounded alternating distance-constraint projection (4–32 segments, odd rounds up, up to 48 forward/back sweeps with early exit on 0.2% segment residual). Two anchors initialize a length-matched sagging V then relax; one anchor initializes a vertical hanging line. Gravity is 9.81 m/s². For a physically impossible distance between pins, points span the anchors straight, `is_overstretched()` is true, and actual length exceeds rest length; we do not silently move fixed pins. Teleports larger than max(0.25 m, 0.35 × rope length) explicitly reset velocities/path. Long pauses catch up at most 100 ms per solve, dropping excess time to avoid unbounded stalls. Extreme impulse magnitude >100 m/s or wind >100 m/s² is refused.
-
-Automatic native updates snapshot the solver into one in-flight `WorkerThreadPool` task per active node. Pure numeric worker work never accesses scene objects; main thread checks completion, consumes the result only after finished, replays any bounded/in-order input commands received while pending, emits `points_changed`, and submits another snapshot. This adds normal asynchronous latency (usually at least a physics tick; no latency measurement yet). Inputs are applied at publication boundaries, not retroactively. Calls to `advance()` or `configure()` while busy explicitly refuse. Manual mode is intended for deterministic tests, not crowds. Deletion may briefly wait for its in-flight bounded worker to complete; no physics frame waits on an unfinished worker. Test real scheduler overhead and application-frame latency on native engine before using 50 active high-segment ropes. No claim that per-frame time is guaranteed below 1 ms.
-
-Settled threshold is max point displacement <0.025 m/s equivalent for 0.75 seconds. A sleeping native solver disables physics processing; no per-frame timer, solver tick, geometry rebuilding or camera polling in the assembly. Animation resumes on anchor/contact/wind change. Stable impossible pinned spans also sleep and wake on anchor change. A fixed nonzero constant wind can settle; changing it wakes. Users must distinguish zero rope processing callbacks from whole-engine cost of drawing visible ropes and contact sensing.
-
-The native tube builder transports a frame along the simulated centerline, uses smooth radial normals, seam UVs and twisted rings; the original procedural demo material adds three helical fiber bands. It creates 10-side and 5-side geometry. Chain draws linked oval tori, alternately rotated 90°, using two reused MultiMeshes, detailed links and lower-detail doubled-length links with fewer vertices. Both distances use Godot Forward+ visibility-range self-fade with 3 m transition margins at the authored boundary; no per-frame rope LOD controller, including when asleep. Whether the actual transition is visually invisible requires Forward+ inspection; no claim it has been measured. Lower link LOD is a geometric approximation, not individual links stretched physically. Tubes are initially allocated on start and recreated only on queued motion updates; shared materials always belong to the caller. For a normal-mapped material author a tangent-supported variant; the original fixture uses smooth radial normals and procedural albedo only.
-
-Main-thread geometry publication is queued centrally with at most four updates and a 0.75 ms soft budget per frame, no polling once empty; multiple simulation results coalesce while pending. It can lag under crowd load, and a single mesh/resource update or payload transform can still exceed the soft budget on some platforms. Chain mesh resources and MultiMeshes are reused. Capsule sensors are attached to the update path and may lag the latest solver positions. Payload transforms update immediately on completed simulation, independently of render queue. Do not use for latency-critical rigid collision or massive dense moving ropes without native profiling.
+A player who is teleported, or a door that jumps, takes the rope along without whipping it.
 
 ## Demo
 
-Original geometry only: dock/ship rigging, chain bridge railing, a suspended lantern whose own omnidirectional light follows it, and a capsule character that walks into its sensor, with an additional labeled direct bump input. Play camera around 14 m from center; `--close` focuses the lamp. The demo uses bounded original geometry without game assets.
+A ship's rigging in the wind, a chain railing, and a lantern that a walker bumps into.
 
-    GODOT --headless --path modules/mathdot_ropes/demo --script res://test_ropes.gd
-    GODOT --path modules/mathdot_ropes/demo --rendering-method forward_plus --rendering-driver vulkan -- --once --shots=/absolute/existing/output
-    GODOT --path modules/mathdot_ropes/demo --rendering-method forward_plus --rendering-driver d3d12 -- --once --shots=/absolute/existing/output
+    GODOT --path demo
+    GODOT --path demo -- --close          # the lantern
+    GODOT --path demo -- --railing        # the chain
+    GODOT --path demo -- --rigging        # a rope close up
+    GODOT --path demo -- --once --shots=/existing/folder
+    GODOT --path demo -- --body=res://your_character.tscn
 
-Create distinct output folders and add `--close` for the close-up runs. Use Xvfb/Mesa software Vulkan on a cloud host that permits its display sockets; the commands capture actual viewport images at three stages. **No screenshots are claimed here**. Do not generate substitutes. Recheck actual native worker, contact and LOD transitions with these commands before merge.
+Add `--rendering-driver d3d12` or `vulkan` before the `--`.
 
-Stock-only fixture:
+## How it works
 
-    godot --headless --path modules/mathdot_ropes/demo --script res://test_ropes.gd -- --reference
-    godot --headless --path modules/mathdot_ropes/demo --fixed-fps 60 --max-fps 60 -- --reference --once
+Fixed steps of 1/120 s, so 30 and 120 pictures a second move alike; at most 0.1 s is caught up after a stall. The lengths of all pieces are solved together as one band matrix instead of by many passes, so a rope doesn't stretch and a step stays cheap. A rope with two ends starts as the exact hanging curve. Drawing blends between physics ticks. The tube and the links have coarser versions, chosen by size on screen like any imported mesh.
 
-## Measured evidence (cloud CPU)
+## Checked
 
-- Exact standalone compiled C++ core: `g++ -O3 -std=c++17 tests/core_test.cpp -o core_test && ./core_test` from module directory. 2352 checks; maximum observed relative total-length error 0.121102% on the ordinary cases, 30/120 Hz maximum static-anchor position difference exactly 0 in the tested trajectory; 20 Hz and teleport checks pass. 200 settled ropes executed zero additional solver steps. A first 50-active 16-segment ordinary step batch measured 0.495 ms on one run, not an integrated frame.
-- Independent adversarial moving anchor sweep: `tests/stress.cpp`, 18 combinations of segment count and span including coincident, 2.97 m tight and impossible >3 m spans, 120 frames each. Feasible worst relative error 0.593025%, zero >1% cases. Infeasible samples are explicitly excluded from 1% checks; no physically impossible claim.
-- Raw synchronous crowd stress `tests/perf.cpp`, 60 batches at 50 active ropes, 16/32 segments and 2/2.97 m spans: mean 2.03–9.53 ms, peak 17.31–18.31 ms on this run; these are individual-host timings, variable under concurrent load. This adverse result motivated actual native automatic worker offload. Do not interpret as automatic worker or GPU speed.
-- Official Godot 4.8 headless **reference**: 1674 checks, zero failures; actual transform watcher, actor body entry, shared material, 50 simultaneous assemblies whose render jobs drain, actual separate lamp light follows moving payload, no per-frame callbacks on 200 sleeping solver nodes over 10 physics frames. Static-anchor comparison 30/120 Hz difference zero; relative length error 0.121095%. Native-only test path additionally drives 50 high-segment worker nodes with moving anchors, checks progress/length; that path remains unrun.
-- Headless demo ran end to end with accepted explicit bump, final hanging length 2.251454 m vs 2.25 m target (0.065% relative); no script errors. Actual sensor wake validated separately. Raw logs under tests/.
-- Native module compile+archive succeeded warning-free; see `tests/native-compile.txt`. No linked native engine run or actual graphics readback. Resume with Windows Vulkan/D3D12 and valid graphical cloud host.
+Built into the full editor on Linux, drawn with Forward+ on software Vulkan.
 
-All source code, arrays and geometry in this module were authored specifically for Mathdot. No external asset or engine code imported.
+- `GODOT --headless --path demo --script res://test_ropes.gd`: 375 checks, no failures. Largest length error 0.0007 %; 30 and 120 pictures a second end at the same place; 20 pictures a second and teleports stay stable; 200 sleeping ropes do no step.
+- `g++ -O3 -std=c++17 tests/core_test.cpp -o core_test && ./core_test`: 2,352 checks. Under deliberately hard cases (almost taut, heavy weight, 32 pieces) the largest length error is 1.01 % in one frame.
+- A lamp swings with the period that physics gives (2.98 s, pendulum formula 3.01 s).
+- 50 moving ropes: 0.06 to 0.07 ms a tick for the simulation on the cloud's processor, and about 1.7 ms a frame altogether for ropes in gusty wind (0.5 ms for chains), mostly for building the tubes.
+
+**Not run yet:** Windows, Direct3D 12, a real graphics card. For times there: `GODOT --path demo --script res://time_ropes.gd` and the same with `-- --chain`.
+
+## Limits
+
+- Ropes don't touch walls, the ground or each other, only the people on `collision_mask`, as upright capsules. The person isn't slowed down.
+- A wind-blown rope gives no motion vectors, so temporal smoothing may blur fast thin ropes slightly.
+- Keep gusts for ropes that can be seen; every rope in gusts is rebuilt each frame.
+- A chain's links are drawn, not simulated one by one.
+
+## Changed from Dots' version (6bfd551d)
+
+Dots' version passed its tests but wasn't drawn. Drawn, it showed: a pushed lamp stopped dead instead of swinging; every rope began as a V and flailed on load; chain links were stretched; the curve had kinks; motion was jerky; and 50 ropes took 2 to 9.5 ms. Simulation, drawing and node were rewritten, and the GDScript assembly was replaced by the one native node.

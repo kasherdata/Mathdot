@@ -1,188 +1,194 @@
 extends SceneTree
-const Receiver=preload("res://rope_receiver.gd")
-const Reference=preload("res://rope_reference.gd")
-var failures:=0
-var checks:=0
-var ref_mode:=false
-func _initialize()->void:
-	ref_mode="--reference" in OS.get_cmdline_user_args()
+var failures := 0
+var checks := 0
+
+func _initialize() -> void:
 	run.call_deferred()
-func check(v:bool,msg:String)->void:
-	checks+=1
-	if not v:
-		failures+=1
-		push_error(msg)
-func make_solver()->Node3D:
-	var s:Node3D=Reference.new() if ref_mode else ClassDB.instantiate("MathdotRope3D")
-	root.add_child(s)
-	s.set_automatic(false)
-	return s
-func run()->void:
-	if not ref_mode and not ClassDB.class_exists("MathdotRope3D"):
-		push_error("Native class missing; use --reference only for stock checks.")
-		quit(2)
-		return
-	var worst:=0.0
-	var agreement:=0.0
-	for both in [false,true]:
-		for count in [8,16,32]:
-			var a:=make_solver()
-			var b:=make_solver()
-			var c:=make_solver()
-			for s in [a,b,c]:
-				check(s.configure(Vector3(0,3,0),Vector3(2,3,0),both,3,count),"configure")
-				check(s.apply_impulse(Vector3(1,2,0),Vector3(0,0,2)),"impulse")
+
+func check(ok: bool, message: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		push_error(message)
+
+func make(automatic := false) -> Node3D:
+	var r: Node3D = ClassDB.instantiate("MathdotRope3D")
+	r.automatic = automatic
+	root.add_child(r)
+	return r
+
+func error_of(r: Node3D, length: float) -> float:
+	return absf(r.get_current_length() / length - 1.0)
+
+func run() -> void:
+	# Length and frame rate.
+	var worst := 0.0
+	var apart := 0.0
+	for both in [false, true]:
+		for count in [8, 16, 32]:
+			var a := make()
+			var b := make()
+			var c := make()
+			for r in [a, b, c]:
+				check(r.configure(Vector3(0, 3, 0), Vector3(2, 3, 0), both, 3, count), "configure")
+				check(r.apply_impulse(Vector3(1, 2, 0), Vector3(0, 0, 2)), "impulse")
 			for i in 60:
-				a.advance(1./30)
+				a.advance(1.0 / 30)
 				for j in 4:
-					b.advance(1./120)
-				var points:PackedVector3Array=a.get_points()
-				var points_b:PackedVector3Array=b.get_points()
-				for k in points.size():
-					agreement=maxf(agreement,points[k].distance_to(points_b[k]))
-				worst=maxf(worst,absf(a.get_current_length()/3-1))
-				check(absf(a.get_current_length()/3-1)<.01,"30Hz length")
+					b.advance(1.0 / 120)
+				c.advance(0.05)
+				var p: PackedVector3Array = a.get_points()
+				var q: PackedVector3Array = b.get_points()
+				for k in p.size():
+					apart = maxf(apart, p[k].distance_to(q[k]))
+				worst = maxf(worst, maxf(error_of(a, 3), error_of(c, 3)))
+			var shape: PackedVector3Array = c.get_points()
+			check(c.set_anchor_positions(Vector3(100, 4, 0), Vector3(102, 4, 0)), "teleport")
+			check(c.get_points()[0].distance_to(Vector3(100, 4, 0)) < 0.0001, "teleported end is in place")
+			check(c.get_points()[4].distance_to(shape[4] + Vector3(100, 1, 0)) < 0.001, "a teleport keeps the shape")
 			for i in 40:
-				c.advance(.05)
-				check(absf(c.get_current_length()/3-1)<.01,"20Hz length")
-			check(c.set_anchor_positions(Vector3(100,4,0),Vector3(102,4,0)),"teleport")
-			check(c.get_points()[0].distance_to(Vector3(100,4,0))<.0001,"teleport starts pinned")
-			for i in 40:
-				c.advance(.05)
-				check(absf(c.get_current_length()/3-1)<.01,"teleport length")
-			var arrays:Dictionary=c.tube_arrays(10,.02,2.)
-			check(not arrays.is_empty(),"tube arrays")
-			var verts:PackedVector3Array=arrays.arrays[Mesh.ARRAY_VERTEX]
-			var normal:PackedVector3Array=arrays.arrays[Mesh.ARRAY_NORMAL]
-			var index:PackedInt32Array=arrays.arrays[Mesh.ARRAY_INDEX]
-			check(verts.size()==(count+1)*11 and normal.size()==verts.size() and index.size()==count*60,"mesh topology")
-			check(normal[0].length()>.99 and normal[0].is_finite(),"valid normal")
-			for s in [a,b,c]:
-				s.free()
-	check(agreement<.001,"frame-rate agreement")
-	var impossible:=make_solver()
-	check(impossible.configure(Vector3.ZERO,Vector3(4,0,0),true,3,8),"infeasible setup")
-	check(impossible.is_overstretched(),"explicit infeasible flag")
-	for j in 180:
-		if impossible.is_sleeping(): break
-		impossible.advance(1./60)
-	check(impossible.is_sleeping(),"infeasible rope sleeps rather than ticking forever")
-	check(impossible.set_anchor_positions(Vector3.ZERO,Vector3(2,0,0)),"infeasible reset")
-	check(not impossible.is_overstretched(),"feasible again")
-	impossible.free()
-	var sleepers:Array[Node3D]=[]
+				c.advance(0.05)
+				worst = maxf(worst, error_of(c, 3))
+			for r in [a, b, c]:
+				r.free()
+	check(worst < 0.01, "length within 1%%: %f" % worst)
+	check(apart < 0.001, "30 and 120 frames alike: %f" % apart)
+
+	# A rope starts at rest, a bumped lamp swings like a pendulum and comes to rest.
+	var still := make()
+	check(still.configure(Vector3(0, 3, 0), Vector3(2, 3.4, 0), true, 3), "configure")
+	var before: PackedVector3Array = still.get_points()
+	for i in 120:
+		still.advance(1.0 / 60)
+	var drift := 0.0
+	for k in before.size():
+		drift = maxf(drift, before[k].distance_to(still.get_points()[k]))
+	check(drift < 0.02, "hangs still from the start: %f" % drift)
+	still.free()
+	var swing := make()
+	check(swing.configure(Vector3(0, 3, 0), Vector3.ZERO, false, 2.25, 12), "configure")
+	swing.apply_impulse(Vector3(0, 0.75, 0), Vector3(2, 0, 0))
+	var crossings := 0
+	var last := 0.0
+	var seconds := 0.0
+	while not swing.is_sleeping() and seconds < 60:
+		swing.advance(1.0 / 60)
+		seconds += 1.0 / 60
+		var x: float = swing.get_points()[-1].x
+		if x * last < 0:
+			crossings += 1
+		last = x
+	check(crossings >= 4, "swings, crossings: %d" % crossings)
+	check(swing.is_sleeping(), "comes to rest")
+	swing.free()
+
+	# Impossible and invalid.
+	var bad := make()
+	check(bad.configure(Vector3.ZERO, Vector3(4, 0, 0), true, 3, 8) and bad.is_overstretched(), "too short is told")
+	for i in 120:
+		bad.advance(1.0 / 60)
+	check(bad.is_sleeping(), "too short sleeps")
+	check(bad.set_anchor_positions(Vector3.ZERO, Vector3(2, 0, 0)) and not bad.is_overstretched(), "long enough again")
+	check(not bad.configure(Vector3(NAN, 0, 0), Vector3.ZERO, true, 3), "NaN refused")
+	check(not bad.apply_impulse(Vector3.ZERO, Vector3(INF, 0, 0)), "INF refused")
+	bad.free()
+
+	# 200 at rest do nothing.
+	var sleepers: Array[Node3D] = []
 	for i in 200:
-		var s:=make_solver()
-		check(s.configure(Vector3(i,3,0),Vector3.ZERO,false,3,8),"sleep configure")
-		# Simulate equilibrium once for every rope, then enable automatic physics.
-		for j in 240:
-			if s.is_sleeping(): break
-			s.advance(1./60)
-		check(s.is_sleeping(),"settled")
-		s.set_automatic(true)
-		check(not s.is_physics_processing(),"sleep disables processing")
-		sleepers.append(s)
-	var count_before:=0
-	for s in sleepers: count_before+=s.get_ticks()
-	for frame in 10: await physics_frame
-	var count_after:=0
-	for s in sleepers: count_after+=s.get_ticks()
-	check(count_before==count_after,"200 sleep zero executed solver ticks")
-	for s in sleepers: s.free()
-	# Native-only worker stress: 50 ropes queue jobs and have moving endpoints.
-	if not ref_mode:
-		var active:Array[Node3D]=[]
+		var r := make(true)
+		r.position = Vector3(i, 3, -20)
+		r.fixed_end = i % 2 == 0
+		r.look = i % 3 / 2
+		r.segments = 8
+		sleepers.append(r)
+	for i in 180:
+		await physics_frame
+	var ticks := 0
+	for r in sleepers:
+		check(r.is_sleeping() and not r.is_physics_processing_internal() and not r.is_processing_internal(), "asleep without callbacks")
+		ticks += r.get_ticks()
+	for i in 10:
+		await physics_frame
+	for r in sleepers:
+		ticks -= r.get_ticks()
+	check(ticks == 0, "no work asleep")
+
+	# 50 at once, moving ends.
+	var t := Time.get_ticks_usec()
+	for k in 60:
 		for i in 50:
-			var rope:Node3D=ClassDB.instantiate("MathdotRope3D")
-			root.add_child(rope)
-			check(rope.configure(Vector3(i,3,0),Vector3(i+2.8,3,0),true,3,32),"worker configure")
-			check(rope.apply_impulse(Vector3(i+1,2,0),Vector3(0,0,2)),"worker impulse")
-			active.append(rope)
-		for frame in 120:
-			for i in active.size():
-				check(active[i].set_anchor_positions(Vector3(i,3,0),Vector3(i+2.8,3+.05*sin(frame*.1),0)),"worker command")
-			await physics_frame
-		for rope in active:
-			check(rope.get_ticks()>0,"worker executed")
-			check(absf(rope.get_current_length()/3-1)<.01,"worker length")
-			rope.queue_free()
-		await process_frame
-	# Actual integration of shared material, scaled anchors, moving payload and light.
-	var stage:=Node3D.new()
-	root.add_child(stage)
-	var anchor:=Node3D.new()
-	stage.add_child(anchor)
-	anchor.scale=Vector3(2,1,1)
-	anchor.position=Vector3(0,3,0)
-	var payload:=Node3D.new()
-	stage.add_child(payload)
-	var lamp:=OmniLight3D.new()
-	payload.add_child(lamp)
-	var recv:=Receiver.new()
-	stage.add_child(recv)
-	recv.anchor_start=recv.get_path_to(anchor)
-	recv.payload=recv.get_path_to(payload)
-	recv.contact_mask=2
-	recv.automatic=false
-	recv.radius=.04
-	recv.rope_length=2
-	recv.chain=true
-	var mat:=StandardMaterial3D.new()
-	recv.material=mat
-	check(recv.start(ref_mode),"receiver starts")
-	check(recv._high.material_override==mat and recv._low.material_override==mat,"shared material")
-	check(payload.global_position.distance_to(recv.solver.get_points()[-1])<.001,"payload follows solver")
-	for j in 240:
-		if recv.solver.is_sleeping(): break
-		recv.solver.advance(1./60)
-	check(recv.solver.is_sleeping(),"receiver sleeping")
-	var actor:=CharacterBody3D.new()
-	stage.add_child(actor)
-	actor.collision_mask=0
-	actor.collision_layer=2
-	var shape:=CollisionShape3D.new()
-	shape.shape=SphereShape3D.new()
-	shape.shape.radius=.3
-	actor.add_child(shape)
-	actor.position=Vector3(5,1.6,0)
-	actor.velocity=Vector3(2,0,0)
-	for j in 4: await physics_frame
-	actor.position=Vector3(0,1.6,0)
-	for j in 8: await physics_frame
-	check(not recv.solver.is_sleeping(),"automatic contact wakes rope")
-	for j in 30: recv.solver.advance(1./60)
-	check(payload.global_position.distance_to(recv.solver.get_points()[-1])<.001,"moving payload follows")
-	check(lamp.global_position.distance_to(payload.global_position)<.001,"light follows payload")
-	anchor.position=Vector3(100,4,0)
-	for j in 4: await process_frame
-	check(recv.solver.get_points()[0].distance_to(anchor.global_position)<.001,"watcher teleport")
-	check(recv.solver.get_current_length()<2.02,"teleport length")
-	var plain:=Receiver.new()
-	stage.add_child(plain)
-	plain.both_ends=true
-	plain.rope_length=2.5
-	plain.automatic=false
-	check(plain.start(ref_mode),"ordinary two-pin tube (no payload)")
-	check(plain._high.mesh.get_surface_count()==1,"actual tube mesh")
-	var crowd:Array[Node3D]=[]
+			sleepers[i].position.y = 3 + 0.1 * sin(k * 0.2)
+		await physics_frame
 	for i in 50:
-		var unit:=Receiver.new()
-		stage.add_child(unit)
-		unit.position=Vector3(i*.5,5,-4)
-		unit.rope_length=1.0
-		unit.segments=8
-		unit.chain=i%2==0
-		unit.automatic=false
-		unit.material=mat
-		check(unit.start(ref_mode),"crowd receiver start")
-		check(unit.bump(unit.solver.get_points()[-1],Vector3(0,0,1)),"crowd bump")
-		unit.solver.advance(1./60)
-		unit.solver.advance(1./60)
-		crowd.append(unit)
-	for j in 60: await process_frame
-	for unit in crowd:
-		check(not unit._pending and unit._draws>=2,"crowd render queue drained")
+		check(not sleepers[i].is_sleeping(), "moved anchor wakes it")
+		check(error_of(sleepers[i], 2.5) < 0.01, "length while moved")
+	print("50 moving ropes, 60 ticks, ms wall: ", (Time.get_ticks_usec() - t) / 1000.0)
+	for r in sleepers:
+		r.free()
+
+	# Nodes: scaled anchor, something hanging, a person walking in.
+	var stage := Node3D.new()
+	root.add_child(stage)
+	var anchor := Node3D.new()
+	anchor.scale = Vector3(2, 1, 1)
+	anchor.position = Vector3(0, 3, 0)
+	stage.add_child(anchor)
+	var lamp := Node3D.new()
+	lamp.rotation.y = 0.7
+	lamp.scale = Vector3.ONE * 1.5
+	stage.add_child(lamp)
+	var rope := make(true)
+	rope.reparent(stage)
+	rope.fixed_end = false
+	rope.rope_length = 1.5
+	rope.radius = 0.01
+	rope.look = 1
+	rope.start_node = rope.get_path_to(anchor)
+	rope.hanging_node = rope.get_path_to(lamp)
+	rope.hanging_radius = 0.2
+	rope.collision_mask = 2
+	for i in 90:
+		await physics_frame
+	check(rope.is_sleeping(), "lamp at rest")
+	check(rope.get_link_count() == 25, "links as long as the wire asks: %d" % rope.get_link_count())
+	check(lamp.global_position.distance_to(Vector3(0, 1.5, 0)) < 0.01, "lamp hangs at the end")
+	check(absf(lamp.global_basis.get_euler().y - 0.7) < 0.01 and absf(lamp.scale.x - 1.5) < 0.001, "lamp keeps its turn and size")
+	var person := CharacterBody3D.new()
+	person.collision_layer = 2
+	person.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	shape.shape = CapsuleShape3D.new()
+	shape.shape.radius = 0.25
+	shape.shape.height = 1.8
+	person.add_child(shape)
+	person.position = Vector3(-1.5, 0.9, 0)
+	stage.add_child(person)
+	var deepest := 1.0
+	var farthest := 0.0
+	for i in 120:
+		await physics_frame
+		person.position.x += 1.4 / 60
+		for p in rope.get_points():
+			if p.y < 1.55:
+				deepest = minf(deepest, Vector2(p.x - person.position.x, p.z - person.position.z).length())
+		farthest = maxf(farthest, absf(lamp.global_position.x))
+	check(farthest > 0.4, "pushed lamp: %f" % farthest)
+	check(error_of(rope, 1.5) < 0.01, "length while pushed")
+	person.queue_free()
+	anchor.position = Vector3(50, 4, 0)
+	for i in 4:
+		await physics_frame
+	check(rope.get_points()[0].distance_to(anchor.global_position) < 0.001, "follows its anchor")
+	anchor.free()
+	for i in 4:
+		await physics_frame
+	check(rope.get_points()[0].is_finite(), "survives a freed anchor")
+	lamp.free()
+	for i in 4:
+		await physics_frame
 	stage.queue_free()
-	for j in 4: await process_frame
-	print("Godot reference=",ref_mode," checks=",checks," failures=",failures," max relative length=",worst," agreement=",agreement," sleeping ticks unchanged=",count_before==count_after)
+	await process_frame
+	await process_frame
+	print("ROPES checks=", checks, " failures=", failures, " worst length error=", worst, " 30/120 apart=", apart, " nearest to the walker=", deepest)
 	quit(1 if failures else 0)

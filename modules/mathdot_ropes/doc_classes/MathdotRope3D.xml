@@ -1,8 +1,29 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<class name="MathdotRope3D" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
-	<brief_description>Opt-in bounded, fixed-step rope simulation in world coordinates.</brief_description>
-	<description>Provides a rope path solver with one or two pinned endpoints, manual stepping or automatic worker-pool updates, explicit wind and contact impulses. The companion script constructs rendered tubes, chain links, endpoint watchers, contact sensors and a swinging payload. Lengths and all points are in world units. An impossible pinned span is flagged rather than shortening the anchors. Automatic results are delivered asynchronously.</description>
+<class name="MathdotRope3D" inherits="GeometryInstance3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A rope or chain that sags, swings and can carry a lamp.
+	</brief_description>
+	<description>
+		Hangs by one or both ends, sags by its real length, reacts to wind, to moving anchors and to people who walk into it, and sleeps at no cost while it hangs still.
+	</description>
+	<tutorials>
+	</tutorials>
 	<methods>
+		<method name="advance">
+			<return type="int" />
+			<param index="0" name="seconds" type="float" />
+			<description>
+				Moves the rope on by hand, with [member automatic] off. Returns the number of steps of 1/120 s.
+			</description>
+		</method>
+		<method name="apply_impulse">
+			<return type="bool" />
+			<param index="0" name="point" type="Vector3" />
+			<param index="1" name="velocity" type="Vector3" />
+			<description>
+				Changes the velocity of the piece closest to [param point] (world coordinates) and wakes the rope.
+			</description>
+		</method>
 		<method name="configure">
 			<return type="bool" />
 			<param index="0" name="start" type="Vector3" />
@@ -10,23 +31,124 @@
 			<param index="2" name="both" type="bool" />
 			<param index="3" name="length" type="float" />
 			<param index="4" name="segments" type="int" default="16" />
-			<description>Initialize a 0.05–100 m rope with 4–32 segments (odd counts round up). Returns false for invalid input or a live worker task.</description>
+			<description>
+				Sets the rope up by code, without anchor nodes, in world coordinates. [param both] holds both ends. Returns [code]false[/code] for impossible values.
+			</description>
+		</method>
+		<method name="get_current_length" qualifiers="const">
+			<return type="float" />
+			<description>
+				Length of the rope as it hangs now, in metres.
+			</description>
+		</method>
+		<method name="get_link_count" qualifiers="const">
+			<return type="int" />
+			<description>
+				Number of links drawn; 0 for a rope.
+			</description>
+		</method>
+		<method name="get_points" qualifiers="const">
+			<return type="PackedVector3Array" />
+			<description>
+				The places of the simulated points, in world coordinates.
+			</description>
+		</method>
+		<method name="get_ticks" qualifiers="const">
+			<return type="int" />
+			<description>
+				Number of simulation steps so far.
+			</description>
+		</method>
+		<method name="is_overstretched" qualifiers="const">
+			<return type="bool" />
+			<description>
+				[code]true[/code] if the two ends are farther apart than the rope is long. It is then drawn straight.
+			</description>
+		</method>
+		<method name="is_sleeping" qualifiers="const">
+			<return type="bool" />
+			<description>
+				[code]true[/code] while the rope hangs still and does no work.
+			</description>
+		</method>
+		<method name="restart">
+			<return type="void" />
+			<description>
+				Hangs the rope afresh, at rest.
+			</description>
 		</method>
 		<method name="set_anchor_positions">
-			<return type="bool" /><param index="0" name="start" type="Vector3" /><param index="1" name="end" type="Vector3" />
-			<description>Set world anchor positions. Large discontinuities reset path and velocity. Returns false on malformed input or a full command queue.</description>
+			<return type="bool" />
+			<param index="0" name="start" type="Vector3" />
+			<param index="1" name="end" type="Vector3" />
+			<description>
+				Moves the ends of a rope set up with [method configure]. A large jump takes the rope along without whipping it.
+			</description>
 		</method>
-		<method name="set_wind"><return type="bool" /><param index="0" name="acceleration" type="Vector3" /><description>Set constant world wind acceleration; a changed value wakes the rope.</description></method>
-		<method name="apply_impulse"><return type="bool" /><param index="0" name="point" type="Vector3" /><param index="1" name="velocity" type="Vector3" /><description>Apply a bounded change of velocity at the closest unpinned point and wake the rope.</description></method>
-		<method name="advance"><return type="int" /><param index="0" name="seconds" type="float" /><description>Manually advance (use automatic=false); returns number of 120 Hz steps, -1 if a worker is live.</description></method>
-		<method name="get_points" qualifiers="const"><return type="PackedVector3Array" /><description>Last completed world-space path.</description></method>
-		<method name="get_current_length" qualifiers="const"><return type="float" /><description>Sum of segment lengths in world units.</description></method>
-		<method name="get_ticks" qualifiers="const"><return type="int" /><description>Completed simulation step count.</description></method>
-		<method name="is_sleeping" qualifiers="const"><return type="bool" /><description>True only when settled and no worker is live. Automatic processing is disabled.</description></method>
-		<method name="is_overstretched" qualifiers="const"><return type="bool" /><description>True when the two pinned anchors are farther apart than the rope length.</description></method>
-		<method name="is_worker_pending" qualifiers="const"><return type="bool" /><description>True while an automatic worker snapshot is in flight.</description></method>
-		<method name="tube_arrays" qualifiers="const"><return type="Dictionary" /><param index="0" name="sides" type="int" /><param index="1" name="radius" type="float" /><param index="2" name="twist" type="float" /><description>Build smooth normals and indexed tube arrays from the last completed path. Returns an empty dictionary for invalid geometry parameters.</description></method>
 	</methods>
-	<members><member name="automatic" type="bool" setter="set_automatic" getter="is_automatic" default="true">Use asynchronous physics updates. Set false before deterministic manual calls; allow any pending worker to complete first.</member></members>
-	<signals><signal name="points_changed"><description>Emitted on the main thread after configure, manual update, or automatic worker result publication.</description></signal></signals>
+	<members>
+		<member name="automatic" type="bool" setter="set_automatic" getter="is_automatic" default="true">
+			If [code]true[/code], the rope moves by itself in the physics step.
+		</member>
+		<member name="collision_mask" type="int" setter="set_collision_mask" getter="get_collision_mask" default="0">
+			Physics layers of the bodies that push the rope aside. At 0 no sensor is made.
+		</member>
+		<member name="damping" type="float" setter="set_damping" getter="get_damping" default="0.5">
+			How quickly swinging dies down.
+		</member>
+		<member name="end_node" type="NodePath" setter="set_end_node" getter="get_end_node" default="NodePath(&quot;&quot;)">
+			Node that holds the other end, if [member fixed_end] is on.
+		</member>
+		<member name="end_offset" type="Vector3" setter="set_end_offset" getter="get_end_offset" default="Vector3(2, 0, 0)">
+			Place of the other end relative to this node, if there is no [member end_node].
+		</member>
+		<member name="fixed_end" type="bool" setter="set_fixed_end" getter="is_fixed_end" default="true">
+			If [code]true[/code], both ends are held. Otherwise the rope hangs free.
+		</member>
+		<member name="gusts" type="float" setter="set_gusts" getter="get_gusts" default="0.0">
+			How much the wind swells and drops. A rope in gusts never sleeps.
+		</member>
+		<member name="hanging_node" type="NodePath" setter="set_hanging_node" getter="get_hanging_node" default="NodePath(&quot;&quot;)">
+			Node tied to the free end, such as a lamp with its light.
+		</member>
+		<member name="hanging_radius" type="float" setter="set_hanging_radius" getter="get_hanging_radius" default="0.0">
+			Size of the hanging thing for people who bump into it, in metres.
+		</member>
+		<member name="hanging_weight" type="float" setter="set_hanging_weight" getter="get_hanging_weight" default="5.0">
+			Weight of the hanging thing, as a multiple of the rope's own weight.
+		</member>
+		<member name="look" type="int" setter="set_look" getter="get_look" enum="MathdotRope3D.Look" default="0">
+			A twisted tube or alternately turned links.
+		</member>
+		<member name="radius" type="float" setter="set_radius" getter="get_radius" default="0.025">
+			Radius of the rope, or of the metal of a chain's links, in metres.
+		</member>
+		<member name="rope_length" type="float" setter="set_rope_length" getter="get_rope_length" default="2.5">
+			Length in metres of the world, independent of the node's scale.
+		</member>
+		<member name="segments" type="int" setter="set_segments" getter="get_segments" default="16">
+			Number of simulated pieces; odd numbers are rounded up.
+		</member>
+		<member name="start_node" type="NodePath" setter="set_start_node" getter="get_start_node" default="NodePath(&quot;&quot;)">
+			Node that holds the first end. Without it the rope hangs from this node.
+		</member>
+		<member name="wind" type="Vector3" setter="_set_wind" getter="get_wind" default="Vector3(0, 0, 0)">
+			Push of the wind, as an acceleration in m/s².
+		</member>
+	</members>
+	<signals>
+		<signal name="points_changed">
+			<description>
+				Emitted after the rope has moved.
+			</description>
+		</signal>
+	</signals>
+	<constants>
+		<constant name="LOOK_ROPE" value="0" enum="Look">
+			A twisted tube.
+		</constant>
+		<constant name="LOOK_CHAIN" value="1" enum="Look">
+			Links turned alternately.
+		</constant>
+	</constants>
 </class>
