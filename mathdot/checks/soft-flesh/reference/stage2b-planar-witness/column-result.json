@@ -1,0 +1,921 @@
+{
+  "scope": "offline coupled column quadrature and neutral projection; no engine/classification/hardware claim",
+  "radius": 0.065,
+  "analytic_area_per_pad": 0.013273228961416878,
+  "analytic_volume_per_pad": 0.0005751732549947314,
+  "cases": [
+    {
+      "refused": null,
+      "h": 0.0252,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "holder_radius": 0.2,
+      "coincident_firm_soft_coordinates": 90,
+      "coincident_between_soft_pads": 15,
+      "firm_volume_rel_error": 0.0,
+      "tagged_owner_dof_count": 1601,
+      "pad_details": [
+        {
+          "center": [
+            -0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.6653345369377348e-15,
+          "area_l1_low_high": 0.00015130850894404596,
+          "volume_l1_low_high": 0.0001818228951946432,
+          "positive_area_nodes": 45,
+          "positive_volume_nodes": 158,
+          "boundary_soft_mass_kg": 0.16305309415626665,
+          "boundary_mass_min_kg": 5.973198881771532e-07,
+          "max_pure_robin_K_per_mass_s2": 4940.2899287675855,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 0,
+          "max_boundary_node_radius": 0.1593787940724863,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 30811.24228198539,
+              "ordinary_arithmetic_K": 27776.57435515181,
+              "series_K": 4036.325085196222,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.13115659951338055
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 30811.24228198539,
+              "ordinary_arithmetic_K": 15637.902647817491,
+              "series_K": 901.8927884721796,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.02931059729987806
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 30811.24228198539,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 457.65329432635156,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.014873588986253239
+            }
+          ]
+        },
+        {
+          "center": [
+            0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -2.220446049250313e-16,
+          "volume_rel_error": -1.6653345369377348e-15,
+          "area_l1_low_high": 0.00015130850894396752,
+          "volume_l1_low_high": 0.00018182289519467405,
+          "positive_area_nodes": 45,
+          "positive_volume_nodes": 158,
+          "boundary_soft_mass_kg": 0.16305309415626665,
+          "boundary_mass_min_kg": 5.973198881771539e-07,
+          "max_pure_robin_K_per_mass_s2": 4940.289928767581,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 0,
+          "max_boundary_node_radius": 0.1593787940724863,
+          "pure_robin_K": 464.56301364959063,
+          "translation_1mm_force_N": 0.46456301364959063,
+          "translation_1mm_energy_J": 0.0002322815068247953,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 30811.24228198539,
+              "ordinary_arithmetic_K": 27776.57435515181,
+              "series_K": 4036.325085196222,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.13115659951338055
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 30811.24228198539,
+              "ordinary_arithmetic_K": 15637.90264781749,
+              "series_K": 901.8927884721796,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.02931059729987806
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 30811.24228198539,
+              "ordinary_arithmetic_K": 464.56301364959063,
+              "series_K": 457.65329432635156,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.014873588986253239
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "refused": null,
+      "h": 0.0252,
+      "shift": [
+        0.009324,
+        0.005292,
+        0.0
+      ],
+      "holder_radius": 0.2,
+      "coincident_firm_soft_coordinates": 90,
+      "coincident_between_soft_pads": 22,
+      "firm_volume_rel_error": -1.1102230246251565e-16,
+      "tagged_owner_dof_count": 1642,
+      "pad_details": [
+        {
+          "center": [
+            -0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.6653345369377348e-15,
+          "area_l1_low_high": 6.790043720882607e-05,
+          "volume_l1_low_high": 8.266874555375716e-05,
+          "positive_area_nodes": 46,
+          "positive_volume_nodes": 159,
+          "boundary_soft_mass_kg": 0.16305309415626668,
+          "boundary_mass_min_kg": 2.2252686948933467e-12,
+          "max_pure_robin_K_per_mass_s2": 17201.259063139358,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 0,
+          "max_boundary_node_radius": 0.1583414482692387,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 30811.242281985393,
+              "ordinary_arithmetic_K": 27776.574355151814,
+              "series_K": 4036.3247464321494,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.13115667243439721
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 30811.242281985393,
+              "ordinary_arithmetic_K": 15637.902647817491,
+              "series_K": 901.8927666810863,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.029310620753201677
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 30811.242281985393,
+              "ordinary_arithmetic_K": 464.56301364959063,
+              "series_K": 457.6532885167637,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.01487360149174266
+            }
+          ]
+        },
+        {
+          "center": [
+            0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.00011790567189069756,
+          "volume_l1_low_high": 0.00015633860710605223,
+          "positive_area_nodes": 44,
+          "positive_volume_nodes": 153,
+          "boundary_soft_mass_kg": 0.16305309415626665,
+          "boundary_mass_min_kg": 2.3448348524464325e-09,
+          "max_pure_robin_K_per_mass_s2": 8611.956264617178,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 0,
+          "max_boundary_node_radius": 0.15249852405843145,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 30811.242281985385,
+              "ordinary_arithmetic_K": 27776.57435515181,
+              "series_K": 4036.330497516948,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.13115543447859157
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 30811.242281985385,
+              "ordinary_arithmetic_K": 15637.90264781749,
+              "series_K": 901.893064754679,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.029310299942478468
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 30811.242281985385,
+              "ordinary_arithmetic_K": 464.56301364959063,
+              "series_K": 457.65336541102914,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.014873435972183047
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "refused": null,
+      "h": 0.0126,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "holder_radius": 0.2,
+      "coincident_firm_soft_coordinates": 256,
+      "coincident_between_soft_pads": 26,
+      "firm_volume_rel_error": -1.1102230246251565e-16,
+      "tagged_owner_dof_count": 9637,
+      "pad_details": [
+        {
+          "center": [
+            -0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.00044694458217886003,
+          "volume_l1_low_high": 0.0005592821573647438,
+          "positive_area_nodes": 128,
+          "positive_volume_nodes": 674,
+          "boundary_soft_mass_kg": 0.08309767342777033,
+          "boundary_mass_min_kg": 1.6973805990100293e-07,
+          "max_pure_robin_K_per_mass_s2": 8116.966738019695,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 0,
+          "max_boundary_node_radius": 0.1436621035624914,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 56575.48584406587,
+              "series_K": 4325.630902193636,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.0688817716650253
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 31637.297919436412,
+              "series_K": 915.5794141596004,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.014579952279411224
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 461.1514849778196,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.007343521915294748
+            }
+          ]
+        },
+        {
+          "center": [
+            0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.00044694458217886215,
+          "volume_l1_low_high": 0.0005592821573647416,
+          "positive_area_nodes": 128,
+          "positive_volume_nodes": 674,
+          "boundary_soft_mass_kg": 0.08309767342777033,
+          "boundary_mass_min_kg": 1.697380599010017e-07,
+          "max_pure_robin_K_per_mass_s2": 8116.966738019694,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 0,
+          "max_boundary_node_radius": 0.1436621035624914,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 56575.48584406587,
+              "series_K": 4325.630902193636,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.0688817716650253
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 31637.297919436412,
+              "series_K": 915.5794141596004,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.014579952279411224
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 461.1514849778196,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.007343521915294748
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "refused": null,
+      "h": 0.0126,
+      "shift": [
+        0.004662,
+        0.002646,
+        0.0
+      ],
+      "holder_radius": 0.2,
+      "coincident_firm_soft_coordinates": 256,
+      "coincident_between_soft_pads": 14,
+      "firm_volume_rel_error": 0.0,
+      "tagged_owner_dof_count": 9595,
+      "pad_details": [
+        {
+          "center": [
+            -0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.00048356099443750994,
+          "volume_l1_low_high": 0.0006089357886233122,
+          "positive_area_nodes": 129,
+          "positive_volume_nodes": 667,
+          "boundary_soft_mass_kg": 0.08309767342777034,
+          "boundary_mass_min_kg": 1.2367814073149636e-11,
+          "max_pure_robin_K_per_mass_s2": 18778.1263394735,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 1,
+          "max_boundary_node_radius": 0.1482635098734682,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 56575.48584406587,
+              "series_K": 4325.631015633038,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.06888174724650742
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 31637.297919436416,
+              "series_K": 915.5794194051347,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.014579946633746399
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 461.151486313206,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.007343519040794666
+            }
+          ]
+        },
+        {
+          "center": [
+            0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.0005155941497778596,
+          "volume_l1_low_high": 0.00065577157806309,
+          "positive_area_nodes": 127,
+          "positive_volume_nodes": 657,
+          "boundary_soft_mass_kg": 0.08309767342777033,
+          "boundary_mass_min_kg": 3.3460169101049825e-10,
+          "max_pure_robin_K_per_mass_s2": 12733.676510575886,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 0,
+          "max_boundary_node_radius": 0.14751204818590244,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 56575.48584406587,
+              "series_K": 4325.632692646476,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.06888138625921647
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 31637.297919436412,
+              "series_K": 915.5795015845787,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.014579858185633232
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 62810.032825223236,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 461.15150740730934,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.007343473634460751
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "refused": null,
+      "h": 0.0084,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "holder_radius": 0.2,
+      "coincident_firm_soft_coordinates": 508,
+      "coincident_between_soft_pads": 26,
+      "firm_volume_rel_error": -1.1102230246251565e-16,
+      "tagged_owner_dof_count": 28833,
+      "pad_details": [
+        {
+          "center": [
+            -0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.0012164772517775492,
+          "volume_l1_low_high": 0.001495480659824011,
+          "positive_area_nodes": 254,
+          "positive_volume_nodes": 1748,
+          "boundary_soft_mass_kg": 0.055592375683042435,
+          "boundary_mass_min_kg": 2.4621436524596746e-10,
+          "max_pure_robin_K_per_mass_s2": 17949.32421574843,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 0,
+          "max_boundary_node_radius": 0.14378483925643898,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 94544.85660381366,
+              "ordinary_arithmetic_K": 85136.82724479727,
+              "series_K": 4428.037426077392,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.04683814768401684
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 94544.85660381366,
+              "ordinary_arithmetic_K": 47504.709808731626,
+              "series_K": 920.0834682265147,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.00973232780804989
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 94544.85660381366,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 462.29131871512527,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.004889960818488581
+            }
+          ]
+        },
+        {
+          "center": [
+            0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.0012164772517775184,
+          "volume_l1_low_high": 0.0014954806598240155,
+          "positive_area_nodes": 254,
+          "positive_volume_nodes": 1748,
+          "boundary_soft_mass_kg": 0.055592375683042435,
+          "boundary_mass_min_kg": 2.4621436524595443e-10,
+          "max_pure_robin_K_per_mass_s2": 17949.32421574865,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 0,
+          "max_boundary_node_radius": 0.14378483925643898,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 94544.85660381366,
+              "ordinary_arithmetic_K": 85136.82724479726,
+              "series_K": 4428.037426077392,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.04683814768401684
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 94544.85660381366,
+              "ordinary_arithmetic_K": 47504.709808731626,
+              "series_K": 920.0834682265147,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.00973232780804989
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 94544.85660381366,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 462.29131871512527,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.004889960818488581
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "refused": null,
+      "h": 0.0084,
+      "shift": [
+        0.0031079999999999997,
+        0.0017639999999999997,
+        0.0
+      ],
+      "holder_radius": 0.2,
+      "coincident_firm_soft_coordinates": 503,
+      "coincident_between_soft_pads": 6,
+      "firm_volume_rel_error": -1.1102230246251565e-16,
+      "tagged_owner_dof_count": 29099,
+      "pad_details": [
+        {
+          "center": [
+            -0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.000855537433050511,
+          "volume_l1_low_high": 0.0010461010510326406,
+          "positive_area_nodes": 252,
+          "positive_volume_nodes": 1738,
+          "boundary_soft_mass_kg": 0.055592375683042435,
+          "boundary_mass_min_kg": 2.403627282138978e-12,
+          "max_pure_robin_K_per_mass_s2": 30784.185023449692,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 2,
+          "max_boundary_node_radius": 0.14227055970930877,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 94544.85660381368,
+              "ordinary_arithmetic_K": 85136.82724479727,
+              "series_K": 4428.037715343769,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.046838085417678754
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 94544.85660381368,
+              "ordinary_arithmetic_K": 47504.70980873163,
+              "series_K": 920.083481329213,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.009732313705874462
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 94544.85660381368,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 462.2913220431891,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.004889953654629742
+            }
+          ]
+        },
+        {
+          "center": [
+            0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.001158955511203616,
+          "volume_l1_low_high": 0.0014025927474834534,
+          "positive_area_nodes": 251,
+          "positive_volume_nodes": 1738,
+          "boundary_soft_mass_kg": 0.05559237568304244,
+          "boundary_mass_min_kg": 1.2553069463643768e-11,
+          "max_pure_robin_K_per_mass_s2": 22754.10106222669,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 1,
+          "max_boundary_node_radius": 0.1419826135834948,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 94544.85660381368,
+              "ordinary_arithmetic_K": 85136.82724479727,
+              "series_K": 4428.037788680947,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.04683806963140735
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 94544.85660381368,
+              "ordinary_arithmetic_K": 47504.70980873163,
+              "series_K": 920.0834847206114,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.009732310055779236
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 94544.85660381368,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 462.2913229071287,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.004889951794947556
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "refused": null,
+      "h": 0.0063,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "holder_radius": 0.2,
+      "coincident_firm_soft_coordinates": 846,
+      "coincident_between_soft_pads": 15,
+      "firm_volume_rel_error": 0.0,
+      "tagged_owner_dof_count": 65131,
+      "pad_details": [
+        {
+          "center": [
+            -0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.0023945877446959972,
+          "volume_l1_low_high": 0.002953470360962148,
+          "positive_area_nodes": 423,
+          "positive_volume_nodes": 3623,
+          "boundary_soft_mass_kg": 0.041745197979663876,
+          "boundary_mass_min_kg": 1.328730514161608e-09,
+          "max_pure_robin_K_per_mass_s2": 15222.555580029424,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 0,
+          "max_boundary_node_radius": 0.13988270086039947,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 113638.83175623264,
+              "series_K": 4480.701582835946,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.035501869243590445
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 63339.15675952906,
+              "series_K": 922.3360337565911,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.007307935999089188
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 462.85928973010346,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.0036673688378738856
+            }
+          ]
+        },
+        {
+          "center": [
+            0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.0023945877446959647,
+          "volume_l1_low_high": 0.0029534703609621037,
+          "positive_area_nodes": 423,
+          "positive_volume_nodes": 3623,
+          "boundary_soft_mass_kg": 0.041745197979663876,
+          "boundary_mass_min_kg": 1.3287305141616224e-09,
+          "max_pure_robin_K_per_mass_s2": 15222.555580029311,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 0,
+          "max_boundary_node_radius": 0.13988270086039947,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 113638.83175623264,
+              "series_K": 4480.701582835946,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.035501869243590445
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 63339.15675952907,
+              "series_K": 922.3360337565911,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.007307935999089188
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 462.85928973010346,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.0036673688378738856
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "refused": null,
+      "h": 0.0063,
+      "shift": [
+        0.002331,
+        0.001323,
+        0.0
+      ],
+      "holder_radius": 0.2,
+      "coincident_firm_soft_coordinates": 842,
+      "coincident_between_soft_pads": 0,
+      "firm_volume_rel_error": 0.0,
+      "tagged_owner_dof_count": 65241,
+      "pad_details": [
+        {
+          "center": [
+            -0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.002340217104030372,
+          "volume_l1_low_high": 0.003003478425309109,
+          "positive_area_nodes": 418,
+          "positive_volume_nodes": 3602,
+          "boundary_soft_mass_kg": 0.041745197979663876,
+          "boundary_mass_min_kg": 8.690428376676707e-12,
+          "max_pure_robin_K_per_mass_s2": 22150.74459626765,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 2,
+          "max_boundary_node_radius": 0.13957038256736276,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 113638.83175623264,
+              "series_K": 4480.701753603652,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.03550183248480843
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 63339.15675952906,
+              "series_K": 922.3360412299094,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.00730792795570423
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 462.8592916199105,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.003667364769949888
+            }
+          ]
+        },
+        {
+          "center": [
+            0.07020000000000001,
+            0.0
+          ],
+          "area_rel_error": -1.1102230246251565e-16,
+          "volume_rel_error": -1.887379141862766e-15,
+          "area_l1_low_high": 0.002362131815460826,
+          "volume_l1_low_high": 0.0030219799631734648,
+          "positive_area_nodes": 424,
+          "positive_volume_nodes": 3635,
+          "boundary_soft_mass_kg": 0.041745197979663876,
+          "boundary_mass_min_kg": 2.958739132939173e-13,
+          "max_pure_robin_K_per_mass_s2": 34797.46846200683,
+          "area_positive_nodes_low_only": 0,
+          "area_positive_nodes_high_only": 3,
+          "max_boundary_node_radius": 0.14161707767779988,
+          "pure_robin_K": 464.5630136495907,
+          "translation_1mm_force_N": 0.4645630136495907,
+          "translation_1mm_energy_J": 0.00023228150682479533,
+          "stiffness": [
+            {
+              "alpha": 0.1,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 113638.83175623266,
+              "series_K": 4480.701644366959,
+              "physical_limit_K": 4645.630136495907,
+              "series_rel_deficit": 0.03550185599866762
+            },
+            {
+              "alpha": 0.5,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 63339.15675952907,
+              "series_K": 922.3360364269801,
+              "physical_limit_K": 929.1260272991815,
+              "series_rel_deficit": 0.0073079331250022195
+            },
+            {
+              "alpha": 1.0,
+              "old_K_N_per_m": 126213.75050540853,
+              "ordinary_arithmetic_K": 464.5630136495907,
+              "series_K": 462.85929040463617,
+              "physical_limit_K": 464.56301364959074,
+              "series_rel_deficit": 0.0036673673859013434
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "refusal_controls": [
+    {
+      "refused": "unaligned z plane (no split path in this witness)"
+    },
+    {
+      "refused": "pad volumes touch/overlap; ownership not disjoint"
+    },
+    {
+      "refused": "positive support area assigned outside certified holder disk"
+    }
+  ],
+  "projection": {
+    "random_known_feasible": 240,
+    "all_candidate_feasible": 240,
+    "independent_SLSQP_compared": 232,
+    "independent_SLSQP_failures": 8,
+    "max_abs_objective_difference_m2": 2.3777785296275056e-12,
+    "max_position_difference_m": 1.9239787330952743e-08,
+    "analytic_controls": {
+      "joint_x_m": 0.1,
+      "sequential_x_m": 0.05,
+      "required_x_m": 0.1,
+      "domain_wall_infeasible": true,
+      "normal_wall_infeasible": true,
+      "travel_infeasible": true,
+      "convex_interpolation_position": [
+        0.12400276769055563,
+        0.04018603438066867,
+        0.0
+      ]
+    },
+    "scope": "ordinary numerical projection, not directed interval/native dynamics"
+  }
+}

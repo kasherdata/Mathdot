@@ -1,0 +1,311 @@
+{
+  "scope": "cut-cell diagnostic only; tiny masses and boundary tangent, not engine",
+  "existing_mass_floor_kg": 1e-09,
+  "cases": [
+    {
+      "h": 0.0252,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 45,
+      "tiny_nodes": 0,
+      "tiny_area_fraction": 0.0,
+      "tiny_mass_kg": 0,
+      "would_be_floor_mass_kg": 0,
+      "max_mass_floor_factor": 1.0
+    },
+    {
+      "h": 0.0252,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 45,
+      "tiny_nodes": 0,
+      "tiny_area_fraction": 0.0,
+      "tiny_mass_kg": 0,
+      "would_be_floor_mass_kg": 0,
+      "max_mass_floor_factor": 1.0
+    },
+    {
+      "h": 0.0252,
+      "shift": [
+        0.009324,
+        0.005292,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 46,
+      "tiny_nodes": 1,
+      "tiny_area_fraction": 5.83533384734599e-11,
+      "tiny_mass_kg": 1.6394200128685226e-12,
+      "would_be_floor_mass_kg": 9.983605799871315e-10,
+      "max_mass_floor_factor": 609.9718145140134
+    },
+    {
+      "h": 0.0252,
+      "shift": [
+        0.009324,
+        0.005292,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 44,
+      "tiny_nodes": 0,
+      "tiny_area_fraction": 0.0,
+      "tiny_mass_kg": 0,
+      "would_be_floor_mass_kg": 0,
+      "max_mass_floor_factor": 1.0
+    },
+    {
+      "h": 0.0126,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 128,
+      "tiny_nodes": 0,
+      "tiny_area_fraction": 0.0,
+      "tiny_mass_kg": 0,
+      "would_be_floor_mass_kg": 0,
+      "max_mass_floor_factor": 1.0
+    },
+    {
+      "h": 0.0126,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 128,
+      "tiny_nodes": 0,
+      "tiny_area_fraction": 0.0,
+      "tiny_mass_kg": 0,
+      "would_be_floor_mass_kg": 0,
+      "max_mass_floor_factor": 1.0
+    },
+    {
+      "h": 0.0126,
+      "shift": [
+        0.004662,
+        0.002646,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 129,
+      "tiny_nodes": 1,
+      "tiny_area_fraction": 6.266660188878813e-10,
+      "tiny_mass_kg": 1.8248278683033353e-11,
+      "would_be_floor_mass_kg": 9.817517213169667e-10,
+      "max_mass_floor_factor": 54.79968918546641
+    },
+    {
+      "h": 0.0126,
+      "shift": [
+        0.004662,
+        0.002646,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 127,
+      "tiny_nodes": 2,
+      "tiny_area_fraction": 2.2830173686327357e-08,
+      "tiny_mass_kg": 8.425856188160421e-10,
+      "would_be_floor_mass_kg": 1.157414381183958e-09,
+      "max_mass_floor_factor": 3.23558861222813
+    },
+    {
+      "h": 0.0084,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 254,
+      "tiny_nodes": 2,
+      "tiny_area_fraction": 1.948585622499747e-08,
+      "tiny_mass_kg": 5.054736706260025e-10,
+      "would_be_floor_mass_kg": 1.4945263293739978e-09,
+      "max_mass_floor_factor": 3.956684821037475
+    },
+    {
+      "h": 0.0084,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 254,
+      "tiny_nodes": 2,
+      "tiny_area_fraction": 1.948585622499492e-08,
+      "tiny_mass_kg": 5.054736706259294e-10,
+      "would_be_floor_mass_kg": 1.4945263293740708e-09,
+      "max_mass_floor_factor": 3.9566848210380474
+    },
+    {
+      "h": 0.0084,
+      "shift": [
+        0.0031079999999999997,
+        0.0017639999999999997,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 252,
+      "tiny_nodes": 4,
+      "tiny_area_fraction": 3.2534890829067006e-08,
+      "tiny_mass_kg": 6.469240875213502e-10,
+      "would_be_floor_mass_kg": 3.35307591247865e-09,
+      "max_mass_floor_factor": 515.694239387417
+    },
+    {
+      "h": 0.0084,
+      "shift": [
+        0.0031079999999999997,
+        0.0017639999999999997,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 251,
+      "tiny_nodes": 4,
+      "tiny_area_fraction": 3.8428007024938004e-08,
+      "tiny_mass_kg": 1.2853118839740665e-09,
+      "would_be_floor_mass_kg": 2.7146881160259337e-09,
+      "max_mass_floor_factor": 64.07965987359131
+    },
+    {
+      "h": 0.0063,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 425,
+      "tiny_nodes": 2,
+      "tiny_area_fraction": 1.1912491883515544e-10,
+      "tiny_mass_kg": 1.8835671060554162e-12,
+      "would_be_floor_mass_kg": 1.998116432893945e-09,
+      "max_mass_floor_factor": 1061.8151026158123
+    },
+    {
+      "h": 0.0063,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 425,
+      "tiny_nodes": 2,
+      "tiny_area_fraction": 1.1912491883515526e-10,
+      "tiny_mass_kg": 1.883567106055413e-12,
+      "would_be_floor_mass_kg": 1.998116432893945e-09,
+      "max_mass_floor_factor": 1061.815102615814
+    },
+    {
+      "h": 0.0063,
+      "shift": [
+        0.002331,
+        0.001323,
+        0.0
+      ],
+      "center": [
+        -0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 418,
+      "tiny_nodes": 4,
+      "tiny_area_fraction": 3.524167222146914e-08,
+      "tiny_mass_kg": 9.984743712229127e-10,
+      "would_be_floor_mass_kg": 3.0015256287770878e-09,
+      "max_mass_floor_factor": 375.00651942633027
+    },
+    {
+      "h": 0.0063,
+      "shift": [
+        0.002331,
+        0.001323,
+        0.0
+      ],
+      "center": [
+        0.07020000000000001,
+        0.0
+      ],
+      "area_nodes": 425,
+      "tiny_nodes": 6,
+      "tiny_area_fraction": 1.2905268124488253e-08,
+      "tiny_mass_kg": 2.8720072264622626e-10,
+      "would_be_floor_mass_kg": 5.7127992773537744e-09,
+      "max_mass_floor_factor": 15522.076434205639
+    }
+  ],
+  "exact_tangent": {
+    "refused": "near-tangent area cut geometry is numerically ambiguous"
+  },
+  "thin_cell_1e-7m": {
+    "refused": null,
+    "sample_count": 28160,
+    "positive_area_cells": 34,
+    "positive_volume_voxels": 76,
+    "area_nodes_expected": 48,
+    "volume_nodes_expected": 160,
+    "missing_a": 0,
+    "extra_a": 0,
+    "missing_v": 0,
+    "extra_v": 0,
+    "near_tangent_squared_tolerance_m2": 4.225000000000001e-15
+  },
+  "seconds": 6.709819704999973
+}
