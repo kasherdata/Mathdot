@@ -632,3 +632,15 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [anthropic-formal-math-finite-sample-resonance](anthropic-formal-math-finite-sample-resonance/README.md)
 - +12 Anthropic source bodies902 lines, total56/6480; calculated collapsed finite supersampling retains severe resonance; REJECT.
+
+## 2027-01-01 — [gln-anisotropic-voronoi-coverage](gln-anisotropic-voronoi-coverage/README.md)
+- +12 explicit1358 lines; exact finite procedural Voronoi weights, substantially fewer clipping calls; HOLD conditional dynamic material.
+
+## 2027-01-01 — [grh-lib-axisymmetric-projector](grh-lib-axisymmetric-projector/README.md)
+- +8 proposed406/495,1921 lines; calculated axis projector fails split eigenvalues; ordinary Jacobi wins, REJECT.
+
+## 2027-01-01 — [google-p2-modal-decorative-beam-32](google-p2-modal-decorative-beam-32/README.md)
+- +32 proposed4601/11003,28783 lines; calculated modal simple beams markedly beat equal-DOF finite differences; conventional method, HOLD decorative.
+
+## 2027-01-01 — [anthropic-formal-math-ellipse-cache](anthropic-formal-math-ellipse-cache/README.md)
+- +12 Anthropic 896 lines,total68/6480; calculated source admits no ellipse-cache reuse; exact redraw ordinary wins, REJECT.
