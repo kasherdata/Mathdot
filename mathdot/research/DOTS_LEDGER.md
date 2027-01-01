@@ -256,3 +256,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - Hoeffding original exact reference, 1% bounded independent estimate at95% needs18445 worst-case sufficient samples, 128 genuinely7-dependent radius .3395 not independent .1200. Ordinary finite filtering and valid adaptive confidence sequences already strong. HOLD statistical QA only, no new numerical witness or theorem validation.
 ## 2027-01-01 — [GRH Lib character-based temporal coverage](grh-lib-temporal-character/README.md)
 - Six new dedicated Lib paths, proposed58/495 metadata,982 selected returned lines. Ideal64-frame paired character RMS .022506 vs ordinary paired hash .022573; one ordinary seed better worst and alternating zero static. 16-frame candidate loses. REJECT general dither; no native/GPU or proof verification.
+
+## 2027-01-01 — [Google P2 next sixteen geometry/optimization source screens](google-p2-geometry-optimization-next/README.md)
+- +16 disjoint proposed3257/11003, 15553 fetched lines. Ordinary geometric/analytic methods strongest; HOLD source-only.
+## 2027-01-01 — [ERH cited tensor degeneration](erh-tensor-degeneration/README.md)
+- Symbolic 15 vs40 copies at M=n=8 not machine operations; epsilon inverse scaling 10^14 illustrative; ordinary convolution baselines stronger. HOLD source-only.
+## 2027-01-01 — [GRH Lib idempotency and deformation area](grh-lib-idempotency-area/README.md)
+- +6 dedicated proposed64/495,1169 selected returned lines. Exact convolution idempotency requires binary spectrum; ordinary cofactor/SVD area bound. Calculated examples only, REJECT general new filter, HOLD diagnostic.
