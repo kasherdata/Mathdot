@@ -55,6 +55,8 @@ jobs:
         run: |
           set -euo pipefail
           "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_stage1.gd 2>&1 | tee artifacts/outfit-native.log
+          "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://test_true_eight_input.gd 2>&1 | tee artifacts/outfit-native-eight.log
+          grep -q "OUTFIT_TRUE_EIGHT_INPUT checks=594 failures=0" artifacts/outfit-native-eight.log
           "$DOTS_ENGINE" --headless --path modules/mathdot_outfit_fitting/demo --script res://export_reference.gd -- "$PWD/artifacts/outfit-reference.txt" 2>&1 | tee artifacts/outfit-reference-export.log
           g++ -std=c++17 -O2 -Wall -Wextra -Werror modules/mathdot_outfit_fitting/tests/replay_reference.cpp -o "$RUNNER_TEMP/outfit-replay"
           "$RUNNER_TEMP/outfit-replay" "$PWD/artifacts/outfit-reference.txt" 2>&1 | tee artifacts/outfit-replay.log
@@ -66,8 +68,11 @@ jobs:
           chmod 700 "$XDG_RUNTIME_DIR"
           export DOTS_ARTIFACT_DIR="$PWD/artifacts/outfit-pictures"
           mkdir -p "$DOTS_ARTIFACT_DIR"
-          xvfb-run -a -s "-screen 0 960x540x24" timeout 1200 "$DOTS_ENGINE" --path modules/mathdot_outfit_fitting/demo --rendering-method forward_plus --rendering-driver vulkan --resolution 960x540 --script res://capture_stage1.gd 2>&1 | tee artifacts/outfit-render.log
+          xvfb-run -a -s "-screen 0 960x540x24" timeout 1200 "$DOTS_ENGINE" --path modules/mathdot_outfit_fitting/demo --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 --script res://capture_stage1.gd 2>&1 | tee artifacts/outfit-render.log
           test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 5
+          xvfb-run -a -s "-screen 0 960x540x24" timeout 600 "$DOTS_ENGINE" --path modules/mathdot_outfit_fitting/demo --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 --script res://test_true_eight_input.gd -- --pose 2>&1 | tee artifacts/outfit-eight-pose.log
+          grep -q "OUTFIT_TRUE_EIGHT_POSE vertices=26" artifacts/outfit-eight-pose.log
+          grep -q "OUTFIT_TRUE_EIGHT_INPUT checks=626 failures=0" artifacts/outfit-eight-pose.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
