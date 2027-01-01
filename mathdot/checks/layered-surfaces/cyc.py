@@ -110,7 +110,11 @@ s = g2b(s); rad = math.radians(3.0); cy_ = np.cos(np.arcsin(y))
 # Blender's sky pictures: the middle looks along +X... direction = (cos(u) cos(v), ...), see below.
 dirs = np.stack([cy_[:, None] * np.cos(x)[None], cy_[:, None] * -np.sin(x)[None] * -1, np.repeat(y[:, None], w, 1)], -1); dirs[..., 1] *= -1
 inside = dirs @ np.array(s) > math.cos(rad); weight = np.cos(np.arcsin(y))[:, None] * (np.pi / h) * (2 * np.pi / w)
-solid = (inside * weight).sum(); px[..., :3] += inside[..., None] * (1.6 * np.pi / solid) * np.array([1, .86, .68])
+solid = (inside * weight).sum(); lamp = sys.argv[5] if len(sys.argv) > 5 else "sun" # Or "area": a panel at night.
+if lamp == "area":
+    px[..., :3] *= .03
+    q = bpy.data.lights.new("panel", "AREA"); q.shape = "SQUARE"; q.size = 1.6; q.energy = float(os.environ.get("POWER", 100)); j = bpy.data.objects.new("panel", q); j.location = g2b((-1.5, 2.6, 2.0)); j.rotation_euler = (g2b((0, .4, -.7)) - j.location).to_track_quat("-Z", "Y").to_euler(); sc.collection.objects.link(j)
+else: px[..., :3] += inside[..., None] * (1.6 * np.pi / solid) * np.array([1, .86, .68])
 im = bpy.data.images.new("sky", w, h, float_buffer=True); im.colorspace_settings.name = "Linear Rec.709"; im.pixels.foreach_set(px.ravel()); im.update()
 wd = bpy.data.worlds.new("w"); sc.world = wd; wd.use_nodes = True; nt = wd.node_tree; bg = next(n for n in nt.nodes if n.type == "BACKGROUND"); en = nt.nodes.new("ShaderNodeTexEnvironment"); en.image = im; nt.links.new(en.outputs[0], bg.inputs[0]); wd.cycles.sample_map_resolution = 2048
 

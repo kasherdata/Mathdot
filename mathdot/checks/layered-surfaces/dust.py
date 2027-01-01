@@ -1,56 +1,62 @@
+# Where the numbers in dust_through() and dust_shine() (surface_layers_inc.glsl) come from.
+# Follows rays of light through a cloud of dust on a dull surface, then fits the short formulas to it. About 10 seconds.
+# Needs numpy and scipy.
 import numpy as np
-rng=np.random.default_rng(1)
-MU=np.array([.15,.4,.7,1.0])
-def mc(mui,tau,om,rho,n=60000):
-    t=np.zeros(n); mu=np.full(n,mui); w=np.ones(n); f=np.zeros(4)
-    for b in range(200):
-        d=-np.log(rng.random(len(t)))*1.0
-        t=t+d*mu  # depth grows downward for mu>0
-        alive=t>0; t=t[alive]; mu=mu[alive]; w=w[alive]
-        if len(t)==0: break
-        hit=t>=tau
-        if rho>0 and hit.any():
-            w[hit]*=rho; t[hit]=tau
-            for k,m in enumerate(MU): f[k]+=(w[hit]/np.pi*np.exp(-tau/m)).sum()
-            mu[hit]=-np.sqrt(rng.random(hit.sum()))
-        elif hit.any():
-            t=t[~hit];mu=mu[~hit];w=w[~hit];hit=np.zeros(len(t),bool)
-        s=~hit; w[s]*=om
-        for k,m in enumerate(MU): f[k]+=(w[s]/(4*np.pi)*np.exp(-t[s]/m)/m).sum()
-        mu[s]=2*rng.random(s.sum())-1
-        k=w>1e-3; t=t[k];mu=mu[k];w=w[k]
-        if len(t)==0: break
-    return f/n
-def s_of(R):
-    b=1.139+1.17*R; return (b-np.sqrt(b*b-.556*(1-R)))/.278
-def H(m,s): return (1+2*m)/(1+2*m*s)
-def model(mi,mo,tau,om,rho,p):
-    s=np.sqrt(1-om); x=tau*(1/mi+1/mo); E=np.exp(-x)
-    ms=1-np.exp(-p[0]*tau*(1+p[1]*tau*0+0)) 
-    top=om/(4*np.pi*(mi+mo))*((1-E)+(H(mi,s)*H(mo,s)-1)*(1-E)*ms)
-    def T(m):
-        e=np.exp(-tau/m); g=om*p[2]/(1+p[3]*tau)*np.exp(-p[4]*s*tau)
-        return e+(1-e)*g*(.5+m)/(1.0)
-    Rd=om*tau/(1+tau)*p[5]
-    return top+rho/np.pi*T(mi)*T(mo)/(1-rho*Rd)
-rows=[]
-for R in (.25,.55,.8):
-  om=1-s_of(R)**2
-  for tau in (.05,.15,.4,1.,3.):
-    for rho in (0.,.1,.6):
-      for mi in (.2,.5,.9):
-        rows.append((mi,tau,om,rho,mc(mi,tau,om,rho)))
-import pickle; pickle.dump(rows,open('dust.pkl','wb'))
-from itertools import product
-def res(p):
-    out=[]
-    for mi,tau,om,rho,f in rows:
-        m=np.array([model(mi,mo,tau,om,rho,p) for mo in MU]); out.append((m-f)/(f+.02))
-    return np.concatenate(out)
-try:
-    from scipy.optimize import least_squares
-except ImportError:
-    import subprocess; subprocess.run(['/home/claude/venv/bin/pip','-q','install','scipy']); from scipy.optimize import least_squares
-r=least_squares(res,[.8,0,.6,.75,1,.6]); print(r.x.round(3)); e=res(r.x); print('rms rel',np.sqrt((e**2).mean()),'max',abs(e).max())
-i=np.argsort(-abs(e))[:8]
-for k in i: print(rows[k//4][:4],MU[k%4],rows[k//4][4][k%4],e[k])
+from scipy.optimize import least_squares
+
+rng = np.random.default_rng(1)
+VIEW = np.array([0.15, 0.4, 0.7, 1.0])  # Cosines to the eye.
+
+
+def follow(cos_light, density, keeps, color, rays=60000):
+    """Brightness toward VIEW per light on a flat surface. `keeps` is how much a grain scatters, `color` the surface's."""
+    depth, way, weight, seen = np.zeros(rays), np.full(rays, cos_light), np.ones(rays), np.zeros(4)
+    for _ in range(200):
+        depth = depth - np.log(rng.random(len(depth))) * way
+        inside = depth > 0
+        depth, way, weight = depth[inside], way[inside], weight[inside]
+        ground = depth >= density
+        depth[ground] = density
+        weight = weight * np.where(ground, color, keeps)
+        for k, v in enumerate(VIEW):
+            seen[k] += (weight[ground] / np.pi * np.exp(-density / v)).sum()
+            seen[k] += (weight[~ground] / (4 * np.pi) * np.exp(-depth[~ground] / v) / v).sum()
+        way = np.where(ground, -np.sqrt(rng.random(len(way))), 2 * rng.random(len(way)) - 1)
+        alive = weight > 1e-3
+        depth, way, weight = depth[alive], way[alive], weight[alive]
+        if len(depth) == 0:
+            break
+    return seen / rays
+
+
+def loss_of(pile):
+    """From the color of a thick pile to the square root of what a grain absorbs (van de Hulst, turned around)."""
+    b = 1.139 + 1.17 * pile
+    return (b - np.sqrt(b * b - 0.556 * (1 - pile))) / 0.278
+
+
+def short(light, view, density, loss, color, p):
+    keeps = 1 - loss * loss
+    often = 1 - np.exp(-(p[0] + p[1] * loss) * density)
+    around = (1 + 2 * light) * (1 + 2 * view) / ((1 + 2 * light * loss) * (1 + 2 * view * loss))
+    shine = keeps / (4 * np.pi * (light + view)) * (1 - np.exp(-density * (1 / light + 1 / view))) * (1 + (around - 1) * often)
+
+    def through(c):
+        straight = np.exp(-density / c)
+        return straight + (1 - straight) * keeps * p[2] * (0.5 + c) / (1 + p[3] * density) * np.exp(-p[4] * loss * density)
+
+    return shine + color / np.pi * through(light) * through(view)
+
+
+cases = [(light, density, loss_of(pile), color) for pile in (0.25, 0.55, 0.8) for density in (0.05, 0.15, 0.4, 1.0, 3.0) for color in (0.0, 0.1, 0.6) for light in (0.2, 0.5, 0.9)]
+true = [follow(light, density, 1 - loss * loss, color) for light, density, loss, color in cases]
+
+
+def off(p):
+    return np.concatenate([(short(c[0], VIEW, c[1], c[2], c[3], p) - t) / (t + 0.02) for c, t in zip(cases, true)])
+
+
+fit = least_squares(off, [0.3, 1, 0.7, 0.7, 0.5], bounds=([0] * 5, [5] * 5))
+print("fitted ", fit.x.round(2), "typical error %.1f %%, largest %.0f %%" % (100 * np.sqrt((off(fit.x) ** 2).mean()), 100 * abs(off(fit.x)).max()))
+shader = [0.31, 3.05, 0.72, 0.44, 1.06]
+print("shader ", shader, "typical error %.1f %%" % (100 * np.sqrt((off(shader) ** 2).mean())))

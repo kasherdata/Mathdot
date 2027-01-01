@@ -1,7 +1,7 @@
 extends Node3D
 # Five balls on a cobbled yard, each with something on it: water on stone, varnish on wood, dust on glaze,
 # gold leaf on red clay, and gold leaf under varnish. Puddles lie on the ground. cyc.py builds the same scene.
-# out=FILE frames=N look=none|before|now gi=0|1 traced=0|1 cam=all|floor|BALL only=1 (no walls, no floor)
+# out=FILE frames=N look=none|before|now|shader gi=0|1 traced=0|1 cam=all|floor|BALL only=1 (no walls, no floor)
 
 var arg := {"out": "", "frames": "8", "look": "now", "gi": "0", "traced": "0", "ssr": "0", "cam": "all", "lamp": "sun", "time": "0", "msaa": "0", "move": "0"}
 const BALLS := ["water", "varnish", "dust", "leaf", "gilded"]
@@ -124,12 +124,25 @@ func _ready() -> void:
 	var ground := base("cobble_color", "cobble_normal", 0.75)
 	ground.uv1_scale = Vector3(6, 4, 1)
 	ground.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	if arg.look == "glass":
+		ground.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		ground.albedo_color.a = 0.8
 	if arg.look != "none":
 		film(ground, 1.333, 0.03, Color.WHITE)
 		if arg.look == "before":
 			ground.clearcoat_texture = tex("puddle")
 		else:
 			ground.set("film_texture", mask_only("puddle"))
+	if arg.look == "shader":
+		var own := ShaderMaterial.new()
+		own.shader = load("res://puddle.gdshader")
+		own.set_shader_parameter("color_texture", ground.albedo_texture)
+		own.set_shader_parameter("normal_texture", ground.normal_texture)
+		own.set_shader_parameter("puddle_texture", tex("puddle"))
+		plane.size = Vector2(4, 4)
+		add(plane, Vector3(0.3, 0.01, 1.2), own)
+		plane = plane.duplicate()
+		plane.size = Vector2(12, 8)
 	add(plane, Vector3.ZERO, ground)
 
 	var wall := PlaneMesh.new()
@@ -155,6 +168,31 @@ func _ready() -> void:
 	sun.directional_shadow_max_distance = 14.0
 	sun.visible = arg.lamp == "sun"
 	add_child(sun)
+	if arg.lamp == "area":
+		var panel := AreaLight3D.new()
+		panel.area_size = Vector2(1.6, 1.6)
+		panel.light_energy = 2.0
+		panel.area_range = 30.0
+		panel.area_attenuation = 2.0
+		panel.area_normalize_energy = false
+		panel.shadow_enabled = true
+		add_child(panel)
+		panel.look_at_from_position(Vector3(-1.5, 2.6, 2.0), Vector3(0, 0.4, -0.7))
+	elif arg.lamp == "omni":
+		for i in 3:
+			var lamp: Light3D = SpotLight3D.new() if i == 1 else OmniLight3D.new()
+			lamp.position = Vector3(i * 2.2 - 2.4, 1.9, 0.6)
+			if i == 1:
+				lamp.rotation_degrees.x = -70
+				lamp.set("spot_range", 6.0)
+				lamp.set("spot_angle", 50.0)
+			else:
+				lamp.set("omni_range", 6.0)
+			lamp.light_energy = 3.0
+			lamp.light_size = 0.06
+			lamp.light_color = linear(1.0, 0.6, 0.3)
+			lamp.shadow_enabled = true
+			add_child(lamp)
 
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
@@ -166,6 +204,8 @@ func _ready() -> void:
 	env.sky.sky_material = ShaderMaterial.new()
 	env.sky.sky_material.shader = code
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	if arg.lamp != "sun":
+		env.background_energy_multiplier = 0.03
 	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	env.ssao_enabled = arg.gi == "0"
 	env.sdfgi_enabled = arg.gi == "1"
