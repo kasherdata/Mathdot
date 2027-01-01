@@ -392,3 +392,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +8 proposed198/495,1842 lines; calculated .002468 direction error can create179.9° twist. Ordinary rotation-minimizing sampled frames HOLD.
 ## 2027-01-01 — [GLn physically bounded interpolation](gln-physical-interpolation-bound/README.md)
 - +12 explicit1153 lines canonical unchanged; calculated quadratic alpha -0.125 and clamp mean+1/24, ordinary constrained interpolation HOLD.
+
+## 2027-01-01 — [Google P2: exact variable-speed wave kernel](google-p2-variable-speed-wave-32/README.md)
+- +32 proposed3801/11003,32323 lines; calculated variable-speed 1D wave normalized second moment .4 vs .3333; ordinary quadrature/native solver HOLD.
+
+## 2027-01-01 — [GRH Lib: quantized orientation exactness](grh-lib-quantized-orientation/README.md)
+- +8 proposed206/495,2040 lines; calculated 16/21/24-bit exact determinant bounds; ordinary int64/int128/adaptive predicates stronger. HOLD offline QA only.
+
+## 2027-01-01 — [GLn shared approximate basis costs](gln-approximate-basis-cost/README.md)
+- +12 explicit989 lines, canonical unchanged; calculated rank-cost submodularity counterexample 3>2, ordinary SVD/QR + maximum residual tests HOLD.
