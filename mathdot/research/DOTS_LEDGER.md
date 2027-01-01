@@ -108,3 +108,33 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 - **Idea, test, numbers and result:** 24 actual CC0 material pages, 768 held-out calculated cases: iso RMS.014641 vs wide.020172/tall.027830; 24/24 ordinary selected. REJECT general.
 - **Scope:** Source-screen/CPU calculation, not native GPU or proven visible result; detailed methodology in linked study.
+
+## 2027-01-01 — [Six new Google P2 source identities](google-p2-six-more-sources/README.md)
+
+- **Idea, test, numbers and result:** 3155 prior dedup +6 new, pending reconciliation; 2916 wave cases ordinary quadratic mean2.008% vs Padé108.84%; reject.
+- **Scope:** Selected source screen/calculated CPU fixture, no proof verification or native visual/time claim.
+
+## 2027-01-01 — [AlphaProof anchored contact solver](alphaproof-anchored-contact-screen/README.md)
+
+- **Idea, test, numbers and result:** 32 operator evaluations five stiffness cases, anchored worse than ordinary optimistic/extragradient/direct; reject.
+- **Scope:** Selected source screen/calculated CPU fixture, no proof verification or native visual/time claim.
+
+## 2027-01-01 — [GLn coarse propagation residual](gln-coarse-propagation-residual/README.md)
+
+- **Idea, test, numbers and result:** 536 selected lines, five periodic grid signals errors2.7–14.7%, all fail .01. Ordinary Fourier/multigrid stronger; reject.
+- **Scope:** Selected source screen/calculated CPU fixture, no proof verification or native visual/time claim.
+
+## 2027-01-01 — [Dense occluder RT AO reuse](rt-ao-occlusion-reuse-layers/README.md)
+
+- **Idea, test, numbers and result:** Published RTX3080 .54× error at ~2ms but calculated multilayer bias ~.049 or more; HOLD simple isolated geometry.
+- **Scope:** Selected source screen/calculated CPU fixture, no proof verification or native visual/time claim.
+
+## 2027-01-01 — [Cached inverse constraint correction](cached-constraint-inverse-screen/README.md)
+
+- **Idea, test, numbers and result:** 2700 calculated cases,1989 admitted50µm; direct linear-time tridiagonal exact and PCG stronger, reject chains.
+- **Scope:** Selected source screen/calculated CPU fixture, no proof verification or native visual/time claim.
+
+## 2027-01-01 — [Finite affine groove slope-band mass](finite-affine-groove-slope-bands/README.md)
+
+- **Idea, test, numbers and result:** 2400 calculated cases exact mass RMS6.745e−15 vs midpoint32² .008142/full cycle .130451,1.5 intervals mean; HOLD authored slope proxy, compare full-lighting native.
+- **Scope:** Selected source screen/calculated CPU fixture, no proof verification or native visual/time claim.
