@@ -88,6 +88,7 @@ public:
 		Weights weights;
 		float mass = 0.0f; // Kilograms at a scale of 1 meter for each unit.
 		float hold = 0.0f; // Stiffness of the bone's hold, before the division by the mass.
+		float muscle = 1.0f; // How much of its flesh can be muscle. 0 in the breasts.
 		float outside = 0.0f; // Distance from the skin, in units of the skeleton.
 		bool near_skin = false;
 		uint32_t skip = 0;
@@ -131,6 +132,8 @@ public:
 	void name_parts(const Dictionary &p_own);
 	// The turn, in steps of 90 degrees, after which the figure looks along positive Z. Judged by its feet.
 	Basis find_front() const;
+	// Guesses the build from the shape of arms and legs: 0 is lean and muscular, 0.5 average, 1 heavy.
+	float guess_fat(const LocalVector<Skin> &p_skin) const;
 	// An empty text, or what is wrong.
 	String build(const LocalVector<Skin> &p_skin, const LocalVector<uint32_t> &p_triangles, float p_cell_size);
 	// Puts neighbors side by side, and what bone holds more firmly than this (for each kilogram) at the end.

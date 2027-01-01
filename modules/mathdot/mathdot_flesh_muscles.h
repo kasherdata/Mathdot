@@ -56,6 +56,7 @@ public:
 		float own = -1.0f; // Set from outside, or negative.
 		float thicker = 0.0f; // How much thicker it is than at rest. 0.5 is half as thick again.
 		float length = 1.0f; // Of its fibers, compared with rest.
+		float firm = 0.0f; // Like tension, but with the others of its limb, which brace along.
 	};
 
 	struct Settings {
@@ -69,7 +70,7 @@ public:
 	LocalVector<Muscle> muscles;
 
 	// An empty text, or what is missing.
-	String build(const MathdotFleshBody &p_body, const LocalVector<MathdotFleshBody::Skin> &p_skin, float p_scale);
+	String build(const MathdotFleshBody &p_body, const LocalVector<MathdotFleshBody::Skin> &p_skin, float p_scale, const float *p_fat = nullptr); // How thick the fat is over each part: 0 to 1, where 0 is average.
 	// The strongest influences on a place of the skin, and how the skin lies there. Without a normal, a place below the skin.
 	void give(const Vector3 &p_at, const Vector3 &p_normal, LocalVector<Influence> &r_influences) const;
 	// p_moves brings each bone from rest to where it is now, in meters, with Y up.

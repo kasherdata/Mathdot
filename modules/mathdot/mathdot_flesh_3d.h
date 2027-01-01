@@ -170,6 +170,10 @@ class MathdotFlesh3D : public Node {
 	bool active = true;
 	float softness = 1.7f;
 	float part_softness[MathdotFleshBody::PART_MAX];
+	float body_fat = -1.0f; // Negative: guessed.
+	float part_body_fat[MathdotFleshBody::PART_MAX]; // Negative: like the whole body.
+	float guessed_fat = 0.5f;
+	float _get_lean(int p_part) const; // 1 is lean, 0 average, -1 heavy.
 	float damping = 1.0f;
 	float gravity = 1.0f;
 	float strength = 1.0f;
@@ -247,6 +251,10 @@ public:
 	bool is_active() const { return active; }
 	void set_softness(float p_softness);
 	float get_softness() const { return softness; }
+	void set_body_fat(float p_fat);
+	float get_body_fat() const { return body_fat; }
+	void set_part_body_fat(int p_part, float p_fat);
+	float get_part_body_fat(int p_part) const;
 	void set_part_softness(int p_part, float p_softness);
 	float get_part_softness(int p_part) const;
 	void set_damping(float p_damping) { damping = CLAMP(p_damping, 0.0f, 3.0f); }

@@ -97,10 +97,10 @@ func add_box(at: Vector3, size: Vector3, color: Color, parent: Node3D) -> Collis
 	return shape
 
 
-func add_figure(at: Vector3, soft: bool, label := "") -> void:
+func add_figure(at: Vector3, soft: bool, label := "", file := value("figure", "woman")) -> void:
 	var document := GLTFDocument.new()
 	var state := GLTFState.new()
-	document.append_from_file("res://%s.glb" % value("figure", "woman"), state)
+	document.append_from_file("res://%s.glb" % file, state)
 	var root := document.generate_scene(state) as Node3D
 	root.position = at
 	root.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -125,6 +125,9 @@ func add_figure(at: Vector3, soft: bool, label := "") -> void:
 		flesh.softness = float(value("soft", "1.7"))
 		flesh.gravity = float(value("gravity", "1"))
 		flesh.damping = float(value("damping", "1"))
+		flesh.set("body_fat", float(value("fat", "-1")))
+		if value("show", "both") == "builds":
+			flesh.body_fat = 0.0 if file == "woman_lean" else 1.0
 		if label == "Softer":
 			flesh.softness = 1.7
 		elif label == "Finer cage":
@@ -169,6 +172,9 @@ func _ready() -> void:
 	if people > 0:
 		for i in people:
 			add_figure(Vector3((i % 3 - 1) * 1.2, 0, -(i / 3) * 1.2), show != "stiff")
+	elif show == "builds": # A lean and a heavy body, set by hand.
+		add_figure(Vector3(-20, 0, 0), true, "Lean and muscular", "woman_lean")
+		add_figure(Vector3(20, 0, 0), true, "Heavy", "woman_heavy")
 	elif show == "both":
 		# Two pictures, each with the same camera. Labels are added later.
 		add_figure(Vector3(-20, 0, 0), false, "Stiff")
@@ -210,7 +216,7 @@ func _ready() -> void:
 	ground.material_override = gray
 	add_child(ground)
 
-	if show == "both" and people == 0:
+	if show in ["both", "builds"] and people == 0:
 		var row := HBoxContainer.new()
 		row.set_anchors_preset(Control.PRESET_FULL_RECT)
 		row.add_theme_constant_override("separation", 0)
@@ -263,7 +269,7 @@ func place_eyes() -> void:
 			# The camera travels along.
 			var hips: Node3D = figure.root.find_children("*", "Skeleton3D", true, false)[0]
 			home.z += (hips as Skeleton3D).get_bone_global_pose(0).origin.z
-		figure.eye.fov = view[2] * (1.35 if value("show", "both") == "both" else 1.0)
+		figure.eye.fov = view[2] * (1.35 if value("show", "both") in ["both", "builds"] else 1.0)
 		figure.eye.position = home + view[0]
 		figure.eye.look_at(home + view[1])
 

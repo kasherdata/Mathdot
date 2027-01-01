@@ -529,6 +529,76 @@ TEST_CASE("[MathdotFlesh] A tense biceps lifts the skin in front of it, and noth
 	CHECK(lift(Vector3(0.18, 1.265, 0.051), Vector3(0, 0, -1)).distance_to(middle) < 0.001f);
 }
 
+// Two arms and two legs out of finely drawn tubes. Ridges are a share of the radius.
+static float guess_build(float p_ridges, float p_thicker) {
+	const char *names[] = { "Hips", "LeftUpperArm", "LeftLowerArm", "LeftHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperArm", "RightLowerArm", "RightHand", "RightUpperLeg", "RightLowerLeg", "RightFoot" };
+	const Vector3 places[] = { Vector3(0, 0.95f, 0), Vector3(0.17f, 1.4f, 0), Vector3(0.42f, 1.4f, 0), Vector3(0.66f, 1.4f, 0), Vector3(0.1f, 0.9f, 0), Vector3(0.1f, 0.48f, 0), Vector3(0.1f, 0.08f, 0) };
+	const float radii[] = { 0, 0.045f, 0.036f, 0, 0.08f, 0.05f, 0 };
+	MathdotFleshBody body;
+	for (int i = 0; i < 13; i++) {
+		MathdotFleshBody::Bone bone;
+		bone.name = names[i];
+		bone.parent = i == 0 ? -1 : ((i - 1) % 3 == 0 ? 0 : i - 1);
+		bone.rest = places[i > 6 ? i - 6 : i] * (i > 6 ? Vector3(-1, 1, 1) : Vector3(1, 1, 1));
+		body.bones.push_back(bone);
+	}
+	body.name_parts(Dictionary());
+	LocalVector<MathdotFleshBody::Skin> skin;
+	for (const float y : { 0.0f, 1.7f }) { // Sole and crown.
+		MathdotFleshBody::Skin one;
+		one.at = Vector3(0, y, 0);
+		one.weights[0] = 1.0f;
+		skin.push_back(one);
+	}
+	for (int i = 1; i < 13; i++) {
+		const float radius = radii[i > 6 ? i - 6 : i] * p_thicker;
+		if (radius == 0.0f) {
+			continue;
+		}
+		const Vector3 from = body.bones[i].rest;
+		const Vector3 way = body.bones[i + 1].rest - from;
+		const Vector3 aside = way.normalized().cross(Vector3(0, 0, 1));
+		for (int row = 0; row <= 30; row++) {
+			for (int k = 0; k < 48; k++) {
+				const float angle = Math::TAU * k / 48;
+				const float far_out = radius * (1.0f + p_ridges * Math::sin(angle * 5.0f));
+				MathdotFleshBody::Skin one;
+				one.at = from + way * (row / 30.0f) + aside * (Math::cos(angle) * far_out) + Vector3(0, 0, Math::sin(angle) * far_out);
+				one.bones[0] = i;
+				one.weights[0] = 1.0f;
+				skin.push_back(one);
+			}
+		}
+	}
+	return body.guess_fat(skin);
+}
+
+TEST_CASE("[MathdotFlesh] Guesses the build from the shape of the limbs") {
+	CHECK(guess_build(0.05f, 1.0f) == doctest::Approx(0.5f)); // 3.5 percent of relief.
+	CHECK(guess_build(0.10f, 1.0f) < 0.01f);
+	CHECK(guess_build(0.05f, 1.35f) > 0.99f);
+	CHECK(guess_build(0.10f, 1.35f) < 0.01f); // Strong, not fat.
+	// Without arms and legs, nothing is known.
+	String wrong;
+	CHECK(make_limb(wrong).guess_fat(LocalVector<MathdotFleshBody::Skin>()) == 0.5f);
+}
+
+TEST_CASE("[MathdotFlesh] The build can be set for the whole body and for each part") {
+	MathdotFlesh3D *flesh = memnew(MathdotFlesh3D);
+	CHECK(flesh->get_body_fat() == -1.0f);
+	CHECK(flesh->get("body_fat_upper_arms") == Variant(-1.0f));
+	flesh->set_body_fat(0.0f);
+	flesh->set("body_fat_upper_arms", 1.0f);
+	CHECK(flesh->get_body_fat() == 0.0f);
+	CHECK(flesh->get_part_body_fat(MathdotFleshBody::PART_UPPER_ARM) == 1.0f);
+	CHECK(flesh->get_part_body_fat(MathdotFleshBody::PART_THIGH) == -1.0f);
+	flesh->set_body_fat(-0.3f); // Anything below 0 means: guess.
+	CHECK(flesh->get_body_fat() == -1.0f);
+	flesh->set_body_fat(7.0f);
+	CHECK(flesh->get_body_fat() == 1.0f);
+	memdelete(flesh);
+}
+
 TEST_CASE("[MathdotFlesh] Finds out which way a figure looks") {
 	for (int quarter = 0; quarter < 4; quarter++) {
 		LocalVector<MathdotFleshBody::Skin> skin;
