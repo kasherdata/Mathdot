@@ -1,0 +1,24 @@
+# Mathdot Physical Bodies — opt-in native-physics mannequin prototype
+
+A Godot 4.8 authoring addon around **Godot's native** PhysicalBone3D/PhysicalBoneSimulator3D and Jolt. No changes to the game's authoritative root, gameplay or health; no engine modifications. Intended only for cosmetic game animation. A game calls a smooth influence transition and chooses its own movement, catch-step and get-up animations; signals request those instead of silently driving player movement. Nothing runs until the component is installed and a game starts the fall.
+
+## Setup
+Copy demo/addons/mathdot_physical_bodies into a disposable project. Enable Mathdot Physical Bodies; select a unit-scale Skeleton3D and Project > Tools > Mathdot: setup selected toy/humanoid skeleton. The prototype recognizes an explicit simple humanoid naming set or takes explicit connected selected bone names in Setup.setup(). It refuses existing simulators, missing names, disjoint selected hierarchies and non-unit scale. It creates native capsule physical bones, simple cone joints and damping/sleep support. It does **not** infer all rig naming conventions, true anatomical joint frames or arbitrary mesh collision shapes; inspect/customize joint axes, shape, collision layers and limits. Existing simulator and animation graph are never replaced. The optional visual length guard is off in editor-created setup; ordered after native simulator it projects nonroot local translations to rest once fully simulated. It does not change physical collisions. It should not be enabled for rigs with intentional animated bone-translation effects. 
+
+Call begin_cosmetic_fall() to start physics at zero influence and fade in over 0.18 s. recover_from_animation(from_back) emits choice for an authored recovery clip and fades back over 0.35 s; simulation stops at zero. request_stagger emits a bounded one/two-step game-authoring request, not a solved foot placement. This prototype lacks active catch/protect pose response, automatic front/back classification, real get-up clips, body-to-body collision test, actual skinned player rig acceptance, and full human joint-limit verification. The toy visual meshes are attached to the actual modified skeleton, not the smaller debug collision capsules.
+
+```sh
+godot --headless --path demo -- --test
+godot --headless --path demo -- --test --export
+godot --path demo --rendering-method forward_plus
+blender -b -t 4 -P demo/render_comparison.py
+python demo/make_comparison.py
+```
+
+## Actual evidence and decision
+The demo config selects Jolt and uses 20 velocity/8 position solver steps **in this disposable project only**. Ordinary default 10/2 test (same unmodified existing solver, before minor animated pose variation) settled 20/20 at 3 s, max physical joint-pivot gap 44.1 mm; higher iterations reduced earlier case to 30.7 mm. Final varied animated pose test, 20 articulated toy figures × 11 physical bones, all 20 below 0.10 m/s after 3 s after release; actual maximum speed ~0.068 m/s, not proof of sleeping or zero movement. 73,083 fixture checks, zero failed assertions. Native physics stays active, all roots unchanged, actual movement and recovery-stop, signals and no instant influence jump checked. The maximum influence increment across frames was 0.138; full influence local visual bone translation projection reached zero rest-position error. Physical joint gap still ~37 mm and max combined relative rotation ~50°, not a human-limits guarantee. The optional projection preserves visual bone lengths but can mismatch collision proxies. No claim of perfect contacts or no surface penetration. Figures isolated by mask (floor only) to avoid crowd collisions.
+
+Actual exported native BoneAttachment toy shells, 4 time samples, CPU Blender renders in visual/wide.jpg and visual/close.jpg. Static authored starting pose vs actual transition / settling. 20 toys visibly settle on steps; shells are artificial shapes, not human skins. Original assets only; no gore, game assets, or third-party code. Images are not native Godot screenshots. Native Jolt headless tests and CPU rendering only, no PC/Forward+/Windows/D3D12 or production GPU acceptance. 
+Measured engine physics monitor during no-export 20-figure test with extensive assertions and higher solver steps: average 18.4 ms, peak 53.1 ms; export overhead much higher. These timings include test scripts/debug and all physics work, NOT isolated module cost or game FPS. Large-group active simulation expensive; do not merge as a default or alter global solver settings in production. Need real rigs, authored get-up and active catch pose, collision & joint limit tuning, reliable game-scale visual and performance tests.
+
+Primary reference: [Godot 4.8 ragdoll system](https://docs.godotengine.org/en/4.8/tutorials/physics/ragdoll_system.html), [PhysicalBone3D](https://docs.godotengine.org/en/4.8/classes/class_physicalbone3d.html). Original integration and authoring code.
