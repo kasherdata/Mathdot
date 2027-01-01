@@ -1,0 +1,1 @@
+The root independently reran the frozen separated-only Newton on exact frame 240 and the entire parsed audit JSON was identical to separated240.json, stationarity 1.992180580250762e-12. No trajectory acceptance yet. The original bounds and gate remain unchanged.

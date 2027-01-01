@@ -1,0 +1,25 @@
+{
+  "accept": false,
+  "attempts": [],
+  "seed_gate": {
+    "accept": false,
+    "reason": "kkt_unresolved",
+    "stationarity_inf": 0.0003116066819345703,
+    "min_multiplier": 0.0036294130054125204,
+    "complementarity": 2.362474157700369e-13,
+    "lp_t": 0.0003116066819343635,
+    "near_contacts": 3,
+    "active_bounds": 14,
+    "min_physical_sample_gap_R": 1.0000010930433234e-07,
+    "min_buffered_sample_gap_R": 1.0930433234532347e-13,
+    "numerical_witness_gap_R": -5.489809803749246e-06,
+    "sample_count": 145,
+    "violating_tets": 0,
+    "uncertain_tets": 0,
+    "witness_candidates": 20,
+    "possible_self_contacts": 0,
+    "volume_ratio": 0.9967980444758741,
+    "min_J": 0.8669909101577739
+  },
+  "reason": "not_separated_inactive_box"
+}
