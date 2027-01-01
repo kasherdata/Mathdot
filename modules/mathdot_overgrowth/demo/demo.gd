@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 extends Node3D
 # --close, --arch, --statue, --far: other places to look from. --clean: no plants.
-# --young: young plants. --once --shots=FOLDER: one picture.
+# --young: young plants. --once --shots=FOLDER: one picture. --time: what the plants cost.
 const Fixture = preload("fixture.gd")
 const Baker = preload("addons/mathdot_overgrowth/baker.gd")
 
@@ -72,5 +72,29 @@ func _ready() -> void:
 			for i in 3:
 				await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png(arg.substr(8).path_join("overgrowth.png"))
+	if "--time" in args:
+		await time_plants()
+		get_tree().quit()
 	if "--once" in args:
 		get_tree().quit()
+
+# Graphics card time with and without the plants; needs a real graphics card.
+func time_plants() -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var view := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(view, true)
+	var medians := [[], []]
+	for turn in 6:
+		for child in get_children():
+			if child.has_meta("mathdot_overgrowth"):
+				child.visible = turn % 2 == 1
+		var times := []
+		for i in 120:
+			await get_tree().process_frame
+			if i >= 30:
+				times.append(RenderingServer.viewport_get_measured_render_time_gpu(view))
+		times.sort()
+		medians[turn % 2].append(times[times.size() / 2])
+	for list: Array in medians:
+		list.sort()
+	print("TIME overgrowth, four plants, ms: without %.3f, with %.3f, difference %.3f" % [medians[0][1], medians[1][1], medians[1][1] - medians[0][1]])
