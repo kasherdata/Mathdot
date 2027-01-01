@@ -596,3 +596,15 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [anthropic-formal-math-local-sdf-blend](anthropic-formal-math-local-sdf-blend/README.md)
 - +12 Anthropic formal-math selected files,1080 lines, total20/6480; calculated local polynomial smoother avoids LSE off-band inflation; REJECT general upgrade.
+
+## 2027-01-01 — [gln-joint-parallel-band-filter](gln-joint-parallel-band-filter/README.md)
+- +12 explicit1230 lines canonical unchanged; calculated joint parallel mask area exact vs separately filtered RMS.033873; guarded specialist HOLD.
+
+## 2027-01-01 — [grh-lib-overlap-euler-topology](grh-lib-overlap-euler-topology/README.md)
+- +8 proposed382/495,1952 lines; calculated overlap Euler exact, local hole sums wrong90/128; ordinary connectivity stronger HOLD.
+
+## 2027-01-01 — [google-p2-cached-convex-feature-32](google-p2-cached-convex-feature-32/README.md)
+- +32 proposed4505/11003,29805 lines; calculated coherent cached projection cuts feature tests, random worse; HOLD.
+
+## 2027-01-01 — [anthropic-formal-math-covariance-repair](anthropic-formal-math-covariance-repair/README.md)
+- +12 Anthropic selected source bodies,866 lines cumulative32/6480 targeted; calculated PSD positive part improves raw but ordinary correlation clamp and 16-bit stronger; REJECT.
