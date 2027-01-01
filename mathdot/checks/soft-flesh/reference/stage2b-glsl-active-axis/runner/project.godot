@@ -1,0 +1,13 @@
+; Isolated diagnostic. Run via --script; no game scene.
+config_version=5
+
+[application]
+config/name="Stage2B active-axis compute diagnostic"
+
+[display]
+window/size/viewport_width=64
+window/size/viewport_height=64
+
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
