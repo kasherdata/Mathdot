@@ -1,0 +1,3 @@
+Pinned source a3d52a8b4e5a5c717b7abcc857d21bdb1833d42c. Two module translation units compiled without diagnostics, archived; no full engine linkage.
+g++ -O2 -std=gnu++17 -fno-exceptions -fPIE -ffp-contract=off -Wall -Wextra -Wno-unused-parameter -Wshadow -DDEBUG_ENABLED -DTHREADS_ENABLED -DUNIX_ENABLED -DLINUXBSD_ENABLED -I. -Ithirdparty/linuxbsd_headers -Iplatform/linuxbsd -c MODULE/mathdot_meadow.cpp
+732ba2ab12cfa0d782cd3b6c8f8df0417097af8bd4684fe8e76005e79569698c  libmodule_mathdot_meadows.a
