@@ -127,6 +127,30 @@ bool MathdotFleshSolver::_create_cage(int p_cage) {
 	const uint32_t points = setup.point_cells.size() / (8 * sizeof(uint32_t));
 	const uint32_t cells = setup.stiffness.size() / sizeof(float);
 	cage.points = points;
+
+	if (trace_generation > 0) {
+		MutexLock lock(saved_mutex);
+		Dictionary record;
+		record["cage"] = p_cage;
+		record["points"] = setup.points;
+		record["point_cells"] = setup.point_cells;
+		record["cell_points"] = setup.cell_points;
+		record["stiffness"] = setup.stiffness;
+		record["point_muscles"] = setup.point_muscles;
+		record["links"] = setup.links;
+		record["bone_count"] = setup.bone_count;
+		record["drawn_points"] = points;
+		const int64_t setup_bytes = int64_t(setup.points.size()) + setup.point_cells.size() + setup.cell_points.size() + setup.stiffness.size() + setup.point_muscles.size() + setup.links.size();
+		// Limit even setup capture; failure never changes the simulation.
+		if (setup_bytes > 16 * 1024 * 1024) {
+			trace_failed++;
+			trace_setup_faults++;
+		} else {
+			trace_setup.push_back(record);
+			trace_current_stiffness[p_cage] = setup.stiffness;
+		}
+	}
+
 	const auto empty = [&](uint32_t p_size) {
 		Vector<uint8_t> zero;
 		zero.resize_initialized(p_size);
@@ -220,6 +244,17 @@ bool MathdotFleshSolver::_create_cage(int p_cage) {
 void MathdotFleshSolver::set_stiffness(const Vector<uint8_t> &p_stiffness, int p_cage) {
 	if (cages[p_cage].ready) {
 		RD::get_singleton()->buffer_update(cages[p_cage].buffers[BUFFER_STIFFNESS], 0, p_stiffness.size(), p_stiffness.ptr());
+
+		if (trace_generation > 0) {
+			MutexLock lock(saved_mutex);
+			trace_stiffness_revision[p_cage]++;
+			if (p_stiffness.size() > 16 * 1024 * 1024) {
+				trace_failed++;
+				trace_setup_faults++;
+			} else {
+				trace_current_stiffness[p_cage] = p_stiffness;
+			}
+		}
 	}
 }
 
@@ -290,7 +325,11 @@ void MathdotFleshSolver::step(const Vector<uint8_t> &p_push, const Vector<uint8_
 			MutexLock lock(saved_mutex);
 			saved_glide_dispatches += p_steps[0] + (patch.ready ? p_steps[1] : 0);
 		}
-		rd->buffer_get_data_async(_get_shown(), callable_mp(this, &MathdotFleshSolver::_saved));
+		if (trace_active_sequence > 0) {
+			_trace_enqueue_readback(rd, p_push, p_bones, p_shapes, p_muscles, p_steps);
+		} else {
+			rd->buffer_get_data_async(_get_shown(), callable_mp(this, &MathdotFleshSolver::_saved));
+		}
 		if (patch.ready) {
 			rd->buffer_get_data_async(patch.buffers[BUFFER_COUNTS], callable_mp(this, &MathdotFleshSolver::_saved_counts));
 		}
@@ -318,6 +357,152 @@ void MathdotFleshSolver::_saved(const Vector<uint8_t> &p_data) {
 	MutexLock lock(saved_mutex);
 	saved.resize(p_data.size() / sizeof(float));
 	memcpy(saved.ptrw(), p_data.ptr(), saved.size() * sizeof(float));
+}
+
+
+// The normal step and its dispatches remain unchanged. This wrapper only labels
+// opt-in copies already requested by the normal saving path.
+void MathdotFleshSolver::trace_step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps, bool p_save, int64_t p_sequence, int64_t p_marker) {
+	trace_active_sequence = p_sequence;
+	trace_active_marker = p_marker;
+	{
+		MutexLock lock(saved_mutex);
+		trace_executed++;
+		if (p_sequence != trace_last_sequence + 1 || !p_save) {
+			trace_failed++;
+			trace_sequence_faults++;
+		}
+		if (!cages[CAGE_BODY].ready) {
+			trace_failed++;
+			trace_not_ready++;
+		}
+		trace_last_sequence = p_sequence;
+	}
+	step(p_push, p_bones, p_shapes, p_muscles, p_steps, p_save);
+	trace_active_sequence = 0;
+}
+
+void MathdotFleshSolver::_trace_enqueue_readback(RenderingDevice *p_rd, const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps) {
+	const int64_t seq = trace_active_sequence;
+	const int cage = cages[CAGE_TOUCH].ready ? CAGE_TOUCH : CAGE_BODY;
+	const int64_t expected = (int64_t(cages[cage].points) + MathdotFleshMuscles::MAX_MUSCLES) * 4 * sizeof(float);
+	bool accepted = false;
+	{
+		MutexLock lock(saved_mutex);
+		const int64_t byte_cost = expected + int64_t(p_push.size()) + p_bones.size() + p_shapes.size() + p_muscles.size() + trace_current_stiffness[0].size() + trace_current_stiffness[1].size();
+		if (seq <= 0 || trace_pending.has(seq)) {
+			trace_failed++;
+			trace_sequence_faults++;
+		} else if (trace_pending.size() + trace_queue.size() >= 64 || byte_cost < 0 || trace_buffered_bytes + byte_cost > 64 * 1024 * 1024) {
+			trace_failed++;
+			trace_capacity_faults++;
+		} else {
+			Dictionary record;
+			record["generation"] = trace_generation;
+			record["sequence"] = seq;
+			record["marker"] = trace_active_marker;
+			record["cage"] = cage;
+			record["point_count"] = cages[cage].points;
+			record["expected_bytes"] = expected;
+			record["byte_cost"] = byte_cost;
+			record["push"] = p_push;
+			record["bones"] = p_bones;
+			record["shapes"] = p_shapes;
+			record["muscles"] = p_muscles;
+			record["steps"] = p_steps;
+			record["body_stiffness"] = trace_current_stiffness[0];
+			record["touch_stiffness"] = trace_current_stiffness[1];
+			record["body_stiffness_revision"] = trace_stiffness_revision[0];
+			record["touch_stiffness_revision"] = trace_stiffness_revision[1];
+			trace_pending[seq] = record;
+			trace_buffered_bytes += byte_cost;
+			trace_submitted++;
+			accepted = true;
+		}
+	}
+	if (!accepted) {
+		// Keep the legacy latest-saved behavior on diagnostic failure.
+		p_rd->buffer_get_data_async(_get_shown(), callable_mp(this, &MathdotFleshSolver::_saved));
+		return;
+	}
+	// The callback may be invoked before RD returns from this call. No lock held.
+	const Error err = p_rd->buffer_get_data_async(_get_shown(), callable_mp(this, &MathdotFleshSolver::_trace_saved).bind(seq, Ref<RefCounted>(this)));
+	if (err != OK) {
+		MutexLock lock(saved_mutex);
+		trace_failed++;
+		trace_rd_errors++;
+		if (trace_pending.has(seq)) {
+			const Dictionary record = trace_pending[seq];
+			trace_buffered_bytes -= int64_t(record["byte_cost"]);
+			trace_pending.erase(seq);
+		}
+	}
+}
+
+void MathdotFleshSolver::_trace_saved(const Vector<uint8_t> &p_data, int64_t p_sequence, const Ref<RefCounted> &p_keep_alive) {
+	(void)p_keep_alive;
+	_saved(p_data); // Preserve the existing latest saved display.
+	MutexLock lock(saved_mutex);
+	if (!trace_pending.has(p_sequence)) {
+		trace_failed++;
+		trace_unknown_callbacks++;
+		return;
+	}
+	Dictionary record = trace_pending[p_sequence];
+	trace_pending.erase(p_sequence);
+	if (p_sequence <= trace_last_callback) {
+		trace_out_of_order++;
+	}
+	trace_last_callback = MAX(trace_last_callback, p_sequence);
+	if (p_data.size() != int64_t(record["expected_bytes"])) {
+		trace_failed++;
+		trace_size_faults++;
+		trace_buffered_bytes -= int64_t(record["byte_cost"]);
+		return;
+	}
+	record["arrival"] = ++trace_arrival;
+	record["data"] = p_data;
+	trace_queue.push_back(record);
+	trace_completed++;
+}
+
+Dictionary MathdotFleshSolver::drain_trace() {
+	MutexLock lock(saved_mutex);
+	Dictionary result;
+	result["generation"] = trace_generation;
+	result["executed"] = trace_executed;
+	result["submitted"] = trace_submitted;
+	result["completed"] = trace_completed;
+	result["failed"] = trace_failed;
+	result["not_ready"] = trace_not_ready;
+	result["sequence_faults"] = trace_sequence_faults;
+	result["capacity_faults"] = trace_capacity_faults;
+	result["rd_errors"] = trace_rd_errors;
+	result["unknown_callbacks"] = trace_unknown_callbacks;
+	result["size_faults"] = trace_size_faults;
+	result["setup_faults"] = trace_setup_faults;
+	result["pending"] = trace_pending.size();
+	result["out_of_order"] = trace_out_of_order;
+	result["last_sequence"] = trace_last_sequence;
+	// Assignment creates a new Array, so the drained reference is not mutated.
+	result["samples"] = trace_queue;
+	for (int i = 0; i < trace_queue.size(); i++) {
+		const Dictionary record = trace_queue[i];
+		trace_buffered_bytes -= int64_t(record["byte_cost"]);
+	}
+	trace_queue = Array();
+	result["setup"] = trace_setup.duplicate();
+	return result;
+}
+
+Dictionary MathdotFlesh3D::drain_trace_readback() {
+	Dictionary result;
+	if (trace_readback && solver.is_valid()) {
+		result = solver->drain_trace();
+		result["queued_sequence"] = trace_sequence;
+		result["front"] = front;
+	}
+	return result;
 }
 
 Vector<float> MathdotFleshSolver::get_saved() {
@@ -418,7 +603,7 @@ void get_binds(const MeshInstance3D *p_mesh, const Skeleton3D *p_skeleton, const
 
 } // namespace
 
-void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, MathdotFleshSolver::Setup &r_setup) const {
+void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, MathdotFleshSolver::Setup &r_setup, Dictionary &r_grid_diagnostics) const {
 	// What the graphics card has to know.
 	struct GpuPoint {
 		float rest[3];
@@ -486,6 +671,18 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 	for (int part = 0; part < MathdotFleshBody::PART_MAX; part++) {
 		wants_glide = wants_glide || _get_glide(part) > 0.0f;
 	}
+	// Record the exact CPU build partition even on opt-in refusal. This does
+	// not change the moving prefix, stiffness, support test or GPU buffers.
+	if (wants_glide) {
+		r_grid_diagnostics["point_count"] = p_body.points.size();
+		r_grid_diagnostics["moving_point_count"] = p_body.moving_points;
+		r_grid_diagnostics["still_point_count"] = p_body.points.size() - p_body.moving_points;
+		r_grid_diagnostics["cell_size_rest"] = p_body.cell_size;
+		r_grid_diagnostics["firm_threshold"] = FIRM;
+		r_grid_diagnostics["has_recipe_metadata"] = has_meta("_mathdot_glide_planes");
+		r_grid_diagnostics["recipe_valid"] = false;
+		r_grid_diagnostics["scan_performed"] = false;
+	}
 	if (wants_glide && has_meta("_mathdot_glide_planes") && p_body.moving_points > 0) {
 		struct PlaneSupport {
 			Vector3 center;
@@ -548,7 +745,62 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 			support.normal.normalize();
 			supports.push_back(support);
 		}
+		r_grid_diagnostics["recipe_count"] = recipes.size();
+		r_grid_diagnostics["validated_recipe_count"] = supports.size();
+		r_grid_diagnostics["recipe_valid"] = valid;
 		if (valid) {
+			// Independent, read-only aggregate pass over the whole sorted cage.
+			// Histogram bins: nonfinite, nonpositive, positive below FIRM, >= FIRM.
+			struct BandStats {
+				uint32_t count[2] = {};
+				uint32_t base_hold[2][4] = {};
+				uint32_t gpu_hold[2][4] = {};
+				uint32_t selected = 0;
+			};
+			LocalVector<BandStats> band_stats;
+			band_stats.resize_initialized(supports.size());
+			const auto hold_bin = [](float p_hold) {
+				if (!Math::is_finite(p_hold)) {
+					return 0;
+				}
+				if (!(p_hold > 0.0f)) {
+					return 1;
+				}
+				return p_hold < FIRM ? 2 : 3;
+			};
+			uint32_t geometry_unique[2] = {};
+			uint32_t geometry_ambiguous[2] = {};
+			for (uint32_t i = 0; i < p_body.points.size(); i++) {
+				const MathdotFleshBody::Point &point = p_body.points[i];
+				const uint32_t partition = i < p_body.moving_points ? 0 : 1;
+				const float base_hold = point.hold * p_scale * points[i].inverse_mass;
+				const float band = 0.5f * p_body.cell_size;
+				uint32_t matches = 0;
+				for (uint32_t j = 0; j < supports.size(); j++) {
+					const PlaneSupport &support = supports[j];
+					const Vector3 delta = point.at - support.center;
+					const float d = delta.dot(support.normal);
+					const float radial2 = (delta - support.normal * d).length_squared();
+					const float inside = support.radius - band;
+					if (Math::is_finite(d) && Math::is_finite(radial2) && d >= -p_body.cell_size * 1e-6f && d <= band && radial2 <= inside * inside) {
+						matches++;
+						BandStats &stats = band_stats[j];
+						stats.count[partition]++;
+						stats.base_hold[partition][hold_bin(base_hold)]++;
+						stats.gpu_hold[partition][hold_bin(points[i].hold)]++;
+					}
+				}
+				geometry_unique[partition] += matches == 1;
+				geometry_ambiguous[partition] += matches > 1;
+			}
+			r_grid_diagnostics["scan_performed"] = true;
+			r_grid_diagnostics["geometry_unique_moving"] = geometry_unique[0];
+			r_grid_diagnostics["geometry_unique_still"] = geometry_unique[1];
+			r_grid_diagnostics["geometry_ambiguous_moving"] = geometry_ambiguous[0];
+			r_grid_diagnostics["geometry_ambiguous_still"] = geometry_ambiguous[1];
+			uint32_t rejected_nonpositive_base = 0, rejected_firm = 0;
+			uint32_t rejected_no_match = 0, rejected_ambiguous = 0;
+			uint32_t rejected_weight_or_amount = 0, rejected_reducible = 0;
 			struct GlidePoint {
 				float normal[3] = {};
 				float reducible = 0.0f;
@@ -563,6 +815,12 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 				const MathdotFleshBody::Point &point = p_body.points[i];
 				const float base_hold = point.hold * p_scale * points[i].inverse_mass;
 				if (!(base_hold > 0.0f) || points[i].hold >= FIRM) {
+					// Mutually exclusive first-failing gates, matching the original OR order.
+					if (!(base_hold > 0.0f)) {
+						rejected_nonpositive_base++;
+					} else {
+						rejected_firm++;
+					}
 					continue; // Firm and unheld points remain scalar.
 				}
 				const float band = 0.5f * p_body.cell_size;
@@ -585,6 +843,11 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 					}
 				}
 				if (!match || ambiguous) {
+					if (!match) {
+						rejected_no_match++;
+					} else {
+						rejected_ambiguous++;
+					}
 					continue;
 				}
 				float soft_weight = 0.0f, amount = 0.0f;
@@ -602,6 +865,7 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 					}
 				}
 				if (soft_weight <= 0.0f || amount <= 0.0f) {
+					rejected_weight_or_amount++;
 					continue;
 				}
 				// Declared sensitivity (not material calibration): preserve at
@@ -610,6 +874,7 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 				const float fraction = 0.95f * CLAMP(amount, 0.0f, 1.0f) * Math::smoothstep(0.01f, 0.05f, local_depth);
 				const float reducible = Math::floor(base_hold) * fraction;
 				if (!(reducible > 0.0f)) {
+					rejected_reducible++;
 					continue;
 				}
 				glide_points[i].normal[0] = match->normal.x;
@@ -617,6 +882,7 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 				glide_points[i].normal[2] = match->normal.z;
 				glide_points[i].reducible = reducible;
 				selected++;
+				band_stats[uint32_t(match - supports.ptr())].selected++;
 				r_setup.glide_indices.push_back(i);
 				support_mask |= 1u << uint32_t(match - supports.ptr());
 				for (int b = 0; b < 4; b++) {
@@ -625,6 +891,38 @@ void MathdotFlesh3D::_fill_setup(const MathdotFleshBody &p_body, float p_scale, 
 					}
 				}
 			}
+			r_grid_diagnostics["rejected_nonpositive_or_nan_base"] = rejected_nonpositive_base;
+			r_grid_diagnostics["rejected_firm"] = rejected_firm;
+			r_grid_diagnostics["rejected_no_match"] = rejected_no_match;
+			r_grid_diagnostics["rejected_ambiguous"] = rejected_ambiguous;
+			r_grid_diagnostics["rejected_weight_or_amount"] = rejected_weight_or_amount;
+			r_grid_diagnostics["rejected_reducible"] = rejected_reducible;
+			r_grid_diagnostics["selected_before_cage_gate"] = selected;
+			r_grid_diagnostics["selected_recipe_mask"] = support_mask;
+			r_grid_diagnostics["required_recipe_mask"] = (1u << supports.size()) - 1u;
+			Array recipe_stats;
+			for (uint32_t j = 0; j < supports.size(); j++) {
+				const BandStats &stats = band_stats[j];
+				Dictionary one;
+				one["recipe_index"] = j;
+				one["geometry_moving"] = stats.count[0];
+				one["geometry_still"] = stats.count[1];
+				one["selected"] = stats.selected;
+				const auto histogram = [](const uint32_t *p_bins) {
+					Dictionary bins;
+					bins["nonfinite"] = p_bins[0];
+					bins["nonpositive"] = p_bins[1];
+					bins["positive_below_firm"] = p_bins[2];
+					bins["at_or_above_firm"] = p_bins[3];
+					return bins;
+				};
+				one["base_hold_moving"] = histogram(stats.base_hold[0]);
+				one["base_hold_still"] = histogram(stats.base_hold[1]);
+				one["gpu_hold_moving"] = histogram(stats.gpu_hold[0]);
+				one["gpu_hold_still"] = histogram(stats.gpu_hold[1]);
+				recipe_stats.push_back(one);
+			}
+			r_grid_diagnostics["per_recipe"] = recipe_stats;
 			if (selected > 0 && support_mask == (1u << supports.size()) - 1u) {
 				r_setup.glide_recipe_mask = support_mask;
 				r_setup.glide_count = p_body.moving_points;
@@ -791,12 +1089,19 @@ void MathdotFlesh3D::_build() {
 	glide_selected[0] = glide_selected[1] = 0;
 	glide_refused = false;
 	glide_reason = String();
+	for (int cage = 0; cage < MathdotFleshSolver::CAGE_MAX; cage++) {
+		glide_grid_diagnostics[cage].clear();
+	}
 	solver.instantiate();
-	_fill_setup(body, scale, solver->setups[MathdotFleshSolver::CAGE_BODY]);
+	if (trace_readback) {
+		solver->configure_trace(++trace_generation);
+		trace_sequence = 0;
+	}
+	_fill_setup(body, scale, solver->setups[MathdotFleshSolver::CAGE_BODY], glide_grid_diagnostics[MathdotFleshSolver::CAGE_BODY]);
 	solver->setups[MathdotFleshSolver::CAGE_BODY].stiffness = _make_stiffness(body, stiffest[0]);
 	if (!touch_body.points.is_empty()) {
 		MathdotFleshSolver::Setup &setup = solver->setups[MathdotFleshSolver::CAGE_TOUCH];
-		_fill_setup(touch_body, scale, setup);
+		_fill_setup(touch_body, scale, setup, glide_grid_diagnostics[MathdotFleshSolver::CAGE_TOUCH]);
 		setup.stiffness = _make_stiffness(touch_body, stiffest[1]);
 		LocalVector<uint32_t> links;
 		LocalVector<uint32_t> entries;
@@ -1506,7 +1811,11 @@ void MathdotFlesh3D::_before_draw() {
 		pushes[1].cell_size = touch_body.cell_size * built_scale;
 		last_steps[1] = _get_steps(1, frame, pushes[1]);
 	}
-	RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::step).bind(as_bytes(pushes, 2), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), as_bytes(muscle_numbers.ptr(), muscle_numbers.size()), Vector2i(last_steps[0], last_steps[1]), saving));
+	if (trace_readback && saving) {
+		RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::trace_step).bind(as_bytes(pushes, 2), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), as_bytes(muscle_numbers.ptr(), muscle_numbers.size()), Vector2i(last_steps[0], last_steps[1]), saving, ++trace_sequence, trace_marker));
+	} else {
+		RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::step).bind(as_bytes(pushes, 2), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), as_bytes(muscle_numbers.ptr(), muscle_numbers.size()), Vector2i(last_steps[0], last_steps[1]), saving));
+	}
 	PackedInt64Array instances;
 	for (const ObjectID id : meshes) {
 		const MeshInstance3D *mesh = ObjectDB::get_instance<MeshInstance3D>(id);
@@ -1543,6 +1852,9 @@ void MathdotFlesh3D::_clear() {
 		fine_skins.clear();
 	}
 	meshes.clear();
+	for (int cage = 0; cage < MathdotFleshSolver::CAGE_MAX; cage++) {
+		glide_grid_diagnostics[cage].clear();
+	}
 	glide_bones.clear();
 	glide_indices.clear();
 	glide_selected[0] = glide_selected[1] = 0;
@@ -1774,6 +2086,11 @@ Dictionary MathdotFlesh3D::get_info() const {
 		info["glide_touch_points"] = glide_selected[1];
 		info["glide_refused"] = glide_refused;
 		info["glide_reason"] = glide_reason;
+		// Deep copies keep callers from mutating retained build diagnostics.
+		info["glide_body_grid"] = glide_grid_diagnostics[MathdotFleshSolver::CAGE_BODY].duplicate(true);
+		if (!touch_body.points.is_empty()) {
+			info["glide_touch_grid"] = glide_grid_diagnostics[MathdotFleshSolver::CAGE_TOUCH].duplicate(true);
+		}
 	}
 	Array limbs;
 	for (const MathdotFleshBody::Limb &limb : body.limbs) {
@@ -1904,6 +2221,9 @@ void MathdotFlesh3D::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_saving", "saving"), &MathdotFlesh3D::set_saving);
 	ClassDB::bind_method(D_METHOD("is_saving"), &MathdotFlesh3D::is_saving);
 	ClassDB::bind_method(D_METHOD("get_saved_moves"), &MathdotFlesh3D::get_saved_moves);
+	ClassDB::bind_method(D_METHOD("set_trace_readback", "enabled"), &MathdotFlesh3D::set_trace_readback);
+	ClassDB::bind_method(D_METHOD("set_trace_marker", "marker"), &MathdotFlesh3D::set_trace_marker);
+	ClassDB::bind_method(D_METHOD("drain_trace_readback"), &MathdotFlesh3D::drain_trace_readback);
 	ClassDB::bind_method(D_METHOD("get_cage_points"), &MathdotFlesh3D::get_cage_points);
 }
 

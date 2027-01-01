@@ -161,6 +161,36 @@ private:
 	void _saved(const Vector<uint8_t> &p_data);
 	void _saved_counts(const Vector<uint8_t> &p_data);
 
+	// Opt-in measurement only. One immutable generation per solver object.
+	int64_t trace_generation = 0;
+	int64_t trace_active_sequence = 0;
+	int64_t trace_active_marker = 0;
+	int64_t trace_arrival = 0;
+	int64_t trace_executed = 0;
+	int64_t trace_submitted = 0;
+	int64_t trace_completed = 0;
+	int64_t trace_failed = 0;
+	int64_t trace_not_ready = 0;
+	int64_t trace_sequence_faults = 0;
+	int64_t trace_capacity_faults = 0;
+	int64_t trace_rd_errors = 0;
+	int64_t trace_unknown_callbacks = 0;
+	int64_t trace_size_faults = 0;
+	int64_t trace_setup_faults = 0;
+	int64_t trace_last_sequence = 0;
+	int64_t trace_last_callback = 0;
+	int64_t trace_out_of_order = 0;
+	int64_t trace_buffered_bytes = 0;
+	int64_t trace_stiffness_revision[CAGE_MAX] = {};
+	Dictionary trace_pending;
+	Array trace_queue;
+	Array trace_setup;
+	Vector<uint8_t> trace_current_stiffness[CAGE_MAX];
+
+	void _trace_saved(const Vector<uint8_t> &p_data, int64_t p_sequence, const Ref<RefCounted> &p_keep_alive);
+	void _trace_enqueue_readback(RenderingDevice *p_rd, const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps);
+
+
 public:
 	void create(const Ref<RefCounted> &p_setup);
 	void set_stiffness(const Vector<uint8_t> &p_stiffness, int p_cage);
@@ -174,6 +204,11 @@ public:
 	uint64_t get_glide_dispatches();
 
 	Setup setups[CAGE_MAX];
+
+	void configure_trace(int64_t p_generation) { trace_generation = p_generation; }
+	void trace_step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps, bool p_save, int64_t p_sequence, int64_t p_marker);
+	Dictionary drain_trace();
+
 };
 
 class MathdotFlesh3D : public Node {
@@ -193,6 +228,7 @@ class MathdotFlesh3D : public Node {
 	PackedInt32Array glide_indices;
 	bool glide_refused = false;
 	String glide_reason;
+	Dictionary glide_grid_diagnostics[MathdotFleshSolver::CAGE_MAX]; // CPU build observations only.
 	float _get_glide(int p_part) const;
 	float _get_lean(int p_part) const; // 1 is lean, 0 average, -1 heavy.
 	float damping = 1.0f;
@@ -242,6 +278,12 @@ class MathdotFlesh3D : public Node {
 	bool restart = true;
 	bool shown = false;
 	bool saving = false;
+
+	bool trace_readback = false;
+	int64_t trace_generation = 0;
+	int64_t trace_sequence = 0;
+	int64_t trace_marker = -1;
+
 	int build_usec = 0;
 	int last_steps[MathdotFleshSolver::CAGE_MAX] = {};
 	uint64_t frame_usec = 0;
@@ -252,7 +294,7 @@ class MathdotFlesh3D : public Node {
 	void _clear();
 	void _hide();
 	const MathdotFleshBody &_get_finest() const { return touch_body.points.is_empty() ? body : touch_body; }
-	void _fill_setup(const MathdotFleshBody &p_body, float p_scale, MathdotFleshSolver::Setup &r_setup) const;
+	void _fill_setup(const MathdotFleshBody &p_body, float p_scale, MathdotFleshSolver::Setup &r_setup, Dictionary &r_grid_diagnostics) const;
 	Vector<uint8_t> _make_stiffness(const MathdotFleshBody &p_body, float &r_stiffest) const;
 	int _get_steps(int p_cage, float p_frame, MathdotFleshSolver::Push &r_push) const;
 	static void _set_base(const MeshInstance3D *p_mesh, const Ref<Mesh> &p_drawn);
@@ -346,6 +388,12 @@ public:
 	void set_saving(bool p_saving) { saving = p_saving; }
 	bool is_saving() const { return saving; }
 	PackedVector3Array get_saved_moves() const;
+
+	// Test-only API; enable before build. No additional GPU copies are submitted.
+	void set_trace_readback(bool p_enable) { ERR_FAIL_COND(built); trace_readback = p_enable; }
+	void set_trace_marker(int64_t p_marker) { trace_marker = p_marker; }
+	Dictionary drain_trace_readback();
+
 	PackedVector3Array get_cage_points() const;
 
 	PackedStringArray get_configuration_warnings() const override;

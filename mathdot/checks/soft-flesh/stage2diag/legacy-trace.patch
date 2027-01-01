@@ -1,0 +1,328 @@
+--- a/modules/mathdot/mathdot_flesh_3d.cpp
++++ b/modules/mathdot/mathdot_flesh_3d.cpp
+@@ -127,6 +127,30 @@
+ 	const uint32_t points = setup.point_cells.size() / (8 * sizeof(uint32_t));
+ 	const uint32_t cells = setup.stiffness.size() / sizeof(float);
+ 	cage.points = points;
++
++	if (trace_generation > 0) {
++		MutexLock lock(saved_mutex);
++		Dictionary record;
++		record["cage"] = p_cage;
++		record["points"] = setup.points;
++		record["point_cells"] = setup.point_cells;
++		record["cell_points"] = setup.cell_points;
++		record["stiffness"] = setup.stiffness;
++		record["point_muscles"] = setup.point_muscles;
++		record["links"] = setup.links;
++		record["bone_count"] = setup.bone_count;
++		record["drawn_points"] = points;
++		const int64_t setup_bytes = int64_t(setup.points.size()) + setup.point_cells.size() + setup.cell_points.size() + setup.stiffness.size() + setup.point_muscles.size() + setup.links.size();
++		// Limit even setup capture; failure never changes the simulation.
++		if (setup_bytes > 16 * 1024 * 1024) {
++			trace_failed++;
++			trace_setup_faults++;
++		} else {
++			trace_setup.push_back(record);
++			trace_current_stiffness[p_cage] = setup.stiffness;
++		}
++	}
++
+ 	const auto empty = [&](uint32_t p_size) {
+ 		Vector<uint8_t> zero;
+ 		zero.resize_initialized(p_size);
+@@ -204,6 +228,17 @@
+ void MathdotFleshSolver::set_stiffness(const Vector<uint8_t> &p_stiffness, int p_cage) {
+ 	if (cages[p_cage].ready) {
+ 		RD::get_singleton()->buffer_update(cages[p_cage].buffers[BUFFER_STIFFNESS], 0, p_stiffness.size(), p_stiffness.ptr());
++
++		if (trace_generation > 0) {
++			MutexLock lock(saved_mutex);
++			trace_stiffness_revision[p_cage]++;
++			if (p_stiffness.size() > 16 * 1024 * 1024) {
++				trace_failed++;
++				trace_setup_faults++;
++			} else {
++				trace_current_stiffness[p_cage] = p_stiffness;
++			}
++		}
+ 	}
+ }
+ 
+@@ -266,7 +301,11 @@
+ 	}
+ 	rd->draw_command_end_label();
+ 	if (p_save) {
+-		rd->buffer_get_data_async(_get_shown(), callable_mp(this, &MathdotFleshSolver::_saved));
++		if (trace_active_sequence > 0) {
++			_trace_enqueue_readback(rd, p_push, p_bones, p_shapes, p_muscles, p_steps);
++		} else {
++			rd->buffer_get_data_async(_get_shown(), callable_mp(this, &MathdotFleshSolver::_saved));
++		}
+ 		if (patch.ready) {
+ 			rd->buffer_get_data_async(patch.buffers[BUFFER_COUNTS], callable_mp(this, &MathdotFleshSolver::_saved_counts));
+ 		}
+@@ -289,6 +328,152 @@
+ 	MutexLock lock(saved_mutex);
+ 	saved.resize(p_data.size() / sizeof(float));
+ 	memcpy(saved.ptrw(), p_data.ptr(), saved.size() * sizeof(float));
++}
++
++
++// The normal step and its dispatches remain unchanged. This wrapper only labels
++// opt-in copies already requested by the normal saving path.
++void MathdotFleshSolver::trace_step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps, bool p_save, int64_t p_sequence, int64_t p_marker) {
++	trace_active_sequence = p_sequence;
++	trace_active_marker = p_marker;
++	{
++		MutexLock lock(saved_mutex);
++		trace_executed++;
++		if (p_sequence != trace_last_sequence + 1 || !p_save) {
++			trace_failed++;
++			trace_sequence_faults++;
++		}
++		if (!cages[CAGE_BODY].ready) {
++			trace_failed++;
++			trace_not_ready++;
++		}
++		trace_last_sequence = p_sequence;
++	}
++	step(p_push, p_bones, p_shapes, p_muscles, p_steps, p_save);
++	trace_active_sequence = 0;
++}
++
++void MathdotFleshSolver::_trace_enqueue_readback(RenderingDevice *p_rd, const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps) {
++	const int64_t seq = trace_active_sequence;
++	const int cage = cages[CAGE_TOUCH].ready ? CAGE_TOUCH : CAGE_BODY;
++	const int64_t expected = (int64_t(cages[cage].points) + MathdotFleshMuscles::MAX_MUSCLES) * 4 * sizeof(float);
++	bool accepted = false;
++	{
++		MutexLock lock(saved_mutex);
++		const int64_t byte_cost = expected + int64_t(p_push.size()) + p_bones.size() + p_shapes.size() + p_muscles.size() + trace_current_stiffness[0].size() + trace_current_stiffness[1].size();
++		if (seq <= 0 || trace_pending.has(seq)) {
++			trace_failed++;
++			trace_sequence_faults++;
++		} else if (trace_pending.size() + trace_queue.size() >= 64 || byte_cost < 0 || trace_buffered_bytes + byte_cost > 64 * 1024 * 1024) {
++			trace_failed++;
++			trace_capacity_faults++;
++		} else {
++			Dictionary record;
++			record["generation"] = trace_generation;
++			record["sequence"] = seq;
++			record["marker"] = trace_active_marker;
++			record["cage"] = cage;
++			record["point_count"] = cages[cage].points;
++			record["expected_bytes"] = expected;
++			record["byte_cost"] = byte_cost;
++			record["push"] = p_push;
++			record["bones"] = p_bones;
++			record["shapes"] = p_shapes;
++			record["muscles"] = p_muscles;
++			record["steps"] = p_steps;
++			record["body_stiffness"] = trace_current_stiffness[0];
++			record["touch_stiffness"] = trace_current_stiffness[1];
++			record["body_stiffness_revision"] = trace_stiffness_revision[0];
++			record["touch_stiffness_revision"] = trace_stiffness_revision[1];
++			trace_pending[seq] = record;
++			trace_buffered_bytes += byte_cost;
++			trace_submitted++;
++			accepted = true;
++		}
++	}
++	if (!accepted) {
++		// Keep the legacy latest-saved behavior on diagnostic failure.
++		p_rd->buffer_get_data_async(_get_shown(), callable_mp(this, &MathdotFleshSolver::_saved));
++		return;
++	}
++	// The callback may be invoked before RD returns from this call. No lock held.
++	const Error err = p_rd->buffer_get_data_async(_get_shown(), callable_mp(this, &MathdotFleshSolver::_trace_saved).bind(seq, Ref<RefCounted>(this)));
++	if (err != OK) {
++		MutexLock lock(saved_mutex);
++		trace_failed++;
++		trace_rd_errors++;
++		if (trace_pending.has(seq)) {
++			const Dictionary record = trace_pending[seq];
++			trace_buffered_bytes -= int64_t(record["byte_cost"]);
++			trace_pending.erase(seq);
++		}
++	}
++}
++
++void MathdotFleshSolver::_trace_saved(const Vector<uint8_t> &p_data, int64_t p_sequence, const Ref<RefCounted> &p_keep_alive) {
++	(void)p_keep_alive;
++	_saved(p_data); // Preserve the existing latest saved display.
++	MutexLock lock(saved_mutex);
++	if (!trace_pending.has(p_sequence)) {
++		trace_failed++;
++		trace_unknown_callbacks++;
++		return;
++	}
++	Dictionary record = trace_pending[p_sequence];
++	trace_pending.erase(p_sequence);
++	if (p_sequence <= trace_last_callback) {
++		trace_out_of_order++;
++	}
++	trace_last_callback = MAX(trace_last_callback, p_sequence);
++	if (p_data.size() != int64_t(record["expected_bytes"])) {
++		trace_failed++;
++		trace_size_faults++;
++		trace_buffered_bytes -= int64_t(record["byte_cost"]);
++		return;
++	}
++	record["arrival"] = ++trace_arrival;
++	record["data"] = p_data;
++	trace_queue.push_back(record);
++	trace_completed++;
++}
++
++Dictionary MathdotFleshSolver::drain_trace() {
++	MutexLock lock(saved_mutex);
++	Dictionary result;
++	result["generation"] = trace_generation;
++	result["executed"] = trace_executed;
++	result["submitted"] = trace_submitted;
++	result["completed"] = trace_completed;
++	result["failed"] = trace_failed;
++	result["not_ready"] = trace_not_ready;
++	result["sequence_faults"] = trace_sequence_faults;
++	result["capacity_faults"] = trace_capacity_faults;
++	result["rd_errors"] = trace_rd_errors;
++	result["unknown_callbacks"] = trace_unknown_callbacks;
++	result["size_faults"] = trace_size_faults;
++	result["setup_faults"] = trace_setup_faults;
++	result["pending"] = trace_pending.size();
++	result["out_of_order"] = trace_out_of_order;
++	result["last_sequence"] = trace_last_sequence;
++	// Assignment creates a new Array, so the drained reference is not mutated.
++	result["samples"] = trace_queue;
++	for (int i = 0; i < trace_queue.size(); i++) {
++		const Dictionary record = trace_queue[i];
++		trace_buffered_bytes -= int64_t(record["byte_cost"]);
++	}
++	trace_queue = Array();
++	result["setup"] = trace_setup.duplicate();
++	return result;
++}
++
++Dictionary MathdotFlesh3D::drain_trace_readback() {
++	Dictionary result;
++	if (trace_readback && solver.is_valid()) {
++		result = solver->drain_trace();
++		result["queued_sequence"] = trace_sequence;
++		result["front"] = front;
++	}
++	return result;
+ }
+ 
+ Vector<float> MathdotFleshSolver::get_saved() {
+@@ -602,6 +787,10 @@
+ 	}
+ 
+ 	solver.instantiate();
++	if (trace_readback) {
++		solver->configure_trace(++trace_generation);
++		trace_sequence = 0;
++	}
+ 	_fill_setup(body, scale, solver->setups[MathdotFleshSolver::CAGE_BODY]);
+ 	solver->setups[MathdotFleshSolver::CAGE_BODY].stiffness = _make_stiffness(body, stiffest[0]);
+ 	if (!touch_body.points.is_empty()) {
+@@ -1265,7 +1454,11 @@
+ 		pushes[1].cell_size = touch_body.cell_size * built_scale;
+ 		last_steps[1] = _get_steps(1, frame, pushes[1]);
+ 	}
+-	RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::step).bind(as_bytes(pushes, 2), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), as_bytes(muscle_numbers.ptr(), muscle_numbers.size()), Vector2i(last_steps[0], last_steps[1]), saving));
++	if (trace_readback && saving) {
++		RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::trace_step).bind(as_bytes(pushes, 2), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), as_bytes(muscle_numbers.ptr(), muscle_numbers.size()), Vector2i(last_steps[0], last_steps[1]), saving, ++trace_sequence, trace_marker));
++	} else {
++		RS::get_singleton()->call_on_render_thread(callable_mp(solver.ptr(), &MathdotFleshSolver::step).bind(as_bytes(pushes, 2), as_bytes(matrices.ptr(), matrices.size()), as_bytes(shapes.ptr(), shapes.size()), as_bytes(muscle_numbers.ptr(), muscle_numbers.size()), Vector2i(last_steps[0], last_steps[1]), saving));
++	}
+ 	PackedInt64Array instances;
+ 	for (const ObjectID id : meshes) {
+ 		const MeshInstance3D *mesh = ObjectDB::get_instance<MeshInstance3D>(id);
+@@ -1609,6 +1802,9 @@
+ 	ClassDB::bind_method(D_METHOD("set_saving", "saving"), &MathdotFlesh3D::set_saving);
+ 	ClassDB::bind_method(D_METHOD("is_saving"), &MathdotFlesh3D::is_saving);
+ 	ClassDB::bind_method(D_METHOD("get_saved_moves"), &MathdotFlesh3D::get_saved_moves);
++	ClassDB::bind_method(D_METHOD("set_trace_readback", "enabled"), &MathdotFlesh3D::set_trace_readback);
++	ClassDB::bind_method(D_METHOD("set_trace_marker", "marker"), &MathdotFlesh3D::set_trace_marker);
++	ClassDB::bind_method(D_METHOD("drain_trace_readback"), &MathdotFlesh3D::drain_trace_readback);
+ 	ClassDB::bind_method(D_METHOD("get_cage_points"), &MathdotFlesh3D::get_cage_points);
+ }
+ 
+--- a/modules/mathdot/mathdot_flesh_3d.h
++++ b/modules/mathdot/mathdot_flesh_3d.h
+@@ -149,6 +149,36 @@
+ 	void _saved(const Vector<uint8_t> &p_data);
+ 	void _saved_counts(const Vector<uint8_t> &p_data);
+ 
++	// Opt-in measurement only. One immutable generation per solver object.
++	int64_t trace_generation = 0;
++	int64_t trace_active_sequence = 0;
++	int64_t trace_active_marker = 0;
++	int64_t trace_arrival = 0;
++	int64_t trace_executed = 0;
++	int64_t trace_submitted = 0;
++	int64_t trace_completed = 0;
++	int64_t trace_failed = 0;
++	int64_t trace_not_ready = 0;
++	int64_t trace_sequence_faults = 0;
++	int64_t trace_capacity_faults = 0;
++	int64_t trace_rd_errors = 0;
++	int64_t trace_unknown_callbacks = 0;
++	int64_t trace_size_faults = 0;
++	int64_t trace_setup_faults = 0;
++	int64_t trace_last_sequence = 0;
++	int64_t trace_last_callback = 0;
++	int64_t trace_out_of_order = 0;
++	int64_t trace_buffered_bytes = 0;
++	int64_t trace_stiffness_revision[CAGE_MAX] = {};
++	Dictionary trace_pending;
++	Array trace_queue;
++	Array trace_setup;
++	Vector<uint8_t> trace_current_stiffness[CAGE_MAX];
++
++	void _trace_saved(const Vector<uint8_t> &p_data, int64_t p_sequence, const Ref<RefCounted> &p_keep_alive);
++	void _trace_enqueue_readback(RenderingDevice *p_rd, const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps);
++
++
+ public:
+ 	void create(const Ref<RefCounted> &p_setup);
+ 	void set_stiffness(const Vector<uint8_t> &p_stiffness, int p_cage);
+@@ -161,6 +191,11 @@
+ 	Vector2i get_awake();
+ 
+ 	Setup setups[CAGE_MAX];
++
++	void configure_trace(int64_t p_generation) { trace_generation = p_generation; }
++	void trace_step(const Vector<uint8_t> &p_push, const Vector<uint8_t> &p_bones, const Vector<uint8_t> &p_shapes, const Vector<uint8_t> &p_muscles, const Vector2i &p_steps, bool p_save, int64_t p_sequence, int64_t p_marker);
++	Dictionary drain_trace();
++
+ };
+ 
+ class MathdotFlesh3D : public Node {
+@@ -221,6 +256,12 @@
+ 	bool restart = true;
+ 	bool shown = false;
+ 	bool saving = false;
++
++	bool trace_readback = false;
++	int64_t trace_generation = 0;
++	int64_t trace_sequence = 0;
++	int64_t trace_marker = -1;
++
+ 	int build_usec = 0;
+ 	int last_steps[MathdotFleshSolver::CAGE_MAX] = {};
+ 	uint64_t frame_usec = 0;
+@@ -320,6 +361,12 @@
+ 	void set_saving(bool p_saving) { saving = p_saving; }
+ 	bool is_saving() const { return saving; }
+ 	PackedVector3Array get_saved_moves() const;
++
++	// Test-only API; enable before build. No additional GPU copies are submitted.
++	void set_trace_readback(bool p_enable) { ERR_FAIL_COND(built); trace_readback = p_enable; }
++	void set_trace_marker(int64_t p_marker) { trace_marker = p_marker; }
++	Dictionary drain_trace_readback();
++
+ 	PackedVector3Array get_cage_points() const;
+ 
+ 	PackedStringArray get_configuration_warnings() const override;

@@ -35,6 +35,16 @@ var glide_amount:float=0.0
 var glide_neck:float=-1.0
 var glide_meta:String="valid"
 var glide_expect:String="off"
+# Optional diagnostic-only origin tracing; normal fixture is unchanged.
+var trace_on:bool=false
+var trace_file:FileAccess
+var trace_generation:int=0
+var trace_seen:Dictionary={}
+var trace_markers:Dictionary={}
+var trace_setup:Array=[]
+var trace_front:PackedByteArray
+var trace_status:Dictionary={}
+var trace_max_batch:int=0
 
 func arg(key:String,default_value:String)->String:
 	return str(cfg.get(key,default_value))
@@ -252,6 +262,14 @@ func make_flesh()->void:
 		flesh.set("glide_neck",glide_neck)
 	elif stage2 and (glide_amount>0.0 or glide_neck>0.0):
 		fail("glide requested on legacy/native implementation absent")
+	trace_on=arg("trace","0")=="1"
+	if trace_on:
+		if glide_amount!=0.0 or glide_neck>0.0 or arg("grid_preflight","0")=="1":
+			fail("trace requires zero glide and a motion fixture");return
+		if not flesh.has_method("set_trace_readback") or not flesh.has_method("set_trace_marker") or not flesh.has_method("drain_trace_readback"):
+			fail("native origin trace unavailable");return
+		flesh.call("set_trace_readback",true)
+		flesh.call("set_trace_marker",-1)
 	skeleton.add_child(flesh)
 	var paths:Array[NodePath]=[]
 	for shape in colliders:paths.append(flesh.get_path_to(shape))
@@ -274,6 +292,87 @@ func write_json(path:String,data:Variant)->bool:
 	var file:=FileAccess.open(path,FileAccess.WRITE)
 	if file==null:fail("cannot write "+path);return false
 	file.store_string(JSON.stringify(encode(data),"\t"));file.close();return true
+
+# Drain the atomic native completion queue. File layout is one JSON record
+# per request, with base64 for every actual packed byte field.
+func trace_drain()->void:
+	if not trace_on:return
+	var batch:Dictionary=flesh.call("drain_trace_readback")
+	if batch.is_empty():return # No build yet; completion checks reject empty runs.
+	var generation:int=int(batch.get("generation",0))
+	if generation<=0 or (trace_generation>0 and trace_generation!=generation):
+		fail("origin trace cage generation changed");return
+	trace_generation=generation
+	var basis:Basis=batch["front"]
+	var raw_front:PackedByteArray=PackedVector3Array([basis.x,basis.y,basis.z]).to_byte_array()
+	if not trace_front.is_empty() and trace_front!=raw_front:
+		fail("origin trace front changed");return
+	trace_front=raw_front
+	var setup:Array=batch.get("setup",[])
+	if setup.size()<trace_setup.size():
+		fail("origin trace setup shrank");return
+	for i in range(trace_setup.size()):
+		if setup[i]!=trace_setup[i]:
+			fail("origin trace setup changed");return
+	trace_setup=setup
+	var samples:Array=batch.get("samples",[])
+	trace_max_batch=maxi(trace_max_batch,samples.size())
+	for sample_variant in samples:
+		var sample:Dictionary=sample_variant
+		var seq:int=int(sample["sequence"])
+		var marker:int=int(sample["marker"])
+		if int(sample["generation"])!=generation or seq<=0 or trace_seen.has(seq):
+			fail("invalid or duplicate origin trace sequence");continue
+		var raw:PackedByteArray=sample["data"]
+		var push:PackedByteArray=sample["push"]
+		var count:int=int(sample["point_count"])
+		if count<=0 or raw.size()!=int(sample["expected_bytes"]) or raw.size()<count*16 or push.size()!=224:
+			fail("origin trace byte size invalid");continue
+		# The candidate opt-in selector must be zero for legacy parity.
+		if push.decode_u32(12)&8 or push.decode_u32(112+12)&8:
+			fail("origin trace nonzero glide selector");continue
+		trace_seen[seq]=true
+		trace_markers[marker]=true
+		var steps:Vector2i=sample["steps"]
+		sample["steps"]=[steps.x,steps.y]
+		trace_file.store_line(JSON.stringify(encode(sample)))
+		if trace_file.get_error()!=OK:
+			fail("origin trace write failed")
+	batch.erase("samples");batch.erase("setup");batch.erase("front")
+	trace_status=batch
+	if int(batch.get("failed",0))!=0:
+		fail("native origin trace request/capacity failure")
+
+func trace_finish()->void:
+	if not trace_on:return
+	flesh.call("set_saving",false)
+	for _attempt in range(120):
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		trace_drain()
+		var q:int=int(trace_status.get("queued_sequence",-1))
+		if q>0 and int(trace_status.get("executed",-1))==q and int(trace_status.get("pending",-1))==0:
+			break
+	var queued:int=int(trace_status.get("queued_sequence",-1))
+	var complete:bool=failures==0 and queued>0 and trace_generation>0 and trace_setup.size()>0 and not trace_front.is_empty()
+	for field in ["executed","submitted","completed","last_sequence"]:
+		complete=complete and int(trace_status.get(field,-1))==queued
+	complete=complete and int(trace_status.get("failed",-1))==0 and int(trace_status.get("pending",-1))==0 and trace_seen.size()==queued
+	for seq in range(1,queued+1):
+		complete=complete and trace_seen.has(seq)
+	var missing_markers:Array=[]
+	for marker in range(5*fps+1):
+		if not trace_markers.has(marker):
+			missing_markers.append(marker)
+	complete=complete and missing_markers.is_empty()
+	trace_status["fixture_received"]=trace_seen.size()
+	trace_status["max_drained_batch"]=trace_max_batch
+	trace_status["missing_markers"]=missing_markers
+	trace_status["complete"]=complete
+	trace_file.close()
+	write_json(out.path_join("tagged-setup.json"),{"generation":trace_generation,"front":trace_front,"setup":trace_setup})
+	write_json(out.path_join("tagged-status.json"),trace_status)
+	if not complete:fail("origin trace incomplete or ambiguous: "+str(trace_status))
 
 func finite_points(p:PackedVector3Array,n:int)->bool:
 	if p.size()!=n or p.to_byte_array().size()!=12*n:return false
@@ -306,11 +405,17 @@ func _run()->void:
 	var diagnostics_path:=arg("diagnostics","")
 	if not diagnostics_path.is_empty() and (not diagnostics_path.is_absolute_path() or not flesh.has_method("request_diagnostic_snapshot") or not flesh.has_method("get_diagnostic_snapshot")):
 		fail("diagnostic snapshot requested but unavailable");get_tree().quit(2);return
+	if trace_on:
+		trace_file=FileAccess.open(out.path_join("tagged-readback.jsonl"),FileAccess.WRITE)
+		if trace_file==null:
+			fail("cannot open origin trace output");get_tree().quit(2);return
 	actuate(0.0)
 	# Initial native build and neutral standing warm-up; no motion starts here.
 	for j in range(int(fps*.5)):
 		await get_tree().process_frame
+		if trace_on:flesh.call("set_trace_marker",-100000-j)
 		await RenderingServer.frame_post_draw
+		if trace_on and j%7==0:trace_drain()
 	var initial_info:Dictionary=flesh.call("get_info")
 	var points:PackedVector3Array=flesh.call("get_cage_points")
 	if not initial_info.get("ready",false) or not initial_info.get("shown",false) or points.size()<8 or not finite_points(points,points.size()):
@@ -325,6 +430,13 @@ func _run()->void:
 			if int(index)<0 or int(index)>=points.size() or unique.has(index):fail("invalid or duplicate selected interface index")
 			unique[index]=true
 		if expected_count!=glide_indices.size():fail("configured point count != selected indices")
+		if arg("grid_preflight","0")=="1":
+			if not initial_info.has("glide_body_grid") or (fine>0.0 and not initial_info.has("glide_touch_grid")):
+				fail("native grid diagnostic unavailable")
+			var preflight:Dictionary={"info":initial_info,"glide_indices":glide_indices,"glide":glide_amount,"glide_neck":glide_neck,"recipe":glide_meta,"expect":glide_expect,"failures":failures,"scope":"native setup inspection only; no motion acceptance"}
+			write_json(out.path_join("stage2_preflight.json"),preflight)
+			write_json(out.path_join("grid_preflight.json"),preflight)
+			get_tree().quit(0 if failures==0 else 2);return
 		var configured:bool=bool(initial_info.get("glide_configured",false))
 		var dispatched:int=int(initial_info.get("glide_dispatched_steps",0))
 		if glide_expect in ["active","later_refused"] and (not configured or dispatched<=0 or glide_indices.is_empty()):fail("glide did not select/submit: "+str(initial_info))
@@ -332,6 +444,8 @@ func _run()->void:
 		if glide_expect=="refused" and not initial_info.get("glide_refused",false):fail("expected refusal missing")
 		write_json(out.path_join("stage2_preflight.json"),{"info":initial_info,"glide_indices":glide_indices,"glide":glide_amount,"glide_neck":glide_neck,"recipe":glide_meta,"expect":glide_expect,"failures":failures})
 		if failures>0:get_tree().quit(2);return
+	if arg("grid_preflight","0")=="1":
+		fail("grid preflight requires stage2");get_tree().quit(2);return
 	var cage_file:=FileAccess.open(out.path_join("cage_points.f32"),FileAccess.WRITE)
 	var motion_file:=FileAccess.open(out.path_join("moves.f32"),FileAccess.WRITE)
 	if cage_file==null or motion_file==null:fail("raw readback output unavailable");get_tree().quit(2);return
@@ -341,11 +455,13 @@ func _run()->void:
 	for frame in range(5*fps+1):
 		await get_tree().process_frame
 		var t:=float(frame)/fps
+		if trace_on:flesh.call("set_trace_marker",frame)
 		var state:=actuate(t)
 		if frame==1 and absf(get_process_delta_time()-1.0/fps)>.002:fail("--fixed-fps and fps mismatch")
 		if not diag_done and diag_frame<0 and t>=2.6:
 			diag_frame=frame;flesh.call("request_diagnostic_snapshot")
 		await RenderingServer.frame_post_draw
+		if trace_on and frame%7==0:trace_drain()
 		var moves:PackedVector3Array=flesh.call("get_saved_moves")
 		if not finite_points(moves,points.size()):fail("missing, non-finite or wrong-size native display readback frame "+str(frame));break
 		motion_file.store_buffer(moves.to_byte_array())
@@ -372,6 +488,7 @@ func _run()->void:
 				diag_done=write_json(diagnostics_path,{"fixture":{"scenario":scenario,"radius":radius,"centers_x":centers,"orientation_deg":state.angle_deg,"frame_requested":diag_frame,"time_requested":float(diag_frame)/fps,"frame_received":frame,"time_received":t},"snapshot":snapshot})
 		if failures>0:break
 	motion_file.close()
+	if trace_on:await trace_finish()
 	if not diag_done:fail("requested coherent snapshot did not arrive")
 	if rows.size()!=5*fps+1:fail("incomplete frame sequence")
 	if stage2:
