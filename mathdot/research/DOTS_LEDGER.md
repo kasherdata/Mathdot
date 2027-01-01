@@ -317,3 +317,8 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - 19 selected windows2649 lines; ordinary small spherical membrane spectral stiffness, no arbitrary soap/cloth claim. HOLD source-only.
 ## 2027-01-01 — [GLn quaternion continuous tangent averaging](gln-quaternion-ggx-average/README.md)
 - +12 distinct1060 selected lines; no cumulative add. Calculated NDF +50.3% vs geom-mean isotropic at selected angle, Smith masking not accounted. HOLD conventional full-BRDF table first.
+
+## 2027-01-01 — [Google P2 next32 contact and solver screens](google-p2-contact-stability-32/README.md)
+- +32 proposed3449/11003, 30896 primary+1249 support lines. Strict CFL dry-state counterexample q=-1/16 then h=-1/96; ordinary positive hydrostatic reconstruction stronger. HOLD source-only.
+## 2027-01-01 — [GRH Lib Gaussian separability bounds](grh-lib-gaussian-separability/README.md)
+- +10 proposed118/495 dedicated,2123 selected lines. Calculated generic TV bound .268M at rho=.5 vs smooth-case .002; established separable SSS stronger. HOLD conditional, no GPU.
