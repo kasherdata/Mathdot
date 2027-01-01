@@ -17,6 +17,7 @@ jobs:
       CCACHE_DIR: ${{ runner.temp }}/dots-ccache
       CCACHE_MAXSIZE: 3G
       GALLIVM_PERF: no_aos_sampling
+      LIBGL_ALWAYS_SOFTWARE: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -56,7 +57,10 @@ jobs:
           set -euo pipefail
           export DOTS_ARTIFACT_DIR="$PWD/artifacts/pictures"
           mkdir -p "$DOTS_ARTIFACT_DIR"
-          vulkaninfo --summary 2>&1 | tee artifacts/vulkan.txt
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-xdg"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          xvfb-run -a -s "-screen 0 960x540x24" vulkaninfo --summary 2>&1 | tee artifacts/vulkan.txt
           for opt in "" "--flat" "--night" "--flat --night"; do
             xvfb-run -a -s "-screen 0 960x540x24" timeout 180 "$DOTS_ENGINE" --path modules/mathdot_masonry/demo --rendering-method forward_plus --rendering-driver vulkan --resolution 960x540 --position 0,0 -s res://ci_capture.gd -- $opt 2>&1 | tee -a artifacts/render.log
           done
