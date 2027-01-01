@@ -1,0 +1,16 @@
+config_version=5
+
+[application]
+config/name="Mathdot Overgrowth Demo"
+run/main_scene="res://demo.tscn"
+
+[display]
+window/size/viewport_width=1600
+window/size/viewport_height=900
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/mathdot_overgrowth/plugin.cfg")
+
+[rendering]
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=2
