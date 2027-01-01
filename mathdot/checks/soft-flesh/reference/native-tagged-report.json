@@ -1,0 +1,828 @@
+{
+  "scope": "Raw readback trace diagnostics; no physical acceptance or GPU hardware claim.",
+  "cases": {
+    "standing": {
+      "candidate-1 vs legacy-1": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": false,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": false
+      }
+    },
+    "lean75": {
+      "candidate-1 vs candidate-2": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": true,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": true
+      },
+      "candidate-1 vs legacy-1": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": true,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": true
+      },
+      "candidate-1 vs legacy-2": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": true,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": true
+      },
+      "candidate-2 vs legacy-1": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": true,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": true
+      },
+      "candidate-2 vs legacy-2": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": true,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": true
+      },
+      "legacy-1 vs legacy-2": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": true,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": true
+      }
+    },
+    "inverted": {
+      "candidate-1 vs legacy-1": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": false,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": false
+      }
+    },
+    "front_press": {
+      "candidate-1 vs legacy-1": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": true,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": true
+      }
+    },
+    "side_press": {
+      "candidate-1 vs legacy-1": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": true,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": true
+      }
+    },
+    "sudden_stop": {
+      "candidate-1 vs candidate-2": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": true,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": true
+      },
+      "candidate-1 vs legacy-1": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": false,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": false
+      },
+      "candidate-1 vs legacy-2": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": true,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": true
+      },
+      "candidate-2 vs legacy-1": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": false,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": false
+      },
+      "candidate-2 vs legacy-2": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": true,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": true
+      },
+      "legacy-1 vs legacy-2": {
+        "submission_count_a": 331,
+        "submission_count_b": 331,
+        "setup_exact": false,
+        "input_mismatch_count": 0,
+        "first_input_mismatch": null,
+        "output_mismatch_count": 0,
+        "first_output_mismatch": null,
+        "comparison_ready": false
+      }
+    }
+  },
+  "missing_or_invalid": {},
+  "grid_preflight": {
+    "grid-front_press-0": {
+      "glide_body_grid": {
+        "cell_size_rest": 0.0252000000327826,
+        "firm_threshold": 400000.0,
+        "geometry_ambiguous_moving": 0,
+        "geometry_ambiguous_still": 0,
+        "geometry_unique_moving": 28,
+        "geometry_unique_still": 0,
+        "has_recipe_metadata": true,
+        "moving_point_count": 605,
+        "per_recipe": [
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 14,
+            "geometry_still": 0,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 0,
+            "selected": 14
+          },
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 14,
+            "geometry_still": 0,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 1,
+            "selected": 14
+          }
+        ],
+        "point_count": 633,
+        "recipe_count": 2,
+        "recipe_valid": true,
+        "rejected_ambiguous": 0,
+        "rejected_firm": 312,
+        "rejected_no_match": 57,
+        "rejected_nonpositive_or_nan_base": 208,
+        "rejected_reducible": 0,
+        "rejected_weight_or_amount": 0,
+        "required_recipe_mask": 3,
+        "scan_performed": true,
+        "selected_before_cage_gate": 28,
+        "selected_recipe_mask": 3,
+        "still_point_count": 28,
+        "validated_recipe_count": 2
+      },
+      "refused": false
+    },
+    "grid-front_press-.0084": {
+      "glide_body_grid": {
+        "cell_size_rest": 0.0252000000327826,
+        "firm_threshold": 400000.0,
+        "geometry_ambiguous_moving": 0,
+        "geometry_ambiguous_still": 0,
+        "geometry_unique_moving": 28,
+        "geometry_unique_still": 0,
+        "has_recipe_metadata": true,
+        "moving_point_count": 605,
+        "per_recipe": [
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 14,
+            "geometry_still": 0,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 0,
+            "selected": 14
+          },
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 14,
+            "geometry_still": 0,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 1,
+            "selected": 14
+          }
+        ],
+        "point_count": 633,
+        "recipe_count": 2,
+        "recipe_valid": true,
+        "rejected_ambiguous": 0,
+        "rejected_firm": 312,
+        "rejected_no_match": 57,
+        "rejected_nonpositive_or_nan_base": 208,
+        "rejected_reducible": 0,
+        "rejected_weight_or_amount": 0,
+        "required_recipe_mask": 3,
+        "scan_performed": true,
+        "selected_before_cage_gate": 28,
+        "selected_recipe_mask": 3,
+        "still_point_count": 28,
+        "validated_recipe_count": 2
+      },
+      "glide_touch_grid": {
+        "cell_size_rest": 0.00839999970048666,
+        "firm_threshold": 400000.0,
+        "geometry_ambiguous_moving": 0,
+        "geometry_ambiguous_still": 0,
+        "geometry_unique_moving": 0,
+        "geometry_unique_still": 328,
+        "has_recipe_metadata": true,
+        "moving_point_count": 6330,
+        "per_recipe": [
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 164,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 0,
+            "geometry_still": 164,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 164,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 0,
+            "selected": 0
+          },
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 164,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 0,
+            "geometry_still": 164,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 164,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 1,
+            "selected": 0
+          }
+        ],
+        "point_count": 9495,
+        "recipe_count": 2,
+        "recipe_valid": true,
+        "rejected_ambiguous": 0,
+        "rejected_firm": 3374,
+        "rejected_no_match": 0,
+        "rejected_nonpositive_or_nan_base": 2956,
+        "rejected_reducible": 0,
+        "rejected_weight_or_amount": 0,
+        "required_recipe_mask": 3,
+        "scan_performed": true,
+        "selected_before_cage_gate": 0,
+        "selected_recipe_mask": 0,
+        "still_point_count": 3165,
+        "validated_recipe_count": 2
+      },
+      "refused": true
+    },
+    "grid-side_press-0": {
+      "glide_body_grid": {
+        "cell_size_rest": 0.0252000000327826,
+        "firm_threshold": 400000.0,
+        "geometry_ambiguous_moving": 0,
+        "geometry_ambiguous_still": 0,
+        "geometry_unique_moving": 28,
+        "geometry_unique_still": 0,
+        "has_recipe_metadata": true,
+        "moving_point_count": 605,
+        "per_recipe": [
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 14,
+            "geometry_still": 0,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 0,
+            "selected": 14
+          },
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 14,
+            "geometry_still": 0,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 1,
+            "selected": 14
+          }
+        ],
+        "point_count": 633,
+        "recipe_count": 2,
+        "recipe_valid": true,
+        "rejected_ambiguous": 0,
+        "rejected_firm": 312,
+        "rejected_no_match": 57,
+        "rejected_nonpositive_or_nan_base": 208,
+        "rejected_reducible": 0,
+        "rejected_weight_or_amount": 0,
+        "required_recipe_mask": 3,
+        "scan_performed": true,
+        "selected_before_cage_gate": 28,
+        "selected_recipe_mask": 3,
+        "still_point_count": 28,
+        "validated_recipe_count": 2
+      },
+      "refused": false
+    },
+    "grid-side_press-.0084": {
+      "glide_body_grid": {
+        "cell_size_rest": 0.0252000000327826,
+        "firm_threshold": 400000.0,
+        "geometry_ambiguous_moving": 0,
+        "geometry_ambiguous_still": 0,
+        "geometry_unique_moving": 28,
+        "geometry_unique_still": 0,
+        "has_recipe_metadata": true,
+        "moving_point_count": 605,
+        "per_recipe": [
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 14,
+            "geometry_still": 0,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 0,
+            "selected": 14
+          },
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 14,
+            "geometry_still": 0,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 14
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 1,
+            "selected": 14
+          }
+        ],
+        "point_count": 633,
+        "recipe_count": 2,
+        "recipe_valid": true,
+        "rejected_ambiguous": 0,
+        "rejected_firm": 312,
+        "rejected_no_match": 57,
+        "rejected_nonpositive_or_nan_base": 208,
+        "rejected_reducible": 0,
+        "rejected_weight_or_amount": 0,
+        "required_recipe_mask": 3,
+        "scan_performed": true,
+        "selected_before_cage_gate": 28,
+        "selected_recipe_mask": 3,
+        "still_point_count": 28,
+        "validated_recipe_count": 2
+      },
+      "glide_touch_grid": {
+        "cell_size_rest": 0.00839999970048666,
+        "firm_threshold": 400000.0,
+        "geometry_ambiguous_moving": 0,
+        "geometry_ambiguous_still": 0,
+        "geometry_unique_moving": 0,
+        "geometry_unique_still": 328,
+        "has_recipe_metadata": true,
+        "moving_point_count": 6330,
+        "per_recipe": [
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 164,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 0,
+            "geometry_still": 164,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 164,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 0,
+            "selected": 0
+          },
+          {
+            "base_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "base_hold_still": {
+              "at_or_above_firm": 164,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "geometry_moving": 0,
+            "geometry_still": 164,
+            "gpu_hold_moving": {
+              "at_or_above_firm": 0,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "gpu_hold_still": {
+              "at_or_above_firm": 164,
+              "nonfinite": 0,
+              "nonpositive": 0,
+              "positive_below_firm": 0
+            },
+            "recipe_index": 1,
+            "selected": 0
+          }
+        ],
+        "point_count": 9495,
+        "recipe_count": 2,
+        "recipe_valid": true,
+        "rejected_ambiguous": 0,
+        "rejected_firm": 3374,
+        "rejected_no_match": 0,
+        "rejected_nonpositive_or_nan_base": 2956,
+        "rejected_reducible": 0,
+        "rejected_weight_or_amount": 0,
+        "required_recipe_mask": 3,
+        "scan_performed": true,
+        "selected_before_cage_gate": 0,
+        "selected_recipe_mask": 0,
+        "still_point_count": 3165,
+        "validated_recipe_count": 2
+      },
+      "refused": true
+    }
+  },
+  "queue_status": {
+    "standing/candidate-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "standing/legacy-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "lean75/candidate-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "lean75/candidate-2": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "lean75/legacy-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "lean75/legacy-2": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "inverted/candidate-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "inverted/legacy-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "front_press/candidate-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "front_press/legacy-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "side_press/candidate-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "side_press/legacy-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "sudden_stop/candidate-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "sudden_stop/candidate-2": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "sudden_stop/legacy-1": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    },
+    "sudden_stop/legacy-2": {
+      "complete": true,
+      "queued_sequence": 331,
+      "out_of_order": 0,
+      "max_drained_batch": 7,
+      "failed": 0
+    }
+  }
+}
