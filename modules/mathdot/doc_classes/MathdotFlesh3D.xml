@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotFlesh3D" inherits="Node" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Makes a body of flesh out of a skinned character: it wobbles, sags and gets pressed flat.
+	</brief_description>
+	<description>
+		Skinned characters move like plastic: every point of the skin follows the bones exactly. This node fills the character with soft cells that hang on the bones inside, keep their volume, and feel gravity, sudden movements and touch. The skin and everything worn over it follow the cells. Nothing changes in the model, its materials or its animations.
+		Put the node under the character's [Skeleton3D]:
+		[codeblock]
+		var flesh = MathdotFlesh3D.new()
+		$Character/Skeleton3D.add_child(flesh)
+		[/codeblock]
+		When the scene starts, it finds all meshes on the skeleton and works out by the names of the bones where flesh is thick and where bone lies under the skin. It knows Godot's humanoid names and the usual names from Unreal, Mixamo, Rigify and MakeHuman. For other skeletons, set [member bone_parts]. The character has to stand upright along positive Y in its rest pose. Which way it looks is found out by its feet. Hands, feet, joints, the skull and the shins stay firm.
+		The work happens on the graphics card. It costs nothing while the character is out of sight or farther away than [member fade_end]. For characters that are small on the screen, larger cells are enough: with a [member cell_size] of [code]0.05[/code] there is about a tenth of the work.
+		Touch between body parts uses rounded shapes in place of the exact skin. For touch with the world, list shapes in [member colliders]. The flesh gives way, but never pushes back: neither the bones nor other bodies feel it.
+		[b]Note:[/b] Needs the Forward+ or Mobile renderer. A mesh can be used by several characters if their [member cell_size], skeletons and [member leave_out] are the same.
+	</description>
+	<tutorials>
+		<link title="Bonet and Wood: Nonlinear Continuum Mechanics for Finite Element Analysis">https://doi.org/10.1017/CBO9780511755446</link>
+	</tutorials>
+	<methods>
+		<method name="get_cage_points" qualifiers="const">
+			<return type="PackedVector3Array" />
+			<description>
+				Returns the corners of the cells at rest, in the space of the skeleton.
+			</description>
+		</method>
+		<method name="get_info" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+				Returns what the node has made and does: [code]ready[/code], [code]cells[/code], [code]points[/code], [code]cell_size[/code], [code]steps[/code] in the last frame, [code]build_msec[/code] at the start, [code]frame_msec[/code] on the processor, [code]shown[/code], and [code]limbs[/code], the rounded shapes for touch.
+			</description>
+		</method>
+		<method name="get_muscle_shapes" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+				Returns for the name of each muscle a [Vector2]: the length of its fibers compared with rest, and how much thicker it is than at rest ([code]0.5[/code] is half as thick again).
+			</description>
+		</method>
+		<method name="get_muscle_tensions" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+				Returns how hard each muscle pulls at the moment, from [code]0.0[/code] to [code]1.0[/code]. The names end in [code]_left[/code] or [code]_right[/code]. Use it for everything that should go along with effort, such as breathing, sweat or sound.
+			</description>
+		</method>
+		<method name="get_muscle_ways" qualifiers="const">
+			<return type="Dictionary" />
+			<description>
+				Returns for the name of each muscle the line along which its soft part lies below the skin, at rest, in the space of the skeleton. Draw these lines to see whether the muscles of an unusual figure are where they belong.
+			</description>
+		</method>
+		<method name="get_part_softness" qualifiers="const">
+			<return type="float" />
+			<param index="0" name="part" type="int" />
+			<description>
+				Returns the softness of a part. The parts are counted from 1, in the order head, neck, shoulders, chest, ribs, belly, hips, upper arms, forearms, thighs, calves.
+			</description>
+		</method>
+		<method name="get_saved_moves" qualifiers="const">
+			<return type="PackedVector3Array" />
+			<description>
+				Returns how far each of [method get_cage_points] had moved a few frames ago, in the space of the skeleton at rest. Needs [method set_saving].
+			</description>
+		</method>
+		<method name="is_saving" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns whether the cage is read back from the graphics card.
+			</description>
+		</method>
+		<method name="rebuild">
+			<return type="void" />
+			<description>
+				Fills the character anew. Call this after its meshes have changed.
+			</description>
+		</method>
+		<method name="reset">
+			<return type="void" />
+			<description>
+				Lets the flesh settle at once, as if the character had always stood like this. Call this after a cut to another pose.
+			</description>
+		</method>
+		<method name="set_muscle_tension">
+			<return type="void" />
+			<param index="0" name="muscle" type="String" />
+			<param index="1" name="tension" type="float" />
+			<description>
+				Sets how hard a muscle pulls, from [code]0.0[/code] to [code]1.0[/code], in place of what the movement asks for. A negative number gives it back to the movement. The name can end in [code]_left[/code] or [code]_right[/code], otherwise it means both sides. Can be called at any time, also from an animation's method track. For the squeeze at the top of a curl, or a pose:
+				[codeblock]
+				$Flesh.set_muscle_tension("biceps", 1.0)
+				[/codeblock]
+				The names: [code]biceps[/code], [code]brachialis[/code], [code]triceps_long[/code], [code]triceps_side[/code], [code]brachioradialis[/code], [code]forearm_flexors[/code], [code]forearm_extensors[/code], [code]deltoid_front[/code], [code]deltoid_side[/code], [code]deltoid_back[/code], [code]chest_upper[/code], [code]chest_lower[/code], [code]trapezius_upper[/code], [code]trapezius_middle[/code], [code]trapezius_lower[/code], [code]latissimus[/code], [code]infraspinatus[/code], [code]erector_spinae[/code], [code]abdominals[/code], [code]obliques[/code], [code]gluteus_large[/code], [code]gluteus_middle[/code], [code]quadriceps_middle[/code], [code]quadriceps_outer[/code], [code]quadriceps_inner[/code], [code]adductors[/code], [code]hamstring_outer[/code], [code]hamstring_inner[/code], [code]calf_inner[/code], [code]calf_outer[/code], [code]soleus[/code], [code]shin[/code].
+			</description>
+		</method>
+		<method name="set_part_softness">
+			<return type="void" />
+			<param index="0" name="part" type="int" />
+			<param index="1" name="softness" type="float" />
+			<description>
+				Sets the softness of a part. See [method get_part_softness].
+			</description>
+		</method>
+		<method name="set_saving">
+			<return type="void" />
+			<param index="0" name="saving" type="bool" />
+			<description>
+				Reads the cage back from the graphics card in every frame, for [method get_saved_moves].
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="active" type="bool" setter="set_active" getter="is_active" default="true">
+			Whether the flesh moves. If [code]false[/code], the character is drawn as if the node weren't there.
+		</member>
+		<member name="bone_parts" type="Dictionary" setter="set_bone_parts" getter="get_bone_parts" default="{}">
+			Names of bones that the node doesn't know, and what they are: [code]"head"[/code], [code]"neck"[/code], [code]"shoulder"[/code], [code]"chest"[/code], [code]"ribs"[/code], [code]"belly"[/code], [code]"hips"[/code], [code]"upper_arm"[/code], [code]"forearm"[/code], [code]"thigh"[/code], [code]"calf"[/code] or [code]"firm"[/code], for example [code]{ "Bone.012": "belly" }[/code]. Left and right are read from the name.
+		</member>
+		<member name="cell_size" type="float" setter="set_cell_size" getter="get_cell_size" default="0.0">
+			Size of the cells in meters. With [code]0.0[/code] it is 1/64 of the character's height, 2.5 cm for an adult, which gives about 6,000 cells. The work grows with about the fourth power of smaller cells. For a hand that presses into skin in a close view, leave this as it is and set [member touch_cell_size].
+		</member>
+		<member name="colliders" type="NodePath[]" setter="set_colliders" getter="get_colliders" default="[]">
+			[CollisionShape3D] nodes that press into the flesh, such as a table or a chair. Boxes, spheres, capsules, cylinders (with round ends) and world boundaries work. They count without scale.
+		</member>
+		<member name="damping" type="float" setter="set_damping" getter="get_damping" default="1.0">
+			How fast the wobble dies down.
+		</member>
+		<member name="fade_begin" type="float" setter="set_fade_begin" getter="get_fade_begin" default="8.0">
+			Distance from the camera at which the movement starts to get weaker.
+		</member>
+		<member name="fade_end" type="float" setter="set_fade_end" getter="get_fade_end" default="12.0">
+			Distance from the camera at which the node stops working. [code]0.0[/code] turns this off.
+		</member>
+		<member name="friction" type="float" setter="set_friction" getter="get_friction" default="0.3">
+			How much flesh sticks where it is touched.
+		</member>
+		<member name="gravity" type="float" setter="set_gravity" getter="get_gravity" default="1.0">
+			How much flesh sags to the side when the body leans, lies down or lifts an arm. The model already sags in its rest pose, so nothing changes there.
+		</member>
+		<member name="leave_out" type="NodePath[]" setter="set_leave_out" getter="get_leave_out" default="[]">
+			[MeshInstance3D] nodes that are no part of the body, such as armor, a wide skirt, or long hair. They stay stiff.
+		</member>
+		<member name="limit" type="float" setter="set_limit" getter="get_limit" default="0.12">
+			The farthest that flesh can move, in meters.
+		</member>
+		<member name="load_left" type="float" setter="set_load_left" getter="get_load_left" default="0.0">
+			Weight of what the left hand holds, in kilograms. The muscles tense accordingly.
+		</member>
+		<member name="load_right" type="float" setter="set_load_right" getter="get_load_right" default="0.0">
+			Weight of what the right hand holds, in kilograms.
+		</member>
+		<member name="muscle_effort" type="float" setter="set_muscle_effort" getter="get_muscle_effort" default="0.0">
+			The least tension of all muscles, for someone who braces or strains.
+		</member>
+		<member name="muscle_firmness" type="float" setter="set_muscle_firmness" getter="get_muscle_firmness" default="1.0">
+			How much a tense muscle holds the flesh above it still.
+		</member>
+		<member name="muscle_strength" type="float" setter="set_muscle_strength" getter="get_muscle_strength" default="1.0">
+			Strength of the character, compared with an average grown man. The stronger, the less tension the same movement takes.
+		</member>
+		<member name="muscles" type="float" setter="set_muscles" getter="get_muscles" default="0.0">
+			How far muscles bulge when they shorten and tense. At [code]1.0[/code], it is true to life for a muscular person. [code]1.5[/code] to [code]2.0[/code] exaggerates. At [code]0.0[/code] there are no muscles, and it costs nothing. Changing it to or from [code]0.0[/code] builds the cage anew.
+			There are 32 muscles on each side. How hard each one pulls is worked out in each frame from the pose, the movement, the weight of the body and [member load_left] and [member load_right].
+		</member>
+		<member name="muscles_automatic" type="bool" setter="set_muscles_automatic" getter="are_muscles_automatic" default="true">
+			If [code]false[/code], muscles tense only by [method set_muscle_tension] and [member muscle_effort]. They still get thicker when a joint shortens them.
+		</member>
+		<member name="skeleton" type="NodePath" setter="set_skeleton" getter="get_skeleton" default="NodePath(&quot;..&quot;)">
+			The character's [Skeleton3D].
+		</member>
+		<member name="softness" type="float" setter="set_softness" getter="get_softness" default="1.7">
+			Softness of the whole body. At [code]1.0[/code], it is that of relaxed muscle under a layer of fat, true to life. The default is a little softer, because that is easier to see. At [code]2.0[/code], flesh moves about twice as far as at [code]1.0[/code], and slower. Lower it for tense or slim people. Very stiff flesh costs more.
+		</member>
+		<member name="softness_belly" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
+			Softness of the belly, compared with a usual body. It is multiplied with [member softness].
+		</member>
+		<member name="softness_calves" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
+			Softness of the calves, compared with a usual body. It is multiplied with [member softness].
+		</member>
+		<member name="softness_chest" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
+			Softness of the chest, compared with a usual body. It is multiplied with [member softness]. Where the chest stands out far over the ribs, it is softer than muscle by itself. Lower this to [code]0.3[/code] to [code]0.5[/code] for a muscular chest or one that is bound tightly.
+		</member>
+		<member name="softness_forearms" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
+			Softness of the forearms, compared with a usual body. It is multiplied with [member softness].
+		</member>
+		<member name="softness_head" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
+			Softness of the cheeks, compared with a usual body. The skull stays firm. It is multiplied with [member softness].
+		</member>
+		<member name="softness_hips" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
+			Softness of the hips and buttocks, compared with a usual body. It is multiplied with [member softness].
+		</member>
+		<member name="softness_neck" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
+			Softness of the neck, compared with a usual body. It is multiplied with [member softness].
+		</member>
+		<member name="softness_ribs" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
+			Softness of the lower ribs, compared with a usual body. It is multiplied with [member softness].
+		</member>
+		<member name="softness_shoulders" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
+			Softness of the shoulders, compared with a usual body. It is multiplied with [member softness].
+		</member>
+		<member name="softness_thighs" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
+			Softness of the thighs, compared with a usual body. It is multiplied with [member softness].
+		</member>
+		<member name="softness_upper_arms" type="float" setter="set_part_softness" getter="get_part_softness" default="1.0">
+			Softness of the upper arms, compared with a usual body. It is multiplied with [member softness].
+		</member>
+		<member name="steps_scale" type="float" setter="set_steps_scale" getter="get_steps_scale" default="1.0">
+			More steps in each frame, for recordings.
+		</member>
+		<member name="strength" type="float" setter="set_strength" getter="get_strength" default="1.0">
+			Makes the finished movement weaker or stronger. Above [code]1.0[/code], touch goes too deep.
+		</member>
+		<member name="teleport_distance" type="float" setter="set_teleport_distance" getter="get_teleport_distance" default="1.0">
+			If a bone moves farther than this in one frame, the character was put somewhere else, and the flesh doesn't feel it.
+		</member>
+		<member name="touch_cell_size" type="float" setter="set_touch_cell_size" getter="get_touch_cell_size" default="0.0">
+			Size of finer cells in meters that work only where something touches the body, and for half a second after that. The rest of the body keeps [member cell_size]. With [code]0.0[/code] there are none. Use [code]0.0084[/code] where a hand presses into skin in a close view, so that flesh dents under the fingers and rises between them. With the usual cells alone, it gives way but hardly shows a dent. Only hands, feet and [member colliders] wake the fine cells. The cage takes about 2 seconds longer to build, so set this before the view opens.
+		</member>
+		<member name="touch_skin_size" type="float" setter="set_touch_skin_size" getter="get_touch_skin_size" default="0.005">
+			Only with [member touch_cell_size]: longest edge in meters of the skin's triangles where flesh can move. Longer ones are split in what is drawn, because dents can't be seen in larger triangles. The meshes themselves don't change, and look the same at rest. Meshes with blend shapes are left as they are. With [code]0.0[/code] nothing is split.
+		</member>
+		<member name="touch_itself" type="bool" setter="set_touch_itself" getter="is_touching_itself" default="true">
+			Whether arms, hands, legs and trunk press into each other.
+		</member>
+	</members>
+</class>

@@ -2037,6 +2037,15 @@
 				Sets a margin to increase the size of the AABB when culling objects from the view frustum. This allows you to avoid culling objects that fall outside the view frustum. Equivalent to [member GeometryInstance3D.extra_cull_margin].
 			</description>
 		</method>
+		<method name="instance_set_flesh_cage">
+			<return type="void" />
+			<param index="0" name="instance" type="RID" />
+			<param index="1" name="cage" type="RID" />
+			<description>
+				Adds the movement of a cage to the vertices of a skinned mesh instance before its bones turn them. [param cage] is a storage buffer on the main [RenderingDevice] with four floats for each point of the cage: how far it has moved, in units of the skeleton at rest. The surfaces need data from [method mesh_surface_set_flesh]. Call this in every frame in which the cage moves. An empty [RID] turns it off. [MathdotFlesh3D] does all of this.
+				[b]Note:[/b] Has no effect in the Compatibility renderer.
+			</description>
+		</method>
 		<method name="instance_set_ignore_culling">
 			<return type="void" />
 			<param index="0" name="instance" type="RID" />
@@ -2723,6 +2732,15 @@
 			<param index="1" name="surface" type="int" />
 			<description>
 				Removes the surface at the given index from the Mesh, shifting surfaces with higher index down by one.
+			</description>
+		</method>
+		<method name="mesh_surface_set_flesh">
+			<return type="void" />
+			<param index="0" name="mesh" type="RID" />
+			<param index="1" name="surface" type="int" />
+			<param index="2" name="data" type="PackedByteArray" />
+			<description>
+				Sets which points of a cage each vertex of a surface follows. The layout is described in [code]skeleton.glsl[/code]. See [method instance_set_flesh_cage].
 			</description>
 		</method>
 		<method name="mesh_surface_set_material">

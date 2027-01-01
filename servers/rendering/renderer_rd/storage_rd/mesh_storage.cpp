@@ -30,6 +30,8 @@
 
 #include "mesh_storage.h"
 
+#include "servers/rendering/renderer_rd/uniform_set_cache_rd.h"
+
 #include "core/config/project_settings.h"
 
 #include <cfenv>
@@ -230,7 +232,9 @@ MeshStorage::MeshStorage() {
 		skeleton_modes.push_back("\n#define MODE_2D\n");
 		// Keep the existing 2D mode and push/descriptor layouts unchanged.
 		const bool affine_tangent_frame = GLOBAL_GET("rendering/mathdot/rd_affine_tangent_frame");
-		skeleton_modes.push_back(affine_tangent_frame ? "\n#define MATHDOT_RD_AFFINE_TANGENT_FRAME\n" : "");
+		const String affine_define = affine_tangent_frame ? "\n#define MATHDOT_RD_AFFINE_TANGENT_FRAME\n" : "";
+		skeleton_modes.push_back(affine_define);
+		skeleton_modes.push_back(affine_define + "\n#define MODE_FLESH\n");
 
 		skeleton_shader.shader.initialize(skeleton_modes);
 		skeleton_shader.version = skeleton_shader.shader.version_create();
@@ -645,6 +649,10 @@ void MeshStorage::_mesh_surface_clear(Mesh *p_mesh, int p_surface) {
 		RD::get_singleton()->free_rid(s.blend_shape_buffer);
 	}
 
+	if (s.flesh_buffer.is_valid()) {
+		RD::get_singleton()->free_rid(s.flesh_buffer);
+	}
+
 	memdelete(p_mesh->surfaces[p_surface]);
 }
 
@@ -746,6 +754,34 @@ RID MeshStorage::mesh_surface_get_index_buffer_rd_rid(RID p_mesh, int p_surface)
 	ERR_FAIL_NULL_V(mesh, RID());
 	ERR_FAIL_UNSIGNED_INDEX_V((uint32_t)p_surface, mesh->surface_count, RID());
 	return mesh->surfaces[p_surface]->index_buffer;
+}
+
+void MeshStorage::mesh_surface_set_flesh(RID p_mesh, int p_surface, const Vector<uint8_t> &p_data) {
+	Mesh *mesh = mesh_owner.get_or_null(p_mesh);
+	ERR_FAIL_NULL(mesh);
+	ERR_FAIL_UNSIGNED_INDEX((uint32_t)p_surface, mesh->surface_count);
+	Mesh::Surface *s = mesh->surfaces[p_surface];
+	if (s->flesh_buffer.is_valid()) {
+		RD::get_singleton()->free_rid(s->flesh_buffer);
+		s->flesh_buffer = RID();
+	}
+	if (!p_data.is_empty()) {
+		// 16 numbers, a row of starts (one for each point and one more), and two numbers for each entry.
+		ERR_FAIL_COND(p_data.size() % 4 != 0 || (uint64_t)p_data.size() < (uint64_t(s->vertex_count) + 17) * 4);
+		const uint32_t *data = reinterpret_cast<const uint32_t *>(p_data.ptr());
+		ERR_FAIL_COND(data[0] != s->vertex_count);
+		uint64_t numbers = uint64_t(s->vertex_count) + 1 + uint64_t(data[16 + s->vertex_count]) * 2;
+		if (data[3] != 0) {
+			// Then the same for the muscles, with three numbers for each entry.
+			ERR_FAIL_COND(data[3] != numbers || (uint64_t)p_data.size() < (16 + numbers + s->vertex_count + 1) * 4);
+			numbers += uint64_t(s->vertex_count) + 1 + uint64_t(data[16 + numbers + s->vertex_count]) * 3;
+		}
+		ERR_FAIL_COND((uint64_t)p_data.size() != (16 + numbers) * 4);
+		s->flesh_buffer = RD::get_singleton()->storage_buffer_create(p_data.size(), p_data);
+	}
+	for (MeshInstance *mi : mesh->instances) {
+		mi->dirty = true;
+	}
 }
 
 void MeshStorage::mesh_surface_set_material(RID p_mesh, int p_surface, RID p_material) {
@@ -1176,6 +1212,17 @@ void MeshStorage::mesh_instance_set_blend_shape_weight(RID p_mesh_instance, int 
 	//will be eventually updated
 }
 
+void MeshStorage::mesh_instance_set_flesh_cage(RID p_mesh_instance, RID p_cage) {
+	MeshInstance *mi = mesh_instance_owner.get_or_null(p_mesh_instance);
+	ERR_FAIL_NULL(mi);
+	if (p_cage.is_null() && mi->flesh_cage.is_null()) {
+		return;
+	}
+	// The flesh moves on even while the bones stand still.
+	mi->flesh_cage = p_cage;
+	mi->dirty = true;
+}
+
 void MeshStorage::_mesh_instance_clear(MeshInstance *mi) {
 	while (mi->surfaces.size()) {
 		_mesh_instance_remove_surface(mi, mi->surfaces.size() - 1);
@@ -1342,7 +1389,17 @@ void MeshStorage::update_mesh_instances() {
 
 			bool array_is_2d = mi->mesh->surfaces[i]->format & RSE::ARRAY_FLAG_USE_2D_VERTICES;
 
-			RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, skeleton_shader.pipeline[array_is_2d ? SkeletonShader::SHADER_MODE_2D : SkeletonShader::SHADER_MODE_3D]);
+			const RID flesh_buffer = mi->mesh->surfaces[i]->flesh_buffer;
+			const bool has_flesh = !array_is_2d && flesh_buffer.is_valid() && mi->flesh_cage.is_valid();
+			SkeletonShader::ShaderMode shader_mode = array_is_2d ? SkeletonShader::SHADER_MODE_2D : (has_flesh ? SkeletonShader::SHADER_MODE_3D_FLESH : SkeletonShader::SHADER_MODE_3D);
+
+			RD::get_singleton()->compute_list_bind_compute_pipeline(compute_list, skeleton_shader.pipeline[shader_mode]);
+			if (has_flesh) {
+				RD::Uniform u_flesh(RD::UNIFORM_TYPE_STORAGE_BUFFER, 0, flesh_buffer);
+				RD::Uniform u_cage(RD::UNIFORM_TYPE_STORAGE_BUFFER, 1, mi->flesh_cage);
+				RID flesh_set = UniformSetCacheRD::get_singleton()->get_cache(skeleton_shader.version_shader[shader_mode], SkeletonShader::UNIFORM_SET_FLESH, u_flesh, u_cage);
+				RD::get_singleton()->compute_list_bind_uniform_set(compute_list, flesh_set, SkeletonShader::UNIFORM_SET_FLESH);
+			}
 
 			RD::get_singleton()->compute_list_bind_uniform_set(compute_list, mi_surface_uniform_set, SkeletonShader::UNIFORM_SET_INSTANCE);
 			RD::get_singleton()->compute_list_bind_uniform_set(compute_list, mi->mesh->surfaces[i]->uniform_set, SkeletonShader::UNIFORM_SET_SURFACE);

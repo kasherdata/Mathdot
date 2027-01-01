@@ -5,6 +5,7 @@ Import("env")
 Import("env_modules")
 
 env_mathdot = env_modules.Clone()
+env_mathdot.GLSL_HEADER("mathdot_flesh.glsl")
 
 module_obj = []
 env_mathdot.add_source_files(module_obj, "*.cpp")

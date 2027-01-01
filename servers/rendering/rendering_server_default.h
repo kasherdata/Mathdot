@@ -406,6 +406,7 @@ public:
 	FUNC4(mesh_surface_update_index_region, RID, int, int, const Vector<uint8_t> &)
 
 	FUNC3(mesh_surface_set_material, RID, int, RID)
+	FUNC3(mesh_surface_set_flesh, RID, int, const Vector<uint8_t> &)
 	FUNC2RC(RID, mesh_surface_get_material, RID, int)
 
 	FUNC2RC(RenderingServerTypes::SurfaceData, mesh_get_surface, RID, int)
@@ -957,6 +958,7 @@ public:
 	FUNC2(instance_set_transform, RID, const Transform3D &)
 	FUNC2(instance_attach_object_instance_id, RID, ObjectID)
 	FUNC3(instance_set_blend_shape_weight, RID, int, float)
+	FUNC2(instance_set_flesh_cage, RID, RID)
 	FUNC3(instance_set_surface_override_material, RID, int, RID)
 	FUNC2(instance_set_visible, RID, bool)
 

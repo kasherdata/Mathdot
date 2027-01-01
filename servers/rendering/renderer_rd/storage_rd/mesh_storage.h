@@ -142,6 +142,8 @@ private:
 			RID blend_shape_buffer;
 			uint32_t blend_shape_buffer_size = 0;
 
+			RID flesh_buffer; // How each vibration of the flesh moves each point.
+
 			RID material;
 
 			uint32_t render_index = 0;
@@ -202,6 +204,8 @@ private:
 		LocalVector<float> blend_weights;
 
 		RID blend_weights_buffer;
+
+		RID flesh_cage; // Buffer of the rendering device, with a vec4 for each point of the cage. Belongs to whoever set it.
 		List<MeshInstance *>::Element *I = nullptr; //used to erase itself
 		uint64_t skeleton_version = 0;
 		bool dirty = false;
@@ -313,10 +317,12 @@ private:
 			UNIFORM_SET_INSTANCE = 0,
 			UNIFORM_SET_SURFACE = 1,
 			UNIFORM_SET_SKELETON = 2,
+			UNIFORM_SET_FLESH = 3,
 		};
-		enum {
+		enum ShaderMode {
 			SHADER_MODE_2D,
 			SHADER_MODE_3D,
+			SHADER_MODE_3D_FLESH,
 			SHADER_MODE_MAX
 		};
 
@@ -393,6 +399,7 @@ public:
 	virtual void mesh_surface_update_index_region(RID p_mesh, int p_surface, int p_offset, const Vector<uint8_t> &p_data) override;
 
 	virtual void mesh_surface_set_material(RID p_mesh, int p_surface, RID p_material) override;
+	virtual void mesh_surface_set_flesh(RID p_mesh, int p_surface, const Vector<uint8_t> &p_data) override;
 	virtual RID mesh_surface_get_material(RID p_mesh, int p_surface) const override;
 
 	virtual RenderingServerTypes::SurfaceData mesh_get_surface(RID p_mesh, int p_surface) const override;
@@ -656,6 +663,7 @@ public:
 	virtual void mesh_instance_free(RID p_rid) override;
 	virtual void mesh_instance_set_skeleton(RID p_mesh_instance, RID p_skeleton) override;
 	virtual void mesh_instance_set_blend_shape_weight(RID p_mesh_instance, int p_shape, float p_weight) override;
+	virtual void mesh_instance_set_flesh_cage(RID p_mesh_instance, RID p_cage) override;
 	virtual void mesh_instance_check_for_update(RID p_mesh_instance) override;
 	virtual void mesh_instance_set_canvas_item_transform(RID p_mesh_instance, const Transform2D &p_transform) override;
 	virtual void update_mesh_instances() override;

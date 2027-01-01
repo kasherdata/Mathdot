@@ -30,6 +30,8 @@
 
 #include "texture_storage.h"
 
+#include "core/config/project_settings.h"
+
 #include "core/config/engine.h"
 #include "core/config/project_settings.h"
 #include "servers/rendering/renderer_rd/effects/copy_effects.h"
