@@ -322,3 +322,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +32 proposed3449/11003, 30896 primary+1249 support lines. Strict CFL dry-state counterexample q=-1/16 then h=-1/96; ordinary positive hydrostatic reconstruction stronger. HOLD source-only.
 ## 2027-01-01 — [GRH Lib Gaussian separability bounds](grh-lib-gaussian-separability/README.md)
 - +10 proposed118/495 dedicated,2123 selected lines. Calculated generic TV bound .268M at rho=.5 vs smooth-case .002; established separable SSS stronger. HOLD conditional, no GPU.
+
+## 2027-01-01 — [Google P2 next32 integration and elasticity screens](google-p2-rk-elasticity-32/README.md)
+- +32 proposed3481/11003,33315 primary+1006 supporting. Reused RK4 order4→3, restricted Hencky approximation .0258 absolute; ordinary-first HOLD.
+## 2027-01-01 — [GRH Lib static condensation frequency bound](grh-lib-condensation-frequency/README.md)
+- +8 proposed126/495 dedicated,2040 lines. Calculated 1.01%/33.33%/177.78% error at .1/.5/.8 first resonance; established Guyan/modal reduction HOLD.
+## 2027-01-01 — [GLn signed detail cascade](gln-signed-detail-filter/README.md)
+- 12 disjoint explicit modules1047 lines, no canonical increment. Calculated zero-DC unsharp still produces -.1/1.1 halo; conventional edge-aware filtering HOLD.
