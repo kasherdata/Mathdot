@@ -204,6 +204,14 @@ float read_sdf(uint c, vec3 uvw) {
 	}
 }
 
+vec3 slope_at(uint c, vec3 uvw) {
+	vec2 e = vec2(0.5 / sdfgi.grid_size.x, 0.0);
+	return vec3(
+			read_sdf(c, uvw + e.xyy) - read_sdf(c, uvw - e.xyy),
+			read_sdf(c, uvw + e.yxy) - read_sdf(c, uvw - e.yxy),
+			read_sdf(c, uvw + e.yyx) - read_sdf(c, uvw - e.yyx));
+}
+
 #ifdef MODE_SEND
 
 uint read_color(uint c, ivec3 voxel) {
@@ -228,14 +236,6 @@ uint read_color(uint c, ivec3 voxel) {
 		default:
 			return texelFetch(usampler3D(color_cascades[7], linear_sampler), voxel, 0).r;
 	}
-}
-
-vec3 slope_at(uint c, vec3 uvw) {
-	vec2 e = vec2(0.5 / sdfgi.grid_size.x, 0.0);
-	return vec3(
-			read_sdf(c, uvw + e.xyy) - read_sdf(c, uvw - e.xyy),
-			read_sdf(c, uvw + e.yxy) - read_sdf(c, uvw - e.yxy),
-			read_sdf(c, uvw + e.yyx) - read_sdf(c, uvw - e.yyx));
 }
 
 #endif // MODE_SEND
@@ -595,6 +595,35 @@ const int NEAR_VIEW = 4;
 const float NEAR_FAR = 2.0;
 float near_view[NEAR_VIEW * NEAR_VIEW];
 
+// The edge of a wall lies in the voxels of the wall next to it, which then seems to hide itself. Light is looked for a few
+// centimeters further out. Returns by how much to move.
+vec3 out_of_corner(vec3 position, vec3 normal, float cell) {
+	vec3 squeeze = vec3(1.0, sdfgi.y_mult, 1.0);
+	vec3 start = (position + normal * cell * 2.0) * squeeze;
+	for (uint c = 0u; c < sdfgi.max_cascades; c++) {
+		vec3 p = (start - sdfgi.cascades[c].position) * sdfgi.cascades[c].to_cell;
+		if (all(greaterThan(p, vec3(3.0))) && all(lessThan(p, sdfgi.grid_size - 3.0))) {
+			float d = read_sdf(c, p / sdfgi.grid_size) * 255.0 - 1.0;
+			if (d >= 0.5) {
+				break;
+			}
+			vec3 slope = slope_at(c, p / sdfgi.grid_size) * squeeze;
+			slope -= normal * dot(normal, slope);
+			float steep = dot(slope, slope);
+			if (steep < 1e-9) {
+				break;
+			}
+			slope *= inversesqrt(steep);
+			// Walls are hollow, and the nearest way out can lead into the wall. Go to the side with more room.
+			if (read_sdf(c, (p - slope * squeeze * 3.0) / sdfgi.grid_size) > read_sdf(c, (p + slope * squeeze * 3.0) / sdfgi.grid_size) + 0.5 / 255.0) {
+				slope = -slope;
+			}
+			return slope * (1.0 - d) / sdfgi.cascades[c].to_cell;
+		}
+	}
+	return vec3(0.0);
+}
+
 void look_around(vec3 position, vec3 normal, float cell) {
 	vec3 x, y;
 	make_frame(normal, x, y);
@@ -637,6 +666,7 @@ void gather(vec3 position, vec3 normal, vec3 mirrored, float roughness, uint str
 
 	float cell_here = cell_at(position);
 	float lift = cell_here * LIFT;
+	position += out_of_corner(position, normal, cell_here);
 	vec3 x, y;
 	make_frame(normal, x, y);
 	look_around(position, normal, cell_here);
@@ -660,7 +690,9 @@ void gather(vec3 position, vec3 normal, vec3 mirrored, float roughness, uint str
 			float area = patches.data[i].area;
 			float part = apart * leaving * area / (PI * d2 + area);
 			part *= patch_sees(i, from_normal, cell, d + normal * (lift + sqrt(d2) * LIFT_FAR));
-			part *= near_open(-vec3(dot(dir, x), dot(dir, y), dot(dir, normal)), sqrt(d2), cell_here);
+			// In a corner, the other wall seems to hide itself from a place right next to it.
+			float beside = clamp(2.5 - leaving * sqrt(d2) / cell_here, 0.0, 1.0);
+			part *= max(near_open(-vec3(dot(dir, x), dot(dir, y), dot(dir, normal)), sqrt(d2), cell_here), beside);
 			vec3 sent = patch_light.data[params.read_offset + i].rgb * part;
 			light += sent * arriving;
 			share += part * arriving;

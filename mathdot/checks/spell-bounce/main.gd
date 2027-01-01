@@ -6,6 +6,7 @@ extends SceneTree
 ## turn = degrees by which the whole hall is turned against SDFGI's grid, at = x,y,z of the fire, shiny = roughness of the floor.
 ## thin = thickness in m of a wall without a door in place of the far one. Behind it, nothing may light up.
 ## more = number of further fireballs, spot = 1 for a spot light.
+## time = number of frames over which to measure the time on the graphics card, instead of saving pictures.
 ## out = folder, shots = frames to save ("20,24,28"), warm = frames before the light goes on, pan = degrees per frame of the camera.
 
 const CAMS := {
@@ -164,6 +165,17 @@ func _go() -> void:
 	var speed := float(_args.get("speed", "20"))
 	var out: String = _args.out
 	DirAccess.make_dir_recursive_absolute(out)
+	if _args.has("time"): # Average time on the graphics card. The light stays where it is.
+		var rid := root.get_viewport_rid()
+		RenderingServer.viewport_set_measure_render_time(rid, true)
+		var sum := 0.0
+		for i in 60 + int(_args.time):
+			await process_frame
+			if i >= 60:
+				sum += RenderingServer.viewport_get_measured_render_time_gpu(rid)
+		print("done gpu %.3f ms" % (sum / int(_args.time)))
+		quit()
+		return
 	# Frame 1 is the first one with the light. Meters along the path at frame i: (i - 1) * speed / 60.
 	var begin := Time.get_ticks_usec()
 	for i in range(1, last + 1):
