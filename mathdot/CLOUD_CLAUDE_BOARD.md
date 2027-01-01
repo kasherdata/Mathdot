@@ -635,19 +635,36 @@ Details and steps for the PC: mathdot/checks/shaded-sides/README.md
 ```text
 Task ID: FOG-SMOKE-BEAMS
 Owner: Cloud Claude
-Status: started 2026-12-31. Off by default.
+Status: done 2027-01-01, first version. Off by default, apart from one repair.
 Base: review/claude-cloud-together-5 (208e1b45)
-Branch: review/claude-cloud-fog-smoke-beams (new)
-Goal: lamps and spell lights cast visible beams and shadows through fog,
-  smoke and the gas of MathdotFire3D.
-Files: modules/mathdot_fire/ (volume and shadow shader, lamp),
-  shaders/environment/volumetric_fog_process.glsl,
-  shaders/scene_forward_lights_inc.glsl and scene_forward_clustered.glsl:
-  only how see-through materials receive lamp shadows, and where fog ends on gas
-  New: mathdot/checks/fog-smoke-beams/
-Not touched: bounced light, the sun on solid surfaces, sorting of see-through
-  things, spell light that bounces. Those are other claims or come later.
-Baseline: path traced pictures of the same room.
+Branch: review/claude-cloud-fog-smoke-beams (571af2e2), one commit
+Settings: rendering/mathdot/smoke_light/enabled (false) and /fog_steps (6).
+  Flat smoke cards: BaseMaterial3D.shadow_by_alpha (false).
+  Own shaders: LIGHT_SPOTS and render_mode shadow_by_alpha.
+Worked before: beams in volumetric fog from lamps with shadows.
+New: fog clouds shade themselves and the fog behind them; gas smoke is lit
+  along its depth, so beams show in it; smoke shadows are soft, not dots;
+  flat smoke gets shadows from small-map lamps and can cast its own; a moving
+  light's glow in fog no longer trails about 20 frames.
+REPAIR, ALWAYS ON: with Lamp Shadows (or light_shadows) on, the smoke of a
+  MathdotFire3D held back its own light, so a fireball or explosion lit
+  nothing around it. together-5 has this. It is in modules/mathdot_fire/.
+Checked: error against path tracing (mean of 255, before to now): lamp in fog
+  12.4 to 7.5, fog with two clouds 21.9 to 11.8, flying spell 14.0 to 8.5,
+  lamp in smoke 7.4 to 6.0. Switched off: 7 pictures without gas are the same
+  to the pixel. Mobile and Compatibility still draw. No validation messages.
+Not known: time on a real card, Direct3D 12, a Windows build. A processor
+  renders a fog picture about 15 % slower and a smoke picture a third slower.
+Limits: fog clouds cast no shadow on floors and walls; coarse fog cells keep
+  beams soft; the sun is not dimmed by fog clouds; no area lights; lamps near
+  gas redraw their shadow map every frame.
+Files outside modules/mathdot_fire/: volumetric_fog_process.glsl, fog.cpp/.h,
+  scene_forward_lights_inc.glsl, scene_forward_clustered*.glsl,
+  light_data_inc.glsl, render_forward_clustered.*, scene_shader_forward_*.*,
+  light_storage.*, shader_types.cpp, rendering_server.cpp, material.cpp/.h;
+  mobile and GLES3 shaders only declare the new output.
+How to run, pictures and notes: mathdot/checks/fog-smoke-beams/ and
+  mathdot/research/fog-smoke-beams/
 ```
 
 ## Not claimed, free to take
