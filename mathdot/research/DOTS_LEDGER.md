@@ -18,3 +18,24 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - **Test:** 55 additional selected source-section records and 60 anisotropic synthetic Gaussian footprint cases, comparing affine analysis, Gauss–Hermite integration and a refined reference; 60 explicit cubic first-moment guard trials.
 - **Numbers:** Exact color, mean slope and second slope RMS below 3e−13 vs affine .03859/.01395/.01141; 35/60 cubic guards admitted, zero observed violations. Coordinator independently reran the fixture.
 - **Result: HOLD** native/visible quality and full cost; no GPU or display result. Strong ordinary baked mip/anisotropic comparison pending. Specialist analytic result only.
+
+### 2027-01-01 — [Deeper December 31 source pass 3](openai-dec31-third-pass/README.md)
+
+- **Idea:** Six research lanes revisit constructive proof/equation techniques across all 55 pinned manuscripts.
+- **Test:** 151 worker-selected regions, 12,685 distinct indexed source line positions; targeted screen, not full proof verification. Root checked primary candidate anchors. Ordinary numerical and rendering baselines assessed.
+- **Numbers:** Endpoint-anchored cumulative rates match ordinary endpoint interpolation; one-sided dyadic extrapolation lowers noise gain 4.36→3.35 versus adjacent quadratic but worsens smooth-signal RMS. Two root cross-synthesis witnesses below.
+- **Result: HOLD.** No general new visible rendering improvement established. Conditional material/shutter certificates only; no code in engine.
+
+### 2027-01-01 — [RGB dynamic threshold hinge](openai-dec31-colour-hinge/README.md)
+
+- **Idea:** Positive-part interpolation applied to color-preserving HDR response before filtering, with convex secant/survival certificate.
+- **Test:** 36 frames × 1024 RGB positive box footprints, 144 taps each, same equal 24 FP16 scalar storage; ordinary fixed, nearest and 8-knot linear comparison.
+- **Numbers:** Mean-first RMS .128645, ordinary 8-knot .000861, certified 8-knot .001308. All 36,864 certified intervals admitted at width≤.05, no observed misses. Ordinary fixed threshold .00003708 RMS.
+- **Result: HOLD; ordinary comparator wins quality.** Dynamic threshold specialist only, CPU synthetic display; no hardware/real game, extra reads/storage.
+
+### 2027-01-01 — [Analytic shutter positive-part bound](openai-dec31-shutter-hinge/README.md)
+
+- **Idea:** Combine harmonic crossing dwell, oscillatory primitives and convex hinge residual to certify authored two-wave threshold/shutter integration.
+- **Test:** 800 synthetic two-carrier cases; root-bracketed analytic reference cross-checked against 32,768 taps; ordinary 8–64 tap and adaptive signed-interval comparisons.
+- **Numbers:** 610/800 admitted under width .004, zero observed bound misses; hybrid RMS .0004703 versus 64 taps .0005483; ordinary adaptive .0000003004 at mean146.95 nodes. No actual runtime measurement.
+- **Result: HOLD.** Avoids fallback on 76.25% selected synthetic inputs, conditional specialist, not generic antialiasing/blur, actual game size and equal-cost GPU untested.

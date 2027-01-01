@@ -1,0 +1,49 @@
+{
+  "scope": "synthetic RGB HDR positive box footprints; not Godot renderer, GPU, screen projection or bloom equivalence",
+  "thresholds4": [
+    0.45,
+    1.6,
+    3.9,
+    8.0
+  ],
+  "thresholds8": [
+    0.45,
+    1.5285714285714285,
+    2.607142857142857,
+    3.685714285714286,
+    4.764285714285714,
+    5.8428571428571425,
+    6.921428571428572,
+    8.0
+  ],
+  "inputs": {
+    "frames": 36,
+    "pixels_each": 1024,
+    "taps": 144,
+    "max_L": 21.718275167635714
+  },
+  "rms": {
+    "mean_then_threshold": 0.12864538978415738,
+    "nearest4": 0.017827386217548473,
+    "ordinary8_linear": 0.0008610302270731279,
+    "certified4_mid": 0.0025639504617758348,
+    "certified8_mid": 0.0013080507490537809,
+    "fixed_threshold_control": 3.708254992543556e-05,
+    "certified4_admitted": 0.0025521918944957822,
+    "certified8_admitted": 0.0013080507490537809
+  },
+  "frame_delta_rms": {
+    "mean_then_threshold": 0.08695771372303779,
+    "nearest4": 0.02572938981854151,
+    "ordinary8_linear": 0.0010792366606627466,
+    "certified4_mid": 0.003076608833170818,
+    "certified8_mid": 0.0015914627689563282
+  },
+  "admitted": 36795,
+  "total": 36864,
+  "max_admitted_error": 0.02190904854823343,
+  "max_bound_violation": 0.0,
+  "certified8_admitted": 36864,
+  "certified8_max_error": 0.022491553397651548,
+  "certified8_max_bound_violation": 0.0
+}

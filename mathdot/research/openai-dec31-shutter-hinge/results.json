@@ -1,0 +1,36 @@
+{
+  "scope": "author-controlled procedural two cosine carriers, constant envelope; no geometry, occlusion, frame reprojection, engine or GPU",
+  "cases": 800,
+  "reference_dense_max_abs_diff": 1.1172967218087138e-08,
+  "max_bound_miss": 0,
+  "bound_width_limit": 0.004,
+  "admitted": 610,
+  "max_intervals": 7,
+  "mean_intervals": 3.42875,
+  "adaptive_interval_mean_nodes": 146.95,
+  "adaptive_interval_max_nodes": 545,
+  "adaptive_bound_miss": 4.440892098500626e-16,
+  "adaptive_max_bound": 2.8764715775212797e-05,
+  "rms": {
+    "first_only": 0.010623693419355672,
+    "sample8": 0.04169727187836919,
+    "sample16": 0.014883564637687764,
+    "sample32": 0.002544532542300783,
+    "sample64": 0.0005482762987952576,
+    "certified_mid": 0.008672502654899493,
+    "guarded_hybrid": 0.00047034343739139336,
+    "admitted_mid": 0.0003661663815256179,
+    "adaptive_interval": 3.0040151702522635e-07
+  },
+  "max_abs": {
+    "first_only": 0.2174451997704081,
+    "sample8": 0.3019967684547595,
+    "sample16": 0.1594977610556123,
+    "sample32": 0.019386970777920176,
+    "sample64": 0.004740065537036653,
+    "certified_mid": 0.10824168138456955,
+    "guarded_hybrid": 0.004740065537036653,
+    "admitted_mid": 0.0018015502726801292,
+    "adaptive_interval": 2.9639514905616116e-06
+  }
+}
