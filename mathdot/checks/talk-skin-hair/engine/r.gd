@@ -17,12 +17,14 @@ func go():
 	var P=JSON.parse_string(FileAccess.get_file_as_string("/tmp/w/params.json")); var L=P[a.light]; var vp=root
 	if a.get("only","")=="sun": L.sky=0.0
 	if a.get("only","")=="sky": L.sun=0; L.lamps=[]
-	vp.use_hdr_2d=true; vp.use_taa=true; vp.positional_shadow_atlas_size=8192; vp.positional_shadow_atlas_16_bits=false
+	vp.use_hdr_2d=true; vp.use_taa=true; vp.positional_shadow_atlas_size=int(a.get("atlas","8192")); vp.positional_shadow_atlas_16_bits=false; vp.mesh_lod_threshold=float(a.get("lod","1"))
 	vp.set_positional_shadow_atlas_quadrant_subdiv(0,Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_1);vp.set_positional_shadow_atlas_quadrant_subdiv(1,Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_1)
+	if has_opt("sub4"): vp.set_positional_shadow_atlas_quadrant_subdiv(0,Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_4);vp.set_positional_shadow_atlas_quadrant_subdiv(1,Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_4)
 	RenderingServer.directional_shadow_atlas_set_size(int(a.get("sunmap","8192")),false)
 	var d=GLTFDocument.new(); var st=GLTFState.new(); d.append_from_file("/tmp/w/char.glb",st); var n=d.generate_scene(st); root.add_child(n)
 	var skin=a.get("skin","godot"); var hair=a.get("hair","godot"); var eyes=a.get("eyes","paint")
 	for m in n.find_children("*","MeshInstance3D",true,false):
+		if has_opt("dbl"): m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 		var k=String(m.name); var t=m.mesh.surface_get_material(0); t.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC; t.roughness={"cloth":.75,"pearl":.2,"inner":.4,"skin":1.0}.get(k,.45); if t.roughness_texture and k!="skin": t.roughness_texture=null
 		match k:
 			"skin":
@@ -35,7 +37,8 @@ func go():
 				if has_opt("white") and "albedo_texture" in t: t.albedo_texture=null; t.albedo_color=Color(.6,.45,.35)
 				if a.has("spec") and "metallic_specular" in t: t.metallic_specular=float(a.spec)
 			"hair","cards":
-				if hair=="none" or hair=="strands": m.visible=false
+				if hair=="none" and has_opt("hairshadow"): m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+				elif hair=="none" or hair=="strands": m.visible=false
 				t.cull_mode=BaseMaterial3D.CULL_DISABLED
 				if k=="cards":
 					t.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR; t.alpha_scissor_threshold=.4
@@ -63,13 +66,16 @@ func go():
 	if not has_opt("noao"): e.ssao_enabled=true; e.ssao_radius=float(a.get("aor","0.12")); e.ssao_intensity=2.0; e.ssil_enabled=true; e.ssil_radius=.3
 	if L.sun>0:
 		var s=DirectionalLight3D.new(); root.add_child(s); s.light_energy=L.sun; s.light_color=col(L.suncol); s.look_at_from_position(Vector3.ZERO,-v(L.sundir)); s.shadow_enabled=true; s.light_angular_distance=.53; s.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL; s.directional_shadow_max_distance=3.0; s.shadow_normal_bias=.3; s.shadow_bias=.01
+	if a.has("lampi"): L.lamps=[L.lamps[int(a.lampi)]]
+	if has_opt("box"): var bm=BoxMesh.new(); bm.size=Vector3(.5,.5,.02); var bi=MeshInstance3D.new(); bi.mesh=bm; bi.position=v([0,.4,1.66]); root.add_child(bi)
 	for q in L.lamps:
 		var o=SpotLight3D.new() if has_opt("spot") else OmniLight3D.new(); root.add_child(o); o.position=v(q.p); o.light_energy=q.e; o.light_color=col(q.c)
 		if has_opt("spot"): o.spot_range=40; o.spot_attenuation=2; o.spot_angle=30; o.look_at_from_position(v(q.p),v([0,.03,1.6]))
-		else: o.omni_range=40; o.omni_attenuation=2
-		o.light_size=0.0 if has_opt("hard") else q.r; o.shadow_enabled=true; o.shadow_normal_bias=.3; o.shadow_bias=.01
+		else: o.omni_range=float(a.get("range","40")); o.omni_shadow_mode=int(a.get("cube","1")); o.omni_attenuation=2
+		o.light_size=0.0 if has_opt("hard") else q.r; o.shadow_enabled=not has_opt("noshadow"); o.shadow_normal_bias=float(a.get("nb",".3")); o.shadow_bias=float(a.get("bias",".01"))
 	if a.has("cam"): var q=JSON.parse_string(a.cam); for z in q: P.cam[z]=q[z]
 	var K=P.cam; var y=deg_to_rad(K.yaw); var p=deg_to_rad(K.pitch); var c=Camera3D.new(); root.add_child(c); c.fov=K.fov; c.near=.05; c.far=50; var T=v(K.t); c.look_at_from_position(T+v([sin(y)*cos(p),-cos(y)*cos(p),sin(p)])*K.dist,T); c.current=true
+	if has_opt("msaa"): vp.use_taa=false; vp.msaa_3d=Viewport.MSAA_4X
 	if has_opt("fsr"): vp.use_taa=false; vp.scaling_3d_mode=Viewport.SCALING_3D_MODE_FSR2
 	if has_opt("noaa"): vp.use_taa=false
 	vp.scaling_3d_scale=float(a.get("scale","1"))
