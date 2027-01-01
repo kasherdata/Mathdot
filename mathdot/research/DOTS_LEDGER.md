@@ -77,3 +77,34 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - **Test:** 3,300 returned Challenge lines and 593 returned lines in seven targeted modules; worker 1,024 points × seven widths.
 - **Numbers:** Dual/direct terms 1,1,1,2,3,3,1 vs direct 31,15,9,5,3,3,1; max observed error 6.975e-6.
 - **Result: HOLD.** Existing Jacobi/Poisson evaluation; no deduplicated intake-count or proof-verification claim.
+
+
+## 2027-01-01 — [Organic silhouette displacement](organic-silhouette-displacement-screen/README.md)
+
+- **Idea, test, numbers and result:** Calculated 1 cm ≈1.06px at14m/FOV40; published animated SDF 5.5ms vs2.1ms undeformed. HOLD; rigid envelope specialist only.
+- **Scope:** Source-screen/CPU calculation, not native GPU or proven visible result; detailed methodology in linked study.
+
+## 2027-01-01 — [Heterogeneous fog radiance cache](heterogeneous-fog-radiance-screen/README.md)
+
+- **Idea, test, numbers and result:** Published 32.23dB/5.59ms vs18.82dB/2.02ms ordinary; HG g=.9 degree2 SH RMS93%. HOLD; exact sun phase ordinary.
+- **Scope:** Source-screen/CPU calculation, not native GPU or proven visible result; detailed methodology in linked study.
+
+## 2027-01-01 — [Equal-Gram glossy normal counterexample](equal-gram-specular-counterexample/README.md)
+
+- **Idea, test, numbers and result:** Selected GLn modules; same first/second moments but alpha=.1 peak-normalized D .011881 vs .501929. REJECT universal moment proxy.
+- **Scope:** Source-screen/CPU calculation, not native GPU or proven visible result; detailed methodology in linked study.
+
+## 2027-01-01 — [Offline fitted fur shells](offline-fur-shell-fit-screen/README.md)
+
+- **Idea, test, numbers and result:** Calculated36mm-scale collar ~2.3px at14m/FOV60; published full knit23.6ms RTX3090. HOLD vs ordinary cards/shells.
+- **Scope:** Source-screen/CPU calculation, not native GPU or proven visible result; detailed methodology in linked study.
+
+## 2027-01-01 — [Temporal footprint TV guard](temporal-footprint-tv-guard/README.md)
+
+- **Idea, test, numbers and result:** Selected GRH source; 12k calculated cases, ideal local radiance bound adds415 safe reuse cases, zero observed misses. HOLD specialist.
+- **Scope:** Source-screen/CPU calculation, not native GPU or proven visible result; detailed methodology in linked study.
+
+## 2027-01-01 — [Rectangular page cache equal guarded payload](rectangular-residency-real-materials/README.md)
+
+- **Idea, test, numbers and result:** 24 actual CC0 material pages, 768 held-out calculated cases: iso RMS.014641 vs wide.020172/tall.027830; 24/24 ordinary selected. REJECT general.
+- **Scope:** Source-screen/CPU calculation, not native GPU or proven visible result; detailed methodology in linked study.
