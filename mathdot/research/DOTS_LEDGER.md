@@ -385,3 +385,10 @@ All new studies on `review/dots-research`, with one folder per study under `math
 - +8 proposed190/495,2160 lines; calculated max-row bound15.4756 versus weighted .0123938, exact .0104211; ordinary radiosity HOLD, no shared renderer changes.
 ## 2027-01-01 — [GLn spherical harmonic tail](gln-spherical-harmonic-tail/README.md)
 - +12 explicit1134 lines no canonical increment; calculated l>=8 scalar attenuation .16777 at .8R vs .85076 at .98R, ordinary SH and source-free condition HOLD.
+
+## 2027-01-01 — [Google P2 physical material transitions](google-p2-material-transition-32/README.md)
+- +32 proposed3769/11003,31795 lines. Exact 1D logistic interface under restrictive hypotheses; ordinary smoothstep/tanh and solid-angle weights HOLD.
+## 2027-01-01 — [GRH Lib near-reversal strand frame](grh-lib-strand-frame-reversal/README.md)
+- +8 proposed198/495,1842 lines; calculated .002468 direction error can create179.9° twist. Ordinary rotation-minimizing sampled frames HOLD.
+## 2027-01-01 — [GLn physically bounded interpolation](gln-physical-interpolation-bound/README.md)
+- +12 explicit1153 lines canonical unchanged; calculated quadratic alpha -0.125 and clamp mean+1/24, ordinary constrained interpolation HOLD.
