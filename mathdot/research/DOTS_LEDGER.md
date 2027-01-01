@@ -644,3 +644,15 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [anthropic-formal-math-ellipse-cache](anthropic-formal-math-ellipse-cache/README.md)
 - +12 Anthropic 896 lines,total68/6480; calculated source admits no ellipse-cache reuse; exact redraw ordinary wins, REJECT.
+
+## 2027-01-01 — [gln-angular-diffraction-grating](gln-angular-diffraction-grating/README.md)
+- +12 explicit1354 lines; calculated broad angular grating RMS .000080 vs ordinary48 point .002079; fixed LUT strong, narrow quadrature wins; HOLD.
+
+## 2027-01-01 — [grh-lib-sidon-animation-frequencies](grh-lib-sidon-animation-frequencies/README.md)
+- +8 proposed414/495,2000 lines; calculated Sidon spectral separation but worse instantaneous peaks; REJECT general.
+
+## 2027-01-01 — [google-p2-spherical-ring-atlas-32](google-p2-spherical-ring-atlas-32/README.md)
+- +32 proposed4633/11003,29613 lines; calculated ring atlas improves synthetic directional error but narrow lobes weak and ordinary analytic exact; HOLD.
+
+## 2027-01-01 — [anthropic-formal-math-det-skin-normalization](anthropic-formal-math-det-skin-normalization/README.md)
+- +12 Anthropic642 lines,total80/6480; calculated determinant-normalized skin causes extreme axial stretch, quaternion beats; REJECT.
