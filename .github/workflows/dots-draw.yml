@@ -36,7 +36,12 @@ jobs:
       - name: Materialize licensed showcase assets
         run: |
           set -euo pipefail
-          sudo apt-get install -y blender python3-numpy
+          # Official Blender includes its matching Python and NumPy; distro package did not see system NumPy.
+          archive="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
+          curl --fail --location --retry 2 --max-time 240 --output "$archive" https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $archive" | sha256sum -c -
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/blender-4.3.2-linux-x64:$PATH"
           python3 -m pip install Pillow
           blender --version | sed -n '1,5p' | tee artifacts/showcase-blender-version.log
           blender -b --python-exit-code 1 --python-expr 'import numpy as np; print("BLENDER_NUMPY", np.__version__)' 2>&1 | tee artifacts/showcase-blender-dependency.log
