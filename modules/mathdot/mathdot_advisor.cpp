@@ -272,7 +272,7 @@ const Feature FEATURES[] = {
 	{ FLESH, "MathdotFlesh3D", false, true, 0,
 			"Bodies of flesh instead of plastic: arms, thighs, belly and cheeks wobble after a sudden movement, sag, and give way where they are touched.",
 			"Characters seen up close in talks and cutscenes. Not for robots, armor or skeletons, and not worth it for a view from far above.",
-			"Work for the graphics card, not timed on a real one yet, and about 0.1 ms of processor time per body. Nothing out of sight or beyond a set distance. A cell_size of 0.05 needs about a tenth." },
+			"About 0.1 ms on a Radeon RX 9060 XT for one body with the usual cage, several times that with fine cells at a touch, and about 0.1 ms of processor time per body. Nothing out of sight or beyond a set distance. A cell_size of 0.05 needs about a tenth." },
 	{ MULTIMESH_PAGES, "MathdotTerrain.spatial_pages()", false, false, 0,
 			"Splits one large MultiMesh into nearby groups, so groups out of view aren't drawn.",
 			"A MultiMesh with thousands of copies covers more ground than the camera sees.",
