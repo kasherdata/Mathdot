@@ -33,20 +33,6 @@ jobs:
           export CCACHE_DIR="$RUNNER_TEMP/dots-ccache"
           echo "CCACHE_DIR=$CCACHE_DIR" >> "$GITHUB_ENV"
           mkdir -p "$CCACHE_DIR" artifacts
-      - name: Materialize licensed showcase assets
-        run: |
-          set -euo pipefail
-          # Official Blender includes its matching Python and NumPy; distro package did not see system NumPy.
-          archive="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
-          curl --fail --location --retry 2 --max-time 240 --output "$archive" https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
-          echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $archive" | sha256sum -c -
-          tar -xf "$archive" -C "$RUNNER_TEMP"
-          export PATH="$RUNNER_TEMP/blender-4.3.2-linux-x64:$PATH"
-          python3 -m pip install Pillow
-          blender --version | sed -n '1,5p' | tee artifacts/showcase-blender-version.log
-          blender -b --python-exit-code 1 --python-expr 'import numpy as np; print("BLENDER_NUMPY", np.__version__)' 2>&1 | tee artifacts/showcase-blender-dependency.log
-          python3 modules/mathdot_dots_showcase/demo/fetch_public_assets.py 2>&1 | tee artifacts/showcase-assets.log
-          cp modules/mathdot_dots_showcase/demo/rocketbox_source/source_manifest.json artifacts/showcase-avatar-source.json
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/dots-ccache
@@ -66,18 +52,6 @@ jobs:
           "$DOTS_ENGINE" --headless --version | tee artifacts/version.txt
           python3 mathdot/checks/dots-all/test_runner.py | tee artifacts/runner-regression.log
           python3 mathdot/checks/dots-all/run.py --engine "$DOTS_ENGINE" --output "$PWD/artifacts/combined" --timeout 600 --total-timeout 5400 2>&1 | tee artifacts/combined.log
-      - name: Native ordinary harbor showcase and pictures
-        run: |
-          set -euo pipefail
-          "$DOTS_ENGINE" --headless --path modules/mathdot_dots_showcase/demo -- --check 2>&1 | tee artifacts/showcase-map.log
-          "$DOTS_ENGINE" --headless --path modules/mathdot_dots_showcase/demo --script res://verify_avatar.gd -- "$PWD/modules/mathdot_dots_showcase/demo/assets/avatar/rocketbox_f018.glb" 2>&1 | tee artifacts/showcase-avatar.log
-          export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-xdg"
-          mkdir -p "$XDG_RUNTIME_DIR"
-          chmod 700 "$XDG_RUNTIME_DIR"
-          export DOTS_ARTIFACT_DIR="$PWD/artifacts/showcase-pictures"
-          mkdir -p "$DOTS_ARTIFACT_DIR"
-          xvfb-run -a -s "-screen 0 960x540x24" timeout 1800 "$DOTS_ENGINE" --path modules/mathdot_dots_showcase/demo --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --capture 2>&1 | tee artifacts/showcase-render.log
-          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 15
       - name: No-feature native base build and matched A/B
         run: |
           set -euo pipefail
@@ -96,6 +70,32 @@ jobs:
           mkdir -p "$XDG_RUNTIME_DIR"
           chmod 700 "$XDG_RUNTIME_DIR"
           bash mathdot/checks/dots-no-feature/run_ab.sh "$BASE_ENGINE" "$DOTS_ENGINE" "$PWD/artifacts/no-feature-ab" 2>&1 | tee artifacts/no-feature-ab.log
+      - name: Materialize licensed showcase assets
+        run: |
+          set -euo pipefail
+          # Official Blender includes its matching Python and NumPy; distro package did not see system NumPy.
+          archive="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
+          curl --fail --location --retry 2 --max-time 240 --output "$archive" https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+          echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  $archive" | sha256sum -c -
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/blender-4.3.2-linux-x64:$PATH"
+          python3 -m pip install Pillow
+          blender --version | sed -n '1,5p' | tee artifacts/showcase-blender-version.log
+          blender -b --python-exit-code 1 --python-expr 'import numpy as np; print("BLENDER_NUMPY", np.__version__)' 2>&1 | tee artifacts/showcase-blender-dependency.log
+          python3 modules/mathdot_dots_showcase/demo/fetch_public_assets.py 2>&1 | tee artifacts/showcase-assets.log
+          cp modules/mathdot_dots_showcase/demo/rocketbox_source/source_manifest.json artifacts/showcase-avatar-source.json
+      - name: Native ordinary harbor showcase and pictures
+        run: |
+          set -euo pipefail
+          "$DOTS_ENGINE" --headless --path modules/mathdot_dots_showcase/demo -- --check 2>&1 | tee artifacts/showcase-map.log
+          "$DOTS_ENGINE" --headless --path modules/mathdot_dots_showcase/demo --script res://verify_avatar.gd -- "$PWD/modules/mathdot_dots_showcase/demo/assets/avatar/rocketbox_f018.glb" 2>&1 | tee artifacts/showcase-avatar.log
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/dots-xdg"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          export DOTS_ARTIFACT_DIR="$PWD/artifacts/showcase-pictures"
+          mkdir -p "$DOTS_ARTIFACT_DIR"
+          xvfb-run -a -s "-screen 0 960x540x24" timeout 1800 "$DOTS_ENGINE" --path modules/mathdot_dots_showcase/demo --rendering-method forward_plus --rendering-driver vulkan --audio-driver Dummy --resolution 960x540 -- --capture 2>&1 | tee artifacts/showcase-render.log
+          test "$(find "$DOTS_ARTIFACT_DIR" -name '*.png' | wc -l)" -eq 15
       - uses: actions/upload-artifact@v4
         if: always()
         with:
