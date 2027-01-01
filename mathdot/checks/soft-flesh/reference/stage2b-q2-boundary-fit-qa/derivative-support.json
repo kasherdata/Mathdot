@@ -1,0 +1,114 @@
+{
+  "models": [
+    {
+      "label": "n2-p0",
+      "max_nonaffine_gradient_jump_operator_norm": 0.02223949883426077,
+      "transport_jump_worst_direction_at_half_mm_m": 1.1119749417130386e-05,
+      "radial_transport_jump_m": 8.663290488262056e-20,
+      "surface_normal_vector_jump_max": 0.30983555046164857,
+      "normal_only_on_48_equator_m": 0.0,
+      "normal_transport_on_48_equator_m": 0.0,
+      "actual_both_polygons": [
+        {
+          "rim_edges": 8,
+          "edges_violating_actual_polygon": 8,
+          "worst_signed_inward_margin_m": -0.00013402480135012163,
+          "worst": [
+            3,
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "rim_edges": 8,
+          "edges_violating_actual_polygon": 8,
+          "worst_signed_inward_margin_m": -0.00013402480135012163,
+          "worst": [
+            0,
+            1,
+            0,
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "label": "n4-p0",
+      "max_nonaffine_gradient_jump_operator_norm": 0.011098744848550661,
+      "transport_jump_worst_direction_at_half_mm_m": 5.54937242427533e-06,
+      "radial_transport_jump_m": 6.722059211992612e-20,
+      "surface_normal_vector_jump_max": 0.09816466449503068,
+      "normal_only_on_48_equator_m": 0.0,
+      "normal_transport_on_48_equator_m": 0.0,
+      "actual_both_polygons": [
+        {
+          "rim_edges": 16,
+          "edges_violating_actual_polygon": 16,
+          "worst_signed_inward_margin_m": -0.00013892589312318254,
+          "worst": [
+            14,
+            1,
+            0,
+            4
+          ]
+        },
+        {
+          "rim_edges": 16,
+          "edges_violating_actual_polygon": 16,
+          "worst_signed_inward_margin_m": -0.00013892589312318254,
+          "worst": [
+            0,
+            1,
+            0,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "label": "n4-p0-safe",
+      "max_nonaffine_gradient_jump_operator_norm": 0.011098744848550661,
+      "transport_jump_worst_direction_at_half_mm_m": 5.54937242427533e-06,
+      "radial_transport_jump_m": 6.722059211992612e-20,
+      "surface_normal_vector_jump_max": 0.09812738946991233,
+      "normal_only_on_48_equator_m": 0.0,
+      "normal_transport_on_48_equator_m": 0.0,
+      "actual_both_polygons": [
+        {
+          "rim_edges": 16,
+          "edges_violating_actual_polygon": 0,
+          "worst_signed_inward_margin_m": 2.565671853930725e-07,
+          "worst": [
+            14,
+            1,
+            0,
+            4
+          ]
+        },
+        {
+          "rim_edges": 16,
+          "edges_violating_actual_polygon": 0,
+          "worst_signed_inward_margin_m": 2.565671853930725e-07,
+          "worst": [
+            0,
+            1,
+            0,
+            28
+          ]
+        }
+      ]
+    }
+  ],
+  "signed_q2_counterexample": {
+    "node_min_polygon_margin_m": 5.000000000000302e-06,
+    "q": 0.75,
+    "shape": [
+      -0.125,
+      0.75,
+      0.375
+    ],
+    "interpolated_polygon_margin_m": -5.687499999999421e-05,
+    "description": "All three distinct deformed edge points inside actual polygon but signed Q2 interpolated edge leaves it; not a dynamic or whole-pad test."
+  }
+}
