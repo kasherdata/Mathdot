@@ -12,7 +12,9 @@ with tempfile.TemporaryDirectory() as tmp:
     fake = base / "fake"
     fake.write_text("""#!/usr/bin/env python3
 import os, sys
-if '--test' in sys.argv and '--' not in sys.argv: print('[doctest] Status: SUCCESS!')
+if '--test' in sys.argv and '--' not in sys.argv:
+    if not os.path.isfile('SConstruct') or not os.path.isdir('tests'): sys.exit(8)
+    print('[doctest] Status: SUCCESS!')
 if '--import' in sys.argv and 'mathdot_meadows' in str(sys.argv): sys.exit(7)
 if 'res://classdb.gd' in sys.argv:
     if 'MathdotBreakGraph' in sys.argv: sys.exit(3)

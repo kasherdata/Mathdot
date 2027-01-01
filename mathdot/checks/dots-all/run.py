@@ -80,7 +80,7 @@ def main():
         (out / "results.json").write_text(json.dumps(rows, indent=2))
         return row["status"] == "PASS"
 
-    step("engine-tests", ["--headless", "--test"], r"\[doctest\] Status: SUCCESS!")
+    step("engine-tests", ["--headless", "--test"], r"\[doctest\] Status: SUCCESS!", cwd=root)
     for mod, (names, scripts) in SPEC.items():
         module = root / "modules" / ("mathdot_" + mod)
         project = module if mod in ("metahuman", "windows") else module / "demo"
