@@ -1,0 +1,9 @@
+RANDOM seed=20270101 n=180 {'oracle_verified_candidate': 171, 'seq1_verified': 68, 'seq16_verified': 122, 'local16_verified': 159, 'seq1_violated': 112, 'seq16_violated': 58, 'local16_violated': 21, 'oracle_feasible_optimum_unresolved': 9} nodes median/max 37.0 12000 max oracle gap 5.942159826410887e-07 sec 20.374622855000098
+seq1 verified objective excess median/max/min 0.0005023737749050572 0.4806943553201011 -1.7092410553587456e-07 worst wall violation 0.45775852235102765
+seq16 verified objective excess median/max/min 0.004455716486251093 0.5303913259567636 -1.7092410553587456e-07 worst wall violation 0.22534516541692207
+local16 verified objective excess median/max/min 0.006706578446941669 0.9646142784547518 -1.7092410553587456e-07 worst wall violation 1.1723232839270987
+joint_wall {'status': 'verified_candidate', 'u': [0.45102667808532704, 0.0], 'score': 0.5838644374560407, 'gap': 2.0000000000575113e-07, 'nodes': 24} seq16 [0.456990011525449, 0.0] local16 [0.4510268081256106, 0.0]
+infeasible_arc {'status': 'infeasible_bound', 'nodes': 1} seq16 [0.5235987755982988, 0.0] local16 [0.5235987755982988, 0.0]
+tangent_only {'status': 'unresolved', 'nodes': 27} seq16 [0.5235987755982988, 0.0] local16 [0.5235987755982988, 0.0]
+near_tangent {'status': 'unresolved', 'nodes': 27} seq16 [0.5235987755982988, 0.0] local16 [0.5235987755982988, 0.0]
+arc_vs_chord {'status': 'verified_candidate', 'u': [1.0, 0.0], 'score': 0.2189975692105791, 'gap': 2.0000000000575113e-07, 'nodes': 0} seq16 [1.0, 0.0] local16 [1.0, 0.0]
