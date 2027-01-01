@@ -216,3 +216,16 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [Google P2 reconciliation and delay estimator](google-p2-reconciled-delay-estimator/README.md)
 - Recovered all historical source IDs: 3,185 unique; eight selected actual bodies add to proposed3,193/11,003, no proof verification. 14,400 modeled motion derivative cases: exact known modes improve noisy60Hz, wrong rates120Hz BDF2 .001667 beats two-mode .003197. HOLD specialist offline; no runtime or visual claim.
+
+## 2027-01-01 — [GLn exact historical source-identity reconciliation](gln-canonical-4252-recovery/README.md)
+- Recovered 85 archival source registers; verified 4,252 unique paths and blob IDs against ten untruncated source trees, zero mismatches, 49 path prefixes repaired by exact blob match. Final purported50 unavailable; don't claim4302 confirmed. Not new source-body reading or proof verification; exact compressed register included.
+## 2027-01-01 — [GLn bounded mip threshold classification](gln-lod-threshold-bands/README.md)
+- Six selected source modules612 retrieved lines, 3200 modeled cases ×64 footprint samples; ungated404/215/105 wrong; guarded2376/2774/2978 admit, no observed misses. Ordinary exact frexp all3200 wins. REJECT new technique.
+## 2027-01-01 — [Dense filament union coverage](filament-union-coverage/README.md)
+- 20,480 calculated pixels of strictly parallel authored strips, exact prefix RMS1.32e−14 versus 16x sampled proxy .0710; 300 variable-angle stress queries, conservative width gate admits60 parallel only, all240 tilted refuse. HOLD highly restricted authoring; ordinary coverage mip/A2C/TAA for real hair.
+## 2027-01-01 — [Source-conditioned thin-film preintegration](source-conditioned-thin-film/README.md)
+- 61,440 modeled pixel queries, neutral-film RMS3.609 display codes vs corrected ideal five-node1.634 ungated, source-only guard hybrid2.961; soap strongest, real light spectra require authoring. HOLD general, no rendered gain or hardware timing.
+## 2027-01-01 — [Dec31 separable procedural grid footprint](openai-dec31-periodic-grid-coverage/README.md)
+- Eight selected arithmetic-tensor windows; 480 calculated rotated rectangles, exact independent clipping agreement max4.13e−13, fewer counted segments for large footprints; ordinary mip already .001544 RMS at large footprints. HOLD explicit specialty, no new general AA claim.
+## 2027-01-01 — [Google P2 eight screened-diffusion sources](google-p2-eight-screened-diffusion/README.md)
+- 3,201/11,003 selected-source IDs proposed following 3,193, no proof verification. 3,200 cluster calculations, ordinary Cartesian Taylor RMS .07534 vs quadratic angular .08033; small ratio<=.15 both 1280/1280 within1%. HOLD offline homogeneous specialty only.

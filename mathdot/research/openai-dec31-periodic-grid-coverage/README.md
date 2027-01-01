@@ -1,0 +1,20 @@
+# Dec31 arithmetic tensor source screen — exact separable periodic grid coverage (HOLD)
+Pinned OpenAI math commit a2bbc6fd79ca59f967fa6599169d1e688ca75185. [XXII, L16000–16140](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex#L16000-L16140), blob60ba707021b2937e8145aa1649dfd83f602c4799, partitions local hyperplane arrangements. The connection here is a separate conventional Green theorem boundary construction, not the manuscript's rendering method. Ordinary [PBRT procedural checkerboard footprint antialiasing](https://www.pbr-book.org/3ed-2018/Texture/Solid_and_Procedural_Texturing) uses a readily computed axis-aligned footprint proxy. Existing Mathdot discrete lattice moments / 1D slope-band CDF not the same continuous 2D intersection.
+
+For explicitly authored separable binary mask f(x)g(y), f=1(frac x<d), g=1(frac y<e), centered F(x)=min(frac x,d)-d frac x-d(1-d)/2, G analog; F'=f-d, G'=g-e. Green over CCW affine footprint area A:
+∫f g = deA − d∮G dx + ∮F g dy. Split edges at both boundaries, each primitive piece linear and g constant. Integration by parts ∮F dG=−∮G dF yields deA+e∮Fdy−∮G fdx. Centered periodic second primitive H_d(t), t=frac x, c=d(1-d)/2: (1-d)t²/2−ct for t≤d, else (1-d)d²/2−cd+d[(t−d)−(t²−d²)/2]−c(t−d); H'=F, H(0)=H(1)=0. Hence ∮Fdy compact edge evaluation and ∮G fdx split only x crossings; swap x/y and orientation to reduce crossings. Mean cutoff bound |coverage−de|≤[de(1−e)∮|dx|+d(1−d)∮|dy|]/(2A).
+
+480 original rotated rectangular footprints, duty .05–.95, aspect1–4, minor widths in four groups .03–.3/.2–2/1–10/5–50 periods, independent all-intersecting-cell polygon clipping. Maximum FP64 error two-axis8.405e−14, one-axis4.129e−13. Group segments two-axis / one-axis lit only / reference cell candidates: 754/295/202;2078/587/1009;8924/2021/15779;45454/9463/391794. Not equal-instruction or timing claims; sorting/scanning overhead. Ideal modeled 64² periodic mip with trilinear/≤16 major-axis samples RMS .03727/.03641/.01117/.001544; axis-aligned bounding box exact proxy .04563/.04760/.01194/.002688; 16² midpoint SS .003573/.007606/.011977/.024006; mean .28314/.11287/.01117/.001544. .01 conservative mean guard admits44/480 in largest group, zero violations, max observed admitted error .00007664. Strong ordinary clipping can be cheaper for small footprints; ordinary mip/mean already good at large footprints.
+Run node study.mjs. Coordinator independently repeated exact JS and verified numbers. 1e-14 split tolerance not a universal FP32 or near-degeneracy guarantee. Test rotated orthogonal rectangles only; derivation applies nondegenerate affine CCW footprints in exact arithmetic. HOLD for explicitly authored procedural binary separable mask and constant colors where actual close-up aliasing differs visibly; not arbitrary image, EWA, real GPU, hardware anisotropic or speed claim.
+
+## Additional selected-source receipts
+All paths under preprints/The-arithmetic-tensor-curve-December-30-2026/ at pin above:
+- I/paper.tex L900–1040 blob1b4361951840c2bd1d159df1d93dffa85345a864 determinant ranks/falling factorial integrality.
+- II/paper.tex L1800–1940 blob475eff01c98c482f7e3795aba1fc403ea56bba99 periodic discrete convexity and pencil exactness.
+- IV/paper.tex L1700–1840 blob9f1979ac69181b0b074c399fba1884bea78de129 partition rank/induced cuts.
+- XV.A/paper.tex L1900–2040 blob77971808d581b4363010e11838417be73be429d9 graded determinant sign contractions.
+- XVI.A/paper.tex L900–1040 blobcb9cda4115cfce7964679d31911dffbcc7ee121f determinants/weight filtration.
+- XVII/paper.tex L2050–2190 blob6d8f56882ae74f4d1e74d156beb717202fb5c1f3 exponent spread/Weyl extremal weights.
+- XXII/paper.tex L16000–16140 blob60ba707021b2937e8145aa1649dfd83f602c4799 hyperplane arrangement partition.
+- XXVI/paper.tex L9000–9140 bloba544e1d297458ecdd759c8e02bd750e41f5c199c deformation-to-normal-bundle transport.
+Selected source windows only, no proof verification or canonical count increment.
