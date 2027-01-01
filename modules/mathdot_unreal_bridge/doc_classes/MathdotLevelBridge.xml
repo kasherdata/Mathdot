@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotLevelBridge" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>Explicit editor level bridge conversion and static GLB loading.</brief_description>
+ <description>Converts source world TRS using a declared axis contract. Loads only single static embedded GLB payloads; does not scan projects, run source code or modify scenes automatically.</description>
+ <tutorials></tutorials>
+ <methods>
+  <method name="convert_world" qualifiers="const"><return type="Dictionary"/><param index="0" name="trs" type="Dictionary"/><param index="1" name="origin_cm" type="Array" default="[]"/><description>Returns a converted transform or named refusal. Subtracts the origin in double precision before engine coordinate conversion.</description></method>
+  <method name="load_static_glb" qualifiers="const"><return type="Dictionary"/><param index="0" name="bytes" type="PackedByteArray"/><description>Loads already-verified self-contained static GLB bytes; returns shared mesh resource and its asset-local transform or named refusal.</description></method>
+ </methods>
+</class>
