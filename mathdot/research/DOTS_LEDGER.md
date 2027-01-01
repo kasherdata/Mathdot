@@ -163,3 +163,33 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 - **Idea, test, numbers and result:** 10k synthetic cages corner miss75,27-grid miss15, adaptive zero unresolved; established 20-determinant method stronger, HOLD QA only.
 - **Scope:** Selected public-source screen/calculated experiment, no native/GPU/proof verification.
+
+## 2027-01-01 — [Google P2 eight more identities](google-p2-eight-more-temporal/README.md)
+
+- **Idea, test, numbers and result:** Proposed3177 distinct; Fano temporal samples low-frequency RMS .348 vs ordinary .0232, reject general.
+- **Scope:** Primary-source screen and calculated synthetic evidence, no native/GPU/proof verification.
+
+## 2027-01-01 — [GLn six-sample polar reconstruction](gln-polar-surface-response-interpolation/README.md)
+
+- **Idea, test, numbers and result:** 494 returned lines; six-point proxy fails .01 max and overshoots, ordinary nine-point or exact stronger, reject.
+- **Scope:** Primary-source screen and calculated synthetic evidence, no native/GPU/proof verification.
+
+## 2027-01-01 — [Static quay reflection waves](harbor-reflected-wave-screen/README.md)
+
+- **Idea, test, numbers and result:** Published general system5.5→11.6ms1080p; simple ordinary wave possible ~1.8px upper scale, HOLD.
+- **Scope:** Primary-source screen and calculated synthetic evidence, no native/GPU/proof verification.
+
+## 2027-01-01 — [Cloth contact and nonlinear strain](cloth-contact-nonlinear-solver-screen/README.md)
+
+- **Idea, test, numbers and result:** Published full GPBD17–18ms64², simplified solver conditional; offset contact promising vs verified ordinary native, HOLD.
+- **Scope:** Primary-source screen and calculated synthetic evidence, no native/GPU/proof verification.
+
+## 2027-01-01 — [Authentic exemplar magnification](texture-magnification-exemplar-screen/README.md)
+
+- **Idea, test, numbers and result:** Synthetic 4× bicubic RMS.16493, proposed blend .02935 vs direct authored ordinary atlas0, reject broad.
+- **Scope:** Primary-source screen and calculated synthetic evidence, no native/GPU/proof verification.
+
+## 2027-01-01 — [Guide twist quality with double reflection](guide-rotation-minimizing-frames/README.md)
+
+- **Idea, test, numbers and result:** 1,920 calculated animated guides RMS12.46°→.963° smooth, noisy12.54°→2.46°, jitter worse; HOLD for actual guide repair.
+- **Scope:** Primary-source screen and calculated synthetic evidence, no native/GPU/proof verification.

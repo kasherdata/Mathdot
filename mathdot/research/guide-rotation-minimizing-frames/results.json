@@ -1,0 +1,157 @@
+{
+  "cases": 1920,
+  "noise_relative_to_mean_segment": {
+    "0.0": {
+      "('project', 'ordinary')": {
+        "angle_rms_deg": 12.46380686749999,
+        "angle_p95_deg": 30.490229668696504,
+        "angle_max_deg": 61.25629580042375,
+        "residual_frame_delta_rms": 0.006643642338907705,
+        "refused_guides": 0
+      },
+      "('shortest', 'ordinary')": {
+        "angle_rms_deg": 7.968729791830824,
+        "angle_p95_deg": 14.524367438482162,
+        "angle_max_deg": 59.650715471643345,
+        "residual_frame_delta_rms": 0.003919992059742383,
+        "refused_guides": 0
+      },
+      "('double', 'ordinary')": {
+        "angle_rms_deg": 2.8148376957935572,
+        "angle_p95_deg": 4.869381246461635,
+        "angle_max_deg": 27.531102663291346,
+        "residual_frame_delta_rms": 0.0015394185719923349,
+        "refused_guides": 0
+      },
+      "('double', 'endpoint2')": {
+        "angle_rms_deg": 0.962985171408268,
+        "angle_p95_deg": 1.6719460766109682,
+        "angle_max_deg": 8.966507289331659,
+        "residual_frame_delta_rms": 0.0004908105867362444,
+        "refused_guides": 0
+      },
+      "('double', 'endpoint4')": {
+        "angle_rms_deg": 0.6619452581989537,
+        "angle_p95_deg": 0.45236836021155613,
+        "angle_max_deg": 8.461682761754824,
+        "residual_frame_delta_rms": 0.0003608774841110202,
+        "refused_guides": 0
+      }
+    },
+    "0.001": {
+      "('project', 'ordinary')": {
+        "angle_rms_deg": 12.464165059243422,
+        "angle_p95_deg": 30.47604428321135,
+        "angle_max_deg": 61.476118777268084,
+        "residual_frame_delta_rms": 0.006768348955723874,
+        "refused_guides": 0
+      },
+      "('shortest', 'ordinary')": {
+        "angle_rms_deg": 7.9692322678385334,
+        "angle_p95_deg": 14.504120970338576,
+        "angle_max_deg": 59.829943585698686,
+        "residual_frame_delta_rms": 0.004138141792400535,
+        "refused_guides": 0
+      },
+      "('double', 'ordinary')": {
+        "angle_rms_deg": 2.8161546264023167,
+        "angle_p95_deg": 4.851718992530936,
+        "angle_max_deg": 27.650654469158653,
+        "residual_frame_delta_rms": 0.0020298992119137825,
+        "refused_guides": 0
+      },
+      "('double', 'endpoint2')": {
+        "angle_rms_deg": 0.9657328285045856,
+        "angle_p95_deg": 1.639998793457328,
+        "angle_max_deg": 9.173135482938967,
+        "residual_frame_delta_rms": 0.0015826893177775,
+        "refused_guides": 0
+      },
+      "('double', 'endpoint4')": {
+        "angle_rms_deg": 0.6686704056501626,
+        "angle_p95_deg": 0.5283246143965376,
+        "angle_max_deg": 8.870068741409167,
+        "residual_frame_delta_rms": 0.002502452159177093,
+        "refused_guides": 0
+      }
+    },
+    "0.01": {
+      "('project', 'ordinary')": {
+        "angle_rms_deg": 12.495766232488826,
+        "angle_p95_deg": 30.557994375969823,
+        "angle_max_deg": 63.52111920938322,
+        "residual_frame_delta_rms": 0.014510275738620295,
+        "refused_guides": 0
+      },
+      "('shortest', 'ordinary')": {
+        "angle_rms_deg": 7.99785295575098,
+        "angle_p95_deg": 14.819849460107099,
+        "angle_max_deg": 61.32223229375734,
+        "residual_frame_delta_rms": 0.013281082966941062,
+        "refused_guides": 0
+      },
+      "('double', 'ordinary')": {
+        "angle_rms_deg": 2.8822508999420053,
+        "angle_p95_deg": 4.89844629714614,
+        "angle_max_deg": 28.505146483132663,
+        "residual_frame_delta_rms": 0.013159753656588193,
+        "refused_guides": 0
+      },
+      "('double', 'endpoint2')": {
+        "angle_rms_deg": 1.1380016576941194,
+        "angle_p95_deg": 2.2084977931138097,
+        "angle_max_deg": 11.073403357194818,
+        "residual_frame_delta_rms": 0.014675061713671566,
+        "refused_guides": 0
+      },
+      "('double', 'endpoint4')": {
+        "angle_rms_deg": 1.1833601147505213,
+        "angle_p95_deg": 1.7001063704448998,
+        "angle_max_deg": 18.5556083590017,
+        "residual_frame_delta_rms": 0.024252463628778576,
+        "refused_guides": 0
+      }
+    },
+    "0.035": {
+      "('project', 'ordinary')": {
+        "angle_rms_deg": 12.539653090402098,
+        "angle_p95_deg": 30.878063723509054,
+        "angle_max_deg": 65.3783182646095,
+        "residual_frame_delta_rms": 0.04499279297602028,
+        "refused_guides": 0
+      },
+      "('shortest', 'ordinary')": {
+        "angle_rms_deg": 8.124196243349699,
+        "angle_p95_deg": 15.440293173775094,
+        "angle_max_deg": 64.65245061451476,
+        "residual_frame_delta_rms": 0.04515992973406988,
+        "refused_guides": 0
+      },
+      "('double', 'ordinary')": {
+        "angle_rms_deg": 3.4671646030390555,
+        "angle_p95_deg": 5.53216348173904,
+        "angle_max_deg": 35.835527868765126,
+        "residual_frame_delta_rms": 0.049656133779414205,
+        "refused_guides": 0
+      },
+      "('double', 'endpoint2')": {
+        "angle_rms_deg": 2.463867542188331,
+        "angle_p95_deg": 4.50733541401018,
+        "angle_max_deg": 19.242278774301735,
+        "residual_frame_delta_rms": 0.05572643220607168,
+        "refused_guides": 0
+      },
+      "('double', 'endpoint4')": {
+        "angle_rms_deg": 4.0359382842345095,
+        "angle_p95_deg": 6.354721674560453,
+        "angle_max_deg": 39.630283115171466,
+        "residual_frame_delta_rms": 0.09570130779456612,
+        "refused_guides": 0
+      }
+    }
+  },
+  "degenerate_refusals": [
+    true,
+    true
+  ]
+}
