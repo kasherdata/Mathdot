@@ -39,3 +39,7 @@
 3. Follow the individual repair order and shared showcase licensing and size requirements. Record actual failures and residual faults. Windows D3D12/Vulkan hardware validation remains separate.
 
 At this checkpoint, only the directory provenance check has been run. Individual source/core/headless results remain as documented on each original branch; combined build and native acceptance are OPEN.
+
+## Hosted native acceptance: passed on 2027-01-01
+
+Exact combined commit 0251ca65ed9d22751b36e8f7abb61cafc7266ef4, [run 53112532877](https://github.com/kasherdata/Mathdot/actions/runs/53112532877), verified artifact 18392620599 SHA256 078fb978d651f48aba3abc553c61ef2b1c064544607c3ba4447be5ff417bd028. All 72 planned steps PASS; all19 native ClassDB gates and 4 script-only fixture paths verified without reference fallback. Full engine doctest1703 passed/0 fail/3 skipped, 2,746,320 assertions passed; native crowd12165 checks/0fail async start40 end51 pending=false dropped=0. Earlier failures were test-fixture invocation and async wall wait, corrected independently. No individual module visual quality, empty-scene A/B cost or hardware speed claim. Job3 ordinary public showcase added under modules/mathdot_dots_showcase/demo; next run captures actual ordinary baseline before feature repairs. Empty scene and Windows/D3D12 validation remain open.
