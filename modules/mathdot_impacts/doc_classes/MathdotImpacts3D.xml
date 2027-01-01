@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotImpacts3D" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+ <brief_description>Bounded opt-in material impact VFX records and instancing buffers.</brief_description>
+ <description>Classifies authored material tags, creates world or rigid-object-local cosmetic marks and simulated visual particles, and exports deterministic-size instance buffers. This does not process damage, physical force, arbitrary mesh deformation or true material dents. Explicitly drive advance and draw using an opted-in view.</description>
+ <tutorials></tutorials>
+ <methods>
+  <method name="resolve_material" qualifiers="const"><return type="int"/><param index="0" name="target" type="Node3D"/><description>Returns material tag from target or its authored PhysicsMaterial override, or -1.</description></method>
+  <method name="emit_impact"><return type="Dictionary"/><param index="0" name="target" type="Node3D"/><param index="1" name="position" type="Vector3"/><param index="2" name="normal" type="Vector3"/><param index="3" name="direction" type="Vector3"/><param index="4" name="effect" type="float" default="1.0"/><param index="5" name="kind" type="int" default="-1"/><param index="6" name="detail" type="float" default="1.0"/><description>Creates an artistic effect from a caller-supplied world surface hit. Reports mark slot, transient count and budget refusal. Detail controls new particle count only, preserving mark.</description></method>
+  <method name="advance"><return type="bool"/><param index="0" name="delta" type="float"/><description>Advance with a bounded positive delta at most .1 seconds.</description></method>
+  <method name="get_render_frame"><return type="Array"/><description>Returns five particle buffers and five mark buffers of world transforms and RGBA, each with active count.</description></method>
+  <method name="get_mark"><return type="Dictionary"/><param index="0" name="slot" type="int"/><description>Returns current world transform/material or explicit invalid record.</description></method>
+  <method name="get_mark_count"><return type="int"/><description>Alive, valid persistent records.</description></method>
+  <method name="get_particle_count" qualifiers="const"><return type="int"/><description>Alive visual particles.</description></method>
+  <method name="get_mark_evictions" qualifiers="const"><return type="int"/><description>Number of replaced live mark slots.</description></method>
+  <method name="get_particle_evictions" qualifiers="const"><return type="int"/><description>Number of replaced live particle slots.</description></method>
+  <method name="get_last_error" qualifiers="const"><return type="String"/><description>Latest input or budget diagnostic.</description></method>
+  <method name="clear"><return type="void"/><description>Clear particles, marks and counters.</description></method>
+ </methods>
+ <members>
+  <member name="floor_height" type="float" setter="set_floor_height" getter="get_floor_height" default="0.0">World horizontal visual-particle bounce plane.</member>
+  <member name="mark_lifetime" type="float" setter="set_mark_lifetime" getter="get_mark_lifetime" default="0.0">Seconds before expiry; zero retains until bounded eviction or target deletion.</member>
+  <member name="seed" type="int" setter="set_seed" getter="get_seed" default="1">Nonzero deterministic event seed counter.</member>
+ </members>
+ <constants>
+  <constant name="STONE" value="0" enum="MaterialKind">Stone chip/spark and stone scuff.</constant>
+  <constant name="WOOD" value="1" enum="MaterialKind">Wood shards and grain scratch.</constant>
+  <constant name="DIRT" value="2" enum="MaterialKind">Dirt flecks and ground scuff.</constant>
+  <constant name="METAL" value="3" enum="MaterialKind">Metal spark and cosmetic dent/scratch.</constant>
+  <constant name="CLOTH" value="4" enum="MaterialKind">Non-graphic red cloth scuff.</constant>
+ </constants>
+</class>
