@@ -1,0 +1,15 @@
+test_2000_placements_order_determinism_and_metadata (__main__.ExportTests.test_2000_placements_order_determinism_and_metadata) ... ok
+test_cycle_dependency_and_duplicate_actor_refusal (__main__.ExportTests.test_cycle_dependency_and_duplicate_actor_refusal) ... ok
+test_external_uri_rejected (__main__.ExportTests.test_external_uri_rejected) ... ok
+test_failed_instance_named (__main__.ExportTests.test_failed_instance_named) ... ok
+test_order_independent_ids_transforms (__main__.ExportTests.test_order_independent_ids_transforms) ... ok
+test_partial_bad_payload_removed (__main__.ExportTests.test_partial_bad_payload_removed) ... ok
+test_positive_explicit_export (__main__.ExportTests.test_positive_explicit_export) ... ok
+test_refuse_existing_output (__main__.ExportTests.test_refuse_existing_output) ... ok
+test_unknown_dependency_and_engine_content_denied (__main__.ExportTests.test_unknown_dependency_and_engine_content_denied) ... ok
+test_unknown_registry_fail_closed (__main__.ExportTests.test_unknown_registry_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.445s
+
+OK
