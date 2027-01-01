@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotLightning3D" inherits="Node3D" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		A seeded visual lightning ribbon through a chain of target markers.
+	</brief_description>
+	<description>
+		Connects up to 33 points, preserving each primary segment endpoint, with deterministic jagged lines, optional branches, flicker, and pooled local lights. The ribbon faces the current camera. For manual deterministic stepping, disable processing and call [method rebuild]. The visual is not a physical electrical simulation. Material blending is non-additive.
+	</description>
+	<tutorials></tutorials>
+	<methods>
+		<method name="get_bolt_paths" qualifiers="const">
+			<return type="Array" />
+			<description>Returns packed world-coordinate polylines, one primary path followed by its branches for each nondegenerate primary segment.</description>
+		</method>
+		<method name="get_ribbon_vertices" qualifiers="const">
+			<return type="PackedVector3Array" />
+			<description>Returns triangle vertices in world coordinates for diagnostics.</description>
+		</method>
+		<method name="rebuild">
+			<return type="void" />
+			<param index="0" name="tick" type="int" />
+			<description>Rebuilds the effect from the current seed and explicit flicker tick.</description>
+		</method>
+	</methods>
+	<members>
+		<member name="branch_count" type="int" setter="set_branch_count" getter="get_branch_count" default="1">Branches per primary span, from 0 to 8.</member>
+		<member name="color" type="Color" setter="set_color" getter="get_color" default="Color(0.55, 0.85, 1, 0.9)">Ribbon color and opacity; also sets the local light color.</member>
+		<member name="displacement" type="float" setter="set_displacement" getter="get_displacement" default="0.09">Jitter amplitude as a fraction of primary span length, from 0 to 0.35.</member>
+		<member name="enabled" type="bool" setter="set_enabled" getter="is_enabled" default="true">Whether drawing and local lights are enabled.</member>
+		<member name="flicker_hz" type="float" setter="set_flicker_hz" getter="get_flicker_hz" default="14.0">Shape changes per second; set to zero for a fixed seed and geometry.</member>
+		<member name="light_count" type="int" setter="set_light_count" getter="get_light_count" default="0">Number of reused local omni lights, from zero to 16. Zero is cheapest.</member>
+		<member name="light_energy" type="float" setter="set_light_energy" getter="get_light_energy" default="0.8">Total energy divided across active local lights.</member>
+		<member name="light_range" type="float" setter="set_light_range" getter="get_light_range" default="2.0">Range of each local light in meters.</member>
+		<member name="points" type="PackedVector3Array" setter="set_points" getter="get_points" default="PackedVector3Array()">World positions used when [member target_paths] is empty.</member>
+		<member name="seed" type="int" setter="set_seed" getter="get_seed" default="1">Deterministic random seed.</member>
+		<member name="segments" type="int" setter="set_segments" getter="get_segments" default="12">Subdivisions per primary span, from 2 to 64.</member>
+		<member name="target_paths" type="Array" setter="set_target_paths" getter="get_target_paths" default="[]">Ordered NodePaths relative to this node. All must resolve if provided.</member>
+		<member name="width" type="float" setter="set_width" getter="get_width" default="0.055">Primary ribbon width in meters. Branches are narrower.</member>
+	</members>
+</class>

@@ -1,0 +1,18 @@
+Build base: a3d52a8b4e5a5c717b7abcc857d21bdb1833d42c
+SCons 4.11.1, Linux x86_64, target=editor, x11=no, wayland=no, accesskit=no, tests=no, -j2
+Target: bin/obj/modules/libmodule_mathdot_ground_marks.linuxbsd.editor.x86_64.a
+
+Initial native compile found a missing ClassDB include in register_types.cpp; corrected.
+The module's main object compiled successfully before registration correction.
+Rerun output, exact:
+scons: done reading SConscript files.
+scons: Building targets ...
+Compiling modules/mathdot_ground_marks/register_types.cpp ...
+Linking Static Library bin/obj/modules/libmodule_mathdot_ground_marks.linuxbsd.editor.x86_64.a ...
+Ranlib Library bin/obj/modules/libmodule_mathdot_ground_marks.linuxbsd.editor.x86_64.a ...
+scons: done building targets.
+INFO: Time elapsed: 00:00:02.03
+Exit code 0.
+Built static module archive SHA256: 2fae7ac56cee3434851f45ed4c419563506dd90730290ef7a5430c9fdbcab68b
+
+Source compile and static archive only; no native test execution, full engine link, GPU, shader or Windows acceptance.

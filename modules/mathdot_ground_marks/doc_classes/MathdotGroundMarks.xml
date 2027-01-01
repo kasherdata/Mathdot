@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotGroundMarks" inherits="Node3D" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+    <brief_description>
+        Opt-in world-fixed ground marking and grass compression map.
+    </brief_description>
+    <description>
+        Stores finite-lived marks on an integer grid in world XZ. Follow a character and bind the two linear textures to cooperating materials using [method bind_material] or the supplied shader include. Different mark types have independent half-lives. Offscreen marks keep their remaining value until they expire. Supports one horizontal layer per instance; does not change collisions or ordinary materials. No automatic character footsteps are added, but registered moving characters compress grass. Changing resolution or span clears marks.
+    </description>
+    <tutorials></tutorials>
+    <methods>
+        <method name="add_footprint">
+            <return type="bool" />
+            <param index="0" name="world" type="Vector3" />
+            <param index="1" name="forward" type="Vector2" />
+            <param index="2" name="left" type="bool" />
+            <param index="3" name="width" type="float" default="0.18" />
+            <param index="4" name="length" type="float" default="0.3" />
+            <param index="5" name="strength" type="float" default="1.0" />
+            <description>Insert an oriented footprint centered at the supplied world point, with the left or right foot shape. Direction is world XZ. False indicates a refused stamp.</description>
+        </method>
+        <method name="add_round_mark">
+            <return type="bool" />
+            <param index="0" name="world" type="Vector3" />
+            <param index="1" name="kind" type="int" enum="MathdotGroundMarks.MarkKind" />
+            <param index="2" name="radius" type="float" />
+            <param index="3" name="strength" type="float" default="1.0" />
+            <param index="4" name="push" type="Vector2" default="Vector2(0, 0)" />
+            <description>Insert a soft circular mark. The optional push vector is normalized for grass. False indicates refusal.</description>
+        </method>
+        <method name="register_character">
+            <return type="bool" />
+            <param index="0" name="character" type="Node3D" />
+            <param index="1" name="radius" type="float" default="0.3" />
+            <param index="2" name="strength" type="float" default="1.0" />
+            <param index="3" name="spacing" type="float" default="0.15" />
+            <description>Sample a moving character's world-space path at the given spacing and press down grass. Registration requires an in-tree node; freed characters are removed automatically.</description>
+        </method>
+        <method name="unregister_character">
+            <return type="void" />
+            <param index="0" name="character" type="Node3D" />
+            <description>Stop sampling this character. Existing marks continue to decay.</description>
+        </method>
+        <method name="bind_material">
+            <return type="void" />
+            <param index="0" name="material" type="ShaderMaterial" />
+            <description>Bind current textures, origin, span and resolution to a shader material with the include's uniforms. The material is updated when the window moves.</description>
+        </method>
+        <method name="unbind_material">
+            <return type="void" />
+            <param index="0" name="material" type="ShaderMaterial" />
+            <description>Stop updating this material and set its mark span to zero.</description>
+        </method>
+        <method name="get_scalar_texture" qualifiers="const">
+            <return type="ImageTexture" />
+            <description>Return the current window's linear RGBA8 texture: footprint, grass, scorch, wetness.</description>
+        </method>
+        <method name="get_push_texture" qualifiers="const">
+            <return type="ImageTexture" />
+            <description>Return the linear RGBA8 push texture. R and G encode grass direction times grass compression, with 128 representing zero and 127 code units representing one.</description>
+        </method>
+        <method name="get_shader_include" qualifiers="static">
+            <return type="ShaderInclude" />
+            <description>Return a reusable shader include with mask, signed grass push, dent normal and bend-wind helpers.</description>
+        </method>
+        <method name="get_window_origin" qualifiers="const">
+            <return type="Vector2" />
+            <description>Lower world-XZ corner of the current texture window, aligned to grid cells.</description>
+        </method>
+        <method name="sample" qualifiers="const">
+            <return type="Dictionary" />
+            <param index="0" name="world" type="Vector3" />
+            <description>Read the nearest stored world cell, whether visible or not. Keys: visible, footprint, grass, scorch, wet and push. Unlike shader interpolation, this is the unquantized CPU cell.</description>
+        </method>
+        <method name="get_active_cell_count" qualifiers="const">
+            <return type="int" />
+            <description>Number of stored cells. Expired cells are pruned during refresh.</description>
+        </method>
+        <method name="get_character_count" qualifiers="const">
+            <return type="int" />
+            <description>Number of registered characters.</description>
+        </method>
+        <method name="clear_marks">
+            <return type="void" />
+            <description>Clear stored marks. Call [method refresh] to immediately display the cleared map.</description>
+        </method>
+        <method name="advance">
+            <return type="void" />
+            <param index="0" name="delta" type="float" />
+            <description>Advance the simulation clock, sample walkers and refresh when the cadence is reached. Use in manual mode.</description>
+        </method>
+        <method name="refresh">
+            <return type="void" />
+            <description>Update the visible texture window immediately, without advancing simulation time.</description>
+        </method>
+    </methods>
+    <members>
+        <member name="automatic_update" type="bool" setter="set_automatic_update" getter="is_automatic_update" default="true">Advance using process time each frame. Disable for deterministic manual stepping.</member>
+        <member name="follow_target" type="NodePath" setter="set_follow_target" getter="get_follow_target" default="NodePath(&quot;&quot;)">Optional Node3D whose global XZ centers the map. Otherwise use this node's own position.</member>
+        <member name="footprint_half_life" type="float" setter="set_footprint_half_life" getter="get_footprint_half_life" default="20.0">Footprint strength half-life in seconds.</member>
+        <member name="grass_half_life" type="float" setter="set_grass_half_life" getter="get_grass_half_life" default="5.0">Grass compression half-life in seconds.</member>
+        <member name="map_size" type="float" setter="set_map_size" getter="get_map_size" default="30.0">Side length in meters. Changing it clears marks.</member>
+        <member name="resolution" type="int" setter="set_resolution" getter="get_resolution" default="512">Square texture resolution: 128, 256, 512 or 1024. Changing it clears marks.</member>
+        <member name="scorch_half_life" type="float" setter="set_scorch_half_life" getter="get_scorch_half_life" default="35.0">Scorch strength half-life in seconds.</member>
+        <member name="update_hz" type="float" setter="set_update_hz" getter="get_update_hz" default="15.0">Maximum automatic texture refresh cadence, between 1 and 60 Hz.</member>
+        <member name="wet_half_life" type="float" setter="set_wet_half_life" getter="get_wet_half_life" default="10.0">Wetness half-life in seconds.</member>
+    </members>
+    <constants>
+        <constant name="FOOTPRINT" value="0" enum="MarkKind">Compressed footprint depth.</constant>
+        <constant name="GRASS" value="1" enum="MarkKind">Grass compression and signed push.</constant>
+        <constant name="SCORCH" value="2" enum="MarkKind">Scorch mask.</constant>
+        <constant name="WET" value="3" enum="MarkKind">Wetness mask.</constant>
+    </constants>
+</class>

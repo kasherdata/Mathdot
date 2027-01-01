@@ -1,0 +1,7 @@
+#!/usr/bin/env python
+Import("env")
+Import("env_modules")
+env_ropes = env_modules.Clone()
+obj = []
+env_ropes.add_source_files(obj, "*.cpp")
+env.modules_sources += obj

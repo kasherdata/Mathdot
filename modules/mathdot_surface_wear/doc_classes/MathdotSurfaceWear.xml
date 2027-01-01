@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="MathdotSurfaceWear" inherits="Node" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Explicitly bakes geometry-derived static-prop wear masks into a separate resource.
+	</brief_description>
+	<description>
+		Classifies exactly welded, consistently oriented triangle edges into exposed convex edges and sheltered concave edges. The new mesh preserves source position, normal, tangent, color, UV, UV2, surface names and materials while adding a padded triangle atlas coordinate in CUSTOM0. No automatic changes are made to scenes or imported assets. It is a local geometric approximation, not a weather simulation. Use [method bake] for an in-memory result, or [method save_beside_source] to write a new sibling resource from the inspector. Skinned meshes, blend shapes, existing custom vertex channels, non-triangle surfaces and existing LODs are rejected rather than overwritten.
+	</description>
+	<methods>
+		<method name="bake" qualifiers="const">
+			<return type="MathdotSurfaceWearData" />
+			<description>
+				Creates an independent mesh and linear RGBA8 atlas. Returns null on invalid input or a bounded atlas capacity violation. Exact coincident split vertices are welded for classification only. Non-manifold and ambiguously oriented edges are excluded. No source arrays or material resources are changed.
+			</description>
+		</method>
+		<method name="get_save_button" qualifiers="const">
+			<return type="Callable" />
+			<description>
+				Returns the inspector callback to bake and save a new sibling file.
+			</description>
+		</method>
+		<method name="get_shader_include" qualifiers="static">
+			<return type="ShaderInclude" />
+			<description>
+				Returns a shader include defining independent wear, dirt and top-layer masks with world-space noise. The project can also copy the demonstration include file.
+			</description>
+		</method>
+		<method name="save_beside_source" qualifiers="const">
+			<return type="int" enum="Error" />
+			<description>
+				Writes [code]&lt;asset basename&gt;.wear.res[/code] beside an external project source file. An existing output is refused. Source paths and source files remain unchanged.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="source_mesh" type="Mesh" setter="set_source_mesh" getter="get_source_mesh">
+			Static triangle mesh to bake, with no existing custom vertex channels. Its LODs are left out of the worn copy.
+		</member>
+		<member name="chart_resolution" type="int" setter="set_chart_resolution" getter="get_chart_resolution" default="32">
+			Number of samples per side of a triangle chart, from 8 to 64. A one-texel border is added on every side.
+		</member>
+		<member name="bake_distance" type="float" setter="set_bake_distance" getter="get_bake_distance" default="0.25">
+			Maximum measured crease distance in local mesh units. Material mask distance settings must not exceed this value.
+		</member>
+		<member name="crease_degrees" type="float" setter="set_crease_degrees" getter="get_crease_degrees" default="35.0">
+			Minimum absolute angle between adjacent geometric face normals before an oriented crease can be classified.
+		</member>
+		<member name="boundary_exposed" type="bool" setter="set_boundary_exposed" getter="get_boundary_exposed" default="true">
+			If enabled, genuine open boundary edges are classified as exposed, never sheltered.
+		</member>
+	</members>
+</class>
