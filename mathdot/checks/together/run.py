@@ -4,7 +4,8 @@
     python run.py --engine ..\\..\\..\\bin\\godot.windows.editor.x86_64.console.exe
 
 Writes results.md, results.json and pictures to --out. Rows that are done are skipped when it runs again.
-Without --set, it measures only what should have changed since the last time. --set short has the main view with
+Without --set, it measures the palace: what came in on 31 December. --set changed has what was repaired or made
+cheaper on 30 December, --set short has the main view with
 all features, --set more single features from nearer, --set light3 the bounced light, --set old what was measured
 first, --set all everything.
 """
@@ -27,6 +28,33 @@ SKIN = "mathdot/skin/real_size=true"
 BLUR = "mathdot/motion_blur/enabled=true"
 SQUARE = [TRACED, HAZE, LAMPS, RAYS + "1", BLUR] + LIGHT
 SQUARE_ON = "sky=atmo water=new fire=new relief=1 leaves=1 look=1 cloth=1 ssao=0"
+
+
+# The palace: one switch of 31 December after the other, then all of them, then with the older ones too.
+GLASS = ["mathdot/projectors_in_volumetric_fog=true", "mathdot/correct_area_light_pictures=true"]
+MIRRORS = "mathdot/correct_lamp_size_reflections=true"
+ANGLES = "mathdot/correct_area_light_angles=true"
+SMOKE = "mathdot/half_size_effects/mode=2"
+NEW = GLASS + [MIRRORS, ANGLES, SMOKE]
+OLDER = [TRACED, LAMPS, SKIN, LOOK + "1", RAYS + "1"] + LIGHT
+
+
+def palace_rows():
+    """Stained glass, living clothes, lamps and a light panel in a polished floor, and incense, in one hall."""
+    on = "glass=1 living=1"
+    return [
+        ("palace-1-all-off", "palace", "", [], None),
+        ("palace-2-stained-glass", "palace", "glass=1", GLASS, None),
+        ("palace-3-plant-clothing", "palace", "living=1", [], None),
+        ("palace-4-lamps-in-the-floor", "palace", "", [MIRRORS], None),
+        ("palace-5-area-light-angles", "palace", "", [ANGLES], None),
+        ("palace-6-much-smoke", "palace", "smoke=9", [], None),
+        ("palace-7-much-smoke-half-size", "palace", "smoke=9", [SMOKE], None),
+        ("palace-8-new-ones-together", "palace", on, NEW, None),
+        ("palace-9-with-the-older-ones", "palace", on, NEW + OLDER, None),
+        ("palace-above-1-all-off", "palace", "cam=game", [], None),
+        ("palace-above-2-all-on", "palace", "cam=game " + on, NEW + OLDER, None),
+    ]
 
 
 def changed_rows():
@@ -140,14 +168,15 @@ def light3_rows():
 
 
 def chosen_rows(options):
-    sets = {"changed": changed_rows(), "short": short_rows(), "more": more_rows(), "old": rows(), "light3": light3_rows()}
+    sets = {"palace": palace_rows(), "changed": changed_rows(), "short": short_rows(), "more": more_rows(), "old": rows(), "light3": light3_rows()}
     return list({row[0]: row for row in sum(sets.values(), [])}.values()) if options.set == "all" else sets[options.set]
 
 
 def chosen_clips(options):
     short = [("moving-running-all-on", "square", "cam=game walk=1 " + SQUARE_ON, SQUARE, None)]
     more = [("moving-square-all-on", "square", SQUARE_ON, SQUARE, None)]
-    return {"changed": short, "short": short, "more": more, "old": clips(), "light3": [c for c in clips() if "light2-walk" in c[0]], "all": short + more + clips()}[options.set]
+    palace = [("moving-palace-all-on", "palace", "glass=1 living=1", NEW + OLDER, None)]
+    return {"palace": palace, "changed": short, "short": short, "more": more, "old": clips(), "light3": [c for c in clips() if "light2-walk" in c[0]], "all": palace + short + more + clips()}[options.set]
 
 
 def reflections_cfg(name):
@@ -278,7 +307,12 @@ def clips():
 
 
 def copy_place(place, target):
-    if place == "square":
+    if place == "palace":
+        shutil.copytree(HERE / "palace", target)
+        for check, name in (("stained-glass", "glass"), ("half-size-effects", "smoke")):
+            shutil.copy(CHECKS / check / "main.gd", target / (name + ".gd"))
+        shutil.copy(CHECKS / "living-clothing" / "project" / "main.gd", target / "living.gd")
+    elif place == "square":
         shutil.copytree(HERE / "square", target)
         for f in ("kit.gd", "plain.gd"):
             shutil.copy(CHECKS / "water" / f, target)
@@ -441,7 +475,7 @@ def main():
     p.add_argument("--engine", type=Path, required=True)
     p.add_argument("--drivers", nargs="+", default=["d3d12", "vulkan"] if os.name == "nt" else ["vulkan"])
     p.add_argument("--out", type=Path, default=HERE / "results")
-    p.add_argument("--set", choices=("changed", "short", "more", "old", "light3", "all"), default="changed")
+    p.add_argument("--set", choices=("palace", "changed", "short", "more", "old", "light3", "all"), default="palace")
     p.add_argument("--only", default="", help="only rows whose name contains this")
     p.add_argument("--size", default=None, help="for example 1280x720; the default is 1920x1080")
     p.add_argument("--frames", type=int, default=300, help="frames that are measured")
