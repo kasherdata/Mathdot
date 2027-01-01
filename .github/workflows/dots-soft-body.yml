@@ -51,7 +51,7 @@ jobs:
           test "$(git rev-parse "$LEGACY_EXACT:modules/mathdot/mathdot_flesh_body.cpp")" = 080244b24ede24568351d0236a05678242a9225f
           test "$(git hash-object modules/mathdot/mathdot_flesh_body.cpp)" = 663ccdf18d3273806b44b9ba01f68e37f7c0002a
           test "$(git hash-object modules/mathdot/mathdot_flesh_body.h)" = 47f686b207cce488562e320ea61e00ac96b5d067
-          test "$(git hash-object modules/mathdot/mathdot_flesh_mass_test.h)" = eff6c34c8d6b35180ca014f0dfad8c8b783aa4ba
+          test "$(git hash-object modules/mathdot/mathdot_flesh_mass_test.h)" = 9cbb7197ec16fcbe59af7b1fcad5c301ef9cd6b5
           if ! git cat-file -e "$CORRECTED_EXACT^{commit}"; then git fetch --depth=1 origin "$CORRECTED_EXACT"; fi
           # The test header is in the owner-approved source prefix. Native discovery
           # accepts tests/*.h only; this untracked test-build stub is temporary.

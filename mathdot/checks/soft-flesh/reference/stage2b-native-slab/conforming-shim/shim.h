@@ -48,6 +48,11 @@ inline Vector3::Vector3(const Vector3i &v):x(float(v.x)),y(float(v.y)),z(float(v
 namespace Math {inline bool is_finite(float x){return std::isfinite(x);}inline float floor(float x){return std::floor(x);}}
 template<class T> struct LocalVector {
 	std::vector<T> v;
+	LocalVector()=default;
+	explicit LocalVector(const LocalVector &other):v(other.v){}
+	LocalVector(LocalVector &&)=default;
+	LocalVector &operator=(const LocalVector &)=default;
+	LocalVector &operator=(LocalVector &&)=default;
 	uint32_t size()const{return uint32_t(v.size());}
 	void clear(){v.clear();}
 	bool is_empty()const{return v.empty();}

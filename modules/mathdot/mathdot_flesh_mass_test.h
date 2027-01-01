@@ -317,13 +317,15 @@ TEST_CASE("[MathdotFlesh] Internal slab invalid owner, holder and geometry fails
 	bad = f;
 	bad.mount_stiffness_per_area = 1e12f;
 	refused(bad, skin, triangles); // no promotion through the firm threshold
-	LocalVector<MathdotFleshBody::Skin> broken = skin;
+	LocalVector<MathdotFleshBody::Skin> broken;
+	broken = skin;
 	broken[1].at.z = 0;
 	refused(f, broken, triangles);
 	broken = skin;
 	broken[0].weights[1] = 0.25f;
 	refused(f, broken, triangles);
-	LocalVector<uint32_t> bad_triangles = triangles;
+	LocalVector<uint32_t> bad_triangles;
+	bad_triangles = triangles;
 	SWAP(bad_triangles[0], bad_triangles[1]);
 	refused(f, skin, bad_triangles);
 	bad_triangles = triangles;
