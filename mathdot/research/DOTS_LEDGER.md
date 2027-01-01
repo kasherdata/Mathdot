@@ -554,3 +554,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [google-p2-normalized-cubic-equilibrium-32](google-p2-normalized-cubic-equilibrium-32/README.md)
 - +32 proposed4345/11003,23616 lines; calculated ordinary normalized four Newton passes all8192; naive Cardano fails3327; HOLD actual source audit.
+
+## 2027-01-01 — [gln-direction-aware-texture-sampling](gln-direction-aware-texture-sampling/README.md)
+- +12 explicit1339 lines canonical unchanged; calculated selected Latin lattice RMS.109 vs ordinary analytic residual.080; HOLD authored frequency only.
+
+## 2027-01-01 — [grh-lib-affine-orbit-drift](grh-lib-affine-orbit-drift/README.md)
+- +8 proposed350/495,2000 lines; calculated ordinary indexed absolute orbit avoids23mm accumulated motion drift; REJECT new affine blend.
+
+## 2027-01-01 — [google-p2-gaussian-cubature-32](google-p2-gaussian-cubature-32/README.md)
+- +32 proposed4377/11003,27964 lines; calculated five-point Gaussian cubature sometimes helps but exact analytic convolution superior; HOLD.
