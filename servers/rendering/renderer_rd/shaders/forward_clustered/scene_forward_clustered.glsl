@@ -1051,6 +1051,13 @@ layout(location = 2) out vec2 motion_vector;
 
 #include "../scene_forward_aa_inc.glsl"
 
+#ifdef LIGHT_SPOTS_USED
+// Gas and smoke: eight places along the line of sight. The first two columns say how far each lies
+// behind LIGHT_VERTEX in meters, the other two how much of the smoke that is seen is there.
+highp mat4 light_spots = mat4(0.0);
+vec3 light_spots_way = vec3(0.0, 0.0, -1.0);
+#endif
+
 #if !defined(MODE_RENDER_DEPTH) && !defined(MODE_UNSHADED)
 
 // Default to SPECULAR_SCHLICK_GGX.
@@ -1404,6 +1411,9 @@ void fragment_shader(in SceneData scene_data) {
 
 #ifdef LIGHT_VERTEX_USED
 	vertex = light_vertex;
+#if defined(LIGHT_SPOTS_USED) && !defined(MODE_RENDER_DEPTH) && !defined(MODE_UNSHADED)
+	light_spots_way = projection_matrix[3][3] == 0.0 ? normalize(vertex) : vec3(0.0, 0.0, -1.0);
+#endif
 #ifdef USE_MULTIVIEW
 	vec3 view = -normalize(vertex - eye_offset);
 #else
@@ -1418,6 +1428,17 @@ void fragment_shader(in SceneData scene_data) {
 #endif // NORMAL_USED
 
 #ifndef USE_SHADOW_TO_OPACITY
+
+#if defined(SHADOW_BY_ALPHA_USED) && defined(MODE_RENDER_DEPTH) && !defined(MODE_RENDER_MATERIAL) && !defined(MODE_RENDER_SDF)
+	// Only drawn into shadow maps: as many dots as the thing is dense, in Bayer's order.
+	{
+		ivec2 d = ivec2(gl_FragCoord.xy) & 3;
+		int order = (((d.x ^ d.y) & 1) << 3) | ((d.y & 1) << 2) | ((d.x ^ d.y) & 2) | ((d.y & 2) >> 1);
+		if (alpha < (float(order) + 0.5) / 16.0) {
+			discard;
+		}
+	}
+#endif
 
 #ifdef ALPHA_SCISSOR_USED
 #ifdef MODE_RENDER_MATERIAL
@@ -2979,6 +3000,12 @@ void fragment_shader(in SceneData scene_data) {
 			}
 #endif
 
+#if defined(LIGHT_SPOTS_USED) && !defined(SHADOWS_DISABLED)
+			if (directional_lights.data[i].shadow_opacity > 0.001) {
+				shadow = sun_on_spots(i, vertex);
+			}
+#endif
+
 			blur_shadow(shadow);
 
 #ifdef DEBUG_DRAW_PSSM_SPLITS
@@ -3490,7 +3517,12 @@ void fragment_shader(in SceneData scene_data) {
 #endif //USE_NO_SHADING
 
 #ifndef FOG_DISABLED
+#if defined(LIGHT_SPOTS_USED) && defined(PREMUL_ALPHA_USED)
+	// The fog before the smoke hides only what the smoke shows. Where one sees through the smoke, the fog is in the picture already.
+	frag_color.rgb = frag_color.rgb * fog.a + fog.rgb * alpha;
+#else
 	frag_color.rgb = frag_color.rgb * fog.a + fog.rgb;
+#endif
 #endif //!FOG_DISABLED
 
 #if defined(PREMUL_ALPHA_USED) && !defined(MODE_RENDER_DEPTH)

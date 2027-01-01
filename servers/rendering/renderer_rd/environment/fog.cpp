@@ -1106,6 +1106,7 @@ void Fog::volumetric_fog_update(const VolumetricFogSettings &p_settings, const P
 
 	params.fog_frustum_end = fog_end;
 	params.use_projectors = GLOBAL_GET_CACHED(bool, "rendering/mathdot/projectors_in_volumetric_fog");
+	params.smoke_light = GLOBAL_GET_CACHED(bool, "rendering/mathdot/smoke_light/enabled") ? 1.0 + GLOBAL_GET_CACHED(int, "rendering/mathdot/smoke_light/fog_steps") : 0.0;
 
 	Color ambient_color = RendererSceneRenderRD::get_singleton()->environment_get_ambient_light(p_settings.env).srgb_to_linear();
 	params.ambient_color[0] = ambient_color.r;

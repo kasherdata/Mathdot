@@ -399,6 +399,12 @@ bool LightStorage::light_wants_small_shadow(RID p_light) const {
 			(int(GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/small_maps_per_frame")) > 0 || int(GLOBAL_GET_CACHED(int, "rendering/mathdot/lamp_shadows/full_maps")) > 0);
 }
 
+void LightStorage::light_instance_set_smoke(RID p_light_instance, int p_pass, bool p_smoke) {
+	LightInstance *light_instance = light_instance_owner.get_or_null(p_light_instance);
+	ERR_FAIL_NULL(light_instance);
+	light_instance->smoke_passes = (light_instance->smoke_passes & ~(1u << p_pass)) | (p_smoke ? 1u << p_pass : 0u);
+}
+
 void LightStorage::light_instance_set_full_shadow_map(RID p_light_instance, bool p_enabled) {
 	LightInstance *light_instance = light_instance_owner.get_or_null(p_light_instance);
 	ERR_FAIL_NULL(light_instance);
@@ -757,6 +763,7 @@ void LightStorage::update_light_buffers(RenderDataRD *p_render_data, const Paged
 	ForwardIDStorage *forward_id_storage = ForwardIDStorage::get_singleton();
 	RendererRD::TextureStorage *texture_storage = RendererRD::TextureStorage::get_singleton();
 
+	const bool smoke_light = GLOBAL_GET_CACHED(bool, "rendering/mathdot/smoke_light/enabled");
 	Transform3D inverse_transform = p_camera_transform.affine_inverse();
 
 	r_directional_light_count = 0;
@@ -1292,6 +1299,21 @@ void LightStorage::update_light_buffers(RenderDataRD *p_render_data, const Paged
 			light_data.lamp_shadow = 1.0;
 			light_data.small_shadow = 1.0;
 			light_data.shadow_opacity = 0.0;
+		}
+
+		// The fog remembers many frames. Where a light moves, it has to forget faster.
+		const uint64_t frame = RSG::rasterizer->get_frame_number();
+		if (light_instance->place_frame != frame) {
+			light_instance->moves = light_instance->place_frame == 0 || light_instance->place.distance_to(light_transform.origin) > 0.002;
+			light_instance->place = light_transform.origin;
+			light_instance->place_frame = frame;
+		}
+		if (light_instance->smoke_passes != 0 && smoke_light) {
+			const bool cube = type == RSE::LIGHT_OMNI && light->omni_shadow_mode == RSE::LIGHT_OMNI_SHADOW_CUBE;
+			light_data.lamp_shadow = light_data.lamp_shadow > 0.5 ? (cube ? 2.0 : 3.0) : (cube ? -1.0 : -2.0);
+		}
+		if (light_instance->moves && smoke_light) {
+			light_data.small_shadow = light_data.small_shadow > 0.5 ? 2.0 : -1.0;
 		}
 
 		light_instance->cull_mask = light->cull_mask;

@@ -3492,6 +3492,19 @@
 		<member name="rendering/mathdot/skin/scale" type="float" setter="" getter="" default="1.0">
 			How far light spreads compared to skin of real size. Use this for a world that isn't built in meters, or for a softer look. Only effective if [member rendering/mathdot/skin/real_size] is [code]true[/code].
 		</member>
+		<member name="rendering/mathdot/smoke_light/enabled" type="bool" setter="" getter="" default="false">
+			If [code]true[/code], lamps and glowing spells cast beams and shadows through everything that floats in the air:
+			- The gas of [MathdotFire3D] is lit in eight places along each line of sight instead of one, and fog lies over it.
+			- A lamp's light is dimmed by thick fog and by each [FogVolume] on its way, so they have a dark side and a shadow in the air behind them, see [member rendering/mathdot/smoke_light/fog_steps].
+			- A moving lamp leaves no trail of light in volumetric fog.
+			- Lights draw their shadow map again while gas moves in their light, and the dots that smoke leaves in a shadow map are smoothed away.
+			- See-through things get the shadows of lamps whose shadows come from [member rendering/mathdot/lamp_shadows/enabled].
+			Lamps need a shadow map for this, or [member rendering/mathdot/lamp_shadows/enabled]. To let flat pictures of smoke cast a shadow, turn on [member BaseMaterial3D.shadow_by_alpha] in their material.
+			[b]Note:[/b] Only effective in the Forward+ rendering method. [MathdotFire3D] nodes take over a change when they enter the scene.
+		</member>
+		<member name="rendering/mathdot/smoke_light/fog_steps" type="int" setter="" getter="" default="6">
+			In how many places the density of volumetric fog is checked between a lamp and each place that it lights. More makes the shadows of small [FogVolume]s more exact. With [code]0[/code], lamps shine through fog of any thickness as if it weren't there, which is faster. The fog outside the picture counts as [member Environment.volumetric_fog_density].
+		</member>
 		<member name="rendering/mathdot/soft_sun_shadow_blend" type="float" setter="" getter="" default="1.0">
 			[b]Mathdot:[/b] How much of a shadow map's length is used to blend into the next one, for a [DirectionalLight3D] with [member Light3D.light_angular_distance] above 0 and [member DirectionalLight3D.directional_shadow_blend_splits] on. At [code]1.0[/code], as in Godot, the blend covers the whole length, so nearly every pixel reads two shadow maps and near objects partly show the blurrier second one. At [code]0.1[/code] it covers the last tenth, like shadows without a light size: fewer reads and sharper shadows near the camera. This changes the picture slightly. Very low values can show a line where the maps meet. Only used by the Forward+ renderer. Read at startup; restart required.
 		</member>

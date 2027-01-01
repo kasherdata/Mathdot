@@ -1061,6 +1061,9 @@ uint32_t RenderForwardClustered::_setup_environment(const RenderDataRD *p_render
 		// The same in the depth pass and in the color pass, or things get holes.
 		scene_state.ubo.ss_effects_flags |= SCREEN_SPACE_EFFECTS_FLAGS_MOVING_ALPHA_HASH;
 	}
+	if (GLOBAL_GET_CACHED(bool, "rendering/mathdot/smoke_light/enabled")) {
+		scene_state.ubo.ss_effects_flags |= SCREEN_SPACE_EFFECTS_FLAGS_SMOKE_LIGHT;
+	}
 
 	if (uniform_buffer_index >= scene_state.implementation_uniform_buffers.size()) {
 		uint32_t from = scene_state.implementation_uniform_buffers.size();
@@ -3189,6 +3192,18 @@ void RenderForwardClustered::_render_shadow_pass(RID p_light, RID p_shadow_atlas
 
 	RID base = light_storage->light_instance_get_base_light(p_light);
 
+	if (light_storage->light_get_type(base) != RSE::LIGHT_DIRECTIONAL && GLOBAL_GET_CACHED(bool, "rendering/mathdot/smoke_light/enabled")) {
+		// Smoke is drawn as dots. Where there are some, the map is read with a filter that hides them.
+		bool smoke = false;
+		for (uint64_t i = 0; i < p_instances.size() && !smoke; i++) {
+			const GeometryInstanceForwardClustered *inst = static_cast<const GeometryInstanceForwardClustered *>(p_instances[i]);
+			for (const GeometryInstanceSurfaceDataCache *surf = inst->surface_caches; surf && !smoke; surf = surf->next) {
+				smoke = surf->shader && surf->shader->shadow_by_alpha;
+			}
+		}
+		light_storage->light_instance_set_smoke(p_light, p_pass, smoke);
+	}
+
 	Rect2i atlas_rect;
 	uint32_t atlas_size = 1;
 	RID atlas_fb;
@@ -4839,6 +4854,8 @@ void RenderForwardClustered::_geometry_instance_add_surface_with_material(Geomet
 		flags |= GeometryInstanceSurfaceDataCache::FLAG_PASS_ALPHA;
 		if (p_material->shader_data->uses_depth_in_alpha_pass()) {
 			flags |= GeometryInstanceSurfaceDataCache::FLAG_PASS_DEPTH;
+			flags |= GeometryInstanceSurfaceDataCache::FLAG_PASS_SHADOW;
+		} else if (p_material->shader_data->shadow_by_alpha) {
 			flags |= GeometryInstanceSurfaceDataCache::FLAG_PASS_SHADOW;
 		}
 	} else {

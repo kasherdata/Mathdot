@@ -2,7 +2,12 @@ shader_type spatial;
 // Draws the gas as a real volume: walks through it along each line of sight.
 // The engine's own light loop then lights the smoke, at the place where most of
 // it is seen. Six stored directions say how much light gets there from each side.
+#ifdef SMOKE_LIGHT
+// Lit in eight places along the line of sight, so that beams and shadows show inside the smoke. Fog lies over it.
+render_mode blend_premul_alpha, cull_front, depth_draw_never, depth_test_disabled, specular_disabled;
+#else
 render_mode blend_premul_alpha, cull_front, depth_draw_never, depth_test_disabled, fog_disabled, specular_disabled;
+#endif
 
 uniform highp sampler3D gas_map : filter_linear, repeat_disable, hint_default_transparent;
 uniform sampler3D plus_map : filter_linear, repeat_disable, hint_default_transparent;
@@ -90,6 +95,15 @@ void fragment() {
 	// Neighboring pixels start at different depths, so layers don't show.
 	float start = fract(52.9829189 * fract(dot(floor(FRAGCOORD.xy), vec2(0.06711056, 0.00583715))));
 	float at = from + stride * start;
+#ifdef SMOKE_LIGHT
+	// Eight pieces of the way, each with one place in the middle of what is seen of it.
+	float spot_at[8];
+	float spot_share[8];
+	for (int i = 0; i < 8; i++) {
+		spot_at[i] = 0.0;
+		spot_share[i] = 0.0;
+	}
+#endif
 
 	float clear = 1.0;
 	vec3 shine = vec3(0.0);
@@ -122,6 +136,11 @@ void fragment() {
 			shine += smoke_color * mix(flame_middle, tone_color, gas.a * tone_amount) * (p.w * glow_on_smoke * flame_energy * mine);
 			seen += mine;
 			seen_at += mine * at;
+#ifdef SMOKE_LIGHT
+			int piece = min(i * 8 / steps, 7);
+			spot_share[piece] += mine;
+			spot_at[piece] += mine * at;
+#endif
 			plus += p.xyz * mine;
 			minus += m * mine;
 			clear *= pass;
@@ -143,6 +162,17 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(open_side, 0.0)).xyz);
 	AO = dot(open_plus + open_minus, vec3(1.0 / 6.0));
 	LIGHT_VERTEX = eye_view + way_view * (seen > 1e-5 ? seen_at * one : (from + to) * 0.5);
+#ifdef SMOKE_LIGHT
+	float middle = seen > 1e-5 ? seen_at * one : 0.0;
+	for (int i = 0; i < 8; i++) {
+		spot_at[i] /= max(spot_share[i], 1e-7);
+	}
+	LIGHT_SPOTS = mat4(
+			vec4(spot_at[0], spot_at[1], spot_at[2], spot_at[3]) - middle,
+			vec4(spot_at[4], spot_at[5], spot_at[6], spot_at[7]) - middle,
+			vec4(spot_share[0], spot_share[1], spot_share[2], spot_share[3]) * one,
+			vec4(spot_share[4], spot_share[5], spot_share[6], spot_share[7]) * one);
+#endif
 	// The flames' own light on this smoke is already in the glow. The lamp stands for a
 	// whole fire, so close to it the smoke would get far too much from that one point.
 	vec3 lamp_way = (VIEW_MATRIX * MODEL_MATRIX * vec4(own_lamp.xyz, 1.0)).xyz - LIGHT_VERTEX;

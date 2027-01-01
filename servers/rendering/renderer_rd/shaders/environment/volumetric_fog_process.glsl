@@ -192,7 +192,7 @@ layout(set = 0, binding = 15, std140) uniform Params {
 
 	vec2 sky_border_size;
 	bool use_projectors;
-	float pad;
+	float smoke_light; // 0 is off, else one more than the number of places to check between a lamp and a cell.
 
 	mat3x4 cam_rotation;
 	mat4 to_prev_view;
@@ -299,6 +299,48 @@ const vec3 halton_map[TEMPORAL_FRAMES] = vec3[](
 // Higher values will make light in volumetric fog fade out sooner when it's occluded by shadow.
 const float INV_FOG_FADE = 10.0;
 
+#ifdef MODE_DENSITY
+// How much of a lamp's light gets past what its shadow map holds.
+float fog_shadow(vec2 uv, float z, float inv_range) {
+	if (params.smoke_light > 0.5) {
+		// Smoke is dots in a shadow map. Compare four of them one by one instead of their average depth.
+		vec4 depth = textureGather(sampler2D(shadow_atlas, linear_sampler), uv, 0);
+		return dot(exp(min(vec4(0.0), z - depth) / inv_range * INV_FOG_FADE), vec4(0.25));
+	}
+	float depth = texture(sampler2D(shadow_atlas, linear_sampler), uv).r;
+	return exp(min(0.0, (z - depth)) / inv_range * INV_FOG_FADE);
+}
+
+// Thick fog and FogVolumes dim a lamp on its way. Their density is known from the last frame, where the camera saw it.
+float fog_lets_through(vec3 from, vec3 to) {
+	int steps = int(params.smoke_light + 0.5) - 1;
+	if (steps <= 0) {
+		return 1.0;
+	}
+	float sum = 0.0;
+	for (int i = 0; i < steps; i++) {
+		vec3 place = (params.to_prev_view * vec4(mix(from, to, (float(i) + 0.5) / float(steps)), 1.0)).xyz;
+		place.y = -place.y;
+		place.z /= -params.fog_frustum_end;
+		float density = params.base_density;
+		if (place.z > 0.0 && place.z < 1.0) {
+			place.xy /= mix(params.fog_frustum_size_begin, params.fog_frustum_size_end, vec2(place.z));
+			place.xy = place.xy * 0.5 + 0.5;
+			if (all(greaterThan(place.xy, vec2(0.0))) && all(lessThan(place.xy, vec2(1.0)))) {
+				place.z = pow(place.z, 1.0 / params.detail_spread);
+				density = textureLod(sampler3D(prev_density_texture, linear_sampler), place, 0.0).a;
+			}
+		}
+		sum += density;
+	}
+	return exp(-sum * distance(from, to) / float(steps));
+}
+
+bool lamp_moves(float small_shadow) {
+	return abs(small_shadow - 0.5) > 1.0;
+}
+#endif
+
 void main() {
 	vec3 fog_cell_size = 1.0 / vec3(params.fog_volume_size);
 
@@ -332,6 +374,7 @@ void main() {
 
 	vec4 reprojected_density = vec4(0.0);
 	float reproject_amount = 0.0;
+	vec3 view_center = view_pos;
 
 	if (params.use_temporal_reprojection) {
 		vec3 prev_view = (params.to_prev_view * vec4(view_pos, 1.0)).xyz;
@@ -350,6 +393,7 @@ void main() {
 
 			reprojected_density = textureLod(sampler3D(prev_density_texture, linear_sampler), prev_view, 0.0);
 			reproject_amount = params.temporal_blend;
+			view_center = view_pos;
 
 			// Since we can reproject, now we must jitter the current view pos.
 			// This is done here because cells that can't reproject should not jitter.
@@ -372,6 +416,14 @@ void main() {
 	uint cluster_z = uint(clamp((abs(view_pos.z) / params.z_far) * 32.0, 0.0, 31.0));
 
 	vec3 total_light = vec3(0.0);
+	float moving_light = 0.0;
+	// The light of a lamp, averaged over its own cell, stays finite. Without this, a cell that a moving lamp is in flashes.
+	float cell_spread = 0.0;
+	if (params.smoke_light > 0.5) {
+		vec2 across = 2.0 * mix(params.fog_frustum_size_begin, params.fog_frustum_size_end, clamp(-view_pos.z / params.fog_frustum_end, 0.0, 1.0)) * fog_cell_size.xy;
+		float along = get_depth_at_pos(fog_cell_size.z, pos.z + 1) - get_depth_at_pos(fog_cell_size.z, pos.z);
+		cell_spread = (dot(across, across) + along * along) / 24.0;
+	}
 
 	float total_density = params.base_density;
 #ifdef NO_IMAGE_ATOMICS
@@ -496,15 +548,18 @@ void main() {
 					//}
 
 					vec3 light_pos = omni_lights.data[light_index].position;
+					// What moves can't rely on earlier frames to smooth out the jitter, so it gets none.
+					bool moves = lamp_moves(omni_lights.data[light_index].small_shadow);
+					vec3 view_pos = moves ? view_center : view_pos;
 					float d = distance(omni_lights.data[light_index].position, view_pos);
 					float shadow_attenuation = 1.0;
 
 					if (omni_lights.data[light_index].volumetric_fog_energy > 0.001 && d * omni_lights.data[light_index].inv_radius < 1.0) {
-						float attenuation = get_omni_attenuation(d, omni_lights.data[light_index].inv_radius, omni_lights.data[light_index].attenuation);
+						float attenuation = get_omni_attenuation(moves ? sqrt(d * d + cell_spread) : d, omni_lights.data[light_index].inv_radius, omni_lights.data[light_index].attenuation);
 
 						vec3 light = omni_lights.data[light_index].color;
 
-						float shadow_opacity = max(omni_lights.data[light_index].shadow_opacity, omni_lights.data[light_index].small_shadow);
+						float shadow_opacity = max(omni_lights.data[light_index].shadow_opacity, min(omni_lights.data[light_index].small_shadow, 1.0));
 						if (shadow_opacity > 0.001) {
 							//has shadow
 							vec4 uv_rect = omni_lights.data[light_index].atlas_rect;
@@ -527,9 +582,15 @@ void main() {
 							pos.xy = pos.xy * 0.5 + 0.5;
 							pos.xy = uv_rect.xy + pos.xy * uv_rect.zw;
 
-							float depth = texture(sampler2D(shadow_atlas, linear_sampler), pos.xy).r;
-
-							shadow_attenuation = mix(1.0 - shadow_opacity, 1.0, exp(min(0.0, (pos.z - depth)) / omni_lights.data[light_index].inv_radius * INV_FOG_FADE));
+							shadow_attenuation = mix(1.0 - shadow_opacity, 1.0, fog_shadow(pos.xy, pos.z, omni_lights.data[light_index].inv_radius));
+						}
+						if (params.smoke_light > 0.5) {
+							if (moves) {
+								moving_light += dot(light, vec3(0.3333)) * attenuation * omni_lights.data[light_index].volumetric_fog_energy * 0.0796;
+							}
+							if (shadow_attenuation * attenuation > 0.0001) {
+								shadow_attenuation *= fog_lets_through(view_pos, light_pos);
+							}
 						}
 						total_light += light * attenuation * shadow_attenuation * henyey_greenstein(dot(safe_normalize(light_pos - view_pos), safe_normalize(view_pos)), params.phase_g) * omni_lights.data[light_index].volumetric_fog_energy;
 					}
@@ -564,12 +625,14 @@ void main() {
 					uint light_index = 32 * i + bit;
 
 					vec3 light_pos = spot_lights.data[light_index].position;
+					bool moves = lamp_moves(spot_lights.data[light_index].small_shadow);
+					vec3 view_pos = moves ? view_center : view_pos;
 					vec3 light_rel_vec = spot_lights.data[light_index].position - view_pos;
 					float d = length(light_rel_vec);
 					float shadow_attenuation = 1.0;
 
 					if (spot_lights.data[light_index].volumetric_fog_energy > 0.001 && d * spot_lights.data[light_index].inv_radius < 1.0) {
-						float attenuation = get_omni_attenuation(d, spot_lights.data[light_index].inv_radius, spot_lights.data[light_index].attenuation);
+						float attenuation = get_omni_attenuation(moves ? sqrt(d * d + cell_spread) : d, spot_lights.data[light_index].inv_radius, spot_lights.data[light_index].attenuation);
 
 						vec3 spot_dir = spot_lights.data[light_index].direction;
 						float cone_angle = spot_lights.data[light_index].cone_angle;
@@ -593,9 +656,7 @@ void main() {
 
 							vec3 pos = vec3(splane.xy * spot_lights.data[light_index].atlas_rect.zw + spot_lights.data[light_index].atlas_rect.xy, splane.z);
 
-							float depth = texture(sampler2D(shadow_atlas, linear_sampler), pos.xy).r;
-
-							shadow_attenuation = mix(1.0 - shadow_opacity, 1.0, exp(min(0.0, (pos.z - depth)) / spot_lights.data[light_index].inv_radius * INV_FOG_FADE));
+							shadow_attenuation = mix(1.0 - shadow_opacity, 1.0, fog_shadow(pos.xy, pos.z, spot_lights.data[light_index].inv_radius));
 
 							if (params.use_projectors && spot_lights.data[light_index].projector_rect != vec4(0.0)) {
 								// Mathdot: The picture that the light projects, averaged over about the size of this cell.
@@ -608,6 +669,14 @@ void main() {
 								float lod = log2(max(max(texels.x, texels.y), 1.0));
 								vec4 projected = textureLod(sampler2D(decal_atlas_srgb, linear_sampler_with_mipmaps), clamp(splane.xy, 0.0, 1.0) * rect.zw + rect.xy, lod);
 								light *= projected.rgb * projected.a;
+							}
+						}
+						if (params.smoke_light > 0.5) {
+							if (moves) {
+								moving_light += dot(light, vec3(0.3333)) * attenuation * spot_lights.data[light_index].volumetric_fog_energy * 0.0796;
+							}
+							if (shadow_attenuation * attenuation > 0.0001) {
+								shadow_attenuation *= fog_lets_through(view_pos, light_pos);
 							}
 						}
 						total_light += light * attenuation * shadow_attenuation * henyey_greenstein(dot(safe_normalize(light_rel_vec), safe_normalize(view_pos)), params.phase_g) * spot_lights.data[light_index].volumetric_fog_energy;
@@ -829,7 +898,12 @@ void main() {
 	if (is_final_density_invalid) {
 		final_density = is_reprojected_density_invalid ? vec4(0.0) : reprojected_density;
 	} else if (!is_reprojected_density_invalid) {
-		final_density = mix(final_density, reprojected_density, reproject_amount);
+		vec4 remember = vec4(reproject_amount);
+		if (moving_light > 0.0) {
+			// Counted without shadows and wherever it reaches, so that the place it has just left forgets it too.
+			remember.rgb *= 1.0 - moving_light / (moving_light + dot(total_light, vec3(0.3333)) * 0.25 + 1e-6);
+		}
+		final_density = mix(final_density, reprojected_density, remember);
 	}
 	final_density = clamp(final_density, vec4(0.0), vec4(65504.0));
 

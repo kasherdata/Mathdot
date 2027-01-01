@@ -184,7 +184,7 @@ private:
 
 			float sky_border_size[2];
 			uint32_t use_projectors; // Mathdot: spot lights color the fog with their projector texture.
-			float pad;
+			float smoke_light;
 
 			float cam_rotation[12];
 			float to_prev_view[16];

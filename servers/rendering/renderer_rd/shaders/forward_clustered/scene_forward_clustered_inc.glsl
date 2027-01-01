@@ -214,6 +214,7 @@ layout(set = 0, binding = 2) uniform sampler shadow_sampler;
 #define SCREEN_SPACE_EFFECTS_FLAGS_USE_LAMP_SHADOWS (1 << 7)
 #define SCREEN_SPACE_EFFECTS_FLAGS_REAL_SKIN (1 << 8)
 #define SCREEN_SPACE_EFFECTS_FLAGS_MOVING_ALPHA_HASH (1 << 9)
+#define SCREEN_SPACE_EFFECTS_FLAGS_SMOKE_LIGHT (1 << 10)
 
 layout(set = 0, binding = 3, std430) restrict readonly buffer OmniLights {
 	LightData data[];

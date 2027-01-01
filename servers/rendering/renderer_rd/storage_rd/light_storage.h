@@ -125,6 +125,10 @@ private:
 		uint32_t cull_mask = 0;
 		uint32_t light_directional_index = 0;
 		bool full_shadow_map = false; // Chosen by Mathdot's lamp shadows.
+		bool moves = false; // Since the last frame, for volumetric fog.
+		uint32_t smoke_passes = 0; // In which parts of its shadow map smoke is drawn as dots.
+		Vector3 place;
+		uint64_t place_frame = 0;
 
 		Rect2 directional_rect;
 
@@ -158,7 +162,7 @@ private:
 		float shadow_opacity;
 
 		float lamp_shadow; // 1 if the light has no shadow map and may take part in the lamp shadows.
-		float small_shadow; // 1 if it has a small one for what the camera doesn't see.
+		float small_shadow; // 1 if it has a small one for what the camera doesn't see. 2 or -1 if it has one or not, and moves.
 		float atlas_rect[4]; // in omni, used for atlas uv, in spot, used for projector uv
 		float shadow_matrix[16];
 		float shadow_bias;
@@ -604,6 +608,7 @@ public:
 
 	virtual bool light_wants_small_shadow(RID p_light) const override;
 	virtual void light_instance_set_full_shadow_map(RID p_light_instance, bool p_enabled) override;
+	void light_instance_set_smoke(RID p_light_instance, int p_pass, bool p_smoke);
 	bool has_lamps_without_full_map(const PagedArray<RID> &p_lights) const;
 	virtual bool light_instance_has_shadow_map(RID p_light_instance, RID p_shadow_atlas) override { return shadow_atlas_owns_light_instance(p_shadow_atlas, p_light_instance); }
 

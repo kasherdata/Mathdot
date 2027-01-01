@@ -3703,6 +3703,9 @@ void RenderingServer::init() {
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/lamp_shadows/thickness", PROPERTY_HINT_RANGE, "0.05,2,0.01,or_greater,suffix:m"), 0.4f);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/lamp_shadows/lamp_size", PROPERTY_HINT_RANGE, "0,1,0.01,or_greater,suffix:m"), 0.08f);
 
+	GLOBAL_DEF("rendering/mathdot/smoke_light/enabled", false);
+	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/mathdot/smoke_light/fog_steps", PROPERTY_HINT_RANGE, "0,16,1"), 6);
+
 	GLOBAL_DEF("rendering/mathdot/clean_edges/enabled", false);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/clean_edges/frames", PROPERTY_HINT_RANGE, "4,32,1"), 16.0f);
 	GLOBAL_DEF(PropertyInfo(Variant::FLOAT, "rendering/mathdot/clean_edges/sharpness", PROPERTY_HINT_RANGE, "0,2,0.05"), 0.2f);

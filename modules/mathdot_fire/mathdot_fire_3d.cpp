@@ -31,6 +31,7 @@
 #include "mathdot_fire_3d.h"
 
 #include "core/config/engine.h"
+#include "core/config/project_settings.h"
 #include "core/object/class_db.h"
 #include "fire_shaders.gen.h"
 #include "scene/3d/camera_3d.h"
@@ -54,11 +55,18 @@ static HashMap<String, ObjectID> shared_gas;
 static Ref<Shader> _get_shader(int p_which) {
 	// The nodes' materials keep the shaders alive.
 	static ObjectID kept[4];
+	static bool kept_smoke_light[4] = {};
+	const bool smoke_light = p_which < 2 && GLOBAL_GET("rendering/mathdot/smoke_light/enabled") && RenderingServer::get_singleton()->get_current_rendering_method() == "forward_plus";
 	Ref<Shader> shader = Ref<Shader>(ObjectDB::get_instance<Shader>(kept[p_which]));
-	if (shader.is_null()) {
+	if (shader.is_null() || kept_smoke_light[p_which] != smoke_light) {
 		const unsigned char *codes[4] = { fire_volume_gdshader, fire_shadow_gdshader, fire_sparks_gdshader, fire_haze_gdshader };
 		shader.instantiate();
-		shader->set_code(String::utf8((const char *)codes[p_which]));
+		String code = String::utf8((const char *)codes[p_which]);
+		if (smoke_light) {
+			code = code.replace_first("shader_type spatial;", "shader_type spatial;\n#define SMOKE_LIGHT");
+		}
+		shader->set_code(code);
+		kept_smoke_light[p_which] = smoke_light;
 		kept[p_which] = shader->get_instance_id();
 	}
 	return shader;
@@ -266,6 +274,7 @@ void MathdotFire3D::_update_look() {
 	haze_material->set_shader_parameter("haze_size", MAX(heat_haze_size, 0.001f));
 	haze_material->set_shader_parameter("detail_rise", detail_rise);
 	haze_material->set_shader_parameter("has_floor", on_floor ? 1.0 : 0.0);
+	shadow_material->set_shader_parameter("has_floor", on_floor ? 1.0 : 0.0);
 	spark_material->set_shader_parameter("spark_color", spark_color);
 	spark_material->set_shader_parameter("spark_energy", spark_energy);
 	spark_material->set_shader_parameter("spark_size", spark_size);
@@ -490,6 +499,7 @@ void MathdotFire3D::_update_lamp(double p_delta) {
 	}
 	const Vector3 in_box = lamp->get_position() - volume->get_position();
 	volume_material->set_shader_parameter("own_lamp", Vector4(in_box.x, in_box.y, in_box.z, MIN(box_size.x, box_size.z) * 0.35));
+	shadow_material->set_shader_parameter("own_lamp", Vector4(in_box.x, in_box.y, in_box.z, MIN(box_size.x, box_size.z) * 0.35));
 }
 
 void MathdotFire3D::_notification(int p_what) {

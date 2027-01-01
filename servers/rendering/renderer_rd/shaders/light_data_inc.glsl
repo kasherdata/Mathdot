@@ -20,8 +20,8 @@ struct LightData { //this structure needs to be as packed as possible
 
 	float specular_amount;
 	float shadow_opacity;
-	float lamp_shadow; // 1 if the light has no shadow map and may take part in the lamp shadows.
-	float small_shadow; // 1 if it has a small one for what the camera doesn't see.
+	float lamp_shadow; // 1 if the light has no shadow map and may take part in the lamp shadows. 2 or -1 if it may or not, and smoke is in its map. 3 or -2 if that map didn't go through a cube.
+	float small_shadow; // 1 if it has a small one for what the camera doesn't see. 2 or -1 if it has one or not, and moves.
 
 	vec4 atlas_rect; // rect in the shadow atlas
 	mat4 shadow_matrix;

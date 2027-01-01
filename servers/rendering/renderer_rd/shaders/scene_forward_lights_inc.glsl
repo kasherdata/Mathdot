@@ -709,6 +709,141 @@ void hair_light_from_spot(uint idx, vec3 vertex, float z_near, float taa_frame_c
 }
 #endif
 
+#if defined(LIGHT_SPOTS_USED) || defined(LAMP_SHADOWS_USED)
+// Omni lights with the default shadow mode are drawn into a cube first. This is how many texels of the final map one of the cube's covers.
+float omni_dot_size(uint idx, vec3 way) {
+	if (abs(omni_lights.data[idx].lamp_shadow - 0.5) > 2.0) {
+		return 1.0; // Drawn as two paraboloids.
+	}
+	float side = max(max(abs(way.x), abs(way.y)), abs(way.z));
+	return max(2.0 * side * sqrt(side) / (1.0 + abs(way.z)), 1.0);
+}
+
+#ifndef SHADOWS_DISABLED
+// Shadows of smoke are dots in Bayer's order, which repeats after four. Four by four reads, one dot apart,
+// see each dot of the pattern once wherever they start, so it can't be seen.
+half smoke_shadow(vec2 uv, float depth, vec4 uv_rect, float dot_size) {
+	vec2 texel = scene_data_block.data.shadow_atlas_pixel_size;
+	vec2 from = uv_rect.xy + texel;
+	vec2 to = uv_rect.xy + uv_rect.zw - texel;
+	float sum = 0.0;
+	for (int i = 0; i < 16; i++) {
+		vec2 place = uv + (vec2(i & 3, i >> 2) - 1.5) * dot_size * texel;
+		sum += textureProj(sampler2DShadow(shadow_atlas, shadow_sampler), vec4(clamp(place, from, to), depth, 1.0));
+	}
+	return half(sum / 16.0);
+}
+#endif
+
+// Whether the light of a lamp gets to a place in the air, read once from its shadow map, also from the small ones
+// of the lamp shadows. turn moves the spot by some texels: shadows of smoke are dots, and several reads see more of them.
+float omni_reaches(uint idx, vec3 place, vec2 turn) {
+	vec4 uv_rect = omni_lights.data[idx].atlas_rect;
+	vec3 local_vert = (omni_lights.data[idx].shadow_matrix * vec4(place, 1.0)).xyz;
+	float shadow_len = length(local_vert);
+	vec3 way = local_vert / max(shadow_len, 1e-5);
+	if (way.z >= 0.0) {
+		uv_rect.xy += omni_lights.data[idx].direction.xy;
+	}
+	vec2 uv = uv_rect.xy + (way.xy / (1.0 + abs(way.z)) * 0.5 + 0.5) * uv_rect.zw;
+	vec2 texel = scene_data_block.data.shadow_atlas_pixel_size;
+	uv = clamp(uv + turn * omni_dot_size(idx, way) * texel, uv_rect.xy + texel, uv_rect.xy + uv_rect.zw - texel);
+	float depth = 1.0 - (shadow_len - omni_lights.data[idx].shadow_bias) * omni_lights.data[idx].inv_radius;
+	return textureProj(sampler2DShadow(shadow_atlas, shadow_sampler), vec4(uv, depth, 1.0));
+}
+
+float spot_reaches(uint idx, vec3 place, vec2 turn) {
+	vec4 splane = spot_lights.data[idx].shadow_matrix * vec4(place, 1.0);
+	splane.z += spot_lights.data[idx].shadow_bias;
+	splane /= splane.w;
+	vec4 uv_rect = spot_lights.data[idx].atlas_rect;
+	vec2 texel = scene_data_block.data.shadow_atlas_pixel_size;
+	vec2 uv = clamp(splane.xy * uv_rect.zw + uv_rect.xy + turn * texel, uv_rect.xy + texel, uv_rect.xy + uv_rect.zw - texel);
+	return textureProj(sampler2DShadow(shadow_atlas, shadow_sampler), vec4(uv, splane.z, 1.0));
+}
+#endif
+
+#ifdef LIGHT_SPOTS_USED
+// How much light of a lamp the smoke gets on average, where it is seen. This is what makes beams in smoke:
+// one place for each pixel would be lit or dark as a whole.
+#define SPOT_TURN(i) (vec2(i & 3, i >> 2) - vec2(1.5, 0.5))
+
+float omni_on_spots(uint idx, vec3 middle) {
+	float opacity = max(omni_lights.data[idx].shadow_opacity, min(omni_lights.data[idx].small_shadow, 1.0));
+	float sum = 0.0;
+	float all = 0.0;
+	for (int i = 0; i < 8; i++) {
+		float share = light_spots[2 + (i >> 2)][i & 3];
+		if (share <= 0.0) {
+			continue;
+		}
+		all += share;
+		vec3 place = middle + light_spots_way * light_spots[i >> 2][i & 3];
+		float light = get_omni_attenuation(distance(omni_lights.data[idx].position, place), omni_lights.data[idx].inv_radius, omni_lights.data[idx].attenuation);
+#ifndef SHADOWS_DISABLED
+		if (light > 0.0 && opacity > 0.001) {
+			light *= mix(1.0, omni_reaches(idx, place, SPOT_TURN(i)), opacity);
+		}
+#endif
+		sum += light * share;
+	}
+	return sum / max(all, 1e-6);
+}
+
+float spot_on_spots(uint idx, vec3 middle) {
+	float opacity = max(spot_lights.data[idx].shadow_opacity, min(spot_lights.data[idx].small_shadow, 1.0));
+	float cone_angle = spot_lights.data[idx].cone_angle;
+	float sum = 0.0;
+	float all = 0.0;
+	for (int i = 0; i < 8; i++) {
+		float share = light_spots[2 + (i >> 2)][i & 3];
+		if (share <= 0.0) {
+			continue;
+		}
+		all += share;
+		vec3 place = middle + light_spots_way * light_spots[i >> 2][i & 3];
+		vec3 to_light = spot_lights.data[idx].position - place;
+		float far = length(to_light);
+		float light = get_omni_attenuation(far, spot_lights.data[idx].inv_radius, spot_lights.data[idx].attenuation);
+		float scos = max(dot(-to_light / max(far, 1e-5), spot_lights.data[idx].direction), cone_angle);
+		light *= 1.0 - pow(max(1e-4, (1.0 - scos) / (1.0 - cone_angle)), spot_lights.data[idx].cone_attenuation);
+#ifndef SHADOWS_DISABLED
+		if (light > 0.0 && opacity > 0.001) {
+			light *= mix(1.0, spot_reaches(idx, place, SPOT_TURN(i)), opacity);
+		}
+#endif
+		sum += light * share;
+	}
+	return sum / max(all, 1e-6);
+}
+
+#ifdef LAMP_SHADOWS_USED // Forward+ only.
+float sun_on_spots(uint idx, vec3 middle) {
+	float sum = 0.0;
+	float all = 0.0;
+	for (int i = 0; i < 8; i++) {
+		float share = light_spots[2 + (i >> 2)][i & 3];
+		if (share <= 0.0) {
+			continue;
+		}
+		all += share;
+		vec3 place = middle + light_spots_way * light_spots[i >> 2][i & 3];
+		bvec4 closer = lessThan(vec4(-place.z), directional_lights.data[idx].shadow_split_offsets);
+		float light = 1.0;
+		if (any(closer)) { // A sun with fewer splits leaves the others at zero.
+			mat4 to_map = closer.x ? directional_lights.data[idx].shadow_matrix1 : (closer.y ? directional_lights.data[idx].shadow_matrix2 : (closer.z ? directional_lights.data[idx].shadow_matrix3 : directional_lights.data[idx].shadow_matrix4));
+			vec4 at = to_map * vec4(place, 1.0);
+			at.xy = at.xy / at.w + SPOT_TURN(i) * scene_data_block.data.directional_shadow_pixel_size;
+			light = textureProj(sampler2DShadow(directional_shadow_atlas, shadow_sampler), vec4(at.xy, at.z / at.w, 1.0));
+			light = mix(light, 1.0, smoothstep(directional_lights.data[idx].fade_from, directional_lights.data[idx].fade_to, place.z));
+		}
+		sum += light * share;
+	}
+	return all > 0.0 ? mix(1.0, sum / all, directional_lights.data[idx].shadow_opacity) : 1.0;
+}
+#endif
+#endif // LIGHT_SPOTS_USED
+
 void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3 vertex_ddx, vec3 vertex_ddy, hvec3 f0, half roughness, half metallic, float taa_frame_count, hvec3 albedo MATHDOT_F82_PARAM, inout half alpha, vec2 screen_uv, hvec3 energy_compensation,
 #ifdef LIGHT_BACKLIGHT_USED
 		hvec3 backlight,
@@ -734,6 +869,13 @@ void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 	float light_length = length(light_rel_vec);
 	half omni_attenuation = get_omni_attenuation(light_length, omni_lights.data[idx].inv_radius, omni_lights.data[idx].attenuation);
 
+#ifdef LIGHT_SPOTS_USED
+	omni_attenuation = half(omni_on_spots(idx, vertex));
+	if (omni_attenuation <= HALF_FLT_MIN) {
+		return;
+	}
+#endif
+
 	// Compute size.
 	half size = half(0.0);
 	if (sc_use_light_soft_shadows() && omni_lights.data[idx].size > 0.0) {
@@ -754,7 +896,7 @@ void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 	if (omni_attenuation > HALF_FLT_MIN && omni_lights.data[idx].shadow_opacity > 0.001) {
 		hair_light_from_omni(idx, vertex, taa_frame_count);
 	}
-#elif !defined(SHADOWS_DISABLED)
+#elif !defined(SHADOWS_DISABLED) && !defined(LIGHT_SPOTS_USED)
 	// Omni light shadow.
 	if (omni_attenuation > HALF_FLT_MIN && omni_lights.data[idx].shadow_opacity > 0.001) {
 		// there is a shadowmap
@@ -880,6 +1022,11 @@ void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 			float depth = shadow_len - omni_lights.data[idx].shadow_bias;
 			depth *= omni_lights.data[idx].inv_radius;
 			depth = 1.0 - depth;
+#ifdef LAMP_SHADOWS_USED
+			if (abs(omni_lights.data[idx].lamp_shadow - 0.5) > 1.0) {
+				shadow = mix(half(1.0), smoke_shadow(uv_rect.xy + (pos * 0.5 + 0.5) * uv_rect.zw, depth, uv_rect, omni_dot_size(idx, vec3(shadow_sample.xy, shadow_sample.z - 1.0))), half(omni_lights.data[idx].shadow_opacity));
+			} else
+#endif
 			shadow = mix(half(1.0), sample_omni_pcf_shadow(shadow_atlas, omni_lights.data[idx].soft_shadow_scale / shadow_sample.z, pos, uv_rect, flip_offset, depth, taa_frame_count), half(omni_lights.data[idx].shadow_opacity));
 		}
 	}
@@ -889,6 +1036,12 @@ void light_process_omni(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 #ifdef LAMP_SHADOWS_USED
 	if (omni_lights.data[idx].lamp_shadow > 0.5) {
 		color *= lamp_shadows;
+#if !defined(SHADOWS_DISABLED) && !defined(LIGHT_SPOTS_USED)
+		// See-through things aren't in the picture that the lamp shadows are made from. They take the lamp's small map.
+		if (omni_lights.data[idx].small_shadow > 0.5 && (implementation_data.ss_effects_flags & (SCREEN_SPACE_EFFECTS_FLAGS_SMOKE_LIGHT | SCREEN_SPACE_EFFECTS_FLAGS_USE_LAMP_SHADOWS)) == SCREEN_SPACE_EFFECTS_FLAGS_SMOKE_LIGHT) {
+			color *= 0.25 * (omni_reaches(idx, vertex, vec2(-0.5, -1.5)) + omni_reaches(idx, vertex, vec2(1.5, -0.5)) + omni_reaches(idx, vertex, vec2(0.5, 1.5)) + omni_reaches(idx, vertex, vec2(-1.5, 0.5)));
+		}
+#endif
 	}
 #endif
 
@@ -1062,6 +1215,13 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 	float spot_rim = max(1e-4, (1.0 - scos) / (1.0 - cone_angle));
 	spot_attenuation *= half(1.0 - pow(spot_rim, spot_lights.data[idx].cone_attenuation));
 
+#ifdef LIGHT_SPOTS_USED
+	spot_attenuation = half(spot_on_spots(idx, vertex));
+	if (spot_attenuation <= HALF_FLT_MIN) {
+		return;
+	}
+#endif
+
 	// Compute size.
 	half size = half(0.0);
 	if (sc_use_light_soft_shadows() && spot_lights.data[idx].size > 0.0) {
@@ -1082,7 +1242,7 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 	if (spot_attenuation > HALF_FLT_MIN && spot_lights.data[idx].shadow_opacity > 0.001) {
 		hair_light_from_spot(idx, vertex, min(0.025, 1.0 / spot_lights.data[idx].inv_radius), taa_frame_count);
 	}
-#elif !defined(SHADOWS_DISABLED)
+#elif !defined(SHADOWS_DISABLED) && !defined(LIGHT_SPOTS_USED)
 	// Spot light shadow.
 	if (spot_attenuation > HALF_FLT_MIN && spot_lights.data[idx].shadow_opacity > 0.001) {
 		vec3 normal_bias = vec3(normal) * light_length * spot_lights.data[idx].shadow_normal_bias * (1.0 - abs(dot(normal, light_rel_vec_norm)));
@@ -1152,6 +1312,11 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 		} else {
 			//hard shadow
 			vec3 shadow_uv = vec3(splane.xy * spot_lights.data[idx].atlas_rect.zw + spot_lights.data[idx].atlas_rect.xy, splane.z);
+#ifdef LAMP_SHADOWS_USED
+			if (abs(spot_lights.data[idx].lamp_shadow - 0.5) > 1.0) {
+				shadow = mix(half(1.0), smoke_shadow(shadow_uv.xy, shadow_uv.z, spot_lights.data[idx].atlas_rect, 1.0), half(spot_lights.data[idx].shadow_opacity));
+			} else
+#endif
 			shadow = mix(half(1.0), sample_pcf_shadow(shadow_atlas, spot_lights.data[idx].soft_shadow_scale * scene_data_block.data.shadow_atlas_pixel_size, shadow_uv, taa_frame_count), half(spot_lights.data[idx].shadow_opacity));
 		}
 	}
@@ -1161,6 +1326,12 @@ void light_process_spot(uint idx, vec3 vertex, hvec3 eye_vec, hvec3 normal, vec3
 #ifdef LAMP_SHADOWS_USED
 	if (spot_lights.data[idx].lamp_shadow > 0.5) {
 		color *= lamp_shadows;
+#if !defined(SHADOWS_DISABLED) && !defined(LIGHT_SPOTS_USED)
+		// See-through things aren't in the picture that the lamp shadows are made from. They take the lamp's small map.
+		if (spot_lights.data[idx].small_shadow > 0.5 && (implementation_data.ss_effects_flags & (SCREEN_SPACE_EFFECTS_FLAGS_SMOKE_LIGHT | SCREEN_SPACE_EFFECTS_FLAGS_USE_LAMP_SHADOWS)) == SCREEN_SPACE_EFFECTS_FLAGS_SMOKE_LIGHT) {
+			color *= 0.25 * (spot_reaches(idx, vertex, vec2(-0.5, -1.5)) + spot_reaches(idx, vertex, vec2(1.5, -0.5)) + spot_reaches(idx, vertex, vec2(0.5, 1.5)) + spot_reaches(idx, vertex, vec2(-1.5, 0.5)));
+		}
+#endif
 	}
 #endif
 

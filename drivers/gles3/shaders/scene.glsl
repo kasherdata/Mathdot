@@ -2383,6 +2383,10 @@ void main() {
 	vec3 light_vertex = vertex;
 #endif //LIGHT_VERTEX_USED
 
+#ifdef LIGHT_SPOTS_IGNORED
+	highp mat4 light_spots = mat4(0.0); // Only Forward+ uses it.
+#endif
+
 	highp mat3 model_normal_matrix;
 	if (bool(model_flags & uint(FLAGS_NON_UNIFORM_SCALE))) {
 		model_normal_matrix = transpose(inverse(mat3(model_matrix)));
