@@ -449,3 +449,12 @@ All new studies on `review/dots-research`, with one folder per study under `math
 
 ## 2027-01-01 — [Google P2: local surface projection guard](google-p2-chart-projection-32/README.md)
 - +32 proposed3961/11003,29276 lines; calculated chart separation .15359 under guard, outside it exact fold has distinct .06-separated points with same projection. Ordinary Jacobian and overlap checks HOLD.
+
+## 2027-01-01 — [GRH Lib: polynomial Newton guard](grh-lib-polynomial-newton-guard/README.md)
+- +8 proposed254/495,2000 lines; calculated rsqrt residual bound .2→4.52e−7 in3 ordinary Newton updates. HOLD known method.
+
+## 2027-01-01 — [GLn: anisotropic scale cost](gln-anisotropic-scale-cost/README.md)
+- +12 explicit856 lines canonical unchanged; calculated 16× compression makes explicit diffusion timestep128.5× smaller; ordinary directional CFL/implicit solver HOLD.
+
+## 2027-01-01 — [Google P2: pullback IK and singularity](google-p2-pullback-ik-32/README.md)
+- +32 proposed3993/11003,24955 lines; calculated damped solve loses99.01% weak direction but bounds joint excursion, ordinary constrained IK HOLD.
