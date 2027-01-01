@@ -4,7 +4,7 @@
     python run.py --engine ..\\..\\..\\bin\\godot.windows.editor.x86_64.console.exe
 
 Writes results.md, results.json and pictures to --out. Rows that are done are skipped when it runs again.
-Without --set, it measures the palace: what came in on 31 December. --set changed has what was repaired or made
+Without --set, it measures the palace: what came in on 31 December and 1 January. --set changed has what was repaired or made
 cheaper on 30 December, --set short has the main view with
 all features, --set more single features from nearer, --set light3 the bounced light, --set old what was measured
 first, --set all everything.
@@ -37,11 +37,18 @@ ANGLES = "mathdot/correct_area_light_angles=true"
 SMOKE = "mathdot/half_size_effects/mode=2"
 NEW = GLASS + [MIRRORS, ANGLES, SMOKE]
 OLDER = [TRACED, LAMPS, SKIN, LOOK + "1", RAYS + "1"] + LIGHT
+# What came in on 1 January: fog and smoke that take and give light, sorting for each pixel, and spells that light the room.
+BEAMS = ["mathdot/smoke_light/enabled=true", "mathdot/lamp_shadows/enabled=true"]
+SORTED = "mathdot/sorted_layers/enabled=true"
+SPELL = "mathdot/spell_bounce/enabled=true"
+NEWEST = BEAMS[:1] + [SORTED, SPELL]
 
 
 def palace_rows():
-    """Stained glass, living clothes, lamps and a light panel in a polished floor, and incense, in one hall."""
+    """Stained glass, living clothes, lamps and a light panel in a polished floor, incense, a wet floor, glass and a spell, in one hall."""
     on = "glass=1 living=1"
+    full = on + " wet=1 see=1 spell=1"
+    bounce = [RAYS + "1"] + LIGHT
     return [
         ("palace-1-all-off", "palace", "", [], None),
         ("palace-2-stained-glass", "palace", "glass=1", GLASS, None),
@@ -52,8 +59,18 @@ def palace_rows():
         ("palace-7-much-smoke-half-size", "palace", "smoke=9", [SMOKE], None),
         ("palace-8-new-ones-together", "palace", on, NEW, None),
         ("palace-9-with-the-older-ones", "palace", on, NEW + OLDER, None),
+        ("palace-10-wet-floor-gold-dust", "palace", "wet=1", [], None),
+        ("palace-11-spell", "palace", "spell=1", bounce, None),
+        ("palace-12-spell-bounce", "palace", "spell=1", bounce + [SPELL], None),
+        ("palace-13-spell-lamp-shadows", "palace", "spell=1", BEAMS[1:], None),
+        ("palace-14-spell-beams-in-fog-and-smoke", "palace", "spell=1", BEAMS, None),
+        ("palace-15-glass-and-much-smoke", "palace", "see=1 smoke=9", [], None),
+        ("palace-16-glass-and-much-smoke-sorted", "palace", "see=1 smoke=9", [SORTED], None),
+        ("palace-17-everything-there-switches-off", "palace", full, [], None),
+        ("palace-18-everything-on", "palace", full, NEW + OLDER + NEWEST, None),
         ("palace-above-1-all-off", "palace", "cam=game", [], None),
-        ("palace-above-2-all-on", "palace", "cam=game " + on, NEW + OLDER, None),
+        ("palace-above-2-all-of-december", "palace", "cam=game " + on, NEW + OLDER, None),
+        ("palace-above-3-everything-on", "palace", "cam=game " + full, NEW + OLDER + NEWEST, None),
     ]
 
 
@@ -175,7 +192,7 @@ def chosen_rows(options):
 def chosen_clips(options):
     short = [("moving-running-all-on", "square", "cam=game walk=1 " + SQUARE_ON, SQUARE, None)]
     more = [("moving-square-all-on", "square", SQUARE_ON, SQUARE, None)]
-    palace = [("moving-palace-all-on", "palace", "glass=1 living=1", NEW + OLDER, None)]
+    palace = [("moving-palace-everything-on", "palace", "glass=1 living=1 wet=1 see=1 spell=fly", NEW + OLDER + NEWEST, None)]
     return {"palace": palace, "changed": short, "short": short, "more": more, "old": clips(), "light3": [c for c in clips() if "light2-walk" in c[0]], "all": palace + short + more + clips()}[options.set]
 
 

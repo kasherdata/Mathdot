@@ -4,6 +4,9 @@ extends Node3D
 ##   living=1     plants grow on the robe of the figure
 ##   shine=1      the lamps mirror themselves in the floor
 ##   smoke=3      clouds of incense and dust
+##   wet=1        water on the floor, and gold leaf and dust on the columns
+##   see=1        glass that bends the view, colored panes and a lit veil, one behind the other
+##   spell=1      a burning ball of MathdotFire3D hangs in the hall (fly: it crosses the hall at 6 m/s, none: only its glow)
 ##   cam=hall     hall (default), game (from above) or robe
 ##   sdfgi=1      bounced light
 ##   taa=1        temporal anti-aliasing
@@ -20,12 +23,13 @@ const CAMS := {
 	"robe": [Vector3(6.6, 1.45, 1.9), Vector3(4.6, 1.0, 0.5), 38.0],
 }
 
-var a := { "glass": "0", "living": "0", "shine": "1", "smoke": "3", "cam": "hall", "sdfgi": "1", "taa": "1", "frames": "40", "fog": "0.03" }
+var a := { "glass": "0", "living": "0", "shine": "1", "smoke": "3", "cam": "hall", "sdfgi": "1", "taa": "1", "frames": "40", "fog": "0.03", "wet": "0", "see": "0", "spell": "0" }
 var glass: Node3D
 var effects: Node3D
 var cast: Node3D
 var figure: Dictionary
 var time := 0.0
+var spell: Node3D
 
 
 func stone(light: Color, dark: Color, rough: float, scale_: float) -> StandardMaterial3D:
@@ -83,6 +87,10 @@ func _ready() -> void:
 	windows()
 	lamps()
 	people()
+	if a.see == "1":
+		see_through()
+	if a.spell != "0":
+		throw_spell()
 	effects = load("res://smoke.gd").new()
 	for i in int(a.smoke):
 		effects._smoke(Vector3(1.7 + (i % 3) * 2.7, 0.0, -2.6 - 0.4 * (i % 2) + 5.0 * (i / 3)), i)
@@ -106,6 +114,12 @@ func _process(delta: float) -> void:
 	time += delta
 	cast.time = time
 	cast.pose(figure)
+	if spell: # The fire makes its lamp a little later than itself.
+		var lamp: Light3D = spell.get_child(0) as Light3D if a.spell == "none" else spell.get_child(0).call("get_light")
+		if lamp:
+			lamp.light_bake_mode = 3 if ClassDB.class_has_integer_constant("Light3D", "BAKE_INSTANT") else 2
+	if a.spell == "fly":
+		spell.position.x = 1.2 + fmod(time * 6.0, 8.0)
 
 
 func _exit_tree() -> void:
@@ -161,6 +175,8 @@ func build() -> void:
 	var wall := stone(Color(0.72, 0.65, 0.54), Color(0.52, 0.43, 0.33), 0.75, 0.35)
 	var marble := stone(Color(0.7, 0.66, 0.6), Color(0.3, 0.22, 0.17), 0.14, 0.3)
 	var dark := stone(Color(0.34, 0.14, 0.11), Color(0.6, 0.42, 0.3), 0.3, 0.5)
+	if a.wet == "1":
+		wet(marble, dark)
 	var half := SPACING * 1.5 + 1.0
 	box(Vector3(5, -0.25, 0), Vector3(11, 0.5, half * 2.0 + 1.0), marble)
 	var hides: Array[MeshInstance3D] = [box(Vector3(5, 6.25, 0), Vector3(11, 0.5, half * 2.0 + 1.0), wall)]
@@ -264,3 +280,73 @@ func people() -> void:
 	place.add_child(root)
 	if figure.has("living"):
 		figure.living.grow(40.0)
+
+
+## A cloudy picture, from 0 to 1, with a hard or soft edge.
+func patches(number: int, sharp: float) -> ImageTexture:
+	var noise := FastNoiseLite.new()
+	noise.seed = number
+	noise.frequency = 0.01
+	var image := noise.get_seamless_image(256, 256)
+	for y in 256:
+		for x in 256:
+			var v := clampf((image.get_pixel(x, y).r - 0.5) * sharp + 0.55, 0.0, 1.0)
+			image.set_pixel(x, y, Color(v, v, v))
+	image.generate_mipmaps()
+	return ImageTexture.create_from_image(image)
+
+
+## Set by name, so that older engines can open this scene too.
+func wet(ground: StandardMaterial3D, pillar: StandardMaterial3D) -> void:
+	ground.roughness = 0.45
+	ground.set("film_enabled", true)
+	ground.set("film_ior", 1.333)
+	ground.set("film_roughness", 0.02)
+	ground.set("film_texture", patches(3, 6.0))
+	pillar.set("leaf_enabled", true)
+	pillar.set("leaf_texture", patches(5, 8.0))
+	pillar.set("dust_enabled", true)
+	pillar.set("dust_density", 0.25)
+	pillar.set("dust_texture", patches(7, 2.0))
+
+
+func see_through() -> void:
+	var bent := StandardMaterial3D.new()
+	bent.albedo_color = Color(0.9, 0.97, 1.0, 0.25)
+	bent.roughness = 0.05
+	bent.refraction_enabled = true
+	bent.refraction_scale = 0.06
+	var ball := SphereMesh.new()
+	ball.radius = 0.3
+	ball.height = 0.6
+	put(ball, Vector3(5.85, 1.3, 2.5), bent)
+	for i in 3:
+		var pane := StandardMaterial3D.new()
+		pane.albedo_color = [Color(0.9, 0.25, 0.15, 0.45), Color(0.15, 0.5, 0.9, 0.45), Color(0.95, 0.75, 0.2, 0.45)][i]
+		pane.roughness = 0.1
+		pane.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		pane.cull_mode = BaseMaterial3D.CULL_DISABLED
+		var quad := QuadMesh.new()
+		quad.size = Vector2(0.9, 1.7)
+		var node := put(quad, Vector3(5.7, 0.95, 0.25), pane)
+		node.rotation_degrees.y = 30.0 + i * 60.0 # They cut through each other.
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func throw_spell() -> void:
+	spell = Node3D.new()
+	spell.position = Vector3(5.0, 1.5, -1.5)
+	add_child(spell)
+	if a.spell == "none":
+		var lamp := OmniLight3D.new()
+		lamp.light_color = Color(1.0, 0.45, 0.15)
+		lamp.light_energy = 3.0
+		lamp.omni_range = 7.0
+		lamp.shadow_enabled = true
+		spell.add_child(lamp)
+		return
+	spell.add_child(ClassDB.instantiate("MathdotFire3D"))
+	var fire: Node3D = spell.get_child(0)
+	fire.call("apply_preset", 2)
+	fire.set("light_energy", 3.0)
+	fire.set("light_range", 7.0)

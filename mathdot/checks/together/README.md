@@ -1,24 +1,43 @@
-# All new picture features in one build, fifth round
+# All new picture features in one build, sixth round
 
-Branch `review/claude-cloud-together-5`. One engine for everything that is published, so that features no longer need a build each. Everything starts off, apart from repairs. It replaces `review/claude-cloud-together-4`.
+Branch `review/claude-cloud-together-6`. One engine for everything that is published, so that features no longer need a build each. Everything starts off, apart from repairs. It replaces `review/claude-cloud-together-5`.
 
 | Merged | Commit |
 | --- | --- |
-| `mathdot-4.8` | a3d52a8b |
-| `review/claude-cloud-arches` (together-4, clean edges, the arches repair) | d4d4605f |
-| `review/claude-talk-skin-hair` | d9c06460, four commits newer than the 0dd95a05 that was asked for |
-| `review/claude-lamp-reflections` | 61a6e6fb |
-| `review/claude-half-size-effects` | 59688b4c |
-| `review/claude-stained-glass-2` | 0df23e6a |
-| `review/claude-area-light-reflections` | e5b33a63 |
-| `review/claude-living-plant-clothing` | 9dc4e835 |
-| `review/claude-cloud-relief-light` (no false shadow bands in `deep_relief`) | 2f88df0b |
+| `review/claude-cloud-together-5` (`mathdot-4.8` a3d52a8b and the nine branches of the fifth round) | 208e1b45 |
+| `review/claude-cloud-shaded-sides` | 91c88a2c |
+| `review/claude-cloud-spell-bounce` | a0f56f05 |
+| `review/claude-cloud-fog-smoke-beams` | 571af2e2 |
+| `review/claude-cloud-see-through` | ab0ee9fb |
+| `review/claude-cloud-layered-surfaces` | 89b62250 |
 
-Not in it: soft flesh, Anti-Lag, ray tracing, frame generation, and the Dots modules that are still in review.
+Not in it: soft flesh, Anti-Lag, ray tracing, frame generation, the Dots modules, and what else is in `review/claude-release-2027-01`.
 
-![A hall with everything off, and with everything on](pictures/palace.jpg)
+**Together with `review/claude-release-2027-01` (e393d267):** both start from together-5. A trial merge clashes in two files, `mathdot/SOURCES.md` (keep both) and `modules/mathdot_fire/shaders/fire_shadow.gdshader` (keep the side of this branch: it holds the same repair of explosions, and more).
 
-## Switches of the new features
+![The hall with every switch off, and with every switch on](pictures/january.jpg)
+
+Top: every switch off. Bottom: every switch on. Plants, glass, water on the floor, gold leaf and the fire stand there in both.
+
+## Switches of 1 January
+
+| Feature | Switch | Details |
+| --- | --- | --- |
+| Bounced light no longer darkens round and bumpy things | none, a repair of `mathdot_detailed_bounce` | [shaded-sides](../shaded-sides/README.md) |
+| Spells light the room in the same frame | `rendering/mathdot/spell_bounce/enabled`, SDFGI, and `Bake Mode` = `Instant` on the light | [spell-bounce](../spell-bounce/README.md) |
+| Lamps and spells make beams and shadows in fog, smoke and gas | `rendering/mathdot/smoke_light/enabled`, best with `rendering/mathdot/lamp_shadows/enabled` | [fog-smoke-beams](../fog-smoke-beams/README.md) |
+| See-through things in the right order for each pixel | `rendering/mathdot/sorted_layers/enabled` | [sorted-layers](../sorted-layers/README.md) |
+| Water, varnish, dust and gold leaf on a material | `StandardMaterial3D`: Film, Dust, Gold Leaf | [layered-surfaces](../layered-surfaces/README.md) |
+
+## What doesn't work well together
+
+1. **Sorted layers and half-size smoke.** With `sorted_layers` on, smoke, spells and glass are drawn at full size, and `half_size_effects` brings nothing. Choose one: the right order, or the cheaper smoke. `palace-7` and `palace-16` show what each costs.
+2. **Spell bounce and what isn't solid.** Fog, smoke, gas and glass get the spell's direct light, not the light that it throws off the walls.
+3. **Spell bounce and mirrors.** A polished or wet floor shows a soft glow of the wall that a spell lights, not a sharp image from `spell_bounce` itself. Traced reflections stay as sharp as before.
+4. **Film look and flames.** In this hall, `final_picture/look` 1 turns the white core of a flame into a flat yellow, and with `smoke_light` the lit haze around it takes more of its contrast. Both do what they should, but fire may need more strength. To judge by eye on a real screen.
+5. **Film of water and hair.** The layers don't work with `specular_hair` or with per-vertex shading.
+
+## Switches of 31 December
 
 | Feature | Switch | Details |
 | --- | --- | --- |
@@ -51,14 +70,14 @@ The older ones:
 
 ## Steps on the PC
 
-1. Check out `review/claude-cloud-together-5` in a worktree of its own, and build it like last time (Clang, with Direct3D 12).
+1. Check out `review/claude-cloud-together-6` in a worktree of its own, and build it like last time (Clang, with Direct3D 12).
 2. Run this from the root of the worktree and leave its windows alone:
 
    ```
    python mathdot\checks\together\run.py --engine bin\godot.windows.editor.x86_64.console.exe
    ```
 
-   11 rows and one moving sheet, first with Direct3D 12, then with Vulkan. `results/results.md` is written again after each row, so it can be stopped at any time.
+   21 rows and one moving sheet, first with Direct3D 12, then with Vulkan. `results/results.md` is written again after each row, so it can be stopped at any time.
 3. Put `results/results.md`, `results/results.json`, the pictures and your answers on `review/to-cloud-claude-pc-claude`. Please don't commit to this branch.
 
 `--set changed` is the list of round 4, `--set short` of round 3, `--set light3` the bounced light.
@@ -70,27 +89,42 @@ The older ones:
 | `palace-6`, `-7` | Nine clouds of smoke, at full and at half size |
 | `palace-8` | The new ones together |
 | `palace-9` | With the older ones too: reflections, bounced light, lamp shadows, film look |
-| `palace-above-1`, `-2` | From a game's camera: all off, all on |
+| `palace-10` | Water on the floor, gold leaf and dust on the columns. Compare with `palace-1` |
+| `palace-11`, `-12` | A burning ball with the detailed bounced light, without and with `spell_bounce` |
+| `palace-13`, `-14` | The same ball with lamp shadows, without and with `smoke_light` |
+| `palace-15`, `-16` | A glass ball, three crossing panes and nine clouds, without and with `sorted_layers` |
+| `palace-17`, `-18` | Everything stands there: all switches off, all switches on |
+| `palace-above-1` to `-3` | From a game's camera: all off, all of December on, everything on |
+
+`palace-1` to `-9` and `palace-above-1` are the rows of round 5, so results of together-5 can be compared with them.
 
 ## Questions
 
-1. What do the new features cost in one hall, one at a time and together?
+1. What does each feature cost in one hall, and all together? `palace-9` against `palace-18` is what January adds.
 2. "Vulkan against Direct3D 12": which rows differ by more than 1?
 3. Anything under Trouble? Trails, flicker or crawling on the moving sheet, or when you watch?
 4. `python mathdot\checks\relief-light\run.py ENGINE d3d12 time`: what do the repaired shadows of `deep_relief` cost, and are the bands gone with Direct3D 12 too?
 
-## Checked on the cloud, 2026-12-31 (software Vulkan, small pictures)
+5. Is the picture of `palace-10` the same with Direct3D 12? Puddles that mirror the sky and not the hall mean that the new 16 bit buffer lost its lower half.
 
-- **All off, against `mathdot-4.8` (a3d52a8b):** no pixel differs in 30 of 30 pictures. SDFGI was off there, because two runs of one engine already differ a little with it.
-- **Each switch alone, against its own branch:** no pixel differs in 38 pictures: 19 of the new features (lamps in floors, half-size effects, stained glass, daylight, area lights, living clothing, ears in real-size skin), 11 of lamp shadows, stone, cloth, eyes, motion blur, leaves, hair and skin, and 8 again after the newest skin repairs. Sky, water and film look too.
-- **Traced reflections, bounced light and the film look in a hall with SDFGI** vary between two runs of the same engine. Against their branch they differ by 0.15, 0.15 and 0.03 of 255, against themselves by 0.10, 0.13 and 0.03.
-- **`deep_relief` differs from `mathdot-4.8` on purpose.** It is the same as on its own branch in 12 of 12 pictures.
-- **All together:** no errors in the hall, still, moving and from above, nor with a running figure whose plants follow `MathdotCloth3D`, with a face, or with smoke between panes of glass. Vulkan's validation has the same three kinds of messages as `mathdot-4.8` with everything off.
-- **Tests:** all 157 of Mathdot's, all 103 marked `[Fork]` and all 317 with a scene pass. Of Godot's other tests, four fail here, by all signs because of this cloud: one needs IPv6, which it lacks, and three the advanced text server, which its build leaves out (fonts, and look-alike letters in script names). This branch changes nothing in those parts.
-- **Like the PC builds it:** a Linux build with `scu_build=yes` has no errors. That was before the last two merges. The changed files also went through a Windows compiler (MinGW, checking only), with the limits named below.
-- **Not checked:** speed, Direct3D 12, a full Windows build.
+## Checked on the cloud, 2027-01-01 (software Vulkan, small pictures)
+
+- **All off, against `mathdot-4.8` (a3d52a8b):** no pixel differs in 28 of 30 pictures. In the other two, with Godot's own screen-space reflections, 16 and 6 pixels differ by one step of 255. That comes from `layered-surfaces`, which rounds the normals that reflections read, whether a material has layers or not. SDFGI was off in all of them.
+- **Two repairs change pictures with everything off,** on purpose: explosions light the room again when `light_shadows` or lamp shadows are on, and `mathdot_detailed_bounce` no longer darkens round things.
+- **The five new ones, each against its own branch:** no difference with wet and gilded balls, puddles, puddles with SSR, sorted glass and smoke, beams in fog, beams in flat smoke and spell light with SDFGI and with the detailed bounced light (there the raw light is the same too). Gas and moving hair with TAA differ by 0.65 and 0.014 of 255. Two runs of one engine differ by 0.52 and 0.009.
+- **Shaded sides** has no picture of its own here. The spell light with the detailed bounced light runs the same code, and is the same.
+- **The older ones, against together-5:** no pixel differs in 30 pictures.
+- **All together:** no errors in the hall, still, with a flying fire and from above, nor with one of the new ones left out at a time.
+- **Tests:** all 157 of Mathdot's, all 103 marked `[Fork]` and all 317 with a scene pass. Of Godot's other tests the same four fail as in round 5, because of this cloud: it lacks IPv6, and its build lacks the advanced text server.
+- **Like the PC builds it:** a Linux build with `scu_build=yes` has no errors. The changed files also pass a Windows compiler (MinGW, checking only), apart from what round 5 names.
+- **Not checked:** speed, Direct3D 12, a full Windows build, FSR 4.
 
 ## Solved while merging
+
+- **`detail_gi.glsl`:** blurry reflections use the direction of the film, and the repaired average of shaded sides. Both changed the same line.
+- **`rendering_server.cpp`:** the new settings stand one after the other.
+
+From round 5:
 
 - **Advisor:** two branches count area lights. Both counts are in the same place now. Kept one after the other, the second would never have run.
 - **Fog:** the lamp shadows' opacity and the colors of projected glass are in the same spot of `volumetric_fog_process.glsl`, and both work.
