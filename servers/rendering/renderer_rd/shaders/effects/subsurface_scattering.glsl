@@ -124,17 +124,23 @@ layout(push_constant, std430) uniform Params {
 	float depth_a;
 	float depth_b;
 	float projection_scale;
-	uint packed_skin; // Skin packs the brightness of its color with its strength.
+	uint flags;
+	float eye_scale_x; // These turn a place on the screen into a direction from the eye.
+	float eye_scale_y;
+	float eye_shift;
 #else
-	uint pad[4];
+	uint pad[7];
 #endif
-	uint pad2[3];
 }
 params;
 
 layout(set = 0, binding = 0) uniform sampler2D source_image;
 layout(rgba16f, set = 1, binding = 0) uniform restrict writeonly image2D dest_image;
 layout(set = 2, binding = 0) uniform sampler2D source_depth;
+#ifdef USE_REAL_SIZE
+layout(rgba16f, set = 3, binding = 0) uniform restrict image2D shine_image;
+layout(set = 3, binding = 1) uniform sampler2D source_normal;
+#endif
 
 #ifdef USE_REAL_SIZE
 float distance_at(vec2 uv) {
@@ -142,15 +148,73 @@ float distance_at(vec2 uv) {
 	return params.orthogonal ? (params.depth_b - depth) / params.depth_a : params.depth_b / (depth + params.depth_a);
 }
 
+// Skin is never darker than this, as the root of its brightness. What is darker in its texture is a painted shadow.
+const float DARKEST = 0.25;
+
+#define FLAG_PACKED 1 // Skin packs the brightness of its color with its strength.
+#define FLAG_NORMALS 2 // There are normals to read.
+
+vec3 place_at(vec2 uv) {
+	float away = distance_at(uv);
+	vec2 screen = (uv * 2.0 - 1.0) * vec2(params.eye_scale_x, params.eye_scale_y);
+	screen.x += params.eye_shift;
+	return vec3(screen * (params.orthogonal ? 1.0 : away), away);
+}
+
+vec2 screen_at(vec3 place) {
+	vec2 screen = place.xy / (params.orthogonal ? 1.0 : place.z);
+	screen.x -= params.eye_shift;
+	return screen / vec2(params.eye_scale_x, params.eye_scale_y) * 0.5 + 0.5;
+}
+
+vec3 normal_from_depth(vec2 uv, vec3 place) {
+	vec2 pixel = 1.0 / vec2(params.screen_size);
+	vec3 right = place_at(uv + vec2(pixel.x, 0.0)) - place;
+	vec3 left = place - place_at(uv - vec2(pixel.x, 0.0));
+	vec3 below = place_at(uv + vec2(0.0, pixel.y)) - place;
+	vec3 above = place - place_at(uv - vec2(0.0, pixel.y));
+	return normalize(cross(abs(right.z) < abs(left.z) ? right : left, abs(below.z) < abs(above.z) ? below : above));
+}
+
+// How much of what skin mirrors is really seen from there, and not hidden by skin close by.
+// In the folds of an ear, the sky or a lamp would else shine on an edge that only faces the other side of the fold.
+float shine_seen(vec2 uv) {
+	vec3 place = place_at(uv);
+	vec3 view = params.orthogonal ? vec3(0.0, 0.0, 1.0) : normalize(place);
+	vec3 normal;
+	if (bool(params.flags & FLAG_NORMALS)) {
+		normal = normalize(textureLod(source_normal, uv, 0.0).rgb * 2.0 - 1.0) * vec3(1.0, 1.0, -1.0);
+	} else {
+		normal = normal_from_depth(uv, place);
+		normal *= -sign(dot(normal, view));
+	}
+	vec3 mirrored = reflect(view, normal);
+
+	float hidden = 0.0;
+	float way = 0.001;
+	for (int i = 0; i < 9; i++) {
+		vec3 on_way = place + mirrored * way;
+		vec2 on_screen = screen_at(on_way);
+		if (on_way.z <= 0.0 || any(lessThan(on_screen, vec2(0.0))) || any(greaterThan(on_screen, vec2(1.0)))) {
+			break;
+		}
+		float behind = on_way.z - distance_at(on_screen);
+		// Skin mirrors blurred, so what just touches the way hides only a part. Things are taken to be a few centimeters thick.
+		hidden = max(hidden, smoothstep(0.0, 0.5 * way, behind) * (1.0 - smoothstep(0.04, 0.08, behind)));
+		way *= 1.6;
+	}
+	return 1.0 - hidden;
+}
+
 // The light on skin without the brightness of its color.
 vec4 light_at(vec2 uv) {
-	if (!bool(params.packed_skin)) {
+	if (!bool(params.flags & FLAG_PACKED)) {
 		return textureLod(source_image, uv, 0.0);
 	}
 	// What is packed can't be mixed between pixels.
 	vec4 color = texelFetch(source_image, clamp(ivec2(uv * vec2(params.screen_size)), ivec2(0), params.screen_size - 1), 0);
 	if (color.a < 0.0) {
-		float shade = fract(-color.a);
+		float shade = max(fract(-color.a), DARKEST);
 		color.rgb /= shade * shade;
 	}
 	return color;
@@ -160,8 +224,9 @@ vec3 scatter(vec4 base_color, vec2 uv, vec2 dir) {
 	float strength = abs(base_color.a);
 	bool skin = base_color.a < 0.0;
 	float shade = 1.0;
-	if (bool(params.packed_skin) && skin) {
-		shade = fract(strength) * fract(strength);
+	if (bool(params.flags & FLAG_PACKED) && skin) {
+		shade = max(fract(strength), DARKEST);
+		shade *= shade;
 		strength = (floor(strength) + 1.0) / 8.0;
 		base_color.rgb /= shade;
 	}
@@ -187,7 +252,10 @@ vec3 scatter(vec4 base_color, vec2 uv, vec2 dir) {
 			vec2 place = uv + dir * side * way * to_uv;
 			vec4 other = light_at(place);
 			// Light doesn't jump over gaps, from a finger to the face behind it.
-			float gap = abs(distance_at(place) - here - slope * side * way);
+			// Up a slope, skin that bends around an edge lies between flat and its slope here. That is no gap.
+			float deeper = distance_at(place) - here;
+			float sloped = slope * side * way;
+			float gap = sloped < 0.0 ? max(max(sloped - deeper, deeper), 0.0) : abs(deeper - sloped);
 			float reached = abs(other.a) < 0.001 ? 0.0 : exp(-gap / (0.0005 + 0.5 * way));
 			color += weight * mix(base_color.rgb, other.rgb, reached);
 		}
@@ -239,6 +307,12 @@ void main() {
 
 #ifdef USE_REAL_SIZE
 		base_color.rgb = scatter(base_color, uv, dir);
+		if (!params.vertical) {
+			vec4 shine = imageLoad(shine_image, ssC);
+			if (any(greaterThan(shine.rgb, vec3(0.0)))) {
+				imageStore(shine_image, ssC, vec4(shine.rgb * shine_seen(uv), shine.a));
+			}
+		}
 #else
 
 		// Fetch linear depth of current pixel:

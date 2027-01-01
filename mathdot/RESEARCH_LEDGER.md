@@ -19,6 +19,7 @@ Do not enable experimental rendering options by default. F82 metal Fresnel remai
 
 **REVIEW**, branch `review/claude-talk-skin-hair`, on top of `review/claude-cloud-arches`. Pictures, numbers and scripts: [checks/talk-skin-hair](checks/talk-skin-hair/README.md). Software Vulkan only, nothing timed.
 
+- **Skin must not mirror what skin hides.** A short look through the depth buffer along the mirrored direction removes gray edges in folds. Color darker than any skin is a painted shadow and belongs in the blur.
 - **Real-size skin and wet eyes nearly close the gap of the face.** What is left is the hair, and there its shape: in Cycles, cards in place of strands change the picture more than three times as much as leaving out all scattering in the skin.
 - **A hair light needs strands to work on.** On a closed hair shape with painted strands it smears the highlight, and by lamp light it is further from Cycles than an ordinary shader.
 - **Real strands as thin ribbons need nothing new in the engine but light from lamps through hair.** Coverage below one pixel goes into alpha hash and TAA.
