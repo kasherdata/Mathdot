@@ -2,3 +2,6 @@
 config/name="Character Import Synthetic"
 [rendering]
 renderer/rendering_method="gl_compatibility"
+[editor_plugins]
+enabled=PackedStringArray("res://addons/mathdot_character_import/plugin.cfg")
+

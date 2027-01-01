@@ -32,6 +32,9 @@ func _initialize():
 	var out = j.assemble([{"skeleton":a},{"skeleton":b}])
 	check(not out.is_empty(),"merge")
 	check(out.skeleton.get_bone_count()==5,"duplicate neck removed")
+	out.skeleton.force_update_all_bone_transforms()
+	for idx in out.skeleton.get_bone_count():
+		check(out.skeleton.get_bone_global_pose(idx).is_equal_approx(out.globals[idx]),"output pose initialized to authored rest")
 	check(out.maps[0][2]==out.maps[1][2],"shared neck map")
 	check(out.bone_map.get_skeleton_bone_name("Head") == &"head","humanoid map")
 	var skin = Skin.new()

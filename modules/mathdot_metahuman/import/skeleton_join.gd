@@ -66,6 +66,7 @@ func assemble(parts: Array, aliases: Dictionary = {}, max_shared_offset := 0.015
 			globals.append(g)
 			mapping[i] = new_id
 		index_maps.append(mapping)
+	output.reset_bone_poses()
 	var map := BoneMap.new()
 	map.profile = SkeletonProfileHumanoid.new()
 	for n in HUMANOID:
